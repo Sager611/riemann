@@ -71,3 +71,4 @@ Status: open | active | dead (one line in NOGO.md). Rank = chance × payoff (1�
 | R028 | merging lemma (6 → 5 pieces) | K₆ of pieces is realised by 23–27-point diameter-1 sets; dead as a shortcut |
 | R029 | P13: illumination | test bodies illuminated by a rotated simplex; but constant-width illumination is open even in ℝ³ (bound 6) |
 | R030 | P14: multi-fan lemma | 12 fans jointly unblockable on the extreme type-3 body (sampled CSP UNSAT) |
+| R031 | P14: robustness | UNSAT with fuzz ±0.01 (Ω₃, H(0.8,0,0,0)); SAT at ±0.02 with 24 fans; dense greedy adversary blocks ≤ 12/16 |
