@@ -36,7 +36,8 @@ Status: open | active | dead (one line in NOGO.md). Rank = chance × payoff (1�
 | P11 | X-dependent partitions: case splits on whether X meets critical cells of the outer body (adds balls B(c, 1+δ) or removes cells), leaf partitions certified (cert2) | active | 2×5 | R023 |
 | P12 | fan conjecture: an X-dependent simplex fan (rotation Q, apex c) splits every diameter-1 set; prove via the diametral-chord family of the completion (blocking measure, adversarial game) | active | 2×5 | R023–R025 |
 | P13 | illumination of constant-width bodies by 5 directions (⇒ 5 smaller homothets) | open | 1×5 | R029 |
-| P14 | multi-fan certificates: m fans per outer-body box whose critical zones cannot be blocked jointly by a diameter-1 set (CSP over region pairs) | active | 3×5 | R030 |
+| P14 | multi-fan certificates: m fans per outer-body box whose critical zones cannot be blocked jointly by a diameter-1 set (CSP over region pairs) | active | 3×5 | R030–R032 |
+| P14' | support-value slab trees: convex case splits h_X(v) < t / ≥ t, one cert2-verified fan per leaf | active | 3×5 | R033 |
 
 ## Rounds
 | round | node | verdict |
@@ -73,3 +74,4 @@ Status: open | active | dead (one line in NOGO.md). Rank = chance × payoff (1�
 | R030 | P14: multi-fan lemma | 12 fans jointly unblockable on the extreme type-3 body (sampled CSP UNSAT) |
 | R031 | P14: robustness | UNSAT with fuzz ±0.01 (Ω₃, H(0.8,0,0,0)); SAT at ±0.02 with 24 fans; dense greedy adversary blocks ≤ 12/16 |
 | R032 | P14: fan CEGAR; rigorous cost | 9 CEGAR fans suffice at ±0.01 for H(0.8,0,0,0); brute zone discretisation needs ≥ 10⁸ cell pairs — needs structural zones |
+| R033 | P14': slab trees | convex support-value case splits; sampled tree at H(0.8,0,0,0): 121 leaves after 250 nodes; single fans fail above ρ ≈ 0.31 |

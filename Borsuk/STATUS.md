@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-11-28 20:20
-Node: P14 multi-fan certificates; sampled certificates exist (9 CEGAR fans at fuzz ±0.01 for H(0.8,0,0,0)); rigorous zone handling is the bottleneck
-Last round: R032 (fan CEGAR; brute zone discretisation needs ≥ 10⁸ cell pairs)
-Next: structural zones — for a convex cone piece K (sphere, 3 balls, cut, 4 cone walls), enumerate face pairs (F_a, F_b) whose maximal distance can reach 1 and bound pairs at distance ≥ 1 analytically (KKT / second-order); then a CSP over face-pair patches; meanwhile fan CEGAR for Ω₃ at ±0.02 (Borsuk/.scratch/fcg_ext3_fz02.out) and barrier certificate shrink (Borsuk/.scratch/hbar3.out)
+UTC: 2026-11-28 20:31
+Node: P14' support-value slab trees (Borsuk/code/p14_slabtree.py; runs Borsuk/.scratch/slabtree_h08*.out); landscape of single fans (Borsuk/.scratch/land_*.out); fan CEGAR at larger fuzz (Borsuk/.scratch/fcg_*.out)
+Last round: R033 (slab trees: convex case splits + one cert2-verified fan per leaf; sampled tree at the hardest point converging)
+Next: leaf count with margin 0.01; cert2 timing on leaf pieces with slabs; then engineering: rigorous u-box enclosures (Tolmachev Lemma omega), tree builder, rigorous cert2, verifier
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -26,3 +26,4 @@ Next: structural zones — for a convex cone piece K (sphere, 3 balls, cut, 4 co
 - 2026-11-28 14:09 Pivot to P12 (fan conjecture): diameter-1 sets are ≥ 9% easier than their outer bodies, so the proof must use X's own diametral structure; fans are the simplest X-dependent partitions.
 - 2026-11-28 17:50 Barrier certificates use symmetry breaking by a clique of the far graph (sound: any colouring can be permuted to colour the clique 1..|Q|); shrink point sets before DRAT so that drat-trim fits in 300 MB.
 - 2026-11-28 18:27 P14 is the main line: multi-fan certificates are finite, use diam X = 1, and need no extra contact parameters beyond Tolmachev's 4.
+- 2026-11-28 20:31 Main line switched to P14' (slab trees): certificates are trees of exact halfspaces with cert2-verified leaves — no zone discretisation and no SAT needed.
