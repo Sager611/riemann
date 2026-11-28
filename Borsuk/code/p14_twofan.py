@@ -44,26 +44,26 @@ for i in range(nfan):
             for t in range(2): ok &= D[np.ix_(A[:, s], B[:, t])] <= kthr * kthr
         comp[i, j] = comp[j, i] = bool(ok.any())
 print(json.dumps({'fan_values': [round(f[0], 4) for f in fans], 'incompatible_fan_pairs': [(i, j) for i in range(nfan) for j in range(i + 1, nfan) if not comp[i, j]]}), flush=True)
-# joint CSP: choose one critical pair per fan (fans with no critical pair always work -> certificate trivially)
-from pysat.solvers import Solver
+# joint CSP (streamed CNF, kissat): choose one critical pair per fan; incompatible choices excluded
+import subprocess, os
 cp = [np.array(f[2]) if f[2] else np.zeros((0, 2), int) for f in fans]
 if any(len(c) == 0 for c in cp): print(json.dumps({'joint': 'some fan has no sampled critical pair'})); sys.exit()
 cp = [c[rng.choice(len(c), min(len(c), 600), replace=False)] for c in cp]
-var = {}; nv = 0
-for i, c in enumerate(cp):
-    for p in range(len(c)): nv += 1; var[(i, p)] = nv
-sol = Solver(name='cd153')
-for i, c in enumerate(cp): sol.add_clause([var[(i, p)] for p in range(len(c))])
-ncl = 0
-for i in range(nfan):
-    for j in range(i + 1, nfan):
-        A, B = cp[i], cp[j]; ok = np.ones((len(A), len(B)), bool)
-        for s_ in range(2):
-            for t in range(2): ok &= D[np.ix_(A[:, s_], B[:, t])] <= kthr * kthr
-        a, b = np.nonzero(~ok)
-        for p, q in zip(a.tolist(), b.tolist()): sol.add_clause([-var[(i, p)], -var[(j, q)]]); ncl += 1
-res = sol.solve()
-print(json.dumps({'joint_CSP_fans': nfan, 'clauses': ncl, 'result': 'SAT (some X blocks all fans, sampled)' if res else 'UNSAT (every X split by one of the fans, sampled)'}), flush=True)
-if res:
-    m = sol.get_model(); chosen = [p for (i, p), v in var.items() if m[v - 1] > 0]
-    print(json.dumps({'note': 'compatible blocking choice exists'}))
+off = np.cumsum([0] + [len(c) for c in cp]); fn = '/tmp/mfan_%d.cnf' % os.getpid(); ncl = 0
+with open(fn, 'w') as fh:
+    fh.write('p cnf 0 0\n')
+    for i, c in enumerate(cp): fh.write(' '.join(str(off[i] + p + 1) for p in range(len(c))) + ' 0\n'); ncl += 1
+    for i in range(nfan):
+        for j in range(i + 1, nfan):
+            A, B = cp[i], cp[j]; ok = np.ones((len(A), len(B)), bool)
+            for s_ in range(2):
+                for t in range(2): ok &= D[np.ix_(A[:, s_], B[:, t])] <= kthr * kthr
+            a, b = np.nonzero(~ok)
+            if len(a): np.savetxt(fh, np.c_[-(off[i] + a + 1), -(off[j] + b + 1), np.zeros(len(a), int)], fmt='%d'); ncl += len(a)
+del D
+with open(fn) as fh: fh.readline(); rest = fh.read()
+with open(fn, 'w') as fh: fh.write('p cnf %d %d\n' % (off[-1], ncl)); fh.write(rest)
+del rest
+r = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True, timeout=7200)
+os.path.exists(fn) and os.remove(fn)
+print(json.dumps({'joint_CSP_fans': nfan, 'clauses': ncl, 'result': {10: 'SAT (some X blocks all fans, sampled)', 20: 'UNSAT (every X split by one of the fans, sampled)'}.get(r.returncode, r.returncode)}), flush=True)
