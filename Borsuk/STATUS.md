@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-11-28 22:00
-Node: P15 contact-simplex normal form (extra contact points P₄, P₅ of the ABPR descent are in X); Borsuk/code/p15_contact.py, p15_bracket.py
-Last round: R034 (augmented bodies all below 1: regular Δ₀ 0.89, random d₀ = 4 0.94–0.96; d₀ = 3 thinnest)
-Next: d₀ = 3 brackets (Borsuk/.scratch/p15b_*d3*.out); adaptive (u, P₄, P₅) refinement probe to count leaves; partitions with larger margin (power diagrams, coloured cells)
+UTC: 2026-11-28 23:37
+Node: P15 + P16: contact-simplex normal form with constant-width support-interval trees; the crux is ρ ≈ 1/3 with a near-great-circle unit triangle
+Last round: R035 (no fixed partition at the crux; single crux sets easy; trees ≥ 900 leaves per body)
+Next: finish sampled trees (Borsuk/.scratch/cwt_*.out) for sizes; better split rule (lookahead over several critical pairs); leaf partitions beyond fans; then rigorous interval cert2 + tree verifier
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
