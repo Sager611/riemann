@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-11-28 18:27
-Node: P14 multi-fan certificates (Borsuk/code/p14_twofan.py; outputs Borsuk/.scratch/mfan_*.out); barrier certificate shrink in background (Borsuk/.scratch/hbar3.out)
-Last round: R030 (multi-fan lemma; 12 fans jointly unblockable on the extreme type-3 body, sampled)
-Next: read mfan outputs (fuzz robustness; H(0.8,0,0,0), u*, H(0.6,1,0,0)); if robust, build the rigorous pipeline: certified zone enclosure (pair branch-and-bound, C) + region-pair CSP (kissat + DRAT) per parameter box
+UTC: 2026-11-28 19:24
+Node: P14 multi-fan certificates — robustness tests: fuzz ±0.02/±0.03 (Borsuk/.scratch/mfan_*fz0[23].out), dense-sample greedy adversary (Borsuk/code/p14_dense.py → Borsuk/.scratch/mdense_*.out); design in Borsuk/notes/p14_design.md
+Last round: R030 (multi-fan lemma; sampled CSP UNSAT at Ω₃, H(0.8,0,0,0), H(0.6,1,0,0), u*; also with fuzz ±0.01 at Ω₃ and H(0.8,0,0,0))
+Next: if robust under dense sampling, build the rigorous per-box pipeline (zone enclosure by cells with Lagrangian farthest-point bounds, ε-net CSP via CEGAR, kissat + DRAT); otherwise increase fan count / switch to slab-tree leaves
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
