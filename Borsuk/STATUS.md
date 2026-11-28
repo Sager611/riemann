@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-11-28 19:24
-Node: P14 multi-fan certificates — robustness tests: fuzz ±0.02/±0.03 (Borsuk/.scratch/mfan_*fz0[23].out), dense-sample greedy adversary (Borsuk/code/p14_dense.py → Borsuk/.scratch/mdense_*.out); design in Borsuk/notes/p14_design.md
-Last round: R030 (multi-fan lemma; sampled CSP UNSAT at Ω₃, H(0.8,0,0,0), H(0.6,1,0,0), u*; also with fuzz ±0.01 at Ω₃ and H(0.8,0,0,0))
-Next: if robust under dense sampling, build the rigorous per-box pipeline (zone enclosure by cells with Lagrangian farthest-point bounds, ε-net CSP via CEGAR, kissat + DRAT); otherwise increase fan count / switch to slab-tree leaves
+UTC: 2026-11-28 20:20
+Node: P14 multi-fan certificates; sampled certificates exist (9 CEGAR fans at fuzz ±0.01 for H(0.8,0,0,0)); rigorous zone handling is the bottleneck
+Last round: R032 (fan CEGAR; brute zone discretisation needs ≥ 10⁸ cell pairs)
+Next: structural zones — for a convex cone piece K (sphere, 3 balls, cut, 4 cone walls), enumerate face pairs (F_a, F_b) whose maximal distance can reach 1 and bound pairs at distance ≥ 1 analytically (KKT / second-order); then a CSP over face-pair patches; meanwhile fan CEGAR for Ω₃ at ±0.02 (Borsuk/.scratch/fcg_ext3_fz02.out) and barrier certificate shrink (Borsuk/.scratch/hbar3.out)
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
