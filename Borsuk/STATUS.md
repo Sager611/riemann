@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-11-28 20:31
-Node: P14' support-value slab trees (Borsuk/code/p14_slabtree.py; runs Borsuk/.scratch/slabtree_h08*.out); landscape of single fans (Borsuk/.scratch/land_*.out); fan CEGAR at larger fuzz (Borsuk/.scratch/fcg_*.out)
-Last round: R033 (slab trees: convex case splits + one cert2-verified fan per leaf; sampled tree at the hardest point converging)
-Next: leaf count with margin 0.01; cert2 timing on leaf pieces with slabs; then engineering: rigorous u-box enclosures (Tolmachev Lemma omega), tree builder, rigorous cert2, verifier
+UTC: 2026-11-28 22:00
+Node: P15 contact-simplex normal form (extra contact points P₄, P₅ of the ABPR descent are in X); Borsuk/code/p15_contact.py, p15_bracket.py
+Last round: R034 (augmented bodies all below 1: regular Δ₀ 0.89, random d₀ = 4 0.94–0.96; d₀ = 3 thinnest)
+Next: d₀ = 3 brackets (Borsuk/.scratch/p15b_*d3*.out); adaptive (u, P₄, P₅) refinement probe to count leaves; partitions with larger margin (power diagrams, coloured cells)
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -27,3 +27,4 @@ Next: leaf count with margin 0.01; cert2 timing on leaf pieces with slabs; then 
 - 2026-11-28 17:50 Barrier certificates use symmetry breaking by a clique of the far graph (sound: any colouring can be permuted to colour the clique 1..|Q|); shrink point sets before DRAT so that drat-trim fits in 300 MB.
 - 2026-11-28 18:27 P14 is the main line: multi-fan certificates are finite, use diam X = 1, and need no extra contact parameters beyond Tolmachev's 4.
 - 2026-11-28 20:31 Main line switched to P14' (slab trees): certificates are trees of exact halfspaces with cert2-verified leaves — no zone discretisation and no SAT needed.
+- 2026-11-28 22:00 Main line switched to P15: the full contact simplex of the ABPR descent gives extra points of X; proof of the strengthened normal form is a few lines on top of Tolmachev's Lemma triangle.
