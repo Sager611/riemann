@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-11-29 08:15
+UTC: 2026-11-29 10:30
 Node: D1 counterexample search on sets on spheres (Lemma N at 90°; local SAT for diametral angles 90°–131.8°); P18 proof side parked (root fans = central simplex)
 Last round: R042 (witness count at the crux)
-Next: local SAT on the remaining D1 thresholds; extend Lemma N to angles in (90°, 131.8°); CEGAR on non-5-colourable local graphs
+Next: finish the D1 lens SAT over all open orbit thresholds (Borsuk/code/d1_local_sat2.py under Borsuk/code/d1_drv.sh; 61 of 247 resolved, all dead so far); then new counterexample families (two-orbit unions) or the spherical case θ ∈ (90°, 131.8°) by proof
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -32,3 +32,4 @@ Next: local SAT on the remaining D1 thresholds; extend Lemma N to angles in (90�
 
 - 2026-11-29T06:40Z Decision: sampled fan values are unreliable (3–4 % optimistic); all further fan work uses cert4 (F/M queries) for evaluation. Next: literature check on finite-set Borsuk / diameter graphs in ℝ⁴ (decides whether finite counterexamples are possible), then new nodes.
 - 2026-11-29T07:45Z Decision: D1 counterexample search resumed on the sphere sets (ratio > 1 thresholds); 90° thresholds closed by Lemma N.
+- 2026-11-29T10:30Z Decision: D1 thresholds resolved by lens splitting (x0, neighbour y) + prune + tabu/kissat 5-colouring; one memcap for 8 workers (sysmond load from 8 polling loops).
