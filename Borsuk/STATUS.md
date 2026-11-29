@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-11-29 07:45
+UTC: 2026-11-29 08:15
 Node: D1 counterexample search on sets on spheres (Lemma N at 90°; local SAT for diametral angles 90°–131.8°); P18 proof side parked (root fans = central simplex)
-Last round: R041 (Lemma N; χ(orthogonality graph of ℝ⁴) ≥ 6)
+Last round: R042 (witness count at the crux)
 Next: local SAT on the remaining D1 thresholds; extend Lemma N to angles in (90°, 131.8°); CEGAR on non-5-colourable local graphs
 
 ## Decisions
