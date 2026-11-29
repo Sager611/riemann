@@ -16,4 +16,7 @@ Proof. A triangle gives Lemma K. Let G be triangle-free. If every edge has an en
 
 **Consequence for n = 8.** The join of two 90°-sets in orthogonal ℝ⁴'s (radius D/√2 each, all cross pairs at distance D) has χ = χ₁ + χ₂ ≤ 8 < 10: no counterexample in ℝ⁸ of this type.
 
+**Lemma L (lift).** If X ⊂ ℝⁿ is finite, lies on a sphere of radius r ≤ diam(X)/√2 = D/√2 and has diameter D, then x ↦ (x, h), h = √(D²/2 − r²), preserves all distances and puts X on the sphere of radius D/√2 in ℝⁿ⁺¹: its directions form a non-obtuse set whose orthogonality graph is the diameter graph of X, inside the hyperplane x_{n+1} = h. So χ(G(X)) ≤ c(n + 1).
+Consequence: c(5) = 5 would prove Borsuk's conjecture for every finite subset of a sphere in ℝ⁴ (radius ≤ D/√2 by the lift, radius > D/√2 by Kupavskii), and would close the D1 search (orbit subsets are spherical) and the 90° class in ℝ⁵ at once.
+
 **Open (target).** c(5): Lemma K covers K₄ ⊂ G; with a triangle and no K₄ (residual plane) the quarter argument fails because ⟨x, y⟩ = α₃ˣα₃ʸ + ⟨pₓ, p_y⟩ for x ⟂ a₁, y ⟂ a₂ no longer forces directions within π/2. A non-obtuse set in ℝ⁵ with χ = 7 would be a finite, exact (SAT-certifiable, Lean-checkable) Borsuk counterexample; in ℝ⁶, ℝ⁷, ℝ⁸ the targets are χ = 8, 9, 10. Search: Borsuk/code/nonobtuse_cegar.py (2-level CEGAR over vector pools; FREE = n − 1 removes K_{n−1} by Lemma K).

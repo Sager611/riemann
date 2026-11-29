@@ -28,6 +28,13 @@ elif pool.startswith('d'):
                 for sj in (1, -1):
                     v = [0] * n; v[i] = si; v[j] = sj; V.append(v)
     V = np.array(V, np.int64); G = V @ V.T
+elif pool.startswith('o'):
+    # o<m>_<r>_<A>_<B>: first m coordinates in 0..A (inside the orthant of an orthogonal m-clique), last r in -B..B
+    from math import gcd
+    from functools import reduce
+    m_, r_, A_, B_ = map(int, pool[1:].split('_'))
+    V = [v for v in itertools.product(*([range(0, A_ + 1)] * m_ + [range(-B_, B_ + 1)] * r_)) if any(v) and reduce(gcd, [abs(x) for x in v]) == 1]
+    V = np.array(V, np.int64); G = V @ V.T
 elif pool in ('e8', 'e7', 'e6', 'e8s2'):
     # E8 lattice vectors scaled by 2 (integer coordinates; even or odd coordinates, coordinate sum = 0 mod 4)
     n2 = 16 if pool == 'e8s2' else 8
