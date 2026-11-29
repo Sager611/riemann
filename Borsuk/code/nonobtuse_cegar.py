@@ -4,10 +4,12 @@ graph is not K-colourable?  Such S on the sphere of radius D/sqrt 2 is a set of 
 orthogonality graph; chi >= n + 2 is a Borsuk counterexample in R^n, and two copies in orthogonal R^a + R^b give the join
 (chi adds).  Level 1 (CaDiCaL, incremental): choose S, killing every stored colouring (each must leave a monochromatic
 orthogonal pair inside S).  Level 2: K-colour G(S); a colouring (extended greedily to V) is added.  Exact integer Gram.
-Usage: nonobtuse_cegar.py POOL K MAXIT [SEED]   POOL: z<n>_<m> (Z^n, entries |x| <= m), d<n> (D_n roots), h4 (600-cell)"""
+Usage: nonobtuse_cegar.py POOL K MAXIT [SEED] [FREE]   POOL: z<n>_<m> (Z^n, entries |x| <= m), d<n> (D_n roots).
+FREE = m forbids orthogonal m-cliques in S (sound when an m-clique forces chi <= K, e.g. m = n - 1: lemma in R046)."""
 import numpy as np, sys, json, time, itertools
 from pysat.solvers import Cadical153
 pool, K, MAXIT = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); seed = int(sys.argv[4]) if len(sys.argv) > 4 else 0
+FREE = int(sys.argv[5]) if len(sys.argv) > 5 else 0
 rng = np.random.default_rng(seed)
 def zpool(n, m):
     V = [v for v in itertools.product(range(-m, m + 1), repeat=n) if any(v)]
@@ -26,6 +28,19 @@ elif pool.startswith('d'):
                 for sj in (1, -1):
                     v = [0] * n; v[i] = si; v[j] = sj; V.append(v)
     V = np.array(V, np.int64); G = V @ V.T
+elif pool in ('e8', 'e7', 'e6', 'e8s2'):
+    # E8 lattice vectors scaled by 2 (integer coordinates; even or odd coordinates, coordinate sum = 0 mod 4)
+    n2 = 16 if pool == 'e8s2' else 8
+    V = []
+    for v in itertools.product(range(-4, 5), repeat=8):
+        if sum(x * x for x in v) != n2: continue
+        if (all(x % 2 == 0 for x in v) or all(x % 2 for x in v)) and sum(v) % 4 == 0: V.append(v)
+    V = np.array(V, np.int64)
+    if pool == 'e7':
+        r = V[0]; V = V[(V @ r) == 0]
+    elif pool == 'e6':
+        r = V[0]; s_ = next(v for v in V if int(v @ r) == -int(r @ r) // 2); V = V[((V @ r) == 0) & ((V @ s_) == 0)]
+    G = V @ V.T
 else:
     raise SystemExit('unknown pool')
 N = len(V); nrm = np.diag(G)
@@ -38,6 +53,17 @@ for t, (a, b) in enumerate(orth):
     e = N + 1 + t; eid[(a, b)] = e; s1.add_clause([-e, a + 1]); s1.add_clause([-e, b + 1])
 adj = [[] for _ in range(N)]
 for a, b in orth: adj[a].append(b); adj[b].append(a)
+nfree = 0
+if FREE >= 3:
+    aset = [set(x) for x in adj]
+    def ext(cl, cand):
+        global nfree
+        if len(cl) == FREE:
+            s1.add_clause([-(v + 1) for v in cl]); nfree += 1; return
+        for w in sorted(cand):
+            if w > cl[-1]: ext(cl + [w], cand & aset[w])
+    for v in range(N): ext([v], aset[v])
+print(json.dumps({'forbidden_cliques': nfree}), flush=True)
 def kcolour(S):
     idx = {v: i for i, v in enumerate(S)}; s2 = Cadical153()
     S = [int(v) for v in S]

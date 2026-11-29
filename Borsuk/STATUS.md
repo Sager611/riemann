@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-11-29 16:12
-Node: n = 8: ℂP² lead closed by proof (certified 9-partition, R045); next n = 8 node Q5 (supersets/deformations/other orbits); n = 4: D1 lens SAT running; reopened nodes queued
-Last round: R045 (ℂP² ⊂ ℝ⁸ splits into 9 parts; no dead end without proof)
-Next: Q5 (n = 8 continua beyond ℂP²: projections of ℝP³ ⊂ ℝ⁹, SU(3)/SO(3) orbits, ℂP² supersets); revisit reopened n = 4 nodes (P5 outer bodies with the far-pair relaxation, D1 remainders, D6); Q4 Weyl orbits n = 5–7
+UTC: 2026-11-29 16:58
+Node: Q6 (90° class: non-obtuse sets with χ ≥ n + 2, n = 5–8; exact and Lean-checkable if found); n = 4: D1 lens SAT running; reopened nodes queued
+Last round: R046 (non-obtuse sets: c(4) = 4; 90° class for n = 5–8)
+Next: Q6 CEGAR on ℤ⁵, E7, E8 pools and larger orbits; upper-bound proof attempts for c(5); then reopened n = 4 nodes (P5 outer bodies, D1 remainders)
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -36,3 +36,4 @@ Next: Q5 (n = 8 continua beyond ℂP²: projections of ℝP³ ⊂ ℝ⁹, SU(3)/
 - 2026-11-29 11:43 Adrian: goal = prove or disprove Borsuk for every n ∈ {4, 5, 6, 7, 8}; Borsuk/PROGRESS.md (table + changelog) tracks it; each dimension counts as settled only with a Lean-checked proof or disproof, and each such result is announced at once with `orca terminal send --terminal term_15386c8f-8812-4c8f-9018-7f009c48d9e9 --text 'Borsuk agent: n = N settled (Lean-checked): <one line>, see Borsuk/PROGRESS.md' --json` then `--enter --json` (supersedes "notify only at DONE"); DONE = all five settled.
 - 2026-11-29 15:04 Adrian: never assume a dead end; a node is dead only with a proof or exact certificate of exactly its claim. All "dead" verdicts resting on heuristics, stalled solvers or "beyond reach" (P1–P5, D1 remainders, D2, D4b, D5, D6, D7, D9, sampled/rigorous trees) are void and reopened; NOGO.md split into Proven / Open; seeming dead ends are revisited first.
 - 2026-11-29 16:12 Q1/Q2 closed by proof, not by heuristics: certified H-equivariant 9-partition of ℂP² (R045, certs/cp2_9part); n = 8 continues with Q5.
+- 2026-11-29 16:58 Q6 opened: the 90° class (non-obtuse sets) is the one finite family where a counterexample is exact and SAT/Lean-checkable; c(4) = 4 proven (Lemma N′), so n = 5–8 need an irreducible set with excess 2.

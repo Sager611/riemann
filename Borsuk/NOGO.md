@@ -11,6 +11,9 @@ Rule (Adrian, 29 Nov 2026): no approach is dead without a proof. A node is dead 
 - D2 (part) — ℤ⁴ (s ≤ 24), D4 (s ≤ 32), A4 (s ≤ 12), A4* (scaled ×5, s ≤ 300) — R005.
 - Outer bodies — β₅(H(1,0,0,0)) ≥ 0.9849 and β₅(H(0.8,0,0,0)) ≥ 0.9899 (exact points, DRAT): a 5-part proof cannot use the outer body H(u) alone with more than 1–2 % margin — R006, R040.
 - Merging lemma as stated (6 convex pieces → 5) — 23–27-point diameter-1 sets have unit pairs across all 15 piece pairs — R028.
+- D4b (radius = D/√2) — finite sets on a sphere of radius D/√2 in ℝ⁴ split into 4 parts (Lemma N′, Borsuk/notes/p20_nonobtuse.md); radius > D/√2: Kupavskii Thm 2 — R041, R046.
+- ℝ⁴ ⊕ ℝ⁴ joins (n = 8) — two non-obtuse 90°-sets in orthogonal ℝ⁴'s have χ ≤ 4 + 4 = 8 < 10 (Lemma N′); joins of ℝ^a pieces with a ≤ 4 never beat a + b — R046.
+- Generic SU(3) flag orbits (n = 8) — antipodal diametral pairs only; free ℤ₂-space of dimension 6 ⇒ 8-part cover — R046.
 - Q1, Q2 (n = 8) — the ℂP² projector set {uu*} ⊂ trace-one Herm₃ ≅ ℝ⁸ splits into 9 parts of diameter < √2 (certificate Borsuk/certs/cp2_9part, interval cell radii + exact pair check), so neither ℂP² nor any subset of it is a counterexample; χ(O(ℂ³)) ≤ 9 — R045.
 
 ## Open: unproven verdicts (reopened 29 Nov 2026, revisit first)
@@ -19,7 +22,7 @@ Rule (Adrian, 29 Nov 2026): no approach is dead without a proof. A node is dead 
 - P1 — universal covers: the known ones fail; no systematic search for a new cover — R006.
 - P2 — constant-width classes: no reduction to the proved classes found, none ruled out — R004, R006.
 - P4 — topology: only the tried invariants (ℤ₂-index, genus, LS) are capped at 5 (L5) — R001, R004, R006.
-- D4b — spheres with r ≤ D/√2: fixed partitions fail; X-dependent partitions and counterexamples untested — R006.
+- D4b — spheres with r < D/√2 (diametral angle > 90°): fixed partitions fail; the D1 lens search covers orbit subsets — R006, R043.
 - D5 — algebraic constructions at d = 4: only known families checked — R006.
 - D6 — OpenAI-type continua in ℝ⁴: projector sets do not fit d = 4; other continua (orbits, Grassmannian or flag sections, unions) untested — R001.
 - D7 — 6-critical graphs on ≥ 12 vertices: not enumerated — R006.
@@ -27,4 +30,5 @@ Rule (Adrian, 29 Nov 2026): no approach is dead without a proof. A node is dead 
 - D1 — the LENS_TIME thresholds, H4 orbit unions and 2-level searches on 300–14,400-point local sets: solver stalls, not refutations — R005, R043.
 - D2 — larger lattice regions (A4 at s ≥ 14 stalls) — R005.
 - Fans and trees — sampled fan values are 3–4 % optimistic; root best fan on H(0.3,1,1,1) is the central simplex fan (1.029 = √(10ρ/3)); rigorous support and pin trees did not converge from it (empirical) — R040–R042.
+- Q6 (n = 5–8) — non-obtuse finite sets with χ ≥ n + 2 (90° class): D5, E6 roots exhaustively negative; larger pools running — R046.
 - n = 8, other continua — supersets, deformations and unions of ℂP² (its 9-partition has angle slack only 0.002 rad at N = 9,000), other SU(3)/SO(n) orbits, projections of ℝP³ ⊂ ℝ⁹ to ℝ⁸: untested — R045.
