@@ -30,13 +30,19 @@ def orbit(v, signs, perm=True):
             out.add(tuple(x * g for x, g in zip(pm, sg)))
     return np.array(sorted(out), np.int64)
 FORCE0 = None
-if pool.startswith('latlens:'):
+if pool.startswith('file:'):
+    # explicit point set (npy, float coordinates) and squared diameter s: relation coded with tolerance 1e-7
+    _, fnp, s_ = pool.split(':'); s_ = float(s_); V = np.load(fnp); nr = (V * V).sum(1); Dm = nr[:, None] + nr[None, :] - 2 * V @ V.T
+    G = np.where(np.abs(Dm - s_) < 1e-7, 0, np.where(Dm > s_, -1, 1)).astype(np.int64); np.fill_diagonal(G, 1); THR = 0
+elif pool.startswith('latlens:'):
     # lens of a lattice threshold: points within sqrt s of the origin and of y (|y|^2 = s); S must contain 0 and y
     _, lat, s_, ys = pool.split(':'); s_ = int(s_); y = np.array([int(x) for x in ys.split(',')]); R = int(np.floor(np.sqrt(s_))) + 1; P = []
-    for v in itertools.product(range(-R, R + 1), repeat=4):
-        w = np.array(v if lat in ('Z4', 'D4') else (*v, -sum(v)))
-        if lat == 'D4' and sum(v) % 2: continue
+    dim = 4 if lat in ('A4', 'A4s') else (8 if lat == 'E8' else int(lat[1:]))
+    for v in itertools.product(range(-R, R + 1), repeat=dim):
+        w = np.array(v if lat[0] in 'ZD' else (*v, -sum(v)))
+        if lat[0] == 'D' and sum(v) % 2: continue
         if lat == 'A4s' and len({x % 5 for x in w}) != 1: continue
+        if lat == 'E8' and not ((all(x % 2 == 0 for x in w) or all(x % 2 for x in w)) and sum(w) % 4 == 0): continue
         if w @ w <= s_ and (w - y) @ (w - y) <= s_: P.append(tuple(w))
     V = np.array(P, np.int64); Gm = V @ V.T; nr = np.diag(Gm); G = -(nr[:, None] + nr[None, :] - 2 * Gm); THR = -s_
     FORCE0 = [int(np.flatnonzero((V == 0).all(1))[0]), int(np.flatnonzero((V == y).all(1))[0])]
@@ -108,17 +114,23 @@ elif pool in ('e8', 'e7', 'e6', 'e8s2'):
 else:
     raise SystemExit('unknown pool')
 N = len(V); nrm = np.diag(G)
-neg = [tuple(map(int, x)) for x in np.argwhere(np.triu(G < THR, 1))]; orth = [tuple(map(int, x)) for x in np.argwhere(np.triu(G == THR, 1))]
+def pairs(mask_fn):
+    out = []
+    for a in range(0, N if 'N' in dir() else len(G), 512):
+        ii, jj = np.nonzero(mask_fn(G[a:a + 512])); k = jj > ii + a; out.append(np.c_[ii[k] + a, jj[k]].astype(np.int32))
+    return np.concatenate(out) if out else np.zeros((0, 2), np.int32)
+neg = pairs(lambda B: B < THR); orth = pairs(lambda B: B == THR)
 print(json.dumps({'pool': pool, 'K': K, 'THR': THR, 'N': N, 'neg_pairs': len(neg), 'orth_pairs': len(orth)}), flush=True)
 s1 = Cadical153(); nv = N
-for a, b in neg: s1.add_clause([-(a + 1), -(b + 1)])
+for a, b in neg.tolist(): s1.add_clause([-(a + 1), -(b + 1)])
+del neg
 eid = {}
 if FORCE0 is not None:
     for f0 in FORCE0: s1.add_clause([f0 + 1])
-for t, (a, b) in enumerate(orth):
-    e = N + 1 + t; eid[(a, b)] = e; s1.add_clause([-e, a + 1]); s1.add_clause([-e, b + 1])
+for t, (a, b) in enumerate(orth.tolist()):
+    e = N + 1 + t; s1.add_clause([-e, a + 1]); s1.add_clause([-e, b + 1])
 adj = [[] for _ in range(N)]
-for a, b in orth: adj[a].append(b); adj[b].append(a)
+for a, b in orth.tolist(): adj[a].append(b); adj[b].append(a)
 nfree = 0
 if FREE >= 3:
     aset = [set(x) for x in adj]
@@ -154,14 +166,14 @@ def extend(col):
             if c[w] >= 0: cnt[c[w]] += 1
         c[v] = int(np.argmin(cnt + 0.01 * rng.random(K)))
     return c
-UO = np.array([a for a, b in orth], np.int32); VO = np.array([b for a, b in orth], np.int32)
+UO = orth[:, 0].astype(np.int32); VO = orth[:, 1].astype(np.int32)
 def tabu_extend(col, S):
     c0 = extend(col); fr = np.zeros(N, np.int32); fr[list(S)] = 1
     if len(UO) == 0: return c0
     c, conf = colour_tabu(N, UO, VO, K, iters=30000, seed=int(rng.integers(1 << 30)), init=c0.astype(np.int32), frozen=fr)
     return np.asarray(c, np.int64)
 def add_colouring(c):
-    cl = [int(eid[(a, b)]) for a, b in orth if c[a] == c[b]]
+    cl = (N + 1 + np.flatnonzero(c[UO] == c[VO])).tolist()
     s1.add_clause(cl); return len(cl)
 # seed colourings: random greedy
 for r in range(5): add_colouring(tabu_extend({}, []))

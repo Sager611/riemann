@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-11-29 21:43
+UTC: 2026-11-29 22:40
 Node: n = 4: D1 single orbits closed by proof; next D13 (closed 5-colourings of S³ avoiding one angle) and orbit unions; n = 5–8: Q6 orbit sweeps (ℝ⁶–ℝ⁸ running)
-Last round: R049 (lattice thresholds; orbit sweeps)
+Last round: R050 (projector route closed below 9; unions; lattices)
 Next: Q6 CEGAR on ℤ⁵, E7, E8 pools and larger orbits; upper-bound proof attempts for c(5); then reopened n = 4 nodes (P5 outer bodies, D1 remainders)
 
 ## Decisions

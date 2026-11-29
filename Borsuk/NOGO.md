@@ -13,6 +13,7 @@ Rule (Adrian, 29 Nov 2026): no approach is dead without a proof. A node is dead 
 - Merging lemma as stated (6 convex pieces → 5) — 23–27-point diameter-1 sets have unit pairs across all 15 piece pairs — R028.
 - D4b (radius = D/√2) — finite sets on a sphere of radius D/√2 in ℝ⁴ split into 4 parts (Lemma N′, Borsuk/notes/p20_nonobtuse.md); radius > D/√2: Kupavskii Thm 2 — R041, R046.
 - ℝ⁴ ⊕ ℝ⁴ joins (n = 8) — two non-obtuse 90°-sets in orthogonal ℝ⁴'s have χ ≤ 4 + 4 = 8 < 10 (Lemma N′); joins of ℝ^a pieces with a ≤ 4 never beat a + b — R046.
+- Projector sets of Euclidean Jordan algebras (n ≤ 8) — primitive idempotents with Frobenius metric are the OpenAI-type sets; in trace-one dimension ≤ 8 the simple algebras give only round spheres (spin factors; n + 1 parts, LS-tight), ℝP² ⊂ ℝ⁵ (6 icosahedral cells of angular diameter 70.5° < 90°) and ℂP² ⊂ ℝ⁸ (R045); direct sums give complete joins, which stay tight. The first non-tight one is ℝP³ ⊂ ℝ⁹ (OpenAI) — R045, R050.
 - Generic SU(3) flag orbits (n = 8) — antipodal diametral pairs only; free ℤ₂-space of dimension 6 ⇒ 8-part cover — R046.
 - Q1, Q2 (n = 8) — the ℂP² projector set {uu*} ⊂ trace-one Herm₃ ≅ ℝ⁸ splits into 9 parts of diameter < √2 (certificate Borsuk/certs/cp2_9part, interval cell radii + exact pair check), so neither ℂP² nor any subset of it is a counterexample; χ(O(ℂ³)) ≤ 9 — R045.
 

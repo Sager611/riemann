@@ -48,7 +48,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | Q1 | n = 8 disproof: ℂP² projector continuum in trace-one Herm₃ ≅ ℝ⁸ has no admissible map ℂP² → Δ⁸ (complex OpenAI argument) | dead (proven: certified 9-partition) | – | R044, R045 |
 | Q2 | n = 8 finite disproof: finite subset of ℂP² with orthogonality graph χ ≥ 10 (Lean-checkable by SAT) | dead (proven by Q3: χ(O(ℂ³)) ≤ 9) | – | R045 |
 | Q3 | n = 8 existence test for Q1: explicit 9-part partition of ℂP² with positive margin (kills Q1 for this set only) | done: certified (certs/cp2_9part) | – | R045 |
-| Q5 | n = 8: supersets, deformations, unions of ℂP²; other orbits (SO(3) harmonics); ℝP³ ⊂ ℝ⁹ projected to ℝ⁸ (numerically easy, R046) | open | 1×5 | R045, R046 |
+| Q5 | n = 8: continua beyond projector sets (projector sets of Jordan algebras closed for n ≤ 8, R050); supersets/deformations of ℂP², ℝP³ ⊂ ℝ⁹ projected to ℝ⁸ (numerically easy, R046) | open | 1×5 | R045, R046, R050 |
 | Q6 | n = 5–8: 90° class — finite non-obtuse sets with orthogonality χ ≥ n + 2 (exact, SAT/Lean-checkable); c(4) = 4 proven (Lemma N′) | active | 2×5 | R046 |
 | Q4 | n = 5–7: Weyl-orbit subsets (A_n, B_n, D_n, E6, E7) by lens SAT, as D1 | open | 1×5 | |
 
@@ -104,3 +104,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R047 | lift lemma; orbit sweeps ℝ⁵–ℝ⁸; 120° lenses | spherical sets = non-obtuse lifts (c(5) = 5 would settle spherical ℝ⁴); H4:012 at 120° dead (54 lenses); B5/D5/B6/D6/E6/E7 pools negative; four 120° thresholds in long SAT |
 | R048 | D1 single orbits finished | last four 120° H4 thresholds 5-coloured on the whole orbit (tabu; nearest-600-cell-vertex quotient for H4:0123); certs/d1_120 |
 | R049 | lattice thresholds | whole-pool 5-colourings (ℤ⁴, D4 to s = 40) and lens CEGAR (A4 s = 6, 14, 16, 24); the old A4 s = 14 stall closes in seconds |
+| R050 | projector route; unions; lattices | Jordan-algebra projector sets tight in dimension ≤ 8 (proof); 8,726 orbit unions: 45 need 2-level search, 13 done NONE; A4 lattice dead for s ≤ 32 |

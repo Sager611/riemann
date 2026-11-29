@@ -4,10 +4,10 @@
 (S contains 0 and y).  Every lens NONE => no counterexample of squared diameter s.  Usage: d2_lens_drv.py LAT S K OUT"""
 import sys, json, itertools, subprocess, numpy as np
 lat, s, K, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
-R = int(np.floor(np.sqrt(s))) + 1; reps = set()
-for v in itertools.product(range(-R, R + 1), repeat=4):
-    w = v if lat in ('Z4', 'D4') else (*v, -sum(v))
-    if lat == 'D4' and sum(v) % 2: continue
+R = int(np.floor(np.sqrt(s))) + 1; reps = set(); dim = 4 if lat in ('A4', 'A4s') else int(lat[1:])
+for v in itertools.product(range(-R, R + 1), repeat=dim):
+    w = v if lat[0] in 'ZD' else (*v, -sum(v))
+    if lat[0] == 'D' and sum(v) % 2: continue
     if sum(x * x for x in w) != s: continue
     if lat == 'A4': key = min(tuple(sorted(w)), tuple(sorted(-x for x in w)))
     else: key = tuple(sorted(abs(x) for x in w))
