@@ -17,7 +17,7 @@ BALLS = [(np.array(c, float), float(r2)) for c, r2 in root['balls']]          # 
 HALVES = [(np.array(a, float), float(b)) for a, b in root['halves']]          # a.x <= b
 R = float(np.sqrt(BALLS[0][1])) * (1 + 1e-12); RU = float(root.get('R', R))
 INIT = [(np.array(v, float), float(lo), float(hi)) for v, lo, hi in root.get('init', [])]
-CERT = 'Borsuk/.scratch/cert3'; MARGIN = 0.015
+WMAX = int(os.environ.get('RT_WMAX', '24')); CERT = 'Borsuk/.scratch/cert3'; MARGIN = float(os.environ.get('RT_MARGIN', '0.025')); MAXB = int(os.environ.get('RT_MAXB', '150000'))
 def dy(x, k=40): return float(Fr(round(x * 2 ** k), 2 ** k))
 def dyup(x, k=40): return float(Fr(int(np.ceil(x * 2 ** k)), 2 ** k))
 def dydn(x, k=40): return float(Fr(int(np.floor(x * 2 ** k)), 2 ** k))
@@ -93,8 +93,8 @@ def node_body(ivals, wb_parent, new_from):
         balls = BALLS + wb; new = []
         for v, lo, hi in ivals[new_from:]:
             # T = N ∩ {lo <= <x,v> <= hi} ∩ (N + v)
-            Th = halves + [(-v, -lo), (v, hi)] + [(a, b + float(a @ v)) for a, b in halves]
-            Tb = balls + [(c + v, r2) for c, r2 in balls]
+            Th = halves + [(-v, -lo), (v, hi)] + [(a, b + float(a @ v)) for a, b in HALVES]
+            Tb = balls + [(c + v, r2) for c, r2 in BALLS]           # x - v ∈ root body (superset of N + v)
             S = sample(Tb, Th, 600)
             if len(S) == 0:   # thin slice: sample points with <x,v> uniform in [lo, hi] and random tangential part
                 Z = rng.normal(size=(20000, 4)); Z -= np.outer(Z @ v, v); Z /= np.linalg.norm(Z, axis=1, keepdims=True)
@@ -111,6 +111,7 @@ def node_body(ivals, wb_parent, new_from):
             r = float(res[0][1]); rr2 = dyup((1 + r) ** 2 * (1 + 1e-12))
             new.append((c, rr2)); new.append((c - v, rr2))
         wb = list(wb_parent) + new
+        wb = wb[-WMAX:]                                             # keep the most recent witness balls (any subset is valid)
     return BALLS + wb, halves, wb
 def cone_halves(z):
     E = SIMP @ rot(z[:6]).T; E = np.array([[dy(x, 20) for x in e] for e in E]); c = np.array([dy(x, 20) for x in z[6:]])
@@ -140,7 +141,7 @@ while stack and nodes < BUDGET:
         bodies = [(balls, halves + ch[j]) for j in range(5)]
         res = []
         for j in range(5):
-            rj = cert([bodies[j]], ['D 0 0 1.0 %r 600000' % float(RU)])
+            rj = cert([bodies[j]], ['D 0 0 1.0 %r %d' % (float(RU), MAXB)])
             if not rj or rj[0][0] != '1': break
             res.append(rj[0])
         if len(res) == 5:

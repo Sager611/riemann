@@ -13,7 +13,9 @@
 #include <math.h>
 #include <string.h>
 typedef long double LD;
-typedef struct { int nb, nh; double c[24][4], r2[24], a[40][4], b[40]; } Body;
+#define NBMAX 64
+#define NHMAX 96
+typedef struct { int nb, nh; double c[NBMAX][4], r2[NBMAX], a[NHMAX][4], b[NHMAX]; } Body;
 typedef struct { double lo, hi; } I;
 static I mk(double x) { I r = {x, x}; return r; }
 static I wid(double lo, double hi) { I r = {nextafter(lo, -INFINITY), nextafter(hi, INFINITY)}; return r; }
@@ -60,10 +62,10 @@ static int parts(const Body *K, const double *lam, const double *mu, I *L, I *w,
   for (int j = 0; j < K->nh; j++) { I mj = mk(mu[j]); for (int d = 0; d < 4; d++) w[d] = sub(w[d], mul(mj, mk(K->a[j][d]))); *s = add(*s, mul(mj, mk(K->b[j]))); }
   return L->lo > 1e-300;
 }
-typedef struct { double v[4], s; int ax; LD l1[24], m1[40], l2[24], m2[40]; } Box;
+typedef struct { double v[4], s; int ax; LD l1[NBMAX], m1[NHMAX], l2[NBMAX], m2[NHMAX]; } Box;
 static double RMAX = 1.0;
 static double box_bound(const Body *A, const Body *Bd, const Box *B) {
-  double l1[24], m1[40], l2[24], m2[40];
+  double l1[NBMAX], m1[NHMAX], l2[NBMAX], m2[NHMAX];
   for (int k = 0; k < A->nb; k++) l1[k] = (double)B->l1[k]; for (int k = 0; k < A->nh; k++) m1[k] = (double)B->m1[k];
   for (int k = 0; k < Bd->nb; k++) l2[k] = (double)B->l2[k]; for (int k = 0; k < Bd->nh; k++) m2[k] = (double)B->m2[k];
   I L1, w1[4], s1, L2, w2[4], s2; if (!(parts(A, l1, m1, &L1, w1, &s1) & parts(Bd, l2, m2, &L2, w2, &s2))) return INFINITY;
@@ -93,7 +95,7 @@ static double box_bound(const Body *A, const Body *Bd, const Box *B) {
 }
 int main(void) {
   int nK; if (scanf("%d", &nK) != 1) return 1; Bs = calloc(nK, sizeof(Body));
-  for (int q = 0; q < nK; q++) { Body *K = &Bs[q]; if (scanf("%d %d", &K->nb, &K->nh) != 2) return 1;
+  for (int q = 0; q < nK; q++) { Body *K = &Bs[q]; if (scanf("%d %d", &K->nb, &K->nh) != 2) return 1; if (K->nb > NBMAX || K->nh > NHMAX) { fprintf(stderr, "too many constraints\n"); return 2; }
     for (int i = 0; i < K->nb; i++) if (scanf("%lf %lf %lf %lf %lf", &K->c[i][0], &K->c[i][1], &K->c[i][2], &K->c[i][3], &K->r2[i]) != 5) return 1;
     for (int j = 0; j < K->nh; j++) if (scanf("%lf %lf %lf %lf %lf", &K->a[j][0], &K->a[j][1], &K->a[j][2], &K->a[j][3], &K->b[j]) != 5) return 1; }
   int nQ; if (scanf("%d", &nQ) != 1) return 1;
@@ -106,9 +108,9 @@ int main(void) {
         LD ul[4]; if (trial < 8) { for (int d = 0; d < 4; d++) ul[d] = 0; ul[trial / 2] = (trial % 2) ? -1 : 1; }
         else { LD nn = 0; for (int d = 0; d < 4; d++) { seedv = seedv * 6364136223846793005UL + 1442695040888963407UL; ul[d] = ((seedv >> 11) * (1.0L / 9007199254740992.0L)) - 0.5L; nn += ul[d] * ul[d]; } nn = sqrtl(nn); for (int d = 0; d < 4; d++) ul[d] /= nn; }
         LD um[4]; for (int d = 0; d < 4; d++) um[d] = -ul[d];
-        LD l1[24], m1[40], l2[24], m2[40]; for (int k = 0; k < 24; k++) l1[k] = l2[k] = 0.1L; for (int k = 0; k < 40; k++) m1[k] = m2[k] = 0;
+        LD l1[NBMAX], m1[NHMAX], l2[NBMAX], m2[NHMAX]; for (int k = 0; k < NBMAX; k++) l1[k] = l2[k] = 0.1L; for (int k = 0; k < NHMAX; k++) m1[k] = m2[k] = 0;
         optimise(K, ul, l1, m1, 80, 30.0L); optimise(K, um, l2, m2, 80, 30.0L);
-        double a1[24], b1[40], a2[24], b2[40]; for (int k = 0; k < K->nb; k++) { a1[k] = (double)l1[k]; a2[k] = (double)l2[k]; } for (int k = 0; k < K->nh; k++) { b1[k] = (double)m1[k]; b2[k] = (double)m2[k]; }
+        double a1[NBMAX], b1[NHMAX], a2[NBMAX], b2[NHMAX]; for (int k = 0; k < K->nb; k++) { a1[k] = (double)l1[k]; a2[k] = (double)l2[k]; } for (int k = 0; k < K->nh; k++) { b1[k] = (double)m1[k]; b2[k] = (double)m2[k]; }
         I L1, w1[4], s1, L2, w2[4], s2;
         if (!(parts(K, a1, b1, &L1, w1, &s1) & parts(K, a2, b2, &L2, w2, &s2))) continue;
         I g1 = mk(0), g2 = mk(0); for (int d = 0; d < 4; d++) { I t1 = add(mk((double)ul[d]), w1[d]), t2 = add(mk((double)um[d]), w2[d]); g1 = add(g1, mul(t1, t1)); g2 = add(g2, mul(t2, t2)); }
@@ -119,18 +121,18 @@ int main(void) {
     }
     if (typ[0] == 'S') {   // S i u0 u1 u2 u3 : certified upper bound on h_K(u) (u any vector)
       int i; double uu[4]; if (scanf("%d %lf %lf %lf %lf", &i, &uu[0], &uu[1], &uu[2], &uu[3]) != 5) return 1;
-      const Body *K = &Bs[i]; LD ul[4] = {uu[0], uu[1], uu[2], uu[3]}, lam[24], mu[40]; for (int k = 0; k < 24; k++) lam[k] = 0.1L; for (int k = 0; k < 40; k++) mu[k] = 0;
-      optimise(K, ul, lam, mu, 60, 25.0L); double l[24], m[40]; for (int k = 0; k < K->nb; k++) l[k] = (double)lam[k]; for (int k = 0; k < K->nh; k++) m[k] = (double)mu[k];
+      const Body *K = &Bs[i]; LD ul[4] = {uu[0], uu[1], uu[2], uu[3]}, lam[NBMAX], mu[NHMAX]; for (int k = 0; k < NBMAX; k++) lam[k] = 0.1L; for (int k = 0; k < NHMAX; k++) mu[k] = 0;
+      optimise(K, ul, lam, mu, 60, 25.0L); double l[NBMAX], m[NHMAX]; for (int k = 0; k < K->nb; k++) l[k] = (double)lam[k]; for (int k = 0; k < K->nh; k++) m[k] = (double)mu[k];
       I L, w[4], sv; double ub = INFINITY;
       if (parts(K, l, m, &L, w, &sv)) { I g = mk(0); for (int d = 0; d < 4; d++) { I t = add(mk(uu[d]), w[d]); g = add(g, mul(t, t)); } I G = add(divp(g, mul(mk(4.0), L)), sv); ub = G.hi; }
       printf("%.17g\n", ub); fflush(stdout); continue;
     }
     int i, j; double target; long maxb; if (scanf("%d %d %lf %lf %ld", &i, &j, &target, &RMAX, &maxb) != 5) return 1;
     const Body *A = &Bs[i], *Bd = &Bs[j];
-    long cap = 1 << 16; Box *st = malloc(sizeof(Box) * cap); long top = 0, n = 0; double worst = -1e300; int ok = 1;
+    long cap = 256; Box *st = malloc(sizeof(Box) * cap); long top = 0, n = 0; double worst = -1e300; int ok = 1;
     for (int ax = 0; ax < 4; ax++) for (int sg = -1; sg <= 1; sg += 2) for (int a = 0; a < 2; a++) for (int b = 0; b < 2; b++) for (int c = 0; c < 2; c++) {
       Box B; memset(&B, 0, sizeof B); int id[3] = {a, b, c}, t = 0; for (int d = 0; d < 4; d++) B.v[d] = (d == ax) ? sg : (-0.5 + id[t++]); B.s = 0.5; B.ax = ax;
-      for (int k = 0; k < 24; k++) B.l1[k] = B.l2[k] = 0.1L; st[top++] = B; }
+      for (int k = 0; k < NBMAX; k++) B.l1[k] = B.l2[k] = 0.1L; st[top++] = B; }
     while (top > 0) {
       Box B = st[--top]; n++; if (n > maxb) { ok = 0; break; }
       LD nv = sqrtl((LD)B.v[0]*B.v[0] + (LD)B.v[1]*B.v[1] + (LD)B.v[2]*B.v[2] + (LD)B.v[3]*B.v[3]), u0[4], mu0[4];
@@ -138,7 +140,7 @@ int main(void) {
       int warm = B.s < 0.5; optimise(A, u0, B.l1, B.m1, warm ? 12 : 40, warm ? 6.0L : 25.0L); optimise(Bd, mu0, B.l2, B.m2, warm ? 12 : 40, warm ? 6.0L : 25.0L);
       double bound = box_bound(A, Bd, &B);
       if (!(bound < target) && warm) {   // cold restart
-        Box Cb = B; for (int k = 0; k < 24; k++) Cb.l1[k] = Cb.l2[k] = 0.1L; for (int k = 0; k < 40; k++) Cb.m1[k] = Cb.m2[k] = 0;
+        Box Cb = B; for (int k = 0; k < NBMAX; k++) Cb.l1[k] = Cb.l2[k] = 0.1L; for (int k = 0; k < NHMAX; k++) Cb.m1[k] = Cb.m2[k] = 0;
         optimise(A, u0, Cb.l1, Cb.m1, 40, 25.0L); optimise(Bd, mu0, Cb.l2, Cb.m2, 40, 25.0L);
         double b2 = box_bound(A, Bd, &Cb); if (b2 < bound) { bound = b2; memcpy(B.l1, Cb.l1, sizeof B.l1); memcpy(B.m1, Cb.m1, sizeof B.m1); memcpy(B.l2, Cb.l2, sizeof B.l2); memcpy(B.m2, Cb.m2, sizeof B.m2); }
       }
