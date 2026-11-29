@@ -113,6 +113,12 @@ elif pool in ('e8', 'e7', 'e6', 'e8s2'):
     G = V @ V.T
 else:
     raise SystemExit('unknown pool')
+import os as _os
+if _os.environ.get('LENSY') is not None:
+    # lens of a vertex-transitive pool: WLOG S contains vertex 0 and its diametral neighbour y; keep points compatible with both
+    yy = int(_os.environ['LENSY']); assert G[0, yy] == THR
+    keep = np.flatnonzero((G[0] >= THR) & (G[yy] >= THR)); V = V[keep]; G = G[np.ix_(keep, keep)]
+    FORCE0 = [int(np.flatnonzero(keep == 0)[0]), int(np.flatnonzero(keep == yy)[0])]
 N = len(V); nrm = np.diag(G)
 def pairs(mask_fn):
     out = []
@@ -188,3 +194,5 @@ for it in range(MAXIT):
         np.save('Borsuk/.scratch/nonobtuse_%s_K%d_T%d.npy' % (pool.replace(':', '_').replace(',', ''), K, THR), V[S]); break
     best = max(best, len(S)); add_colouring(tabu_extend(col, S))
     if it % 200 == 0: print(json.dumps({'it': it, 'S': len(S), 'edges': ne, 's': round(time.time() - t0, 1)}), flush=True)
+else:
+    print(json.dumps({'result': 'MAXIT', 'iters': MAXIT, 'best_S': best, 's': round(time.time() - t0, 1)}), flush=True)

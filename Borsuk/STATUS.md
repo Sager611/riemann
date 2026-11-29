@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-11-29 22:40
+UTC: 2026-11-29 23:58
 Node: n = 4: D1 single orbits closed by proof; next D13 (closed 5-colourings of S³ avoiding one angle) and orbit unions; n = 5–8: Q6 orbit sweeps (ℝ⁶–ℝ⁸ running)
-Last round: R050 (projector route closed below 9; unions; lattices)
-Next: Q6 CEGAR on ℤ⁵, E7, E8 pools and larger orbits; upper-bound proof attempts for c(5); then reopened n = 4 nodes (P5 outer bodies, D1 remainders)
+Last round: R051 (spherical window; CEGAR limits)
+Next: lattice pipeline ℤ⁵…D8, E8 (d2_auto); orbit unions 2-level (MAXIT 4000); Q6 n = 8 shells; D13 window (90°, 131.81°): arguments for triangle-free (θ > 120°) and 120° configurations
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.

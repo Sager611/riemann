@@ -7,7 +7,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | id | node | status | rank | rounds |
 |---|---|---|---|---|
 | D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | single orbits dead (proven, R048); unions open | 1×5 | R005, R041, R043, R047, R048 |
-| D13 | all finite spherical sets in ℝ⁴ (r < D/√2): closed 5-colourings of S³ avoiding one angle window, certified like ℂP² | open | 2×4 | R048 |
+| D13 | all finite spherical sets in ℝ⁴: proven outside the window (90°, 131.81°) (Proposition S); inside, closed 5-colourings of S³ avoiding one angle window or new arguments | open | 2×4 | R048, R051 |
 | D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | active: ℤ⁴, D4 s ≤ 40 and A4 s ≤ 24 dead (proven, R049) | 1×5 | R005, R049 |
 | D3 | two-distance sets (≤ 10 points) | dead | – | R001, R002 |
 | D4a | spherical sets, circumradius > D/√2 | dead | – | R001 |
@@ -105,3 +105,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R048 | D1 single orbits finished | last four 120° H4 thresholds 5-coloured on the whole orbit (tabu; nearest-600-cell-vertex quotient for H4:0123); certs/d1_120 |
 | R049 | lattice thresholds | whole-pool 5-colourings (ℤ⁴, D4 to s = 40) and lens CEGAR (A4 s = 6, 14, 16, 24); the old A4 s = 14 stall closes in seconds |
 | R050 | projector route; unions; lattices | Jordan-algebra projector sets tight in dimension ≤ 8 (proof); 8,726 orbit unions: 45 need 2-level search, 13 done NONE; A4 lattice dead for s ≤ 32 |
+| R051 | spherical window | Proposition S: spherical sets in ℝ⁴ fine for diametral angle ∉ (90°, 131.81°); 120° triangle configurations colourable; CEGAR capped at 4,000 iterations (MAXIT = open) |
