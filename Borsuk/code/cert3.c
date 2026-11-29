@@ -7,7 +7,7 @@
 // tightness.  The bound itself is evaluated in interval arithmetic with outward rounding after every operation
 // (nextafter), so certified boxes are rigorous for exactly representable (double) input data.
 // Input: nK bodies ("nb nh", nb lines c0..c3 r2, nh lines a0..a3 b meaning a.x <= b); then nQ queries
-// "i j target Rmax maxb" (Rmax >= max |x| over both bodies).  Output per query: "ok worst_bound boxes".
+// "D i j target Rmax maxb" (Rmax >= max |x| over both bodies) or "S i u0 u1 u2 u3" (upper bound on h_i(u)).  Output per query: "ok worst_bound boxes".
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -98,6 +98,33 @@ int main(void) {
     for (int j = 0; j < K->nh; j++) if (scanf("%lf %lf %lf %lf %lf", &K->a[j][0], &K->a[j][1], &K->a[j][2], &K->a[j][3], &K->b[j]) != 5) return 1; }
   int nQ; if (scanf("%d", &nQ) != 1) return 1;
   for (int q = 0; q < nQ; q++) {
+    char typ[4]; if (scanf("%3s", typ) != 1) return 1;
+    if (typ[0] == 'E') {   // E i : certify emptiness (some direction u with certified h(u) + h(-u) < 0)
+      int i; if (scanf("%d", &i) != 1) return 1; const Body *K = &Bs[i]; int empty = 0; double bestv = INFINITY;
+      unsigned long seedv = 12345;
+      for (int trial = 0; trial < 64 && !empty; trial++) {
+        LD ul[4]; if (trial < 8) { for (int d = 0; d < 4; d++) ul[d] = 0; ul[trial / 2] = (trial % 2) ? -1 : 1; }
+        else { LD nn = 0; for (int d = 0; d < 4; d++) { seedv = seedv * 6364136223846793005UL + 1442695040888963407UL; ul[d] = ((seedv >> 11) * (1.0L / 9007199254740992.0L)) - 0.5L; nn += ul[d] * ul[d]; } nn = sqrtl(nn); for (int d = 0; d < 4; d++) ul[d] /= nn; }
+        LD um[4]; for (int d = 0; d < 4; d++) um[d] = -ul[d];
+        LD l1[24], m1[40], l2[24], m2[40]; for (int k = 0; k < 24; k++) l1[k] = l2[k] = 0.1L; for (int k = 0; k < 40; k++) m1[k] = m2[k] = 0;
+        optimise(K, ul, l1, m1, 80, 30.0L); optimise(K, um, l2, m2, 80, 30.0L);
+        double a1[24], b1[40], a2[24], b2[40]; for (int k = 0; k < K->nb; k++) { a1[k] = (double)l1[k]; a2[k] = (double)l2[k]; } for (int k = 0; k < K->nh; k++) { b1[k] = (double)m1[k]; b2[k] = (double)m2[k]; }
+        I L1, w1[4], s1, L2, w2[4], s2;
+        if (!(parts(K, a1, b1, &L1, w1, &s1) & parts(K, a2, b2, &L2, w2, &s2))) continue;
+        I g1 = mk(0), g2 = mk(0); for (int d = 0; d < 4; d++) { I t1 = add(mk((double)ul[d]), w1[d]), t2 = add(mk((double)um[d]), w2[d]); g1 = add(g1, mul(t1, t1)); g2 = add(g2, mul(t2, t2)); }
+        I G = add(add(divp(g1, mul(mk(4.0), L1)), s1), add(divp(g2, mul(mk(4.0), L2)), s2));
+        if (G.hi < bestv) bestv = G.hi; if (G.hi < 0) empty = 1;
+      }
+      printf("%d %.12g\n", empty, bestv); fflush(stdout); continue;
+    }
+    if (typ[0] == 'S') {   // S i u0 u1 u2 u3 : certified upper bound on h_K(u) (u any vector)
+      int i; double uu[4]; if (scanf("%d %lf %lf %lf %lf", &i, &uu[0], &uu[1], &uu[2], &uu[3]) != 5) return 1;
+      const Body *K = &Bs[i]; LD ul[4] = {uu[0], uu[1], uu[2], uu[3]}, lam[24], mu[40]; for (int k = 0; k < 24; k++) lam[k] = 0.1L; for (int k = 0; k < 40; k++) mu[k] = 0;
+      optimise(K, ul, lam, mu, 60, 25.0L); double l[24], m[40]; for (int k = 0; k < K->nb; k++) l[k] = (double)lam[k]; for (int k = 0; k < K->nh; k++) m[k] = (double)mu[k];
+      I L, w[4], sv; double ub = INFINITY;
+      if (parts(K, l, m, &L, w, &sv)) { I g = mk(0); for (int d = 0; d < 4; d++) { I t = add(mk(uu[d]), w[d]); g = add(g, mul(t, t)); } I G = add(divp(g, mul(mk(4.0), L)), sv); ub = G.hi; }
+      printf("%.17g\n", ub); fflush(stdout); continue;
+    }
     int i, j; double target; long maxb; if (scanf("%d %d %lf %lf %ld", &i, &j, &target, &RMAX, &maxb) != 5) return 1;
     const Body *A = &Bs[i], *Bd = &Bs[j];
     long cap = 1 << 16; Box *st = malloc(sizeof(Box) * cap); long top = 0, n = 0; double worst = -1e300; int ok = 1;
