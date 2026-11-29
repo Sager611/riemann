@@ -1,21 +1,21 @@
 # Borsuk in ℝ⁴: approach tree
 
 Root B: every bounded X ⊂ ℝ⁴ with diam X > 0 splits into 5 parts of diameter < diam X. Known: 5 ≤ b(4) ≤ 6 (arXiv:2611.17375, 2611.16775; R001).
-Status: open | active | dead (one line in NOGO.md). Rank = chance × payoff (1–5 each).
+Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verdicts stay open, Adrian 29 Nov). Rank = chance × payoff (1–5 each).
 
 ## Disproof: finite X whose diameter graph G(X) is not 5-colourable (≥ 11 points: R001 L4)
 | id | node | status | rank | rounds |
 |---|---|---|---|---|
-| D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | dead | – | R005 |
-| D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | dead | – | R005 |
+| D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | active (reopened; ≤ 90° and resolved thresholds proven) | 2×5 | R005, R041, R043 |
+| D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | open (reopened; small s proven) | 2×5 | R005 |
 | D3 | two-distance sets (≤ 10 points) | dead | – | R001, R002 |
 | D4a | spherical sets, circumradius > D/√2 | dead | – | R001 |
-| D4b | spherical sets, circumradius ≤ D/√2 | dead | – | R006 |
-| D5 | algebraic embeddings (strongly regular graphs, Frankl–Wilson counting) at d = 4 | dead | – | R006 |
-| D6 | OpenAI projector construction pushed to d = 4 | dead | – | R001 |
-| D7 | small counterexamples (11–16 points; includes three-distance sets) | dead | – | R001, R006 |
+| D4b | spherical sets, circumradius ≤ D/√2 | open (reopened) | 2×5 | R006, R041 |
+| D5 | algebraic embeddings (strongly regular graphs, Frankl–Wilson counting) at d = 4 | open (reopened) | 2×5 | R006 |
+| D6 | OpenAI-type continua at d = 4 (orbits, Grassmannian/flag sections, unions) | open (reopened) | 2×5 | R001 |
+| D7 | small counterexamples (11–16 points; includes three-distance sets) | open (reopened; M(K₅) proven) | 2×5 | R001, R006 |
 | D8 | complete joins A ∨ B (Lenz-type) | dead | – | R001 |
-| D9 | optimisation of β₅/diam over finite sets (Gale-type multistart search) | dead | – | R004, R006 |
+| D9 | optimisation of β₅/diam over finite sets (Gale-type multistart search) | open (reopened) | 2×5 | R004, R006 |
 | D10 | D1/D2 remainders with a stronger 2-level solver (incremental CaDiCaL proposer, kissat checks, stabilizer symmetry breaking) | open | 1×5 | |
 | D11 | colour-forcing rigidity gadgets (K5/K4 sharing patterns; non-topological, non-counting obstructions) | open | 1×5 | |
 | D12 | 2-level search inside the tightest outer bodies: diameter-≤1 subsets with large β₅ (fuzzy graphs, CEGAR over compatible sets) | open | 1×5 | R022 |
@@ -23,11 +23,11 @@ Status: open | active | dead (one line in NOGO.md). Rank = chance × payoff (1�
 ## Proof
 | id | node | status | rank | rounds |
 |---|---|---|---|---|
-| P5 | push the b(4) ≤ 6 proofs to 5 parts (5 simplex cones for r < 3/10; Tolmachev's outer bodies H(u) above) | dead | – | R002, R003, R006 |
-| P1 | universal cover of diameter-1 sets in ℝ⁴ cut into 5 parts of diameter < 1 | dead | – | R006 |
-| P2 | constant-width bodies: extend the smooth / centrally symmetric / revolution / belt cases | dead | – | R004, R006 |
-| P3 | reduction to finitely many configurations + exact computation (= P5's method) | dead | – | R006 |
-| P4 | topological (Lyusternik–Schnirelmann, genus, equivariant maps) | dead | – | R001, R004, R006 |
+| P5 | push the b(4) ≤ 6 proofs to 5 parts (5 simplex cones for r < 3/10; Tolmachev's outer bodies H(u) above) | open (reopened) | 3×5 | R002, R003, R006 |
+| P1 | universal cover of diameter-1 sets in ℝ⁴ cut into 5 parts of diameter < 1 | open (reopened) | 2×5 | R006 |
+| P2 | constant-width bodies: extend the smooth / centrally symmetric / revolution / belt cases | open (reopened) | 2×5 | R004, R006 |
+| P3 | reduction to finitely many configurations + exact computation (= P5's method) | open (reopened) | 3×5 | R006 |
+| P4 | topological (Lyusternik–Schnirelmann, genus, equivariant maps) | open (reopened) | 2×5 | R001, R004, R006 |
 | P6 | case analysis by contact type (3, 4, 5 contacts) with explicit 5-partitions of the all-contact outer bodies Ω = B(0,√ρ) ∩ ⋂ B(pᵢ,1) | open | 1×5 | R007, R020–R022 |
 | P7 | analytic large-r argument: contact-aligned cones/power cells + moment bound M ⪯ (1/2 − r)I (Chalmers/ABPR Lemma 6) | open | 2×5 | |
 | P8 | fast C certifier + adaptive branch-and-bound that adds contacts only where the 3-contact form is near-critical | active | 2×5 | R015–R022 |
@@ -40,6 +40,14 @@ Status: open | active | dead (one line in NOGO.md). Rank = chance × payoff (1�
 | P14' | support-value slab trees: convex case splits h_X(v) < t / ≥ t, one cert2-verified fan per leaf | open | 2×5 | R033–R034 |
 | P15 | contact-simplex normal form: H(u) ∩ B(P₄,1) [∩ B(P₅,1)] from the full ABPR descent; adaptive boxes over (u, P₄, P₅) | active | 4×5 | R034–R035 |
 | P16 | constant-width support-interval trees (h_X(v) intervals, diametral witnesses) | active | 3×5 | R035 |
+
+## n = 5–8 (goal extended 29 Nov; status pages Borsuk/dims/)
+| id | node | status | rank | rounds |
+|---|---|---|---|---|
+| Q1 | n = 8 disproof: ℂP² projector continuum in trace-one Herm₃ ≅ ℝ⁸ has no admissible map ℂP² → Δ⁸ (complex OpenAI argument) | active | 3×5 | R044, R045 |
+| Q2 | n = 8 finite disproof: finite subset of ℂP² with orthogonality graph χ ≥ 10 (Lean-checkable by SAT) | open | 1×5 | R045 |
+| Q3 | n = 8 existence test for Q1: explicit 9-part partition of ℂP² with positive margin (kills Q1 for this set only) | active | 3×3 | R045 |
+| Q4 | n = 5–7: Weyl-orbit subsets (A_n, B_n, D_n, E6, E7) by lens SAT, as D1 | open | 1×5 | |
 
 ## Rounds
 | round | node | verdict |
@@ -82,9 +90,9 @@ Status: open | active | dead (one line in NOGO.md). Rank = chance × payoff (1�
 | R036 | spherical partitions; random rotations; H4 subsets | no S³ 5-partition below 131.81° found; random apex-0 fans fail on 9–25% of rotations for crux sets; lean CEGAR on 247 open H4 thresholds started |
 | R037 | tree sizes; boundary colouring | ≥ 2,000 sampled leaves per exact body; Lemma B (boundary colouring), singular-point reformulation; crux structure lemmas |
 | R038 | census with contact witnesses | rigorous cert3; with exact P₄, P₅ the sampled trees close with 1–15 leaves; the cost sits in the crux family (d₀ = 2, small h) |
-| R044 | goal n ∈ {4..8}; ℂP² projectors for n = 8 | equality support complexes exist (Kühnel ℂP²₉); Hesse SIC partition critical; net margins ℂP² 0.154 → 0.119 (ℝP³ 0.079 → 0.041) |
-| R043 | 6-chromatic orthogonality core | 63 vectors of H4:01, χ ≥ 6 (DRAT, exact Z[φ]); rigid (rank 4n−10), no deformation to a Borsuk set; D1: 65/247 dead |
-| R042 | witness count at the crux | fans need ≈ 10 exact pins (|Y| = 17: 0.98 certified); pins at r = 0.04 cost 0.02; pin trees ≳ 600^10 leaves |
-| R041 | sets on spheres, 90° | Lemma N: non-obtuse orthogonality graphs in ℝ⁴ are 5-colourable; H4:01 hemisphere orthogonality graph χ ≥ 6 (DRAT); 90° and Kupavskii D1 thresholds dead |
-| R040 | accurate fan evaluation (cert4) | sampled fan values 3–4 % optimistic; root best fan = central simplex √(10ρ/3); sampled trees meaningless; rigorous trees do not converge |
 | R039 | configuration-set trees | ≈ 280 sampled leaves per u for the whole contact-configuration space; cost model 10⁵–10⁷ leaves; rigorous Ω₃ tree started |
+| R040 | accurate fan evaluation (cert4) | sampled fan values 3–4 % optimistic; root best fan = central simplex √(10ρ/3); sampled trees meaningless; rigorous trees do not converge |
+| R041 | sets on spheres, 90° | Lemma N: non-obtuse orthogonality graphs in ℝ⁴ are 5-colourable; H4:01 hemisphere orthogonality graph χ ≥ 6 (DRAT); 90° and Kupavskii D1 thresholds dead |
+| R042 | witness count at the crux | fans need ≈ 10 exact pins (|Y| = 17: 0.98 certified); pins at r = 0.04 cost 0.02; pin trees ≳ 600^10 leaves |
+| R043 | 6-chromatic orthogonality core | 63 vectors of H4:01, χ ≥ 6 (DRAT, exact Z[φ]); rigid (rank 4n−10), no deformation to a Borsuk set; D1: 65/247 dead |
+| R044 | goal n ∈ {4..8}; ℂP² projectors for n = 8 | equality support complexes exist (Kühnel ℂP²₉); Hesse SIC partition critical; net margins ℂP² 0.154 → 0.119 (ℝP³ 0.079 → 0.041) |

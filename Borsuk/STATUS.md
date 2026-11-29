@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-11-29 15:10
-Node: goal extended to n ∈ {4,…,8} (Borsuk/PROGRESS.md); n = 8 lead: OpenAI-type projector continuum ℂP² ⊂ Herm₀(3) ≅ ℝ⁸; n = 4: D1 lens SAT running
+UTC: 2026-11-29 15:04
+Node: n = 8 lead ℂP² projectors (Q1, both directions: obstruction proof vs explicit positive-margin 9-partition Q3; finite subsets Q2); n = 4: D1 lens SAT running; all unproven "dead" nodes reopened (NOGO.md)
 Last round: R044 (goal n ∈ {4..8}; ℂP² projector lead for n = 8)
-Next: scouts on OpenAI #156 (construction, Thm 6.5, Lean file) and on b(5)–b(8); test whether ℂP² (n = 8) or other projector/Grassmannian continua (n = 5–8) carry the topological obstruction
+Next: Q3 H-equivariant 9-cover SAT on larger nets; Q2 χ of larger ℂ³ orthogonality graphs; Q1 complex Thm 4.3 + new invariants; then revisit reopened nodes (P5, P3, D1 remainders, D6)
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -33,4 +33,5 @@ Next: scouts on OpenAI #156 (construction, Thm 6.5, Lean file) and on b(5)–b(8
 - 2026-11-29T06:40Z Decision: sampled fan values are unreliable (3–4 % optimistic); all further fan work uses cert4 (F/M queries) for evaluation. Next: literature check on finite-set Borsuk / diameter graphs in ℝ⁴ (decides whether finite counterexamples are possible), then new nodes.
 - 2026-11-29T07:45Z Decision: D1 counterexample search resumed on the sphere sets (ratio > 1 thresholds); 90° thresholds closed by Lemma N.
 - 2026-11-29T10:30Z Decision: D1 thresholds resolved by lens splitting (x0, neighbour y) + prune + tabu/kissat 5-colouring; one memcap for 8 workers (sysmond load from 8 polling loops).
-- 2026-11-29 11:55 Adrian: goal = prove or disprove Borsuk for every n ∈ {4, 5, 6, 7, 8}; Borsuk/PROGRESS.md (table + changelog) tracks it; each dimension counts as settled only with a Lean-checked proof or disproof, and each such result is announced at once with `orca terminal send --terminal term_15386c8f-8812-4c8f-9018-7f009c48d9e9 --text 'Borsuk agent: n = N settled (Lean-checked): <one line>, see Borsuk/PROGRESS.md' --json` then `--enter --json` (supersedes "notify only at DONE"); DONE = all five settled.
+- 2026-11-29 11:43 Adrian: goal = prove or disprove Borsuk for every n ∈ {4, 5, 6, 7, 8}; Borsuk/PROGRESS.md (table + changelog) tracks it; each dimension counts as settled only with a Lean-checked proof or disproof, and each such result is announced at once with `orca terminal send --terminal term_15386c8f-8812-4c8f-9018-7f009c48d9e9 --text 'Borsuk agent: n = N settled (Lean-checked): <one line>, see Borsuk/PROGRESS.md' --json` then `--enter --json` (supersedes "notify only at DONE"); DONE = all five settled.
+- 2026-11-29 15:04 Adrian: never assume a dead end; a node is dead only with a proof or exact certificate of exactly its claim. All "dead" verdicts resting on heuristics, stalled solvers or "beyond reach" (P1–P5, D1 remainders, D2, D4b, D5, D6, D7, D9, sampled/rigorous trees) are void and reopened; NOGO.md split into Proven / Open; seeming dead ends are revisited first.
