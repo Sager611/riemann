@@ -66,6 +66,7 @@ while True:
     lits = [int(x) for l in r.stdout.splitlines() if l.startswith('v') for x in l[1:].split()]
     Xp = V[[x - 1 for x in lits if 0 < x <= nV]]
     print(json.dumps({'fans': len(fans), 'adversary_points': len(Xp), 'critical_points': nV, 'clauses': ncl, 'sec': round(time.time() - t0)}), flush=True)
+    np.save('Borsuk/.scratch/fcg_adv_%d_%d.npy' % (seed, len(fans)), S[Xp])
     if len(fans) >= maxfans: print(json.dumps({'result': 'fan budget exhausted'})); break
     fans.append(optfan(Xp))
 np.save('Borsuk/.scratch/fcg_fans_%d.npy' % seed, np.array(fans))
