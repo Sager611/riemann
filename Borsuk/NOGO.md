@@ -19,3 +19,6 @@ One line per dead node: id — smallest reason it cannot work — evidence (roun
 - D2 — ℤ⁴ (s ≤ 24), D4 (s ≤ 32), A4 (s ≤ 12), A4* (scaled ×5, s ≤ 300): no counterexample; at A4, s = 14 the 2-level search stalls (511 points, ≈ 600 conflicts per near-colouring); for large s lattice subsets are as general as arbitrary finite sets (D7) — R005.
 - Outer bodies alone (soft) — certified sample bounds β₅ ≥ 0.98 for H(0.7,0,1,0), ≥ 0.97 for the extreme type-3 all-contact body, ≥ 0.9849 for H(1,0,0,0): any outer-body proof works with ≤ 1–3% margin and non-convex partitions; proofs need X-dependent information — R021–R023.
 - 6-to-5 merging (soft) — with 6 convex pieces of an outer body, a 23–27-point diameter-1 set has unit pairs across all 15 piece pairs — R028.
+
+- Sampled fan evaluation (libwt on ≤ 10⁴ ray samples) is 3–4 % optimistic (pieces' diameters sit at cone-wall corners); root best fan on H(0.3,1,1,1) is the central simplex fan (1.029 = √(10ρ/3)); rigorous support/pin trees do not converge from it (R040).
+- Outer body H(0.8,0,0,0): β₅ ≥ 0.9899, DRAT-verified (Borsuk/certs/h08_0989.txt, R040).

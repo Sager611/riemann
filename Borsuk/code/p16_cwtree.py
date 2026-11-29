@@ -3,7 +3,8 @@
 # the bottom set T - v.  Witness sets enter as X ⊂ B(c, r + 1) (enclosing ball of the sampled set); empty witness set =>
 # infeasible leaf.  Leaf: some fan (library / optimised) has no same-cone alive pair at distance >= 1 - margin.
 # Split: critical pair (p, q) of the best fan, v = (p - q)/|p - q|, halve the feasible interval of h_X(v).
-import numpy as np, sys, json, time, ctypes
+import numpy as np, sys, json, time, ctypes, os
+DUMP = open(os.environ['CWT_DUMP'], 'w') if os.environ.get('CWT_DUMP') else None   # one record per node: path, action
 sys.path.insert(0, 'Borsuk/code')
 from p6_pd import body, interior
 from p6_survey import boundary, d2
@@ -64,13 +65,15 @@ def make_node(ivals):   # ivals: list of (v, lo, hi): returns (alive, balls) or 
     alive = in_body(S, halves, balls)
     return alive, balls
 t0 = time.time(); root_iv = [(np.array(v, float) / np.linalg.norm(v), lo_, hi_) for v, lo_, hi_ in init]
-stack = [(root_iv, 0)]; nodes = leaves = infeas = maxd = 0; hist = {}
+stack = [(root_iv, 0, '')]; nodes = leaves = infeas = maxd = 0; hist = {}
+def rec(path, **kw):
+    if DUMP: DUMP.write(json.dumps(dict(path=path, **kw)) + '\n'); DUMP.flush()
 while stack and nodes < budget:
-    ivals, depth = stack.pop(); nodes += 1; maxd = max(maxd, depth)
+    ivals, depth, path = stack.pop(); nodes += 1; maxd = max(maxd, depth)
     mk = make_node(ivals)
-    if mk is None: infeas += 1; leaves += 1; continue
+    if mk is None: infeas += 1; leaves += 1; rec(path, act='empty_witness'); continue
     alive, balls = mk; setnode(alive)
-    if len(CUR['I']) == 0 or CUR['D'][0] < 1 - margin: leaves += 1; infeas += 1; continue
+    if len(CUR['I']) == 0 or CUR['D'][0] < 1 - margin: leaves += 1; infeas += 1; rec(path, act='small_diam'); continue
     fbest = (9.0, None)
     for z in lib:
         f = worst(z)[0]
@@ -80,15 +83,16 @@ while stack and nodes < budget:
         cand = sorted(lib, key=lambda z: worst(z)[0])[:3]; f, z = optfan([c.copy() for c in cand])
         if f < fbest[0]: fbest = (f, z)
         if f < 1 - margin: lib.append(z)
-    if fbest[0] < 1 - margin: leaves += 1; hist[depth] = hist.get(depth, 0) + 1; continue
+    if fbest[0] < 1 - margin: leaves += 1; hist[depth] = hist.get(depth, 0) + 1; rec(path, act='fan', z=[float(x) for x in fbest[1]], f=float(fbest[0])); continue
     d, k = worst(fbest[1]); p, q = S[I[k]], S[J[k]]; v = (p - q) / np.linalg.norm(p - q)
     al = S[alive]; tv = al @ v; hN, hNm = float(tv.max()), float(-tv.min()); lo_, hi_ = max(1 - hNm, 1 - R), min(hN, R)
     # existing interval for (almost) the same direction?
     for (w, a_, b_) in ivals:
         if w @ v > 0.999: lo_, hi_ = max(lo_, a_), min(hi_, b_)
         if w @ v < -0.999: lo_, hi_ = max(lo_, 1 - b_), min(hi_, 1 - a_)
-    if hi_ <= lo_: infeas += 1; leaves += 1; continue
+    if hi_ <= lo_: infeas += 1; leaves += 1; rec(path, act='empty_interval', v=v.tolist()); continue
     mid = (lo_ + hi_) / 2
-    stack.append((ivals + [(v, mid, hi_)], depth + 1)); stack.append((ivals + [(v, lo_, mid)], depth + 1))
+    rec(path, act='split', v=v.tolist(), mid=float(mid), lo=float(lo_), hi=float(hi_))
+    stack.append((ivals + [(v, mid, hi_)], depth + 1, path + 'H')); stack.append((ivals + [(v, lo_, mid)], depth + 1, path + 'L'))
     if nodes % 25 == 0: print(json.dumps({'nodes': nodes, 'leaves': leaves, 'infeasible': infeas, 'open': len(stack), 'maxdepth': maxd, 'lib': len(lib), 'last': round(d, 4), 'width_excess': round(hN + hNm - 1, 4), 'sec': round(time.time() - t0)}), flush=True)
 print(json.dumps({'done': not stack, 'nodes': nodes, 'leaves': leaves, 'infeasible': infeas, 'open': len(stack), 'maxdepth': maxd, 'lib': len(lib), 'hist': hist, 'sec': round(time.time() - t0)}), flush=True)

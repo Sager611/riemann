@@ -82,4 +82,5 @@ Status: open | active | dead (one line in NOGO.md). Rank = chance × payoff (1�
 | R036 | spherical partitions; random rotations; H4 subsets | no S³ 5-partition below 131.81° found; random apex-0 fans fail on 9–25% of rotations for crux sets; lean CEGAR on 247 open H4 thresholds started |
 | R037 | tree sizes; boundary colouring | ≥ 2,000 sampled leaves per exact body; Lemma B (boundary colouring), singular-point reformulation; crux structure lemmas |
 | R038 | census with contact witnesses | rigorous cert3; with exact P₄, P₅ the sampled trees close with 1–15 leaves; the cost sits in the crux family (d₀ = 2, small h) |
+| R040 | accurate fan evaluation (cert4) | sampled fan values 3–4 % optimistic; root best fan = central simplex √(10ρ/3); sampled trees meaningless; rigorous trees do not converge |
 | R039 | configuration-set trees | ≈ 280 sampled leaves per u for the whole contact-configuration space; cost model 10⁵–10⁷ leaves; rigorous Ω₃ tree started |

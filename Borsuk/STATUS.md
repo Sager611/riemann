@@ -1,7 +1,7 @@
 WORKING
 UTC: 2026-11-29 02:45
 Node: P15+P16 trees with contact witnesses (generic configurations: 1–15 sampled leaves); rigorous leaf checker cert3.c; crux family d₀ = 2 / small h is the cost driver
-Last round: R038 (census; cert3)
+Last round: R040 (census; cert3)
 Next: constrained configuration sampler; witness cells instead of exact points; d₀ = 2 trees over ρ ∈ [0.30, 1/3]; then the rigorous pipeline (u-box enclosures, tree certificate format, verifier)
 
 ## Decisions
@@ -29,3 +29,5 @@ Next: constrained configuration sampler; witness cells instead of exact points; 
 - 2026-11-28 20:31 Main line switched to P14' (slab trees): certificates are trees of exact halfspaces with cert2-verified leaves — no zone discretisation and no SAT needed.
 - 2026-11-28 22:00 Main line switched to P15: the full contact simplex of the ABPR descent gives extra points of X; proof of the strengthened normal form is a few lines on top of Tolmachev's Lemma triangle.
 - 2026-11-29 02:45 Main line: P15 contact-simplex witnesses inside the constant-width trees of P16; the crux family (d₀ = 2, small h) is the cost driver; rigorous leaves via cert3.c.
+
+- 2026-11-29T06:40Z Decision: sampled fan values are unreliable (3–4 % optimistic); all further fan work uses cert4 (F/M queries) for evaluation. Next: literature check on finite-set Borsuk / diameter graphs in ℝ⁴ (decides whether finite counterexamples are possible), then new nodes.

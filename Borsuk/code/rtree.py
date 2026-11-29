@@ -17,7 +17,7 @@ BALLS = [(np.array(c, float), float(r2)) for c, r2 in root['balls']]          # 
 HALVES = [(np.array(a, float), float(b)) for a, b in root['halves']]          # a.x <= b
 R = float(np.sqrt(BALLS[0][1])) * (1 + 1e-12); RU = float(root.get('R', R))
 INIT = [(np.array(v, float), float(lo), float(hi)) for v, lo, hi in root.get('init', [])]
-WMAX = int(os.environ.get('RT_WMAX', '24')); CERT = 'Borsuk/.scratch/cert3'; MARGIN = float(os.environ.get('RT_MARGIN', '0.025')); MAXB = int(os.environ.get('RT_MAXB', '150000'))
+WMAX = int(os.environ.get('RT_WMAX', '24')); CERT = os.environ.get('RT_CERT', 'Borsuk/.scratch/cert4'); NDUMP = [0]; MARGIN = float(os.environ.get('RT_MARGIN', '0.025')); MAXB = int(os.environ.get('RT_MAXB', '150000'))
 def dy(x, k=40): return float(Fr(round(x * 2 ** k), 2 ** k))
 def dyup(x, k=40): return float(Fr(int(np.ceil(x * 2 ** k)), 2 ** k))
 def dydn(x, k=40): return float(Fr(int(np.floor(x * 2 ** k)), 2 ** k))
@@ -105,10 +105,14 @@ def node_body(ivals, wb_parent, new_from):
                 res = cert([(Tb, Th)], ['E 0'])
                 if res and res[0][0] == '1': return None          # certified empty: no K in this node
                 continue                                           # possibly non-empty but not sampled: skip this witness (sound)
-            c = np.array([dy(x) for x in S.mean(0)])
-            res = cert([(Tb, Th), ([(c, 0.0)], [])], ['D 0 1 2.0 %r 200000' % float(2 * RU)])
-            if not res or res[0][0] != '1': continue               # no certified enclosure: skip this witness (sound)
-            r = float(res[0][1]); rr2 = dyup((1 + r) ** 2 * (1 + 1e-12))
+            c = np.array([dy(x) for x in (S.min(0) + S.max(0)) / 2])
+            dms = float(np.sqrt(((S - c) ** 2).sum(1).max()))
+            r = None
+            for tgt in (dms + 0.01, dms + 0.05, 2.0):
+                res = cert([(Tb, Th), ([(c, 0.0)], [])], ['D 0 1 %r %r 30000' % (float(tgt), float(2 * RU))])
+                if res and res[0][0] == '1': r = float(res[0][1]) if float(res[0][1]) > 0 else 0.0; break
+            if r is None: continue                                   # no certified enclosure: skip this witness (sound)
+            rr2 = dyup((1 + r) ** 2 * (1 + 1e-12))
             new.append((c, rr2)); new.append((c - v, rr2))
         wb = list(wb_parent) + new
         wb = wb[-WMAX:]                                             # keep the most recent witness balls (any subset is valid)
@@ -139,10 +143,14 @@ while stack and nodes < BUDGET:
     if f < 1 - MARGIN:
         ch, E, c = cone_halves(z)
         bodies = [(balls, halves + ch[j]) for j in range(5)]
-        res = []
+        res = []; tc = time.time()
         for j in range(5):
             rj = cert([bodies[j]], ['D 0 0 1.0 %r %d' % (float(RU), MAXB)])
-            if not rj or rj[0][0] != '1': break
+            if not rj or rj[0][0] != '1':
+                if NDUMP[0] < 6:
+                    NDUMP[0] += 1; open('Borsuk/.scratch/rt_fail_%d.txt' % NDUMP[0], 'w').write('1\n' + body_text(*bodies[j]) + '1\nD 0 0 1.0 %r %d\n' % (float(RU), MAXB))
+                print(json.dumps({'fanfail': j, 'res': rj, 'sampled': round(f, 4), 'sec': round(time.time() - tc, 1)}), flush=True)
+                break
             res.append(rj[0])
         if len(res) == 5:
             leaves += 1; fout.write(json.dumps({'leaf': 'fan', 'E': E.tolist(), 'c': c.tolist(), 'bounds': [float(x[1]) for x in res], 'iv': [[v.tolist(), lo, hi] for v, lo, hi in ivals]}) + '\n'); fout.flush(); continue
