@@ -22,3 +22,4 @@ One line per dead node: id — smallest reason it cannot work — evidence (roun
 
 - Sampled fan evaluation (libwt on ≤ 10⁴ ray samples) is 3–4 % optimistic (pieces' diameters sit at cone-wall corners); root best fan on H(0.3,1,1,1) is the central simplex fan (1.029 = √(10ρ/3)); rigorous support/pin trees do not converge from it (R040).
 - Outer body H(0.8,0,0,0): β₅ ≥ 0.9899, DRAT-verified (Borsuk/certs/h08_0989.txt, R040).
+- D1 orbit subsets with diametral angle ≤ 90° are not counterexamples: < 90° by Kupavskii (arXiv:1306.3910 Thm 2), = 90° by Lemma N (Borsuk/notes/p19_orthogonality.md) (R041).

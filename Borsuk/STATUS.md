@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-11-29 02:45
-Node: P15+P16 trees with contact witnesses (generic configurations: 1–15 sampled leaves); rigorous leaf checker cert3.c; crux family d₀ = 2 / small h is the cost driver
-Last round: R040 (census; cert3)
-Next: constrained configuration sampler; witness cells instead of exact points; d₀ = 2 trees over ρ ∈ [0.30, 1/3]; then the rigorous pipeline (u-box enclosures, tree certificate format, verifier)
+UTC: 2026-11-29 07:45
+Node: D1 counterexample search on sets on spheres (Lemma N at 90°; local SAT for diametral angles 90°–131.8°); P18 proof side parked (root fans = central simplex)
+Last round: R041 (Lemma N; χ(orthogonality graph of ℝ⁴) ≥ 6)
+Next: local SAT on the remaining D1 thresholds; extend Lemma N to angles in (90°, 131.8°); CEGAR on non-5-colourable local graphs
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -31,3 +31,4 @@ Next: constrained configuration sampler; witness cells instead of exact points; 
 - 2026-11-29 02:45 Main line: P15 contact-simplex witnesses inside the constant-width trees of P16; the crux family (d₀ = 2, small h) is the cost driver; rigorous leaves via cert3.c.
 
 - 2026-11-29T06:40Z Decision: sampled fan values are unreliable (3–4 % optimistic); all further fan work uses cert4 (F/M queries) for evaluation. Next: literature check on finite-set Borsuk / diameter graphs in ℝ⁴ (decides whether finite counterexamples are possible), then new nodes.
+- 2026-11-29T07:45Z Decision: D1 counterexample search resumed on the sphere sets (ratio > 1 thresholds); 90° thresholds closed by Lemma N.
