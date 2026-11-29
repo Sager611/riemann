@@ -10,19 +10,21 @@ from pysat.solvers import Solver
 sys.path.insert(0, 'Borsuk/code')
 import d1
 from tabu import colour_tabu
-src, wk, nw, TL = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+src, wk, nw, TL = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]); ONLY = int(sys.argv[5]) if len(sys.argv) > 5 else -1
 todo = []
 for line in open(src):
     r = json.loads(line)
     for b in r.get('bad', []): todo.append((r['set'], b['key'], b['s']))
 done = set()
-for fn in ['Borsuk/.scratch/d10_cegar.out'] + ['Borsuk/.scratch/d1_lean_%d.jsonl' % i for i in range(nw)]:
+for fn in ['Borsuk/.scratch/d10_cegar.out'] + ([] if ONLY >= 0 else ['Borsuk/.scratch/d1_lean_%d.jsonl' % i for i in range(nw)]):
     if os.path.exists(fn):
         for line in open(fn):
             try: r = json.loads(line)
             except Exception: continue
             if r.get('result') in ('UNSAT', 'CANDIDATE'): done.add((r['set'], round(r['s'], 4)))
-todo = [t for i, t in enumerate(sorted(todo)) if i % nw == wk and (t[0], round(t[2], 4)) not in done]
+todo = [t for t in sorted(todo) if (t[0], round(t[2], 4)) not in done]
+if ONLY >= 0: todo = todo[ONLY:ONLY + 1]
+else: todo = [t for i, t in enumerate(todo) if i % nw == wk]
 out = open('Borsuk/.scratch/d1_lean_%d.jsonl' % wk, 'a')
 cache = {}
 def orbit(name):
@@ -66,6 +68,12 @@ for name, key, sv in todo:
     A = Solver(name='cd153'); A.add_clause([root + 1])
     for v in range(m):
         if not alive[v] or v in BADS[root]: A.add_clause([-(v + 1)])
+    nbad = sum(len(x) for x in BADS) // 2; eager = nbad <= 2_500_000
+    if eager:
+        for a in range(m):
+            if alive[a]:
+                for b in BADS[a]:
+                    if b > a and alive[b]: A.add_clause([-(a + 1), -(b + 1)])
     nxt = m + 1; it = 0; res = None; nbadcl = 0
     def block(c):
         global nxt
@@ -79,13 +87,13 @@ for name, key, sv in todo:
         if time.time() - t0 > TL: res = ('TIMEOUT', it); break
         if not A.solve(): res = ('UNSAT', it); break
         mod = A.get_model(); S0 = [v for v in range(m) if mod[v] > 0]
-        viol = [(a, b) for i, a in enumerate(S0) for b in S0[i + 1:] if b in BADS[a]]
+        viol = [] if eager else [(a, b) for i, a in enumerate(S0) for b in S0[i + 1:] if b in BADS[a]]
         if viol:
             for a, b in viol[:2000]: A.add_clause([-(a + 1), -(b + 1)]); nbadcl += 1
             continue
         inS = np.zeros(m, bool); inS[S0] = True
         for v in np.random.default_rng(it).permutation(m):
-            if not inS[v] and alive[v] and not any(w in BADS[v] for w in np.flatnonzero(inS)): inS[v] = True
+            if not inS[v] and alive[v] and BADS[v].isdisjoint(np.flatnonzero(inS).tolist()): inS[v] = True
         S = np.flatnonzero(inS); sl = -np.ones(m, int); sl[S] = np.arange(len(S))
         se = inS[U] & inS[V]; Us, Vs = sl[U[se]].astype(np.int32), sl[V[se]].astype(np.int32)
         cs = None
@@ -103,6 +111,6 @@ for name, key, sv in todo:
         init = np.random.default_rng(it).integers(0, 5, m); init[S] = cs
         c_, conf = colour_tabu(m, U, V, 5, iters=200000, seed=it, init=init, frozen=inS.astype(np.int32))
         assert (c_[S] == cs).all(); block(c_)
-    rec = {'set': name, 's': sv, 'L': m, 'alive': int(alive.sum()), 'result': res[0], 'info': res[1] if res[0] != 'CANDIDATE' else None, 'iters': it, 'badclauses': nbadcl, 'sec': round(time.time() - t0, 1)}
+    rec = {'set': name, 's': sv, 'L': m, 'alive': int(alive.sum()), 'result': res[0], 'info': res[1] if res[0] != 'CANDIDATE' else None, 'iters': it, 'badclauses': nbadcl, 'eager': eager, 'nbad': nbad, 'sec': round(time.time() - t0, 1)}
     if res[0] == 'CANDIDATE': rec['S'] = res[1]
     print(json.dumps(rec), flush=True); out.write(json.dumps(rec) + '\n'); out.flush()
