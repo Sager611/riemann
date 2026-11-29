@@ -6,7 +6,8 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 ## Disproof: finite X whose diameter graph G(X) is not 5-colourable (≥ 11 points: R001 L4)
 | id | node | status | rank | rounds |
 |---|---|---|---|---|
-| D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | active (reopened; ≤ 90° and resolved thresholds proven) | 2×5 | R005, R041, R043 |
+| D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | single orbits dead (proven, R048); unions open | 1×5 | R005, R041, R043, R047, R048 |
+| D13 | all finite spherical sets in ℝ⁴ (r < D/√2): closed 5-colourings of S³ avoiding one angle window, certified like ℂP² | open | 2×4 | R048 |
 | D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | open (reopened; small s proven) | 2×5 | R005 |
 | D3 | two-distance sets (≤ 10 points) | dead | – | R001, R002 |
 | D4a | spherical sets, circumradius > D/√2 | dead | – | R001 |
@@ -101,3 +102,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R045 | ℂP² 9-partition; rule: no dead end without proof | H-equivariant SAT + interval cell radii + exact pair check: ℂP² ⊂ ℝ⁸ splits into 9 parts of diameter < √2 (Q1, Q2 dead by proof; χ(O(ℂ³)) ≤ 9); unproven dead ends reopened |
 | R046 | non-obtuse sets, 90° class | Lemma N′: c(4) = 4 (ℝ⁴ ⊕ ℝ⁴ joins dead); Lemma K; CEGAR over root systems: D5, E6 negative; projected ℝP³ numerically easy |
 | R047 | lift lemma; orbit sweeps ℝ⁵–ℝ⁸; 120° lenses | spherical sets = non-obtuse lifts (c(5) = 5 would settle spherical ℝ⁴); H4:012 at 120° dead (54 lenses); B5/D5/B6/D6/E6/E7 pools negative; four 120° thresholds in long SAT |
+| R048 | D1 single orbits finished | last four 120° H4 thresholds 5-coloured on the whole orbit (tabu; nearest-600-cell-vertex quotient for H4:0123); certs/d1_120 |

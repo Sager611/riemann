@@ -29,7 +29,7 @@ def orbit(v, signs, perm=True):
             if signs == 'none' and any(g < 0 for g in sg): continue
             out.add(tuple(x * g for x, g in zip(pm, sg)))
     return np.array(sorted(out), np.int64)
-if ':' in pool:
+if ':' in pool and not pool.startswith('tri120'):
     kind, vec = pool.split(':'); v = [int(x) for x in vec.split(',')]
     V = orbit(v, 'all' if kind[0] == 'b' else ('even' if kind[0] == 'd' else 'none')); G = V @ V.T
 elif pool.startswith('z'):
@@ -49,6 +49,28 @@ elif pool.startswith('o'):
     m_, r_, A_, B_ = map(int, pool[1:].split('_'))
     V = [v for v in itertools.product(*([range(0, A_ + 1)] * m_ + [range(-B_, B_ + 1)] * r_)) if any(v) and reduce(gcd, [abs(x) for x in v]) == 1]
     V = np.array(V, np.int64); G = V @ V.T
+elif pool.startswith('tri120'):
+    # 120-degree spherical configuration in R^4 around an equilateral triple a1, a2, a3 (plane Pi) with the orthogonal plane P:
+    # points u + p, u on the triangle conv(a_i) (edge parameters SV, interior barycentric grid of step 1/IG), |p|^2 = 1 - |u|^2,
+    # p-directions multiples of 360/NPHI degrees.  Relation coded as G: -1 incompatible (<x,y> < -1/2), 0 diametral, 1 otherwise.
+    _, nphi, svals, ig = pool.split(':'); nphi = int(nphi); svals = [float(x) for x in svals.split(',')]; ig = int(ig)
+    A = np.array([[1, 0], [-0.5, np.sqrt(3) / 2], [-0.5, -np.sqrt(3) / 2]])
+    pts = [np.r_[A[i], 0, 0] for i in range(3)]
+    bary = set()
+    for i in range(3):
+        j, k = (i + 1) % 3, (i + 2) % 3
+        for sv in svals:
+            b = [0.0] * 3; b[j] = 1 - sv; b[k] = sv; bary.add(tuple(round(x, 12) for x in b))
+    for a1 in range(1, ig):
+        for a2 in range(1, ig - a1):
+            bary.add((a1 / ig, a2 / ig, 1 - a1 / ig - a2 / ig))
+    for b in sorted(bary):
+        u = np.array(b) @ A; r2 = 1 - u @ u
+        if r2 <= 1e-12: continue
+        for t in range(nphi):
+            ph = 2 * np.pi * t / nphi; pts.append(np.r_[u, np.sqrt(r2) * np.cos(ph), np.sqrt(r2) * np.sin(ph)])
+    V = np.array(pts); Gf = V @ V.T
+    G = np.where(np.abs(Gf + 0.5) < 1e-9, 0, np.where(Gf < -0.5, -1, 1)).astype(np.int64); np.fill_diagonal(G, 1)
 elif pool in ('e8', 'e7', 'e6', 'e8s2'):
     # E8 lattice vectors scaled by 2 (integer coordinates; even or odd coordinates, coordinate sum = 0 mod 4)
     n2 = 16 if pool == 'e8s2' else 8

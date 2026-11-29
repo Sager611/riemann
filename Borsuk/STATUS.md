@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-11-29 18:50
-Node: Q6 (90° class: non-obtuse sets with χ ≥ n + 2, n = 5–8; exact and Lean-checkable if found); n = 4: D1 lens SAT running; reopened nodes queued
-Last round: R047 (lift lemma; orbit sweeps ℝ⁵–ℝ⁸; 120° lenses)
+UTC: 2026-11-29 19:46
+Node: n = 4: D1 single orbits closed by proof; next D13 (closed 5-colourings of S³ avoiding one angle) and orbit unions; n = 5–8: Q6 orbit sweeps (ℝ⁶–ℝ⁸ running)
+Last round: R048 (D1 single orbits finished)
 Next: Q6 CEGAR on ℤ⁵, E7, E8 pools and larger orbits; upper-bound proof attempts for c(5); then reopened n = 4 nodes (P5 outer bodies, D1 remainders)
 
 ## Decisions
@@ -37,3 +37,4 @@ Next: Q6 CEGAR on ℤ⁵, E7, E8 pools and larger orbits; upper-bound proof atte
 - 2026-11-29 15:04 Adrian: never assume a dead end; a node is dead only with a proof or exact certificate of exactly its claim. All "dead" verdicts resting on heuristics, stalled solvers or "beyond reach" (P1–P5, D1 remainders, D2, D4b, D5, D6, D7, D9, sampled/rigorous trees) are void and reopened; NOGO.md split into Proven / Open; seeming dead ends are revisited first.
 - 2026-11-29 16:12 Q1/Q2 closed by proof, not by heuristics: certified H-equivariant 9-partition of ℂP² (R045, certs/cp2_9part); n = 8 continues with Q5.
 - 2026-11-29 16:58 Q6 opened: the 90° class (non-obtuse sets) is the one finite family where a counterexample is exact and SAT/Lean-checkable; c(4) = 4 proven (Lemma N′), so n = 5–8 need an irreducible set with excess 2.
+- 2026-11-29 19:46 D1: whole-orbit colourings (and quotient colourings via a smaller orbit) replace lens SAT for vertex-transitive orbits; lens graphs were harder for both tabu and kissat.

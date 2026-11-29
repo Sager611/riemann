@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Dump the lens graphs of a D1 threshold (x0, each neighbour y) after pruning, as edge lists, for long SAT runs.
-Usage: d1_lens_dump.py SET S OUTPREFIX"""
+Usage: d1_lens_dump.py SET S OUTPREFIX [ball]   (ball: dump the whole pruned ball around x0 as one graph; colouring it colours every lens)"""
 import sys, json, os, numpy as np, time
 sys.path.insert(0, 'Borsuk/code')
 import d1
@@ -35,6 +35,12 @@ def prune(cands):
     return alive
 a0 = prune(np.ones(m, bool)); br = np.unpackbits(PB[root], count=m).astype(bool)
 out = []
+if len(sys.argv) > 4 and sys.argv[4] == 'ball':
+    al = a0 & ~br; al[root] = True; al = prune(al)
+    idx = np.flatnonzero(al); loc = -np.ones(m, int); loc[idx] = np.arange(len(idx)); e = al[U] & al[V]
+    y = next(int(w) for w in adj[root] if al[w])
+    fn = '%s_ball.npz' % pre; np.savez_compressed(fn, idx=idx, U=loc[U[e]], V=loc[V[e]], root=loc[root], y=loc[y], L=L[idx])
+    print(json.dumps({'set': name, 's': sv, 'm': m, 'ball': {'n': len(idx), 'edges': int(e.sum()), 'file': fn}})); sys.exit(0)
 for y in sorted(set(adj[root])):
     if not a0[y]: continue
     keep = ~br & ~np.unpackbits(PB[y], count=m).astype(bool) & a0; keep[root] = keep[y] = True
