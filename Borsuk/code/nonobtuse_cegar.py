@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""2-level CEGAR: is there a NON-OBTUSE subset S of a vector pool V (all pairwise inner products >= 0) whose orthogonality
+graph is not K-colourable?  Such S on the sphere of radius D/sqrt 2 is a set of diameter D whose diameter graph is its
+orthogonality graph; chi >= n + 2 is a Borsuk counterexample in R^n, and two copies in orthogonal R^a + R^b give the join
+(chi adds).  Level 1 (CaDiCaL, incremental): choose S, killing every stored colouring (each must leave a monochromatic
+orthogonal pair inside S).  Level 2: K-colour G(S); a colouring (extended greedily to V) is added.  Exact integer Gram.
+Usage: nonobtuse_cegar.py POOL K MAXIT [SEED]   POOL: z<n>_<m> (Z^n, entries |x| <= m), d<n> (D_n roots), h4 (600-cell)"""
+import numpy as np, sys, json, time, itertools
+from pysat.solvers import Cadical153
+pool, K, MAXIT = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); seed = int(sys.argv[4]) if len(sys.argv) > 4 else 0
+rng = np.random.default_rng(seed)
+def zpool(n, m):
+    V = [v for v in itertools.product(range(-m, m + 1), repeat=n) if any(v)]
+    # primitive vectors only (one representative per direction, both signs kept)
+    from math import gcd
+    from functools import reduce
+    V = [v for v in V if reduce(gcd, [abs(x) for x in v]) == 1]
+    return np.array(V, np.int64)
+if pool.startswith('z'):
+    n, m = map(int, pool[1:].split('_')); V = zpool(n, m); G = V @ V.T
+elif pool.startswith('d'):
+    n = int(pool[1:]); V = []
+    for i in range(n):
+        for j in range(i + 1, n):
+            for si in (1, -1):
+                for sj in (1, -1):
+                    v = [0] * n; v[i] = si; v[j] = sj; V.append(v)
+    V = np.array(V, np.int64); G = V @ V.T
+else:
+    raise SystemExit('unknown pool')
+N = len(V); nrm = np.diag(G)
+neg = [tuple(map(int, x)) for x in np.argwhere(np.triu(G < 0, 1))]; orth = [tuple(map(int, x)) for x in np.argwhere(np.triu(G == 0, 1))]
+print(json.dumps({'pool': pool, 'K': K, 'N': N, 'neg_pairs': len(neg), 'orth_pairs': len(orth)}), flush=True)
+s1 = Cadical153(); nv = N
+for a, b in neg: s1.add_clause([-(a + 1), -(b + 1)])
+eid = {}
+for t, (a, b) in enumerate(orth):
+    e = N + 1 + t; eid[(a, b)] = e; s1.add_clause([-e, a + 1]); s1.add_clause([-e, b + 1])
+adj = [[] for _ in range(N)]
+for a, b in orth: adj[a].append(b); adj[b].append(a)
+def kcolour(S):
+    idx = {v: i for i, v in enumerate(S)}; s2 = Cadical153()
+    S = [int(v) for v in S]
+    for i in range(len(S)): s2.add_clause([K * i + c + 1 for c in range(K)])
+    E = [(idx[a], idx[b]) for a in S for b in adj[a] if b in idx and idx[a] < idx[b]]
+    for i, j in E:
+        for c in range(K): s2.add_clause([-(K * i + c + 1), -(K * j + c + 1)])
+    if E: s2.add_clause([K * E[0][0] + 1])
+    ok = s2.solve(); col = None
+    if ok:
+        mdl = s2.get_model(); col = {S[i]: next(c for c in range(K) if mdl[K * i + c] > 0) for i in range(len(S))}
+    s2.delete(); return ok, col, len(E)
+def extend(col):
+    c = -np.ones(N, np.int64)
+    for v, k in col.items(): c[v] = k
+    order = rng.permutation(N)
+    for v in order:
+        if c[v] >= 0: continue
+        cnt = np.zeros(K)
+        for w in adj[v]:
+            if c[w] >= 0: cnt[c[w]] += 1
+        c[v] = int(np.argmin(cnt + 0.01 * rng.random(K)))
+    return c
+def add_colouring(c):
+    cl = [int(eid[(a, b)]) for a, b in orth if c[a] == c[b]]
+    s1.add_clause(cl); return len(cl)
+# seed colourings: random greedy
+for r in range(5): add_colouring(extend({}))
+t0 = time.time(); best = 0
+for it in range(MAXIT):
+    if not s1.solve():
+        print(json.dumps({'result': 'NONE', 'iters': it, 'best_S': best, 's': round(time.time() - t0, 1)}), flush=True); break
+    mdl = s1.get_model(); S = [v for v in range(N) if mdl[v] > 0]
+    ok, col, ne = kcolour(S)
+    if not ok:
+        print(json.dumps({'result': 'FOUND', 'iters': it, 'S_size': len(S), 'edges': ne, 's': round(time.time() - t0, 1)}), flush=True)
+        np.save('Borsuk/.scratch/nonobtuse_%s_K%d.npy' % (pool, K), V[S]); break
+    best = max(best, len(S)); add_colouring(extend(col))
+    if it % 200 == 0: print(json.dumps({'it': it, 'S': len(S), 'edges': ne, 's': round(time.time() - t0, 1)}), flush=True)

@@ -15,3 +15,4 @@ Read the row of a dimension n: its link opens the proof or disproof once that di
 | 2026-11-29 11:43 | Created; goal extended from n = 4 to n ∈ {4, 5, 6, 7, 8} (Adrian); each settled dimension needs a Lean-checked proof or disproof |
 | 2026-11-29 13:54 | n = 5–8 status pages: Tolmachev bounds; n = 8 lead ℂP² projectors (R044) |
 | 2026-11-29 15:04 | Rule (Adrian): no approach is dead without a proof; unproven dead ends reopened in all dimensions ([barriers](NOGO.md)) |
+| 2026-11-29 16:12 | n = 8: the ℂP² lead is closed by proof — ℂP² ⊂ ℝ⁸ splits into 9 parts of diameter < √2 (certified, [R045](rounds/R045.md)); n = 8 stays open |

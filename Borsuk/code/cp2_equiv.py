@@ -20,9 +20,10 @@ for t in range(NORB):
     i = int(np.argmin(best)) if t else 0; z = pool[i]; orb = np.array([g @ z for g in G]); Z.append(orb)
     best = np.maximum(best, np.abs(pool @ orb.conj().T).max(1))
 Z = np.concatenate(Z)  # row 9*j + g = G[g] z_j
-test = rnd(PM * N // 2); rho = np.zeros(N)
-for a in range(0, len(test), 1000):
-    O = np.abs(test[a:a + 1000] @ Z.conj().T); j = O.argmax(1); np.maximum.at(rho, j, np.arccos(np.clip(O[np.arange(len(j)), j], 0, 1)))
+test = rnd(PM * N // 2); rho = np.zeros(N); Zh = Z.conj().T.astype(np.complex64)
+for a in range(0, len(test), 200):
+    O = np.abs(test[a:a + 200].astype(np.complex64) @ Zh); j = O.argmax(1); np.maximum.at(rho, j, np.arccos(np.clip(O[np.arange(len(j)), j].astype(np.float64), 0, 1)))
+del test, Zh
 rho *= INFL
 ov = np.abs(Z @ s0.conj()) ** 2; cand = np.nonzero(ov >= T0)[0]; C = len(cand); idx = -np.ones(N, np.int64); idx[cand] = np.arange(C)
 orbits = [[int(idx[9 * j + g]) + 1 for g in range(9) if idx[9 * j + g] >= 0] for j in range(NORB)]
@@ -51,5 +52,5 @@ print(json.dumps({'result': res, 'sat_s': round(time.time() - t1, 1)}), flush=Tr
 if res == 'SAT':
     lits = [int(x) for l in out.split('\n') if l.startswith('v') for x in l.split()[1:]]
     A0 = cand[[l - 1 for l in lits if l > 0]]
-    np.save('Borsuk/.scratch/equiv_A0_%d_%d.npy' % (NORB, seed), np.c_[Z[A0].real, Z[A0].imag, rho[A0], ov[A0]])
+    np.savez('Borsuk/.scratch/equiv_%d_%d_%s.npz' % (NORB, seed, INFL), Z=Z, rho=rho, A0=A0, infl=INFL)
     print(json.dumps({'A0': len(A0), 'ov_min': round(float(ov[A0].min()), 4)}), flush=True)

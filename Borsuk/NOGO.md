@@ -11,6 +11,7 @@ Rule (Adrian, 29 Nov 2026): no approach is dead without a proof. A node is dead 
 - D2 (part) — ℤ⁴ (s ≤ 24), D4 (s ≤ 32), A4 (s ≤ 12), A4* (scaled ×5, s ≤ 300) — R005.
 - Outer bodies — β₅(H(1,0,0,0)) ≥ 0.9849 and β₅(H(0.8,0,0,0)) ≥ 0.9899 (exact points, DRAT): a 5-part proof cannot use the outer body H(u) alone with more than 1–2 % margin — R006, R040.
 - Merging lemma as stated (6 convex pieces → 5) — 23–27-point diameter-1 sets have unit pairs across all 15 piece pairs — R028.
+- Q1, Q2 (n = 8) — the ℂP² projector set {uu*} ⊂ trace-one Herm₃ ≅ ℝ⁸ splits into 9 parts of diameter < √2 (certificate Borsuk/certs/cp2_9part, interval cell radii + exact pair check), so neither ℂP² nor any subset of it is a counterexample; χ(O(ℂ³)) ≤ 9 — R045.
 
 ## Open: unproven verdicts (reopened 29 Nov 2026, revisit first)
 - P5 — Tolmachev's outer bodies H(u) to 5 parts: called "beyond reach" (4–5-contact normal forms, 6–10 parameters), never shown impossible — R003, R006.
@@ -26,4 +27,4 @@ Rule (Adrian, 29 Nov 2026): no approach is dead without a proof. A node is dead 
 - D1 — the LENS_TIME thresholds, H4 orbit unions and 2-level searches on 300–14,400-point local sets: solver stalls, not refutations — R005, R043.
 - D2 — larger lattice regions (A4 at s ≥ 14 stalls) — R005.
 - Fans and trees — sampled fan values are 3–4 % optimistic; root best fan on H(0.3,1,1,1) is the central simplex fan (1.029 = √(10ρ/3)); rigorous support and pin trees did not converge from it (empirical) — R040–R042.
-- n = 8, finite subsets of ℂP² — a counterexample needs an orthogonality graph with χ ≥ 10; lines of ℤ[ω]-vectors with entry norm ≤ 1, 3, 4 give χ = 4, ≤ 5, ≤ 5; larger and other sets untested — R045.
+- n = 8, other continua — supersets, deformations and unions of ℂP² (its 9-partition has angle slack only 0.002 rad at N = 9,000), other SU(3)/SO(n) orbits, projections of ℝP³ ⊂ ℝ⁹ to ℝ⁸: untested — R045.

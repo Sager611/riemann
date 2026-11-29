@@ -44,9 +44,10 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 ## n = 5–8 (goal extended 29 Nov; status pages Borsuk/dims/)
 | id | node | status | rank | rounds |
 |---|---|---|---|---|
-| Q1 | n = 8 disproof: ℂP² projector continuum in trace-one Herm₃ ≅ ℝ⁸ has no admissible map ℂP² → Δ⁸ (complex OpenAI argument) | active | 3×5 | R044, R045 |
-| Q2 | n = 8 finite disproof: finite subset of ℂP² with orthogonality graph χ ≥ 10 (Lean-checkable by SAT) | open | 1×5 | R045 |
-| Q3 | n = 8 existence test for Q1: explicit 9-part partition of ℂP² with positive margin (kills Q1 for this set only) | active | 3×3 | R045 |
+| Q1 | n = 8 disproof: ℂP² projector continuum in trace-one Herm₃ ≅ ℝ⁸ has no admissible map ℂP² → Δ⁸ (complex OpenAI argument) | dead (proven: certified 9-partition) | – | R044, R045 |
+| Q2 | n = 8 finite disproof: finite subset of ℂP² with orthogonality graph χ ≥ 10 (Lean-checkable by SAT) | dead (proven by Q3: χ(O(ℂ³)) ≤ 9) | – | R045 |
+| Q3 | n = 8 existence test for Q1: explicit 9-part partition of ℂP² with positive margin (kills Q1 for this set only) | done: certified (certs/cp2_9part) | – | R045 |
+| Q5 | n = 8: supersets, deformations, unions of ℂP²; other orbits (SU(3) flags, SO(3) harmonics); ℝP³ ⊂ ℝ⁹ projected to ℝ⁸ | open | 2×5 | R045 |
 | Q4 | n = 5–7: Weyl-orbit subsets (A_n, B_n, D_n, E6, E7) by lens SAT, as D1 | open | 1×5 | |
 
 ## Rounds
@@ -96,3 +97,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R042 | witness count at the crux | fans need ≈ 10 exact pins (|Y| = 17: 0.98 certified); pins at r = 0.04 cost 0.02; pin trees ≳ 600^10 leaves |
 | R043 | 6-chromatic orthogonality core | 63 vectors of H4:01, χ ≥ 6 (DRAT, exact Z[φ]); rigid (rank 4n−10), no deformation to a Borsuk set; D1: 65/247 dead |
 | R044 | goal n ∈ {4..8}; ℂP² projectors for n = 8 | equality support complexes exist (Kühnel ℂP²₉); Hesse SIC partition critical; net margins ℂP² 0.154 → 0.119 (ℝP³ 0.079 → 0.041) |
+| R045 | ℂP² 9-partition; rule: no dead end without proof | H-equivariant SAT + interval cell radii + exact pair check: ℂP² ⊂ ℝ⁸ splits into 9 parts of diameter < √2 (Q1, Q2 dead by proof; χ(O(ℂ³)) ≤ 9); unproven dead ends reopened |
