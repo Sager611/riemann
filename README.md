@@ -8,6 +8,7 @@
         <li>Levent Alpöge: RH and GRH for Dirichlet L-functions, formalized in Lean 4 (<a href="https://alpo.ge/remark.pdf">note</a>, <a href="https://alpo.ge/lean.tar.gz.part01">Lean archive</a>, parts 01–14)</li>
         <li>Alessandro Masullo: GRH for the Hecke L-functions of every number field (<a href="https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf">The Music of the Primes</a>, <a href="https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/">announcement</a>)</li>
       </ul>
+      Since the search for RH is complete, this project now focuses on deepening the side discoveries that resulted from my month of auto-research.
     </td>
   </tr>
 </table>
