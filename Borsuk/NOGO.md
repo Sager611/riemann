@@ -8,7 +8,7 @@ Rule (Adrian, 29 Nov 2026): no approach is dead without a proof. A node is dead 
 - D3 — two-distance sets in ℝ⁴ have ≤ 10 points (g(4) = 10, Szöllősi–Östergård arXiv:1804.06040) and every 6-critical ℝ⁴ diameter graph has ≥ 11 vertices (L4: Gallai + L1–L3) — R001, R002.
 - D7 (part) — the 11-vertex Mycielskian M(K₅) is not an ℝ⁴ diameter graph — R006.
 - D1 (part) — orbit subsets with diametral angle < 90° (Kupavskii Thm 2) or = 90° (Lemma N, Borsuk/notes/p19_orthogonality.md) are not counterexamples; every threshold of every single orbit (regular and uniform 4-polytopes of the A4, B4, F4, H4 families, root systems) has a 5-colourable diameter graph (the last four, at 120°: whole-orbit colourings, Borsuk/certs/d1_120) — R005, R041, R043, R047, R048.
-- D2 (part) — ℤ⁴ (s ≤ 24), D4 (s ≤ 32), A4 (s ≤ 12), A4* (scaled ×5, s ≤ 300) — R005.
+- D2 (part) — ℤ⁴ and D4 (s ≤ 40), A4 (s ≤ 24), A4* (scaled ×5, s ≤ 300): no subset of squared diameter s is a counterexample — R005, R049.
 - Outer bodies — β₅(H(1,0,0,0)) ≥ 0.9849 and β₅(H(0.8,0,0,0)) ≥ 0.9899 (exact points, DRAT): a 5-part proof cannot use the outer body H(u) alone with more than 1–2 % margin — R006, R040.
 - Merging lemma as stated (6 convex pieces → 5) — 23–27-point diameter-1 sets have unit pairs across all 15 piece pairs — R028.
 - D4b (radius = D/√2) — finite sets on a sphere of radius D/√2 in ℝ⁴ split into 4 parts (Lemma N′, Borsuk/notes/p20_nonobtuse.md); radius > D/√2: Kupavskii Thm 2 — R041, R046.
@@ -28,7 +28,7 @@ Rule (Adrian, 29 Nov 2026): no approach is dead without a proof. A node is dead 
 - D7 — 6-critical graphs on ≥ 12 vertices: not enumerated — R006.
 - D9 — multistart optimisation of β₅/diam peaks at 0.913 (local search only) — R004.
 - D1 — unions of orbits and other point sets; continuum colourings of S³ avoiding one angle (R048) — R005, R043, R048.
-- D2 — larger lattice regions (A4 at s ≥ 14 stalls) — R005.
+- D2 — larger s (A4 from s = 26; lattice subsets become as general as finite sets as s grows) — R005, R049.
 - Fans and trees — sampled fan values are 3–4 % optimistic; root best fan on H(0.3,1,1,1) is the central simplex fan (1.029 = √(10ρ/3)); rigorous support and pin trees did not converge from it (empirical) — R040–R042.
 - Q6 (n = 5–8) — non-obtuse finite sets with χ ≥ n + 2 (90° class): D5, E6 roots exhaustively negative; larger pools running — R046.
 - n = 8, other continua — supersets, deformations and unions of ℂP² (its 9-partition has angle slack only 0.002 rad at N = 9,000), other SU(3)/SO(n) orbits, projections of ℝP³ ⊂ ℝ⁹ to ℝ⁸: untested — R045.

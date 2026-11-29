@@ -19,3 +19,4 @@ Read the row of a dimension n: its link opens the proof or disproof once that di
 | 2026-11-29 16:58 | n = 4: finite sets on a sphere of radius diam/√2 split into 4 parts (Lemma N′, [R046](rounds/R046.md)); n = 5–8: the 90° class opened as an exact, Lean-checkable route |
 | 2026-11-29 18:50 | n = 4–8: spherical sets lift to non-obtuse sets one dimension up; Weyl-orbit sweeps in ℝ⁵, ℝ⁶ find no counterexample; four 120° H4 thresholds in long SAT runs ([R047](rounds/R047.md)) |
 | 2026-11-29 19:46 | n = 4: no subset of any single Weyl orbit in ℝ⁴ is a counterexample (all thresholds resolved, [R048](rounds/R048.md)) |
+| 2026-11-29 21:43 | n = 4: lattice subsets of ℤ⁴, D4 (squared diameter ≤ 40) and A4 (≤ 24) are not counterexamples ([R049](rounds/R049.md)) |

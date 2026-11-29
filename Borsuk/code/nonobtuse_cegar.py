@@ -29,7 +29,28 @@ def orbit(v, signs, perm=True):
             if signs == 'none' and any(g < 0 for g in sg): continue
             out.add(tuple(x * g for x, g in zip(pm, sg)))
     return np.array(sorted(out), np.int64)
-if ':' in pool and not pool.startswith('tri120'):
+FORCE0 = None
+if pool.startswith('latlens:'):
+    # lens of a lattice threshold: points within sqrt s of the origin and of y (|y|^2 = s); S must contain 0 and y
+    _, lat, s_, ys = pool.split(':'); s_ = int(s_); y = np.array([int(x) for x in ys.split(',')]); R = int(np.floor(np.sqrt(s_))) + 1; P = []
+    for v in itertools.product(range(-R, R + 1), repeat=4):
+        w = np.array(v if lat in ('Z4', 'D4') else (*v, -sum(v)))
+        if lat == 'D4' and sum(v) % 2: continue
+        if lat == 'A4s' and len({x % 5 for x in w}) != 1: continue
+        if w @ w <= s_ and (w - y) @ (w - y) <= s_: P.append(tuple(w))
+    V = np.array(P, np.int64); Gm = V @ V.T; nr = np.diag(Gm); G = -(nr[:, None] + nr[None, :] - 2 * Gm); THR = -s_
+    FORCE0 = [int(np.flatnonzero((V == 0).all(1))[0]), int(np.flatnonzero((V == y).all(1))[0])]
+elif pool.startswith('lat:'):
+    # lattice subsets of squared diameter s: WLOG (translation) containing the origin, inside B(0, sqrt s); G = -D, THR = -s
+    _, lat, s_ = pool.split(':'); s_ = int(s_); R = int(np.floor(np.sqrt(s_))) + 1; P = []
+    for v in itertools.product(range(-R, R + 1), repeat=4):
+        w = v if lat in ('Z4', 'D4') else (*v, -sum(v))
+        if lat == 'D4' and sum(v) % 2: continue
+        if lat == 'A4s' and len({x % 5 for x in w}) != 1: continue
+        if sum(x * x for x in w) <= s_: P.append(w)
+    V = np.array(P, np.int64); Gm = V @ V.T; nr = np.diag(Gm); G = -(nr[:, None] + nr[None, :] - 2 * Gm); THR = -s_
+    FORCE0 = [int(np.flatnonzero((V == 0).all(1))[0])]
+elif ':' in pool and not pool.startswith('tri120'):
     kind, vec = pool.split(':'); v = [int(x) for x in vec.split(',')]
     V = orbit(v, 'all' if kind[0] == 'b' else ('even' if kind[0] == 'd' else 'none')); G = V @ V.T
 elif pool.startswith('z'):
@@ -92,6 +113,8 @@ print(json.dumps({'pool': pool, 'K': K, 'THR': THR, 'N': N, 'neg_pairs': len(neg
 s1 = Cadical153(); nv = N
 for a, b in neg: s1.add_clause([-(a + 1), -(b + 1)])
 eid = {}
+if FORCE0 is not None:
+    for f0 in FORCE0: s1.add_clause([f0 + 1])
 for t, (a, b) in enumerate(orth):
     e = N + 1 + t; eid[(a, b)] = e; s1.add_clause([-e, a + 1]); s1.add_clause([-e, b + 1])
 adj = [[] for _ in range(N)]

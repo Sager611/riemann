@@ -8,7 +8,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 |---|---|---|---|---|
 | D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | single orbits dead (proven, R048); unions open | 1×5 | R005, R041, R043, R047, R048 |
 | D13 | all finite spherical sets in ℝ⁴ (r < D/√2): closed 5-colourings of S³ avoiding one angle window, certified like ℂP² | open | 2×4 | R048 |
-| D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | open (reopened; small s proven) | 2×5 | R005 |
+| D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | active: ℤ⁴, D4 s ≤ 40 and A4 s ≤ 24 dead (proven, R049) | 1×5 | R005, R049 |
 | D3 | two-distance sets (≤ 10 points) | dead | – | R001, R002 |
 | D4a | spherical sets, circumradius > D/√2 | dead | – | R001 |
 | D4b | spherical sets, circumradius ≤ D/√2 | = D/√2 dead (proven, Lemma N′); < D/√2 open | 2×5 | R006, R041, R046 |
@@ -103,3 +103,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R046 | non-obtuse sets, 90° class | Lemma N′: c(4) = 4 (ℝ⁴ ⊕ ℝ⁴ joins dead); Lemma K; CEGAR over root systems: D5, E6 negative; projected ℝP³ numerically easy |
 | R047 | lift lemma; orbit sweeps ℝ⁵–ℝ⁸; 120° lenses | spherical sets = non-obtuse lifts (c(5) = 5 would settle spherical ℝ⁴); H4:012 at 120° dead (54 lenses); B5/D5/B6/D6/E6/E7 pools negative; four 120° thresholds in long SAT |
 | R048 | D1 single orbits finished | last four 120° H4 thresholds 5-coloured on the whole orbit (tabu; nearest-600-cell-vertex quotient for H4:0123); certs/d1_120 |
+| R049 | lattice thresholds | whole-pool 5-colourings (ℤ⁴, D4 to s = 40) and lens CEGAR (A4 s = 6, 14, 16, 24); the old A4 s = 14 stall closes in seconds |
