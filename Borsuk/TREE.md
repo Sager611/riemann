@@ -79,3 +79,4 @@ Status: open | active | dead (one line in NOGO.md). Rank = chance × payoff (1�
 | R033 | P14': slab trees | convex support-value case splits; sampled tree at H(0.8,0,0,0): 121 leaves after 250 nodes; single fans fail above ρ ≈ 0.31 |
 | R034 | P15: contact-simplex witnesses | extra contact points P₄, P₅ ∈ X bring every tested body below 1 (regular Δ₀: β₅ ≈ 0.89; random: 0.94–0.96; d₀ = 3 thinnest) |
 | R035 | crux; constant-width trees | crux ρ ≈ 1/3: no fixed partition (Ω₃ ≈ 1.0), single crux sets easy (< 0.9); support-interval trees ≥ 900 leaves per body, unfinished |
+| R036 | spherical partitions; random rotations; H4 subsets | no S³ 5-partition below 131.81° found; random apex-0 fans fail on 9–25% of rotations for crux sets; lean CEGAR on 247 open H4 thresholds started |
