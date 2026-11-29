@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-11-29 11:55
+UTC: 2026-11-29 15:10
 Node: goal extended to n ∈ {4,…,8} (Borsuk/PROGRESS.md); n = 8 lead: OpenAI-type projector continuum ℂP² ⊂ Herm₀(3) ≅ ℝ⁸; n = 4: D1 lens SAT running
-Last round: R043 (63-vector 6-chromatic orthogonality core, rigid)
+Last round: R044 (goal n ∈ {4..8}; ℂP² projector lead for n = 8)
 Next: scouts on OpenAI #156 (construction, Thm 6.5, Lean file) and on b(5)–b(8); test whether ℂP² (n = 8) or other projector/Grassmannian continua (n = 5–8) carry the topological obstruction
 
 ## Decisions
