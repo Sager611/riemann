@@ -8,8 +8,11 @@ Usage: nonobtuse_cegar.py POOL K MAXIT [SEED] [FREE]   POOL: z<n>_<m> (Z^n, entr
 FREE = m forbids orthogonal m-cliques in S (sound when an m-clique forces chi <= K, e.g. m = n - 1: lemma in R046)."""
 import numpy as np, sys, json, time, itertools
 from pysat.solvers import Cadical153
+sys.path.insert(0, 'Borsuk/code')
+from tabu import colour_tabu
 pool, K, MAXIT = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); seed = int(sys.argv[4]) if len(sys.argv) > 4 else 0
 FREE = int(sys.argv[5]) if len(sys.argv) > 5 else 0
+THR = int(sys.argv[6]) if len(sys.argv) > 6 else 0   # diametral inner product (0: non-obtuse sets; < 0: spherical orbit at angle > 90 deg)
 rng = np.random.default_rng(seed)
 def zpool(n, m):
     V = [v for v in itertools.product(range(-m, m + 1), repeat=n) if any(v)]
@@ -18,7 +21,18 @@ def zpool(n, m):
     from functools import reduce
     V = [v for v in V if reduce(gcd, [abs(x) for x in v]) == 1]
     return np.array(V, np.int64)
-if pool.startswith('z'):
+def orbit(v, signs, perm=True):
+    out = set()
+    for pm in (set(itertools.permutations(v)) if perm else [tuple(v)]):
+        for sg in itertools.product((1, -1), repeat=len(v)):
+            if signs == 'even' and sum(1 for x, g in zip(pm, sg) if x != 0 and g < 0) % 2: continue
+            if signs == 'none' and any(g < 0 for g in sg): continue
+            out.add(tuple(x * g for x, g in zip(pm, sg)))
+    return np.array(sorted(out), np.int64)
+if ':' in pool:
+    kind, vec = pool.split(':'); v = [int(x) for x in vec.split(',')]
+    V = orbit(v, 'all' if kind[0] == 'b' else ('even' if kind[0] == 'd' else 'none')); G = V @ V.T
+elif pool.startswith('z'):
     n, m = map(int, pool[1:].split('_')); V = zpool(n, m); G = V @ V.T
 elif pool.startswith('d'):
     n = int(pool[1:]); V = []
@@ -51,8 +65,8 @@ elif pool in ('e8', 'e7', 'e6', 'e8s2'):
 else:
     raise SystemExit('unknown pool')
 N = len(V); nrm = np.diag(G)
-neg = [tuple(map(int, x)) for x in np.argwhere(np.triu(G < 0, 1))]; orth = [tuple(map(int, x)) for x in np.argwhere(np.triu(G == 0, 1))]
-print(json.dumps({'pool': pool, 'K': K, 'N': N, 'neg_pairs': len(neg), 'orth_pairs': len(orth)}), flush=True)
+neg = [tuple(map(int, x)) for x in np.argwhere(np.triu(G < THR, 1))]; orth = [tuple(map(int, x)) for x in np.argwhere(np.triu(G == THR, 1))]
+print(json.dumps({'pool': pool, 'K': K, 'THR': THR, 'N': N, 'neg_pairs': len(neg), 'orth_pairs': len(orth)}), flush=True)
 s1 = Cadical153(); nv = N
 for a, b in neg: s1.add_clause([-(a + 1), -(b + 1)])
 eid = {}
@@ -65,6 +79,7 @@ if FREE >= 3:
     aset = [set(x) for x in adj]
     def ext(cl, cand):
         global nfree
+        if nfree >= 300000: return   # forbidding cliques is optional pruning; cap the enumeration
         if len(cl) == FREE:
             s1.add_clause([-(v + 1) for v in cl]); nfree += 1; return
         for w in sorted(cand):
@@ -94,11 +109,17 @@ def extend(col):
             if c[w] >= 0: cnt[c[w]] += 1
         c[v] = int(np.argmin(cnt + 0.01 * rng.random(K)))
     return c
+UO = np.array([a for a, b in orth], np.int32); VO = np.array([b for a, b in orth], np.int32)
+def tabu_extend(col, S):
+    c0 = extend(col); fr = np.zeros(N, np.int32); fr[list(S)] = 1
+    if len(UO) == 0: return c0
+    c, conf = colour_tabu(N, UO, VO, K, iters=30000, seed=int(rng.integers(1 << 30)), init=c0.astype(np.int32), frozen=fr)
+    return np.asarray(c, np.int64)
 def add_colouring(c):
     cl = [int(eid[(a, b)]) for a, b in orth if c[a] == c[b]]
     s1.add_clause(cl); return len(cl)
 # seed colourings: random greedy
-for r in range(5): add_colouring(extend({}))
+for r in range(5): add_colouring(tabu_extend({}, []))
 t0 = time.time(); best = 0
 for it in range(MAXIT):
     if not s1.solve():
@@ -107,6 +128,6 @@ for it in range(MAXIT):
     ok, col, ne = kcolour(S)
     if not ok:
         print(json.dumps({'result': 'FOUND', 'iters': it, 'S_size': len(S), 'edges': ne, 's': round(time.time() - t0, 1)}), flush=True)
-        np.save('Borsuk/.scratch/nonobtuse_%s_K%d.npy' % (pool, K), V[S]); break
-    best = max(best, len(S)); add_colouring(extend(col))
+        np.save('Borsuk/.scratch/nonobtuse_%s_K%d_T%d.npy' % (pool.replace(':', '_').replace(',', ''), K, THR), V[S]); break
+    best = max(best, len(S)); add_colouring(tabu_extend(col, S))
     if it % 200 == 0: print(json.dumps({'it': it, 'S': len(S), 'edges': ne, 's': round(time.time() - t0, 1)}), flush=True)

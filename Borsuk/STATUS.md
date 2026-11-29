@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-11-29 16:58
+UTC: 2026-11-29 18:50
 Node: Q6 (90° class: non-obtuse sets with χ ≥ n + 2, n = 5–8; exact and Lean-checkable if found); n = 4: D1 lens SAT running; reopened nodes queued
-Last round: R046 (non-obtuse sets: c(4) = 4; 90° class for n = 5–8)
+Last round: R047 (lift lemma; orbit sweeps ℝ⁵–ℝ⁸; 120° lenses)
 Next: Q6 CEGAR on ℤ⁵, E7, E8 pools and larger orbits; upper-bound proof attempts for c(5); then reopened n = 4 nodes (P5 outer bodies, D1 remainders)
 
 ## Decisions

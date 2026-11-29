@@ -17,3 +17,4 @@ Read the row of a dimension n: its link opens the proof or disproof once that di
 | 2026-11-29 15:04 | Rule (Adrian): no approach is dead without a proof; unproven dead ends reopened in all dimensions ([barriers](NOGO.md)) |
 | 2026-11-29 16:12 | n = 8: the ℂP² lead is closed by proof — ℂP² ⊂ ℝ⁸ splits into 9 parts of diameter < √2 (certified, [R045](rounds/R045.md)); n = 8 stays open |
 | 2026-11-29 16:58 | n = 4: finite sets on a sphere of radius diam/√2 split into 4 parts (Lemma N′, [R046](rounds/R046.md)); n = 5–8: the 90° class opened as an exact, Lean-checkable route |
+| 2026-11-29 18:50 | n = 4–8: spherical sets lift to non-obtuse sets one dimension up; Weyl-orbit sweeps in ℝ⁵, ℝ⁶ find no counterexample; four 120° H4 thresholds in long SAT runs ([R047](rounds/R047.md)) |

@@ -100,3 +100,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R044 | goal n ∈ {4..8}; ℂP² projectors for n = 8 | equality support complexes exist (Kühnel ℂP²₉); Hesse SIC partition critical; net margins ℂP² 0.154 → 0.119 (ℝP³ 0.079 → 0.041) |
 | R045 | ℂP² 9-partition; rule: no dead end without proof | H-equivariant SAT + interval cell radii + exact pair check: ℂP² ⊂ ℝ⁸ splits into 9 parts of diameter < √2 (Q1, Q2 dead by proof; χ(O(ℂ³)) ≤ 9); unproven dead ends reopened |
 | R046 | non-obtuse sets, 90° class | Lemma N′: c(4) = 4 (ℝ⁴ ⊕ ℝ⁴ joins dead); Lemma K; CEGAR over root systems: D5, E6 negative; projected ℝP³ numerically easy |
+| R047 | lift lemma; orbit sweeps ℝ⁵–ℝ⁸; 120° lenses | spherical sets = non-obtuse lifts (c(5) = 5 would settle spherical ℝ⁴); H4:012 at 120° dead (54 lenses); B5/D5/B6/D6/E6/E7 pools negative; four 120° thresholds in long SAT |
