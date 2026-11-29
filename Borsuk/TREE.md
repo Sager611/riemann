@@ -82,6 +82,7 @@ Status: open | active | dead (one line in NOGO.md). Rank = chance × payoff (1�
 | R036 | spherical partitions; random rotations; H4 subsets | no S³ 5-partition below 131.81° found; random apex-0 fans fail on 9–25% of rotations for crux sets; lean CEGAR on 247 open H4 thresholds started |
 | R037 | tree sizes; boundary colouring | ≥ 2,000 sampled leaves per exact body; Lemma B (boundary colouring), singular-point reformulation; crux structure lemmas |
 | R038 | census with contact witnesses | rigorous cert3; with exact P₄, P₅ the sampled trees close with 1–15 leaves; the cost sits in the crux family (d₀ = 2, small h) |
+| R043 | 6-chromatic orthogonality core | 63 vectors of H4:01, χ ≥ 6 (DRAT, exact Z[φ]); rigid (rank 4n−10), no deformation to a Borsuk set; D1: 65/247 dead |
 | R042 | witness count at the crux | fans need ≈ 10 exact pins (|Y| = 17: 0.98 certified); pins at r = 0.04 cost 0.02; pin trees ≳ 600^10 leaves |
 | R041 | sets on spheres, 90° | Lemma N: non-obtuse orthogonality graphs in ℝ⁴ are 5-colourable; H4:01 hemisphere orthogonality graph χ ≥ 6 (DRAT); 90° and Kupavskii D1 thresholds dead |
 | R040 | accurate fan evaluation (cert4) | sampled fan values 3–4 % optimistic; root best fan = central simplex √(10ρ/3); sampled trees meaningless; rigorous trees do not converge |

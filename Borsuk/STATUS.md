@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-11-29 10:30
+UTC: 2026-11-29 11:40
 Node: D1 counterexample search on sets on spheres (Lemma N at 90°; local SAT for diametral angles 90°–131.8°); P18 proof side parked (root fans = central simplex)
-Last round: R042 (witness count at the crux)
+Last round: R043 (63-vector 6-chromatic orthogonality core, rigid)
 Next: finish the D1 lens SAT over all open orbit thresholds (Borsuk/code/d1_local_sat2.py under Borsuk/code/d1_drv.sh; 61 of 247 resolved, all dead so far); then new counterexample families (two-orbit unions) or the spherical case θ ∈ (90°, 131.8°) by proof
 
 ## Decisions
