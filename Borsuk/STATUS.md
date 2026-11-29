@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-11-28 23:37
-Node: P15 + P16: contact-simplex normal form with constant-width support-interval trees; the crux is ρ ≈ 1/3 with a near-great-circle unit triangle
-Last round: R035 (no fixed partition at the crux; single crux sets easy; trees ≥ 900 leaves per body)
-Next: finish sampled trees (Borsuk/.scratch/cwt_*.out) for sizes; better split rule (lookahead over several critical pairs); leaf partitions beyond fans; then rigorous interval cert2 + tree verifier
+UTC: 2026-11-29 01:27
+Node: (a) counterexample search on 237 open H4/F4 orbit thresholds (Borsuk/code/d1_lean.py, 4 workers); (b) crux ρ ≈ 1/3: random apex-0 fans fail on 9–25% of rotations for crux sets, no rigorous bound; trees ≥ 2,000 leaves per body
+Last round: R036 (no S³ 5-partition below 131.81°; random rotations; lean CEGAR started); notes p15_normal_form.md, p16_boundary_colouring.md
+Next: collect d1_lean results; a rigorous bound on bad rotations via the C^{1,1} support function (Hess h ∈ [0, I]) and the danger set; or a structural lemma for bodies containing a unit equilateral triangle on a great circle
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
