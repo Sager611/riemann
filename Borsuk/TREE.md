@@ -81,3 +81,4 @@ Status: open | active | dead (one line in NOGO.md). Rank = chance × payoff (1�
 | R035 | crux; constant-width trees | crux ρ ≈ 1/3: no fixed partition (Ω₃ ≈ 1.0), single crux sets easy (< 0.9); support-interval trees ≥ 900 leaves per body, unfinished |
 | R036 | spherical partitions; random rotations; H4 subsets | no S³ 5-partition below 131.81° found; random apex-0 fans fail on 9–25% of rotations for crux sets; lean CEGAR on 247 open H4 thresholds started |
 | R037 | tree sizes; boundary colouring | ≥ 2,000 sampled leaves per exact body; Lemma B (boundary colouring), singular-point reformulation; crux structure lemmas |
+| R038 | census with contact witnesses | rigorous cert3; with exact P₄, P₅ the sampled trees close with 1–15 leaves; the cost sits in the crux family (d₀ = 2, small h) |

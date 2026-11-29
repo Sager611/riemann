@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-11-29 01:27
-Node: (a) counterexample search on 237 open H4/F4 orbit thresholds (Borsuk/code/d1_lean.py, 4 workers); (b) crux ρ ≈ 1/3: random apex-0 fans fail on 9–25% of rotations for crux sets, no rigorous bound; trees ≥ 2,000 leaves per body
-Last round: R036 (no S³ 5-partition below 131.81°; random rotations; lean CEGAR started); notes p15_normal_form.md, p16_boundary_colouring.md
-Next: collect d1_lean results; a rigorous bound on bad rotations via the C^{1,1} support function (Hess h ∈ [0, I]) and the danger set; or a structural lemma for bodies containing a unit equilateral triangle on a great circle
+UTC: 2026-11-29 02:45
+Node: P15+P16 trees with contact witnesses (generic configurations: 1–15 sampled leaves); rigorous leaf checker cert3.c; crux family d₀ = 2 / small h is the cost driver
+Last round: R038 (census; cert3)
+Next: constrained configuration sampler; witness cells instead of exact points; d₀ = 2 trees over ρ ∈ [0.30, 1/3]; then the rigorous pipeline (u-box enclosures, tree certificate format, verifier)
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -28,3 +28,4 @@ Next: collect d1_lean results; a rigorous bound on bad rotations via the C^{1,1}
 - 2026-11-28 18:27 P14 is the main line: multi-fan certificates are finite, use diam X = 1, and need no extra contact parameters beyond Tolmachev's 4.
 - 2026-11-28 20:31 Main line switched to P14' (slab trees): certificates are trees of exact halfspaces with cert2-verified leaves — no zone discretisation and no SAT needed.
 - 2026-11-28 22:00 Main line switched to P15: the full contact simplex of the ABPR descent gives extra points of X; proof of the strengthened normal form is a few lines on top of Tolmachev's Lemma triangle.
+- 2026-11-29 02:45 Main line: P15 contact-simplex witnesses inside the constant-width trees of P16; the crux family (d₀ = 2, small h) is the cost driver; rigorous leaves via cert3.c.
