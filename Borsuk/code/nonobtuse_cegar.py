@@ -38,13 +38,19 @@ elif pool.startswith('latlens:'):
     # lens of a lattice threshold: points within sqrt s of the origin and of y (|y|^2 = s); S must contain 0 and y
     _, lat, s_, ys = pool.split(':'); s_ = int(s_); y = np.array([int(x) for x in ys.split(',')]); R = int(np.floor(np.sqrt(s_))) + 1; P = []
     dim = 4 if lat in ('A4', 'A4s') else (8 if lat == 'E8' else int(lat[1:]))
-    for v in itertools.product(range(-R, R + 1), repeat=dim):
-        w = np.array(v if lat[0] in 'ZD' else (*v, -sum(v)))
-        if lat[0] == 'D' and sum(v) % 2: continue
-        if lat == 'A4s' and len({x % 5 for x in w}) != 1: continue
-        if lat == 'E8' and not ((all(x % 2 == 0 for x in w) or all(x % 2 for x in w)) and sum(w) % 4 == 0): continue
-        if w @ w <= s_ and (w - y) @ (w - y) <= s_: P.append(tuple(w))
-    V = np.array(P, np.int64); Gm = V @ V.T; nr = np.diag(Gm); G = -(nr[:, None] + nr[None, :] - 2 * Gm); THR = -s_
+    # vectorised enumeration (dim 8: 7^8 grid points), coordinates as int16
+    ax = np.arange(-R, R + 1, dtype=np.int16); W = np.zeros((1, 0), np.int16)
+    for d_ in range(dim):
+        W = np.hstack([np.repeat(W, len(ax), 0), np.tile(ax, len(W))[:, None]])
+        if d_ >= 1:   # prune partial norms
+            W = W[(W.astype(np.int32) ** 2).sum(1) <= s_]
+    if lat in ('A4', 'A4s'): W = np.hstack([W, -W.sum(1, keepdims=True)])
+    Wi = W.astype(np.int64)
+    ok = ((Wi * Wi).sum(1) <= s_) & (((Wi - y) ** 2).sum(1) <= s_)
+    if lat[0] == 'D': ok &= Wi.sum(1) % 2 == 0
+    if lat == 'A4s': ok &= np.all(Wi % 5 == (Wi[:, :1] % 5), axis=1)
+    if lat == 'E8': ok &= (np.all(Wi % 2 == 0, axis=1) | np.all(Wi % 2 == 1, axis=1)) & (Wi.sum(1) % 4 == 0)
+    V = Wi[ok]; Gm = V @ V.T; nr = np.diag(Gm); G = -(nr[:, None] + nr[None, :] - 2 * Gm); THR = -s_
     FORCE0 = [int(np.flatnonzero((V == 0).all(1))[0]), int(np.flatnonzero((V == y).all(1))[0])]
     import os as _os2
     if _os2.environ.get('SUBZ') is not None:

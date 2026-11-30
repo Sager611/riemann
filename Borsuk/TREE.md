@@ -8,6 +8,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 |---|---|---|---|---|
 | D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | single orbits dead (proven, R048); unions open | 1×5 | R005, R041, R043, R047, R048 |
 | D13 | all finite spherical sets in ℝ⁴: proven outside the window (90°, 131.81°) (Proposition S); inside, closed 5-colourings of S³ avoiding one angle window or new arguments | open | 2×4 | R048, R051 |
+| D14 | strongly self-dual (ssd) point sets on S^{n−1} (Lovász: χ ≥ n + 1; χ ≥ n + 2 = counterexample): generator ssd_flow.py (r_in = c ⟺ antipodal deep-hole covering) | open: 172 (n = 4) and 87 (n = 5) numerical ssd sets, χ ≤ n + 1 | 2×3 | R054 |
 | D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | active: ℤ⁴, D4 s ≤ 40 and A4 s ≤ 24 dead (proven, R049) | 1×5 | R005, R049 |
 | D3 | two-distance sets (≤ 10 points) | dead | – | R001, R002 |
 | D4a | spherical sets, circumradius > D/√2 | dead | – | R001 |
@@ -108,3 +109,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R051 | spherical window | Proposition S: spherical sets in ℝ⁴ fine for diametral angle ∉ (90°, 131.81°); 120° triangle configurations colourable; CEGAR capped at 4,000 iterations (MAXIT = open) |
 | R052 | CEGAR min-degree; lattices | sound min-degree constraint (seqcounter or lazy cuts); A4 s ≤ 32 and ℤ⁵ s ≤ 11 dead; A4 s = 34 open at the memory cap |
 | R053 | lattices ℝ⁵, ℝ⁶; unions | ℤ⁵ s ≤ 13, D5 s ≤ 12, ℤ⁶ s ≤ 7 dead; 32 of 45 hard unions NONE, 5 open at the cap |
+| R054 | ssd sets; c(5) on ℤ⁵; lift + Lemma K | D14 opened: 259 numerical ssd sets in ℝ⁴, ℝ⁵, none with χ ≥ n + 2; c(5) = 5 on {0, ±1}⁵; spherical sets with a diametral K_n split into n + 1 parts |

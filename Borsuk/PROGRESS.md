@@ -23,3 +23,4 @@ Read the row of a dimension n: its link opens the proof or disproof once that di
 | 2026-11-29 22:40 | n = 5–8: no Jordan-algebra projector set (OpenAI-type) is a counterexample below dimension 9; n = 4: orbit unions and A4 lattice (squared diameter ≤ 32) give none ([R050](rounds/R050.md)) |
 | 2026-11-29 23:58 | n = 4: finite subsets of a sphere split into 5 parts whenever the diametral angle is ≤ 90° or ≥ 131.81° ([R051](rounds/R051.md)) |
 | 2026-11-30 02:31 | n = 5, 6: lattice subsets of ℤ⁵ (squared diameter ≤ 13), D5 (≤ 12), ℤ⁶ (≤ 7) are not counterexamples ([R053](rounds/R053.md)) |
+| 2026-11-30 03:48 | n = 4, 5: 259 strongly self-dual point sets generated numerically, none needs more than n + 1 parts; n = 4: finite subsets of a sphere whose diameter graph contains 4 mutually diametral points split into 5 parts ([R054](rounds/R054.md)) |

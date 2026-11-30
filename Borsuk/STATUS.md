@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-11-30 02:31
+UTC: 2026-11-30 03:48
 Node: n = 4: D1 single orbits closed by proof; next D13 (closed 5-colourings of S³ avoiding one angle) and orbit unions; n = 5–8: Q6 orbit sweeps (ℝ⁶–ℝ⁸ running)
-Last round: R053 (lattices ℝ⁵, ℝ⁶; unions)
+Last round: R054 (ssd point sets D14; c(5) on ℤ⁵; lift + Lemma K)
 Next: lattice pipeline ℤ⁵…D8, E8 (d2_auto); orbit unions 2-level (MAXIT 4000); Q6 n = 8 shells; D13 window (90°, 131.81°): arguments for triangle-free (θ > 120°) and 120° configurations
 
 ## Decisions
@@ -39,3 +39,4 @@ Next: lattice pipeline ℤ⁵…D8, E8 (d2_auto); orbit unions 2-level (MAXIT 40
 - 2026-11-29 16:58 Q6 opened: the 90° class (non-obtuse sets) is the one finite family where a counterexample is exact and SAT/Lean-checkable; c(4) = 4 proven (Lemma N′), so n = 5–8 need an irreducible set with excess 2.
 - 2026-11-29 19:46 D1: whole-orbit colourings (and quotient colourings via a smaller orbit) replace lens SAT for vertex-transitive orbits; lens graphs were harder for both tabu and kissat.
 - 2026-11-29 22:50 Lean: even a core-only file (`example : 2 + 2 = 4 := by decide`) peaks at 352 MB RSS under memcap (mmapped Init oleans), `import Std.Tactic.BVDecide.LRAT.Checker` at 399 MB; the Lean check of a settlement (Adrian: settled means Lean-checked) will run through `.scratch/lean4/leanrun.sh` for that check only, with Lean core's verified LRAT checker (`Std.Tactic.BVDecide.LRAT.check_sound`); no Lean runs before a candidate exists.
+- 2026-11-30 03:48 D14 opened: strongly self-dual point sets (Lovász 1983) are the extremal spherical family with χ ≥ n + 1 forced by topology; they are generated numerically (ssd_flow.py) and screened for χ ≥ n + 2 before any exact certification.
