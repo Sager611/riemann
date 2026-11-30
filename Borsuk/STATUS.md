@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-11-30 21:52
+UTC: 2026-11-30 23:47
 Node: n = 4: D1 single orbits closed by proof; next D13 (closed 5-colourings of S³ avoiding one angle) and orbit unions; n = 5–8: Q6 orbit sweeps (ℝ⁶–ℝ⁸ running)
-Last round: R062 (icosian windows closed; angle graphs; ℤ⁶)
+Last round: R063 (lattices to s = 50; icosian window 5)
 Next: E8 second shell at 120°/104.48°/90° and E8 lattice s = 16 (running); icosian window (2.0, 1.6); c(5) dense-triangle and triangle-free cases (theory)
 
 ## Decisions
