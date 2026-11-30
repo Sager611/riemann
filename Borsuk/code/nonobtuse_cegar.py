@@ -30,7 +30,7 @@ def orbit(v, signs, perm=True):
             out.add(tuple(x * g for x, g in zip(pm, sg)))
     return np.array(sorted(out), np.int64)
 FORCE0 = None
-if pool.startswith('trip:'):
+if pool.startswith('trip:') or pool.startswith('triphex:'):
     # c(5) with a triangle: WLOG the triangle is e1, e2, e3, so every vector has alpha = x[:3] >= 0; alpha = 0 would
     # complete a K4 (Lemma K), so it is excluded.  Integer vectors alpha in [0, m]^3, p in [-q, q]^2, primitive.
     from math import gcd
@@ -39,6 +39,10 @@ if pool.startswith('trip:'):
     V = np.array([v for v in itertools.product(range(0, m_ + 1), range(0, m_ + 1), range(0, m_ + 1), range(-q_, q_ + 1), range(-q_, q_ + 1))
                   if any(v[:3]) and reduce(gcd, [abs(x) for x in v]) == 1], np.int64)
     G = V @ V.T; THR = 0
+    if pool.startswith('triphex:'):
+        # residual plane carries the hexagonal (A2) lattice: <p, p'> = x x' + (x y' + x' y)/2 + y y'; Gram scaled by 2
+        A_, P_ = V[:, :3], V[:, 3:]
+        G = 2 * (A_ @ A_.T) + 2 * np.outer(P_[:, 0], P_[:, 0]) + np.outer(P_[:, 0], P_[:, 1]) + np.outer(P_[:, 1], P_[:, 0]) + 2 * np.outer(P_[:, 1], P_[:, 1])
 elif pool.startswith('file:'):
     # explicit point set (npy, float coordinates) and squared diameter s: relation coded with tolerance 1e-7
     _, fnp, s_ = pool.split(':'); s_ = float(s_); V = np.load(fnp); nr = (V * V).sum(1); Dm = nr[:, None] + nr[None, :] - 2 * V @ V.T
@@ -142,6 +146,32 @@ if _os.environ.get('LENSY') is not None:
     keep = np.flatnonzero((G[0] >= THR) & (G[yy] >= THR)); V = V[keep]; G = G[np.ix_(keep, keep)]
     FORCE0 = [int(np.flatnonzero(keep == 0)[0]), int(np.flatnonzero(keep == yy)[0])]
 N = len(V); nrm = np.diag(G)
+# clique pruning (sound): in a (K+1)-critical S every vertex has >= K neighbours in S, pairwise compatible (S is
+# non-obtuse); drop v when its THR-neighbourhood in the current pool has no compatible K-set; iterate to a fixpoint
+if os.environ.get('PRUNE', '1') == '1' and K >= 3:
+    from pysat.card import CardEnc as _CE, EncType as _ET
+    alive = np.ones(N, bool); changed = True; t_pr = time.time()
+    while changed:
+        changed = False
+        for v in np.flatnonzero(alive):
+            Nv = np.flatnonzero(alive & (G[v] == THR)); Nv = Nv[Nv != v]
+            ok = len(Nv) >= K
+            if ok:
+                sub = G[np.ix_(Nv, Nv)] < THR; ii, jj = np.nonzero(np.triu(sub, 1))
+                if len(ii):
+                    sv = Cadical153()
+                    for i_, j_ in zip(ii.tolist(), jj.tolist()): sv.add_clause([-(i_ + 1), -(j_ + 1)])
+                    enc = _CE.atleast(lits=list(range(1, len(Nv) + 1)), bound=K, top_id=len(Nv), encoding=_ET.seqcounter)
+                    for cl in enc.clauses: sv.add_clause(cl)
+                    ok = sv.solve(); sv.delete()
+            if not ok: alive[v] = False; changed = True
+    keep = np.flatnonzero(alive)
+    print(json.dumps({'prune': int(N), 'kept': int(len(keep)), 's': round(time.time() - t_pr, 1)}), flush=True)
+    if FORCE0 is not None and not all(alive[f] for f in FORCE0): keep = keep[:0]
+    if FORCE0 is not None and len(keep): FORCE0 = [int(np.flatnonzero(keep == f)[0]) for f in FORCE0]
+    if len(keep) == 0:
+        print(json.dumps({'result': 'NONE', 'iters': 0, 'best_S': 0, 's': 0.0, 'pruned': 'all'})); sys.exit()
+    V = V[keep]; G = G[np.ix_(keep, keep)]; N = len(V); nrm = np.diag(G)
 def pairs(mask_fn):
     out = []
     for a in range(0, N if 'N' in dir() else len(G), 512):

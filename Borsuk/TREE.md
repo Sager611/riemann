@@ -112,3 +112,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R054 | ssd sets; c(5) on ℤ⁵; lift + Lemma K | D14 opened: 259 numerical ssd sets in ℝ⁴, ℝ⁵, none with χ ≥ n + 2; c(5) = 5 on {0, ±1}⁵; spherical sets with a diametral K_n split into n + 1 parts |
 | R055 | unions by lenses; Weyl orbits n = 5–8 | H4 stabiliser-reduced lenses: 11 of 13 remaining unions NONE; Weyl-orbit thresholds n = 5, 6, 7 all NONE (94, 40, 16), n = 8: 22 of 27, rest beyond the memory cap |
 | R056 | c(5) with a triangle | Lemmas T1, T2: a minimal non-5-colourable non-obtuse set in ℝ⁵ with a triangle has every neighbourhood direction set spread (gaps ≤ 90°) and ≥ 12 cross edges; triangle pools in ℤ⁵ and B5/D5/A5 orbits NONE |
+| R057 | hexagonal triangle pools; K = 9 limits | c(5) triangle pools with A2 residual (up to 1,505 vectors) NONE; n = 8 orbit lenses and E8 s = 16 MAXIT (CEGAR with 9 colours does not converge); recursive lattice lenses started |
