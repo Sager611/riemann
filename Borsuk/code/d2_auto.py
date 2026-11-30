@@ -43,7 +43,7 @@ for s in range(SMIN, SMAX + 1):
     res_all = []
     for y in reps:
         pool = 'latlens:%s:%d:%s' % (lat, s, ','.join(map(str, y)))
-        r = subprocess.run(['bash', '.scratch/memcap.sh', '290', '20000', 'uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python', 'Borsuk/code/nonobtuse_cegar.py', pool, str(K), '4000', '1', '0'], capture_output=True, text=True, timeout=40000)
+        r = subprocess.run(['bash', '.scratch/memcap.sh', '260', '20000', 'uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python', 'Borsuk/code/nonobtuse_cegar.py', pool, str(K), '4000', '1', '0'], capture_output=True, text=True, timeout=40000)
         lines = [json.loads(l) for l in r.stdout.split('\n') if l.startswith('{')]
         res = next((l for l in lines if 'result' in l), {'result': 'ERR', 'err': r.stderr[-200:]}); res_all.append(res['result'])
         if res['result'] == 'FOUND': log({'lat': lat, 'thr': s, 'y': list(y), 'FOUND': True}); break
