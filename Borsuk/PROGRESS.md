@@ -22,3 +22,4 @@ Read the row of a dimension n: its link opens the proof or disproof once that di
 | 2026-11-29 21:43 | n = 4: lattice subsets of ℤ⁴, D4 (squared diameter ≤ 40) and A4 (≤ 24) are not counterexamples ([R049](rounds/R049.md)) |
 | 2026-11-29 22:40 | n = 5–8: no Jordan-algebra projector set (OpenAI-type) is a counterexample below dimension 9; n = 4: orbit unions and A4 lattice (squared diameter ≤ 32) give none ([R050](rounds/R050.md)) |
 | 2026-11-29 23:58 | n = 4: finite subsets of a sphere split into 5 parts whenever the diametral angle is ≤ 90° or ≥ 131.81° ([R051](rounds/R051.md)) |
+| 2026-11-30 02:31 | n = 5, 6: lattice subsets of ℤ⁵ (squared diameter ≤ 13), D5 (≤ 12), ℤ⁶ (≤ 7) are not counterexamples ([R053](rounds/R053.md)) |

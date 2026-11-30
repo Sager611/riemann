@@ -41,7 +41,7 @@ if os.path.exists(out):
         except Exception: pass
 for i, (pool, t, sz) in enumerate(jobs):
     if i % NW != W or (pool, t) in done: continue
-    r = subprocess.run(['uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python', 'Borsuk/code/nonobtuse_cegar.py', pool, str(n + 1), '200000', '1', str(n), str(t)], capture_output=True, text=True, timeout=20000)
+    r = subprocess.run(['bash', '.scratch/memcap.sh', '290', '20000', 'uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python', 'Borsuk/code/nonobtuse_cegar.py', pool, str(n + 1), '200000', '1', str(n), str(t)], capture_output=True, text=True, timeout=20000)
     lines = [json.loads(l) for l in r.stdout.split('\n') if l.startswith('{')]
     res = next((l for l in lines if 'result' in l), {'result': 'ERR', 'err': r.stderr[-300:]})
     with open(out, 'a') as f: f.write(json.dumps({'pool': pool, 'THR': t, 'size': sz} | res) + '\n')

@@ -6,12 +6,13 @@ sys.path.insert(0, 'Borsuk/code')
 import d1
 inp, out = sys.argv[1], sys.argv[2]
 rows = [json.loads(l) for l in open(inp)]; bad = [r for r in rows if r['conf'] > 0]
-cache = {}
 def orbit_pts(name):
+    # regenerate only the needed orbit (keeping all H4 orbits as Fraction tuples exceeds the 300 MB cap)
     g = name.split(':')[0]
-    if g not in cache: cache[g] = {nm: (f, pts) for nm, f, pts, vt in d1.sets_for(g)}
-    f, pts = cache[g][name]; d1.set_field(f); wf = d1.WF[f]
-    X = np.array([[float(u.a) + float(u.b) * wf for u in q] for q in pts]); return X - X.mean(0)
+    for nm, f, pts, vt in d1.sets_for(g):
+        if nm == name:
+            d1.set_field(f); wf = d1.WF[f]
+            X = np.array([[float(u.a) + float(u.b) * wf for u in q] for q in pts]); return X - X.mean(0)
 done = set()
 try:
     for l in open(out): d = json.loads(l); done.add((d['O1'], d['O2'], d['t'], d['s']))
@@ -23,7 +24,7 @@ for r in bad:
     fn = '/tmp/union_%d.npy' % abs(hash(key)); np.save(fn, X)
     sv = X; nr = (sv * sv).sum(1); D = nr[:, None] + nr[None, :] - 2 * sv @ sv.T
     s_exact = float(D.flat[np.argmin(np.abs(D - r['s']))])
-    p = subprocess.run(['uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python', 'Borsuk/code/nonobtuse_cegar.py', 'file:%s:%r' % (fn, s_exact), '5', '4000', '1', '0'], capture_output=True, text=True, timeout=30000)
+    p = subprocess.run(['bash', '.scratch/memcap.sh', '290', '20000', 'uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python', 'Borsuk/code/nonobtuse_cegar.py', 'file:%s:%r' % (fn, s_exact), '5', '4000', '1', '0'], capture_output=True, text=True, timeout=30000)
     lines = [json.loads(l) for l in p.stdout.split('\n') if l.startswith('{')]
     res = next((l for l in lines if 'result' in l), {'result': 'ERR', 'err': p.stderr[-200:]})
     with open(out, 'a') as f: f.write(json.dumps(r | {('sec' if k == 's' else k): v for k, v in res.items()}) + '\n')
