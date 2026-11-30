@@ -9,7 +9,8 @@ Rule (Adrian, 29 Nov 2026): no approach is dead without a proof. A node is dead 
 - D7 (part) — the 11-vertex Mycielskian M(K₅) is not an ℝ⁴ diameter graph — R006.
 - D1 (part) — orbit subsets with diametral angle < 90° (Kupavskii Thm 2) or = 90° (Lemma N, Borsuk/notes/p19_orthogonality.md) are not counterexamples; every threshold of every single orbit (regular and uniform 4-polytopes of the A4, B4, F4, H4 families, root systems) has a 5-colourable diameter graph (the last four, at 120°: whole-orbit colourings, Borsuk/certs/d1_120) — R005, R041, R043, R047, R048.
 - D1 unions — no subset of any of the 8,726 two-orbit unions of d1_union.py is a counterexample (float tolerance 10⁻⁷) — R050, R053, R055, R058.
-- D2 (part) — ℤ⁴ and D4 (s ≤ 40), A4 (s ≤ 40), A4* (scaled ×5, s ≤ 300): no subset of squared diameter s is a counterexample; in ℝ⁵, ℝ⁶ (target χ ≥ n + 2): ℤ⁵ (s ≤ 16, R059), D5 (s ≤ 12), ℤ⁶ (s ≤ 7) — R005, R049, R052, R053.
+- D15 (part) — subsets of the icosian quasicrystal windows (R, R*) = (1.7, 1.3), (2.0, 1.2), (2.4, 1.1), (2.6, 1.0), (2.0, 1.6) — R062.
+- D2 (part) — ℤ⁴ and D4 (s ≤ 40), A4 (s ≤ 40), A4* (scaled ×5, s ≤ 300): no subset of squared diameter s is a counterexample; in ℝ⁵, ℝ⁶ (target χ ≥ n + 2): ℤ⁵ (s ≤ 16, R059), D5 (s ≤ 12), ℤ⁶ (s ≤ 9) — R005, R049, R052, R053.
 - Outer bodies — β₅(H(1,0,0,0)) ≥ 0.9849 and β₅(H(0.8,0,0,0)) ≥ 0.9899 (exact points, DRAT): a 5-part proof cannot use the outer body H(u) alone with more than 1–2 % margin — R006, R040.
 - Merging lemma as stated (6 convex pieces → 5) — 23–27-point diameter-1 sets have unit pairs across all 15 piece pairs — R028.
 - D4b (radius = D/√2) — finite sets on a sphere of radius D/√2 in ℝ⁴ split into 4 parts (Lemma N′, Borsuk/notes/p20_nonobtuse.md); radius > D/√2: Kupavskii Thm 2 — R041, R046.

@@ -34,7 +34,7 @@ with open(fn, 'w') as f:
     for v in range(n): f.write(' '.join(str(v * K + c + 1) for c in range(K)) + ' 0\n')
     for a, b in zip(U.tolist(), V.tolist()):
         for c in range(K): f.write('-%d -%d 0\n' % (a * K + c + 1, b * K + c + 1))
-r = subprocess.run(['bash', '.scratch/memcap.sh', '250', '300', 'Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True); os.remove(fn)
+r = subprocess.run(['bash', '.scratch/memcap.sh', '200', '300', 'Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True); os.remove(fn)
 if r.returncode == 10:
     col = np.full(n, -1)
     for L in (int(x) for l in r.stdout.split('\n') if l.startswith('v') for x in l.split()[1:]):
@@ -42,23 +42,29 @@ if r.returncode == 10:
     assert (col >= 0).all() and not np.any(col[U] == col[V]); rec['result'] = 'COLOURED'
     with open(out, 'a') as f: f.write(json.dumps(rec) + '\n')
     print(json.dumps(rec)); sys.exit()
-rec['whole'] = {20: 'UNSAT'}.get(r.returncode, 'TIME')
+rec['whole'] = {20: 'UNSAT'}.get(r.returncode, 'TIME'); print('stage: whole done', rec['whole'], r.stderr[-120:], file=sys.stderr, flush=True)
 GR = np.load('Borsuk/.scratch/h4_group.npy')
-idx = {tuple(np.round(x, 6)): i for i, x in enumerate(X)}
-for g in GR:
-    for x in np.round(X @ g.T, 6): idx[tuple(x)]
+# vectorised exact matching (no Python tuples: object churn grew the driver past the memory cap)
+def keys(Y): return np.ascontiguousarray(np.round(Y * 1e6).astype(np.int64)).view(np.dtype((np.void, 32))).ravel()
+KX = keys(X); order = np.argsort(KX); KS = KX[order]
+def perm_of(g):
+    ky = keys(X @ g.T); pos = np.searchsorted(KS, ky); pos = np.minimum(pos, n - 1)
+    assert np.all(KS[pos] == ky), 'pool not invariant'
+    return order[pos].astype(np.int32)
+for g in GR: perm_of(g)
+print('stage: invariance ok', file=sys.stderr, flush=True)
 seen = set(); res = []
 for x0 in range(n):
     if x0 in seen or len(nb[x0]) == 0: continue
-    orb = {idx[tuple(np.round(g @ X[x0], 6))] for g in GR}; seen |= orb
-    st = np.array([[idx[tuple(x)] for x in np.round(X @ g.T, 6)] for g in GR if np.abs(g @ X[x0] - X[x0]).max() < 1e-6], np.int32)
+    imgs = X[x0] @ GR.transpose(0, 2, 1); ko = keys(imgs); po = order[np.minimum(np.searchsorted(KS, ko), n - 1)]; seen |= set(po.tolist())
+    st = np.array([perm_of(g) for g in GR[np.abs(imgs - X[x0]).max(1) < 1e-6]], np.int32)
     cov = set()
     for y in nb[x0].tolist():
         if y in cov: continue
         cov |= set(st[:, y].tolist())
         dx = np.sqrt(((X - X[x0]) ** 2).sum(1)); dy = np.sqrt(((X - X[y]) ** 2).sum(1))
         L = np.flatnonzero((dx ** 2 <= s + 1e-7) & (dy ** 2 <= s + 1e-7)); Ll = L.tolist()
-        f2 = 'Borsuk/.scratch/icol_%d_%d.npy' % (x0, y); np.save(f2, X[L])
+        f2 = 'Borsuk/.scratch/icol_%d_%d.npy' % (x0, y); np.save(f2, X[L]); print('stage: lens', x0, y, len(L), file=sys.stderr, flush=True)
         pr = subprocess.run(['bash', '.scratch/memcap.sh', '250', '40000', 'uv', 'run', '--no-project', '--with', 'numpy', 'python', 'Borsuk/code/bnb_colour.py', f2, repr(s), '5', '%d,%d' % (Ll.index(x0), Ll.index(y)), '36000', 'Borsuk/.scratch/bnb.jsonl', 'ico_%s_%s_%d_%d_%d_%d' % (R, Rs, p0, q0, x0, y)], capture_output=True, text=True)
         rr = next((json.loads(l) for l in pr.stdout.split('\n') if l.startswith('{')), {'result': 'ERR'}); os.remove(f2); res.append(rr['result'])
         if rr['result'] == 'ERR': print('ERR', x0, y, pr.stderr[-600:], file=sys.stderr)
