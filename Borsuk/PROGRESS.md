@@ -25,3 +25,4 @@ Read the row of a dimension n: its link opens the proof or disproof once that di
 | 2026-11-30 02:31 | n = 5, 6: lattice subsets of ℤ⁵ (squared diameter ≤ 13), D5 (≤ 12), ℤ⁶ (≤ 7) are not counterexamples ([R053](rounds/R053.md)) |
 | 2026-11-30 03:48 | n = 4, 5: 259 strongly self-dual point sets generated numerically, none needs more than n + 1 parts; n = 4: finite subsets of a sphere whose diameter graph contains 4 mutually diametral points split into 5 parts ([R054](rounds/R054.md)) |
 | 2026-11-30 06:09 | n = 4: 11 more unions of two H4 orbits are not counterexamples (43 of 45 hard cases now closed); n = 5, 6, 7: all 150 tested Weyl-orbit thresholds are not counterexamples, n = 8: 22 of 27 ([R055](rounds/R055.md)) |
+| 2026-11-30 06:20 | n = 4 (finite subsets of spheres, via 5-dimensional orthogonality graphs): a minimal set needing 6 parts cannot have a diametral triangle with a 90° gap in its neighbourhood directions ([R056](rounds/R056.md)) |

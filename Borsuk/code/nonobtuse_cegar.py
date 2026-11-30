@@ -30,7 +30,16 @@ def orbit(v, signs, perm=True):
             out.add(tuple(x * g for x, g in zip(pm, sg)))
     return np.array(sorted(out), np.int64)
 FORCE0 = None
-if pool.startswith('file:'):
+if pool.startswith('trip:'):
+    # c(5) with a triangle: WLOG the triangle is e1, e2, e3, so every vector has alpha = x[:3] >= 0; alpha = 0 would
+    # complete a K4 (Lemma K), so it is excluded.  Integer vectors alpha in [0, m]^3, p in [-q, q]^2, primitive.
+    from math import gcd
+    from functools import reduce
+    _, m_, q_ = pool.split(':'); m_, q_ = int(m_), int(q_)
+    V = np.array([v for v in itertools.product(range(0, m_ + 1), range(0, m_ + 1), range(0, m_ + 1), range(-q_, q_ + 1), range(-q_, q_ + 1))
+                  if any(v[:3]) and reduce(gcd, [abs(x) for x in v]) == 1], np.int64)
+    G = V @ V.T; THR = 0
+elif pool.startswith('file:'):
     # explicit point set (npy, float coordinates) and squared diameter s: relation coded with tolerance 1e-7
     _, fnp, s_ = pool.split(':'); s_ = float(s_); V = np.load(fnp); nr = (V * V).sum(1); Dm = nr[:, None] + nr[None, :] - 2 * V @ V.T
     G = np.where(np.abs(Dm - s_) < 1e-7, 0, np.where(Dm > s_, -1, 1)).astype(np.int64); np.fill_diagonal(G, 1); THR = 0

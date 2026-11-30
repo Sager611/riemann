@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-11-30 06:09
+UTC: 2026-11-30 06:20
 Node: n = 4: D1 single orbits closed by proof; next D13 (closed 5-colourings of S³ avoiding one angle) and orbit unions; n = 5–8: Q6 orbit sweeps (ℝ⁶–ℝ⁸ running)
-Last round: R055 (orbit unions by group-reduced lenses; Weyl orbits n = 5–8)
-Next: lattice pipeline ℤ⁵…D8, E8 (d2_auto); orbit unions 2-level (MAXIT 4000); Q6 n = 8 shells; D13 window (90°, 131.81°): arguments for triangle-free (θ > 120°) and 120° configurations
+Last round: R056 (c(5) with a triangle: Lemmas T1, T2)
+Next: c(5): dense triangle regime (Lemma T2 leftovers) and triangle-free case (S² residual); unions H4:2 ∪ H4:3 (2 lenses); n = 8 lenses with K = 9 (CEGAR bottleneck)
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
