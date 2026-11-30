@@ -106,3 +106,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R049 | lattice thresholds | whole-pool 5-colourings (ℤ⁴, D4 to s = 40) and lens CEGAR (A4 s = 6, 14, 16, 24); the old A4 s = 14 stall closes in seconds |
 | R050 | projector route; unions; lattices | Jordan-algebra projector sets tight in dimension ≤ 8 (proof); 8,726 orbit unions: 45 need 2-level search, 13 done NONE; A4 lattice dead for s ≤ 32 |
 | R051 | spherical window | Proposition S: spherical sets in ℝ⁴ fine for diametral angle ∉ (90°, 131.81°); 120° triangle configurations colourable; CEGAR capped at 4,000 iterations (MAXIT = open) |
+| R052 | CEGAR min-degree; lattices | sound min-degree constraint (seqcounter or lazy cuts); A4 s ≤ 32 and ℤ⁵ s ≤ 11 dead; A4 s = 34 open at the memory cap |

@@ -6,7 +6,7 @@ orthogonality graph; chi >= n + 2 is a Borsuk counterexample in R^n, and two cop
 orthogonal pair inside S).  Level 2: K-colour G(S); a colouring (extended greedily to V) is added.  Exact integer Gram.
 Usage: nonobtuse_cegar.py POOL K MAXIT [SEED] [FREE]   POOL: z<n>_<m> (Z^n, entries |x| <= m), d<n> (D_n roots).
 FREE = m forbids orthogonal m-cliques in S (sound when an m-clique forces chi <= K, e.g. m = n - 1: lemma in R046)."""
-import numpy as np, sys, json, time, itertools
+import numpy as np, sys, json, time, itertools, os
 from pysat.solvers import Cadical153
 sys.path.insert(0, 'Borsuk/code')
 from tabu import colour_tabu
@@ -46,6 +46,13 @@ elif pool.startswith('latlens:'):
         if w @ w <= s_ and (w - y) @ (w - y) <= s_: P.append(tuple(w))
     V = np.array(P, np.int64); Gm = V @ V.T; nr = np.diag(Gm); G = -(nr[:, None] + nr[None, :] - 2 * Gm); THR = -s_
     FORCE0 = [int(np.flatnonzero((V == 0).all(1))[0]), int(np.flatnonzero((V == y).all(1))[0])]
+    import os as _os2
+    if _os2.environ.get('SUBZ') is not None:
+        # sub-lens: z = the first neighbour of 0 in S other than y (index order of the lens); S avoids earlier neighbours of 0
+        o, yi = FORCE0; nb0 = [j for j in np.flatnonzero(G[o] == THR) if j != yi]; zi = nb0[int(_os2.environ['SUBZ'])]
+        earlier = set(nb0[:int(_os2.environ['SUBZ'])])
+        keep = np.array([j for j in range(len(V)) if G[zi, j] >= THR and j not in earlier]); V = V[keep]; G = G[np.ix_(keep, keep)]
+        FORCE0 = [int(np.flatnonzero(keep == o)[0]), int(np.flatnonzero(keep == yi)[0]), int(np.flatnonzero(keep == zi)[0])]
 elif pool.startswith('lat:'):
     # lattice subsets of squared diameter s: WLOG (translation) containing the origin, inside B(0, sqrt s); G = -D, THR = -s
     _, lat, s_ = pool.split(':'); s_ = int(s_); R = int(np.floor(np.sqrt(s_))) + 1; P = []
@@ -137,6 +144,17 @@ for t, (a, b) in enumerate(orth.tolist()):
     e = N + 1 + t; s1.add_clause([-e, a + 1]); s1.add_clause([-e, b + 1])
 adj = [[] for _ in range(N)]
 for a, b in orth.tolist(): adj[a].append(b); adj[b].append(a)
+# a (K+1)-critical subgraph has minimum degree >= K: every chosen vertex needs >= K chosen neighbours (pysat seqcounter);
+# skipped when the encoding would be large (memory cap), keeping only the trivial units for vertices of pool degree < K.
+from pysat.card import CardEnc, EncType
+top = N + len(orth); nmd = 0
+est = sum(len(a_) * max(1, len(a_) - K) for a_ in adj); USE_MD = est <= int(os.environ.get('MDCAP', '1100000'))
+for v in range(N):
+    if len(adj[v]) < K: s1.add_clause([-(v + 1)]); continue
+    if not USE_MD: continue
+    enc = CardEnc.atleast(lits=[u + 1 for u in adj[v]], bound=K, top_id=top, encoding=EncType.seqcounter)
+    top = max(top, enc.nv)
+    for cl in enc.clauses: s1.add_clause([-(v + 1)] + cl); nmd += 1
 nfree = 0
 if FREE >= 3:
     aset = [set(x) for x in adj]
@@ -188,6 +206,13 @@ for it in range(MAXIT):
     if not s1.solve():
         print(json.dumps({'result': 'NONE', 'iters': it, 'best_S': best, 's': round(time.time() - t0, 1)}), flush=True); break
     mdl = s1.get_model(); S = [v for v in range(N) if mdl[v] > 0]
+    # lazy minimum-degree cuts (a (K+1)-critical subgraph has minimum degree >= K): v in S with < K neighbours in S
+    Sset = set(S); cuts = 0
+    for v in S:
+        inS = [u for u in adj[v] if u in Sset]
+        if len(inS) < K:
+            s1.add_clause([-(v + 1)] + [u + 1 for u in adj[v] if u not in Sset]); cuts += 1
+    if cuts: continue
     ok, col, ne = kcolour(S)
     if not ok:
         print(json.dumps({'result': 'FOUND', 'iters': it, 'S_size': len(S), 'edges': ne, 's': round(time.time() - t0, 1)}), flush=True)
