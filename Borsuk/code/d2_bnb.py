@@ -17,11 +17,15 @@ def rep(w):
     if lat[0] in 'ZD': return tuple(sorted(abs(x) for x in w))
     return min(tuple(sorted(w)), tuple(sorted(-x for x in w)))
 for s in range(SMIN, SMAX + 1):
-    R = int(np.floor(np.sqrt(s))); P = []
-    for v in itertools.product(range(-R, R + 1), repeat=dim):
-        w = v if lat not in ('A4', 'A4s') else (*v, -sum(v))
-        if sum(x * x for x in w) <= s and member(w): P.append(w)
-    P = np.array(P, np.int64); m = len(P); nr = (P * P).sum(1); II, JJ = [], []
+    R = int(np.floor(np.sqrt(s))); ax = np.arange(-R, R + 1, dtype=np.int16); W = np.zeros((1, 0), np.int16)
+    for d_ in range(dim):   # vectorised enumeration with partial-norm pruning
+        W = np.hstack([np.repeat(W, len(ax), 0), np.tile(ax, len(W))[:, None]])
+        W = W[(W.astype(np.int32) ** 2).sum(1) <= s]
+    if lat in ('A4', 'A4s'): W = np.hstack([W, -W.sum(1, keepdims=True)])
+    Wi = W.astype(np.int64); ok = (Wi * Wi).sum(1) <= s
+    if lat[0] == 'D': ok &= Wi.sum(1) % 2 == 0
+    if lat == 'E8': ok &= (np.all(Wi % 2 == 0, axis=1) | np.all(Wi % 2 == 1, axis=1)) & (Wi.sum(1) % 4 == 0)
+    P = Wi[ok]; m = len(P); nr = (P * P).sum(1); II, JJ = [], []
     for a in range(0, m, 512):
         Dm = nr[a:a + 512, None] + nr[None, :] - 2 * (P[a:a + 512] @ P.T); i_, j_ = np.nonzero(Dm == s); k_ = j_ > i_ + a; II.append(i_[k_] + a); JJ.append(j_[k_])
     U = np.concatenate(II).astype(np.int32); V = np.concatenate(JJ).astype(np.int32)
