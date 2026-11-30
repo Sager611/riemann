@@ -31,6 +31,11 @@ while frontier:
 P = np.array(sorted(pts), np.int64); A_, B_ = P[:, :4], P[:, 4:]; X = fl(A_, B_); n = len(X)
 print(json.dumps({'R': R, 'Rs': Rs, 'points': n}), flush=True)
 if MINDEG >= 1000: sys.exit()
+import hashlib, os
+sig = hashlib.sha1(np.ascontiguousarray(P).tobytes()).hexdigest()[:16]; seenf = 'Borsuk/.scratch/ico_sigs.txt'
+known = dict(l.split() for l in open(seenf)) if os.path.exists(seenf) else {}
+if sig in known: print(json.dumps({'R': R, 'Rs': Rs, 'duplicate_of': known[sig]})); sys.exit()
+with open(seenf, 'a') as f: f.write('%s %s,%s' % (sig, R, Rs) + chr(10))
 # squared distances exactly: (a + b phi)^2 = a^2 + b^2 + (2ab + b^2) phi -> integer pair (p, q), value (p + q phi)/16
 def d2pair(i, J):
     dA = A_[J] - A_[i]; dB = B_[J] - B_[i]
