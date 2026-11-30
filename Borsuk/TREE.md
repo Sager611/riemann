@@ -6,7 +6,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 ## Disproof: finite X whose diameter graph G(X) is not 5-colourable (≥ 11 points: R001 L4)
 | id | node | status | rank | rounds |
 |---|---|---|---|---|
-| D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | single orbits dead (proven, R048); unions open | 1×5 | R005, R041, R043, R047, R048 |
+| D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | single orbits dead (proven, R048); unions: 43 of 45 hard thresholds NONE, 2 in progress | 1×5 | R005, R041, R043, R047, R048, R050, R053, R055 |
 | D13 | all finite spherical sets in ℝ⁴: proven outside the window (90°, 131.81°) (Proposition S); inside, closed 5-colourings of S³ avoiding one angle window or new arguments | open | 2×4 | R048, R051 |
 | D14 | strongly self-dual (ssd) point sets on S^{n−1} (Lovász: χ ≥ n + 1; χ ≥ n + 2 = counterexample): generator ssd_flow.py (r_in = c ⟺ antipodal deep-hole covering) | open: 172 (n = 4) and 87 (n = 5) numerical ssd sets, χ ≤ n + 1 | 2×3 | R054 |
 | D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | active: ℤ⁴, D4 s ≤ 40 and A4 s ≤ 24 dead (proven, R049) | 1×5 | R005, R049 |
@@ -110,3 +110,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R052 | CEGAR min-degree; lattices | sound min-degree constraint (seqcounter or lazy cuts); A4 s ≤ 32 and ℤ⁵ s ≤ 11 dead; A4 s = 34 open at the memory cap |
 | R053 | lattices ℝ⁵, ℝ⁶; unions | ℤ⁵ s ≤ 13, D5 s ≤ 12, ℤ⁶ s ≤ 7 dead; 32 of 45 hard unions NONE, 5 open at the cap |
 | R054 | ssd sets; c(5) on ℤ⁵; lift + Lemma K | D14 opened: 259 numerical ssd sets in ℝ⁴, ℝ⁵, none with χ ≥ n + 2; c(5) = 5 on {0, ±1}⁵; spherical sets with a diametral K_n split into n + 1 parts |
+| R055 | unions by lenses; Weyl orbits n = 5–8 | H4 stabiliser-reduced lenses: 11 of 13 remaining unions NONE; Weyl-orbit thresholds n = 5, 6, 7 all NONE (94, 40, 16), n = 8: 22 of 27, rest beyond the memory cap |
