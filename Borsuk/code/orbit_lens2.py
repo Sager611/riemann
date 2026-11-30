@@ -41,8 +41,13 @@ for key, j in reps.items():
     if (pool, THR, j) in done: continue
     y = V[j]; L = np.flatnonzero(((V @ x0) >= THR) & ((V @ y) >= THR))
     fn = 'Borsuk/.scratch/olens_%s_%d_%d.npy' % (kind, THR, j); np.save(fn, V[L].astype(float))
-    p = subprocess.run(['bash', '.scratch/memcap.sh', '220', '30000', 'uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python', 'Borsuk/code/nonobtuse_cegar.py', 'file:%s:%d' % (fn, s2), str(K), '4000', '1', FREE], capture_output=True, text=True)
+    Ll = L.tolist()
+    if os.environ.get('BNB'):
+        p = subprocess.run(['bash', '.scratch/memcap.sh', '250', '40000', 'uv', 'run', '--no-project', '--with', 'numpy', 'python', 'Borsuk/code/bnb_colour.py', fn, str(s2), str(K), '%d,%d' % (Ll.index(0), Ll.index(j)), '36000', 'Borsuk/.scratch/bnb.jsonl', '%s_%d_%d' % (pool, THR, j)], capture_output=True, text=True)
+    else:
+        p = subprocess.run(['bash', '.scratch/memcap.sh', '220', '30000', 'uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python', 'Borsuk/code/nonobtuse_cegar.py', 'file:%s:%d' % (fn, s2), str(K), '4000', '1', FREE], capture_output=True, text=True)
     lines = [json.loads(l) for l in p.stdout.split('\n') if l.startswith('{')]
     res = next((l for l in lines if 'result' in l), {'result': 'ERR', 'err': p.stderr[-200:]}); os.remove(fn)
+    if 'nodes' in res: res['iters'] = res['nodes']
     with open(out, 'a') as f: f.write(json.dumps({'pool': pool, 'THR': THR, 'y': int(j), 'lens': int(len(L)), 'result': res['result'], 'iters': res.get('iters'), 'err': res.get('err', '')[-120:]}) + '\n')
     if res['result'] == 'FOUND': print('FOUND', j); break

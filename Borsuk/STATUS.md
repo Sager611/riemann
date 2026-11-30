@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-11-30 07:04
+UTC: 2026-11-30 07:59
 Node: n = 4: D1 single orbits closed by proof; next D13 (closed 5-colourings of S³ avoiding one angle) and orbit unions; n = 5–8: Q6 orbit sweeps (ℝ⁶–ℝ⁸ running)
-Last round: R057 (hexagonal triangle pools; K = 9 limits; recursive lenses)
+Last round: R058 (branch and bound: H4 unions and A4 s ≤ 40 closed)
 Next: c(5): dense triangle regime (Lemma T2 leftovers) and triangle-free case (S² residual); unions H4:2 ∪ H4:3 (2 lenses); n = 8 lenses with K = 9 (CEGAR bottleneck)
 
 ## Decisions
@@ -40,3 +40,4 @@ Next: c(5): dense triangle regime (Lemma T2 leftovers) and triangle-free case (S
 - 2026-11-29 19:46 D1: whole-orbit colourings (and quotient colourings via a smaller orbit) replace lens SAT for vertex-transitive orbits; lens graphs were harder for both tabu and kissat.
 - 2026-11-29 22:50 Lean: even a core-only file (`example : 2 + 2 = 4 := by decide`) peaks at 352 MB RSS under memcap (mmapped Init oleans), `import Std.Tactic.BVDecide.LRAT.Checker` at 399 MB; the Lean check of a settlement (Adrian: settled means Lean-checked) will run through `.scratch/lean4/leanrun.sh` for that check only, with Lean core's verified LRAT checker (`Std.Tactic.BVDecide.LRAT.check_sound`); no Lean runs before a candidate exists.
 - 2026-11-30 03:48 D14 opened: strongly self-dual point sets (Lovász 1983) are the extremal spherical family with χ ≥ n + 1 forced by topology; they are generated numerically (ssd_flow.py) and screened for χ ≥ n + 2 before any exact certification.
+- 2026-11-30 07:59 D10 solver switched from CEGAR to branch and bound (bnb_colour.py) for lens problems: it closed in minutes the cases where CEGAR hit the memory cap or ran for hours.

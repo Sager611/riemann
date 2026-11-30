@@ -6,10 +6,10 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 ## Disproof: finite X whose diameter graph G(X) is not 5-colourable (≥ 11 points: R001 L4)
 | id | node | status | rank | rounds |
 |---|---|---|---|---|
-| D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | single orbits dead (proven, R048); unions: 43 of 45 hard thresholds NONE, 2 in progress | 1×5 | R005, R041, R043, R047, R048, R050, R053, R055 |
+| D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | single orbits dead (proven, R048); two-orbit unions dead (all 8,726 thresholds; float tolerance, R058) | 1×5 | R005, R041, R043, R047, R048, R050, R053, R055 |
 | D13 | all finite spherical sets in ℝ⁴: proven outside the window (90°, 131.81°) (Proposition S); inside, closed 5-colourings of S³ avoiding one angle window or new arguments | open | 2×4 | R048, R051 |
 | D14 | strongly self-dual (ssd) point sets on S^{n−1} (Lovász: χ ≥ n + 1; χ ≥ n + 2 = counterexample): generator ssd_flow.py (r_in = c ⟺ antipodal deep-hole covering) | open: 172 (n = 4) and 87 (n = 5) numerical ssd sets, χ ≤ n + 1 | 2×3 | R054 |
-| D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | active: ℤ⁴, D4 s ≤ 40 and A4 s ≤ 24 dead (proven, R049) | 1×5 | R005, R049 |
+| D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | active: ℤ⁴, D4, A4 s ≤ 40 dead (R049, R058); ℤ⁵ s ≤ 13, D5 s ≤ 12, ℤ⁶ s ≤ 7 (R053) | 1×5 | R005, R049 |
 | D3 | two-distance sets (≤ 10 points) | dead | – | R001, R002 |
 | D4a | spherical sets, circumradius > D/√2 | dead | – | R001 |
 | D4b | spherical sets, circumradius ≤ D/√2 | = D/√2 dead (proven, Lemma N′); < D/√2 open | 2×5 | R006, R041, R046 |
@@ -18,7 +18,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | D7 | small counterexamples (11–16 points; includes three-distance sets) | open (reopened; M(K₅) proven) | 2×5 | R001, R006 |
 | D8 | complete joins A ∨ B (Lenz-type) | dead | – | R001 |
 | D9 | optimisation of β₅/diam over finite sets (Gale-type multistart search) | open (reopened) | 2×5 | R004, R006 |
-| D10 | D1/D2 remainders with a stronger 2-level solver (incremental CaDiCaL proposer, kissat checks, stabilizer symmetry breaking) | open | 1×5 | |
+| D10 | D1/D2 remainders with a stronger 2-level solver | done: branch and bound bnb_colour.py (min-degree reduction + colouring bound) closes what CEGAR could not | – | R058 |
 | D11 | colour-forcing rigidity gadgets (K5/K4 sharing patterns; non-topological, non-counting obstructions) | open | 1×5 | |
 | D12 | 2-level search inside the tightest outer bodies: diameter-≤1 subsets with large β₅ (fuzzy graphs, CEGAR over compatible sets) | open | 1×5 | R022 |
 
@@ -113,3 +113,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R055 | unions by lenses; Weyl orbits n = 5–8 | H4 stabiliser-reduced lenses: 11 of 13 remaining unions NONE; Weyl-orbit thresholds n = 5, 6, 7 all NONE (94, 40, 16), n = 8: 22 of 27, rest beyond the memory cap |
 | R056 | c(5) with a triangle | Lemmas T1, T2: a minimal non-5-colourable non-obtuse set in ℝ⁵ with a triangle has every neighbourhood direction set spread (gaps ≤ 90°) and ≥ 12 cross edges; triangle pools in ℤ⁵ and B5/D5/A5 orbits NONE |
 | R057 | hexagonal triangle pools; K = 9 limits | c(5) triangle pools with A2 residual (up to 1,505 vectors) NONE; n = 8 orbit lenses and E8 s = 16 MAXIT (CEGAR with 9 colours does not converge); recursive lattice lenses started |
+| R058 | branch and bound solver | bnb_colour.py: H4 unions all NONE (D1 unions closed), A4 lattice s ≤ 40 NONE |
