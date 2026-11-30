@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-11-30 07:59
+UTC: 2026-11-30 10:25
 Node: n = 4: D1 single orbits closed by proof; next D13 (closed 5-colourings of S³ avoiding one angle) and orbit unions; n = 5–8: Q6 orbit sweeps (ℝ⁶–ℝ⁸ running)
-Last round: R058 (branch and bound: H4 unions and A4 s ≤ 40 closed)
+Last round: R059 (ℤ⁵ by B&B; icosian quasicrystal pools D15)
 Next: c(5): dense triangle regime (Lemma T2 leftovers) and triangle-free case (S² residual); unions H4:2 ∪ H4:3 (2 lenses); n = 8 lenses with K = 9 (CEGAR bottleneck)
 
 ## Decisions

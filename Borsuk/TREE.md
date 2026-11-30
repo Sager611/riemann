@@ -9,7 +9,8 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | single orbits dead (proven, R048); two-orbit unions dead (all 8,726 thresholds; float tolerance, R058) | 1×5 | R005, R041, R043, R047, R048, R050, R053, R055 |
 | D13 | all finite spherical sets in ℝ⁴: proven outside the window (90°, 131.81°) (Proposition S); inside, closed 5-colourings of S³ avoiding one angle window or new arguments | open | 2×4 | R048, R051 |
 | D14 | strongly self-dual (ssd) point sets on S^{n−1} (Lovász: χ ≥ n + 1; χ ≥ n + 2 = counterexample): generator ssd_flow.py (r_in = c ⟺ antipodal deep-hole covering) | open: 172 (n = 4) and 87 (n = 5) numerical ssd sets, χ ≤ n + 1 | 2×3 | R054 |
-| D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | active: ℤ⁴, D4, A4 s ≤ 40 dead (R049, R058); ℤ⁵ s ≤ 13, D5 s ≤ 12, ℤ⁶ s ≤ 7 (R053) | 1×5 | R005, R049 |
+| D15 | icosian quasicrystal pools {x ∈ I : |x| ≤ R, |x*| ≤ R*} (H4-invariant, exact over ℤ[φ]), all distance thresholds, H4-reduced lenses by branch and bound | active: 241-point window closed, 961-point window running | 1×5 | R059 |
+| D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | active: ℤ⁴, D4, A4 s ≤ 40 dead (R049, R058); ℤ⁵ s ≤ 16 (R059), D5 s ≤ 12, ℤ⁶ s ≤ 7 (R053) | 1×5 | R005, R049 |
 | D3 | two-distance sets (≤ 10 points) | dead | – | R001, R002 |
 | D4a | spherical sets, circumradius > D/√2 | dead | – | R001 |
 | D4b | spherical sets, circumradius ≤ D/√2 | = D/√2 dead (proven, Lemma N′); < D/√2 open | 2×5 | R006, R041, R046 |
@@ -114,3 +115,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R056 | c(5) with a triangle | Lemmas T1, T2: a minimal non-5-colourable non-obtuse set in ℝ⁵ with a triangle has every neighbourhood direction set spread (gaps ≤ 90°) and ≥ 12 cross edges; triangle pools in ℤ⁵ and B5/D5/A5 orbits NONE |
 | R057 | hexagonal triangle pools; K = 9 limits | c(5) triangle pools with A2 residual (up to 1,505 vectors) NONE; n = 8 orbit lenses and E8 s = 16 MAXIT (CEGAR with 9 colours does not converge); recursive lattice lenses started |
 | R058 | branch and bound solver | bnb_colour.py: H4 unions all NONE (D1 unions closed), A4 lattice s ≤ 40 NONE |
+| R059 | ℤ⁵ by B&B; icosian pools | ℤ⁵ s ≤ 16 NONE; D15 opened: icosian quasicrystal window with 241 points closed (all 13 thresholds), 961-point window running |
