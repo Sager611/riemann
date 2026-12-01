@@ -51,3 +51,4 @@ Next: (1) P7 proof for r ≥ r₊ or r ≥ 0.384 — reduce to the extremal fami
   - NOGO split into proved / computational exclusion / float tolerance / budget-exhausted / parked (with reopen triggers).
   - AWS main lane stopped (ASG 0); E8 lattice beyond s = 16 stopped.
   - n = 4 made the primary proof target; n = 8 capped.
+- 2026-12-01 20:46 Lean settlement pipeline validated end to end on a toy instance: integer points → exact diameter graph → kissat → drat-trim LRAT (ids renumbered) → Lean LRAT.check_sound (native_decide) → generic colouring lemma (Borsuk/lean/BorsukCol.lean) → Mathlib statement ¬∃ A : Fin K → Set (EuclideanSpace ℝ (Fin n)), S ⊆ ⋃ A k ∧ ∀ k, diam (A k ∩ S) < diam S (Borsuk/lean/ToySimplex5Euclid.lean, 11 s, 2.4 GB). Generator: code/lean_cert.py --mathlib; compile with .scratch/lean4/leanrun.sh -- lake env lean FILE. Open: non-integer coordinates (ℤ[φ], ℤ[√2]); size scaling.
