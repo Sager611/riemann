@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-01 21:42
+UTC: 2026-12-01 22:01
 Node: per review 2026-12-01_2009: n = 4 is the primary proof target (P7 at the 3-contact crux; Lean pipeline on a toy instance); n = 8 is a capped speculative disproof lane (E8 second shell, {0, ±1}⁸, self-dual cones); enumeration escalation stopped
 Last round: R069 (P7 power cells; Lean pipeline; graph-first Schrijver graphs tight)
-Next: (1) P7: an analytic reduction to the extremal family (nine unit edges), the only route to rigour; (2) the n = 4 crux band [0.3, 3/8]: rules for three or four contacts tested against the adversary (p7_adv framework); (3) graph-first beyond Kneser/Schrijver (critical graphs from non-topological constructions); (4) review every 4 h. AWS: borsuk-long (E8 second shell) and borsuk-n8 ({0, ±1}⁷, {0, ±1}⁸, ℤ⁸, D8) end by 2026-12-02 20:00 UTC.
+Next: five Orca agents (anthropic/claude-opus-5-5, thinking max; Adrian allowed agents for 48 h, until 2026-12-03 22:00 UTC) work tree nodes in parallel — p7cert (P7 rigorous, n = 4, r ≥ 0.384), crux (n = 4 band [0.3, 0.384]), sph (D13 spherical sets, c(5)), n8 (n = 8 codimension-1 diametral continua), graph (n = 5–7 graph-first and gadgets); briefs Borsuk/agents/*/BRIEF.md, rules Borsuk/agents/COMMON.md, watchdog code/agent_watchdog.py (Borsuk/.scratch/AGENTS_WATCH.md). Orchestrator: integrate agent results into rounds, 4-hourly review, AWS lanes borsuk-long (E8 second shell) and borsuk-n8 (agent jobs via Borsuk/.scratch/aws_run.sh).
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -52,3 +52,4 @@ Next: (1) P7: an analytic reduction to the extremal family (nine unit edges), th
   - AWS main lane stopped (ASG 0); E8 lattice beyond s = 16 stopped.
   - n = 4 made the primary proof target; n = 8 capped.
 - 2026-12-01 20:46 Lean settlement pipeline validated end to end on a toy instance: integer points → exact diameter graph → kissat → drat-trim LRAT (ids renumbered) → Lean LRAT.check_sound (native_decide) → generic colouring lemma (Borsuk/lean/BorsukCol.lean) → Mathlib statement ¬∃ A : Fin K → Set (EuclideanSpace ℝ (Fin n)), S ⊆ ⋃ A k ∧ ∀ k, diam (A k ∩ S) < diam S (Borsuk/lean/ToySimplex5Euclid.lean, 11 s, 2.4 GB). Generator: code/lean_cert.py --mathlib; compile with .scratch/lean4/leanrun.sh -- lake env lean FILE. Open: non-integer coordinates (ℤ[φ], ℤ[√2]); size scaling.
+- 2026-12-01 22:01 Adrian: search the tree in parallel; Orca opus-5-5 max agents allowed for 48 h. Five agents launched on disjoint nodes (P7 rigour, n = 4 crux band, D13/c(5), n = 8 continua, n = 5–7 graph-first); they write only in Borsuk/agents/<name>/, the orchestrator integrates and commits. borsuk-n8 box freed for agent jobs ({0, ±1}⁸, ℤ⁸, D8 runs stopped; {0, ±1}⁷ finished: 55 lenses NONE).

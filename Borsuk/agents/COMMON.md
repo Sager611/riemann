@@ -1,0 +1,55 @@
+# Borsuk Orca agents: common rules (orchestrator, 1 Dec 2026)
+
+You are an Orca agent (pi, anthropic/claude-opus-5-5, thinking max) working in /Users/adriansager/playground/riemann. It is a public GitHub repo, so never write secrets, keys or IP addresses.
+
+Adrian approved parallel agents for 48 h, until **2026-12-03 22:00 UTC**.
+
+**Goal.** For each n ∈ {4, 5, 6, 7, 8}, prove or disprove Borsuk's conjecture in ℝⁿ: every bounded set of positive diameter splits into n + 1 parts of smaller diameter. A dimension counts as settled only when Lean-checked.
+
+**Read first:**
+- Borsuk/BRIEF.md
+- Borsuk/TREE.md (approach tree and round index)
+- Borsuk/NOGO.md (barriers, with status classes)
+- the top of Borsuk/STATUS.md
+- the methodology review reviews/2026-12-01_2009.md (lesson: discriminating mathematics over enumeration)
+- your own BRIEF.md
+
+## How to work
+- **Scope.** Work on one tree node (your BRIEF). Stay on it until you have a theorem, an exact barrier or a clean negative.
+- **Falsify first.** Look for the smallest case where the key lemma fails before you improve anything.
+- **Labels.** Every claim carries one: proved (proof or exact certificate), certified (exact or interval computation with a reproducible script) or numerical. Never call numerical evidence a proof.
+- **Files over context.** Put long derivations into files in your directory.
+
+## Rules
+- **Where to write.** Only in Borsuk/agents/<name>/ (code, notes, results). Never edit TREE.md, NOGO.md, STATUS.md, PROGRESS.md, rounds/, dims/, notes/ or README.md: the orchestrator integrates your results. Never commit or push; the orchestrator commits.
+- **Your STATUS.md** (Borsuk/agents/<name>/STATUS.md):
+  - First line exactly one of WORKING, DONE, BLOCKED.
+  - Then: UTC time (from `date -u`); current claim; best results with their status; files; next step.
+  - Update it at every milestone, at least every 2 h.
+  - For a question only Adrian can answer, write a line `QUESTION FOR ADRIAN: ...`.
+- **Local processes.** Each stays under 300 MB, runs single-threaded and has a time limit:
+  - `bash .scratch/memcap.sh 290 LIMIT_S cmd...` (repo-root .scratch);
+  - env `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1`;
+  - at most 2 local jobs at once.
+- **Heavy compute** (> 1 CPU-hour) goes to AWS, computations only. Two scripts:
+  - `bash Borsuk/.scratch/aws_run.sh <name> <TAG> '<shell command>'` runs on a 64-vCPU box in ~/riemann, with `$PY` = python with numpy, scipy, python-sat, a 24 h limit, and at most 12 processes per agent. Outputs must go under Borsuk/agents/<name>/aws/.
+  - `bash Borsuk/.scratch/aws_fetch.sh <name>` brings the results back.
+- **Python:** only `uv run --no-project --with numpy [--with scipy] [--with python-sat] python script.py`. Use script files: no `python -c` with newlines, no heredocs containing '\n'.
+- **Shell:** `rg`, never grep. macOS has no `timeout`; use memcap's limit.
+- **Lean:**
+  - Write .lean files via python or bash, never with the write/edit tools.
+  - Compile with `bash .scratch/lean4/leanrun.sh -- lake env lean FILE` from the repo root (8 GB cap).
+  - Never run `lake build`, `lake update` or `lake clean`; never touch .lake.
+  - Settlement pipeline: Borsuk/code/lean_cert.py (see rounds/R069.md).
+- **Do not read** ~/.pi/agent/daydreaming: a hook rolls back an active run's logs.
+- **Scouts:** subagent tool, agent "scout", read-only, at most 5 searches each (web_search with approach "arxiv"). Never contact anyone.
+
+## Tools in Borsuk/code
+- bnb_colour.py: branch-and-bound K-colourability of compatible subsets, with orbital branching (BNB_SYM).
+- p7_adv.py: adversarial test of contact cells.
+- cert4.c: rigorous diameter and width bounds for ball/halfspace bodies. Build with `clang -O2 -o Borsuk/.scratch/cert4 Borsuk/code/cert4.c -lm`; the queries are documented in its header.
+- lean_cert.py, gf_realize.py, sdc_gen.py, un_bnb.py, c5_bnb.py, p5_cert.py, rlib.py.
+- kissat and drat-trim in Borsuk/.scratch/tools/.
+
+## Done
+Write DONE as the first line of your STATUS.md, with a summary: claims with status, files, and suggested TREE/NOGO lines. Then stop.
