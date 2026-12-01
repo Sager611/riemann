@@ -7,7 +7,7 @@ def py():
     p = os.environ.get('BORSUK_PY')
     return [p] if p else ['uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python']
 def run_bnb(jobs, out='Borsuk/.scratch/bnb.jsonl', cap='250', workers=None):
-    workers = workers or int(os.environ.get('PAR', '1'))
+    workers = workers or int(os.environ.get('PAR', '1')); cap = os.environ.get('BNB_CAP', cap)
     def one(j):
         p = subprocess.run(['bash', '.scratch/memcap.sh', cap, str(int(float(j['TL'])) + 600)] + py() + ['Borsuk/code/bnb_colour.py', j['fn'], repr(float(j['s'])), str(j['K']), j['F'], str(j['TL']), out, j['tag']], capture_output=True, text=True)
         r = next((json.loads(l) for l in p.stdout.split(chr(10)) if l.startswith('{')), {'result': 'ERR', 'err': p.stderr[-300:]})

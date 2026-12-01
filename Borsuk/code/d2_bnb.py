@@ -16,7 +16,16 @@ def member(w):
 def rep(w):
     if lat[0] in 'ZD': return tuple(sorted(abs(x) for x in w))
     return min(tuple(sorted(w)), tuple(sorted(-x for x in w)))
+import os  # DONE_SKIP: resume, skip thresholds already decided in OUT
+done = set()
+if os.path.exists(out):
+    for l in open(out):
+        try:
+            r_ = json.loads(l)
+            if r_.get('lat') == lat and r_.get('result') in ('COLOURED', 'NONE'): done.add(r_['thr'])
+        except Exception: pass
 for s in range(SMIN, SMAX + 1):
+    if s in done: continue
     R = int(np.floor(np.sqrt(s))); ax = np.arange(-R, R + 1, dtype=np.int16); W = np.zeros((1, 0), np.int16)
     for d_ in range(dim):   # vectorised enumeration with partial-norm pruning
         W = np.hstack([np.repeat(W, len(ax), 0), np.tile(ax, len(W))[:, None]])

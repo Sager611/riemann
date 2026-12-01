@@ -16,6 +16,7 @@ if os.path.exists(out):
     for l in open(out): d = json.loads(l); done.add((tuple(d['x0']), tuple(d['y'])))
 reps0 = sorted({tuple(sorted((abs(int(x)) for x in v), reverse=True)) for v in P}, reverse=True)
 idx = {tuple(v): i for i, v in enumerate(P.tolist())}
+jobs = []
 for r0 in reps0:
     i0 = idx[r0]; x0 = P[i0]
     blocks = {}
@@ -26,9 +27,10 @@ for r0 in reps0:
     for key, j in reps.items():
         if (tuple(int(x) for x in x0), tuple(int(x) for x in P[j])) in done: continue
         L = np.flatnonzero((Gi[i0] >= 0) & (Gi[j] >= 0)); Ll = L.tolist()
-        Vn = P[L] / np.linalg.norm(P[L], axis=1)[:, None]; fn = 'Borsuk/.scratch/c5l_%d_%d.npy' % (i0, j); np.save(fn, Vn)
-        p = subprocess.run(['bash', '.scratch/memcap.sh', '250', '40000', 'uv', 'run', '--no-project', '--with', 'numpy', 'python', 'Borsuk/code/bnb_colour.py', fn, '2.0', str(K), '%d,%d' % (Ll.index(i0), Ll.index(j)), '36000', 'Borsuk/.scratch/bnb.jsonl', 'c%d_%d_%d_%d' % (n, m, i0, j)], capture_output=True, text=True)
-        res = next((json.loads(l) for l in p.stdout.split('\n') if l.startswith('{')), {'result': 'ERR', 'err': p.stderr[-200:]}); os.remove(fn)
-        with open(out, 'a') as f: f.write(json.dumps({'n': n, 'm': m, 'x0': [int(x) for x in x0], 'y': [int(x) for x in P[j]], 'lens': len(L), 'result': res['result'], 'nodes': res.get('nodes'), 'sec': res.get('sec')}) + '\n')
-        if res['result'] == 'FOUND': print('FOUND', x0, P[j]); sys.exit()
+        Vn = P[L] / np.linalg.norm(P[L], axis=1)[:, None]; fn = 'Borsuk/.scratch/c5l_%d_%d_%d_%d.npy' % (n, m, i0, j); np.save(fn, Vn)
+        jobs.append({'fn': fn, 's': 2.0, 'K': K, 'F': '%d,%d' % (Ll.index(i0), Ll.index(j)), 'TL': 36000, 'tag': 'c%d_%d_%d_%d' % (n, m, i0, j), 'meta': {'n': n, 'm': m, 'x0': [int(x) for x in x0], 'y': [int(x) for x in P[j]], 'lens': len(L)}})
+sys.path.insert(0, 'Borsuk/code')
+from bnbpool import run_bnb
+for jb, res in zip(jobs, run_bnb(jobs)):
+    with open(out, 'a') as f: f.write(json.dumps(jb['meta'] | {'result': res['result'], 'nodes': res.get('nodes'), 'sec': res.get('sec')}) + chr(10))
 print('done')

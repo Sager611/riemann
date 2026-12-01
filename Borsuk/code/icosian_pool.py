@@ -30,6 +30,8 @@ while frontier:
     frontier = nf
 P = np.array(sorted(pts), np.int64); A_, B_ = P[:, :4], P[:, 4:]; X = fl(A_, B_); n = len(X)
 print(json.dumps({'R': R, 'Rs': Rs, 'points': n}), flush=True)
+import os as _o   # DONE_SKIP: window already in OUT
+if MINDEG < 1000 and _o.path.exists(out) and any(json.loads(l).get('R') == R and json.loads(l).get('Rs') == Rs and json.loads(l).get('window_done') for l in open(out) if l.startswith('{')): print('window done'); sys.exit()
 if MINDEG >= 1000: sys.exit()
 import hashlib, os
 sig = hashlib.sha1(np.ascontiguousarray(P).tobytes()).hexdigest()[:16]; seenf = 'Borsuk/.scratch/ico_sigs.txt'
@@ -59,3 +61,4 @@ for grp in sorted(groups, key=lambda g_: -(PP[g_[0]] + QQ[g_[0]] * PHI)):
     r = {'R': R, 'Rs': Rs, 'n': n, 's': [p, q], 'sval': (p + q * PHI) / 16, 'edges': int(len(U)), 'maxdeg': int(deg.max()), 'whole_conf': int(best)}
     with open(out, 'a') as f: f.write(json.dumps(r) + '\n')
 print('done')
+with open(out, 'a') as f: f.write(json.dumps({'R': R, 'Rs': Rs, 'window_done': True}) + chr(10))

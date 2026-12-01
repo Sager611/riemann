@@ -38,6 +38,7 @@ def colour_or_kissat(U, V, K=5):
     return best
 if mode == 'pool':
     print(json.dumps({'R': R, 'Rs': Rs, 'points': n}), flush=True)
+    if os.path.exists(out) and any(json.loads(l).get('R') == R and json.loads(l).get('Rs') == Rs and json.loads(l).get('window_done') for l in open(out) if l.startswith('{')): print('window done'); sys.exit()   # DONE_SKIP
     iu, ju = np.triu_indices(n, 1); PP = np.empty(len(iu), np.int64); QQ = np.empty(len(iu), np.int64)
     for c0 in range(0, len(iu), 2000000):
         I_, J_ = iu[c0:c0 + 2000000], ju[c0:c0 + 2000000]; dA = Aa[J_] - Aa[I_]; dB = Bb[J_] - Bb[I_]
@@ -49,6 +50,7 @@ if mode == 'pool':
         if deg.max() < 5: continue
         wc = colour_or_kissat(U, V)
         with open(out, 'a') as f: f.write(json.dumps({'R': R, 'Rs': Rs, 'n': n, 's': [p, q], 'sval': p + q * S2, 'edges': int(len(U)), 'maxdeg': int(deg.max()), 'whole_conf': int(wc)}) + chr(10))
+    with open(out, 'a') as f: f.write(json.dumps({'R': R, 'Rs': Rs, 'window_done': True}) + chr(10))
     sys.exit()
 p0, q0 = int(sys.argv[5]), int(sys.argv[6]); s = float(p0 + q0 * S2)
 def coord(i, k): return (int(Aa[i, k]), int(Bb[i, k]))
