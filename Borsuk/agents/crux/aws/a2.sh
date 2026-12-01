@@ -1,0 +1,1 @@
+bash Borsuk/agents/crux/aws_jobs5.sh Borsuk/agents/crux/jobs_a2.txt Borsuk/agents/crux/aws/a2.jsonl 12

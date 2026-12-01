@@ -1,0 +1,490 @@
+{"f": "ssd_4_6_4.npy", "n": 6, "theta": 11.608, "E": 1, "mindeg": 0, "ok": 2, "bad": 0, "fail": {}}
+{"f": "ssd_4_6_5.npy", "n": 6, "theta": 72.171, "E": 1, "mindeg": 0, "ok": 2, "bad": 0, "fail": {}}
+{"f": "ssd_4_6_11.npy", "n": 6, "theta": 75.357, "E": 1, "mindeg": 0, "ok": 2, "bad": 0, "fail": {}}
+{"f": "ssd_4_6_9.npy", "n": 6, "theta": 77.54, "E": 1, "mindeg": 0, "ok": 2, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_42.npy", "n": 8, "theta": 80.385, "E": 1, "mindeg": 0, "ok": 2, "bad": 0, "fail": {}}
+{"f": "ssd_4_6_12.npy", "n": 6, "theta": 84.73, "E": 1, "mindeg": 0, "ok": 2, "bad": 0, "fail": {}}
+{"f": "ssd_4_6_2.npy", "n": 6, "theta": 84.93, "E": 1, "mindeg": 0, "ok": 2, "bad": 0, "fail": {}}
+{"f": "ssd_4_6_3.npy", "n": 6, "theta": 85.814, "E": 1, "mindeg": 0, "ok": 2, "bad": 0, "fail": {}}
+{"f": "ssd_4_7_10.npy", "n": 7, "theta": 88.115, "E": 1, "mindeg": 0, "ok": 2, "bad": 0, "fail": {}}
+{"f": "ssd_4_6_10.npy", "n": 6, "theta": 88.133, "E": 1, "mindeg": 0, "ok": 2, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_31.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_5_1.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_6_1.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_6_6.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_6_7.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_6_8.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_7_12.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_7_2.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_7_3.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_7_5.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_7_6.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_7_8.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_7_9.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_18.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_22.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_27.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_28.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_49.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_50.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_58.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_8.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_9_10.npy", "n": 5, "theta": 104.478, "E": 10, "mindeg": 4, "ok": 20, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_10.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_21.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_22.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_27.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_3.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_36.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_37.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_40.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_46.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_49.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_5.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_51.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_52.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_58.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_60.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_7.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_8.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_11_5.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_11_7.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_11_8.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_12_31.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_12_45.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_12_5.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_12_51.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_12_7.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_14_15.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_14_48.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_14_5.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_7_1.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_7_11.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_7_4.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_7_7.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_10.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_11.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_12.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_13.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_14.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_17.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_20.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_21.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_26.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_29.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_31.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_32.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_34.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_36.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_37.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_38.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_39.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_4.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_40.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_43.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_45.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_46.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_5.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_52.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_53.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_54.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_59.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_6.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_60.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_7.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_8_9.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_9_3.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_9_5.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_9_7.npy", "n": 7, "theta": 108.0, "E": 16, "mindeg": 4, "ok": 30, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_17.npy", "n": 9, "theta": 108.757, "E": 22, "mindeg": 4, "ok": 42, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_43.npy", "n": 9, "theta": 108.757, "E": 22, "mindeg": 4, "ok": 42, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_10_13.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_10_50.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_12_40.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_12_42.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_12_43.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_12_8.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_13_5.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_14_25.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_14_36.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_16_5.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_8_15.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_8_16.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_8_19.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_8_2.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_8_23.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_8_33.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_8_44.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_8_48.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_8_57.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_9_4.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_9_8.npy", "n": 8, "theta": 109.047, "E": 19, "mindeg": 4, "ok": 35, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_10_2.npy", "n": 9, "theta": 109.299, "E": 22, "mindeg": 4, "ok": 40, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_10_20.npy", "n": 9, "theta": 109.299, "E": 22, "mindeg": 4, "ok": 40, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_10_23.npy", "n": 9, "theta": 109.299, "E": 22, "mindeg": 4, "ok": 40, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_10_32.npy", "n": 9, "theta": 109.299, "E": 22, "mindeg": 4, "ok": 40, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_10_53.npy", "n": 9, "theta": 109.299, "E": 22, "mindeg": 4, "ok": 40, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_10_54.npy", "n": 9, "theta": 109.299, "E": 22, "mindeg": 4, "ok": 40, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_11_3.npy", "n": 9, "theta": 109.299, "E": 22, "mindeg": 4, "ok": 40, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_12_10.npy", "n": 9, "theta": 109.299, "E": 22, "mindeg": 4, "ok": 40, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_12_22.npy", "n": 9, "theta": 109.299, "E": 22, "mindeg": 4, "ok": 40, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_13_10.npy", "n": 9, "theta": 109.299, "E": 22, "mindeg": 4, "ok": 40, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_13_7.npy", "n": 9, "theta": 109.299, "E": 22, "mindeg": 4, "ok": 40, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_14_32.npy", "n": 10, "theta": 109.372, "E": 25, "mindeg": 4, "ok": 45, "bad": 0, "fail": {"gap": 5}}
+{"f": "ssd_4_10_19.npy", "n": 10, "theta": 109.387, "E": 25, "mindeg": 4, "ok": 46, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_12_32.npy", "n": 10, "theta": 109.387, "E": 25, "mindeg": 4, "ok": 46, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_14_42.npy", "n": 10, "theta": 109.447, "E": 25, "mindeg": 4, "ok": 44, "bad": 0, "fail": {"gap": 6}}
+{"f": "ssd_4_13_8.npy", "n": 12, "theta": 109.46, "E": 31, "mindeg": 4, "ok": 55, "bad": 0, "fail": {"gap": 7}}
+{"f": "ssd_4_12_13.npy", "n": 10, "theta": 111.093, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_60.npy", "n": 10, "theta": 111.093, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_15_6.npy", "n": 9, "theta": 112.98, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_35.npy", "n": 9, "theta": 113.085, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_1.npy", "n": 9, "theta": 113.096, "E": 21, "mindeg": 4, "ok": 42, "bad": 0, "fail": {}}
+{"f": "ssd_4_9_9.npy", "n": 9, "theta": 113.3, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_16.npy", "n": 9, "theta": 113.374, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_11_10.npy", "n": 10, "theta": 113.402, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_38.npy", "n": 10, "theta": 113.444, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_14.npy", "n": 10, "theta": 113.445, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_17.npy", "n": 10, "theta": 113.515, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_50.npy", "n": 9, "theta": 113.559, "E": 21, "mindeg": 4, "ok": 42, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_38.npy", "n": 10, "theta": 113.639, "E": 26, "mindeg": 4, "ok": 52, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_56.npy", "n": 10, "theta": 113.639, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_11_12.npy", "n": 9, "theta": 113.639, "E": 21, "mindeg": 4, "ok": 42, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_1.npy", "n": 9, "theta": 113.639, "E": 22, "mindeg": 4, "ok": 44, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_28.npy", "n": 10, "theta": 113.639, "E": 26, "mindeg": 4, "ok": 52, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_29.npy", "n": 9, "theta": 113.639, "E": 21, "mindeg": 4, "ok": 42, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_48.npy", "n": 9, "theta": 113.639, "E": 21, "mindeg": 4, "ok": 42, "bad": 0, "fail": {}}
+{"f": "ssd_4_13_1.npy", "n": 9, "theta": 113.639, "E": 21, "mindeg": 4, "ok": 42, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_3.npy", "n": 9, "theta": 113.639, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_9_1.npy", "n": 9, "theta": 113.639, "E": 21, "mindeg": 4, "ok": 42, "bad": 0, "fail": {}}
+{"f": "ssd_4_9_11.npy", "n": 9, "theta": 113.639, "E": 22, "mindeg": 4, "ok": 44, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_35.npy", "n": 10, "theta": 113.652, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_57.npy", "n": 9, "theta": 113.653, "E": 21, "mindeg": 4, "ok": 42, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_25.npy", "n": 8, "theta": 113.653, "E": 16, "mindeg": 4, "ok": 32, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_40.npy", "n": 10, "theta": 113.667, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_22.npy", "n": 10, "theta": 113.683, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_51.npy", "n": 9, "theta": 113.695, "E": 21, "mindeg": 4, "ok": 42, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_48.npy", "n": 9, "theta": 113.717, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_39.npy", "n": 9, "theta": 113.721, "E": 21, "mindeg": 4, "ok": 42, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_29.npy", "n": 9, "theta": 113.742, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_4.npy", "n": 10, "theta": 113.754, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_34.npy", "n": 9, "theta": 113.814, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_41.npy", "n": 8, "theta": 113.829, "E": 16, "mindeg": 4, "ok": 32, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_1.npy", "n": 8, "theta": 113.844, "E": 16, "mindeg": 4, "ok": 32, "bad": 0, "fail": {}}
+{"f": "ssd_4_11_4.npy", "n": 8, "theta": 113.861, "E": 18, "mindeg": 4, "ok": 36, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_25.npy", "n": 8, "theta": 113.903, "E": 17, "mindeg": 4, "ok": 34, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_59.npy", "n": 9, "theta": 113.923, "E": 21, "mindeg": 4, "ok": 42, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_33.npy", "n": 9, "theta": 113.95, "E": 21, "mindeg": 4, "ok": 42, "bad": 0, "fail": {}}
+{"f": "ssd_4_11_2.npy", "n": 9, "theta": 113.953, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_47.npy", "n": 8, "theta": 113.972, "E": 16, "mindeg": 4, "ok": 32, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_51.npy", "n": 9, "theta": 113.973, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_55.npy", "n": 8, "theta": 114.005, "E": 16, "mindeg": 4, "ok": 32, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_35.npy", "n": 8, "theta": 114.012, "E": 17, "mindeg": 4, "ok": 34, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_3.npy", "n": 10, "theta": 114.05, "E": 24, "mindeg": 4, "ok": 48, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_11.npy", "n": 8, "theta": 114.052, "E": 16, "mindeg": 4, "ok": 32, "bad": 0, "fail": {}}
+{"f": "ssd_4_11_1.npy", "n": 8, "theta": 114.069, "E": 16, "mindeg": 4, "ok": 32, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_9.npy", "n": 8, "theta": 114.073, "E": 17, "mindeg": 4, "ok": 34, "bad": 0, "fail": {}}
+{"f": "ssd_4_9_12.npy", "n": 8, "theta": 114.075, "E": 16, "mindeg": 4, "ok": 32, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_30.npy", "n": 8, "theta": 114.092, "E": 17, "mindeg": 4, "ok": 34, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_20.npy", "n": 9, "theta": 114.127, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_4.npy", "n": 8, "theta": 114.15, "E": 17, "mindeg": 4, "ok": 34, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_56.npy", "n": 8, "theta": 114.152, "E": 16, "mindeg": 4, "ok": 32, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_3.npy", "n": 8, "theta": 114.168, "E": 17, "mindeg": 4, "ok": 34, "bad": 0, "fail": {}}
+{"f": "ssd_4_8_24.npy", "n": 8, "theta": 114.188, "E": 16, "mindeg": 4, "ok": 32, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_45.npy", "n": 8, "theta": 114.192, "E": 16, "mindeg": 4, "ok": 32, "bad": 0, "fail": {}}
+{"f": "ssd_4_9_6.npy", "n": 8, "theta": 114.201, "E": 16, "mindeg": 4, "ok": 32, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_55.npy", "n": 8, "theta": 114.319, "E": 16, "mindeg": 4, "ok": 32, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_23.npy", "n": 11, "theta": 114.334, "E": 28, "mindeg": 4, "ok": 56, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_26.npy", "n": 11, "theta": 114.376, "E": 26, "mindeg": 4, "ok": 52, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_60.npy", "n": 11, "theta": 114.517, "E": 28, "mindeg": 4, "ok": 56, "bad": 0, "fail": {}}
+{"f": "ssd_4_13_4.npy", "n": 11, "theta": 114.517, "E": 27, "mindeg": 4, "ok": 54, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_20.npy", "n": 11, "theta": 114.517, "E": 27, "mindeg": 4, "ok": 54, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_29.npy", "n": 11, "theta": 114.517, "E": 28, "mindeg": 4, "ok": 56, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_33.npy", "n": 10, "theta": 114.518, "E": 24, "mindeg": 4, "ok": 48, "bad": 0, "fail": {}}
+{"f": "ssd_4_9_2.npy", "n": 9, "theta": 114.587, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_26.npy", "n": 10, "theta": 114.628, "E": 25, "mindeg": 4, "ok": 46, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_15_5.npy", "n": 12, "theta": 114.628, "E": 31, "mindeg": 4, "ok": 50, "bad": 0, "fail": {"gap": 12}}
+{"f": "ssd_4_20_5.npy", "n": 12, "theta": 114.628, "E": 31, "mindeg": 4, "ok": 50, "bad": 0, "fail": {"gap": 12}}
+{"f": "ssd_4_10_15.npy", "n": 10, "theta": 114.634, "E": 23, "mindeg": 4, "ok": 46, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_31.npy", "n": 10, "theta": 114.635, "E": 24, "mindeg": 4, "ok": 48, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_55.npy", "n": 10, "theta": 114.655, "E": 22, "mindeg": 4, "ok": 44, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_44.npy", "n": 10, "theta": 114.673, "E": 24, "mindeg": 4, "ok": 48, "bad": 0, "fail": {}}
+{"f": "ssd_4_13_3.npy", "n": 10, "theta": 114.675, "E": 24, "mindeg": 4, "ok": 48, "bad": 0, "fail": {}}
+{"f": "ssd_4_11_6.npy", "n": 9, "theta": 114.731, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_24.npy", "n": 9, "theta": 114.744, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_15_3.npy", "n": 10, "theta": 114.827, "E": 24, "mindeg": 4, "ok": 48, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_37.npy", "n": 11, "theta": 114.828, "E": 27, "mindeg": 4, "ok": 54, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_21.npy", "n": 11, "theta": 114.856, "E": 31, "mindeg": 4, "ok": 56, "bad": 0, "fail": {"gap": 6}}
+{"f": "ssd_4_16_52.npy", "n": 10, "theta": 114.856, "E": 26, "mindeg": 4, "ok": 51, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_11_9.npy", "n": 10, "theta": 114.857, "E": 23, "mindeg": 4, "ok": 45, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_12_15.npy", "n": 11, "theta": 114.869, "E": 27, "mindeg": 4, "ok": 54, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_22.npy", "n": 11, "theta": 114.881, "E": 26, "mindeg": 4, "ok": 52, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_44.npy", "n": 9, "theta": 114.9, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_47.npy", "n": 10, "theta": 114.942, "E": 23, "mindeg": 4, "ok": 45, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_12_34.npy", "n": 9, "theta": 114.948, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_20_40.npy", "n": 12, "theta": 114.954, "E": 30, "mindeg": 4, "ok": 60, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_42.npy", "n": 10, "theta": 114.969, "E": 23, "mindeg": 4, "ok": 45, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_14_10.npy", "n": 11, "theta": 114.974, "E": 27, "mindeg": 4, "ok": 53, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_18_5.npy", "n": 14, "theta": 115.061, "E": 37, "mindeg": 4, "ok": 60, "bad": 0, "fail": {"gap": 14}}
+{"f": "ssd_4_22_5.npy", "n": 14, "theta": 115.061, "E": 37, "mindeg": 4, "ok": 60, "bad": 0, "fail": {"gap": 14}}
+{"f": "ssd_4_12_11.npy", "n": 10, "theta": 115.069, "E": 22, "mindeg": 4, "ok": 43, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_15_7.npy", "n": 11, "theta": 115.086, "E": 27, "mindeg": 4, "ok": 53, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_10_12.npy", "n": 9, "theta": 115.087, "E": 20, "mindeg": 4, "ok": 40, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_10.npy", "n": 11, "theta": 115.175, "E": 27, "mindeg": 4, "ok": 53, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_13_6.npy", "n": 11, "theta": 115.182, "E": 27, "mindeg": 4, "ok": 54, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_47.npy", "n": 10, "theta": 115.195, "E": 22, "mindeg": 4, "ok": 44, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_53.npy", "n": 11, "theta": 115.202, "E": 26, "mindeg": 4, "ok": 51, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_12_16.npy", "n": 11, "theta": 115.228, "E": 26, "mindeg": 4, "ok": 51, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_16_56.npy", "n": 11, "theta": 115.232, "E": 27, "mindeg": 4, "ok": 53, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_12_26.npy", "n": 12, "theta": 115.295, "E": 30, "mindeg": 4, "ok": 58, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_12_52.npy", "n": 10, "theta": 115.297, "E": 22, "mindeg": 4, "ok": 44, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_40.npy", "n": 11, "theta": 115.297, "E": 27, "mindeg": 4, "ok": 54, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_38.npy", "n": 12, "theta": 115.298, "E": 29, "mindeg": 4, "ok": 57, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_14_9.npy", "n": 10, "theta": 115.301, "E": 22, "mindeg": 4, "ok": 44, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_37.npy", "n": 11, "theta": 115.302, "E": 26, "mindeg": 4, "ok": 51, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_12_47.npy", "n": 11, "theta": 115.307, "E": 26, "mindeg": 4, "ok": 51, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_12_37.npy", "n": 10, "theta": 115.345, "E": 22, "mindeg": 4, "ok": 43, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_14_56.npy", "n": 11, "theta": 115.355, "E": 26, "mindeg": 4, "ok": 52, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_39.npy", "n": 11, "theta": 115.361, "E": 26, "mindeg": 4, "ok": 52, "bad": 0, "fail": {}}
+{"f": "ssd_4_10_6.npy", "n": 10, "theta": 115.371, "E": 22, "mindeg": 4, "ok": 44, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_4.npy", "n": 11, "theta": 115.371, "E": 27, "mindeg": 4, "ok": 54, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_39.npy", "n": 11, "theta": 115.373, "E": 27, "mindeg": 4, "ok": 53, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_14_43.npy", "n": 11, "theta": 115.394, "E": 27, "mindeg": 4, "ok": 54, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_54.npy", "n": 12, "theta": 115.411, "E": 28, "mindeg": 4, "ok": 54, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_12_50.npy", "n": 10, "theta": 115.422, "E": 22, "mindeg": 4, "ok": 43, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_15_8.npy", "n": 12, "theta": 115.447, "E": 30, "mindeg": 4, "ok": 59, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_18_25.npy", "n": 11, "theta": 115.484, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_19.npy", "n": 11, "theta": 115.497, "E": 25, "mindeg": 4, "ok": 49, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_22_10.npy", "n": 13, "theta": 115.499, "E": 32, "mindeg": 4, "ok": 64, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_41.npy", "n": 12, "theta": 115.516, "E": 29, "mindeg": 4, "ok": 57, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_12_56.npy", "n": 10, "theta": 115.556, "E": 22, "mindeg": 4, "ok": 44, "bad": 0, "fail": {}}
+{"f": "ssd_4_20_10.npy", "n": 12, "theta": 115.594, "E": 29, "mindeg": 4, "ok": 58, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_45.npy", "n": 11, "theta": 115.632, "E": 27, "mindeg": 4, "ok": 53, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_14_53.npy", "n": 13, "theta": 115.652, "E": 33, "mindeg": 4, "ok": 66, "bad": 0, "fail": {}}
+{"f": "ssd_4_15_4.npy", "n": 11, "theta": 115.725, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_57.npy", "n": 13, "theta": 115.73, "E": 33, "mindeg": 4, "ok": 66, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_44.npy", "n": 12, "theta": 115.759, "E": 29, "mindeg": 4, "ok": 55, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_16_3.npy", "n": 11, "theta": 115.767, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_42.npy", "n": 11, "theta": 115.784, "E": 26, "mindeg": 4, "ok": 52, "bad": 0, "fail": {}}
+{"f": "ssd_4_25_5.npy", "n": 13, "theta": 115.838, "E": 32, "mindeg": 4, "ok": 62, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_16_29.npy", "n": 12, "theta": 115.847, "E": 29, "mindeg": 4, "ok": 58, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_45.npy", "n": 12, "theta": 115.848, "E": 29, "mindeg": 4, "ok": 58, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_55.npy", "n": 11, "theta": 115.857, "E": 27, "mindeg": 4, "ok": 54, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_36.npy", "n": 11, "theta": 115.885, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_16.npy", "n": 13, "theta": 115.889, "E": 33, "mindeg": 4, "ok": 66, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_6.npy", "n": 11, "theta": 115.925, "E": 28, "mindeg": 4, "ok": 54, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_20_25.npy", "n": 14, "theta": 115.928, "E": 37, "mindeg": 4, "ok": 72, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_18_11.npy", "n": 12, "theta": 115.942, "E": 30, "mindeg": 4, "ok": 60, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_7.npy", "n": 12, "theta": 115.952, "E": 29, "mindeg": 4, "ok": 58, "bad": 0, "fail": {}}
+{"f": "ssd_4_24_17.npy", "n": 14, "theta": 115.995, "E": 37, "mindeg": 4, "ok": 73, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_14_49.npy", "n": 12, "theta": 115.998, "E": 30, "mindeg": 4, "ok": 60, "bad": 0, "fail": {}}
+{"f": "ssd_4_20_7.npy", "n": 13, "theta": 115.998, "E": 34, "mindeg": 4, "ok": 65, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_18_45.npy", "n": 14, "theta": 116.008, "E": 34, "mindeg": 4, "ok": 67, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_15_11.npy", "n": 13, "theta": 116.049, "E": 33, "mindeg": 4, "ok": 66, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_23.npy", "n": 13, "theta": 116.065, "E": 33, "mindeg": 4, "ok": 65, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_14_17.npy", "n": 11, "theta": 116.09, "E": 27, "mindeg": 4, "ok": 54, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_44.npy", "n": 11, "theta": 116.113, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_48.npy", "n": 14, "theta": 116.118, "E": 36, "mindeg": 4, "ok": 72, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_49.npy", "n": 11, "theta": 116.135, "E": 28, "mindeg": 4, "ok": 56, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_2.npy", "n": 11, "theta": 116.135, "E": 26, "mindeg": 4, "ok": 52, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_58.npy", "n": 13, "theta": 116.139, "E": 34, "mindeg": 4, "ok": 64, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_12_9.npy", "n": 11, "theta": 116.152, "E": 26, "mindeg": 4, "ok": 52, "bad": 0, "fail": {}}
+{"f": "ssd_4_15_1.npy", "n": 11, "theta": 116.181, "E": 24, "mindeg": 4, "ok": 48, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_30.npy", "n": 12, "theta": 116.195, "E": 29, "mindeg": 4, "ok": 58, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_58.npy", "n": 14, "theta": 116.201, "E": 37, "mindeg": 4, "ok": 74, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_33.npy", "n": 11, "theta": 116.218, "E": 25, "mindeg": 4, "ok": 50, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_12.npy", "n": 12, "theta": 116.253, "E": 30, "mindeg": 4, "ok": 60, "bad": 0, "fail": {}}
+{"f": "ssd_4_15_10.npy", "n": 11, "theta": 116.265, "E": 24, "mindeg": 4, "ok": 48, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_20.npy", "n": 14, "theta": 116.269, "E": 36, "mindeg": 4, "ok": 72, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_24.npy", "n": 13, "theta": 116.299, "E": 32, "mindeg": 4, "ok": 64, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_31.npy", "n": 13, "theta": 116.315, "E": 34, "mindeg": 4, "ok": 68, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_2.npy", "n": 11, "theta": 116.322, "E": 24, "mindeg": 4, "ok": 48, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_48.npy", "n": 12, "theta": 116.322, "E": 27, "mindeg": 4, "ok": 54, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_16.npy", "n": 12, "theta": 116.333, "E": 29, "mindeg": 4, "ok": 57, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_20_50.npy", "n": 15, "theta": 116.347, "E": 38, "mindeg": 4, "ok": 76, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_7.npy", "n": 14, "theta": 116.349, "E": 37, "mindeg": 4, "ok": 69, "bad": 0, "fail": {"gap": 5}}
+{"f": "ssd_4_18_53.npy", "n": 13, "theta": 116.391, "E": 30, "mindeg": 4, "ok": 60, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_6.npy", "n": 11, "theta": 116.393, "E": 23, "mindeg": 4, "ok": 46, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_19.npy", "n": 12, "theta": 116.429, "E": 29, "mindeg": 4, "ok": 58, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_46.npy", "n": 13, "theta": 116.439, "E": 32, "mindeg": 4, "ok": 64, "bad": 0, "fail": {}}
+{"f": "ssd_4_20_54.npy", "n": 15, "theta": 116.5, "E": 41, "mindeg": 4, "ok": 80, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_16_9.npy", "n": 14, "theta": 116.544, "E": 35, "mindeg": 4, "ok": 70, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_54.npy", "n": 13, "theta": 116.583, "E": 31, "mindeg": 4, "ok": 62, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_1.npy", "n": 12, "theta": 116.602, "E": 29, "mindeg": 4, "ok": 58, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_8.npy", "n": 12, "theta": 116.615, "E": 28, "mindeg": 4, "ok": 56, "bad": 0, "fail": {}}
+{"f": "ssd_4_28_5.npy", "n": 13, "theta": 116.72, "E": 32, "mindeg": 4, "ok": 64, "bad": 0, "fail": {}}
+{"f": "ssd_4_20_56.npy", "n": 14, "theta": 116.729, "E": 35, "mindeg": 4, "ok": 70, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_30.npy", "n": 13, "theta": 116.751, "E": 33, "mindeg": 4, "ok": 66, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_52.npy", "n": 12, "theta": 116.76, "E": 27, "mindeg": 4, "ok": 54, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_23.npy", "n": 12, "theta": 116.808, "E": 30, "mindeg": 4, "ok": 59, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_14_41.npy", "n": 12, "theta": 116.809, "E": 30, "mindeg": 4, "ok": 60, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_43.npy", "n": 12, "theta": 116.809, "E": 30, "mindeg": 4, "ok": 60, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_17.npy", "n": 13, "theta": 116.812, "E": 33, "mindeg": 4, "ok": 66, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_26.npy", "n": 13, "theta": 116.824, "E": 32, "mindeg": 4, "ok": 64, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_56.npy", "n": 12, "theta": 116.854, "E": 29, "mindeg": 4, "ok": 58, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_35.npy", "n": 14, "theta": 116.947, "E": 33, "mindeg": 4, "ok": 66, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_46.npy", "n": 14, "theta": 116.962, "E": 37, "mindeg": 4, "ok": 72, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_16_1.npy", "n": 13, "theta": 116.964, "E": 33, "mindeg": 4, "ok": 64, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_18_15.npy", "n": 14, "theta": 116.976, "E": 35, "mindeg": 4, "ok": 69, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_16_41.npy", "n": 12, "theta": 117.026, "E": 28, "mindeg": 4, "ok": 56, "bad": 0, "fail": {}}
+{"f": "ssd_4_22_37.npy", "n": 15, "theta": 117.049, "E": 39, "mindeg": 4, "ok": 78, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_11.npy", "n": 13, "theta": 117.081, "E": 31, "mindeg": 4, "ok": 62, "bad": 0, "fail": {}}
+{"f": "ssd_4_13_11.npy", "n": 13, "theta": 117.119, "E": 31, "mindeg": 4, "ok": 62, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_44.npy", "n": 13, "theta": 117.145, "E": 31, "mindeg": 4, "ok": 62, "bad": 0, "fail": {}}
+{"f": "ssd_4_24_37.npy", "n": 14, "theta": 117.148, "E": 34, "mindeg": 4, "ok": 68, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_14.npy", "n": 13, "theta": 117.164, "E": 31, "mindeg": 4, "ok": 60, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_12_24.npy", "n": 12, "theta": 117.197, "E": 29, "mindeg": 4, "ok": 58, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_28.npy", "n": 12, "theta": 117.197, "E": 26, "mindeg": 4, "ok": 52, "bad": 0, "fail": {}}
+{"f": "ssd_4_22_56.npy", "n": 15, "theta": 117.23, "E": 37, "mindeg": 4, "ok": 74, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_35.npy", "n": 13, "theta": 117.231, "E": 31, "mindeg": 4, "ok": 62, "bad": 0, "fail": {}}
+{"f": "ssd_4_12_54.npy", "n": 12, "theta": 117.281, "E": 27, "mindeg": 4, "ok": 54, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_34.npy", "n": 11, "theta": 117.314, "E": 22, "mindeg": 4, "ok": 44, "bad": 0, "fail": {}}
+{"f": "ssd_4_15_2.npy", "n": 14, "theta": 117.344, "E": 32, "mindeg": 4, "ok": 64, "bad": 0, "fail": {}}
+{"f": "ssd_4_20_33.npy", "n": 13, "theta": 117.361, "E": 32, "mindeg": 4, "ok": 64, "bad": 0, "fail": {}}
+{"f": "ssd_4_13_12.npy", "n": 13, "theta": 117.388, "E": 31, "mindeg": 4, "ok": 62, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_59.npy", "n": 12, "theta": 117.404, "E": 26, "mindeg": 4, "ok": 52, "bad": 0, "fail": {}}
+{"f": "ssd_4_22_32.npy", "n": 17, "theta": 117.462, "E": 45, "mindeg": 4, "ok": 84, "bad": 0, "fail": {"gap": 6}}
+{"f": "ssd_4_16_36.npy", "n": 12, "theta": 117.464, "E": 28, "mindeg": 4, "ok": 56, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_59.npy", "n": 13, "theta": 117.466, "E": 32, "mindeg": 4, "ok": 63, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_20_23.npy", "n": 14, "theta": 117.474, "E": 38, "mindeg": 4, "ok": 71, "bad": 0, "fail": {"gap": 5}}
+{"f": "ssd_4_18_47.npy", "n": 15, "theta": 117.542, "E": 37, "mindeg": 4, "ok": 74, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_9.npy", "n": 15, "theta": 117.559, "E": 37, "mindeg": 4, "ok": 74, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_32.npy", "n": 14, "theta": 117.571, "E": 34, "mindeg": 4, "ok": 68, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_21.npy", "n": 13, "theta": 117.613, "E": 33, "mindeg": 4, "ok": 66, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_21.npy", "n": 14, "theta": 117.622, "E": 34, "mindeg": 4, "ok": 67, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_20_17.npy", "n": 14, "theta": 117.66, "E": 36, "mindeg": 4, "ok": 72, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_24.npy", "n": 15, "theta": 117.676, "E": 37, "mindeg": 4, "ok": 74, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_38.npy", "n": 14, "theta": 117.694, "E": 33, "mindeg": 4, "ok": 66, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_17.npy", "n": 14, "theta": 117.718, "E": 36, "mindeg": 4, "ok": 71, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_22_40.npy", "n": 14, "theta": 117.72, "E": 33, "mindeg": 4, "ok": 66, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_29.npy", "n": 14, "theta": 117.741, "E": 34, "mindeg": 4, "ok": 68, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_53.npy", "n": 14, "theta": 117.748, "E": 32, "mindeg": 4, "ok": 64, "bad": 0, "fail": {}}
+{"f": "ssd_4_22_48.npy", "n": 15, "theta": 117.75, "E": 36, "mindeg": 4, "ok": 72, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_4.npy", "n": 14, "theta": 117.751, "E": 34, "mindeg": 4, "ok": 68, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_27.npy", "n": 15, "theta": 117.759, "E": 37, "mindeg": 4, "ok": 74, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_36.npy", "n": 14, "theta": 117.759, "E": 35, "mindeg": 4, "ok": 70, "bad": 0, "fail": {}}
+{"f": "ssd_4_20_32.npy", "n": 14, "theta": 117.784, "E": 35, "mindeg": 4, "ok": 69, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_14_27.npy", "n": 13, "theta": 117.795, "E": 31, "mindeg": 4, "ok": 60, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_18_23.npy", "n": 15, "theta": 117.796, "E": 35, "mindeg": 4, "ok": 70, "bad": 0, "fail": {}}
+{"f": "ssd_4_22_17.npy", "n": 14, "theta": 117.808, "E": 34, "mindeg": 4, "ok": 68, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_33.npy", "n": 15, "theta": 117.837, "E": 36, "mindeg": 4, "ok": 72, "bad": 0, "fail": {}}
+{"f": "ssd_4_25_10.npy", "n": 17, "theta": 117.859, "E": 45, "mindeg": 4, "ok": 90, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_15.npy", "n": 15, "theta": 117.878, "E": 38, "mindeg": 4, "ok": 76, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_34.npy", "n": 13, "theta": 117.879, "E": 30, "mindeg": 4, "ok": 60, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_50.npy", "n": 14, "theta": 117.907, "E": 32, "mindeg": 4, "ok": 64, "bad": 0, "fail": {}}
+{"f": "ssd_4_25_4.npy", "n": 16, "theta": 117.937, "E": 40, "mindeg": 4, "ok": 80, "bad": 0, "fail": {}}
+{"f": "ssd_4_20_2.npy", "n": 18, "theta": 117.944, "E": 45, "mindeg": 4, "ok": 90, "bad": 0, "fail": {}}
+{"f": "ssd_4_13_2.npy", "n": 13, "theta": 117.961, "E": 30, "mindeg": 4, "ok": 60, "bad": 0, "fail": {}}
+{"f": "ssd_4_20_46.npy", "n": 16, "theta": 118.028, "E": 39, "mindeg": 4, "ok": 75, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_18_39.npy", "n": 16, "theta": 118.029, "E": 41, "mindeg": 4, "ok": 80, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_18_28.npy", "n": 14, "theta": 118.05, "E": 33, "mindeg": 4, "ok": 66, "bad": 0, "fail": {}}
+{"f": "ssd_4_24_33.npy", "n": 16, "theta": 118.089, "E": 38, "mindeg": 4, "ok": 76, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_52.npy", "n": 15, "theta": 118.093, "E": 35, "mindeg": 4, "ok": 70, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_2.npy", "n": 16, "theta": 118.124, "E": 38, "mindeg": 4, "ok": 76, "bad": 0, "fail": {}}
+{"f": "ssd_4_20_39.npy", "n": 15, "theta": 118.174, "E": 39, "mindeg": 4, "ok": 78, "bad": 0, "fail": {}}
+{"f": "ssd_4_22_2.npy", "n": 16, "theta": 118.174, "E": 40, "mindeg": 4, "ok": 80, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_33.npy", "n": 15, "theta": 118.207, "E": 35, "mindeg": 4, "ok": 70, "bad": 0, "fail": {}}
+{"f": "ssd_4_20_49.npy", "n": 17, "theta": 118.275, "E": 40, "mindeg": 4, "ok": 80, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_12.npy", "n": 14, "theta": 118.316, "E": 34, "mindeg": 4, "ok": 66, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_20_41.npy", "n": 18, "theta": 118.34, "E": 46, "mindeg": 4, "ok": 91, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_16_39.npy", "n": 13, "theta": 118.554, "E": 29, "mindeg": 4, "ok": 58, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_18.npy", "n": 14, "theta": 118.611, "E": 38, "mindeg": 4, "ok": 73, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_20_15.npy", "n": 16, "theta": 118.644, "E": 41, "mindeg": 4, "ok": 82, "bad": 0, "fail": {}}
+{"f": "ssd_4_20_42.npy", "n": 16, "theta": 118.764, "E": 39, "mindeg": 4, "ok": 77, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_24_44.npy", "n": 18, "theta": 118.783, "E": 44, "mindeg": 4, "ok": 88, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_43.npy", "n": 14, "theta": 118.813, "E": 34, "mindeg": 4, "ok": 66, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_24_46.npy", "n": 18, "theta": 118.874, "E": 46, "mindeg": 4, "ok": 90, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_20_58.npy", "n": 17, "theta": 118.929, "E": 43, "mindeg": 4, "ok": 86, "bad": 0, "fail": {}}
+{"f": "ssd_4_22_46.npy", "n": 15, "theta": 118.948, "E": 36, "mindeg": 4, "ok": 72, "bad": 0, "fail": {}}
+{"f": "ssd_4_14_12.npy", "n": 14, "theta": 118.967, "E": 34, "mindeg": 4, "ok": 68, "bad": 0, "fail": {}}
+{"f": "ssd_4_20_43.npy", "n": 14, "theta": 118.99, "E": 33, "mindeg": 4, "ok": 66, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_24.npy", "n": 14, "theta": 119.066, "E": 33, "mindeg": 4, "ok": 66, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_11.npy", "n": 14, "theta": 119.158, "E": 32, "mindeg": 4, "ok": 64, "bad": 0, "fail": {}}
+{"f": "ssd_4_16_13.npy", "n": 15, "theta": 119.168, "E": 34, "mindeg": 4, "ok": 68, "bad": 0, "fail": {}}
+{"f": "ssd_4_28_10.npy", "n": 20, "theta": 119.168, "E": 51, "mindeg": 4, "ok": 102, "bad": 0, "fail": {}}
+{"f": "ssd_4_22_9.npy", "n": 19, "theta": 119.18, "E": 51, "mindeg": 4, "ok": 102, "bad": 0, "fail": {}}
+{"f": "ssd_4_20_45.npy", "n": 16, "theta": 119.199, "E": 40, "mindeg": 4, "ok": 80, "bad": 0, "fail": {}}
+{"f": "ssd_4_22_43.npy", "n": 17, "theta": 119.299, "E": 41, "mindeg": 4, "ok": 82, "bad": 0, "fail": {}}
+{"f": "ssd_4_15_12.npy", "n": 15, "theta": 119.336, "E": 36, "mindeg": 4, "ok": 72, "bad": 0, "fail": {}}
+{"f": "ssd_4_24_53.npy", "n": 19, "theta": 119.347, "E": 48, "mindeg": 4, "ok": 96, "bad": 0, "fail": {}}
+{"f": "ssd_4_24_23.npy", "n": 19, "theta": 119.357, "E": 50, "mindeg": 4, "ok": 99, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_18_41.npy", "n": 16, "theta": 119.381, "E": 39, "mindeg": 4, "ok": 78, "bad": 0, "fail": {}}
+{"f": "ssd_4_22_41.npy", "n": 18, "theta": 119.413, "E": 44, "mindeg": 4, "ok": 88, "bad": 0, "fail": {}}
+{"f": "ssd_4_24_36.npy", "n": 20, "theta": 119.58, "E": 49, "mindeg": 4, "ok": 98, "bad": 0, "fail": {}}
+{"f": "ssd_4_22_49.npy", "n": 21, "theta": 119.581, "E": 55, "mindeg": 4, "ok": 108, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_20_12.npy", "n": 19, "theta": 119.605, "E": 48, "mindeg": 4, "ok": 93, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_22_25.npy", "n": 18, "theta": 119.615, "E": 44, "mindeg": 4, "ok": 88, "bad": 0, "fail": {}}
+{"f": "ssd_4_22_53.npy", "n": 18, "theta": 119.685, "E": 45, "mindeg": 4, "ok": 89, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_22_16.npy", "n": 19, "theta": 119.719, "E": 48, "mindeg": 4, "ok": 95, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_22_57.npy", "n": 17, "theta": 119.723, "E": 44, "mindeg": 4, "ok": 88, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_8.npy", "n": 18, "theta": 130.357, "E": 45, "mindeg": 4, "ok": 90, "bad": 0, "fail": {}}
+{"f": "ssd_4_24_57.npy", "n": 19, "theta": 130.381, "E": 49, "mindeg": 4, "ok": 98, "bad": 0, "fail": {}}
+{"f": "ssd_4_20_8.npy", "n": 17, "theta": 130.514, "E": 41, "mindeg": 4, "ok": 82, "bad": 0, "fail": {}}
+{"f": "ssd_4_24_52.npy", "n": 19, "theta": 130.531, "E": 47, "mindeg": 4, "ok": 93, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_22_47.npy", "n": 18, "theta": 130.703, "E": 44, "mindeg": 4, "ok": 88, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_18.npy", "n": 18, "theta": 130.759, "E": 44, "mindeg": 4, "ok": 84, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_22_42.npy", "n": 19, "theta": 130.849, "E": 47, "mindeg": 4, "ok": 94, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_59.npy", "n": 18, "theta": 130.855, "E": 43, "mindeg": 4, "ok": 84, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_22_18.npy", "n": 19, "theta": 130.922, "E": 47, "mindeg": 4, "ok": 92, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_22_44.npy", "n": 18, "theta": 130.965, "E": 43, "mindeg": 4, "ok": 85, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_20_60.npy", "n": 18, "theta": 130.99, "E": 45, "mindeg": 4, "ok": 87, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_22_27.npy", "n": 18, "theta": 131.159, "E": 42, "mindeg": 4, "ok": 84, "bad": 0, "fail": {}}
+{"f": "ssd_4_24_14.npy", "n": 20, "theta": 131.203, "E": 48, "mindeg": 4, "ok": 94, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_25_8.npy", "n": 21, "theta": 131.214, "E": 55, "mindeg": 4, "ok": 102, "bad": 0, "fail": {"gap": 8}}
+{"f": "ssd_4_22_38.npy", "n": 19, "theta": 131.256, "E": 46, "mindeg": 4, "ok": 92, "bad": 0, "fail": {}}
+{"f": "ssd_4_22_60.npy", "n": 21, "theta": 131.284, "E": 52, "mindeg": 4, "ok": 99, "bad": 0, "fail": {"gap": 5}}
+{"f": "ssd_4_24_54.npy", "n": 22, "theta": 131.339, "E": 57, "mindeg": 4, "ok": 105, "bad": 0, "fail": {"gap": 9}}
+{"f": "ssd_4_25_9.npy", "n": 19, "theta": 131.345, "E": 46, "mindeg": 4, "ok": 92, "bad": 0, "fail": {}}
+{"f": "ssd_4_22_21.npy", "n": 21, "theta": 131.364, "E": 53, "mindeg": 4, "ok": 105, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_22_31.npy", "n": 21, "theta": 131.4, "E": 53, "mindeg": 4, "ok": 103, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_24_49.npy", "n": 23, "theta": 131.502, "E": 58, "mindeg": 4, "ok": 116, "bad": 0, "fail": {}}
+{"f": "ssd_4_18_60.npy", "n": 18, "theta": 131.537, "E": 43, "mindeg": 4, "ok": 85, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_20_6.npy", "n": 18, "theta": 131.555, "E": 43, "mindeg": 4, "ok": 85, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_24_58.npy", "n": 21, "theta": 131.572, "E": 52, "mindeg": 4, "ok": 96, "bad": 0, "fail": {"gap": 8}}
+{"f": "ssd_4_32_10.npy", "n": 23, "theta": 131.658, "E": 60, "mindeg": 4, "ok": 107, "bad": 0, "fail": {"gap": 13}}
+{"f": "ssd_4_28_7.npy", "n": 23, "theta": 131.684, "E": 60, "mindeg": 4, "ok": 112, "bad": 0, "fail": {"gap": 8}}
+{"f": "ssd_4_28_12.npy", "n": 25, "theta": 131.773, "E": 65, "mindeg": 4, "ok": 123, "bad": 0, "fail": {"gap": 7}}
+{"f": "ssd_4_20_18.npy", "n": 20, "theta": 131.788, "E": 48, "mindeg": 4, "ok": 94, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_28_1.npy", "n": 22, "theta": 131.795, "E": 53, "mindeg": 4, "ok": 102, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_20_35.npy", "n": 19, "theta": 131.799, "E": 44, "mindeg": 4, "ok": 85, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_22_30.npy", "n": 21, "theta": 131.804, "E": 50, "mindeg": 4, "ok": 98, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_20_36.npy", "n": 19, "theta": 131.821, "E": 46, "mindeg": 4, "ok": 90, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_28_3.npy", "n": 21, "theta": 131.84, "E": 51, "mindeg": 4, "ok": 97, "bad": 0, "fail": {"gap": 5}}
+{"f": "ssd_4_24_29.npy", "n": 21, "theta": 131.842, "E": 51, "mindeg": 4, "ok": 98, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_28_9.npy", "n": 21, "theta": 131.898, "E": 54, "mindeg": 4, "ok": 93, "bad": 0, "fail": {"gap": 15}}
+{"f": "ssd_4_28_6.npy", "n": 22, "theta": 131.901, "E": 54, "mindeg": 4, "ok": 107, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_25_12.npy", "n": 22, "theta": 131.925, "E": 55, "mindeg": 4, "ok": 106, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_36_10.npy", "n": 24, "theta": 131.947, "E": 63, "mindeg": 4, "ok": 108, "bad": 0, "fail": {"gap": 18}}
+{"f": "ssd_4_24_27.npy", "n": 23, "theta": 131.956, "E": 59, "mindeg": 4, "ok": 110, "bad": 0, "fail": {"gap": 8}}
+{"f": "ssd_4_28_8.npy", "n": 22, "theta": 131.957, "E": 55, "mindeg": 4, "ok": 109, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_24_60.npy", "n": 21, "theta": 131.998, "E": 53, "mindeg": 4, "ok": 104, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_22_19.npy", "n": 20, "theta": 132.092, "E": 48, "mindeg": 4, "ok": 93, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_24_59.npy", "n": 22, "theta": 132.199, "E": 55, "mindeg": 4, "ok": 110, "bad": 0, "fail": {}}
+{"f": "ssd_4_24_55.npy", "n": 23, "theta": 132.318, "E": 56, "mindeg": 4, "ok": 103, "bad": 0, "fail": {"gap": 9}}
+{"f": "ssd_4_24_38.npy", "n": 23, "theta": 132.332, "E": 56, "mindeg": 4, "ok": 112, "bad": 0, "fail": {}}
+{"f": "ssd_4_24_30.npy", "n": 24, "theta": 132.348, "E": 59, "mindeg": 4, "ok": 114, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_22_22.npy", "n": 21, "theta": 132.354, "E": 52, "mindeg": 4, "ok": 100, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_22_1.npy", "n": 19, "theta": 132.363, "E": 42, "mindeg": 4, "ok": 82, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_36_12.npy", "n": 26, "theta": 132.584, "E": 69, "mindeg": 4, "ok": 119, "bad": 0, "fail": {"gap": 19}}
+{"f": "ssd_4_28_2.npy", "n": 25, "theta": 132.669, "E": 64, "mindeg": 4, "ok": 125, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_24_16.npy", "n": 23, "theta": 132.885, "E": 56, "mindeg": 4, "ok": 109, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_24_13.npy", "n": 23, "theta": 132.905, "E": 57, "mindeg": 4, "ok": 112, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_32_4.npy", "n": 28, "theta": 133.014, "E": 73, "mindeg": 4, "ok": 144, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_32_3.npy", "n": 27, "theta": 133.093, "E": 69, "mindeg": 4, "ok": 131, "bad": 0, "fail": {"gap": 7}}
+{"f": "ssd_4_32_11.npy", "n": 29, "theta": 133.252, "E": 73, "mindeg": 4, "ok": 145, "bad": 0, "fail": {"gap": 1}}
+{"f": "ssd_4_36_6.npy", "n": 28, "theta": 133.339, "E": 72, "mindeg": 4, "ok": 142, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_36_3.npy", "n": 27, "theta": 133.405, "E": 72, "mindeg": 4, "ok": 142, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_32_8.npy", "n": 26, "theta": 133.424, "E": 66, "mindeg": 4, "ok": 129, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_36_11.npy", "n": 28, "theta": 133.938, "E": 70, "mindeg": 4, "ok": 131, "bad": 0, "fail": {"gap": 9}}
+{"f": "ssd_4_32_12.npy", "n": 31, "theta": 134.028, "E": 83, "mindeg": 4, "ok": 155, "bad": 0, "fail": {"gap": 11}}
+{"f": "ssd_4_36_4.npy", "n": 31, "theta": 134.056, "E": 81, "mindeg": 4, "ok": 160, "bad": 0, "fail": {"gap": 2}}
+{"f": "ssd_4_40_4.npy", "n": 33, "theta": 134.502, "E": 85, "mindeg": 4, "ok": 166, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_36_1.npy", "n": 30, "theta": 134.748, "E": 76, "mindeg": 4, "ok": 149, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_36_2.npy", "n": 29, "theta": 135.014, "E": 74, "mindeg": 4, "ok": 144, "bad": 0, "fail": {"gap": 4}}
+{"f": "ssd_4_36_9.npy", "n": 33, "theta": 135.17, "E": 86, "mindeg": 4, "ok": 167, "bad": 0, "fail": {"gap": 5}}
+{"f": "ssd_4_40_12.npy", "n": 34, "theta": 135.405, "E": 83, "mindeg": 4, "ok": 166, "bad": 0, "fail": {}}
+{"f": "ssd_4_40_9.npy", "n": 32, "theta": 135.486, "E": 85, "mindeg": 4, "ok": 167, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_40_1.npy", "n": 31, "theta": 135.613, "E": 77, "mindeg": 4, "ok": 151, "bad": 0, "fail": {"gap": 3}}
+{"f": "ssd_4_40_3.npy", "n": 35, "theta": 135.64, "E": 96, "mindeg": 4, "ok": 183, "bad": 0, "fail": {"gap": 9}}
+{"f": "ssd_4_40_6.npy", "n": 34, "theta": 136.793, "E": 83, "mindeg": 4, "ok": 161, "bad": 0, "fail": {"gap": 5}}
+{"f": "ssd_4_40_11.npy", "n": 35, "theta": 137.593, "E": 87, "mindeg": 4, "ok": 174, "bad": 0, "fail": {}}

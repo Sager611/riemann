@@ -1,0 +1,132 @@
+
+ Bounds for k-diametral point configurations in Euclidean space | Zenodo
+ Skip to main
+ You are using an outdated browser. Please upgrade your browser to improve your experience.
+ Communities
+ My dashboard
+ Log in
+ Sign up
+ Published October 25, 2026
+ | Version v1
+ Preprint
+ Open
+ Bounds for k-diametral point configurations in Euclidean space
+ Authors/Creators
+ Yi, Hyunjun1
+ Show affiliations
+ 1.
+ Seoul International School
+ Description
+ A configuration of n points in R^d, repetitions allowed, is k-diametral if any k of its points contain two at distance equal to the diameter of the configuration, and f_k(E^d) denotes the largest possible n. Bezdek and Lángi proved (k−1)(d+1) ≤ f_k(E^d) ≤ (k−1) b(E^d), with equality on the left for d ≤ 3, where b(E^d) is the Borsuk number of finite subsets of R^d, so their upper bound is exponential in d. We prove f_k(E^d) ≤ (d+1) f_{k−1}(E^d) for k ≥ 4, hence f_k(E^d) ≤ 2(d+1)^{k−2}, and the subquadratic bound f_4(E^d) ≤ 15 d^{3/2}, by making the Lorentzian Gram matrix of a configuration positive semidefinite through a low rank correction attached to a largest regular simplex. The same method gives f_k(E^d) = O(d^{(k−1)/2}) for every fixed k ≥ 4. We show that f_k(E^d)/(k−1) converges, as k → ∞, to the supremum of the fractional chromatic numbers of the diameter graphs of finite subsets of R^d, and we deduce from the two-distance sets of Bondarenko and of Jenrich and Brouwer that f_6(E^64) ≥ 352 > 5·65 and f_6(E^65) ≥ 416 > 5·66, so the equality f_k(E^d) = (k−1)(d+1) fails already for k = 6. For k = 4 no counterexample is known, and we show that f_4(E^d) = 3d+3 would follow from the inequality Σ_{i≠j} (1 − |x_i − x_j|²)² ≤ 2n for 4-diametral configurations of diameter 1, which we conjecture. We prove f_k(E^d) = (k−1)(d+1), with the (k−1)-fold regular simplex as the only extremal configuration, for configurations inscribed in a sphere of radius at most 1/√2 that contain d points pairwise at distance 1. The spherical case is a version, with nonnegative inner products, of a problem of Erdős and Rosenfeld on nearly orthogonal vectors.
+Files
+ main.pdf
+ Files
+ (386.9 kB)
+ Name
+ Size
+ main.pdf
+ md5:83339ce9fd8fb45a66daede26734d865
+ 386.9 kB
+ Preview
+ Download
+ Additional details
+ Related works
+ Continues
+ Preprint:
+ 10.5281/zenodo.23567486
+ (DOI)
+ 9
+ Views
+ 11
+ Downloads
+ Show more details
+ All versions
+ This version
+ Views
+ Total views
+ 9
+ 9
+ Downloads
+ Total downloads
+ 11
+ 11
+ Data volume
+ Total data volume
+ 4.3 MB
+ 4.3 MB
+ More info on how stats are collected....
+ Versions
+ External resources
+ Indexed in
+ OpenAIRE
+ Communities
+ Keywords and subjects
+ Keywords
+ diametral configurations
+ Borsuk partitions
+ fractional chromatic number
+ nearly orthogonal vectors
+ Lorentzian Gram matrix
+ discrete geometry
+ Details
+ DOI
+ DOI Badge
+ DOI
+ 10.5281/zenodo.23645266
+ Markdown
+ [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23645266.svg)](https://doi.org/10.5281/zenodo.23645266)
+ reStructuredText
+ .. image:: https://zenodo.org/badge/DOI/10.5281/zenodo.23645266.svg
+ :target: https://doi.org/10.5281/zenodo.23645266
+ HTML
+ <a href="https://doi.org/10.5281/zenodo.23645266"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.23645266.svg" alt="DOI"></a>
+ Image URL
+ https://zenodo.org/badge/DOI/10.5281/zenodo.23645266.svg
+ Target URL
+ https://doi.org/10.5281/zenodo.23645266
+ Resource type
+ Preprint
+ Publisher
+ Zenodo
+ Languages
+ English
+ Rights
+ License
+ Creative Commons Attribution 4.0 International
+ Citation
+ Export
+ Technical metadata
+ Created
+ October 25, 2026
+ Modified
+ October 25, 2026
+ Jump up
+ About
+ About
+ Policies
+ Infrastructure
+ Principles
+ Projects
+ Roadmap
+ Contact
+ Blog
+ Blog
+ Support
+ Help
+ FAQ
+ Developers
+ REST API
+ OAI-PMH
+ Contribute
+ GitHub
+ Donate
+ Funded by
+ Powered by
+ CERN Data Centre & InvenioRDM
+ Status
+ Privacy policy
+ Cookie policy
+ Terms of Use
+ This site uses cookies. Find out more on how we use cookies
+ Accept all cookies
+ Accept only essential cookies

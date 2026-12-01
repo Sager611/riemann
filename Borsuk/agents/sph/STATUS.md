@@ -1,5 +1,7 @@
 WORKING
-UTC 2026-12-01 22:05 — started. Node D13 (finite spherical sets in R^4, window (90°, 131.81°)) and c(5).
-Current claim: none yet.
-Files: Borsuk/agents/sph/ (notes to follow).
-Next: literature scouts (Kupavskii 1306.3910 technique; spherical Borsuk partitions of S^3; non-obtuse orthogonality graphs in R^5); falsification adversary for spherical contact cells; structural lemmas for the triangle-free regime (θ > 120°).
+UTC 2026-12-01 23:08
+PROVED (reviewer verdicts recorded): Theorem B — every finite spherical set in R^4 with diametral angle θ ∈ (90°, arccos t₁) ≈ (90°, 110.148°), t₁ = −0.3444461 the root in (−1/2,0) of 4t³+4t²−2t−1, splits into 5 parts. Reviewers: Theorem A (θ ≤ 104.48°) 2026-12-01 22:38 UTC CORRECT WITH MINOR FIXES; Theorem B (statement + full proof inline) 2026-12-01 23:04 UTC CORRECT WITH MINOR FIXES (endpoint written as arccos t₁; Lemma 9 tangent identity restricted) — fixes applied, no substantive gap. Also Corollary H: θ ∈ (90°, 120°) and X in a closed hemisphere ⇒ 5 parts.
+Effect on D13: open window shrinks from (90°, 131.81°) to [arccos t₁, 131.81°).
+Method: edge-plane colouring — for an edge pq, colour 5 = points in the open cap of radius θ/2 around the arc midpoint (plus p); every other diametral pair projects to an obtuse pair in the plane {p,q}^⊥ (bilinear minimum over a triangle) and is separated by quarters; q fits a quarter when its neighbour directions leave a quarter free (far-point lemma from a point x with <q,x> ≥ 0).
+Files: notes/edgeplane.md (statements + proofs, Lemmas 1–9, Theorems A/B, Corollary H); code/edgeplane.py, edge_scan.py, pool_scan.py, thmB_check.py (numerical checks: 0 improper colourings); code/q1_anneal.py (local limit: single-vertex arguments fail above ≈116°, all-bad neighbour configurations of diameter 143° found).
+Next: (1) virtual-edge lemma (adds two points to X; works for all θ, removes special points) — write up; (2) reduce [110.15°, 131.81°) to tight (ssd-type) sets; (3) upper end below 131.81°.

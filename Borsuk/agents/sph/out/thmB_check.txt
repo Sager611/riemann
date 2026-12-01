@@ -1,0 +1,9 @@
+{"theta": 95.0, "tests": 4208, "quarter_viol": 0, "improper": 0, "none": 0, "pairs_le90_missing": 0}
+{"theta": 100.0, "tests": 3956, "quarter_viol": 0, "improper": 0, "none": 0, "pairs_le90_missing": 0}
+{"theta": 105.0, "tests": 3680, "quarter_viol": 0, "improper": 0, "none": 0, "pairs_le90_missing": 0}
+{"theta": 108.0, "tests": 3058, "quarter_viol": 0, "improper": 0, "none": 0, "pairs_le90_missing": 0}
+{"theta": 110.0, "tests": 3034, "quarter_viol": 0, "improper": 0, "none": 0, "pairs_le90_missing": 2}
+{"theta": 110.1, "tests": 3138, "quarter_viol": 0, "improper": 0, "none": 0, "pairs_le90_missing": 2}
+{"theta": 112.0, "tests": 3034, "quarter_viol": 82, "improper": 82, "none": 0, "pairs_le90_missing": 1}
+{"theta": 115.0, "tests": 2678, "quarter_viol": 221, "improper": 221, "none": 0, "pairs_le90_missing": 0}
+{"theta": 118.0, "tests": 2674, "quarter_viol": 380, "improper": 380, "none": 0, "pairs_le90_missing": 0}

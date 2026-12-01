@@ -1,0 +1,10 @@
+{"spec": "1.0000,0.1906,-0.3490", "N": 800, "min_abs_dot": 0.0005, "rho_max": 0.1733, "edges": 18563, "kmin_found": 3, "s": 11.1}
+{"spec": "1.0000,-0.2102,0.0000", "N": 800, "min_abs_dot": 0.001, "rho_max": 0.1665, "edges": 25403, "kmin_found": 4, "s": 66.3}
+{"spec": "1.0000,1.0000,-1.0000", "N": 800, "min_abs_dot": 0.0012, "rho_max": 0.171, "edges": 38283, "kmin_found": 5, "s": 29.6}
+{"spec": "1.0000,0.1832,-0.4366", "N": 800, "min_abs_dot": 0.0008, "rho_max": 0.1638, "edges": 26306, "kmin_found": 3, "s": 11.5}
+{"spec": "1.0000,-0.9741,0.0000", "N": 800, "min_abs_dot": 0.0008, "rho_max": 0.1849, "edges": 56706, "kmin_found": 7, "s": 28.4}
+{"spec": "1.0000,1.0000,-1.0000", "N": 800, "min_abs_dot": 0.001, "rho_max": 0.17, "edges": 38090, "kmin_found": 5, "s": 25.1}
+{"spec": "1.0000,5.2413,-1.2472", "N": 800, "min_abs_dot": 0.0006, "rho_max": 0.1478, "edges": 6537, "kmin_found": 3, "s": 7.9}
+{"spec": "1.0000,-0.8788,0.0000", "N": 800, "min_abs_dot": 0.0009, "rho_max": 0.1851, "edges": 54462, "kmin_found": 7, "s": 19.4}
+{"spec": "1.0000,1.0000,-1.0000", "N": 800, "min_abs_dot": 0.0016, "rho_max": 0.1646, "edges": 38343, "kmin_found": 5, "s": 25.4}
+memcap: peak 96 MB, rc 0, 226 s

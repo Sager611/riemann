@@ -7,7 +7,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | id | node | status | rank | rounds |
 |---|---|---|---|---|
 | D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | single orbits dead (proven, R048); two-orbit unions dead (all 8,726 thresholds; float tolerance, R058) | 1×5 | R005, R041, R043, R047, R048, R050, R053, R055 |
-| D13 | all finite spherical sets in ℝ⁴: proven outside the window (90°, 131.81°) (Proposition S); inside, closed 5-colourings of S³ avoiding one angle window or new arguments | open | 2×4 | R048, R051, R062, R066 |
+| D13 | all finite spherical sets in ℝ⁴: proven outside the window (90°, 131.81°) (Proposition S); inside, closed 5-colourings of S³ avoiding one angle window or new arguments | open window [110.148°, 131.81°): proven outside it (Proposition S; edge-plane colouring, agent sph, R070) | 2×4 | R048, R051, R062, R066, R070 |
 | D14 | strongly self-dual (ssd) point sets on S^{n−1} (Lovász: χ ≥ n + 1; χ ≥ n + 2 = counterexample): generator ssd_flow.py (r_in = c ⟺ antipodal deep-hole covering) | open: 172 (n = 4) and 87 (n = 5) numerical ssd sets, χ ≤ n + 1 | 2×3 | R054 |
 | D15 | icosian quasicrystal pools {x ∈ I : |x| ≤ R, |x*| ≤ R*} (H4-invariant, exact over ℤ[φ]), all distance thresholds, H4-reduced lenses by branch and bound | dead for 7 distinct windows (241–2,161 points; R062–R066); 2,881-point window running | 1×5 | R059–R066 |
 | D16 | octagonal quasicrystal pools {a + b√2 : |x| ≤ R, |x*| ≤ R*} in ℝ⁴ (B4-invariant, exact over ℤ[√2]), B4-reduced lenses | dead for 7 windows (417–2,601 points; R065, R066) | 1×5 | R065, R066 |
@@ -21,7 +21,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | D8 | complete joins A ∨ B (Lenz-type) | dead | – | R001 |
 | D9 | optimisation of β₅/diam over finite sets (Gale-type multistart search) | open (reopened) | 2×5 | R004, R006 |
 | D10 | D1/D2 remainders with a stronger 2-level solver | done: branch and bound bnb_colour.py (min-degree reduction + colouring bound) closes what CEGAR could not | – | R058 |
-| D11 | colour-forcing rigidity gadgets (K5/K4 sharing patterns; non-topological, non-counting obstructions) | open | 1×5 | |
+| D11 | colour-forcing rigidity gadgets (K5/K4 sharing patterns; non-topological, non-counting obstructions) | dead for K_{n+1} gadgets in ℝⁿ, n ≤ 8 (Theorem B, agent simplex8, R070); K_{n+1}-free gadgets open | 1×5 | R070 |
 | D12 | 2-level search inside the tightest outer bodies: diameter-≤1 subsets with large β₅ (fuzzy graphs, CEGAR over compatible sets) | open | 1×5 | R022 |
 
 ## Proof
@@ -51,8 +51,9 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | Q1 | n = 8 disproof: ℂP² projector continuum in trace-one Herm₃ ≅ ℝ⁸ has no admissible map ℂP² → Δ⁸ (complex OpenAI argument) | dead (proven: certified 9-partition) | – | R044, R045 |
 | Q2 | n = 8 finite disproof: finite subset of ℂP² with orthogonality graph χ ≥ 10 (Lean-checkable by SAT) | dead (proven by Q3: χ(O(ℂ³)) ≤ 9) | – | R045 |
 | Q3 | n = 8 existence test for Q1: explicit 9-part partition of ℂP² with positive margin (kills Q1 for this set only) | done: certified (certs/cp2_9part) | – | R045 |
-| Q5 | n = 8: continua beyond projector sets (projector sets of Jordan algebras closed for n ≤ 8, R050); supersets/deformations of ℂP², ℝP³ ⊂ ℝ⁹ projected to ℝ⁸ (numerically easy, R046) | open: supersets and unions of copies of ℂP² dead by proof (Lemma R, R067); deformations open | 1×5 | R045, R046, R050, R067 |
+| Q5 | n = 8: continua beyond projector sets (projector sets of Jordan algebras closed for n ≤ 8, R050); supersets/deformations of ℂP², ℝP³ ⊂ ℝ⁹ projected to ℝ⁸ (numerically easy, R046) | dead by proof for supersets/unions of ℂP² (Lemma R), spectral sets incl. U(3)-invariant convex bodies (Lemma S), continuous images of ℝP³ (T2), tiny perturbations of ℂP², hyperplane sections of ℝP³ (several types); parked (agent n8, R070) | 1×5 | R045, R046, R050, R067, R070 |
 | Q6 | n = 5–8: 90° class — finite non-obtuse sets with orthogonality χ ≥ n + 2 (exact, SAT/Lean-checkable); c(4) = 4 proven (Lemma N′) | active | 2×5 | R046 |
+| Q7 | all n: index ceiling — topological (box-complex/Lovász/OpenAI-index) lower bounds of a compact set in ℝ^d are ≤ d + 1 (Lemma T); vector-chromatic and spectral bounds ≤ d + 1 (Lemma V); α ≤ 2 sub-configurations are (d+1)-colourable | proved (agents n8, graph, R070); a disproof needs an equality-case or counting argument | 1×5 | R070 |
 | Q4 | n = 5–8: Weyl-orbit subsets (A_n, B_n, D_n, E6, E7, E8) and unions of two B_n/D_n orbits (un_bnb.py, 712 combinations) by lenses and branch and bound | active: single orbits NONE except the E8 second shell at 120°, 104.48°, 90° (R055, R061); unions dead for n = 5, 6, 7 (all 178 combinations each, R067, R068), n = 8 stopped (review) | 1×5 | R055, R061, R066, R067 |
 
 ## Rounds
@@ -127,3 +128,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R067 | Lemma R; unions ℝ⁵, ℝ⁶; orbital branching | supersets of ℂP² dead (proof); two-orbit unions in ℝ⁵, ℝ⁶ dead (5,672 thresholds); branch and bound with orbital branching (8–80× fewer nodes) |
 | R068 | review adopted; P7 contact cones; Lemma F | contact cones give 5 parts for r ≥ 0.383 numerically (sharp); float families D15/D16 exact; n = 7 unions complete; E8 s = 16 NONE; {0, ±1}⁶ non-obtuse χ ≤ 7 |
 | R069 | P7 power cells; Lean pipeline; graph-first | power cells reach r = 0.38, contact rules fail at r ≤ 3/8; Lean pipeline end to end with Mathlib Euclidean statement; Schrijver graphs are Borsuk-tight diameter subgraphs |
+| R070 | parallel agents, first wave | sets containing a regular simplex split for n ≤ 8 (ℝ⁸ exactly critical); spherical window narrowed to [110.15°, 131.81°); index ceiling d + 1 for every compact set; n = 8 continua closed; graph barriers (α ≤ 2, vector χ) |

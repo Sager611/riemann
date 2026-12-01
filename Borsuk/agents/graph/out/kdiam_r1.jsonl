@@ -1,0 +1,2 @@
+{"d": 4, "k": 4, "N": 16, "bound": 15, "mode": "mix", "starts_run": 5905, "best_penalty": 0.9998929985122643, "found": false, "sec": 1470.1}
+{"d": 5, "k": 4, "N": 19, "bound": 18, "mode": "mix", "starts_run": 2938, "best_penalty": 1.0, "found": false, "sec": 1470.0}

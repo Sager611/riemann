@@ -1,0 +1,2 @@
+{"graph": "PALEY:29", "N": 29, "E": 203, "d": 6, "starts": 20, "min_penalty": 0.8821125031659707, "q10": 0.8932221320868047, "edge_len": [0.60634, 1.04805], "max_nonedge": 1.07886, "chi_le5": false}
+{"graph": "PALEY:29", "N": 29, "E": 203, "d": 7, "starts": 20, "min_penalty": 1.3151181348765199e-18, "q10": 4.00657540997353e-18, "edge_len": [1.0, 1.0], "max_nonedge": 1.0, "chi_le5": false}

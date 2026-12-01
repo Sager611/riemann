@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-12-01 22:01
+UTC: 2026-12-01 23:22
 Node: per review 2026-12-01_2009: n = 4 is the primary proof target (P7 at the 3-contact crux; Lean pipeline on a toy instance); n = 8 is a capped speculative disproof lane (E8 second shell, {0, ±1}⁸, self-dual cones); enumeration escalation stopped
-Last round: R069 (P7 power cells; Lean pipeline; graph-first Schrijver graphs tight)
+Last round: R070 (parallel agents, first wave)
 Next: seven Orca agents (anthropic/claude-opus-5-5, thinking max; Adrian allowed agents for 48 h, until 2026-12-03 22:00 UTC) work tree nodes in parallel — p7cert (P7 rigorous, n = 4, r ≥ 0.384), crux (n = 4 band [0.3, 0.384]), sph (D13 spherical sets, c(5)), n8 (n = 8 codimension-1 diametral continua), graph (n = 5–7 graph-first and gadgets), simplex8 (n = 8: regular simplex exactly critical), cex4 (n = 4 disproof in the crux band); briefs Borsuk/agents/*/BRIEF.md, rules Borsuk/agents/COMMON.md, watchdog code/agent_watchdog.py (Borsuk/.scratch/AGENTS_WATCH.md). Orchestrator: integrate agent results into rounds, 4-hourly review, AWS lanes borsuk-long (E8 second shell) and borsuk-n8 (agent jobs via Borsuk/.scratch/aws_run.sh).
 
 ## Decisions

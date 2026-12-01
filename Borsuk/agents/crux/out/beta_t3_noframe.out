@@ -1,0 +1,6 @@
+{"inst": "Borsuk/agents/crux/out/inst_t3_noframe.json", "nray": 6000, "nsup": 1994, "maxdist": 1.1546}
+{"thr": 0.99, "res": ["TIME", "2727"]}
+{"thr": 1.0, "res": ["COL", "588"]}
+{"thr": 1.02, "res": ["COL", "706"]}
+{"thr": 1.04, "res": ["COL", "559"]}
+memcap: peak 116 MB, rc 0, 1639 s

@@ -27,11 +27,16 @@ One line per item: id — claim — evidence (round).
 - Generic SU(3) flag orbits (n = 8) — antipodal diametral pairs only; free ℤ₂-space of dimension 6 ⇒ 8-part cover — R046.
 - Q1, Q2 (n = 8) — the ℂP² projector set {uu*} ⊂ trace-one Herm₃ ≅ ℝ⁸ splits into 9 parts of diameter < √2 (certificate certs/cp2_9part: interval cell radii + exact pair check). So neither ℂP² nor any subset of it is a counterexample; χ(O(ℂ³)) ≤ 9 — R045.
 - Q5 (part) — every X ⊂ ℝ⁸ containing a copy of ℂP² with diam X = diam ℂP² lies in the ball hull (spectra in a Reuleaux triangle, constant width) and splits into 9 parts — Lemma R, notes/p21_cp2_ballhull.md, R045, R067.
+- Regular simplex (n = 3–8) — every bounded set of diameter 1 in ℝⁿ containing a unit regular simplex splits into n + 1 parts; ℝ⁸ exactly critical — agents/simplex8/proof.md, R070.
+- Spherical sets in ℝ⁴, diametral angle θ ∈ (90°, 110.148°) — 5 parts (edge-plane colouring) — agents/sph/notes/edgeplane.md, R070.
+- Index ceiling (all d) — topological lower bounds of compact sets in ℝ^d are ≤ d + 1; Kneser/Schrijver graphs with χ ≥ d + 2 are not diameter subgraphs in ℝ^d — agents/n8/lemma_T.md, R070.
+- Spectral and α ≤ 2 bounds (all d) — vector chromatic number ≤ d + 1; α(G) ≤ 2 ⇒ χ ≤ d + 1 — agents/graph/notes/, R070.
+- n = 8 continua — ℝP³ cannot be folded into ℝ⁸ keeping orthogonal pairs diametral (T2); spectral sets and U(3)-invariant convex bodies split into 9 (Lemma S); sections of ℝP³ (several types), orbits with unique or antipodal partners, tiny perturbations of ℂP² — agents/n8/, R070.
 
 ## Computational exclusion (exact integer arithmetic; branch-and-bound logs, not independently certified)
 - Q4 (part) — single Weyl orbits: every threshold in ℝ⁵ (94), ℝ⁶ (40) and ℝ⁷ (16), and 26 of 29 in ℝ⁸, has no subset needing n + 2 parts. Open in ℝ⁸: the E8 second shell at 120°, 104.48°, 90° — R055, R061.
 - Q4 unions (n = 5, 6, 7) — no subset of any of the 178 two-orbit unions q·O(v1) ∪ p·O(v2) of code/un_jobs.txt needs n + 2 parts: ℝ⁵ (2,625 thresholds), ℝ⁶ (3,047), ℝ⁷ (3,247). Exact integers; rows in certs/q4_unions/un_n56.jsonl.gz and un_n7.jsonl.gz, completeness via code/un_complete.py — R066–R068.
-- Q6 (part) — non-obtuse subsets of {0, ±1}⁶ have orthogonality χ ≤ 7 (37 B6-reduced lenses, K = 7) — R068.
+- Q6 (part) — non-obtuse subsets of {0, ±1}⁶ and {0, ±1}⁷ have orthogonality χ ≤ n + 1 (37 and 55 Bn-reduced lenses) — R068, R070.
 - D2 (part) — no subset of squared diameter s is a counterexample:
   - ℝ⁴ (target χ ≥ 6): ℤ⁴, D4 (s ≤ 70), A4 (s ≤ 60), A4* (scaled ×5, s ≤ 300);
   - ℝ⁵–ℝ⁸ (target χ ≥ n + 2): ℤ⁵ (s ≤ 17), D5 (s ≤ 16), ℤ⁶ (s ≤ 11), D6 (s ≤ 10), ℤ⁷ (s ≤ 7), E8 (s ≤ 16 in 2× coordinates);

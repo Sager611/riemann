@@ -1,0 +1,630 @@
+     THE 3-DIAMETRAL NUMBER OF EUCLIDEAN d-SPACE IS 2d + 2
+
+                                                HYUNJUN YI
+
+
+        Abstract. A configuration of n points in Rd , repetitions allowed, is called 3-diametral if
+        among any three of its points two are at distance equal to the diameter of the configuration.
+        Bezdek and Lángi proved that the largest possible n is 2d + 2 for d ≤ 3, noted that Polyanskii’s
+        spectral method gives 2d + 4 in general, and asked whether 2d + 2 holds in every dimension. We
+        prove that it does, and that the vertices of a regular simplex, each taken twice, form the only
+        extremal configuration. Consequently a 3-diametral set of distinct points in Rd has at most
+        2d+1 points. The proof encodes a configuration of diameter 1 by the matrix W = (1−|xi −xj |2 ),
+        which is the Gram matrix of n unit vectors in a Lorentzian space of signature (d + 1, 1), and
+        combines the trace identity tr W 3 = 3 tr W 2 − 2n with the Perron–Frobenius inequality for
+        the nonnegative matrix W − I. The equality case rests on two lemmas about pairs of regular
+        simplices of edge length 1 lying on a common sphere or in a common flat whose union has
+        diameter 1. For distinct points we construct 8 points in R4 and d + 1 + 2⌊(d + 1)/3⌋ points in
+        Rd , so that Polyanskii’s conjectured bound ⌊3(d + 1)/2⌋ fails for every d ≥ 4 with d ̸= 7.
+
+
+
+
+                                            1. Introduction
+   Let X = (x1 , . . . , xn ) be a finite sequence of points of Rd . Points are allowed to repeat, and
+we write diam X = maxi,j |xi − xj |, which we assume positive. Following Bezdek and Lángi [3],
+we call X a k-diametral configuration if every k of its points (taken with their multiplicities)
+contain two points at distance diam X. For k = 2 this says that X is an equilateral set, so
+f2 (Ed ) = d + 1 by a classical result of Petty [8]. The case k = 3 is the subject of this paper.
+We put
+          f3 (Ed ) = max{ n : there is a 3-diametral configuration of n points in Rd },
+and we write g3 (Ed ) for the same maximum taken over configurations of n distinct points.
+A set of distinct points of diameter 1 in which any three points contain two at distance 1 is
+what Polyanskii [10] calls an almost-equidistant diameter set, so g3 (Ed ) is the quantity of his
+Problem 14 in [9]. Without the diameter condition these are the almost-equidistant sets of
+[1, 6, 9, 10], whose maximal size is only known to be O(d4/3 ), and the k-diametral numbers are
+a diametral version of the Petty numbers of [4].
+   If x appears twice in X, then every other point of X is at distance diam X from x. Taking
+the vertices of a regular simplex of edge length 1, each with multiplicity two, gives a 3-diametral
+configuration of 2d + 2 points, so f3 (Ed ) ≥ 2d + 2. Bezdek and Lángi proved that f3 (E2 ) = 6
+and f3 (E3 ) = 8, observed that Polyanskii’s spectral method gives f3 (Ed ) ≤ 2d + 4 in every
+dimension, and asked whether f3 (Ed ) = 2d + 2 for all d ≥ 2 [3, Remark 2 and Proposition 3].
+We answer this question.
+Theorem 1.1. For every d ≥ 1, f3 (Ed ) = 2d + 2. Moreover, every 3-diametral configuration of
+2d + 2 points in Rd consists of the vertices of a regular simplex of edge length diam X, each
+taken twice.
+
+  Date: October 2026.
+                                                       1
+2                                           HYUNJUN YI
+
+  Since a configuration of distinct points contains no repeated point, the equality statement
+has the following consequence.
+Corollary 1.2. g3 (Ed ) ≤ 2d + 1 for every d ≥ 1.
+   For distinct points the known values are g3 (E2 ) = 5, attained only by the regular pentagon,
+and g3 (E3 ) = 6 [3, Theorem 9]. Polyanskii [10, Conjecture 16] conjectured that
+                                                j 3(d + 1) k
+                                     g3 (Ed ) ≤              ,                                (1)
+                                                     2
+the value given by the union of two cliques of a diameter graph with d + 1 and ⌊(d + 1)/2⌋
+vertices. Bezdek and Lángi noted that the pentagon disproves (1) for d = 2 and that g3 (E3 ) = 6
+confirms it for d = 3. In higher dimensions we go in the other direction.
+Theorem 1.3. For every d ≥ 2,
+                                                      jd + 1k
+                                 g3 (Ed ) ≥ d + 1 + 2          ,
+                                                          3
+and moreover g3 (E4 ) ≥ 8. The configurations realizing these bounds
+                                                                   √    are given by explicit
+coordinates in Section 5, and all their squared distances lie in Q( 5).
+  The bound of Theorem 1.3 exceeds ⌊3(d + 1)/2⌋ for d ∈ {4, 5, 6} and for every d ≥ 8, and
+equals it for d = 7.
+Corollary 1.4. Conjecture 16 of [10] fails for every d ≥ 4 except possibly d = 7. More precisely
+g3 (Ed ) ≥ 53 (d + 1) − 2 for all d ≥ 2, whereas the conjectured bound is 32 (d + 1). Together with
+Corollary 1.2,
+         5
+           (d + 1) − 2 ≤ g3 (Ed ) ≤ 2d + 1,         8 ≤ g3 (E4 ) ≤ 9,   10 ≤ g3 (E5 ) ≤ 11.
+         3
+Method. Scale so that diam X = 1 and put Dij = |xi − xj |2 ∈ [0, 1]. Everything rests on the
+symmetric matrix
+                                W = (Wij )ni,j=1 ,    Wij = 1 − Dij ,                             (2)
+which has unit diagonal, entries in [0, 1], and zeros exactly at the diametral pairs. Two points at
+distance less than 1 will be called near ; repeated points are near. The 3-diametral condition says
+that the graph of near pairs is triangle-free, which gives the trace identity tr W 3 = 3 tr W 2 − 2n.
+Section 2 shows that W is the Gram matrix of n unit spacelike vectors in a real vector space of
+dimension d + 2 carrying a symmetric bilinear form of signature (d + 1, 1), so that W has at
+most d + 1 positive eigenvalues and at most one negative eigenvalue. This is a reformulation of
+[9, Corollary 4], where the matrix U = D − J + I = I − W is used.
+   The upper bound f3 (Ed ) ≤ 2d + 2 is then a short argument, and the credit for its main idea
+belongs to Polyanskii. In [10, Theorem 9] he proves that an almost-equidistant set of diameter
+1 has at most 2d + 4 points. His proof splits according to whether U has an eigenvalue larger
+than 1, that is, whether W has a negative eigenvalue. If it has one, the Perron–Frobenius
+theorem applied to the nonnegative matrix −U = W − I shows that the largest eigenvalue of
+W is at least 2 plus the size of the negative one, and a cubic inequality gives n ≤ 2d + 2. If it
+has none, he uses that U − I has rank at most d + 2 and obtains 2d + 4. Our observation is
+that in the second case the rank is at most d + 1, because then the n vectors span a subspace
+of the Lorentzian space on which the form is positive semidefinite;
+                                                          √             equivalently, by Lemma 2.2,
+the configuration lies on a sphere of radius at most 1/ 2, where 2d + 2 is a theorem of Bezdek
+and Lángi [2]. So both cases give 2d + 2. We present the whole argument in Section 3 in a
+self-contained form, as a Lorentzian version of Rosenfeld’s theorem on almost orthogonal lines
+                          THE 3-DIAMETRAL NUMBER OF EUCLIDEAN SPACE                                      3
+
+[11] with a nonnegativity hypothesis (Theorem 3.2), because the equality analysis needs the
+precise information it yields.
+   The characterization of the extremal configurations in Section 4 is the main new ingredient.
+When W is positive semidefinite, equality forces W 2 = 2W and a direct argument identifies
+the doubled simplex. When W has a negative eigenvalue, equality forces the near graph of the
+relevant block to be bipartite, so that block is the union of two regular simplices A and B of edge
+length 1 with ℓ vertices each, all distances between A and B are at most 1, and the Lorentzian
+structure shows that A ∪ B lies on a common (ℓ − 1)-sphere or in a common (ℓ − 1)-flat. Two
+lemmas then show that A = B, which is incompatible with a negative eigenvalue. The flat case
+says that a set of diameter 1 in Rℓ−1 contains at most one regular simplex with ℓ vertices of
+edge length 1, a result of Schur, Perles, Martini and Kupitz [12]; the short proof we give also
+handles the spherical case, which is the one that actually occurs.
+Notation. J is the all-ones matrix and I the identity. For a configuration X of diameter 1
+the near graph H has an edge ij when Dij < 1, i ̸= j. X is 3-diametral exactly when H is
+triangle-free. Eigenvalues of symmetric matrices are real and counted with multiplicity. For a
+real symmetric matrix M , λmax (M ) and λmin (M ) denote its largest and smallest eigenvalues.
+
+                                2. The Lorentzian Gram matrix
+   Let V = Rd × R × R with coordinates (y, a, t) and the symmetric bilinear form
+                     B (y, a, t), (y ′ , a′ , t′ ) = 2⟨y, y ′ ⟩ + aa′ − at′ − a′ t.
+                                                  
+                                                                                                       (3)
+For x ∈ Rd we write vx = (x, 1, |x|2 ) ∈ V and call vx the lift of x. The vector e = (0, 0, 1)
+satisfies B(e, e) = 0 and B(vx , e) = −1 for every x.
+Lemma 2.1. Let x1 , . . . , xn ∈ Rd and vi = vxi . Then B(vi , vj ) = 1 − |xi − xj |2 for all i, j.
+The form B has signature (d + 1, 1). Consequently the matrix W of (2) has at most d + 1
+positive eigenvalues and at most one negative eigenvalue. If W is positive semidefinite, then
+rank W ≤ d + 1.
+Proof. B(vi , vj) = 2⟨xi , xj ⟩ + 1 − |xj |2 − |xi |2 = 1 − |xi − xj |2 . On the (a, t)-plane the form has
+          1 −1
+matrix −1    0     of determinant −1, hence signature (1, 1), and on the y-part it is 2⟨·, ·⟩, hence
+signature (d, 0). So B has signature (d + 1, 1). If M is the (d + 2) × n matrix with columns vi
+and S is the matrix of B, then W = M T SM , and by Sylvester’s law of inertia the numbers of
+positive and negative eigenvalues of W are at most those of S.
+   Suppose W ⪰ 0 and let L be the span of v1 , . . . , vn . For z ∈ Rn we have B(M z, M z) =
+z W z ≥ 0, so B is positive semidefinite on L, and rank W = dim L − dim(L ∩ L⊥ ). If B is
+ T
+
+positive definite on L then dim L ≤ d + 1. Otherwise L ∩ L⊥ is spanned by a nonzero vector ℓ
+with B(ℓ, ℓ) = 0, the subspace ℓ⊥ has dimension d + 1 and contains L, so dim L ≤ d + 1 and
+rank W ≤ d.                                                                                              □
+  In the notation of [9], U = D −J +I = I −W , so the first part of Lemma 2.1 is [9, Corollary 4].
+We prefer W because its zero pattern is the graph of diametral pairs and because W − I has
+nonnegative entries.                                           √
+  The configuration lies on a sphere of radius at most 1/ 2 exactly when W is positive
+semidefinite. This is well known in the language of distance matrices, and we include the short
+argument because it identifies the semidefinite case with the theorem of Bezdek and Lángi [2].
+Lemma 2.2. Let x1 , . . . , xn ∈ Rd and let W be as in (2). For z ∈ Rn with i zi = 1 put yz =
+                                                                             P
+                                       2        T                        T                     2
+P                     P                                                            P
+  i zi xi and V(z) =    i zi |xi − yz | . Then z W z = 1 − 2V(z), while z W z = 2|    i zi xi | ≥ 0
+4                                             HYUNJUN YI
+       P                                                                                P
+when i zi = 0. In particular W ⪰ 0 if and only if V(z) ≤ 1/2 for all z with i√             zi = 1, and
+this holds if and only if {x1 , . . . , xn } is contained in a sphere of radius at most 1/ 2.
+                                                         2        2       2                    T
+                        P
+Proof. Write s =           i zi . Expanding |xi − xj |P= |xi | + |xj | − 2⟨xi , xj ⟩ gives z Dz =
+2s i zi |xi |2 − 2| i zi xi |2 . For s = 0 this is −2| i zi xi |2 and z T W z = −z T Dz. For s = 1 we
+   P                  P
+
+have i zi |xi − yz |2 = i zi |xi |2 − |yz |2 , so z T Dz = 2V(z) and z T W z = s2 − z T Dz = 1 − 2V(z).
+       P                    P
+Since every z is a multiple of a vector with s ∈ {0, 1}, the criterion√for W ⪰ 0 follows.
+   If the Ppoints lie on a sphere with centre c and radius r ≤ 1/ 2, then for s = 1 we get
+V(z) =                    2             2      2
+             i zi |xi − c| − |yz − c| ≤ r ≤ 1/2, so W ⪰ 0. Conversely, if W ⪰ 0, then by
+Lemma 2.1 its rank is at√most d + 1, so W is the Gram matrix         √      of unit vectors ω1 , . . . , ωn
+in R√ d+1 . The points ω / 2 lie on the sphere of radius 1/ 2 about the origin and satisfy
+                √             i                                                            √
+|ωi / 2 − ωj / 2|2 = 1 − Wij = |xi − xj |2 . An isometry of the affine hull of the ωi / 2 onto the
+affine hull of the x√i carries the intersection of that sphere with the first affine hull, a sphere of
+radius at most 1/ 2, onto a sphere containing the xi .                                                    □
+Lemma 2.3. Let W be a real symmetric n×n matrix with unit diagonal such that Wij Wjl Wli = 0
+for all distinct i, j, l. Then tr(W 3 ) = 3 tr(W 2 ) − 2n.
+Proof. (W 3 )ii = j,l Wij Wjl Wli . The terms with i, j, l distinct vanish. The remaining terms
+                    P
+
+have j = i, or l = i, or j = l ̸= i, and they contribute Wii3 + 3 j̸=i Wii Wij2 = 1 + 3 j̸=i Wij2 .
+                                                                  P                    P
+
+Summing over i and using tr(W 2 ) = n + i̸=j Wij2 gives the claim.
+                                               P
+                                                                                              □
+
+                                        3. The upper bound
+    We use the following elementary form of the Perron–Frobenius inequality.
+Lemma 3.1. Let M be a real symmetric matrix with nonnegative entries and let λ be an
+eigenvalue of M with unit eigenvector z. Let |z| denote the vector of absolute values of the
+entries of z. Then
+                               |λ| = |z T M z| ≤ |z|T M |z| ≤ λmax (M ).
+If |λ| = λmax (M ), then |z| is an eigenvector of M for the eigenvalue λmax (M ).
+                                                                    P
+Proof. The first inequality is the triangle inequality applied to i,j Mij zi zj with Mij ≥ 0, and
+the second is the variational characterization of λmax , since |z| is a unit vector. If equality holds
+throughout, |z| attains the maximum of the Rayleigh quotient and is therefore an eigenvector
+for λmax (M ).                                                                                      □
+Theorem 3.2. Let W be a real symmetric n × n matrix with nonnegative entries, with Wii = 1
+for all i and Wij Wjl Wli = 0 for all distinct i, j, l. Suppose that W has at most k positive
+eigenvalues and at most one negative eigenvalue. Then n ≤ 2k. If n = 2k, then W has exactly
+k positive eigenvalues and:
+    (a) if W ⪰ 0, the eigenvalues of W are 2 and 0, each with multiplicity k, so W 2 = 2W ;
+    (b) if W has a negative eigenvalue −u, the eigenvalues of W are 2 + u, 2 with multiplicity
+        k − 1, 0 with multiplicity k − 1, and −u.
+Proof. Let µ1 ≥ · · · ≥ µp > 0 be the positive eigenvalues of W , so p ≤ k, let m be the
+multiplicity of the eigenvalue 0, let q ∈ {0, 1} be the number of negative eigenvalues, and let
+−u be the negative eigenvalue if q = 1; put u = 0 if q = 0. Then n = p + m + q. Taking traces
+and using Lemma 2.3,
+                    X                    X               X          
+                        µi − u = n,          µ3i − u3 = 3    µ2i + u2 − 2n.
+                       i                      i                  i
+                         THE 3-DIAMETRAL NUMBER OF EUCLIDEAN SPACE                                5
+                                              P
+P yi = µ3i − 1 >P−1. The 2first relation gives i yi = n + u − p = m + q(1 + u). Expanding
+Put
+  i (yi + 1) and i (yi + 1) in the second relation and substituting the first, one finds
+                      p
+                      X                            p
+                                                   X
+                              yi = m + q(1 + u),          yi3 = m + q(1 + u)3 .                 (4)
+                        i=1                         i=1
+We use the inequality
+                         y 3 − 3y + 2 = (y − 1)2 (y + 2) ≥ 0       (y ≥ −2),                    (5)
+with equality only at y = 1, which applies to every yi .
+   If q = 0, summing (5) over all i and using (4) gives m ≥ 3m − 2p, so m ≤ p and n = p + m ≤
+2p ≤ 2k. If n = 2k then p = m = k and equality holds in (5) for every i, so all µi = 2, which is
+(a).
+   If q = 1, apply Lemma 3.1 to the nonnegative matrix W − I and its eigenvalue −1 − u: we
+get µ1 − 1 = λmax (W − I) ≥ 1 + u, that is, y1 ≥ 1 + u. Summing (5) over i = 2, . . . , p and
+using (4),
+                     m + (1 + u)3 − y13 ≥ 3 m + 1 + u − y1 − 2(p − 1),
+                                                              
+
+which rearranges to
+                                        y13 − 3y1 − (1 + u)3 − 3(1 + u) ≥ 0,
+                                                                      
+                  2(p − 1 − m) ≥                                                                (6)
+where the last inequality holds because t 7→ t3 − 3t is increasing on [1, ∞) and y1 ≥ 1 + u ≥ 1.
+Hence m ≤ p − 1 and n = p + m + 1 ≤ 2p ≤ 2k. If n = 2k, then p = k, m = k − 1, equality
+holds in (5) for i ≥ 2 and in (6), so µi = 2 for i ≥ 2 and µ1 = 2 + u, which is (b).         □
+Proof of the upper bound in Theorem 1.1. Let X be a 3-diametral configuration of n points in
+Rd with diam X = 1 and let W be the matrix (2). Its entries are nonnegative, its diagonal is 1,
+and for distinct i, j, l one of Dij , Djl , Dli equals 1, so Wij Wjl Wli = 0. By Lemma 2.1, W has at
+most d + 1 positive and at most one negative eigenvalue. Theorem 3.2 with k = d + 1 gives
+n ≤ 2d + 2.                                                                                       □
+Remark 3.3. Theorem 3.2 is a Lorentzian analogue of Rosenfeld’s theorem [11], which is the
+case W ⪰ 0: at most 2k unit vectors in Rk have the property that among any three some two
+are orthogonal. Deaett [5] proved the same bound in the form that the minimum semidefinite
+rank of a triangle-free graph on n vertices is at least n/2, and the proof above for q = 0 is
+a variant of his. The nonnegativity hypothesis cannot be dropped when q = 1: a numerical
+search found symmetric 7 × 7 matrices with unit diagonal, triangle-free off-diagonal pattern,
+entries of both signs, three positive eigenvalues and one negative eigenvalue, with spectrum
+approximately {−6.44, 0, 0, 0, 2, 3.04, 8.40}. Without
+                                                  √ the Perron–Frobenius step, the moment
+relations (4) alone give n ≤ 2k only when u ≤ 3 − 1, and this threshold is sharp for that
+method as k → ∞.
+
+                                4. The extremal configurations
+4.1. Two lemmas on pairs of simplices.
+Lemma 4.1. Let ℓ ≥ 2 and 0 < γ < 1. Let α1 , . . . , αℓ and β1 , . . . , βℓ be unit vectors in Rℓ
+with ⟨αi , αj ⟩ = ⟨βi , βj ⟩ = γ for all i ̸= j, and suppose that ⟨αi , βj ⟩ ≥ γ for all i, j. Then
+{α1 , . . . , αℓ } = {β1 , . . . , βℓ }.
+Proof. Both families havePthe Gram matrix
+                                     P G = (1−γ)I2 +γJ,2which    is positive definite, so both
+are bases of R . Let t = j βj and s = i αi . Then |t| = |s| = 1 G1 = ℓ 1 + (ℓ − 1)γ =: σ 2 .
+              ℓ                                                T
+6                                              HYUNJUN YI
+
+The operator F = j βj βjT has the same nonzero eigenvalues as G, namely 1−γ with multiplicity
+                  P
+
+ℓ − 1 and 1 + (ℓ − 1)γ with eigenvector t, so
+                                F = (1 − γ)I + ℓγ t̂t̂T ,      t̂ = t/σ.
+Fix i, put Nj = ⟨αi , βj ⟩ ≥ γ and q = ⟨αi , t̂⟩. Then
+                X                               X
+                     Nj = ⟨αi , t⟩ = σq,           Nj2 = αiT F αi = (1 − γ) + ℓγq 2 .
+                   j                              j
+                                                                            2
+Since the numbers Nj − γ are nonnegative, j (Nj − γ)2 ≤
+                                               P               P
+                                                                  j (Nj − γ) , with equality if
+and only if at most one Nj exceeds γ. Substituting the two identities, this inequality becomes
+P (q) ≥ 0 for the quadratic
+                P (q) = ℓ 1 + (ℓ − 2)γ q 2 − 2(ℓ − 1)γσ q − 1 − γ − ℓ(ℓ − 1)γ 2 .
+                                                                              
+
+A direct expansion using σ 2 /ℓ = 1 + (ℓ − 1)γ shows P (σ/ℓ) = 0, so the roots of P are σ/ℓ and
+                                              ℓ(ℓ − 1)γ 2 + γ − 1
+                                       q′ =                     .
+                                               σ 1 + (ℓ − 2)γ
+            P
+Now σq =      j Nj ≥ ℓγ gives q ≥ ℓγ/σ, and
+                                                                                   
+           ℓγ        (1 − γ)(1 + ℓγ)                  σ      2(1 − γ) 1 + (ℓ − 1)γ
+              − q′ =                 > 0,                ′
+                                                        −q =                        > 0.
+           σ         σ 1 + (ℓ − 2)γ                   ℓ         σ 1 + (ℓ − 2)γ
+So q ′ is the smaller root and q > q ′ ; as P (q) ≥ 0, this forces q ≥ σ/ℓ. This holds for every i.
+Summing over i,                                  X                 σ
+                           σ = |s| ≥ ⟨s, t̂⟩ =      ⟨αi , t̂⟩ ≥ ℓ · = σ,
+                                                                   ℓ
+                                                      i
+
+P ⟨αi , t̂⟩ =2 σ/ℓ for every i. Then P (q) = 0, hence at most one Nj exceeds γ, and since
+so
+   j Nj = σ /ℓ = 1 + (ℓ − 1)γ, that entry equals 1. So for every i there is a j with ⟨αi , βj ⟩ = 1,
+that is, βj = αi . The αi are distinct because γ < 1, so the two sets coincide.                  □
+Lemma 4.2. Let ℓ ≥ 2 and let A = {a1 , . . . , aℓ } and B = {b1 , . . . , bℓ } be the vertex sets of two
+regular simplices of edge length 1 in Rℓ−1 . If |ai − bj | ≤ 1 for all i, j, then A = B.
+   The lemma says that a set of diameter 1 in Rℓ−1 contains at most one regular simplex with
+ℓ vertices of edge length 1. This is due to Schur, Perles, Martini and Kupitz [12]; see also [7],
+where this and much stronger statements about cliques of diameter graphs are proved. We
+include a proof whose computation is the same as in Lemma 4.1.
+Proof. Let c be the centroid of B, R2 = (ℓ − 1)/(2ℓ) its squared circumradius, and ej = bj − c,
+so that j ej = 0, |ej |2 = R2 and ⟨ej , ej ′ ⟩ = −1/(2ℓ) for j ̸= j ′ . The vectors ej span Rℓ−1 , and
+           P
+P        T   1
+   j ej ej = 2 I, because this operator commutes with the symmetry group of B, which acts
+irreducibly on Rℓ−1 , and has trace ℓR2 = (ℓ − 1)/2. Fix i, write ai = c + y, and put δ = |y|2 − R2
+and Cj = 1 − |ai − bj |2 ≥ 0. Since |ai − bj |2 = |y|2 + R2 − 2⟨y, ej ⟩ and 1 − 2R2 = 1/ℓ,
+         1                   X                      X           1       2     X
+ Cj = − δ + 2⟨y, ej ⟩,           Cj = 1 − ℓδ,           Cj2 = ℓ       −δ +4        ⟨y, ej ⟩2 = 1 + ℓδ 2 ,
+         ℓ                                                        ℓ
+                              j                      j                           j
+
+where the last identity uses j ⟨y, ej ⟩2 = 12 |y|2 = 12 (R2 + δ). As the Cj are nonnegative,
+                                P
+                   P 2
+                                 Cj )2 , that is, δ ≤ 1/ℓ and 1 + ℓδ 2 ≤ (1 − ℓδ)2 . The second
+P                             P
+   j Cj ≥ 0 and      j Cj ≤ ( j 
+inequality reads δ (ℓ − 1)δ − 2 ≥ 0, and since δ ≤ 1/ℓ < 2/(ℓ − 1), it forces δ ≤ 0. Thus
+|ai − c|2 ≤ R2 for every i: every vertex of A lies in the closed circumball of B.
+                        THE 3-DIAMETRAL NUMBER OF EUCLIDEAN SPACE                                 7
+
+        ′        centroid of A. Then i |ai − c|2 = i |ai − c′ |2 + ℓ|c′ − c|2 = ℓR2 + ℓ|c′ − c|2 ,
+                                    P               P
+   Let
+    P c be the
+so i δi = ℓ|c′ − c|2 ≥ 0 for the numbers
+                                 P 2 δiP= |ai −     c|2 − R2 . All of them are nonpositive, so
+                                                  2
+all vanish, and equality holds in j Cj ≤ ( j Cj ) for every i. For nonnegative numbers this
+                                               P
+means that at most one Cj is nonzero, and as j Cj = 1, some Cj equals 1, that is, ai = bj .
+Hence A ⊆ B, and A = B since both sets have ℓ elements.                                       □
+
+4.2. Proof of the equality statement.
+
+Proof of Theorem 1.1, equality case. Let X be a 3-diametral configuration of n = 2d + 2 points
+in Rd with diam X = 1, let W be its matrix, and let v1 , . . . , vn ∈ V be the lifts of its points.
+Theorem 3.2 applies with k = d + 1 and n = 2k.
+Case 1: W ⪰ 0. By Theorem 3.2(a), W 2 = 2W . Comparing diagonal entries, 1 + j̸=i Wij2 = 2
+                                                                                    P
+                                                                     P
+for every i. Comparing the entries at a diametral pair i, j, we get l Wil Wlj = 2Wij = 0, and
+since all entries are nonnegative, no point is near both xi and xj . Now suppose some xl had
+two near partners xi and xj . The triple i, j, l contains a diametral pair, which must be i, j,
+and l P
+      is near both, which we just excluded. So every point has at most one near partner, and
+then j̸=i Wij2 = 1 says that each xi has exactly one near partner xj , with Wij = 1, that is,
+xj = xi . The near graph is therefore a perfect matching of coincident pairs, so any two points
+from different pairs are diametral, and the d + 1 distinct points of X are pairwise at distance 1.
+Conversely the doubled regular simplex has W = I + M with M the adjacency matrix of a
+perfect matching, whose eigenvalues are 0 and 2, so it is indeed 3-diametral with 2d + 2 points.
+Case 2: W has a negative eigenvalue −u, u > 0. We derive a contradiction.
+Step 1: blocks. Let H be the near graph. Since Wij = 0 unless i = j or ij is an edge of H, after
+a simultaneous permutation of rows and columns W is block diagonal, with one block WC for
+each connected component C of H. Each WCPsatisfies the hypothesesP    of Theorem 3.2, with pC
+positive and qC negative eigenvalues, where P   p
+                                               C C =  p = d
+                                                          P + 1 and     C qC = 1. Theorem 3.2
+gives |C| ≤ 2pC for every C, so 2d + 2 = n = C |C| ≤ 2 C pC = 2d + 2, and every block is
+extremal. Let C0 be the component whose block carries the eigenvalue −u, let ℓ = pC0 , and
+write W0 = WC0 . By Theorem 3.2(b), |C0 | = 2ℓ and the eigenvalues of W0 are 2 + u, 2(ℓ−1) ,
+0(ℓ−1) and −u.
+Step 2: the near graph of C0 is bipartite. Let z be a unit eigenvector of W0 for −u. Then z is an
+eigenvector of the nonnegative matrix W0 −I for the eigenvalue −1−u, and λmax (W0 −I) = 1+u.
+By Lemma 3.1, |z| is an eigenvector of W0 − I for 1 + u. Comparing the i-th coordinates of
+(W0 − I)z = −(1 + u)z and (W0 − I)|z| = (1 + u)|z|,
+                                     X             X
+                                         Wij zj =      Wij |zj |,
+                                     j∼i           j∼i
+
+where j ∼ i runs over the neighbours of i in H, all of which have Wij > 0. If zi = 0 for some i,
+then zj = 0 for all neighbours j of i, and since C0 is connected z = 0, a contradiction. So no
+coordinate of z vanishes, and the displayed equality shows that all neighbours of i have zj of
+the sign opposite to zi . Thus the sign of z is a proper 2-colouring of C0 : there are disjoint sets
+A, B with C0 = A ∪ B such that no two points of A and no two points of B are near. In other
+words A and B are the vertex sets of two regular simplices of edge length 1, and after ordering,
+                                     
+                               Ia C
+                      W0 =              ,      a = |A|, b = |B|, a + b = 2ℓ,
+                              C T Ib
+with C the a × b matrix of the values Wij , i ∈ A, j ∈ B.
+8                                             HYUNJUN YI
+
+Step 3: a = b = ℓ and the singular values of C. The eigenvalues of W0 are 1 ± s1 , . . . , 1 ± sr ,
+where r = min(a, b) and s1 , . . . , sr are the singular values of C, together with 1 with multiplicity
+|a − b|. Since 1 is not an eigenvalue of W0 , a = b = ℓ. If ℓ = 1, then C = (c) with 0 ≤ c ≤ 1 and
+the eigenvalues 1 ± c of W0 are nonnegative, contradicting u > 0, so ℓ ≥ 2. Since the positive
+eigenvalues are 2 + u and 2, every si lies in {1, 1 + u}; as −u has multiplicity one, exactly one
+si equals 1 + u. Hence
+                                         CC T = I + u(2 + u) wwT
+for a unit vector w ∈ Rℓ .
+Step 4: the lifts of A ∪ B span a Lorentzian subspace of dimension ℓ + 1. Let α1 , . . . , αℓ be
+the lifts of the points of A and β1 , . . . , βℓ those of B. Then B(αi , αj ) = δij , B(βi , βj ) = δij
+and B(αi , βj ) = Cij . Let P = lin{β1 , . . . , βℓ }, on which B is positive definite, and let π(v) =
+                                                                                         ⊥
+P
+   j B(v, βj )βj be the B-orthogonal projection onto P . Put ri = αi − π(αi ) ∈ P . Then
+                                           X
+               B(ri , rj ) = B(αi , αj ) −    Cil Cjl = δij − (CC T )ij = −u(2 + u) wi wj .
+                                          l
+So the Gram matrix of r1 , . . . , rℓ is negative semidefinite of rank one. Let Q = lin{r1 , . . . , rℓ }.
+The rank of the Gram matrix equals dim Q − dim(Q ∩ Q⊥ ), and B restricted to Q is negative
+semidefinite and nonzero, so Q contains a vector τ with B(τ, τ ) = −1. Every vector of Q ∩ Q⊥ is
+B-orthogonal to τ and B-isotropic; since B is positive definite on τ ⊥ by the signature (d + 1, 1),
+such a vector is zero. Hence dim Q = 1, every ri is a multiple of τ , and all the vectors αi , βj lie
+in
+                                             S = P ⊕ Rτ,
+a subspace of dimension ℓ + 1 on which B has signature (ℓ, 1), with S ⊥ of dimension d + 1 − ℓ
+on which B is positive definite.
+Step 5: the vector ε. Recall that B(v, e) = −1 for every lift v, where e = (0, 0, 1) satisfies
+B(e, e) = 0. Since B is nondegenerate on S, we can write e = ε + ε′ with ε ∈ S and ε′ ∈ S ⊥ .
+Then B(v, ε) = B(v, e) = −1 for all v ∈ S, in particular for the 2ℓ lifts, and
+                           B(ε, ε) = B(e, e) − B(ε′ , ε′ ) = −B(ε′ , ε′ ) ≤ 0.
+So ε ̸= 0 and ε is timelike or isotropic.
+Step 6a: ε timelike. Put λ = −B(ε, ε) > 0 and ε̂ = ε/λ. The space E = ε̂⊥ ∩ S has dimension
+                                p
+
+ℓ and B is positive definite on it. Every lift v ∈ {αi , βj } decomposes as v = λ1 ε̂ + v ′ with
+v ′ ∈ E, because B(v,                                           −2
+                      √ ε̂) = −1/λ, and 1 = B(v, v) = −λ + B(v , v ). −2
+                                                                            ′ ′    So all v ′ have the
+same B-length L = 1 + λ−2 , and for two lifts v, ṽ we have B(v, ṽ) = −λ + B(v ′ , ṽ ′ ). Put
+γ = λ−2 /L2 = 1/(1 + λ2 ) ∈ (0, 1) and let α̂i = αi′ /L, β̂j = βj′ /L, unit vectors of the Euclidean
+space (E, B) ∼ = Rℓ . Then B(αi , αj ) = 0 for i ̸= j gives ⟨α̂i , α̂j ⟩ = γ, likewise for the β̂j , and
+B(αi , βj ) = Cij ≥ 0 gives ⟨α̂i , β̂j ⟩ ≥ γ. Lemma 4.1 shows {α̂i } = {β̂j }, hence {αi } = {βj }.
+Step 6b: ε isotropic. Since B is nondegenerate on S there is a vector ε∗ ∈ S with B(ε, ε∗ ) = −1,
+and replacing ε∗ by ε∗ + 12 B(ε∗ , ε∗ )ε we may assume B(ε∗ , ε∗ ) = 0. The space E = {ε, ε∗ }⊥ ∩ S
+has dimension ℓ − 1 and B is positive definite on it. A vector v = xε + yε∗ + w with w ∈ E
+satisfies B(v, ε) = −y and B(v, v) = −2xy + B(w, w), so the lifts, which have B(v, ε) = −1 and
+B(v, v) = 1, are exactly the vectors
+        B(w, w) − 1
+    vw =                 ε + ε∗ + w,           w ∈ E,       and    B(vw , vw̃ ) = 1 − 21 B(w − w̃, w − w̃).
+                  2
+Let w1 , . . . , wℓ and w̃1 , . . . , w̃ℓ be the vectors of E with αi = vwi and βj = vw̃j . The relations
+                                                                                         √
+B(αi , αj ) = δij , B(βi , βj ) = δij and B(αi , βj ) ≥ 0 say that the points wi / 2 and the points
+                         THE 3-DIAMETRAL NUMBER OF EUCLIDEAN SPACE                                   9
+     √
+w̃j / 2 of the Euclidean space (E, B) ∼
+                                      = Rℓ−1 are the vertex sets of two regular simplices of
+edge length 1 with all mutual distances at most 1. Lemma 4.2 shows that the two vertex sets
+coincide, hence {αi } = {βj }.
+Step 7: conclusion. In both cases {αi } = {βj }, so C = (B(αi , βj )) is a permutation matrix and
+all its singular values equal 1, contradicting s1 = 1 + u > 1. So Case 2 does not occur, and X
+is a doubled regular simplex.                                                                   □
+
+Proof of Corollary 1.2. A 3-diametral configuration of 2d + 2 points contains a repeated point
+by Theorem 1.1, so a 3-diametral set of distinct points has at most 2d + 1 points.          □
+Remark 4.3. The proof of Case 2 shows more than is needed: a 3-diametral configuration
+whose matrix W has a negative eigenvalue −u and exactly 2p points, where p is the number of
+positive eigenvalues, cannot exist. Equivalently, in Theorem 3.2(b) the matrices W that arise
+from point configurations never attain     the bound. For abstract matrices the bound in (b) is
+attained, for instance by W = CIT CI with C a nonnegative ℓ × ℓ matrix with singular values
+1 + u, 1, . . . , 1, such as C = I + uvv T with v = ℓ−1/2 1; the geometric content of Case 2 is that
+such a C is never a matrix of values 1 − |ai − bj |2 for two unit simplices.
+
+                           5. Constructions for distinct points
+   Throughout this section Π denotes a regular pentagon with diagonals of length 1. Its
+circumradius R and side s satisfy
+                       √          √               √
+               2   5− 5       1     5     2   3− 5                  1
+             R =           = −        ,  s =         ,   R=               ,         (7)
+                     10       2   10             2            2 sin(2π/5)
+and we place its vertices at pj = R(cos(2πj/5), sin(2πj/5)), j ∈ Z/5. Any three vertices of a
+pentagon contain two non-adjacent
+                       √           ones, so Π is a 3-diametral set of diameter 1, inscribed in a
+circle of radius R < 1/ 2.
+                                                                                     √
+5.1. Eight points in R4 . Let h = 1/(2 sin(π/5)), so that h2 = 1 − R2 = 21 + 105 , and define
+
+        X4 = {(pj , 0, 0) : j ∈ Z/5} ∪ {(0, 0, h cos(πl/5), h sin(πl/5)) : l = 0, 1, 2} ⊂ R4 .
+Proposition 5.1. X4 is a 3-diametral set of 8 distinct points of diameter 1 in R4 . Its squared
+distances are 1, s2 and R2 . It is not inscribed in any sphere, and its matrix W has one negative
+eigenvalue, −0.0233 . . ..
+Proof. A pentagon vertex and an apex are at squared distance R2 + h2 = 1. Two apexes with
+parameters l, l′ are at squared distance 4h2 sin2 (π(l − l′ )/10), which is 1 for |l − l′ | √
+                                                                                            = 2 because
+2h sin(π/5) = 1, and   equals 4h 2 sin2 (π/10) = R2 for |l − l′ | = 1, since h2 = (5 + 5)/10 and
+                    √                                   √          √                 √
+sin2 (π/10) = (3 − 5)/8 give 4h2 sin2 (π/10) = (5 + 5)(3 − 5)/20 = (5 − 5)/10. Within
+the pentagon the squared distances are s2 and 1. So all distances are at most 1 and some equal
+1. A triple inside the pentagon contains a diagonal. A triple with two pentagon vertices and
+one apex, or with one pentagon vertex and two apexes, contains a vertex-apex pair, which is
+diametral. The triple of apexes contains the pair l = 0, 2 at distance 1. The points are distinct.
+The spectral claim is a direct computation, and the pentagon and the three apexes cannot lie
+on a common sphere because a sphere meeting the plane of the apexes in a circle of radius h
+centred at the origin of that plane has centre on the orthogonal plane, where it would have to
+be equidistant from the five pentagon vertices as well, hence at the origin, forcing R = h. □
+10                                                  HYUNJUN YI
+
+5.2. Orthogonal sums of pentagons. For k ≥ 1 let z1 , . . . , zk ∈ Rk−1 be the vertices of a
+regular simplex with edge length ζ, where
+                                                    √
+                                      2         2     5
+                                    ζ = 1 − 2R =        ,
+                                                     5
+placed with centroid at the origin (for k = 1, z1 = 0 ∈ R0 ). Let Qk ⊂ R2k × Rk−1 = R3k−1
+consist of the 5k points
+                   qi,j = (0, . . . , 0, pj , 0, . . . , 0, zi ),   i = 1, . . . , k, j ∈ Z/5,
+where pj occupies the coordinates 2i − 1 and 2i.
+Lemma 5.2. Qk is a 3-diametral                                               3k−1 , inscribed in
+                               √ set of 5k distinct points of diameter 1 in R
+a sphere of radius less than 1/ 2.
+Proof. Two points with the same index i are at a squared distance s2 or 1. Two points with
+different indices i ̸= i′ are at squared distance R2 + R2 + ζ 2 = 1. So the diameter is 1, and a
+triple of points either has two points with different indices, which are diametral, or lies in one
+pentagon, where it contains a diagonal. The points lie on the sphere about 0 of squared radius
+R2 + k−1    2     2     2
+       2k ζ < R + ζ /2 = 1/2.                                                                   □
+Lemma 5.3. Let Y ⊂√Rd be a 3-diametral set of distinct points of diameter 1, inscribed in a
+sphere of radius r < 1/ 2. Then there is a 3-diametral set of |Y
+                                                              √ | + 1 distinct points of diameter
+      d+1                                  ′           ′
+1 in R , inscribed in a sphere of radius r with r < r < 1/ 2.
+Proof.√Let c be the centre of the sphere, identify Rd with Rd × {0}, and put y0 = (c, h) with
+h = 1 − r2 . Then |y0 − y| = 1 for every y ∈ Y , so Y ∪ {y0 } has diameter 1, its points
+are distinct, and every triple containing y0 contains a diametral pair. The point (c, t) with
+t = (h2 − r2 )/(2h) = (1 − 2r2 )/(2h) is equidistant from y0 and from Y , with squared distance
+r′2 = r2 + t2 . A direct computation gives
+                           1              1 − 2r2     1      1 − 2r2
+                     r′2 − = (1 − 2r2 )             −     = −            < 0.                □
+                           2              4(1 − r2 ) 2        4(1 − r2 )
+Proof of Theorem 1.3. Write d + 1 = 3k + ε with k ≥ 1 and ε ∈ {0, 1, 2}, so that d = (3k − 1) + ε.
+Start from Qk ⊂ R3k−1 and apply Lemma 5.3 ε times. The result is a 3-diametral set of
+5k + ε = d + 1 + 2k = d + 1 + 2⌊(d + 1)/3⌋ distinct points in Rd . The bound g3 (E4 ) ≥ 8 is
+Proposition 5.1. In all these configurations the squared distances are R2 , s2 , 1, and the ones
+created by Lemma 5.3, which equal 1.                                                           □
+Proof of Corollary 1.4. Since ⌊(d+1)/3⌋ ≥ (d−1)/3, Theorem 1.3 gives g3 (Ed ) ≥ d+1+ 2(d−1)
+                                                                                          3   =
+5d+1    5           4   5
+  3   = 3 (d + 1) − 3 > 3 (d + 1) − 2. This exceeds 3(d + 1)/2 as soon as 10d + 2 > 9d + 9, that
+is, d ≥ 8. For d = 4, 5, 6 the bounds 8, 10, 11 exceed ⌊3(d + 1)/2⌋ = 7, 9, 10. For d = 7 both
+numbers equal 12. The upper bounds are Corollary 1.2.                                         □
+Example 5.4. For d = 5 the set Q2 consists of two congruent pentagons in orthogonal 2-planes,
+one of them lifted by ζ = 5−1/4 in the fifth coordinate. It is a two-distance set with squared
+distances s2 and 1, its
+                     √ near graph is the disjoint union of two 5-cycles, and it lies on a sphere√of
+squared radius 2 − 205 . Its matrix W is positive semidefinite with nonzero eigenvalues 5−2 5
+                1
+                  √
+(four times) and 5 (twice).
+Remark 5.5. Polyanskii’s example behind (1) is the union of two cliques of a diameter graph,
+with d + 1 and ⌊(d + 1)/2⌋ vertices, which gives g3 (Ed ) ≥ ⌊3(d + 1)/2⌋. The configurations Qk
+replace cliques by pentagons. In an orthogonal sum of blocks that are inscribed in spheres of
+                         THE 3-DIAMETRAL NUMBER OF EUCLIDEAN SPACE                                  11
+
+radii r1 , r2 with r12 + r22 ≤ 1 the blocks are joined by one extra coordinate, and a pentagon gives
+5 points for 2 + 1 coordinates, whereas a clique gives at most d′ + 1 points for d′ + 1 coordinates.
+Since g3 (E2 ) = 5, the pentagon is the best two-dimensional block, and we do not know whether
+orthogonal sums of other spherical blocks can beat the ratio 5/3.
+
+                                         6. Computations
+  The distances in X4 and Q2 were verified with exact symbolic arithmetic (SymPy), confirming
+the squared distance sets {R2 , s2 , 1} and {s2 , 1},√the 3-diametral property for all 56, respectively
+120, triples, and the squared circumradius 12 − 205 of Q2 . The matrices W of X4 and Q2 have
+spectra
+                                                                                √ (4) √ (2)
+        {−0.0233, 0, 0, 1, 1.3820, 1.3820, 2.0233, 2.2361} and {0(4) , 5−2 5 , 5 },
+in agreement with Lemma 2.1; for X4 the largest eigenvalue 2.2361 exceeds 2 + 0.0233, as
+Lemma 3.1 requires.
+   We also searched numerically for 3-diametral sets of n distinct points in Rd by alternating
+two steps: for the current point set, mark in each triple the pair with the largest distance,
+and then minimise, by L-BFGS-B, the sum of the squared deviations of the marked distances
+from 1 plus the squared excesses of all distances over 1 and the squared deficits of all distances
+below 1/10, repeating until the marking stabilises, from random starting points. The search
+reproduces the known values g3 (E2 ) = 5 and g3 (E3 ) = 6, finds 8 points in R4 and 10 points in
+R5 , and fails for 9 points in R4 (300 starts) and for 11 points in R5 (200 starts). The 8-point
+configurations found numerically have, like X4 , a near graph with nine edges and a matrix W
+with one negative eigenvalue of size about 0.02. With repetitions allowed the search finds the
+doubled simplices for n = 2d + 2 and, consistently with Theorem 1.1, nothing for n = 2d + 3,
+d ≤ 6.
+
+                                        7. Open problems
+  Theorem 1.1 determines f3 (Ed ), and Corollary 1.4 leaves a gap of a factor 6/5 for distinct
+points.
+Question 7.1. Is g3 (E4 ) = 8 and g3 (E5 ) = 10? Is g3 (Ed ) = 2d + 1 for some d ≥ 3, or is
+lim supd g3 (Ed )/d strictly less than 2?
+   The regular pentagon shows g3 (E2 ) = 5 = 2d + 1, while g3 (E3 ) = 6 < 7. A 3-diametral set of
+2d + 1 distinct points would be a configuration in which Theorem 3.2 is one short of equality,
+and it would be interesting to know whether the structure found in Section 4 can be pushed to
+this case.
+Question 7.2. Bezdek and Lángi [3] proved fk (Ed ) = (k − 1)(d + 1) for d ≤ 3 and k ≥ 3, and
+showed by a construction of Alon that this fails for large k and d. Does f4 (Ed ) = 3d + 3 hold
+for all d?
+   For a 4-diametral configuration the near graph is K4 -free and the matrix W still has at most
+d + 1 positive and at most one negative eigenvalue, but the triangle-freeness behind Lemma 2.3
+is lost, and we do not know a spectral substitute for it.
+
+Acknowledgments. Parts of the text and code were prepared with the assistance of an AI
+language model. The author takes full responsibility for the content.
+12                                              HYUNJUN YI
+
+                                               References
+ [1] M. Balko, A. Pór, M. Scheucher, K. Swanepoel, P. Valtr, Almost-equidistant sets, Graphs Combin. 36 (2020)
+     729–754.
+ [2] K. Bezdek, Z. Lángi, Almost equidistant points on S d−1 , Period. Math. Hungar. 39 (1999) 139–144.
+ [3] K. Bezdek, Z. Lángi, On k-diametral point configurations in Minkowski spaces, Aequationes Math. (2021),
+     doi:10.1007/s00010-021-00815-9. arXiv:2005.04542.
+ [4] K. Bezdek, M. Naszódi, B. Visy, On the mth Petty numbers of normed spaces, in: Discrete Geometry,
+     Monogr. Textbooks Pure Appl. Math. 253, Dekker, New York, 2003, pp. 291–304.
+ [5] L. Deaett, The minimum semidefinite rank of a triangle-free graph, Linear Algebra Appl. 434 (2011)
+     1945–1955.
+ [6] A. Kupavskii, N. H. Mustafa, K. J. Swanepoel, Bounding the size of an almost-equidistant set in Euclidean
+     space, Combin. Probab. Comput. 28 (2019) 280–286.
+ [7] A. Kupavskii, A. Polyanskii, Proof of Schur’s conjecture in Rd , Combinatorica 37 (2017) 1181–1205.
+ [8] C. M. Petty, Equilateral sets in Minkowski spaces, Proc. Amer. Math. Soc. 29 (1971) 369–374.
+ [9] A. Polyanskii, On almost-equidistant sets, Linear Algebra Appl. 563 (2019) 220–230.
+[10] A. Polyanskii, On almost-equidistant sets II, Electron. J. Combin. 26 (2019), Paper 2.14.
+[11] M. Rosenfeld, Almost orthogonal lines in E d , in: Applied Geometry and Discrete Mathematics, DIMACS
+     Ser. Discrete Math. Theoret. Comput. Sci. 4, Amer. Math. Soc., Providence, 1991, pp. 489–492.
+[12] Z. Schur, M. A. Perles, H. Martini, Y. S. Kupitz, On the number of maximal regular simplices determined by
+     n points in Rd , in: Discrete and Computational Geometry, The Goodman–Pollack Festschrift, Algorithms
+     Combin. 25, Springer, Berlin, 2003, pp. 767–787.
+
