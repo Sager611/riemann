@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-01 19:06
+UTC: 2026-12-01 19:08
 Node: n = 4: D13 (angle window), D15/D16 windows, D2 lattices, c(5) on {0, ±1, ±2}⁵; n = 5–8: Q4 two-orbit unions (712 combinations); n = 8: E8 K = 9 lenses
 Last round: R067 (Lemma R: supersets of ℂP²; unions in ℝ⁵, ℝ⁶ complete; orbital branching)
-Next: AWS spot auto-scaling group borsuk-asg (1 instance, 128–192 vCPU, computations only) runs Borsuk/code/aws_main.sh: icosian windows (2.3, 1.5) redo, (2.0, 1.8), (2.0, 2.0); octagonal (4.0, 2.0), (3.5, 2.5), (3.0, 3.0); lattices A4 52–70, ℤ⁵/D5 18–24, ℤ⁶/D6 to 14, ℤ⁷/D7 to 8, E8 16–24; E8 second shell 120°/104.48°/90°; c(5) on {0, ±1, ±2}⁵; 712 two-orbit unions n = 5–8. On-demand instance borsuk-long (32 vCPU) runs code/aws_long.sh: E8 lattice s = 16–24 and E8 second shell at 120°/104.48°/90° (48 h per lens). Results sync to S3 every 2 min; set desired capacity 0 when done.
+Next: three AWS lanes, computations only, results to S3 every 2 min (Borsuk/.scratch/aws_sync.sh): (1) spot group borsuk-asg (192 vCPU, code/aws_main.sh): icosian (2.0, 1.8), (2.0, 2.0); octagonal (3.0, 3.0); lattices A4 to 70, ℤ⁵/D5 to 24, ℤ⁶/D6 to 14, ℤ⁷/D7 to 8; c(5) on {0, ±1, ±2}⁵; unions n = 7, 8. (2) on-demand borsuk-long (32 vCPU, code/aws_long.sh): E8 lattice s = 16–24, E8 second shell at 120°/104.48°/90°. (3) on-demand borsuk-n8 (64 vCPU, code/aws_n8.sh): non-obtuse subsets of {0, ±1}ⁿ (n = 6, 7, 8, n + 1 colours), ℤ⁸, D8. Cost ≈ $7/h; stop each lane when its done-marker appears. Theory: Q5 deformations of ℂP²; D13; c(5).
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -45,3 +45,4 @@ Next: AWS spot auto-scaling group borsuk-asg (1 instance, 128–192 vCPU, comput
 - 2026-12-01 16:28 The first spot instance was reclaimed after 1.5 h (results up to the last sync kept). Replaced by a spot auto-scaling group (price-capacity-optimized over 7 instance types) whose user-data rebuilds the tools, restores results from S3, resumes every search (all drivers skip recorded work) and syncs results to S3 every 2 minutes.
 - 2026-12-01 17:38 AWS runs computations only, never agents (Adrian). Long K = 9 lenses moved to an on-demand instance (spot reclaims restart them from scratch). un_bnb.py: D_n-orbit bug for vectors with a zero entry fixed, verified by un_stab_test.py against the full group; void rows purged and recomputed.
 - 2026-12-01 19:06 bnb_colour.py: orbital branching (BNB_SYM = B/D, pointwise stabilisers in signed-permutation groups, root invariance test) is the default wherever the pool is invariant; validated against the plain search (36 agreeing decided pairs). Spot instances are reclaimed every 0.3–1.5 h; the SSH security group follows the local IP (79.117.165.173 since 18:55).
+- 2026-12-01 19:08 Third AWS lane borsuk-n8 (on-demand c7a.16xlarge) for n = 6–8 searches that orbital branching now makes feasible; on-demand because spot reclaims restart long lenses.
