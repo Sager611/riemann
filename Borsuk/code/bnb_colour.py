@@ -16,6 +16,7 @@ E = np.abs(D - s) < 1e-7; np.fill_diagonal(E, False)          # diametral edges
 INC = D > s + 1e-7                                              # incompatible pairs
 F = [int(x) for x in Fs.split(',')] if Fs else []
 stats = {'nodes': 0, 'col': 0, 'leaf': 0, 'maxdepth': 0}
+KTL = float(os.environ.get('BNB_KTL', '0'))   # kissat fallback (seconds) when tabu fails; 0 = off
 def colourable(idx):
     sub = E[np.ix_(idx, idx)]; U, W = np.nonzero(np.triu(sub, 1))
     if len(U) == 0: return True
@@ -23,6 +24,20 @@ def colourable(idx):
         c, conf = colour_tabu(len(idx), U.astype(np.int32), W.astype(np.int32), k=K, iters=60000 * sd, seed=sd)
         if conf == 0:
             assert not np.any(c[U] == c[W]), 'tabu colouring not proper'
+            return True
+    if KTL > 0:
+        m = len(idx); fd, f2 = tempfile.mkstemp(suffix='.cnf'); os.close(fd)
+        with open(f2, 'w') as f:
+            f.write('p cnf %d %d\n' % (m * K, m + len(U) * K))
+            for v in range(m): f.write(' '.join(str(v * K + q + 1) for q in range(K)) + ' 0\n')
+            for a, b in zip(U.tolist(), W.tolist()):
+                for q in range(K): f.write('-%d -%d 0\n' % (a * K + q + 1, b * K + q + 1))
+        r = subprocess.run(['bash', '.scratch/memcap.sh', '200', str(int(KTL)), 'Borsuk/.scratch/tools/kissat/build/kissat', '-q', f2], capture_output=True, text=True); os.remove(f2)
+        if r.returncode == 10:
+            col = np.full(m, -1)
+            for L in (int(x) for l in r.stdout.split('\n') if l.startswith('v') for x in l.split()[1:]):
+                if L > 0: col[(L - 1) // K] = (L - 1) % K
+            assert (col >= 0).all() and not np.any(col[U] == col[W]); stats['kis'] = stats.get('kis', 0) + 1
             return True
     return False
 def kissat_unsat(idx):
