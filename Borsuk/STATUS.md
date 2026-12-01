@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-01 11:09
+UTC: 2026-12-01 15:52
 Node: n = 4: D1 single orbits closed by proof; next D13 (closed 5-colourings of S³ avoiding one angle) and orbit unions; n = 5–8: Q6 orbit sweeps (ℝ⁶–ℝ⁸ running)
 Last round: R065 (octagonal quasicrystal pools D16; n = 8 K = 9 status)
-Next: E8 second shell at 120°/104.48°/90° and E8 lattice s = 16 (running); icosian window (2.0, 1.6); c(5) dense-triangle and triangle-free cases (theory)
+Next: AWS portfolio (aws_portfolio.sh on spot c7a.48xlarge i-0bdd7b5a8af810957, 192 cores): icosian windows (2.3, 1.5), (2.0, 1.8); octagonal windows; lattices ℤ⁴/D4/A4 to s = 70, ℤ⁵/D5 to 24, ℤ⁶/D6 to 14, ℤ⁷/D7 to 8, E8 s = 16–24; E8 second shell at 120°/104.48°/90°. Terminate the instance when the portfolio ends.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -41,3 +41,4 @@ Next: E8 second shell at 120°/104.48°/90° and E8 lattice s = 16 (running); ic
 - 2026-11-29 22:50 Lean: even a core-only file (`example : 2 + 2 = 4 := by decide`) peaks at 352 MB RSS under memcap (mmapped Init oleans), `import Std.Tactic.BVDecide.LRAT.Checker` at 399 MB; the Lean check of a settlement (Adrian: settled means Lean-checked) will run through `.scratch/lean4/leanrun.sh` for that check only, with Lean core's verified LRAT checker (`Std.Tactic.BVDecide.LRAT.check_sound`); no Lean runs before a candidate exists.
 - 2026-11-30 03:48 D14 opened: strongly self-dual point sets (Lovász 1983) are the extremal spherical family with χ ≥ n + 1 forced by topology; they are generated numerically (ssd_flow.py) and screened for χ ≥ n + 2 before any exact certification.
 - 2026-11-30 07:59 D10 solver switched from CEGAR to branch and bound (bnb_colour.py) for lens problems: it closed in minutes the cases where CEGAR hit the memory cap or ran for hours.
+- 2026-12-01 15:52 Adrian: parallelise as much as possible and use AWS compute. Searches now run lens-parallel (bnbpool.py, PAR workers) on a spot c7a.48xlarge (192 vCPU, us-east-1c, instance i-0bdd7b5a8af810957, key ~/.ssh/borsuk-key.pem kept outside the repo); local duplicates stopped; results are synced back into Borsuk/.scratch/aws/.

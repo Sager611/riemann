@@ -56,7 +56,7 @@ def sgn(c): return c if c > (0, 0) else ((-c[0], -c[1]) if c < (0, 0) else c)
 def ocanon(i): return tuple(sorted(sgn(coord(i, k)) for k in range(4)))
 reps0 = {}
 for i in range(n): reps0.setdefault(ocanon(i), i)
-res = []
+jobs = []
 for oc, x0 in sorted(reps0.items()):
     pp, qq = pq(x0, np.arange(n)); NB = np.flatnonzero((pp == p0) & (qq == q0))
     if len(NB) == 0: continue
@@ -78,10 +78,10 @@ for oc, x0 in sorted(reps0.items()):
     for key, y in reps.items():
         dy = pq(y, np.arange(n)); dyv = dy[0] + dy[1] * S2
         L = np.flatnonzero((dxv <= s + 1e-7) & (dyv <= s + 1e-7)); Ll = L.tolist()
-        f2 = 'Borsuk/.scratch/octl_%d_%d.npy' % (x0, y); np.save(f2, X[L])
-        pr = subprocess.run(['bash', '.scratch/memcap.sh', '250', '40000', 'uv', 'run', '--no-project', '--with', 'numpy', 'python', 'Borsuk/code/bnb_colour.py', f2, repr(s), '5', '%d,%d' % (Ll.index(x0), Ll.index(y)), '36000', 'Borsuk/.scratch/bnb.jsonl', 'oct_%s_%s_%d_%d_%d_%d' % (R, Rs, p0, q0, x0, y)], capture_output=True, text=True)
-        rr = next((json.loads(l) for l in pr.stdout.split(chr(10)) if l.startswith('{')), {'result': 'ERR'}); os.remove(f2); res.append(rr['result'])
-        if rr['result'] == 'FOUND': break
+        f2 = 'Borsuk/.scratch/octl_%s_%s_%d_%d_%d_%d.npy' % (R, Rs, p0, q0, x0, y); np.save(f2, X[L])
+        jobs.append({'fn': f2, 's': s, 'K': 5, 'F': '%d,%d' % (Ll.index(x0), Ll.index(y)), 'TL': 36000, 'tag': 'oct_%s_%s_%d_%d_%d_%d' % (R, Rs, p0, q0, x0, y)})
+from bnbpool import run_bnb
+res = [r['result'] for r in run_bnb(jobs)]
 rec = {'R': R, 'Rs': Rs, 'n': n, 's': [p0, q0], 'lenses': len(res), 'result': 'NONE' if all(x == 'NONE' for x in res) else '/'.join(sorted(set(res)))}
 with open(out, 'a') as f: f.write(json.dumps(rec) + chr(10))
 print(json.dumps(rec))

@@ -40,12 +40,12 @@ for s in range(SMIN, SMAX + 1):
     reps = {}
     for w in P.tolist():
         if sum(x * x for x in w) == s: reps.setdefault(rep(w), w)
-    res = []
+    from bnbpool import run_bnb, py
+    jobs = []
     for key, y in sorted(reps.items()):
-        ys = ','.join(map(str, y)); fn = 'Borsuk/.scratch/llb_%s_%d.npy' % (lat, s)
-        o = subprocess.run(['uv', 'run', '--no-project', '--with', 'numpy', 'python', 'Borsuk/code/latlens_export.py', lat, str(s), ys, fn], capture_output=True, text=True).stdout.split()
+        ys = ','.join(map(str, y)); fn = 'Borsuk/.scratch/llb_%s_%d_%s.npy' % (lat, s, ys.replace(',', '_').replace('-', 'm'))
+        o = subprocess.run(py() + ['Borsuk/code/latlens_export.py', lat, str(s), ys, fn], capture_output=True, text=True).stdout.split()
         n_, i0, iy = map(int, o)
-        p = subprocess.run(['bash', '.scratch/memcap.sh', '250', str(int(float(TL)) + 600), 'uv', 'run', '--no-project', '--with', 'numpy', 'python', 'Borsuk/code/bnb_colour.py', fn, str(s), str(K), '%d,%d' % (i0, iy), TL, 'Borsuk/.scratch/bnb.jsonl', '%s_%d_%s' % (lat, s, ys)], capture_output=True, text=True)
-        r = next((json.loads(l) for l in p.stdout.split('\n') if l.startswith('{')), {'result': 'ERR'}); res.append(r['result'])
-        if r['result'] == 'FOUND': break
+        jobs.append({'fn': fn, 's': s, 'K': K, 'F': '%d,%d' % (i0, iy), 'TL': TL, 'tag': '%s_%d_%s' % (lat, s, ys)})
+    res = [r['result'] for r in run_bnb(jobs)]
     with open(out, 'a') as f: f.write(json.dumps({'lat': lat, 'thr': s, 'n': m, 'edges': int(len(U)), 'whole_conf': int(best), 'lenses': len(reps), 'result': 'NONE' if all(x == 'NONE' for x in res) else '/'.join(res)}) + '\n')

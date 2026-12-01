@@ -5,6 +5,7 @@ entry is 0); Stab(x0)-canon of y: per block of equal signed x0 entries (x0 != 0)
 (+ parity of minus signs there when that part of y has no zero).  Lenses {z: <z,x0> >= THR, <z,y> >= THR} -> bnb_colour.py.
 Usage: e8s2_lens_bnb.py THR K OUT"""
 import sys, json, os, subprocess, itertools, numpy as np
+sys.path.insert(0, 'Borsuk/code')
 THR, K, out = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
 R = set()
 ax = range(-4, 5)
@@ -32,6 +33,7 @@ for v in V.tolist(): orbs.setdefault(ocanon(v), v)
 done = set()
 if os.path.exists(out):
     for l in open(out): d = json.loads(l); done.add((d['THR'], tuple(d['x0']), tuple(d['y'])))
+jobs = []
 for oc, x0 in sorted(orbs.items()):
     i0 = idx[tuple(x0)]; NB = np.flatnonzero(G[i0] == THR); reps = {}
     for j in NB.tolist(): reps.setdefault(canon(x0, V[j].tolist()), j)
@@ -40,7 +42,7 @@ for oc, x0 in sorted(orbs.items()):
         if (THR, tuple(x0), tuple(V[j].tolist())) in done: continue
         L = np.flatnonzero((G[i0] >= THR) & (G[j] >= THR)); Ll = L.tolist()
         fn = 'Borsuk/.scratch/e8s2l_%d_%d_%d.npy' % (THR, i0, j); np.save(fn, V[L].astype(float))
-        p = subprocess.run(['bash', '.scratch/memcap.sh', '250', '80000', 'uv', 'run', '--no-project', '--with', 'numpy', 'python', 'Borsuk/code/bnb_colour.py', fn, str(s2), str(K), '%d,%d' % (Ll.index(i0), Ll.index(j)), '72000', 'Borsuk/.scratch/bnb.jsonl', 'e8s2_%d_%d_%d' % (THR, i0, j)], capture_output=True, text=True)
-        res = next((json.loads(l) for l in p.stdout.split('\n') if l.startswith('{')), {'result': 'ERR', 'err': p.stderr[-200:]}); os.remove(fn)
-        with open(out, 'a') as f: f.write(json.dumps({'THR': THR, 'x0': list(x0), 'y': V[j].tolist(), 'lens': len(L), 'result': res['result'], 'nodes': res.get('nodes'), 'sec': res.get('sec'), 'err': res.get('err', '')}) + '\n')
-        if res['result'] == 'FOUND': print('FOUND'); sys.exit()
+        jobs.append({'fn': fn, 's': s2, 'K': K, 'F': '%d,%d' % (Ll.index(i0), Ll.index(j)), 'TL': int(os.environ.get('BNB_TL', '72000')), 'tag': 'e8s2_%d_%d_%d' % (THR, i0, j), 'meta': {'THR': THR, 'x0': list(x0), 'y': V[j].tolist(), 'lens': len(L)}})
+from bnbpool import run_bnb
+for jb, res in zip(jobs, run_bnb(jobs)):
+    with open(out, 'a') as f: f.write(json.dumps(jb['meta'] | {'result': res['result'], 'nodes': res.get('nodes'), 'sec': res.get('sec'), 'err': res.get('err', '')}) + chr(10))

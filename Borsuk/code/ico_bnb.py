@@ -53,7 +53,7 @@ def perm_of(g):
     return order[pos].astype(np.int32)
 for g in GR: perm_of(g)
 print('stage: invariance ok', file=sys.stderr, flush=True)
-seen = set(); res = []
+seen = set(); jobs = []
 for x0 in range(n):
     if x0 in seen or len(nb[x0]) == 0: continue
     imgs = X[x0] @ GR.transpose(0, 2, 1); ko = keys(imgs); po = order[np.minimum(np.searchsorted(KS, ko), n - 1)]; seen |= set(po.tolist())
@@ -64,11 +64,10 @@ for x0 in range(n):
         cov |= set(st[:, y].tolist())
         dx = np.sqrt(((X - X[x0]) ** 2).sum(1)); dy = np.sqrt(((X - X[y]) ** 2).sum(1))
         L = np.flatnonzero((dx ** 2 <= s + 1e-7) & (dy ** 2 <= s + 1e-7)); Ll = L.tolist()
-        f2 = 'Borsuk/.scratch/icol_%d_%d.npy' % (x0, y); np.save(f2, X[L]); print('stage: lens', x0, y, len(L), file=sys.stderr, flush=True)
-        pr = subprocess.run(['bash', '.scratch/memcap.sh', '250', '40000', 'uv', 'run', '--no-project', '--with', 'numpy', 'python', 'Borsuk/code/bnb_colour.py', f2, repr(s), '5', '%d,%d' % (Ll.index(x0), Ll.index(y)), '36000', 'Borsuk/.scratch/bnb.jsonl', 'ico_%s_%s_%d_%d_%d_%d' % (R, Rs, p0, q0, x0, y)], capture_output=True, text=True)
-        rr = next((json.loads(l) for l in pr.stdout.split('\n') if l.startswith('{')), {'result': 'ERR'}); os.remove(f2); res.append(rr['result'])
-        if rr['result'] == 'ERR': print('ERR', x0, y, pr.stderr[-600:], file=sys.stderr)
-        if rr['result'] == 'FOUND': break
+        f2 = 'Borsuk/.scratch/icol_%s_%s_%d_%d_%d_%d.npy' % (R, Rs, p0, q0, x0, y); np.save(f2, X[L])
+        jobs.append({'fn': f2, 's': s, 'K': 5, 'F': '%d,%d' % (Ll.index(x0), Ll.index(y)), 'TL': 36000, 'tag': 'ico_%s_%s_%d_%d_%d_%d' % (R, Rs, p0, q0, x0, y)})
+from bnbpool import run_bnb
+res = [r['result'] for r in run_bnb(jobs)]
 rec['lenses'] = len(res); rec['result'] = 'NONE' if all(x == 'NONE' for x in res) else '/'.join(sorted(set(res)))
 with open(out, 'a') as f: f.write(json.dumps(rec) + '\n')
 print(json.dumps(rec))
