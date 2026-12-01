@@ -30,7 +30,8 @@ One line per item: id — claim — evidence (round).
 
 ## Computational exclusion (exact integer arithmetic; branch-and-bound logs, not independently certified)
 - Q4 (part) — single Weyl orbits: every threshold in ℝ⁵ (94), ℝ⁶ (40) and ℝ⁷ (16), and 26 of 29 in ℝ⁸, has no subset needing n + 2 parts. Open in ℝ⁸: the E8 second shell at 120°, 104.48°, 90° — R055, R061.
-- Q4 unions (n = 5, 6) — no subset of any of the 178 two-orbit unions q·O(v1) ∪ p·O(v2) of code/un_jobs.txt needs n + 2 parts: ℝ⁵ (2,625 thresholds), ℝ⁶ (3,047). Exact integers; rows in certs/q4_unions/un_n56.jsonl.gz, completeness via code/un_complete.py — R066, R067.
+- Q4 unions (n = 5, 6, 7) — no subset of any of the 178 two-orbit unions q·O(v1) ∪ p·O(v2) of code/un_jobs.txt needs n + 2 parts: ℝ⁵ (2,625 thresholds), ℝ⁶ (3,047), ℝ⁷ (3,247). Exact integers; rows in certs/q4_unions/un_n56.jsonl.gz and un_n7.jsonl.gz, completeness via code/un_complete.py — R066–R068.
+- Q6 (part) — non-obtuse subsets of {0, ±1}⁶ have orthogonality χ ≤ 7 (37 B6-reduced lenses, K = 7) — R068.
 - D2 (part) — no subset of squared diameter s is a counterexample:
   - ℝ⁴ (target χ ≥ 6): ℤ⁴, D4 (s ≤ 70), A4 (s ≤ 60), A4* (scaled ×5, s ≤ 300);
   - ℝ⁵–ℝ⁸ (target χ ≥ n + 2): ℤ⁵ (s ≤ 17), D5 (s ≤ 16), ℤ⁶ (s ≤ 11), D6 (s ≤ 10), ℤ⁷ (s ≤ 7), E8 (s ≤ 16 in 2× coordinates);

@@ -33,7 +33,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | P3 | reduction to finitely many configurations + exact computation (= P5's method) | open (reopened) | 3×5 | R006 |
 | P4 | topological (Lyusternik–Schnirelmann, genus, equivariant maps) | open (reopened) | 2×5 | R001, R004, R006 |
 | P6 | case analysis by contact type (3, 4, 5 contacts) with explicit 5-partitions of the all-contact outer bodies Ω = B(0,√ρ) ∩ ⋂ B(pᵢ,1) | open | 1×5 | R007, R020–R022 |
-| P7 | analytic large-r argument: contact-aligned cones/power cells + moment bound M ⪯ (1/2 − r)I (Chalmers/ABPR Lemma 6) | open | 2×5 | |
+| P7 | analytic large-r argument: contact-aligned cones/power cells + moment bound M ⪯ (1/2 − r)I (Chalmers/ABPR Lemma 6) | active: contact cones give 5 parts for r ≥ 0.383 (adversarial optimisation, sharp; extremal configuration nine unit edges plus one short edge); fail below; proof open (reduction to the extremal family, or a certified parameter branch and bound) | 4×5 | R068 |
 | P8 | fast C certifier + adaptive branch-and-bound that adds contacts only where the 3-contact form is near-critical | active | 2×5 | R015–R022 |
 | P9 | rotation-avoidance near ρ = 3/10: rotate the 5 simplex cones away from the near-contact diametral pairs (thin-shell lemma) | open | 1×4 | R008, R009 |
 | P10 | Hadwiger partition with canonical normals + repair of bad (singular–singular) diametral pairs | open | 2×5 | R010 |
@@ -53,7 +53,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | Q3 | n = 8 existence test for Q1: explicit 9-part partition of ℂP² with positive margin (kills Q1 for this set only) | done: certified (certs/cp2_9part) | – | R045 |
 | Q5 | n = 8: continua beyond projector sets (projector sets of Jordan algebras closed for n ≤ 8, R050); supersets/deformations of ℂP², ℝP³ ⊂ ℝ⁹ projected to ℝ⁸ (numerically easy, R046) | open: supersets and unions of copies of ℂP² dead by proof (Lemma R, R067); deformations open | 1×5 | R045, R046, R050, R067 |
 | Q6 | n = 5–8: 90° class — finite non-obtuse sets with orthogonality χ ≥ n + 2 (exact, SAT/Lean-checkable); c(4) = 4 proven (Lemma N′) | active | 2×5 | R046 |
-| Q4 | n = 5–8: Weyl-orbit subsets (A_n, B_n, D_n, E6, E7, E8) and unions of two B_n/D_n orbits (un_bnb.py, 712 combinations) by lenses and branch and bound | active: single orbits NONE except the E8 second shell at 120°, 104.48°, 90° (R055, R061); unions dead for n = 5, 6 (all 178 combinations each, R067), n = 7, 8 running | 1×5 | R055, R061, R066, R067 |
+| Q4 | n = 5–8: Weyl-orbit subsets (A_n, B_n, D_n, E6, E7, E8) and unions of two B_n/D_n orbits (un_bnb.py, 712 combinations) by lenses and branch and bound | active: single orbits NONE except the E8 second shell at 120°, 104.48°, 90° (R055, R061); unions dead for n = 5, 6, 7 (all 178 combinations each, R067, R068), n = 8 stopped (review) | 1×5 | R055, R061, R066, R067 |
 
 ## Rounds
 | round | node | verdict |
@@ -125,3 +125,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R065 | octagonal pools; K = 9 status | D16 opened: three octagonal windows NONE; E8 lattice s = 16 lens 2 NONE (10 h), lens 1 and the E8 second shell 120° lens TIME |
 | R066 | AWS compute; unions in ℝ⁵–ℝ⁸; windows; lattices | octagonal (3.5, 2.0), (3.0, 2.5), (4.0, 2.0), (3.5, 2.5) and icosian (2.3, 1.5) NONE; ℤ⁴, D4 s ≤ 70, A4 s ≤ 60, ℤ⁷ s ≤ 7 NONE; unions of two orbits in ℝ⁵–ℝ⁸: none so far; D_n-orbit bug in un_bnb fixed |
 | R067 | Lemma R; unions ℝ⁵, ℝ⁶; orbital branching | supersets of ℂP² dead (proof); two-orbit unions in ℝ⁵, ℝ⁶ dead (5,672 thresholds); branch and bound with orbital branching (8–80× fewer nodes) |
+| R068 | review adopted; P7 contact cones; Lemma F | contact cones give 5 parts for r ≥ 0.383 numerically (sharp); float families D15/D16 exact; n = 7 unions complete; E8 s = 16 NONE; {0, ±1}⁶ non-obtuse χ ≤ 7 |

@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-01 20:13
+UTC: 2026-12-01 20:37
 Node: per review 2026-12-01_2009: n = 4 is the primary proof target (P7 at the 3-contact crux; Lean pipeline on a toy instance); n = 8 is a capped speculative disproof lane (E8 second shell, {0, ±1}⁸, self-dual cones); enumeration escalation stopped
-Last round: R067 (Lemma R: supersets of ℂP²; unions in ℝ⁵, ℝ⁶ complete; orbital branching)
-Next (4 h): (1) exactness lemma for the float families (norm-form separation) — audit; (2) P7: one necessary inequality at the 3-contact crux, proof or exact falsifier; (3) Lean: exact coordinates → diameter graph → LRAT → partition statement on a toy instance; then graph-first D7/D11 (critical graphs → low-rank Gram realizability). AWS: main lane stopped; borsuk-long only the E8 second shell; borsuk-n8 bounded jobs; both end by 2026-12-02 20:00 UTC. Methodology review every 4 h (reviews/).
+Last round: R068 (review adopted; P7 contact cones above r ≈ 0.383; Lemma F; n = 7 unions)
+Next: (1) P7 proof for r ≥ r₊ or r ≥ 0.384 — reduce to the extremal family (nine unit edges) or run a certified parameter branch and bound (cert4 bodies; AWS), and try the analytic moment-bound route; (2) Lean toy pipeline (exact coordinates → diameter graph → LRAT → partition statement); (3) graph-first D7/D11. AWS: borsuk-long (E8 second shell) and borsuk-n8 ({0, ±1}⁷, {0, ±1}⁸, ℤ⁸, D8) end by 2026-12-02 20:00 UTC.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
