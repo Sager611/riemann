@@ -35,12 +35,12 @@ One line per item: id — claim — evidence (round).
   - ℝ⁴ (target χ ≥ 6): ℤ⁴, D4 (s ≤ 70), A4 (s ≤ 60), A4* (scaled ×5, s ≤ 300);
   - ℝ⁵–ℝ⁸ (target χ ≥ n + 2): ℤ⁵ (s ≤ 17), D5 (s ≤ 16), ℤ⁶ (s ≤ 11), D6 (s ≤ 10), ℤ⁷ (s ≤ 7), E8 (s ≤ 16 in 2× coordinates);
   - R005, R049, R052, R053, R058–R067.
+- D15 (part) — subsets of the icosian windows (R, R*) = (1.7, 1.3), (2.0, 1.2), (2.4, 1.1) (= (2.6, 1.0)), (2.0, 1.6), (2.8, 1.0), (2.5, 1.3), (2.3, 1.5) — exact by Lemma F (notes/p22_exactness.md) — R062–R066, R068.
+- D16 (part) — subsets of the octagonal windows (R, R*) = (4.0, 1.5), (3.0, 2.0), (2.5, 2.5), (3.5, 2.0), (3.0, 2.5), (4.0, 2.0), (3.5, 2.5) — exact by Lemma F — R065, R066, R068.
 
-## Float tolerance 10⁻⁷ (exactness argument pending: norm-form separation for ℤ[φ], ℤ[√2])
+## Float tolerance 10⁻⁷ (Lemma F, notes/p22_exactness.md, applies; per-orbit denominators and conjugate radii still to be listed)
 - D1 (part, computation) — every threshold of every single orbit (regular and uniform 4-polytopes of the A4, B4, F4, H4 families, root systems) has a 5-colourable diameter graph; the last four, at 120°, by whole-orbit colourings (certs/d1_120) — R005, R047, R048.
 - D1 unions — no subset of any of the 8,726 two-orbit unions of d1_union.py is a counterexample — R050, R053, R055, R058.
-- D15 (part) — subsets of the icosian windows (R, R*) = (1.7, 1.3), (2.0, 1.2), (2.4, 1.1) (= (2.6, 1.0)), (2.0, 1.6), (2.8, 1.0), (2.5, 1.3), (2.3, 1.5) — R062–R066.
-- D16 (part) — subsets of the octagonal windows (R, R*) = (4.0, 1.5), (3.0, 2.0), (2.5, 2.5), (3.5, 2.0), (3.0, 2.5), (4.0, 2.0), (3.5, 2.5) — R065, R066.
 
 ## Budget-exhausted (evidence neither way)
 - D13 — 5-colourability of H4:3 angle graphs at 111.88°, 109.47°, 99.59°, 93.65°, 92.25°: kissat TIME at 4 h (120° and 108° are 5-colourable) — R062, R066.
