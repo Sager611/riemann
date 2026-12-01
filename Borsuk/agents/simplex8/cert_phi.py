@@ -64,3 +64,4 @@ while stack:
 stats['sec'] = round(time.time() - t_start, 1)
 stats['largest_certified_upper_bound'] = float(worst) if worst is not None else None
 print(json.dumps({'n': n, 'rho': str(rho), **stats, 'fails(first 5)': fails[:5]}))
+sys.exit(0 if stats['fail'] == 0 else 1)   # fail-closed

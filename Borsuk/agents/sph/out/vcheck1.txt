@@ -1,0 +1,7 @@
+{"theta": 95.0, "sets": 40, "found_b": 40, "proper": 40, "improper": 0, "fail": {}}
+{"theta": 105.0, "sets": 40, "found_b": 40, "proper": 40, "improper": 0, "fail": {}}
+{"theta": 115.0, "sets": 40, "found_b": 40, "proper": 40, "improper": 0, "fail": {}}
+{"theta": 120.0, "sets": 40, "found_b": 40, "proper": 40, "improper": 0, "fail": {}}
+{"theta": 125.0, "sets": 40, "found_b": 40, "proper": 40, "improper": 0, "fail": {}}
+{"theta": 130.0, "sets": 40, "found_b": 40, "proper": 40, "improper": 0, "fail": {}}
+{"theta": 140.0, "sets": 40, "found_b": 40, "proper": 40, "improper": 0, "fail": {}}

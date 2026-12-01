@@ -1,5 +1,5 @@
 WORKING
-2026-12-01 23:14 UTC (date -u)
+2026-12-01 23:36 UTC (date -u)
 
 Current claim (n = 8, node: regular simplex exactly critical):
 - Theorem A(8): closed Voronoi cell C_0 ∩ Omega has diameter exactly 1; the only unit pairs are (x_S, x_T), |S| = |T| = 5,
@@ -10,6 +10,12 @@ Current claim (n = 8, node: regular simplex exactly critical):
   Status: PROVED (proof.md; reviewer 23:13 UTC: no substantive gaps).  Consequence: a Borsuk counterexample in R^n, n <= 8,
   has no n+1 points pairwise at distance = diam (finite: clique number <= n).  Novelty scout: NOT FOUND (closest:
   arXiv:2308.03889, n = 3 finite sets).
+- Corollary C (completion criterion), n <= 8: every diameter-1 X inside ⋂_j B(v_j, 1) of some unit regular simplex splits
+  into n+1 parts (apply Theorem B to X ∪ simplex).  Kills e.g. every subset of the brief's integer pools (code/an_pool.py).
+  Status: PROVED (one-line consequence of Theorem B).
+- R^9 (goal 3): no counterexample mechanism found (notes/r9.md, numerical/structural): cell diam 1.0176; bad set is a
+  connected 6-5 network with codimension-1 partner sets (unlike R^8), but the coarse Hall model is SAT-colourable up to
+  neighbourhood radius 0.03; linear tilted partitions fail already in R^8.
 
 Files (Borsuk/agents/simplex8/):
 - proof.md — full statement and proof (Theorems A, B; Lemma B; tie-break).
@@ -21,4 +27,5 @@ Files (Borsuk/agents/simplex8/):
 
 - cert_sharp8.py — Lemma B multipliers (3/10, 1/10, rank 8).  run_certs.sh reproduces all certificates.
 
-Next: R^9 (cell diameter 1.0176): does the mechanism give a finite counterexample?  Then beyond K_9 in R^8 (K_8 cliques).
+Next: beyond K_9 in R^8 (goal 4): sets containing a regular 7-simplex (K_8); completion by an apex a± reduces to Theorem B
+unless X is spread on both sides of the 7-simplex hyperplane.

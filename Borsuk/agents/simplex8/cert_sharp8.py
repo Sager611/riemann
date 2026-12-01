@@ -37,3 +37,5 @@ print(json.dumps({'rank_of_8_normals': rank, 'consistent': consistent, 'alpha (s
 # distances check
 d2 = sum(x * x for x in target) / 2
 print(json.dumps({'|x_S - x_T|^2': str(d2)}))
+import sys
+sys.exit(0 if (rank == 8 and consistent and all(x > 0 for x in coef) and d2 == 1) else 1)   # fail-closed

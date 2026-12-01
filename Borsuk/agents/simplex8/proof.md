@@ -14,7 +14,8 @@ graph has clique number <= n).
 WLOG K is compact (closure: same diameter, a partition of the closure restricts to K).  Jung: K lies in a closed ball of
 radius R_n = sqrt(n/(2(n+1))); its minimal enclosing ball B has radius r <= R_n, contains the simplex, whose unique minimal
 enclosing ball is its circumball B(c, R_n); hence r = R_n and B = B(c, R_n).  Also K ⊂ B(v_j, 1) (diam K = 1, v_j ∈ K).
-So K ⊂ Omega := B(c, R_n) ∩ ⋂_j B(v_j, 1).  C_i := {x : |x - v_i| <= |x - v_j| ∀j} (closed Voronoi cells).
+So K ⊂ Omega := B(c, R_n) ∩ ⋂_j B(v_j, 1).  (Jung is not even needed: ⋂_j B(v_j, 1) ⊂ B(c, R_n), since in the barycentric
+coordinates below |λ|^2 <= 1 + 2 min λ < 1 if min λ < 0, and |λ|^2 <= (Σλ)^2 = 1 if λ >= 0.)  C_i := {x : |x - v_i| <= |x - v_j| ∀j} (closed Voronoi cells).
 
 Barycentric coordinates: x = Σ λ_i v_i, Σ λ_i = 1 (N := n+1 coordinates).  Realising v_i = e_i/sqrt2 in R^N:
 |x - y|^2 = |λ - μ|^2/2;  c ↔ (1/N)1;  |x - c| <= R_n ⇔ |λ|^2 <= 1;  |x - v_j| <= 1 ⇔ |λ|^2 <= 1 + 2λ_j;
@@ -110,6 +111,31 @@ then x_S ∈ B°(x_S, r) was removed from A_j: contradiction.
    |y - z|^2 <= 1 - κ|v| + 2r|v| < 1 (r < κ/2, |v| >= r > 0).
  - T ∉ 𝒮: |z - x_T| >= dist(x_T, K), so |y - z| <= r + sqrt(1 - κ dist(x_T, K)) < 1 by the choice of r.
 (iv) the symmetric case.  ∎
+
+## 4. Corollary C (completion criterion)
+Let 3 <= n <= 8.  Every set X ⊂ R^n with diam X = 1 and X ⊂ ⋂_j B(v_j, 1) for some regular simplex {v_j} of edge 1
+splits into n+1 parts of diameter < 1.
+*Proof.* K := X ∪ {v_j} has diameter 1 and contains the simplex; apply Theorem B and restrict the parts to X.  ∎
+(By the Jung argument of §1 such X automatically lies in B(c, R_n).)  Example: every diameter-1 subset of the integer pools of
+the brief ({m ∈ Z^9 : Σm = d, |m - d e_i|^2 <= 2d^2 ∀i}, code/an_pool.py) is 9-colourable: these pools are dead.
+
+## 5. Corollary D (beyond the full simplex: completions)
+Let 3 <= n <= 8, diam X = 1, and let V ⊂ X be a regular simplex of edge 1 with m <= n+1 vertices.  If some completion
+Δ ⊃ V to a regular n-simplex of edge 1 has X ⊂ ⋂_{a ∈ Δ \ V} B(a, 1), then X splits into n+1 parts (Corollary C).
+Sufficient: all barycentric coordinates (w.r.t. Δ) of every x ∈ X at the added vertices are >= 0.  [If the minimum
+coordinate of λ(x) sits at a vertex of V, |λ|^2 <= 1 + 2 min λ <= 1 + 2λ_a; otherwise all coordinates are >= 0 and
+|λ|^2 <= 1 <= 1 + 2λ_a.]
+- m = n (V a regular (n-1)-simplex, hyperplane H, apexes a±): X on one closed side of H  =>  X ⊂ B(a±, 1)  =>  fine.
+  So a counterexample in R^n (n <= 8) containing n points pairwise at distance diam X has points strictly on both sides
+  of their hyperplane.  (Numerically, n = 8, both sides allowed: the Voronoi cells of V within ⋂B(v_j,1) can contain unit
+  pairs of X (k8hard.py), so the ninth colour must be used X-dependently; open.)
+- m = n-1: the added pair (a, b) rotates in the 2-plane orthogonal to aff V; the sufficient condition says the projection
+  of X to that plane lies in a wedge at the centre of V with angle arccos((2h^2-1)/(2h^2)), h^2 = 1 - (n-2)/(2(n-1))
+  (n = 8: 82.8°), for some rotation.
+- Near-Jung contact simplices without unit edges (n = 8): random 1% perturbations of the regular simplex on a sphere,
+  rescaled to max edge 1 (circumradius 0.97-0.985 R_8, min edge 0.95-0.97): Voronoi cells of the contact points inside
+  B(c, r) ∩ ⋂B(p_j, 1) have diameter 1.03-1.06 (nearjung.py, numerical): the exact criticality of the regular simplex
+  turns into an excess as soon as the forcing K_9 is lost; whether the lost colour forcing compensates is open.
 
 ## Reproduce
 `bash Borsuk/agents/simplex8/run_certs.sh` (exact arithmetic; < 1 min).  Numerics behind the picture:

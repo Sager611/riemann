@@ -1,0 +1,5 @@
+Borsuk/agents/crux/out/inst_w_axis_t50.json 6000 1500 2001 0.92,0.94,0.96,0.98 w_axis_t50
+Borsuk/agents/crux/out/inst_w_axis_t45.json 6000 1500 2002 0.92,0.94,0.96,0.98 w_axis_t45
+Borsuk/agents/crux/out/inst_w_axis_t43.json 6000 1500 2003 0.92,0.94,0.96,0.98 w_axis_t43
+Borsuk/agents/crux/out/inst_w_off1_t50.json 6000 1500 2004 0.92,0.94,0.96,0.98 w_off1_t50
+Borsuk/agents/crux/out/inst_w_off2_t45.json 6000 1500 2005 0.92,0.94,0.96,0.98 w_off2_t45

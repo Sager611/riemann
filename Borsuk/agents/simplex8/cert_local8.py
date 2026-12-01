@@ -63,4 +63,6 @@ for m in range(4):
         cs.append(val)
         print(json.dumps({'face': [m, s], 'lp_value': float(r.fun), 'exact_value': str(val), 'support': [k for k in range(K) if th[k] != 0]}))
 cmin = -max(cs)
-print(json.dumps({'c (min over faces)': str(cmin), 'C': str(C), 'rho': str(rho), '-c + C rho': str(-cmin + C * rho), 'certified': (-cmin + C * rho) < 0 and cmin > 0}))
+ok = (-cmin + C * rho) < 0 and cmin > 0
+print(json.dumps({'c (min over faces)': str(cmin), 'C': str(C), 'rho': str(rho), '-c + C rho': str(-cmin + C * rho), 'certified': ok}))
+sys.exit(0 if ok else 1)   # fail-closed

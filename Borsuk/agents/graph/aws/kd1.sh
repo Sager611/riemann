@@ -1,0 +1,1 @@
+bash Borsuk/agents/graph/code/aws_kd1.sh

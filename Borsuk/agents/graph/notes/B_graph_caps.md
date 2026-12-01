@@ -67,6 +67,19 @@ if the gadget has a unit pair through a, the rotation moves that partner by an a
 gadget constructions give no shortcut: D11 reduces to
 finding (d+2)-critical H with an edge e such that H − e is a diameter subgraph — i.e. to the main problem.
 
+## Route 1 of the brief, family by family (status)
+| family | why it fails / status | label |
+|---|---|---|
+| Kneser KG(m,k), Schrijver SG(m,k), generalised Mycielski, Borsuk graphs | topologically tight ⇒ dimension ≥ χ − 1 (Lemma T); realised in χ − 1 (R069) | proved |
+| edge-critical subgraphs of SG(m,k), KG(m,k) (Lemma T does not apply automatically: a χ-critical subgraph may lose tightness) | Kaiser–Stehlík's edge-critical G_n ⊆ SG(n,2) is tight (homomorphism M(G_{n−1}) → G_n); random greedy edge-critical subgraphs of SG(8,2), KG(8,2) in ℝ⁴ and SG(9,2) in ℝ⁵: penalty 0.67–0.86 (out/critsub_*.jsonl) | numerical |
+| Hajós/Ore sums of complete graphs | contain K_{d+2} − e = two K_{d+1} sharing d vertices: apexes 2√((d+1)/(2d)) > 1 apart | proved |
+| complements of triangle-free graphs (Ramsey-type, odd antiholes, cyclic (3,5)-Ramsey complement on 13 vertices) | Theorem A | proved |
+| strongly regular graphs / two-distance sets | Hoffman-type χ certificates ≤ d + 1 (Lemma V); two-distance sets in ℝ^d, d ≤ 7: no counterexample (D. Radchenko, reported in Musin arXiv:2511.03668, not independently checked); E6/E7 orbits (Schläfli 27, Gosset 56) are Weyl orbits (Q4: NONE) | proved (certificates) / literature / computational |
+| SRG counting route (Bondarenko type, α(G) = ω(Γ)) with ω(Γ) = 3 | needs N > 3(f + 1) for the positive-eigenvalue multiplicity f; known K₄-free SRGs (λ = 1: (9,4,1,2), (15,6,1,3), (27,10,1,5), (81,20,1,6), (243,22,1,2)) all have N ≤ 3(f + 1) | checked |
+| Johnson/Hamming-scheme graphs J(m,k,T), Hamming distance graphs | S_m- (S_q ≀ S_m-)equivariant realisations in ℝ^{≤7} use the standard representation only (m ≥ 8): A_{m−1}/B_m Weyl orbits, covered by Q4 (NONE); vertex-transitive diameter graphs on ≥ d²/(d−2) vertices are K_d-free | proved (structure) + computational (Q4) |
+| circulant counting graphs Cay(ℤ_N, S), ω ≤ 4, α ≤ 3, χ ≥ 7 (d = 5, N = 19–24; 44 graphs) | no cyclic-orbit realisation (exact LP over all frequency sets), penalty ≥ 0.73 | certified (cyclic) / numerical (general) |
+| counting route with α ≤ k − 1 (k-diametral configurations) | k = 3: Theorem A; k = 4, 5, d = 4–7: searches (notes/C_counting_route.md) | proved (k = 3) / numerical |
+
 ## What a counterexample's diameter graph must be (n = 5, 6, 7)
 χ ≥ n + 2, but: χ − 1 > ind B₀ (topologically loose), χ_v ≤ n + 1 (SDP-loose), α ≥ 3, K_{n+1}-free (numerically), K_n's
 pairwise sharing ≥ n − 2, and not a join reducible to lower-dimensional spherical cases (R001 L1). The only known mechanisms

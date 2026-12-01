@@ -52,3 +52,48 @@ with a unit pair in one part, i.e. the rule fails).
 | pow:0.6124:0 | 0.375 | 1 | 1.0457 | edges 1.000,1.000,1.000,1.000,1.000,1.000; t = 0.5; unit pairs p1-p2 p1-p3 p1-p4 p2-p3 p2-p4 p2-y p3-p4 p3-x p4-y a+-a- a+-y a--x |
 | pow:0.6124:0 | 0.375 | 5 | 0.9381 | edges 1.000,1.000,1.000,1.000,1.000,1.000; t = 0.4921; unit pairs p1-p2 p1-p3 p1-p4 p1-x p2-p3 p2-p4 p2-y p3-p4 p3-y p4-x a+-a- |
 | reg:-0.24 | 0.375 | 1 | 0.9905 | edges 1.000,1.000,1.000,1.000,1.000,1.000; t = 0.5; unit pairs p1-p2 p1-p3 p1-p4 p2-p3 p2-p4 p2-y p3-p4 p3-x p4-x a+-p2 a+-a- a--p2 a--y |
+
+
+## Type 4, cap rule on AWS (a1: 60 starts, seeds 101–145) — max(part 1, part 5) per cap level C
+| r | C = −0.18 | −0.20 | −0.22 | −0.24 | −0.26 | best |
+|---|---|---|---|---|---|---|
+| 0.375 (local) | – | 0.978 (0.968/0.978) | – | 0.991 | 1.002 | ≈ 0.978 |
+| 0.372 | 0.997 (0.963/0.997) | 0.988 (0.974/0.988) | 0.985 (0.985/0.978) | 0.997 | 1.008 | ≈ 0.982 |
+| 0.370 | 1.007 | 0.998 | 0.990 (0.990/0.988) | 1.001 | 1.012 | ≈ 0.988 (reg sectors 0.988) |
+| 0.365 | 1.044 | 1.035 | 1.025 | 1.014 | 1.024 | ≈ 1.012 (fails) |
+(part 1 / part 5 in brackets; part 5 = cap is the binding side for r ≤ 0.37.)
+- Worst part 1: a+ displaced horizontally (|α| ≈ 0.2–0.35, t = 1/2) and y on the far side of the same cylinder at the cap level,
+  |y − a+| ≈ 1 (y is a diametral partner of a+). Worst part 5: two points at the cap level on the circumsphere, each at distance 1
+  from two contacts of opposite edges (cap cross-section B(0, √(r − C²)) ∩ ⋂ B(q_i, √(1 − C²)) too wide for irregular tetrahedra).
+- Worst tetrahedra: 5 unit edges + 1 short edge e (e = 0.853 at r = 0.36, 0.909 at 0.365, 0.957 at 0.37). As r → 1/3 this family
+  degenerates to the unit equilateral triangle on a great circle (e → 0): the type-3 crux.
+- K-dependent cap level (kcap: C(K) = level where K ∩ {x4 ≤ C} first contains a diametral pair; witness pair u, v realised):
+  0.975 (r = 0.37), 1.015 (0.365), 1.040 (0.36), 1.083 (0.35), 1.139 (0.34). No gain below 0.37: the adversary puts a horizontal
+  diametral pair (two contacts at level −√(r − 1/4)) as low as possible, which makes the cylinders tall.
+
+## Type 5 below 0.38 (crux_adv5.py, AWS a2/a3, 40 starts)
+- P7 power cells (weights −1.5 λ_i) with min weight ≥ λ0: r = 0.378: 1.049 (λ0 = 0.1; worst: 3 heavy + 2 light contacts 0.134);
+  r = 0.375: 1.08–1.16; r = 0.37: 1.09–1.17. Power cells do not extend below 0.38 even for non-degenerate weights.
+- Cap rule on the four heavy contacts (light contact p5, frame n ⊥ aff(p1..p4), cap level relative to that hyperplane):
+  r = 0.375, p5 on the long side: part 5 0.971–0.981 (λ5 ≤ 0.05), 0.988–0.997 (≤ 0.1), 1.048–1.057 (≤ 0.15);
+  r = 0.37: part 5 ≈ 1.0 (λ5 ≤ 0.05), up to 1.04 (≤ 0.1), 1.09 (≤ 0.15). Gap: type 5 with λ_min ∈ [0.1, 0.25] at r < 0.38 is covered
+  by neither rule.
+
+
+## Type 3: β₅ of the outer body Ω₃(T) = B(0, R) ∩ ⋂ B(P_i, 1) ∩ {|x3| ≤ ½, x4 ≤ ½} (crux_beta2.py, AWS b3; samples 6000 rays
++ 1500 support points; CEGAR with CaDiCaL; UNSAT = β₅(sample) ≥ thr, an exact-able lower bound; COL = colourable sample)
+| r | triangle (arcs) | edges | thr 0.98 | thr 0.99 |
+|---|---|---|---|---|
+| 1/3 | equilateral | 1, 1, 1 | UNSAT (1,907 pts) | COL (3,359 working pts) |
+| 1/3, no frame | equilateral | 1, 1, 1 | – | COL (3,401) |
+| 0.33 | equilateral | 0.995 ×3 | UNSAT (2,295) | COL (3,616) |
+| 0.33 | 121.0°, 119.5° | 1, 0.9925, 0.9925 | UNSAT (2,397) | – |
+| 0.33 | 121.0°, 121.0° | 1, 1, 0.9847 | UNSAT (2,387) | COL (3,484) |
+| 0.325 | 122.6°, 122.6° | 1, 1, 0.961 | COL | |
+| 0.32 | equilateral / 124.2°,124.2° / 124.2°,117.9° | | COL / COL / COL | |
+| 0.315, 0.31 | equilateral / two unit sides | | COL | |
+Reading: fixed partitions of the 3-contact outer body have at most ≈ 1–2 % room at r ≥ 0.33 (β₅ ≥ 0.98 there), more below
+0.325. Not a barrier (sampled colourings exist at 0.99); the continuum value is open in [0.98, ≈ 1.03] (convex partitions, R040).
+- Structure of the r = 0.31 colouring at 0.98 (col_struct.py): one class is the cylinder of one contact (all b-directions), the
+  other four are sectors of the complement plane (b-angle ranges ≈ 135° each, overlapping between classes at different a), the other
+  two contacts sit in two of the b-sector classes. Not a cone/fan structure.
