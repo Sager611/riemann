@@ -34,5 +34,6 @@ from bnbpool import run_bnb
 def rec_(jb, res):
     with open(out, 'a') as f: f.write(json.dumps(jb['meta'] | {'result': res['result'], 'nodes': res.get('nodes'), 'sec': res.get('sec')}) + chr(10))
 print(json.dumps({'lenses': len(jobs)}), flush=True)
+import os as _os; _os.environ.setdefault('BNB_SYM', 'B')   # orbital branching (bnb_colour.py); '' disables
 run_bnb(jobs, on_result=rec_)
 print('done')

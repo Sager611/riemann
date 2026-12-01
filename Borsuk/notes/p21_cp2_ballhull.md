@@ -1,0 +1,16 @@
+# Lemma R — supersets of ℂP² in ℝ⁸ split into 9 parts
+
+Setting: V = {z ∈ Herm₃(ℂ) : tr z = 1} ≅ ℝ⁸ with the Frobenius metric; P = {uu* : u ∈ ℂ³, |u| = 1} ≅ ℂP²; |uu* − vv*|² = 2 − 2|⟨u, v⟩|², so diam P = √2, attained exactly at orthogonal pairs. spec(z) = λ ∈ Π = {λ ∈ ℝ³ : Σλ = 1}; e₁, e₂, e₃ ∈ Π are the spectra of pure states, |e_i − e_j| = √2. R = B(e₁, √2) ∩ B(e₂, √2) ∩ B(e₃, √2) ⊂ Π is the Reuleaux triangle on e₁, e₂, e₃ (width √2). W_R = {z ∈ V : spec(z) ∈ R}.
+
+**Lemma R.** (a) The ball hull B(P) = {z ∈ V : |z − p| ≤ √2 for all p ∈ P} equals W_R, a convex body of constant width √2.
+(b) Every X ⊂ V with P ⊆ X and diam X = √2 lies in W_R.
+(c) Every cover of P by k closed sets without orthogonal pairs extends to a cover of W_R by k closed sets without pairs at distance √2.
+With the certified 9-partition of P (R045, `certs/cp2_9part/`): every X ⊂ ℝ⁸ containing an isometric copy of ℂP² with diam X = diam ℂP² splits into 9 parts of smaller diameter. In particular supersets and unions of copies of ℂP² are not counterexamples.
+
+**Proof.** (a) |z − uu*|² = |z|² − 2⟨u, zu⟩ + 1, maximal at the λ_min-eigenvector: max_u |z − uu*|² = |λ|² − 2 min_k λ_k + 1 = max_k |λ − e_k|². So z ∈ B(P) ⟺ λ ∈ R. W_R is convex (R is convex and permutation-invariant; Lewis). By von Neumann's trace inequality and the permutation invariance of R, the support function is h_{W_R}(H) = max_{λ∈R} ⟨λ, μ⟩ with μ = spec(H) (H traceless, |H| = |μ|), so the width of W_R in direction H equals the width of R in direction μ, which is √2|μ|.
+(b) X ⊆ B(P) by the definition of B(P) and diam X = √2.
+(c) Diametral pairs of W_R. By tr(zz′) ≥ ⟨λ↓, λ′↑⟩ (von Neumann), |z − z′|² ≤ |λ↓ − λ′↑|² ≤ (diam R)² = 2. Equality needs λ↓, λ′↑ diametral in R (a vertex and a point of the opposite closed arc) and tr(zz′) = ⟨λ↓, λ′↑⟩. Hence the pairs at distance √2 are: orthogonal pure states; and (uu*, z) where spec(z) lies on an open arc and u spans the eigenspace of λ_min(z). On the open arc opposite e_k, λ_k < 0 < the other two coordinates (from x² + xy + y² = 1, x, y > 0), so λ_min is simple and u(z) is continuous. Interior points of W_R have no partner at distance √2 (W_R has constant width).
+Let C₁, …, C_k cover P (closed, no orthogonal pair inside any C_j); L(p) = {j : p ∈ C_j}. For z on an open arc: if λ_max(z) is simple, let v(z) be its eigenvector (v(z) ⊥ u(z); v(z) → the pure state at the arc's endpoint) and L(z) = L(v(z)v(z)*); at the arc midpoint (spectrum (1/√3, 1/√3, 1 − 2/√3)) L(z) = ∪_{v ⊥ u(z)} L(vv*). C_j′ = {z ∈ ∂W_R : j ∈ L(z)} is closed: along arcs v(z) is continuous up to the endpoints, and limits at midpoints are covered by the union. C_j′ has no diametral pair: j ∈ L(z) gives some v ⊥ u(z) with vv* ∈ C_j, so u(z)u(z)* ∉ C_j. Interior: C_j″ = r⁻¹(C_j′) ∪ {I/3} with r the radial retraction of W_R ∖ {I/3} onto ∂W_R; pairs at distance √2 lie on ∂W_R where r is the identity. ∎
+
+Remarks. The same proof works for every rank-3 Euclidean Jordan algebra: ℝP² ⊂ ℝ⁵ (with a 6-partition of ℝP²), ℍP² ⊂ ℝ¹⁴, 𝕆P² ⊂ ℝ²⁶. For rank 4 (ℝP³ ⊂ ℝ⁹, OpenAI) the ball hull is the spectral Reuleaux tetrahedron, which is not of constant width, so completions are not unique.
+Numerical sanity check: `code/cp2_ballhull_check.py` (formula (a), width of R, diametral partners of arc points).

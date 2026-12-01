@@ -83,6 +83,7 @@ for oc, x0 in sorted(reps0.items()):
         f2 = 'Borsuk/.scratch/octl_%s_%s_%d_%d_%d_%d.npy' % (R, Rs, p0, q0, x0, y); np.save(f2, X[L])
         jobs.append({'fn': f2, 's': s, 'K': 5, 'F': '%d,%d' % (Ll.index(x0), Ll.index(y)), 'TL': 36000, 'tag': 'oct_%s_%s_%d_%d_%d_%d' % (R, Rs, p0, q0, x0, y)})
 from bnbpool import run_bnb
+import os as _os; _os.environ.setdefault('BNB_SYM', 'B')   # orbital branching (bnb_colour.py); '' disables
 res = [r['result'] for r in run_bnb(jobs)]
 rec = {'R': R, 'Rs': Rs, 'n': n, 's': [p0, q0], 'lenses': len(res), 'result': 'NONE' if all(x == 'NONE' for x in res) else '/'.join(sorted(set(res)))}
 with open(out, 'a') as f: f.write(json.dumps(rec) + chr(10))

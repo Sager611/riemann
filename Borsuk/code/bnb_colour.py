@@ -5,6 +5,11 @@ Node (I, C): I = vertices of H decided in, C = candidates (compatible with all o
 fewer than K neighbours in G[I u C] (a (K+1)-critical H has minimum degree >= K); fail if a vertex of I has fewer.
 Bound: a K-colouring of G[I u C] (tabu) closes the node (every candidate H is an induced subgraph).  Leaf: I u C pairwise
 compatible and tabu fails -> kissat; UNSAT = FOUND (S = I u C).  Branch on the candidate with most incompatibilities.
+Symmetry (env BNB_SYM=B or D): the lens must be invariant under the pointwise stabiliser of the forced vertices in the
+signed-permutation group B_n (all sign changes) or D_n (even sign changes) acting on coordinates (checked on 200 random
+elements at the root, else symmetry is switched off).  Orbital branching: at node (I, C) with group H = pointwise
+stabiliser of I (explicit block form: coordinates grouped by their column over I up to sign), the exclude branch removes
+the whole H-orbit of the branching vertex (Ostrowski et al.); C stays H-invariant, so the search remains complete.
 Usage: bnb_colour.py FILE.npy s K F1,F2,... TL OUT TAG"""
 import sys, json, os, time, subprocess, tempfile, numpy as np
 sys.path.insert(0, 'Borsuk/code')
@@ -50,6 +55,42 @@ def kissat_unsat(idx):
             for c in range(K): f.write('-%d -%d 0\n' % (a * K + c + 1, b * K + c + 1))
     rc = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', f2], capture_output=True).returncode
     os.remove(f2); return rc == 20
+SYM = os.environ.get('BNB_SYM', '')
+Vi = np.rint(V * 1e6).astype(np.int64)
+def sym_classes(I):
+    cols = Vi[list(I)].T; nz = cols.any(1); classes = {}
+    for i in np.flatnonzero(nz):
+        c = cols[i]; sg = 1 if c[np.flatnonzero(c)[0]] > 0 else -1
+        classes.setdefault(tuple((c * sg).tolist()), []).append((int(i), sg))
+    return list(classes.values()), np.flatnonzero(~nz)
+def sym_orbit(I, Cl, v):
+    classes, zero = sym_classes(I); W = Vi[Cl]; parts = []
+    for members in classes:
+        idx = np.array([i for i, _ in members]); sg = np.array([g for _, g in members])
+        parts.append(np.sort(W[:, idx] * sg, axis=1))
+    if len(zero):
+        Z = W[:, zero]; parts.append(np.sort(np.abs(Z), axis=1))
+        if SYM == 'D': parts.append(np.where(np.all(Z != 0, axis=1), (Z < 0).sum(1) % 2, -1)[:, None])
+    if not parts: return set(Cl)
+    M = np.hstack(parts); iv = Cl.index(v)
+    return {Cl[k] for k in np.flatnonzero(np.all(M == M[iv], axis=1))}
+def sym_random(I, rng):
+    classes, zero = sym_classes(I); m = V.shape[1]; perm = np.arange(m); eps = np.ones(m, np.int64)
+    for members in classes:
+        idx = [i for i, _ in members]; sgn = dict(members); tgt = rng.permutation(idx)
+        for i, j in zip(idx, tgt): perm[i] = j; eps[i] = sgn[i] * sgn[int(j)]
+    if len(zero):
+        tgt = rng.permutation(zero)
+        for i, j in zip(zero, tgt): perm[i] = j; eps[i] = rng.choice((-1, 1))
+        if SYM == 'D' and np.prod(eps) < 0: eps[zero[0]] *= -1
+    return perm, eps
+if SYM:
+    rng_ = np.random.default_rng(7); have = {tuple(r) for r in Vi.tolist()}
+    for _ in range(200):
+        perm, eps = sym_random(F, rng_)
+        if not all(tuple((eps * r[perm]).tolist()) in have for r in Vi) or not all(tuple((eps * Vi[f][perm]).tolist()) == tuple(Vi[f].tolist()) for f in F):
+            SYM = ''; stats['sym'] = 'off: lens not invariant'; break
+    else: stats['sym'] = SYM
 found = None
 def node(I, C, depth):
     global found
@@ -71,8 +112,10 @@ def node(I, C, depth):
         if kissat_unsat(A): found = A.tolist(); raise StopIteration
         return
     v = Cl[int(np.argmax(inc))]
+    orb = sym_orbit(I, Cl, v) if SYM else {v}
+    if len(orb) > 1: stats['orb'] = stats.get('orb', 0) + len(orb) - 1
     node(I + [v], {u for u in C if u != v and not INC[v, u]}, depth + 1)
-    node(I, C - {v}, depth + 1)
+    node(I, C - orb, depth + 1)
 C0 = {u for u in range(n) if u not in F and not any(INC[f, u] for f in F)}
 res = 'NONE'
 try: node(F, C0, 0)

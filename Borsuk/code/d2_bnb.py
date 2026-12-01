@@ -56,5 +56,6 @@ for s in range(SMIN, SMAX + 1):
         o = subprocess.run(py() + ['Borsuk/code/latlens_export.py', lat, str(s), ys, fn], capture_output=True, text=True).stdout.split()
         n_, i0, iy = map(int, o)
         jobs.append({'fn': fn, 's': s, 'K': K, 'F': '%d,%d' % (i0, iy), 'TL': TL, 'tag': '%s_%d_%s' % (lat, s, ys)})
+    import os as _os; _os.environ.setdefault('BNB_SYM', {'Z': 'B', 'D': 'B'}.get(lat[0], 'D' if lat == 'E8' else ''))   # orbital branching (bnb_colour.py); '' disables
     res = [r['result'] for r in run_bnb(jobs)]
     with open(out, 'a') as f: f.write(json.dumps({'lat': lat, 'thr': s, 'n': m, 'edges': int(len(U)), 'whole_conf': int(best), 'lenses': len(reps), 'result': 'NONE' if all(x == 'NONE' for x in res) else '/'.join(res)}) + '\n')

@@ -51,9 +51,9 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | Q1 | n = 8 disproof: ℂP² projector continuum in trace-one Herm₃ ≅ ℝ⁸ has no admissible map ℂP² → Δ⁸ (complex OpenAI argument) | dead (proven: certified 9-partition) | – | R044, R045 |
 | Q2 | n = 8 finite disproof: finite subset of ℂP² with orthogonality graph χ ≥ 10 (Lean-checkable by SAT) | dead (proven by Q3: χ(O(ℂ³)) ≤ 9) | – | R045 |
 | Q3 | n = 8 existence test for Q1: explicit 9-part partition of ℂP² with positive margin (kills Q1 for this set only) | done: certified (certs/cp2_9part) | – | R045 |
-| Q5 | n = 8: continua beyond projector sets (projector sets of Jordan algebras closed for n ≤ 8, R050); supersets/deformations of ℂP², ℝP³ ⊂ ℝ⁹ projected to ℝ⁸ (numerically easy, R046) | open | 1×5 | R045, R046, R050 |
+| Q5 | n = 8: continua beyond projector sets (projector sets of Jordan algebras closed for n ≤ 8, R050); supersets/deformations of ℂP², ℝP³ ⊂ ℝ⁹ projected to ℝ⁸ (numerically easy, R046) | open: supersets and unions of copies of ℂP² dead by proof (Lemma R, R067); deformations open | 1×5 | R045, R046, R050, R067 |
 | Q6 | n = 5–8: 90° class — finite non-obtuse sets with orthogonality χ ≥ n + 2 (exact, SAT/Lean-checkable); c(4) = 4 proven (Lemma N′) | active | 2×5 | R046 |
-| Q4 | n = 5–8: Weyl-orbit subsets (A_n, B_n, D_n, E6, E7, E8) and unions of two B_n/D_n orbits (un_bnb.py, 712 combinations) by lenses and branch and bound | active: single orbits NONE except the E8 second shell at 120°, 104.48°, 90° (R055, R061); unions: no counterexample so far (R066) | 1×5 | R055, R061, R066 |
+| Q4 | n = 5–8: Weyl-orbit subsets (A_n, B_n, D_n, E6, E7, E8) and unions of two B_n/D_n orbits (un_bnb.py, 712 combinations) by lenses and branch and bound | active: single orbits NONE except the E8 second shell at 120°, 104.48°, 90° (R055, R061); unions dead for n = 5, 6 (all 178 combinations each, R067), n = 7, 8 running | 1×5 | R055, R061, R066, R067 |
 
 ## Rounds
 | round | node | verdict |
@@ -124,3 +124,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R064 | A4 to 50; icosian window 6; K = 9 limits | A4 s ≤ 50 NONE; icosian (2.5, 1.3) NONE; E8 lattice s = 16 lens TIME after 10 h |
 | R065 | octagonal pools; K = 9 status | D16 opened: three octagonal windows NONE; E8 lattice s = 16 lens 2 NONE (10 h), lens 1 and the E8 second shell 120° lens TIME |
 | R066 | AWS compute; unions in ℝ⁵–ℝ⁸; windows; lattices | octagonal (3.5, 2.0), (3.0, 2.5), (4.0, 2.0), (3.5, 2.5) and icosian (2.3, 1.5) NONE; ℤ⁴, D4 s ≤ 70, A4 s ≤ 60, ℤ⁷ s ≤ 7 NONE; unions of two orbits in ℝ⁵–ℝ⁸: none so far; D_n-orbit bug in un_bnb fixed |
+| R067 | Lemma R; unions ℝ⁵, ℝ⁶; orbital branching | supersets of ℂP² dead (proof); two-orbit unions in ℝ⁵, ℝ⁶ dead (5,672 thresholds); branch and bound with orbital branching (8–80× fewer nodes) |

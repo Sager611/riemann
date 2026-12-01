@@ -77,6 +77,7 @@ for s in sorted(set(dv.tolist()), reverse=True):
                 fn = 'Borsuk/.scratch/unl_%s_%s_%s_%d_%d_%d_%d_%d.npy' % (kind, sys.argv[2].replace(',', ''), sys.argv[3].replace(',', ''), p, q, s, x0, y)
                 np.save(fn, X[L].astype(float))
                 jobs.append({'fn': fn, 's': float(s), 'K': K, 'F': '%d,%d' % (Ll.index(x0), Ll.index(y)), 'TL': 36000, 'tag': os.path.basename(fn)[:-4]})
+        import os as _os; _os.environ.setdefault('BNB_SYM', kind.upper())   # orbital branching (bnb_colour.py); '' disables
         res = [r['result'] for r in run_bnb(jobs)]
         rec['lenses'] = len(jobs); rec['result'] = 'NONE' if all(x == 'NONE' for x in res) else '/'.join(sorted(set(res)))
     with open(out, 'a') as f: f.write(json.dumps(rec) + chr(10))
