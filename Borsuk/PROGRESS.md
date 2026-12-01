@@ -33,3 +33,4 @@ Read the row of a dimension n: its link opens the proof or disproof once that di
 | 2026-11-30 15:23 | n = 8: the hard symmetric cases (two Weyl orbits, the E8 roots at 90° and 120°, the second E8 shell at 138.6°, small E8 lattice subsets) are not counterexamples; n = 6: D6 lattice subsets up to squared diameter 10 are not ([R061](rounds/R061.md)) |
 | 2026-11-30 21:52 | n = 4: four quasicrystal (icosian) point sets with 241 to 1,561 points contain no counterexample; n = 6: integer-lattice subsets up to squared diameter 9 are not counterexamples ([R062](rounds/R062.md)) |
 | 2026-11-30 23:47 | n = 4: integer-lattice subsets of ℤ⁴ and D4 up to squared diameter 50 and A4 up to 44 are not counterexamples, nor is a fifth icosian point set; n = 6: ℤ⁶ up to 10 ([R063](rounds/R063.md)) |
+| 2026-12-01 05:53 | n = 4: A4 lattice subsets up to squared diameter 50 and a sixth icosian point set contain no counterexample ([R064](rounds/R064.md)) |

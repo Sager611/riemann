@@ -9,8 +9,8 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | single orbits dead (proven, R048); two-orbit unions dead (all 8,726 thresholds; float tolerance, R058) | 1×5 | R005, R041, R043, R047, R048, R050, R053, R055 |
 | D13 | all finite spherical sets in ℝ⁴: proven outside the window (90°, 131.81°) (Proposition S); inside, closed 5-colourings of S³ avoiding one angle window or new arguments | open | 2×4 | R048, R051 |
 | D14 | strongly self-dual (ssd) point sets on S^{n−1} (Lovász: χ ≥ n + 1; χ ≥ n + 2 = counterexample): generator ssd_flow.py (r_in = c ⟺ antipodal deep-hole covering) | open: 172 (n = 4) and 87 (n = 5) numerical ssd sets, χ ≤ n + 1 | 2×3 | R054 |
-| D15 | icosian quasicrystal pools {x ∈ I : |x| ≤ R, |x*| ≤ R*} (H4-invariant, exact over ℤ[φ]), all distance thresholds, H4-reduced lenses by branch and bound | dead for 5 distinct windows (241–1,561 points; R062, R063); larger windows open | 1×5 | R059–R062 |
-| D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | active: ℤ⁴, D4 s ≤ 50, A4 s ≤ 44 dead (R049, R058, R063); ℤ⁵ s ≤ 16, D5 s ≤ 16 (R059, R060), ℤ⁶ s ≤ 10 (R053, R062, R063), D6 s ≤ 10 (R060, R061) | 1×5 | R005, R049 |
+| D15 | icosian quasicrystal pools {x ∈ I : |x| ≤ R, |x*| ≤ R*} (H4-invariant, exact over ℤ[φ]), all distance thresholds, H4-reduced lenses by branch and bound | dead for 6 distinct windows (241–1,561 points; R062–R064); 2,161-point window running | 1×5 | R059–R062 |
+| D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | active: ℤ⁴, D4, A4 s ≤ 50 dead (R049, R058, R063, R064); ℤ⁵ s ≤ 16, D5 s ≤ 16 (R059, R060), ℤ⁶ s ≤ 10 (R053, R062, R063), D6 s ≤ 10 (R060, R061) | 1×5 | R005, R049 |
 | D3 | two-distance sets (≤ 10 points) | dead | – | R001, R002 |
 | D4a | spherical sets, circumradius > D/√2 | dead | – | R001 |
 | D4b | spherical sets, circumradius ≤ D/√2 | = D/√2 dead (proven, Lemma N′); < D/√2 open | 2×5 | R006, R041, R046 |
@@ -120,3 +120,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R061 | n = 8 hard orbits by B&B | b8(1³0⁵), a8(1²(−1)²0⁵) at −1, E8 roots at 90° and 120°, E8 second shell at 138.6°, E8 lattice s = 8: NONE; D6 s ≤ 10 NONE |
 | R062 | icosian windows closed; angle graphs | D15: 4 distinct windows (241–1,561 points) NONE; H4:3 angle graph at 120° 5-colourable (no barrier for D13); ℤ⁶ s ≤ 9 |
 | R063 | lattices to s = 50; icosian window 5 | ℤ⁴, D4 s ≤ 50 and A4 s ≤ 44 NONE; ℤ⁶ s ≤ 10 NONE; icosian window (2.8, 1.0) NONE |
+| R064 | A4 to 50; icosian window 6; K = 9 limits | A4 s ≤ 50 NONE; icosian (2.5, 1.3) NONE; E8 lattice s = 16 lens TIME after 10 h |
