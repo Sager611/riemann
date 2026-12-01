@@ -56,7 +56,8 @@ One line per item: id — claim — evidence (round).
 - D4b (r < D/√2, angle > 90°) — fixed partitions fail; the D1 lens search covers orbit subsets — R006, R043. Trigger: a structural lemma for the window (90°, 131.81°) (D13).
 - D5 — algebraic constructions at d = 4: only known families checked — R006. Trigger: a family with a predicted obstruction.
 - D6 — OpenAI-type continua in ℝ⁴: projector sets do not fit d = 4 — R001. Trigger: a continuum in ℝ⁴ with a codimension-1 diametral relation.
-- D7 — 6-critical graphs on ≥ 12 vertices: not enumerated — R006. Trigger: graph-first realizability test (START, review 2026-12-01).
+- D7 — 6-critical graphs on ≥ 12 vertices: not enumerated — R006. Graph-first screening (R069): Kneser and Schrijver graphs realise only in dimension ≥ χ − 1 (numerical). Trigger: a new graph family with χ ≥ n + 2 not built from Kneser/Borsuk topology.
+- P7 below 3/8 — contact cells fail when a contact weight tends to 0 (worst value 2√r), numerical — R069. Trigger: a rule for the four-contact regime.
 - D1, D2 — larger unions and lattice ranges — R005, R043, R048, R049. Trigger: a structural prediction of an obstruction (review: no escalation by pool size).
 - Q6 (n = 5–8) — non-obtuse finite sets with χ ≥ n + 2 (90° class): pools exhaustively negative so far — R046, R054, R067. Trigger: a structural lemma, or a generator with dense orthogonality (sdc_gen.py running).
 - n = 8 continua — supersets and unions of ℂP² are dead (Lemma R). Trigger for deformations, other orbits, and projections of ℝP³: a construction that keeps a codimension-1 diametral relation in ℝ⁸ — R045, R046, R067.

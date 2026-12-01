@@ -3,11 +3,12 @@
 Variables: contacts p_1..p_5 (|p_i|^2 = rho, |p_i - p_j| <= 1), weights lam >= LMIN (sum lam p = 0, sum lam = 1), and x, y in
 Omega cap C_1 (|x|^2 <= rho, |x - p_j| <= 1, <x, p_1 - p_j> >= 0).  Multistart SLSQP; prints the best value and saves the
 configuration.  A value >= 1 gives (after an exact check) a diameter-1 7-point set on which contact cones fail.
+Power cells: env ALPHA (default 0): cell 1 = {x : <x, p_1 - p_j> >= ALPHA (lam_j - lam_1) / 2}, i.e. weights w_i = ALPHA lam_i.
 Usage: p7_adv.py RHO NSTART SEED [LMIN]"""
-import sys, json, numpy as np
+import sys, os, json, numpy as np
 from scipy.optimize import minimize
 rho, NS, seed = float(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]); LMIN = float(sys.argv[4]) if len(sys.argv) > 4 else 1e-3
-rng = np.random.default_rng(seed); R = np.sqrt(rho)
+rng = np.random.default_rng(seed); R = np.sqrt(rho); ALPHA = float(os.environ.get('ALPHA', '0'))
 E = np.eye(5) - 1/5; U, s_, Vt = np.linalg.svd(E); B0 = U[:, :4] * s_[:4]; B0 /= np.linalg.norm(B0, axis=1)[:, None]
 iu = np.triu_indices(5, 1)
 def unpack(z): return z[:20].reshape(5, 4), z[20:25], z[25:29], z[29:33]
@@ -19,7 +20,7 @@ cons = [
  {'type': 'ineq', 'fun': lambda z: 1 - np.sum((unpack(z)[0][:, None] - unpack(z)[0][None]) ** 2, 2)[iu]},
  {'type': 'ineq', 'fun': lambda z: np.array([rho - unpack(z)[2] @ unpack(z)[2], rho - unpack(z)[3] @ unpack(z)[3]])},
  {'type': 'ineq', 'fun': lambda z: np.r_[1 - np.sum((unpack(z)[2] - unpack(z)[0]) ** 2, 1), 1 - np.sum((unpack(z)[3] - unpack(z)[0]) ** 2, 1)]},
- {'type': 'ineq', 'fun': lambda z: np.r_[(unpack(z)[0][0] - unpack(z)[0][1:]) @ unpack(z)[2], (unpack(z)[0][0] - unpack(z)[0][1:]) @ unpack(z)[3]]},
+ {'type': 'ineq', 'fun': lambda z: np.r_[(unpack(z)[0][0] - unpack(z)[0][1:]) @ unpack(z)[2] - ALPHA * (unpack(z)[1][1:] - unpack(z)[1][0]) / 2, (unpack(z)[0][0] - unpack(z)[0][1:]) @ unpack(z)[3] - ALPHA * (unpack(z)[1][1:] - unpack(z)[1][0]) / 2]},
 ]
 best = (-1, None)
 for st in range(NS):
@@ -32,5 +33,5 @@ for st in range(NS):
     if viol < 1e-8 and val > best[0]: best = (val, z.copy())
 P, lam, x, y = unpack(best[1])
 ed = np.sqrt(np.sum((P[:, None] - P[None]) ** 2, 2))[iu]
-print(json.dumps({'rho': rho, 'best': round(float(best[0]), 6), 'lam': [round(float(v), 4) for v in lam], 'edges': [round(float(v), 4) for v in sorted(ed)], 'x_norm2': round(float(x @ x), 4), 'y_norm2': round(float(y @ y), 4)}))
-json.dump({'rho': rho, 'P': P.tolist(), 'lam': lam.tolist(), 'x': x.tolist(), 'y': y.tolist(), 'val': float(best[0])}, open('Borsuk/.scratch/p7_adv_%s_%d.json' % (rho, seed), 'w'))
+print(json.dumps({'alpha': ALPHA, 'rho': rho, 'best': round(float(best[0]), 6), 'lam': [round(float(v), 4) for v in lam], 'edges': [round(float(v), 4) for v in sorted(ed)], 'x_norm2': round(float(x @ x), 4), 'y_norm2': round(float(y @ y), 4)}))
+json.dump({'rho': rho, 'P': P.tolist(), 'lam': lam.tolist(), 'x': x.tolist(), 'y': y.tolist(), 'val': float(best[0])}, open('Borsuk/.scratch/p7_adv_%s_%d_a%s.json' % (rho, seed, ALPHA), 'w'))

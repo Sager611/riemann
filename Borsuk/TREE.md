@@ -17,7 +17,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | D4b | spherical sets, circumradius ≤ D/√2 | = D/√2 dead (proven, Lemma N′); < D/√2 open | 2×5 | R006, R041, R046 |
 | D5 | algebraic embeddings (strongly regular graphs, Frankl–Wilson counting) at d = 4 | open (reopened) | 2×5 | R006 |
 | D6 | OpenAI-type continua at d = 4 (orbits, Grassmannian/flag sections, unions) | open (reopened) | 2×5 | R001 |
-| D7 | small counterexamples (11–16 points; includes three-distance sets) | open (reopened; M(K₅) proven) | 2×5 | R001, R006 |
+| D7 | small counterexamples (11–16 points; includes three-distance sets) | open (M(K₅) proven); graph-first screening: Schrijver graphs SG(m, k) realise exactly in dimension χ − 1 (tight), not below (numerical, R069) | 2×5 | R001, R006, R069 |
 | D8 | complete joins A ∨ B (Lenz-type) | dead | – | R001 |
 | D9 | optimisation of β₅/diam over finite sets (Gale-type multistart search) | open (reopened) | 2×5 | R004, R006 |
 | D10 | D1/D2 remainders with a stronger 2-level solver | done: branch and bound bnb_colour.py (min-degree reduction + colouring bound) closes what CEGAR could not | – | R058 |
@@ -33,7 +33,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | P3 | reduction to finitely many configurations + exact computation (= P5's method) | open (reopened) | 3×5 | R006 |
 | P4 | topological (Lyusternik–Schnirelmann, genus, equivariant maps) | open (reopened) | 2×5 | R001, R004, R006 |
 | P6 | case analysis by contact type (3, 4, 5 contacts) with explicit 5-partitions of the all-contact outer bodies Ω = B(0,√ρ) ∩ ⋂ B(pᵢ,1) | open | 1×5 | R007, R020–R022 |
-| P7 | analytic large-r argument: contact-aligned cones/power cells + moment bound M ⪯ (1/2 − r)I (Chalmers/ABPR Lemma 6) | active: contact cones give 5 parts for r ≥ 0.383 (adversarial optimisation, sharp; extremal configuration nine unit edges plus one short edge); fail below; proof open (reduction to the extremal family, or a certified parameter branch and bound) | 4×5 | R068 |
+| P7 | analytic large-r argument: contact-aligned cones/power cells + moment bound M ⪯ (1/2 − r)I (Chalmers/ABPR Lemma 6) | active: contact cells give 5 parts for r ≥ 0.383 (cones) and r ≥ 0.38 (power weights −1.5λ), sharp, numerical; no contact rule works for r ≤ 3/8 (four contacts); rigorous proof needs an analytic reduction (certified 9-angle branch and bound ≈ 10¹⁰ boxes) | 3×5 | R068, R069 |
 | P8 | fast C certifier + adaptive branch-and-bound that adds contacts only where the 3-contact form is near-critical | active | 2×5 | R015–R022 |
 | P9 | rotation-avoidance near ρ = 3/10: rotate the 5 simplex cones away from the near-contact diametral pairs (thin-shell lemma) | open | 1×4 | R008, R009 |
 | P10 | Hadwiger partition with canonical normals + repair of bad (singular–singular) diametral pairs | open | 2×5 | R010 |
@@ -126,3 +126,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R066 | AWS compute; unions in ℝ⁵–ℝ⁸; windows; lattices | octagonal (3.5, 2.0), (3.0, 2.5), (4.0, 2.0), (3.5, 2.5) and icosian (2.3, 1.5) NONE; ℤ⁴, D4 s ≤ 70, A4 s ≤ 60, ℤ⁷ s ≤ 7 NONE; unions of two orbits in ℝ⁵–ℝ⁸: none so far; D_n-orbit bug in un_bnb fixed |
 | R067 | Lemma R; unions ℝ⁵, ℝ⁶; orbital branching | supersets of ℂP² dead (proof); two-orbit unions in ℝ⁵, ℝ⁶ dead (5,672 thresholds); branch and bound with orbital branching (8–80× fewer nodes) |
 | R068 | review adopted; P7 contact cones; Lemma F | contact cones give 5 parts for r ≥ 0.383 numerically (sharp); float families D15/D16 exact; n = 7 unions complete; E8 s = 16 NONE; {0, ±1}⁶ non-obtuse χ ≤ 7 |
+| R069 | P7 power cells; Lean pipeline; graph-first | power cells reach r = 0.38, contact rules fail at r ≤ 3/8; Lean pipeline end to end with Mathlib Euclidean statement; Schrijver graphs are Borsuk-tight diameter subgraphs |
