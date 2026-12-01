@@ -19,8 +19,6 @@ lat() { PAR=$4 $PY Borsuk/code/d2_bnb.py $1 $2 $3 Borsuk/.scratch/d2_bnb.jsonl 8
 ( lat Z5 18 24 6; lat D5 18 24 6 ) > Borsuk/.scratch/aws_lat5.out 2>&1 &
 ( lat Z6 11 14 6; lat D6 12 14 6 ) > Borsuk/.scratch/aws_lat6.out 2>&1 &
 ( lat Z7 2 8 6; lat D7 2 8 6 ) > Borsuk/.scratch/aws_lat7.out 2>&1 &
-( lat E8 16 24 8 ) > Borsuk/.scratch/aws_e8lat.out 2>&1 &
-( for t in -8 -4 0; do BNB_TL=172800 PAR=16 $PY Borsuk/code/e8s2_lens_bnb.py $t 9 Borsuk/.scratch/e8s2lens.jsonl; done ) > Borsuk/.scratch/aws_e8s2.out 2>&1 &
 ( PAR=24 $PY Borsuk/code/c5_bnb.py 5 2 5 Borsuk/.scratch/c5_z52.jsonl ) > Borsuk/.scratch/aws_c5.out 2>&1 &
 ( xargs -P 24 -L 1 bash -c 'PAR=2 $BORSUK_PY Borsuk/code/un_bnb.py $0 $1 $2 $3 $4 Borsuk/.scratch/un_bnb.jsonl' < Borsuk/code/un_jobs.txt ) > Borsuk/.scratch/aws_un.out 2>&1 &
 wait

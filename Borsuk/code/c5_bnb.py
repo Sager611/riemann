@@ -31,6 +31,8 @@ for r0 in reps0:
         jobs.append({'fn': fn, 's': 2.0, 'K': K, 'F': '%d,%d' % (Ll.index(i0), Ll.index(j)), 'TL': 36000, 'tag': 'c%d_%d_%d_%d' % (n, m, i0, j), 'meta': {'n': n, 'm': m, 'x0': [int(x) for x in x0], 'y': [int(x) for x in P[j]], 'lens': len(L)}})
 sys.path.insert(0, 'Borsuk/code')
 from bnbpool import run_bnb
-for jb, res in zip(jobs, run_bnb(jobs)):
+def rec_(jb, res):
     with open(out, 'a') as f: f.write(json.dumps(jb['meta'] | {'result': res['result'], 'nodes': res.get('nodes'), 'sec': res.get('sec')}) + chr(10))
+print(json.dumps({'lenses': len(jobs)}), flush=True)
+run_bnb(jobs, on_result=rec_)
 print('done')

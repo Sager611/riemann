@@ -7,11 +7,11 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | id | node | status | rank | rounds |
 |---|---|---|---|---|
 | D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | single orbits dead (proven, R048); two-orbit unions dead (all 8,726 thresholds; float tolerance, R058) | 1×5 | R005, R041, R043, R047, R048, R050, R053, R055 |
-| D13 | all finite spherical sets in ℝ⁴: proven outside the window (90°, 131.81°) (Proposition S); inside, closed 5-colourings of S³ avoiding one angle window or new arguments | open | 2×4 | R048, R051 |
+| D13 | all finite spherical sets in ℝ⁴: proven outside the window (90°, 131.81°) (Proposition S); inside, closed 5-colourings of S³ avoiding one angle window or new arguments | open | 2×4 | R048, R051, R062, R066 |
 | D14 | strongly self-dual (ssd) point sets on S^{n−1} (Lovász: χ ≥ n + 1; χ ≥ n + 2 = counterexample): generator ssd_flow.py (r_in = c ⟺ antipodal deep-hole covering) | open: 172 (n = 4) and 87 (n = 5) numerical ssd sets, χ ≤ n + 1 | 2×3 | R054 |
-| D15 | icosian quasicrystal pools {x ∈ I : |x| ≤ R, |x*| ≤ R*} (H4-invariant, exact over ℤ[φ]), all distance thresholds, H4-reduced lenses by branch and bound | dead for 6 distinct windows (241–1,561 points; R062–R064); 2,161-point window running | 1×5 | R059–R062 |
-| D16 | octagonal quasicrystal pools {a + b√2 : |x| ≤ R, |x*| ≤ R*} in ℝ⁴ (B4-invariant, exact over ℤ[√2]), B4-reduced lenses | dead for 3 windows (417–809 points; R065) | 1×5 | R065 |
-| D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | active: ℤ⁴, D4, A4 s ≤ 50 dead (R049, R058, R063, R064); ℤ⁵ s ≤ 16, D5 s ≤ 16 (R059, R060), ℤ⁶ s ≤ 10 (R053, R062, R063), D6 s ≤ 10 (R060, R061) | 1×5 | R005, R049 |
+| D15 | icosian quasicrystal pools {x ∈ I : |x| ≤ R, |x*| ≤ R*} (H4-invariant, exact over ℤ[φ]), all distance thresholds, H4-reduced lenses by branch and bound | dead for 7 distinct windows (241–2,161 points; R062–R066); 2,881-point window running | 1×5 | R059–R066 |
+| D16 | octagonal quasicrystal pools {a + b√2 : |x| ≤ R, |x*| ≤ R*} in ℝ⁴ (B4-invariant, exact over ℤ[√2]), B4-reduced lenses | dead for 7 windows (417–2,601 points; R065, R066) | 1×5 | R065, R066 |
+| D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | active: ℤ⁴, D4 s ≤ 70, A4 s ≤ 60 dead (R049, R058, R063, R064, R066); ℤ⁵ s ≤ 17, D5 s ≤ 16 (R059, R060, R064), ℤ⁶ s ≤ 11 (R053, R062, R063, R066), D6 s ≤ 10 (R060, R061), ℤ⁷ s ≤ 7 (R066) | 1×5 | R005, R049, R066 |
 | D3 | two-distance sets (≤ 10 points) | dead | – | R001, R002 |
 | D4a | spherical sets, circumradius > D/√2 | dead | – | R001 |
 | D4b | spherical sets, circumradius ≤ D/√2 | = D/√2 dead (proven, Lemma N′); < D/√2 open | 2×5 | R006, R041, R046 |
@@ -53,7 +53,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | Q3 | n = 8 existence test for Q1: explicit 9-part partition of ℂP² with positive margin (kills Q1 for this set only) | done: certified (certs/cp2_9part) | – | R045 |
 | Q5 | n = 8: continua beyond projector sets (projector sets of Jordan algebras closed for n ≤ 8, R050); supersets/deformations of ℂP², ℝP³ ⊂ ℝ⁹ projected to ℝ⁸ (numerically easy, R046) | open | 1×5 | R045, R046, R050 |
 | Q6 | n = 5–8: 90° class — finite non-obtuse sets with orthogonality χ ≥ n + 2 (exact, SAT/Lean-checkable); c(4) = 4 proven (Lemma N′) | active | 2×5 | R046 |
-| Q4 | n = 5–7: Weyl-orbit subsets (A_n, B_n, D_n, E6, E7) by lens SAT, as D1 | open | 1×5 | |
+| Q4 | n = 5–8: Weyl-orbit subsets (A_n, B_n, D_n, E6, E7, E8) and unions of two B_n/D_n orbits (un_bnb.py, 712 combinations) by lenses and branch and bound | active: single orbits NONE except the E8 second shell at 120°, 104.48°, 90° (R055, R061); unions: no counterexample so far (R066) | 1×5 | R055, R061, R066 |
 
 ## Rounds
 | round | node | verdict |
@@ -123,3 +123,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R063 | lattices to s = 50; icosian window 5 | ℤ⁴, D4 s ≤ 50 and A4 s ≤ 44 NONE; ℤ⁶ s ≤ 10 NONE; icosian window (2.8, 1.0) NONE |
 | R064 | A4 to 50; icosian window 6; K = 9 limits | A4 s ≤ 50 NONE; icosian (2.5, 1.3) NONE; E8 lattice s = 16 lens TIME after 10 h |
 | R065 | octagonal pools; K = 9 status | D16 opened: three octagonal windows NONE; E8 lattice s = 16 lens 2 NONE (10 h), lens 1 and the E8 second shell 120° lens TIME |
+| R066 | AWS compute; unions in ℝ⁵–ℝ⁸; windows; lattices | octagonal (3.5, 2.0), (3.0, 2.5), (4.0, 2.0), (3.5, 2.5) and icosian (2.3, 1.5) NONE; ℤ⁴, D4 s ≤ 70, A4 s ≤ 60, ℤ⁷ s ≤ 7 NONE; unions of two orbits in ℝ⁵–ℝ⁸: none so far; D_n-orbit bug in un_bnb fixed |

@@ -44,5 +44,6 @@ for oc, x0 in sorted(orbs.items()):
         fn = 'Borsuk/.scratch/e8s2l_%d_%d_%d.npy' % (THR, i0, j); np.save(fn, V[L].astype(float))
         jobs.append({'fn': fn, 's': s2, 'K': K, 'F': '%d,%d' % (Ll.index(i0), Ll.index(j)), 'TL': int(os.environ.get('BNB_TL', '72000')), 'tag': 'e8s2_%d_%d_%d' % (THR, i0, j), 'meta': {'THR': THR, 'x0': list(x0), 'y': V[j].tolist(), 'lens': len(L)}})
 from bnbpool import run_bnb
-for jb, res in zip(jobs, run_bnb(jobs)):
+def rec_(jb, res):
     with open(out, 'a') as f: f.write(json.dumps(jb['meta'] | {'result': res['result'], 'nodes': res.get('nodes'), 'sec': res.get('sec'), 'err': res.get('err', '')}) + chr(10))
+run_bnb(jobs, on_result=rec_)

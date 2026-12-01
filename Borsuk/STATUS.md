@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-01 15:52
-Node: n = 4: D1 single orbits closed by proof; next D13 (closed 5-colourings of S³ avoiding one angle) and orbit unions; n = 5–8: Q6 orbit sweeps (ℝ⁶–ℝ⁸ running)
-Last round: R065 (octagonal quasicrystal pools D16; n = 8 K = 9 status)
-Next: AWS spot auto-scaling group borsuk-asg (1 instance, 128–192 vCPU, computations only) runs Borsuk/code/aws_main.sh: icosian windows (2.3, 1.5) redo, (2.0, 1.8), (2.0, 2.0); octagonal (4.0, 2.0), (3.5, 2.5), (3.0, 3.0); lattices A4 52–70, ℤ⁵/D5 18–24, ℤ⁶/D6 to 14, ℤ⁷/D7 to 8, E8 16–24; E8 second shell 120°/104.48°/90°; c(5) on {0, ±1, ±2}⁵; 712 two-orbit unions n = 5–8. Results sync to S3 every 2 min; set desired capacity 0 when done.
+UTC: 2026-12-01 17:38
+Node: n = 4: D13 (angle window), D15/D16 windows, D2 lattices, c(5) on {0, ±1, ±2}⁵; n = 5–8: Q4 two-orbit unions (712 combinations); n = 8: E8 K = 9 lenses
+Last round: R066 (AWS compute; unions in ℝ⁵–ℝ⁸; octagonal, icosian and lattice pools)
+Next: AWS spot auto-scaling group borsuk-asg (1 instance, 128–192 vCPU, computations only) runs Borsuk/code/aws_main.sh: icosian windows (2.3, 1.5) redo, (2.0, 1.8), (2.0, 2.0); octagonal (4.0, 2.0), (3.5, 2.5), (3.0, 3.0); lattices A4 52–70, ℤ⁵/D5 18–24, ℤ⁶/D6 to 14, ℤ⁷/D7 to 8, E8 16–24; E8 second shell 120°/104.48°/90°; c(5) on {0, ±1, ±2}⁵; 712 two-orbit unions n = 5–8. On-demand instance borsuk-long (32 vCPU) runs code/aws_long.sh: E8 lattice s = 16–24 and E8 second shell at 120°/104.48°/90° (48 h per lens). Results sync to S3 every 2 min; set desired capacity 0 when done.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -43,3 +43,4 @@ Next: AWS spot auto-scaling group borsuk-asg (1 instance, 128–192 vCPU, comput
 - 2026-11-30 07:59 D10 solver switched from CEGAR to branch and bound (bnb_colour.py) for lens problems: it closed in minutes the cases where CEGAR hit the memory cap or ran for hours.
 - 2026-12-01 15:52 Adrian: parallelise as much as possible; AWS only for computations, never for agents. Searches now run lens-parallel (bnbpool.py, PAR workers) on a spot c7a.48xlarge (192 vCPU, us-east-1c, instance i-0bdd7b5a8af810957, key ~/.ssh/borsuk-key.pem kept outside the repo); local duplicates stopped; results are synced back into Borsuk/.scratch/aws/.
 - 2026-12-01 16:28 The first spot instance was reclaimed after 1.5 h (results up to the last sync kept). Replaced by a spot auto-scaling group (price-capacity-optimized over 7 instance types) whose user-data rebuilds the tools, restores results from S3, resumes every search (all drivers skip recorded work) and syncs results to S3 every 2 minutes.
+- 2026-12-01 17:38 AWS runs computations only, never agents (Adrian). Long K = 9 lenses moved to an on-demand instance (spot reclaims restart them from scratch). un_bnb.py: D_n-orbit bug for vectors with a zero entry fixed, verified by un_stab_test.py against the full group; void rows purged and recomputed.

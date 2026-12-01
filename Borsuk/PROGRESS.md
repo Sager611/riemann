@@ -35,3 +35,4 @@ Read the row of a dimension n: its link opens the proof or disproof once that di
 | 2026-11-30 23:47 | n = 4: integer-lattice subsets of ℤ⁴ and D4 up to squared diameter 50 and A4 up to 44 are not counterexamples, nor is a fifth icosian point set; n = 6: ℤ⁶ up to 10 ([R063](rounds/R063.md)) |
 | 2026-12-01 05:53 | n = 4: A4 lattice subsets up to squared diameter 50 and a sixth icosian point set contain no counterexample ([R064](rounds/R064.md)) |
 | 2026-12-01 11:09 | n = 4: three octagonal quasicrystal point sets (417–809 points) contain no counterexample ([R065](rounds/R065.md)) |
+| 2026-12-01 17:38 | Searches now run in parallel on AWS (computations only). n = 4: four octagonal and one icosian point set (753–2,601 points) and lattice subsets of ℤ⁴, D4 (squared diameter ≤ 70) and A4 (≤ 60) contain no counterexample; n = 5–8: unions of two signed-permutation orbits contain none so far ([R066](rounds/R066.md)) |

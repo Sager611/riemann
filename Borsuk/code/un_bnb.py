@@ -16,7 +16,7 @@ def orbit(v):
     s = set()
     for pm in set(itertools.permutations(v)):
         for sg in itertools.product((1, -1), repeat=n):
-            if kind == 'd' and sum(1 for x, g in zip(pm, sg) if x != 0 and g < 0) % 2: continue
+            if kind == 'd' and 0 not in v and sum(1 for g in sg if g < 0) % 2: continue   # D_n orbit; equals the B_n orbit when v has a zero (entries of v are >= 0)
             s.add(tuple(x * g for x, g in zip(pm, sg)))
     return np.array(sorted(s), np.int64)
 A = q * orbit(v1); B = p * orbit(v2); X = np.vstack([A, B]); N = len(X); nA = len(A)
@@ -49,7 +49,6 @@ def canon(x0, y):
         else:
             key.append(tuple(sorted(abs(int(y[k])) for k in ix)))
             if kind == 'd' and all(y[k] != 0 for k in ix): key.append(sum(1 for k in ix if y[k] < 0) % 2)
-    if kind == 'd' and 0 not in blocks: key.append(sum(1 for k in range(n) if y[k] * x0[k] < 0) % 2)
     return tuple(key)
 rows = []
 done = set()   # DONE_SKIP
@@ -57,7 +56,8 @@ if os.path.exists(out):
     for l in open(out):
         try:
             r_ = json.loads(l)
-            if (r_['kind'], tuple(r_['v1']), tuple(r_['v2']), r_['p'], r_['q']) == (kind, v1, v2, p, q) and r_['result'] in ('COLOURED', 'NONE'): done.add(r_['s'])
+            ok_ = r_['kind'] == 'b' or r_.get('orbit_fix') or (0 not in r_['v1'] and 0 not in r_['v2'])   # rows of kind d with a zero entry before the orbit fix are void
+            if ok_ and (r_['kind'], tuple(r_['v1']), tuple(r_['v2']), r_['p'], r_['q']) == (kind, v1, v2, p, q) and r_['result'] in ('COLOURED', 'NONE'): done.add(r_['s'])
         except Exception: pass
 for s in sorted(set(dv.tolist()), reverse=True):
     if int(s) in done: continue
@@ -65,7 +65,7 @@ for s in sorted(set(dv.tolist()), reverse=True):
     deg = np.bincount(np.concatenate([U, V]), minlength=N)
     if deg.max() < K: continue
     wc = colourable(U, V)
-    rec = {'kind': kind, 'v1': list(v1), 'v2': list(v2), 'p': p, 'q': q, 's': int(s), 'N': N, 'edges': int(len(U)), 'whole_conf': int(wc)}
+    rec = {'kind': kind, 'orbit_fix': 1, 'v1': list(v1), 'v2': list(v2), 'p': p, 'q': q, 's': int(s), 'N': N, 'edges': int(len(U)), 'whole_conf': int(wc)}
     if wc == 0: rec['result'] = 'COLOURED'
     else:
         jobs = []
