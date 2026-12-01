@@ -74,5 +74,13 @@ out.append(head.strip())
 dl = [l for l in dec.split(chr(10)) if l.startswith('- ')]
 P('Decisions total:', len(dl))
 out.extend(dl[-45:])
+P('')
+P('## Active Orca agents (parallel tree search since 2026-12-01 21:56 UTC; brief title + STATUS.md head)')
+for a in sorted(glob.glob(B + 'agents/*/BRIEF.md')):
+    name = a.split('/')[-2]; title = open(a).readline().strip()
+    st_ = open(B + 'agents/%s/STATUS.md' % name).read().split(chr(10)) if os.path.exists(B + 'agents/%s/STATUS.md' % name) else ['(no STATUS)']
+    P('- **%s** — %s' % (name, title.lstrip('# ')))
+    for l in st_[:14]:
+        if l.strip(): P('    ' + l[:300])
 open(B + '.scratch/review_digest.md', 'w').write(chr(10).join(out) + chr(10))
 print('digest chars', len(chr(10).join(out)), 'rounds', len(rounds))

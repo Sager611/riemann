@@ -4,8 +4,9 @@ Review questions:
 1. Decisions on what to look at, and when. Was the ordering of nodes sensible? Where did the agent stay too long (sunk cost) or switch too early? Did the "re-open everything without proof" and "falsify first" rules help, or did they cause thrashing?
 2. Effort per idea against its realistic chance of settling some n in {4,...,8}. Rank the main efforts by effort spent against probability × payoff. Name the efforts that were mostly wasted.
 3. Novelty and diversity. Which ideas are genuinely new, and which are routine exhaustive searches of natural families (lattices, Weyl orbits, quasicrystal windows, orbit unions)? Was the search space chosen by convenience, i.e. what the solver can handle, rather than by where a counterexample or proof is likely? Which structural or remote-field ideas are missing?
-4. Focus on the objective. How much of the work can actually lead to a Lean-checked settlement of some n in {4,...,8}? Which dimension is most attackable, and is the effort aligned with that? Is the bookkeeping and infrastructure overhead excessive?
-5. Harsh, specific feedback:
+4. Parallel allocation: are the active Orca agents (digest section 'Active Orca agents') on the highest-value, mutually distinct nodes? Which agent should be stopped, refocused, or added?
+5. Focus on the objective. How much of the work can actually lead to a Lean-checked settlement of some n in {4,...,8}? Which dimension is most attackable, and is the effort aligned with that? Is the bookkeeping and infrastructure overhead excessive?
+6. Harsh, specific feedback:
    - STOP: at most 5 items.
    - START: at most 5 items.
    - CHANGE in process: at most 5 items.
