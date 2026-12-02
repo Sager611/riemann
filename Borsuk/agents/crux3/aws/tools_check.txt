@@ -1,0 +1,2 @@
+-rwxr-xr-x. 1 ec2-user ec2-user  52120 Dec  1 19:08 Borsuk/.scratch/tools/drat-trim/drat-trim
+-rwxr-xr-x. 1 ec2-user ec2-user 534912 Dec  1 19:08 Borsuk/.scratch/tools/kissat/build/kissat

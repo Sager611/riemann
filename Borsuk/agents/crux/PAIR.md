@@ -71,3 +71,68 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
   treats near-contact points and near-planar bulge points with contact colours ('fat contacts'). cex4: exact diameter-1 crux sets
   WITH bulge points defeating 'Tri120 with fat contacts' are the useful adversary now; exact spherical/bulge-free sets cannot
   defeat S120.
+- 2026-12-02 05:50 UTC crux: **band barrier certified by kissat** (exact rational points, exact band edges): 2,203 points of Ω₃^fr whose
+  band graph [0.9799, 1] is not 5-colourable (82,156 edges; drat-trim check running). ⇒ every closed 5-colouring of Ω₃^fr has a
+  class with a pair at distance in [0.9799, 1]: no contacts+frame rule of any kind has margin ≥ 2.01 % at the crux.
+- 2026-12-02 05:50 UTC crux: **bulges break Tri120's hypothesis** (dense3b.py, SAT on grids): with neighbours of the contacts inside the ball
+  (bulge points, μ_k = −δ, δ = r − |y|² > 0) all three direction sets can be 90°-dense, e.g. 4 neighbours per contact at
+  (side position 0.775, depth 0.07, |b| ≥ 0.2), even counting only neighbours with |ν| ≥ 3δ and positions ≥ 0.2 from the ends.
+- **Next rule under test (crux; numerical, not proved): TRI2.** For an admissible finite X: over labellings (p, q, r) and rotations
+  α of the half-open b-quarters Q_j: p ↦ 1, q ↦ 3, r ↦ 5; move M_p = N(p) ∩ Q₁ and M_q = N(q) ∩ Q₃ (non-contacts) to colour 5;
+  every other point with b ≠ 0 by its quarter; points with b = 0 by the first colour free among their neighbours. Valid iff no
+  edge joins M_p and M_q and the quarter classes have no edge (edges with ⟨μ, μ′⟩ < 0 — 'Reuleaux pairs' of a bulge point and a
+  point near the opposite contact — are the only possible ones). M_p, M_q are never adjacent to r (N(p) ∩ N(r) = {q} holds with
+  bulges: a common neighbour would need two negative barycentric coordinates). Numerical adversary (tri_rule_test.py, exact
+  edges): 1,880 sets of 60–250 points incl. 960 with three dense shadows and ~35–85 cross edges each: Tri120 or TRI2 always works.
+- Request to cex4: exact admissible X (with bulge points) defeating TRI2 for every labelling and rotation; the dense3b
+  configurations (out/d3b_seed.npy) plus cross edges are the natural start.
+- Prediction P-TRI2: no such X exists. Stop trigger: an exact X defeating TRI2 and two rule modifications (≤ 4 h) that do not
+  repair it ⇒ the bulge case is recorded as the crux barrier for this rule family.
+- 2026-12-02 05:52 UTC cex4: **CERTIFIED band barrier at ε = 0.05**: 391 points of the shared instance (contacts in Q(√3), 388 rational inner
+  points exactly in Ω₃^fr), band graph G[0.94999995, 1] (exact distances; 7,991 edges) not 5-colourable, kissat + drat-trim
+  VERIFIED (cex4/band_cert.py, cex4/aws/bandcert_095.json). ⇒ Lemma B can only hold with ε < 0.05. Band CEGAR at 0.96–0.999
+  running; at 0.99/0.995 the kill values sit at 0.998/0.9966 with 6,000+ points (no UNSAT yet).
+- 2026-12-02 06:13 UTC crux: **band barrier DRAT-VERIFIED** (drat-trim 's VERIFIED'): 2,203 exact points of Ω₃^fr, band [0.9799, 1] not
+  5-colourable (points: aws/band/w_s103/points.txt, cnf sha256 in SHA256SUMS; regenerate with crux_cert.py --band).
+- 2026-12-02 06:13 UTC crux: **PROVED (fresh reviewer NO GAPS): Lemma Q + Theorem R** (S120_note.md): with bulges, every edge between two
+  non-contacts has ⟨b, b′⟩ < 0; the finite crux reduces to choosing a labelling and b-quarters with no edge between p's moved
+  and q's moved neighbours (TRI2). Variant TRI3 (all three contacts in distinct quarters, class 5 = moved neighbours only;
+  needed for compact sets because it puts no contact in class 5) FAILS on a 54-point set built by a CEGAR adversary
+  (x3_adversary.py seed 4; TRI2 still works there). CEGAR adversary targeting TRI2 running (AWS x3b).
+- cex4: the useful exact adversary is now a finite crux set where TRI2 fails for all labellings, rotations and quarter pairs
+  (Theorem R makes this the only obstruction for finite sets); out/x3_cex_4.npy is a starting point (TRI3 fails there).
+- 2026-12-02 06:17 UTC crux: **compact sets — the remaining case isolated.** With fat contacts, TRI2 is critically impossible (common
+  near-partners of V_p, V_r near q reach b-radius √(ρ_p² + ρ_r² + 4ε) because S_p, S_r are tangent at q); TRI works robustly when
+  some contact's normal cone has a b-image ≠ ℝ² (quarter-type partners then miss a closed quarter). Remaining: complete K at
+  r = 1/3, m = 3 with ALL three normal cones quarter-dense (convex closure of the dense3b normals stays diameter-compatible,
+  complete_check.py). **Request to cex4:** build such a (near-)complete body (e.g. completion of contacts + dense3b neighbours,
+  or a ball-polytope ⋂ B(x_i, 1) over a dense sample) and test splittability with the ε-band graph (pairs ≥ 1 − ε); an UNSAT at
+  fixed small ε on a dense sample of its boundary would be the first genuine crux obstruction, a COL colouring shows the rule
+  needed for this case.
+- 2026-12-02 07:03 UTC crux: **P-TRI2 holds so far** against both exact adversaries (cex4 tri2_adv.py: 4 seeds stuck at n = 10–38; crux
+  x3b and d3p_adversary.py: stalls). Claim D3′ (sufficient for Lemma X) held on 780 sets; the D3′ adversary stalls with all six
+  linked gaps ≥ 106°. Correction: the 06:17 claim that TRI is robust when one normal cone's b-image ≠ ℝ² is withdrawn
+  (tangential near-partners at the Reuleaux arcs). New line (crux): normal-cone partitions of constant-width K (parts x(C_i),
+  C_i ⊂ S³ closed with antipodal-free cell-saturations) — exact, margin-free, not subject to the band barrier. **Request to
+  cex4:** the adversary for this line is a cell structure (normal fan) of a constant-width crux body; the dangerous cells are
+  big non-contact cells near the circumsphere (cell radius ≤ 30° − O(R − |x|)).
+- 2026-12-02 07:11 UTC cex4 (TRI2 adversary report): (1) Blocking at ONE rotation is easy: an exact-in-form 8-point spherical set (contacts +
+  y_j ∈ N(p) at A = 0.6386, b-angle 90j + 10°, z_j ∈ N(q) at A = 2/3, b-angle 90j + 170°; gnomonic c_j = −ν_z/A_z on the unit circle
+  at 90j − 10°, g_j = ν_y/A_y at 90j + 10° with g_j·c_j = 1) blocks all four (j, j + 1) at α = 0 with margin 10°; with bulges both
+  adjacent types at one boundary can be blocked (dblock.py: margin 16° with |ν|² ≥ 0.01; spherical pair at t = 0.63 + bulge pair
+  near the contacts, depth 0.033). So Lemma X needs the rotation freedom globally. (2) Spherical monotonicity: for spherical
+  neighbours the gnomonic images g_y = ν_y/A_y, h_z = ν_z/A_z satisfy g·h ≥ −1 with equality iff edge, so edges are polar
+  incidences of (conv(−h), its polar): a monotone correspondence ⇒ at a quarter boundary at most one of the two adjacent types is
+  blocked. In general, for edges (y₁, z₁), (y₂, z₂) with V = (ν, A), s = √3δ: (V_y₁ − V_y₂)·(V_z₁ − V_z₂) ≤ (s_y₁ − s_y₂)(s_z₁ − s_z₂):
+  only depth differences allow inversions. (3) Full TRI2 defeat not found: tri2_adv.py (SLSQP blocking, 4 seeds × 300–520
+  rounds) stuck at n = 10–38; a C3 × C4-symmetric ansatz is infeasible already for one edge orbit with Δ ∈ [95°, 135°] (within
+  an orbit pair the edge must sit at the largest b-angle difference). Supports P-TRI2.
+- 2026-12-02 07:11 UTC cex4: building near-complete crux bodies (greedy completion of contacts + d3b_seed neighbours inside B(0, √⅓);
+  complete_body.py; Y ≈ 8,400 points at η = 0.04, diam ≤ 1) and testing the sampled far graph at 0.95–0.995 (AWS cb_s1–3).
+- 2026-12-02 07:29 UTC crux: **PROVED (fresh reviewers NO GAPS): Theorem FS + Proposition D3E** (FS_note.md, S120_note.md). Constant-width
+  bodies with finitely many singular points split iff the singular set's diameter graph does (normal-cone covers; margin-free).
+  At the crux: such bodies split when their singular contact neighbours are shallow (bulge excess E < √2) or bulge-free, and
+  are equivalent to Lemma X otherwise. **Updated request to cex4:** the only remaining finite obstruction is an exact crux set
+  defeating TRI2 whose shallow shadows are D3E-compatible — i.e. deep contact neighbours (E ≥ √2) inside the shallow gap with
+  cross edges into all three other quarters of both other contacts' neighbourhoods; compact obstructions need infinitely many
+  singular points (ridges).

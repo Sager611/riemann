@@ -1,0 +1,22 @@
+face 0 0 -1 leaves 519
+face 0 0 1 leaves 519
+face 0 1 -1 leaves 477
+face 0 1 1 leaves 477
+face 0 2 -1 leaves 526
+face 0 2 1 leaves 526
+face 0 3 -1 leaves 2563
+face 0 3 1 leaves 2563
+face 1 0 -1 leaves 1590
+face 1 0 1 leaves 1590
+face 1 1 -1 leaves 2038
+face 1 1 1 leaves 2038
+face 1 2 -1 leaves 2486
+face 1 2 1 leaves 2486
+face 1 3 -1 leaves 64
+face 1 3 1 leaves 64
+EXACT CHECK OK: leaves 20526 nodes 2930 worst -2.1098796106054395e-06
+memcap: peak 43 MB, rc 0, 105 s
+
+real	1m45.174s
+user	1m19.327s
+sys	0m23.907s

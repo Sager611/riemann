@@ -1,0 +1,279 @@
+
+/-! ## 8. Route by contact type (agent lean6)
+
+`contact_normal_form` writes the centre c of the smallest enclosing ball B(c, R) of K as a positive combination
+of m ≤ 5 affinely independent contacts; `ContactRep K c R m` says that K admits such a representation with m
+contacts. A K may admit several (for example both m = 3 and m = 4). The open obligations are as weak as the
+route allows: `Open4` assumes in addition that K admits no 3-contact representation, `Open5` none with 3 or 4
+contacts. The certified rules enter as `T4Cell` (Theorem T4 of agent crux: deep cap + 4 contact cylinders) and
+`P7Cell` (lean4's contact cells), turned into the regime statements `T4Rule`, `P7Rule`. -/
+
+namespace Settle4
+
+/-- K admits an m-contact representation of the centre c of the ball B(c, R): m affinely independent points
+of K on the sphere S(c, R) with positive barycentric weights for c. -/
+def ContactRep (K : Set E) (c : E) (R : ℝ) (m : ℕ) : Prop :=
+  ∃ (p : Fin m → E) (w : Fin m → ℝ), AffineIndependent ℝ p ∧ (∀ a, p a ∈ K) ∧ (∀ a, dist (p a) c = R) ∧
+    (∀ a, 0 < w a) ∧ ∑ a, w a = 1 ∧ ∑ a, w a • p a = c
+
+/-- **Rule for four contacts** (`T4Rule_of_T4Cell`: Theorem T4, certified for r₄ = 0.369). -/
+def T4Rule (r₄ : ℝ) : Prop := ∀ K : Set E, IsCompact K → Metric.diam K = 1 → ∀ c R, IsMinBall K c R →
+  r₄ ≤ R ^ 2 → ContactRep K c R 4 → Splits K
+
+/-- **Rule for five contacts** (`P7Rule_of_P7Cell`: contact cells, Lean-proved for r₅ = 0.38305). -/
+def P7Rule (r₅ : ℝ) : Prop := ∀ K : Set E, IsCompact K → Metric.diam K = 1 → ∀ c R, IsMinBall K c R →
+  r₅ ≤ R ^ 2 → ContactRep K c R 5 → Splits K
+
+/-- **Open3** (OPEN, the crux): three contacts, 3/10 ≤ r ≤ 1/3. -/
+def Open3 : Prop := ∀ K : Set E, IsCompact K → Metric.diam K = 1 → ∀ c R, IsMinBall K c R →
+  3/10 ≤ R ^ 2 → R ^ 2 ≤ 1/3 → ContactRep K c R 3 → Splits K
+
+/-- **Open4 r₄** (OPEN): four contacts and no three-contact representation, 3/10 ≤ r < r₄. -/
+def Open4 (r₄ : ℝ) : Prop := ∀ K : Set E, IsCompact K → Metric.diam K = 1 → ∀ c R, IsMinBall K c R →
+  3/10 ≤ R ^ 2 → R ^ 2 < r₄ → ContactRep K c R 4 → ¬ ContactRep K c R 3 → Splits K
+
+/-- **Open5 r₅** (OPEN): five contacts and no representation with three or four contacts, 3/10 ≤ r < r₅. -/
+def Open5 (r₅ : ℝ) : Prop := ∀ K : Set E, IsCompact K → Metric.diam K = 1 → ∀ c R, IsMinBall K c R →
+  3/10 ≤ R ^ 2 → R ^ 2 < r₅ → ContactRep K c R 5 → ¬ ContactRep K c R 3 → ¬ ContactRep K c R 4 → Splits K
+
+/-- Jung bound for a representation: 2R² ≤ 1 - 1/m (so m = 3 forces r ≤ 1/3, m = 4 forces r ≤ 3/8). -/
+theorem rep_bound (K : Set E) (hK : IsCompact K) (hd : Metric.diam K ≤ 1) (c : E) (R : ℝ) (m : ℕ)
+    (h : ContactRep K c R m) : 0 < m ∧ 2 * R ^ 2 ≤ 1 - 1 / (m : ℝ) := by
+  obtain ⟨p, w, -, hpK, hpR, hw, hw1, hpc⟩ := h
+  have hpd : ∀ a b, dist (p a) (p b) ≤ 1 := fun a b =>
+    (Metric.dist_le_diam_of_mem hK.isBounded (hpK a) (hpK b)).trans hd
+  have hpos : 0 < m := by
+    rcases Nat.eq_zero_or_pos m with h0 | h0
+    · subst h0
+      simp at hw1
+    · exact h0
+  refine ⟨hpos, ?_⟩
+  have hj := jung_bound p w c R (fun a => (hw a).le) hw1 hpc hpR hpd
+  have hcs := sq_sum_le_card_mul_sum_sq (s := Finset.univ) (f := w)
+  rw [hw1, Finset.card_univ, Fintype.card_fin, one_pow] at hcs
+  have hm : 1 / (m : ℝ) ≤ ∑ a, w a ^ 2 := by
+    rw [div_le_iff₀ (by exact_mod_cast hpos)]
+    linarith
+  linarith
+
+/-! ### The five contact cells of Theorem T4 -/
+
+/-- Deep cap of a four-contact configuration (centre o, squared radius r, unit normal n, depth C). -/
+def capBody (p : Fin 4 → E) (o n : E) (r C : ℝ) : Set E :=
+  {x | dist x o ^ 2 ≤ r ∧ (∀ a, dist x (p a) ≤ 1) ∧ ⟪x - o, n⟫_ℝ ≤ C}
+
+/-- Contact cylinder of p i: the Voronoi cell of p i among the contacts, between the heights C and 1/2. -/
+def cylBody (p : Fin 4 → E) (o n : E) (r C : ℝ) (i : Fin 4) : Set E :=
+  {x | dist x o ^ 2 ≤ r ∧ (∀ a, dist x (p a) ≤ 1) ∧ C ≤ ⟪x - o, n⟫_ℝ ∧ ⟪x - o, n⟫_ℝ ≤ 1/2 ∧
+    ∀ j, 0 ≤ ⟪x - o, p i - p j⟫_ℝ}
+
+/-- **T4Cell r₀ C** (Theorem T4 of agent crux, certified for r₀ = 0.369, C = -7/32): for four points at pairwise
+distance ≤ 1 on the sphere S(o, √r), r ≥ r₀, whose convex hull contains o with positive weights, and a unit
+normal n of their 3-space, the deep cap and the four contact cylinders have diameter < 1. -/
+def T4Cell (r₀ C : ℝ) : Prop := ∀ (p : Fin 4 → E) (w : Fin 4 → ℝ) (o n : E) (r : ℝ),
+  (∀ a, dist (p a) o ^ 2 = r) → (∀ a b, dist (p a) (p b) ≤ 1) → (∀ a, 0 < w a) → ∑ a, w a = 1 →
+  ∑ a, w a • p a = o → r₀ ≤ r → ‖n‖ = 1 → (∀ a, ⟪p a - o, n⟫_ℝ = 0) →
+  Metric.diam (capBody p o n r C) < 1 ∧ ∀ i, Metric.diam (cylBody p o n r C i) < 1
+
+theorem capBody_bounded (p : Fin 4 → E) (o n : E) (r C : ℝ) : Bornology.IsBounded (capBody p o n r C) :=
+  Metric.isBounded_closedBall.subset fun _ hx => Metric.mem_closedBall.mpr (hx.2.1 0)
+
+theorem cylBody_bounded (p : Fin 4 → E) (o n : E) (r C : ℝ) (i : Fin 4) :
+    Bornology.IsBounded (cylBody p o n r C i) :=
+  Metric.isBounded_closedBall.subset fun _ hx => Metric.mem_closedBall.mpr (hx.2.1 0)
+
+/-- Four vectors with a positive linear relation have a common unit normal in ℝ⁴. -/
+theorem exists_unit_normal (u : Fin 4 → E) (w : Fin 4 → ℝ) (hw0 : w 0 ≠ 0) (hsum : ∑ a, w a • u a = 0) :
+    ∃ n : E, ‖n‖ = 1 ∧ ∀ a, ⟪u a, n⟫_ℝ = 0 := by
+  set V : Submodule ℝ E := Submodule.span ℝ (Set.range (fun j : Fin 3 => u j.succ)) with hV
+  have hmem : ∀ j : Fin 3, u j.succ ∈ V := fun j => Submodule.subset_span ⟨j, rfl⟩
+  have hu0 : u 0 ∈ V := by
+    have h := hsum
+    rw [Fin.sum_univ_succ] at h
+    have h' : w 0 • u 0 = -∑ j : Fin 3, w j.succ • u j.succ := eq_neg_of_add_eq_zero_left h
+    have h'' : u 0 = (w 0)⁻¹ • -∑ j : Fin 3, w j.succ • u j.succ := by
+      rw [← h', smul_smul, inv_mul_cancel₀ hw0, one_smul]
+    rw [h'']
+    exact V.smul_mem _ (V.neg_mem (V.sum_mem fun j _ => V.smul_mem _ (hmem j)))
+  have hall : ∀ a, u a ∈ V := by
+    intro a
+    refine Fin.cases ?_ (fun j => ?_) a
+    · exact hu0
+    · exact hmem j
+  have hdim : Module.finrank ℝ V ≤ 3 := by
+    have h := finrank_range_le_card (R := ℝ) (fun j : Fin 3 => u j.succ)
+    rw [Fintype.card_fin] at h
+    exact h
+  have hVt : V ≠ ⊤ := by
+    intro htop
+    have h4 : Module.finrank ℝ V = 4 := by
+      rw [htop, finrank_top, finrank_euclideanSpace_fin]
+    omega
+  have hperp : Vᗮ ≠ ⊥ := fun h => hVt ((Submodule.orthogonal_eq_bot_iff).mp h)
+  obtain ⟨v, hvV, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hperp
+  refine ⟨‖v‖⁻¹ • v, ?_, fun a => ?_⟩
+  · rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.mpr hv0)]
+  · rw [inner_smul_right, Submodule.inner_right_of_mem_orthogonal (hall a) hvV, mul_zero]
+
+/-- One of ±n bounds K from above by 1/2 (the width of K is at most diam K ≤ 1). -/
+theorem orient (K : Set E) (hK : Bornology.IsBounded K) (hd : Metric.diam K ≤ 1) (o n : E) (hn : ‖n‖ = 1) :
+    ∃ n' : E, ‖n'‖ = 1 ∧ (∀ v, ⟪v, n⟫_ℝ = 0 → ⟪v, n'⟫_ℝ = 0) ∧ ∀ x ∈ K, ⟪x - o, n'⟫_ℝ ≤ 1/2 := by
+  by_cases h : ∀ x ∈ K, ⟪x - o, n⟫_ℝ ≤ 1/2
+  · exact ⟨n, hn, fun v hv => hv, h⟩
+  · push_neg at h
+    obtain ⟨x₀, hx₀, hx₀n⟩ := h
+    refine ⟨-n, by rw [norm_neg, hn], fun v hv => by rw [inner_neg_right, hv, neg_zero], fun y hy => ?_⟩
+    rw [inner_neg_right]
+    have e : ⟪x₀ - o, n⟫_ℝ - ⟪y - o, n⟫_ℝ = ⟪x₀ - y, n⟫_ℝ := by
+      rw [← inner_sub_left]
+      congr 1
+      abel
+    have h1 : ⟪x₀ - y, n⟫_ℝ ≤ 1 :=
+      calc ⟪x₀ - y, n⟫_ℝ ≤ ‖x₀ - y‖ * ‖n‖ := real_inner_le_norm _ _
+        _ = dist x₀ y := by rw [hn, mul_one, dist_eq_norm]
+        _ ≤ 1 := (Metric.dist_le_diam_of_mem hK hx₀ hy).trans hd
+    linarith
+
+/-- **T4Rule from T4Cell.** For K with a 4-contact representation and r ≥ r₄, the deep cap
+{⟨x - c, n⟩ ≤ C} and the four contact cylinders above it split K. -/
+theorem T4Rule_of_T4Cell (r₄ C : ℝ) (hT : T4Cell r₄ C) : T4Rule r₄ := by
+  rintro K hK hd c R hmin hR ⟨p, w, -, hpK, hpR, hw, hw1, hpc⟩
+  have hsum : ∑ a, w a • (p a - c) = 0 := by
+    simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, hw1, one_smul, hpc, sub_self]
+  obtain ⟨n₀, hn₀, hn₀p⟩ := exists_unit_normal (fun a => p a - c) w (hw 0).ne' hsum
+  obtain ⟨n, hn, hnp, hKn⟩ := orient K hK.isBounded hd.le c n₀ hn₀
+  have hpn : ∀ a, ⟪p a - c, n⟫_ℝ = 0 := fun a => hnp _ (hn₀p a)
+  have hpd : ∀ x ∈ K, ∀ a, dist x (p a) ≤ 1 := fun x hx a =>
+    (Metric.dist_le_diam_of_mem hK.isBounded hx (hpK a)).trans hd.le
+  have hcell := hT p w c n (R ^ 2) (fun a => by rw [hpR a]) (fun a b => hpd _ (hpK a) b) hw hw1 hpc hR hn hpn
+  have hxK : ∀ x ∈ K, dist x c ^ 2 ≤ R ^ 2 := fun x hx =>
+    pow_le_pow_left₀ dist_nonneg (Metric.mem_closedBall.mp (hmin.1 hx)) 2
+  refine ⟨Fin.cons {x | ⟪x - c, n⟫_ℝ ≤ C} (fun i => {x | C ≤ ⟪x - c, n⟫_ℝ ∧ ∀ j, 0 ≤ ⟪x - c, p i - p j⟫_ℝ}),
+    fun x _ => ?_, fun i => ?_⟩
+  · by_cases hz : ⟪x - c, n⟫_ℝ ≤ C
+    · exact Set.mem_iUnion.mpr ⟨0, by simpa using hz⟩
+    · obtain ⟨i, hi⟩ := Finite.exists_max (fun i => ⟪x - c, p i⟫_ℝ)
+      refine Set.mem_iUnion.mpr ⟨i.succ, ?_⟩
+      simp only [Fin.cons_succ, Set.mem_setOf_eq]
+      exact ⟨(not_le.mp hz).le, fun j => by rw [inner_sub_right]; linarith [hi j]⟩
+  · refine Fin.cases ?_ (fun k => ?_) i
+    · refine lt_of_le_of_lt (Metric.diam_mono ?_ (capBody_bounded p c n (R ^ 2) C)) hcell.1
+      rintro x ⟨hxA, hxK'⟩
+      exact ⟨hxK x hxK', hpd x hxK', by simpa using hxA⟩
+    · refine lt_of_le_of_lt (Metric.diam_mono ?_ (cylBody_bounded p c n (R ^ 2) C k)) (hcell.2 k)
+      rintro x ⟨hxA, hxK'⟩
+      simp only [Fin.cons_succ, Set.mem_setOf_eq] at hxA
+      exact ⟨hxK x hxK', hpd x hxK', hxA.1, hKn x hxK', hxA.2⟩
+
+/-- **P7Rule from P7Cell.** The nearest-contact cells of a 5-contact representation split K. -/
+theorem P7Rule_of_P7Cell (r₅ : ℝ) (hP : P7Cell r₅) : P7Rule r₅ := by
+  rintro K hK hd c R hmin hR ⟨p, w, -, hpK, hpR, hw, hw1, hpc⟩
+  have hpd : ∀ x ∈ K, ∀ j, dist x (p j) ≤ 1 := fun x hx j =>
+    (Metric.dist_le_diam_of_mem hK.isBounded hx (hpK j)).trans hd.le
+  have hcell := hP p w c (R ^ 2) (fun a => by rw [hpR a]) (fun a b => hpd _ (hpK a) b) hw hw1 hpc hR
+  refine ⟨fun i => {x | ∀ j, dist x (p i) ≤ dist x (p j)}, fun x _ => ?_, fun i => ?_⟩
+  · obtain ⟨i, hi⟩ := Finite.exists_min (fun i => dist x (p i))
+    exact Set.mem_iUnion.mpr ⟨i, hi⟩
+  · refine lt_of_le_of_lt (Metric.diam_mono ?_ (contactCell_bounded p i)) (hcell i)
+    rintro x ⟨hxA, hxK⟩ j
+    exact ⟨hxA j, hpd x hxK j⟩
+
+/-- **P7Rule from P7Pow** (power cells, lean4's Interface v2; obl/pow_route.txt definitions). -/
+theorem P7Rule_of_P7Pow (r₅ β : ℝ) (hP : P7Pow r₅ β) : P7Rule r₅ := by
+  rintro K hK hd c R hmin hR ⟨p, w, -, hpK, hpR, hw, hw1, hpc⟩
+  have hpd : ∀ x ∈ K, ∀ j, dist x (p j) ≤ 1 := fun x hx j =>
+    (Metric.dist_le_diam_of_mem hK.isBounded hx (hpK j)).trans hd.le
+  have hcell := hP p w c (R ^ 2) (fun a => by rw [hpR a]) (fun a b => hpd _ (hpK a) b) hw hw1 hpc hR
+  refine ⟨fun i => {x | ∀ j, dist x (p i) ^ 2 - β * Dp p i ≤ dist x (p j) ^ 2 - β * Dp p j},
+    fun x _ => ?_, fun i => ?_⟩
+  · obtain ⟨i, hi⟩ := Finite.exists_min (fun i => dist x (p i) ^ 2 - β * Dp p i)
+    exact Set.mem_iUnion.mpr ⟨i, hi⟩
+  · refine lt_of_le_of_lt (Metric.diam_mono ?_ (powerCell_bounded β p i)) (hcell i)
+    rintro x ⟨hxA, hxK⟩ j
+    exact ⟨hxA j, hpd x hxK j⟩
+
+/-! ### The route -/
+
+/-- Borsuk(4), normalised form, from the two certified rules and the three open obligations. -/
+theorem norm_of_types (r₄ r₅ : ℝ) (hT4 : T4Rule r₄) (hP7 : P7Rule r₅) (h3 : Open3) (h4 : Open4 r₄)
+    (h5 : Open5 r₅) : Borsuk4Norm := by
+  intro K hK hd
+  rcases K.eq_empty_or_nonempty with rfl | hne
+  · exact ⟨fun _ => ∅, Set.empty_subset _, fun i => by simp⟩
+  rcases hd.lt_or_eq with hlt | heq
+  · exact ⟨fun _ => Set.univ, fun x _ => Set.mem_iUnion.mpr ⟨0, Set.mem_univ x⟩,
+      fun i => by rw [Set.univ_inter]; exact hlt⟩
+  obtain ⟨c, R, hmin⟩ := exists_minBall K hK hne
+  by_cases hlow : R ^ 2 < 3/10
+  · exact Cone.low_regime K c R hmin.1 hlow
+  rw [not_lt] at hlow
+  by_cases hc3 : ContactRep K c R 3
+  · have hb := (rep_bound K hK hd c R 3 hc3).2
+    push_cast at hb
+    exact h3 K hK heq c R hmin hlow (by linarith) hc3
+  by_cases hc4 : ContactRep K c R 4
+  · by_cases hr4 : r₄ ≤ R ^ 2
+    · exact hT4 K hK heq c R hmin hr4 hc4
+    · exact h4 K hK heq c R hmin hlow (not_le.mp hr4) hc4 hc3
+  obtain ⟨m, hm0, hm5, hj, p, w, hai, hpK, hpR, hw, hw1, hpc⟩ :=
+    contact_normal_form K hK hd hne c R hmin
+  have hrep : ContactRep K c R m := ⟨p, w, hai, hpK, hpR, hw, hw1, hpc⟩
+  have hm3 : 3 ≤ m := by
+    by_contra hlt
+    have h2 : m ≤ 2 := by omega
+    have h1 : (1:ℝ) / 2 ≤ 1 / (m : ℝ) :=
+      one_div_le_one_div_of_le (by exact_mod_cast hm0) (by exact_mod_cast h2)
+    linarith
+  interval_cases m
+  · exact absurd hrep hc3
+  · exact absurd hrep hc4
+  · by_cases hr5 : r₅ ≤ R ^ 2
+    · exact hP7 K hK heq c R hmin hr5 hrep
+    · exact h5 K hK heq c R hmin hlow (not_le.mp hr5) hrep hc3 hc4
+
+/-- **Borsuk(4) by contact type**: from the rules T4Rule r₄, P7Rule r₅ and the open obligations Open3,
+Open4 r₄, Open5 r₅ (any thresholds r₄, r₅). -/
+theorem borsuk4_of_types (r₄ r₅ : ℝ) (hT4 : T4Rule r₄) (hP7 : P7Rule r₅) (h3 : Open3) (h4 : Open4 r₄)
+    (h5 : Open5 r₅) : Borsuk4 :=
+  borsuk4_of_norm (norm_of_types r₄ r₅ hT4 hP7 h3 h4 h5)
+
+/-- Tightness: Borsuk(4) implies every rule and every obligation. -/
+theorem types_of_borsuk4 (h : Borsuk4) (r₄ r₅ : ℝ) :
+    T4Rule r₄ ∧ P7Rule r₅ ∧ Open3 ∧ Open4 r₄ ∧ Open5 r₅ := by
+  have key : ∀ K : Set E, IsCompact K → Metric.diam K = 1 → Splits K := fun K hK hd => by
+    obtain ⟨A, hA, hAd⟩ := h K hK.isBounded (by rw [hd]; exact one_pos)
+    exact ⟨A, hA, fun i => by rw [← hd]; exact hAd i⟩
+  exact ⟨fun K hK hd _ _ _ _ _ => key K hK hd, fun K hK hd _ _ _ _ _ => key K hK hd,
+    fun K hK hd _ _ _ _ _ _ => key K hK hd, fun K hK hd _ _ _ _ _ _ _ => key K hK hd,
+    fun K hK hd _ _ _ _ _ _ _ _ => key K hK hd⟩
+
+/-- Given the two rules, the whole remaining gap is exactly Open3 ∧ Open4 r₄ ∧ Open5 r₅. -/
+theorem borsuk4_iff_open (r₄ r₅ : ℝ) (hT4 : T4Rule r₄) (hP7 : P7Rule r₅) :
+    Borsuk4 ↔ Open3 ∧ Open4 r₄ ∧ Open5 r₅ :=
+  ⟨fun h => ⟨(types_of_borsuk4 h r₄ r₅).2.2.1, (types_of_borsuk4 h r₄ r₅).2.2.2.1,
+      (types_of_borsuk4 h r₄ r₅).2.2.2.2⟩,
+    fun h => borsuk4_of_types r₄ r₅ hT4 hP7 h.1 h.2.1 h.2.2⟩
+
+/-- **The n = 4 route by contact type at the certified thresholds** r₄ = 0.369 (T4, C = -7/32) and
+r₅ = 0.38305 (P7Cell). -/
+theorem borsuk4_iff_open_cert (hT : T4Cell (369/1000) (-7/32)) (hP : P7Cell (7661/20000)) :
+    Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 (7661/20000) :=
+  borsuk4_iff_open _ _ (T4Rule_of_T4Cell _ _ hT) (P7Rule_of_P7Cell _ hP)
+
+/-- **Route by contact type with power cells** (r₅ = 0.3795, β = 1/4; lean4's P7Pow). -/
+theorem borsuk4_iff_open_pow (hT : T4Cell (369/1000) (-7/32)) (hP : P7Pow (759/2000) (1/4)) :
+    Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 (759/2000) :=
+  borsuk4_iff_open _ _ (T4Rule_of_T4Cell _ _ hT) (P7Rule_of_P7Pow _ _ hP)
+
+end Settle4
+
+#print axioms Settle4.rep_bound
+#print axioms Settle4.exists_unit_normal
+#print axioms Settle4.T4Rule_of_T4Cell
+#print axioms Settle4.P7Rule_of_P7Cell
+#print axioms Settle4.borsuk4_of_types
+#print axioms Settle4.types_of_borsuk4
+#print axioms Settle4.borsuk4_iff_open
+#print axioms Settle4.borsuk4_iff_open_cert
+#print axioms Settle4.P7Rule_of_P7Pow
+#print axioms Settle4.borsuk4_iff_open_pow

@@ -34,6 +34,9 @@ One line per item: id — claim — evidence (round).
 - Spectral and α ≤ 2 bounds (all d) — for every finite X ⊂ ℝ^d of diameter 1 with squared circumradius r: ϑ(Ḡ) and every signed Hoffman ratio are ≤ 1/(1 − 2r) ≤ d + 1 (Lemma V+, audit); vector chromatic number ≤ d + 1 (Lemma V); α(G) ≤ 2 ⇒ χ ≤ d + 1 (Theorem A_α) — agents/graph/notes/, agents/simplex8/audit.md, R070.
 - n = 8 continua — ℝP³ cannot be folded into ℝ⁸ keeping orthogonal pairs diametral (T2); spectral sets and U(3)-invariant convex bodies split into 9 (Lemma S); sections of ℝP³ (several types), orbits with unique or antipodal partners, tiny perturbations of ℂP² — agents/n8/, R070.
 
+- Paley(17) in ℝ⁴ — not a diameter subgraph (unit edges, non-edges ≤ 1, coincidences allowed): degree-4 Positivstellensatz certificate, two exact verifiers — agents/graph/notes/I_paley17.md, R077.
+- Symmetric covers at the regular four-contact configuration (r = 1/3) — every T_d-equivariant closed 5-cover of Ω₄ has a part of diameter ≥ 1.009 (DRAT) — agents/crux3/m4_structure.md, R077.
+
 ## Computational exclusion (exact integer arithmetic; branch-and-bound logs, not independently certified)
 - Q4 (part) — single Weyl orbits: every threshold in ℝ⁵ (94), ℝ⁶ (40) and ℝ⁷ (16), and 26 of 29 in ℝ⁸, has no subset needing n + 2 parts. Open in ℝ⁸: the E8 second shell at 120°, 104.48°, 90° — R055, R061.
 - Q4 unions (n = 5, 6, 7) — no subset of any of the 178 two-orbit unions q·O(v1) ∪ p·O(v2) of code/un_jobs.txt needs n + 2 parts: ℝ⁵ (2,625 thresholds), ℝ⁶ (3,047), ℝ⁷ (3,247). Exact integers; rows in certs/q4_unions/un_n56.jsonl.gz and un_n7.jsonl.gz, completeness via code/un_complete.py — R066–R068.

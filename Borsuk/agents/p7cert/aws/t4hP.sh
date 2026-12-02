@@ -1,0 +1,1 @@
+mkdir -p Borsuk/agents/p7cert/aws/t4hP; uptime; bash Borsuk/agents/p7cert/aws_jobs.sh Borsuk/agents/p7cert/jobs_t4hP.txt 33

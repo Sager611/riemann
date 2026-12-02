@@ -220,3 +220,57 @@ Bodies Ω₃^frame ∩ (Π × D(c, ρ)) with the three touching points (0, v_j),
 - s120_test.py: Tri120 colouring after D3 on 40 random sets with ~350 exact edges: 0 monochromatic edges.
 - Reviewers: 1 — D3, S120 NO GAPS, corollary (a′) overstatement (fixed); 2 — corollary NO GAPS.
 - Bulges break D3 as stated: neighbours of p on the R_T arc region with tiny b are compatible with everything and fill gaps.
+
+## PROVED: Lemma Q + Theorem R (finite crux with bulges) — S120_note.md, review/Q_R_review_1.md
+- δ(x) = 1/3 − |x|²; edges ⟨ν, ν′⟩ = −δ − δ′ − ⟨μ, μ′⟩; bulge points have one negative barycentric −d with μ_other ≥ d(2+d)/(1+d).
+- Every edge between non-contacts has ⟨b, b′⟩ < 0 (four cases), so b-quarter classes are independent even with bulges, planar
+  non-contacts touch only one contact, and the finite crux reduces to cross edges between moved neighbour sets (Theorem R).
+- Compact/complete bodies: closures put contacts into every quarter class that accumulates at them; 'fat contacts' V_k need
+  V_q ⊇ CP(V_p, V_r) (common partners lie within ≈1.155(η_p + η_r) of q in Π), so TRI2 with three fat contacts regresses (1.155² > 1),
+  while TRI (M_p = ∅) needs only V_p ⊇ CP(V_q, V_r): large V_p, small V_q, tiny V_r. For complete K the b-image of N(p) is a convex
+  cone, so D_p is an arc ≤ 180° or everything; b-full cones contain a b-disc around a fan direction (planar-type partners).
+
+## Compact/complete bodies at the crux: where the TRI rules stand (analysis, 2026-12-02 ≈06:20 UTC)
+- Exact finite sets: Lemma Q + Theorem R (proved) + Lemma X (numerical) settle the crux; compact sets need the ε-band graph
+  (pairs ≥ 1 − ε separated), where points near a contact behave like the contact (Borsuk-graph effect: finite exact results do not
+  transfer, e.g. S²).
+- Partner spheres S_p, S_r are TANGENT at q (both tangent planes = the b-plane) and separate quadratically. Hence the common
+  near-partners of V_p, V_r (b-radii ρ_p, ρ_r around p, r) near q have b-radius up to ≈ √(ρ_p² + ρ_r² + 4ε) (first/second-order
+  computation with ⟨q, u_1 + u_2⟩ = 1, u_1 = q − p, u_2 = q − r). TRI2 (class 5 = V_r ∪ M_p ∪ M_q) needs V_q ⊇ CP(V_p, V_r) and
+  V_p ⊇ CP(V_q, V_r), i.e. ρ_q² ≥ ρ_p² + ρ_r² + 4ε and ρ_p² ≥ ρ_q² + ρ_r² + 4ε: critically impossible (only ρ_r = ε = 0).
+- TRI (M_p = ∅) needs only ρ_p² ≥ ρ_q² + ρ_r² + 4ε: works robustly when the quarter-type near-partners of V_p miss a closed
+  quarter. For complete K the b-image of N(p) is a convex cone; if it is not all of ℝ² the quarter-type partners of V_p miss a
+  quarter (partners with |b| ≲ ρ_p are planar-type, coloured apart: they only touch contact neighbourhoods).
+- Remaining compact case: all three normal cones quarter-dense. complete_check.py: the convex closure (planar fan + 8 spread
+  bulge normals per contact, from dense3b) keeps all cross-contact partner distances ≤ 0.9974, so this case is not excluded by
+  convexity alone. TRI3 (no contact in class 5) avoids the regress but fails on a CEGAR-built finite set.
+
+## Claim D3′ and the compact quantifier problem (06:36 UTC)
+- D3′ (sufficient for Lemma X): for some ordered pair (v, w), the neighbours of v that have an edge to a neighbour of w have
+  b-directions missing a half-open quarter. Evidence: holds on 780 random/adversarial sets (d3prime_test.py); a CEGAR adversary
+  that fills the largest linked gap (d3p_adversary.py, 8 seeds × 400 rounds) stalls with all six linked gaps ≥ 106° (sets of
+  23–31 points); diagnostic (.diag_d3p.py): a new neighbour of contact v placed in the gap is blocked (distance > 1) by existing
+  neighbours of the OTHER two contacts — the D3 compatibility mechanism. A proof would run D3's chain on linked points; the
+  obstacle is the bulge excess E(y) = A^rA^q/(A^rA^q − 3δ(1+δ)) ≥ 1 (linked points have E ≤ 5·A^q_yA^p_z/(A^r_yA^r_z), bounded
+  away from the side ends only).
+- Compact versions by pure compactness hit circular quantifiers: p's class needs the vicinity A_p of p's planar partners (the arc
+  of R_T opposite p) kept out (radius τ ≥ C·ρ_p) while A_p's near-partners must lie in V_p (ρ_p ≥ C·τ); with a Lipschitz rate C
+  (crux3 L1 gives C = 1 for complete bodies) this is again borderline (C² ≤ 1), like the TRI2 regress: the crux is critical in
+  every robustification tried. Closed b-cones containing b = 0 remove the near-planar threshold for quarter classes (robust
+  Lemma Q by compactness: near-diametral pairs outside the contact balls have ⟨b, b′⟩ ≤ −c < 0), but not this circularity.
+
+## Normal-cone partitions, Theorem FS, Proposition D3E (07:27 UTC, both PROVED, fresh reviewers NO GAPS)
+- Proposition N: constant-width K splits into k parts iff S^{n−1} has a closed k-cover whose cell saturations (unions of normal
+  cones meeting a class) are antipodal-free. Margin-free; position-space band barriers do not apply to normal-space rules.
+- Theorem FS: finitely many singular points ⇒ (K splits into n + 1 ⇔ G(singular set) is (n + 1)-colourable). Proof: prescribe an
+  odd map g on the singular cells and their antipodes (cells into the open facet cone of their colour; N(y) ∩ −N(y′) = {y − y′}),
+  extend oddly (Tietze + odd symmetrisation + invariant triangulation + π_{j−1}(S^{n−1}) = 0), pull back the simplex facet-cone cover.
+- At the crux: Dekster's 'belt of regular points' never exists (every great 2-sphere of normals hits a contact's 60° W-arc,
+  because the six arcs alternate contact/arc normals and antipodes swap them), so FS is not subsumed there.
+- Proposition D3E: D3's chain with κ_i = A^i/|b| (A^i = μ_i + δ) and excess E = κ_iκ_j ≥ 1 gives m ≤ E(y)E(x₀)E(z₀)m/(2√2):
+  shallow neighbours (E < √2) cannot make all three shadows 90°-dense. Finite crux sets with shallow contact neighbours split.
+- Lemma X′ (open): with p the D3E contact and Q_1 in its shallow gap, the deep neighbours M_p (E ≥ √2) in Q_1 leave some (q, j′)
+  free of cross edges. canon_test.py: true on 791 sets (deep points in Q_1 in 300+ of them). Mechanism (heuristic): deep y is
+  near the Reuleaux arc A_p, so its non-contact partners z lie near p (A^p_z ≈ 0.5–0.99, Lemma Q(a) in the limit); a point z near
+  p must satisfy 2⟨z − p, y′ − p⟩ ≥ |z − p|² for every neighbour y′ of p, which pins b_z when p's shallow neighbours spread.
+  Adversary: canon_adv.py (AWS canonadv).

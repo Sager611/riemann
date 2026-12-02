@@ -1,0 +1,58 @@
+Borsuk/agents/lean6/Route6.lean:236:5: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+Borsuk/agents/lean6/Route6.lean:238:6: warning: `isCompact_stdSimplex` has been deprecated: Use `Convexity.StdSimplex.compactSpace` instead
+
+Note: The updated constant has a different type:
+  ∀ (R : Type u_1) (M : Type u_2) [inst : Ring R] [inst_1 : TopologicalSpace R] [IsTopologicalRing R]
+    [inst_3 : PartialOrder R] [inst_4 : IsStrictOrderedRing R] [CompactIccSpace R] [OrderClosedTopology R] [Finite M],
+    CompactSpace (Convexity.StdSimplex R M)
+instead of
+  ∀ (𝕜 : Type u_1) (ι : Type u_2) [inst : Fintype ι] [inst_1 : TopologicalSpace 𝕜] [inst_2 : Semiring 𝕜]
+    [inst_3 : PartialOrder 𝕜] [OrderClosedTopology 𝕜] [ContinuousAdd 𝕜] [CompactIccSpace 𝕜] [IsOrderedAddMonoid 𝕜],
+    IsCompact (stdSimplex 𝕜 ι)
+'Settle4.borsuk4_of_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.exists_minBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.five_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.Cone.low_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.high_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.borsuk4_of_obligations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.centerInHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.borsuk4_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.mid_of_borsuk4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.contact_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.jung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.not_P7Cell_3807' depends on axioms: [propext, Classical.choice, Quot.sound]
+Borsuk/agents/lean6/Route6.lean:993:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Borsuk/agents/lean6/Route6.lean:1027:32: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Borsuk/agents/lean6/Route6.lean:1035:32: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+'Settle4.rep_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.exists_unit_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.T4Rule_of_T4Cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.P7Rule_of_P7Cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.borsuk4_of_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.types_of_borsuk4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.borsuk4_iff_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.borsuk4_iff_open_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.P7Rule_of_P7Pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.borsuk4_iff_open_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+memcap: peak 2640 MB, rc 0, 128 s
+
+real	2m7.982s
+user	1m25.907s
+sys	0m30.873s

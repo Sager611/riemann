@@ -1,0 +1,569 @@
+-- BEGIN lean6 T4Red BODY
+
+/-! Auxiliary lemmas live in namespace `T4Red.L6`. -/
+
+namespace L6
+
+/-! ## 1. Bilinear forms on ℝ³ (and on ℝ³ × ℝ with the form diag(M, 1)) -/
+
+theorem qf3_sum (β : Fin 7 → ℝ) (Ev : Fin 7 → Fin 3 → Fin 3 → ℝ) (x y : Fin 3 → ℝ) :
+    qf3 (fun j l => ∑ v, β v * Ev v j l) x y = ∑ v, β v * qf3 (Ev v) x y := by
+  simp only [qf3, Fin.sum_univ_three, Finset.mul_sum, Finset.sum_mul, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun v _ => ?_
+  ring
+
+theorem qf3_smul_right (M : Fin 3 → Fin 3 → ℝ) (x y : Fin 3 → ℝ) (t : ℝ) :
+    qf3 M x (fun j => t * y j) = t * qf3 M x y := by
+  simp only [qf3, Fin.sum_univ_three]
+  ring
+
+theorem qf3_smul_smul (M : Fin 3 → Fin 3 → ℝ) (x : Fin 3 → ℝ) (t : ℝ) :
+    qf3 M (fun j => t * x j) (fun j => t * x j) = t ^ 2 * qf3 M x x := by
+  simp only [qf3, Fin.sum_univ_three]
+  ring
+
+theorem qf3_sub_sub (M : Fin 3 → Fin 3 → ℝ) (x y : Fin 3 → ℝ) (t : ℝ) :
+    qf3 M (fun j => t * x j - y j) (fun j => t * x j - y j)
+      = t ^ 2 * qf3 M x x - t * qf3 M x y - t * qf3 M y x + qf3 M y y := by
+  simp only [qf3, Fin.sum_univ_three]
+  ring
+
+theorem qf3_symm (M : Fin 3 → Fin 3 → ℝ) (hM : ∀ j k, M j k = M k j) (x y : Fin 3 → ℝ) :
+    qf3 M x y = qf3 M y x := by
+  simp only [qf3, Fin.sum_univ_three, hM 1 0, hM 2 0, hM 2 1]
+  ring
+
+/-- Cauchy–Schwarz for diag(M, 1): if (c, c_z) is in the unit ball, (cᵀMd + c_z d_z)² ≤ dᵀMd + d_z². -/
+theorem cs4 (M : Fin 3 → Fin 3 → ℝ) (hM : ∀ j k, M j k = M k j) (hpsd : ∀ x, 0 ≤ qf3 M x x)
+    (c d : Fin 3 → ℝ) (cz dz : ℝ) (hc : qf3 M c c + cz ^ 2 ≤ 1) :
+    (qf3 M c d + cz * dz) ^ 2 ≤ qf3 M d d + dz ^ 2 := by
+  have h := hpsd (fun j => (qf3 M c d + cz * dz) * c j - d j)
+  rw [qf3_sub_sub, qf3_symm M hM d c] at h
+  have h2 := sq_nonneg ((qf3 M c d + cz * dz) * cz - dz)
+  nlinarith [mul_nonneg (sub_nonneg.mpr hc) (sq_nonneg (qf3 M c d + cz * dz))]
+
+/-- Variance bound: (Σ β m)² ≤ Σ β m² for β in the simplex. -/
+theorem sq_sum_le (β m : Fin 7 → ℝ) (hβ0 : ∀ v, 0 ≤ β v) (hβ1 : ∑ v, β v = 1) :
+    (∑ v, β v * m v) ^ 2 ≤ ∑ v, β v * m v ^ 2 := by
+  obtain ⟨M, hM⟩ : ∃ M, M = ∑ v, β v * m v := ⟨_, rfl⟩
+  rw [← hM]
+  have h : 0 ≤ ∑ v, β v * (m v - M) ^ 2 := Finset.sum_nonneg fun v _ => mul_nonneg (hβ0 v) (sq_nonneg _)
+  have e : ∑ v, β v * (m v - M) ^ 2 = ∑ v, β v * m v ^ 2 - 2 * M * ∑ v, β v * m v + M ^ 2 * ∑ v, β v := by
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun v _ => by ring
+  rw [e, hβ1, ← hM] at h
+  nlinarith
+
+/-! ## 2. Vertex Gram matrices -/
+
+@[simp] theorem qv4_zero (D : ℝ) (a b : Fin 4) : qv4 D 0 a b = 1 := by simp [qv4]
+
+@[simp] theorem qv4_succ (D : ℝ) (k : Fin 6) (a b : Fin 4) :
+    qv4 D k.succ a b = if (a = pa6 k ∧ b = pb6 k) ∨ (a = pb6 k ∧ b = pa6 k) then 1 - D else 1 := by
+  simp [qv4, Fin.succ_ne_zero]
+
+theorem qv4_symm (D : ℝ) (v : Fin 7) (a b : Fin 4) : qv4 D v a b = qv4 D v b a := by
+  unfold qv4
+  split_ifs <;> first | rfl | (exfalso; tauto)
+
+theorem gram3_symm (q : Fin 4 → Fin 4 → ℝ) (hq : ∀ a b, q a b = q b a) (j k : Fin 3) :
+    gram3 q j k = gram3 q k j := by
+  unfold gram3
+  split_ifs with h1 h2 h2
+  · subst h1; rfl
+  · exact absurd h1.symm h2
+  · exact absurd h2.symm h1
+  · rw [hq j.succ k.succ]; ring
+
+theorem vert3_symm (D : ℝ) (v : Fin 7) (j k : Fin 3) : vert3 D v j k = vert3 D v k j :=
+  gram3_symm _ (qv4_symm D v) j k
+
+/-- Uniform positive definiteness: xᵀE_v x = ½(Σx)² + ½Σx² + D λ_aλ_b ≥ (1-D)/2 Σx² (0 ≤ D ≤ 1). -/
+theorem vert3_pd (D : ℝ) (h0 : 0 ≤ D) (h1 : D ≤ 1) (v : Fin 7) (x : Fin 3 → ℝ) :
+    (1 - D) / 2 * ∑ j, x j ^ 2 ≤ qf3 (vert3 D v) x x := by
+  have h1D : 0 ≤ 1 - D := by linarith
+  have aS := mul_nonneg h1D (sq_nonneg (x 0 + x 1 + x 2))
+  have aS' := mul_nonneg h0 (sq_nonneg (x 0 + x 1 + x 2))
+  have aS'' := sq_nonneg (x 0 + x 1 + x 2)
+  have a0 := mul_nonneg h0 (sq_nonneg (x 0))
+  have a1 := mul_nonneg h0 (sq_nonneg (x 1))
+  have a2 := mul_nonneg h0 (sq_nonneg (x 2))
+  have m0 := mul_nonneg h0 (sq_nonneg (x 0 - (x 0 + x 1 + x 2)))
+  have m1 := mul_nonneg h0 (sq_nonneg (x 1 - (x 0 + x 1 + x 2)))
+  have m2 := mul_nonneg h0 (sq_nonneg (x 2 - (x 0 + x 1 + x 2)))
+  have b01 := mul_nonneg h0 (sq_nonneg (x 0 + x 1))
+  have b02 := mul_nonneg h0 (sq_nonneg (x 0 + x 2))
+  have b12 := mul_nonneg h0 (sq_nonneg (x 1 + x 2))
+  refine Fin.cases ?_ (fun k => ?_) v
+  · simp [vert3, gram3, qf3, Fin.sum_univ_three]
+    linarith
+  · simp only [vert3, qf3, Fin.sum_univ_three, gram3, qv4_succ]
+    fin_cases k <;> simp [pa6, pb6] <;> linarith
+
+theorem vert3_psd (D : ℝ) (h0 : 0 ≤ D) (h1 : D ≤ 1) (v : Fin 7) (x : Fin 3 → ℝ) :
+    0 ≤ qf3 (vert3 D v) x x :=
+  le_trans (mul_nonneg (by linarith) (Finset.sum_nonneg fun j _ => sq_nonneg (x j))) (vert3_pd D h0 h1 v x)
+
+/-! ## 3. Frame of the contact p 0 -/
+
+/-- e_j = p_{j+1} - p_0. -/
+def ev (p : Fin 4 → E) (j : Fin 3) : E := p j.succ - p 0
+
+/-- Gram matrix of the e_j. -/
+noncomputable def Gm (p : Fin 4 → E) (j l : Fin 3) : ℝ := ⟪ev p j, ev p l⟫_ℝ
+
+/-- Bisector coordinates a_j(x) = ⟨x - o, p_0 - p_{j+1}⟩ (≥ 0 on the Voronoi cell of p 0). -/
+noncomputable def aco (p : Fin 4 → E) (o x : E) (j : Fin 3) : ℝ := ⟪x - o, p 0 - p j.succ⟫_ℝ
+
+theorem inner_comb (p : Fin 4 → E) (c d : Fin 3 → ℝ) :
+    ⟪∑ j, c j • ev p j, ∑ l, d l • ev p l⟫_ℝ = qf3 (Gm p) c d := by
+  unfold qf3 Gm
+  rw [sum_inner]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [real_inner_smul_left, inner_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  rw [real_inner_smul_right]
+  ring
+
+theorem norm_comb_sq (p : Fin 4 → E) (c : Fin 3 → ℝ) : ‖∑ j, c j • ev p j‖ ^ 2 = qf3 (Gm p) c c := by
+  rw [← real_inner_self_eq_norm_sq, inner_comb]
+
+theorem norm_add3 (a b c : E) :
+    ‖a + b + c‖ ^ 2 = ‖a‖ ^ 2 + ‖b‖ ^ 2 + ‖c‖ ^ 2 + 2 * ⟪a, b⟫_ℝ + 2 * ⟪a, c⟫_ℝ + 2 * ⟪b, c⟫_ℝ := by
+  rw [norm_add_sq_real, norm_add_sq_real, inner_add_left]
+  ring
+
+theorem s30 : (0 : Fin 3).succ = 1 := rfl
+theorem s31 : (1 : Fin 3).succ = 2 := rfl
+theorem s32 : (2 : Fin 3).succ = 3 := rfl
+theorem ss0 : (0 : Fin 3).succ.succ = (2 : Fin 5) := rfl
+theorem ss1 : (1 : Fin 3).succ.succ = (3 : Fin 5) := rfl
+theorem ss2 : (2 : Fin 3).succ.succ = (4 : Fin 5) := rfl
+theorem t41 : (1 : Fin 4).succ = (2 : Fin 5) := rfl
+theorem t42 : (2 : Fin 4).succ = (3 : Fin 5) := rfl
+theorem t43 : (3 : Fin 4).succ = (4 : Fin 5) := rfl
+
+/-! ## 4. Lemma D4 (weak duality, coordinate free) -/
+
+/-- **Lemma D4.** For x in the body (circumball, unit balls around the contacts, and the constraints carried
+by ν, μt, μb) and multipliers θ ≥ 0 with Θ > 0 or w = ζ = 0: ⟨d, a(x)⟩ + d_z z(x) ≤ Gb(Gram; d, d_z). -/
+theorem lemmaD4 (p : Fin 4 → E) (o n x : E) (r zt zb : ℝ) (hr : ∀ a, dist (p a) o ^ 2 = r)
+    (hn : ‖n‖ = 1) (hpn : ∀ a, ⟪p a - o, n⟫_ℝ = 0)
+    (hxo : dist x o ^ 2 ≤ r) (hxp : ∀ a, dist x (p a) ≤ 1)
+    (d : Fin 3 → ℝ) (dz : ℝ) (θ : Fin 5 → ℝ) (ν : Fin 3 → ℝ) (μt μb : ℝ) (hθ : ∀ k, 0 ≤ θ k)
+    (hν : ∀ j, 0 ≤ ν j * aco p o x j) (ht : 0 ≤ μt * (zt - ⟪x - o, n⟫_ℝ))
+    (hb : 0 ≤ μb * (⟪x - o, n⟫_ℝ - zb))
+    (hΘ : 0 < ∑ k, θ k ∨ ((∀ j, wv d ν θ j = 0) ∧ dz - μt + μb = 0)) :
+    ∑ j, d j * aco p o x j + dz * ⟪x - o, n⟫_ℝ ≤ Gb (Gm p) r zt zb d dz θ ν μt μb := by
+  have hPr : ∀ a, ‖p a - o‖ ^ 2 = r := fun a => by rw [← dist_eq_norm]; exact hr a
+  have hXr : ‖x - o‖ ^ 2 ≤ r := by rw [← dist_eq_norm]; exact hxo
+  have hexp : ∀ a, ‖x - p a‖ ^ 2 = ‖x - o‖ ^ 2 - 2 * ⟪x - o, p a - o⟫_ℝ + r := fun a => by
+    have e : x - p a = (x - o) - (p a - o) := by abel
+    rw [e, norm_sub_sq_real, hPr a]
+  have hXP : ∀ a, ‖x - p a‖ ^ 2 ≤ 1 := fun a => by
+    rw [← dist_eq_norm]; exact pow_le_one₀ dist_nonneg (hxp a)
+  have hev : ∀ j, ev p j = (p j.succ - o) - (p 0 - o) := fun j => by simp only [ev]; abel
+  have haco : ∀ j, aco p o x j = ⟪x - o, p 0 - o⟫_ℝ - ⟪x - o, p j.succ - o⟫_ℝ := fun j => by
+    unfold aco; rw [← inner_sub_right]; congr 1; abel
+  have hevP : ∀ j, ⟪ev p j, p 0 - o⟫_ℝ = -(Gm p j j) / 2 := fun j => by
+    have h1 : Gm p j j = ‖p j.succ - o‖ ^ 2 - 2 * ⟪p j.succ - o, p 0 - o⟫_ℝ + ‖p 0 - o‖ ^ 2 := by
+      rw [Gm, real_inner_self_eq_norm_sq, hev, norm_sub_sq_real]
+    have h2 : ⟪ev p j, p 0 - o⟫_ℝ = ⟪p j.succ - o, p 0 - o⟫_ℝ - ‖p 0 - o‖ ^ 2 := by
+      rw [hev, inner_sub_left, real_inner_self_eq_norm_sq]
+    rw [hPr, hPr] at h1
+    rw [h2, hPr]
+    linarith
+  have hevn : ∀ j, ⟪ev p j, n⟫_ℝ = 0 := fun j => by rw [hev, inner_sub_left, hpn, hpn, sub_zero]
+  have hevx : ∀ j, ⟪x - o, ev p j⟫_ℝ = ⟪x - o, p j.succ - o⟫_ℝ - ⟪x - o, p 0 - o⟫_ℝ := fun j => by
+    rw [hev, inner_sub_right]
+  have hθ0 : 0 ≤ ∑ k, θ k := Finset.sum_nonneg fun k _ => hθ k
+  -- the vector U of the completed square
+  set U : E := -(∑ j, wv d ν θ j • ev p j) + (2 * th' θ) • (p 0 - o) + (dz - μt + μb) • n with hU
+  have hXU : ⟪x - o, U⟫_ℝ = -(∑ j, wv d ν θ j * (⟪x - o, p j.succ - o⟫_ℝ - ⟪x - o, p 0 - o⟫_ℝ))
+      + 2 * th' θ * ⟪x - o, p 0 - o⟫_ℝ + (dz - μt + μb) * ⟪x - o, n⟫_ℝ := by
+    simp only [hU, inner_add_right, inner_neg_right, inner_sum, real_inner_smul_right, hevx]
+  -- the Lagrangian identity
+  have hkey : ∑ j, d j * aco p o x j + dz * ⟪x - o, n⟫_ℝ
+      + (∑ j, ν j * aco p o x j + θ 0 * (r - ‖x - o‖ ^ 2) + θ 1 * (1 - ‖x - p 0‖ ^ 2)
+        + θ 2 * (1 - ‖x - p 1‖ ^ 2) + θ 3 * (1 - ‖x - p 2‖ ^ 2) + θ 4 * (1 - ‖x - p 3‖ ^ 2)
+        + μt * (zt - ⟪x - o, n⟫_ℝ) + μb * (⟪x - o, n⟫_ℝ - zb))
+      = -(∑ k, θ k) * ‖x - o‖ ^ 2 + ⟪x - o, U⟫_ℝ
+        + (θ 0 * r + th' θ * (1 - r) + μt * zt - μb * zb) := by
+    rw [hXU, hexp 0, hexp 1, hexp 2, hexp 3]
+    simp only [haco, Fin.sum_univ_three, Fin.sum_univ_five, wv, th', ss0, ss1, ss2, s30, s31, s32, t41, t42,
+      t43]
+    ring
+  have hnn : 0 ≤ ∑ j, ν j * aco p o x j + θ 0 * (r - ‖x - o‖ ^ 2) + θ 1 * (1 - ‖x - p 0‖ ^ 2)
+        + θ 2 * (1 - ‖x - p 1‖ ^ 2) + θ 3 * (1 - ‖x - p 2‖ ^ 2) + θ 4 * (1 - ‖x - p 3‖ ^ 2)
+        + μt * (zt - ⟪x - o, n⟫_ℝ) + μb * (⟪x - o, n⟫_ℝ - zb) := by
+    have h1 : 0 ≤ ∑ j, ν j * aco p o x j := Finset.sum_nonneg fun j _ => hν j
+    have h2 := mul_nonneg (hθ 0) (sub_nonneg.mpr hXr)
+    have h3 := mul_nonneg (hθ 1) (sub_nonneg.mpr (hXP 0))
+    have h4 := mul_nonneg (hθ 2) (sub_nonneg.mpr (hXP 1))
+    have h5 := mul_nonneg (hθ 3) (sub_nonneg.mpr (hXP 2))
+    have h6 := mul_nonneg (hθ 4) (sub_nonneg.mpr (hXP 3))
+    linarith
+  -- completing the square
+  have hsq : -(∑ k, θ k) * ‖x - o‖ ^ 2 + ⟪x - o, U⟫_ℝ ≤ ‖U‖ ^ 2 / (4 * ∑ k, θ k) := by
+    by_cases hpos : 0 < ∑ k, θ k
+    · have h := norm_sub_sq_real ((2 * ∑ k, θ k) • (x - o)) U
+      rw [norm_smul, real_inner_smul_left, Real.norm_eq_abs, abs_of_pos (by linarith)] at h
+      have h0 : 0 ≤ ‖(2 * ∑ k, θ k) • (x - o) - U‖ ^ 2 := sq_nonneg _
+      rw [le_div_iff₀ (by linarith)]
+      nlinarith
+    · have hz : ∑ k, θ k = 0 := le_antisymm (not_lt.mp hpos) hθ0
+      have hθz : ∀ k, θ k = 0 := fun k =>
+        (Finset.sum_eq_zero_iff_of_nonneg (fun k _ => hθ k)).mp hz k (Finset.mem_univ k)
+      obtain ⟨hw0, hζ0⟩ := hΘ.resolve_left hpos
+      have hU0 : U = 0 := by
+        rw [hU]
+        simp [hw0, hζ0, th', hθz]
+      rw [hU0, hz]
+      simp
+  -- ‖U‖²
+  have hA : ⟪∑ j, wv d ν θ j • ev p j, p 0 - o⟫_ℝ = -(∑ j, wv d ν θ j * Gm p j j) / 2 := by
+    rw [sum_inner]
+    simp only [real_inner_smul_left, hevP, Fin.sum_univ_three]
+    ring
+  have hAn : ⟪∑ j, wv d ν θ j • ev p j, n⟫_ℝ = 0 := by
+    rw [sum_inner]
+    simp only [real_inner_smul_left, hevn, mul_zero, Finset.sum_const_zero]
+  have n1 : ‖-(∑ j, wv d ν θ j • ev p j)‖ ^ 2 = qf3 (Gm p) (wv d ν θ) (wv d ν θ) := by
+    rw [norm_neg, norm_comb_sq]
+  have n2 : ‖(2 * th' θ) • (p 0 - o)‖ ^ 2 = 4 * th' θ ^ 2 * r := by
+    rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, hPr 0]; ring
+  have n3 : ‖(dz - μt + μb) • n‖ ^ 2 = (dz - μt + μb) ^ 2 := by
+    rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, hn, one_pow, mul_one]
+  have i1 : ⟪-(∑ j, wv d ν θ j • ev p j), (2 * th' θ) • (p 0 - o)⟫_ℝ
+      = th' θ * ∑ j, wv d ν θ j * Gm p j j := by
+    rw [inner_neg_left, real_inner_smul_right, hA]; ring
+  have i2 : ⟪-(∑ j, wv d ν θ j • ev p j), (dz - μt + μb) • n⟫_ℝ = 0 := by
+    rw [inner_neg_left, real_inner_smul_right, hAn]; ring
+  have i3 : ⟪(2 * th' θ) • (p 0 - o), (dz - μt + μb) • n⟫_ℝ = 0 := by
+    rw [real_inner_smul_left, real_inner_smul_right, hpn 0]; ring
+  have hU2 : ‖U‖ ^ 2 = qf3 (Gm p) (wv d ν θ) (wv d ν θ) + 2 * th' θ * ∑ j, wv d ν θ j * Gm p j j
+      + 4 * th' θ ^ 2 * r + (dz - μt + μb) ^ 2 := by
+    rw [hU, norm_add3, n1, n2, n3, i1, i2, i3]
+    ring
+  have hGb : Gb (Gm p) r zt zb d dz θ ν μt μb = ‖U‖ ^ 2 / (4 * ∑ k, θ k)
+      + (θ 0 * r + th' θ * (1 - r) + μt * zt - μb * zb) := by
+    rw [hU2]; unfold Gb; ring
+  linarith [hkey, hnn, hsq, hGb]
+
+/-! ## 5. Jung identity and the defect simplex (Lemma S4) -/
+
+/-- Jung identity: Σ_b w_b Σ_a w_a |p_a - p_b|² = 2r. -/
+theorem jung_sum4 (p : Fin 4 → E) (w : Fin 4 → ℝ) (o : E) (r : ℝ) (hr : ∀ a, dist (p a) o ^ 2 = r)
+    (hw1 : ∑ a, w a = 1) (ho : ∑ a, w a • p a = o) :
+    ∑ b, w b * ∑ a, w a * dist (p a) (p b) ^ 2 = 2 * r := by
+  have h0 : ∑ a, w a • (p a - o) = 0 := by
+    simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, hw1, one_smul, ho, sub_self]
+  have key : ∀ q : E, ∑ a, w a * dist (p a) q ^ 2 = r + dist o q ^ 2 := fun q => by
+    have hsplit : ∀ a, dist (p a) q ^ 2 = r + 2 * ⟪p a - o, o - q⟫_ℝ + dist o q ^ 2 := fun a => by
+      have e : p a - q = (p a - o) + (o - q) := by abel
+      rw [dist_eq_norm (p a) q, e, norm_add_sq_real, ← dist_eq_norm (p a) o, hr, ← dist_eq_norm o q]
+    have hinner : ∑ a, w a * ⟪p a - o, o - q⟫_ℝ = 0 := by
+      have : ∑ a, w a * ⟪p a - o, o - q⟫_ℝ = ⟪∑ a, w a • (p a - o), o - q⟫_ℝ := by
+        rw [sum_inner]
+        exact Finset.sum_congr rfl fun a _ => (real_inner_smul_left _ _ _).symm
+      rw [this, h0, inner_zero_left]
+    simp only [hsplit, mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, hw1, one_mul]
+    have : ∑ a, w a * (2 * ⟪p a - o, o - q⟫_ℝ) = 2 * ∑ a, w a * ⟪p a - o, o - q⟫_ℝ := by
+      rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun a _ => by ring
+    rw [this, hinner]
+    ring
+  simp only [key]
+  have hro : ∀ b, dist o (p b) ^ 2 = r := fun b => by rw [dist_comm]; exact hr b
+  simp only [hro]
+  rw [← Finset.sum_mul, hw1]
+  ring
+
+/-- Symmetric sums with zero diagonal as sums over the 6 pairs. -/
+theorem sum_pairs6 (f : Fin 4 → Fin 4 → ℝ) (hs : ∀ a b, f a b = f b a) (h0 : ∀ a, f a a = 0) :
+    ∑ b, ∑ a, f a b = 2 * ∑ k, f (pa6 k) (pb6 k) := by
+  have e10 := hs 1 0
+  have e20 := hs 2 0
+  have e30 := hs 3 0
+  have e21 := hs 2 1
+  have e31 := hs 3 1
+  have e32 := hs 3 2
+  simp [Fin.sum_univ_succ, pa6, pb6, h0]
+  linarith
+
+theorem jung_pairs4 (p : Fin 4 → E) (w : Fin 4 → ℝ) (o : E) (r : ℝ) (hr : ∀ a, dist (p a) o ^ 2 = r)
+    (hw1 : ∑ a, w a = 1) (ho : ∑ a, w a • p a = o) :
+    r = ∑ k, w (pa6 k) * w (pb6 k) * dist (p (pa6 k)) (p (pb6 k)) ^ 2 := by
+  have h := jung_sum4 p w o r hr hw1 ho
+  have h2 := sum_pairs6 (fun a b => w a * w b * dist (p a) (p b) ^ 2)
+    (fun a b => by rw [dist_comm (p a) (p b)]; ring) (fun a => by simp)
+  have h3 : ∑ b, w b * ∑ a, w a * dist (p a) (p b) ^ 2 = ∑ b, ∑ a, w a * w b * dist (p a) (p b) ^ 2 := by
+    refine Finset.sum_congr rfl fun b _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun a _ => by ring
+  rw [h3] at h
+  linarith
+
+theorem csum4 (w : Fin 4 → ℝ) (hw1 : ∑ a, w a = 1) :
+    ∑ k, w (pa6 k) * w (pb6 k) = (1 - ∑ a, w a ^ 2) / 2 := by
+  simp only [Fin.sum_univ_four] at hw1 ⊢
+  simp [Fin.sum_univ_succ, pa6, pb6]
+  linear_combination ((w 0 + w 1 + w 2 + w 3 + 1) / 2) * hw1
+
+theorem sumsq4 (w : Fin 4 → ℝ) (hw1 : ∑ a, w a = 1) : 1 / 4 ≤ ∑ a, w a ^ 2 := by
+  simp only [Fin.sum_univ_four] at hw1 ⊢
+  have h2 : (w 0 + w 1 + w 2 + w 3) ^ 2 = 1 := by rw [hw1]; norm_num
+  nlinarith [sq_nonneg (w 0 - w 1), sq_nonneg (w 0 - w 2), sq_nonneg (w 0 - w 3), sq_nonneg (w 1 - w 2),
+    sq_nonneg (w 1 - w 3), sq_nonneg (w 2 - w 3)]
+
+/-- Lemma S4 polynomial: on Σw = 1, 0 ≤ T ≤ 1:
+(3+T) - 4(2+T)((1 - Σw²)/2 - T w_a w_b) = ((2+T)(w_a+w_b) - 1)² + (2+T)(1-T)(w_a-w_b)² + (2+T)(w_c-w_d)²
+(py/sos_check.py). -/
+theorem poly4 (wa wb wc wd T : ℝ) (hs : wa + wb + wc + wd = 1) (hT0 : 0 ≤ T) (hT1 : T ≤ 1) :
+    ((1 - (wa ^ 2 + wb ^ 2 + wc ^ 2 + wd ^ 2)) / 2 - T * (wa * wb)) * (4 * (2 + T)) ≤ 3 + T := by
+  have key : 3 + T - ((1 - (wa ^ 2 + wb ^ 2 + wc ^ 2 + wd ^ 2)) / 2 - T * (wa * wb)) * (4 * (2 + T))
+      = ((2 + T) * (wa + wb) - 1) ^ 2 + (2 + T) * (1 - T) * (wa - wb) ^ 2 + (2 + T) * (wc - wd) ^ 2 := by
+    linear_combination (-(T + 2) * (wa + wb - wc - wd - 1)) * hs
+  have h1 : 0 ≤ (2 + T) * (1 - T) := mul_nonneg (by linarith) (by linarith)
+  have hnn : 0 ≤ ((2 + T) * (wa + wb) - 1) ^ 2 + (2 + T) * (1 - T) * (wa - wb) ^ 2
+      + (2 + T) * (wc - wd) ^ 2 :=
+    add_nonneg (add_nonneg (sq_nonneg _) (mul_nonneg h1 (sq_nonneg _))) (mul_nonneg (by linarith) (sq_nonneg _))
+  linarith
+
+theorem poly_pair4 (w : Fin 4 → ℝ) (hw1 : ∑ a, w a = 1) (k : Fin 6) (T : ℝ) (h0 : 0 ≤ T) (h1 : T ≤ 1) :
+    ((1 - ∑ a, w a ^ 2) / 2 - T * (w (pa6 k) * w (pb6 k))) * (4 * (2 + T)) ≤ 3 + T := by
+  have hs : w 0 + w 1 + w 2 + w 3 = 1 := by simpa [Fin.sum_univ_four] using hw1
+  have key : ∀ a b c d : Fin 4, w a + w b + w c + w d = 1 →
+      w a ^ 2 + w b ^ 2 + w c ^ 2 + w d ^ 2 = ∑ i, w i ^ 2 →
+      ((1 - ∑ i, w i ^ 2) / 2 - T * (w a * w b)) * (4 * (2 + T)) ≤ 3 + T := by
+    intro a b c d hs' hq
+    rw [← hq]
+    exact poly4 _ _ _ _ T hs' h0 h1
+  fin_cases k
+  · exact key 0 1 2 3 (by linarith) (by simp [Fin.sum_univ_four])
+  · exact key 0 2 1 3 (by linarith) (by simp [Fin.sum_univ_four]; ring)
+  · exact key 0 3 1 2 (by linarith) (by simp [Fin.sum_univ_four]; ring)
+  · exact key 1 2 0 3 (by linarith) (by simp [Fin.sum_univ_four]; ring)
+  · exact key 1 3 0 2 (by linarith) (by simp [Fin.sum_univ_four]; ring)
+  · exact key 2 3 0 1 (by linarith) (by simp [Fin.sum_univ_four]; ring)
+
+/-- Defect s_k = 1 - |p_a - p_b|² of pair k. -/
+noncomputable def sv (p : Fin 4 → E) (k : Fin 6) : ℝ := 1 - dist (p (pa6 k)) (p (pb6 k)) ^ 2
+
+theorem sv_nonneg (p : Fin 4 → E) (hd : ∀ a b, dist (p a) (p b) ≤ 1) (k : Fin 6) : 0 ≤ sv p k :=
+  sub_nonneg.mpr (pow_le_one₀ dist_nonneg (hd _ _))
+
+/-- **Lemma S4.** Σ s_k ≤ D whenever r ≥ r₀ > 1/3 and 3 - 8 r₀ ≤ D (4 r₀ - 1). -/
+theorem total_defect4 (p : Fin 4 → E) (w : Fin 4 → ℝ) (o : E) (r r₀ D : ℝ)
+    (hr : ∀ a, dist (p a) o ^ 2 = r) (hd : ∀ a b, dist (p a) (p b) ≤ 1) (hw : ∀ a, 0 < w a)
+    (hw1 : ∑ a, w a = 1) (ho : ∑ a, w a • p a = o) (hr0 : r₀ ≤ r) (h13 : 1/3 < r₀)
+    (hD : 3 - 8 * r₀ ≤ D * (4 * r₀ - 1)) : ∑ k, sv p k ≤ D := by
+  have hJ := jung_pairs4 p w o r hr hw1 ho
+  have hC := csum4 w hw1
+  have hrc : r = ∑ k, w (pa6 k) * w (pb6 k) - ∑ k, w (pa6 k) * w (pb6 k) * sv p k := by
+    rw [hJ, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun k _ => by simp only [sv]; ring
+  obtain ⟨k₀, -, hk₀⟩ := Finset.exists_min_image Finset.univ (fun k => w (pa6 k) * w (pb6 k))
+    Finset.univ_nonempty
+  have hlow : w (pa6 k₀) * w (pb6 k₀) * ∑ k, sv p k ≤ ∑ k, w (pa6 k) * w (pb6 k) * sv p k := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun k _ =>
+      mul_le_mul_of_nonneg_right (hk₀ k (Finset.mem_univ k)) (sv_nonneg p hd k)
+  have hc0 : 0 ≤ w (pa6 k₀) * w (pb6 k₀) := mul_nonneg (hw _).le (hw _).le
+  have hT0 : 0 ≤ ∑ k, sv p k := Finset.sum_nonneg fun k _ => sv_nonneg p hd k
+  have hrle : r ≤ (1 - ∑ a, w a ^ 2) / 2 - (∑ k, sv p k) * (w (pa6 k₀) * w (pb6 k₀)) := by
+    rw [hrc, hC]; linarith
+  by_cases hT1 : ∑ k, sv p k ≤ 1
+  · have h1 := poly_pair4 w hw1 k₀ (∑ k, sv p k) hT0 hT1
+    have h8 : (0:ℝ) ≤ 4 * (2 + ∑ k, sv p k) := by linarith
+    have h3 : r * (4 * (2 + ∑ k, sv p k)) ≤ 3 + ∑ k, sv p k :=
+      le_trans (mul_le_mul_of_nonneg_right hrle h8) h1
+    have h5 := mul_le_mul_of_nonneg_right hr0 h8
+    have h4 : (∑ k, sv p k) * (4 * r₀ - 1) ≤ D * (4 * r₀ - 1) := by nlinarith
+    exact le_of_mul_le_mul_right h4 (by linarith)
+  · have hT1' := not_le.mp hT1
+    have h1 := poly_pair4 w hw1 k₀ 1 zero_le_one le_rfl
+    have h2 : r ≤ (1 - ∑ a, w a ^ 2) / 2 - 1 * (w (pa6 k₀) * w (pb6 k₀)) := by nlinarith
+    nlinarith
+
+/-! ## 6. Barycentric coordinates in the defect simplex; Gram and circumradius at the vertices -/
+
+/-- β_0 = 1 - Σs/D, β_{k+1} = s_k/D. -/
+noncomputable def bary (p : Fin 4 → E) (D : ℝ) : Fin 7 → ℝ :=
+  Fin.cons (1 - (∑ k, sv p k) / D) (fun k => sv p k / D)
+
+theorem bary_sum (p : Fin 4 → E) (D : ℝ) : ∑ v, bary p D v = 1 := by
+  rw [Fin.sum_univ_succ]
+  simp only [bary, Fin.cons_zero, Fin.cons_succ]
+  rw [← Finset.sum_div]
+  ring
+
+theorem bary_nonneg (p : Fin 4 → E) (D : ℝ) (hd : ∀ a b, dist (p a) (p b) ≤ 1) (hD0 : 0 < D)
+    (hT : ∑ k, sv p k ≤ D) (v : Fin 7) : 0 ≤ bary p D v := by
+  refine Fin.cases ?_ (fun k => ?_) v
+  · simp only [bary, Fin.cons_zero]
+    rw [sub_nonneg, div_le_one hD0]
+    exact hT
+  · simp only [bary, Fin.cons_succ]
+    exact div_nonneg (sv_nonneg p hd k) hD0.le
+
+def pairIdx6 : Fin 4 → Fin 4 → Fin 6 :=
+  ![![0, 0, 1, 2], ![0, 0, 3, 4], ![1, 3, 0, 5], ![2, 4, 5, 0]]
+
+theorem pair_match6 : ∀ a b : Fin 4, a ≠ b → ∀ k : Fin 6,
+    ((a = pa6 k ∧ b = pb6 k) ∨ (a = pb6 k ∧ b = pa6 k)) ↔ k = pairIdx6 a b := by decide
+
+theorem pair_ends6 : ∀ a b : Fin 4, a ≠ b →
+    (pa6 (pairIdx6 a b) = a ∧ pb6 (pairIdx6 a b) = b) ∨ (pa6 (pairIdx6 a b) = b ∧ pb6 (pairIdx6 a b) = a) := by
+  decide
+
+/-- Off the diagonal the squared distances are the β-combination of the vertex squared distances. -/
+theorem q_decomp4 (p : Fin 4 → E) (D : ℝ) (hD : D ≠ 0) (a b : Fin 4) (hab : a ≠ b) :
+    ∑ v, bary p D v * qv4 D v a b = dist (p a) (p b) ^ 2 := by
+  rw [Fin.sum_univ_succ]
+  simp only [bary, Fin.cons_zero, Fin.cons_succ, qv4_zero, qv4_succ]
+  have h1 : ∀ k : Fin 6, sv p k / D * (if (a = pa6 k ∧ b = pb6 k) ∨ (a = pb6 k ∧ b = pa6 k) then 1 - D else 1)
+      = sv p k / D - (if k = pairIdx6 a b then sv p k else 0) := by
+    intro k
+    have hm := pair_match6 a b hab k
+    split_ifs with h3 h4 h4
+    · rw [mul_sub, mul_one, div_mul_cancel₀ _ hD]
+    · exact absurd (hm.mp h3) h4
+    · exact absurd (hm.mpr h4) h3
+    · ring
+  simp only [h1, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+  have h2 : sv p (pairIdx6 a b) = 1 - dist (p a) (p b) ^ 2 := by
+    unfold sv
+    rcases pair_ends6 a b hab with ⟨e1, e2⟩ | ⟨e1, e2⟩
+    · rw [e1, e2]
+    · rw [e1, e2, dist_comm]
+  rw [h2, ← Finset.sum_div]
+  ring
+
+theorem gram3_lin (β : Fin 7 → ℝ) (f : Fin 7 → Fin 4 → Fin 4 → ℝ) (j k : Fin 3) :
+    gram3 (fun a b => ∑ v, β v * f v a b) j k = ∑ v, β v * gram3 (f v) j k := by
+  unfold gram3
+  split_ifs
+  · rfl
+  · rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib, Finset.sum_div]
+    exact Finset.sum_congr rfl fun v _ => by ring
+
+theorem gram3_congr (q q' : Fin 4 → Fin 4 → ℝ) (h : ∀ a b, a ≠ b → q a b = q' a b) (j k : Fin 3) :
+    gram3 q j k = gram3 q' j k := by
+  unfold gram3
+  have hj : (0 : Fin 4) ≠ j.succ := (Fin.succ_ne_zero j).symm
+  have hk : (0 : Fin 4) ≠ k.succ := (Fin.succ_ne_zero k).symm
+  split_ifs with hjk
+  · exact h _ _ hj
+  · have hjk' : j.succ ≠ k.succ := fun e => hjk (Fin.succ_injective _ e)
+    rw [h _ _ hj, h _ _ hk, h _ _ hjk']
+
+theorem Gm_eq_gram3 (p : Fin 4 → E) (j k : Fin 3) :
+    Gm p j k = gram3 (fun a b => dist (p a) (p b) ^ 2) j k := by
+  unfold Gm gram3 ev
+  beta_reduce
+  split_ifs with h
+  · subst h
+    rw [real_inner_self_eq_norm_sq, dist_comm, dist_eq_norm]
+  · have h1 := norm_sub_sq_real (p j.succ - p 0) (p k.succ - p 0)
+    have h2 : (p j.succ - p 0) - (p k.succ - p 0) = p j.succ - p k.succ := by abel
+    rw [h2] at h1
+    simp only [dist_eq_norm]
+    rw [norm_sub_rev (p 0) (p j.succ), norm_sub_rev (p 0) (p k.succ)]
+    linarith
+
+/-- The Gram matrix of the configuration is Σ_v β_v E_v. -/
+theorem Gm_decomp (p : Fin 4 → E) (D : ℝ) (hD : D ≠ 0) (j k : Fin 3) :
+    Gm p j k = ∑ v, bary p D v * vert3 D v j k := by
+  rw [Gm_eq_gram3]
+  unfold vert3
+  rw [← gram3_lin]
+  exact gram3_congr _ _ (fun a b hab => (q_decomp4 p D hD a b hab).symm) j k
+
+/-- At each vertex, Σ_{a<b} w_a w_b q^v_ab ≤ r_v (Σ w = 1). -/
+theorem vert_r_bound (w : Fin 4 → ℝ) (hw1 : ∑ a, w a = 1) (D : ℝ) (hD0 : 0 ≤ D) (hD1 : D ≤ 1)
+    (v : Fin 7) : ∑ k, w (pa6 k) * w (pb6 k) * qv4 D v (pa6 k) (pb6 k) ≤ rvert D v := by
+  have hc := csum4 w hw1
+  have hpm : ∀ k k' : Fin 6, ((pa6 k = pa6 k' ∧ pb6 k = pb6 k') ∨ (pa6 k = pb6 k' ∧ pb6 k = pa6 k')) ↔
+      k = k' := by decide
+  refine Fin.cases ?_ (fun k' => ?_) v
+  · have h := sumsq4 w hw1
+    have hr0 : rvert D 0 = 3/8 := by simp [rvert]
+    simp only [qv4_zero, mul_one]
+    rw [hc, hr0]
+    linarith
+  · have hb := poly_pair4 w hw1 k' D hD0 hD1
+    have hrk : rvert D k'.succ = (3 + D) / (4 * (2 + D)) := by simp [rvert, Fin.succ_ne_zero]
+    have e : ∑ k, w (pa6 k) * w (pb6 k) * qv4 D k'.succ (pa6 k) (pb6 k)
+        = ∑ k, w (pa6 k) * w (pb6 k) - D * (w (pa6 k') * w (pb6 k')) := by
+      simp only [qv4_succ, hpm]
+      have h1 : ∀ k, w (pa6 k) * w (pb6 k) * (if k = k' then 1 - D else 1)
+          = w (pa6 k) * w (pb6 k) - (if k = k' then D * (w (pa6 k) * w (pb6 k)) else 0) := fun k => by
+        split_ifs <;> ring
+      simp only [h1, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    rw [e, hc, hrk]
+    rw [le_div_iff₀ (by linarith)]
+    linarith
+
+/-- r ≤ Σ_v β_v r_v. -/
+theorem r_le_bary (p : Fin 4 → E) (w : Fin 4 → ℝ) (o : E) (r D : ℝ) (hr : ∀ a, dist (p a) o ^ 2 = r)
+    (hd : ∀ a b, dist (p a) (p b) ≤ 1) (hw1 : ∑ a, w a = 1) (ho : ∑ a, w a • p a = o)
+    (hD0 : 0 < D) (hD1 : D ≤ 1) (hT : ∑ k, sv p k ≤ D) : r ≤ ∑ v, bary p D v * rvert D v := by
+  have hJ := jung_pairs4 p w o r hr hw1 ho
+  have hpair : ∀ k : Fin 6, pa6 k ≠ pb6 k := by decide
+  have e : r = ∑ v, bary p D v * ∑ k, w (pa6 k) * w (pb6 k) * qv4 D v (pa6 k) (pb6 k) := by
+    rw [hJ]
+    have h1 : ∀ k, dist (p (pa6 k)) (p (pb6 k)) ^ 2 = ∑ v, bary p D v * qv4 D v (pa6 k) (pb6 k) :=
+      fun k => (q_decomp4 p D hD0.ne' (pa6 k) (pb6 k) (hpair k)).symm
+    simp only [h1, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun v _ => Finset.sum_congr rfl fun k _ => by ring
+  rw [e]
+  exact Finset.sum_le_sum fun v _ =>
+    mul_le_mul_of_nonneg_left (vert_r_bound w hw1 D hD0.le hD1 v) (bary_nonneg p D hd hD0 hT v)
+
+/-! ## 7. The bound Gb: affine in (Gram, r), monotone in r, homogeneous -/
+
+theorem Gb_bary (β : Fin 7 → ℝ) (hβ : ∑ v, β v = 1) (M : Fin 7 → Fin 3 → Fin 3 → ℝ) (rv : Fin 7 → ℝ)
+    (zt zb : ℝ) (d : Fin 3 → ℝ) (dz : ℝ) (θ : Fin 5 → ℝ) (ν : Fin 3 → ℝ) (μt μb : ℝ) :
+    Gb (fun j l => ∑ v, β v * M v j l) (∑ v, β v * rv v) zt zb d dz θ ν μt μb
+      = ∑ v, β v * Gb (M v) (rv v) zt zb d dz θ ν μt μb := by
+  unfold Gb
+  rw [qf3_sum]
+  simp only [div_eq_mul_inv, Fin.sum_univ_seven, Fin.sum_univ_three] at hβ ⊢
+  linear_combination (-((dz - μt + μb) ^ 2 * (4 * ∑ k, θ k)⁻¹ + th' θ + μt * zt - μb * zb)) * hβ
+
+theorem Gb_mono_r (M : Fin 3 → Fin 3 → ℝ) (r r' zt zb : ℝ) (d : Fin 3 → ℝ) (dz : ℝ) (θ : Fin 5 → ℝ)
+    (ν : Fin 3 → ℝ) (μt μb : ℝ) (hθ : ∀ k, 0 ≤ θ k) (hrr : r ≤ r') :
+    Gb M r zt zb d dz θ ν μt μb ≤ Gb M r' zt zb d dz θ ν μt μb := by
+  have hdiff : Gb M r' zt zb d dz θ ν μt μb - Gb M r zt zb d dz θ ν μt μb
+      = (r' - r) * (4 * th' θ ^ 2 / (4 * ∑ k, θ k) + θ 0 - th' θ) := by
+    unfold Gb; ring
+  have hsum : ∑ k, θ k = θ 0 + th' θ := by simp [Fin.sum_univ_five, th']; ring
+  have hcoef : 0 ≤ 4 * th' θ ^ 2 / (4 * ∑ k, θ k) + θ 0 - th' θ := by
+    rcases (Finset.sum_nonneg fun k _ => hθ k : 0 ≤ ∑ k, θ k).lt_or_eq with hpos | hz
+    · rw [hsum] at hpos ⊢
+      have hne : θ 0 + th' θ ≠ 0 := hpos.ne'
+      have e : 4 * th' θ ^ 2 / (4 * (θ 0 + th' θ)) + θ 0 - th' θ = θ 0 ^ 2 / (θ 0 + th' θ) := by
+        field_simp
+        ring
+      rw [e]
+      exact div_nonneg (sq_nonneg _) hpos.le
+    · have hθz : ∀ k, θ k = 0 := fun k =>
+        (Finset.sum_eq_zero_iff_of_nonneg (fun k _ => hθ k)).mp hz.symm k (Finset.mem_univ k)
+      simp [th', hθz]
+  nlinarith [mul_nonneg (sub_nonneg.mpr hrr) hcoef]
+
+theorem Gb_smul (M : Fin 3 → Fin 3 → ℝ) (r zt zb : ℝ) (d : Fin 3 → ℝ) (dz : ℝ) (θ : Fin 5 → ℝ)
+    (ν : Fin 3 → ℝ) (μt μb t : ℝ) (ht : 0 < t) :
+    Gb M r zt zb (fun j => t * d j) (t * dz) (fun k => t * θ k) (fun j => t * ν j) (t * μt) (t * μb)
+      = t * Gb M r zt zb d dz θ ν μt μb := by
+  have ht0 : t ≠ 0 := ht.ne'
+  by_cases hz : ∑ k, θ k = 0
+  · have hz' : ∑ k, t * θ k = 0 := by rw [← Finset.mul_sum, hz, mul_zero]
+    simp only [Gb, hz, hz', mul_zero, div_zero, zero_add, wv, th', Fin.sum_univ_three, qf3]
+    ring
+  · have hz' : ∑ k, t * θ k = t * ∑ k, θ k := by rw [Finset.mul_sum]
+    simp only [Gb, hz', wv, th', Fin.sum_univ_three, qf3]
+    field_simp
+
+end L6

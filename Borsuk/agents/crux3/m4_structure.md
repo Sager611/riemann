@@ -1,0 +1,118 @@
+# crux3 — structure of the four-contact regime below T4 (m = 4, r ∈ [0.3, 0.369))
+
+Labels: **proved** (argument here), **numerical** (SLSQP / sampled CEGAR; UNSAT on a finite sample is an exact-able lower bound).
+Notation: contacts q_1..q_4 on S(0, R), r = R², spanning H = e_4^⊥, 0 = Σ λ_i q_i (λ_i > 0); Ω₄ = B(0,R) ∩ ⋂ B(q_i,1) ∩ {x_4 ≤ ½}
+(frame orientation as in T4). A *contacts-only rule* is a cover of Ω₄ by 5 closed parts of diameter < 1 (β₅(Ω₄) < 1).
+
+## A. T4's rule family dies in the whole band (numerical; capscan4.py, conescan4.py)
+Best cap height C for deep cap {x_4 ≤ C} + four Voronoi cylinders (T4's rule), max part diameter:
+
+| configuration | 0.30 | 0.31 | 0.32 | 0.33 | 0.34 | 0.35 | 0.36 |
+|---|---|---|---|---|---|---|---|
+| regular tetrahedron (edges² = 8r/3) | 1.002 | 1.014 | 1.026 | 1.037 | 1.026 | 1.012 | 0.9945 |
+| light-contact pyramid λ_4 = 0.05 | 1.016 | | 1.037 | 1.045 | | | |
+| light-contact pyramid λ_4 = 0.15 | 1.007 | | 1.036 | 1.038 | | | |
+| short-edge vertex (five unit edges) | | | | | | | 1.030 (crux) |
+
+Variants at the regular r = 0.33 configuration: top cap + 4 lower sectors 1.039 (aligned) / 1.052 (anti-aligned); 5-cone partitions
+from an apex on the e_4 axis (four orientations, tilt 0–30°) ≥ 1.042; constant-width slab {t − 1 ≤ x_4 ≤ t} gives 1.0245 at t = 1 − R
+but nothing at t = ½ (the worst case), so a frame-dependent cap height does not rescue T4.
+Bottleneck: rim points near the circumsphere at the six edge-midpoint directions ±m̂_ij (lens vertices: distance 1 from the two
+opposite contacts). They carry both the cap's worst pair (antipodal rims, 1.037) and the cylinders' worst pair (rim to top, 1.034).
+
+## B. Symmetric rules are dead; good rules single out one contact (numerical, beta5sym.py; AWS sym1, sym2)
+Sampled β₅ restricted to colourings equivariant under a group G of symmetries of the regular configuration, natural action
+(one invariant class, the other four permuted like the contacts), CEGAR + CaDiCaL, 7k representatives (orbit-closed):
+
+| G (acting on the regular tetrahedron) | r = 0.32 | r = 0.33 | r = 1/3 |
+|---|---|---|---|
+| none (plain β₅, 9.4k samples) | [0.96, 0.98] | [0.98, 1.0] | ≥ 0.97 |
+| S₄ = T_d (full symmetry) | [1.01, 1.02] | [1.02, 1.04] | [1.02, 1.03]; **≥ 1.009 certified** |
+| A₄ (rotations only) | [1.01, 1.02] | ≥ 1.02 | |
+| V₄ (three half-turns) | [1.01, 1.02] | ≥ 1.02 | |
+| C₃ (rotations about one contact axis) | **[0.97, 0.98]** | **[0.98, 0.99]** | **[0.98, 0.99]** |
+
+**Certificate C1 (certified: kissat UNSAT + drat-trim "s VERIFIED", independently re-checked).** r = 1/3, contacts
+q_i = ⅓(±1, ±1, ±1) (even sign patterns), Ω₄ = B(0, 1/√3) ∩ ⋂ B(q_i, 1) ∩ {x_4 ≤ ½}, G = T_d (24 signed permutation matrices).
+316 rational points of Ω₄ (exact integer membership check), orbit G·X of 7,584 points, 101,794 far triples |x_a − g x_b| ≥ 1.009,
+CNF 1,580 variables / 181,648 clauses: no colouring with c_a ≠ σ_g(c_b) on far triples (σ_g fixes colour 0, permutes 1..4 like
+the contacts). Hence **every closed cover C_0..C_4 of Ω₄ with gC_0 = C_0, gC_{1+i} = C_{1+π_g(i)} (g ∈ T_d) has a part of diameter
+≥ 1.009.** Proof of the reduction: pick c_a with x_a ∈ C_{c_a}; then g x_a ∈ C_{σ_g(c_a)}, so a far pair in one part is excluded only
+if c_a ≠ σ_g(c_b) for every far triple. Files: symcert.py, symcert_check.py, cert/sym_third_1009.{json,cnf,drat}
+(core from beta5sym.py on AWS, aws/symcore_third_unsat_1.01.npy). Consequence: a contacts-only rule defined intrinsically (equivariant
+under isometries AND relabelling of the contacts, like T4's deep cap + Voronoi cylinders) is T_d-equivariant at this configuration,
+so it has a part of diameter > 1; a connected part then contains a unit pair x, y, and {q_1..q_4, x, y} is a diameter-1 set with
+smallest enclosing ball B(0,R) (¼Σ|q_i − z|² = R² + |z|²) and max x_4 ≤ ½ on which the rule (applied with these contacts) fails.
+Working rule families must break the contact symmetry (choose a face) near r = 1/3. Review (fresh reviewer, ≈07:05 UTC):
+certificate logic NO GAPS (no stabiliser assumption needed; a ≤ b suffices; σ homomorphism); consequence needs spatial
+equivariance (wording fixed); the count "orbit points = 24n" is bookkeeping only.
+
+So every V₄-equivariant contacts-only partition (natural action; this contains T4's cap rule, top-cap rules, axis-apex cone
+partitions and all their symmetric deformations) has a part of diameter ≥ 1.01 at r = 0.32 (UNSAT on a finite orbit-closed
+sample; exact-able), while partitions with one distinguished contact reach ≤ 0.98 like the unrestricted optimum.
+Shape of the C₃ colouring (col_c3map.py; cylindrical coordinates ρ along the face normal towards the distinguished contact q_s,
+φ around it, z = x_4): two **b-caps** T (top) and B (bottom) cover the side of q_s, split at height ≈ 0.02; away from q_s the three
+face contacts get **twisted sectors** in φ (boundaries ≈ 15° past each contact; each sector contains its contact and the rim of one
+face edge), spanning heights −0.51..0.45; T, B keep only the extreme top/bottom there. This is a type-3 partition of the face
+q_1q_2q_3 (3 contact sectors + b-sectors of its normal plane span(n, e_4)) with the fourth contact absorbed by the b-caps.
+Planar version (facerule4.py: T, B = wedges with apex in the b-plane, three φ-sectors): best 1.030 at r = 0.32 (Nelder–Mead,
+5 parameters, 3 starts); a 5-function linear (power-diagram) fit of the C₃ colouring reaches only 88.6 % accuracy (cells 1.054,
+1.044, 1.0007): the good partitions have curved b-caps and twisted sectors; a certifiable face rule needs more pieces.
+At the short-edge vertex r = 0.36 the planar face rule is worse than T4's cap rule (1.051–1.072 vs 1.030); there the sampled
+colourings have a bottom class (cap-like), at 0.34–0.355 a top class.
+
+## C. The short-edge family is the lifted type-3 crux (proved; reviewer ≈07:05 UTC: NO GAPS)
+Short-edge vertex (five unit edges, short edge q_3q_4; the extremal configurations of crux's defect simplex). Faces q_1q_2q_3 and
+q_1q_2q_4 are unit equilateral triangles (circumradius 1/√3); 0 is equidistant from their vertices, so it projects to the
+circumcentre and lies at height h = √(r − 1/3) above the face plane; q_4 is the mirror image of q_3 in the plane span(0, q_1, q_2)
+(both are the two points of S(0,R) ∩ H at distance 1 from q_1, q_2), and |q_3 − q_4|² = 1 − d₄(r) = 36h²/(1 + 12h²).
+So the family is (unit triangle, centre lifted by h, mirrored fourth contact), h ∈ (0, 0.188) for r ∈ (1/3, 0.369); h = 0 is the
+type-3 crux (crux/cex4). Sampled β₅ along the family: ≈ [0.99, 1.002] at h = 0 (cex4/crux), [0.98, 0.99] at h = 0.082–0.147
+(r 0.34–0.355), [0.97, 0.98] at h = 0.163 (0.36), [0.96, 0.97] at h = 0.178 (0.365) — the crux is the hard end; difficulty decreases
+smoothly with h, and T4 takes over at h = 0.188.
+Every type-4 configuration is a lifted triangle in four ways (any face; h = λ_s · dist(q_s, face plane)); the regular one has h = R/3.
+
+## D. Lens-vertex pairs defeat Theorem L as well (proved; reviewer ≈07:05 UTC: NO GAPS)
+If x ∈ K (K of constant width 1) has |x − q_k| = |x − q_l| = 1, then x − q_k, x − q_l ∈ N(x), so diam N(x) ≥ 2 arcsin(|q_k − q_l|/2)
+(55.9° at the regular r = 0.33). An antipodal pair of such lens vertices at unit distance has ρ(x) + ρ(x′) ≥ 55.9° > Θ = 48.19°:
+Theorem L (L10) and T4's cap rule fail on the same sets. Exact picture at the regular r = 1/3: the lens vertices of (q_k, q_l) are the
+circle ½m̂_ij + (1/(2√3))(cos ψ n̂_ij + sin ψ e_4); antipodal lens vertices are at distance 1 exactly at ψ = ±90° (heights ±1/(2√3)).
+
+## E. The regular configuration at r = 1/3 is a second crux (exact instance)
+Contacts q_i = ⅓ s_i, s_i ∈ {(1,1,1), (1,−1,−1), (−1,1,−1), (−1,−1,1)} (x_4 = 0), R = 1/√3, frame x_4 ≤ ½ (file out/inst4_reg_third.json).
+**w-coordinates (proved, elementary):** for x = (y, z), w(x) = (w_1..w_4, z) with w_j = (1 + 3⟨y, s_j⟩)/6 = ⅔ μ_j (μ = barycentric coordinates
+of y w.r.t. the q_j; Σ_j w_j = ⅔). Since Σ s_j = 0 and Σ s_j s_jᵀ = 4I:
+|x − x′|² = |w − w′|², |x|² = |w|² − 1/9, |x − q_i|² = |w − ⅔e_i|², so
+Ω₄ = {w : Σ_{j≤4} w_j = ⅔, |w|² ≤ 4/9, w_i ≥ ¾(|w|² − 5/9) (i ≤ 4), w_5 ≤ ½}, contacts w(q_i) = ⅔e_i.
+- Diametral pairs subtend ≥ 120° at 0 (cos ≤ (2r − 1)/(2r) = −½), equality iff both lie on the circumsphere |w| = ⅔; there, unit
+  pair ⟺ ⟨w, w′⟩ = −1/18. Sphere partners of q_i: S_i = {|w| = ⅔, w_i = −1/12}. Lens vertices of (q_k, q_l): the circle
+  {|w| = ⅔, w_k = w_l = −1/12}; antipodal lens vertices are unit only at w_i = w_j = 5/12, z = ±1/(2√3) (same sign).
+- numerical: sampled β₅ ∈ [0.98, 0.99] (UNSAT 0.98 with 2,705 points, COL 0.99): fixed contacts-only rules have ≤ 1–2 % room,
+  comparable to the type-3 crux ([0.99, ≈1.002], cex4/crux). Certified lower bound: plaincert run (symcert.py, GROUP=trivial,
+  T = 0.979) — see STATUS.
+- certified: T_d-equivariant covers ≥ 1.009 (C1 above); numerical: C₃ face covers ≤ 0.99.
+So m = 4 has its own near-critical point at r = 1/3, far from degeneracy: the band near 1/3 is hard for every contact type.
+Sampled β₅ across the four-contact configurations at r = 1/3 exactly (mk_third.py; AWS b5third):
+
+| configuration at r = 1/3 | β₅ (sampled) |
+|---|---|
+| regular (edges² 8/9) | [0.98, 0.99] |
+| five edges² 0.99, sixth 0.115 (near the short-edge limit = type-3 crux) | [0.98, 0.99] |
+| five edges² 0.97, sixth 0.320 | [0.98, 0.99] |
+| five edges² 0.95 / 0.92, sixth 0.496 / 0.712 | ≥ 0.97 (running) |
+| light-contact pyramids λ₄ = 0.04 / 0.08 / 0.15 | [0.97, 0.98] |
+| limit: type-3 crux (cex4/crux) | [0.99, ≈1.002] |
+
+No four-contact configuration tested exceeds 0.99: fixed partitions plausibly exist on the whole m = 4 slice r = 1/3, with
+1–3 % room, shrinking to the type-3 crux at the degenerate boundary. Simple explicit families stay far above (planar face rules
+with 3 upper sectors + split bottom: 1.042 at the regular r = 1/3, facerule4.py MODE=2), so the bottleneck is rule extraction
+(and certification), not existence.
+
+## Reading
+- "Reduce m = 4 to other types": true at the level of rule shape, not as a black-box reduction. Good m = 4 partitions are face
+  (type-3) partitions; the short-edge family is the h-deformation of the type-3 crux. Recommendation: formulate the type-3 rules
+  for a lifted triangle (centre at height h ≥ 0 over the contact plane, plus the extra contact's ball) — one lemma family for
+  m = 3 and m = 4.
+- NOGO (numerical, exact-able): symmetric contact rules for m = 4 (cap/top-cap/axis cones and any V₄-equivariant deformation) at
+  r ∈ [0.32, 0.33]; T4's rule family below 0.355 (regular) / 0.3685 (short-edge).
+- Room: contacts-only partitions exist on samples with 1–4 % room everywhere tested (β₅ ≤ 0.97–0.99), except at the type-3 crux limit.

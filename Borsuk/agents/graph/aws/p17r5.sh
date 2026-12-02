@@ -1,0 +1,1 @@
+mkdir -p Borsuk/agents/graph/aws/p17 && $PY Borsuk/agents/graph/code/p17_real.py 17 1,2,4,8 4 5400 105 Borsuk/agents/graph/aws/p17/p17r5.json 2> Borsuk/agents/graph/aws/p17/p17r5.err

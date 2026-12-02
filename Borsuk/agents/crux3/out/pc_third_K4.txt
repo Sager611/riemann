@@ -1,0 +1,2 @@
+round 0  samples 6000  continuum class diams [1.0348, 1.0213, 1.0135, 1.0222, 1.0316]  max 1.03483  witnesses 144  (37 s)
+round 1  samples 6333  continuum class diams [1.0197, 1.0172, 1.0199, 1.0233, 1.0305]  max 1.03049  witnesses 96  (76 s)

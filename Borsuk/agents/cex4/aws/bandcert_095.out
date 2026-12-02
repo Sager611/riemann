@@ -1,1 +1,5 @@
 {"N": 392, "band_candidates": 8015, "exact_band_edges": 8004}
+core size 391
+core size 391
+core size 391
+{"instance": "crux PAIR.md (Q(sqrt3) contacts, R^2 = 1/3)", "frame": "fr", "T2": "9024999/10000000", "T": 0.9499999473684196, "band": "[sqrt(T2), 1]", "N_all": 392, "N_core": 391, "band_edges_core": 7991, "kissat_rc": 20, "drat_trim": ["s VERIFIED"], "core_contacts": [0, 1, 2]}

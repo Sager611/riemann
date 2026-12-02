@@ -1,0 +1,19 @@
+/home/ec2-user/riemann/Borsuk/agents/graph/code/p17_lasserre.py:25: FutureWarning: 
+    You didn't specify the order of the reshape expression. The default order
+    used in CVXPY is Fortran ('F') order. This default will change to match NumPy's
+    default order ('C') in a future version of CVXPY.
+    To suppress this warning, please specify the order explicitly.
+    
+  T = cp.bmat([[np.ones((1, 1)), cp.reshape(y, (1, m))], [cp.reshape(y, (m, 1)), Z]])
+/home/ec2-user/riemann/Borsuk/agents/graph/code/p17_lasserre.py:55: UserWarning: Constraint #2 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob = cp.Problem(cp.Minimize(0), cons)
+/home/ec2-user/riemann/Borsuk/agents/graph/code/p17_lasserre.py:55: UserWarning: Constraint #3 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob = cp.Problem(cp.Minimize(0), cons)
+{"built_sec": 7.7, "pairs": 136, "nonedges": 68}
+/home/ec2-user/riemann/Borsuk/agents/graph/code/p17_lasserre.py:58: UserWarning: Constraint #2 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=SOLVER, verbose=False)
+/home/ec2-user/riemann/Borsuk/agents/graph/code/p17_lasserre.py:58: UserWarning: Constraint #3 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=SOLVER, verbose=False)
+/home/ec2-user/riemann/Borsuk/agents/graph/code/p17_lasserre.py:58: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=SOLVER, verbose=False)
+{"status": "optimal_inaccurate", "sec": 689.2}

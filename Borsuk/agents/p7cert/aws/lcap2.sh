@@ -1,0 +1,1 @@
+mkdir -p Borsuk/agents/p7cert/aws/t5lc2; bash Borsuk/agents/p7cert/aws_jobs.sh Borsuk/agents/p7cert/jobs_lcap2.txt 12

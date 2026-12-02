@@ -1,0 +1,1 @@
+$PY -m pip install --quiet sympy 2>&1 | tail -1; mkdir -p Borsuk/agents/graph/aws/cert && $PY Borsuk/agents/graph/code/p17_dual.py 17 1,2,4,8 4 1e-4 CLARABEL Borsuk/agents/graph/aws/cert/p17_dual_e4.npz

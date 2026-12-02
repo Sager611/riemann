@@ -1,0 +1,1 @@
+bash Borsuk/agents/crux/aws_x3.sh

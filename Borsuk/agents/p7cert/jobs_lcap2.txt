@@ -1,0 +1,24 @@
+RULE=lcapo:-0.21 WREG=TDM:0.45 NOWIT=1 LENS=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 24 81 1 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=mcap:-0.21 WREG=TDM:0.45 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 24 81 1 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=lcapo:-0.21 WREG=TDM:0.45 NOWIT=1 LENS=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 24 81 4 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=mcap:-0.21 WREG=TDM:0.45 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 24 81 4 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=lcapo:-0.21 WREG=TDM:0.45 NOWIT=1 LENS=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 24 81 5 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=mcap:-0.21 WREG=TDM:0.45 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 24 81 5 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=lcapo:-0.23 WREG=TDM:0.45 NOWIT=1 LENS=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 24 81 1 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=mcap:-0.23 WREG=TDM:0.45 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 24 81 1 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=lcapo:-0.23 WREG=TDM:0.45 NOWIT=1 LENS=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 24 81 4 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=mcap:-0.23 WREG=TDM:0.45 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 24 81 4 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=lcapo:-0.23 WREG=TDM:0.45 NOWIT=1 LENS=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 24 81 5 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=mcap:-0.23 WREG=TDM:0.45 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 24 81 5 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=lcapo:-0.21 WREG=TDM:0.45 NOWIT=1 LENS=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 24 81 1 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=mcap:-0.21 WREG=TDM:0.45 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 24 81 1 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=lcapo:-0.21 WREG=TDM:0.45 NOWIT=1 LENS=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 24 81 4 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=mcap:-0.21 WREG=TDM:0.45 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 24 81 4 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=lcapo:-0.21 WREG=TDM:0.45 NOWIT=1 LENS=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 24 81 5 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=mcap:-0.21 WREG=TDM:0.45 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 24 81 5 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=lcapo:-0.23 WREG=TDM:0.45 NOWIT=1 LENS=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 24 81 1 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=mcap:-0.23 WREG=TDM:0.45 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 24 81 1 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=lcapo:-0.23 WREG=TDM:0.45 NOWIT=1 LENS=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 24 81 4 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=mcap:-0.23 WREG=TDM:0.45 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 24 81 4 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=lcapo:-0.23 WREG=TDM:0.45 NOWIT=1 LENS=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 24 81 5 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null
+RULE=mcap:-0.23 WREG=TDM:0.45 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5lc2 $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 24 81 5 1 1 >> Borsuk/agents/p7cert/aws/lcap2.jsonl 2>/dev/null

@@ -1,0 +1,7 @@
+# lake env lean Borsuk/agents/lean4/p7lean/P7Pow_3795.lean (2026-12-02 06:56 UTC), 4268 s (niced, machine load 10-15), peak 3.2 GB; 0 errors, no sorry; assembled by assemble_pow.py (r0 = 759/2000, beta = 1/4, D = 205/277, coverP_3795) from header_pow.txt + lean5/P7Red.lean body + pow_red.txt + check_defs/check_pow/sound1/sound2/sound_pow + certificate cert_pow_759_2000.txt (92,184 leaves = facet 0 by gen_pow.py + sym_expand.py)
+'P7Chk.coverP_3795' depends on axioms: [propext, Classical.choice, Quot.sound, P7Chk.certP_ok._native.native_decide.ax_1_1]
+'P7Chk.Tmat_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P7Red.P7Pow_of_dirGoodP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P7Red.dirGoodP_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P7Pow_final' depends on axioms: [propext, Classical.choice, Quot.sound, P7Chk.certP_ok._native.native_decide.ax_1_1]
+# P7Pow_final : P7Red.P7Pow (759 / 2000) (1 / 4)

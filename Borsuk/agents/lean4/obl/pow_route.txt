@@ -1,0 +1,61 @@
+
+/-! # Power-cell route (agent lean4, Interface v2): O5' = P7Pow r₀ β in place of O5 = P7Cell r₀ -/
+
+namespace Settle4
+
+/-- D_a = Σ_b (1 - |p_a - p_b|²) (text identical to P7Red.Dp). -/
+noncomputable def Dp (p : Fin 5 → E) (a : Fin 5) : ℝ := ∑ b, if b = a then 0 else 1 - dist (p a) (p b) ^ 2
+/-- Power cell of p_i with weights β·D_a, cut by the unit balls around all contacts (= P7Red.powerCell). -/
+def powerCell (β : ℝ) (p : Fin 5 → E) (i : Fin 5) : Set E :=
+  {x | ∀ j, dist x (p i) ^ 2 - β * Dp p i ≤ dist x (p j) ^ 2 - β * Dp p j ∧ dist x (p j) ≤ 1}
+/-- **O5'** (power cells; agent p7cert: certified for (r₀, β) = (759/2000, 1/4); = P7Red.P7Pow). -/
+def P7Pow (r₀ β : ℝ) : Prop := ∀ (p : Fin 5 → E) (w : Fin 5 → ℝ) (o : E) (r : ℝ),
+  (∀ a, dist (p a) o ^ 2 = r) → (∀ a b, dist (p a) (p b) ≤ 1) → (∀ a, 0 < w a) → ∑ a, w a = 1 →
+  ∑ a, w a • p a = o → r₀ ≤ r → ∀ i, Metric.diam (powerCell β p i) < 1
+
+/-- The power cells are bounded, so P7Pow is not satisfied by the junk value diam = 0. -/
+theorem powerCell_bounded (β : ℝ) (p : Fin 5 → E) (i : Fin 5) : Bornology.IsBounded (powerCell β p i) :=
+  Metric.isBounded_closedBall.subset fun _ hx => Metric.mem_closedBall.mpr (hx i).2
+
+/-- **O6'.** If r = R² ≥ r₀ > 3/8, the five power cells split K (given O3a and O5'). -/
+theorem high_regime_pow (r₀ β : ℝ) (h38 : 3/8 < r₀) (hC : CenterInHull) (hP : P7Pow r₀ β) (K : Set E)
+    (hK : IsCompact K) (hd : Metric.diam K ≤ 1) (c : E) (R : ℝ) (hmin : IsMinBall K c R)
+    (hR : r₀ ≤ R ^ 2) : Splits K := by
+  obtain ⟨p, w, hpK, hpc, hw, hw1, hwc⟩ := five_contacts hC K hK hd c R hmin (by linarith)
+  have hpd : ∀ x ∈ K, ∀ j, dist x (p j) ≤ 1 := fun x hx j =>
+    (Metric.dist_le_diam_of_mem hK.isBounded hx (hpK j)).trans hd
+  have hcell := hP p w c (R ^ 2) (fun a => by rw [hpc a]) (fun a b => hpd _ (hpK a) b) hw hw1 hwc hR
+  refine ⟨fun i => {x | ∀ j, dist x (p i) ^ 2 - β * Dp p i ≤ dist x (p j) ^ 2 - β * Dp p j},
+    fun x _ => ?_, fun i => ?_⟩
+  · obtain ⟨i, hi⟩ := Finite.exists_min (fun i => dist x (p i) ^ 2 - β * Dp p i)
+    exact Set.mem_iUnion.mpr ⟨i, hi⟩
+  · refine lt_of_le_of_lt (Metric.diam_mono ?_ (powerCell_bounded β p i)) (hcell i)
+    rintro x ⟨hxA, hxK⟩ j
+    exact ⟨hxA j, hpd x hxK j⟩
+
+/-- The normalised statement from the regime obligations, power-cell version. -/
+theorem norm_of_obligations_pow (r₀ β : ℝ) (h38 : 3/8 < r₀) (hC : CenterInHull) (hP : P7Pow r₀ β)
+    (h4 : Mid4) (h5 : Mid5 r₀) : Borsuk4Norm := by
+  intro K hK hd
+  rcases K.eq_empty_or_nonempty with rfl | hne
+  · exact ⟨fun _ => ∅, Set.empty_subset _, fun i => by simp⟩
+  rcases hd.lt_or_eq with hlt | heq
+  · exact ⟨fun _ => Set.univ, fun x _ => Set.mem_iUnion.mpr ⟨0, Set.mem_univ x⟩,
+      fun i => by rw [Set.univ_inter]; exact hlt⟩
+  obtain ⟨c, R, hmin⟩ := exists_minBall K hK hne
+  by_cases hlow : R ^ 2 < 3/10
+  · exact Cone.low_regime K c R hmin.1 hlow
+  by_cases hhigh : r₀ ≤ R ^ 2
+  · exact high_regime_pow r₀ β h38 hC hP K hK hd c R hmin hhigh
+  rw [not_lt] at hlow
+  rw [not_le] at hhigh
+  by_cases h3 : R ^ 2 ≤ 3/8
+  · exact h4 K hK heq c R hmin hlow h3
+  · exact h5 K hK heq c R hmin (not_le.mp h3) hhigh
+
+/-- **Borsuk(4) from O5' (power cells) and O7** (O3a is proved: centerInHull). -/
+theorem borsuk4_of_P7Pow_mid (r₀ β : ℝ) (h38 : 3/8 < r₀) (hP : P7Pow r₀ β) (h4 : Mid4) (h5 : Mid5 r₀) :
+    Borsuk4 :=
+  borsuk4_of_norm (norm_of_obligations_pow r₀ β h38 centerInHull hP h4 h5)
+
+end Settle4

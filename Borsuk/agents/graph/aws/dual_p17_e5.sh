@@ -1,0 +1,1 @@
+mkdir -p Borsuk/agents/graph/aws/cert && $PY Borsuk/agents/graph/code/p17_dual.py 17 1,2,4,8 4 1e-5 CLARABEL Borsuk/agents/graph/aws/cert/p17_dual_e5.npz

@@ -1,0 +1,6 @@
+echo "0.371094 0.0645751953125 -0.265625 0.5 0.00390625 3000000 0 -0.0859375 -0.078125" | Borsuk/agents/p7cert/aws/t4h_rerun/t4vert > Borsuk/agents/p7cert/aws/t4hP/N_-88_-80_C-0.265625.out 2>&1
+echo "0.371094 0.0645751953125 -0.2734375 0.5 0.00390625 3000000 0 -0.0859375 -0.078125" | Borsuk/agents/p7cert/aws/t4h_rerun/t4vert > Borsuk/agents/p7cert/aws/t4hP/N_-88_-80_C-0.2734375.out 2>&1
+echo "0.371094 0.0645751953125 -0.28125 0.5 0.00390625 3000000 0 -0.0859375 -0.078125" | Borsuk/agents/p7cert/aws/t4h_rerun/t4vert > Borsuk/agents/p7cert/aws/t4hP/N_-88_-80_C-0.28125.out 2>&1
+echo "0.371094 0.0645751953125 -0.2734375 0.5 0.00390625 3000000 0 -0.09375 -0.0859375" | Borsuk/agents/p7cert/aws/t4h_rerun/t4vert > Borsuk/agents/p7cert/aws/t4hP/N_-96_-88_C-0.2734375.out 2>&1
+echo "0.371094 0.0645751953125 -0.28125 0.5 0.00390625 3000000 0 -0.09375 -0.0859375" | Borsuk/agents/p7cert/aws/t4h_rerun/t4vert > Borsuk/agents/p7cert/aws/t4hP/N_-96_-88_C-0.28125.out 2>&1
+echo "0.371094 0.0645751953125 -0.2890625 0.5 0.00390625 3000000 0 -0.09375 -0.0859375" | Borsuk/agents/p7cert/aws/t4h_rerun/t4vert > Borsuk/agents/p7cert/aws/t4hP/N_-96_-88_C-0.2890625.out 2>&1

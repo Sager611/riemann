@@ -1,0 +1,232 @@
+
+/-! # T4Chk: exact checker for the T4 direction certificate and its soundness (agent lean6)
+
+Certificate semantics: T4_LEAN_PLAN.md. For every face (cell, k, s) of the cube and every leaf box (centre c,
+half-widths σ on the free coordinates) the checker verifies over ℚ, at the 8 corners δ_i = T(corner_i):
+the candidate rules are valid and, for the 7 vertices v, Gb_v(δ_i; a) + Gb_v(-δ_i; b) - ⟨δ₀, δ_i⟩_v / n_v < 0
+(δ₀ = T(centre), n_v ≥ ‖δ₀‖_v). Soundness: the rules are affine in δ and Gb is convex in the rule data
+(Jensen), so the corner checks hold on the whole box. -/
+
+namespace T4Chk
+open T4Red T4Red.L6
+
+/-! ## 1. Exact data and the checker (computable, over ℚ) -/
+
+structure V3 where
+  x0 : ℚ
+  x1 : ℚ
+  x2 : ℚ
+
+/-- A point u of ℝ⁴ (cube coordinates). -/
+structure U4 where
+  x0 : ℚ
+  x1 : ℚ
+  x2 : ℚ
+  x3 : ℚ
+
+/-- A direction δ = (d₀, d₁, d₂, d_z). -/
+structure Dir where
+  d0 : ℚ
+  d1 : ℚ
+  d2 : ℚ
+  dz : ℚ
+
+/-- A symmetric 3×3 matrix (upper triangle). -/
+structure M3 where
+  a00 : ℚ
+  a01 : ℚ
+  a02 : ℚ
+  a11 : ℚ
+  a12 : ℚ
+  a22 : ℚ
+
+/-- Multiplier rule: θ constant; ν_j = k_j - f_j d_j; μt = kt + ft d_z; μb = kb - fb d_z. -/
+structure Cand where
+  t0 : ℚ
+  t1 : ℚ
+  t2 : ℚ
+  t3 : ℚ
+  t4 : ℚ
+  f0 : ℚ
+  k0 : ℚ
+  f1 : ℚ
+  k1 : ℚ
+  f2 : ℚ
+  k2 : ℚ
+  ft : ℚ
+  kt : ℚ
+  fb : ℚ
+  kb : ℚ
+
+inductive CTree where
+  | leaf (a b : Cand)
+  | node (ax : Fin 3) (l r : CTree)
+
+def Dir.neg (δ : Dir) : Dir := ⟨-δ.d0, -δ.d1, -δ.d2, -δ.dz⟩
+
+def M3.get (M : M3) : Fin 3 → Fin 3 → ℚ
+  | 0, 0 => M.a00
+  | 0, 1 => M.a01
+  | 0, 2 => M.a02
+  | 1, 0 => M.a01
+  | 1, 1 => M.a11
+  | 1, 2 => M.a12
+  | 2, 0 => M.a02
+  | 2, 1 => M.a12
+  | 2, 2 => M.a22
+
+def M3.ofFn (f : Fin 3 → Fin 3 → ℚ) : M3 := ⟨f 0 0, f 0 1, f 0 2, f 1 1, f 1 2, f 2 2⟩
+
+/-- dᵀ M d' on the d-parts. -/
+def qfQ (M : M3) (x y : Dir) : ℚ :=
+  x.d0 * (M.a00 * y.d0 + M.a01 * y.d1 + M.a02 * y.d2) +
+  x.d1 * (M.a01 * y.d0 + M.a11 * y.d1 + M.a12 * y.d2) +
+  x.d2 * (M.a02 * y.d0 + M.a12 * y.d1 + M.a22 * y.d2)
+
+/-- The Lemma D4 bound for the rule of a at direction δ (same formula as T4Red.Gb). -/
+def GbQ (M : M3) (r zt zb : ℚ) (a : Cand) (δ : Dir) : ℚ :=
+  let w : Dir := ⟨δ.d0 + (a.k0 - a.f0 * δ.d0) - 2 * a.t2, δ.d1 + (a.k1 - a.f1 * δ.d1) - 2 * a.t3,
+    δ.d2 + (a.k2 - a.f2 * δ.d2) - 2 * a.t4, 0⟩
+  let mt := a.kt + a.ft * δ.dz
+  let mb := a.kb - a.fb * δ.dz
+  let tp := a.t1 + a.t2 + a.t3 + a.t4
+  (qfQ M w w + 2 * tp * (w.d0 * M.a00 + w.d1 * M.a11 + w.d2 * M.a22) + 4 * tp ^ 2 * r
+      + (δ.dz - mt + mb) ^ 2) / (4 * (a.t0 + a.t1 + a.t2 + a.t3 + a.t4))
+    + a.t0 * r + tp * (1 - r) + mt * zt - mb * zb
+
+/-- θ ≥ 0; CAP rules have ν = 0, μb = 0; Θ > 0 or the polyhedral rule (w ≡ 0, ζ ≡ 0). -/
+def candOK (cyl : Bool) (a : Cand) : Bool :=
+  decide (0 ≤ a.t0) && decide (0 ≤ a.t1) && decide (0 ≤ a.t2) && decide (0 ≤ a.t3) && decide (0 ≤ a.t4) &&
+  (cyl || (a.f0 == 0 && a.k0 == 0 && a.f1 == 0 && a.k1 == 0 && a.f2 == 0 && a.k2 == 0 && a.fb == 0 &&
+    a.kb == 0)) &&
+  (decide (0 < a.t0 + a.t1 + a.t2 + a.t3 + a.t4) ||
+    (a.f0 == 1 && a.f1 == 1 && a.f2 == 1 && a.k0 == 2 * a.t2 && a.k1 == 2 * a.t3 && a.k2 == 2 * a.t4 &&
+      a.ft + a.fb == 1 && a.kb == a.kt))
+
+/-- The rule of a gives nonnegative ν, μt, μb at δ. -/
+def ruleOK (a : Cand) (δ : Dir) : Bool :=
+  decide (0 ≤ a.k0 - a.f0 * δ.d0) && decide (0 ≤ a.k1 - a.f1 * δ.d1) && decide (0 ≤ a.k2 - a.f2 * δ.d2) &&
+  decide (0 ≤ a.kt + a.ft * δ.dz) && decide (0 ≤ a.kb - a.fb * δ.dz)
+
+/-- Vertex data over ℚ (same case structure as T4Red.qv4 / gram3 / rvert). -/
+def qv4Q (D : ℚ) (v : Fin 7) (a b : Fin 4) : ℚ :=
+  if h : v = 0 then 1 else
+    if (a = pa6 (v.pred h) ∧ b = pb6 (v.pred h)) ∨ (a = pb6 (v.pred h) ∧ b = pa6 (v.pred h)) then 1 - D else 1
+def gram3Q (q : Fin 4 → Fin 4 → ℚ) (j k : Fin 3) : ℚ :=
+  if j = k then q 0 j.succ else (q 0 j.succ + q 0 k.succ - q j.succ k.succ) / 2
+def vert3Q (D : ℚ) (v : Fin 7) : Fin 3 → Fin 3 → ℚ := gram3Q (qv4Q D v)
+def rvQ (D : ℚ) (v : Fin 7) : ℚ := if v = 0 then 3/8 else (3 + D) / (4 * (2 + D))
+def ztQ (cyl : Bool) (C : ℚ) : ℚ := if cyl then 1/2 else C
+def zbQ (cyl : Bool) (C : ℚ) : ℚ := if cyl then C else 0
+
+/-- Rational upper bound of √N (N ≥ 0), precision 2^-64. -/
+def sqrtUp (N : ℚ) : ℚ := ((Nat.sqrt (⌈N * 4 ^ 64⌉).toNat + 1 : ℕ) : ℚ) / 2 ^ 64
+
+/-- Corner signs (bit b of the corner index ↦ free axis b). -/
+def cs0 : Fin 8 → ℚ := ![-1, 1, -1, 1, -1, 1, -1, 1]
+def cs1 : Fin 8 → ℚ := ![-1, -1, 1, 1, -1, -1, 1, 1]
+def cs2 : Fin 8 → ℚ := ![-1, -1, -1, -1, 1, 1, 1, 1]
+
+def corner (c σ : V3) (i : Fin 8) : V3 :=
+  ⟨c.x0 + cs0 i * σ.x0, c.x1 + cs1 i * σ.x1, c.x2 + cs2 i * σ.x2⟩
+
+/-- The point of the face u_k = s with free coordinates c. -/
+def insQ (k : Fin 4) (s : ℚ) (c : V3) : U4 :=
+  match k with
+  | 0 => ⟨s, c.x0, c.x1, c.x2⟩
+  | 1 => ⟨c.x0, s, c.x1, c.x2⟩
+  | 2 => ⟨c.x0, c.x1, s, c.x2⟩
+  | 3 => ⟨c.x0, c.x1, c.x2, s⟩
+
+def cL (ax : Fin 3) (c σ : V3) : V3 :=
+  match ax with
+  | 0 => ⟨c.x0 - σ.x0 / 2, c.x1, c.x2⟩
+  | 1 => ⟨c.x0, c.x1 - σ.x1 / 2, c.x2⟩
+  | 2 => ⟨c.x0, c.x1, c.x2 - σ.x2 / 2⟩
+def cR (ax : Fin 3) (c σ : V3) : V3 :=
+  match ax with
+  | 0 => ⟨c.x0 + σ.x0 / 2, c.x1, c.x2⟩
+  | 1 => ⟨c.x0, c.x1 + σ.x1 / 2, c.x2⟩
+  | 2 => ⟨c.x0, c.x1, c.x2 + σ.x2 / 2⟩
+def sH (ax : Fin 3) (σ : V3) : V3 :=
+  match ax with
+  | 0 => ⟨σ.x0 / 2, σ.x1, σ.x2⟩
+  | 1 => ⟨σ.x0, σ.x1 / 2, σ.x2⟩
+  | 2 => ⟨σ.x0, σ.x1, σ.x2 / 2⟩
+
+def facetK (f : Fin 8) : Fin 4 := ⟨f.val / 2, by omega⟩
+def facetS (f : Fin 8) : ℚ := if f.val % 2 = 0 then -1 else 1
+
+/-- T3 (upper triangular) of the direction map δ = T u, T = [[T3, 0], [0, 1]]. -/
+structure TMat where
+  t00 : ℚ
+  t01 : ℚ
+  t02 : ℚ
+  t11 : ℚ
+  t12 : ℚ
+  t22 : ℚ
+
+def TQ (T : TMat) (u : U4) : Dir :=
+  ⟨T.t00 * u.x0 + T.t01 * u.x1 + T.t02 * u.x2, T.t11 * u.x1 + T.t12 * u.x2, T.t22 * u.x2, u.x3⟩
+
+/-- Value of the leaf bound at vertex matrix M, radius bound r, corner direction δ, centre direction δ₀. -/
+def leafVal (M : M3) (r zt zb : ℚ) (a b : Cand) (δ0 δ : Dir) : ℚ :=
+  GbQ M r zt zb a δ + GbQ M r zt zb b δ.neg - (qfQ M δ0 δ + δ0.dz * δ.dz) / sqrtUp (qfQ M δ0 δ0 + δ0.dz * δ0.dz)
+
+def leafOK (T : TMat) (D : ℚ) (cyl : Bool) (zt zb : ℚ) (k : Fin 4) (s : ℚ) (c σ : V3) (a b : Cand) : Bool :=
+  candOK cyl a && candOK cyl b &&
+  (List.finRange 8).all fun i =>
+    ruleOK a (TQ T (insQ k s (corner c σ i))) && ruleOK b (TQ T (insQ k s (corner c σ i))).neg &&
+    (List.finRange 7).all fun v =>
+      decide (leafVal (M3.ofFn (vert3Q D v)) (rvQ D v) zt zb a b (TQ T (insQ k s c))
+        (TQ T (insQ k s (corner c σ i))) < 0)
+
+def treeOK (T : TMat) (D : ℚ) (cyl : Bool) (zt zb : ℚ) (k : Fin 4) (s : ℚ) : V3 → V3 → CTree → Bool
+  | c, σ, .leaf a b => leafOK T D cyl zt zb k s c σ a b
+  | c, σ, .node ax l r => treeOK T D cyl zt zb k s (cL ax c σ) (sH ax σ) l &&
+      treeOK T D cyl zt zb k s (cR ax c σ) (sH ax σ) r
+
+def certOK (T : TMat) (D C : ℚ) (ts : Bool → Fin 8 → CTree) : Bool :=
+  [true, false].all fun cyl => (List.finRange 8).all fun f =>
+    treeOK T D cyl (ztQ cyl C) (zbQ cyl C) (facetK f) (facetS f) ⟨0, 0, 0⟩ ⟨1, 1, 1⟩ (ts cyl f)
+
+/-! ## 2. Parser: per (cell, facet), preorder; "N ax" | "L" + 2 × 15 integers
+(θ₀..θ₄, f₀, k₀, f₁, k₁, f₂, k₂, ft, kt, fb, kb; flags 0/1, values in units 2^-28) -/
+
+def toQ (t : String) : ℚ := ((t.toInt?.getD 0 : ℤ) : ℚ) / 2 ^ 28
+def toF (t : String) : ℚ := ((t.toInt?.getD 0 : ℤ) : ℚ)
+
+def parseCand : List String → Option (Cand × List String)
+  | t0 :: t1 :: t2 :: t3 :: t4 :: f0 :: k0 :: f1 :: k1 :: f2 :: k2 :: ft :: kt :: fb :: kb :: rest =>
+    some (⟨toQ t0, toQ t1, toQ t2, toQ t3, toQ t4, toF f0, toQ k0, toF f1, toQ k1, toF f2, toQ k2, toF ft,
+      toQ kt, toF fb, toQ kb⟩, rest)
+  | _ => none
+
+def parseTree : ℕ → List String → Option (CTree × List String)
+  | 0, _ => none
+  | fuel + 1, "N" :: ax :: rest => do
+      let a ← ax.toNat?
+      let (l, r1) ← parseTree fuel rest
+      let (r, r2) ← parseTree fuel r1
+      if h : a < 3 then pure (.node ⟨a, h⟩ l r, r2) else none
+  | _ + 1, "L" :: rest => do
+      let (ca, r1) ← parseCand rest
+      let (cb, r2) ← parseCand r1
+      pure (.leaf ca cb, r2)
+  | _ + 1, _ => none
+
+def parseTrees : ℕ → List String → Option (List CTree)
+  | 0, _ => some []
+  | n + 1, ts => do
+      let (t, rest) ← parseTree ts.length ts
+      let more ← parseTrees n rest
+      pure (t :: more)
+
+def candZero : Cand := ⟨0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩
+
+def certTreesL (data : String) : List CTree :=
+  (parseTrees 16 ((data.splitOn " ").filter (· ≠ ""))).getD []
+
+/-- Tree of cell cyl (true = cylinder) and facet f: index f (cylinder) or 8 + f (cap). -/
+def certTrees (data : String) (cyl : Bool) (f : Fin 8) : CTree :=
+  (certTreesL data).getD (if cyl then f.val else 8 + f.val) (.leaf candZero candZero)

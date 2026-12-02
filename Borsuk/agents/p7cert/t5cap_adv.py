@@ -14,13 +14,14 @@ from scipy.optimize import minimize
 r, NS, seed, PART, SIDE, LAM5MAX = float(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), float(sys.argv[6])
 LMIN = float(sys.argv[7]) if len(sys.argv) > 7 else 1e-4
 RULE = os.environ.get('RULE', 'cap:-0.2'); R = np.sqrt(r); rng = np.random.default_rng(seed)
-WREG = os.environ.get('WREG'); NOWIT = os.environ.get('NOWIT') == '1'   # 'A:theta' or 'B:theta' (two lightest = indices 4, 5)
+LENS = os.environ.get('LENS') == '1'   # p7cert: balls of p4, p5 replaced by the lens ball B((p4+p5)/2, sqrt(1 - |p4-p5|^2/4))
+WREG = os.environ.get('WREG'); NOWIT = os.environ.get('NOWIT') == '1'; NOFRAME = os.environ.get('NOFRAME') == '1'   # p7cert: NOFRAME drops all frame constraints   # 'A:theta' or 'B:theta' (two lightest = indices 4, 5)
 iu = np.triu_indices(5, 1)
 
 def unpack(z): return z[:20].reshape(5, 4), z[20:25], z[25:29], z[29:33], z[33:37]
 
 def normal(P):
-    if RULE.startswith('mcap'):
+    if RULE.startswith('mcap') or RULE.startswith('lcapo'):
         m = (P[3] + P[4]) / 2
         A = np.vstack([P[1] - P[0], P[2] - P[0], m - P[0]])
         _, _, Vt = np.linalg.svd(A); n = Vt[-1]
@@ -46,6 +47,12 @@ def part_cons(v, P, lam, n, k):
         Q4 = np.vstack([P[0], P[1], P[2], (P[3] + P[4]) / 2])
         Pt = Q4 - np.outer(Q4 @ n, n); i = k - 1
         return np.r_[v @ n - C, [(Pt[i] - Pt[j]) @ v for j in range(4) if j != i]]
+    if kind == 'lcapo':   # p7cert: merged-pair cap, level relative to o (o = 0)
+        C = par[0]
+        if k == 5: return np.array([C - v @ n])
+        Q4 = np.vstack([P[0], P[1], P[2], (P[3] + P[4]) / 2])
+        Pt = Q4 - np.outer(Q4 @ n, n); i = k - 1
+        return np.r_[v @ n - C, [(Pt[i] - Pt[j]) @ v for j in range(4) if j != i]]
     if kind in ('powd', 'powg'):
         # power cells with weights w_a = alpha*lam_a + beta*D_a, D_a = sum_b (1 - |p_a - p_b|^2) (defect degree; affine in squared edges)
         if kind == 'powd': al_, be_ = 0.0, par[0]
@@ -61,6 +68,18 @@ def part_cons(v, P, lam, n, k):
 def eqf(z):
     P, lam, a, x, y = unpack(z)
     return np.r_[np.sum(P ** 2, 1) - r, lam @ P, np.sum(lam) - 1]
+
+from itertools import combinations
+_SUBS = [list(cc) for k_ in range(1, 5) for cc in combinations(range(4), k_)]
+def dist_conv(p, X):   # p7cert: distance from p to conv(rows of X), 4 points; min over faces of feasible affine projections
+    best = np.inf
+    for S in _SUBS:
+        Y = X[S]
+        if len(S) == 1: best = min(best, np.sum((p - Y[0]) ** 2)); continue
+        B = (Y[1:] - Y[0]).T; cc, *_ = np.linalg.lstsq(B, p - Y[0], rcond=None)
+        if np.any(cc < 0) or cc.sum() > 1: continue
+        best = min(best, np.sum((p - Y[0] - B @ cc) ** 2))
+    return np.sqrt(best)
 
 def ineqf(z):
     P, lam, a, x, y = unpack(z); n = normal(P); am = a - n; t = a @ n
@@ -97,14 +116,43 @@ def ineqf(z):
         elif wk == 'TD':   # complement of crux's T4h cover: all lam >= wv[0] and min(lam_a, lam_b)*|p_a - p_b| >= wv[1] for all pairs
             Dq = np.sum((P[:, None] - P[None]) ** 2, 2); iu_ = np.triu_indices(5, 1); dd = np.sqrt(np.maximum(Dq[iu_], 1e-12))
             wcon = list(lam - wv[0]) + list(lam[iu_[0]] * dd - wv[1]) + list(lam[iu_[1]] * dd - wv[1])
+        elif wk == 'LB':   # weight box: lam_a in [wv[2a], wv[2a+1]] (a = 0..4) plus the TD pair condition min(lam)*dist >= 13/256
+            Dq = np.sum((P[:, None] - P[None]) ** 2, 2); iu_ = np.triu_indices(5, 1); dd = np.sqrt(np.maximum(Dq[iu_], 1e-12))
+            lo = np.array(wv[0::2]); hi = np.array(wv[1::2]); cs = 13 / 256
+            wcon = list(lam - lo) + list(hi - lam) + list(lam[iu_[0]] * dd - cs) + list(lam[iu_[1]] * dd - cs)
+        elif wk == 'SB':   # sorted weights lam_0 <= ... <= lam_4, lam_0 in [wv0, wv1], lam_1 in [wv2, wv3], all pairs >= wv4, TD pair condition
+            Dq = np.sum((P[:, None] - P[None]) ** 2, 2); iu_ = np.triu_indices(5, 1); dd = np.sqrt(np.maximum(Dq[iu_], 1e-12)); cs = 13 / 256
+            wcon = list(np.diff(lam)) + [lam[0] - wv[0], wv[1] - lam[0], lam[1] - wv[2], wv[3] - lam[1]] + list(Dq[iu_] - wv[4] ** 2) \
+                   + list(lam[iu_[0]] * dd - cs) + list(lam[iu_[1]] * dd - cs)
+        elif wk == 'TDM':   # T4h complement (lam >= 0.0915, min(lam)*dist >= 13/256) and (p4, p5) closest pair with |p4 - p5| <= wv0
+            Dq = np.sum((P[:, None] - P[None]) ** 2, 2); iu_ = np.triu_indices(5, 1); dd = np.sqrt(np.maximum(Dq[iu_], 1e-12)); cs = 13 / 256
+            others = np.array([Dq[i, j] for i, j in zip(*iu_) if (i, j) != (3, 4)])
+            wcon = list(lam - 0.0915) + list(lam[iu_[0]] * dd - cs) + list(lam[iu_[1]] * dd - cs) + [wv[0] ** 2 - Dq[3, 4]] + list(others - Dq[3, 4])
+        elif wk in ('ETA', 'ETAP', 'ETAM'):   # p7cert Lemma P deep rest: lam >= 0.0915 and lam_m dist(p_m, conv(others)) >= wv0 for all m
+            Dq = np.sum((P[:, None] - P[None]) ** 2, 2); iu_ = np.triu_indices(5, 1)
+            eta = [lam[m_] * dist_conv(P[m_], P[[b_ for b_ in range(5) if b_ != m_]]) for m_ in range(5)]
+            wcon = list(lam - 0.0915) + [e_ - wv[0] for e_ in eta]
+            if wk == 'ETAP': wcon += list(Dq[iu_] - wv[1] ** 2)          # all pairs >= wv1 (outside the merged-pair cap domain)
+            if wk == 'ETAM':                                              # (p4, p5) closest pair, |p4 - p5| <= wv1
+                others = np.array([Dq[i, j] for i, j in zip(*iu_) if (i, j) != (3, 4)])
+                wcon += [wv[1] ** 2 - Dq[3, 4]] + list(others - Dq[3, 4])
         else: raise ValueError(WREG)
     else:
         wcon = [LAM5MAX - lam[4]] + list(lam[:4] - lam[4])
+    if NOFRAME:   # p7cert: no frame at all (rules that do not use it, e.g. power cells)
+        out = [lam - LMIN, wcon, 1 - D]
+        for v in (x, y):
+            out += [[r - v @ v], 1 - np.sum((P - v) ** 2, 1), part_cons(v, P, lam, n, PART)]
+        return np.concatenate([np.atleast_1d(np.asarray(o, float)) for o in out])
     if NOWIT:   # no frame witnesses: only the frame bit <x, n> <= 1/2 (short side up) is used
         out = [lam - LMIN, wcon, 1 - D, [r - a @ a], P @ n - 0.5 + 0 * t]
         out[-1] = 0.5 - P @ n
         for v in (x, y):
-            out += [[r - v @ v], 1 - np.sum((P - v) ** 2, 1), [0.5 - v @ n], part_cons(v, P, lam, n, PART)]
+            if LENS:
+                mm = (P[3] + P[4]) / 2; q45 = np.sum((P[3] - P[4]) ** 2)
+                balls = np.r_[1 - np.sum((P[:3] - v) ** 2, 1), 1 - q45 / 4 - np.sum((v - mm) ** 2)]
+            else: balls = 1 - np.sum((P - v) ** 2, 1)
+            out += [[r - v @ v], balls, [0.5 - v @ n], part_cons(v, P, lam, n, PART)]
         return np.concatenate([np.atleast_1d(np.asarray(o, float)) for o in out])
     out = [lam - LMIN, wcon, 1 - D, [r - a @ a, r - am @ am, 0.5 - t],
            1 - np.sum((P - a) ** 2, 1), 1 - np.sum((P - am) ** 2, 1), t - P @ n, P @ n - t + 1]

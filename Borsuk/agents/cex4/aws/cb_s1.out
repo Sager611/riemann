@@ -1,0 +1,6 @@
+{"N": 11454, "added": 11151, "maxdist": 1.0000000000000002, "sec_completion": 17.4, "alive_left": 14828}
+{"t": 0.95, "farE": 81264, "result": "SAT", "sec": 0.4}
+{"t": 0.97, "farE": 21971, "result": "SAT", "sec": 0.1}
+{"t": 0.98, "farE": 8851, "result": "SAT", "sec": 0.1}
+{"t": 0.99, "farE": 2549, "result": "SAT", "sec": 0.0}
+{"t": 0.995, "farE": 1092, "result": "SAT", "sec": 0.0}

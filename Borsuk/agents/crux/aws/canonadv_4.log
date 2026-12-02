@@ -1,0 +1,17 @@
+round 0 n 21 open 1284 stuck 0
+round 25 n 33 open 992 stuck 19
+round 50 n 43 open 857 stuck 39
+round 75 n 49 open 819 stuck 61
+round 100 n 57 open 748 stuck 82
+round 125 n 57 open 748 stuck 107
+round 150 n 61 open 700 stuck 130
+round 175 n 63 open 683 stuck 154
+round 200 n 65 open 673 stuck 178
+round 225 n 67 open 663 stuck 202
+round 250 n 67 open 663 stuck 227
+round 275 n 69 open 640 stuck 251
+round 300 n 71 open 635 stuck 275
+round 325 n 71 open 635 stuck 300
+round 350 n 71 open 635 stuck 325
+round 375 n 71 open 635 stuck 350
+END n 71 open 635 stuck 374 TRI2 True

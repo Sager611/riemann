@@ -1,0 +1,369 @@
+
+namespace L6
+
+/-! ## 8. The main lemma for one cell -/
+
+theorem zT_true (C : ℝ) : zT true C = 1/2 := by simp [zT]
+theorem zT_false (C : ℝ) : zT false C = C := by simp [zT]
+theorem zB_true (C : ℝ) : zB true C = C := by simp [zB]
+theorem zB_false (C : ℝ) : zB false C = 0 := by simp [zB]
+
+/-- Facts that Lemma D4 needs for a point of the cylinder of p 0 (cyl = true). -/
+theorem cyl_facts (p : Fin 4 → E) (o n : E) (r C : ℝ) (x : E) (hx : x ∈ cylBody p o n r C 0) :
+    dist x o ^ 2 ≤ r ∧ (∀ a, dist x (p a) ≤ 1) ∧ ∀ (d : Fin 3 → ℝ) (dz : ℝ) (θ : Fin 5 → ℝ)
+      (ν : Fin 3 → ℝ) (μt μb : ℝ), Valid true d dz θ ν μt μb → (∀ j, 0 ≤ ν j * aco p o x j) ∧
+        0 ≤ μt * (zT true C - ⟪x - o, n⟫_ℝ) ∧ 0 ≤ μb * (⟪x - o, n⟫_ℝ - zB true C) := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := hx
+  refine ⟨h1, h2, fun d dz θ ν μt μb hv => ⟨fun j => mul_nonneg (hv.2.1 j) (h5 j.succ), ?_, ?_⟩⟩
+  · rw [zT_true]; exact mul_nonneg hv.2.2.1 (by linarith)
+  · rw [zB_true]; exact mul_nonneg hv.2.2.2.1 (by linarith)
+
+/-- Facts that Lemma D4 needs for a point of the deep cap (cyl = false). -/
+theorem cap_facts (p : Fin 4 → E) (o n : E) (r C : ℝ) (x : E) (hx : x ∈ capBody p o n r C) :
+    dist x o ^ 2 ≤ r ∧ (∀ a, dist x (p a) ≤ 1) ∧ ∀ (d : Fin 3 → ℝ) (dz : ℝ) (θ : Fin 5 → ℝ)
+      (ν : Fin 3 → ℝ) (μt μb : ℝ), Valid false d dz θ ν μt μb → (∀ j, 0 ≤ ν j * aco p o x j) ∧
+        0 ≤ μt * (zT false C - ⟪x - o, n⟫_ℝ) ∧ 0 ≤ μb * (⟪x - o, n⟫_ℝ - zB false C) := by
+  obtain ⟨h1, h2, h3⟩ := hx
+  refine ⟨h1, h2, fun d dz θ ν μt μb hv => ?_⟩
+  obtain ⟨hν0, hμb0⟩ := hv.2.2.2.2.1 rfl
+  refine ⟨fun j => by rw [hν0 j, zero_mul], ?_, by rw [hμb0, zero_mul]⟩
+  rw [zT_false]; exact mul_nonneg hv.2.2.1 (by linarith)
+
+/-- e_0, e_1, e_2, n is a basis: every vector is Σ g_j e_j + g_z n. -/
+theorem coords4 (p : Fin 4 → E) (n : E) (hn : ‖n‖ = 1) (hevn : ∀ j, ⟪ev p j, n⟫_ℝ = 0) (κ : ℝ) (hκ : 0 < κ)
+    (hpd : ∀ g : Fin 3 → ℝ, κ * ∑ j, g j ^ 2 ≤ qf3 (Gm p) g g) (z : E) :
+    ∃ (g : Fin 3 → ℝ) (gz : ℝ), ∑ j, g j • ev p j + gz • n = z := by
+  let f : Fin 4 → E := Fin.snoc (α := fun _ => E) (ev p) n
+  have hli : LinearIndependent ℝ f := by
+    rw [Fintype.linearIndependent_iff]
+    intro a ha i
+    rw [Fin.sum_univ_castSucc] at ha
+    simp only [f, Fin.snoc_castSucc, Fin.snoc_last] at ha
+    have h3 : a (Fin.last 3) = 0 := by
+      have h := congrArg (fun v => ⟪v, n⟫_ℝ) ha
+      simp only [inner_add_left, sum_inner, real_inner_smul_left, hevn, mul_zero, Finset.sum_const_zero,
+        zero_add, inner_zero_left, real_inner_self_eq_norm_sq, hn, one_pow, mul_one] at h
+      exact h
+    rw [h3, zero_smul, add_zero] at ha
+    have h0 : qf3 (Gm p) (fun j => a j.castSucc) (fun j => a j.castSucc) = 0 := by
+      rw [← norm_comb_sq, ha, norm_zero]
+      norm_num
+    have hsum : ∑ j : Fin 3, a j.castSucc ^ 2 = 0 := by
+      have h1 := hpd (fun j => a j.castSucc)
+      have hnn : 0 ≤ ∑ j : Fin 3, a j.castSucc ^ 2 := Finset.sum_nonneg fun j _ => sq_nonneg _
+      rw [h0] at h1
+      nlinarith
+    refine Fin.lastCases ?_ (fun j => ?_) i
+    · exact h3
+    · have h := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg (a (Fin.castSucc j)))).mp hsum j
+        (Finset.mem_univ j)
+      exact (pow_eq_zero_iff two_ne_zero).mp h
+  have hspan := hli.span_eq_top_of_card_eq_finrank (by simp)
+  have hz : z ∈ Submodule.span ℝ (Set.range f) := by rw [hspan]; exact Submodule.mem_top
+  obtain ⟨a, ha⟩ := (Submodule.mem_span_range_iff_exists_fun ℝ).mp hz
+  refine ⟨fun j => a j.castSucc, a (Fin.last 3), ?_⟩
+  rw [← ha]
+  conv_rhs => rw [Fin.sum_univ_castSucc]
+  simp only [f, Fin.snoc_castSucc, Fin.snoc_last]
+
+/-- **Main lemma.** Two points of one cell (cylinder of p 0 or deep cap) are at distance < 1. -/
+theorem cell_dist_lt (r₀ C D : ℝ) (h13 : 1/3 < r₀) (hD0 : 0 < D) (hD1 : D < 1)
+    (hD : 3 - 8 * r₀ ≤ D * (4 * r₀ - 1)) (cyl : Bool)
+    (hdir : ∀ (d : Fin 3 → ℝ) (dz : ℝ), (d ≠ 0 ∨ dz ≠ 0) → DirGood4 D C cyl d dz)
+    (p : Fin 4 → E) (w : Fin 4 → ℝ) (o n : E) (r : ℝ)
+    (hr : ∀ a, dist (p a) o ^ 2 = r) (hd : ∀ a b, dist (p a) (p b) ≤ 1) (hw : ∀ a, 0 < w a)
+    (hw1 : ∑ a, w a = 1) (ho : ∑ a, w a • p a = o) (hr0 : r₀ ≤ r) (hn : ‖n‖ = 1)
+    (hpn : ∀ a, ⟪p a - o, n⟫_ℝ = 0) (S : Set E)
+    (hS : ∀ x ∈ S, dist x o ^ 2 ≤ r ∧ (∀ a, dist x (p a) ≤ 1) ∧
+      ∀ (d : Fin 3 → ℝ) (dz : ℝ) (θ : Fin 5 → ℝ) (ν : Fin 3 → ℝ) (μt μb : ℝ), Valid cyl d dz θ ν μt μb →
+        (∀ j, 0 ≤ ν j * aco p o x j) ∧ 0 ≤ μt * (zT cyl C - ⟪x - o, n⟫_ℝ) ∧
+          0 ≤ μb * (⟪x - o, n⟫_ℝ - zB cyl C))
+    (x y : E) (hx : x ∈ S) (hy : y ∈ S) : dist x y < 1 := by
+  have hT := total_defect4 p w o r r₀ D hr hd hw hw1 ho hr0 h13 hD
+  have hβ1 : ∑ v, bary p D v = 1 := bary_sum p D
+  have hβ0 : ∀ v, 0 ≤ bary p D v := bary_nonneg p D hd hD0 hT
+  have hG : Gm p = fun j l => ∑ v, bary p D v * vert3 D v j l := by
+    funext j l; exact Gm_decomp p D hD0.ne' j l
+  have hrb := r_le_bary p w o r D hr hd hw1 ho hD0 hD1.le hT
+  have hpd : ∀ g : Fin 3 → ℝ, (1 - D) / 2 * ∑ j, g j ^ 2 ≤ qf3 (Gm p) g g := by
+    intro g
+    rw [hG, qf3_sum]
+    calc (1 - D) / 2 * ∑ j, g j ^ 2 = ∑ v, bary p D v * ((1 - D) / 2 * ∑ j, g j ^ 2) := by
+          rw [← Finset.sum_mul, hβ1, one_mul]
+      _ ≤ ∑ v, bary p D v * qf3 (vert3 D v) g g :=
+          Finset.sum_le_sum fun v _ => mul_le_mul_of_nonneg_left (vert3_pd D hD0.le hD1.le v g) (hβ0 v)
+  have hevn : ∀ j, ⟪ev p j, n⟫_ℝ = 0 := fun j => by
+    have e : ev p j = (p j.succ - o) - (p 0 - o) := by simp only [ev]; abel
+    rw [e, inner_sub_left, hpn, hpn, sub_zero]
+  obtain ⟨d, gz, hg⟩ := coords4 p n hn hevn ((1 - D) / 2) (by linarith) hpd (y - x)
+  have hyx : ∑ j, d j • ev p j - (-gz) • n = y - x := by rw [neg_smul, sub_neg_eq_add]; exact hg
+  by_cases hxy : x = y
+  · rw [hxy, dist_self]; norm_num
+  have hd0 : d ≠ 0 ∨ -gz ≠ 0 := by
+    by_contra hc
+    push_neg at hc
+    apply hxy
+    rw [hc.1, hc.2] at hyx
+    simp only [Pi.zero_apply, zero_smul, Finset.sum_const_zero, sub_zero] at hyx
+    exact (sub_eq_zero.mp hyx.symm).symm
+  obtain ⟨θ₁, ν₁, μt₁, μb₁, θ₂, ν₂, μt₂, μb₂, hv1, hv2, c, cz, hc⟩ := hdir d (-gz) hd0
+  obtain ⟨hxo, hxp, hxm⟩ := hS x hx
+  obtain ⟨hyo, hyp, hym⟩ := hS y hy
+  obtain ⟨hx1, hx2, hx3⟩ := hxm d (-gz) θ₁ ν₁ μt₁ μb₁ hv1
+  obtain ⟨hy1, hy2, hy3⟩ := hym (fun j => -d j) (-(-gz)) θ₂ ν₂ μt₂ μb₂ hv2
+  have hDx := lemmaD4 p o n x r (zT cyl C) (zB cyl C) hr hn hpn hxo hxp d (-gz) θ₁ ν₁ μt₁ μb₁ hv1.1
+    hx1 hx2 hx3 hv1.2.2.2.2.2
+  have hDy := lemmaD4 p o n y r (zT cyl C) (zB cyl C) hr hn hpn hyo hyp (fun j => -d j) (-(-gz)) θ₂ ν₂ μt₂ μb₂
+    hv2.1 hy1 hy2 hy3 hv2.2.2.2.2.2
+  -- distance identities
+  have haco_e : ∀ z j, aco p o z j = -⟪z - o, ev p j⟫_ℝ := fun z j => by
+    unfold aco ev; rw [← inner_neg_right]; congr 1; abel
+  have e1 : ∀ j, ⟪y - x, ev p j⟫_ℝ = ⟪y - o, ev p j⟫_ℝ - ⟪x - o, ev p j⟫_ℝ := fun j => by
+    rw [← inner_sub_left]; congr 1; abel
+  have e2 : ⟪y - x, n⟫_ℝ = ⟪y - o, n⟫_ℝ - ⟪x - o, n⟫_ℝ := by rw [← inner_sub_left]; congr 1; abel
+  have hid : dist x y ^ 2 = (∑ j, d j * aco p o x j + (-gz) * ⟪x - o, n⟫_ℝ)
+      + (∑ j, (-d j) * aco p o y j + (-(-gz)) * ⟪y - o, n⟫_ℝ) := by
+    have h1 : dist x y ^ 2 = ⟪y - x, ∑ j, d j • ev p j - (-gz) • n⟫_ℝ := by
+      rw [hyx, real_inner_self_eq_norm_sq, dist_comm, dist_eq_norm]
+    rw [h1]
+    simp only [inner_sub_right, inner_sum, real_inner_smul_right, e1, e2, haco_e]
+    simp only [Fin.sum_univ_three]
+    ring
+  have hN : dist x y ^ 2 = qf3 (Gm p) d d + (-gz) ^ 2 := by
+    rw [dist_comm, dist_eq_norm, ← hyx, norm_sub_sq_real, norm_comb_sq, real_inner_smul_right, sum_inner]
+    simp only [real_inner_smul_left, hevn, mul_zero, Finset.sum_const_zero, norm_smul, mul_pow,
+      Real.norm_eq_abs, sq_abs, hn, one_pow, mul_one]
+    ring
+  -- vertex reduction of both bounds
+  have hG1 : Gb (Gm p) r (zT cyl C) (zB cyl C) d (-gz) θ₁ ν₁ μt₁ μb₁
+      ≤ ∑ v, bary p D v * Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) d (-gz) θ₁ ν₁ μt₁ μb₁ := by
+    calc Gb (Gm p) r (zT cyl C) (zB cyl C) d (-gz) θ₁ ν₁ μt₁ μb₁
+        ≤ Gb (Gm p) (∑ v, bary p D v * rvert D v) (zT cyl C) (zB cyl C) d (-gz) θ₁ ν₁ μt₁ μb₁ :=
+          Gb_mono_r _ _ _ _ _ _ _ _ _ _ _ hv1.1 hrb
+      _ = _ := by rw [hG]; exact Gb_bary (bary p D) hβ1 (vert3 D) (rvert D) _ _ _ _ _ _ _ _
+  have hG2 : Gb (Gm p) r (zT cyl C) (zB cyl C) (fun j => -d j) (-(-gz)) θ₂ ν₂ μt₂ μb₂
+      ≤ ∑ v, bary p D v * Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) (fun j => -d j) (-(-gz))
+          θ₂ ν₂ μt₂ μb₂ := by
+    calc Gb (Gm p) r (zT cyl C) (zB cyl C) (fun j => -d j) (-(-gz)) θ₂ ν₂ μt₂ μb₂
+        ≤ Gb (Gm p) (∑ v, bary p D v * rvert D v) (zT cyl C) (zB cyl C) (fun j => -d j) (-(-gz))
+            θ₂ ν₂ μt₂ μb₂ := Gb_mono_r _ _ _ _ _ _ _ _ _ _ _ hv2.1 hrb
+      _ = _ := by rw [hG]; exact Gb_bary (bary p D) hβ1 (vert3 D) (rvert D) _ _ _ _ _ _ _ _
+  -- the certificate inequality, averaged over the vertices
+  have hlt : ∑ v, bary p D v * (Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) d (-gz) θ₁ ν₁ μt₁ μb₁
+        + Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) (fun j => -d j) (-(-gz)) θ₂ ν₂ μt₂ μb₂)
+      < ∑ v, bary p D v * (qf3 (vert3 D v) (c v) d + cz v * (-gz)) := by
+    obtain ⟨v₀, hv₀⟩ := Finite.exists_min (fun v => (qf3 (vert3 D v) (c v) d + cz v * (-gz))
+      - (Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) d (-gz) θ₁ ν₁ μt₁ μb₁
+        + Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) (fun j => -d j) (-(-gz)) θ₂ ν₂ μt₂ μb₂))
+    have hε := sub_pos.mpr (hc v₀).2
+    have h1 : ∑ v, bary p D v * ((qf3 (vert3 D v₀) (c v₀) d + cz v₀ * (-gz))
+          - (Gb (vert3 D v₀) (rvert D v₀) (zT cyl C) (zB cyl C) d (-gz) θ₁ ν₁ μt₁ μb₁
+            + Gb (vert3 D v₀) (rvert D v₀) (zT cyl C) (zB cyl C) (fun j => -d j) (-(-gz)) θ₂ ν₂ μt₂ μb₂))
+        ≤ ∑ v, bary p D v * ((qf3 (vert3 D v) (c v) d + cz v * (-gz))
+          - (Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) d (-gz) θ₁ ν₁ μt₁ μb₁
+            + Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) (fun j => -d j) (-(-gz)) θ₂ ν₂ μt₂ μb₂)) :=
+      Finset.sum_le_sum fun v _ => mul_le_mul_of_nonneg_left (hv₀ v) (hβ0 v)
+    rw [← Finset.sum_mul, hβ1, one_mul] at h1
+    have e : ∑ v, bary p D v * ((qf3 (vert3 D v) (c v) d + cz v * (-gz))
+          - (Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) d (-gz) θ₁ ν₁ μt₁ μb₁
+            + Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) (fun j => -d j) (-(-gz)) θ₂ ν₂ μt₂ μb₂))
+        = ∑ v, bary p D v * (qf3 (vert3 D v) (c v) d + cz v * (-gz))
+          - ∑ v, bary p D v * (Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) d (-gz) θ₁ ν₁ μt₁ μb₁
+            + Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) (fun j => -d j) (-(-gz)) θ₂ ν₂ μt₂ μb₂) := by
+      rw [← Finset.sum_sub_distrib]; exact Finset.sum_congr rfl fun v _ => by ring
+    linarith
+  have hsplit : ∑ v, bary p D v * (Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) d (-gz) θ₁ ν₁ μt₁ μb₁
+        + Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) (fun j => -d j) (-(-gz)) θ₂ ν₂ μt₂ μb₂)
+      = ∑ v, bary p D v * Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) d (-gz) θ₁ ν₁ μt₁ μb₁
+        + ∑ v, bary p D v * Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) (fun j => -d j) (-(-gz))
+            θ₂ ν₂ μt₂ μb₂ := by
+    rw [← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun v _ => by ring
+  have h1 : dist x y ^ 2 < ∑ v, bary p D v * (qf3 (vert3 D v) (c v) d + cz v * (-gz)) := by
+    rw [hid]; linarith
+  have hcs : ∀ v, (qf3 (vert3 D v) (c v) d + cz v * (-gz)) ^ 2 ≤ qf3 (vert3 D v) d d + (-gz) ^ 2 :=
+    fun v => cs4 (vert3 D v) (vert3_symm D v) (vert3_psd D hD0.le hD1.le v) (c v) d (cz v) (-gz) (hc v).1
+  have hn2 : ∑ v, bary p D v * (qf3 (vert3 D v) d d + (-gz) ^ 2) = dist x y ^ 2 := by
+    rw [hN, hG, qf3_sum]
+    have e : ∑ v, bary p D v * (qf3 (vert3 D v) d d + (-gz) ^ 2)
+        = ∑ v, bary p D v * qf3 (vert3 D v) d d + (∑ v, bary p D v) * (-gz) ^ 2 := by
+      rw [Finset.sum_mul, ← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun v _ => by ring
+    rw [e, hβ1, one_mul]
+  have h2 : (∑ v, bary p D v * (qf3 (vert3 D v) (c v) d + cz v * (-gz))) ^ 2 ≤ dist x y ^ 2 := by
+    calc (∑ v, bary p D v * (qf3 (vert3 D v) (c v) d + cz v * (-gz))) ^ 2
+        ≤ ∑ v, bary p D v * (qf3 (vert3 D v) (c v) d + cz v * (-gz)) ^ 2 := sq_sum_le _ _ hβ0 hβ1
+      _ ≤ ∑ v, bary p D v * (qf3 (vert3 D v) d d + (-gz) ^ 2) :=
+          Finset.sum_le_sum fun v _ => mul_le_mul_of_nonneg_left (hcs v) (hβ0 v)
+      _ = dist x y ^ 2 := hn2
+  have hδ := dist_nonneg (x := x) (y := y)
+  have hM : 0 < ∑ v, bary p D v * (qf3 (vert3 D v) (c v) d + cz v * (-gz)) := by
+    nlinarith [sq_nonneg (dist x y)]
+  have hMd : ∑ v, bary p D v * (qf3 (vert3 D v) (c v) d + cz v * (-gz)) ≤ dist x y :=
+    (pow_le_pow_iff_left₀ hM.le hδ two_ne_zero).mp h2
+  nlinarith
+
+/-! ## 9. From one cell to T4Cell; compactness -/
+
+theorem cylBody_closed (p : Fin 4 → E) (o n : E) (r C : ℝ) (i : Fin 4) : IsClosed (cylBody p o n r C i) := by
+  simp only [cylBody, Set.setOf_and, Set.setOf_forall]
+  refine (isClosed_le (by fun_prop) (by fun_prop)).inter
+    ((isClosed_iInter fun a => isClosed_le (by fun_prop) (by fun_prop)).inter
+      ((isClosed_le (by fun_prop) (by fun_prop)).inter
+        ((isClosed_le (by fun_prop) (by fun_prop)).inter
+          (isClosed_iInter fun j => isClosed_le (by fun_prop) (by fun_prop)))))
+
+theorem capBody_closed (p : Fin 4 → E) (o n : E) (r C : ℝ) : IsClosed (capBody p o n r C) := by
+  simp only [capBody, Set.setOf_and, Set.setOf_forall]
+  exact (isClosed_le (by fun_prop) (by fun_prop)).inter
+    ((isClosed_iInter fun a => isClosed_le (by fun_prop) (by fun_prop)).inter
+      (isClosed_le (by fun_prop) (by fun_prop)))
+
+theorem diam_lt_one_of (S : Set E) (hS : IsCompact S) (h : ∀ x ∈ S, ∀ y ∈ S, dist x y < 1) :
+    Metric.diam S < 1 := by
+  rcases S.eq_empty_or_nonempty with hS0 | hne
+  · rw [hS0, Metric.diam_empty]; norm_num
+  obtain ⟨z, hz, hmax⟩ := (hS.prod hS).exists_isMaxOn (hne.prod hne) continuous_dist.continuousOn
+  have hle : ∀ x ∈ S, ∀ y ∈ S, dist x y ≤ dist z.1 z.2 := fun x hx y hy =>
+    isMaxOn_iff.mp hmax (x, y) (Set.mk_mem_prod hx hy)
+  exact lt_of_le_of_lt (Metric.diam_le_of_forall_dist_le dist_nonneg hle) (h z.1 hz.1 z.2 hz.2)
+
+theorem cylBody_compact (p : Fin 4 → E) (o n : E) (r C : ℝ) (i : Fin 4) : IsCompact (cylBody p o n r C i) :=
+  Metric.isCompact_of_isClosed_isBounded (cylBody_closed p o n r C i)
+    (Metric.isBounded_closedBall.subset fun _ hx => Metric.mem_closedBall.mpr (hx.2.1 0))
+
+theorem capBody_compact (p : Fin 4 → E) (o n : E) (r C : ℝ) : IsCompact (capBody p o n r C) :=
+  Metric.isCompact_of_isClosed_isBounded (capBody_closed p o n r C)
+    (Metric.isBounded_closedBall.subset fun _ hx => Metric.mem_closedBall.mpr (hx.2.1 0))
+
+/-! ## 10. Directions: scaling and the cube boundary -/
+
+theorem valid_smul (cyl : Bool) (d : Fin 3 → ℝ) (dz : ℝ) (θ : Fin 5 → ℝ) (ν : Fin 3 → ℝ) (μt μb t : ℝ)
+    (ht : 0 < t) (h : Valid cyl d dz θ ν μt μb) :
+    Valid cyl (fun j => t * d j) (t * dz) (fun k => t * θ k) (fun j => t * ν j) (t * μt) (t * μb) := by
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := h
+  refine ⟨fun k => mul_nonneg ht.le (h1 k), fun j => mul_nonneg ht.le (h2 j), mul_nonneg ht.le h3,
+    mul_nonneg ht.le h4, fun hc => ⟨fun j => by simp only [(h5 hc).1 j, mul_zero], by rw [(h5 hc).2, mul_zero]⟩, ?_⟩
+  rcases h6 with hΘ | ⟨hw, hζ⟩
+  · left; rw [← Finset.mul_sum]; exact mul_pos ht hΘ
+  · right
+    refine ⟨fun j => ?_, by linear_combination t * hζ⟩
+    have h := hw j
+    simp only [wv] at h ⊢
+    linear_combination t * h
+
+theorem dirGood4_smul (D C : ℝ) (cyl : Bool) (d : Fin 3 → ℝ) (dz t : ℝ) (ht : 0 < t)
+    (h : DirGood4 D C cyl d dz) : DirGood4 D C cyl (fun j => t * d j) (t * dz) := by
+  obtain ⟨θ₁, ν₁, μt₁, μb₁, θ₂, ν₂, μt₂, μb₂, hv1, hv2, c, cz, hc⟩ := h
+  have e1 : (fun j => -(t * d j)) = (fun j => t * -d j) := by funext j; ring
+  have e2 : -(t * dz) = t * -dz := by ring
+  refine ⟨fun k => t * θ₁ k, fun j => t * ν₁ j, t * μt₁, t * μb₁, fun k => t * θ₂ k, fun j => t * ν₂ j,
+    t * μt₂, t * μb₂, valid_smul cyl d dz θ₁ ν₁ μt₁ μb₁ t ht hv1, ?_, c, cz, fun v => ⟨(hc v).1, ?_⟩⟩
+  · beta_reduce
+    rw [e1, e2]
+    exact valid_smul cyl (fun j => -d j) (-dz) θ₂ ν₂ μt₂ μb₂ t ht hv2
+  · beta_reduce
+    rw [e1, e2, Gb_smul _ _ _ _ _ _ _ _ _ _ t ht, Gb_smul _ _ _ _ (fun j => -d j) _ _ _ _ _ t ht,
+      qf3_smul_right]
+    have := (hc v).2
+    nlinarith
+
+/-- Any scaling-invariant property of directions that holds on T(∂[-1,1]⁴) holds for all d ≠ 0 (T surjective).
+(Copied from agent lean5's P7Red.L5.cover_of_scale.) -/
+theorem cover_of_scale (P : (Fin 4 → ℝ) → Prop) (hP : ∀ d t, 0 < t → P d → P (fun j => t * d j))
+    (T : Matrix (Fin 4) (Fin 4) ℝ) (hT : Function.Surjective T.mulVec)
+    (hcov : ∀ u : Fin 4 → ℝ, (∀ j, |u j| ≤ 1) → (∃ k, |u k| = 1) → P (T.mulVec u)) :
+    ∀ d : Fin 4 → ℝ, d ≠ 0 → P d := by
+  intro d hd
+  obtain ⟨u', hu'⟩ := hT d
+  obtain ⟨k, -, hk⟩ := Finset.exists_max_image Finset.univ (fun j => |u' j|) Finset.univ_nonempty
+  have hpos : 0 < |u' k| := by
+    by_contra hneg
+    apply hd
+    rw [← hu']
+    have hz : u' = 0 := by
+      funext j
+      have h1 := hk j (Finset.mem_univ j)
+      have h2 : |u' j| = 0 := le_antisymm (le_trans h1 (not_lt.mp hneg)) (abs_nonneg _)
+      exact abs_eq_zero.mp h2
+    rw [hz, Matrix.mulVec_zero]
+  have hu : ∀ j, |(|u' k|)⁻¹ * u' j| ≤ 1 := fun j => by
+    rw [abs_mul, abs_inv, abs_abs, inv_mul_le_iff₀ hpos, mul_one]
+    exact hk j (Finset.mem_univ j)
+  have hk1 : |(|u' k|)⁻¹ * u' k| = 1 := by
+    rw [abs_mul, abs_inv, abs_abs, inv_mul_cancel₀ hpos.ne']
+  have h := hcov (fun j => (|u' k|)⁻¹ * u' j) hu ⟨k, hk1⟩
+  have e : T.mulVec (fun j => (|u' k|)⁻¹ * u' j) = fun j => (|u' k|)⁻¹ * d j := by
+    have : (fun j => (|u' k|)⁻¹ * u' j) = (|u' k|)⁻¹ • u' := rfl
+    rw [this, Matrix.mulVec_smul, hu']
+    rfl
+  rw [e] at h
+  have h2 := hP _ (|u' k|) hpos h
+  have e2 : (fun j => |u' k| * ((|u' k|)⁻¹ * d j)) = d := by
+    funext j; exact mul_inv_cancel_left₀ hpos.ne' (d j)
+  rw [e2] at h2
+  exact h2
+
+theorem surj_of_rightInv (T Ti : Matrix (Fin 4) (Fin 4) ℝ) (h : T * Ti = 1) : Function.Surjective T.mulVec :=
+  fun d => ⟨Ti.mulVec d, by rw [Matrix.mulVec_mulVec, h, Matrix.one_mulVec]⟩
+
+end L6
+
+open L6
+
+/-! ## 11. Deliverables -/
+
+/-- **Reduction theorem.** If every direction (d, d_z) ≠ 0 is good for both cells, T4Cell r₀ C holds. -/
+theorem T4Cell_of_dirGood (r₀ C D : ℝ) (h13 : 1/3 < r₀) (hD0 : 0 < D) (hD1 : D < 1)
+    (hD : 3 - 8 * r₀ ≤ D * (4 * r₀ - 1))
+    (hdir : ∀ (cyl : Bool) (d : Fin 3 → ℝ) (dz : ℝ), (d ≠ 0 ∨ dz ≠ 0) → DirGood4 D C cyl d dz) :
+    T4Cell r₀ C := by
+  intro p w o n r hr hd hw hw1 ho hr0 hn hpn
+  refine ⟨diam_lt_one_of _ (capBody_compact p o n r C) fun x hx y hy =>
+    cell_dist_lt r₀ C D h13 hD0 hD1 hD false (hdir false) p w o n r hr hd hw hw1 ho hr0 hn hpn
+      (capBody p o n r C) (fun z hz => cap_facts p o n r C z hz) x y hx hy, fun i => ?_⟩
+  have hcell : cylBody (fun a => p (Equiv.swap 0 i a)) o n r C 0 = cylBody p o n r C i := by
+    ext x
+    simp only [cylBody, Set.mem_ofPred_eq, Equiv.swap_apply_left]
+    constructor
+    · rintro ⟨h1, h2, h3, h4, h5⟩
+      refine ⟨h1, fun a => ?_, h3, h4, fun j => ?_⟩
+      · have h := h2 (Equiv.swap 0 i a); rwa [Equiv.swap_apply_self] at h
+      · have h := h5 (Equiv.swap 0 i j); rwa [Equiv.swap_apply_self] at h
+    · rintro ⟨h1, h2, h3, h4, h5⟩
+      exact ⟨h1, fun a => h2 _, h3, h4, fun j => h5 _⟩
+  rw [← hcell]
+  exact diam_lt_one_of _ (cylBody_compact _ o n r C 0) fun x hx y hy =>
+    cell_dist_lt r₀ C D h13 hD0 hD1 hD true (hdir true) (fun a => p (Equiv.swap 0 i a))
+      (fun a => w (Equiv.swap 0 i a)) o n r (fun a => hr _) (fun a b => hd _ _) (fun a => hw _)
+      ((Equiv.sum_comp (Equiv.swap 0 i) w).trans hw1)
+      ((Equiv.sum_comp (Equiv.swap 0 i) (fun a => w a • p a)).trans ho) hr0 hn (fun a => hpn _)
+      (cylBody _ o n r C 0) (fun z hz => cyl_facts _ o n r C z hz) x y hx hy
+
+/-- **Direction cover.** Directions T u, u on the boundary of the cube, cover all (d, d_z) ≠ 0. -/
+theorem dirGood4_of_cover (D C : ℝ) (cyl : Bool) (T : Matrix (Fin 4) (Fin 4) ℝ)
+    (hT : Function.Surjective T.mulVec)
+    (hcov : ∀ u : Fin 4 → ℝ, (∀ j, |u j| ≤ 1) → (∃ k, |u k| = 1) →
+      DirGood4 D C cyl (fun j => T.mulVec u j.castSucc) (T.mulVec u (Fin.last 3))) :
+    ∀ (d : Fin 3 → ℝ) (dz : ℝ), (d ≠ 0 ∨ dz ≠ 0) → DirGood4 D C cyl d dz := by
+  have key := cover_of_scale (fun δ => DirGood4 D C cyl (fun j => δ j.castSucc) (δ (Fin.last 3)))
+    (fun δ t ht h => dirGood4_smul D C cyl _ _ t ht h) T hT hcov
+  intro d dz hne
+  have h := key (Fin.snoc (α := fun _ => ℝ) d dz) ?_
+  · simpa only [Fin.snoc_castSucc, Fin.snoc_last] using h
+  · intro h0
+    rcases hne with hd | hdz
+    · apply hd
+      funext j
+      have := congrFun h0 j.castSucc
+      simpa only [Fin.snoc_castSucc, Pi.zero_apply] using this
+    · apply hdz
+      have := congrFun h0 (Fin.last 3)
+      simpa only [Fin.snoc_last, Pi.zero_apply] using this
+
+/-- **T4Cell from a certificate cover** (the form the checker discharges). -/
+theorem T4Cell_of_cover (r₀ C D : ℝ) (h13 : 1/3 < r₀) (hD0 : 0 < D) (hD1 : D < 1)
+    (hD : 3 - 8 * r₀ ≤ D * (4 * r₀ - 1)) (T : Matrix (Fin 4) (Fin 4) ℝ) (hT : Function.Surjective T.mulVec)
+    (hcov : ∀ (cyl : Bool) (u : Fin 4 → ℝ), (∀ j, |u j| ≤ 1) → (∃ k, |u k| = 1) →
+      DirGood4 D C cyl (fun j => T.mulVec u j.castSucc) (T.mulVec u (Fin.last 3))) : T4Cell r₀ C :=
+  T4Cell_of_dirGood r₀ C D h13 hD0 hD1 hD fun cyl => dirGood4_of_cover D C cyl T hT (hcov cyl)
+
+-- END lean6 T4Red BODY

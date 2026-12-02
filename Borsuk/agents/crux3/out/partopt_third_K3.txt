@@ -1,0 +1,8 @@
+samples 6250
+init fit acc on colouring 0.903 sample class diams [1.0583, 1.0107, 1.0298, 0.9908, 0.9672]
+tau 1.020 far pairs 593327 obj 0.000 sample class diams [1.0096, 0.9652, 0.9956, 0.9731, 0.9731]
+tau 1.000 far pairs 872094 obj 0.000 sample class diams [0.9911, 0.9814, 0.986, 0.9781, 0.9731]
+tau 0.990 far pairs 1036924 obj 0.000 sample class diams [0.9864, 0.9776, 0.9806, 0.9625, 0.9829]
+tau 0.985 far pairs 1124624 obj 0.001 sample class diams [0.9835, 0.9776, 0.9806, 0.9691, 0.9829]
+tau 0.980 far pairs 1215339 obj 1.003 sample class diams [0.9835, 0.9785, 0.9788, 0.9779, 0.9742]
+memcap: peak 1109 MB, rc 0, 151 s

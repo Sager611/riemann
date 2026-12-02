@@ -1,0 +1,6 @@
+{"inst": "Borsuk/agents/crux3/out/inst4_reg_0.32.json", "action": "14", "group": "v4", "nsamples": 6950, "thr": 0.97, "res": "UNSAT", "n": 490, "t": 1796191047.0}
+{"inst": "Borsuk/agents/crux3/out/inst4_reg_0.32.json", "action": "14", "group": "v4", "nsamples": 6950, "thr": 0.98, "res": "UNSAT", "n": 484, "t": 1796191053.0}
+{"inst": "Borsuk/agents/crux3/out/inst4_reg_0.32.json", "action": "14", "group": "v4", "nsamples": 6950, "thr": 0.99, "res": "UNSAT", "n": 561, "t": 1796191061.0}
+{"inst": "Borsuk/agents/crux3/out/inst4_reg_0.32.json", "action": "14", "group": "v4", "nsamples": 6950, "thr": 1.0, "res": "UNSAT", "n": 661, "t": 1796191070.0}
+{"inst": "Borsuk/agents/crux3/out/inst4_reg_0.32.json", "action": "14", "group": "v4", "nsamples": 6950, "thr": 1.01, "res": "UNSAT", "n": 641, "t": 1796191077.0}
+{"inst": "Borsuk/agents/crux3/out/inst4_reg_0.32.json", "action": "14", "group": "v4", "nsamples": 6950, "thr": 1.02, "res": "COL", "n": 767, "t": 1796191112.0}

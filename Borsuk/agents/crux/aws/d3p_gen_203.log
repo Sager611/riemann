@@ -1,0 +1,1 @@
+{'sets': 120, 'tri': 0, 'tri2': 120, 'none': 0, 'n': (150, 150), 'dense3': np.int64(120), 'cross': 7596, 'reuleaux': 4221, 'reu_sets': 120, 'planar': 0, 'tri3': 120}

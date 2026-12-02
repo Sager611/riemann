@@ -1,0 +1,1 @@
+mkdir -p Borsuk/agents/p7cert/aws/t5eta; bash Borsuk/agents/p7cert/aws_jobs.sh Borsuk/agents/p7cert/jobs_eta1.txt 26

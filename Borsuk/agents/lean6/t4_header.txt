@@ -1,0 +1,53 @@
+-- BEGIN T4 SHARED HEADER (agent lean6; T4_LEAN_PLAN.md). capBody, cylBody, T4Cell: same text as Settle4 (Route6.lean).
+abbrev E := EuclideanSpace ℝ (Fin 4)
+def capBody (p : Fin 4 → E) (o n : E) (r C : ℝ) : Set E :=
+  {x | dist x o ^ 2 ≤ r ∧ (∀ a, dist x (p a) ≤ 1) ∧ ⟪x - o, n⟫_ℝ ≤ C}
+def cylBody (p : Fin 4 → E) (o n : E) (r C : ℝ) (i : Fin 4) : Set E :=
+  {x | dist x o ^ 2 ≤ r ∧ (∀ a, dist x (p a) ≤ 1) ∧ C ≤ ⟪x - o, n⟫_ℝ ∧ ⟪x - o, n⟫_ℝ ≤ 1/2 ∧
+    ∀ j, 0 ≤ ⟪x - o, p i - p j⟫_ℝ}
+def T4Cell (r₀ C : ℝ) : Prop := ∀ (p : Fin 4 → E) (w : Fin 4 → ℝ) (o n : E) (r : ℝ),
+  (∀ a, dist (p a) o ^ 2 = r) → (∀ a b, dist (p a) (p b) ≤ 1) → (∀ a, 0 < w a) → ∑ a, w a = 1 →
+  ∑ a, w a • p a = o → r₀ ≤ r → ‖n‖ = 1 → (∀ a, ⟪p a - o, n⟫_ℝ = 0) →
+  Metric.diam (capBody p o n r C) < 1 ∧ ∀ i, Metric.diam (cylBody p o n r C i) < 1
+/-- Bilinear form of a 3×3 matrix. -/
+def qf3 (M : Fin 3 → Fin 3 → ℝ) (x y : Fin 3 → ℝ) : ℝ := ∑ j, ∑ l, x j * M j l * y l
+/-- The six pairs of the four contacts. -/
+def pa6 : Fin 6 → Fin 4 := ![0, 0, 0, 1, 1, 2]
+def pb6 : Fin 6 → Fin 4 := ![1, 2, 3, 2, 3, 3]
+/-- Squared distances at the 7 vertices of the defect simplex conv{0, D e_k}: v = 0 regular, v = k+1 pair k short. -/
+noncomputable def qv4 (D : ℝ) (v : Fin 7) (a b : Fin 4) : ℝ :=
+  if h : v = 0 then 1 else
+    if (a = pa6 (v.pred h) ∧ b = pb6 (v.pred h)) ∨ (a = pb6 (v.pred h) ∧ b = pa6 (v.pred h)) then 1 - D else 1
+/-- Gram matrix of e_j = p_{j+1} - p_0 from squared distances. -/
+noncomputable def gram3 (q : Fin 4 → Fin 4 → ℝ) (j k : Fin 3) : ℝ :=
+  if j = k then q 0 j.succ else (q 0 j.succ + q 0 k.succ - q j.succ k.succ) / 2
+noncomputable def vert3 (D : ℝ) (v : Fin 7) : Fin 3 → Fin 3 → ℝ := gram3 (qv4 D v)
+/-- Upper bound of the circumradius² at the vertices (3/8 regular; (3+D)/(4(2+D)) one short edge). -/
+noncomputable def rvert (D : ℝ) (v : Fin 7) : ℝ := if v = 0 then 3/8 else (3 + D) / (4 * (2 + D))
+/-- Heights of the z-constraints: CYL (cyl = true) C ≤ z ≤ 1/2, CAP z ≤ C. -/
+noncomputable def zT (cyl : Bool) (C : ℝ) : ℝ := if cyl then 1/2 else C
+noncomputable def zB (cyl : Bool) (C : ℝ) : ℝ := if cyl then C else 0
+/-- w = d + ν - 2θ_{2..4}. Multipliers: θ 0 circumball, θ 1 contact p 0, θ (j+2) contact p (j+1). -/
+def wv (d ν : Fin 3 → ℝ) (θ : Fin 5 → ℝ) (j : Fin 3) : ℝ := d j + ν j - 2 * θ j.succ.succ
+def th' (θ : Fin 5 → ℝ) : ℝ := θ 1 + θ 2 + θ 3 + θ 4
+/-- Lemma D4 bound (crux's G with θ₀²F/(4Θ) = θ₀² r/Θ). -/
+noncomputable def Gb (M : Fin 3 → Fin 3 → ℝ) (r zt zb : ℝ) (d : Fin 3 → ℝ) (dz : ℝ) (θ : Fin 5 → ℝ)
+    (ν : Fin 3 → ℝ) (μt μb : ℝ) : ℝ :=
+  (qf3 M (wv d ν θ) (wv d ν θ) + 2 * th' θ * ∑ j, wv d ν θ j * M j j + 4 * th' θ ^ 2 * r
+      + (dz - μt + μb) ^ 2) / (4 * ∑ k, θ k)
+    + θ 0 * r + th' θ * (1 - r) + μt * zt - μb * zb
+/-- Valid multipliers (CAP: no bisector and no lower z-multiplier); Θ = 0 only with w = 0 and ζ = 0. -/
+def Valid (cyl : Bool) (d : Fin 3 → ℝ) (dz : ℝ) (θ : Fin 5 → ℝ) (ν : Fin 3 → ℝ) (μt μb : ℝ) : Prop :=
+  (∀ k, 0 ≤ θ k) ∧ (∀ j, 0 ≤ ν j) ∧ 0 ≤ μt ∧ 0 ≤ μb ∧ (cyl = false → (∀ j, ν j = 0) ∧ μb = 0) ∧
+    (0 < ∑ k, θ k ∨ ((∀ j, wv d ν θ j = 0) ∧ dz - μt + μb = 0))
+/-- A good direction (d, d_z) for the cell: shared multipliers for ±(d, d_z) and unit vectors c_v of the forms
+diag(E_v, 1) with Gb_v(δ) + Gb_v(-δ) < ⟨c_v, δ⟩ at all 7 vertices. -/
+def DirGood4 (D C : ℝ) (cyl : Bool) (d : Fin 3 → ℝ) (dz : ℝ) : Prop :=
+  ∃ (θ₁ : Fin 5 → ℝ) (ν₁ : Fin 3 → ℝ) (μt₁ μb₁ : ℝ) (θ₂ : Fin 5 → ℝ) (ν₂ : Fin 3 → ℝ) (μt₂ μb₂ : ℝ),
+    Valid cyl d dz θ₁ ν₁ μt₁ μb₁ ∧ Valid cyl (fun j => -d j) (-dz) θ₂ ν₂ μt₂ μb₂ ∧
+    ∃ (c : Fin 7 → Fin 3 → ℝ) (cz : Fin 7 → ℝ), ∀ v,
+      qf3 (vert3 D v) (c v) (c v) + cz v ^ 2 ≤ 1 ∧
+      Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) d dz θ₁ ν₁ μt₁ μb₁
+        + Gb (vert3 D v) (rvert D v) (zT cyl C) (zB cyl C) (fun j => -d j) (-dz) θ₂ ν₂ μt₂ μb₂
+        < qf3 (vert3 D v) (c v) d + cz v * dz
+-- END T4 SHARED HEADER

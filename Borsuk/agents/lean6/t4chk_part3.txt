@@ -1,0 +1,192 @@
+
+/-! ## 7. Leaf, tree and certificate soundness -/
+
+theorem zpart_vec (δ : Dir) : zpart δ.vec = (δ.dz : ℝ) := rfl
+
+theorem leafVal_cast (M : M3) (r zt zb : ℚ) (a b : Cand) (δ0 δ : Dir) :
+    ((leafVal M r zt zb a b δ0 δ : ℚ) : ℝ) = GbAt M.R r zt zb a δ.vec + GbAt M.R r zt zb b δ.neg.vec
+      - (qf3 M.R (fun j => dpart δ0.vec j / ((sqrtUp (qfQ M δ0 δ0 + δ0.dz * δ0.dz) : ℚ) : ℝ)) (dpart δ.vec)
+        + zpart δ0.vec / ((sqrtUp (qfQ M δ0 δ0 + δ0.dz * δ0.dz) : ℚ) : ℝ) * zpart δ.vec) := by
+  unfold leafVal
+  push_cast
+  rw [GbQ_cast, GbQ_cast, qfQ_cast, qf3_div_left, zpart_vec, zpart_vec]
+  ring
+
+theorem leaf_sound (T : TMat) (D C : ℚ) (hD0 : 0 ≤ D) (hD1 : D ≤ 1) (cyl : Bool) (k : Fin 4) (s : ℚ)
+    (c σ : V3) (a b : Cand) (hσ0 : (0:ℝ) < σ.x0) (hσ1 : (0:ℝ) < σ.x1) (hσ2 : (0:ℝ) < σ.x2)
+    (h : leafOK T D cyl (ztQ cyl C) (zbQ cyl C) k s c σ a b = true)
+    (x : Fin 3 → ℝ) (hx0 : |x 0 - c.x0| ≤ σ.x0) (hx1 : |x 1 - c.x1| ≤ σ.x1) (hx2 : |x 2 - c.x2| ≤ σ.x2) :
+    DirGood4 (D : ℝ) (C : ℝ) cyl (dpart ((TmatR T).mulVec (insR k s x)))
+      (zpart ((TmatR T).mulVec (insR k s x))) := by
+  simp only [leafOK, Bool.and_eq_true, List.all_eq_true, List.mem_finRange, true_implies,
+    decide_eq_true_eq] at h
+  obtain ⟨⟨ha, hb⟩, hcor⟩ := h
+  obtain ⟨lam, hl0, hl1, hlx⟩ := box_weights c σ x hσ0 hσ1 hσ2 hx0 hx1 hx2
+  have hthA := th_nonneg cyl a ha
+  have hthB := th_nonneg cyl b hb
+  have hD0' : (0:ℝ) ≤ D := by exact_mod_cast hD0
+  have hD1' : (D:ℝ) ≤ 1 := by exact_mod_cast hD1
+  have hδ : (TmatR T).mulVec (insR k s x) = fun m => ∑ i, lam i * (TQ T (insQ k s (corner c σ i))).vec m := by
+    rw [insR_avg k (s : ℝ) lam hl1 (fun i => (corner c σ i).vec) x hlx, mulVec_avg]
+    funext m
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [TQ_vec, insQ_vec]
+  rw [hδ]
+  set δb : Fin 4 → ℝ := fun m => ∑ i, lam i * (TQ T (insQ k s (corner c σ i))).vec m with hδb
+  set δn : Fin 4 → ℝ := fun m => ∑ i, lam i * (TQ T (insQ k s (corner c σ i))).neg.vec m with hδn
+  have hneg : (fun m => -δb m) = δn := by
+    funext m
+    show -(∑ i, lam i * (TQ T (insQ k s (corner c σ i))).vec m)
+      = ∑ i, lam i * (TQ T (insQ k s (corner c σ i))).neg.vec m
+    rw [← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun i _ => by rw [neg_vec]; ring
+  have hd' : (fun j => -dpart δb j) = dpart δn := by rw [← hneg]; rfl
+  have hz' : -zpart δb = zpart δn := by rw [← hneg]; rfl
+  have hra : ∀ i, (∀ j, 0 ≤ a.nu (dpart (TQ T (insQ k s (corner c σ i))).vec) j) ∧
+      0 ≤ a.mt (zpart (TQ T (insQ k s (corner c σ i))).vec) ∧
+      0 ≤ a.mb (zpart (TQ T (insQ k s (corner c σ i))).vec) := fun i => rule_real a _ (hcor i).1.1
+  have hrb : ∀ i, (∀ j, 0 ≤ b.nu (dpart (TQ T (insQ k s (corner c σ i))).neg.vec) j) ∧
+      0 ≤ b.mt (zpart (TQ T (insQ k s (corner c σ i))).neg.vec) ∧
+      0 ≤ b.mb (zpart (TQ T (insQ k s (corner c σ i))).neg.vec) := fun i => rule_real b _ (hcor i).1.2
+  have edb : dpart δb = fun j => ∑ i, lam i * dpart (TQ T (insQ k s (corner c σ i))).vec j := rfl
+  have ezb : zpart δb = ∑ i, lam i * zpart (TQ T (insQ k s (corner c σ i))).vec := rfl
+  have edn : dpart δn = fun j => ∑ i, lam i * dpart (TQ T (insQ k s (corner c σ i))).neg.vec j := rfl
+  have ezn : zpart δn = ∑ i, lam i * zpart (TQ T (insQ k s (corner c σ i))).neg.vec := rfl
+  have hνA : ∀ j, 0 ≤ a.nu (dpart δb) j := fun j => by
+    rw [edb, nu_avg a lam hl1]
+    exact Finset.sum_nonneg fun i _ => mul_nonneg (hl0 i) ((hra i).1 j)
+  have hmtA : 0 ≤ a.mt (zpart δb) := by
+    rw [ezb, mt_avg a lam hl1]
+    exact Finset.sum_nonneg fun i _ => mul_nonneg (hl0 i) (hra i).2.1
+  have hmbA : 0 ≤ a.mb (zpart δb) := by
+    rw [ezb, mb_avg a lam hl1]
+    exact Finset.sum_nonneg fun i _ => mul_nonneg (hl0 i) (hra i).2.2
+  have hνB : ∀ j, 0 ≤ b.nu (dpart δn) j := fun j => by
+    rw [edn, nu_avg b lam hl1]
+    exact Finset.sum_nonneg fun i _ => mul_nonneg (hl0 i) ((hrb i).1 j)
+  have hmtB : 0 ≤ b.mt (zpart δn) := by
+    rw [ezn, mt_avg b lam hl1]
+    exact Finset.sum_nonneg fun i _ => mul_nonneg (hl0 i) (hrb i).2.1
+  have hmbB : 0 ≤ b.mb (zpart δn) := by
+    rw [ezn, mb_avg b lam hl1]
+    exact Finset.sum_nonneg fun i _ => mul_nonneg (hl0 i) (hrb i).2.2
+  unfold DirGood4
+  rw [hd', hz']
+  set δ0 : Dir := TQ T (insQ k s c) with hδ0
+  refine ⟨a.th, a.nu (dpart δb), a.mt (zpart δb), a.mb (zpart δb), b.th, b.nu (dpart δn), b.mt (zpart δn),
+    b.mb (zpart δn), valid_of cyl a ha _ _ hνA hmtA hmbA, valid_of cyl b hb _ _ hνB hmtB hmbB,
+    fun v j => dpart δ0.vec j / ((sqrtUp (qfQ (M3.ofFn (vert3Q D v)) δ0 δ0 + δ0.dz * δ0.dz) : ℚ) : ℝ),
+    fun v => zpart δ0.vec / ((sqrtUp (qfQ (M3.ofFn (vert3Q D v)) δ0 δ0 + δ0.dz * δ0.dz) : ℚ) : ℝ),
+    fun v => ⟨?_, ?_⟩⟩
+  · have hn : (0:ℝ) < ((sqrtUp (qfQ (M3.ofFn (vert3Q D v)) δ0 δ0 + δ0.dz * δ0.dz) : ℚ) : ℝ) := by
+      exact_mod_cast sqrtUp_pos _
+    apply cv_norm _ _ _ _ hn
+    have h1 := le_sqrtUp_sq (qfQ (M3.ofFn (vert3Q D v)) δ0 δ0 + δ0.dz * δ0.dz)
+    have h2 : (((qfQ (M3.ofFn (vert3Q D v)) δ0 δ0 + δ0.dz * δ0.dz : ℚ)) : ℝ)
+        ≤ ((sqrtUp (qfQ (M3.ofFn (vert3Q D v)) δ0 δ0 + δ0.dz * δ0.dz) : ℚ) : ℝ) ^ 2 := by exact_mod_cast h1
+    rw [Rat.cast_add, Rat.cast_mul, qfQ_cast, ofFn_R] at h2
+    rw [zpart_vec]
+    exact h2
+  · set n : ℝ := ((sqrtUp (qfQ (M3.ofFn (vert3Q D v)) δ0 δ0 + δ0.dz * δ0.dz) : ℚ) : ℝ) with hn
+    set E := vert3 (D : ℝ) v with hE
+    have hJa : GbAt E (rvert D v) (zT cyl C) (zB cyl C) a δb
+        ≤ ∑ i, lam i * GbAt E (rvert D v) (zT cyl C) (zB cyl C) a (TQ T (insQ k s (corner c σ i))).vec :=
+      GbAt_jensen E (vert3_symm D v) (vert3_psd D hD0' hD1' v) _ _ _ a hthA lam hl0 hl1 _
+    have hJb : GbAt E (rvert D v) (zT cyl C) (zB cyl C) b δn
+        ≤ ∑ i, lam i * GbAt E (rvert D v) (zT cyl C) (zB cyl C) b (TQ T (insQ k s (corner c σ i))).neg.vec :=
+      GbAt_jensen E (vert3_symm D v) (vert3_psd D hD0' hD1' v) _ _ _ b hthB lam hl0 hl1 _
+    have hlin : qf3 E (fun j => dpart δ0.vec j / n) (dpart δb) + zpart δ0.vec / n * zpart δb
+        = ∑ i, lam i * (qf3 E (fun j => dpart δ0.vec j / n) (dpart (TQ T (insQ k s (corner c σ i))).vec)
+          + zpart δ0.vec / n * zpart (TQ T (insQ k s (corner c σ i))).vec) := by
+      rw [edb, qf3_wsum_right, ezb, Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    have hcorner : ∀ i, GbAt E (rvert D v) (zT cyl C) (zB cyl C) a (TQ T (insQ k s (corner c σ i))).vec
+        + GbAt E (rvert D v) (zT cyl C) (zB cyl C) b (TQ T (insQ k s (corner c σ i))).neg.vec
+        - (qf3 E (fun j => dpart δ0.vec j / n) (dpart (TQ T (insQ k s (corner c σ i))).vec)
+          + zpart δ0.vec / n * zpart (TQ T (insQ k s (corner c σ i))).vec) < 0 := by
+      intro i
+      have h := (hcor i).2 v
+      have hR : ((leafVal (M3.ofFn (vert3Q D v)) (rvQ D v) (ztQ cyl C) (zbQ cyl C) a b δ0
+          (TQ T (insQ k s (corner c σ i))) : ℚ) : ℝ) < 0 := by exact_mod_cast h
+      rw [leafVal_cast, ofFn_R, rvQ_cast, ztQ_cast, zbQ_cast] at hR
+      exact hR
+    have hsum := wavg_neg lam hl0 hl1 _ hcorner
+    simp only [mul_sub, mul_add, Finset.sum_sub_distrib, Finset.sum_add_distrib] at hsum hlin
+    show GbAt E (rvert D v) (zT cyl C) (zB cyl C) a δb + GbAt E (rvert D v) (zT cyl C) (zB cyl C) b δn
+      < qf3 E (fun j => dpart δ0.vec j / n) (dpart δb) + zpart δ0.vec / n * zpart δb
+    linarith
+
+theorem tree_sound (T : TMat) (D C : ℚ) (hD0 : 0 ≤ D) (hD1 : D ≤ 1) (cyl : Bool) (k : Fin 4) (s : ℚ) :
+    ∀ (t : CTree) (c σ : V3), (0:ℝ) < σ.x0 → (0:ℝ) < σ.x1 → (0:ℝ) < σ.x2 →
+    treeOK T D cyl (ztQ cyl C) (zbQ cyl C) k s c σ t = true →
+    ∀ x : Fin 3 → ℝ, |x 0 - c.x0| ≤ σ.x0 → |x 1 - c.x1| ≤ σ.x1 → |x 2 - c.x2| ≤ σ.x2 →
+    DirGood4 (D : ℝ) (C : ℝ) cyl (dpart ((TmatR T).mulVec (insR k s x))) (zpart ((TmatR T).mulVec (insR k s x)))
+  | .leaf a b, c, σ, h0, h1, h2, h, x, hx0, hx1, hx2 =>
+      leaf_sound T D C hD0 hD1 cyl k s c σ a b h0 h1 h2 h x hx0 hx1 hx2
+  | .node ax l r, c, σ, h0, h1, h2, h, x, hx0, hx1, hx2 => by
+      simp only [treeOK, Bool.and_eq_true] at h
+      obtain ⟨hl, hr⟩ := h
+      have a0 := abs_le.mp hx0
+      have a1 := abs_le.mp hx1
+      have a2 := abs_le.mp hx2
+      fin_cases ax
+      · by_cases hs : x 0 ≤ c.x0
+        · exact tree_sound T D C hD0 hD1 cyl k s l (cL 0 c σ) (sH 0 σ) (by simp only [sH]; push_cast; linarith)
+            (by simpa [sH] using h1) (by simpa [sH] using h2) hl x
+            (by simp only [cL, sH]; push_cast; rw [abs_le]; constructor <;> linarith)
+            (by simpa [cL, sH] using hx1) (by simpa [cL, sH] using hx2)
+        · exact tree_sound T D C hD0 hD1 cyl k s r (cR 0 c σ) (sH 0 σ) (by simp only [sH]; push_cast; linarith)
+            (by simpa [sH] using h1) (by simpa [sH] using h2) hr x
+            (by simp only [cR, sH]; push_cast; rw [abs_le]; constructor <;> linarith)
+            (by simpa [cR, sH] using hx1) (by simpa [cR, sH] using hx2)
+      · by_cases hs : x 1 ≤ c.x1
+        · exact tree_sound T D C hD0 hD1 cyl k s l (cL 1 c σ) (sH 1 σ) (by simpa [sH] using h0)
+            (by simp only [sH]; push_cast; linarith) (by simpa [sH] using h2) hl x (by simpa [cL, sH] using hx0)
+            (by simp only [cL, sH]; push_cast; rw [abs_le]; constructor <;> linarith)
+            (by simpa [cL, sH] using hx2)
+        · exact tree_sound T D C hD0 hD1 cyl k s r (cR 1 c σ) (sH 1 σ) (by simpa [sH] using h0)
+            (by simp only [sH]; push_cast; linarith) (by simpa [sH] using h2) hr x (by simpa [cR, sH] using hx0)
+            (by simp only [cR, sH]; push_cast; rw [abs_le]; constructor <;> linarith)
+            (by simpa [cR, sH] using hx2)
+      · by_cases hs : x 2 ≤ c.x2
+        · exact tree_sound T D C hD0 hD1 cyl k s l (cL 2 c σ) (sH 2 σ) (by simpa [sH] using h0)
+            (by simpa [sH] using h1) (by simp only [sH]; push_cast; linarith) hl x (by simpa [cL, sH] using hx0)
+            (by simpa [cL, sH] using hx1)
+            (by simp only [cL, sH]; push_cast; rw [abs_le]; constructor <;> linarith)
+        · exact tree_sound T D C hD0 hD1 cyl k s r (cR 2 c σ) (sH 2 σ) (by simpa [sH] using h0)
+            (by simpa [sH] using h1) (by simp only [sH]; push_cast; linarith) hr x (by simpa [cR, sH] using hx0)
+            (by simpa [cR, sH] using hx1)
+            (by simp only [cR, sH]; push_cast; rw [abs_le]; constructor <;> linarith)
+
+/-- **Checker soundness.** If the certificate passes, every direction T u (u on the cube surface) is good. -/
+theorem cert_sound (T : TMat) (D C : ℚ) (hD0 : 0 ≤ D) (hD1 : D ≤ 1) (ts : Bool → Fin 8 → CTree)
+    (h : certOK T D C ts = true) :
+    ∀ (cyl : Bool) (u : Fin 4 → ℝ), (∀ j, |u j| ≤ 1) → (∃ k, |u k| = 1) →
+      DirGood4 (D : ℝ) (C : ℝ) cyl (fun j => (TmatR T).mulVec u j.castSucc) ((TmatR T).mulVec u (Fin.last 3)) := by
+  intro cyl u hu ⟨k, hk⟩
+  simp only [certOK, List.all_eq_true, List.mem_cons, List.mem_finRange, true_implies] at h
+  have hc := h cyl (by cases cyl <;> simp)
+  have hb : ∀ i : Fin 3, |freeR k u i - (((0 : ℚ)) : ℝ)| ≤ (((1 : ℚ)) : ℝ) := fun i => by
+    simpa using freeR_bound k u hu i
+  rcases (abs_eq zero_le_one).mp hk with hp | hm
+  · have hf := hc ⟨2 * k.val + 1, by omega⟩
+    have hfk : facetK ⟨2 * k.val + 1, by omega⟩ = k := by ext; simp [facetK]; omega
+    have hfs : facetS ⟨2 * k.val + 1, by omega⟩ = 1 := by simp [facetS]
+    rw [hfk, hfs] at hf
+    have := tree_sound T D C hD0 hD1 cyl k 1 _ ⟨0, 0, 0⟩ ⟨1, 1, 1⟩ (by norm_num) (by norm_num) (by norm_num) hf
+      (freeR k u) (hb 0) (hb 1) (hb 2)
+    have e : insR k (((1 : ℚ)) : ℝ) (freeR k u) = u := by rw [Rat.cast_one, ← hp]; exact insR_eq k u
+    rw [e] at this
+    exact this
+  · have hf := hc ⟨2 * k.val, by omega⟩
+    have hfk : facetK ⟨2 * k.val, by omega⟩ = k := by ext; simp [facetK]
+    have hfs : facetS ⟨2 * k.val, by omega⟩ = -1 := by simp [facetS]
+    rw [hfk, hfs] at hf
+    have := tree_sound T D C hD0 hD1 cyl k (-1) _ ⟨0, 0, 0⟩ ⟨1, 1, 1⟩ (by norm_num) (by norm_num) (by norm_num) hf
+      (freeR k u) (hb 0) (hb 1) (hb 2)
+    have e : insR k (((-1 : ℚ)) : ℝ) (freeR k u) = u := by
+      rw [Rat.cast_neg, Rat.cast_one, ← hm]; exact insR_eq k u
+    rw [e] at this
+    exact this
+
+end T4Chk

@@ -1,0 +1,12 @@
+points 2203 far pairs (orig >= THR) 433351 min new distance of these 0.979901977
+points 2203 edges 82156 band clique 3 membership exact OK
+kissat UNSAT
+['s VERIFIED']
+total 1120792
+drwxrwxr-x. 2 ec2-user ec2-user         65 Dec  2 05:12 .
+drwxrwxr-x. 3 ec2-user ec2-user         75 Dec  2 05:11 ..
+-rw-rw-r--. 1 ec2-user ec2-user    5808679 Dec  2 05:12 cruxcert.cnf
+-rw-rw-r--. 1 ec2-user ec2-user 1141740482 Dec  2 05:28 cruxcert.drat
+-rw-rw-r--. 1 ec2-user ec2-user     134694 Dec  2 05:12 points.txt
+ALLDONE
+cnf+drat deleted after drat-trim s VERIFIED (sha256 of the cnf in SHA256SUMS; regenerate with crux_cert.py --band)

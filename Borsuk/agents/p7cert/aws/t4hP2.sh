@@ -1,0 +1,1 @@
+bash Borsuk/agents/p7cert/aws_jobs.sh Borsuk/agents/p7cert/jobs_t4hP2.txt 6

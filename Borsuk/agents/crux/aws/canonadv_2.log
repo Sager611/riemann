@@ -1,0 +1,17 @@
+round 0 n 23 open 870 stuck 1
+round 25 n 31 open 787 stuck 22
+round 50 n 37 open 745 stuck 44
+round 75 n 41 open 718 stuck 67
+round 100 n 43 open 701 stuck 91
+round 125 n 43 open 701 stuck 116
+round 150 n 43 open 701 stuck 141
+round 175 n 47 open 671 stuck 164
+round 200 n 47 open 671 stuck 189
+round 225 n 49 open 670 stuck 213
+round 250 n 49 open 670 stuck 238
+round 275 n 49 open 670 stuck 263
+round 300 n 51 open 659 stuck 287
+round 325 n 53 open 647 stuck 311
+round 350 n 53 open 647 stuck 336
+round 375 n 53 open 647 stuck 361
+END n 53 open 647 stuck 385 TRI2 True

@@ -1,0 +1,114 @@
+RULE=powd:0.25 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.378 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.0625:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.25 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.3 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 2 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=powd:0.35 WREG=ETAP:0.07:0.45 NOWIT=1 NOFRAME=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.379 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1.jsonl 2>/dev/null
+RULE=mcap:-0.21 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.21 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.21 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.22 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.22 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.22 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.3752 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.21 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.21 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.21 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.22 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.22 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.22 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.376 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.21 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.21 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.21 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.22 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 1 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.22 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 4 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null
+RULE=mcap:-0.22 WREG=ETAM:0.0625:0.5 NOWIT=1 OUTDIR=Borsuk/agents/p7cert/aws/t5eta $PY Borsuk/agents/p7cert/t5cap_adv.py 0.377 20 91 5 1 1 >> Borsuk/agents/p7cert/aws/eta1m.jsonl 2>/dev/null

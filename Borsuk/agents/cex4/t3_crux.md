@@ -35,3 +35,26 @@ Earlier (crux, sampled CEGAR): UNSAT 0.98, COL 0.99; convex partitions ≈ 1.03 
 Artefact found and fixed: two of the three float contact distances are 0.9999999999999999 and 0.9999999999999998 < 1, so the
 first runs at t = 1.0 treated two contact pairs as non-far (a relaxation; their UNSAT would still be valid). Runs t3x_*
 count contact pairs at distance 1 ± 10⁻⁹ as far.
+
+## Band version (crux's F3, Lemma B): classes may contain pairs > 1
+- **CERTIFIED** (band_cert.py + independent band_check.py, kissat + drat-trim): 391 points of crux's exact instance (contacts in
+  Q(√3), 388 rational points exactly in Ω₃^fr = Ω₃ ∩ {|x3| ≤ ½, x4 ≤ ½}) whose band graph on exact distances in [0.94999995, 1]
+  (7,991 edges incl. the three contact pairs) is not 5-colourable ⇒ no cover of Ω₃^fr by 5 closed classes avoids the band
+  [0.95, 1] inside classes. (crux later certified the stronger [0.9799, 1] with 2,203 points.) Files aws/bandcert_095.json,
+  crux/pair/cex4_band095_cert.json. Point structure: 202 on the circumsphere, 144 on the contact spheres S(p_k, 1), 22 on the
+  frame, 47 interior.
+- Band CEGAR (band_cegar.py, numerical): UNSAT at 0.96 (655 points) and 0.97 (1,016); at 0.99 and 0.995 two/one runs reached
+  8,000 points without UNSAT or STALL (kill values 0.998 / 0.9966).
+- cex4's far-UNSAT 0.99 set (2,298 points) is band-colourable at [0.99, 1] (47,138 band edges of 557,209 far edges).
+- Exact unit graph only (lattice_unit.py: (1/k)ℤ⁴ ∩ Ω₃, exact unit pairs): 5-colourable for k = 6, 12, 18 (45,124 points,
+  394,167 unit edges) in < 1 s — unit pairs alone are far from critical.
+
+## X-dependent rules (crux's TRI2) — adversary notes
+- Minkowski form (for the contact pair p, q with third contact r): y ∈ N(p) ↦ U_y = (ν_y, A_y, √3δ_y), A_y = μ_r(y) + δ_y,
+  ⟨U_y, U_y⟩ = 1 − B_y² (B_y = μ_q(y) + δ_y, A + B = 1 + 3δ), signature (+, +, +, −). Every cross pair y ∈ N(p), z ∈ N(q)
+  has ⟨U_y, U_z⟩ ≥ 0, with equality exactly for edges (crux's cross-edge identity). Within N(p): ⟨U_y, U_y′⟩ + B_yB_y′ ≥ 0.
+- Edge angles (edge_angle computation): the b-angle difference of a cross edge is ≥ 90°; it approaches 90° only for
+  near-contact points (A → 0, tiny b); for depth δ = δ′ = 0.05 it is ≥ 114°, for δ ≥ 0.1 only antiparallel edges exist.
+- Spike picture: a near-contact point z ∈ N(q) (z ≈ p, tiny b at angle ψ₀) is adjacent to the points of N(p) on its dual
+  circle: b-angle ≈ ψ₀ ± 90° for large b, up to ψ₀ + 180° for b → 0. So TRI2-blocking configurations need near-contact and
+  near-planar (Reuleaux-arc) points with tiny b — the 'fat contact' points that crux's next rule colours with contact colours.

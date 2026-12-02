@@ -1,0 +1,1 @@
+{"inst": "Borsuk/agents/crux3/out/inst4_fam1_a0.05.json", "nsamples": 9469, "thr": 0.97, "res": "UNSAT", "n": 1902}

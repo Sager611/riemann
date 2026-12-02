@@ -7,6 +7,9 @@ Usage: sym_expand.py IN OUT"""
 import sys
 
 
+LEAF = 16   # 18 for P7POWCERT (nu1 th1 t1 nu2 th2 t2)
+
+
 def parse(toks, i):
     if toks[i] == 'N':
         ax = int(toks[i + 1])
@@ -14,7 +17,7 @@ def parse(toks, i):
         r, i = parse(toks, i)
         return ('N', ax, l, r), i
     assert toks[i] == 'L'
-    return ('L', [int(t) for t in toks[i + 1:i + 17]]), i + 17
+    return ('L', [int(t) for t in toks[i + 1:i + 1 + LEAF]]), i + 1 + LEAF
 
 
 def perm_for(k):
@@ -28,16 +31,19 @@ def transform(t, pi, mirror):
         l, r = transform(t[2], pi, mirror), transform(t[3], pi, mirror)
         return ('N', t[1], r, l) if mirror else ('N', t[1], l, r)
     xs = t[1]
-    vecs = [xs[0:4], xs[4:8], xs[8:12], xs[12:16]]
-    newv = []
-    for v in vecs:
+
+    def perm(v):
         w = [0] * 4
         for j in range(4):
             w[pi[j]] = v[j]
-        newv.append(w)
-    if mirror:
-        newv = [newv[2], newv[3], newv[0], newv[1]]
-    return ('L', [x for v in newv for x in v])
+        return w
+    if LEAF == 16:
+        s1 = perm(xs[0:4]) + perm(xs[4:8])
+        s2 = perm(xs[8:12]) + perm(xs[12:16])
+    else:
+        s1 = perm(xs[0:4]) + perm(xs[4:8]) + [xs[8]]
+        s2 = perm(xs[9:13]) + perm(xs[13:17]) + [xs[17]]
+    return ('L', (s2 + s1) if mirror else (s1 + s2))
 
 
 def emit(t, out):
@@ -51,6 +57,8 @@ def emit(t, out):
 
 lines = open(sys.argv[1]).read().splitlines()
 head = lines[0]
+if head.startswith('P7POWCERT'):
+    LEAF = 18
 toks = ' '.join(lines[1:]).split()
 t0, end = parse(toks, 0)
 assert end == len(toks), 'expected exactly one facet tree'

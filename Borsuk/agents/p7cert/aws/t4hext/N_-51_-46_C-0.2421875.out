@@ -1,0 +1,14 @@
+h in [-0.049805, -0.044922]
+r0 0.372519 dmax(r0) 0.040491612 DMAX 0.040527344 C -0.2422 ZT 0.5000
+vertex 0: F = eps'E^-1 eps in [1.500000000, 1.500000000] (r = F/4)
+vertex 1: F = eps'E^-1 eps in [1.490069395, 1.490069395] (r = F/4)
+vertex 2: F = eps'E^-1 eps in [1.490069395, 1.490069395] (r = F/4)
+vertex 3: F = eps'E^-1 eps in [1.490069395, 1.490069395] (r = F/4)
+vertex 4: F = eps'E^-1 eps in [1.490069395, 1.490069395] (r = F/4)
+vertex 5: F = eps'E^-1 eps in [1.490069395, 1.490069395] (r = F/4)
+vertex 6: F = eps'E^-1 eps in [1.490069395, 1.490069395] (r = F/4)
+cell CYL face ax 0 sg -1: ok, patches 584, fails 0, worst -0.000301251
+cell CYL face ax 0 sg +1: ok, patches 584, fails 0, worst -0.000301251
+cell CYL face ax 1 sg -1: ok, patches 472, fails 0, worst -0.000301251
+cell CYL face ax 1 sg +1: ok, patches 472, fails 0, worst -0.000301251
+cell CYL face ax 2 sg -1: ok, patches 512, fails 0, worst -0.000225777

@@ -1,0 +1,3 @@
+{"inst": "Borsuk/agents/crux3/out/inst4_fam1_a0.01.json", "nsamples": 9422, "thr": 0.97, "res": "UNSAT", "n": 1800}
+{"inst": "Borsuk/agents/crux3/out/inst4_fam1_a0.01.json", "nsamples": 9422, "thr": 0.98, "res": "UNSAT", "n": 2556}
+{"inst": "Borsuk/agents/crux3/out/inst4_fam1_a0.01.json", "nsamples": 9422, "thr": 0.99, "res": "COL", "n": 3387}

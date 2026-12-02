@@ -1,0 +1,1 @@
+GROUP=trivial $PY Borsuk/agents/crux3/symcert.py Borsuk/agents/crux3/aws/b5r_third_unsat_0.98.npy 979 1000 Borsuk/agents/crux3/aws/plaincert_third_979 > Borsuk/agents/crux3/aws/plaincert_third_979.txt 2>&1

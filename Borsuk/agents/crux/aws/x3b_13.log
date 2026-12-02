@@ -1,0 +1,25 @@
+round 0 n 12 edges 11 stuck rounds 0
+round 25 n 13 edges 15 stuck rounds 24
+round 50 n 13 edges 15 stuck rounds 49
+round 75 n 13 edges 15 stuck rounds 74
+round 100 n 13 edges 15 stuck rounds 99
+round 125 n 13 edges 15 stuck rounds 124
+round 150 n 13 edges 15 stuck rounds 149
+round 175 n 13 edges 15 stuck rounds 174
+round 200 n 13 edges 15 stuck rounds 199
+round 225 n 13 edges 15 stuck rounds 224
+round 250 n 13 edges 15 stuck rounds 249
+round 275 n 13 edges 15 stuck rounds 274
+round 300 n 13 edges 15 stuck rounds 299
+round 325 n 13 edges 15 stuck rounds 324
+round 350 n 13 edges 15 stuck rounds 349
+round 375 n 13 edges 15 stuck rounds 374
+round 400 n 13 edges 15 stuck rounds 399
+round 425 n 13 edges 15 stuck rounds 424
+round 450 n 13 edges 15 stuck rounds 449
+round 475 n 13 edges 15 stuck rounds 474
+round 500 n 13 edges 15 stuck rounds 499
+round 525 n 13 edges 15 stuck rounds 524
+round 550 n 13 edges 15 stuck rounds 549
+round 575 n 13 edges 15 stuck rounds 574
+END rounds 600 n 13 edges 15 TRI3 ok True TRI2 True

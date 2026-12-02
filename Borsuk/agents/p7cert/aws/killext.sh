@@ -1,0 +1,1 @@
+pkill -f jobs_t4hext.txt; pkill -f "t4vert"; sleep 1; echo left $(pgrep -fc t4vert)

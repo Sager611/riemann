@@ -1,0 +1,17 @@
+round 0 n 10 edges 8 stuck rounds 0
+round 25 n 25 edges 40 stuck rounds 11
+round 50 n 25 edges 40 stuck rounds 36
+round 75 n 25 edges 40 stuck rounds 61
+round 100 n 25 edges 40 stuck rounds 86
+round 125 n 25 edges 40 stuck rounds 111
+round 150 n 25 edges 40 stuck rounds 136
+round 175 n 25 edges 40 stuck rounds 161
+round 200 n 25 edges 40 stuck rounds 186
+round 225 n 25 edges 40 stuck rounds 211
+round 250 n 25 edges 40 stuck rounds 236
+round 275 n 25 edges 40 stuck rounds 261
+round 300 n 25 edges 40 stuck rounds 286
+round 325 n 25 edges 40 stuck rounds 311
+round 350 n 25 edges 40 stuck rounds 336
+round 375 n 37 edges 63 stuck rounds 350
+END rounds 400 n 39 edges 67 TRI3 ok True TRI2 True

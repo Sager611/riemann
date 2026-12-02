@@ -1,0 +1,1 @@
+pkill -f "Borsuk/agents/graph/code/p17_las2.py 19"; sleep 3; free -m | head -2; ps aux --sort=-%mem | head -6 | cut -c1-150

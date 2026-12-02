@@ -1,0 +1,3 @@
+{"N": 50, "farE": 85, "g": 0.9418, "pool": 23901, "sec": 20.5}
+{"event": "stall", "N": 74, "best_g": 0.93578, "pool": 21808}
+{"t": 0.95, "result": "STALL", "N": 74, "farE": 276, "maxdist": 1.0, "sec": 78.1}

@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-12-02 05:33
+UTC: 2026-12-02 07:36
 Node: n = 4 open regimes (Borsuk/LEDGER.md): m = 3, r ∈ [0.3, 1/3] (crux + cex4, the crux); m = 4, r ∈ [0.3, 0.369) (crux3); m = 5, r ∈ [0.3, 0.3795) (p7cert). Lean P7Cell end to end (lean4 + lean5). n = 5–7 non-topological graph hedge (graph).
-Last round: R076 (Lean P7Cell to 0.38305; borsuk4_iff_mid; graph screens; Paley(17) candidate)
+Last round: R077 (T4 in Lean; Paley(17) not a diameter graph in ℝ⁴; crux Theorem R; light-contact reductions)
 Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): crux + cex4 (three-contact crux at r ≈ 1/3: X-dependent lemma vs exact adversary), crux3 (four contacts below 0.369), p7cert (five contacts below 0.3795, structural reduction), lean4 + lean5 (P7Cell in Lean, then lean5 DONE), graph (three named non-topological critical graphs). Orchestrator: integrate into rounds and LEDGER.md; review every 4 h (next ≈08:13 UTC); AWS box borsuk-n8 for agent jobs.
 
 ## Decisions

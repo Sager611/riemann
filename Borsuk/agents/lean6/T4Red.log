@@ -1,0 +1,68 @@
+Borsuk/agents/lean6/T4Red.lean:262:69: warning: This simp argument is unused:
+  ss0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [haco, Fin.sum_univ_three, Fin.sum_univ_five, wv, th', ss1, ss2, s30, s31, s32, t41, t42, t43]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Borsuk/agents/lean6/T4Red.lean:262:74: warning: This simp argument is unused:
+  ss1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [haco, Fin.sum_univ_three, Fin.sum_univ_five, wv, th', ss0, ss2, s30, s31, s32, t41, t42, t43]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Borsuk/agents/lean6/T4Red.lean:262:79: warning: This simp argument is unused:
+  ss2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [haco, Fin.sum_univ_three, Fin.sum_univ_five, wv, th', ss0, ss1, s30, s31, s32, t41, t42, t43]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Borsuk/agents/lean6/T4Red.lean:743:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Borsuk/agents/lean6/T4Red.lean:773:87: warning: This simp argument is unused:
+  mul_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [real_inner_smul_left, hevn, mul_zero, Finset.sum_const_zero, norm_smul, Real.norm_eq_abs, sq_abs,
+    hn, one_pow, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Borsuk/agents/lean6/T4Red.lean:774:36: warning: This simp argument is unused:
+  one_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [real_inner_smul_left, hevn, mul_zero, Finset.sum_const_zero, norm_smul, mul_pow, Real.norm_eq_abs,
+    sq_abs, hn, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Borsuk/agents/lean6/T4Red.lean:846:22: warning: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵a̵n̵d̵S̲e̲t̲.̲o̲f̲P̲r̲e̲d̲_̲a̲n̲d̲
+Borsuk/agents/lean6/T4Red.lean:846:37: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵f̵o̵r̵a̵l̵l̵S̲e̲t̲.̲o̲f̲P̲r̲e̲d̲_̲f̲o̲r̲a̲l̲l̲
+Borsuk/agents/lean6/T4Red.lean:854:22: warning: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵a̵n̵d̵S̲e̲t̲.̲o̲f̲P̲r̲e̲d̲_̲a̲n̲d̲
+Borsuk/agents/lean6/T4Red.lean:854:37: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵f̵o̵r̵a̵l̵l̵S̲e̲t̲.̲o̲f̲P̲r̲e̲d̲_̲f̲o̲r̲a̲l̲l̲
+'T4Red.T4Cell_of_dirGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T4Red.dirGood4_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T4Red.T4Cell_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+memcap: peak 2558 MB, rc 0, 120 s
+
+real	2m0.719s
+user	1m43.034s
+sys	0m32.269s

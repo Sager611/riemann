@@ -38,6 +38,10 @@ t0 = time.time(); ok = s.solve()
 print('NT', NT, 'NA', NA, 'deltas', DL, 'NUMIN', NUMIN, 'points', n, 'incompatible', int(bad.sum()), 'SAT' if ok else 'UNSAT', round(time.time() - t0, 1), 's')
 if ok:
     m = set(l for l in s.get_model() if l > 0)
+    if os.environ.get('SAVE'): np.save(os.environ['SAVE'], np.r_[np.c_[P2, np.zeros((3, 2))], X[[v for v in range(n) if var(v) in m]]])
     for k in range(3):
         sel = [(round(meta[v][1], 3), meta[v][2], int(round(np.degrees(ps[meta[v][3]]))), round(meta[v][4], 3)) for v in range(n) if var(v) in m and meta[v][0] == k]
         print('contact', k, len(sel), sel[:30])
+        q_ = [z for z in sel if z[3] * np.sqrt(2) >= KAPPA * z[1] and z[3] >= NUMIN]
+        from collections import Counter
+        print('   counting', len(q_), 'by (t, delta):', dict(Counter((z[0], z[1]) for z in q_)))

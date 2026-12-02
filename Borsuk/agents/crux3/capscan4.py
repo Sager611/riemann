@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """capscan4.py (agent crux3): best cap rule (deep cap {x4 <= C} + four contact cylinders over the H-Voronoi cells) for
 four-contact configurations given by squared edge lengths (q12,q13,q14,q23,q24,q34).  Numerical (multistart SLSQP).
-Usage: capscan4.py NS Cmin Cmax nC  q12,q13,q14,q23,q24,q34 [more configs ...]"""
+Usage: capscan4.py NS Cmin Cmax nC  q12,q13,q14,q23,q24,q34 [more configs ...]
+env MODE=bot (default: deep cap z <= C + cylinders above) | top (top cap z >= C + sectors below);
+env ANTI=1: sectors/cylinders are the Voronoi cells of -q_i (centred opposite to the contacts)."""
+import os
+MODE = os.environ.get('MODE', 'bot'); ANTI = os.environ.get('ANTI', '0') == '1'
 import sys, json, numpy as np
 from scipy.optimize import minimize
-NS = int(sys.argv[1]); Cs = np.linspace(float(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4])); ZT = 0.5
+NS = int(sys.argv[1]); Cs = np.linspace(float(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4]))
+ZT = float(os.environ.get('ZT', '0.5')); ZB = float(os.environ.get('ZB', '-9'))   # slab ZB <= z <= ZT (constant width: ZB = ZT - 1)
 rng = np.random.default_rng(0)
 def tet(q):
     D = np.array([[0, q[0], q[1], q[2]], [q[0], 0, q[3], q[4]], [q[1], q[3], 0, q[5]], [q[2], q[4], q[5], 0]], float)
@@ -12,9 +17,14 @@ def tet(q):
     A = 2 * (X[1:] - X[0]); b = np.sum(X[1:] ** 2, 1) - np.sum(X[0] ** 2); c = np.linalg.solve(A, b); return X - c
 def celldiam(P, r, C, cell):
     def cp(v):
-        out = [r - v @ v] + list(1 - np.sum((P - v) ** 2, 1))
-        if cell == 'cap': out += [C - v[3]]
-        else: out += [v[3] - C, ZT - v[3]] + [(P[cell] - P[j]) @ v for j in range(4) if j != cell]
+        out = [r - v @ v] + list(1 - np.sum((P - v) ** 2, 1)) + [v[3] - ZB, ZT - v[3]]
+        sg = -1.0 if ANTI else 1.0
+        if MODE == 'bot':
+            if cell == 'cap': out += [C - v[3]]
+            else: out += [v[3] - C, ZT - v[3]] + [sg * (P[cell] - P[j]) @ v for j in range(4) if j != cell]
+        else:
+            if cell == 'cap': out += [v[3] - C, ZT - v[3]]
+            else: out += [C - v[3]] + [sg * (P[cell] - P[j]) @ v for j in range(4) if j != cell]
         return np.array(out)
     cons = [{'type': 'ineq', 'fun': lambda z: np.r_[cp(z[:4]), cp(z[4:])]}]
     best = 0.0

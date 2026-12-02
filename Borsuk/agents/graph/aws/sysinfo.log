@@ -1,0 +1,13 @@
+               total        used        free      shared  buff/cache   available
+Mem:          126076      111334       10353          11        4388       13670
+Swap:              0           0           0
+1
+ 07:34:05 up 12:26,  0 users,  load average: 143.50, 101.73, 71.10
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+ec2-user  760935  451 25.1 36786204 32419980 ?   Sl   07:13  94:26 /home/ec2-user/venv/bin/python Borsuk/agents/graph/code/p17_las2.py 19 1,2,3,5,7 5 CLARABEL
+ec2-user  761122  427 25.1 36786176 32410240 ?   Sl   07:13  88:31 /home/ec2-user/venv/bin/python Borsuk/agents/graph/code/p17_las2.py 19 1,2,3,5,7 6 CLARABEL
+ec2-user  764143  516 20.3 31854900 26217180 ?   Sl   07:30  18:30 /home/ec2-user/venv/bin/python Borsuk/agents/graph/code/p17_dual.py 19 1,2,3,5,7 5 1e-4 CLARABEL Borsuk/agents/graph/aws/cert/g19_dual_e4.npz
+ec2-user  764622  374  5.1 11479700 6698668 ?    Rl   07:32   4:59 /home/ec2-user/venv/bin/python code/sos_dual.py json:out/r44_16.jsonl:0 4 1e-4 CLARABEL aws/cert/r44_0_dual.npz
+ec2-user  764763  382  5.1 11467884 6669360 ?    Sl   07:32   4:12 /home/ec2-user/venv/bin/python code/sos_dual.py json:out/r44_16.jsonl:1 4 1e-4 CLARABEL aws/cert/r44_1_dual.npz
+ec2-user  758666  0.7  1.0 1648632 1332368 ?     S    07:04   0:12 /home/ec2-user/venv/bin/python Borsuk/agents/crux3/symcert.py Borsuk/agents/crux3/aws/b5r_third_unsat_0.98.npy 979 1000 Borsuk/agents/crux3/aws/plaincert_third_979
+ec2-user  737038  100  0.7 1604860 1025696 ?     Rl   05:04 149:53 /home/ec2-user/venv/bin/python Borsuk/agents/crux3/beta5.py Borsuk/agents/crux3/out/inst4_reg_0.31.json 8000 1500 12 0.90,0.92,0.94,0.96,0.98,1.0 Borsuk/agents/crux3/aws/b5r_0.31

@@ -1,0 +1,320 @@
+
+/-! # Power-cell reduction (Interface v2, agent lean4; adapted from lean5's P7Red body, whose lemmas it reuses)
+
+P7Pow r₀ β follows from 3/8 < r₀, 0 < D < 1, 2 - 5 r₀ ≤ D (3 r₀ - 1) and DirGoodP β D d for every d ≠ 0.
+Cell 0 of the power diagram with weights β·D_a is {x : a_j(x) ≥ c_j, ‖x - p_j‖ ≤ 1 ∀ j} with
+c_j = β (D_{j+1} - D_0)/2; c is affine in the squared distances, so c = Σ_v β_v c_v (c_v = cvec β D v) as for the Gram
+matrix. Lemma D gets the extra term -⟨ν, c⟩ and the multiplier t of ‖x - p_0‖² ≤ 1. No sign condition on β. -/
+
+namespace P7Red
+namespace L4P
+open L5
+
+/-- Offsets of the power cell of p 0. -/
+noncomputable def cp (β : ℝ) (p : Fin 5 → E) (j : Fin 4) : ℝ := β * (Dp p j.succ - Dp p 0) / 2
+
+theorem mem_pcell0 {β : ℝ} {p : Fin 5 → E} {x : E} (hx : x ∈ powerCell β p 0) (j : Fin 4) :
+    cp β p j ≤ aco p x j ∧ ‖x - p 0‖ ^ 2 - 2 * ⟪x - p 0, ev p j⟫_ℝ + ‖ev p j‖ ^ 2 ≤ 1 := by
+  have hx' : ∀ i, dist x (p 0) ^ 2 - β * Dp p 0 ≤ dist x (p i) ^ 2 - β * Dp p i ∧ dist x (p i) ≤ 1 := hx
+  obtain ⟨h1, h2⟩ := hx' j.succ
+  constructor
+  · unfold aco cp
+    have e : β * (Dp p j.succ - Dp p 0) = β * Dp p j.succ - β * Dp p 0 := by ring
+    rw [e]
+    linarith
+  · have h : x - p j.succ = (x - p 0) - ev p j := by simp only [ev]; abel
+    have h3 : dist x (p j.succ) ^ 2 ≤ 1 := pow_le_one₀ dist_nonneg h2
+    rw [dist_eq_norm, h, norm_sub_sq_real] at h3
+    linarith
+
+theorem mem_pcell0_self {β : ℝ} {p : Fin 5 → E} {x : E} (hx : x ∈ powerCell β p 0) : ‖x - p 0‖ ^ 2 ≤ 1 := by
+  have hx' : ∀ i, dist x (p 0) ^ 2 - β * Dp p 0 ≤ dist x (p i) ^ 2 - β * Dp p i ∧ dist x (p i) ≤ 1 := hx
+  have h2 := (hx' 0).2
+  rw [dist_eq_norm] at h2
+  exact pow_le_one₀ (norm_nonneg _) h2
+
+/-- **Lemma D for power cells** (weak duality): ⟨d, a(x)⟩ ≤ G'(Gram, c; d, ν, θ, t). -/
+theorem lemmaDP (β : ℝ) (p : Fin 5 → E) (x : E) (hx : x ∈ powerCell β p 0) (d ν θ : Fin 4 → ℝ) (t : ℝ)
+    (hv : ValidP ν θ t) : ∑ j, d j * aco p x j ≤ GbP (Gm p) (cp β p) d ν θ t := by
+  obtain ⟨hν, hθ, ht, hΘ⟩ := hv
+  have hc := fun j => mem_pcell0 hx j
+  have h0 := mem_pcell0_self hx
+  have s1 : ∑ j, d j * aco p x j ≤ ∑ j, (d j * aco p x j + ν j * (aco p x j - cp β p j)
+      + θ j * (1 - (‖x - p 0‖ ^ 2 - 2 * ⟪x - p 0, ev p j⟫_ℝ + ‖ev p j‖ ^ 2))) + t * (1 - ‖x - p 0‖ ^ 2) := by
+    have hs : ∑ j, d j * aco p x j ≤ ∑ j, (d j * aco p x j + ν j * (aco p x j - cp β p j)
+        + θ j * (1 - (‖x - p 0‖ ^ 2 - 2 * ⟪x - p 0, ev p j⟫_ℝ + ‖ev p j‖ ^ 2))) := by
+      apply Finset.sum_le_sum
+      intro j _
+      have h1 := mul_nonneg (hν j) (sub_nonneg.mpr (hc j).1)
+      have h2 := mul_nonneg (hθ j) (sub_nonneg.mpr (hc j).2)
+      linarith
+    have ht' := mul_nonneg ht (sub_nonneg.mpr h0)
+    linarith
+  have s2 : ∑ j, (d j * aco p x j + ν j * (aco p x j - cp β p j)
+      + θ j * (1 - (‖x - p 0‖ ^ 2 - 2 * ⟪x - p 0, ev p j⟫_ℝ + ‖ev p j‖ ^ 2))) + t * (1 - ‖x - p 0‖ ^ 2)
+      = (∑ j, (d j + ν j - 2 * θ j) * ‖ev p j‖ ^ 2) / 2
+        - ⟪x - p 0, ∑ j, (d j + ν j - 2 * θ j) • ev p j⟫_ℝ - (∑ j, ν j * cp β p j) + ((∑ j, θ j) + t)
+        - ((∑ j, θ j) + t) * ‖x - p 0‖ ^ 2 := by
+    simp only [aco_eq, inner_sum, real_inner_smul_right]
+    simp only [Fin.sum_univ_four]
+    ring
+  have s3 : -⟪x - p 0, ∑ j, (d j + ν j - 2 * θ j) • ev p j⟫_ℝ - ((∑ j, θ j) + t) * ‖x - p 0‖ ^ 2
+      ≤ ‖∑ j, (d j + ν j - 2 * θ j) • ev p j‖ ^ 2 / (4 * ((∑ j, θ j) + t)) := by
+    have h := norm_add_sq_real ((2 * ((∑ j, θ j) + t)) • (x - p 0)) (∑ j, (d j + ν j - 2 * θ j) • ev p j)
+    rw [norm_smul, real_inner_smul_left, Real.norm_eq_abs, abs_of_pos (by linarith)] at h
+    have h0 : 0 ≤ ‖(2 * ((∑ j, θ j) + t)) • (x - p 0) + ∑ j, (d j + ν j - 2 * θ j) • ev p j‖ ^ 2 :=
+      sq_nonneg _
+    rw [le_div_iff₀ (by linarith)]
+    nlinarith
+  have s4 : ‖∑ j, (d j + ν j - 2 * θ j) • ev p j‖ ^ 2 = qf (Gm p) (fun j => d j + ν j - 2 * θ j)
+      (fun j => d j + ν j - 2 * θ j) := norm_comb_sq p _
+  have s5 : ∑ j, (d j + ν j - 2 * θ j) * ‖ev p j‖ ^ 2 = ∑ j, (d j + ν j - 2 * θ j) * Gm p j j :=
+    Finset.sum_congr rfl fun j _ => by rw [Gm, real_inner_self_eq_norm_sq]
+  unfold GbP
+  rw [← s4, ← s5]
+  linarith
+
+/-! ## Offsets are the β-combination of the vertex offsets -/
+
+theorem defect_decomp (p : Fin 5 → E) (D : ℝ) (hD : D ≠ 0) (a : Fin 5) :
+    ∑ v, bary p D v * defect (qv D v) a = Dp p a := by
+  unfold defect Dp
+  simp only [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  by_cases hab : b = a
+  · simp [hab]
+  · simp only [if_neg hab]
+    have h1 := q_decomp p D hD a b (Ne.symm hab)
+    have h2 := bary_sum p D
+    calc ∑ v, bary p D v * (1 - qv D v a b) = ∑ v, bary p D v - ∑ v, bary p D v * qv D v a b := by
+          rw [← Finset.sum_sub_distrib]; exact Finset.sum_congr rfl fun v _ => by ring
+      _ = 1 - dist (p a) (p b) ^ 2 := by rw [h1, h2]
+
+theorem cp_decomp (β : ℝ) (p : Fin 5 → E) (D : ℝ) (hD : D ≠ 0) (j : Fin 4) :
+    cp β p j = ∑ v, bary p D v * cvec β D v j := by
+  unfold cp cvec
+  rw [← defect_decomp p D hD j.succ, ← defect_decomp p D hD 0, ← Finset.sum_sub_distrib, Finset.mul_sum,
+    Finset.sum_div]
+  exact Finset.sum_congr rfl fun v _ => by ring
+
+theorem sum_affineP (β : Fin 11 → ℝ) (hβ : ∑ v, β v = 1) (A B C : Fin 11 → ℝ) (c₁ c₂ Θ : ℝ) :
+    ∑ v, β v * (A v / c₁ + B v / c₂ - C v + Θ)
+      = (∑ v, β v * A v) / c₁ + (∑ v, β v * B v) / c₂ - (∑ v, β v * C v) + Θ := by
+  calc ∑ v, β v * (A v / c₁ + B v / c₂ - C v + Θ)
+        = ∑ v, (β v * A v / c₁ + β v * B v / c₂ - β v * C v + β v * Θ) :=
+        Finset.sum_congr rfl fun v _ => by ring
+    _ = (∑ v, β v * A v) / c₁ + (∑ v, β v * B v) / c₂ - (∑ v, β v * C v) + (∑ v, β v) * Θ := by
+        rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_div,
+          Finset.sum_div, Finset.sum_mul]
+    _ = _ := by rw [hβ, one_mul]
+
+/-- The power-cell Lemma-D bound is affine in (M, c) (shared multipliers). -/
+theorem GbP_sum (β : Fin 11 → ℝ) (hβ : ∑ v, β v = 1) (Ev : Fin 11 → Fin 4 → Fin 4 → ℝ)
+    (cv : Fin 11 → Fin 4 → ℝ) (d ν θ : Fin 4 → ℝ) (t : ℝ) :
+    GbP (fun j l => ∑ v, β v * Ev v j l) (fun j => ∑ v, β v * cv v j) d ν θ t
+      = ∑ v, β v * GbP (Ev v) (cv v) d ν θ t := by
+  unfold GbP
+  rw [qf_sum]
+  have hB : ∑ j, (d j + ν j - 2 * θ j) * ∑ v, β v * Ev v j j
+      = ∑ v, β v * ∑ j, (d j + ν j - 2 * θ j) * Ev v j j := by
+    simp only [Fin.sum_univ_four, Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun v _ => ?_
+    ring
+  have hC : ∑ j, ν j * ∑ v, β v * cv v j = ∑ v, β v * ∑ j, ν j * cv v j := by
+    simp only [Fin.sum_univ_four, Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun v _ => ?_
+    ring
+  rw [hB, hC]
+  exact (sum_affineP β hβ (fun v => qf (Ev v) (fun j => d j + ν j - 2 * θ j) (fun j => d j + ν j - 2 * θ j))
+    (fun v => ∑ j, (d j + ν j - 2 * θ j) * Ev v j j) (fun v => ∑ j, ν j * cv v j)
+    (4 * ((∑ j, θ j) + t)) 2 ((∑ j, θ j) + t)).symm
+
+/-! ## Cell 0: conclusion -/
+
+/-- **Main lemma, power cell 0.** Two points of the power cell of p 0 are at distance < 1. -/
+theorem pcell0_dist_lt (r₀ β D : ℝ) (h38 : 3/8 < r₀) (hD0 : 0 < D) (hD1 : D < 1)
+    (hD : 2 - 5 * r₀ ≤ D * (3 * r₀ - 1)) (hdir : ∀ d : Fin 4 → ℝ, d ≠ 0 → DirGoodP β D d)
+    (p : Fin 5 → E) (w : Fin 5 → ℝ) (o : E) (r : ℝ)
+    (hr : ∀ a, dist (p a) o ^ 2 = r) (hd : ∀ a b, dist (p a) (p b) ≤ 1) (hw : ∀ a, 0 < w a)
+    (hw1 : ∑ a, w a = 1) (ho : ∑ a, w a • p a = o) (hr0 : r₀ ≤ r)
+    (x y : E) (hx : x ∈ powerCell β p 0) (hy : y ∈ powerCell β p 0) : dist x y < 1 := by
+  have hT := total_defect p w o r r₀ D hr hd hw hw1 ho hr0 h38 hD hD0.le
+  have hβ1 : ∑ v, bary p D v = 1 := bary_sum p D
+  have hβ0 : ∀ v, 0 ≤ bary p D v := bary_nonneg p D hd hD0 hT
+  have hG : Gm p = fun j l => ∑ v, bary p D v * vertR D v j l := by
+    funext j l; exact Gm_decomp p D hD0.ne' j l
+  have hcp : cp β p = fun j => ∑ v, bary p D v * cvec β D v j := by
+    funext j; exact cp_decomp β p D hD0.ne' j
+  have hpd : ∀ g : Fin 4 → ℝ, (1 - D) / 2 * ∑ j, g j ^ 2 ≤ qf (Gm p) g g := by
+    intro g
+    rw [hG, qf_sum]
+    calc (1 - D) / 2 * ∑ j, g j ^ 2 = ∑ v, bary p D v * ((1 - D) / 2 * ∑ j, g j ^ 2) := by
+          rw [← Finset.sum_mul, hβ1, one_mul]
+      _ ≤ ∑ v, bary p D v * qf (vertR D v) g g :=
+          Finset.sum_le_sum fun v _ => mul_le_mul_of_nonneg_left (vert_pd D hD0.le hD1.le v g) (hβ0 v)
+  obtain ⟨d, hdxy⟩ := coords p (linIndep_of_pd p ((1 - D) / 2) (by linarith) hpd) (y - x)
+  by_cases hxy : x = y
+  · rw [hxy, dist_self]; norm_num
+  have hd0 : d ≠ 0 := by
+    rintro rfl
+    apply hxy
+    simp only [Pi.zero_apply, zero_smul, Finset.sum_const_zero] at hdxy
+    exact (sub_eq_zero.mp hdxy.symm).symm
+  obtain ⟨ν₁, θ₁, ν₂, θ₂, t₁, t₂, hv1, hv2, c, hc⟩ := hdir d hd0
+  have hDx := lemmaDP β p x hx d ν₁ θ₁ t₁ hv1
+  have hDy := lemmaDP β p y hy (fun j => -d j) ν₂ θ₂ t₂ hv2
+  have hid := dist_identity p x y d hdxy
+  have hG1 : GbP (Gm p) (cp β p) d ν₁ θ₁ t₁ = ∑ v, bary p D v * GbP (vertR D v) (cvec β D v) d ν₁ θ₁ t₁ := by
+    rw [hG, hcp]; exact GbP_sum _ hβ1 (vertR D) (cvec β D) d ν₁ θ₁ t₁
+  have hG2 : GbP (Gm p) (cp β p) (fun j => -d j) ν₂ θ₂ t₂
+      = ∑ v, bary p D v * GbP (vertR D v) (cvec β D v) (fun j => -d j) ν₂ θ₂ t₂ := by
+    rw [hG, hcp]; exact GbP_sum _ hβ1 (vertR D) (cvec β D) _ ν₂ θ₂ t₂
+  have hlt : ∑ v, bary p D v * (GbP (vertR D v) (cvec β D v) d ν₁ θ₁ t₁
+        + GbP (vertR D v) (cvec β D v) (fun j => -d j) ν₂ θ₂ t₂)
+      < ∑ v, bary p D v * qf (vertR D v) (c v) d := by
+    obtain ⟨v₀, hv₀⟩ := Finite.exists_min (fun v => qf (vertR D v) (c v) d
+      - (GbP (vertR D v) (cvec β D v) d ν₁ θ₁ t₁ + GbP (vertR D v) (cvec β D v) (fun j => -d j) ν₂ θ₂ t₂))
+    have hε := sub_pos.mpr (hc v₀).2
+    have h1 : ∑ v, bary p D v * (qf (vertR D v₀) (c v₀) d
+        - (GbP (vertR D v₀) (cvec β D v₀) d ν₁ θ₁ t₁
+          + GbP (vertR D v₀) (cvec β D v₀) (fun j => -d j) ν₂ θ₂ t₂))
+        ≤ ∑ v, bary p D v * (qf (vertR D v) (c v) d
+        - (GbP (vertR D v) (cvec β D v) d ν₁ θ₁ t₁ + GbP (vertR D v) (cvec β D v) (fun j => -d j) ν₂ θ₂ t₂)) :=
+      Finset.sum_le_sum fun v _ => mul_le_mul_of_nonneg_left (hv₀ v) (hβ0 v)
+    rw [← Finset.sum_mul, hβ1, one_mul] at h1
+    have e : ∑ v, bary p D v * (qf (vertR D v) (c v) d
+        - (GbP (vertR D v) (cvec β D v) d ν₁ θ₁ t₁ + GbP (vertR D v) (cvec β D v) (fun j => -d j) ν₂ θ₂ t₂))
+        = ∑ v, bary p D v * qf (vertR D v) (c v) d
+          - ∑ v, bary p D v * (GbP (vertR D v) (cvec β D v) d ν₁ θ₁ t₁
+            + GbP (vertR D v) (cvec β D v) (fun j => -d j) ν₂ θ₂ t₂) := by
+      rw [← Finset.sum_sub_distrib]; exact Finset.sum_congr rfl fun v _ => by ring
+    linarith
+  have hsplit : ∑ v, bary p D v * (GbP (vertR D v) (cvec β D v) d ν₁ θ₁ t₁
+        + GbP (vertR D v) (cvec β D v) (fun j => -d j) ν₂ θ₂ t₂)
+      = ∑ v, bary p D v * GbP (vertR D v) (cvec β D v) d ν₁ θ₁ t₁
+        + ∑ v, bary p D v * GbP (vertR D v) (cvec β D v) (fun j => -d j) ν₂ θ₂ t₂ := by
+    rw [← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun v _ => by ring
+  have h1 : dist x y ^ 2 < ∑ v, bary p D v * qf (vertR D v) (c v) d := by
+    rw [hid]; linarith
+  have hcs : ∀ v, qf (vertR D v) (c v) d ^ 2 ≤ qf (vertR D v) d d := fun v =>
+    cs_lite (vertR D v) (vert_symm D v) (vert_psd D hD0.le hD1.le v) (c v) d (hc v).1
+  have hn : ∑ v, bary p D v * qf (vertR D v) d d = dist x y ^ 2 := by
+    rw [← qf_sum (bary p D) (vertR D) d d, ← hG, ← norm_comb_sq, hdxy, dist_comm, dist_eq_norm]
+  have h2 : (∑ v, bary p D v * qf (vertR D v) (c v) d) ^ 2 ≤ dist x y ^ 2 := by
+    calc (∑ v, bary p D v * qf (vertR D v) (c v) d) ^ 2
+        ≤ ∑ v, bary p D v * qf (vertR D v) (c v) d ^ 2 := sq_sum_le _ _ hβ0 hβ1
+      _ ≤ ∑ v, bary p D v * qf (vertR D v) d d :=
+          Finset.sum_le_sum fun v _ => mul_le_mul_of_nonneg_left (hcs v) (hβ0 v)
+      _ = dist x y ^ 2 := hn
+  have hδ := dist_nonneg (x := x) (y := y)
+  have hM : 0 < ∑ v, bary p D v * qf (vertR D v) (c v) d := by nlinarith [sq_nonneg (dist x y)]
+  have hMd : ∑ v, bary p D v * qf (vertR D v) (c v) d ≤ dist x y :=
+    (pow_le_pow_iff_left₀ hM.le hδ two_ne_zero).mp h2
+  nlinarith
+
+/-! ## From cell 0 to all cells; compactness -/
+
+theorem pcell_isCompact (β : ℝ) (p : Fin 5 → E) (i : Fin 5) : IsCompact (powerCell β p i) := by
+  apply Metric.isCompact_of_isClosed_isBounded
+  · have : powerCell β p i = ⋂ j, ({x | dist x (p i) ^ 2 - β * Dp p i ≤ dist x (p j) ^ 2 - β * Dp p j} ∩
+        {x | dist x (p j) ≤ 1}) := by
+      ext x
+      simp only [powerCell, Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_inter_iff]
+    rw [this]
+    exact isClosed_iInter fun j =>
+      (isClosed_le (by fun_prop) (by fun_prop)).inter (isClosed_le (by fun_prop) (by fun_prop))
+  · exact Metric.isBounded_closedBall.subset fun x hx => Metric.mem_closedBall.mpr (hx i).2
+
+theorem Dp_perm (p : Fin 5 → E) (σ : Equiv.Perm (Fin 5)) (a : Fin 5) :
+    Dp (fun b => p (σ b)) a = Dp p (σ a) := by
+  unfold Dp
+  exact Fintype.sum_equiv σ _ _ (fun b => by simp only [Equiv.apply_eq_iff_eq])
+
+theorem pcell_perm (β : ℝ) (p : Fin 5 → E) (i : Fin 5) :
+    powerCell β (fun a => p (Equiv.swap 0 i a)) 0 = powerCell β p i := by
+  ext x
+  simp only [powerCell, Set.mem_ofPred_eq, Dp_perm, Equiv.swap_apply_left]
+  constructor
+  · intro h j
+    have := h (Equiv.swap 0 i j)
+    rwa [Equiv.swap_apply_self] at this
+  · intro h j
+    exact h _
+
+theorem P7Pow_of_cell0 (r₀ β : ℝ) (h0 : ∀ (p : Fin 5 → E) (w : Fin 5 → ℝ) (o : E) (r : ℝ),
+    (∀ a, dist (p a) o ^ 2 = r) → (∀ a b, dist (p a) (p b) ≤ 1) → (∀ a, 0 < w a) → ∑ a, w a = 1 →
+    ∑ a, w a • p a = o → r₀ ≤ r → Metric.diam (powerCell β p 0) < 1) : P7Pow r₀ β := by
+  intro p w o r hr hd hw hw1 ho hr0 i
+  rw [← pcell_perm β p i]
+  exact h0 (fun a => p (Equiv.swap 0 i a)) (fun a => w (Equiv.swap 0 i a)) o r (fun a => hr _)
+    (fun a b => hd _ _) (fun a => hw _) ((Equiv.sum_comp (Equiv.swap 0 i) w).trans hw1)
+    ((Equiv.sum_comp (Equiv.swap 0 i) (fun a => w a • p a)).trans ho) hr0
+
+/-! ## Directions: positive homogeneity -/
+
+theorem GbP_smul (M : Fin 4 → Fin 4 → ℝ) (c d ν θ : Fin 4 → ℝ) (t s : ℝ) (hs : 0 < s)
+    (hΘ : 0 < (∑ j, θ j) + t) :
+    GbP M c (fun j => s * d j) (fun j => s * ν j) (fun j => s * θ j) (s * t) = s * GbP M c d ν θ t := by
+  unfold GbP
+  beta_reduce
+  have e : (fun j => s * d j + s * ν j - 2 * (s * θ j)) = (fun j => s * (d j + ν j - 2 * θ j)) := by
+    funext j; ring
+  have e2 : ∑ j, (s * d j + s * ν j - 2 * (s * θ j)) * M j j = s * ∑ j, (d j + ν j - 2 * θ j) * M j j := by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by ring
+  have e3 : ∑ j, s * ν j * c j = s * ∑ j, ν j * c j := by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by ring
+  have e4 : (∑ j, s * θ j) + s * t = s * ((∑ j, θ j) + t) := by rw [← Finset.mul_sum]; ring
+  rw [e, qf_smul_smul, e2, e3, e4]
+  have hs' : s ≠ 0 := hs.ne'
+  have hΘ' : (∑ j, θ j) + t ≠ 0 := hΘ.ne'
+  field_simp
+  try ring
+
+theorem validP_smul (ν θ : Fin 4 → ℝ) (t s : ℝ) (hs : 0 < s) (h : ValidP ν θ t) :
+    ValidP (fun j => s * ν j) (fun j => s * θ j) (s * t) :=
+  ⟨fun j => mul_nonneg hs.le (h.1 j), fun j => mul_nonneg hs.le (h.2.1 j), mul_nonneg hs.le h.2.2.1,
+    by rw [← Finset.mul_sum, ← mul_add]; exact mul_pos hs h.2.2.2⟩
+
+theorem ineqP_smul (M : Fin 4 → Fin 4 → ℝ) (cv d ν₁ θ₁ ν₂ θ₂ c : Fin 4 → ℝ) (t₁ t₂ s : ℝ) (hs : 0 < s)
+    (h1 : 0 < (∑ j, θ₁ j) + t₁) (h2 : 0 < (∑ j, θ₂ j) + t₂)
+    (h : GbP M cv d ν₁ θ₁ t₁ + GbP M cv (fun j => -d j) ν₂ θ₂ t₂ < qf M c d) :
+    GbP M cv (fun j => s * d j) (fun j => s * ν₁ j) (fun j => s * θ₁ j) (s * t₁)
+      + GbP M cv (fun j => -(s * d j)) (fun j => s * ν₂ j) (fun j => s * θ₂ j) (s * t₂)
+      < qf M c (fun j => s * d j) := by
+  have g1 := GbP_smul M cv d ν₁ θ₁ t₁ s hs h1
+  have g2 := GbP_smul M cv (fun j => -d j) ν₂ θ₂ t₂ s hs h2
+  have q1 := qf_smul_right M c d s
+  beta_reduce at g2
+  have e3 : (fun j => -(s * d j)) = (fun j => s * -d j) := by funext j; ring
+  rw [e3, g1, g2, q1, ← mul_add]
+  exact mul_lt_mul_of_pos_left h hs
+
+theorem dirGoodP_smul (β D : ℝ) (d : Fin 4 → ℝ) (s : ℝ) (hs : 0 < s) (h : DirGoodP β D d) :
+    DirGoodP β D (fun j => s * d j) := by
+  obtain ⟨ν₁, θ₁, ν₂, θ₂, t₁, t₂, hv1, hv2, c, hc⟩ := h
+  exact ⟨fun j => s * ν₁ j, fun j => s * θ₁ j, fun j => s * ν₂ j, fun j => s * θ₂ j, s * t₁, s * t₂,
+    validP_smul ν₁ θ₁ t₁ s hs hv1, validP_smul ν₂ θ₂ t₂ s hs hv2, c, fun v => ⟨(hc v).1,
+      ineqP_smul (vertR D v) (cvec β D v) d ν₁ θ₁ ν₂ θ₂ (c v) t₁ t₂ s hs hv1.2.2.2 hv2.2.2.2 (hc v).2⟩⟩
+
+end L4P
+
+open L5 L4P
+
+/-! ## Deliverables (Interface v2) -/
+
+/-- **Reduction theorem, power cells** (Interface v2). -/
+theorem P7Pow_of_dirGoodP (r₀ β D : ℝ) (h38 : 3/8 < r₀) (hD0 : 0 < D) (hD1 : D < 1)
+    (hD : 2 - 5 * r₀ ≤ D * (3 * r₀ - 1))
+    (hdir : ∀ d : Fin 4 → ℝ, d ≠ 0 → DirGoodP β D d) : P7Pow r₀ β :=
+  P7Pow_of_cell0 r₀ β fun p w o r hr hd hw hw1 ho hr0 =>
+    diam_lt_one_of _ (pcell_isCompact β p 0) fun x hx y hy =>
+      pcell0_dist_lt r₀ β D h38 hD0 hD1 hD hdir p w o r hr hd hw hw1 ho hr0 x y hx hy
+
+/-- **Direction cover, power cells** (Interface v2). -/
+theorem dirGoodP_of_cover (β D : ℝ) (T : Matrix (Fin 4) (Fin 4) ℝ) (hT : Function.Surjective T.mulVec)
+    (hcov : ∀ u : Fin 4 → ℝ, (∀ j, |u j| ≤ 1) → (∃ k, |u k| = 1) → DirGoodP β D (T.mulVec u)) :
+    ∀ d : Fin 4 → ℝ, d ≠ 0 → DirGoodP β D d :=
+  cover_of_scale (DirGoodP β D) (fun d t ht h => dirGoodP_smul β D d t ht h) T hT hcov
+
+end P7Red

@@ -1,0 +1,17 @@
+round 0 n 5 open 1656 stuck 0
+round 25 n 31 open 619 stuck 12
+round 50 n 33 open 603 stuck 36
+round 75 n 35 open 586 stuck 60
+round 100 n 35 open 586 stuck 85
+round 125 n 35 open 586 stuck 110
+round 150 n 39 open 573 stuck 133
+round 175 n 39 open 573 stuck 158
+round 200 n 39 open 573 stuck 183
+round 225 n 39 open 573 stuck 208
+round 250 n 43 open 546 stuck 231
+round 275 n 43 open 546 stuck 256
+round 300 n 43 open 546 stuck 281
+round 325 n 43 open 546 stuck 306
+round 350 n 43 open 546 stuck 331
+round 375 n 43 open 546 stuck 356
+END n 43 open 546 stuck 380 TRI2 True

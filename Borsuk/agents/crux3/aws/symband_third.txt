@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/ec2-user/riemann/Borsuk/agents/crux3/beta5sym.py", line 71, in <module>
+    S = np.vstack(S); M = len(S); info = {'inst': sys.argv[1], 'action': ACTION, 'group': GROUP, 'band': BAND, 'nsamples': M}
+                                                                                                         ^^^^
+NameError: name 'BAND' is not defined

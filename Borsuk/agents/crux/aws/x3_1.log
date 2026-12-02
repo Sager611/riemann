@@ -1,0 +1,14 @@
+round 0 n 9 edges 9 stuck rounds 1
+round 25 n 29 edges 45 stuck rounds 10
+round 50 n 32 edges 51 stuck rounds 32
+round 75 n 35 edges 57 stuck rounds 54
+round 100 n 37 edges 61 stuck rounds 77
+round 125 n 37 edges 61 stuck rounds 102
+round 150 n 37 edges 61 stuck rounds 127
+round 175 n 39 edges 65 stuck rounds 150
+round 200 n 39 edges 65 stuck rounds 175
+round 225 n 41 edges 69 stuck rounds 198
+round 250 n 48 edges 83 stuck rounds 216
+round 275 n 53 edges 93 stuck rounds 236
+round 300 n 58 edges 102 stuck rounds 257
+NO TRI3 CHOICE at round 305 n 60 TRI2 True

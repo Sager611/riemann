@@ -1,0 +1,1 @@
+$PY Borsuk/agents/graph/code/p17_las2.py 17 1,2,4,8 4 CLARABEL; $PY Borsuk/agents/graph/code/p17_las2.py 17 1,2,4,8 4 SCS
