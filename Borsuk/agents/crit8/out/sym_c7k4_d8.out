@@ -1,0 +1,4 @@
+{"q": 28, "d": 8, "neq": 3181, "ncol": 27753, "nnz": 82403, "sec": 1.1}
+{"built_sec": 2.3}
+memcap: killed at 522 MB > 290 MB (peak 522 MB)
+rc=137

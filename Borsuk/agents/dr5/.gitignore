@@ -6,3 +6,7 @@ out/*.pkl
 aws/treesD/*.pkl
 aws/treesD2/*.pkl
 aws/cert/*.txt
+aws/cert/*.raw
+# band B (parked by the orchestrator, review 2013): regenerable, large
+aws/treesB2/*.pkl
+aws/certB/*.txt

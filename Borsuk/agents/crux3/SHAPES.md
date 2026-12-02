@@ -10,9 +10,10 @@ contact tetrahedron up to isometry (edges ≤ 1, circumcentre inside). Condition
 | T4: deep cap + 4 contact cylinders (Lean, native_decide certificate); explicit margins 1/256 for r ≥ 0.369 and 1/100 for r ≥ 0.37 (low5's t4eta.c, reviewer NO GAPS) | all 4-contact shapes, r ≥ 0.369 | none certified: the row stops below 0.369; by continuity the margin 1/256 extends T4 a little below 0.369, but no such transfer is certified (T4's rule fails below ≈ 0.3685 numerically) |
 | P7 / P7Pow (Lean) | five contacts, r ≥ 0.3795 / 0.383 | none (outside the row's radius range anyway) |
 | SNAP (low5, proved) + an Open3 margin | light fourth contact | conditional on a proved Open3 margin: none |
+| ub's Theorem M1-T (contact-free central fan + union bound; PROVED, reviewer PASS WITH FIXES, ub/M1.md) | every shape, every contact type, r ≤ 0.301 | EVERY Open4 shape with 0.3 ≤ r ≤ 0.301 (endpoint included; Open4Fin(0.301, η) asks only r < 0.301), explicit margin 1 − √0.999 ≈ 5.0·10⁻⁴ (E_T ≤ 0.686; reviewer ≈20:50 UTC: transfer CORRECT); Theorem M1 (E₁ ≤ 0.9957) reaches r ≤ 0.302 without an explicit margin |
 
-**Answer today: none of the listed results supplies an explicit positive margin anywhere in 0.3 < r < 0.369; at r = 0.3 itself every
-shape is covered (non-explicit margin).** Scope: the finite, diameter-≤ 1 obligations (lean/FiniteMargin.lean).
+**Answer today (updated 20:4x UTC): every Open4 shape with 0.3 ≤ r ≤ 0.301 disappears with the explicit margin ≈ 5·10⁻⁴ (ub's
+M1-T, proved, reviewed with fixes); nothing proved removes a shape in 0.302 < r < 0.369.** Scope: the finite, diameter-≤ 1 obligations (lean/FiniteMargin.lean).
 
 Constraints any future margin must respect (certified, exact; m4_structure.md §H–J, cert/):
 - every uniform Open4 margin is ≤ 9.06 %: Open4Fin(r₄, η) is false for η > 0.0906 (1,206 exact points next to the three-contact

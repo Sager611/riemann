@@ -1,0 +1,1 @@
+bash Borsuk/agents/lean7/lk/aws_build.sh L7DRT_1_1 L7DRT_3_1 L7DRT_5_1 L7DRT_7_1 L7DRT_9_1 L7DRT_11_1 L7DRT_13_1

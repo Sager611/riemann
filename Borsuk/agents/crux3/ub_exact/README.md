@@ -90,3 +90,15 @@ of their compact closures, so sup E1 over compact Open4 sets near the short-edge
 | second seed | 373/1000 | 134 | 1.118 | 0.762 | 0.627 |
 These shorter runs (≈ 130 points) stay below the longer r = 0.368 run (190 points, E1 0.715): search effort, not r, dominates the
 differences near the top; max E1 in the row found so far ≈ 0.715 (0.725 after densifying).
+
+## Closure remark (for the Dini step)
+At R² ≤ 1/3 no Open4 set contains a unit equilateral triangle (circumradius 1/√3; at R² = 1/3 the triangle would be a three-contact
+representation). So open3b/cex4's X₀ (E1 ≈ 0.40 at r = 1/3) is not an Open4 set, but it is a Hausdorff limit of finite Open4 sets
+(reviewer's construction in m4_structure.md §J: perturb p so a fourth contact gets weight → 0, add a shrunk ε-net of X₀):
+UB(1) on the CLOSURE of the Open4 regime must also cover it. Inside the regime at r = 1/3 our best is 0.21–0.24 (tri4.py, ub4x).
+
+## Where Open4 binds (for ub's milestones)
+On [0.3, 1/3] the Open4 adversaries (E1 0 / 0.015 / 0.05 / ≈ 0.21–0.24 at r = 0.3 / 5/16 / 0.32 / 1/3) stay below open3b's X₀(r)
+(0.028 / 0.14 / 0.40 at 0.31 / 0.32 / 1/3): M2's binding case is Open3, not Open4. The Open4-specific maximum is at the top of the row
+(≈ 0.715 found, ≈ 0.725 densified, r → 0.369), which matters for M3 only (with the regular simplex configuration 0.709 at r = 0.373 and
+low5's Open5 0.894 at 0.372).

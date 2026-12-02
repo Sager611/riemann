@@ -181,8 +181,8 @@ a uniform margin by compactness; Open4 alone does not).
   numerical — a = (0,0,0,½) UNSAT at 0.95 and 0.97, a top-toward-face UNSAT at 0.95;
   lower anchors (x4 ≤ 0.3, or X below the contact hyperplane) COL at 0.95 and 0.97. ⇒ the topmost-anchor rule has margin < 5 %;
   the hard admissible sets reach the top cap.
-- Sphere vs bulk across the band (numerical, band4 with SPHERE_ONLY=1): sphere-only band UNSAT at 0.97 at crux4 (r = 1/3, angle
-  120°) but COL at 0.95 and 0.97 at the short-edge vertex r = 0.36 (angle 112.9°, where sph's B5 proves exact spherical sets split),
+- Sphere vs bulk across the band (band4 with SPHERE_ONLY=1): sphere-only band UNSAT at 0.97 at crux4 (r = 1/3, angle 120°;
+  CERTIFIED: 2,482 sphere points, 185,019 edges, kissat + drat-trim VERIFIED twice, cert4_check edges match) but COL at 0.95 and 0.97 at the short-edge vertex r = 0.36 (angle 112.9°, where sph's B5 proves exact spherical sets split),
   while the full r = 0.36 body is UNSAT at 0.95 and 0.97. So the fixed-rule barrier is spherical at r = 1/3 and non-spherical
   (contact-sphere/lens region, where T4 also fails) at r = 0.36. Bulk-only (ball radius R − 0.02; numerical): r = 0.36 short-edge
   UNSAT at 0.95 (1,800 points) and 0.97 (4,078) — the r = 0.36 barrier lives in the bulk; crux4 bulk-only hit TIME at 8,500 points at
@@ -212,8 +212,12 @@ the regime; lower bounds need the whole space.
   q₄ → q₁ (ε → 0).
 - Best CERTIFIED ceilings (grow-and-lift with growlift2.py, then cert4u + cert4u_check, kissat + drat-trim VERIFIED twice): crux4 886
   points at 9006/10000 (115,363 edges); near-degenerate 1,206 points at 9094/10000 (191,689 edges) ⇒ Open4Fin(r₄, η) FALSE for every
-  r₄ > 1/3 and η > 0.0906. Θ4 (8 %, t = 0.92): measured stall (best lift 0.90946; dcegar STALL at 0.9125 and 0.9175); Θ6 (r = 3/10 at
-  0.88): undecided (dcegar MAXPTS); Θ7 (r = 0.365 at 0.88): dcegar UNSAT with 2,761 points, exact certificate running.
+  r₄ > 1/3 and η > 0.0906. Θ4 (8 %, t = 0.92): measured stall (best lift 0.90946; dcegar STALL at 0.9125 and 0.9175); Θ7 (r = 0.365
+  at 0.88): dcegar UNSAT with 2,761 points, exact certificate running.
+- Bottom endpoint (CERTIFIED; cert4u body:…:3/10 + independent cert4u_check with R2 read from the certificate): at the regular
+  configuration r = 3/10, 407 points (far graph at 8499/10⁴) and 788 points (8599/10⁴, 58,138 edges) not 5-colourable ⇒ Open4Fin(r₄, η)
+  false for every r₄ > 3/10 and η > 0.1401. With ub's Theorem M1-T (margin 1 − √0.999 for r ≤ 0.301, contact-free) the optimal
+  uniform margin on the slice 3/10 ≤ r ≤ 0.301 lies in [5·10⁻⁴, 0.1401]. Θ6 (0.88 at r = 3/10): dcegar running (MAXPTS 6000).
 - Open3 by-product (DONE; cert3u.py + cert3u_check.py, exact Q(√3) sign tests; type-3 crux contacts): 153 points at 0.8869 and 418
   points at 9044/10000 (28,786 edges) CERTIFIED ⇒ Open3Fin(η) false for η > 0.0956 (cex4 had T* ≥ 0.902793).
 - Contrast (numerical): random near-complete crux4 bodies (≈ 34k points) are 5-colourable at 0.85 and 0.90, and a rotated simplex
@@ -246,9 +250,23 @@ Anatomy (anatomyE.py): E₁ comes from unit pairs at nearly the minimal angle θ
 (172 of 192 at 0.365): partial contact stars; overlap Σp/E₁ ≈ 5.4. Lenz arcs (lenz.py: two arcs on orthogonal circles with
 ρ₁² + ρ₂² = 1, complete bipartite unit graph, cut to the ball) give only E₁ ≤ 0.16 at r = 0.365: their pairs are mostly interior,
 hence at large angles. Random four-contact shapes (shapescan.py, R² ∈ [0.362, 0.367]) give E₁ ≈ 0.58–0.70 (search sample), no more
-than the short-edge vertex.
-Reading: UB₄(1) holds on every adversary found, with room ×4.8 for r ≤ 1/3 (degenerations included) shrinking to ×1.4 at the upper
-endpoint; for r > 1/3 no contact weight can tend to 0, so the row's degenerations are in [0.3, 1/3]. Exact adversaries for ub:
+than the short-edge vertex. Triangle moves (tri4.py: new points on S(a,1) ∩ S(b,1), two unit pairs at once) do not help: fresh E₁ 0.646
+(triangle + single) vs 0.655 (single) at r = 0.368 from the contacts, below ub4x + LNS (0.715).
+Structural remark (proved, elementary): a unit equilateral triangle has circumradius 1/√3, so for R² < 1/3 no set in B̄(0,R) contains
+one, and for R² = 1/3 its vertices lie on the sphere with 0 at their centroid — a three-contact representation. Hence the Open3 crux
+structure X₀ (contact + full cap sphere ∂Cap(−p̂, 60°), E₁ ≈ 0.40 by open3b/cex4) is NOT in the Open4 regime (the cap-sphere pairs
+form unit triangles with p); it lies in the Hausdorff closure of the regime (finite sets of unbounded size: replace p by p_ε =
+c(p − εt) with a cap point t off the plane of p, q, s, so c⁻¹p_ε + q + s + εt = 0 has all weights positive and the fourth → 0;
+adjoin an ε-net of X₀ shrunk by 1 − ε; rescale to diameter ≤ 1; reviewer ≈20:50 UTC: CORRECT WITH MINOR FIXES, applied). For the Dini step on the Open4 row the relevant supremum is therefore
+max(≈ 0.40 at the Open3 boundary, ≈ 0.72 at the short-edge top), while inside the regime at r = 1/3 the best found is ≈ 0.21–0.24.
+Contact-aware X-free bound for STAR pairs (starbound.py, numerical): F_k = P_Q(cell of q_k contains a point of S(q_k,1) ∩ Ω);
+Σ_k F_k = 0.41 (regular 1/3), 0.39 (near-degenerate 1/3), 1.31 (regular 0.36), 1.38 (short-edge 0.365), 1.44 (0.368). For the
+LISTED contacts the expected number of cells holding a unit pair through a contact is ≤ Σ_k F_k for every admissible X (rigorous;
+reviewer CORRECT WITH MINOR FIXES); Monte Carlo estimates this upper bound at 0.41 at r = 1/3, suggesting a star contribution below 1
+there (not certified; it does not bound unlisted sphere points or total E₁). At the top, Σ F_k > 1: the coupling between different
+stars (diam X ≤ 1) is what keeps E₁ ≈ 0.72.
+Reading: UB₄(1) holds on every adversary found, with room ×4.8 inside the regime for r ≤ 1/3 (×2.5 counting its closure, where
+Open3's X₀ sits) shrinking to ×1.4 at the upper endpoint; for r > 1/3 no contact weight can tend to 0, so the row's degenerations are in [0.3, 1/3]. Exact adversaries for ub:
 ub_exact/ (README.md).
 
 ## Reading

@@ -1,0 +1,40 @@
+{"pass": 0, "moved": 125, "added": 9, "n": 331, "E1_train": 0.7062, "sec": 25}
+{"pass": 0, "moved": 179, "added": 2, "n": 459, "E1_train": 0.713, "sec": 35}
+{"pass": 0, "moved": 181, "added": 4, "n": 484, "E1_train": 0.8508, "sec": 42}
+{"pass": 1, "moved": 48, "added": 1, "n": 332, "E1_train": 0.7226, "sec": 45}
+{"pass": 2, "moved": 26, "added": 3, "n": 335, "E1_train": 0.7304, "sec": 67}
+{"pass": 1, "moved": 33, "added": 0, "n": 459, "E1_train": 0.7222, "sec": 69}
+{"pass": 1, "moved": 54, "added": 2, "n": 486, "E1_train": 0.862, "sec": 82}
+{"pass": 3, "moved": 21, "added": 2, "n": 337, "E1_train": 0.736, "sec": 88}
+{"pass": 2, "moved": 30, "added": 0, "n": 459, "E1_train": 0.7298, "sec": 102}
+{"pass": 4, "moved": 15, "added": 2, "n": 339, "E1_train": 0.7402, "sec": 110}
+{"pass": 2, "moved": 19, "added": 1, "n": 487, "E1_train": 0.8662, "sec": 122}
+{"pass": 5, "moved": 13, "added": 0, "n": 339, "E1_train": 0.7444, "sec": 129}
+{"pass": 3, "moved": 16, "added": 1, "n": 460, "E1_train": 0.7334, "sec": 136}
+{"pass": 6, "moved": 8, "added": 0, "n": 339, "E1_train": 0.7462, "sec": 149}
+{"pass": 3, "moved": 16, "added": 0, "n": 487, "E1_train": 0.8694, "sec": 160}
+{"pass": 4, "moved": 13, "added": 0, "n": 460, "E1_train": 0.7362, "sec": 168}
+{"pass": 7, "moved": 8, "added": 0, "n": 339, "E1_train": 0.7478, "sec": 169}
+{"pass": 8, "moved": 3, "added": 0, "n": 339, "E1_train": 0.7484, "sec": 188}
+{"pass": 4, "moved": 9, "added": 1, "n": 488, "E1_train": 0.8718, "sec": 199}
+{"pass": 5, "moved": 8, "added": 2, "n": 462, "E1_train": 0.7382, "sec": 203}
+{"pass": 9, "moved": 7, "added": 0, "n": 339, "E1_train": 0.75, "sec": 207}
+{"pass": 10, "moved": 5, "added": 0, "n": 339, "E1_train": 0.7512, "sec": 227}
+{"pass": 6, "moved": 7, "added": 0, "n": 462, "E1_train": 0.7398, "sec": 235}
+{"pass": 5, "moved": 5, "added": 0, "n": 488, "E1_train": 0.8728, "sec": 237}
+{"pass": 11, "moved": 4, "added": 0, "n": 339, "E1_train": 0.752, "sec": 246}
+{"final": true, "conf": "confs/reg_0.3727.json", "n": 339, "E1_train": 0.752, "E1_fresh": 0.6931, "P_good_fresh": 0.4521, "sec": 247}
+{"pass": 7, "moved": 7, "added": 0, "n": 462, "E1_train": 0.7414, "sec": 269}
+{"pass": 6, "moved": 6, "added": 0, "n": 488, "E1_train": 0.874, "sec": 275}
+{"pass": 8, "moved": 9, "added": 0, "n": 462, "E1_train": 0.7432, "sec": 302}
+{"pass": 7, "moved": 9, "added": 0, "n": 488, "E1_train": 0.8758, "sec": 312}
+{"pass": 9, "moved": 5, "added": 0, "n": 462, "E1_train": 0.7442, "sec": 336}
+{"pass": 8, "moved": 4, "added": 0, "n": 488, "E1_train": 0.8766, "sec": 350}
+{"pass": 10, "moved": 7, "added": 1, "n": 463, "E1_train": 0.746, "sec": 370}
+{"pass": 9, "moved": 5, "added": 0, "n": 488, "E1_train": 0.8776, "sec": 388}
+{"pass": 11, "moved": 6, "added": 0, "n": 463, "E1_train": 0.7474, "sec": 404}
+{"final": true, "conf": "conf_powadv036.json", "n": 463, "E1_train": 0.7474, "E1_fresh": 0.6764, "P_good_fresh": 0.4735, "sec": 405}
+{"pass": 10, "moved": 6, "added": 1, "n": 489, "E1_train": 0.879, "sec": 427}
+{"pass": 11, "moved": 6, "added": 0, "n": 489, "E1_train": 0.8802, "sec": 464}
+{"final": true, "conf": "confs/drq_0.372_1.json", "n": 489, "E1_train": 0.8802, "E1_fresh": 0.8108, "P_good_fresh": 0.3953, "sec": 465}
+ALLDONE

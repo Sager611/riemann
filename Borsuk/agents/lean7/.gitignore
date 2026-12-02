@@ -1,2 +1,5 @@
 aws/*.cert
 aws/*.cert.gz
+aws/lk/*.olean
+aws/lk/*.ilean
+lk/mods/

@@ -1,0 +1,1 @@
+for cf in bodies/low5_star2_drq0372 bodies/low5_star2_reg03727 sets/contacts_tet0375 sets/contacts_simp0375; do nm=$(basename $cf); NR=6 SWAPS=8 timeout 7200 $PY Borsuk/agents/cex4/atoms5.py Borsuk/agents/cex4/$cf.json 8000 80 2000 6000 3 Borsuk/agents/cex4/aws/m3c_$nm > Borsuk/agents/cex4/aws/m3c_$nm.out 2>&1 & done; wait

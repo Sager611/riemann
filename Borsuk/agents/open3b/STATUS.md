@@ -1,5 +1,8 @@
 WORKING
-2026-12-02 20:12 UTC (date -u)
+2026-12-02 21:02 UTC (date -u)
+NEW TASK (orchestrator, review 2026-12-02_2013 START 1, received ~20:38 UTC): move OFF the UB expectation estimate (ub owns it);
+use the singular-set reduction (crux SR/FS, normal4 NM/NFR, FPN*/FF*) to construct an X-dependent colouring that need not be a central
+fan; test first on the 435-point Lemma X set and cex4's certified T* sets; name the decision each experiment changes.  Work file: NORMAL.md.
 Node: type-3 crux Open3 (m = 3 contacts), row 0.3 <= r <= 1/3, crux point r = 1/3 (equilateral).  Goal (BRIEF): X-dependent 5-colouring
 rule with a uniform margin T* < 1 for all finite admissible sets, or an exact obstruction.
 

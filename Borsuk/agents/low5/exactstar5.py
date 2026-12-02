@@ -8,6 +8,9 @@ from fractions import Fraction as Fr
 J = json.load(open(sys.argv[1])); Z = np.load(sys.argv[2]); X = Z['X']; owner = Z['owner']; OUT = sys.argv[3]
 DEN = int(sys.argv[4]) if len(sys.argv) > 4 else 4096
 P0 = np.array(J['P'], float); r0 = float(J['r']); assert np.allclose(X[:5], P0, atol=1e-12)
+# input fidelity (reviewer 21:00 UTC): one integer owner per non-contact point, 0 <= owner_j < 5 + j
+assert len(owner) == len(X) - 5, 'owner length'
+assert all(float(a) == int(a) and 0 <= int(a) < 5 + j for j, a in enumerate(owner)), 'owner indices'
 def four_squares(k):
     for a in range(math.isqrt(k), -1, -1):
         for b in range(min(a, math.isqrt(k - a * a)), -1, -1):
@@ -38,10 +41,11 @@ for j, (x, a) in enumerate(zip(X[5:], owner)):
 ok = True; why = []
 def d2(p, q): return sum((p[i] - q[i]) ** 2 for i in range(4))
 if not all(d2(Pq[a], Pq[b]) <= 1 for a in range(5) for b in range(a + 1, 5)): ok = False; why.append('contacts')
+unit_cc = [[a, b] for a in range(5) for b in range(a + 1, 5) if d2(Pq[a], Pq[b]) == 1]      # contact-contact unit pairs (recorded)
 if not all(sum(t * t for t in p) < R for p in pts): ok = False; why.append('ball')
 parent_ok = all(sum((pts[j][i] - exact_of(int(a))[i]) ** 2 for i in range(4)) == 1 for j, a in enumerate(owner))
 if not parent_ok: ok = False; why.append('parent pair not unit')
-unit = []
+unit = list(unit_cc)
 for j, (p, a) in enumerate(zip(pts, owner)):
     for b in range(5):
         v = d2(p, Pq[b])
@@ -54,7 +58,19 @@ for i in range(len(pts)):
         if v > 1: ok = False; why.append('point-point'); break
         if v == 1: unit.append([5 + i, 5 + j])
     if not ok: break
-lam = np.linalg.solve(np.vstack([np.array([[float(t) for t in p] for p in Pq]).T, np.ones(5)]), np.r_[np.zeros(4), 1])
-json.dump({'R': str(R), 'contacts': [[str(t) for t in p] for p in Pq], 'points': [[str(t) for t in p] for p in pts], 'owner': owner.tolist(),
-           'unit_pairs': unit, 'src': [sys.argv[1], sys.argv[2]]}, open(OUT, 'w'))
-print(json.dumps({'out': OUT, 'R': str(R), 'n_points': len(pts), 'exact_unit_pairs': len(unit), 'lam_min_float': float(lam.min()), 'verdict': 'VERIFIED' if ok else 'FAILED ' + ','.join(why)}))
+# exact barycentric weights of o = 0 (Gauss-Jordan over Fractions): five contacts with o interior
+M = [[Pq[a][i] for a in range(5)] + [Fr(0)] for i in range(4)] + [[Fr(1)] * 5 + [Fr(1)]]
+for c in range(5):
+    piv = next((rr for rr in range(c, 5) if M[rr][c] != 0), None)
+    if piv is None: ok = False; why.append('affinely dependent'); break
+    M[c], M[piv] = M[piv], M[c]; pv = M[c][c]; M[c] = [t / pv for t in M[c]]
+    for rr in range(5):
+        if rr != c and M[rr][c] != 0: f = M[rr][c]; M[rr] = [x - f * y for x, y in zip(M[rr], M[c])]
+lamq = [M[i][5] for i in range(5)]
+if not all(l > 0 for l in lamq): ok = False; why.append('o not interior')
+if not (Fr(3, 10) <= R <= Fr(3, 8)): ok = False; why.append('R range')
+lam = np.array([float(l) for l in lamq])
+if ok:   # written only when VERIFIED (reviewer: file existence is not verification); the verdict is stored in the file
+    json.dump({'R': str(R), 'contacts': [[str(t) for t in p] for p in Pq], 'points': [[str(t) for t in p] for p in pts], 'owner': [int(a) for a in owner],
+               'unit_pairs': unit, 'verdict': 'VERIFIED (exactstar5.py)', 'src': [sys.argv[1], sys.argv[2]]}, open(OUT, 'w'))
+print(json.dumps({'out': OUT, 'R': str(R), 'n_points': len(pts), 'exact_unit_pairs': len(unit), 'contact_contact_unit_pairs': len(unit_cc), 'lam_min': float(lam.min()), 'verdict': 'VERIFIED' if ok else 'FAILED ' + ','.join(why)}))

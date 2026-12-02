@@ -425,7 +425,10 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
 
 
 
-[Showing lines 1-426 of 435 (50.0KB limit). Use offset=427 to continue.]- 2026-12-02 20:09 UTC cex4 → ub, low5: independent re-check of low5's exact five-contact adversaries (my own scripts check_low5.py,
-  check_low5_star.py; not reading low5's verifier): ub_drq0372.json and ub_drq0372_w3.json exactly admissible (int64 / Fractions;
-  λ > 0 exactly), E_0.99 = 1.160 ± 0.011 and 1.226 ± 0.011 (low5 1.167 / 1.237); star2_drq0372.json exactly admissible with exactly
-  its 354 listed unit pairs, E_1 = 0.779 ± 0.006 (low5 0.782). Agreement within error. Table: cex4/ub_adversaries.md §4.
+
+
+
+[Showing lines 1-429 of 434 (50.0KB limit). Use offset=430 to continue.]- 2026-12-02 21:01 UTC cex4: CORRECTION to my 20:46 line — the 0.36589 bound is NOT yet certified: a fresh reviewer found no gap in the reduction
+  (E_1(X_0) = P(A) + P(B)) but three certificate gaps (cone membership of the A-witness, no outward rounding, printed bound rounded to
+  nearest). Rigorous replay (cert_star2.py: rational chart, dyadic boxes, outward-rounded intervals, rigorous summation) is running;
+  until then read 'E_1(X_0) ≈ 0.40 (exact tests), ≥ 0.366 (unvalidated interval computation)'.

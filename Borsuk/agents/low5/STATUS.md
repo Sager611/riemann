@@ -455,3 +455,47 @@ Update (date -u 20:16 UTC): exact trees posted (exact/tree2_*.json, VERIFIED): E
 0.658 (0.36). starpolish.py (local search moving leaf points on their unit spheres + greedy additions) pilot: one pass, 68 moves, train E₁
 0.80 → 0.87 (1,500 rotations). Prediction before AWS polish (5,000 rotations, 12 passes): P39 — fresh E₁ ≥ 0.9 at r = 0.372 (50%),
 ≥ 1 (20%). Stop: 12 passes.
+
+Update (date -u 20:32 UTC): polish (12 passes, 5,000 training rotations): train E₁ 0.88 but fresh 0.811 at r = 0.372 (overfit);
+exact polish_drq0372.json E₁ = 0.806 ± 0.004 (40,000 rotations); 0.3727: 0.692; 0.36: 0.681. P39 FALSIFIED (fresh < 0.9). starscan (302
+quick evaluations) found no configuration better than drq_0.372_1 (0.73–0.74 quick). E₁ adversaries look saturated near 0.81 at r = 0.372:
+UB(1) is numerically TRUE with ≈ 20 % room for five contacts up to 0.3727 (exact/README.md updated for ub).
+
+Update (date -u 20:34 UTC): read ub's STATUS and review 2013. ub's Theorem M1-T (PROVED, reviewed): every compact X with r ≤ 0.301
+splits by one central fan into parts < √0.999 — contact-free, so Open5 ∩ {r ≤ 0.301} is PROVED with an explicit margin (SHAPEMAP.md,
+NOTE.md cover map updated). Review 2013: low5 stays on the five-contact bulk; dr5's band B stopped (shaving) → scope [3/10, 3/8) again;
+ub now owns UB for the Open3 row (M2 = 1/3, contact-free ⇒ also Open5 ∩ [0.3, 1/3]). Open for low5: (1/3, 3/8), where five-contact E₁
+adversaries saturate near 0.81 (r = 0.372).
+
+Update (date -u 20:37 UTC): row-specific UB structure for (1/3, 3/8):
+- NUMERICAL (starcap.py): X-independent full-star bound Σ_a q_a (q_a = P(the cell of p_a meets the whole admissible star region of a)):
+  0.464 (1/3), 0.873 (0.345), 1.188 (0.36), 1.35 (0.372), 1.39 (0.3727), 1.40 (0.3744). So the star part of E_1 is < 1 without any
+  compatibility argument up to r ≈ 0.35; above, compatibility between star points must be used.
+- treeub5ns.py (unit pairs only between non-contact points) pilot at r = 0.372: 0.23 after 30 steps. AWS runs (1/3, 0.36, 0.372) to
+  measure the non-star part. Prediction P40: non-star E_1 ≤ 0.5 at every r (55%).
+
+Update (date -u 20:48 UTC):
+- Non-star E₁ (treeub5ns, unit pairs only between non-contact points; runs stopped early at ≈ 145 pairs): 0.133 (1/3), 0.437 (0.36),
+  0.521 (0.372). P40 narrowly FALSIFIED. Stars (0.78) and non-star trees (0.52) overlap: combined adversaries give 0.806 at r = 0.372.
+- fanD ended (1,500 rounds): fans per K not blocked in Band D at 0.92 / 0.95 (best 0.849 at r = 0.372; 0.887 and 0.847 at the light
+  r = 0.3705 configuration where every contact-determined rule fails): P35 HOLDS.
+
+Update (date -u 20:52 UTC): reviewer on exactstar5/e1measure: exact geometry, stereographic unit vectors and the EXACT barycentric
+check pass; GAPS fixed — contact–contact unit pairs recorded (none: all < 1, so unit_pairs is complete), owner validated (length, integer,
+0 ≤ owner_j < 5 + j), JSON written only on VERIFIED (verdict stored), E_1 reported as Monte Carlo estimates ± SE (the exact expectation is
+the lower bound on sup E_1, not the sample mean). All 15 star/tree/polish sets regenerated: VERIFIED.
+
+Update (date -u 20:55 UTC): CERTIFIED ceiling on the Open5 uniform margin — crux5ext.py transports cex4's certified crux set
+(46 points, r = 1/3, β₅ ≥ 0.902793) into an exact admissible five-contact set exact/crux5_r333.json (R = 5592405/2²⁴; two extra rational
+contacts in the rare directions within < 1 of all crux points (37 of 400,000 sampled; margin 0.0035), weights ≈ 10⁻⁶; crux triangle tilted
+by 7·10⁻⁷ so that o = Σ λ_a p_a with all λ_a > 0; 43 crux points shrunk by 10⁻⁵): exactverify5 VERIFIED (five contacts, λ_min ≈ 10⁻⁶ > 0
+exact), betacert5 at t = 90277/100000: 48 vertices, 485 edges, kissat UNSAT, drat-trim VERIFIED. So Open5Fin(r, η) is FALSE for
+η > 9.723 % at r = 5592405/2²⁴ — the five-contact row inherits the crux ceiling through its light-contact degeneration (as Open4: 9.06 %).
+
+Update (date -u 21:03 UTC): consistency/labelling audit (reviewer ≈21:10 UTC: GAPS) applied — NOTE.md rewritten (scope [3/10, 3/8),
+open part (0.301, 3/8) after M1-T; R₅ = domain minus the union of M1-T, the two SNAP strips and p7cert's covers; Monte Carlo values are
+estimates; ExPow certified at twelve specified configurations only; fans reported as best values found; Band D SNAP split marked
+CONDITIONAL with η > ε* throughout W(r, d); 9.723 % at r = 5592405/2²⁴; counts as non-contact points), SHAPEMAP.md (proved vs numerical
+margins, conservative cutoffs, "not removed by current proved margins" except the certified never-removable shapes r = 0.3,
+d ∈ [0.1323, 0.1369]), UB5.md (estimates, "may lose contacts", refutation criterion E_1 ≥ 1, 0.926 = float chain vs 0.911 exact),
+exact/README.md (format sections, six sets with E_0.99 > 1, no "sup E_1 ≥" claims, float-only runs marked).

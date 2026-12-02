@@ -1,0 +1,22 @@
+{"step": 0, "n": 14, "E1_train": 0.0077, "sec": 1}
+{"step": 0, "n": 14, "E1_train": 0.0055, "sec": 1}
+{"step": 0, "n": 14, "E1_train": 0.0008, "sec": 1}
+{"step": 25, "n": 39, "E1_train": 0.2487, "sec": 20}
+{"step": 25, "n": 39, "E1_train": 0.2275, "sec": 32}
+{"step": 50, "n": 64, "E1_train": 0.3852, "sec": 36}
+{"step": 75, "n": 89, "E1_train": 0.466, "sec": 49}
+{"step": 25, "n": 39, "E1_train": 0.069, "sec": 56}
+{"step": 50, "n": 64, "E1_train": 0.3332, "sec": 58}
+{"step": 100, "n": 114, "E1_train": 0.5108, "sec": 60}
+{"step": 125, "n": 139, "E1_train": 0.5447, "sec": 69}
+{"step": 75, "n": 89, "E1_train": 0.3862, "sec": 76}
+{"final": true, "conf": "confs/drq_0.372_1.json", "r": 0.372, "n": 160, "unit_pairs": 147, "E1_train": 0.5635, "E1_fresh": 0.5206, "P_good_fresh": 0.5588, "sec": 78}
+{"step": 100, "n": 114, "E1_train": 0.422, "sec": 92}
+{"step": 50, "n": 64, "E1_train": 0.1105, "sec": 100}
+{"step": 125, "n": 139, "E1_train": 0.4427, "sec": 105}
+{"final": true, "conf": "conf_powadv036.json", "r": 0.36, "n": 158, "unit_pairs": 145, "E1_train": 0.4552, "E1_fresh": 0.4368, "P_good_fresh": 0.625, "sec": 114}
+{"step": 75, "n": 89, "E1_train": 0.1398, "sec": 130}
+{"step": 100, "n": 114, "E1_train": 0.156, "sec": 154}
+{"step": 125, "n": 139, "E1_train": 0.169, "sec": 174}
+{"final": true, "conf": "conf_nearreg0333.json", "r": 0.3333333333333333, "n": 155, "unit_pairs": 142, "E1_train": 0.1762, "E1_fresh": 0.1333, "P_good_fresh": 0.8731, "sec": 186}
+ALLDONE

@@ -40,7 +40,7 @@ for step in range(STEPS):
     a, z = best[1], best[2]; X.append(z); owner.append(a)
     bad |= (cellsets(z[None], DIRS)[:, 0, :] & IC[:, a, :])
     if step % 20 == 0: print(json.dumps({'step': step, 'n': len(X), 'E1_train': round(float(bad.sum(1).mean()), 4), 'sec': round(time.time() - t0)}), flush=True)
-Xa = np.array(X); ow = np.array(owner)
+Xa = np.array(X); ow = np.array(owner, dtype=int)
 ICf = cellsets(P, FRESH); badf = np.zeros((20000, 5), bool)
 for z, a in zip(Xa[5:], ow): badf |= (cellsets(z[None], FRESH)[:, 0, :] & ICf[:, a, :])
 del ICf

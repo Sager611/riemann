@@ -1,0 +1,1 @@
+ls -la ~/riemann/Borsuk/agents/dr5/aws/cert/ | rg -v part | head -100; du -sh ~/riemann/Borsuk/agents/dr5/aws/cert; ls ~/riemann/Borsuk/agents/dr5/ | head; nproc --all; cat /proc/cpuinfo | rg "model name" | head -1

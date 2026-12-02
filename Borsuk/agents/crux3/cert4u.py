@@ -91,7 +91,7 @@ with open(OUT + '.cnf', 'w') as f:
     for c in cl: f.write(' '.join(map(str, c)) + ' 0\n')
 rk = subprocess.run([KIS, '-q', OUT + '.cnf', OUT + '.drat', '--no-binary'], capture_output=True, text=True).returncode
 dt = subprocess.run([DT, OUT + '.cnf', OUT + '.drat'], capture_output=True, text=True).stdout if rk == 20 else ''
-res = {'slack': str(SL), 'nocontact_graph': NOC, 'claim': 'finite Open4-regime set (R^2 = 1/3, contacts below with positive weights, only contacts on the sphere, diam <= 1) whose far graph at T is not 5-colourable => Open4Fin(r4, eta) fails for every r4 > 1/3 and eta > 1 - T',
+res = {'R2': str(R2), 'slack': str(SL), 'nocontact_graph': NOC, 'claim': 'finite Open4-regime set (R^2 = ' + str(R2) + ', contacts below with positive weights, only contacts on the sphere, diam <= 1) whose far graph at T is not 5-colourable => Open4Fin(r4, eta) fails for every r4 > ' + str(R2) + ' and eta > 1 - T',
        'conf': CONF, 'contacts': [[str(c) for c in q] for q in Q], 'weights': [float(l) for l in lam], 'T': '%d/%d' % (Tn, Td),
        'n_points': n, 'far_edges': len(E), 'clique': clique, 'kissat_rc': rk, 'drat_trim': 's VERIFIED' if 's VERIFIED' in dt else dt[-200:],
        'sec': round(time.time() - t0, 1), 'points': [[str(c) for c in x] for x in pts]}

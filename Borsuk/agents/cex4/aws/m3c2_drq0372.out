@@ -1,0 +1,16 @@
+contact 0 partner samples 14647 radius range 0.4013-0.6099
+contact 1 partner samples 30000 radius range 0.4005-0.6099
+contact 2 partner samples 30000 radius range 0.4086-0.6099
+contact 3 partner samples 30000 radius range 0.3963-0.6099
+contact 4 partner samples 30000 radius range 0.4066-0.6099
+atoms 800 points 134647 compat density 0.687 136.9
+train events 91131 148.6
+restart 0 atoms 83 train E 0.4810 151.8
+restart 1 atoms 260 train E 0.7252 211.8
+restart 2 atoms 258 train E 0.7077 264.6
+restart 3 atoms 404 train E 0.8180 446.8
+restart 4 atoms 117 train E 0.5333 456.2
+restart 5 atoms 404 train E 0.8180 640.9
+restart 6 atoms 245 train E 0.6937 684.8
+restart 7 atoms 256 train E 0.7030 743.1
+swap 0 train E 0.8215 atoms 409 1457.5

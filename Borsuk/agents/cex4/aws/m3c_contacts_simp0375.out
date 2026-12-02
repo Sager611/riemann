@@ -1,0 +1,16 @@
+contact 0 partner samples 8000 radius range 0.4026-0.6124
+contact 1 partner samples 8000 radius range 0.4134-0.6124
+contact 2 partner samples 8000 radius range 0.4088-0.6124
+contact 3 partner samples 8000 radius range 0.4103-0.6124
+contact 4 partner samples 8000 radius range 0.4240-0.6124
+atoms 400 points 40000 compat density 0.695 13.8
+train events 22419 15.6
+restart 0 atoms 70 train E 0.4905 16.8
+restart 1 atoms 78 train E 0.5725 18.3
+restart 2 atoms 94 train E 0.6135 20.6
+restart 3 atoms 69 train E 0.4900 21.7
+restart 4 atoms 90 train E 0.5890 23.6
+restart 5 atoms 83 train E 0.5855 25.4
+swap 0 train E 0.6645 atoms 115 89.9
+swap 1 train E 0.6985 atoms 119 110.9
+{"r": 0.375, "theta": 109.47122063449072, "atoms": 400, "chosen": 119, "E_train": 0.6985, "E_fresh": 0.6966666666666667, "se": 0.01077548658349641, "per_contact": {"0": 34, "1": 0, "2": 34, "3": 27, "4": 24}, "sec": 136.7}

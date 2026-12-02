@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/ec2-user/riemann/Borsuk/agents/crit8/code/circ_sos_verify.py", line 17, in <module>
+    c = json.load(gzip.open(sys.argv[1], 'rt') if sys.argv[1].endswith('.gz') else open(sys.argv[1]))
+                                                                                   ^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'aws/cert_c7k4_d8.json'

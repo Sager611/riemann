@@ -37,6 +37,8 @@ distance ≥ T. UB(1): E_1(X) < 1 for every compact X of diameter 1 at circumrad
   (standard errors ≤ 0.003; at r = 1/3 the star_exact.py run gives 0.405 ± 0.003.) This dominates every finite-set row scan I know
   (open3b at T = 0.999: 0.006 at r = 0.31, 0.07–0.08 at 0.32, 0.14 at 0.325, 0.25 at 0.33, 0.31 at 1/3). E_1(X_0(r)) is continuous
   in r; the bare star {p} ∪ S_p(r) alone has only q*(θ_r) (it loses the internal pairs for r < 1/3).
+- **Lower bound being certified:** E_1(X_0) ≥ 0.366 at r = 1/3 by an unvalidated interval computation (cert_star.py); the
+  reviewer found the reduction gap-free and three rounding/witness gaps; the outward-rounded replay cert_star2.py is running.
 - **Samples for other evaluators:** cex4/x0r_points.py r N OUT.npy (contacts first; cap rows in exact antipodal pairs);
   sets/X0r_{0.31, 0.32, 0.33, 0.3333333333333333}.npy (8,003 points each, max distance 1.000000000000). Finite samples
   under-estimate E_1 (ub_eval.py at T = 1 − 10⁻⁶: 0.100 / 0.299 / 0.365 at r = 0.32 / 0.33 / 1/3 against the exact 0.140 / 0.333 / 0.400).

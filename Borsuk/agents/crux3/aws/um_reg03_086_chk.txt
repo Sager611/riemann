@@ -1,0 +1,1 @@
+{"R2": "3/10", "slack": "0", "nocontact_graph": false, "n": 788, "far_edges": 58138, "edges_match": true, "weights": [0.25000000000003586, 0.24999999999992895, 0.24999999999991318, 0.250000000000122], "kissat_rc": 20, "drat_trim": "s VERIFIED", "CERTIFIED": true}

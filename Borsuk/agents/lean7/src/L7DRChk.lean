@@ -1,4 +1,4 @@
-import L7T4
+import L7Box
 
 /-! # DR5TREE checker (agent lean7): dr5's LP-method direction trees (LEAN_IFACE.md v3 §3, ref_check.py)
 
@@ -8,7 +8,7 @@ stored as binary splits on the free axes 0, 1, 2 (lean6's T4Chk conventions: V3 
 All vectors and matrices used in loops are arrays wrapped in structures (computed once; no closures re-evaluated). -/
 
 namespace DRC
-open T4Chk
+open L7B
 
 /-! ## 1. Arrays -/
 
@@ -37,12 +37,7 @@ def qmax (a b : ℚ) : ℚ := if a ≤ b then b else a
 def qmin (a b : ℚ) : ℚ := if a ≤ b then a else b
 def qabs (a : ℚ) : ℚ := if a < 0 then -a else a
 
-def sum11 {α : Type} [Add α] (f : Fin 11 → α) : α :=
-  f 0 + f 1 + f 2 + f 3 + f 4 + f 5 + f 6 + f 7 + f 8 + f 9 + f 10
-
-def sumL {α : Type} [AddCommMonoid α] : List α → α
-  | [] => 0
-  | a :: l => a + sumL l
+def sum11 (f : Fin 11 → ℚ) : ℚ := ((List.finRange 11).map f).sum
 
 /-- Bilinear form with a 4×4 matrix M (row-major array) and 4-vectors x, y (arrays). -/
 def qf4 (M x y : AV) : ℚ :=
@@ -142,16 +137,16 @@ def entPos (ent : List (ℕ × ℚ)) : Bool := ent.all fun p => decide (0 < p.2)
 
 /-- e = c - Σ u_i R_i as an 11-array. -/
 def eVec (rowAt : ℕ → Row) (c : AV) (ent : List (ℕ × ℚ)) : AV :=
-  mk11 fun k => c.v11 k - sumL (ent.map fun p => p.2 * (rowAt p.1).R.v11 k)
+  mk11 fun k => c.v11 k - (ent.map fun p => p.2 * (rowAt p.1).R.v11 k).sum
 
 /-- Bound certificate value: c0 + Σ u_i H_i + Σ_k max(e_k lo_k, e_k hi_k). -/
 def certVal (rowAt : ℕ → Row) (c0 : ℚ) (c : AV) (ent : List (ℕ × ℚ)) (lo hi : AV) : ℚ :=
   let e := eVec rowAt c ent
-  c0 + sumL (ent.map fun p => p.2 * (rowAt p.1).H) + sum11 (fun k => qmax (e.v11 k * lo.v11 k) (e.v11 k * hi.v11 k))
+  c0 + (ent.map fun p => p.2 * (rowAt p.1).H).sum + sum11 (fun k => qmax (e.v11 k * lo.v11 k) (e.v11 k * hi.v11 k))
 
 /-- Phase-1 value (t ∈ [0, 1]); negative ⇒ the rows and the box have no common point. -/
 def certVal1 (rowAt : ℕ → Row) (ent : List (ℕ × ℚ)) (lo hi : AV) : ℚ :=
-  certVal rowAt 0 (mk11 fun _ => 0) ent lo hi + qmax 0 (-1 + sumL (ent.map Prod.snd))
+  certVal rowAt 0 (mk11 fun _ => 0) ent lo hi + qmax 0 (-1 + (ent.map Prod.snd).sum)
 
 /-! ## 5. Corner, leaf, tree -/
 

@@ -1,0 +1,1 @@
+cd Borsuk/agents/low5 && bash run_jobs.sh jobs_polish.txt aws/polish.log 3 starpolish.py

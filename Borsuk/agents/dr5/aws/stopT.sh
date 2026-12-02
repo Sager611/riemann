@@ -1,0 +1,1 @@
+bash Borsuk/agents/dr5/stop_qT.sh; echo ALLDONE

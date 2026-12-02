@@ -1,0 +1,152 @@
+{
+ "P_A_lower": 0.18081170541178218,
+ "P_B_lower": 0.1850765426959365,
+ "E1_lower": 0.3658882481077187,
+ "log": [
+  {
+   "level": 0,
+   "ev": "A",
+   "boxes": 960,
+   "certified_mu": 0.0003971204992956347,
+   "undetermined_mu_hi": 7.397735722617815,
+   "refine": 959,
+   "sec": 0.0
+  },
+  {
+   "level": 0,
+   "ev": "B",
+   "boxes": 960,
+   "certified_mu": 0.0,
+   "undetermined_mu_hi": 7.038265395995722,
+   "refine": 677,
+   "sec": 0.0
+  },
+  {
+   "level": 1,
+   "ev": "A",
+   "boxes": 6019,
+   "certified_mu": 0.06801002123388666,
+   "undetermined_mu_hi": 4.040228053788746,
+   "refine": 5362,
+   "sec": 0.0
+  },
+  {
+   "level": 1,
+   "ev": "B",
+   "boxes": 4488,
+   "certified_mu": 0.0,
+   "undetermined_mu_hi": 4.211012738393169,
+   "refine": 2418,
+   "sec": 0.1
+  },
+  {
+   "level": 2,
+   "ev": "A",
+   "boxes": 36968,
+   "certified_mu": 0.3032287164221773,
+   "undetermined_mu_hi": 1.8876914405363656,
+   "refine": 25756,
+   "sec": 0.2
+  },
+  {
+   "level": 2,
+   "ev": "B",
+   "boxes": 18259,
+   "certified_mu": 0.0,
+   "undetermined_mu_hi": 2.5124347652805974,
+   "refine": 9025,
+   "sec": 0.3
+  },
+  {
+   "level": 3,
+   "ev": "A",
+   "boxes": 183592,
+   "certified_mu": 0.5031878841193377,
+   "undetermined_mu_hi": 0.8738741100026883,
+   "refine": 110844,
+   "sec": 0.8
+  },
+  {
+   "level": 3,
+   "ev": "B",
+   "boxes": 71099,
+   "certified_mu": 0.13939677151066382,
+   "undetermined_mu_hi": 1.4772142388972251,
+   "refine": 36770,
+   "sec": 1.4
+  },
+  {
+   "level": 4,
+   "ev": "A",
+   "boxes": 801411,
+   "certified_mu": 0.6127424752292261,
+   "undetermined_mu_hi": 0.4203905589398391,
+   "refine": 459909,
+   "sec": 3.3
+  },
+  {
+   "level": 4,
+   "ev": "B",
+   "boxes": 294160,
+   "certified_mu": 0.41352216445965984,
+   "undetermined_mu_hi": 0.7689165918674848,
+   "refine": 151834,
+   "sec": 6.0
+  },
+  {
+   "level": 5,
+   "ev": "A",
+   "boxes": 3348458,
+   "certified_mu": 0.6700880392907281,
+   "undetermined_mu_hi": 0.20607553228038053,
+   "refine": 1874117,
+   "sec": 13.8
+  },
+  {
+   "level": 5,
+   "ev": "B",
+   "boxes": 1214672,
+   "certified_mu": 0.5940651435578806,
+   "undetermined_mu_hi": 0.38039575847875695,
+   "refine": 609594,
+   "sec": 25.3
+  },
+  {
+   "level": 6,
+   "ev": "A",
+   "boxes": 13683017,
+   "certified_mu": 0.6995282126322603,
+   "undetermined_mu_hi": 0.10202340411542504,
+   "refine": 6757192,
+   "sec": 58.1
+  },
+  {
+   "level": 6,
+   "ev": "B",
+   "boxes": 4876752,
+   "certified_mu": 0.6850643225633317,
+   "undetermined_mu_hi": 0.1893691308304233,
+   "refine": 2447515,
+   "sec": 106.1
+  },
+  {
+   "level": 7,
+   "ev": "A",
+   "boxes": 50243336,
+   "certified_mu": 0.7138160014002392,
+   "undetermined_mu_hi": 0.049772739403471024,
+   "refine": 1929578,
+   "sec": 219.6
+  },
+  {
+   "level": 7,
+   "ev": "B",
+   "boxes": 19580120,
+   "certified_mu": 0.7306529041320869,
+   "undetermined_mu_hi": 0.0945969506657701,
+   "refine": 9822958,
+   "sec": 398.7
+  }
+ ],
+ "eta": 1e-09
+}

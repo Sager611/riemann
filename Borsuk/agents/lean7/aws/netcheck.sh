@@ -1,0 +1,1 @@
+uname -m; nproc; free -g | head -2; df -h ~ | tail -1; curl -sI https://github.com | head -1; curl -sI https://mathlib4.lean-cache.cloud | head -1; ls ~/.elan 2>&1 | head -3; which lean lake elan 2>&1 | head

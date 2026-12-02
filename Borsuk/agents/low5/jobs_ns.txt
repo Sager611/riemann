@@ -1,0 +1,3 @@
+conf_nearreg0333.json 4000 1500 71 aws/ns_nr0333.npz 1e-6
+conf_powadv036.json 4000 1500 72 aws/ns_adv036.npz 1e-6
+confs/drq_0.372_1.json 4000 1500 73 aws/ns_drq0372.npz 1e-6
