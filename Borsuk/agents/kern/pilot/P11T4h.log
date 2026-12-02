@@ -1,0 +1,45 @@
+parsing took 14.7ms
+parsing took 5.17ms
+parsing took 5.02ms
+parsing took 1.39ms
+typeclass inference of OfNat took 5.95ms
+elaboration took 13.2ms
+elaboration took 3.2ms
+process pre-definitions took 1.13ms
+"MARK t4hleaf"
+elaboration took 1.61ms
+typeclass inference of OfNat took 5.6ms
+type checking took 534ms
+tactic execution of Lean.Parser.Tactic.decide took 2.92ms
+linting took 1.52ms
+elaboration took 31.9ms
+linting took 2.38ms
+elaboration took 13ms
+"MARK t4hsub2"
+type checking took 3.52s
+tactic execution of Lean.Parser.Tactic.decide took 1.53ms
+linting took 1.88ms
+elaboration took 7.13ms
+compilation (LCNF impure) took 1.07ms
+"MARK end"
+elaboration took 3.01ms
+cumulative profiling times:
+	attribute application 0.131ms
+	compilation (IR) 0.224ms
+	compilation (LCNF base) 2.21ms
+	compilation (LCNF impure) 1.84ms
+	compilation (LCNF mono) 1.71ms
+	elaboration 74.2ms
+	fix level params 0.134ms
+	instantiate metavars 0.462ms
+	interpretation 0.493ms
+	let-to-have transformation 0.0965ms
+	linting 8.11ms
+	module linting 0.00325ms
+	parsing 27.4ms
+	process pre-definitions 3.7ms
+	share common exprs 1.26ms
+	tactic execution 4.83ms
+	type checking 4.05s
+	typeclass inference 25.1ms
+memcap: peak 661 MB, rc 0, 12 s

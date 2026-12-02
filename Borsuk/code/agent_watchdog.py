@@ -113,6 +113,10 @@ def main():
     log("watchdog started")
     wrapped = False
     while True:
+        if not os.path.exists(os.path.expanduser('~/Library/Application Support/orca/orca-runtime.json')):
+            log('Orca runtime missing (GUI quit); relaunching with open -g -a Orca')
+            subprocess.run(['open', '-g', '-a', 'Orca'])
+            time.sleep(30)
         tnow = datetime.datetime.now(datetime.timezone.utc)
         if tnow >= DEADLINE:
             log("deadline reached; watchdog exits")
