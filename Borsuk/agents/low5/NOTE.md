@@ -59,6 +59,9 @@ R₅ = {five-contact configurations with 3/10 ≤ r < 3/8} minus the union of: M
 T4h′ covers (r > 77/208: Lemma R′ for λ_min ≤ λ*(r), Lemma P (a)–(d), direct cover; the remaining part is DRq, frontier.py in_DRp).
 By the compactness principle a proof needs one T < 1 for all finite admissible K over R₅; CERTIFIED ceiling: T ≥ 0.90277 (§short 4a).
 
+Structural (NUMERICAL, lensco.py): an admissible set can meet all ten lens circles S(p_a,1) ∩ S(p_b,1) ∩ Ω₅ at once for r ≥ 1/3
+(tested at 1/3, 0.345, 0.36; not at regular 0.31): case splits by lens occupancy cannot shrink the body for every K there.
+
 ## Next steps (ranked)
 1. Fans chosen per K have room on every tested adversary; proof targets: a finite fan family without blocking configurations (open3b's
    Lemma FF) or UB(1) (ub; estimated E_1 ≤ 0.81 on five-contact tests).

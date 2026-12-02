@@ -14,3 +14,6 @@ restart 5 atoms 404 train E 0.8180 640.9
 restart 6 atoms 245 train E 0.6937 684.8
 restart 7 atoms 256 train E 0.7030 743.1
 swap 0 train E 0.8215 atoms 409 1457.5
+swap 1 train E 0.8243 atoms 410 1926.6
+swap 2 train E 0.8247 atoms 410 2372.6
+{"r": 0.37199997901916504, "theta": 110.12601773726779, "atoms": 800, "chosen": 410, "E_train": 0.82475, "E_fresh": 0.84595, "se": 0.006503652819762137, "per_contact": {"0": 0, "1": 88, "2": 118, "3": 87, "4": 117}, "sec": 2842.8}

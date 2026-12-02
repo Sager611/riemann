@@ -37,8 +37,9 @@ distance ≥ T. UB(1): E_1(X) < 1 for every compact X of diameter 1 at circumrad
   (standard errors ≤ 0.003; at r = 1/3 the star_exact.py run gives 0.405 ± 0.003.) This dominates every finite-set row scan I know
   (open3b at T = 0.999: 0.006 at r = 0.31, 0.07–0.08 at 0.32, 0.14 at 0.325, 0.25 at 0.33, 0.31 at 1/3). E_1(X_0(r)) is continuous
   in r; the bare star {p} ∪ S_p(r) alone has only q*(θ_r) (it loses the internal pairs for r < 1/3).
-- **Lower bound being certified:** E_1(X_0) ≥ 0.366 at r = 1/3 by an unvalidated interval computation (cert_star.py); the
-  reviewer found the reduction gap-free and three rounding/witness gaps; the outward-rounded replay cert_star2.py is running.
+- **CERTIFIED lower bound (cert_star2.py, outward-rounded intervals; reduction and v2 certificate reviewed NO GAPS, 2026-12-02 21:37 UTC):** E_1(X_0) ≥ 0.36571
+  at r = 1/3. Monte Carlo with exact tests (2,000,452 directions): q*(120°) = 0.20278 ± 0.00028, s*(120°) = 0.20096 ± 0.00028,
+  E_1(X_0) = 0.40373 ± 0.0004 (so 2q*(120°) = 0.4056 slightly over-states the star).
 - **Samples for other evaluators:** cex4/x0r_points.py r N OUT.npy (contacts first; cap rows in exact antipodal pairs);
   sets/X0r_{0.31, 0.32, 0.33, 0.3333333333333333}.npy (8,003 points each, max distance 1.000000000000). Finite samples
   under-estimate E_1 (ub_eval.py at T = 1 − 10⁻⁶: 0.100 / 0.299 / 0.365 at r = 0.32 / 0.33 / 1/3 against the exact 0.140 / 0.333 / 0.400).
@@ -51,6 +52,11 @@ distance ≥ T. UB(1): E_1(X) < 1 for every compact X of diameter 1 at circumrad
   spheres at all three contacts, 360 patches, greedy + seeded restarts + swap search) returns X_0(r) at one contact for r = 0.31 …
   1/3. Lens sets X_c = contacts ∪ (B(c, ½) ∩ Ω₃) (a 3-parameter family of antipodal chords through c; lens_family.py): E_1 = 0.24 /
   0.27 / 0.31 / 0.35 at |c| = 0.25 / 0.27 / 0.28 / 0.286 along −p̂ (→ the star at |c| = 1/√12), ≤ 0.21 in other directions.
+
+- **Other contact types at r = 1/3 (P-CT):** continuum partial corner stars on the inscribed regular tetrahedron / 5-simplex:
+  E_1 = 0.221 / 0.236 (± 0.005). **Two Σ-spheres (two_sigma.py):** chords of two diameter-1 2-spheres on the circumsphere with
+  centres ≥ 5° apart form a conflict graph with a perfect matching: at most one sphere's worth of chords survives (δ = 1°:
+  2,809 + 265), and the union carries the E_1 of one Σ-sphere.
 
 ## 2. Other sets (NUMERICAL, cex4/ub_eval.py, 3,000 fresh Haar fans, closed cells, T = 0.999)
 | set (cex4/) | points | E(0.999) |

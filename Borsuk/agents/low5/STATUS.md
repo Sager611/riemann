@@ -1,18 +1,15 @@
-WORKING
-UTC 2026-12-02 17:55 (date -u)
-Node: Open5 bottom — five contacts, 3/10 ≤ r ≤ 3/8, no 3-/4-contact representation. Main file: NOTE.md (short answer + cover map).
+DONE
+UTC 2026-12-02 21:31 (date -u)
+Node: Open5 bottom — five contacts, 3/10 ≤ r < 3/8 (low5's scope since review 2013). Main file: NOTE.md; shared target: SHAPEMAP.md;
+UB tests: UB5.md; exact adversaries for ub/cex4: exact/README.md.
 
-Current summary (review 1617 START 2 applied; only PROVED margins counted)
-- PROVED: SNAP + window remark (SNAP.md); with T4's certified explicit margins (t4eta.c: 1/256 for r_J ≥ 0.369, 1/100 for r_J ≥ 0.37;
-  reviewer NO GAPS) SNAP removes {r − d² ≥ 0.369, d < 0.0054} ∪ {r − d² ≥ 0.37, d < 0.0139} (SHAPEMAP.md, reviewer: sufficient
-  conditions). Open5 holds on [3/10, 3/10 + δ] for a non-explicit δ > 0 (open3b's Theorem E, contact-free; transfer reviewed).
-  Petersen 15-point set (closed-cell power diagrams with K-dependent weights fail; reviewer: valid for 0 < c ≤ (√65 − 3)/8).
-- CERTIFIED: PowAll at 12 configurations r = 3/10⁺ … 0.3705 (POWCERT.md); fixed-rule falsifiers (fals/); exact admissible five-contact
-  adversaries exact/b0333_610.json (β₅ ≥ 0.87, DRAT) and exact/ub_drq0372.json (admissible, VERIFIED).
-- NUMERICAL: contact-determined fans work on [3/10, ≈0.303] and from ≈0.36; fail in [≈0.304, ≈0.36]; general power diagrams fail too;
-  Band D (77/208, 0.3727): fat part fans ≤ 0.974, light part fails for all contact-determined rules; UB(0.999) (open3b's union bound,
-  set-dependent fans) survives every adversary (worst E 0.894 at r = 0.372) but UB(0.99) fails on exact/ub_drq0372.json (E 1.167).
-- Open: the residual R₅ (NOTE.md §4) — needs set-dependent rules with a uniform margin; UB(1) (contact-free) is the common target.
+Current summary (only PROVED coverage counted)
+- PROVED: r ≤ 0.301 (ub's M1-T, contact-free); SNAP + certified T4 margins (1/256 at r_J ≥ 0.369, 1/100 at r_J ≥ 0.37; t4eta.c) remove
+  {r − d² ≥ 0.369, d < 0.0054} ∪ {r − d² ≥ 0.37, d < 0.0139}; p7cert's covers above 77/208. Open: the residual R₅ in (0.301, 3/8).
+- CERTIFIED: PowAll at twelve configurations; fixed-rule falsifiers; Petersen 15-point set (PROVED); ceiling Open5Fin(5592405/2²⁴, η)
+  false for η > 9.723 % (exact/crux5_r333.json, DRAT); β₅ ≥ 0.87 on exact/b0333_610.json; exact UB/E_1 adversary sets (geometry).
+- NUMERICAL: contact-determined fans fail on [≈0.304, ≈0.36]; fans chosen per K were never blocked at 0.95; UB estimates
+  E_0.999 ≤ 0.93 and E_1 ≈ 0.81 at r = 0.372 (worst found), E_0.99 > 1 on six exact sets.
 
 Log (oldest first)
 [superseded 11:35 summary]
@@ -499,3 +496,24 @@ CONDITIONAL with η > ε* throughout W(r, d); 9.723 % at r = 5592405/2²⁴; cou
 margins, conservative cutoffs, "not removed by current proved margins" except the certified never-removable shapes r = 0.3,
 d ∈ [0.1323, 0.1369]), UB5.md (estimates, "may lose contacts", refutation criterion E_1 ≥ 1, 0.926 = float chain vs 0.911 exact),
 exact/README.md (format sections, six sets with E_0.99 > 1, no "sup E_1 ≥" claims, float-only runs marked).
+
+Update (date -u 21:05 UTC): exploratory — doubleoracle.py: union bound with a CONFIGURATION-DEPENDENT rotation distribution μ
+(zero-sum game: μ on 2,000 Haar rotations vs exact-unit-pair adversaries; LP + weighted greedy best response). Its value v satisfies
+v ≤ the Haar UB value (Haar is one μ). Prediction P41: at r = 0.372 the game value is ≤ 0.6 (vs Haar ≈ 0.81) (50%) — then a weighted
+union bound would have ≈ 2× the room. Stop: 300 rounds.
+
+
+[Showing lines 1-507 of 512 (50.0KB limit). Use offset=508 to continue.]
+Update (date -u 21:30 UTC): occupancy case split re-tested jointly (lensco.py, SLSQP, 20 restarts): ten points, one on each lens
+circle S(p_a, 1) ∩ S(p_b, 1) ∩ Ω₅ (exactly at distance 1 from both contacts), with all mutual distances ≤ 1 EXIST at r = 1/3 (bulk,
+near-regular), 0.345 and 0.36 (τ* = 0); at regular r = 0.31 the deepest joint occupancy is τ* = 0.008 (NUMERICAL). So above 1/3 no
+
+[Showing lines 1-509 of 512 (50.0KB limit). Use offset=510 to continue.]
+Update (date -u 21:31 UTC) — DONE. Deliverable (BRIEF + reviews 1218/1617/2013) complete; final state in NOTE.md:
+- PROVED coverage of the five-contact row below 3/8: r ≤ 0.301 (ub's M1-T); SNAP strips with certified T4 margins; p7cert's covers above
+  77/208. Explicit residual R₅ (NOTE.md §4). Shared target with crux3: SHAPEMAP.md (reviewed).
+- Exact obstructions: PowAll ×12, fixed rules, Petersen 15-point set, ceiling Open5Fin(5592405/2²⁴, η) false for η > 9.723 %.
+- Set-dependent attack: fans per K never blocked at 0.95 (numerical); UB(1) tested with exact adversaries (exact/README.md for ub):
+  estimated E_1 ≤ 0.81 and E_0.999 ≤ 0.93, worst at r ≈ 0.372; lens-occupancy case splits cannot help above 1/3.
+- No proof route for R₅ within reach of low5's tools: it needs a uniform-margin argument for fans chosen per K (Lemma FF type) or
+  UB(1) on (0.301, 3/8) (ub's machinery). AWS: no low5 process running; logs trimmed (< 1 MB each).

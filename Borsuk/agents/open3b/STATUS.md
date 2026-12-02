@@ -1,8 +1,15 @@
 WORKING
-2026-12-02 21:02 UTC (date -u)
+2026-12-02 21:35 UTC (date -u)
 NEW TASK (orchestrator, review 2026-12-02_2013 START 1, received ~20:38 UTC): move OFF the UB expectation estimate (ub owns it);
 use the singular-set reduction (crux SR/FS, normal4 NM/NFR, FPN*/FF*) to construct an X-dependent colouring that need not be a central
 fan; test first on the 435-point Lemma X set and cex4's certified T* sets; name the decision each experiment changes.  Work file: NORMAL.md.
+  CANDIDATE RULE NC(β) (normal space, contact-anchored; NORMAL.md): colour a point by an open antipodal-free set O_k(β) of normal4's
+  Prop. NC containing its normal cone (pessimistic cell for finite sets).  Experiments N1–N5 (NORMAL.md): K_E1 (body form of the contact
+  star) fits every β; lemmaX435 fits all 72 β (margin bound 48°); T* sets 64–70/72 β (23–33°); saturated sets fit; my strongest UB
+  adversaries fit every β (33–41°); only the sparse 7-point K7 (pessimistic cells, not saturated) misfits all β; three adversaries
+  (lens stars, small witnesses, Π-pole triples) block at most 35 % / 9.7 % / 0 % of β; Π-invariant bodies (N6): no maximal cell
+  misfits at any angle (candidate Theorem INV, numerical).  Proof target: Conjecture NC (per body; ⇒ Open3
+  at r = 1/3 by normal4's Theorem NM — no expectation estimate).
 Node: type-3 crux Open3 (m = 3 contacts), row 0.3 <= r <= 1/3, crux point r = 1/3 (equilateral).  Goal (BRIEF): X-dependent 5-colouring
 rule with a uniform margin T* < 1 for all finite admissible sets, or an exact obstruction.
 

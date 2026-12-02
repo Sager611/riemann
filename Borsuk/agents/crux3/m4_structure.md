@@ -241,6 +241,7 @@ version now owned by agent ub). Test (numerical; ub4.py greedy admissible advers
 (E(0.999) sets from ub4.py + exactify.py: max 0.671 at 0.365.) CF0₄ at 0.95 survives every certified obstruction (table below).
 On the certified far-graph obstructions (exact, T* ≥ 0.875–0.909) the best central fan equals or nearly equals t(X) (0.875–0.924),
 so CF0₄ at 0.95 is unrefuted on every exact adversary; UB₄(0.95) fails (E up to 2.8) while UB₄(0.999) has E ≤ 0.146 there.
+At the bottom endpoint (certified 788-point set, r = 3/10, T* ≥ 0.8599): best central fan 0.879, E(0.95) = 0.175, E(0.99) = 10⁻⁴.
 Negative (numerical, efree.py): the X-free union bound E_free = E_Q #{k : diam(C_k(Q) ∩ Ω) ≥ 1} (≥ sup_X E₁ at one configuration,
 since C_k ∩ Ω is convex) is 3.1–4.7 at r ≥ 1/3 (regular 1/3, near-degenerate, regular 0.36, short-edge 0.365) and ≈ 0.95 (boundary-sample
 lower estimate) at regular 0.32: any UB(1) proof must use diam X ≤ 1 across cells, not only cellwise. The contact-aligned central fan as

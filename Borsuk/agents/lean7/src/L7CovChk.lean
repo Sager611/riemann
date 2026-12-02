@@ -153,16 +153,17 @@ def certUE (sc : ℚ) (ts : List String) : Option ((List (ℕ × ℚ) × List (�
   let (E, r) ← tagList "E" sc r
   pure ((U, E), r)
 
-/-- Initial bounds of a block (λ-box blo, bhi of 5 entries). -/
+/-- Initial bounds of a block (λ-box blo, bhi of 5 entries): s ∈ [0, SMAX] (s_01 also in the slice), the η bound
+s_ab ≤ max(0, 1 - H2 / min(hi_a, hi_b)²), r ∈ [RLO, RHI], λ in the box. -/
 def initSt (H : CovH) (blo bhi : Array ℚ) : CSt :=
-  let lb0 : Array ℚ := (Array.replicate 10 (0 : ℚ)).push cRLO ++ blo
-  let ub0 : Array ℚ := (Array.replicate 10 cSMAX).push cRHI ++ bhi
-  let lb1 := lb0.set! 0 (qmax 0 H.t0)
-  let ub1 := ub0.set! 0 (qmin cSMAX H.t1)
-  let ub2 := (List.finRange 10).foldl (fun u k =>
-      u.set! k.val (qmin (u.getD k.val 0)
-        (qmax 0 (1 - cH2 / (qmin (ub1.getD (11 + (pA k).val) 0) (ub1.getD (11 + (pB k).val) 0)) ^ 2)))) ub1
-  ⟨lb1, ub2, #[]⟩
+  let lbF : Fin 16 → ℚ := fun k =>
+    if k.val = 0 then qmax 0 H.t0 else if k.val < 10 then 0 else if k.val = 10 then cRLO else blo.getD (k.val - 11) 0
+  let ubF : Fin 16 → ℚ := fun k =>
+    if h : k.val < 10 then
+      qmin (if k.val = 0 then qmin cSMAX H.t1 else cSMAX)
+        (qmax 0 (1 - cH2 / (qmin (bhi.getD (pA ⟨k.val, h⟩).val 0) (bhi.getD (pB ⟨k.val, h⟩).val 0)) ^ 2))
+    else if k.val = 10 then cRHI else bhi.getD (k.val - 11) 0
+  ⟨Array.ofFn lbF, Array.ofFn ubF, #[]⟩
 
 def emptySt (st : CSt) : Bool := (List.range 16).any fun k => decide (st.hi k < st.lo k)
 
@@ -176,15 +177,17 @@ def checkItems (H : CovH) : ℕ → CSt → ℕ → List String → Option (List
   | fuel + 1, st, nf, t :: r =>
     if t = "C" then
       match r with
-      | "P" :: w0 :: w1 :: w2 :: w3 :: w4 :: r' =>
-        let w : Fin 5 → ℚ := ![(tokI w0 : ℚ) / sc20, (tokI w1 : ℚ) / sc20, (tokI w2 : ℚ) / sc20, (tokI w3 : ℚ) / sc20,
-          (tokI w4 : ℚ) / sc20]
-        checkItems H fuel { st with cuts := st.cuts.push (psdCut w) } nf r'
-      | "H" :: m :: u0 :: u1 :: u2 :: u3 :: r' =>
-        let mm := tokN m
-        let μ : Fin 4 → ℚ := ![(tokI u0 : ℚ) / sc20, (tokI u1 : ℚ) / sc20, (tokI u2 : ℚ) / sc20, (tokI u3 : ℚ) / sc20]
-        if mm < 5 ∧ 0 ≤ μ 0 ∧ 0 ≤ μ 1 ∧ 0 ≤ μ 2 ∧ 0 ≤ μ 3 ∧ μ 0 + μ 1 + μ 2 + μ 3 = 1 then
-          checkItems H fuel { st with cuts := st.cuts.push (etaCut mm μ (st.hi (11 + mm))) } nf r'
+      | k1 :: w0 :: w1 :: w2 :: w3 :: w4 :: r' =>
+        if k1 = "P" then
+          let w : Fin 5 → ℚ := ![(tokI w0 : ℚ) / sc20, (tokI w1 : ℚ) / sc20, (tokI w2 : ℚ) / sc20,
+            (tokI w3 : ℚ) / sc20, (tokI w4 : ℚ) / sc20]
+          checkItems H fuel { st with cuts := st.cuts.push (psdCut w) } nf r'
+        else if k1 = "H" then
+          let mm := tokN w0
+          let μ : Fin 4 → ℚ := ![(tokI w1 : ℚ) / sc20, (tokI w2 : ℚ) / sc20, (tokI w3 : ℚ) / sc20, (tokI w4 : ℚ) / sc20]
+          if mm < 5 ∧ 0 ≤ μ 0 ∧ 0 ≤ μ 1 ∧ 0 ≤ μ 2 ∧ 0 ≤ μ 3 ∧ μ 0 + μ 1 + μ 2 + μ 3 = 1 then
+            checkItems H fuel { st with cuts := st.cuts.push (etaCut mm μ (st.hi (11 + mm))) } nf r'
+          else none
         else none
       | _ => none
     else if t = "V" then

@@ -1,0 +1,1 @@
+cd Borsuk/agents/low5 && bash run_jobs.sh jobs_do.txt aws/do.log 2 doubleoracle.py

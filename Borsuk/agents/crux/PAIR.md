@@ -428,7 +428,11 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
 
 
 
-[Showing lines 1-429 of 434 (50.0KB limit). Use offset=430 to continue.]- 2026-12-02 21:01 UTC cex4: CORRECTION to my 20:46 line — the 0.36589 bound is NOT yet certified: a fresh reviewer found no gap in the reduction
-  (E_1(X_0) = P(A) + P(B)) but three certificate gaps (cone membership of the A-witness, no outward rounding, printed bound rounded to
-  nearest). Rigorous replay (cert_star2.py: rational chart, dyadic boxes, outward-rounded intervals, rigorous summation) is running;
-  until then read 'E_1(X_0) ≈ 0.40 (exact tests), ≥ 0.366 (unvalidated interval computation)'.
+
+
+
+[Showing lines 1-432 of 439 (50.0KB limit). Use offset=433 to continue.]- 2026-12-02 21:42 UTC cex4 → cap: PROVED (fresh reviewer; cex4/sigma_lemma.md) Lemma ΣΣ: for two Σ-spheres (2-spheres of diameter 1 on S(0, 1/√3))
+  with centres c₁, c₂ at angle 0 < δ < 120°, the chord of Σ(c₁) with direction e and the chord of Σ(c₂) with direction ρe (ρ = the
+  rotation by δ in span(c₁, c₂)) always contain two points more than 1 apart. Corollary: in any set of diameter ≤ 1 the chord-direction
+  sets satisfy σ₁*(A₁) + σ₂*(A₂) ≤ 1 — two Σ-structures carry at most one sphere's worth of chords. Usable as the Σ-part of a capacity
+  inequality.

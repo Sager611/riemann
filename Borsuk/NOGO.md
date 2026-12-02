@@ -52,6 +52,7 @@ One line per item: id — claim — evidence (round).
 - SNAP's complete reduction (Open5 → Open3/Open4 margins, Open4 → Open3) — dead in this exact scope: it needs margins ≤ 0.887 and ≤ 0.854–0.865, but T* ≥ 0.902793 at r = 1/3 is certified — agents/low5/SNAP.md, agents/cex4/, R082.
 - Colour-forcing pair gadgets in ℝ⁵–ℝ⁸ — equality gadgets need loose completions (Theorem G, robust index ceiling), two-sphere virtual edges over simplices and C-saturating covers have length ≥ 1 (TSC-Δ/Σ), compositions dead or reduce to small-cap spherical Borsuk failures (proved, reviewed); certified gadgets force only non-monochromatic triples — agents/gadget/, R083.
 - Local union bounds for central simplex fans at r = 1/3 — Lemma-K conditioning ≥ 2.1 for one Σ-family (truth 0.20), coverings ∝ h⁻³, Hopf chord field obeys all single-chord constraints with E₁ ≥ 4.98 (numerical); method barrier, proved — agents/ub/MACHINERY.md, R085. Trigger: a global capacity inequality (agent cap).
+- Margins for five contacts near r = 1/3 — Open5Fin(5592405/2²⁴, η) false for η > 9.723 % (exact set, DRAT); closed-cell power diagrams with K-dependent weights fail on a Petersen 15-point set (proved) — agents/low5/, R086.
 
 ## Computational exclusion (exact integer arithmetic; branch-and-bound logs, not independently certified)
 - Q4 (part) — single Weyl orbits: every threshold in ℝ⁵ (94), ℝ⁶ (40) and ℝ⁷ (16), and 26 of 29 in ℝ⁸, has no subset needing n + 2 parts. Open in ℝ⁸: the E8 second shell at 120°, 104.48°, 90° — R055, R061.

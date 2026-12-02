@@ -1,0 +1,1 @@
+for cf in tet0333 simp0333; do NR=6 SWAPS=8 timeout 3600 $PY Borsuk/agents/cex4/atoms5.py Borsuk/agents/cex4/sets/contacts_$cf.json 16000 80 2000 8000 9 Borsuk/agents/cex4/aws/ct_$cf > Borsuk/agents/cex4/aws/ct_$cf.out 2>&1 & done; wait

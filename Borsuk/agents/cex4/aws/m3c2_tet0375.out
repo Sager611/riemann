@@ -12,3 +12,4 @@ restart 4 atoms 362 train E 0.9100 1136.3
 restart 5 atoms 362 train E 0.9100 1340.8
 restart 6 atoms 362 train E 0.9100 1545.4
 restart 7 atoms 362 train E 0.9100 1735.7
+{"r": 0.375, "theta": 109.47122063449072, "atoms": 800, "chosen": 362, "E_train": 0.91, "E_fresh": 0.8976, "se": 0.00669925368977769, "per_contact": {"0": 87, "1": 93, "2": 97, "3": 85}, "sec": 2256.6}

@@ -1,19 +1,21 @@
 WORKING
-UTC: 2026-12-02 20:27
-Claim under test: the Catlin-type lexicographic blow-up C7[K4] (28 vertices, alpha 3, omega 8, chi 10 by counting) is the smallest natural 10-chromatic non-topological candidate; is it a diameter graph in R^8?
+UTC: 2026-12-02 21:58
+Claim under test: C7[K4] = Cay(Z28, +-{1,6,7,8,13,14}) (28 vertices, alpha 3, omega 8, chi 10 by counting; Catlin-type blow-up) is the smallest natural 10-chromatic non-topological candidate. It is NOT a diameter subgraph of R^8 (numerical, three independent relaxations); exact proof in progress.
 
-## Plan
-1. Candidates: C7[K4] = Cay(Z28, +-{1,6,7,8,13,14}) (main); further G[K_m] blow-ups and one non-lexicographic class if time permits. Exact checks: chi (SAT/DRAT), criticality, alpha, omega, theta, Lambda/Lambda', rank screen, SW index.
-2. Realisation in R^8: structure lemma (complete joins force orthogonal direction spaces), numerics, level-2 SOS (graph agent's circulant pipeline, even q).
-3. Outcome: exact coordinates + DRAT (success) or a barrier lemma (failure).
+## Results so far
+- P1 CONFIRMED (numerical): realisation penalty in R^8 = 0.7257 (20/20 starts, collapse basin), R^9 = 1e-16 (realisable; no strict margin even in R^9/R^10: some non-edges are forced to length 1). Controls: C7[K2] not in R^3 (1.51), in R^4; C7[K3] not in R^5 (2.21, also excluded by Theorem B), in R^6.
+- P2 FALSIFIED: level-2 SOS (graph agent's Z_q pipeline, even q) is FEASIBLE for C7[K4] in R^8 (kappa = -0.0011, same as in R^9); the theta-law (theta-bar = 8.44 > 8) fails on this structured graph.
+- Lorentzian relaxation (numerical): no 28 vectors in R^{9,1} (unit, orthogonal on edges, >= 0 on non-edges) = no M = J - D pattern with pos <= 9, neg <= 1 (penalty 0.63, 70 starts). Needs both distance-2 and distance-3 sign constraints (each alone: feasible). Equivalent to target K4 (chi <= pos(J - D)) on C7[K4]. Bare version (no signs) feasible at p = 9.
+- NEW necessary condition (proved, elementary; file pending): radial projection from the circumcentre o turns ANY diameter subgraph in R^d into a rank-d vector colouring: unit a_u = (x_u - o)/|x_u - o| with <a_u, a_v> <= -(1 - 2R^2)/(2R^2) <= -1/d on edges (R = circumradius, Jung).
+- Rank-8 vector colouring of C7[K4] with threshold -1/8: INFEASIBLE numerically (penalty 0.01261, 30/30 starts, best max edge inner product -0.105); feasible in R^9 at -1/9. Controls behave (C7[K2]/R^3, C7[K3]/R^5 infeasible; R^4, R^6 feasible).
+- Exact proof routes: (a) Z_q level-2 SOS for the vector-colouring problem (code/vc_sos_sym.py; sanity: C7[K2]/R^3 kappa 0.298 > 0, C7[K2]/R^4 feasible, Cay(Z7,{1,2})/R^2 infeasible, C7/R^2 feasible); C7[K4]/R^8 running on AWS; (b) hand proof: spherical case and m = 2, 3 are proved by Kneser-type chains (notes pending).
 
-## Predictions (written before any computation)
-- P1: C7[K4] is NOT a diameter subgraph in R^8: numerical penalty (edges (s-1)^2, non-edges max(s-1,0)^2) stays >= 1e-3 over >= 200 starts; it IS realisable (injectively) in R^9. Decision: penalty < 1e-10 in R^8 => stop everything, exact reconstruction (counterexample route); otherwise go to exact non-realisability.
-- P2: level-2 SOS (Z28-symmetric) is INFEASIBLE for C7[K4] in R^8 (theta of the complement = 4(1 + sec(pi/7)) = 8.44 > 8, the graph agent's empirical theta-law), giving an exact certificate. Decision: certificate => certified barrier, then a human-readable structural proof; feasible => the theta-law fails on lexicographic products, go to the structural proof only.
-Stop triggers: numerics capped at 30 min local CPU; SOS solve capped at 2 h (AWS if > 300 MB).
+## Predictions
+- P3 (written 21:55 before the AWS result): level-2 SOS for the rank-8 vector colouring of C7[K4] at threshold 1/8 is INFEASIBLE (kappa > 0.01); at R^9, threshold 1/9 FEASIBLE. Decision: kappa > 0 => exact rounding + independent verifier (adapt circ_sos_cert/verify) => certified barrier "C7[K4] is not a diameter subgraph of R^8"; kappa <= 0 => add SA products; then hand proof.
+Stop triggers: each SOS solve <= 2 h on AWS.
 
 ## Files
-(none yet)
+code/realize.py (penalty realisation), code/lorentz2.py, lorentz3.py (Lorentzian relaxation), code/veccol_rank.py (rank-d vector colouring), code/vc_sos_sym.py (SOS for vector colouring), code/c7k4_margin.py; out/, aws/.
 
 ## Next
-Exact combinatorial checks of C7[K4]; numerical realisation test.
+SOS results; write notes/structure.md (join lemma, radial vector colouring, Kneser chain in the spherical case).

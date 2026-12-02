@@ -1,0 +1,1 @@
+timeout 14000 $PY Borsuk/agents/cex4/cert_star2.py 7 1e-10 Borsuk/agents/cex4/aws/cstar2_L7.json > Borsuk/agents/cex4/aws/cstar2_L7.out 2>&1

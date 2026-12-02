@@ -144,3 +144,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R083 | gadgets; union bound | n = 5–8 gadgets reduce to small-cap spherical problems (parked); n = 4: union bound for central simplex fans is the unifying route (numerical room on all rows; Theorem E at r = 0.3); Lean M5 assembly with named band inputs |
 | R084 | upper five-contact band closed | every five-contact set with 3/8 ≤ r < 0.3795 splits (certified power diagrams + M5; two exact checkers); ub: explicit δ ≈ 0.002 above 0.3 (claimed) |
 | R085 | union bound floor | every compact set with r ≤ 0.301 splits by one central simplex fan (explicit margin; all contact types); local union bounds barred at 1/3; capacity inequality open (agent cap) |
+| R086 | five-contact bulk; UB split | five contacts: margin ceiling 9.723 % near 1/3 (DRAT), residual R₅ in (0.301, 3/8); UB route split: cap (≤ 1/3), ub38 (1/3–3/8); n = 8 candidate C7[K4] numerically not in ℝ⁸ |

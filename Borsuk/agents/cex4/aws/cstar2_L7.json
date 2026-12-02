@@ -1,0 +1,154 @@
+{
+ "mu_A_lower": 0.7126991142204732,
+ "mu_B_lower": 0.6617249362480732,
+ "P_A_lower": 0.18052879458415996,
+ "P_B_lower": 0.1676168844657631,
+ "E1_lower": 0.348145679049923,
+ "E1_lower_rounded_down_5dp": 0.34814,
+ "log": [
+  {
+   "level": 0,
+   "ev": "A",
+   "certified_boxes": 0,
+   "certified_mu_float": 0.0,
+   "undetermined_mu_est": 61.71426054185296,
+   "refine": 362,
+   "sec": 0.0
+  },
+  {
+   "level": 0,
+   "ev": "B",
+   "certified_boxes": 0,
+   "certified_mu_float": 0.0,
+   "undetermined_mu_est": 61.71426054185296,
+   "refine": 362,
+   "sec": 0.0
+  },
+  {
+   "level": 1,
+   "ev": "A",
+   "certified_boxes": 10,
+   "certified_mu_float": 0.010515444214837518,
+   "undetermined_mu_est": 23.17028132586929,
+   "refine": 1530,
+   "sec": 0.0
+  },
+  {
+   "level": 1,
+   "ev": "B",
+   "certified_boxes": 0,
+   "certified_mu_float": 0.0,
+   "undetermined_mu_est": 23.152146783461625,
+   "refine": 1380,
+   "sec": 0.0
+  },
+  {
+   "level": 2,
+   "ev": "A",
+   "certified_boxes": 338,
+   "certified_mu_float": 0.06422945587003964,
+   "undetermined_mu_est": 10.607556398181238,
+   "refine": 8016,
+   "sec": 0.1
+  },
+  {
+   "level": 2,
+   "ev": "B",
+   "certified_boxes": 0,
+   "certified_mu_float": 0.0,
+   "undetermined_mu_est": 9.91955103846312,
+   "refine": 5160,
+   "sec": 0.1
+  },
+  {
+   "level": 3,
+   "ev": "A",
+   "certified_boxes": 9600,
+   "certified_mu_float": 0.32431208710594295,
+   "undetermined_mu_est": 3.294683513775878,
+   "refine": 41662,
+   "sec": 0.3
+  },
+  {
+   "level": 3,
+   "ev": "B",
+   "certified_boxes": 0,
+   "certified_mu_float": 0.0,
+   "undetermined_mu_est": 4.60761644605277,
+   "refine": 19690,
+   "sec": 0.7
+  },
+  {
+   "level": 4,
+   "ev": "A",
+   "certified_boxes": 56642,
+   "certified_mu_float": 0.5213941677066154,
+   "undetermined_mu_est": 1.1683045895146555,
+   "refine": 185244,
+   "sec": 1.6
+  },
+  {
+   "level": 4,
+   "ev": "B",
+   "certified_boxes": 310,
+   "certified_mu_float": 0.016399152061844197,
+   "undetermined_mu_est": 2.367570833015062,
+   "refine": 78778,
+   "sec": 2.9
+  },
+  {
+   "level": 5,
+   "ev": "A",
+   "certified_boxes": 264478,
+   "certified_mu_float": 0.6366701135021956,
+   "undetermined_mu_est": 0.49993198248094256,
+   "refine": 775786,
+   "sec": 7.1
+  },
+  {
+   "level": 5,
+   "ev": "B",
+   "certified_boxes": 49545,
+   "certified_mu_float": 0.275239414231786,
+   "undetermined_mu_est": 1.1685406694991074,
+   "refine": 327629,
+   "sec": 12.7
+  },
+  {
+   "level": 6,
+   "ev": "A",
+   "certified_boxes": 1112048,
+   "certified_mu_float": 0.6959714829228684,
+   "undetermined_mu_est": 0.23252446044535835,
+   "refine": 3174850,
+   "sec": 30.3
+  },
+  {
+   "level": 6,
+   "ev": "B",
+   "certified_boxes": 506481,
+   "certified_mu_float": 0.5347713314786178,
+   "undetermined_mu_est": 0.5298818570068733,
+   "refine": 1294035,
+   "sec": 54.5
+  },
+  {
+   "level": 7,
+   "ev": "A",
+   "certified_boxes": 1963392,
+   "certified_mu_float": 0.7126991144900149,
+   "undetermined_mu_est": 0.11217471124844566,
+   "refine": 12793084,
+   "sec": 110.0
+  },
+  {
+   "level": 7,
+   "ev": "B",
+   "certified_boxes": 2313898,
+   "certified_mu_float": 0.6617249364589385,
+   "undetermined_mu_est": 0.2506721263040705,
+   "refine": 5124672,
+   "sec": 204.8
+  }
+ ]
+}

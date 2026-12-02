@@ -1,0 +1,2 @@
+confs/drq_0.372_1.json 2000 300 60 1 aws/tree2_drq0372.npz aws/star2_drq0372.npz aws/polish_drq0372.npz
+conf_nearreg0333.json 2000 300 60 2 aws/star2_nr0333.npz

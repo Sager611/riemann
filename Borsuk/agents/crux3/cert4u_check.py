@@ -40,10 +40,23 @@ for i in range(n):
         if d >= ((T + SL) ** 2 if (SL > 0 and i < 4) else T * T): E.append((i, j))
 v = lambda a, c: a + n * c + 1
 cl = [[v(a, c) for c in range(5)] for a in range(n)] + [[-v(a, c), -v(b2, c)] for a, b2 in E for c in range(5)]
+if '--symbreak' in sys.argv:     # own greedy clique (independent of the certificate's); colours 0..k-1 on a k-clique is WLOG
+    adj = [set() for _ in range(n)]
+    for a, b2 in E: adj[a].add(b2); adj[b2].add(a)
+    best = []
+    for s0 in sorted(range(n), key=lambda i: (-len(adj[i]), i))[:300]:
+        C = [s0]
+        for w in sorted(adj[s0], key=lambda i: (-len(adj[i]), i)):
+            if all(w in adj[x] for x in C): C.append(w)
+            if len(C) == 5: break
+        if len(C) > len(best): best = C
+        if len(best) >= 4: break
+    assert all(b2 in adj[a] for a in best for b2 in best if a != b2)
+    cl += [[v(a, k)] for k, a in enumerate(best)]
 with open(OUT + '.cnf', 'w') as f:
     f.write('p cnf %d %d\n' % (5 * n, len(cl)))
     for c in cl: f.write(' '.join(map(str, c)) + ' 0\n')
 rk = subprocess.run([KIS, '-q', OUT + '.cnf', OUT + '.drat', '--no-binary'], capture_output=True, text=True).returncode
 dt = subprocess.run([DT, OUT + '.cnf', OUT + '.drat'], capture_output=True, text=True).stdout if rk == 20 else ''
-print(json.dumps({'R2': str(R2), 'slack': str(SL), 'nocontact_graph': NOC, 'n': n, 'far_edges': len(E), 'edges_match': len(E) == J['far_edges'], 'weights': [float(l) for l in lam],
+print(json.dumps({'R2': str(R2), 'symbreak': '--symbreak' in sys.argv, 'slack': str(SL), 'nocontact_graph': NOC, 'n': n, 'far_edges': len(E), 'edges_match': len(E) == J['far_edges'], 'weights': [float(l) for l in lam],
                   'kissat_rc': rk, 'drat_trim': 's VERIFIED' if 's VERIFIED' in dt else dt[-200:], 'CERTIFIED': rk == 20 and 's VERIFIED' in dt}), flush=True)

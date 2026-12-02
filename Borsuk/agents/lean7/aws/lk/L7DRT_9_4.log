@@ -7,12 +7,12 @@
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 2951508
+	Maximum resident set size (kbytes): 2951880
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 92927
-	Voluntary context switches: 325
-	Involuntary context switches: 23
+	Minor (reclaiming a frame) page faults: 92849
+	Voluntary context switches: 338
+	Involuntary context switches: 18
 	Swaps: 0
 	File system inputs: 8
 	File system outputs: 1696

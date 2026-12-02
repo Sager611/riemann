@@ -83,6 +83,16 @@ for a, b in E: adj[a].add(b); adj[b].add(a)
 clique = None
 for c in itertools.combinations(sorted(range(n), key=lambda i: -len(adj[i]))[:40], 5):
     if all(b in adj[a] for a, b in itertools.combinations(c, 2)): clique = c; break
+if clique is None:      # greedy largest clique (size <= 5) from high-degree starts; a k-clique with colours 0..k-1 is valid symmetry
+    best = []           # breaking (any proper colouring can be permuted to it); k = 4 already breaks all 120 permutations
+    for s0 in sorted(range(n), key=lambda i: -len(adj[i]))[:300]:
+        C = [s0]
+        for w in sorted(adj[s0], key=lambda i: -len(adj[i])):
+            if all(w in adj[x] for x in C): C.append(w)
+            if len(C) == 5: break
+        if len(C) > len(best): best = C
+        if len(best) >= 4: break
+    clique = tuple(best) if len(best) >= 2 else None
 v = lambda a, c: 5 * a + c + 1
 cl = [[v(a, c) for c in range(5)] for a in range(n)] + [[-v(a, c), -v(b, c)] for a, b in E for c in range(5)]
 if clique: cl += [[v(a, k)] for k, a in enumerate(clique)]

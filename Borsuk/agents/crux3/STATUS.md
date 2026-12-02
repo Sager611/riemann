@@ -54,8 +54,11 @@ RUNNING (AWS) + PREDICTIONS (written before compute)
   E(0.98) ≈ 0.06, E(0.97) ≈ 0.28, E(0.95) ≈ 1.5. STOP: the 4 runs end.
 
 - BOTTOM SLICE (Θ6 re-run): dcegar at r = 3/10 UNSAT at 0.85 and 0.86 (prediction "STALL at 0.86" FAILED); certificates at 0.8499
-  (407 points) and 0.8599 (788 points) CERTIFIED (headline 2). Running: grow-and-lift from the 0.86 sets (gl03a/b) and direct dcegar at
-  0.88 (N ≈ 2,850). PREDICTION: grow-and-lift reaches ≥ 0.90 at r = 3/10 as at r = 1/3. STOP: measured stalls.
+  (407 points) and 0.8599 (788 points) CERTIFIED (headline 2). Θ6 (0.88 at r = 3/10): dcegar UNSAT with 3,977 points (2026-12-02 21:17 UTC);
+  certificate running (cert4u at 8799/10⁴ with 4-clique symmetry breaking — a 5-clique cannot exist: the regular simplex in B̄(0,√0.3)
+  has edge 0.866 < 0.88 — then cert4u_check --symbreak). PREDICTION: VERIFIED ⇒ Open4Fin(r₄, η) false for η > 0.1201 for every
+  r₄ > 3/10. STOP: kissat unfinished after 8 h measured. Grow-and-lift (gl03a/b): lifts 0.8676 / 0.8663, then dcegar UNSAT at 0.8756;
+  PREDICTION ≥ 0.90 at r = 3/10 as at r = 1/3; STOP: measured stalls.
 - DONE: TOP ROBUSTNESS (ub4x, short-edge R² = 46/125, 4 new seeds, LNS=20): fresh E1 0.59–0.68 — prediction ≤ 0.76 HELD; best stays 0.715.
 DONE SINCE 18:40 UTC (predictions in brackets): Θ1 YES [held]; ub4x LNS E1 ≤ 0.85 [held]; shape scan: random shapes ≤ the short-edge
 vertex [held]; top of the row (0.3689) E1 ≤ 0.75 and 0.373 ∈ [0.65, 0.85] [held]; sphere-only pools > 0.8 [FAILED]; densify; X-free
@@ -64,14 +67,16 @@ Decided thresholds (stated in advance): Θ1 YES, Θ2 (η = 15 %) YES, Θ3 (10 %)
 not reached; Θ6 (r = 3/10 at 0.88) pending (0.86 CERTIFIED; 0.88 running); Θ7 pending (drat-trim).
 
 SUGGESTED NOGO / LEDGER LINES
-- Open4 uniform margins: Open4Fin(r₄, η) false for η > 9.06 % (certified, near the three-contact degeneration; 11.31 % persistent along a
-  family reaching it); Open3Fin false for η > 9.56 % (type-3 crux, certified).
+- Open4 uniform margins: Open4Fin(r₄, η) false for η > 9.06 % (r₄ > 1/3; certified, near the three-contact degeneration; 11.31 %
+  persistent along a family reaching it) and for η > 14.01 % already for every r₄ > 3/10 (certified at the regular r = 3/10
+  configuration; with ub's M1-T the optimal margin on r ≤ 0.301 lies in [5·10⁻⁴, 0.1401]); Open3Fin false for η > 9.56 % (type-3
+  crux, certified).
 - Fixed (per-configuration) rules over Open4: margin ≤ 2.108 % (certified by reduction to crux's certificate); at the regular
   configuration r = 1/3: < 5.001 % (certified); colourings of fixed classes: impossible (certified K6); T_d relaxed covers ≥ 1.009.
 - X-free (cellwise) union bound for central fans: fails at r ≥ 1/3 (numerical).
 - CF0₄/UB₄: numerical only (no refutation; E₁ ≤ 0.725 across the row).
 
-FILES: m4_structure.md (§A–J), SHAPES.md, lemmas.md (L0–L11), lean/FiniteMargin.lean (+ FINITE_MARGIN.md, axioms, defcmp.py),
+FILES: CEILINGS.md (all certified ceilings/barriers, one table), m4_structure.md (§A–J), SHAPES.md, lemmas.md (L0–L11), lean/FiniteMargin.lean (+ FINITE_MARGIN.md, axioms, defcmp.py),
 cert/ (um_*.json, u3_*.json, k6_exact.json, sym_third_1009.json; DRAT files deleted, regenerate with the scripts), ub_exact/ (README.md);
 scripts cert4u.py, cert4u_check.py, cert3u.py, cert3u_check.py, lift.py, growlift2.py, ub4.py, ub4x.py, exactify.py, ubx_check.py,
 measureE.py, anatomyE.py, densify.py, efree.py, lenz.py, shapescan.py, alignfan.py, evalcf.py, band4.py, cert4.py, cert4_check.py,
