@@ -6,9 +6,11 @@ Optional NUMIN: only neighbours with |b| >= NUMIN count for density (near-planar
 Usage: dense3b.py NT NA DELTAS(comma) [NUMIN]"""
 import sys, numpy as np, time
 from pysat.solvers import Cadical153
-NT, NA = int(sys.argv[1]), int(sys.argv[2]); DL = [float(v) for v in sys.argv[3].split(',')]; NUMIN = float(sys.argv[4]) if len(sys.argv) > 4 else 0.0
+NT, NA = int(sys.argv[1]), int(sys.argv[2]); DL = [float(v) for v in sys.argv[3].split(',')]; NUMIN = float(sys.argv[4]) if len(sys.argv) > 4 else 0.0; KAPPA = float(sys.argv[5]) if len(sys.argv) > 5 else 0.0   # count only |nu| >= KAPPA * delta
 R = np.sqrt(1 / 3); ang = np.radians([90, 210, 330]); P2 = np.c_[R * np.cos(ang), R * np.sin(ang)]
-ts = (np.arange(NT) + 0.5) / NT; ps = np.arange(NA) * 2 * np.pi / NA
+import os
+TMIN = float(os.environ.get('TMIN', '0'))
+ts = TMIN + (1 - 2 * TMIN) * (np.arange(NT) + 0.5) / NT; ps = np.arange(NA) * 2 * np.pi / NA
 pts = []; meta = []
 for k in range(3):
     i, j = [m for m in range(3) if m != k]
@@ -30,7 +32,7 @@ for a_, b_ in zip(iu[0][bad], iu[1][bad]): s.add_clause([-var(int(a_)), -var(int
 q = NA // 4
 for k in range(3):
     for al in range(NA):
-        cl = [var(v) for v in range(n) if meta[v][0] == k and meta[v][4] >= NUMIN and ((meta[v][3] - al) % NA) < q]
+        cl = [var(v) for v in range(n) if meta[v][0] == k and meta[v][4] >= NUMIN and np.sqrt(2) * meta[v][4] >= KAPPA * meta[v][2] and ((meta[v][3] - al) % NA) < q]
         s.add_clause(cl)
 t0 = time.time(); ok = s.solve()
 print('NT', NT, 'NA', NA, 'deltas', DL, 'NUMIN', NUMIN, 'points', n, 'incompatible', int(bad.sum()), 'SAT' if ok else 'UNSAT', round(time.time() - t0, 1), 's')
