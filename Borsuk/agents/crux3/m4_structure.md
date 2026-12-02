@@ -108,6 +108,14 @@ No four-contact configuration tested exceeds 0.99: fixed partitions plausibly ex
 with 3 upper sectors + split bottom: 1.042 at the regular r = 1/3, facerule4.py MODE=2), so the bottleneck is rule extraction
 (and certification), not existence.
 
+## F. Where the difficulty lives: the bulges (proved: lemmas.md L11)
+Simplex-over identity |x − x′|² = 1 − δ − δ′ − Σ μ_iμ′_j s_ij − 2zz′ (μ = barycentric coordinates of the H-projection, δ = r − |x|²,
+s_ij = 1 − |q_i − q_j|²). Over the contact tetrahedron T, diametral pairs straddle the contact hyperplane (zz′ ≤ 0) and the two
+prism halves have diameter ≤ the longest contact edge — for EVERY four-contact configuration. So T4's difficulty and all of
+m = 4's lives in the face and edge bulges beyond T (the lens vertices of section D sit in the edge bulges); the same identity with
+⟨b, b′⟩ in place of zz′ is crux's Lemma Q for m = 3. At the regular r = 1/3 all 22 sign classes have diameter √(8/9), but their
+conflict graph needs more than 5 colours (pieces4.py), and pinning the prism halves costs ≈ 1 % (template test).
+
 ## Reading
 - "Reduce m = 4 to other types": true at the level of rule shape, not as a black-box reduction. Good m = 4 partitions are face
   (type-3) partitions; the short-edge family is the h-deformation of the type-3 crux. Recommendation: formulate the type-3 rules

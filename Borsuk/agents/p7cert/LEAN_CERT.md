@@ -55,14 +55,42 @@ Legacy P7CERT 1: no BETA (β = 0), no SYM (8 facets), rules B | Q zm n1..n4 t1..
 ## 4. Numerics behind the certificates
 Vertex method for power cells (powvert.py; shared multipliers over the 11 vertices, worst direction after 2,500 samples + 25 refinements), β = ¼: r₀ = 0.3795 → −0.0044, 0.3793 → −0.0016, 0.3791 → +0.0014 (fails); β = 0.27: 0.3793 → −0.00002. The circumball is not needed (identical values with and without). Direct primal check at the F2 vertex (r₀ = 0.3795, β = ¼): cell diameters 0.953/0.979 (crux's adversary: 0.979).
 
-## 6. Mid5, partial (2026-12-02): light contact / split apex ⇒ T4h (R5_reduction.md)
-**Statement (proved, reviewed 05:14 and 05:21 UTC).** 3/8 < r ≤ 0.38305, five contacts with weights λ: if λ_min ≤ 183/2000, or
-min λ ≥ 183/2000 and λ_m|p_m − p_k| ≤ 13/256 for some m ≠ k, then the T4h cap rule on the four contacts ≠ m splits K.
-**Lean obligations.** (1) identities Σ_b λ_b q_ab = 2r, Σ_{a,b≠m} λ_aλ_b q_ab = r(1 − 2λ_m) (algebra); (2) h = −λ_m z_m/(1 − λ_m) and the
-frame orientation (width ≤ 1); (3) Lemma S4 (crux T4_note (e)) and Lemma S (§1 S2); (4) tetrahedron heights: polynomial inequality
-det G₃ − c·det G₂ > 0 on [q_lo, 1]⁶ (tet_height_cert.py: 1,905 boxes, exact; Lean: interval/positivity certificate);
-(5) barycentric coordinates of the projected fifth contact; (6) T4h itself = crux's T4 machinery with h ∈ three intervals —
-its certificate is interval arithmetic (t4vert.c), not yet in an exact P7POW-like format.
+## 6. Mid5, partial (2026-12-02): light contact, small η ⇒ T4h / T4h′ (R5_reduction.md)
+Notation: five contacts p_a, o = Σλ_a p_a, |p_a − o|² = r, q_ab = |p_a − p_b|², T = {a ≠ m}, H_m = aff T,
+**η_m = λ_m · dist(p_m, conv T)**, g4(s_T) = max_{μ∈Δ_T} Σ μ_aμ_b q_ab, d4(ρ) = (3 − 8ρ)/(4ρ − 1) (Lemma S4: g4 ≥ ρ > 1/3 ⇒ Σ s_T ≤ d4(ρ)).
+**Statements (proved, reviewed).**
+- Lemma R (05:14 UTC): 3/8 < r ≤ 0.38305 and λ_min ≤ 183/2000 ⇒ T4h (crux) on T = {a ≠ argmin λ}.
+- Lemma R′ (06:34 UTC): 77/208 < r ≤ 3/8, λ_m = λ_min ≤ 2/27, r(1 − 2λ_m)/(1 − λ_m)² ≥ 77/208 ⇒ T4h′(1311/16384, [−41/1024, 1/16]).
+- Lemma P (07:30 UTC): P1 dist(o, H_m) = λ_m dist(p_m, H_m) ≤ η_m; P2 g4(s_T) ≥ r − η_m² [μ = λ_T + λ_m ν, ν = barycentric
+  coordinates of the point of conv T nearest p_m; variance identity]. If η_m ≤ H₀, r − η_m² ≥ ρ₀ > 1/3, D ≥ d4(ρ₀) and
+  T4h′(D, [−H₀, H₀]) is certified, K splits. Contains Lemma R (ii).
+- T4h′(D, [h₀, h₁], C) = T4h without "o′ ∈ conv T" and "r ≥ 3/8": s_T ≥ 0, Σ s_T ≤ D, h ∈ [h₀, h₁] ⇒ the cap
+  {⟨x − o, n⟩ ≤ C(h)} and the four Voronoi cylinders over H_m have diameter < 1 (n: unit normal with max_K⟨x − o, n⟩ ≤ ½).
+**Certificates (crux's t4vert.c, gcc on AWS; inputs binary64-exact: D, h-endpoints, C; ZT = 1/2, minsig 1/256).**
+
+| D | h-piece | C | patches | file |
+|---|---|---|---|---|
+| 1311/16384 | [−41/1024, −5/256] | −15/64 | 54,720 | aws/t4hprime/ |
+| 1311/16384 | [−5/256, 0] | −7/32 | 30,336 | aws/t4hprime/ |
+| 1311/16384 | [0, 5/256], [5/256, 5/128], [5/128, 1/16] | −13/64 | 22,832 / 15,344 / 12,432 | aws/t4hprime/ |
+| 529/8192 | [−9/128, −1/16] | −33/128 | 36,544 | aws/t4hP/N_-72_-64_C-0.2578125.out |
+| 529/8192 | [−1/16, −7/128] | −1/4 | 32,848 | aws/t4hP/N_-64_-56_C-0.25.out |
+| 529/8192 | [−7/128, −3/64] | −31/128 | 31,648 | aws/t4hP/N_-56_-48_C-0.2421875.out |
+| 529/8192 | [−3/64, −41/1024] | −15/64 | 30,960 | aws/t4hP/N_-48_-41_C-0.234375.out |
+| 529/8192 | [1/16, 3/32] (4 pieces) | −13/64 | 9,840 / 9,840 / 9,872 / 9,872 | aws/t4hP/P_*_C-0.203125.out |
+
+Since 1311/16384 > 529/8192, the rows give T4h′(529/8192, [−9/128, 3/32]). Further certified instances (aws/t4hR/, aws/t4hQ/;
+piece lists in R5_reduction.md): T4h′(1199/16384, [−1/16, 17/256]) and T4h′(675/8192, [−3/64, 9/128]).
+With ρ₀(D) = (3 + D)/(8 + 4D) (so d4(ρ₀) = D): Lemma P instances (D, H₀, ρ₀) = (529/8192, 9/128, 25105/67652),
+(1199/16384, 1/16, 50351/135868), (675/8192, 3/64, 25251/68236), (1311/16384, 41/1024, 50463/136316).
+**Corollary M5 (proved, 08:12 UTC NO GAPS).** 3/8 < r < 0.3795, H₀(r) = min(9/128, √(r − 25105/67652)) (> 1/16): λ_min ≤ 183/2000 or
+some η_m ≤ H₀(r) ⇒ K splits. Pair bound: min(λ_a, λ_b) ≤ (1 − 2r)/(2 − |p_a − p_b|²), so the deep rest has all pairs > δ₀(r) ≥ 0.4496.
+**Open obligation (Lean statement shape).** PowDR(r₁, r₂): for r ∈ [r₁, r₂], λ_min > 183/2000, η_m > H₀(r) ∀m ⇒ every powerCell with
+weights w_a = ¼ Σ_b s_ab has diam < 1 (numerically ≤ 0.997; R5_reduction.md). Below 0.37604 add the merged-pair cap for pairs ≤ 0.55.
+**Lean obligations.** (1) identities Σ_b λ_b q_ab = 2r, the variance identity, P1/P2 (algebra); (2) frame orientation (width ≤ 1);
+(3) Lemma S4 (crux T4_note (e)) and Lemma S (§1 S2); (4) Lemma R only: tetrahedron heights, det G₃ − c·det G₂ > 0 on [q_lo, 1]⁶
+(tet_height_cert.py: 1,905 boxes, exact) and barycentric coordinates of the projected fifth contact; (5) T4h′ = crux's T4 machinery
+with h in pieces — certificate is interval arithmetic in binary64 (t4vert.c), not yet in an exact P7POW-like format.
 
 ## 5. Reviews
 - Lemmas S + V (vertex reduction): NO GAPS (2026-12-01 ≈23:58; 2026-12-02 01:10 UTC).

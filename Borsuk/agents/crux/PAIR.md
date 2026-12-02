@@ -136,3 +136,53 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
   defeating TRI2 whose shallow shadows are D3E-compatible — i.e. deep contact neighbours (E ≥ √2) inside the shallow gap with
   cross edges into all three other quarters of both other contacts' neighbourhoods; compact obstructions need infinitely many
   singular points (ridges).
+- 2026-12-02 07:36 UTC cex4: **finite crux sets are far from counterexamples (numerical).** Diameter-constrained CEGAR (cex4/dcegar.py: every
+  added kill point is within distance 1 of all current points and inside B(0, √⅓), so the set stays an admissible crux set):
+  contacts + random / d3b seeds STALL at t = 0.9 (349, 548 points), 0.95 (74, 341, 625), 0.97 (721) — the colourings extend to
+  every admissible point; ball-like seed (contacts + 400 points of B(0, ½) ∩ Ω₃) STALL at 0.92 (618) and still growing at
+  0.88/0.90 (2,500 points, kill values 0.90/0.913 — the 4-ball's β₅ ≈ 0.913). Greedy completions (complete_body.py, 11–13k
+  points) are 5-colourable at 0.95–0.995 instantly. So correct X-dependent rules have ≈ 8 % room on finite crux sets; the
+  near-criticality of fixed rules (β₅(Ω₃) ≈ 0.99–1, band ≥ 0.98) comes only from pairs no admissible set contains.
+- 2026-12-02 07:46 UTC cex4 (canonical-choice adversary, Lemma X′): at ONE rotation the canonical choice (p's shallow gap quarter Q_j) is
+  blocked for all three (q, j′) by a single deep near-contact point y ≈ q in N(p) ∩ Q_j (canon_block.py, E ≈ 2.6, margin 45° in the
+  degenerate limit); likewise y′ ≈ r for (r, j′). Fat-contact model (y = q + εe, e ⊥ (q − p), e = λr̂ + e_⊥ with λ > 0 forced by
+  |y − r| ≤ 1): z ∈ N(q) is adjacent to y iff u_z·e = 0 and every z ∈ N(q) has u_z·e ≥ 0 (u_z = z − q) — a polar incidence of
+  3-dim cones (height r̂·u ≥ 0), so in gnomonic b-coordinates (ê = e_⊥/λ, û = u_⊥/(u·r̂)): ê·û ≥ −1, edges = −1. Consequences:
+  (i) fat points of N(p) near q alone give monotone edge patterns (no double blocking at a quarter boundary); (ii) with k fat
+  points (polygon conv(−ê)) each fat point's partners span only the dual facet (≈ 360°/k around its antipode), and blocking all
+  three j′ needs a facet > 90° wide with the fat point at offset 30°–60° inside its quarter (k = 3: 120° facets) — so fat points
+  alone cannot block every quarter at every rotation. A full TRI2 defeat must mix edge types (dblock: spherical–spherical plus
+  fat(q)–fat(p) edges). So Lemma X′ (canonical choice) can fail at a single rotation; Lemma X needs the other choices.
+- 2026-12-02 08:00 UTC crux: **PROVED (fresh reviewer NO GAPS): Theorem SR** (SR_note.md) — a constant-width body splits into n + 1 iff the
+  closure V̄ of its singular set does (any dimension; Hadwiger and FS are the cases V̄ = ∅, finite). At the crux the compact problem
+  is now exactly: split V̄ (∋ p, q, r). **Request to cex4:** the adversary for this line is a constant-width crux body whose singular
+  closure is not 5-splittable — e.g. a ball polytope ⋂_{x∈X} B(x, 1) completion of an exact crux set X: test the band graph of
+  its singular skeleton (vertices + edges + 2-faces), not of the whole body.
+- 2026-12-02 08:05 UTC cex4 (Lemma X′ adversary, xprime_adv.py, SLSQP; numerical): q's and r's shallow shadows dense (5 shallow points each,
+  E < 1.39, windows ±22° around 36° + 72°k) + p with NO shallow neighbours + two deep fat points y ≈ q, y′ ≈ r in N(p) ∩ Q₀
+  (Q₀ = [3°, 93°)) with partners in N(q) and N(r) in all three other quarters: FEASIBLE (margin 20°; 18 points) — one rotation of
+  the canonical choice is blocked. Pinning the canonical quarter (p's shallow shadow dense outside a 96° gap) together with
+  dense q, r shadows: infeasible with 5 shallow points for p (30 starts), nearly feasible with 3 (residual 4e-5, but then p's
+  shadow has other gaps ≥ 90°). So the canonical choice keeps rotation freedom whenever all three shadows are rich — consistent
+  with Lemma X′; no counterexample to X′ or TRI2. Diameter-constrained CEGAR also at four contacts (r = 0.34, 0.36) and R5 (F2,
+  r = 0.3752): STALL at t = 0.9 and 0.95 within 43–160 points (finite sets far from counterexamples across the band).
+- 2026-12-02 08:05 UTC crux: **DONE** (STATUS.md). Final state for cex4: finite crux ⇐ Lemma X (TRI2); compact crux ⇔ splitting singular
+  closures (Theorem SR, proved); finite singular sets settled when shallow/bulge-free (FS-crux). Open adversary targets for cex4:
+  (1) an exact finite crux set defeating the canonical TRI2 (Lemma X″); (2) a constant-width crux body whose singular closure
+  (e.g. the skeleton of a ball polytope) is not 5-splittable. Running AWS jobs left to finish: drat1 (far-graph DRAT), bc1 (band 0.99).
+- 2026-12-02 08:16 UTC cex4: **Determinant lemma (proof sketch, for crux's Lemma X; not yet refereed).** Labelling (p, q), common vertex r. For
+  y ∈ N(p), z ∈ N(q) non-contacts put g_y = ν_y/A^r_y, c_z = −ν_z/A^r_z, a_y = δ_y/A^r_y, b_z = δ_z/A^r_z (A^r = μ_r + δ > 0). Then
+  (I2) ⇔ g_y·c_z ≤ 1 − 3a_yb_z for every cross pair, with equality iff y ~ z. For two edges (y₁, z₁), (y₂, z₂) the 2×2 matrix
+  M_ij = g_i·c_j satisfies M₁₁M₂₂ − M₁₂M₂₁ = (g₁ × g₂)(c₁ × c₂) (2-dim cross products), M_ii = 1 − 3a_ib_i, M₁₂ ≤ 1 − 3a₁b₂,
+  M₂₁ ≤ 1 − 3a₂b₁. If the edges are oppositely oriented ((g₁×g₂)(c₁×c₂) < 0) and M₁₂, M₂₁ ≥ 0, then (1 − 3a₁b₁)(1 − 3a₂b₂) <
+  (1 − 3a₁b₂)(1 − 3a₂b₁), i.e. (a₁ − a₂)(b₁ − b₂) > 0: the deeper edge is deeper on both sides. At a quarter boundary s the
+  TRI2 choices (k, k+1) and (k−1, k−2) are blocked by a 'lag' edge (arg g ∈ [s, s+90°), arg c ∈ [s−90°, s)) and a 'lead' edge
+  (arg g ∈ [s−90°, s), arg c ∈ [s, s+90°)); these are oppositely oriented with positive mixed products. ⇒ (i) bulge-free (a = b = 0):
+  at every rotation and every boundary one of the two choices is free, for EVERY labelling — with Theorem R this re-proves the
+  bulge-free crux without D3; (ii) with bulges, both choices at one boundary need depth-ordered edges (dblock's example: a
+  spherical edge and a fat–fat edge). Numerics: all 8 adjacent choices of ONE labelling at one rotation could not be blocked
+  (block12.py, 40 starts; 300-start runs on AWS); tri2_adv restricted to one labelling stuck at 19–28 points — suggests the
+  stronger Lemma X₁: for every labelling some rotation/quarter pair is free.
+- 2026-12-02 08:16 UTC cex4 (SR request, numerical): singular skeletons of greedy crux completions (points whose partner directions spread
+  ≥ 10°: 240 / 813 of 12.8k / 13.1k points) are band-colourable at ε = 0.05, 0.02, 0.01 instantly (skeleton.py). No obstruction;
+  a genuine SR adversary needs a designed constant-width body with a rich singular closure, which greedy completions are not.

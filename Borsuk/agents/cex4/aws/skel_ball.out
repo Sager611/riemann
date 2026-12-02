@@ -1,0 +1,4 @@
+{"N": 12835, "singular": 240, "spread_quantiles": [0.0, 0.0, 11.91, 31.01]}
+{"band_eps": 0.05, "edges": 2221, "result": "SAT"}
+{"band_eps": 0.02, "edges": 843, "result": "SAT"}
+{"band_eps": 0.01, "edges": 431, "result": "SAT"}

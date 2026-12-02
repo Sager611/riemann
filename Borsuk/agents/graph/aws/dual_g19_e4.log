@@ -14,3 +14,4 @@
     
   klin = Ct @ cp.reshape(kvec, (m, 1))            # (r+1) x 1
 {"built_sec": 0.3}
+{"status": "optimal", "kappa": 0.0005852063972508366, "sec": 1188.8}

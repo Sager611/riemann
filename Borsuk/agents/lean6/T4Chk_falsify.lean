@@ -69,6 +69,9 @@ def DirGood4 (D C : ℝ) (cyl : Bool) (d : Fin 3 → ℝ) (dz : ℝ) : Prop :=
         < qf3 (vert3 D v) (c v) d + cz v * dz
 -- END T4 SHARED HEADER
 
+namespace L6
+end L6
+
 end T4Red
 
 /-! # T4Chk: exact checker for the T4 direction certificate and its soundness (agent lean6)

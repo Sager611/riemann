@@ -1,0 +1,225 @@
+{"vars": 99060, "clauses": 2074534, "sec": 5.0}
+{"iter": 1, "edges": 57, "sec": 6.0}
+{"iter": 2, "edges": 58, "sec": 6.1}
+{"iter": 3, "edges": 58, "sec": 6.2}
+{"iter": 4, "edges": 57, "sec": 6.3}
+{"iter": 5, "edges": 56, "sec": 6.4}
+{"iter": 6, "edges": 57, "sec": 6.4}
+{"iter": 7, "edges": 58, "sec": 6.5}
+{"iter": 8, "edges": 57, "sec": 6.6}
+{"iter": 9, "edges": 58, "sec": 6.7}
+{"iter": 10, "edges": 60, "sec": 6.8}
+{"iter": 11, "edges": 61, "sec": 6.8}
+{"iter": 12, "edges": 60, "sec": 6.9}
+{"iter": 13, "edges": 60, "sec": 7.0}
+{"iter": 14, "edges": 59, "sec": 7.0}
+{"iter": 15, "edges": 59, "sec": 7.1}
+{"iter": 16, "edges": 59, "sec": 7.2}
+{"iter": 17, "edges": 60, "sec": 7.3}
+{"iter": 18, "edges": 60, "sec": 7.3}
+{"iter": 19, "edges": 61, "sec": 7.4}
+{"iter": 20, "edges": 60, "sec": 7.5}
+{"iter": 21, "edges": 60, "sec": 7.6}
+{"iter": 22, "edges": 61, "sec": 7.7}
+{"iter": 23, "edges": 59, "sec": 7.8}
+{"iter": 24, "edges": 60, "sec": 7.8}
+{"iter": 25, "edges": 60, "sec": 7.9}
+{"iter": 26, "edges": 59, "sec": 8.0}
+{"iter": 27, "edges": 60, "sec": 8.1}
+{"iter": 28, "edges": 58, "sec": 8.2}
+{"iter": 29, "edges": 59, "sec": 8.2}
+{"iter": 30, "edges": 60, "sec": 8.3}
+{"iter": 31, "edges": 59, "sec": 8.4}
+{"iter": 32, "edges": 60, "sec": 8.5}
+{"iter": 33, "edges": 59, "sec": 8.5}
+{"iter": 34, "edges": 60, "sec": 8.6}
+{"iter": 35, "edges": 61, "sec": 8.7}
+{"iter": 36, "edges": 62, "sec": 8.8}
+{"iter": 37, "edges": 61, "sec": 8.9}
+{"iter": 38, "edges": 60, "sec": 8.9}
+{"iter": 39, "edges": 61, "sec": 9.0}
+{"iter": 40, "edges": 60, "sec": 9.1}
+{"iter": 41, "edges": 59, "sec": 9.2}
+{"iter": 42, "edges": 60, "sec": 9.2}
+{"iter": 43, "edges": 61, "sec": 9.3}
+{"iter": 44, "edges": 60, "sec": 9.4}
+{"iter": 45, "edges": 61, "sec": 9.5}
+{"iter": 46, "edges": 60, "sec": 9.6}
+{"iter": 47, "edges": 59, "sec": 9.6}
+{"iter": 48, "edges": 60, "sec": 9.7}
+{"iter": 49, "edges": 61, "sec": 9.8}
+{"iter": 50, "edges": 61, "sec": 9.9}
+{"iter": 51, "edges": 62, "sec": 10.0}
+{"iter": 52, "edges": 60, "sec": 10.0}
+{"iter": 53, "edges": 61, "sec": 10.1}
+{"iter": 54, "edges": 60, "sec": 10.2}
+{"iter": 55, "edges": 59, "sec": 10.3}
+{"iter": 56, "edges": 58, "sec": 10.4}
+{"iter": 57, "edges": 59, "sec": 10.4}
+{"iter": 58, "edges": 60, "sec": 10.5}
+{"iter": 59, "edges": 59, "sec": 10.6}
+{"iter": 60, "edges": 60, "sec": 10.7}
+{"iter": 61, "edges": 59, "sec": 10.7}
+{"iter": 62, "edges": 60, "sec": 10.8}
+{"iter": 63, "edges": 59, "sec": 10.9}
+{"iter": 64, "edges": 60, "sec": 11.0}
+{"iter": 65, "edges": 60, "sec": 11.1}
+{"iter": 66, "edges": 61, "sec": 11.1}
+{"iter": 67, "edges": 60, "sec": 11.2}
+{"iter": 68, "edges": 61, "sec": 11.3}
+{"iter": 69, "edges": 60, "sec": 11.4}
+{"iter": 70, "edges": 59, "sec": 11.5}
+{"iter": 71, "edges": 59, "sec": 11.5}
+{"iter": 72, "edges": 60, "sec": 11.6}
+{"iter": 73, "edges": 60, "sec": 11.7}
+{"iter": 74, "edges": 59, "sec": 11.8}
+{"iter": 75, "edges": 58, "sec": 11.9}
+{"iter": 76, "edges": 59, "sec": 11.9}
+{"iter": 77, "edges": 59, "sec": 12.0}
+{"iter": 78, "edges": 58, "sec": 12.1}
+{"iter": 79, "edges": 59, "sec": 12.2}
+{"iter": 80, "edges": 57, "sec": 12.3}
+{"iter": 81, "edges": 58, "sec": 12.3}
+{"iter": 82, "edges": 59, "sec": 12.4}
+{"iter": 83, "edges": 58, "sec": 12.5}
+{"iter": 84, "edges": 59, "sec": 12.6}
+{"iter": 85, "edges": 58, "sec": 12.6}
+{"iter": 86, "edges": 59, "sec": 12.7}
+{"iter": 87, "edges": 60, "sec": 12.8}
+{"iter": 88, "edges": 60, "sec": 12.9}
+{"iter": 89, "edges": 59, "sec": 13.0}
+{"iter": 90, "edges": 59, "sec": 13.0}
+{"iter": 91, "edges": 58, "sec": 13.1}
+{"iter": 92, "edges": 60, "sec": 13.2}
+{"iter": 93, "edges": 59, "sec": 13.3}
+{"iter": 94, "edges": 61, "sec": 13.3}
+{"iter": 95, "edges": 60, "sec": 13.4}
+{"iter": 96, "edges": 59, "sec": 13.5}
+{"iter": 97, "edges": 60, "sec": 13.5}
+{"iter": 98, "edges": 61, "sec": 13.6}
+{"iter": 99, "edges": 60, "sec": 13.7}
+{"iter": 100, "edges": 59, "sec": 13.8}
+{"iter": 101, "edges": 60, "sec": 13.8}
+{"iter": 102, "edges": 59, "sec": 13.9}
+{"iter": 103, "edges": 58, "sec": 14.0}
+{"iter": 104, "edges": 58, "sec": 14.1}
+{"iter": 105, "edges": 59, "sec": 14.1}
+{"iter": 106, "edges": 59, "sec": 14.2}
+{"iter": 107, "edges": 60, "sec": 14.3}
+{"iter": 108, "edges": 59, "sec": 14.4}
+{"iter": 109, "edges": 60, "sec": 14.4}
+{"iter": 110, "edges": 59, "sec": 14.5}
+{"iter": 111, "edges": 58, "sec": 14.6}
+{"iter": 112, "edges": 57, "sec": 14.7}
+{"iter": 113, "edges": 58, "sec": 14.7}
+{"iter": 114, "edges": 59, "sec": 14.8}
+{"iter": 115, "edges": 58, "sec": 14.9}
+{"iter": 116, "edges": 57, "sec": 15.0}
+{"iter": 117, "edges": 58, "sec": 15.0}
+{"iter": 118, "edges": 57, "sec": 15.1}
+{"iter": 119, "edges": 56, "sec": 15.2}
+{"iter": 120, "edges": 57, "sec": 15.3}
+{"iter": 121, "edges": 58, "sec": 15.3}
+{"iter": 122, "edges": 59, "sec": 15.4}
+{"iter": 123, "edges": 58, "sec": 15.5}
+{"iter": 124, "edges": 59, "sec": 15.6}
+{"iter": 125, "edges": 58, "sec": 15.7}
+{"iter": 126, "edges": 57, "sec": 15.7}
+{"iter": 127, "edges": 58, "sec": 15.8}
+{"iter": 128, "edges": 59, "sec": 15.9}
+{"iter": 129, "edges": 58, "sec": 16.0}
+{"iter": 130, "edges": 59, "sec": 16.0}
+{"iter": 131, "edges": 60, "sec": 16.1}
+{"iter": 132, "edges": 59, "sec": 16.2}
+{"iter": 133, "edges": 58, "sec": 16.3}
+{"iter": 134, "edges": 57, "sec": 16.4}
+{"iter": 135, "edges": 58, "sec": 16.5}
+{"iter": 136, "edges": 56, "sec": 16.5}
+{"iter": 137, "edges": 57, "sec": 16.6}
+{"iter": 138, "edges": 57, "sec": 16.7}
+{"iter": 139, "edges": 58, "sec": 16.8}
+{"iter": 140, "edges": 59, "sec": 16.9}
+{"iter": 141, "edges": 58, "sec": 17.0}
+{"iter": 142, "edges": 57, "sec": 17.0}
+{"iter": 143, "edges": 58, "sec": 17.1}
+{"iter": 144, "edges": 58, "sec": 17.2}
+{"iter": 145, "edges": 59, "sec": 17.3}
+{"iter": 146, "edges": 60, "sec": 17.4}
+{"iter": 147, "edges": 59, "sec": 17.4}
+{"iter": 148, "edges": 58, "sec": 17.5}
+{"iter": 149, "edges": 59, "sec": 17.6}
+{"iter": 150, "edges": 58, "sec": 17.6}
+{"iter": 151, "edges": 57, "sec": 17.7}
+{"iter": 152, "edges": 57, "sec": 17.8}
+{"iter": 153, "edges": 58, "sec": 17.9}
+{"iter": 154, "edges": 59, "sec": 18.0}
+{"iter": 155, "edges": 58, "sec": 18.0}
+{"iter": 156, "edges": 60, "sec": 18.1}
+{"iter": 157, "edges": 59, "sec": 18.2}
+{"iter": 158, "edges": 58, "sec": 18.3}
+{"iter": 159, "edges": 59, "sec": 18.3}
+{"iter": 160, "edges": 57, "sec": 18.4}
+{"iter": 161, "edges": 58, "sec": 18.5}
+{"iter": 162, "edges": 59, "sec": 18.6}
+{"iter": 163, "edges": 58, "sec": 18.6}
+{"iter": 164, "edges": 59, "sec": 18.7}
+{"iter": 165, "edges": 60, "sec": 18.8}
+{"iter": 166, "edges": 59, "sec": 18.9}
+{"iter": 167, "edges": 58, "sec": 19.0}
+{"iter": 168, "edges": 60, "sec": 19.1}
+{"iter": 169, "edges": 59, "sec": 19.2}
+{"iter": 170, "edges": 60, "sec": 19.3}
+{"iter": 171, "edges": 59, "sec": 19.3}
+{"iter": 172, "edges": 59, "sec": 19.4}
+{"iter": 173, "edges": 61, "sec": 19.7}
+{"iter": 174, "edges": 60, "sec": 19.8}
+{"iter": 175, "edges": 60, "sec": 19.9}
+{"iter": 176, "edges": 61, "sec": 20.0}
+{"iter": 177, "edges": 62, "sec": 20.1}
+{"iter": 178, "edges": 61, "sec": 20.2}
+{"iter": 179, "edges": 60, "sec": 20.3}
+{"iter": 180, "edges": 61, "sec": 20.4}
+{"iter": 181, "edges": 61, "sec": 20.5}
+{"iter": 182, "edges": 60, "sec": 20.6}
+{"iter": 183, "edges": 61, "sec": 20.7}
+{"iter": 184, "edges": 62, "sec": 20.8}
+{"iter": 185, "edges": 61, "sec": 20.9}
+{"iter": 186, "edges": 60, "sec": 20.9}
+{"iter": 187, "edges": 61, "sec": 21.0}
+{"iter": 188, "edges": 62, "sec": 21.1}
+{"iter": 189, "edges": 61, "sec": 21.2}
+{"iter": 190, "edges": 62, "sec": 21.3}
+{"iter": 191, "edges": 61, "sec": 21.4}
+{"iter": 192, "edges": 60, "sec": 21.5}
+{"iter": 193, "edges": 61, "sec": 21.5}
+{"iter": 194, "edges": 60, "sec": 21.6}
+{"iter": 195, "edges": 59, "sec": 21.7}
+{"iter": 196, "edges": 60, "sec": 21.8}
+{"iter": 197, "edges": 60, "sec": 21.9}
+{"iter": 198, "edges": 61, "sec": 21.9}
+{"iter": 199, "edges": 61, "sec": 22.0}
+{"iter": 200, "edges": 62, "sec": 22.1}
+{"status": "MAXITER", "iter": 200, "sec": 22.1}
+	Command being timed: "/home/ec2-user/venv/bin/python code/k4_sat2.py 16 200 aws/k4sat2_16.jsonl"
+	User time (seconds): 22.42
+	System time (seconds): 0.59
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:23.02
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 871024
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 224099
+	Voluntary context switches: 5
+	Involuntary context switches: 53
+	Swaps: 0
+	File system inputs: 592
+	File system outputs: 312
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

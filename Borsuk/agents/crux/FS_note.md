@@ -64,3 +64,12 @@ neighbours in V are shallow (Proposition D3E: bulge excess E < √2), and in gen
 So for constant-width bodies at the three-contact crux, splitting is proved when the singular set is finite and its contact
 neighbours are shallow (or bulge-free); with finitely many singular points it reduces exactly to Lemma X (numerical evidence
 only); bodies with infinitely many singular points remain open.
+
+## Remark FS′ (clopen pieces; same proof) — not separately refereed
+If the closure V̄ of the singular set splits into finitely many relatively clopen pieces V_1..V_m, none containing a diametral pair,
+then K splits into n + 1 parts iff the piece graph (V_a ~ V_b iff some y ∈ V_a, y′ ∈ V_b are diametral) is (n + 1)-colourable.
+Proof: as for FS with y ↦ V_a: U_a := x⁻¹(V_a) are pairwise disjoint closed sets; on U_a ∩ (−U_b) (closed, pairwise disjoint over b)
+put g ≡ w_{a,b} ∈ int T_{c(a)} ∩ (−int T_{c(b)}), w_{b,a} = −w_{a,b}; extend over U_a into int T_{c(a)} (Dugundji); points of V̄ \ V
+are smooth and harmless. Limitation at the crux: p, q, r are pairwise diametral, so they must lie in different pieces; a connected
+singular set through two contacts (ridges of Reuleaux-polytope-like bodies) is not covered. Handling ridges needs cells that meet
+two classes (switch points whose partners avoid both colours), i.e. closed multi-colourings of V̄; open.

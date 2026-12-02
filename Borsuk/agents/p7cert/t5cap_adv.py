@@ -128,10 +128,14 @@ def ineqf(z):
             Dq = np.sum((P[:, None] - P[None]) ** 2, 2); iu_ = np.triu_indices(5, 1); dd = np.sqrt(np.maximum(Dq[iu_], 1e-12)); cs = 13 / 256
             others = np.array([Dq[i, j] for i, j in zip(*iu_) if (i, j) != (3, 4)])
             wcon = list(lam - 0.0915) + list(lam[iu_[0]] * dd - cs) + list(lam[iu_[1]] * dd - cs) + [wv[0] ** 2 - Dq[3, 4]] + list(others - Dq[3, 4])
-        elif wk in ('ETA', 'ETAP', 'ETAM'):   # p7cert Lemma P deep rest: lam >= 0.0915 and lam_m dist(p_m, conv(others)) >= wv0 for all m
+        elif wk in ('ETA', 'ETAP', 'ETAM', 'ETAX', 'ETAMX'):   # p7cert Lemma P deep rest: lam >= 0.0915 (ETAX/ETAMX: >= wv2) and lam_m dist(p_m, conv(others)) >= wv0 for all m
             Dq = np.sum((P[:, None] - P[None]) ** 2, 2); iu_ = np.triu_indices(5, 1)
             eta = [lam[m_] * dist_conv(P[m_], P[[b_ for b_ in range(5) if b_ != m_]]) for m_ in range(5)]
-            wcon = list(lam - 0.0915) + [e_ - wv[0] for e_ in eta]
+            wcon = list(lam - (wv[2] if wk in ('ETAX', 'ETAMX') else 0.0915)) + [e_ - wv[0] for e_ in eta]
+            if wk == 'ETAX': wcon += list(Dq[iu_] - wv[1] ** 2)
+            if wk == 'ETAMX':
+                others = np.array([Dq[i, j] for i, j in zip(*iu_) if (i, j) != (3, 4)])
+                wcon += [wv[1] ** 2 - Dq[3, 4]] + list(others - Dq[3, 4])
             if wk == 'ETAP': wcon += list(Dq[iu_] - wv[1] ** 2)          # all pairs >= wv1 (outside the merged-pair cap domain)
             if wk == 'ETAM':                                              # (p4, p5) closest pair, |p4 - p5| <= wv1
                 others = np.array([Dq[i, j] for i, j in zip(*iu_) if (i, j) != (3, 4)])

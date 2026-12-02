@@ -1,0 +1,75 @@
+# audit of Borsuk/agents/lean6/Borsuk4_Types.lean ( 4622 lines )
+sorry/admit                  0
+axiom decl                   0
+native_decide (tactic)       2
+    L2623: theorem cert_ok : certOK (1695 / 2983) (1 / 2 ^ 24) (certTrees certData) = true := by native_decide
+    L4491: theorem cert_ok : certOK T3c (1653 / 16384) (-7 / 32) (certTrees certData) = true := by native_decide
+ofReduceBool/trustCompiler   0
+implemented_by/extern        0
+unsafe/opaque/partial        0
+set_option                   2
+    L2341: set_option maxRecDepth 200000 in
+    L2342: set_option maxHeartbeats 0 in
+notation/macro/syntax/elab   0
+instance decl                1
+    L2080: instance (x : V4 α) : Decidable x.nonneg := by unfold V4.nonneg; infer_instance
+attribute                    0
+csimp                        2
+    L4585: let mut csimp : Array String := #[]
+    L4600: csimp := csimp.push s!"{n} ↦ {e.toDeclName}"
+text def capBody              Settle4 == T4Red: True (1, 1 copies)
+text def cylBody              Settle4 == T4Red: True (1, 1 copies)
+text def T4Cell               Settle4 == T4Red: True (1, 1 copies)
+text abbrev E                 Settle4 == T4Red: True (1, 1 copies)
+text def contactCell          Settle4 == P7Red: True (1, 1 copies)
+text def P7Cell               Settle4 == P7Red: True (1, 1 copies)
+text noncomputable def Dp     Settle4 == P7Red: False (1, 0 copies)
+   ---
+noncomputable def Dp (p : Fin 5 → E) (a : Fin 5) : ℝ := ∑ b, if b = a then 0 else 1 - dist (p a) (p b) ^ 2
+text def powerCell            Settle4 == P7Red: False (1, 0 copies)
+   ---
+def powerCell (β : ℝ) (p : Fin 5 → E) (i : Fin 5) : Set E :=
+  {x | ∀ j, dist x (p i) ^ 2 - β * Dp p i ≤ dist x (p j) ^ 2 - β * Dp p j ∧ dist x (p j) ≤ 1}
+text def P7Pow                Settle4 == P7Red: False (1, 0 copies)
+   ---
+def P7Pow (r₀ β : ℝ) : Prop := ∀ (p : Fin 5 → E) (w : Fin 5 → ℝ) (o : E) (r : ℝ),
+  (∀ a, dist (p a) o ^ 2 = r) → (∀ a b, dist (p a) (p b) ≤ 1) → (∀ a, 0 < w a) → ∑ a, w a = 1 →
+  ∑ a, w a • p a = o → r₀ ≤ r → ∀ i, Metric.diam (powerCell β p i) < 1
+compile errors: 0  warnings: 37
+  Settle4.borsuk4_of_norm                      nonstandard: -
+  Settle4.exists_minBall                       nonstandard: -
+  Settle4.five_contacts                        nonstandard: -
+  Settle4.Cone.low_regime                      nonstandard: -
+  Settle4.high_regime                          nonstandard: -
+  Settle4.borsuk4_of_obligations               nonstandard: -
+  Settle4.centerInHull                         nonstandard: -
+  Settle4.borsuk4_route                        nonstandard: -
+  Settle4.mid_of_borsuk4                       nonstandard: -
+  Settle4.contact_normal_form                  nonstandard: -
+  Settle4.jung                                 nonstandard: -
+  Settle4.not_P7Cell_3807                      nonstandard: -
+  Settle4.rep_bound                            nonstandard: -
+  Settle4.exists_unit_normal                   nonstandard: -
+  Settle4.T4Rule_of_T4Cell                     nonstandard: -
+  Settle4.P7Rule_of_P7Cell                     nonstandard: -
+  Settle4.borsuk4_of_types                     nonstandard: -
+  Settle4.types_of_borsuk4                     nonstandard: -
+  Settle4.borsuk4_iff_open                     nonstandard: -
+  Settle4.borsuk4_iff_open_cert                nonstandard: -
+  Settle4.P7Rule_of_P7Pow                      nonstandard: -
+  Settle4.borsuk4_iff_open_pow                 nonstandard: -
+  P7Chk.cover_38305                            nonstandard: ['P7Chk.cert_ok._native.native_decide.ax_1_1']
+  P7Chk.Tmat_surj                              nonstandard: -
+  P7Cell_final                                 nonstandard: ['P7Chk.cert_ok._native.native_decide.ax_1_1']
+  T4Red.T4Cell_of_dirGood                      nonstandard: -
+  T4Red.dirGood4_of_cover                      nonstandard: -
+  T4Red.T4Cell_of_cover                        nonstandard: -
+  T4Chk.cert_sound                             nonstandard: -
+  T4Chk.cover_0369                             nonstandard: ['T4Chk.cert_ok._native.native_decide.ax_1_1']
+  T4Cell_0369                                  nonstandard: ['T4Chk.cert_ok._native.native_decide.ax_1_1']
+  Settle4.T4Cell_369                           nonstandard: ['T4Chk.cert_ok._native.native_decide.ax_1_1']
+  Settle4.T4Rule_final                         nonstandard: ['T4Chk.cert_ok._native.native_decide.ax_1_1']
+  Settle4.P7Rule_final                         nonstandard: ['P7Chk.cert_ok._native.native_decide.ax_1_1']
+  Settle4.borsuk4_iff_open_final               nonstandard: ['P7Chk.cert_ok._native.native_decide.ax_1_1', 'T4Chk.cert_ok._native.native_decide.ax_1_1']
+all axioms used: ['Classical.choice', 'P7Chk.cert_ok._native.native_decide.ax_1_1', 'Quot.sound', 'T4Chk.cert_ok._native.native_decide.ax_1_1', 'propext']
+sorryAx used: False

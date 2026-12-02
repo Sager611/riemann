@@ -1,0 +1,24 @@
+Borsuk/agents/lean6/T4Chk_falsify.lean:311:4: warning: The namespace `T4Chk` is duplicated in the declaration `T4Chk.T4Chk.T3c`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Borsuk/agents/lean6/T4Chk_falsify.lean:313:4: warning: The namespace `T4Chk` is duplicated in the declaration `T4Chk.T4Chk.face_ok`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Borsuk/agents/lean6/T4Chk_falsify.lean:314:4: warning: The namespace `T4Chk` is duplicated in the declaration `T4Chk.T4Chk.face_bad1`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Borsuk/agents/lean6/T4Chk_falsify.lean:315:4: warning: The namespace `T4Chk` is duplicated in the declaration `T4Chk.T4Chk.face_bad2`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Borsuk/agents/lean6/T4Chk_falsify.lean:316:4: warning: The namespace `T4Chk` is duplicated in the declaration `T4Chk.T4Chk.face_bad3`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Borsuk/agents/lean6/T4Chk_falsify.lean:318:4: warning: The namespace `T4Chk` is duplicated in the declaration `T4Chk.T4Chk.evalFace`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+(some true, some false, some false, some false)
+memcap: peak 2402 MB, rc 0, 20 s
+
+real	0m19.414s
+user	0m13.858s
+sys	0m9.933s

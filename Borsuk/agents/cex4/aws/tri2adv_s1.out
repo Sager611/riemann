@@ -50,3 +50,11 @@
 {"round": 490, "n": 11, "edges": 16, "stuck": 486, "choice": [0, 1, 27.93, 1], "sec": 3663.2}
 {"round": 500, "n": 11, "edges": 16, "stuck": 496, "choice": [0, 1, 27.93, 1], "sec": 3755.1}
 {"round": 510, "n": 11, "edges": 16, "stuck": 506, "choice": [0, 1, 27.93, 1], "sec": 3834.8}
+{"round": 520, "n": 11, "edges": 16, "stuck": 516, "choice": [0, 1, 27.93, 1], "sec": 3922.1}
+{"round": 530, "n": 11, "edges": 16, "stuck": 526, "choice": [0, 1, 27.93, 1], "sec": 4003.7}
+{"round": 540, "n": 11, "edges": 16, "stuck": 536, "choice": [0, 1, 27.93, 1], "sec": 4078.7}
+{"round": 550, "n": 11, "edges": 16, "stuck": 546, "choice": [0, 1, 27.93, 1], "sec": 4156.6}
+{"round": 560, "n": 11, "edges": 16, "stuck": 556, "choice": [0, 1, 27.93, 1], "sec": 4242.3}
+{"round": 570, "n": 11, "edges": 16, "stuck": 566, "choice": [0, 1, 27.93, 1], "sec": 4320.6}
+{"round": 580, "n": 11, "edges": 16, "stuck": 576, "choice": [0, 1, 27.93, 1], "sec": 4400.1}
+{"round": 590, "n": 11, "edges": 16, "stuck": 586, "choice": [0, 1, 27.93, 1], "sec": 4481.6}

@@ -58,3 +58,11 @@ count contact pairs at distance 1 ± 10⁻⁹ as far.
 - Spike picture: a near-contact point z ∈ N(q) (z ≈ p, tiny b at angle ψ₀) is adjacent to the points of N(p) on its dual
   circle: b-angle ≈ ψ₀ ± 90° for large b, up to ψ₀ + 180° for b → 0. So TRI2-blocking configurations need near-contact and
   near-planar (Reuleaux-arc) points with tiny b — the 'fat contact' points that crux's next rule colours with contact colours.
+
+## Finite crux sets (diameter ≤ 1): far from counterexamples (numerical, 2026-12-02 07:36 UTC)
+- dcegar.py (kill points restricted to the admissible region ⋂ B(y, 1) ∩ B(0, √⅓)): contacts + random / d3b seeds STALL at
+  t = 0.9 (349, 548 pts), 0.95 (74, 341, 625), 0.97 (721); ball-like seed (contacts + 400 points of B(0, ½) ∩ Ω₃): STALL at 0.92
+  (618), growing at 0.88 / 0.90 (≈ 2,500 pts; kill values 0.899 / 0.913).
+- complete_body.py: greedy completions (11–13k points, diam = 1) 5-colourable at 0.95–0.995 in ≤ 1.3 s.
+- Reading: admissible finite crux sets have β₅ ≲ 0.92 (ball-like sets ≈ 0.9, like the 4-ball's 0.913); rules using the set
+  have ≈ 8 % room. Prediction P-D (STALL at 0.95) holds.

@@ -4,10 +4,11 @@ contacts; a neighbour of contact k is (k, t, d, phi): mu_k = -d, the other two (
 b = nu/sqrt2 at angle phi (crux x3_adversary.nbr).  Loop: find an unblocked TRI2 choice (labelling, rotation, quarter pair);
 block it with a cross edge y ~ z (y in N(p) in p's quarter, z in N(q) in q's quarter) found by SLSQP over the new point(s)
 (and, if needed, all points with designated edges kept): equality |y - z| = 1, all other pairs <= 1 - MARGIN.
-Usage: tri2_adv.py ROUNDS SEED OUT [MARGIN]"""
+Usage: tri2_adv.py ROUNDS SEED OUT [MARGIN] [ONEPAIR]   (ONEPAIR: only the labellings (0, 1), (1, 0))"""
 import sys, json, itertools, time, numpy as np
 from scipy.optimize import minimize
 ROUNDS, seed, OUT = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]; MARGIN = float(sys.argv[4]) if len(sys.argv) > 4 else 1e-7
+ONEPAIR = len(sys.argv) > 5
 rng = np.random.default_rng(seed)
 R = np.sqrt(1 / 3); ang = np.radians([90, 210, 330]); P2 = np.c_[R * np.cos(ang), R * np.sin(ang)]; P = np.c_[P2, np.zeros((3, 2))]
 DMAX = 0.2
@@ -23,7 +24,7 @@ def adj(X, tol=1e-9):
 def tri2_choice(X, A):
     b = X[:, 2:]; nb = np.linalg.norm(b, axis=1); pa = np.degrees(np.arctan2(b[:, 1], b[:, 0])) % 360; n = len(X)
     crit = sorted(set([(v + e) % 360 for v in pa[nb > 1e-12] for e in (1e-6, -1e-6)] + [0.0]))
-    for p_, q_ in itertools.permutations(range(3), 2):
+    for p_, q_ in ([(0, 1), (1, 0)] if ONEPAIR else itertools.permutations(range(3), 2)):
         r_ = 3 - p_ - q_
         for al in crit:
             quarter = np.where(nb > 1e-12, ((pa - al) % 360 // 90).astype(int), -1)

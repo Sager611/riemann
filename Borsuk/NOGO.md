@@ -37,6 +37,9 @@ One line per item: id — claim — evidence (round).
 - Paley(17) in ℝ⁴ — not a diameter subgraph (unit edges, non-edges ≤ 1, coincidences allowed): degree-4 Positivstellensatz certificate, two exact verifiers — agents/graph/notes/I_paley17.md, R077.
 - Symmetric covers at the regular four-contact configuration (r = 1/3) — every T_d-equivariant closed 5-cover of Ω₄ has a part of diameter ≥ 1.009 (DRAT) — agents/crux3/m4_structure.md, R077.
 
+- Counting route (ℝ⁴, ℝ⁵) — diameter-1 sets in ℝ⁴ with α ≤ 3 and ω ≤ 3 have ≤ 15 points (Corollary K4F; input McKay's (4,4)-graph list); Γ19 is not a diameter subgraph in ℝ⁵ (Theorem Γ); computer-assisted SOS certificates — agents/graph/notes/J_sos_certificates.md, R078.
+- Fixed contacts+frame rules at the three-contact crux — margin < 2.01 % (2,203 exact points, DRAT) — agents/crux/, R078.
+
 ## Computational exclusion (exact integer arithmetic; branch-and-bound logs, not independently certified)
 - Q4 (part) — single Weyl orbits: every threshold in ℝ⁵ (94), ℝ⁶ (40) and ℝ⁷ (16), and 26 of 29 in ℝ⁸, has no subset needing n + 2 parts. Open in ℝ⁸: the E8 second shell at 120°, 104.48°, 90° — R055, R061.
 - Q4 unions (n = 5, 6, 7) — no subset of any of the 178 two-orbit unions q·O(v1) ∪ p·O(v2) of code/un_jobs.txt needs n + 2 parts: ℝ⁵ (2,625 thresholds), ℝ⁶ (3,047), ℝ⁷ (3,247). Exact integers; rows in certs/q4_unions/un_n56.jsonl.gz and un_n7.jsonl.gz, completeness via code/un_complete.py — R066–R068.

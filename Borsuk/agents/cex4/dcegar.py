@@ -5,16 +5,20 @@ lies in B(0, sqrt(1/3)).  Loop: 5-colour the far graph of Y at t (pairs >= t) by
 diameter <= 1 at the crux whose far graph at t is not 5-colourable (every completion K has beta_5(K) >= t; t -> 1 would be a
 counterexample).  SAT => kill point z: admissible (|z - y| <= 1 for all y, |z| <= R) with min_k max_{y in class k} |z - y| >= t
 (pool of admissible candidates + SLSQP refinement; greedy extension fallback); add z.  STALL if none.
-Usage: dcegar.py SEED.npy|none t MAXPTS SEED OUTPREFIX [NPOOL]"""
+Usage: dcegar.py SEED.npy|none t MAXPTS SEED OUTPREFIX [NPOOL] [BODY.json]   (BODY: other contact set {r, P}; seed 'none')"""
 import sys, json, time, numpy as np
 from scipy.optimize import minimize
 from pysat.solvers import Cadical153
 spec, t = sys.argv[1], float(sys.argv[2]); MAXPTS, seed, outp = int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
 NPOOL = int(sys.argv[6]) if len(sys.argv) > 6 else 40000
-rng = np.random.default_rng(seed); R = np.sqrt(1 / 3)
-ang = np.radians([90, 210, 330]); P = np.c_[R * np.cos(ang), R * np.sin(ang), np.zeros((3, 2))]
+rng = np.random.default_rng(seed)
+if len(sys.argv) > 7:
+    J = json.load(open(sys.argv[7])); RR = float(J['r']); P = np.array(J['P'], float)
+else:
+    RR = 1 / 3; ang = np.radians([90, 210, 330]); P = np.c_[np.sqrt(RR) * np.cos(ang), np.sqrt(RR) * np.sin(ang), np.zeros((3, 2))]
+R = np.sqrt(RR); KC = len(P)
 Y0 = P if spec == 'none' else np.load(spec)
-assert np.allclose(Y0[:3], P, atol=1e-9)
+assert np.allclose(Y0[:KC], P, atol=1e-9)
 def pool(n):
     d = rng.normal(size=(n, 4)); d /= np.linalg.norm(d, axis=1, keepdims=True)
     return np.vstack([d * (R * rng.uniform(0, 1, n) ** 0.25)[:, None], d * R * (1 - 1e-12)])
@@ -32,7 +36,7 @@ def add_vertex(i):
     sol.add_clause([V(i, c) for c in range(5)])
     if i == 0: return
     dd = np.sqrt(((S[:i] - S[i]) ** 2).sum(1)); far = dd >= t
-    if i < 3: far |= np.abs(dd - 1) <= 1e-9
+    if i < KC: far |= np.abs(dd - 1) <= 1e-9
     nb = np.flatnonzero(far)
     for j in nb.tolist():
         for c in range(5): sol.add_clause([-V(i, c), -V(j, c)])
@@ -59,11 +63,11 @@ def kill(n, col):
         act = np.flatnonzero(dd > 0.8)
         cons = [{'type': 'ineq', 'fun': lambda w, wit=wit: ((w[:4] - S[wit]) ** 2).sum(1) - w[4] ** 2},
                 {'type': 'ineq', 'fun': lambda w, act=act: 1 - ((w[:4] - S[act]) ** 2).sum(1)},
-                {'type': 'ineq', 'fun': lambda w: 1 / 3 - w[:4] @ w[:4]}]
+                {'type': 'ineq', 'fun': lambda w: RR - w[:4] @ w[:4]}]
         res = minimize(lambda w: -w[4], np.r_[z, G[o]], constraints=cons, method='SLSQP', options={'maxiter': 200, 'ftol': 1e-13})
         w = res.x[:4] * (1 - 1e-12)
         g, dmax = gval(w, n, col)
-        if dmax <= 1.0 and w @ w <= 1 / 3 and g > best[0]: best = (g, w)
+        if dmax <= 1.0 and w @ w <= RR and g > best[0]: best = (g, w)
     return best
 def greedy(n, col):
     M = np.stack([DC[:, :n][:, col == k].max(1) for k in range(5)], 1)
@@ -85,7 +89,7 @@ while N < MAXPTS:
     N += 1
     if len(C) < 2000:                                            # refill the admissible pool near existing candidates/points
         base = np.vstack([C, S[:N]]); newc = base[rng.integers(len(base), size=20000)] + rng.normal(scale=0.03, size=(20000, 4))
-        newc = newc[(newc * newc).sum(1) <= 1 / 3]
+        newc = newc[(newc * newc).sum(1) <= RR]
         dn = np.sqrt(((newc[:, None, :] - S[None, :N]) ** 2).sum(-1)); ok = dn.max(1) <= 1.0
         C = np.vstack([C, newc[ok]]); D2 = np.zeros((len(newc[ok]), MAXPTS + 1), np.float32); D2[:, :N] = dn[ok]; DC = np.vstack([DC, D2])
     if N % 50 == 0: print(json.dumps({'N': N, 'farE': nE, 'g': round(float(g), 4), 'pool': len(C), 'sec': round(time.time() - t0, 1)}), flush=True)

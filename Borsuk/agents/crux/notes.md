@@ -274,3 +274,14 @@ Bodies Ω₃^frame ∩ (Π × D(c, ρ)) with the three touching points (0, v_j),
   near the Reuleaux arc A_p, so its non-contact partners z lie near p (A^p_z ≈ 0.5–0.99, Lemma Q(a) in the limit); a point z near
   p must satisfy 2⟨z − p, y′ − p⟩ ≥ |z − p|² for every neighbour y′ of p, which pins b_z when p's shallow neighbours spread.
   Adversary: canon_adv.py (AWS canonadv).
+
+## Theorem SR (08:00 UTC, PROVED: 3 fresh reviewers, the first two found definition gaps only, repaired; SR_note.md)
+- Constant-width K ⊂ ℝⁿ splits into n + 1 ⇔ the closure V̄ of its singular set does. Proof: a proper splitting of V̄ (Lemma P:
+  dimension ≤ n − 1 gives order-≤ n refinements, so no point is in all classes) → distance weights φ (colours within 2η) on a
+  neighbourhood Y of the singular cells and ν (colours farther than 2η) for partner faces → c(u) = Ψ(u) − Ψ(−u) and the odd map
+  G₀ = −Σ c_k v_k, whose facet-cone class is argmax c ⊂ supp Ψ(u) → odd extension to S^{n−1} → C_k = G⁻¹(T_k), saturations
+  antipodal-free by (P) and (W2) → Proposition N.
+- Meaning: the smooth part of a constant-width body never obstructs Borsuk; Borsuk in ℝⁿ ⇔ singular closures split. For the
+  crux and the project: search spaces for obstructions can be restricted to singular skeletons (e.g. of ball polytopes).
+- Recent arXiv listings (math.MG 2026-11/12, math.CO 2026-11): nothing on this (scout); 2611.05631 'On Diameter Graphs Problems: A
+  proof of Brass's Conjecture' may be relevant to finite diameter graphs in ℝ⁴ (not read).

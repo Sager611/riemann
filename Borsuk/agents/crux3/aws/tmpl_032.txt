@@ -1,0 +1,3 @@
+{"inst": "Borsuk/agents/crux3/out/inst4_reg_0.32.json", "nsamples": 9424, "thr": 0.96, "res": "UNSAT", "n": 900}
+{"inst": "Borsuk/agents/crux3/out/inst4_reg_0.32.json", "nsamples": 9424, "thr": 0.97, "res": "UNSAT", "n": 1350}
+{"inst": "Borsuk/agents/crux3/out/inst4_reg_0.32.json", "nsamples": 9424, "thr": 0.98, "res": "COL", "n": 2932}

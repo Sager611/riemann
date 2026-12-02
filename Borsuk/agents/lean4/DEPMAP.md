@@ -10,7 +10,7 @@ E = `EuclideanSpace ℝ (Fin 4)`.
 **Lean:** `borsuk4_route : P7Cell (1957/5000) → Mid4 → Mid5 (1957/5000) → Borsuk4`, `borsuk4_of_P7_mid` (any r₀ > 3/8) and
 `mid_of_borsuk4 : Borsuk4 → Mid4 ∧ ∀ r₀, Mid5 r₀`.
 **O5 is now proved in Lean** (P7Cell r₀ for r₀ = 1957/5000, 193/500, 48/125, 767/2000, 7661/20000, 19151/50000; files p7lean/P7Cell_<tag>.lean; the certificate run is native_decide), so Borsuk(4) ⟺ Mid4 ∧ Mid5(19151/50000).
-**O5' (power cells) is proved in Lean**: `P7Pow (759/2000) (1/4)` (p7lean/P7Pow_3795.lean; reduction `P7Red.P7Pow_of_dirGoodP` + checker, one native_decide run) and the Settle4 route `borsuk4_of_P7Pow_mid` (obl/pow_route.txt, standard axioms), so **Borsuk(4) ⟺ Mid4 ∧ Mid5(759/2000)**: the whole remaining gap is the band r ∈ [3/10, 0.3795). End to end in one file: Borsuk4_Pow.lean (`Settle4.borsuk4_iff_mid_pow`).
+**O5' (power cells) is proved in Lean**: `P7Pow (759/2000) (1/4)` (p7lean/P7Pow_3795.lean; reduction `P7Red.P7Pow_of_dirGoodP` + checker, one native_decide run) and the Settle4 route `borsuk4_of_P7Pow_mid` (obl/pow_route.txt, standard axioms), so **Borsuk(4) ⟺ Mid4 ∧ Mid5(759/2000)**: the whole remaining gap is the band r ∈ [3/10, 0.3795). End to end in one file: Borsuk4_Pow.lean, `Settle4.borsuk4_iff_mid_pow : Borsuk4 ↔ Mid4 ∧ Mid5 (759/2000)` (compiles, 3233 s; axioms standard + one native_decide; reviewer FAITHFUL).
 
 ```
 Borsuk4 ⟸ O1 ⟸ Borsuk4Norm (compact, diam ≤ 1)

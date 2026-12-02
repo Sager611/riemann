@@ -80,15 +80,42 @@ For an index m let T = {a ≠ m}, H_m = aff{p_a : a ∈ T} and **η_m = λ_m · 
 - Since η_m ≤ λ_m |p_m − p_k| for every k ≠ m (p_k ∈ conv T), λ_m |p_m − p_k| ≤ H together with r − H² ≥ ρ₀ implies both hypotheses
   (r − η_m² ≥ r − H²). So the instance (529/8192, 1/16, 95/256) contains Lemma R (ii) (r > 3/8 ⇒ r − (13/256)² > 95/256), with no
   bound on min λ and no R3–R5.
-- Instances: (D, H, ρ₀) = (1311/16384, 41/1024, 77/208) [certified above]; (529/8192, 1/16, 95/256) needs the extra piece
-  h ∈ [−1/16, −41/1024] (D = 529/8192 ≥ 2/31 = (3 − 8ρ₀)/(4ρ₀ − 1)); then every K with r > 3/8 and some η_m ≤ 1/16 splits, and
-  larger H for larger r (η_m ≤ √(r − 95/256): 0.070 at r = 0.376, 0.083 at 0.378) if wider h-pieces certify (running: aws/t4hP/).
+- **Certified instances** (T4h′(D, [h₀, h₁]) from t4vert pieces, all ALL OK; ρ₀ = (3 + D)/(8 + 4D), so (3 − 8ρ₀)/(4ρ₀ − 1) = D exactly;
+  smaller D follows from larger D):
+
+| instance | D | certified h-range | H₀ | ρ₀ | pieces (C) | files |
+|---|---|---|---|---|---|---|
+| (a) | 1311/16384 | [−41/1024, 1/16] | 41/1024 | 50463/136316 ≈ 0.370191 | 5 (−15/64, −7/32, −13/64) | aws/t4hprime/ |
+| (b) | 1199/16384 | [−1/16, 17/256] | 1/16 | 50351/135868 ≈ 0.370588 | 11 (−65/256 … −13/64) | aws/t4hR/ |
+| (c) | 675/8192 | [−3/64, 9/128] | 3/64 | 25251/68236 ≈ 0.370054 | 9 (−31/128 … −13/64) | aws/t4hQ/ |
+| (d) | 529/8192 | [−9/128, 3/32] | 9/128 | 25105/67652 ≈ 0.371090 | 4 new + (a) (−33/128 … −13/64) | aws/t4hP/ |
+
+  Failures (kept): D = 529/8192 on [−3/32, −9/128] (C ∈ [−0.289, −0.242]); D = 675/8192 below −3/64; D = 1199/16384 on [−17/256, −1/16].
+- **Corollary M5 (cover map, 3/8 < r < 0.3795).** Let H₀(r) = min(9/128, √(r − 25105/67652)) (→ 0.062528 > 1/16 as r ↓ 3/8, since
+  95/256 − 25105/67652 = 15/4329728 > 0; 0.0664 at r = 0.3755; 9/128 for r ≥ 0.3760341). A five-contact K splits unless it lies in the
+  **deep rest DR(r) = {λ_min > 183/2000 and η_m > H₀(r) ∀m}** [Lemma R (i); Lemma P with instance (d): η_m ≤ H₀(r) gives η_m ≤ 9/128 and
+  r − η_m² ≥ 25105/67652; instance (b) is only needed below 3/8].
+  Reviewer 08:11 UTC GAPS (H₀ endpoint and δ₀(3/8⁺) misstated; fixed); fresh reviewer 08:12 UTC NO GAPS (Claims 1–3: instances, cover
+  map, pair bound).
+  **Pair bound.** For a pair (a, b) with δ = |p_a − p_b|: λ_a ≤ 1 − 2r − λ_b s_ab and λ_b ≤ 1 − 2r − λ_a s_ab (identity, s ≥ 0), so
+  min(λ_a, λ_b) ≤ (1 − 2r)/(1 + s_ab) = (1 − 2r)/(2 − δ²) and the lighter m has η_m ≤ λ_m δ ≤ (1 − 2r)δ/(2 − δ²) (increasing in δ). Hence in
+  DR(r) every pair has δ > δ₀(r), (1 − 2r)δ₀/(2 − δ₀²) = H₀(r): δ₀ = 0.4497 (r ↓ 3/8), 0.4736 (0.3755), 0.4971 (0.37604), 0.5033 (0.378).
+- **Remaining obligations (numerical evidence; adversary t5cap_adv.py on DR with exact η; aws/eta*.jsonl).**
+  - PowDR: powd:¼ power cells have diameter < 1 on DR(r) ∩ {all pairs ≥ δ₁}. With H₀ = 9/128, δ₁ = δ₀: max 0.9969 (r = 0.3752),
+    0.9952 (0.3755), 0.9935 (0.3758), 0.9929 (0.376), 0.9875 (0.377), 0.9826 (0.378), 0.9791 (0.379). With H₀ = 1/16 (< H₀(r)) and δ₁ = 0.55: 0.9987
+    (0.37505), 0.9981 (0.3752), 0.9970 (0.3755). Fails with H₀ = 0.0664, δ₁ = δ₀ (1.003–1.006 for r ≤ 0.3755) and with H₀ = 1/16, δ₁ = 0.5
+    (1.0016 at 0.3752). Worst shapes: split apex at the cover boundary (λ ≈ 0.142, pair ≈ 0.49–0.52) and V-shape (λ_min ≈ 0.10–0.11,
+    two edges ≈ 0.79–0.82). Without λ_min > 0.0915 power cells fail (light V-shape, λ = 0.057: 1.019 at r = 0.37604; aws/ea1.jsonl).
+  - McapDR (only for r < 0.37604, where H₀ < 9/128): crux's merged-pair cap (C = −0.21) on DR(r) ∩ {closest pair ≤ 0.55}: max 0.9757
+    (r = 0.3752), 0.9875 (0.3755); on closest pair ≤ 0.5: 0.982 (0.3752), 0.976 (0.376) (aws/eta1m, eta3m).
+  - So Mid5 on [0.37604, 0.3795) ⟸ PowDR alone; on (3/8, 0.37604) ⟸ PowDR (pairs ≥ 0.55) + McapDR (closest pair ≤ 0.55). Certifying
+    PowDR with the vertex method needs λ-boxes (the s-polytope alone fails at inadmissible two-edge vertices): one box of width 0.008 at
+    the worst split apex passes (maxV −0.0125, 684 vertices, pbox2.py); coarse boxes pass for all λ ≥ 0.17 (aws/pbox_0.377.jsonl) and
+    fail by ≤ 0.04 elsewhere — a box tree plus a direction certificate per box is a multi-day computation (not started).
 - Falsified first: identity P2 and P1 on 2,000 random configurations (max error 2.7e-15, numpy). Reviewer 2026-12-02 07:28 UTC: GAPS
   (remark only: η-bound alone does not give r − η² ≥ ρ₀; fixed); fresh reviewer 07:30 UTC: NO GAPS (P1, P2, statement, remark, arithmetic).
 
-**Coverage.** Lemma R (i) (λ_min ≤ 0.0915), Lemma R′ and Lemma P settle every R5 configuration with a light contact or a small η.
-The rest of R5 (min λ > 0.0915 and η_m > H for all m) is open below 0.3795 (P7Pow covers r ≥ 0.3795).
-Numerics on the older, larger rest (adversary t5cap_adv.py, WREG=TD, NOWIT; aws/deep1.jsonl): powd:β fails at r ≤ 0.378 on two
-boundary families — split apex just outside (λ = 0.133, pair 0.38–0.42: β = 0.3 gives 1.036 at r = 0.376) and V-shape just outside
-(λ_min = 0.0915, two edges ≈ 0.78: β = 0.35 gives 1.014) — and works at r = 0.379 (β = 0.25: 0.989). Merged-pair cap (crux mcap,
-C = −0.21) on the rest with the closest pair ≤ 0.45: ≤ 0.976 at r ∈ {0.3752, 0.376} (aws/lcap2.jsonl).
+**Coverage.** For 3/8 < r < 0.3795: Corollary M5 above (deep rest DR(r) open, obligations PowDR + McapDR). For 77/208 < r ≤ 3/8:
+Lemma R′ (λ_min ≤ λ*(r)) and Lemma P with (a)/(b) (η_m ≤ min(1/16, √(r − 0.370588)) or ≤ min(41/1024, √(r − 0.370191))); the rest is
+open (no numerics yet). Older numerics on the larger Lemma-R rest (aws/deep1.jsonl, red5b.jsonl, lcap2.jsonl) are superseded by the
+DR numerics above.

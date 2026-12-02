@@ -1,0 +1,1 @@
+cd Borsuk/agents/graph && $PY code/sos_dual_scs.py circ:19:1,2,3,5,7 5 1e-4 aws/cert/g19_scs2.npz 1e-7 400000 > aws/scs2_g19.out 2>&1

@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-02 07:36
-Node: n = 4 open regimes (Borsuk/LEDGER.md): m = 3, r ∈ [0.3, 1/3] (crux + cex4, the crux); m = 4, r ∈ [0.3, 0.369) (crux3); m = 5, r ∈ [0.3, 0.3795) (p7cert). Lean P7Cell end to end (lean4 + lean5). n = 5–7 non-topological graph hedge (graph).
-Last round: R077 (T4 in Lean; Paley(17) not a diameter graph in ℝ⁴; crux Theorem R; light-contact reductions)
-Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): crux + cex4 (three-contact crux at r ≈ 1/3: X-dependent lemma vs exact adversary), crux3 (four contacts below 0.369), p7cert (five contacts below 0.3795, structural reduction), lean4 + lean5 (P7Cell in Lean, then lean5 DONE), graph (three named non-topological critical graphs). Orchestrator: integrate into rounds and LEDGER.md; review every 4 h (next ≈08:13 UTC); AWS box borsuk-n8 for agent jobs.
+UTC: 2026-12-02 08:24
+Node: n = 4 open rows of Borsuk/LEDGER.md: Open3 (open3 + cex4: Lemma X, infinite singular closures), Open4 (crux3: non-equivariant X-dependent rules), Open5 (p7cert: PowDR on the deep rest; m = 5 below 3/8); Lean by-type assembly (lean6); n = 5–7 hedge (graph).
+Last round: R078 (SR/FS; Lean Borsuk(4) ⟺ Mid4 ∧ Mid5(0.3795); K4F; deep rest)
+Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3 + cex4, crux3, p7cert, lean6, graph. Orchestrator: integrate into rounds and LEDGER.md; review every 4 h (next ≈12:13 UTC); AWS box borsuk-n8 for agent jobs.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -59,3 +59,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): crux 
 - 2026-12-02 03:17 simplex8 DONE (P7 audit: no gap, two independent implementations); tab closed. New agent lean5 (Lean reduction half of P7Cell; lean4 keeps the checker; interface agents/lean4/p7lean/INTERFACE.md).
 - 2026-12-02 04:22 Review reviews/2026-12-02_0420.md adopted: distinct deliverables per agent (crux + cex4 → m = 3 crux at r ≈ 1/3; crux3 → m = 4 below 0.369; p7cert → m = 5 below 0.3795, no more threshold polishing; lean5 → integrate P7Cell then DONE; graph → three named non-topological graphs). One dependency ledger Borsuk/LEDGER.md (CHANGE 4). Review digest: agents and ledger first, tree compressed (the reviewer's input was truncated).
 - 2026-12-02 05:33 lean5 DONE (tab closed). graph: top priority Paley(17) in ℝ⁴ (6-chromatic; a realisation would be a counterexample for n = 4).
+- 2026-12-02 08:24 Review reviews/2026-12-02_0820.md adopted: Open3 proof lead restored (new agent open3; crux DONE), crux3 → non-equivariant X-dependent Open4 rules, p7cert → prove/falsify PowDR, graph → n = 5–7 hedge, lean6 → by-type assembly with P7Pow (0.3795); compact-bridge rule in agents/COMMON.md; LEDGER trust levels. Closed: crux, lean4.

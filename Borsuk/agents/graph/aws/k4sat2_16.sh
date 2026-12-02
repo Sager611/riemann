@@ -1,0 +1,1 @@
+cd Borsuk/agents/graph && /usr/bin/time -v $PY code/k4_sat2.py 16 200 aws/k4sat2_16.jsonl > aws/k4sat2_16.out 2>&1

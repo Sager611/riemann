@@ -168,6 +168,29 @@ Novelty (scout): closest known results are Hadwiger 1945/46 (smooth bodies) and 
 bodies", Arch. Math. 1988 (doi 10.1007/BF01194159; statement not accessible) and "belt of regular points" (Geom. Dedicata
 1993). Theorem L is likely a variant of Dekster's blunt-body theorem: do not claim novelty without his text.
 
+## L11. Lemma Q4 — the simplex-over identity (four contacts; type-m version) — proved (this agent; reviewer pending)
+Setting: contacts q_1..q_m ∈ S(0, R) (r = R²) with 0 in their convex hull, W := span{q_i} (dim m − 1 for affinely independent
+contacts with 0 in the relative interior), Π := W^⊥. Write x = y + π with y ∈ W, π ∈ Π; μ(x) := barycentric coordinates of y
+w.r.t. q_1..q_m (Σ μ_i = 1, y = Σ μ_i q_i); δ(x) := r − |x|²; s_ij := 1 − |q_i − q_j|² (s_ii := 1).
+(a) Identity. For all x, x′: |x − x′|² = 1 − δ(x) − δ(x′) − Σ_{i,j} μ_i(x) μ_j(x′) s_ij − 2⟨π, π′⟩.
+Proof: ⟨q_i, q_j⟩ = r − (1 − s_ij)/2 for all i, j; with Σμ = Σμ′ = 1, ⟨y, y′⟩ = r − ½ + ½ Σ_{ij} μ_iμ′_j s_ij; and
+|x − x′|² = |x|² + |x′|² − 2⟨y, y′⟩ − 2⟨π, π′⟩. ∎ (m = 3 at the crux, s = 0: crux's Lemma Q identity.)
+(b) Over the contact simplex T = conv{q_i}. If μ(x), μ(x′) ≥ 0, x, x′ ∈ B̄(0, R) and ⟨π, π′⟩ ≥ 0 then
+|x − x′|² ≤ Σ_{i≠j} μ_iμ′_j |q_i − q_j|² ≤ max_{i<j} |q_i − q_j|²  (expand s_ij = 1 − |q_i − q_j|²; Σ_{i≠j} μ_iμ′_j ≤ 1).
+So diametral pairs over T have ⟨π, π′⟩ ≤ 0 (m = 4: z z′ ≤ 0 — they straddle the contact hyperplane), and, for m = 4,
+K ∩ (T × [0, ∞)) and K ∩ (T × (−∞, 0]) have diameter ≤ max edge of the contact tetrahedron for every K ⊂ B̄(0, R).
+(c) Equality in (b) at distance 1 (m = 4, edges ≤ 1): needs δ = δ′ = 0, z z′ = 0 and μ_iμ′_j s_ij = 0 for all i, j; a point of
+S(0, R) ∩ H over T is a vertex, so one of the two points is a contact and the other a sphere point over its unit-edge star.
+(d) Regular contacts at r = 1/3 (s_ij = 1/9, i ≠ j): Σ μ_iμ′_j s_ij = 1/9 + (8/9)⟨μ, μ′⟩, so |x − x′|² ≤ 8/9 whenever ⟨μ, μ′⟩ ≥ 0
+and z z′ ≥ 0 — in particular on each of the 22 sign classes of (μ, z) (prism halves, 8 face-bulge halves μ_i < 0, 12 edge-bulge
+halves μ_i, μ_j < 0; at most two coordinates are negative there). numerical (pieces4.py): every sign class has diameter exactly
+√(8/9); their conflict graph is dense (the six upper edge-bulge halves are pairwise > 1 apart somewhere: K6), so the bulges must
+be cut finer than sign classes.
+Reading: for every contact type the obstruction lives in the bulges beyond the faces of the contact simplex (m = 3: crux's
+quarters + Reuleaux bulges; m = 4: two prism halves + 4 face bulges + 6 edge bulges, the lens vertices sitting in the edge bulges;
+m = 5: Π = 0, only facet bulges). numerical: fixing the two prism halves as two classes costs ≈ 1 % of β₅ at r = 1/3
+(template CEGAR [0.99, 1.0] vs [0.98, 0.99]) and nothing at r = 0.32 ([0.97, 0.98] vs [0.96, 0.98]).
+
 ## L7. Numerical calibration of fan rules (fanblock.py) — numerical
 Greedy adversary (SLSQP, analytic Jacobians), type-3 contacts at 0°/120°/240°, K ⊂ B(0,R) ∩ ⋂B(p_k,1), designated pairs
 inside one cone of each fan, all other pairs ≤ 1; "min pair" s ≥ 1 ⇒ by rescaling a diameter-1 set at r/s² blocking all.

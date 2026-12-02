@@ -1,21 +1,23 @@
-WORKING
-2026-12-02 04:23 UTC
-TASK: Lean-check O5 = P7Cell r0 (r0 = 1957/5000 first, then lower). With lean5 (reduction, DONE). Interface FROZEN v1 + integration plan: p7lean/INTERFACE.md.
-MILESTONE — PROVED IN LEAN (native_decide for the certificate run): P7Cell (1957/5000).
-- p7lean/P7Cell_1957.lean (assembled by lean5/assemble_p7.py from p7lean/P7Check_1957.lean + lean5/P7Red.lean): theorem P7Cell_final : P7Red.P7Cell (1957/5000); 298 s, 3.0 GB, 0 errors, no sorry. Axioms: propext, Classical.choice, Quot.sound, P7Chk.cert_ok._native.native_decide.ax_1_1 (p7lean/P7Cell_1957.axioms.txt). P7Red.P7Cell is textually Settle4.P7Cell (Borsuk4Obligations.lean), so Settle4.borsuk4_route now needs only Mid4 ∧ Mid5(1957/5000).
-- lean4 half: P7Chk.cover_1957 (certificate ⇒ DirGood on ∂[−1,1]⁴) + Tmat_surj; own certificate cert_1957_5000.txt (1,542 leaves; gen_cert.py, exact Python check); checker run 31 s.
-Running: certificate for r0 = 193/500 = 0.386 (D = 35/79): facets 0–3 done, 429 leaves each, no fails (gen_193_500.log).
-PREDICTION/TRIGGER (lower r0): masked-Q certificates need ≤ 10^4 leaves at 0.386; stop this rule at > 10^5 leaves, any FAIL at max depth, or > 1 h, then switch to p7cert's B/Q/V data (corner checks + lean5's DirGoodB).
-Next: reviewer verdict; build/assemble P7Cell (193/500); then 0.384, 0.3835, 0.3832, 0.3831, 0.38305.
-UPDATE: P7Cell (193/500) PROVED IN LEAN (p7lean/P7Cell_386.lean, 300 s; native_decide axiom only). r0 = 0.384 certificate: 7,328 leaves (588 s, exact check passed). Leaf counts so far: 0.3914 → 1,542; 0.386 → 3,432; 0.384 → 7,328.
-PREDICTION (0.3835, D = 165/301): ≤ 15,000 leaves, ≤ 25 min. TRIGGER: > 10^5 leaves or > 2 h per run ⇒ stop this rule; switch to p7cert's B/Q/V data.
-UPDATE: P7Cell (48/125) = P7Cell (0.384) PROVED IN LEAN (p7lean/P7Cell_384.lean). 0.3835 certificate: 10,400 leaves (exact check passed); P7Cell_3835.lean compiling. Leaf counts: 0.3914 → 1,542; 0.386 → 3,432; 0.384 → 7,328; 0.3835 → 10,400.
-PREDICTION (0.3832, D = 105/187): ≤ 25,000 leaves, ≤ 1.5 h. TRIGGER: > 10^5 leaves or > 3 h ⇒ stop this rule; switch to p7cert's B/Q/V data.
-UPDATE: P7Cell (767/2000) = P7Cell (0.3835) PROVED IN LEAN (p7lean/P7Cell_3835.lean, 376 s). Symmetry speed-up for generation: facet 0 only + sym_expand.py (exact sample check OK on 0.3835: same tree shape, 240 sampled leaves pass). Running 0.3832 (full) and 0.38305 (facet 0).
-PREDICTION (0.38305, D = 1695/2983): ≈ 35,000 leaves (leaves ∝ (r0 − r*)^(-1/2) so far); facet 0 in ≤ 40 min. TRIGGER: exact rejections or FAIL at max depth near the critical direction ⇒ raise the multiplier precision (2^-32) before anything else.
-UPDATE: P7Cell (7661/20000) = P7Cell (0.38305) PROVED IN LEAN (p7lean/P7Cell_38305.lean, 585 s; 19,696 leaves, prediction ≈ 35,000 met). Compiling P7Cell (19151/50000 = 0.38302) (23,696 leaves) = p7cert's lowest contact-cell certificate; contact cells fail below r* = 0.3830014, so this ends the P7Cell route.
-NEXT (Interface v2, proposed in INTERFACE.md): power cells P7Pow(759/2000, 1/4) (p7cert certified + reviewed) → Lean threshold 0.3795. lean4: checker check_pow.txt + soundness sound_pow.txt (compiling), generator gen_pow.py. PREDICTION: my fixed-multiplier rule certifies β = 1/4 at r0 = 0.3795 with ≤ 50,000 leaves (8 × facet 0). TRIGGER: any FAIL at depth 30 or > 2 h for facet 0 ⇒ add p7cert's rule M (per-corner multipliers) instead.
-UPDATE (v2, power cells): reduction P7Red.P7Pow_of_dirGoodP + dirGoodP_of_cover (lean4, pow_red.txt) and checker soundness P7Chk.certOKP_sound COMPILE with standard axioms. Certificate P7Pow(759/2000, 1/4): 92,184 leaves (8 × 11,523; 0 fails; exact re-check). PREDICTION ≤ 50,000 leaves FALSIFIED (92,184); trigger (fail at depth 30 / > 2 h) not hit (facet 0: 764 s). Compiling p7lean/P7Pow_3795.lean (native_decide over 92k leaves, est. 40–60 min). Then end-to-end Borsuk4 ⟺ Mid4 ∧ Mid5 (759/2000) via assemble_settle_pow.py.
-REVIEWS: v1 P7Cell_final statement fidelity — reviewer FAITHFUL (extra trust only the native_decide run; non-vacuous). v2 definitions (P7Pow, powerCell, Dp, GbP, ValidP, DirGoodP, cvec) vs p7cert LEAN_CERT P7Pow(r₀, β) and the Settle4 power-cell route — reviewer FAITHFUL (Q1–Q5 YES).
-UPDATE: P7Cell (19151/50000) = P7Cell (0.38302) PROVED IN LEAN (p7lean/P7Cell_38302.lean, 1104 s; 23,696 leaves) = p7cert's lowest contact-cell certificate (sharp threshold r* = 0.3830014): the P7Cell route is complete. Running: P7Pow_3795.lean and end-to-end Borsuk4_Pow.lean.
-MILESTONE: P7Pow (759/2000, 1/4) PROVED IN LEAN (native_decide for the certificate run): p7lean/P7Pow_3795.lean, theorem P7Pow_final : P7Red.P7Pow (759/2000) (1/4) — power cells (weights D_a/4) of every admissible 5-contact configuration with r ≥ 0.3795 have diameter < 1 (p7cert's certified theorem). 4268 s, 0 errors, no sorry. End-to-end Borsuk4_Pow.lean compiling.
+DONE
+2026-12-02 07:59 UTC
+TASK: Lean-check O5 = P7Cell r₀ (1957/5000 first, then lower). Split with lean5 (reduction, DONE); interface p7lean/INTERFACE.md (v1 frozen; v2 = v1 + power cells, lean4 wrote both v2 halves).
+CLAIM — PROVED in Lean 4 + Mathlib, no sorry; axioms propext, Classical.choice, Quot.sound + one native_decide axiom (the exact-rational certificate run):
+1. P7Cell (19151/50000): contact cells, r ≥ 0.38302 = p7cert's lowest contact-cell threshold (sharp r* = 0.3830014). p7lean/P7Cell_38302.lean, P7Cell_final.
+2. P7Pow (759/2000) (1/4): power cells (weights D_a/4), r ≥ 0.3795 = p7cert's certified power-cell theorem. p7lean/P7Pow_3795.lean, P7Pow_final.
+3. End to end: Settle4.borsuk4_iff_mid_pow : Borsuk4 ↔ Mid4 ∧ Mid5 (759/2000) (Borsuk4_Pow.lean, 3233 s). Open band now r ∈ [0.3, 0.3795).
+Standard axioms only: reductions P7Red.P7Pow_of_dirGoodP, P7Red.dirGoodP_of_cover (lean4, p7lean/pow_red.txt; reuses lean5's P7Red lemmas), checker soundness P7Chk.certOK_sound / certOKP_sound, Settle4.high_regime_pow, borsuk4_of_P7Pow_mid (obl/pow_route.txt).
+REVIEWS (fresh reviewer subagents, statement fidelity): v1 P7Cell_final FAITHFUL; v2 definitions (P7Pow, powerCell, Dp, GbP, ValidP, DirGoodP, cvec) vs p7cert LEAN_CERT FAITHFUL; end-to-end statement FAITHFUL.
+TRUST: native_decide trusts the Lean compiler + runtime for one Boolean evaluation per certificate (certOK / certOKP over ℚ). Certificates are also CERTIFIED in Python: exact Fraction check of every generated leaf (gen_cert.py / gen_pow.py), sampled exact re-check after symmetry expansion (exactcheck.py, exactcheck_pow.py).
+RESULTS (all P7Cell_<tag>.lean also Lean; P7Cell.mono makes 0.38302 imply the others):
+| r₀ | cells | D | leaves | Lean compile |
+| 1957/5000 = 0.3914 | contact | 215/871 | 1,542 | 298 s |
+| 193/500 = 0.386 | contact | 35/79 | 3,432 | 300 s |
+| 48/125 = 0.384 | contact | 10/19 | 7,328 | 708 s |
+| 767/2000 = 0.3835 | contact | 165/301 | 10,400 | 376 s |
+| 7661/20000 = 0.38305 | contact | 1695/2983 | 19,696 | 585 s |
+| 19151/50000 = 0.38302 | contact | 4245/7453 | 23,696 | 1104 s |
+| 759/2000 = 0.3795 | power, β = 1/4 | 205/277 | 92,184 | 4268 s |
+PREDICTIONS: P7Cell leaf counts all within prediction (leaves ≈ ∝ (r₀ − r*)^(-1/2)); P7Pow ≤ 50,000 leaves FALSIFIED (92,184), its stop trigger (fail at depth 30, > 2 h for facet 0) not hit.
+FILES (Borsuk/agents/lean4/): p7lean/ — check_defs, sound1, sound2 (v1 checker), check_pow, sound_pow, pow_red, header_pow (v2), gen_cert.py, gen_pow.py (generators; ONLY0=1: facet 0), sym_expand.py (8 facets by S₄ × (d ↦ −d)), exactcheck*.py, build_check.py, assemble_pow.py, cert_*.txt, P7Cell_<tag>.lean + .axioms.txt, P7Pow_3795.lean + .axioms.txt, INTERFACE.md; assemble_settle_pow.py, obl/pow_route.txt, Borsuk4_Pow.lean + .axioms.txt, DEPMAP.md.
+SIZE NOTE: cert_pow_759_2000.txt, P7Pow_3795.lean and Borsuk4_Pow.lean each hold the 7.7 MB certificate. Regenerable: f0_pow_759_2000.txt (1 MB) → sym_expand.py → cert → assemble_pow.py → assemble_settle_pow.py. Commit all or only f0 + scripts + .axioms.txt (orchestrator's choice).
+NEXT (if re-tasked): Lean checkers for new five-contact rules below 0.3795 (p7cert R5 reduction, crux T4h). Any cell constraint affine in the squared distances fits the v2 pattern (per-vertex offsets cvec, extra multipliers); only the offsets and the cell definition change.

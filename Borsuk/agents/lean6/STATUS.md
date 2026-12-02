@@ -1,11 +1,10 @@
 WORKING
-2026-12-02 07:30 UTC
-Current claim: Theorem T4 PROVED IN LEAN (native_decide for the certificate run): T4Cell_0369 : T4Red.T4Cell (369/1000) (-7/32). Goal 1 done. Final assembly Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 (7661/20000) (no hypotheses) compiling (started 07:26 UTC, est. 45 min).
+2026-12-02 08:30 UTC
+Current claim (Lean, native_decide only for the certificate runs): Settle4.borsuk4_iff_open_final : Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 (7661/20000) — no hypotheses (Borsuk4_Types.lean, 0 errors, 3058 s). r₅ = 759/2000 version (lean4's P7Pow) compiling (Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean, started 07:28 UTC, est. 09:30–10:00 UTC).
 Results:
-- PROVED (Lean; T4Cell_0369.lean = T4Red + T4Chk + certificate, 1807 s, 2.86 GB, 0 errors, no sorry): T4Cell_0369 : T4Red.T4Cell (369/1000) (-7/32). Axioms: propext, Classical.choice, Quot.sound + T4Chk.cert_ok._native.native_decide.ax_1_1 (certificate run, compiler-trusted, as lean4's P7). Reduction T4Red.T4Cell_of_cover and checker soundness T4Chk.cert_sound: standard axioms only.
-- PROVED (Lean, standard axioms; Route6.lean = lean4 Borsuk4Obligations.lean + lean4 obl/pow_route.txt verbatim + route_part.txt; 128 s): Settle4.borsuk4_of_types (any r₄, r₅): T4Rule r₄ → P7Rule r₅ → Open3 → Open4 r₄ → Open5 r₅ → Borsuk4; types_of_borsuk4; borsuk4_iff_open; T4Rule_of_T4Cell; P7Rule_of_P7Cell; P7Rule_of_P7Pow; borsuk4_iff_open_cert; borsuk4_iff_open_pow.
-  Obligations: ContactRep K c R m (m affinely independent contacts of K on S(c,R), positive weights); Open3 (m = 3, 3/10 ≤ r ≤ 1/3); Open4 r₄ (m = 4, no 3-rep, 3/10 ≤ r < r₄); Open5 r₅ (m = 5, no 3- or 4-rep, 3/10 ≤ r < r₅). The route sends K to its smallest contact type.
-- Reviewer R1 (statement fidelity of the route and T4Cell): FAITHFUL, no blocking issue (REVIEW.md).
-- CERTIFIED (exact): T4 certificate (t4cert.c = crux t4vert.c + dyadic multipliers; 20,526 leaves); t4cert_check.py exact re-check OK.
-Files: T4Cell_0369.lean(.log, .axioms.txt), T4Red.lean(.log), T4Chk_test.lean(.log), Route6.lean(.log), Borsuk4_Types.lean (compiling), REVIEW.md, T4_LEAN_PLAN.md, build/assemble scripts, t4cert.c, t4cert_check.py, audit6.py.
-Next: Borsuk4_Types compile → audit (audit6.py + trust scan) → AUDIT.md; P7Pow (0.3795) variant when lean4's P7Pow_3795.lean compiles (assemble_final.py pow).
+- PROVED (Lean; native_decide axioms P7Chk.cert_ok…, T4Chk.cert_ok…): Settle4.borsuk4_iff_open_final (r₅ = 0.38305), Settle4.T4Rule_final : T4Rule (369/1000), Settle4.T4Cell_369.
+- PROVED (Lean, native_decide for the certificate run): Theorem T4, T4Cell_0369 : T4Red.T4Cell (369/1000) (-7/32) (T4Cell_0369.lean; T4_LEAN.md). Reduction (T4Red) and checker soundness (T4Chk.cert_sound): standard axioms.
+- PROVED (Lean, standard axioms; Route6.lean): borsuk4_of_types (any r₄, r₅), types_of_borsuk4, borsuk4_iff_open, T4Rule_of_T4Cell, P7Rule_of_P7Cell, P7Rule_of_P7Pow.
+- Audit (AUDIT.md): 0 sorry; only the two native_decide axioms beyond standard; trust scan clean for our namespaces; checker falsification test (corrupted data rejected); reviewer R1 FAITHFUL (REVIEW.md).
+Files: Borsuk4_Types.lean(.log), audit_Borsuk4_Types.txt, AUDIT.md, REVIEW.md, T4_LEAN.md, T4Cell_0369.lean(.log, .axioms.txt), T4Red.lean(.log), Route6.lean(.log), scripts (build_route, build_t4red, build_t4chk, assemble_final, make_t4cert, t4cert_check, falsify_t4chk, audit6), t4cert.c, cert/.
+Next: pow compile → audit → DONE.

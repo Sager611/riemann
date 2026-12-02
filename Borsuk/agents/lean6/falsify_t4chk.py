@@ -59,7 +59,7 @@ def evalFace (s : String) : Option Bool :=
 
 end T4Chk
 '''
-    out = head + 'end T4Red\n' + part1 + tests
+    out = head + 'namespace L6\nend L6\n\nend T4Red\n' + part1 + tests
     (D / 'T4Chk_falsify.lean').write_text(out)
     print('wrote T4Chk_falsify.lean', len(out), 'chars; face tokens', len(ok))
 
