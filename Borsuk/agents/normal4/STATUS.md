@@ -24,9 +24,16 @@ P-NM2 (13:38) HOLDS, barely: adversary minimum 30.79° (6-point K6 sets: 3 conta
 from T* sets / large sets stay at 41.7–46.8°. ε_K6 > 0 proved (clique number ≤ 5 at ε = 0 + compactness).
 Saturation (AWS sat1): completing every adversarial or hard set to η = 0.25 / 0.18 (80–266 points) gives margins 45.2–54.1° (K6 lows +18–22°);
 a 163-point net of K_E1 55.8°; E1 fitted by the U-rule for 84 % of rotations (one explicit-body check). → Conjecture NM3_sat(ε₀, η₀)
-(every η₀-saturated finite crux set has a colouring with ε₀-separated pessimistic cells; ⟹ Open3 by NFR) looks true with ε₀ ≈ 45°.
-For the orchestrator: the normal formulation has ≈ 45° of room where position margins have ≤ 0.097; a rule achieving a uniform normal
+(every η₀-saturated finite crux set has a colouring with ε₀-separated pessimistic cells; ⟹ Open3 by NFR) is consistent with ε₀ ≈ 45° at
+η₀ = 0.25–0.18 — but these coarse sets leave most of S³ uncovered by cells; the dense limit (η → 0, margin → ε(body)) is still untested.
+For the orchestrator: on all tested finite sets the normal formulation has ≈ 45° of room where position margins have ≤ 0.097 (dense limit pending); a rule achieving a uniform normal
 margin on saturated sets (e.g. a per-set rotated simplex = the parked U-rule with margin, or open3b's fans read in normal space) would
-settle Open3 via NFR. Reopening U is the orchestrator's call (directive 12:18).
+settle Open3 via NFR. Reopening U is the orchestrator's call (directive 12:18). Handoff suggestion for open3b: CF0 (central fans)
+colours a circumsphere point by the simplex cell of ŷ, i.e. it is also a normal-space rule; its NORMAL margin (xconf_lib.py / xang.py:
+pessimistic cells, SLSQP angles) is a second success criterion — a uniform normal margin of CF0 on saturated sets would prove Open3 via
+NFR even if the 0.95 position margin fails. Not run here (U/CF overlap directive).
 Running: AWS xadv s33/s34 (large-set chains, 41.7–46.8°, end ≈ 15:48 UTC), xang on d3b_sub600 / lemmaX435.
-Next: saturated adversary (prediction before running), then theory for the fat-cell structure behind ≈ 45°.
+Prediction P-NM3 (written 2026-12-02 14:16 UTC, before the runs): the saturated adversary (xadv.py with SAT = 0.25: every evaluated set is completed
+to 0.25-saturation) cannot push the normal margin below 40° — 4 AWS chains × 2 h measured (starts: K6 s32, tstar15, contact triangle,
+s23). Falsifier: a 0.25-saturated crux set with SLSQP-verified margin < 40°. Stop trigger: 2 h wall per chain or 80 non-improving rounds.
+Next: theory for the fat-cell structure behind ≈ 45°.

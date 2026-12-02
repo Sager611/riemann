@@ -124,6 +124,14 @@ no internal diametral pairs — contradiction with properness. So the A_k have d
 FS (V finite) and the sufficient direction of FS′ (V̄ itself in clopen pieces) are special cases; V̄ may be infinite and connected — only the diametral core counts.
 By Proposition C (STRUCTURE.md) a diametral pair in E with both cells non-singleton meets at extreme points of both cells, aligned (Lemma AC).
 
+**Lemma FP (fatness packing for full-dimensional cells) — PROVED.** For K of constant width 1 in ℝⁿ, the cells with nonempty interior
+satisfy Σ_y σ(N(y)) ≤ σ(S^{n−1})/2 (σ = spherical measure; π² in ℝ⁴).
+Proof. If u ∈ int N(y), u is a relative-interior point of geodesic arcs in N(y), so by Proposition C the partner z = y − u = x(−u) is smooth.
+Hence for distinct such y, y′: int N(y) ∩ −int N(y′) = ∅ (u in both would make y′ = x(−u) the smooth partner of y), int N(y) ∩ int N(y′) = ∅
+(K4), and int N(y) ∩ −int N(y) = ∅ (cells lie in open hemispheres: diam ≤ 60° at the crux, < 180° in general since N(y) ∩ −N(y) ⊂ {y − y} = ∅
+by K4). So the sets ±int N(y) are pairwise disjoint; cell boundaries are null. ∎ At the crux (cells in caps of radius ≤ 30°, σ = 0.569 each in S³)
+at most 17 cells can be full 30°-caps. Lower-dimensional fat cells (arcs, flat discs) have no such bound: K_E1 has a 2-sphere of 60° arcs.
+
 ## 6. Remark E1 (rotated Reuleaux triangle at the crux) — PROVED
 T := Reuleaux triangle in the (t, s)-plane with vertices (R, 0), (−R/2, ±1/2) (R = 1/√3); K_E1 := {(t, w) ∈ ℝ × ℝ³ : (t, |w|) ∈ T}.
 K_E1 is convex (T convex and symmetric in s), has support function h(a, bξ) = h_T(a, b) (b ≥ 0, |ξ| = 1) and hence constant width 1;
@@ -201,6 +209,8 @@ Saturated completions (AWS sat1, saturate.py + xang.py with sampled-cell screeni
 
 **Conjecture NM3_sat(ε₀, η₀):** every η₀-saturated finite crux set has a 5-colouring whose classes have ε₀-separated pessimistic cells.
 For any ε₀, η₀ > 0 it implies Open3 at r = 1/3 (Theorem NFR). NUMERICAL: every saturated set tested has margin ≥ 45.2°; the sparse K6
-lows (≈ 31°) disappear on saturation (+18–22°).
+lows (≈ 31°) disappear on saturation (+18–22°). Caveat: at η = 0.25–0.18 the active cells (44–139) leave most of S³ uncovered, so these
+margins exceed the smooth-body value α = 48.19° of the simplex tuple; as η → 0 the cells of nets of a body K tend to cover S³ and the margin
+tends to ε(K) (≤ the best separation of a closed 5-cover of S³). The dense limit is the real test (runs at η = 0.12 and denser nets: STATUS).
 **Conjecture NM3(ε₀) (open; for any ε₀ > 0 it implies Open3 at r = 1/3 by NFR):** every finite crux set has a 5-colouring whose classes have pessimistic cells
 pairwise ≥ ε₀ from antipodal (tested at ε₀ = 30°). Adversary test (xadv.py; add/delete/move moves, SLSQP-verified edges): see STATUS.md (prediction P-NM2).
