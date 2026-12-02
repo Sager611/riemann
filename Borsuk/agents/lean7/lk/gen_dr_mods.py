@@ -3,6 +3,7 @@ Writes Borsuk/agents/lean7/lk/mods/: L7Box, L7DRChk (copies of src/), L7DRQ (DR5
 each, native_decide), L7DRC_<j> (one DR5COVER file each).  Data files: lk/mods/data/ (hard links of dr5's files, gitignored).
 Usage (repo root): uv run --no-project python Borsuk/agents/lean7/lk/gen_dr_mods.py"""
 import hashlib
+import os
 import pathlib
 import shutil
 
@@ -17,9 +18,16 @@ def sha(p: pathlib.Path) -> str:
 
 
 def main() -> None:
-    for m in ('L7Box', 'L7DRChk', 'L7CovChk'):
+    for m in ('L7Box', 'L7DRChk', 'L7CovChk', 'L7DRSound', 'L7CovSound', 'L7DRMain', 'L7DRObl', 'L7Final', 'L7DRFinal'):
         if (SRC / (m + '.lean')).exists():
             shutil.copy(SRC / (m + '.lean'), MODS / (m + '.lean'))
+    built = ROOT / 'Borsuk/.scratch/lean7/mods'
+    for m in ('L7Pow', 'L7Route', 'L7M5', 'L7Delta', 'L7DRRed', 'L7T4', 'L7T4hRed', 'L7T4hChk', 'L7T4hC_P10'):
+        for ext in ('.olean', '.ilean'):
+            dst = MODS / (m + ext)
+            if dst.exists():
+                dst.unlink()
+            os.link(built / (m + ext), dst)
     lines = []
     (MODS / 'L7DRQ.lean').write_text(
         'import L7DRChk\n\n/-! DR5Q data (dr5, LEAN_IFACE v3 §5). -/\n\nnamespace DRC\n\n'

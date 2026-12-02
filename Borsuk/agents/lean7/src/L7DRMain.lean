@@ -421,7 +421,7 @@ theorem Conf.eta (h : Conf p w c r) (m : ℕ) (hm : m < 5) (μ : Fin 4 → ℚ) 
       nlinarith [sq_nonneg (dist (p 0) (∑ b, μ' b • p b))]
     rw [hid] at hlow
     simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, hμ'] at hlow
-    simp at hlow
+    simp [pA, pB] at hlow
     simp only [cH2]
     push_cast
     ring_nf at hlow ⊢
@@ -450,7 +450,7 @@ theorem Conf.eta (h : Conf p w c r) (m : ℕ) (hm : m < 5) (μ : Fin 4 → ℚ) 
       nlinarith [sq_nonneg (dist (p 1) (∑ b, μ' b • p b))]
     rw [hid] at hlow
     simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, hμ'] at hlow
-    simp at hlow
+    simp [pA, pB] at hlow
     simp only [cH2]
     push_cast
     ring_nf at hlow ⊢
@@ -479,7 +479,7 @@ theorem Conf.eta (h : Conf p w c r) (m : ℕ) (hm : m < 5) (μ : Fin 4 → ℚ) 
       nlinarith [sq_nonneg (dist (p 2) (∑ b, μ' b • p b))]
     rw [hid] at hlow
     simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, hμ'] at hlow
-    simp at hlow
+    simp [pA, pB] at hlow
     simp only [cH2]
     push_cast
     ring_nf at hlow ⊢
@@ -508,7 +508,7 @@ theorem Conf.eta (h : Conf p w c r) (m : ℕ) (hm : m < 5) (μ : Fin 4 → ℚ) 
       nlinarith [sq_nonneg (dist (p 3) (∑ b, μ' b • p b))]
     rw [hid] at hlow
     simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, hμ'] at hlow
-    simp at hlow
+    simp [pA, pB] at hlow
     simp only [cH2]
     push_cast
     ring_nf at hlow ⊢
@@ -537,10 +537,124 @@ theorem Conf.eta (h : Conf p w c r) (m : ℕ) (hm : m < 5) (μ : Fin 4 → ℚ) 
       nlinarith [sq_nonneg (dist (p 4) (∑ b, μ' b • p b))]
     rw [hid] at hlow
     simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, hμ'] at hlow
-    simp at hlow
+    simp [pA, pB] at hlow
     simp only [cH2]
     push_cast
     ring_nf at hlow ⊢
     linarith
+
+/-- **The cover relations hold** for the configuration vector (s_01 in [t0, t1], D ≤ 205/277). -/
+theorem Conf.covReal (h : Conf p w c r) (t0 t1 D : ℚ) (ht0 : (t0 : ℝ) ≤ sv5 p 0) (ht1 : sv5 p 0 ≤ t1)
+    (hD : (D : ℝ) ≤ 205/277) : CovReal t0 t1 D (cvv p w r) where
+  zero36 k hk := by
+    simp only [cvv]
+    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+  s_lo k hk := by
+    rw [cvv_s p w r k hk]
+    simp only [sN, hk, dite_true, sv5]
+    linarith [h.sq_le (pA ⟨k, hk⟩) (pB ⟨k, hk⟩)]
+  s_hi k hk := by
+    rw [cvv_s p w r k hk]
+    simp only [sN, hk, dite_true, sv5, cSMAX]
+    push_cast
+    exact h.s_le _ _ (pA_ne_pB _)
+  s0_lo := by
+    rw [cvv_s p w r 0 (by norm_num)]
+    simp only [sN]
+    simpa using ht0
+  s0_hi := by
+    rw [cvv_s p w r 0 (by norm_num)]
+    simp only [sN]
+    simpa using ht1
+  r_lo := by rw [cvv_r]; simp only [cRLO]; push_cast; exact h.hr0
+  r_hi := by rw [cvv_r]; simp only [cRHI]; push_cast; exact h.hr1.le
+  lam_lo a ha := by rw [cvv_l p w r a ha]; simp only [cLMIN]; push_cast; exact (h.hw _).le
+  lam_hi a ha := by
+    rw [cvv_l p w r a ha]
+    simp only [cLMAX]
+    push_cast
+    linarith [h.lam_le ⟨a, ha⟩, h.hr0]
+  sorted a ha := by
+    rw [cvv_l p w r a (by omega), show 12 + a = 11 + (a + 1) by omega, cvv_l p w r (a + 1) (by omega)]
+    exact h.hsort (Fin.mk_le_mk.mpr (by omega))
+  zdef a ha b hb hab := cvv_z p w r a b ha hb hab
+  eqs := h.eqs
+  dsum := by
+    rw [rdot_map, sum_range10]
+    simp only [cvv_pair h]
+    rw [← totDef5_eq]
+    linarith [h.hT]
+  v5 := h.v5
+  psd := h.psd
+  eta m hm μ h0 h1 h2 h3 hs ubm hub := h.eta m hm μ h0 h1 h2 h3 hs ubm hub
+
+/-! ## 6. The tree side: rows, Gram matrices, linear independence -/
+
+theorem sum11_split (f : Fin 11 → ℝ) : ∑ k, f k = ∑ k : Fin 10, f k.castSucc + f (Fin.last 10) :=
+  Fin.sum_univ_castSucc f
+
+theorem yOf_cast (r : ℝ) (k : Fin 10) : yOf p r k.castSucc = sv5 p k := by
+  simp [yOf, k.isLt]
+
+theorem yOf_last (r : ℝ) : yOf p r (Fin.last 10) = r := by
+  simp [yOf]
+
+/-- PSD rows of the tree files hold (V6). -/
+theorem Conf.psdRow (h : Conf p w c r) (v' : Fin 5 → ℚ) :
+    ∑ k, ((psdRowF v').1 k : ℝ) * yOf p r k ≤ (psdRowF v').2 := by
+  rw [sum11_split]
+  simp only [psdRowF, yOf_cast, yOf_last, Fin.val_castSucc, Fin.val_last, Fin.is_lt, dite_true,
+    lt_irrefl, dite_false]
+  have hid := psd_ident p c r h.hr (fun a => (v' a : ℝ))
+  have hnn := sq_nonneg ‖∑ a, (v' a : ℝ) • (p a - c)‖
+  have e : ∑ k : Fin 10, ((-(v' (pA ⟨k.val, k.isLt⟩) * v' (pB ⟨k.val, k.isLt⟩)) : ℚ) : ℝ) * sv5 p k
+      = -∑ k : Fin 10, ((v' (pA k) : ℝ) * v' (pB k)) + ∑ k : Fin 10, (v' (pA k) : ℝ) * v' (pB k)
+          * dist (p (pA k)) (p (pB k)) ^ 2 := by
+    rw [← Finset.sum_neg_distrib, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun k _ => by unfold sv5; push_cast; ring
+  rw [e]
+  have e2 : ∑ k : Fin 10, ((v' (pA k) : ℝ) * v' (pB k)) = (v' 0 * v' 1 + v' 0 * v' 2 + v' 0 * v' 3 + v' 0 * v' 4
+      + v' 1 * v' 2 + v' 1 * v' 3 + v' 1 * v' 4 + v' 2 * v' 3 + v' 2 * v' 4 + v' 3 * v' 4 : ℚ) := by
+    simp [Fin.sum_univ_succ, pA, pB]
+    ring
+  rw [e2]
+  simp only [Fin.sum_univ_five] at hid hnn ⊢
+  push_cast
+  nlinarith
+
+theorem cellPerm_zero (i : Fin 5) : cellPerm i 0 = i := rfl
+theorem cellPerm_succ (i : Fin 5) (j : Fin 4) : cellPerm i j.succ = i.succAbove j := rfl
+
+theorem cellPerm_inj (i : Fin 5) : Function.Injective (cellPerm i) := by
+  unfold cellPerm
+  rw [Fin.cons_injective_iff]
+  exact ⟨fun ⟨j, hj⟩ => Fin.succAbove_ne i j hj, Fin.succAbove_right_injective⟩
+
+/-- E(y) of cell i is the Gram matrix of the cell frame. -/
+theorem gram_cell (i : Fin 5) (r : ℝ) :
+    Egram i (sOf (yOf p r)) = P7Red.L5.Gm (fun a => p (cellPerm i a)) := by
+  rw [sOf_yOf]
+  funext j l
+  rw [P7Red.L5.Gm_eq_gramOf]
+  have key : ∀ a b : Fin 5, a ≠ b → 1 - sv5 p (pIdx a b) = dist (p a) (p b) ^ 2 := fun a b hab => by
+    rw [dist_pIdx p a b hab]
+  have n0 : ∀ j : Fin 4, cellPerm i 0 ≠ cellPerm i j.succ := fun j he => by
+    have := cellPerm_inj i he; exact Fin.succ_ne_zero j this.symm
+  have n1 : ∀ j l : Fin 4, j ≠ l → cellPerm i j.succ ≠ cellPerm i l.succ := fun j l hjl he => by
+    exact hjl (Fin.succ_injective _ (cellPerm_inj i he))
+  unfold Egram P7Red.gramOf
+  split_ifs with hjl
+  · rw [key _ _ (n0 j)]
+  · rw [key _ _ (n0 j), key _ _ (n0 l), key _ _ (n1 j l hjl)]
+
+theorem linIndep_cell (hai : AffineIndependent ℝ p) (i : Fin 5) :
+    LinearIndependent ℝ (P7Red.L5.ev (fun a => p (cellPerm i a))) := by
+  have h2 : AffineIndependent ℝ (fun a => p (cellPerm i a)) := hai.comp_embedding ⟨cellPerm i, cellPerm_inj i⟩
+  rw [affineIndependent_iff_linearIndependent_vsub ℝ _ (0 : Fin 5)] at h2
+  have h3 := h2.comp (fun j : Fin 4 => (⟨j.succ, Fin.succ_ne_zero j⟩ : {x : Fin 5 // x ≠ 0}))
+    (fun a b hab => by simpa using hab)
+  convert h3 using 1
+  funext j
+  simp [P7Red.L5.ev, vsub_eq_sub]
 
 end DRC
