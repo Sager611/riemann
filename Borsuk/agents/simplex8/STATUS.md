@@ -1,6 +1,6 @@
-DONE
-2026-12-02 00:42 UTC (date -u).  Audit role finished (orchestrator, review 2026-12-02_0015).  Output: audit.md.  The Theorem B work
-below was finished earlier (DONE at 00:01 UTC).
+WORKING
+2026-12-02 00:50 UTC (date -u).  NEW TASK (orchestrator): independent audit of p7cert's computer-assisted Theorem P7
+(reduction, per-box bound, interval arithmetic, rerun independence, falsifier) → audit_p7.md.  Previous audit (audit.md) DONE.
 
 ## Audit (audit.md) — verdicts
 **No GAP** in any audited proof.  REWORDs:

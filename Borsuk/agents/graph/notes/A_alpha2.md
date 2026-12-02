@@ -14,7 +14,7 @@ Corollaries.
    almost-equidistant diameter sets (his Thm 9: 2d + 4).
 
 Literature (checked 2026-12-01): Corollary 2 was proved independently by Hyunjun Yi, "The 3-diametral number of Euclidean
-d-space is 2d+2" (Zenodo 23567485, Oct 2026; same matrix W = 1 − D, trace identity + Perron–Frobenius; also the equality
+d-space is 2d+2" (arXiv:2610.40367 = Zenodo 23567485, Oct 2026; same matrix W = 1 − D, trace identity + Perron–Frobenius; also the equality
 case and g₃(E^d) ≤ 2d + 1 for distinct points). The colouring statement χ(G) ≤ d + 1 (Borsuk for this class), proved here
 via Tutte–Berge and block-wise rank bounds, is not stated in Yi (Zenodo 23567485, 23645265), Bezdek–Lángi
 (arXiv:2005.04542) or Polyanskii (arXiv:1708.02039).
@@ -58,6 +58,15 @@ block diagonal. By (F1) at most one block has a negative eigenvalue.
 - Case (ii): block C₀ has the (unique) negative eigenvalue. By (F5), rank M[C₀] ≥ |C₀|/2 + 1, so ≥ ⌈|C₀|/2⌉ + 1; other
   blocks as in (i); by (F2), rank M[Y] ≤ d + 2.
 In both cases χ(G) = N − ν(H) = Σ_C ⌈|C|/2⌉ ≤ d + 1. Finally N ≤ α(G)·χ(G) ≤ 2(d + 1). ∎
+
+**Theorem A′ (same proof, sharper form; lines requested by the audit, Borsuk/agents/simplex8/audit.md §2).** Under the
+hypotheses of Theorem A, χ(G) ≤ pos(M), the number of positive eigenvalues of M = J − D.
+Proof. Case (i): Σ_C ⌈|C|/2⌉ ≤ Σ_C rank M[C] = rank M[Y] = pos M[Y] (M[Y] ⪰ 0). Case (ii): Σ_C ⌈|C|/2⌉ ≤ Σ_C rank M[C] − 1
+= rank M[Y] − 1 = pos M[Y] (M[Y] has exactly one negative eigenvalue, by (F1)). Cauchy interlacing (M[Y] is a principal
+submatrix) gives pos M[Y] ≤ pos M. Finally pos M ≤ 1 + rank(PMP) ≤ d + 1, where P = I − J/N: M is PSD on 1^⊥ with
+PMP = 2·Gram(centred X) of rank ≤ d, and restricting to the hyperplane 1^⊥ lowers pos by at most 1. ∎
+Remarks. For X on a sphere of radius ρ ≥ 1/√2 about c in ℝ^d: M = 2ρ²U − (2ρ² − 1)J with U = Gram((x_i − c)/ρ) of rank ≤ d,
+so pos M ≤ d and Theorem A′ gives χ ≤ d for such α ≤ 2 sets; for X in a k-flat, pos M ≤ k + 1.
 
 ## Remarks
 - The diameter condition is essential (W ≥ 0 for Perron in (F5)): unrestricted almost-equidistant sets reach f(2) = 7.

@@ -220,10 +220,10 @@ theorem cone_ball_diam_eq (c : E) (ρ : ℝ) (hρ : 0 ≤ ρ) (i : Fin 5) :
       rw [hx, hy, add_sub_add_left_eq_sub]
       simp only [sub_smul, Finset.sum_sub_distrib]
     have h1 : dist x y ^ 2 = (ρ * √(10/3)) ^ 2 := by
-      rw [dist_eq_norm, hsub, norm_comb v hv']
+      have hr : (ρ * √(10/3)) ^ 2 = 10/3 * ρ ^ 2 := by rw [mul_pow, Real.sq_sqrt (by norm_num)]; ring
+      rw [hr, dist_eq_norm, hsub, norm_comb v hv']
       simp only [Fin.sum_univ_four, a, b]
       simp
-      rw [mul_pow, Real.sq_sqrt (by norm_num)]
       nlinarith [hs2]
     rwa [sq_eq_sq₀ dist_nonneg (by positivity)] at h1
   have hbdd : Bornology.IsBounded (cone u c i ∩ Metric.closedBall c ρ) :=

@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-12-02 00:19
+UTC: 2026-12-02 00:49
 Node: per review 2026-12-01_2009: n = 4 is the primary proof target (P7 at the 3-contact crux; Lean pipeline on a toy instance); n = 8 is a capped speculative disproof lane (E8 second shell, {0, ±1}⁸, self-dual cones); enumeration escalation stopped
-Last round: R070 (parallel agents, first wave)
+Last round: R071 (n = 4 large circumradius certified; Lean REG; spherical window)
 Next: seven Orca agents until 2026-12-03 22:00 UTC (rules agents/COMMON.md, watchdog code/agent_watchdog.py): p7cert (P7 certified, box budget), crux + cex4 (paired on one n = 4 contact regime: rule versus obstruction), sph (capped, DONE ≈03:00), graph (non-topological, simplex-free critical graphs; rank feasibility), simplex8 (now auditor of the R070 barriers), lean4 (Lean proof of Lemma REG; n = 4 dependency map). AWS: borsuk-n8 box for agent jobs only. Review every 4 h (code/review_reminder.sh, wall-clock).
 
 ## Decisions
