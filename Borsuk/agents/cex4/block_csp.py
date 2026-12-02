@@ -27,7 +27,7 @@ for m in range(M):
             P = d * r[:, None]; P = P[(d2(P, CT) <= 1).all(1)]; pts.append(P)
         P = np.vstack(pts)[:NS]; II, JJ = [], []
         for s0 in range(0, len(P), 500):
-            D = d2(P[s0:s0 + 500], P); a, b = np.nonzero(D >= T * T); a = a + s0; keep = a < b; II.append(a[keep]); JJ.append(b[keep])
+            D = d2(P[s0:s0 + 500], P); a, b = np.nonzero((D >= T * T) & (D <= 1 + 1e-12)); a = a + s0; keep = a < b; II.append(a[keep]); JJ.append(b[keep])
         I = np.concatenate(II); J = np.concatenate(JJ)
         if len(I): sel = rng.choice(len(I), min(len(I), NC), replace=False); out.append(np.stack([P[I[sel]], P[J[sel]]], 1))
     cands.append(np.vstack(out) if out else np.zeros((0, 2, 4)))

@@ -214,6 +214,23 @@ the regime; lower bounds need the whole space.
 - Fixed rules (per-configuration maps), uniform: Θ1 — crux's certified type-3 band obstruction transported into an exact
   near-degenerate Open4 configuration (transport.py; certificate running) ⇒ uniform fixed-rule margin < 2.11 %.
 
+## J. A set-dependent, symmetry-breaking rule across the row (review 1617): central fans with a set-dependent rotation
+Rule CF0₄: central simplex fan at the circumcentre, rotation Q ∈ O(4) chosen per set (breaks the contact symmetry; the Lean low-regime
+cone rule made set-dependent). Proof route UB₄(T): E_Q[#cells with a pair at distance ≥ T] < 1 (open3b's Lemma UB; general rigorous
+version now owned by agent ub). Test (numerical; ub4.py greedy admissible adversaries, sets then made EXACT by exactify.py):
+| configuration | r | max E(0.999) found (exact set, 20k rotations) | CF0₄ at 0.95 |
+|---|---|---|---|
+| regular | 0.30 | 0 (no same-cell pair ≥ 0.999 reachable) | — |
+| regular | 0.32 | 0.025 | — |
+| regular (crux4), near-degenerate (λ₄ ≈ 0.01), pyramid λ₄ = 0.04 | 1/3 | 0.207 / 0.209 / 0.217 | — |
+| regular | 0.36 | 0.536 | — |
+| short-edge vertex | 0.36 / 0.365 / 0.368 | 0.628 / 0.671 / 0.607 | P_good ≈ 0.10–0.15 at 0.365/0.368 |
+On the certified far-graph obstructions (exact, T* ≥ 0.875–0.909) the best central fan equals or nearly equals t(X) (0.875–0.924),
+so CF0₄ at 0.95 is unrefuted on every exact adversary; UB₄(0.95) fails (E up to 2.8) while UB₄(0.999) has E ≤ 0.146 there.
+Reading: UB₄(0.999) holds on every adversary found, with room ×5 for r ≤ 1/3 (degenerations included) shrinking to ×1.5 at the upper
+endpoint; for r > 1/3 no contact weight can tend to 0, so the row's degenerations are in [0.3, 1/3]. Exact adversaries for ub:
+ub_exact/ (README.md).
+
 ## Reading
 - "Reduce m = 4 to other types": true at the level of rule shape, not as a black-box reduction. Good m = 4 partitions are face
   (type-3) partitions; the short-edge family is the h-deformation of the type-3 crux. Recommendation: formulate the type-3 rules

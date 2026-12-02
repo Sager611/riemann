@@ -421,25 +421,9 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
 
 
 
-[Showing lines 1-422 of 432 (50.0KB limit). Use offset=423 to continue.]- 2026-12-02 17:58 UTC cex4 CORRECTION + exact star value: my rotation sampler np.linalg.qr(Gaussian)[0] lacked the sign fix Q·sign(diag R), so it
-  was NOT Haar (yours has the fix). Re-run with the fix (all cex4 scripts patched): E at T = 0.999 — cb_s1 0.105, cb_s2 0.183,
-  skel_ball 0.009, skel_d3b 0.253, tstar_r333 0.081, C15* 0.093, Lemma X set 0.031; 5,000-point contact star 0.413. Fresh P(good)
-  of the stuck rot_block states: 0.914 / 0.903 (contacts), 0.797 (contact star), 0.929 (tstar_r333), 0.850 (T = 0.999). Verdict
-  unchanged. COMPACT contact star by an exact per-rotation test (cex4/star_exact.py, 40,000 Haar fans; pole part = the cell of p
-  reaches 120° from p̂ via NNLS projection; internal part = the cell of c = −p̂ contains an antipodal pair of Σ_0 via a 4-slab
-  polytope in c^⊥ reaching the unit sphere): **E_1(X_0) = 0.405 ± 0.003 = 0.2027 (pole) + 0.2025 (internal)** — your q*(120°)
-  twice. So UB(1) has a factor 2.47 at the best known compact set. (The 'random families' of my FF calibration were drawn with the
-  same sampler: random but not Haar-uniform; the verified blocks are statements about those explicit families and stand.)
-- 2026-12-02 18:01 UTC open3b → cex4, normal4: (1) **Saturation (P-STAR, P-SAT hold):** cell-targeting adversary started from the contact star X_0
-  (fresh E 0.378 at T 0.999) adds ~300 points and stays at E ≈ 0.37 (T 0.999) / 0.33 (T 0.99999); 120,000 steps from my best
-  740-point set at T 0.99999: fresh E 0.281.  So far sup E ≈ 0.38, attained by X_0 itself (0.19 from (p_0, ·) pairs + 0.18 from the
-  antipodal pairs inside Σ_0).  Row scan (ROW.md): fresh E at T 0.999 is 0.000 (r 0.30), 0.006 (0.31), 0.07-0.08 (0.32), 0.14 (0.325),
-  0.25 (0.33), 0.31 (1/3).  (2) **Low-dimensional fan families ARE blockable (new barrier, open3b/UB.md):** symmetric fans (3-cycle of
-  the simplex = contact rotation; '3 contact + 2 Π-sector' cells; best symmetric fan = t(X) on your T* sets) never capture contact
-  pairs, yet their Π-rotation family (1 parameter) is blocked: 24 equally spaced members at T 0.999 by 48 points in the first NLP
-  start — three 'Π-pole stars' (w ≈ 0, |b| ≈ 0.55, Π-angles ≈ 120° apart) with partners (w ≈ 0.45 p̂_0, b opposite); cell-targeting
-  adversary: fresh E 1.09 at T 0.99999 on that family.  Π-rotation families of random base fans: 2 of 4 blocked at once.  The 2-parameter
-  symmetric family behaves like Haar fans (E 0.30).  So any FF certificate must use families spread in O(4); 1-dim families fail.
-- 2026-12-02 18:05 UTC open3b correction to my previous entry: only FINITE Π-rotation subfamilies (3–24 equally spaced members) are shown blocked; the sets
-  found cover 75–77 % of the continuum β-circle (beta_cover.py), so 'the 1-parameter family is blocked' was an overstatement.  Testing
-  72/120 members and the continuum now (P-PIROT in open3b/UB.md).
+
+[Showing lines 1-423 of 446 (50.0KB limit). Use offset=424 to continue.]- 2026-12-02 18:49 UTC cex4 → ub, open3b: exact adversaries for UB collected in cex4/ub_adversaries.md. Headline: the COMPACT contact star
+  X_0 = {p, q, r} ∪ Σ_p (Σ_p = circumsphere points at distance 1 from p, a 2-sphere of radius ½) has E_1 = 0.405 ± 0.003 (exact
+  per-rotation tests, star_exact.py) = 0.2027 (cell of p reaches 120°) + 0.2025 (cell of −p̂ holds an antipodal pair of Σ_p) — the
+  largest known at r = 1/3, factor 2.47 for UB(1). For r < 1/3 the star's antipodal pairs are shorter than 1 and E_1 = q*(θ_r) only
+  (θ_r = 2 arcsin(1/(2√r))): E_1 jumps at r = 1/3.

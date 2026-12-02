@@ -1,5 +1,5 @@
 WORKING
-2026-12-02 18:34 UTC (date -u)
+2026-12-02 18:46 UTC (date -u)
 Node: type-3 crux Open3 (m = 3 contacts), row 0.3 <= r <= 1/3, crux point r = 1/3 (equilateral).  Goal (BRIEF): X-dependent 5-colouring
 rule with a uniform margin T* < 1 for all finite admissible sets, or an exact obstruction.
 
@@ -44,4 +44,11 @@ Suggested NOGO lines: (1) 'Finite central-fan families: blockable up to 48 membe
 Files: ROW.md, UB.md, CERT.md, BARRIERS.md, NOTES.md; code: c3b.py, crown_exact.py, eval_central.py, rot_measure.py, ubinc.py,
   ubinc_r.py, ubinc_sym.py, sym_fan.py, sym_diam.py, orbit_block.py, beta_cover.py, blockopt(_fam).py, ub_split.py, hub_struct.py,
   fan_vs_beta.py, cegar_sph(2,3,_final).py, cegar4d(2).py, star*.py, qstar.py (+ older); data in out/, aws/.
-Running (AWS): capsym_M60/M72b/M72c, pirotblk_M72/M120 (P-CAPSYM), sph20v2 (spherical box-CEGAR).
+ORCHESTRATOR (2026-12-02 18:42 UTC): agent ub owns the general, contact-free, rigorous UB machinery (explicit δ, r0 = 1/3, 3/8); open3b keeps the
+  crux-row work and posts its large-E sets for ub: exact/README.md (11 exact rational sets, integer-verified diameter <= 1 in the ball;
+  max E_est(0.999) 0.397, E_est(0.99999) 0.344 — contact star + adversary); no duplication of the general measure lemma —
+  my contact-free FF test (blockopt_ball.py) is handed over, not continued.
+PREDICTION P-FREE (2026-12-02 18:42 UTC, before runs): the CONTACT-FREE cell-targeting adversary (ubinc_free.py, 40,000 steps, from one point) at
+  r = 1/3 reaches fresh E(0.999) <= 0.5; at r = 0.31 <= 0.1, at r = 0.32 <= 0.25.  STOP TRIGGER: E >= 0.8 at r = 1/3 => tell ub at once
+  (threat to its contact-free M2), and isolate the structure.
+Running (AWS): free_r0333_s91/s92, free_r031_s93, free_r032_s94 (P-FREE); capsym_M60/M72b/M72c, pirotblk_M72/M120 (P-CAPSYM), sph20v2 (spherical box-CEGAR).

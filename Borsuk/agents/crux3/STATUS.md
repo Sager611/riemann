@@ -1,5 +1,5 @@
 WORKING
-2026-12-02 16:31 UTC (date -u)
+2026-12-02 18:44 UTC (date -u)
 Node: Open4 (m = 4, r ∈ [0.3, 0.369)). Scope (reviews 2026-12-02_0420, _0820): X-dependent, non-equivariant rules; test against exact
 compatible (diameter-1) adversaries; compact/uniform-margin bridge for every finite-only result; prediction + stop trigger first.
 crux4 := regular contacts q_i = ⅓(±1,±1,±1) (even), r = 1/3, Ω₄ = B̄(0,1/√3) ∩ ⋂B̄(q_i,1) ∩ {x4 ≤ ½}; admissible X: X ⊂ Ω₄, diam ≤ 1, q_i ∈ X.
@@ -42,6 +42,18 @@ PREDICTIONS (before compute): (U1) UB₄(0.999): adversaries keep E < 1 for r �
 pyramid λ₄ = 0.04) but reach E ≥ 1 at the short-edge vertex r = 0.365 (circumsphere unit chord 111.6°, single-pair blocking
 probability ≈ 3 % vs 0.33 % at 120°); (U2) CF0₄ at 0.95 survives (some rotation good) at r = 0.365. STOP: measured — 1,500 greedy
 steps per run or all sampled rotations blocked (then a 100,000-rotation re-check and an exact attempt).
+FOR AGENT ub (orchestrator 2026-12-02 18:44 UTC: ub owns the general UB lemma; crux3 posts Open4 adversaries): EXACT Open4 adversaries with
+measured E are in Borsuk/agents/crux3/ub_exact/ (README.md: format, configurations, E(0.95/0.99/0.999/1)). Largest: short-edge vertex
+r = 0.365 (R2 = 73/200), 168 exact points, E(0.999) = 0.671, E(0.99) = 0.726 (20,000 Haar rotations, seed 12345); r = 0.368: 0.607;
+r = 0.36: 0.628 (regular 0.536); r = 1/3 incl. degenerations ≈ 0.21; r = 0.32: 0.025. None has exact unit pairs (E(1) = 0).
+Certified far-graph obstructions (cert/um_*.json) are also exact Open4 sets (E(0.999) ≤ 0.146).
+NEXT (stated before compute; row-specific falsification for ub's M3): sphere-only candidate pools (pairs on S(0,R) have the smallest
+angle per distance, hence block most) at the short-edge vertex r = 0.36/0.365/0.368 and regular r = 0.36, T = 0.999. PREDICTION:
+E(0.999) rises above 0.8 but stays < 1 (UB₄ survives in the Open4 row). STOP: measured stalls (10).
+RESULT (2026-12-02 18:52 UTC): sphere-only pools give E(0.999) = 0.525–0.674 (prediction "above 0.8" FAILED; the diameter constraint kills sphere
+candidates fast: alive pool 556–6,299). NEXT (stated before compute): large-neighbourhood search (ub4.py LNS: drop the 20 % least
+useful points, regrow; 8 rounds) at the short-edge vertex r = 0.365 (2 seeds), 0.368, 0.36. PREDICTION: max E(0.999) ≤ 0.85.
+STOP: 8 rounds measured.
 UB₄ / CF0₄ ACROSS THE ROW (2026-12-02 18:37 UTC; ub4.py greedy admissible adversaries, 4,000 Haar rotations; numerical): max E(0.999) found —
 regular r = 0.30: 0 (no same-cone pair ≥ 0.999 found); regular 0.32: 0.047; crux4 (1/3): 0.247; near-degenerate (1/3, λ₄ ≈ 0.01): 0.256;
 pyramid λ₄ = 0.04 (1/3): 0.258; short-edge vertex r = 0.36: 0.656, 0.365: 0.721, 0.368: 0.646. CF0₄ at 0.95: P_good stays ≈ 0.10–0.12 at

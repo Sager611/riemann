@@ -23,6 +23,20 @@ def mat11 (f : Fin 11 → ℚ) : Fin 11 → ℚ :=
   let a := Array.ofFn f
   fun k => a.getD k.val 0
 
+/-- Memoised 4-vector and 4×4 matrix (arrays built once, captured by the closure). -/
+def mem4 (f : Fin 4 → ℚ) : Fin 4 → ℚ :=
+  let a := Array.ofFn f
+  fun k => a.getD k.val 0
+def mem44 (f : Fin 4 → Fin 4 → ℚ) : Fin 4 → Fin 4 → ℚ :=
+  let a := Array.ofFn (fun t : Fin 16 => f ⟨t.val / 4, by omega⟩ ⟨t.val % 4, by omega⟩)
+  fun j l => a.getD (4 * j.val + l.val) 0
+def memE (f : Fin 11 → Fin 4 → Fin 4 → ℚ) : Fin 11 → Fin 4 → Fin 4 → ℚ :=
+  let a := Array.ofFn (fun t : Fin 176 => f ⟨t.val / 16, by omega⟩ ⟨t.val % 16 / 4, by omega⟩ ⟨t.val % 4, by omega⟩)
+  fun k j l => a.getD (16 * k.val + 4 * j.val + l.val) 0
+def memC (f : Fin 11 → Fin 4 → ℚ) : Fin 11 → Fin 4 → ℚ :=
+  let a := Array.ofFn (fun t : Fin 44 => f ⟨t.val / 4, by omega⟩ ⟨t.val % 4, by omega⟩)
+  fun k j => a.getD (4 * k.val + j.val) 0
+
 /-- Bilinear form of a 4×4 matrix, unrolled. -/
 def qf4 {α : Type} [Add α] [Mul α] (M : Fin 4 → Fin 4 → α) (x y : Fin 4 → α) : α :=
   x 0 * (M 0 0 * y 0 + M 0 1 * y 1 + M 0 2 * y 2 + M 0 3 * y 3) +
@@ -130,22 +144,24 @@ structure Ctx where
   ylo : Fin 11 → ℚ
   yhi : Fin 11 → ℚ
   T : Fin 4 → Fin 4 → ℚ
+  E0 : Fin 4 → Fin 4 → ℚ
+  EY : Fin 11 → Fin 4 → Fin 4 → ℚ
+  c0 : Fin 4 → ℚ
+  cy : Fin 11 → Fin 4 → ℚ
 
 def Ctx.rowAt (C : Ctx) (i : ℕ) : Row := C.rows.getD i row0
 
 /-- G(x; m)(y) = g0 + Σ_k g_k y_k (LEAN_CERT S6 with E(y), c(y) affine). -/
 def gAff (C : Ctx) (x : Fin 4 → ℚ) (m : Mlt) : ℚ × (Fin 11 → ℚ) :=
-  let w : Fin 4 → ℚ := fun a => x a + m.nu a - 2 * m.th a
+  let w : Fin 4 → ℚ := mem4 fun a => x a + m.nu a - 2 * m.th a
   let T := m.T
-  let E0 := Ez C.cell
+  let E0 := C.E0
   (qf4 E0 w w / (4 * T) + (w 0 * E0 0 0 + w 1 * E0 1 1 + w 2 * E0 2 2 + w 3 * E0 3 3) / 2
-      - (m.n0 * c0v C.rule C.cell 0 + m.n1 * c0v C.rule C.cell 1 + m.n2 * c0v C.rule C.cell 2
-        + m.n3 * c0v C.rule C.cell 3) + T,
+      - (m.n0 * C.c0 0 + m.n1 * C.c0 1 + m.n2 * C.c0 2 + m.n3 * C.c0 3) + T,
    mat11 fun k =>
-    let Ek := Ey C.cell k
+    let Ek := C.EY k
     qf4 Ek w w / (4 * T) + (w 0 * Ek 0 0 + w 1 * Ek 1 1 + w 2 * Ek 2 2 + w 3 * Ek 3 3) / 2
-      - (m.n0 * cyv C.rule C.cell k 0 + m.n1 * cyv C.rule C.cell k 1 + m.n2 * cyv C.rule C.cell k 2
-        + m.n3 * cyv C.rule C.cell k 3))
+      - (m.n0 * C.cy k 0 + m.n1 * C.cy k 1 + m.n2 * C.cy k 2 + m.n3 * C.cy k 3))
 
 /-- Range of an affine function over the y-box. -/
 def rngLo (C : Ctx) (c0 : ℚ) (c : Fin 11 → ℚ) : ℚ := c0 + sum11 (fun k => min (c k * C.ylo k) (c k * C.yhi k))
@@ -174,12 +190,12 @@ def cornerOK (C : Ctx) (x d0 : Fin 4 → ℚ) (cn : Cnr) : Bool :=
   cn.mp.ok && cn.mm.ok &&
   (let gp := gAff C x cn.mp
    let gm := gAff C (fun a => -x a) cn.mm
-   let E0 := Ez C.cell
+   let E0 := C.E0
    let n0 := qf4 E0 d0 d0
-   let nk := mat11 fun k => qf4 (Ey C.cell k) d0 d0
-   let dl : Fin 4 → ℚ := fun a => x a - d0 a
+   let nk := mat11 fun k => qf4 (C.EY k) d0 d0
+   let dl : Fin 4 → ℚ := mem4 fun a => x a - d0 a
    let dl0 := qf4 E0 d0 dl
-   let dlk := mat11 fun k => qf4 (Ey C.cell k) d0 dl
+   let dlk := mat11 fun k => qf4 (C.EY k) d0 dl
    let nlo := rngLo C n0 nk
    let nhi := rngHi C n0 nk
    let dmax := max |rngLo C dl0 dlk| |rngHi C dl0 dlk|
@@ -196,8 +212,9 @@ def TQ4 (T : Fin 4 → Fin 4 → ℚ) (u : U4) : Fin 4 → ℚ :=
 def cnr0 : Cnr := ⟨⟨0, 0, 0, 0, 0, 0, 0, 0, 0⟩, ⟨0, 0, 0, 0, 0, 0, 0, 0, 0⟩, 0, 0, 0, []⟩
 
 def leafOK (C : Ctx) (k : Fin 4) (c σ : V3) (cs : List Cnr) : Bool :=
+  let d0 := mem4 (TQ4 C.T (insQ k (-1) c))
   (List.finRange 8).all fun i =>
-    cornerOK C (TQ4 C.T (insQ k (-1) (corner c σ i))) (TQ4 C.T (insQ k (-1) c)) (cs.getD i cnr0)
+    cornerOK C (mem4 (TQ4 C.T (insQ k (-1) (corner c σ i)))) d0 (cs.getD i cnr0)
 
 def treeOK (C : Ctx) (k : Fin 4) : V3 → V3 → DTree → Bool
   | c, σ, .leaf cs => leafOK C k c σ cs
@@ -243,8 +260,12 @@ structure TreeFile where
   ycert : List PCert
   facets : List DTree
 
+def memRow (r : Row) : Row := (mat11 r.1, r.2)
+
 def TreeFile.ctx (Q : QData) (F : TreeFile) (i : Fin 5) : Ctx :=
-  ⟨i, (Q.slices.getD F.slice slice0).rule, (qRows Q F.slice ++ F.psd.map psdRow).toArray, F.ylo, F.yhi, F.T⟩
+  let rule := (Q.slices.getD F.slice slice0).rule
+  ⟨i, rule, ((qRows Q F.slice ++ F.psd.map psdRow).map memRow).toArray, mat11 F.ylo, mat11 F.yhi, mem44 F.T,
+    mem44 (Ez i), memE (Ey i), mem4 (c0v rule i), memC (cyv rule i)⟩
 
 def unitV (k : Fin 11) (s : ℚ) : Fin 11 → ℚ := fun k' => if k' = k then s else 0
 
@@ -270,8 +291,9 @@ def dtree0 : DTree := .leaf []
 
 /-- **The file check** for slice j, cell i. -/
 def treeFileOK (Q : QData) (j : ℕ) (i : Fin 5) (F : TreeFile) : Bool :=
+  let C := F.ctx Q i
   decide (F.slice = j) && decide (F.cell = i.val) && ycertOK Q F i && decide (det4 F.T ≠ 0) &&
-  (List.finRange 4).all fun k => treeOK (F.ctx Q i) k ⟨0, 0, 0⟩ ⟨1, 1, 1⟩ (F.facets.getD k dtree0)
+  (List.finRange 4).all fun k => treeOK C k ⟨0, 0, 0⟩ ⟨1, 1, 1⟩ (F.facets.getD k dtree0)
 
 /-! ## 6. Parsers -/
 

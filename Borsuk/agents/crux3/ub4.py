@@ -7,7 +7,7 @@ P_good(X, T) (fraction of rotations with no bad cell) and E(X, T) (mean number o
 Adversary (greedy, admissible): repeatedly add the admissible body point that blocks the most currently-good sampled rotations
 (candidates: random alive pool points + targeted points); stops when every sampled rotation is blocked (CF0_4 refuted on the sample:
 then re-check with a fresh 100,000-rotation sample) or after STEPS.  Usage: ub4.py BODY_INST.json T NROT STEPS SEED OUTPREFIX [START.npy]"""
-import sys, json, time, numpy as np
+import sys, json, time, os, numpy as np
 inst = json.load(open(sys.argv[1])); T, NROT, STEPS, seed, OUT = float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
 rng = np.random.default_rng(seed); t0 = time.time()
 P = np.array(inst['centers'] if 'centers' in inst else inst['P'], float); r = float(inst['r']); R = np.sqrt(r)
@@ -33,6 +33,10 @@ def smax(d):
 d = rng.normal(size=(60000, 4)); d /= np.linalg.norm(d, axis=1, keepdims=True); sm = smax(d)
 POOL = np.vstack([d * sm[:, None] * (1 - 1e-9), d[:30000] * (sm[:30000] * rng.uniform(0.85, 1.0, 30000))[:, None]])
 POOL = POOL[inbody(POOL)]
+import os as _os
+if _os.environ.get('SPHERE_POOL', '0') == '1':       # candidates only on the circumsphere (smallest angle per distance: most blocking)
+    d = rng.normal(size=(400000, 4)); d /= np.linalg.norm(d, axis=1, keepdims=True); S = d * R * (1 - 1e-9)
+    POOL = S[inbody(S, tol=0)][:90000]
 X = np.load(sys.argv[7])[:, :4] if len(sys.argv) > 7 else P.copy()
 alive = np.ones(len(POOL), bool)
 for x in X: alive &= ((POOL - x) ** 2).sum(1) <= 1 - 1e-12
@@ -83,3 +87,42 @@ for step in range(1, STEPS + 1):
     BC = measures(X, CX)
     if step % 10 == 0: rec = report(step)
 rec = report(step); np.save(OUT + '_X.npy', X); json.dump(rec, open(OUT + '.json', 'w'))
+# large-neighbourhood search (env LNS=rounds): drop the 20 % of non-contact points with the least marginal blocking, regrow greedily
+best_E, best_X = float(BC.sum(1).mean()), X.copy()
+for lns in range(int(os.environ.get('LNS', '0'))):
+    nc = len(P); keep = list(range(nc)); contrib = []
+    for i in range(nc, len(X)):
+        idx = [j for j in range(len(X)) if j != i]; contrib.append((measures(X[idx], CX[idx]).sum(1).mean(), i))
+    contrib.sort(reverse=True)                         # removing i leaves E = value: high value = point i contributes little
+    drop = set(i for _, i in contrib[:max(1, (len(X) - nc) // 5)])
+    idx = [j for j in range(len(X)) if j not in drop]; X, CX = X[idx], CX[idx]
+    alive = np.ones(len(POOL), bool)
+    for x in X: alive &= ((POOL - x) ** 2).sum(1) <= 1 - 1e-12
+    BC = measures(X, CX); globals()['stalls'] = 0
+    for step2 in range(1, 400):
+        good = ~BC.any(1)
+        if not good.any(): break
+        A = np.flatnonzero(alive)
+        if len(A) == 0: break
+        cand = list(A[rng.choice(len(A), min(int(os.environ.get('NCAND', '1500')), len(A)), replace=False)])
+        Gs = np.flatnonzero(good)
+        for _ in range(int(os.environ.get('NTARG', '25'))):
+            nrot = Gs[rng.integers(len(Gs))]; xi = rng.integers(len(X))
+            cl = np.argmax(POOL[A] @ DIRS[nrot].T.astype(np.float64), 1)
+            mm = (cl == CX[xi, nrot]) & (((POOL[A] - X[xi]) ** 2).sum(1) >= T * T)
+            if mm.any(): cand += list(A[np.flatnonzero(mm)[:40]])
+        cand = np.unique(np.array(cand)); Z = POOL[cand]; CZ = cells(Z); D2z = ((Z[:, None] - X[None]) ** 2).sum(-1)
+        G = np.flatnonzero(good); bi, bs = None, 0
+        for ci in range(len(Z)):
+            F = np.flatnonzero(D2z[ci] >= T * T)
+            if len(F) == 0: continue
+            hit = np.any(CX[F][:, G] == CZ[ci, G][None], 0).sum()
+            if hit > bs: bi, bs = ci, hit
+        if bi is None:
+            globals()['stalls'] += 1
+            if globals()['stalls'] >= 10: break
+            continue
+        globals()['stalls'] = 0; z = Z[bi]; X = np.vstack([X, z]); CX = np.vstack([CX, CZ[bi][None]])
+        alive &= ((POOL - z) ** 2).sum(1) <= 1 - 1e-12; BC = measures(X, CX)
+    e = float(BC.sum(1).mean()); print(json.dumps({'lns_round': lns, 'n': len(X), 'E_badcells': e, 'best_E': max(e, best_E), 'sec': round(time.time() - t0)}), flush=True)
+    if e > best_E: best_E, best_X = e, X.copy(); np.save(OUT + '_best_X.npy', best_X)

@@ -388,3 +388,11 @@ Update (date -u 18:32 UTC):
 Update (date -u 18:32 UTC): prediction before fanD (fan CEGAR, fans chosen per K, in Band D: light DRq r = 0.3705 where
 contact-determined fans fail at 1.031, and DRq r = 0.372; T = 0.92 and 0.95, 1,500 rounds): P35 — not blocked at 0.92 within 1,500 rounds
 at either configuration (65%): fans per K keep ≥ 8 % in Band D, unlike every contact-determined rule and UB. Stop: BLOCKED or 1,500 rounds.
+
+Update (date -u 18:50 UTC) — orchestrator: UB is the unifying route; agent 'ub' owns the general rigorous contact-free UB
+machinery. low5 keeps row-specific work and posts exact adversaries (large E) in exact/ (index exact/README.md, to be written); no
+general measure lemma here.
+- Chains: r = 0.372 warm-3 train E 0.910 at 195k steps; final fresh E: 0.3727 regular 0.818, 0.372 (DRq b) 0.861, 0.371 0.828. Core warm
+  chain 0.54 at 159k. T = 0.99 adversary at r = 0.36: train E 0.994 at 24k steps (UB(0.99) about to fail in the core too).
+- fanD (fans per K in Band D, T = 0.92): best fans 0.844 (r = 0.372), 0.875 (light r = 0.3705), 0.852 (light, T = 0.95) after 700–790
+  rounds — not blocked; P35 on track.
