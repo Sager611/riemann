@@ -1,27 +1,28 @@
 WORKING
-2026-12-02 12:20 UTC (date -u)
+2026-12-02 13:02 UTC (date -u)
 Node: type-3 crux (Open3, m = 3), r = 1/3. Goal (BRIEF): X-dependent 5-colouring rule with uniform margin T* < 1, or exact obstruction.
-Current lemma under test: CF (simplex fans) — every finite admissible crux set X has a simplex fan (apex c, rotation Q; cells =
-  argmax <x - c, Q v_i>, v_i a regular simplex) whose five cells all have X-diameter <= 0.95.  PREDICTION: true (best fans 0.82-0.90
-  on every hard instance, = optimum sqrt(2/3) on C15*).  STOP TRIGGER: an admissible X on which 2,000 random fans + Nelder-Mead from
-  the best 8 never go below 0.95 => record the fan barrier, switch to power diagrams (25 parameters).
+Orchestrator review 1218 (#1 action for open3b + cex4): test CF's 0.95 claim adversarially; attempt certification over its full space.
+Current lemma: CF0 (CENTRAL simplex fans, rotation only, 6 parameters) — every finite admissible crux set X (r = 1/3) has Q in O(4)
+  whose fan (cells argmax <x, Q v_i>, v_i regular simplex) has all cells of X-diameter <= 0.95.  (CF0 => CF => compact crux at r = 1/3
+  by the compactness principle; open3/CRUX_AFTER_X.md.)
+Evidence so far (NUMERICAL): best central fan <= 0.884 on every hard set (cex4 T* sets 0.872-0.903 attained exactly by fans; dcegar
+  stalls; C15* sqrt(2/3)); random Haar rotations are good with probability 0.25-0.96 at T = 0.95 (rot_measure.py: dc stalls 0.26/0.28,
+  completions 0.54/0.68, T* sets 0.63-0.82, Lemma X cex 0.96) and 0.48-0.96 at T = 0.97.  Exact orthant embeddings (a linear-algebra
+  shortcut: Gram matrix completely positive of cp-rank 5 => margin 1/5) FAIL already on C6 (orthant.py; max-min coordinate -0.134).
+Running (2 local jobs max): measure_adv.py — adversary that MINIMISES the measure of good central fans (greedy blocking of a fixed
+  2000-rotation Haar sample, targeted candidates).
+  PREDICTION P-M (written 13:02 UTC by date -u, before the runs): within 400 steps P_good(sample) drops below 0.02, but the best central fan of
+  the final set (20,000 fresh rotations + Nelder-Mead from the best 10) stays <= 0.94 (CF0 survives; a union-bound measure proof does
+  not).  FALSIFIER: best central fan > 0.95 on the final set => candidate fan barrier: exact set + box cover of O(4) by bad-pair
+  certificates.  STOP TRIGGER: 400 steps or P_good(sample) = 0 => evaluate, report, stop.
 Results (details BARRIERS.md, NOTES.md):
-- PROVED + CERTIFIED, fresh reviewer (statements and table correct; consequence wording repaired): BARRIERS.md, exact 15-point spherical
-  crux set C15* (Q(sqrt3)): (A) T* >= sqrt(2/3) = 0.8165 (two-triangle core); (B) fat-contact barrier: in every 5-split of C15* into
-  parts of diameter < 1 some contact is separated from one of its own crown points at distance 0.2989 — no rule keeping the
-  0.299-neighbourhood of each contact in that contact's part works, even for exact finite colourings; (C) quarter barrier: every
-  colouring of C15* that colours the nine crowns through one quarter-to-colour map has a pair at distance >= 0.9774 in a class —
-  S120 / Theorem R / TRI2-type quarter rules have slack < 2.26 % unless they abandon the quarter rule at distance 0.2989 from contacts.
-- NUMERICAL: largest beta5 of finite admissible sets found 0.841 (cex4 dcegar); annealing and greedy ascent stall at sqrt(2/3).
-- NUMERICAL: rigid families fail (RJ Pi-rotation blocked at 0.97; contact-aligned regular fans give 1.0 on C15*); full simplex fans
-  and power diagrams reach the optimum on C15* and 0.82-0.90 elsewhere (fan adversary: best fan stays <= 0.915).
-- PROVED (short, NOTES.md §4): blow-up polarity at contacts (compact spherical sets); exact meridian identity: y = cos(th) p + sin(th) R e,
-  z = cos(th') q + sin(th') R e' are diametral iff tan^2(th/2) + tan^2(th'/2) + 4 <e,e'> tan(th/2) tan(th'/2) = 0.
-Suggested NOGO line: "Quarter rules and contact blobs at the type-3 crux: exact spherical 15-point set C15* (Q(sqrt3)) — any 5-split
-  with parts of diameter < 1 separates a contact from one of its crowns (0.299 away); colouring the nine crowns by b-quarters forces
-  a pair >= 0.9774 in a class (slack < 2.26 %). open3b/BARRIERS.md, certified, reviewed."
-Files: BARRIERS.md, NOTES.md, crown_exact.py, c3b.py, cafan.py, fan_test.py, fan_adv.py, fan_struct.py, qmargin.py, qfat.py,
-  rj_adv.py, rj6_adv.py, anneal.py, b5ascent.py, t_*.py, out/ (npy, logs).
-Running: b5ascent.py from C15* (beta5 ascent).
-Next: (1) strong fan adversary seeded with C15*; (2) look for a provable fan lemma (structure: contact cells tilted toward the Pi-point
-  each contact is paired with); (3) post barriers to cex4 (crux/PAIR.md section open3b).
+- PROVED + CERTIFIED, fresh reviewer: BARRIERS.md, exact 15-point spherical crux set C15* (Q(sqrt3)): (A) T* >= sqrt(2/3);
+  (B) every 5-split into parts of diameter < 1 separates some contact from one of its own crowns (0.2989 away): fat contact cells fail;
+  (C) quarter rules (one b-quarter-to-colour map on the nine crowns) force a pair >= 0.9774: slack < 2.26 %.
+- NUMERICAL: rigid families fail (RJ Pi-rotation blocked at 0.97; contact-aligned regular fans 1.0 on C15*); fixed spherical rules are
+  near-critical (band graph [0.97, 1] on 2,000 random spherical points: SAT undecided in 600 s; sph_band.py).
+- PROVED (NOTES.md §4): blow-up polarity at contacts; meridian identity (y = cos(th) p + sin(th) R e, z = cos(th') q + sin(th') R e'
+  diametral iff u^2 + u'^2 + 4<e,e'> u u' = 0, u = tan(th/2)).
+Files: BARRIERS.md, NOTES.md, crown_exact.py, c3b.py, fan_*.py, cafan.py, central_fan.py, cfan_sph_adv.py, ffam_adv.py, rot_measure.py,
+  measure_adv.py, orthant.py, sph_band.py, core.py, d4test.py, anneal.py, b5ascent.py, rj*_adv.py, q*.py, out/.
+Next: (1) P-M runs; (2) structural lemmas for central fans (shell reduction, Petersen bad-pair zones) toward a measure/degree proof.

@@ -12,9 +12,10 @@ from slicelib import PR, kk, NV, zi, Gmat, psd_row
 from covlib import face_qp
 LMIN = Fr(183, 2000); LMAX = Fr(1, 4); D = Fr(qbuild.D_NUM, 2 ** qbuild.D_EXP); R0 = Fr(3, 8); R1 = Fr(759, 2000); H2 = Fr(1, 256)
 SMAX = Fr(92, 100)
-T0s, T1s = sys.argv[1], sys.argv[2]; T0, T1 = Fr(T0s), Fr(T1s); G = np.load(sys.argv[3]); I0, I1 = int(sys.argv[4]), int(sys.argv[5]); OUT = sys.argv[6]
-QD = qbuild.build(T0s, T1s, G); C_int, _ = qbuild.int_dirs()
-BETA = [Fr(float(v)) for v in QD['b'][:len(C_int)]]; RHO = Fr(QD['bounds'][10][1])
+if __name__ == '__main__':
+    T0s, T1s = sys.argv[1], sys.argv[2]; T0, T1 = Fr(T0s), Fr(T1s); G = np.load(sys.argv[3]); I0, I1 = int(sys.argv[4]), int(sys.argv[5]); OUT = sys.argv[6]
+    QD = qbuild.build(T0s, T1s, G); C_int, _ = qbuild.int_dirs()
+    BETA = [Fr(float(v)) for v in QD['b'][:len(C_int)]]; RHO = Fr(QD['bounds'][10][1])
 def boxes_exact(w):
     """sorted lambda boxes on the grid of width w (exact), same enumeration as covlib.sorted_boxes."""
     out = []; g0 = math.floor(LMIN / w); gmax = math.ceil(LMAX / w)
@@ -131,8 +132,10 @@ def gen_cuts(v, ub, cuts):
         if min(mq) < 0: continue
         cuts.append(('eta', (m, mq))); added += 1
     return added
-boxes = boxes_exact(Fr(1, 128))
-with open(OUT, 'a') as f:
+if __name__ != '__main__': pass
+else:
+  boxes = boxes_exact(Fr(1, 128))
+  with open(OUT, 'a') as f:
     for bi in range(I0, min(I1, len(boxes))):
         t0 = time.time(); blo, bhi = boxes[bi]
         lb = [Fr(0)] * 10 + [R0] + list(blo); ub = [SMAX] * 10 + [R1] + list(bhi); lb[0] = max(lb[0], T0); ub[0] = min(ub[0], T1)
@@ -171,6 +174,7 @@ with open(OUT, 'a') as f:
             c = [Fr(0)] * NV; c[10] = Fr(1); st, val = solve(c, gen=True)
             if st == 'val' and val > RHO: status = 'FAIL rho'
         f.write(json.dumps({'i': bi, 'status': status, 'worst_slack': worst, 'nlp': nlp, 'ncuts': len(cuts), 't': round(time.time() - t0, 2)}) + '\n'); f.flush()
+
 
 
 

@@ -1,0 +1,6 @@
+confs/drp_0.3705.json 4 300
+confs/drp15_0.3705.json 4 300
+confs/drp_0.371.json 4 300
+confs/drp15_0.371.json 4 300
+confs/drp_0.373.json 4 300
+confs/drp15_0.373.json 4 300

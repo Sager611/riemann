@@ -1,0 +1,4 @@
+{"i": 864, "status": "empty", "worst_slack": -1.0, "ncuts": 0, "t": 0.01}
+{"i": 865, "status": "ok", "worst_slack": -1.0051727294921874e-05, "ncuts": 41, "t": 0.61}
+{"i": 866, "status": "ok", "worst_slack": -1.0051727294921874e-05, "ncuts": 131, "t": 1.02}
+{"i": 867, "status": "ok", "worst_slack": -1.0051727294921874e-05, "ncuts": 150, "t": 1.15}

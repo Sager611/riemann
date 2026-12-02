@@ -15,8 +15,9 @@ the five points and the weights D_a/4 (affine in s).  The vertex set {0, D e_k} 
 cell 0 covers every cell (as in P7Pow).  Every x in K lies in the cell of argmin_a(|x - p_a|^2 - D_a/4) and in all B(p_b, 1).  QED
 Hence a five-contact K with sum s <= D splits (any r).  Remaining region: **R' = DR* ∩ {sum s > D}.**
 
-## 2. Labelling and valid relations (proved)
+## 2. Labelling and valid relations (proved; for every K in R' = DR(r) ∩ {sum s > D}, 3/8 < r < 0.3795)
 Label the contacts so that lam_0 <= lam_1 <= ... <= lam_4 (sorted labelling; ties arbitrary).  Variables y = (s, r).
+(V1-V3, V5-V7 hold on all of DR(r); V4 holds on R' only — configurations with sum s <= D are handled by Lemma Delta.)
 - (V1) sum_{b != a} lam_b s_ab + 2r + lam_a = 1 for every a (R5_reduction R0(a)).
 - (V2) sum lam = 1; 183/2000 <= lam_a (DR); lam_a <= 1 - 2r < 1/4 (V1, s >= 0).
 - (V3) 3/8 < r < 0.3795.  (V4) sum s > D (R').  (V5) s_ab <= 1 - (1/16)^2/min(lam_a, lam_b)^2: eta_m <= lam_m |p_m - p_k| for k != m and

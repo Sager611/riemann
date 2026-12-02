@@ -1,0 +1,4 @@
+confs/fr_0.31_0.1352.json cert/powall_fr031.json 4096 5/4 400000
+confs/fr_0.32_0.1374.json cert/powall_fr032.json 4096 5/4 400000
+confs/fr_0.345_0.1428.json cert/powall_fr0345.json 4096 5/4 400000
+confs/fr_0.305_0.1341.json cert/powall_fr0305.json 4096 5/4 400000

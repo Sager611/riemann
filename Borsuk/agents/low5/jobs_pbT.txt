@@ -1,0 +1,4 @@
+conf_bulk0333.json 0.98 aws/pbT_b0333_098.json 250
+conf_bulk0333.json 0.95 aws/pbT_b0333_095.json 250
+conf_nearreg0333.json 0.98 aws/pbT_nr0333_098.json 250
+conf_nearreg0333.json 0.95 aws/pbT_nr0333_095.json 250

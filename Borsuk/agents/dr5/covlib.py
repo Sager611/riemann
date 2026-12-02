@@ -4,7 +4,18 @@ import sys
 sys.path.insert(0, 'Borsuk/agents/dr5')
 import slicelib
 from slicelib import PR, kk, NV, LMIN, LMAX
-def face_qp(qm, QT):
+def face_qp(qm, QT, iters=60):
+    """approx min over mu in the simplex of f(mu) = mu.qm - 1/2 mu' QT mu (Frank-Wolfe, exact line search); any mu gives a valid cut."""
+    mu = np.zeros(4); mu[int(np.argmin(qm))] = 1.0
+    for it in range(iters):
+        g = qm - QT @ mu; j = int(np.argmin(g)); dvec = -mu.copy(); dvec[j] += 1.0
+        gd = g @ dvec
+        if gd > -1e-13: break
+        curv = -dvec @ QT @ dvec
+        t = 1.0 if curv <= 0 else min(1.0, -gd / curv)
+        mu = mu + t * dvec
+    return float(mu @ qm - 0.5 * mu @ QT @ mu), mu
+def face_qp_exact(qm, QT):
     """min over mu in the simplex of f(mu) = mu.qm - 1/2 mu' QT mu by face enumeration (any mu gives a valid cut)."""
     best = (np.inf, None)
     for mask in range(1, 16):
@@ -52,4 +63,5 @@ def sorted_boxes(w, LR=None):
                     if lo4 > hi4: continue
                     lo[4], hi[4] = lo4, hi4; boxes.append((lo, hi))
     return boxes
+
 

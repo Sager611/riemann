@@ -43,3 +43,15 @@ Fat cells are rare in one body: two points y_1 ≠ y_2 cannot both have their wh
 120°) in K (points of S_{y1} ∪ S_{y2} would be up to 120° + ∠(ŷ1, ŷ2) apart). A proof would bound the total "fatness" of the cells
 of a crux body and the measure of the rotations each fat cell blocks. Falsification target: a crux set whose fat cells block every
 rotation (adversary: aws/uadv_*).
+
+## U versus CF (open3b's simplex fans) — parked 2026-12-02 12:45 UTC (orchestrator review 1218)
+CF colours positions: x ↦ argmax_i ⟨x − c, Qv_i⟩ (apex c ∈ ℝ⁴, rotation Q; 10 parameters) and asks for a uniform diameter margin
+(every class of X has diameter ≤ 0.95). U colours normal cones: y ↦ some k with N(y) (for finite X: hull of ŷ and the partner
+directions) inside U_k(Q) = {u : d(u, QT_k) < d(−u, QT_k)} (no apex; 6 parameters) and is margin-free: it only excludes monochromatic
+pairs at distance exactly 1 (pairs at 0.99 are allowed), and for compact bodies it gives a split through Proposition N without a
+controlled margin. Neither implies the other: a U-success gives no bound ≤ 0.95 on class diameters, and a CF-success (position cones)
+does not place each normal cone in one antipodal-free U_k (a cell meeting all five sets {d(u, QT_k) ≥ d(−u, QT_k)} fails U whatever its
+position). Shared ingredient: a rotated regular simplex; for circumsphere points and apex 0 both look at the cell of ŷ. Since the
+compactness principle needs uniform margins, CF is the route to settlement; U is parked (reopen trigger: a uniform-margin version,
+e.g. U-classes of diameter ≤ 1 − μ, or a proof that a U-rotation exists for every body of a regime). Last U evidence: the spherical
+fat-cell adversary (uadv.py, 6 AWS chains, 1,000 rotations each) STALLED with 87–96 % of rotations still good.

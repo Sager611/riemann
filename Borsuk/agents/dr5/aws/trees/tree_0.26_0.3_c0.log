@@ -6,3 +6,8 @@
   gw = eps/2 + (2*Ew - 2*tc*eps)/(4*Tp); dT = -quad/(4*Tp*Tp)
 /home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:69: RuntimeWarning: divide by zero encountered in scalar divide
   J.append(np.r_[gw - c, -2*gw + 1 + dT, 1 + dT, (-2*we + 8*tc*r)/(4*Tp) + dT])
+  leaves 200 fails 0 worst -0.00012 h 0.25
+/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:69: RuntimeWarning: invalid value encountered in add
+  J.append(np.r_[gw - c, -2*gw + 1 + dT, 1 + dT, (-2*we + 8*tc*r)/(4*Tp) + dT])
+  leaves 400 fails 0 worst -0.00012 h 0.25
+{"cell": 0, "leaves": 522, "fails": 0, "worst": -0.00012322580690829477, "t": 514.399486541748, "nY": 12, "npsd": 1113, "slice": [0.26, 0.3], "rule": [0.28662109375, 0.2607421875, 0.0439453125, 0.029296875, -0.0634765625]}

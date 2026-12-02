@@ -1,11 +1,13 @@
 WORKING
-2026-12-02 11:48 UTC (date -u)
-Node: n = 4 middle band, normal-space (fitting-cover) approach; type-3 crux (m = 3, r = 1/3) first.
-Results so far:
-- FIXED_FAMILY.md (Lemmas 1–3, Cor. 4: PROVED, reviewer NO GAPS): a fixed normal family exists ⟺ closed 5-colouring of Ω₃′ without parallel-chord conflicts; implies β₅(Ω₃′) < 1 — fixed normal families are dominated by fixed position rules. Computation (12 AWS CEGAR chains, 3,000–4,900 points; cex4's 6,000-point far sets): no UNSAT, no stall ⇒ budget-exhausted; prediction "UNSAT ≤ 3,000 points" NOT confirmed. The question is as hard as β₅(Ω₃′) < 1 (cex4: β₅ ∈ [0.99, 1.01)).
-- STRUCTURE.md: Lemma AC (aligned corners), Proposition C (diametral singular pairs meet at extreme points of both cells), Lemma U (uniform u.s.c. near contacts), Theorem LW (lens-pair separation with any closed cover; strengthens crux3 Theorem L), Proposition NC (contact-cap family: cells within 65.9° of a contact direction always fit) — proofs written, reviewer pending.
-- NEW LEAD U_RULE.md: the maximal antipodal-free family U_k = {x : d(x,T_k) < d(−x,T_k)} of a rotated regular simplex. K splits if one rotation fits all cells. NUMERICAL: colours every known hard finite crux set (open3's Lemma X counterexample 435 pts, cex4's T*, dense3b, hexblock, dcegar stalls) for 88–100 % of random rotations, also with maximal (completion-proof) cells. Cells fail only if fat near Petersen points (caps: 0.13 % at 26°, 7 % at 30°; 60° arcs 0.3 %).
-Prediction (written 11:48 UTC, before the adversary run): an adversarial finite crux set blocking all rotations of the U-rule needs ≥ 20 fat cells and is NOT found by a CEGAR adversary within 3 h (P-U). Falsifier: an admissible set on which ≥ 500 random rotations + local search all fail. Stop trigger: 3 h AWS adversary without blocking ⇒ write the proof programme (fatness packing + bad-rotation measure).
-Running: AWS fixA/fixF chains (to finish, MAXN 6000 / 5 h).
-Files: FIXED_FAMILY.md, review_fixed_1.md, STRUCTURE.md, U_RULE.md, lensconf.c, fixed_test.py, cegar_fixed.py, conf_sat.py, exact_fixed.py, ufamily.py, urule.py, urule_batch.py, urule_pess.py, ubad.py, rho_star.py, rho_arc.py, chk_nc.py, sets/, aws/.
-Next: U-rule adversary (falsify), reviewer on STRUCTURE.md + U_RULE.md basics; then theory for Conjecture U.
+2026-12-02 12:59 UTC (date -u)
+Node (re-assigned by orchestrator after review 2026-12-02_1218): P2 — infinite singular closures of constant-width bodies in the
+Open3–Open5 regimes (structure of V̄; goal: a uniform-margin theorem or a reduction of infinite closures to finite ones, with crux SR/FS).
+Done before the re-assignment:
+- FIXED_FAMILY.md (PROVED, reviewer NO GAPS): fixed normal families ⟺ closed parallel-chord-free 5-colourings; they imply β₅(Ω₃′) < 1.
+  12 AWS CEGAR chains (fixA/fixF, final 4,203–5,465 points, two hit MAXN 6,000; aws/fixed_final.txt): all 5-colourable ⇒ budget-exhausted.
+- STRUCTURE.md (PROVED, reviewer NO GAPS after repair): Lemma AC, Proposition C, Lemma U, Theorem LW, Proposition NC.
+- U_RULE.md: U-rule PARKED (overlaps open3b's CF; U is margin-free, CF has a uniform 0.95 margin; neither implies the other — paragraph
+  "U versus CF"). Last U evidence: uadv2 (6 AWS chains) STALLED with 87–96 % of 1,000 rotations still good; s21 crashed. Stopped 12:35 UTC.
+  Prediction P-U survived only as "not falsified" (random-search failure proves nothing). Reopen trigger: a uniform-margin U-version.
+Now: P2 (SINGULAR.md, in progress).
+No AWS jobs running.

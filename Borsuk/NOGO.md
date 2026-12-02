@@ -47,6 +47,7 @@ One line per item: id — claim — evidence (round).
 - Fat-contact and quarter rules at the crux — C15* (15 exact points over ℚ(√3)): some contact is cut from a crown point at distance 0.2989 in every split; quarter-to-colour rules have slack < 2.26 % (proved + certified, reviewed) — agents/open3b/BARRIERS.md, R080.
 - Fixed normal-space families at the crux — exist only if β₅(Ω₃′) < 1, so they are dominated by fixed position rules (proved, reviewed) — agents/normal4/FIXED_FAMILY.md, R080.
 - Contact cells and fixed power weights β ∈ {0.15, 0.25, 0.35} in the five-contact bulk at R ≈ 1/3 — fail on the outer body (exact, two verifiers; a relaxation, not an admissible obstruction) — agents/low5/, R080.
+- Fixed rules at the four-contact crux (r = 1/3) — margin < 5.001 % (B95: 1,200 exact points, band graph [0.94999, 1] not 5-colourable, DRAT, independent re-check); X-dependent colourings of fixed sign classes (Lemmas SQ, SQ′) — false (K6, exact admissible set) — agents/crux3/, R081.
 
 ## Computational exclusion (exact integer arithmetic; branch-and-bound logs, not independently certified)
 - Q4 (part) — single Weyl orbits: every threshold in ℝ⁵ (94), ℝ⁶ (40) and ℝ⁷ (16), and 26 of 29 in ℝ⁸, has no subset needing n + 2 parts. Open in ℝ⁸: the E8 second shell at 120°, 104.48°, 90° — R055, R061.
@@ -81,3 +82,4 @@ One line per item: id — claim — evidence (round).
 - D1, D2 — larger unions and lattice ranges — R005, R043, R048, R049. Trigger: a structural prediction of an obstruction (review: no escalation by pool size).
 - Q6 (n = 5–8) — non-obtuse finite sets with χ ≥ n + 2 (90° class): pools exhaustively negative so far — R046, R054, R067. Trigger: a structural lemma, or a generator with dense orthogonality (sdc_gen.py running).
 - n = 8 continua — supersets and unions of ℂP² are dead (Lemma R). Trigger for deformations, other orbits, and projections of ℝP³: a construction that keeps a codimension-1 diametral relation in ℝ⁸ — R045, R046, R067.
+- U-rule (rotated-simplex family in normal space, normal4) — parked: neither implies nor is implied by CF; adversary stalls prove nothing; reopen on a uniform-margin U-version — agents/normal4/U_RULE.md, R081.

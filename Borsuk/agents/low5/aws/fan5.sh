@@ -1,0 +1,1 @@
+cd Borsuk/agents/low5 && bash run_jobs.sh jobs_fan5.txt aws/fan5.done 6 fan_cegar5.py

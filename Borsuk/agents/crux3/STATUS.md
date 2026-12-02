@@ -1,5 +1,5 @@
 WORKING
-2026-12-02 12:05 UTC (date -u)
+2026-12-02 12:30 UTC (date -u)
 Node: Open4 (m = 4, r ∈ [0.3, 0.369)). Scope (reviews 2026-12-02_0420, _0820): X-dependent, non-equivariant rules; test against exact
 compatible (diameter-1) adversaries; compact/uniform-margin bridge for every finite-only result; prediction + stop trigger first.
 crux4 := regular contacts q_i = ⅓(±1,±1,±1) (even), r = 1/3, Ω₄ = B̄(0,1/√3) ∩ ⋂B̄(q_i,1) ∩ {x4 ≤ ½}; admissible X: X ⊂ Ω₄, diam ≤ 1, q_i ∈ X.
@@ -32,6 +32,34 @@ CLAIMS (margin η on X: all monochromatic distances < 1 − η; reviews ≈10:40
   Anatomy: band obstructions are global (CaDiCaL cores 1,200 → 1,144) with more over-unit pairs than band edges; moving them to an
   admissible set fails at 0.95 (repair.py).
 
+ORCHESTRATOR (review 1218): only a quantitative margin valid over the FULL Open4 parameter space (degenerations, endpoints) counts;
+isolated configurations count only if they decide a threshold stated in advance. Upper bounds on a uniform margin are decided by ONE
+configuration in the regime; lower bounds need the whole space. THRESHOLDS STATED IN ADVANCE (2026-12-02 12:30 UTC):
+- Θ1 (fixed rules, uniform): is the uniform margin of per-configuration fixed rules over Open4 < 2.5 %? Decide by transporting crux's
+  certified type-3 band obstruction (2,203 exact points, band [0.9799, 1]) into an exact NEAR-DEGENERATE Open4 configuration (r = 1/3,
+  crux triangle tilted by δ, fourth contact next to a vertex, all weights > 0), points shrunk by 1 − κ. PREDICTION: YES (margin < 2.03 %).
+  Run (transport.py): δ = 10⁻⁴°, ε = 10⁻²°, κ = 1/1000 ⇒ exact weights (0.3234, 0.3333, 0.3333, 0.0099) — the weight → 0 degeneration;
+  exact checks passed locally (contacts on the sphere, pairwise ≤ 1, points strictly inside and within 1 of all four contacts);
+  band [0.9789, 1] (T′ ≤ 0.9799(1 − κ)) → kissat + drat-trim on AWS. A YES gives margin < 2.11 % (still decides Θ1 at 2.5 %).
+- Θ2 (any rules, Open4Fin): does Open4Fin(0.369, η) fail for η = 15 %, i.e. is there a finite Open4-regime set whose far graph at
+  t = 0.85 is not 5-colourable? Decide by an exact six-point clique (pairwise ≥ 0.85, diameter ≤ 1) plus contacts. PREDICTION: YES.
+  RESULT (clique6.py, numerical): six-point cliques reach only t = √(2/3) ≈ 0.8165 (two orthogonal unit triangles) ⇒ cliques cannot
+  decide Θ2. Second attempt (stated before compute): far graph of the greedy near-complete crux4 bodies (≈ 34k points, admissible,
+  constant-width-like; Theorem SR makes such bodies the natural worst case) at t = 0.85 — PREDICTION UNSAT (decides Θ2: YES), and
+  t = 0.88, 0.90 recorded (0.90 decides Θ3).
+  RESULT (2026-12-02 12:54 UTC): near-complete crux4 bodies are 5-colourable at t = 0.85 (s1) and 0.90 (s3): no decision; even a ROTATED SIMPLEX
+  FAN from the centre gives max monochromatic distance 0.834–0.848 on them (best of 3,000 rotations; median 0.92–0.93; fanY.py) —
+  random near-complete sets have ≥ 15 % margin, unlike fixed rules (< 3 %). Third attempt (stated before compute): adversarial
+  diameter-constrained CEGAR (cex4 dcegar.py, X-dependent re-colouring) at crux4, t = 0.85/0.88/0.90, and at the near-degenerate
+  configuration of Θ1, t = 0.85/0.90. PREDICTION: STALL everywhere (Θ2, Θ3 undecided; evidence T* < 0.85 at these configurations).
+  RESULT (2026-12-02 13:00 UTC, numerical, exact certificate next): dcegar UNSAT at t = 0.85 at crux4 (238 points, max distance ≤ 1 − 4·10⁻¹³) and
+  at the near-degenerate configuration (160 points); STALL at 0.88 and 0.90 ⇒ Θ2 YES pending the exact certificate (cert4u.py: exact
+  contacts, all pairwise distances ≤ 1, only the contacts on the sphere, far graph at T′ = 0.85 − 10⁻⁶ refuted by kissat + drat-trim).
+  Next (stated before compute): push the uniform X-dependent bound — dcegar at t = 0.86, 0.87 (crux4, near-degenerate) and t = 0.88
+  at the endpoint-side configurations regular r = 0.30 and short-edge r = 0.36. PREDICTION: UNSAT at 0.86 somewhere, nothing at 0.88.
+- Θ3: the same for η = 10 % (t = 0.90). PREDICTION: NOT decided by the deadline (no admissible 6-chromatic structure beyond cliques
+  is known; repair.py failed at 0.90).
+STOP: decide Θ1–Θ2 once each, record; no sweeps.
 RUNNING (AWS) + PREDICTIONS/TRIGGERS (written before compute)
 - WHERE IS THE DIFFICULTY (2026-12-02 12:11 UTC): band4 on the bulk only (ball radius R − 0.02, contacts kept) at crux4 and at the short-edge vertex
   r = 0.36, and on the sphere only at r = 0.36; T = 0.95, 0.97. PREDICTION: bulk COL at 0.97 at both; sphere-only r = 0.36 UNSAT at

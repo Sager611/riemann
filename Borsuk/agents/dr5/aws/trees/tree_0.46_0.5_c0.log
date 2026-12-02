@@ -1,0 +1,14 @@
+  leaves 200 fails 0 worst -0.00001 h 0.125
+/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:67: RuntimeWarning: divide by zero encountered in scalar divide
+  out.append(quad/(4*Tp) + we/2 - nu @ c + Th + t00)
+/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:68: RuntimeWarning: divide by zero encountered in divide
+  gw = eps/2 + (2*Ew - 2*tc*eps)/(4*Tp); dT = -quad/(4*Tp*Tp)
+/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:68: RuntimeWarning: divide by zero encountered in scalar divide
+  gw = eps/2 + (2*Ew - 2*tc*eps)/(4*Tp); dT = -quad/(4*Tp*Tp)
+/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:69: RuntimeWarning: invalid value encountered in add
+  J.append(np.r_[gw - c, -2*gw + 1 + dT, 1 + dT, (-2*we + 8*tc*r)/(4*Tp) + dT])
+/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:69: RuntimeWarning: divide by zero encountered in scalar divide
+  J.append(np.r_[gw - c, -2*gw + 1 + dT, 1 + dT, (-2*we + 8*tc*r)/(4*Tp) + dT])
+  leaves 400 fails 0 worst -0.00001 h 0.25
+  leaves 600 fails 0 worst -0.00001 h 0.125
+{"cell": 0, "leaves": 690, "fails": 0, "worst": -5.747490357310703e-06, "t": 606.8220884799957, "nY": 12, "npsd": 1128, "slice": [0.46, 0.5], "rule": [0.267333984375, 0.26416015625, -0.010009765625, 0.046875, -0.037841796875]}

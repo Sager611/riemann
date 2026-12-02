@@ -1,0 +1,6 @@
+conf_nearreg0333.json 0.95 300 1 aws/fc5_nr0333_095
+conf_bulk0333.json 0.95 300 1 aws/fc5_b0333_095
+conf_nearreg030.json 0.95 300 1 aws/fc5_nr030_095
+conf_fr037.json 0.95 300 1 aws/fc5_fr037_095
+conf_nearreg0333.json 0.97 300 2 aws/fc5_nr0333_097
+conf_nearreg030.json 0.97 300 2 aws/fc5_nr030_097

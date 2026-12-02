@@ -1,21 +1,17 @@
 WORKING
-2026-12-02 11:56 UTC (date -u)
-Claim (in progress): ExPowDR on DR*, 3/8 < r < 0.3795: every five-contact K in DR* splits by a power diagram of its contacts with an
-affine weight rule per s_01-slice; proof = Lemma Delta (P7Pow certificate) + 15-slice cover (lambda-box LP relaxations) + LP-method trees.
-Milestone (11:55): on all 13 rigorous slice polytopes Q_j computed so far, the LP-method value is negative in every sampled direction for all
-5 cells with per-slice tuned rules (worst -0.0106, slice s_01 in [0.74, 0.78]; typical worst cell -0.013..-0.03).  Pending: slices
-[0.50, 0.54] (cover chunk running) and [0.78, 0.92] (tuning).
-Results:
-- PROVED (reading of p7cert's P7Pow(0.3795, 1/4) certificate; reviewer pending): S2 (sum s <= D) is the only use of r >= r0, so the
-  certificate proves: ANY five points with pairwise distances <= 1 and sum_{a<b} s_ab <= D = 813717991676/2^40 = 0.74007... have powd:1/4
-  cells of diameter < 1.  Reduction: DR* -> R' = DR* ∩ {sum s > D}.
-- NUMERICAL (cover runs aws/cov7, float LP; exact re-check pending): with sorted lambda (lam_0 <= ... <= lam_4), R' ⊂ ∪_j Q_j, 15 slices of
-  s_01 = s(two lightest contacts) covering [0, 0.92]; per slice 8-546 feasible lambda-boxes of width 1/128 (of 1,911); s_01 <= 0.785.
-- Method: Q_j = {slice, sum s >= D, c.s <= beta_c (65 facet directions), r <= rho_j} + PSD cuts; rule (sorted labelling) heavy a:
-  W_a = BH D_a, light a in {0,1}: W_a = BL (D_0 + D_1)/2 + GL D_a + KAP s_01 + K0, tuned per slice; leaf claims = LPs over Q_j with
-  the RHS <d0,x>_E/|d0|_E bounded below by secant(sqrt n) + delta/sqrt(n_r) - c on 6 pieces of n (loss < 0.001).
-Next: trees for 75 (slice, cell) pairs on AWS; exact checker (re-solve LPs, verify safe dual bounds in Fractions); METHOD.md; reviewer.
-Prediction (11:56): trees <= 5,000 leaves each, all 75 complete with 0 failures; checker passes.  Stop trigger: any tree with failures at
-patch half-width 2^-9 after one rule re-tune -> split that slice in two; if still failing, report the slice as open.
-Files (Borsuk/agents/dr5/): STATUS.md, dr5lib.py, slicelib.py (relaxation), covlib.py, coverbb2.py (cover per box), cov_agg.py,
-slicetree.py (LP-method trees), slice_run.py, tune_rule.py, slice_pilot.sh, celldiam.c (numerical diameters), out/, aws/ (cov7, pilot).
+2026-12-02 12:59 UTC (date -u)
+Claim (in progress): ExPowDR holds on ALL of DR(r), 3/8 < r < 0.3795 (not only DR*): every five-contact K with lam_min >= 183/2000 and
+eta_m > 1/16 for all m splits by a power diagram of its contacts.  Proof = Lemma Delta (P7Pow certificate, sum s <= D) + 15-slice cover
+(sorted-lambda boxes, exact LP checks) + 75 LP-method direction trees (exact LP checks).  No sampled directions in the certificate: each
+tree covers the whole direction sphere (4 cube facets, SYM 1, as P7POW).  Uses neither the T4h' direct cover nor eta > H0(r) beyond 1/16.
+Status of the pieces:
+- Lemma Delta: PROVED (reading of P7Pow's certificate; reviewer pending).
+- Trees: 70/75 generated (0 failures, 520-1117 leaves each; slice [0, 0.26] running).  Exact checker tree_check.py: CERTIFICATE OK on a
+  test tree (slice [0.78, 0.92], cell 3, 956 leaves, worst exact bound -1.03e-5).  AWS runs of the 75 checks next.
+- Cover: exact checker running on AWS (cover_check2.py, 24 processes, all 15 x 1,911 boxes); 1 facet failure (5.9e-6) from an approximate
+  eta-cut QP, fixed in cover_check3.py (exact face QP + box splitting): passes.  Failures get a cover_check3 pass.
+Next: tree checks (AWS); LEAN_IFACE.md (Lean-checker interface, LEAN_CERT style); reviewer on METHOD.md; final summary.
+Prediction (12:59): all 75 tree checks and the cover check pass (possibly with box splitting); done by 2026-12-02 20:00 UTC.
+Stop trigger: any tree claim failing exactly -> regenerate that tree once on the verified Q_j; any cover box failing at depth 2 -> report.
+Files: METHOD.md (proof), STATUS.md, qbuild.py (Q_j), slicetree.py/slice_run.py (trees), tree_check.py, cover_check2/3.py, coverbb2.py,
+cov_agg.py, slicelib.py, covlib.py, tune_rule.py, rules_v1.json, aws/{cov7,trees,cc,pilot}/.

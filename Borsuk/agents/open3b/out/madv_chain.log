@@ -1,0 +1,4 @@
+step 290 n=386 no gain; P_good=0.0805
+final n 389 P_good(sample) 0.079 admissible True
+step 290 n=479 no gain; P_good=0.0690
+final n 479 P_good(sample) 0.069 admissible True

@@ -1,0 +1,43 @@
+start n=15 P_good=0.7990
+step 0 n=16 gain 2 P_good=0.7980
+step 10 n=25 no gain; P_good=0.7640
+step 20 n=35 gain 4 P_good=0.7295
+step 30 n=45 gain 3 P_good=0.6910
+step 40 n=55 gain 3 P_good=0.6605
+step 50 n=65 gain 1 P_good=0.6445
+step 60 n=72 gain 1 P_good=0.6275
+step 70 n=82 gain 8 P_good=0.6080
+step 80 n=91 gain 4 P_good=0.5980
+step 90 n=101 gain 1 P_good=0.5770
+step 100 n=110 gain 1 P_good=0.5670
+step 110 n=118 gain 1 P_good=0.5610
+step 120 n=127 gain 3 P_good=0.5535
+step 130 n=135 gain 2 P_good=0.5430
+step 140 n=143 gain 1 P_good=0.5385
+step 150 n=151 gain 1 P_good=0.5240
+step 160 n=155 no gain; P_good=0.5220
+step 170 n=162 no gain; P_good=0.5175
+step 180 n=170 gain 1 P_good=0.5105
+step 190 n=179 gain 2 P_good=0.4965
+step 200 n=187 gain 2 P_good=0.4920
+step 210 n=194 gain 1 P_good=0.4875
+step 220 n=199 gain 3 P_good=0.4830
+step 230 n=207 gain 3 P_good=0.4770
+step 240 n=213 gain 2 P_good=0.4720
+step 250 n=220 gain 3 P_good=0.4665
+step 260 n=228 gain 2 P_good=0.4595
+step 270 n=232 no gain; P_good=0.4565
+step 280 n=236 gain 1 P_good=0.4545
+step 290 n=242 no gain; P_good=0.4510
+step 300 n=250 gain 1 P_good=0.4445
+step 310 n=256 gain 2 P_good=0.4410
+step 320 n=260 gain 1 P_good=0.4380
+step 330 n=265 gain 2 P_good=0.4350
+step 340 n=270 no gain; P_good=0.4315
+step 350 n=274 gain 1 P_good=0.4295
+step 360 n=280 gain 1 P_good=0.4235
+step 370 n=287 gain 1 P_good=0.4190
+step 380 n=292 gain 1 P_good=0.4100
+step 390 n=296 no gain; P_good=0.4070
+final n 301 P_good(sample) 0.4035 admissible True
+memcap: peak 55 MB, rc 0, 38 s

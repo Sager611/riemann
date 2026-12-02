@@ -51,12 +51,25 @@ Numbers (snapnum.py, snapnum2.py; tables below for r ∈ [0.3, 3/8] unless state
   (not beyond: r = 0.27, d = 0.1 gives 0.741); d = 0.03, r = 1/3: ε* = 0.0216.
 - ε* increases with d and decreases with r on this range, so uniform cutoffs use the root at r = 0.3: with 𝒯 ≤ T₀, every K with
   dist(o, ∂Δ) < δ₀ splits, δ₀ = 0.1359 (T₀ = 0.90), 0.0684 (0.95), 0.0412 (0.97), 0.0138 (0.99).
-- **Complete reduction.** d ≤ R/4 gives ε* ≤ ε*(r, R/4) = 0.1007 (r = 0.3), 0.1049 (1/3), 0.1099 (3/8), 0.1104 (0.3795), max 0.1127
+- **Complete reduction (UNREACHABLE, see the degeneration test below).** d ≤ R/4 gives ε* ≤ ε*(r, R/4) = 0.1007 (r = 0.3), 0.1049 (1/3), 0.1099 (3/8), 0.1104 (0.3795), max 0.1127
   on [0.3, 0.4]. So: **if every compact diameter-1 set with a 3- or 4-contact representation and r_J ≥ 0.28125 admits a closed
   5-cover with parts of diameter ≤ 0.887, then every five-contact K with r ∈ [0.3, 0.4] splits** (all of Open5, including dr5's
   band). With a weaker margin T₀ only the "fat" residual {min_m λ_m h_m ≥ δ₀(T₀)} ⊂ {λ_min ≥ δ₀/(R + δ₀)} remains.
 - Same argument for four contacts (tetrahedron T ⊂ aff T ∋ o, d = dist(o, relbd T) ≤ R/3): Open4 reduces to 3-contact margins,
   completely if 3-contact sets have t ≤ 1 − ε*(r, R/3) (0.865 at r = 0.3, 0.860 at 1/3, 0.854 at 0.369; ρ ≥ 8r/9).
+
+## Degeneration test (orchestrator review 12:18): the complete reduction is UNREACHABLE — SNAP is a partial reduction
+- cex4 CERTIFIED (agents/cex4/out/tstar_r333_cert.json: 46-point admissible crux set, far graph at T = 0.9027929… not
+  5-colourable, kissat + drat-trim) a 3-contact set J with r_J = 1/3 and t(J) ≥ 0.902793. 𝒯 is non-increasing in ρ, so
+  𝒯(ρ) ≥ 0.902793 for every ρ ≤ 1/3. The complete reduction needs 𝒯(15r/16) ≤ 1 − ε*(r, √r/4) = 0.8993 (r = 0.3), 0.8951 (1/3),
+  0.8924 (0.3556); since 15r/16 ≤ 1/3 for r ≤ 0.3556, it FAILS on [0.3, 0.3556] (and above 0.3556 it would need unknown
+  four-contact margins ≤ 0.890 at r_J ≥ 15r/16 > 1/3, far below what any present rule gives: T4's cells ≈ 0.993; central cones
+  √(10ρ/3) = 0.968 at ρ = 0.28125). Likewise Open4 → Open3 complete (needs ≤ 0.854–0.865) fails.
+- Even in the best case 𝒯 = 0.902793 (only a lower bound), SNAP covers only d < 0.132 (r = 0.3) … 0.136 (r = 3/8)
+  (snapnum3.py), leaving every fat configuration d ∈ [0.132, √r/4] (near-regular simplices) — exactly where the frontier
+  numerics put the hardest five-contact bodies. With realistic margins the covered boundary is thinner (δ₀ = 0.0684 at 𝒯 = 0.95).
+- **Status:** SNAP is a partial reduction — the light-contact boundary only — conditional on Open3/Open4 being proved with an
+  explicit margin. The fat bulk of Open5 is a genuine, independent obligation.
 
 ## Reading
 - 𝒯(ρ) < 1 for every ρ > 1/4 follows by compactness from Open3 ∧ Open4(0.369) ∧ T4Rule(0.369) ∧ low regime ∧ Theorem T

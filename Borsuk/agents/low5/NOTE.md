@@ -5,12 +5,12 @@ verifier), NUMERICAL. Notation: K compact, diam K = 1, smallest ball B̄(o, √r
 Δ = conv{p_a}, d = dist(o, ∂Δ) = min_m λ_m h_m (h_m = height of Δ at p_m), Ω₅ = B̄(o, √r) ∩ ⋂ B̄(p_a, 1).
 
 ## Short answer
-1. **The light-contact boundary is not a new obligation (PROVED, SNAP.md).** A homothety of ratio 1 − ε* with
+1. **The light-contact boundary is not a new obligation (PROVED, SNAP.md) — but SNAP is only a PARTIAL reduction.** A homothety of ratio 1 − ε* with
    ε* = (d + R − √(r − d²))/(R + d + √(1 − r + d²)) ≈ 0.72 d maps K into a 3-/4-contact set. So K splits whenever
-   ε* < 1 − 𝒯, 𝒯 = best-cover margin of 3-/4-contact sets. Since d ≤ R λ_min/(1 − λ_min) ≤ √r/4, **all of Open5 (r ∈ [0.3, 0.4])
-   follows from a uniform margin 0.887 for 3-/4-contact sets**; with any margin T₀ < 1 only the fat residual
-   {d ≥ δ₀(T₀)} remains (δ₀ = 0.1359 / 0.0684 / 0.0412 for T₀ = 0.90 / 0.95 / 0.97). The same lemma reduces Open4 to Open3
-   (complete at a 3-contact margin 0.854).
+   ε* < 1 − 𝒯, 𝒯 = best-cover margin of 3-/4-contact sets; d ≤ √r λ_min/(1 − λ_min) ≤ √r/4. A complete reduction would need
+   𝒯 ≤ 0.887–0.899, but cex4's certified crux set (t ≥ 0.902793, r = 1/3) gives 𝒯(ρ) ≥ 0.9028 for ρ ≤ 1/3: **unreachable**.
+   SNAP covers only the light-contact boundary d < δ₀(𝒯) (≤ 0.132–0.136 even if 𝒯 = 0.9028; 0.068 at 𝒯 = 0.95); the fat
+   bulk d ≥ δ₀ (near-regular simplices up to √r/4) is an independent obligation.
 2. **Below r ≈ 0.37 no contact-determined convex rule splits the five-contact bodies, not even near-regular ones.**
    CERTIFIED: at six rational configurations (r = 3/10⁺, 1/3 twice incl. near-regular λ ∈ [0.196, 0.202], 0.355, 0.36, 0.37) every
    weight vector w leaves a unit pair of an admissible 7-point set in one closed power cell of the contacts (POWCERT.md): the

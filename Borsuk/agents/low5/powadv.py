@@ -9,6 +9,8 @@ from fd import cells_diam2
 from frontier import dist_boundary, feasible, project
 from scipy.optimize import minimize
 r = float(sys.argv[1]); d0 = float(sys.argv[2]); steps = int(sys.argv[3]); seed = int(sys.argv[4])
+import frontier
+if len(sys.argv) > 5: frontier.REGION = sys.argv[5]
 rng = np.random.default_rng(seed); R = math.sqrt(r); U = simplex_dirs(); t0 = time.time()
 def best_power(P, w0, fev=160):
     dirs = [[] for _ in range(5)]

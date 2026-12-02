@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-12-02 12:26
+UTC: 2026-12-02 13:02
 Node: n = 4 open rows of Borsuk/LEDGER.md, each ⟺ a uniform-margin finite statement: Open3 (open3b rule CF + cex4 adversary), infinite singular closures P2 (normal4), Open4 (crux3), Open5 (dr5 on DR*, low5 on [0.3, 3/8] + SNAP); n = 5–8 non-index hedge (eqtop).
-Last round: R080 (Paley mechanism excluded n = 5–8; crux margin ≥ 0.9028; C15* barriers; SNAP)
+Last round: R081 (Lean finite-margin bridge open_m_of_fin; B95/K6 at the four-contact crux; singular-set structure)
 Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, cex4, normal4, crux3, dr5, low5, eqtop. Orchestrator: integrate into rounds and LEDGER.md; review every 4 h (next ≈16:13 UTC); AWS box borsuk-n8 for agent jobs.
 
 ## Decisions
@@ -62,3 +62,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3
 - 2026-12-02 08:24 Review reviews/2026-12-02_0820.md adopted: Open3 proof lead restored (new agent open3; crux DONE), crux3 → non-equivariant X-dependent Open4 rules, p7cert → prove/falsify PowDR, graph → n = 5–7 hedge, lean6 → by-type assembly with P7Pow (0.3795); compact-bridge rule in agents/COMMON.md; LEDGER trust levels. Closed: crux, lean4.
 - 2026-12-02 09:56 R079 integrated. Closed DONE agents p7cert, lean6, open3; launched open3b (Open3 uniform-margin rule), normal4 (fitting covers in normal space), dr5 (certify ExPowDR on DR*, AWS ≤ 12 h) and low5 (five contacts, r ∈ [0.3, 3/8]) to keep 7 agents on disjoint nodes. native_decide: accepted for now as "Lean (native_decide)", separate trust level in LEDGER; a kernel-checked replacement is a later bridge.
 - 2026-12-02 12:26 Review reviews/2026-12-02_1218.md adopted: STOP T* record chasing (cex4 → decision thresholds CF 0.95, SNAP 0.887), pool enlargement (already stopped), isolated certifications; START uniform margins incl. degenerations/endpoints (COMMON.md), infinite singular closures (normal4 refocused from the U-rule, which overlaps open3b's CF), one non-index n = 5–8 mechanism (new agent eqtop; graph DONE and closed); CHANGE scope words (COMMON.md), digest lists closed agents separately, n8/Q7 overclaim and TRI2 optimism corrected. dr5: rigorous direction coverage + Lean interface; low5: test SNAP's 0.887 threshold before elaborating. R080 integrated.
+- 2026-12-02 13:02 R081 integrated (crux3 Lean FiniteMargin, B95, K6; normal4 STRUCTURE, U-rule parked). Plan: if dr5 certifies ExPowDR on DR (predicted 20:00 UTC), its freed slot goes to a Lean agent for the Open5 top band (Lemmas R, R′, P, T4h, T4h′, M5 + dr5 certificates), turning Open5(0.3795) into Open5(3/8) in Lean.

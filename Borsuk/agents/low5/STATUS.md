@@ -77,3 +77,37 @@ Prediction and stop trigger (before AWS frontierDRp: 72 runs, fixed rules on the
 DR′(r) = {λ_min > λ*(r), η_m > max(H_a, H_b)(r) ∀m}, r ∈ {0.3705, …, 0.375}):
 - P9: fixed powd rules fail on DR′(r) for r ≤ 0.374 (as p7cert saw at 0.372/0.374); best power diagrams fail at least at
   r = 0.371–0.372 (60%). Stop: one pass + powopt5 on the worst configuration per r + powcert5 where > 1.
+
+Update (date -u 12:25 UTC) — orchestrator review 12:18 (degeneration test):
+- ANSWER: the complete reduction is UNREACHABLE. cex4's CERTIFIED 46-point crux set (t ≥ 0.902793 at r = 1/3, 3-contact
+  representation) gives 𝒯(ρ) ≥ 0.9028 for all ρ ≤ 1/3, while the complete reduction needs 𝒯(15r/16) ≤ 0.899–0.892 (fails on
+  [0.3, 0.3556]; above, it would need unknown 4-contact margins ≤ 0.890; T4 ≈ 0.993, cones 0.968 at ρ = 0.28125).
+  Best case (𝒯 = 0.9028) SNAP covers d < 0.132–0.136; fat configurations up to √r/4 = 0.137–0.153 remain. SNAP = partial
+  reduction (light-contact boundary only). SNAP.md and NOTE.md updated. Returning to the Open5 bulk.
+- Bulk, next (prediction before compute): P10 — K-dependent simplex fans (rotation + apex chosen per finite K, as open3b's
+  Lemma CF for the crux) keep a uniform margin on admissible five-contact sets at the PowAll configurations: a fan CEGAR
+  (attacker adds admissible points, defender optimises fans) STALLS at T = 0.95 within 300 rounds at r ≈ 1/3 and r = 3/10⁺
+  (70%). Falsifier: BLOCKED at 0.95 confirmed by a 30,000-fan re-search. Stop: 4 runs × ≤ 300 rounds (AWS), then report.
+
+Update (date -u 12:45 UTC):
+- NUMERICAL (fan_cegar5.py, aws/fc5_*.jsonl): P10 HOLDS — K-dependent simplex fans (rotation + apex per finite K) on admissible
+  five-contact sets built by the attacker (300 rounds, 305 points) at the PowAll configurations: best fan 0.831–0.860 (T = 0.95 and
+  0.97 runs), plateau ≈ 0.85 from round ≈ 150. So where every configuration-dependent power diagram fails (certified), set-dependent
+  fans keep ≈ 14 % room — the X-dependent rule family of open3b's Lemma CF (crux) also fits Open5's bulk. Compact bridge for any
+  uniform-margin finite statement: ε-net + closed thickening (crux3's UM bridge).
+- Prediction and stop trigger (before AWS fan5L: 6 configurations × T = 0.92 × 1500 rounds): P11 — best fan stays ≤ 0.90 on all six
+  (75%). Falsifier: BLOCKED at 0.92 (30,000-fan confirmation). Stop: 1500 rounds or 6 h.
+- Prediction and stop trigger (before AWS pbT: level-T CEGAR for K-dependent power diagrams, T ∈ {0.95, 0.98}, two configurations,
+  ≤ 250 iterations): P12 — BLOCKED at T = 0.95 (an admissible K on which every power diagram of the contacts, weights chosen after seeing
+  K, has a part with a pair ≥ 0.95) within 250 iterations at both configurations (55%); i.e. X-dependent power diagrams have < 5 % room
+  where fans have ≈ 14 %. Stop: 250 iterations or 8 h.
+
+Update (date -u 13:05 UTC):
+- NUMERICAL (fan5L, 1500-round fan CEGAR, still running except b0333): P11 FALSIFIED at the bulk configuration — K-dependent fans
+  BLOCKED at T = 0.92 by a 610-point admissible set (aws/fc5L_b0333_X.npy; 30,000-fan confirmation 0.92008). Its far graph is
+  5-colourable at 0.88 and not at 0.85 (tfar.py): t(X) ∈ [0.85, 0.88), so fans lose ≈ 4 % to the best partition there. Other
+  configurations at round ≈ 720: best fans 0.877–0.904 and still creeping up.
+- NUMERICAL (pbT): K-dependent power diagrams at level T = 0.95 nearly blocked (MILP t* = 9.4·10⁻⁵ at 161 points, then STUCK) —
+  power diagrams have < 5 % room on adversarial sets, fans ≈ 8 %.
+- NUMERICAL (powopt2): the ExPow-failing DR′ configurations at r = 0.3705/0.371 are covered by Lemma P instance (c) (my DRp region
+  omitted (c) and the direct T4h′ cover); corrected region DRq running (aws/frontierDRq.jsonl, powadvq.jsonl).

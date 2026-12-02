@@ -1,0 +1,19 @@
+0
+uadv_s21.out
+                               ^^^^^^^^^^^^^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+uadv_s22.out
+round 9: fatten point 4 (+3 partners) kills 1, good left 958, points 30, t=268s
+round 10: no gadget kills any of 958 good rotations -> STALL
+uadv_s23.out
+round 17: fatten point 74 (+4 partners) kills 1, good left 887, points 124, t=511s
+round 18: no gadget kills any of 887 good rotations -> STALL
+uadv_s24.out
+round 31: fatten point 11 (+5 partners) kills 1, good left 868, points 137, t=865s
+round 32: no gadget kills any of 868 good rotations -> STALL
+uadv_s25.out
+round 16: fatten point 27 (+4 partners) kills 2, good left 930, points 67, t=446s
+round 17: no gadget kills any of 930 good rotations -> STALL
+uadv_s26.out
+round 22: fatten point 41 (+6 partners) kills 1, good left 878, points 134, t=717s
+round 23: no gadget kills any of 878 good rotations -> STALL
