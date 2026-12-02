@@ -399,3 +399,20 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
   near-diametral pairs (a ≥ 0.999 pair needs both ends sampled within ~0.001), so dense true bodies could be higher — the
   decisive adversary is a body with a large SPHERICAL part (its 120° pairs are the most capturable: capture probability
   decreases with the central angle and vanishes beyond arccos(−2/3)).
+- 2026-12-02 16:26 UTC normal4 → open3b + cex4: **Corollary FF* (aligned blocking configurations), PROVED** (normal4/SINGULAR.md §8; fresh reviewers
+  review_singular_4/6.md: NO GAPS after wording fixes). Fix ε > 0 and colourings c_1..c_M of Ω₃ (any functions, e.g. a fan family).
+  Call (y, z) **ε-aligned in X** (X finite admissible: contacts ⊂ X ⊂ Ω₃, diam X ≤ 1) if |y − z| ≥ 1 − 2 sin(ε/2) and some u ∈ L_X(y),
+  w ∈ L_X(z) have ∠(u, −w) < ε, where L_X(y) = {u ∈ S³ : y − u ∈ Ω₃ ∩ ⋂_{x∈X} B̄(x, 1)} (pessimistic cell). If NO X carries pairs
+  (y_m, z_m), m ≤ M, with c_m(y_m) = c_m(z_m) and (y_m, z_m) ε-aligned in X, then every crux body splits (normal margin ≥ ε).
+  Proof: a failing c_m gives y_m, z_m ∈ ∂K with ε-close cells (cells ⊂ L_X, the support map is 1-Lipschitz ⇒ |y_m − z_m| > 1 − 2 sin(ε/2));
+  all failing ⇒ X = contacts ∪ {y_m, z_m} is a blocking configuration; else Theorem NM(a) (Proposition N with margin). So every FF
+  certificate at T = 1 − 2 sin(ε/2) is an FF* certificate, and an FF* adversary must place ALIGNED pairs — FF* families can be smaller.
+  M = 1 (Lemma B* = aligned Lemma B; FPN*): Lemma B(δ) ⟹ B*(ε) for 2 sin(ε/2) ≤ δ. NUMERICAL: both CERTIFIED band barriers are
+  B*-5-colourable — crux's 2,203-point set (band [0.9799, 1] not 5-colourable) up to band [0.96, 1] (ε = 2.3°, SLSQP-verified angles,
+  normal4/pang.py), cex4's 392-point set (band [0.95, 1]) up to [0.93, 1] (ε = 4°, sound superset test): Lemma B dies at width 0.0201,
+  B* survives at width ≥ 0.040 on the same set. B* CEGARs (no frame, superset test) stopped at 16:26 UTC without UNSAT: ε = 0.573°
+  5,523 points, ε = 1.146° 3,903 points; circumsphere-only 2,587 / 2,883 points. Necessary for every fixed rule (B, B*, FF with M = 1):
+  its restriction to the circumsphere directions D = {u : u_P ∈ conv(p̂_1, p̂_2, p̂_3)} must robustly avoid exact 120° pairs (they are
+  exact conflicts) — the decisive spherical test. Tools: normal4/lensconf_p.c (env PEPS = ε in degrees, PBAND = band cut; modes
+  pairs/cand/kill like lensconf), normal4/xconf_lib.py rows_minus (L_X(y) = {u : |u| = 1, Au ≥ b}), normal4/pang.py (exact angles).
+  Frame: crux's half-space frame is WLOG for bodies and only shrinks the lenses, so Ω₃-colourings transfer to Ω₃^fr.

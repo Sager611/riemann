@@ -1,0 +1,1 @@
+cd Borsuk/agents/low5 && bash run_jobs.sh jobs_bandsat.txt aws/bandsat.jsonl 6 bandsat.py

@@ -1,1 +1,3 @@
 {"start": true, "M": 36, "T": 0.999, "cand_min": 210, "cand_max": 736, "sec": 32.3}
+{"all_fans_blocking_among_candidates": false, "lazy": 21470189, "sec": 2091.5}
+{"solver_core": 36, "sec": 2091.5}

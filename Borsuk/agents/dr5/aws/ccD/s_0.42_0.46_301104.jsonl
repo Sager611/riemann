@@ -37,3 +37,12 @@
 {"i": 1140, "status": "empty", "worst_slack": -1.0, "ncuts": 0, "t": 0.01}
 {"i": 1141, "status": "ok", "worst_slack": -1.0051727294921874e-05, "ncuts": 2100, "t": 24.28}
 {"i": 1142, "status": "ok", "worst_slack": -1.0051727294921874e-05, "ncuts": 1304, "t": 11.81}
+{"i": 1143, "status": "ok", "worst_slack": -1.0051727294921874e-05, "ncuts": 1329, "t": 12.37}
+{"i": 1144, "status": "ok", "worst_slack": -1.0051727294921874e-05, "ncuts": 1378, "t": 12.77}
+{"i": 1145, "status": "empty", "worst_slack": -1.0, "ncuts": 0, "t": 0.01}
+{"i": 1146, "status": "ok", "worst_slack": -1.0051727294921874e-05, "ncuts": 754, "t": 5.49}
+{"i": 1147, "status": "ok", "worst_slack": -1.0051727294921874e-05, "ncuts": 681, "t": 4.83}
+{"i": 1148, "status": "ok", "worst_slack": -1.0051727294921874e-05, "ncuts": 1078, "t": 9.0}
+{"i": 1149, "status": "ok", "worst_slack": -1.0051727294921874e-05, "ncuts": 557, "t": 3.88}
+{"i": 1150, "status": "ok", "worst_slack": -1.0051727294921874e-05, "ncuts": 634, "t": 4.43}
+{"i": 1151, "status": "ok", "worst_slack": -1.0051727294921874e-05, "ncuts": 1017, "t": 8.57}

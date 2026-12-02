@@ -1,0 +1,1 @@
+pkill -f "cegar_fixed.py" ; pkill -f "xadv.py"; pkill -f "xang.py"; pkill -f "pang.py"; pkill -f "saturate.py"; pkill -f "fpnstar.py"; sleep 1; pgrep -fc "python.*(cegar_fixed|xadv|xang|pang|saturate|fpnstar)" > Borsuk/agents/normal4/aws/stopall.txt; cd Borsuk/agents/normal4 && cp Borsuk_n4_*.npy aws/ 2>/dev/null; true

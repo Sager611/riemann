@@ -35,3 +35,10 @@ iter 31: fake set 857 boxes; best escape fan box-badness 96.97 deg (need < 119.8
 iter 32: fake set 3540 boxes; best escape fan box-badness 112.79 deg (need < 119.80); fans 52; lazy 70081476; 7148.2s
 iter 33: fake set 2027 boxes; best escape fan box-badness 106.92 deg (need < 119.80); fans 53; lazy 70081476; 7235.6s
 iter 34: fake set 2910 boxes; best escape fan box-badness 112.71 deg (need < 119.80); fans 54; lazy 70081476; 7457.2s
+iter 35: fake set 4450 boxes; best escape fan box-badness 114.21 deg (need < 119.80); fans 55; lazy 70081476; 7957.2s
+iter 36: fake set 1219 boxes; best escape fan box-badness 109.33 deg (need < 119.80); fans 56; lazy 70081476; 7985.8s
+iter 37: fake set 2696 boxes; best escape fan box-badness 108.32 deg (need < 119.80); fans 57; lazy 70081476; 8174.4s
+iter 38: fake set 1275 boxes; best escape fan box-badness 112.34 deg (need < 119.80); fans 58; lazy 70081476; 8203.8s
+iter 39: fake set 1470 boxes; best escape fan box-badness 110.35 deg (need < 119.80); fans 59; lazy 70081476; 8241.8s
+iter 40: fake set 1202 boxes; best escape fan box-badness 100.96 deg (need < 119.80); fans 60; lazy 70081476; 8267.1s
+iter 41: fake set 2898 boxes; best escape fan box-badness 104.35 deg (need < 119.80); fans 61; lazy 70081476; 8464.7s

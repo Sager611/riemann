@@ -169,3 +169,5 @@
 {"round": 168, "n": 220, "active": 166, "move": "add", "score": 5, "margin": 46.479, "best": 46.479, "sec": 6977.8}
 {"round": 169, "n": 221, "active": 167, "move": "add", "score": 5, "margin": 46.479, "best": 46.479, "sec": 7068.9}
 {"round": 170, "n": 223, "active": 168, "move": "add", "score": 4, "margin": 46.479, "best": 46.479, "sec": 7162.6}
+{"round": 171, "n": 223, "active": 168, "move": "move", "score": -1, "margin": 46.465, "best": 46.465, "sec": 7288.3}
+{"final": true, "n": 223, "margin": 46.465, "best": 46.465, "rounds": 171, "sec": 7288.3}

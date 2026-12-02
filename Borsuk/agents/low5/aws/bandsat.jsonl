@@ -1,0 +1,23 @@
+{"conf": "conf_fanadv0345.json", "r": 0.345, "n_sphere": 8000, "n_ray": 0, "band[0.95,1]": {"edges": 2018973, "colourable": true}}
+{"conf": "conf_fanadv0345.json", "r": 0.345, "n_sphere": 8000, "n_ray": 0, "band[0.95,1]": {"edges": 2018973, "colourable": true}, "band[0.97,1]": {"edges": 1283438, "colourable": true}}
+{"conf": "conf_fanadv0345.json", "r": 0.345, "n_sphere": 8000, "n_ray": 0, "band[0.95,1]": {"edges": 2018973, "colourable": true}, "band[0.97,1]": {"edges": 1283438, "colourable": true}, "band[0.99,1]": {"edges": 455738, "colourable": true}}
+{"conf": "conf_fanadv0345.json", "r": 0.345, "n_sphere": 8000, "n_ray": 0, "band[0.95,1]": {"edges": 2018973, "colourable": true}, "band[0.97,1]": {"edges": 1283438, "colourable": true}, "band[0.99,1]": {"edges": 455738, "colourable": true}, "sec": 19}
+{"conf": "conf_nearreg0333.json", "r": 0.3333333333333333, "n_sphere": 8000, "n_ray": 0, "band[0.95,1]": {"edges": 4190239, "colourable": true}}
+{"conf": "conf_bulk0333.json", "r": 0.3333333333333333, "n_sphere": 8000, "n_ray": 0, "band[0.95,1]": {"edges": 4098012, "colourable": true}}
+{"conf": "conf_nearreg0333.json", "r": 0.3333333333333333, "n_sphere": 8000, "n_ray": 0, "band[0.95,1]": {"edges": 4190239, "colourable": true}, "band[0.97,1]": {"edges": 2547572, "colourable": true}}
+{"conf": "conf_bulk0333.json", "r": 0.3333333333333333, "n_sphere": 8000, "n_ray": 0, "band[0.95,1]": {"edges": 4098012, "colourable": true}, "band[0.97,1]": {"edges": 2477061, "colourable": true}}
+{"conf": "conf_nearreg0333.json", "r": 0.3333333333333333, "n_sphere": 8000, "n_ray": 0, "band[0.95,1]": {"edges": 4190239, "colourable": true}, "band[0.97,1]": {"edges": 2547572, "colourable": true}, "band[0.99,1]": {"edges": 850288, "colourable": true}}
+{"conf": "conf_nearreg0333.json", "r": 0.3333333333333333, "n_sphere": 8000, "n_ray": 0, "band[0.95,1]": {"edges": 4190239, "colourable": true}, "band[0.97,1]": {"edges": 2547572, "colourable": true}, "band[0.99,1]": {"edges": 850288, "colourable": true}, "sec": 39}
+{"conf": "conf_bulk0333.json", "r": 0.3333333333333333, "n_sphere": 6000, "n_ray": 6000, "band[0.95,1]": {"edges": 7024678, "colourable": true}}
+{"conf": "conf_bulk0333.json", "r": 0.3333333333333333, "n_sphere": 8000, "n_ray": 0, "band[0.95,1]": {"edges": 4098012, "colourable": true}, "band[0.97,1]": {"edges": 2477061, "colourable": true}, "band[0.99,1]": {"edges": 821781, "colourable": true}}
+{"conf": "conf_bulk0333.json", "r": 0.3333333333333333, "n_sphere": 8000, "n_ray": 0, "band[0.95,1]": {"edges": 4098012, "colourable": true}, "band[0.97,1]": {"edges": 2477061, "colourable": true}, "band[0.99,1]": {"edges": 821781, "colourable": true}, "sec": 42}
+{"conf": "conf_bulk0333.json", "r": 0.3333333333333333, "n_sphere": 14000, "n_ray": 0, "band[0.97,1]": {"edges": 7564361, "colourable": true}}
+{"conf": "conf_nearreg0333.json", "r": 0.3333333333333333, "n_sphere": 14000, "n_ray": 0, "band[0.97,1]": {"edges": 7781240, "colourable": true}}
+{"conf": "conf_bulk0333.json", "r": 0.3333333333333333, "n_sphere": 14000, "n_ray": 0, "band[0.97,1]": {"edges": 7564361, "colourable": true}, "band[0.99,1]": {"edges": 2513782, "colourable": true}}
+{"conf": "conf_bulk0333.json", "r": 0.3333333333333333, "n_sphere": 14000, "n_ray": 0, "band[0.97,1]": {"edges": 7564361, "colourable": true}, "band[0.99,1]": {"edges": 2513782, "colourable": true}, "sec": 57}
+{"conf": "conf_nearreg0333.json", "r": 0.3333333333333333, "n_sphere": 14000, "n_ray": 0, "band[0.97,1]": {"edges": 7781240, "colourable": true}, "band[0.99,1]": {"edges": 2612510, "colourable": true}}
+{"conf": "conf_nearreg0333.json", "r": 0.3333333333333333, "n_sphere": 14000, "n_ray": 0, "band[0.97,1]": {"edges": 7781240, "colourable": true}, "band[0.99,1]": {"edges": 2612510, "colourable": true}, "sec": 62}
+{"conf": "conf_bulk0333.json", "r": 0.3333333333333333, "n_sphere": 6000, "n_ray": 6000, "band[0.95,1]": {"edges": 7024678, "colourable": true}, "band[0.97,1]": {"edges": 4236099, "colourable": true}}
+{"conf": "conf_bulk0333.json", "r": 0.3333333333333333, "n_sphere": 6000, "n_ray": 6000, "band[0.95,1]": {"edges": 7024678, "colourable": true}, "band[0.97,1]": {"edges": 4236099, "colourable": true}, "band[0.99,1]": {"edges": 1397789, "colourable": true}}
+{"conf": "conf_bulk0333.json", "r": 0.3333333333333333, "n_sphere": 6000, "n_ray": 6000, "band[0.95,1]": {"edges": 7024678, "colourable": true}, "band[0.97,1]": {"edges": 4236099, "colourable": true}, "band[0.99,1]": {"edges": 1397789, "colourable": true}, "sec": 71}
+ALLDONE
