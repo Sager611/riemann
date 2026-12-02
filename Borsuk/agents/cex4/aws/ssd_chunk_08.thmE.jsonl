@@ -1,0 +1,50 @@
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_40_3.npy", "N": 40, "E": 123, "penalty": 4.13949983227875e-20, "R2": 0.49379, "B5": 16, "degenerate": 0, "monochromatic_edges": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_40_4.npy", "N": 40, "E": 132, "penalty": 3.480046985864146e-18, "R2": 0.48316, "B5": 15, "degenerate": 0, "monochromatic_edges": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_40_6.npy", "N": 40, "E": 114, "penalty": 4.762590145035413e-18, "R2": 0.41215, "B5": 11, "degenerate": 0, "monochromatic_edges": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_40_9.npy", "N": 40, "E": 134, "penalty": 5.715159144980615e-19, "R2": 0.35437, "B5": 13, "degenerate": 0, "monochromatic_edges": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_5_1.npy", "N": 5, "E": 10, "penalty": 4.10050718781111e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_1.npy", "N": 6, "E": 14, "penalty": 4.91657482002545e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_10.npy", "N": 6, "E": 1, "penalty": 1.1136346876295025e-18, "R2": 0.39484, "B5": 3, "degenerate": 0, "monochromatic_edges": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_11.npy", "N": 6, "E": 1, "penalty": 3.0481083256453877e-19, "R2": 0.4261, "B5": 1, "degenerate": 0, "monochromatic_edges": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_12.npy", "N": 6, "E": 1, "penalty": 1.2408479110504091e-15, "R2": 0.40048, "B5": 2, "degenerate": 0, "monochromatic_edges": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_2.npy", "N": 6, "E": 1, "penalty": 4.718237907541502e-17, "R2": 0.40109, "B5": 2, "degenerate": 0, "monochromatic_edges": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_3.npy", "N": 6, "E": 1, "penalty": 2.6692712133681938e-17, "R2": 0.39433, "B5": 3, "degenerate": 0, "monochromatic_edges": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_4.npy", "N": 6, "E": 1, "penalty": 7.984568505415076e-17, "R2": 0.26633, "B5": 4, "degenerate": 0, "monochromatic_edges": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_5.npy", "N": 6, "E": 1, "penalty": 9.688484148122074e-19, "R2": 0.29806, "B5": 2, "degenerate": 0, "monochromatic_edges": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_6.npy", "N": 6, "E": 14, "penalty": 1.0012389921865268e-11}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_7.npy", "N": 6, "E": 14, "penalty": 8.702064653760913e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_8.npy", "N": 6, "E": 14, "penalty": 6.25773361405153e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_9.npy", "N": 6, "E": 1, "penalty": 3.4993264998149055e-17, "R2": 0.44299, "B5": 1, "degenerate": 0, "monochromatic_edges": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_1.npy", "N": 7, "E": 16, "penalty": 4.544741931214342e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_10.npy", "N": 7, "E": 1, "penalty": 1.7979343394515936e-19, "R2": 0.39803, "B5": 5, "degenerate": 0, "monochromatic_edges": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_11.npy", "N": 7, "E": 16, "penalty": 6.249026958964376e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_12.npy", "N": 7, "E": 19, "penalty": 6.169430744863706e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_2.npy", "N": 7, "E": 18, "penalty": 8.631153871252085e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_3.npy", "N": 7, "E": 19, "penalty": 6.181449554825197e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_4.npy", "N": 7, "E": 16, "penalty": 7.347673452606548e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_5.npy", "N": 7, "E": 19, "penalty": 5.17925408959446e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_6.npy", "N": 7, "E": 19, "penalty": 6.546436777296534e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_7.npy", "N": 7, "E": 16, "penalty": 4.500400387531299e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_8.npy", "N": 7, "E": 18, "penalty": 6.0382638471709134e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_9.npy", "N": 7, "E": 19, "penalty": 8.816201960195747e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_1.npy", "N": 8, "E": 16, "penalty": 9.749235622575884e-16, "R2": 0.44343, "B5": 2, "degenerate": 0, "monochromatic_edges": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_10.npy", "N": 8, "E": 20, "penalty": 5.089611555081175e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_11.npy", "N": 8, "E": 20, "penalty": 4.474127015466296e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_12.npy", "N": 8, "E": 20, "penalty": 4.9887009839486944e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_13.npy", "N": 8, "E": 20, "penalty": 4.58116526829236e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_14.npy", "N": 8, "E": 20, "penalty": 3.711975617888595e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_15.npy", "N": 8, "E": 19, "penalty": 5.152171311942611e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_16.npy", "N": 8, "E": 19, "penalty": 4.432502766055983e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_17.npy", "N": 8, "E": 20, "penalty": 4.857393691332994e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_18.npy", "N": 8, "E": 24, "penalty": 7.59869710676296e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_19.npy", "N": 8, "E": 19, "penalty": 4.571668804860701e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_2.npy", "N": 8, "E": 19, "penalty": 4.657254365373632e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_20.npy", "N": 8, "E": 20, "penalty": 5.837800475429114e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_21.npy", "N": 8, "E": 20, "penalty": 4.772161428672929e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_22.npy", "N": 8, "E": 24, "penalty": 6.099062896766349e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_23.npy", "N": 8, "E": 19, "penalty": 4.097628864149747e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_24.npy", "N": 8, "E": 16, "penalty": 2.2308115559325758e-18, "R2": 0.49999, "B5": 2, "degenerate": 0, "monochromatic_edges": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_25.npy", "N": 8, "E": 17, "penalty": 2.6189830763252557e-18, "R2": 0.42504, "B5": 2, "degenerate": 0, "monochromatic_edges": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_26.npy", "N": 8, "E": 20, "penalty": 5.305865159081118e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_27.npy", "N": 8, "E": 22, "penalty": 6.8991693646585504e-12}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_28.npy", "N": 8, "E": 22, "penalty": 6.124973917823079e-12}

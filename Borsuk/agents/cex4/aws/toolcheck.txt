@@ -1,0 +1,15 @@
+-rwxr-xr-x. 1 ec2-user ec2-user  52120 Dec  1 19:08 Borsuk/.scratch/tools/drat-trim/drat-trim
+-rwxr-xr-x. 1 ec2-user ec2-user 534912 Dec  1 19:08 Borsuk/.scratch/tools/kissat/build/kissat
+
+Borsuk/.scratch/tools/:
+total 48
+drwxr-xr-x. 4 ec2-user ec2-user    37 Dec  1 19:08 .
+drwxr-xr-x. 3 ec2-user ec2-user 16384 Dec  1 23:07 ..
+drwxr-xr-x. 3 ec2-user ec2-user 16384 Dec  1 19:08 drat-trim
+drwxr-xr-x. 6 ec2-user ec2-user 16384 Dec  1 19:08 kissat
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+NameError: name 'ok' is not defined
+               total        used        free      shared  buff/cache   available
+Mem:             123           8         112           0           2         113
+Swap:              0           0           0

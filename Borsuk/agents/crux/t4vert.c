@@ -127,7 +127,7 @@ static int support(const Vert *X, int cell, const double *d, double dz, Sup *S) 
   return 1;
 }
 // ---- candidate: multipliers with affine rules on the active linear constraints
-typedef struct { int ok, cell; double th[5], nu0[3], mut0, muc0; int fz[3], fzt, fzc; double d0[3], dz0; } Cand;
+typedef struct { int ok, cell, poly, exact; double th[5], nu0[3], mut0, muc0; int fz[3], fzt, fzc; double d0[3], dz0; } Cand;
 static void make_cand(const Sup *S, int cell, const double *d0, double dz0, Cand *Cd) {
   memset(Cd, 0, sizeof *Cd); Cd->cell = cell; Cd->ok = 1;
   for (int k = 0; k < 5; k++) Cd->th[k] = S->th[k] > 1e-11 ? S->th[k] : 0.0;
@@ -137,18 +137,38 @@ static void make_cand(const Sup *S, int cell, const double *d0, double dz0, Cand
     Cd->mut0 = S->mut; Cd->fzt = (ZT - S->z < 1e-6); if (!Cd->fzt && S->mut < 1e-9) Cd->mut0 = 0;
     Cd->muc0 = S->muc; Cd->fzc = (S->z - C_ < 1e-6); if (!Cd->fzc && S->muc < 1e-9) Cd->muc0 = 0; }
   else { Cd->muc0 = S->muc; Cd->fzc = (C_ - S->z < 1e-6); if (!Cd->fzc && S->muc < 1e-9) Cd->muc0 = 0; }
-  double Th = 0; for (int k = 0; k < 5; k++) Th += Cd->th[k]; if (Th < 1e-12) { Cd->th[1] = 1e-9; }
+  double Th = 0; for (int k = 0; k < 5; k++) Th += Cd->th[k]; if (!(Th >= 1e-6)) Cd->ok = 0;
+  for (int k = 0; k < 5; k++) if (!isfinite(Cd->th[k])) Cd->ok = 0; for (int j = 0; j < 3; j++) if (!isfinite(Cd->nu0[j]) || !isfinite(Cd->d0[j])) Cd->ok = 0;
+  if (!isfinite(Cd->mut0) || !isfinite(Cd->muc0) || !isfinite(Cd->dz0)) Cd->ok = 0;
 }
 // bound G at vertex X for direction (d, dz) given as intervals; sgn handled by the caller (d already signed).
 // multiplier rules: nu_j(d) = nu0_j - (d_j - d0_j) if fz[j];  mu_t(d) = mut0 + (dz - dz0) if fzt;  mu_c: CYL (z >= C): muc0 - (dz - dz0); CAP (z <= C): muc0 + (dz - dz0).
 static int bound(const Vert *X, const Cand *Cd, const I *d, I dz, I *G) {
-  I nu[3]; for (int j = 0; j < 3; j++) { nu[j] = Cd->fz[j] ? sub(mk(Cd->nu0[j]), sub(d[j], mk(Cd->d0[j]))) : mk(Cd->nu0[j]); if (nu[j].lo < 0) return 0; }
+  if (Cd->poly) {   // exact polyhedral vertex of CYL on the axis a = 0: nu = -d, theta = 0, z-multiplier = |dz|; G = dz * z*
+    for (int j = 0; j < 3; j++) if (!(d[j].hi <= 0)) return 0;
+    if (Cd->poly == 1) { if (!(dz.lo >= 0)) return 0; *G = mul(dz, mk(ZT)); }
+    else { if (!(dz.hi <= 0)) return 0; *G = mul(dz, mk(C_)); }
+    return isfinite(G->lo) && isfinite(G->hi); }
+  if (Cd->exact) {   // exact freezing: nu_j = -d_j on frozen bisectors, z-multiplier = +-dz on the frozen z-bound; theta only th0
+    for (int j = 0; j < 3; j++) if (Cd->fz[j] && !(d[j].hi <= 0)) return 0;
+    I Th = mk(Cd->th[0]); if (!(Th.lo > 0) || !isfinite(Th.hi)) return 0;
+    I w[3]; for (int j = 0; j < 3; j++) w[j] = Cd->fz[j] ? mk(0.0) : d[j];
+    I wEw = mk(0), we = mk(0); for (int j = 0; j < 3; j++) { we = add(we, mul(w[j], X->eps[j])); for (int k = 0; k < 3; k++) wEw = add(wEw, mul(w[j], mul(X->E[j][k], w[k]))); }
+    I zeta = dz, Kz = mk(0);
+    if (Cd->cell == 0) { if (Cd->fzt) { if (!(dz.lo >= 0)) return 0; zeta = mk(0); Kz = mul(dz, mk(ZT)); } else if (Cd->fzc) { if (!(dz.hi <= 0)) return 0; zeta = mk(0); Kz = mul(dz, mk(C_)); } }
+    else if (Cd->fzc) { if (!(dz.lo >= 0)) return 0; zeta = mk(0); Kz = mul(dz, mk(C_)); }
+    I th0 = mk(Cd->th[0]);
+    I num = add(add(sub(wEw, mul(mk(2.0), mul(th0, we))), mul(mul(th0, th0), X->F)), mul(zeta, zeta));
+    I q = dvd(num, mul(mk(4.0), Th));
+    I lin = mk(0); for (int j = 0; j < 3; j++) if (!Cd->fz[j]) lin = add(lin, mul(d[j], X->eps[j])); lin = mul(lin, mk(0.5));
+    *G = add(add(q, lin), Kz); return isfinite(G->lo) && isfinite(G->hi); }
+  I nu[3]; for (int j = 0; j < 3; j++) { nu[j] = Cd->fz[j] ? sub(mk(Cd->nu0[j]), sub(d[j], mk(Cd->d0[j]))) : mk(Cd->nu0[j]); if (!(nu[j].lo >= 0)) return 0; }
   I mut = mk(0), muc = mk(0);
   if (Cd->cell == 0) { mut = Cd->fzt ? add(mk(Cd->mut0), sub(dz, mk(Cd->dz0))) : mk(Cd->mut0); muc = Cd->fzc ? sub(mk(Cd->muc0), sub(dz, mk(Cd->dz0))) : mk(Cd->muc0); }
   else muc = Cd->fzc ? add(mk(Cd->muc0), sub(dz, mk(Cd->dz0))) : mk(Cd->muc0);
-  if (mut.lo < 0 || muc.lo < 0) return 0;
+  if (!(mut.lo >= 0) || !(muc.lo >= 0)) return 0;
   if (Cd->cell == 1) { nu[0] = nu[1] = nu[2] = mk(0); }
-  I Th = mk(0); for (int k = 0; k < 5; k++) Th = add(Th, mk(Cd->th[k]));
+  I Th = mk(0); for (int k = 0; k < 5; k++) { if (!(Cd->th[k] >= 0) || !isfinite(Cd->th[k])) return 0; Th = add(Th, mk(Cd->th[k])); } if (!(Th.lo > 0)) return 0;
   I w[3]; for (int j = 0; j < 3; j++) w[j] = sub(add(d[j], nu[j]), mk(2 * Cd->th[j+2]));
   I wEw = mk(0), we = mk(0); for (int j = 0; j < 3; j++) { we = add(we, mul(w[j], X->eps[j])); for (int k = 0; k < 3; k++) wEw = add(wEw, mul(w[j], mul(X->E[j][k], w[k]))); }
   I zeta, Kz;
@@ -159,11 +179,13 @@ static int bound(const Vert *X, const Cand *Cd, const I *d, I dz, I *G) {
   I q = dvd(num, mul(mk(4.0), Th));
   I lin = mk(0); for (int j = 0; j < 3; j++) lin = add(lin, mul(add(d[j], nu[j]), X->eps[j])); lin = mul(lin, mk(0.5));
   I cst = mk(Cd->th[1]); for (int j = 0; j < 3; j++) cst = add(cst, mul(mk(Cd->th[j+2]), sub(mk(1.0), X->eps[j])));
-  *G = add(add(add(q, lin), cst), Kz); return 1;
+  *G = add(add(add(q, lin), cst), Kz); return isfinite(G->lo) && isfinite(G->hi);
 }
 static double T3[3][3];  // direction map for d: d = T3 v[0..2], dz = v[3]
 static long NPATCH = 0, NFAIL = 0; static int VERB = 0; static double MINSIG = 1e-3; static long MAXPATCH = 1000000;
-static double WORST = -INFINITY;
+static double WORST = -INFINITY; static int TESTK = 0; static double TESTMAX = -INFINITY, TESTPHI = -INFINITY; static long TESTN = 0;
+static unsigned long long rng_state = 88172645463325252ULL;
+static double urand(void) { rng_state ^= rng_state << 13; rng_state ^= rng_state >> 7; rng_state ^= rng_state << 17; return (rng_state >> 11) * (1.0 / 9007199254740992.0); }
 // certify one patch: face (ax, sg), centre v0 (4-vector), half-width sig on the free coordinates
 static int patch(int cell, const double *v0, int ax, double sig) {
   NPATCH++; if (NPATCH > MAXPATCH) return 0;
@@ -172,30 +194,74 @@ static int patch(int cell, const double *v0, int ax, double sig) {
   double vc[9][4]; for (int c = 0; c < 9; c++) { for (int i = 0; i < 4; i++) vc[c][i] = v0[i]; if (c < 8) for (int b = 0; b < 3; b++) vc[c][fr[b]] += ((c >> b) & 1) ? sig : -sig; }
   I dI[9][3], dzI[9]; double dd[9][3];
   for (int c = 0; c < 9; c++) { for (int j = 0; j < 3; j++) { I s = mk(0); double sd = 0; for (int k = 0; k < 3; k++) { s = add(s, mul(mk(T3[j][k]), mk(vc[c][k]))); sd += T3[j][k] * vc[c][k]; } dI[c][j] = s; dd[c][j] = sd; } dzI[c] = mk(vc[c][3]); }
-  // candidates from the support solutions at each vertex, for +d0 and -d0
-  Cand cp[NV], cm[NV]; int np = 0, nm = 0;
-  for (int v = 0; v < NV; v++) { Sup S; double md[3] = {-dd[8][0], -dd[8][1], -dd[8][2]};
-    if (support(&V[v], cell, dd[8], vc[8][3], &S)) { make_cand(&S, cell, dd[8], vc[8][3], &cp[np]); np++; }
-    if (support(&V[v], cell, md, -vc[8][3], &S)) { make_cand(&S, cell, md, -vc[8][3], &cm[nm]); nm++; } }
-  // per vertex: norm tangent plane at the centre; per corner: bounds
-  double best = INFINITY;
-  static double Gp[NV][NV][8], Gm[NV][NV][8]; static int okp[NV][NV], okm[NV][NV];
-  for (int a = 0; a < np; a++) for (int v = 0; v < NV; v++) { okp[a][v] = 1; for (int c = 0; c < 8; c++) { I G; if (!bound(&V[v], &cp[a], dI[c], dzI[c], &G)) { okp[a][v] = 0; break; } Gp[a][v][c] = G.hi; } }
-  for (int a = 0; a < nm; a++) for (int v = 0; v < NV; v++) { okm[a][v] = 1; for (int c = 0; c < 8; c++) { I md[3] = {neg(dI[c][0]), neg(dI[c][1]), neg(dI[c][2])}; I G; if (!bound(&V[v], &cm[a], md, neg(dzI[c]), &G)) { okm[a][v] = 0; break; } Gm[a][v][c] = G.hi; } }
-  // norm part: -N(d) <= -N(d0) - <grad N(d0), d - d0>, per vertex, evaluated at the corners
+  // candidates from the support solutions at each vertex, for +d and -d at the centre (pass 0) and also at the 8 corners (pass 1)
+  static Cand cp[NV * 9 + 8], cm[NV * 9 + 8]; int np = 0, nm = 0;
+  static double Gp[NV * 9 + 8][NV][8], Gm[NV * 9 + 8][NV][8]; static int okp[NV * 9 + 8][NV], okm[NV * 9 + 8][NV];
   static double Nb[NV][8];
   for (int v = 0; v < NV; v++) {
     I n0 = mk(0); for (int j = 0; j < 3; j++) for (int k = 0; k < 3; k++) n0 = add(n0, mul(dI[8][j], mul(V[v].E[j][k], dI[8][k]))); n0 = add(n0, mul(dzI[8], dzI[8]));
     I N0 = isq(n0); if (!(N0.lo > 0)) return 0;
     I Ed0[3]; for (int j = 0; j < 3; j++) { Ed0[j] = mk(0); for (int k = 0; k < 3; k++) Ed0[j] = add(Ed0[j], mul(V[v].E[j][k], dI[8][k])); }
     for (int c = 0; c < 8; c++) { I lin = mk(0); for (int j = 0; j < 3; j++) lin = add(lin, mul(Ed0[j], sub(dI[c][j], dI[8][j]))); lin = add(lin, mul(dzI[8], sub(dzI[c], dzI[8])));
-      // N(d) >= N0 + lin / N0 ; we need -N(d) <= -(N0 + lin/N0): take the lower end of N0 + lin/N0 (interval: N0 in [lo,hi], lin/N0 interval)
-      I tp = add(N0, dvd(lin, N0)); Nb[v][c] = tp.lo; } }
-  for (int a = 0; a < np; a++) for (int b = 0; b < nm; b++) { double wst = -INFINITY; int good = 1;
-    for (int v = 0; v < NV && good; v++) { if (!okp[a][v] || !okm[b][v]) { good = 0; break; }
-      for (int c = 0; c < 8; c++) { double val = nextafter(nextafter(Gp[a][v][c] + Gm[b][v][c], INFINITY) - Nb[v][c], INFINITY); if (val > wst) wst = val; } }
-    if (good && wst < best) best = wst; }
-  if (best < -1e-12) { if (best > WORST) WORST = best; return 1; }
+      I tp = add(N0, dvd(lin, N0)); Nb[v][c] = tp.lo; if (!isfinite(Nb[v][c])) Nb[v][c] = -INFINITY; } }
+  double best = INFINITY;
+  for (int pass = 0; pass < 2 && !(best < -1e-12); pass++) {
+    int c0 = pass == 0 ? 8 : 0, c1 = pass == 0 ? 9 : 8;
+    if (pass == 0) for (int sgn = 1; sgn >= -1; sgn -= 2) {   // fallback 'ball' candidates: circumball + the z-bound on the side of dz
+      double dc[3] = {sgn * dd[8][0], sgn * dd[8][1], sgn * dd[8][2]}, dzc = sgn * vc[8][3];
+      double nE = 0; for (int j = 0; j < 3; j++) for (int k = 0; k < 3; k++) nE += dc[j] * V[0].Ed[j][k] * dc[k];
+      for (int variant = 0; variant < 2; variant++) {
+      Cand Cb; memset(&Cb, 0, sizeof Cb); Cb.ok = 1; Cb.exact = 1; Cb.cell = cell; Cb.th[0] = fmax(sqrt(fmax(nE, 0)) / (2 * sqrt(0.375)), 1e-7);
+      if (variant == 1) {   // partial ball: freeze the bisectors with d_j < 0 at all corners (nu_j = -d_j), circumball for the rest
+        if (cell != 0) continue;
+        int nf = 0; double mxfree = 0;
+        for (int j = 0; j < 3; j++) { int neg_all = 1; for (int c = 0; c < 8; c++) if (sgn * dd[c][j] >= 0) neg_all = 0; if (neg_all) { Cb.fz[j] = 1; Cb.nu0[j] = -dc[j]; nf++; } }
+        if (nf == 0) continue;
+        for (int c = 0; c < 8; c++) { double wf[3]; for (int j = 0; j < 3; j++) wf[j] = Cb.fz[j] ? 0 : sgn * dd[c][j]; double q = 0; for (int j = 0; j < 3; j++) for (int k = 0; k < 3; k++) q += wf[j] * V[0].Ed[j][k] * wf[k]; if (q > mxfree) mxfree = q; }
+        Cb.th[0] = fmax(sqrt(mxfree) / (2 * sqrt(0.375)), 1e-7); }
+      for (int j = 0; j < 3; j++) Cb.d0[j] = dc[j]; Cb.dz0 = dzc;
+      if (cell == 0) { if (dzc > 0) { Cb.mut0 = dzc; Cb.fzt = 1; } else { Cb.muc0 = -dzc; Cb.fzc = 1; } }
+      else if (dzc > 0) { Cb.muc0 = dzc; Cb.fzc = 1; }
+      if (sgn > 0) { cp[np] = Cb; int a = np++;
+        for (int w = 0; w < NV; w++) { okp[a][w] = 1; for (int c = 0; c < 8; c++) { I G; if (!bound(&V[w], &cp[a], dI[c], dzI[c], &G)) { okp[a][w] = 0; break; } Gp[a][w][c] = G.hi; } } }
+      else { cm[nm] = Cb; int a = nm++;
+        for (int w = 0; w < NV; w++) { okm[a][w] = 1; for (int c = 0; c < 8; c++) { I mdI[3] = {neg(dI[c][0]), neg(dI[c][1]), neg(dI[c][2])}; I G; if (!bound(&V[w], &cm[a], mdI, neg(dzI[c]), &G)) { okm[a][w] = 0; break; } Gm[a][w][c] = G.hi; } } } } }
+    if (pass == 0 && cell == 0) for (int pl = 1; pl <= 2; pl++) {
+      memset(&cp[np], 0, sizeof(Cand)); cp[np].ok = 1; cp[np].cell = 0; cp[np].poly = pl; { int a = np++;
+        for (int w = 0; w < NV; w++) { okp[a][w] = 1; for (int c = 0; c < 8; c++) { I G; if (!bound(&V[w], &cp[a], dI[c], dzI[c], &G)) { okp[a][w] = 0; break; } Gp[a][w][c] = G.hi; } } }
+      memset(&cm[nm], 0, sizeof(Cand)); cm[nm].ok = 1; cm[nm].cell = 0; cm[nm].poly = pl; { int a = nm++;
+        for (int w = 0; w < NV; w++) { okm[a][w] = 1; for (int c = 0; c < 8; c++) { I mdI[3] = {neg(dI[c][0]), neg(dI[c][1]), neg(dI[c][2])}; I G; if (!bound(&V[w], &cm[a], mdI, neg(dzI[c]), &G)) { okm[a][w] = 0; break; } Gm[a][w][c] = G.hi; } } } }
+    for (int v = 0; v < NV; v++) for (int cc = c0; cc < c1; cc++) { Sup S; double md[3] = {-dd[cc][0], -dd[cc][1], -dd[cc][2]};
+      if (support(&V[v], cell, dd[cc], vc[cc][3], &S) && (make_cand(&S, cell, dd[cc], vc[cc][3], &cp[np]), cp[np].ok)) { int a = np++;
+        for (int w = 0; w < NV; w++) { okp[a][w] = 1; for (int c = 0; c < 8; c++) { I G; if (!bound(&V[w], &cp[a], dI[c], dzI[c], &G)) { okp[a][w] = 0; break; } Gp[a][w][c] = G.hi; } } }
+      if (support(&V[v], cell, md, -vc[cc][3], &S) && (make_cand(&S, cell, md, -vc[cc][3], &cm[nm]), cm[nm].ok)) { int a = nm++;
+        for (int w = 0; w < NV; w++) { okm[a][w] = 1; for (int c = 0; c < 8; c++) { I mdI[3] = {neg(dI[c][0]), neg(dI[c][1]), neg(dI[c][2])}; I G; if (!bound(&V[w], &cm[a], mdI, neg(dzI[c]), &G)) { okm[a][w] = 0; break; } Gm[a][w][c] = G.hi; } } } }
+    for (int a = 0; a < np; a++) for (int b = 0; b < nm; b++) { double wst = -INFINITY; int good = 1;
+      for (int v = 0; v < NV && good; v++) { if (!okp[a][v] || !okm[b][v]) { good = 0; break; }
+        for (int c = 0; c < 8; c++) { double val = nextafter(nextafter(Gp[a][v][c] + Gm[b][v][c], INFINITY) - Nb[v][c], INFINITY); if (!isfinite(val)) { good = 0; break; } if (val > wst) wst = val; } }
+      if (good && wst < best) best = wst; }
+  }
+  if (getenv("T4PDBG") && sig <= MINSIG && !(best < -1e-12)) {
+    printf("  patch dbg: np %d nm %d\n", np, nm);
+    for (int a = 0; a < np; a++) { printf("   +cand %d th0 %.3g Th %.3g fz %d%d%d fzt %d fzc %d:", a, cp[a].th[0], cp[a].th[0]+cp[a].th[1]+cp[a].th[2]+cp[a].th[3]+cp[a].th[4], cp[a].fz[0], cp[a].fz[1], cp[a].fz[2], cp[a].fzt, cp[a].fzc);
+      for (int v = 0; v < NV; v++) { if (!okp[a][v]) { printf(" X"); continue; } double mx = -INFINITY; for (int c = 0; c < 8; c++) if (Gp[a][v][c] > mx) mx = Gp[a][v][c]; printf(" %.4f", mx); } printf("\n"); }
+    for (int a = 0; a < nm; a++) { printf("   -cand %d th0 %.3g fz %d%d%d fzt %d fzc %d:", a, cm[a].th[0], cm[a].fz[0], cm[a].fz[1], cm[a].fz[2], cm[a].fzt, cm[a].fzc);
+      for (int v = 0; v < NV; v++) { if (!okm[a][v]) { printf(" X"); continue; } double mx = -INFINITY; for (int c = 0; c < 8; c++) if (Gm[a][v][c] > mx) mx = Gm[a][v][c]; printf(" %.4f", mx); } printf("\n"); }
+    for (int v = 0; v < NV; v++) { printf("   Nb v%d:", v); for (int c = 0; c < 8; c++) printf(" %.4f", Nb[v][c]); printf("\n"); }
+  }
+  if (best < -1e-12 && TESTK > 0) {   // test mode (not part of the certificate): true Phi at random (delta, s) must not exceed best
+    for (int t = 0; t < TESTK; t++) {
+      double mu[NV], sm = 0; for (int v = 0; v < NV; v++) { mu[v] = (urand() < 0.3) ? 0 : -log(urand() + 1e-300); sm += mu[v]; }
+      if (sm <= 0) { mu[0] = 1; sm = 1; } for (int v = 0; v < NV; v++) mu[v] /= sm;
+      Vert Xs; memset(&Xs, 0, sizeof Xs);
+      for (int j = 0; j < 3; j++) { Xs.epsd[j] = 0; for (int k = 0; k < 3; k++) { Xs.Ed[j][k] = 0; for (int v = 0; v < NV; v++) Xs.Ed[j][k] += mu[v] * V[v].Ed[j][k]; } Xs.epsd[j] = Xs.Ed[j][j]; }
+      double vv[4]; for (int i = 0; i < 4; i++) vv[i] = v0[i]; for (int b = 0; b < 3; b++) vv[fr[b]] += (2 * urand() - 1) * sig;
+      double d[3], md[3]; for (int j = 0; j < 3; j++) { d[j] = 0; for (int k = 0; k < 3; k++) d[j] += T3[j][k] * vv[k]; md[j] = -d[j]; }
+      Sup S1, S2; if (!support(&Xs, cell, d, vv[3], &S1) || !support(&Xs, cell, md, -vv[3], &S2)) continue;
+      double nn = vv[3] * vv[3]; for (int j = 0; j < 3; j++) for (int k = 0; k < 3; k++) nn += d[j] * Xs.Ed[j][k] * d[k];
+      double phi = S1.val + S2.val - sqrt(nn);
+      if (phi - best > TESTMAX) TESTMAX = phi - best; if (phi > TESTPHI) TESTPHI = phi; TESTN++; } }
+  if (isfinite(best) && best < -1e-12) { if (best > WORST) WORST = best; return 1; }
   if (sig <= MINSIG) { NFAIL++; if (VERB) printf("  FAIL cell %d ax %d v0 %.5f %.5f %.5f %.5f sig %g best %.3g\n", cell, ax, v0[0], v0[1], v0[2], v0[3], sig, best); return 0; }
   double h = sig / 2; int ok = 1;
   for (int c = 0; c < 8 && ok; c++) { double v1[4]; for (int i = 0; i < 4; i++) v1[i] = v0[i]; for (int b2 = 0; b2 < 3; b2++) v1[fr[b2]] += ((c >> b2) & 1) ? h : -h;
@@ -205,7 +271,7 @@ static int patch(int cell, const double *v0, int ax, double sig) {
 int main(void) {
   double minsig; long maxpatch; int verbose;
   if (scanf("%lf %lf %lf %lf %lf %ld %d", &R0, &DMAX, &C_, &ZT, &minsig, &maxpatch, &verbose) != 7) return 1;
-  MINSIG = minsig; MAXPATCH = maxpatch; VERB = verbose;
+  MINSIG = minsig; MAXPATCH = maxpatch; VERB = verbose; { const char *tk = getenv("T4TEST"); if (tk) TESTK = atoi(tk); }
   // Lemma S4 check (double, informative): dmax(r0) = (3 - 8 r0)/(4 r0 - 1) <= DMAX
   double dm = (3 - 8 * R0) / (4 * R0 - 1); printf("r0 %.6f dmax(r0) %.9f DMAX %.9f C %.4f ZT %.4f\n", R0, dm, DMAX, C_, ZT);
   if (!(DMAX >= dm)) { printf("DMAX too small\n"); return 1; }
@@ -220,13 +286,23 @@ int main(void) {
   for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) T3[i][j] = Li[j][i];
   // T3 is upper triangular with positive diagonal (exact double values used throughout), hence invertible: the directions T v,
   // v on the surface of [-1,1]^4, cover all nonzero directions up to positive scaling (the criterion is 1-homogeneous).
+  { const char *e = getenv("T4DEBUG"); if (e) { int vv, cell; double vin[4]; if (sscanf(e, "%d %d %lf %lf %lf %lf", &cell, &vv, &vin[0], &vin[1], &vin[2], &vin[3]) == 6) {
+      double d[3]; for (int j = 0; j < 3; j++) { d[j] = 0; for (int k = 0; k < 3; k++) d[j] += T3[j][k] * vin[k]; }
+      for (int sgn = 1; sgn >= -1; sgn -= 2) { double ds[3] = {sgn * d[0], sgn * d[1], sgn * d[2]}; Sup S; int ok = support(&V[vv], cell, ds, sgn * vin[3], &S);
+        printf("debug sgn %+d ok %d d %.6f %.6f %.6f dz %.6f val %.9f z %.6f a %.3g %.3g %.3g\n", sgn, ok, ds[0], ds[1], ds[2], sgn * vin[3], S.val, S.z, S.a[0], S.a[1], S.a[2]);
+        printf("   th %.3g %.3g %.3g %.3g %.3g  slk %.3g %.3g %.3g %.3g %.3g  nu %.3g %.3g %.3g  mut %.3g muc %.3g\n", S.th[0], S.th[1], S.th[2], S.th[3], S.th[4], S.slk[0], S.slk[1], S.slk[2], S.slk[3], S.slk[4], S.nu[0], S.nu[1], S.nu[2], S.mut, S.muc);
+        Cand Cd; make_cand(&S, cell, ds, sgn * vin[3], &Cd); I dI[3] = {mk(ds[0]), mk(ds[1]), mk(ds[2])}; I G; int bo = bound(&V[vv], &Cd, dI, mk(sgn * vin[3]), &G);
+        printf("   bound ok %d G [%.9f, %.9f]  fz %d %d %d fzt %d fzc %d\n", bo, G.lo, G.hi, Cd.fz[0], Cd.fz[1], Cd.fz[2], Cd.fzt, Cd.fzc); }
+      return 0; } } }
   int allok = 1;
-  for (int cell = 0; cell < 2; cell++) for (int ax = 0; ax < 4; ax++) for (int sg = -1; sg <= 1; sg += 2) {
+  int CELL0 = 0, CELL1 = 2, AX0 = 0, AX1 = 4; { const char *e = getenv("T4FACE"); if (e) { int c_, a_; if (sscanf(e, "%d %d", &c_, &a_) == 2) { CELL0 = c_; CELL1 = c_ + 1; AX0 = a_; AX1 = a_ + 1; } } }
+  for (int cell = CELL0; cell < CELL1; cell++) for (int ax = AX0; ax < AX1; ax++) for (int sg = -1; sg <= 1; sg += 2) {
     long n0 = NPATCH, f0 = NFAIL; int ok = 1;
     for (int a = 0; a < 8; a++) { double v0[4]; int tt = 0; for (int i = 0; i < 4; i++) { if (i == ax) v0[i] = sg; else { v0[i] = ((a >> tt) & 1) ? 0.5 : -0.5; tt++; } }
       if (!patch(cell, v0, ax, 0.5)) ok = 0; }
     printf("cell %s face ax %d sg %+d: %s, patches %ld, fails %ld, worst %.6g\n", cell == 0 ? "CYL" : "CAP", ax, sg, ok ? "ok" : "FAIL", NPATCH - n0, NFAIL - f0, WORST); fflush(stdout);
     if (!ok) allok = 0; }
+  if (TESTK) printf("test: %ld samples, max(true Phi - certified bound) = %.3e, max true Phi = %.6f (diam - 1 scale)\n", TESTN, TESTMAX, TESTPHI);
   printf("%s  total patches %ld\n", allok ? "ALL OK" : "FAIL", NPATCH);
   return allok ? 0 : 2;
 }

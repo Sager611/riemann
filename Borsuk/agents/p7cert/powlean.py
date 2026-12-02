@@ -1,0 +1,119 @@
+"""Generator of corner-form certificates for P7Pow(r0, beta): power cells, weights w_a = beta*D_a, D_a = sum_{b != a} (1 - |p_a - p_b|^2).
+Cell of p_0 in a-coordinates: a_j >= c_j(s) = beta (D_{j+1}(s) - D_0(s))/2, |x - p_j| <= 1 (j = 0..4).  Floating point, NOT trusted:
+the output is verified exactly by powlean_check.py.  Format: LEAN_CERT.md section 5.
+Usage: powlean.py R0NUM R0DEN BNUM BDEN DNUM DEXP FACET OUT [MINH_LOG2]   (FACET k = 0..7 <-> ax = k//2, sg = -1 if k%2 == 0 else 1;
+FACET -1 writes only the header)."""
+import sys, numpy as np
+from fractions import Fraction as F
+from scipy.optimize import minimize
+PR = [(0,1),(0,2),(0,3),(0,4),(1,2),(1,3),(1,4),(2,3),(2,4),(3,4)]
+SC = 24
+def Emat(s):
+    Q = np.zeros((5,5))
+    for k,(a,b) in enumerate(PR): Q[a,b] = Q[b,a] = 1 - s[k]
+    E = np.zeros((4,4))
+    for j in range(4):
+        for k in range(4): E[j,k] = Q[0,j+1] if j == k else (Q[0,j+1] + Q[0,k+1] - Q[j+1,k+1]) / 2
+    return E
+def cvec(s, beta):
+    D = np.zeros(5)
+    for k,(a,b) in enumerate(PR): D[a] += s[k]; D[b] += s[k]
+    return beta * (D[1:] - D[0]) / 2
+a = sys.argv
+r0 = F(int(a[1]), int(a[2])); beta = F(int(a[3]), int(a[4])); Dq = F(int(a[5]), 2**int(a[6])); FACET = int(a[7]); OUT = a[8]
+MINH = 2.0**-(int(a[9]) if len(a) > 9 else 12)
+assert Dq >= (2 - 5*r0) / (3*r0 - 1)
+Dd, bd = float(Dq), float(beta)
+SV = [np.zeros(10)] + [Dd*np.eye(10)[k] for k in range(10)]
+EV = np.array([Emat(s) for s in SV]); EPS = np.array([np.diag(E) for E in EV]); CV = np.array([cvec(s, bd) for s in SV]); NV = 11
+Eb = Emat(np.full(10, Dd/11)); Tf = np.linalg.inv(np.linalg.cholesky(Eb)).T
+Tint = np.round(Tf * 2**SC).astype(np.int64); T = Tint / 2.0**SC
+def Fz(z, d):
+    out = np.zeros(NV); J = np.zeros((NV, 19))
+    for sgn, off in ((1, 0), (-1, 9)):
+        nu, th, t00 = z[off:off+4], z[off+4:off+8], z[off+8]
+        w = sgn*d + nu - 2*th; Th = th.sum(); Tp = Th + t00
+        Ew = EV @ w; quad = Ew @ w; we = EPS @ w
+        out += quad/(4*Tp) + we/2 - CV @ nu + Th + t00
+        gw = EPS/2 + Ew/(2*Tp); dQ = quad/(4*Tp*Tp)
+        J[:, off:off+4] = gw - CV; J[:, off+4:off+8] = -2*gw + (1 - dQ)[:, None]; J[:, off+8] = 1 - dQ
+    out -= np.sqrt(np.einsum('i,vij,j->v', d, EV, d))
+    return out, J
+A2 = np.zeros((2, 19)); A2[0, 4:9] = 1; A2[1, 13:18] = 1
+BND = [(0, None)] * 18 + [(None, None)]
+def minimax(d, z0):
+    cache = {}
+    def FF(z):
+        k = z.tobytes()
+        if k not in cache: cache.clear(); cache[k] = Fz(z, d)
+        return cache[k]
+    cons = [{'type': 'ineq', 'fun': lambda z: z[18] - FF(z)[0], 'jac': lambda z: np.c_[-FF(z)[1][:, :18], np.ones(NV)]},
+            {'type': 'ineq', 'fun': lambda z: A2 @ z - 1e-7, 'jac': lambda z: A2}]
+    z0 = z0.copy(); z0[18] = Fz(z0, d)[0].max()
+    res = minimize(lambda z: z[18], z0, jac=lambda z: np.eye(19)[18], method='SLSQP', bounds=BND, constraints=cons,
+                   options={'maxiter': 300, 'ftol': 1e-13})
+    z = np.maximum(res.x, 0); z[18] = Fz(z, d)[0].max()
+    return z
+def rnd(v): return np.maximum(np.round(np.asarray(v) * 2**SC), 0).astype(np.int64)
+def G_Q(rule, X, X0):
+    zm, nu0, th, t00 = rule
+    nu = nu0[None, :] - zm[None, :] * (X - X0[None, :]); w = X + nu - 2*th[None, :]; Tp = th.sum() + t00
+    if Tp <= 0 or nu.min() < 1e-12: return None
+    quad = np.einsum('ci,vij,cj->cv', w, EV, w)
+    return quad/(4*Tp) + (w @ EPS.T)/2 - nu @ CV.T + th.sum() + t00
+def G_B(X): return np.maximum(X[:, None, :]*CV[None, :, :], X[:, None, :]/2).sum(-1)
+nleaf = 0; nnode = 0; worst = -np.inf; fails = 0
+def patch(v0, h, ax, z0, out, depth):
+    global nleaf, nnode, worst, fails
+    nnode += 1
+    fr = [i for i in range(4) if i != ax]
+    d0 = T @ v0
+    C = np.array([[v0[i] + (h if (c >> fr.index(i)) & 1 else -h) if i in fr else v0[i] for i in range(4)] for c in range(8)])
+    X = C @ T.T
+    n = np.einsum('i,vij,j->v', d0, EV, d0); m = np.einsum('i,vij,cj->cv', d0, EV, X)
+    z = minimax(d0, z0)
+    if m.min() > 0:
+        rows = np.abs(T[:, fr]).sum(1) * h
+        cand = []
+        for side, X0, XX in ((0, d0, X), (1, -d0, -X)):
+            off = 9*side; nu0 = rnd(z[off:off+4]); th = rnd(z[off+4:off+8]); t00 = rnd([z[off+8]])[0]
+            if th.sum() + t00 == 0: t00 = 1
+            nu0f, thf, t00f = nu0 / 2.0**SC, th / 2.0**SC, t00 / 2.0**SC
+            act = (nu0f >= rows * (1 + 1e-6) + 1e-9).astype(float)
+            rs = []
+            for zm in ([act] if act.any() else []) + [np.zeros(4)]:
+                g = G_Q((zm, nu0f, thf, t00f), XX, X0)
+                if g is not None: rs.append((('Q', int(sum(int(zm[j]) << j for j in range(4))), nu0, th, t00), g))
+            rs.append((('B',), G_B(XX)))
+            cand.append(rs)
+        best = None
+        for rp, gp in cand[0]:
+            for rm, gm in cand[1]:
+                viol = ((gp + gm) * np.sqrt(n)[None, :] - m) / m
+                vm = viol.max()
+                if best is None or vm < best[0]: best = (vm, rp, rm)
+        if best[0] < -1e-9:
+            nleaf += 1; worst = max(worst, best[0])
+            out.append(' L ' + fmt(best[1]) + ' ' + fmt(best[2])); return
+    if h / 2 < MINH:
+        fails += 1; nleaf += 1; out.append(' L B B'); print('FAIL patch', v0, h, ax, file=sys.stderr); return
+    out.append(' N')
+    for c in range(8):
+        v = v0.copy()
+        for q in range(3): v[fr[q]] += h/2 if (c >> q) & 1 else -h/2
+        patch(v, h/2, ax, z, out, depth + 1)
+def fmt(r):
+    if r[0] == 'B': return 'B'
+    _, zm, nu0, th, t00 = r
+    return 'Q %d %s %s %d' % (zm, ' '.join(str(int(x)) for x in nu0), ' '.join(str(int(x)) for x in th), int(t00))
+with open(OUT, 'w') as f:
+    if FACET < 0:
+        f.write('P7POW 1\nR0 %d %d\nBETA %d %d\nD %s %s\nSCALE %d\nT %s\n' % (r0.numerator, r0.denominator, beta.numerator, beta.denominator,
+                a[5], a[6], SC, ' '.join(str(int(x)) for x in Tint.flatten())))
+    else:
+        ax, sg = FACET // 2, (-1 if FACET % 2 == 0 else 1)
+        v0 = np.zeros(4); v0[ax] = sg; out = []
+        z0 = np.r_[[0.05]*4, [0.1]*4, 0.1, [0.05]*4, [0.1]*4, 0.1, 0.0]
+        patch(v0, 1.0, ax, z0, out, 0)
+        f.write('FACET %d %d\n' % (ax, sg)); f.write('\n'.join(out) + '\n')
+print('powlean facet', FACET, 'nodes', nnode, 'leaves', nleaf, 'fails', fails, 'worst', worst)

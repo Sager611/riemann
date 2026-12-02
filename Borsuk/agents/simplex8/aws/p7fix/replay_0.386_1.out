@@ -1,0 +1,1 @@
+{"r0": "0.386", "binary": "Borsuk/agents/simplex8/aws/p7fix/p7cert_fixed_linux", "boxes": 113, "certified": 113, "mismatches_vs_record": 0, "max_worst_bound": -2.55450706e-07, "sec": 237.0}

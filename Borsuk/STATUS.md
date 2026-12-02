@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-12-02 02:33
+UTC: 2026-12-02 03:17
 Node: n = 4 middle band r ∈ [0.3, 0.38305) (Mid4 ∧ Mid5; crux + cex4 paired), Lean P7Cell (lean4 + p7cert); spherical window (115.61°, 131.81°) (sph); n = 5–7 graph barriers (graph); audit of P7 (simplex8)
-Last round: R073 (spherical window; Theorem E; P7 audit; Lean certificates)
+Last round: R074 (P7 audited; Mid4 lemmas; Lean split)
 Next: seven Orca agents until 2026-12-03 22:00 UTC (rules agents/COMMON.md, watchdog code/agent_watchdog.py): p7cert (P7 certified, box budget), crux + cex4 (paired on one n = 4 contact regime: rule versus obstruction), sph (capped, DONE ≈03:00), graph (non-topological, simplex-free critical graphs; rank feasibility), simplex8 (now auditor of the R070 barriers), lean4 (Lean proof of Lemma REG; n = 4 dependency map). AWS: borsuk-n8 box for agent jobs only. Review every 4 h (code/review_reminder.sh, wall-clock).
 
 ## Decisions
@@ -56,3 +56,4 @@ Next: seven Orca agents until 2026-12-03 22:00 UTC (rules agents/COMMON.md, watc
 - 2026-12-01 22:13 code/simplex_cells.py: the nearest-vertex cells of the regular unit n-simplex have diameter 0.801, 0.874, 0.911, 0.950, 0.974, 1.000 for n = 3..8 (numerical): sets containing n+1 mutually diametral points split for n ≤ 7, and ℝ⁸ is exactly critical (maximisers x_S = barycentric 1/3 on a 5-set, −1/6 on 4). Two more agents: simplex8 (that lead, ℝ⁹ as validation) and cex4 (n = 4 falsification, K₅-free, r ∈ [0.3, 0.384]). Notes sent to p7cert, crux, graph, n8, sph.
 - 2026-12-02 00:19 Review reviews/2026-12-02_0015.md adopted. STOP: the E8 escalation lane (borsuk-long terminated; E8 lattice s = 24 and second shell at 120°/104.48° unfinished, all lenses so far NONE), compute expansions without a prediction and stopping trigger (rule added to agents/COMMON.md). Reassigned: simplex8 → auditor of the R070 barriers; crux + cex4 paired on one regime; graph → rank-feasibility; sph capped; p7cert box budget 10⁷. New agent lean4 (Lean proof of Lemma REG; dependency map for n = 4). The reminder now uses a wall-clock loop (macOS delayed sleep 14400 by 2 min).
 - 2026-12-02 02:33 sph DONE (tab closed); new agent crux3 on Mid4 (r ∈ [3/10, 3/8], ≤ 4 contacts), seeded with Theorem E (tightness). Heavy audit replays moved to AWS (local load 22).
+- 2026-12-02 03:17 simplex8 DONE (P7 audit: no gap, two independent implementations); tab closed. New agent lean5 (Lean reduction half of P7Cell; lean4 keeps the checker; interface agents/lean4/p7lean/INTERFACE.md).

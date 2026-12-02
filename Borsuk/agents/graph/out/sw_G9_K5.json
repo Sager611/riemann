@@ -1,0 +1,1 @@
+{"n_vertices": 27, "n_edges": 161, "cells_by_dim": [322, 3794, 19892, 60094, 119656, 174344], "w^1_support": 665, "consistent_1": true, "w^2_support": 463, "consistent_2": true, "w^3_support": 436, "consistent_3": true, "w^4_support": 27, "consistent_4": true, "w^5_support": 4, "consistent_5": true, "K": 5, "w^K_nonzero": true, "rank_delta": 37990, "sec": 22.4}

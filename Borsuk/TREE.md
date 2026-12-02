@@ -33,7 +33,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | P3 | reduction to finitely many configurations + exact computation (= P5's method) | open (reopened) | 3×5 | R006 |
 | P4 | topological (Lyusternik–Schnirelmann, genus, equivariant maps) | open (reopened) | 2×5 | R001, R004, R006 |
 | P6 | case analysis by contact type (3, 4, 5 contacts) with explicit 5-partitions of the all-contact outer bodies Ω = B(0,√ρ) ∩ ⋂ B(pᵢ,1) | open | 1×5 | R007, R020–R022 |
-| P7 | analytic large-r argument: contact-aligned cones/power cells + moment bound M ⪯ (1/2 − r)I (Chalmers/ABPR Lemma 6) | proved for r ≥ 0.38305 (computer-assisted, certified, reviewed; vertex-property method); sharp threshold r* = 0.3830014 (exact falsifier, Lean barrier below 0.3807); Lean formalization in progress (agent lean4) (R071, R072) | 3×5 | R068, R069, R071, R072 |
+| P7 | analytic large-r argument: contact-aligned cones/power cells + moment bound M ⪯ (1/2 − r)I (Chalmers/ABPR Lemma 6) | proved for r ≥ 0.38305 (computer-assisted, certified, reviewed; vertex-property method); sharp threshold r* = 0.3830014 (exact falsifier, Lean barrier below 0.3807); independently audited, two implementations (R074); Lean formalization in progress (agents lean4, lean5) | 3×5 | R068, R069, R071, R072, R074 |
 | P8 | fast C certifier + adaptive branch-and-bound that adds contacts only where the 3-contact form is near-critical | active | 2×5 | R015–R022 |
 | P9 | rotation-avoidance near ρ = 3/10: rotate the 5 simplex cones away from the near-contact diametral pairs (thin-shell lemma) | open | 1×4 | R008, R009 |
 | P10 | Hadwiger partition with canonical normals + repair of bad (singular–singular) diametral pairs | open | 2×5 | R010 |
@@ -132,3 +132,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R071 | n = 4 large circumradius; Lean REG; spherical window | P7 certified for r ≥ 0.3914 (also 0.386); Lemma REG Lean-checked; spherical window [114.09°, 131.81°), strongly self-dual only; audit: Lemma V+ |
 | R072 | n = 4 Lean route; P7 sharp | Lean: Borsuk(4) ⟺ Mid4 ∧ Mid5 given P7Cell; low regime and regular simplex Lean-checked; P7 certified to r ≥ 0.38305 (threshold 0.3830014); open n = 4 band [0.3, 0.38305); spherical window (115.61°, 131.81°) |
 | R073 | spherical window; Theorem E; P7 audit | spherical sets split up to 117.25°; virtual-edge colouring (non-spherical edge-plane lemma) makes counterexamples tight; P7 audit: no mathematical gap, minor code fix; Lean-ready P7 certificates |
+| R074 | P7 audit; Mid4 lemmas; Lean split | P7: no gap, two independent certifiers; crux3: diametral-pair Lipschitz lemma and apex criterion; Lean P7Cell split between lean4 (checker) and lean5 (reduction) |

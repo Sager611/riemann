@@ -1,0 +1,1 @@
+bash Borsuk/agents/simplex8/p7audit/aws_p7fix.sh

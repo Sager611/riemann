@@ -27,7 +27,7 @@ Auditor: simplex8, 2026-12-02. Brief: orchestrator, ~00:45 UTC.
 ## Summary
 **No GAP in the theorem or its reduction.** At r₀ ∈ {0.3914, 0.388, 0.386, 0.385}, Theorem P7 is **certified by two
 independent implementations**:
-- p7cert's p7cert.c, with the audit's 3-line fix (FIXREPLAY);
+- p7cert's p7cert.c, with the audit's 3-line fix (the fixed build re-certifies all 4,573 cert leaves);
 - the audit's own icert.c, together with own exact checks of the whole leaf cover.
 
 Details:
@@ -37,16 +37,16 @@ Details:
   - A 3-line fix is provided, and the fixed build re-certifies every leaf.
 - p7cert's "independently re-verified" means only a replay of the same code, hence REWORD. The independent verification
   is now supplied by this audit.
-- The falsifier is exact. It shows P7 is false for every r₀ ≤ 0.3807.
+- The falsifier is exact. It shows P7(r₀) is false for every 3/8 < r₀ ≤ 0.3807.
 - **P7(0.384) is not certified yet.** p7cert's 0.384 run was still running at 01:50 UTC, with frontier 13.7k nodes.
-- **So r ∈ (0.384, 0.385) is uncovered** unless that run finishes (see §6).
+- **So r ∈ (0.384, 0.385) is uncovered** until P7(0.384) is completed and verified (see §6).
 
 | # | item | verdict |
 |---|---|---|
 | 1 | reduction from all K to the box [0, DMAX]¹⁰: Lemma C (contacts), Lemma E (edges), Lemma R (pruning), S₄ fundamental domain, completeness of the leaf cover | OK |
 | 2 | per-box bound: Lemma D dual bound, diameter duality, Lemma L, Q/L/V candidates, combine (tangent plane, Taylor, Lipschitz), direction cover | OK |
-| 3 | interval arithmetic in p7cert.c | GAP (minor, implementation; closed): 2 slips (round-to-nearest used as a bound) and 1 unchecked exactness assumption (EK·T exact unless subnormal). 3-line fix in p7audit/p7cert_fixed.c; fixed build re-certifies every leaf (FIXREPLAY) |
-| 4 | are the reruns independent? | REWORD: no, they are replays. Now independently re-certified by icert.c: 0.3914, 0.388, 0.386, 0.385 (RES385) |
+| 3 | interval arithmetic in p7cert.c | GAP (minor, implementation; closed): 2 slips (round-to-nearest used as a bound) and 1 unchecked exactness assumption (EK·T exact unless subnormal). 3-line fix in p7audit/p7cert_fixed.c; fixed build re-certifies all 4,573 cert leaves, with decisions identical to the record |
+| 4 | are the reruns independent? | REWORD: no, they are replays. Now independently re-certified by icert.c: every cert leaf of 0.3914, 0.388, 0.386 and 0.385 (4,573/4,573, 0 splits) |
 | 5 | exact falsifier at r = 3807/10000 | OK (own exact checker). REWORD: it proves failure only for 3/8 < r₀ ≤ 0.3807; "fails below r* = 0.3830014" is numerical |
 | 6 | level status | 0.3914, 0.388, 0.386, 0.385 complete; 0.384 unfinished, so (0.384, 0.385) is open for n = 4 |
 
@@ -129,8 +129,9 @@ Re-derived:
   code checks this, which is the **unchecked assumption**. Audit fix 3 rejects any box with a nonzero |T_ij| < 2⁻¹⁰⁰⁰.
 - Box endpoints are repr() of dyadic doubles and round-trip exactly.
 - Half-widths are rounded up.
-- FMA contraction only affects heuristic code. My clang -ffp-contract=off build reproduces all 61 decisions at 0.3914;
-  patch counts agree on 60/61 boxes and worst values on 12/61, which is heuristic noise.
+- FMA contraction only affects heuristic code. My clang -ffp-contract=off build reproduces all 61 decisions at 0.3914.
+  Patch counts agree on 60/61 boxes and worst values on 12/61, which is heuristic floating-point noise. The flags of
+  the recorded local build are not recorded; clang's default contracts to FMA on arm64.
 - Builds: gcc -O2 on x86-64 (AWS) and clang (local). Neither uses fast-math.
 
 **Slip 1** (line 206, lip block). mk(Td·EK·Td) wraps a round-to-nearest product of two non-exact doubles as if exact.
@@ -153,8 +154,17 @@ Re-derived:
   margins; the fixed build settles it instead.
 
 **Fix and replay.** p7audit_patch.py writes p7audit/p7cert_fixed.c with fixes 1–3 (outward product, outward Θ_min, T
-guard). Replays of every cert leaf with the fixed build: FIXTABLE. The theorem's certification by icert does not depend
-on p7cert.c.
+guard). Replays of every cert leaf with the fixed build are in the table below.
+
+| r₀ | certified | decisions vs record | all fields (decision, patches, worst) vs record | worst bound | platform |
+|---|---|---|---|---|---|
+| 0.3914 | 61/61 | identical | 12/61 identical (heuristic floating-point noise; recorded build flags unknown) | −4.6·10⁻⁷ | macOS arm64, clang -ffp-contract=off |
+| 0.388 | 444/444 | identical | identical | −5.1·10⁻⁸ | AWS x86-64, gcc 11.5 |
+| 0.386 | 1,347/1,347 | identical | identical | −5.7·10⁻⁸ | AWS |
+| 0.385 | 2,721/2,721 | identical | identical | −4.4·10⁻⁸ | AWS |
+
+The fixes did not change any decision. On AWS they did not change a single patch count or bound. The certification by
+icert does not depend on p7cert.c.
 
 **Provenance.** The recorded 0.3914 verify (23:55 UTC) predates the 00:14 UTC source change (Rx from the double below r₀;
 effect ≤ 10⁻¹⁶). My replays and icert use the current inputs.
@@ -193,12 +203,13 @@ icert v2 results:
 
 | r₀ | cert leaves | icert-certified | splits | patches (icert / p7cert) | worst bound | platform |
 |---|---|---|---|---|---|---|
-| 0.3914 | 61 | RES3914 | 0 | P3914 / 1.04·10⁶ | W3914 | macOS arm64, clang |
+| 0.3914 | 61 | 61 | 0 | 1.37·10⁶ / 1.04·10⁶ | −1.5·10⁻⁶ | macOS arm64, clang |
 | 0.388 | 444 | 444 | 0 | 7.89·10⁶ / 5.95·10⁶ | −5.1·10⁻⁷ | AWS x86-64, gcc 11.5 |
-| 0.386 | 1,347 | RES386 | 0 | P386 / 1.35·10⁷ | W386 | AWS |
-| 0.385 | 2,721 | RES385 | 0 | P385 / 2.47·10⁷ | W385 | AWS |
+| 0.386 | 1,347 | 1,347 | 0 | 1.66·10⁷ / 1.35·10⁷ | −2.5·10⁻⁷ | AWS |
+| 0.385 | 2,721 | 2,721 | 0 | 2.97·10⁷ / 2.47·10⁷ | −5.1·10⁻⁸ | AWS |
 
-v1 (before the review fixes) had given 61/61, 444/444 and 1347/1347 with the same patch counts.
+v1 (before the review fixes) gave the same results and the same patch counts at 0.3914, 0.388 and 0.386; its 0.385 run
+was stopped. All numbers above are v2.
 
 **Smoke test** (p7audit_smoke.py; tiny boxes; icert and p7cert agree):
 - rejected: the extremal family at r = 0.38278 and 0.38296 (cell diameter > 1, numerically), and the exact falsifier
@@ -216,8 +227,9 @@ v1 (before the review fixes) had given 61/61, 444/444 and 1347/1347 with the sam
   - 0.385: 57 configurations, max diameter 0.9595.
   - None ≥ 1; Φ ≤ the leaf's worst bound always.
 
-**Wording.** Replace "CERTIFIED (AWS, independently re-verified)" with "certified: p7cert.c, plus an independent
-re-certification of every leaf by simplex8 (icert.c + audit_p7_indep.py)".
+**Wording.** Replace "CERTIFIED (AWS, independently re-verified)" with "certified: p7cert.c with the audit's 3-line fix
+(p7audit/p7cert_fixed.c; the unfixed p7cert.c gives the same decisions), plus an independent re-certification of every
+leaf by simplex8 (icert.c + audit_p7_indep.py)".
 
 ## 5. Falsifier at r = 3807/10000 (OK; REWORD)
 My exact checker (audit_p7_falsifier.py, Fractions) checks:
@@ -234,17 +246,21 @@ tie rule. With §4, the threshold inf{r₀ : P7(r₀)} lies in [0.3807, 0.385].
 **Numerical only:** "cells fail for all 3/8 < r < r* = 0.3830014", which rests on the family computation. The smoke test
 is consistent with it: rejected at 0.38296, certified at 0.38305 (tiny boxes).
 
-The falsifier refutes the method, not Borsuk: the 7-point set is trivially 5-colourable.
+The falsifier refutes the full-range nearest-contact partition claim (P7 for r₀ ≤ 0.3807), not Borsuk's conjecture: the
+7-point set is trivially 5-colourable.
 
-## 6. Status of the levels (FINAL_TIME)
+## 6. Status of the levels (03:06 UTC)
 
-| r₀ | leaves fund / r / cert | p7cert verify (replay) | own exact checks | icert | status |
-|---|---|---|---|---|---|
-| 0.3914 | 17 / 236 / 61 | passed (local, pre-fix source); my replay 61/61 | passed | RES3914 | certified, 2 implementations |
-| 0.388 | 160 / 1,375 / 444 | passed (AWS) | passed | 444/444 | certified, 2 implementations |
-| 0.386 | 366 / 3,852 / 1,347 | passed (AWS) | passed | RES386 | STAT386 |
-| 0.385 | 629 / 7,542 / 2,721 | passed (AWS, 01:07 UTC) | passed | RES385 | STAT385 |
-| 0.384 | running: 135,213 nodes, 13,194 cert at 01:50 UTC | — | — | — | not certified |
+| r₀ | leaves fund / r / cert | p7cert verify (replay, unfixed) | fixed p7cert replay | own exact checks | icert v2 | status |
+|---|---|---|---|---|---|---|
+| 0.3914 | 17 / 236 / 61 | passed (local, pre-fix source) | 61/61 | passed | 61/61 | certified, 2 implementations |
+| 0.388 | 160 / 1,375 / 444 | passed (AWS) | 444/444 | passed | 444/444 | certified, 2 implementations |
+| 0.386 | 366 / 3,852 / 1,347 | passed (AWS) | 1,347/1,347 | passed | 1,347/1,347 | certified, 2 implementations |
+| 0.385 | 629 / 7,542 / 2,721 | passed (AWS, 01:07 UTC) | 2,721/2,721 | passed | 2,721/2,721 | certified, 2 implementations |
+| 0.384 | running: 135,213 nodes, 13,194 cert at 01:50 UTC | — | — | — | — | not certified |
+
+At all four levels, both the independent certification (own exact checks plus icert) and the fixed p7cert replay are
+complete.
 
 **Consequence for n = 4.** The crux/cex4 split uses the band [0.3, 0.384] and regime R5 = (3/8, 0.384]. P7 now covers
 r ≥ 0.385. The strip 0.384 < r < 0.385 is covered by neither. Closing it needs either:
@@ -254,8 +270,9 @@ r ≥ 0.385. The strip 0.384 < r < 0.385 is covered by neither. Closing it needs
 Finishing the run alone is not enough.
 
 ## 7. Drop-in wording
-- **TREE / R070.** "P7(r₀) for r₀ ∈ {0.3914, 0.388, 0.386, 0.385}: certified (p7cert.c; independently re-certified by
-  simplex8 icert.c + exact cover checks; audit_p7.md). P7(0.384): run unfinished."
+- **TREE / R070.** "P7(r₀) for r₀ ∈ {0.3914, 0.388, 0.386, 0.385}: certified by two independent implementations:
+  p7cert_fixed.c (p7cert.c + the audit's 3-line rounding fix) and simplex8's icert.c + exact cover checks
+  (audit_p7.md). P7(0.384): not certified (run unfinished)."
 - **NOGO.** "P7(r₀) fails for 3/8 < r₀ ≤ 0.3807, by an exact 7-point falsifier at r = 0.3807. Family computations
   numerically suggest failure throughout 3/8 < r < 0.3830014."
 - **p7cert.c.** Apply the 3-line fix (p7audit/p7cert_fixed.c) before the 0.384 verify.
@@ -263,15 +280,43 @@ Finishing the run alone is not enough.
   - Shared by both certifiers: the reduction lemmas (reviewed twice); IEEE binary64 with correctly rounded
     + − × ÷ √ and nextafter; compilers and the C library; JSON leaf parsing.
   - Per implementation: its per-box mathematics and its code.
+  - Exact parts: the exact leaf-checking code (verify_p7.py; audit_p7_indep.py) and its rational-arithmetic runtime
+    (Python Fractions).
   - Two independent implementations reduce the risk of a shared error; they do not remove these dependencies.
-  - A kernel-checked exact certificate (P7_note §6, if it re-checks each box bound in exact arithmetic) would remove the
-    floating-point and implementation dependencies.
+  - An exact certificate checked by a proof kernel (P7_note §6) could replace trust in these numerical implementations
+    with trust in the formalization and the kernel.
 
-## 8. Reproduce (repo root; numpy/scipy via uv)
+## 8. Reproduce (from the repo root; numpy/scipy via uv)
 ```
-python3 Borsuk/agents/simplex8/p7audit_icert.py R0 LEAVES.jsonl OUT.jsonl 1 0      # icert on all cert leaves (cc -O2 -ffp-contract=off icert.c -lm first)
-uv run --no-project --with numpy python Borsuk/agents/simplex8/audit_p7_indep.py R0 LEAVES.jsonl
-python3 Borsuk/agents/simplex8/audit_p7_falsifier.py
-python3 Borsuk/agents/simplex8/p7audit_smoke.py; ./icert < p7audit/smoke_icert.in
+B=Borsuk/agents/simplex8; L=Borsuk/agents/p7cert/aws   # 0.3914: Borsuk/agents/p7cert/drv_0.3914.jsonl
+cc -O2 -ffp-contract=off -o $B/p7audit/icert $B/p7audit/icert.c -lm
+$B/p7audit/icert < $B/p7audit/smoke_icert.in                                  # smoke test (p7audit_smoke.py writes the input)
+python3 $B/p7audit_icert.py R0 $L/drv_R0.jsonl OUT.jsonl 1 0                   # icert on every cert leaf (AWS: p7audit/aws_icert.sh)
+uv run --no-project --with numpy python $B/audit_p7_indep.py R0 $L/drv_R0.jsonl   # exact cover / fund / r checks
+python3 $B/audit_p7_falsifier.py                                               # exact falsifier check
+python3 $B/p7audit_patch.py && cc -O2 -ffp-contract=off -o $B/p7audit/p7cert_fixed $B/p7audit/p7cert_fixed.c -lm
+python3 $B/p7audit_replay.py R0 $L/drv_R0.jsonl $B/p7audit/p7cert_fixed OUT.jsonl  # fixed p7cert replay (AWS: p7audit/aws_p7fix.sh)
+python3 $B/p7audit_collect.py                                                  # summary of all runs
 ```
-Leaf files: p7audit/leaves/ (copies of p7cert's). AWS job: p7audit/aws_icert.sh, outputs in aws/icert2/.
+Leaf files are p7cert's drv_0.3914.jsonl and aws/drv_0.38{8,6,5}.jsonl. The audit ran on byte-identical copies, checked
+against the AWS originals (sha256 prefixes):
+- 0.3914: 596b5b18626ce8da
+- 0.388: 745d1c132463649f
+- 0.386: 4b5b771264b689fc
+- 0.385: ba37d54cffb81eb5
+
+Sources:
+- icert.c sha256 245147686485622b…
+- p7cert_fixed.c a9a78bc2be130833…
+
+AWS builds use gcc 11.5 -O2 -ffp-contract=off. Outputs are in aws/icert2/ and aws/p7fix/.
+
+## 9. Review record
+| what | reviewer verdict (fresh subagent) | UTC |
+|---|---|---|
+| icert method note v1 | GAPS: exact K, subnormal exactness, mask convention | ~02:00 |
+| icert.c v1 | BUGS: exact K, subdivision below ulp, NaN | ~02:00 |
+| icert method note v2 | NO GAPS | ~02:15 |
+| icert.c v2 | CORRECT | ~02:10 |
+| this report, draft | GAPS: p7cert subnormal assumption, slip 2 unquantified, smoke/NOGO wording, trust base. All addressed: fix 3 + fixed replay, rewording | ~02:19 |
+| this report, final | GAPS (3 wording REWORDs: trust-base sentence, name p7cert_fixed.c, falsifier scope), fixed; re-review NO GAPS | ~03:08 |

@@ -1,6 +1,58 @@
-WORKING
-2026-12-02 02:21 UTC (date -u).  CURRENT TASK (orchestrator): independent audit of p7cert's computer-assisted Theorem P7 → audit_p7.md (draft written; final numbers pending).
-Progress: no GAP in P7's reduction or per-box mathematics. p7cert.c has a minor implementation GAP (2 rounding slips + 1 unchecked exactness assumption), closed by a 3-line fix (replay running). Own independent certifier icert.c (math review NO GAPS, code review CORRECT) re-certified 0.3914 (61/61, v1), 0.388 (444/444) and 0.386 (1347/1347, v1); v2 reruns and 0.385 running on AWS. Own exact cover checks PASSED at all 4 levels. Falsifier exact. P7(0.384) unfinished (p7cert run), so the strip (0.384, 0.385) is open for n = 4.
+DONE
+2026-12-02 03:09 UTC (date -u).  TASK DONE (orchestrator): independent audit of p7cert's computer-assisted Theorem P7 → audit_p7.md.
+
+## P7 audit (audit_p7.md): verdicts
+**No GAP in Theorem P7 or its reduction.**
+
+**Certified by two independent implementations** at r₀ ∈ {0.3914, 0.388, 0.386, 0.385}:
+- p7cert_fixed.c: p7cert.c plus the audit's 3-line rounding fix. It re-certifies all 4,573 cert leaves with decisions
+  identical to the record; on AWS every patch count and bound is identical too.
+- simplex8's icert.c v2 (own code and formulation) certifies all 4,573 cert leaves as given, 0 splits:
+  - 0.3914: 61/61 (local);
+  - 0.388: 444/444, 0.386: 1347/1347, 0.385: 2721/2721 (AWS).
+- Plus own exact checks of every leaf (audit_p7_indep.py), PASSED at all 4 levels: DMAX, cover by volume + disjointness
+  + containment, 314 / 1979 / 5565 / 10892 leaves, 'fund' leaves, and 'r' leaves (Sylvester + Cramer).
+- icert reviews: math v1 GAPS (3), fixed, v2 NO GAPS; code v1 BUGS (3), fixed, v2 CORRECT.
+- Audit report reviews: draft GAPS, fixed; final GAPS (wording), fixed; re-review NO GAPS (~03:08 UTC).
+
+**Items:**
+1. Reduction (Lemmas C, E, R, S₄ domain, cover): OK.
+2. Per-box bound: OK.
+3. p7cert.c arithmetic: GAP, minor and implementation-level, closed.
+   - Two rounding slips: line 206 (lip product, ≤ 1.3·10⁻⁷ of the margin) and line 150 (Θ_min).
+   - One unchecked exactness assumption: ∂E/∂s·T products, subnormal case.
+   - Fixed in p7audit/p7cert_fixed.c and replayed (see above).
+4. Independence: REWORD. p7cert's "independently re-verified" means a replay of the same code. Independence is now
+   supplied by the audit (icert.c + audit_p7_indep.py).
+5. Falsifier: OK, exact (audit_p7_falsifier.py).
+   - PROVED: P7(r₀) fails for 3/8 < r₀ ≤ 0.3807, so the threshold inf{r₀ : P7(r₀)} lies in [0.3807, 0.385].
+   - "Fails below r* = 0.3830014" is numerical.
+6. **P7(0.384): NOT certified.** p7cert's run was unfinished at 01:50 UTC (135k nodes, frontier 13.7k).
+   **The n = 4 strip 0.384 < r < 0.385 is open.** Closing it needs a verified P7(0.384) (exact leaf checks + icert via
+   p7audit/aws_icert.sh on its leaves) or a proved extension of the lower band to 0.385.
+
+**Drop-in wording** (audit_p7.md §7):
+- TREE/R070: "P7(r₀), r₀ ∈ {0.3914, 0.388, 0.386, 0.385}: certified by two independent implementations (p7cert_fixed.c;
+  simplex8 icert.c + exact cover checks). P7(0.384): not certified."
+- NOGO: "P7(r₀) fails for 3/8 < r₀ ≤ 0.3807 (exact 7-point falsifier); numerically for 3/8 < r < 0.3830014."
+- p7cert: apply the 3-line fix before the 0.384 verify.
+
+**Numerical sanity, no violations:**
+- p7cert patch bounds at 852 + 720 sampled points;
+- direct cell diameters at 97 sampled admissible configurations, max 0.9595 at 0.385;
+- Φ evaluator reproduces √(3 − √5) to 5·10⁻¹¹.
+
+**Files** (all in Borsuk/agents/simplex8/):
+- audit_p7.md;
+- p7audit/icert.c and icert_note.md;
+- p7audit_icert.py, audit_p7_indep.py, audit_p7_falsifier.py, audit_p7_probe.py, audit_p7_sample.py;
+- p7audit_patch.py (writes p7cert_fixed.c), p7audit_replay.py, p7audit_rnbound.py, p7audit_smoke.py, p7audit_collect.py;
+- p7audit/aws_icert.sh and aws_p7fix.sh;
+- AWS outputs in aws/icert2/ and aws/p7fix/. Leaves: p7cert's files (hashes in audit_p7.md §8).
+- audit.md §6 now points to audit_p7.md.
+
+**Next:** none. When P7(0.384) finishes, run audit_p7_indep.py on its leaves, then aws_icert.sh with R=0.384 (≈ 1 h on
+AWS).
 
 ## Audit (audit.md) — verdicts
 **No GAP** in any audited proof.  REWORDs:

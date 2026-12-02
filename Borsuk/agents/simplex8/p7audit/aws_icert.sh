@@ -12,7 +12,7 @@ export ICERT_BIN=$O/icert_linux
 $ICERT_BIN < Borsuk/agents/simplex8/p7audit/smoke_icert.in > $O/smoke.out 2>&1 || true
 for o in 0 1 2 3 4 5 6 7 8 9 10 11; do
   ( for R in 0.388 0.386 0.385; do
-      OMP_NUM_THREADS=1 $PY Borsuk/agents/simplex8/p7audit_icert.py $R Borsuk/agents/simplex8/p7audit/leaves/drv_$R.jsonl $O/icert_${R}_$o.jsonl 12 $o 3000000 3 > $O/icert_${R}_$o.out 2>&1
+      OMP_NUM_THREADS=1 $PY Borsuk/agents/simplex8/p7audit_icert.py $R Borsuk/agents/p7cert/aws/drv_$R.jsonl $O/icert_${R}_$o.jsonl 12 $o 3000000 3 > $O/icert_${R}_$o.out 2>&1
     done ) &
 done
 wait

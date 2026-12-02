@@ -15,6 +15,22 @@ inductive CTree where
   | leaf (m : Mult)
   | node (ax : Fin 3) (l r : CTree)
 
+/-- Memoised vector (evaluation speed only; `memo_eq`). -/
+def memo {n : ℕ} (f : Fin n → ℚ) : Fin n → ℚ :=
+  let a := Array.ofFn f
+  fun i => a[i.val]'(by simp [a])
+
+theorem memo_eq {n : ℕ} (f : Fin n → ℚ) : memo f = f := by
+  funext i; simp [memo]
+
+/-- Memoised matrix. -/
+def memoM (M : Fin 4 → Fin 4 → ℚ) : Fin 4 → Fin 4 → ℚ :=
+  let a := Array.ofFn (fun i => memo (M i))
+  fun i => a[i.val]'(by simp [a])
+
+theorem memoM_eq (M : Fin 4 → Fin 4 → ℚ) : memoM M = M := by
+  funext i j; simp [memoM, memo_eq]
+
 /-- Direction preconditioner T = I - J/7 (T⁻¹ = I + J/3). -/
 def Tm (i j : Fin 4) : ℚ := (if i = j then 1 else 0) - 1/7
 
@@ -57,23 +73,23 @@ def w2 (k : Fin 4) (s : Bool) (c : Fin 3 → ℚ) (m : Mult) (j : Fin 4) : ℚ :
 
 /-- The leaf bound at one vertex Gram matrix E: A + lin + quad. -/
 def leafVal (E : Fin 4 → Fin 4 → ℚ) (k : Fin 4) (s : Bool) (c σ : Fin 3 → ℚ) (m : Mult) : ℚ :=
-  let x0 := d0 k s c
+  let x0 := memo (d0 k s c)
   let Θ1 := ∑ j, m.th1 j
   let Θ2 := ∑ j, m.th2 j
-  let u1 := w1 k s c m
-  let u2 := w2 k s c m
-  let P1 := mask k σ m.nu1
-  let P2 := mask k σ m.nu2
-  let Eu1 := mv E u1
-  let Eu2 := mv E u2
-  let Ex0 := mv E x0
+  let u1 := memo (fun j => x0 j + m.nu1 j - 2 * m.th1 j)
+  let u2 := memo (fun j => -x0 j + m.nu2 j - 2 * m.th2 j)
+  let P1 := memo (mask k σ m.nu1)
+  let P2 := memo (mask k σ m.nu2)
+  let Eu1 := memo (mv E u1)
+  let Eu2 := memo (mv E u2)
+  let Ex0 := memo (mv E x0)
   let N := dot x0 Ex0
   let n := sqrtUp N
   let A := dot u1 Eu1 / (4 * Θ1) + (∑ j, u1 j * E j j) / 2 + Θ1 +
     (dot u2 Eu2 / (4 * Θ2) + (∑ j, u2 j * E j j) / 2 + Θ2) - N / n
-  let g : Fin 4 → ℚ := fun j =>
+  let g : Fin 4 → ℚ := memo fun j =>
     P1 j * (Eu1 j / (2 * Θ1) + E j j / 2) - P2 j * (Eu2 j / (2 * Θ2) + E j j / 2) - Ex0 j / n
-  let Q : Fin 4 → Fin 4 → ℚ := fun j l => P1 j * E j l * P1 l / (4 * Θ1) + P2 j * E j l * P2 l / (4 * Θ2)
+  let Q : Fin 4 → Fin 4 → ℚ := memoM fun j l => P1 j * E j l * P1 l / (4 * Θ1) + P2 j * E j l * P2 l / (4 * Θ2)
   let lin := ∑ i, σ i * |∑ j, Tm j (k.succAbove i) * g j|
   let quad := ∑ i, ∑ i', σ i * σ i' * |∑ j, ∑ l, Tm j (k.succAbove i) * Q j l * Tm l (k.succAbove i')|
   A + lin + quad
@@ -82,12 +98,12 @@ def leafVal (E : Fin 4 → Fin 4 → ℚ) (k : Fin 4) (s : Bool) (c σ : Fin 3 �
 def leafOK (D η : ℚ) (k : Fin 4) (s : Bool) (c σ : Fin 3 → ℚ) (m : Mult) : Bool :=
   decide (∀ j, 0 ≤ m.nu1 j) && decide (∀ j, 0 ≤ m.th1 j) && decide (∀ j, 0 ≤ m.nu2 j) &&
   decide (∀ j, 0 ≤ m.th2 j) && decide (0 < ∑ j, m.th1 j) && decide (0 < ∑ j, m.th2 j) &&
-  decide (∀ v : Fin 11, leafVal (vert D v) k s c σ m ≤ -η)
+  decide (∀ v : Fin 11, leafVal (memoM (vert D v)) k s c σ m ≤ -η)
 
 /-- Children boxes of a split along axis ax. -/
-def cL (ax : Fin 3) (c σ : Fin 3 → ℚ) : Fin 3 → ℚ := fun i => if i = ax then c i - σ i / 2 else c i
-def cR (ax : Fin 3) (c σ : Fin 3 → ℚ) : Fin 3 → ℚ := fun i => if i = ax then c i + σ i / 2 else c i
-def sH (ax : Fin 3) (σ : Fin 3 → ℚ) : Fin 3 → ℚ := fun i => if i = ax then σ i / 2 else σ i
+def cL (ax : Fin 3) (c σ : Fin 3 → ℚ) : Fin 3 → ℚ := memo fun i => if i = ax then c i - σ i / 2 else c i
+def cR (ax : Fin 3) (c σ : Fin 3 → ℚ) : Fin 3 → ℚ := memo fun i => if i = ax then c i + σ i / 2 else c i
+def sH (ax : Fin 3) (σ : Fin 3 → ℚ) : Fin 3 → ℚ := memo fun i => if i = ax then σ i / 2 else σ i
 
 def treeOK (D η : ℚ) (k : Fin 4) (s : Bool) : (c σ : Fin 3 → ℚ) → CTree → Bool
   | c, σ, .leaf m => leafOK D η k s c σ m
