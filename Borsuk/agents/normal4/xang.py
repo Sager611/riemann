@@ -5,7 +5,7 @@ import numpy as np, sys, time, json, os
 from scipy.optimize import minimize
 from pysat.solvers import Cadical153
 import xconf_lib as xl
-r = 1/3; R = np.sqrt(r)
+r = float(os.environ.get('RR', 1/3)); R = np.sqrt(r)
 X = np.load(sys.argv[1]); n = len(X); EM = float(sys.argv[2]) if len(sys.argv) > 2 else 40.0
 out = os.environ.get('OUT', '/tmp/xang')
 t0 = time.time()

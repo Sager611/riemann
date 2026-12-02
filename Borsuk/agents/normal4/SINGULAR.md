@@ -1,7 +1,8 @@
 # Infinite singular closures (tree node P2): normal margins, finite reduction, finite diametral cores (agent normal4)
 
 Status: §§1–6 PROVED — fresh reviewers: review_singular_1.md (GAP as written: compactness in NM(c), conditional remark, completion
-qualifier, unit-distance convention; all repaired), review_singular_2.md (all theorem proofs stand; Summary item 3 overstated QN — repaired).
+qualifier, unit-distance convention; all repaired), review_singular_2.md (all theorem proofs stand; Summary item 3 overstated QN — repaired),
+review_singular_3.md (UM-NC, Lemma FP, E1 U-fit, K6 bound: COMPLETE, two wording fixes applied).
 §7 NUMERICAL.
 
 Labels: PROVED (proof here), NUMERICAL. Setting: K ⊂ ℝⁿ (n ≥ 2) of constant width 1, S = S^{n−1}, support map x : S → ∂K,
@@ -128,8 +129,7 @@ By Proposition C (STRUCTURE.md) a diametral pair in E with both cells non-single
 satisfy Σ_y σ(N(y)) ≤ σ(S^{n−1})/2 (σ = spherical measure; π² in ℝ⁴).
 Proof. If u ∈ int N(y), u is a relative-interior point of geodesic arcs in N(y), so by Proposition C the partner z = y − u = x(−u) is smooth.
 Hence for distinct such y, y′: int N(y) ∩ −int N(y′) = ∅ (u in both would make y′ = x(−u) the smooth partner of y), int N(y) ∩ int N(y′) = ∅
-(K4), and int N(y) ∩ −int N(y) = ∅ (cells lie in open hemispheres: diam ≤ 60° at the crux, < 180° in general since N(y) ∩ −N(y) ⊂ {y − y} = ∅
-by K4). So the sets ±int N(y) are pairwise disjoint; cell boundaries are null. ∎ At the crux (cells in caps of radius ≤ 30°, σ = 0.569 each in S³)
+(K4), and int N(y) ∩ −int N(y) = ∅ (N(y) ∩ (−N(y)) = ∅ by K4, since |y − y| = 0 ≠ 1). So the sets ±int N(y) are pairwise disjoint; cell boundaries are null. ∎ At the crux (cells in caps of radius ≤ 30°, σ = 0.569 each in S³)
 at most 17 cells can be full 30°-caps. Lower-dimensional fat cells (arcs, flat discs) have no such bound: K_E1 has a 2-sphere of 60° arcs.
 
 ## 6. Remark E1 (rotated Reuleaux triangle at the crux) — PROVED
@@ -147,7 +147,8 @@ keeps the topological demand while finite subsets see χ = 3: exact colourabilit
 or of K — does not bound the number of parts (E1 refutes transfer with the same colour count, 3 versus 5; it does not
 refute a criterion specifically at five colours); a transfer from finite sets must carry a margin (position or normal). (The ball B̄(0, ½) is the classical example with V̄ = ∅.)
 K_E1 is an explicit crux body with a continuum of fat cells (a 2-sphere of 60° arcs, half-length 30°) — a test case for rules. It is fitted by
-the U-rule (U_RULE.md) at the rotation with −Qv₅ = e₁ (each arc stays in one Voronoi cell: the walls between T_1..T_4 contain e₁), and —
+the U-rule (U_RULE.md) at the rotation with −Qv₅ = e₁ (the bisecting hyperplanes ⟨x, Q(v_i − v_j)⟩ = 0, i, j ≤ 4, contain e₁, so along each arc the first four
+scores keep their order and their maximum beats the fifth: each arc lies in one closed QT_i ⊂ U_i(Q); cap(e₁, 30°) ⊂ QT_5), and —
 NUMERICAL (e1_urule.py: 400 Haar rotations, 400 arcs × 13 points, cap sampled) — by 84 % of all rotations: a 2-parameter family of maximal fat
 arcs costs only ≈ 16 % bad rotations. A 163-point net of K_E1 has normal margin 55.83° (§7).
 
@@ -188,9 +189,10 @@ Three equivalent bridges for a compact row (tradeoffs):
 partner-face candidates, SLSQP-verified edges). Sparse sets win: the lowest margins are 6-point sets (3 contacts + 3 points) whose 15 pairs
 all conflict below the margin — K6 configurations: 30.79° (s32), 31.01° (s23, 7 points), 31.29° (s21), 31.67° (s31). Chains from the T* sets
 or with many points stay at 41.8–46.8°. P-NM2 holds (barely). A K6 needs pessimistic cells far larger than any body's cells (only 6 points
-cut Ω_X): at ε = 0 the conflict graph of any finite crux set has clique number ≤ 5 (a 0-conflict pair is ≥ 2 − 2R = 0.845 apart, so the
-directions of a clique have pairwise negative inner products), so by compactness of 6-point configurations the K6 threshold ε_K6 is
-positive; the adversary estimates ε_K6 ≈ 30.8°, an upper bound for any ε₀ in NM3 over all finite sets.
+cut Ω_X): for ε < 19.47° the ε-conflict graph of any finite crux set has clique number ≤ 5 — PROVED: an ε-conflict (u ∈ L_X(y), w ∈ L_X(y′),
+∠(u, −w) ≤ ε, y − u, y′ − w ∈ B̄(0, R)) forces |y − y′| ≥ |u − w| − 2R = 2cos(ε/2) − 2R, which exceeds √2·R when cos(ε/2) > R(2 + √2)/2,
+i.e. ε < 19.47°; then ⟨y, y′⟩ < 0 for every edge (|y|, |y′| ≤ R), and six vectors in ℝ⁴ cannot have pairwise negative inner products
+(reviewer 3). So 19.47° ≤ ε_K6 ≤ 30.8° (adversary); ε_K6 caps any ε₀ in NM3 over all finite sets.
 **Saturation reverses it.** saturate.py adds, one at a time, the sampled point of Ω_X farthest from X (diameter stays ≤ 1) until Ω_X lies
 in the η-neighbourhood of X. The 6-point K6 set (30.80°) completed to η = 0.25 (84 points, 54 active) has margin 48.96°. A 163-point net of
 the body K_E1 (§6) has margin 55.83°. So for NFR the relevant statement is the saturated one:
