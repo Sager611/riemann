@@ -1,0 +1,5 @@
+{"inst": "Borsuk/agents/crux3/out/inst4_reg_0.32.json", "nsamples": 9414, "thr": 0.9, "res": "UNSAT", "n": 450}
+{"inst": "Borsuk/agents/crux3/out/inst4_reg_0.32.json", "nsamples": 9414, "thr": 0.92, "res": "UNSAT", "n": 600}
+{"inst": "Borsuk/agents/crux3/out/inst4_reg_0.32.json", "nsamples": 9414, "thr": 0.94, "res": "UNSAT", "n": 1050}
+{"inst": "Borsuk/agents/crux3/out/inst4_reg_0.32.json", "nsamples": 9414, "thr": 0.96, "res": "UNSAT", "n": 2231}
+{"inst": "Borsuk/agents/crux3/out/inst4_reg_0.32.json", "nsamples": 9414, "thr": 0.98, "res": "COL", "n": 4782}

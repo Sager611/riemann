@@ -69,6 +69,8 @@ for k in range(K):
         if v2 != (-eps) * s_of(A, B) * znew.get(key, 0): consistent = False
     z = znew; eps = -eps
 res = {'n_vertices': N, 'cells_by_dim': [len(c) for c in cells], 'K': K, 'eps_K': eps, 'z_support': len(z), 'z_max_abs': max([abs(v) for v in z.values()] or [0]), 'consistent': consistent}
+if M == 0:
+    print(json.dumps(res)); sys.exit(0)
 # matrix D: rows K-reps, cols (K-1)-reps, D[σ', ρ] = Σ_{faces = ρ} sign + Σ_{faces = τρ} sign * eps_K * s(ρ)
 R = reps[K]; Cc = reps[K - 1]
 mod = 1 << M

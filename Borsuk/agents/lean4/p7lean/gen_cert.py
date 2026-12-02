@@ -250,7 +250,9 @@ def rec(k, s, c, sg, m_parent, depth):
 
 t0 = time.time()
 allok = True
-for f in range(8):
+import os
+FACETS = [0] if os.environ.get('ONLY0') else list(range(8))
+for f in FACETS:
     k, s = f // 2, (1 if f % 2 == 0 else -1)
     before = dict(stats)
     ok = rec(k, s, (F(0), F(0), F(0)), (F(1), F(1), F(1)), None, 0)

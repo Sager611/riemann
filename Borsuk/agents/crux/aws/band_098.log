@@ -1,0 +1,3 @@
+points 1907 far edges (>= T) 364242 band edges [T, TMAX] 65901 edges > TMAX 298341
+band SAT 247.9 s
+far UNSAT 593.9 s

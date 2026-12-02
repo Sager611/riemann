@@ -35,3 +35,9 @@ So powd:0.25 leaves a margin of 2.1 % at r = 0.3795 and 1.1 % at 0.379 (P7's −
 P7-power(0.3795): for r ≥ 0.3795 the powd:0.25 cells split K (adversary margin 2.1 %), by the vertex method (11 vertices of
 Δ(0.3795), multipliers shared per direction patch). Then 0.379 (margin 1.1 %) if the convex bound is tight enough.
 Files: Borsuk/agents/crux/crux_adv5.py (rule powd), crux_powopt.py, aws/p5.jsonl, aws/p7.jsonl, out/inst_r5_*.json (configurations).
+
+## 2026-12-02 04:58 UTC — T4h (certified, not refereed): T4 with the contact 3-space at height h ∈ [−13/256, 1/16]
+Five contacts below 0.3795 are now p7cert's regime (orchestrator, review 0420). Tool for it: T4h_note.md — the cap rule of the
+four heaviest contacts splits K whenever the dropped contact has λ_m ≤ 0.0915 or sits within δ of another contact with
+λ_m δ ≤ 13/256 (needs o′ ∈ conv of the other four). These are exactly the F2 / light-contact / V-shape configurations where
+power cells fail near 3/8 (crux p8: powd ≥ 1.02 there). Certificates cert/t4h_*.{in,out}; certifier t4vert.c (HLO HHI input).

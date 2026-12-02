@@ -1,0 +1,229 @@
+Borsuk/agents/lean5/Borsuk4_P7.lean:239:5: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+Borsuk/agents/lean5/Borsuk4_P7.lean:241:6: warning: `isCompact_stdSimplex` has been deprecated: Use `Convexity.StdSimplex.compactSpace` instead
+
+Note: The updated constant has a different type:
+  ∀ (R : Type u_1) (M : Type u_2) [inst : Ring R] [inst_1 : TopologicalSpace R] [IsTopologicalRing R]
+    [inst_3 : PartialOrder R] [inst_4 : IsStrictOrderedRing R] [CompactIccSpace R] [OrderClosedTopology R] [Finite M],
+    CompactSpace (Convexity.StdSimplex R M)
+instead of
+  ∀ (𝕜 : Type u_1) (ι : Type u_2) [inst : Fintype ι] [inst_1 : TopologicalSpace 𝕜] [inst_2 : Semiring 𝕜]
+    [inst_3 : PartialOrder 𝕜] [OrderClosedTopology 𝕜] [ContinuousAdd 𝕜] [CompactIccSpace 𝕜] [IsOrderedAddMonoid 𝕜],
+    IsCompact (stdSimplex 𝕜 ι)
+'Settle4.borsuk4_of_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.exists_minBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.five_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.Cone.low_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.high_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.borsuk4_of_obligations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.centerInHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.borsuk4_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.mid_of_borsuk4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.contact_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.jung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.not_P7Cell_3807' depends on axioms: [propext, Classical.choice, Quot.sound]
+Borsuk/agents/lean5/Borsuk4_P7.lean:1965:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Borsuk/agents/lean5/Borsuk4_P7.lean:1965:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Borsuk/agents/lean5/Borsuk4_P7.lean:2052:60: warning: Unused tactic linter: `exact abs_nonneg _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Borsuk/agents/lean5/Borsuk4_P7.lean:2052:60: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Borsuk/agents/lean5/Borsuk4_P7.lean:2052:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Borsuk/agents/lean5/Borsuk4_P7.lean:2208:65: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Borsuk/agents/lean5/Borsuk4_P7.lean:2211:65: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Borsuk/agents/lean5/Borsuk4_P7.lean:2215:80: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Borsuk/agents/lean5/Borsuk4_P7.lean:2218:80: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Borsuk/agents/lean5/Borsuk4_P7.lean:2222:95: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Borsuk/agents/lean5/Borsuk4_P7.lean:2225:95: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Borsuk/agents/lean5/Borsuk4_P7.lean:2208:65: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Borsuk/agents/lean5/Borsuk4_P7.lean:2211:65: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Borsuk/agents/lean5/Borsuk4_P7.lean:2215:80: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Borsuk/agents/lean5/Borsuk4_P7.lean:2218:80: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Borsuk/agents/lean5/Borsuk4_P7.lean:2222:95: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Borsuk/agents/lean5/Borsuk4_P7.lean:2225:95: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'P7Chk.cover_1957' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ P7Chk.cert_ok._native.native_decide.ax_1_1]
+'P7Chk.Tmat_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P7Cell_final' depends on axioms: [propext, Classical.choice, Quot.sound, P7Chk.cert_ok._native.native_decide.ax_1_1]
+'Settle4.P7Cell_1957' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ P7Chk.cert_ok._native.native_decide.ax_1_1]
+'Settle4.borsuk4_of_mid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ P7Chk.cert_ok._native.native_decide.ax_1_1]
+'Settle4.borsuk4_iff_mid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ P7Chk.cert_ok._native.native_decide.ax_1_1]
+Settle4.P7Cell_1957 : Settle4.P7Cell (1957 / 5000)
+Settle4.borsuk4_of_mid : Settle4.Mid4 → Settle4.Mid5 (1957 / 5000) → Settle4.Borsuk4
+Settle4.borsuk4_iff_mid : Settle4.Borsuk4 ↔ Settle4.Mid4 ∧ Settle4.Mid5 (1957 / 5000)
+@[reducible] def Settle4.E : Type :=
+EuclideanSpace ℝ (Fin 4)
+def Settle4.Borsuk4 : Prop :=
+∀ (K : Set Settle4.E),
+  Bornology.IsBounded K → 0 < Metric.diam K → ∃ A, K ⊆ ⋃ i, A i ∧ ∀ (i : Fin 5), Metric.diam (A i ∩ K) < Metric.diam K
+def Settle4.Splits : Set Settle4.E → Prop :=
+fun K => ∃ A, K ⊆ ⋃ i, A i ∧ ∀ (i : Fin 5), Metric.diam (A i ∩ K) < 1
+def Settle4.IsMinBall : Set Settle4.E → Settle4.E → ℝ → Prop :=
+fun K c R => K ⊆ Metric.closedBall c R ∧ ∀ (c' : Settle4.E) (R' : ℝ), K ⊆ Metric.closedBall c' R' → R ≤ R'
+def Settle4.Mid4 : Prop :=
+∀ (K : Set Settle4.E),
+  IsCompact K →
+    Metric.diam K = 1 →
+      ∀ (c : Settle4.E) (R : ℝ), Settle4.IsMinBall K c R → 3 / 10 ≤ R ^ 2 → R ^ 2 ≤ 3 / 8 → Settle4.Splits K
+def Settle4.Mid5 : ℝ → Prop :=
+fun r₀ =>
+  ∀ (K : Set Settle4.E),
+    IsCompact K →
+      Metric.diam K = 1 →
+        ∀ (c : Settle4.E) (R : ℝ), Settle4.IsMinBall K c R → 3 / 8 < R ^ 2 → R ^ 2 < r₀ → Settle4.Splits K
+def Settle4.P7Cell : ℝ → Prop :=
+fun r₀ =>
+  ∀ (p : Fin 5 → Settle4.E) (w : Fin 5 → ℝ) (o : Settle4.E) (r : ℝ),
+    (∀ (a : Fin 5), dist (p a) o ^ 2 = r) →
+      (∀ (a b : Fin 5), dist (p a) (p b) ≤ 1) →
+        (∀ (a : Fin 5), 0 < w a) →
+          ∑ a, w a = 1 → ∑ a, w a • p a = o → r₀ ≤ r → ∀ (i : Fin 5), Metric.diam (Settle4.contactCell p i) < 1
+def Settle4.contactCell : (Fin 5 → Settle4.E) → Fin 5 → Set Settle4.E :=
+fun p i => {x | ∀ (j : Fin 5), dist x (p i) ≤ dist x (p j) ∧ dist x (p j) ≤ 1}
+axiom P7Chk.cert_ok._native.native_decide.ax_1_1 : decide
+    (P7Chk.certOK (215 / 871) (1 / 2 ^ 24) (P7Chk.certTrees P7Chk.certData) = true) =
+  true
+trust scan roots (constants of the axiom statement): [Eq,
+ Bool,
+ Decidable.decide,
+ P7Chk.certOK,
+ HDiv.hDiv,
+ Rat,
+ instHDiv,
+ Rat.instDiv,
+ OfNat.ofNat,
+ Rat.instOfNat,
+ HPow.hPow,
+ Nat,
+ instHPow,
+ NPow.toPow,
+ Monoid.toNPow,
+ Rat.monoid,
+ instOfNatNat,
+ P7Chk.certTrees,
+ P7Chk.certData,
+ Bool.true,
+ instDecidableEqBool]
+reachable constants: 6602; implemented_by: 11; extern: 108; csimp: 40; unsafe: 14
+implemented_by: [Nat.repr ↦ Nat.reprFast,
+ Lean.Name.anonymous ↦ Lean.Name.anonymous._override,
+ Lean.Name.str ↦ Lean.Name.str._override,
+ Lean.Name.hash ↦ Lean.Name.hash._override,
+ Lean.Name.num ↦ Lean.Name.num._override,
+ Lean.Name.casesOn ↦ Lean.Name.casesOn._override,
+ Array.foldrM ↦ Array.foldrMUnsafe,
+ Array.foldlM ↦ Array.foldlMUnsafe,
+ WellFounded.extrinsicFix₃ ↦ WellFounded.opaqueFix₃,
+ WellFounded.extrinsicFix ↦ _private.Init.WFExtrinsicFix.0.WellFounded.opaqueFix,
+ Array.anyM ↦ Array.anyMUnsafe]
+extern roots: [String, ByteArray, UInt8, Nat, Array, UInt32, Char, USize, System, panicCore, Int, UInt64, mixHash]
+csimp substitutions: [Bool.rec ↦ Bool.rec._@.Mathlib.Util.CompileInductive.3618634379._hygCtx._hyg.3,
+ Bool.not ↦ Bool.Internal.not,
+ Nat.brecOn ↦ Nat.brecOn._@.Mathlib.Util.CompileInductive.2486050327._hygCtx._hyg.3,
+ Nat.rec ↦ Nat.recCompiled,
+ Nat.brecOn.go ↦ Nat.brecOn.go._@.Mathlib.Util.CompileInductive.1571041013._hygCtx._hyg.3,
+ List.flatMap ↦ List.flatMapTR,
+ List.flatten ↦ List.flattenTR,
+ List.rec ↦ List.rec._@.Mathlib.Util.CompileInductive.1590845460._hygCtx._hyg.3,
+ List.append ↦ List.appendTR,
+ List.brecOn ↦ List.brecOn._@.Mathlib.Util.CompileInductive.1590845460._hygCtx._hyg.9,
+ List.brecOn.go ↦ List.brecOn.go._@.Mathlib.Util.CompileInductive.1590845460._hygCtx._hyg.7,
+ List.map ↦ List.mapTR,
+ String.utf8EncodeChar ↦ String.utf8EncodeCharFast,
+ Bool.and ↦ Bool.Internal.and,
+ WellFounded.fix ↦ WellFounded.fixC,
+ WellFounded.fixF ↦ WellFounded.fixFC,
+ Acc.rec ↦ Acc.recC,
+ And.rec ↦ And.rec._@.Mathlib.Util.CompileInductive.318578898._hygCtx._hyg.3,
+ Lean.RArray.get ↦ Lean.RArray.getImpl,
+ Prod.rec ↦ Prod.rec._@.Mathlib.Util.CompileInductive.3167448894._hygCtx._hyg.3,
+ BitVec.rec ↦ BitVec.rec._@.Mathlib.Util.CompileInductive.3310122970._hygCtx._hyg.223,
+ Fin.rec ↦ Fin.rec._@.Mathlib.Util.CompileInductive.3310122970._hygCtx._hyg.227,
+ Bool.or ↦ Bool.Internal.or,
+ ByteArray.rec ↦ ByteArray.rec._@.Mathlib.Util.CompileInductive.3964927263._hygCtx._hyg.7,
+ List.length ↦ List.lengthTR,
+ Option.rec ↦ Option.rec._@.Mathlib.Util.CompileInductive.3128836237._hygCtx._hyg.3,
+ Lean.Name.brecOn ↦ Lean.Name.brecOn._@.Mathlib.Util.CompileInductive.350617726._hygCtx._hyg.9,
+ Lean.Name.brecOn.go ↦ Lean.Name.brecOn.go._@.Mathlib.Util.CompileInductive.350617726._hygCtx._hyg.7,
+ Lean.Name.rec ↦ Lean.Name.rec._@.Mathlib.Util.CompileInductive.350617726._hygCtx._hyg.3,
+ String.rec ↦ String.rec._@.Mathlib.Util.CompileInductive.3964927263._hygCtx._hyg.3,
+ Array.rec ↦ Array.rec._@.Mathlib.Util.CompileInductive.3964927263._hygCtx._hyg.11,
+ UInt8.rec ↦ UInt8.rec._@.Mathlib.Util.CompileInductive.3310122970._hygCtx._hyg.219,
+ UInt32.rec ↦ UInt32.rec._@.Mathlib.Util.CompileInductive.3310122970._hygCtx._hyg.265,
+ List.zipWith ↦ List.zipWithTR,
+ List.foldr ↦ List.foldrTR,
+ USize.rec ↦ USize.rec._@.Mathlib.Util.CompileInductive.3310122970._hygCtx._hyg.295,
+ ByteArray.append ↦ ByteArray.fastAppend,
+ List.filter ↦ List.filterTR,
+ List.take ↦ List.takeTR,
+ String.Slice.Pos.next ↦ String.Slice.Pos.nextFast]
+axioms used by those csimp theorems: [Quot.sound, Classical.choice, propext]
+unsafe constants reached: [Lean.Name.anonymous._override,
+ unsafeCast,
+ unsafeCast._proof_1,
+ lcProof,
+ Lean.Name.str._override,
+ Lean.Name.num._override,
+ Lean.Name.casesOn._override,
+ Lean.Name.hash._override,
+ Array.foldrMUnsafe,
+ _private.Init.Data.Array.Basic.0.Array.foldrMUnsafe.fold,
+ Array.foldlMUnsafe,
+ _private.Init.Data.Array.Basic.0.Array.foldlMUnsafe.fold,
+ Array.anyMUnsafe,
+ _private.Init.Data.Array.Basic.0.Array.anyMUnsafe.any]
+implemented_by/extern/csimp/unsafe in P7Chk, P7Red, Settle4: []
+memcap: peak 3260 MB, rc 0, 274 s
+
+real	4m33.830s
+user	5m10.733s
+sys	1m11.881s

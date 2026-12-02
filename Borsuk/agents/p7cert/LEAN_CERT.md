@@ -55,6 +55,15 @@ Legacy P7CERT 1: no BETA (β = 0), no SYM (8 facets), rules B | Q zm n1..n4 t1..
 ## 4. Numerics behind the certificates
 Vertex method for power cells (powvert.py; shared multipliers over the 11 vertices, worst direction after 2,500 samples + 25 refinements), β = ¼: r₀ = 0.3795 → −0.0044, 0.3793 → −0.0016, 0.3791 → +0.0014 (fails); β = 0.27: 0.3793 → −0.00002. The circumball is not needed (identical values with and without). Direct primal check at the F2 vertex (r₀ = 0.3795, β = ¼): cell diameters 0.953/0.979 (crux's adversary: 0.979).
 
+## 6. Mid5, partial (2026-12-02): light contact / split apex ⇒ T4h (R5_reduction.md)
+**Statement (proved, reviewed 05:14 and 05:21 UTC).** 3/8 < r ≤ 0.38305, five contacts with weights λ: if λ_min ≤ 183/2000, or
+min λ ≥ 183/2000 and λ_m|p_m − p_k| ≤ 13/256 for some m ≠ k, then the T4h cap rule on the four contacts ≠ m splits K.
+**Lean obligations.** (1) identities Σ_b λ_b q_ab = 2r, Σ_{a,b≠m} λ_aλ_b q_ab = r(1 − 2λ_m) (algebra); (2) h = −λ_m z_m/(1 − λ_m) and the
+frame orientation (width ≤ 1); (3) Lemma S4 (crux T4_note (e)) and Lemma S (§1 S2); (4) tetrahedron heights: polynomial inequality
+det G₃ − c·det G₂ > 0 on [q_lo, 1]⁶ (tet_height_cert.py: 1,905 boxes, exact; Lean: interval/positivity certificate);
+(5) barycentric coordinates of the projected fifth contact; (6) T4h itself = crux's T4 machinery with h ∈ three intervals —
+its certificate is interval arithmetic (t4vert.c), not yet in an exact P7POW-like format.
+
 ## 5. Reviews
 - Lemmas S + V (vertex reduction): NO GAPS (2026-12-01 ≈23:58; 2026-12-02 01:10 UTC).
 - Corner lemma (S9, Q/B/V): NO GAPS (02:24 UTC). Whole chain S1–S11 → P7Cell (β = 0): GAPS only for the missing contactCell definition (added), then fresh reviewer NO GAPS (03:35 UTC).

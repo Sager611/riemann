@@ -1,6 +1,6 @@
 # Borsuk n = 4 — dependency ledger
 
-The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-02 04:21 UTC.
+The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-02 05:33 UTC.
 
 **Statement** (Lean, Settle4.Borsuk4): every bounded K ⊂ ℝ⁴ with diam K > 0 splits into 5 parts of smaller diameter.
 
@@ -13,8 +13,8 @@ The single source for what a proof of n = 4 still needs (review 2026-12-02_0420,
 |---|---|---|---|---|---|
 | r < 3/10, any m | central simplex cones | proved | — | **Lean** (BorsukCone.low_regime) | — |
 | K contains a unit regular simplex (r = 2/5) | nearest-vertex cells | proved | — | **Lean** (BorsukREG.reg_corollary) | — |
-| m = 5, r ≥ 0.38305 | contact cells (P7Cell) | certified: two implementations, audited, no gap | agents/p7cert/LEAN_CERT.md, cell_cert_0.38302.txt; audit agents/simplex8/audit_p7.md | reduction done (agents/lean5/P7Red.lean); checker in progress | lean4, lean5 |
-| m = 5, r ≥ 0.3795 | power cells, weights ¼ (P7Pow) | certified; method reviewed | agents/p7cert/pow_cert_0.3795.txt | — | — |
+| m = 5, r ≥ 0.38305 | contact cells (P7Cell) | certified: two implementations, audited, no gap | agents/p7cert/LEAN_CERT.md; audit agents/simplex8/audit_p7.md | **Lean** (native_decide for the certificate run): agents/lean4/p7lean/P7Cell_38305.lean; end to end with borsuk4_iff_mid: agents/lean5/Borsuk4_P7.lean | — |
+| m = 5, r ≥ 0.3795 | power cells, weights ¼ (P7Pow) | certified; method reviewed | agents/p7cert/pow_cert_0.3795.txt | in progress | lean4 |
 | m = 4, r ≥ 0.369 | deep cap + 4 contact cylinders (T4) | certified and refereed | agents/crux/T4_note.md, t4vert.c | — | — |
 | m = 5, r ∈ [0.3, 0.3795) | — | **OPEN** | — | — | p7cert |
 | m = 4, r ∈ [0.3, 0.369) | — | **OPEN** | — | — | crux3 |

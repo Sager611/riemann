@@ -1,0 +1,5 @@
+# lake env lean Borsuk/agents/lean4/p7lean/P7Cell_386.lean (2026-12-02 04:34 UTC), 300 s, peak 2.5 GB; 0 errors, no sorry; assembled by lean5/assemble_p7.py (r0 = 193/500, D = 35/79, cover_386) from P7Check_386.lean (certificate cert_193_500.txt: 3,432 leaves)
+'P7Chk.cover_386' depends on axioms: [propext, Classical.choice, Quot.sound, P7Chk.cert_ok._native.native_decide.ax_1_1]
+'P7Chk.Tmat_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P7Cell_final' depends on axioms: [propext, Classical.choice, Quot.sound, P7Chk.cert_ok._native.native_decide.ax_1_1]
+# P7Cell_final : P7Red.P7Cell (193/500)

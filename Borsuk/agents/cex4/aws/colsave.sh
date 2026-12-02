@@ -1,0 +1,1 @@
+timeout 7200 $PY Borsuk/agents/cex4/colour_save.py Borsuk/agents/cex4/aws/t3_1_s52_S.npy 3 0.999 Borsuk/agents/cex4/aws/t3_1_s52_col0999.npy 3600 > Borsuk/agents/cex4/aws/colsave_s52.out 2>&1

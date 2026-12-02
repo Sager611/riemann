@@ -1,0 +1,262 @@
+
+/-! ## Soundness of the power-cell checker: checker success ⇒ DirGoodP on the cube surface -/
+
+namespace P7Chk
+open P7Red
+
+noncomputable def MultP.cast (m : MultP ℚ) : MultP ℝ :=
+  ⟨m.nu1.cast, m.th1.cast, (m.t1 : ℝ), m.nu2.cast, m.th2.cast, (m.t2 : ℝ)⟩
+
+@[simp] theorem MultP.cast_nu1 (m : MultP ℚ) : m.cast.nu1 = m.nu1.cast := rfl
+@[simp] theorem MultP.cast_th1 (m : MultP ℚ) : m.cast.th1 = m.th1.cast := rfl
+@[simp] theorem MultP.cast_t1 (m : MultP ℚ) : m.cast.t1 = (m.t1 : ℝ) := rfl
+@[simp] theorem MultP.cast_nu2 (m : MultP ℚ) : m.cast.nu2 = m.nu2.cast := rfl
+@[simp] theorem MultP.cast_th2 (m : MultP ℚ) : m.cast.th2 = m.th2.cast := rfl
+@[simp] theorem MultP.cast_t2 (m : MultP ℚ) : m.cast.t2 = (m.t2 : ℝ) := rfl
+
+theorem MultP.cast_T1 (m : MultP ℚ) : ((m.T1 : ℚ) : ℝ) = m.cast.T1 := by
+  simp only [MultP.T1]; push_cast; rw [V4.cast_sum]; rfl
+theorem MultP.cast_T2 (m : MultP ℚ) : ((m.T2 : ℚ) : ℝ) = m.cast.T2 := by
+  simp only [MultP.T2]; push_cast; rw [V4.cast_sum]; rfl
+
+theorem lpW1_cast (d0 : V4 ℚ) (m : MultP ℚ) : (lpW1 d0 m).cast = lpW1 d0.cast m.cast := by
+  simp only [lpW1, V4.cast_sub, V4.cast_add, V4.cast_smul]; push_cast; rfl
+theorem lpW2_cast (d0 : V4 ℚ) (m : MultP ℚ) : (lpW2 d0 m).cast = lpW2 d0.cast m.cast := by
+  simp only [lpW2, V4.cast_sub, V4.cast_add, V4.cast_smul, V4.cast_neg]; push_cast; rfl
+theorem lpA_cast (E : M4 ℚ) (cv d0 : V4 ℚ) (m : MultP ℚ) (n : ℚ) :
+    ((lpA E cv d0 m n : ℚ) : ℝ) = lpA E.cast cv.cast d0.cast m.cast (n : ℝ) := by
+  simp only [lpA]; push_cast
+  simp only [V4.cast_dot, M4.cast_mulV, M4.cast_diag, lpW1_cast, lpW2_cast, MultP.cast_T1, MultP.cast_T2,
+    MultP.cast_nu1, MultP.cast_nu2]
+theorem lpG_cast (E : M4 ℚ) (cv : V4 ℚ) (F : Facet ℚ) (σ : V3 ℚ) (d0 : V4 ℚ) (m : MultP ℚ) (n : ℚ) :
+    (lpG E cv F σ d0 m n).cast = lpG E.cast cv.cast F.cast σ.cast d0.cast m.cast (n : ℝ) := by
+  simp only [lpG, V4.cast_sub, V4.cast_hmul, V4.cast_add, V4.cast_smul, M4.cast_mulV, M4.cast_diag,
+    maskV_cast, lcRad_cast, lpW1_cast, lpW2_cast]
+  push_cast
+  simp only [MultP.cast_T1, MultP.cast_T2, MultP.cast_nu1, MultP.cast_nu2]
+theorem lpQ_cast (E : M4 ℚ) (F : Facet ℚ) (σ : V3 ℚ) (m : MultP ℚ) (x : V4 ℚ) :
+    (lpQ E F σ m x).cast = lpQ E.cast F.cast σ.cast m.cast x.cast := by
+  simp only [lpQ, Qmul_cast, maskV_cast, lcRad_cast, MultP.cast_T1, MultP.cast_T2, MultP.cast_nu1,
+    MultP.cast_nu2]
+theorem leafCoreP_cast (E : M4 ℚ) (cv : V4 ℚ) (F : Facet ℚ) (d0 : V4 ℚ) (σ : V3 ℚ) (m : MultP ℚ) (n : ℚ) :
+    ((leafCoreP E cv F d0 σ m n : ℚ) : ℝ) = leafCoreP E.cast cv.cast F.cast d0.cast σ.cast m.cast (n : ℝ) := by
+  simp only [leafCoreP]; push_cast
+  simp only [V4.cast_dot, lpA_cast, lpG_cast, lpQ_cast, Facet.cast_c0, Facet.cast_c1, Facet.cast_c2, V3.cast_x0,
+    V3.cast_x1, V3.cast_x2]
+
+/-! ### Offsets c_v -/
+
+theorem qv_cast (D : ℚ) (v : Fin 11) (a b : Fin 5) : qv (D : ℝ) v a b = ((qvQ D v a b : ℚ) : ℝ) := by
+  simp only [qv, qvQ]
+  split_ifs <;> push_cast <;> ring
+
+theorem defect_cast (D : ℚ) (v : Fin 11) (a : Fin 5) :
+    defect (qv (D : ℝ) v) a = ((defectQ (qvQ D v) a : ℚ) : ℝ) := by
+  unfold defect defectQ
+  rw [Rat.cast_sum]
+  refine Finset.sum_congr rfl (fun b _ => ?_)
+  rw [qv_cast]
+  split_ifs <;> push_cast <;> ring
+
+theorem cvec_cast (β D : ℚ) (v : Fin 11) (j : Fin 4) :
+    cvec (β : ℝ) (D : ℝ) v j = ((cvecQ β D v j : ℚ) : ℝ) := by
+  unfold cvec cvecQ
+  rw [defect_cast, defect_cast]
+  push_cast
+  ring
+
+theorem cvec_get_cast (β D : ℚ) (v : Fin 11) : (V4.ofFn (cvecQ β D v)).cast.get = cvec (β : ℝ) (D : ℝ) v := by
+  funext j
+  rw [cvec_cast]
+  fin_cases j <;> rfl
+
+/-! ### The real leaf lemma -/
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 0 in
+theorem key_identity_pow (E : M4 ℝ) (hE : ∀ j l, E.get j l = E.get l j) (cv : V4 ℝ) (F : Facet ℝ) (σ : V3 ℝ)
+    (d0 : V4 ℝ) (m : MultP ℝ) (n : ℝ) (δ : Fin 3 → ℝ) :
+    GbP E.get cv.get (fun j => d0.get j + (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j))
+        (fun j => m.nu1.get j - (1 - (maskV (lcRad F σ) m.nu1).get j) *
+          (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j)) m.th1.get m.t1 +
+      GbP E.get cv.get (fun j => -(d0.get j + (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j)))
+        (fun j => m.nu2.get j + (1 - (maskV (lcRad F σ) m.nu2).get j) *
+          (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j)) m.th2.get m.t2 -
+      qf E.get (fun j => d0.get j / n) (fun j => d0.get j + (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j))
+    = lpA E cv d0 m n + (δ 0 * F.c0.dot (lpG E cv F σ d0 m n) + δ 1 * F.c1.dot (lpG E cv F σ d0 m n) +
+        δ 2 * F.c2.dot (lpG E cv F σ d0 m n)) +
+      (δ 0 * δ 0 * F.c0.dot (lpQ E F σ m F.c0) + δ 0 * δ 1 * F.c0.dot (lpQ E F σ m F.c1) +
+        δ 0 * δ 2 * F.c0.dot (lpQ E F σ m F.c2) +
+       (δ 1 * δ 0 * F.c1.dot (lpQ E F σ m F.c0) + δ 1 * δ 1 * F.c1.dot (lpQ E F σ m F.c1) +
+        δ 1 * δ 2 * F.c1.dot (lpQ E F σ m F.c2)) +
+       (δ 2 * δ 0 * F.c2.dot (lpQ E F σ m F.c0) + δ 2 * δ 1 * F.c2.dot (lpQ E F σ m F.c1) +
+        δ 2 * δ 2 * F.c2.dot (lpQ E F σ m F.c2))) := by
+  have h10 := hE 1 0
+  have h20 := hE 2 0
+  have h30 := hE 3 0
+  have h21 := hE 2 1
+  have h31 := hE 3 1
+  have h32 := hE 3 2
+  simp only [M4.get, M4.row, V4.get] at h10 h20 h30 h21 h31 h32
+  simp only [lpA, lpG, lpQ, Qmul, lpW1, lpW2, MultP.T1, MultP.T2, GbP, qf, Fin.sum_univ_four, M4.get, M4.row,
+    V4.get, V4.dot, V4.sum, V4.add, V4.sub, V4.smul, V4.hmul, V4.neg, M4.mulV, M4.diag]
+  rw [h10, h20, h30, h21, h31, h32]
+  generalize maskV (lcRad F σ) m.nu1 = P1
+  generalize maskV (lcRad F σ) m.nu2 = P2
+  generalize m.th1.x0 + m.th1.x1 + m.th1.x2 + m.th1.x3 + m.t1 = S1
+  generalize m.th2.x0 + m.th2.x1 + m.th2.x2 + m.th2.x3 + m.t2 = S2
+  ring
+
+/-- One vertex: if the leaf bound is negative, the Lemma D bounds with the leaf multipliers beat the
+linear minorant of the E-norm on the whole patch. -/
+theorem leaf_real_pow (E : M4 ℝ) (hE : ∀ j l, E.get j l = E.get l j) (cv : V4 ℝ) (F : Facet ℝ) (σ : V3 ℝ)
+    (d0 : V4 ℝ) (m : MultP ℝ) (n : ℝ) (hval : leafCoreP E cv F d0 σ m n < 0)
+    (δ : Fin 3 → ℝ) (hδ0 : |δ 0| ≤ σ.x0) (hδ1 : |δ 1| ≤ σ.x1) (hδ2 : |δ 2| ≤ σ.x2) :
+    GbP E.get cv.get (fun j => d0.get j + (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j))
+        (fun j => m.nu1.get j - (1 - (maskV (lcRad F σ) m.nu1).get j) *
+          (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j)) m.th1.get m.t1 +
+      GbP E.get cv.get (fun j => -(d0.get j + (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j)))
+        (fun j => m.nu2.get j + (1 - (maskV (lcRad F σ) m.nu2).get j) *
+          (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j)) m.th2.get m.t2 <
+      qf E.get (fun j => d0.get j / n) (fun j => d0.get j + (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j)) := by
+  have key := key_identity_pow E hE cv F σ d0 m n δ
+  have b : ∀ (d s X : ℝ), |d| ≤ s → d * X ≤ s * |X| := fun d s X h => by
+    calc d * X ≤ |d * X| := le_abs_self _
+      _ = |d| * |X| := abs_mul _ _
+      _ ≤ s * |X| := mul_le_mul_of_nonneg_right h (abs_nonneg _)
+  have b2 : ∀ (d d' s s' Y : ℝ), |d| ≤ s → |d'| ≤ s' → d * d' * Y ≤ s * s' * |Y| := fun d d' s s' Y h h' => by
+    calc d * d' * Y ≤ |d * d' * Y| := le_abs_self _
+      _ = |d| * |d'| * |Y| := by rw [abs_mul, abs_mul]
+      _ ≤ s * s' * |Y| := by
+          gcongr <;> first | exact (abs_nonneg _).trans h | exact abs_nonneg _
+  have hv := hval
+  simp only [leafCoreP] at hv
+  have := b _ _ (F.c0.dot (lpG E cv F σ d0 m n)) hδ0
+  have := b _ _ (F.c1.dot (lpG E cv F σ d0 m n)) hδ1
+  have := b _ _ (F.c2.dot (lpG E cv F σ d0 m n)) hδ2
+  have := b2 _ _ _ _ (F.c0.dot (lpQ E F σ m F.c0)) hδ0 hδ0
+  have := b2 _ _ _ _ (F.c0.dot (lpQ E F σ m F.c1)) hδ0 hδ1
+  have := b2 _ _ _ _ (F.c0.dot (lpQ E F σ m F.c2)) hδ0 hδ2
+  have := b2 _ _ _ _ (F.c1.dot (lpQ E F σ m F.c0)) hδ1 hδ0
+  have := b2 _ _ _ _ (F.c1.dot (lpQ E F σ m F.c1)) hδ1 hδ1
+  have := b2 _ _ _ _ (F.c1.dot (lpQ E F σ m F.c2)) hδ1 hδ2
+  have := b2 _ _ _ _ (F.c2.dot (lpQ E F σ m F.c0)) hδ2 hδ0
+  have := b2 _ _ _ _ (F.c2.dot (lpQ E F σ m F.c1)) hδ2 hδ1
+  have := b2 _ _ _ _ (F.c2.dot (lpQ E F σ m F.c2)) hδ2 hδ2
+  linarith
+
+/-! ### Leaves, trees, facets -/
+
+theorem leafOKP_sound {β D η : ℚ} (hη : 0 < η) (F : Facet ℚ) (c σ : V3 ℚ) (m : MultP ℚ)
+    (h : leafOKP (vertArrP β D) η F c σ m = true) (δ : Fin 3 → ℝ)
+    (hδ0 : |δ 0| ≤ (σ.x0 : ℝ)) (hδ1 : |δ 1| ≤ (σ.x1 : ℝ)) (hδ2 : |δ 2| ≤ (σ.x2 : ℝ)) :
+    DirGoodP (β : ℝ) (D : ℝ) (fun j => (Tmul (V4.ins F.k (sgn F.s) c)).cast.get j +
+      (δ 0 * F.c0.cast.get j + δ 1 * F.c1.cast.get j + δ 2 * F.c2.cast.get j)) := by
+  simp only [leafOKP, Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨hν1, hθ1⟩, hν2⟩, hθ2⟩, ht1⟩, ht2⟩, hT1⟩, hT2⟩, hall⟩ := h
+  set d0 := Tmul (V4.ins F.k (sgn F.s) c) with hd0
+  have hv : ∀ v : Fin 11, leafValP (M4.ofFn (vertQ D v)) (V4.ofFn (cvecQ β D v)) F d0 σ m ≤ -η := fun v => by
+    rw [Array.all_eq_true] at hall
+    have := hall v.val (by simp [vertArrP])
+    simpa [vertArrP] using this
+  have hσ0 : |δ 0| ≤ σ.cast.x0 := hδ0
+  have hσ1 : |δ 1| ≤ σ.cast.x1 := hδ1
+  have hσ2 : |δ 2| ≤ σ.cast.x2 := hδ2
+  have hT1' : (0 : ℝ) < (∑ j, m.cast.th1.get j) + m.cast.t1 := by
+    have : (0 : ℝ) < ((m.T1 : ℚ) : ℝ) := by exact_mod_cast hT1
+    rw [MultP.cast_th1, sum_cast_get, MultP.cast_t1]
+    simpa [MultP.T1] using this
+  have hT2' : (0 : ℝ) < (∑ j, m.cast.th2.get j) + m.cast.t2 := by
+    have : (0 : ℝ) < ((m.T2 : ℚ) : ℝ) := by exact_mod_cast hT2
+    rw [MultP.cast_th2, sum_cast_get, MultP.cast_t2]
+    simpa [MultP.T2] using this
+  have ht1' : (0 : ℝ) ≤ m.cast.t1 := by rw [MultP.cast_t1]; exact_mod_cast ht1
+  have ht2' : (0 : ℝ) ≤ m.cast.t2 := by rw [MultP.cast_t2]; exact_mod_cast ht2
+  refine ⟨fun j => m.cast.nu1.get j - (1 - (maskV (lcRad F.cast σ.cast) m.cast.nu1).get j) *
+      (δ 0 * F.cast.c0.get j + δ 1 * F.cast.c1.get j + δ 2 * F.cast.c2.get j), m.cast.th1.get,
+    fun j => m.cast.nu2.get j + (1 - (maskV (lcRad F.cast σ.cast) m.cast.nu2).get j) *
+      (δ 0 * F.cast.c0.get j + δ 1 * F.cast.c1.get j + δ 2 * F.cast.c2.get j), m.cast.th2.get,
+    m.cast.t1, m.cast.t2,
+    ⟨fun j => (mult_valid F.cast σ.cast m.cast.nu1 (V4.nonneg_cast hν1) δ hσ0 hσ1 hσ2 j).1,
+      V4.nonneg_cast hθ1, ht1', hT1'⟩,
+    ⟨fun j => (mult_valid F.cast σ.cast m.cast.nu2 (V4.nonneg_cast hν2) δ hσ0 hσ1 hσ2 j).2,
+      V4.nonneg_cast hθ2, ht2', hT2'⟩,
+    fun v j => d0.cast.get j / ((sqrtUp (d0.dot ((M4.ofFn (vertQ D v)).mulV d0)) : ℚ) : ℝ), fun v => ?_⟩
+  rw [← vert_get_cast D v, ← cvec_get_cast β D v]
+  set E := M4.ofFn (vertQ D v)
+  set cv := V4.ofFn (cvecQ β D v)
+  set n : ℚ := sqrtUp (d0.dot (E.mulV d0))
+  have hn : (0 : ℝ) < (n : ℝ) := by exact_mod_cast sqrtUp_pos _
+  have hN : d0.cast.dot (E.cast.mulV d0.cast) ≤ (n : ℝ) ^ 2 := by
+    rw [← M4.cast_mulV, ← V4.cast_dot]; exact_mod_cast le_sqrtUp_sq _
+  have hval : leafCoreP E.cast cv.cast F.cast d0.cast σ.cast m.cast (n : ℝ) < 0 := by
+    rw [← leafCoreP_cast]
+    have := hv v
+    have h2 : ((leafValP E cv F d0 σ m : ℚ) : ℝ) ≤ ((-η : ℚ) : ℝ) := by exact_mod_cast this
+    have h3 : (0 : ℝ) < (η : ℝ) := by exact_mod_cast hη
+    simp only [leafValP] at h2
+    push_cast at h2
+    linarith
+  exact ⟨qf_c_le E.cast d0.cast _ hn hN,
+    leaf_real_pow E.cast (vert_symm D v) cv.cast F.cast σ.cast d0.cast m.cast _ hval δ hσ0 hσ1 hσ2⟩
+
+theorem treeOKP_sound {β D η : ℚ} (hη : 0 < η) (F : Facet ℚ) (hF : FacetAffine F) :
+    ∀ (t : CTreeP) (c σ : V3 ℚ), treeOKP (vertArrP β D) η F c σ t = true →
+    ∀ δ : Fin 3 → ℝ, |δ 0| ≤ (σ.x0 : ℝ) → |δ 1| ≤ (σ.x1 : ℝ) → |δ 2| ≤ (σ.x2 : ℝ) →
+    DirGoodP (β : ℝ) (D : ℝ) (fun j => (Tmul (V4.ins F.k (sgn F.s) c)).cast.get j +
+      (δ 0 * F.c0.cast.get j + δ 1 * F.c1.cast.get j + δ 2 * F.c2.cast.get j))
+  | .leaf m, c, σ, h, δ, h0, h1, h2 => leafOKP_sound hη F c σ m h δ h0 h1 h2
+  | .node ax l r, c, σ, h, δ, h0, h1, h2 => by
+      simp only [treeOKP, Bool.and_eq_true] at h
+      obtain ⟨hl, hr⟩ := h
+      have a0 := abs_le.mp h0
+      have a1 := abs_le.mp h1
+      have a2 := abs_le.mp h2
+      fin_cases ax
+      · by_cases hs : δ 0 ≤ 0
+        · have := treeOKP_sound hη F hF l (cL 0 c σ) (sH 0 σ) hl ![δ 0 + σ.x0 / 2, δ 1, δ 2]
+            (by simp [sH]; rw [abs_le]; constructor <;> linarith) (by simpa [sH] using h1) (by simpa [sH] using h2)
+          rwa [dir_shift F hF c (cL 0 c σ) δ _ (by simp [cL] <;> ring) (by simp [cL]) (by simp [cL])] at this
+        · have := treeOKP_sound hη F hF r (cR 0 c σ) (sH 0 σ) hr ![δ 0 - σ.x0 / 2, δ 1, δ 2]
+            (by simp [sH]; rw [abs_le]; constructor <;> linarith) (by simpa [sH] using h1) (by simpa [sH] using h2)
+          rwa [dir_shift F hF c (cR 0 c σ) δ _ (by simp [cR] <;> ring) (by simp [cR]) (by simp [cR])] at this
+      · by_cases hs : δ 1 ≤ 0
+        · have := treeOKP_sound hη F hF l (cL 1 c σ) (sH 1 σ) hl ![δ 0, δ 1 + σ.x1 / 2, δ 2]
+            (by simpa [sH] using h0) (by simp [sH]; rw [abs_le]; constructor <;> linarith) (by simpa [sH] using h2)
+          rwa [dir_shift F hF c (cL 1 c σ) δ _ (by simp [cL]) (by simp [cL] <;> ring) (by simp [cL])] at this
+        · have := treeOKP_sound hη F hF r (cR 1 c σ) (sH 1 σ) hr ![δ 0, δ 1 - σ.x1 / 2, δ 2]
+            (by simpa [sH] using h0) (by simp [sH]; rw [abs_le]; constructor <;> linarith) (by simpa [sH] using h2)
+          rwa [dir_shift F hF c (cR 1 c σ) δ _ (by simp [cR]) (by simp [cR] <;> ring) (by simp [cR])] at this
+      · by_cases hs : δ 2 ≤ 0
+        · have := treeOKP_sound hη F hF l (cL 2 c σ) (sH 2 σ) hl ![δ 0, δ 1, δ 2 + σ.x2 / 2]
+            (by simpa [sH] using h0) (by simpa [sH] using h1) (by simp [sH]; rw [abs_le]; constructor <;> linarith)
+          rwa [dir_shift F hF c (cL 2 c σ) δ _ (by simp [cL]) (by simp [cL]) (by simp [cL] <;> ring)] at this
+        · have := treeOKP_sound hη F hF r (cR 2 c σ) (sH 2 σ) hr ![δ 0, δ 1, δ 2 - σ.x2 / 2]
+            (by simpa [sH] using h0) (by simpa [sH] using h1) (by simp [sH]; rw [abs_le]; constructor <;> linarith)
+          rwa [dir_shift F hF c (cR 2 c σ) δ _ (by simp [cR]) (by simp [cR]) (by simp [cR] <;> ring)] at this
+
+
+theorem certOKP_sound {β D η : ℚ} (hη : 0 < η) (ts : Fin 8 → CTreeP) (h : certOKP β D η ts = true) :
+    ∀ u : Fin 4 → ℝ, (∀ j, |u j| ≤ 1) → (∃ k, |u k| = 1) → DirGoodP (β : ℝ) (D : ℝ) (Tmat.mulVec u) := by
+  intro u hu ⟨k, hk⟩
+  simp only [certOKP, List.all_eq_true, List.mem_finRange, true_implies] at h
+  have hb : ∀ i : Fin 3, |u (k.succAbove i)| ≤ (((1 : ℚ)) : ℝ) := fun i => by simpa using hu _
+  rcases (abs_eq zero_le_one).mp hk with hp | hm
+  · have hf := h ⟨2 * k.val, by omega⟩
+    have hfk : facetK ⟨2 * k.val, by omega⟩ = k := by ext; simp [facetK]
+    have hfs : facetS ⟨2 * k.val, by omega⟩ = true := by simp [facetS]
+    rw [hfk, hfs] at hf
+    have := treeOKP_sound hη (mkFacet k true) (mkFacet_affine k true) _ ⟨0, 0, 0⟩ ⟨1, 1, 1⟩ hf
+      (fun i => u (k.succAbove i)) (hb 0) (hb 1) (hb 2)
+    rw [dir_eq k true u (by simpa using hp)]
+    simpa using this
+  · have hf := h ⟨2 * k.val + 1, by omega⟩
+    have hfk : facetK ⟨2 * k.val + 1, by omega⟩ = k := by ext; simp [facetK]; omega
+    have hfs : facetS ⟨2 * k.val + 1, by omega⟩ = false := by simp [facetS]
+    rw [hfk, hfs] at hf
+    have := treeOKP_sound hη (mkFacet k false) (mkFacet_affine k false) _ ⟨0, 0, 0⟩ ⟨1, 1, 1⟩ hf
+      (fun i => u (k.succAbove i)) (hb 0) (hb 1) (hb 2)
+    rw [dir_eq k false u (by simpa using hm)]
+    simpa using this
+
+end P7Chk

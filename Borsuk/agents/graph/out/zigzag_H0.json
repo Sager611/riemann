@@ -1,0 +1,2 @@
+{"trial": 0, "nv": 27, "ne": 164, "K43": 3921, "colours": 7, "zigzag_free_colouring": true, "verified_no_zigzag_K43": true, "colouring": [3, 1, 0, 0, 6, 1, 1, 5, 5, 6, 2, 5, 3, 3, 6, 2, 3, 1, 1, 1, 4, 6, 2, 4, 2, 4, 4]}
+memcap: peak 37 MB, rc 0, 2 s

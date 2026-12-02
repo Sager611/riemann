@@ -1,0 +1,1 @@
+timeout 7200 $PY Borsuk/agents/cex4/band_cert.py Borsuk/agents/cex4/sets/band095_S.npy 9024999/10000000 Borsuk/agents/cex4/aws/bandcert_095 fr > Borsuk/agents/cex4/aws/bandcert_095.out 2>&1

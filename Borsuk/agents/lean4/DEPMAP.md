@@ -7,9 +7,9 @@ Labels: **Lean** = proved in Lean 4 + Mathlib, no sorry, axioms propext, Classic
 `Borsuk4 := ∀ K : Set E, IsBounded K → 0 < diam K → ∃ A : Fin 5 → Set E, K ⊆ ⋃ i, A i ∧ ∀ i, diam (A i ∩ K) < diam K`,
 E = `EuclideanSpace ℝ (Fin 4)`.
 
-**Lean:** `borsuk4_route : P7Cell (1957/5000) → Mid4 → Mid5 (1957/5000) → Borsuk4` and
+**Lean:** `borsuk4_route : P7Cell (1957/5000) → Mid4 → Mid5 (1957/5000) → Borsuk4`, `borsuk4_of_P7_mid` (any r₀ > 3/8) and
 `mid_of_borsuk4 : Borsuk4 → Mid4 ∧ ∀ r₀, Mid5 r₀`.
-So, granted the certified O5, **Borsuk(4) ⟺ Mid4 ∧ Mid5(1957/5000)**: the whole remaining gap is the band below.
+**O5 is now proved in Lean** (P7Cell r₀ for r₀ = 1957/5000, 193/500, 48/125; files p7lean/P7Cell_<tag>.lean; the certificate run is native_decide), so **Borsuk(4) ⟺ Mid4 ∧ Mid5(48/125)**: the whole remaining gap is the band r ∈ [3/10, 0.384).
 
 ```
 Borsuk4 ⟸ O1 ⟸ Borsuk4Norm (compact, diam ≤ 1)
@@ -17,7 +17,7 @@ Borsuk4 ⟸ O1 ⟸ Borsuk4Norm (compact, diam ≤ 1)
    ├─ r < 3/10 ............ O4 central cones                       Lean
    ├─ 3/10 ≤ r ≤ 3/8 ...... O7a Mid4                               OPEN
    ├─ 3/8 < r < r₀ ........ O7b Mid5 r₀   (O3 gives 5 contacts)    OPEN
-   └─ r ≥ r₀ .............. O6 ⟸ O3 (⟸ O3a) + O5 P7Cell r₀        Lean ⟸ certified
+   └─ r ≥ r₀ .............. O6 ⟸ O3 (⟸ O3a) + O5 P7Cell r₀        Lean (O5 via native_decide)
 ```
 
 ## Steps
@@ -29,7 +29,7 @@ Borsuk4 ⟸ O1 ⟸ Borsuk4Norm (compact, diam ≤ 1)
 | O3 | r > 3/8, diam K ≤ 1 ⟹ 5 contacts p_a ∈ K ∩ S(c, R), w_a > 0, Σw = 1, Σ w_a p_a = c (`five_contacts`; Jung bound `jung_bound`: 2R² ≤ 1 − Σw_a²) | O3a | Lean |
 | O3n | contact normal form: c = Σ_{a<m} w_a p_a, m ≤ 5 affinely independent contacts, w > 0, and 2r ≤ 1 − 1/m; so m ≥ 3 for r > 1/4, m ≥ 4 for r > 1/3, m = 5 for r > 3/8 (`contact_normal_form`); Jung in ℝ⁴: r ≤ 2/5 (`jung`) | K compact nonempty, diam K ≤ 1 | Lean |
 | O4 | K ⊆ B̄(c, ρ), ρ² < 3/10 ⟹ Splits K (`Cone.low_regime`); cone ∩ B̄(c, ρ) has diameter exactly ρ√(10/3) (`BorsukCone.cone_ball_diam_eq`); key: \|x−y\|² ≤ 5/3(\|x−c\|² + \|y−c\|²) in one cone | — | Lean |
-| O5 | `P7Cell r₀`: p : Fin 5 → E, \|p_a − o\|² = r ≥ r₀, \|p_a − p_b\| ≤ 1, o = Σw_a p_a, w > 0, Σw = 1 ⟹ diam {x : \|x−p_i\| ≤ \|x−p_j\| ≤ 1 ∀j} < 1 ∀i | — | **certified** r₀ = 1957/5000 (p7cert: Lemmas C, E, R, D, L reviewed NO GAPS; 314-leaf box certificate, verify_p7.py ALL CHECKS PASSED); r₀ = 0.388 certified on AWS, verification pending; Lean: open |
+| O5 | `P7Cell r₀`: p : Fin 5 → E, \|p_a − o\|² = r ≥ r₀, \|p_a − p_b\| ≤ 1, o = Σw_a p_a, w > 0, Σw = 1 ⟹ diam {x : \|x−p_i\| ≤ \|x−p_j\| ≤ 1 ∀j} < 1 ∀i | — | **Lean** for r₀ = 1957/5000, 193/500, 48/125 (`P7Cell_final` in p7lean/P7Cell_1957/386/384.lean = lean5's reduction P7Red + lean4's checker P7Chk; axioms propext, Classical.choice, Quot.sound + one native_decide run of the exact-rational certificate check; reviewer FAITHFUL); certified (p7cert) down to 0.38305; lower r₀ in progress |
 | O5-reg | O5 at the regular configuration (all edges 1, r = 2/5): cell diameter² ≤ 41/50 (`BorsukREG.cell_sq`); corollary for bounded K ∋ unit regular simplex (`BorsukREG.reg_corollary`) | — | Lean |
 | O5-bar | `¬ P7Cell (3807/10000)` (`not_P7Cell_3807`, p7cert's exact rational falsifier; `P7Cell.mono`) ⟹ O5 is false for every r₀ ≤ 0.3807 | — | Lean |
 | O6 | r ≥ r₀ > 3/8, diam K ≤ 1 ⟹ Splits K by nearest-contact cells (`high_regime`) | O3a, O5 | Lean (from O5) |
@@ -37,7 +37,7 @@ Borsuk4 ⟸ O1 ⟸ Borsuk4Norm (compact, diam ≤ 1)
 | O7b | `Mid5 r₀`: same with 3/8 < r < r₀ (5 positive-weight contacts available, O3) | — | **open** |
 
 ## Uncovered cases
-Exactly: compact K ⊂ ℝ⁴, diam K = 1, smallest-enclosing-ball radius² r ∈ [3/10, 1957/5000) = [0.3, 0.3914).
+Exactly: compact K ⊂ ℝ⁴, diam K = 1, smallest-enclosing-ball radius² r ∈ [3/10, 48/125) = [0.3, 0.384) (Lean-closed above 0.384; certified (not yet Lean) down to 0.38305).
 Known inside the band:
 - Contact cells (the O5 rule): Lean-false at r = 0.3807 (O5-bar); numerical threshold r* = 0.3830014 (p7cert). So any rule for [0.3, 0.3807] differs from contact cells; between 0.3807 and 0.3914 contact cells may still work (AWS runs 0.388 … 0.384).
 - Contact types (O3n, Lean): r ∈ [0.3, 1/3]: ≥ 3 contacts hold the centre; (1/3, 3/8]: ≥ 4; (3/8, 0.3914): 5.
@@ -47,7 +47,7 @@ Known inside the band:
 - K ∋ 5 mutually diametral points: r = 2/5, outside the band (O5-reg, Lean).
 
 ## Remaining Lean obligations
-1. **O5 in Lean** (`P7Cell (1957/5000)`): P7_note.md §6 — algebra (Lemmas E, R, D, L; a-coordinates as in BorsukREG/BorsukCone), a reflection checker over dyadic intervals with a soundness proof, the certificate (61 boxes ≈ 10⁶ patches, 236 r-pruned leaves in exact ℚ, 17 symmetry leaves). Estimated weeks; cheaper after shrinking the certificate (exact vertex-pair bound, P7_note §6.4).
+1. **O5 in Lean**: done for r₀ ≥ 0.384 (see O5); lowering toward the certified 0.38305 (contact cells fail below r* = 0.3830014, so this route ends there).
 2. **O7 (Mid4, Mid5)**: open mathematics. A solution must arrive either as a Lean proof or as a certificate with a Lean checker; the statement to discharge is exactly `Mid4 ∧ Mid5 (1957/5000)` (or `Mid5 r₀` with r₀ certified lower).
 No finite-to-bounded or strict-margin gap remains on the proof side: O1 makes compactness free; every regime gives diam < 1 with an explicit margin.
 

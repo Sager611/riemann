@@ -6,12 +6,13 @@ t_i = 0, 120, 240 degrees (unit equilateral contact triangle on a great circle o
 Input: points 'a/DEN b/DEN c/DEN d/DEN' with one common denominator DEN (crux_rationalize.py).  Checks, all exact (integers):
   |y|^2 < 1/3, |y3| <= 1/2, y4 <= 1/2, |y - P_i|^2 <= 1 (sign of A + B*sqrt3 with integers A, B), squared distances >= T^2;
 writes the far-graph 5-colouring CNF (clique symmetry breaking: the 5 colours of a 5-clique are fixed), runs kissat and drat-trim.
-Usage: crux_cert.py POINTS.txt T_NUM T_DEN WORKDIR [--no-drat]"""
+Usage: crux_cert.py POINTS.txt T_NUM T_DEN WORKDIR [--no-drat] [--band]
+--band: edges only for T^2 <= |y_i - y_j|^2 <= 1 (exact), the one-sided unit band of PAIR.md F3."""
 import sys, subprocess, os, numpy as np
 lines = [l.split() for l in open(sys.argv[1]) if l.strip() and not l.startswith('#')]
 DEN = int(lines[0][0].split('/')[1]); assert all(int(t.split('/')[1]) == DEN for l in lines for t in l)
 Z = np.array([[int(t.split('/')[0]) for t in l] for l in lines], dtype=object)   # Python ints
-TN, TD = int(sys.argv[2]), int(sys.argv[3]); W = sys.argv[4]
+TN, TD = int(sys.argv[2]), int(sys.argv[3]); W = sys.argv[4]; BAND = '--band' in sys.argv   # band: T <= |y_i - y_j| <= 1 (PAIR.md F3)
 D2 = DEN * DEN
 def sgn(A, B):   # sign of A + B sqrt3 (integers)
     if A >= 0 and B >= 0: return 1 if (A > 0 or B > 0) else 0
@@ -38,7 +39,7 @@ E = []
 lhs_scale = TD * TD; rhs = TN * TN * D2   # |y_i - y_j|^2 >= T^2  <=>  TD^2 * S >= TN^2 * DEN^2 with S = sum (zi - zj)^2
 for i in range(n):
     S = np.sum((Zi[i + 1:] - Zi[i]) ** 2, axis=1).astype(object)
-    for k in np.flatnonzero(np.array([s * lhs_scale >= rhs for s in S], bool)): E.append((i, i + 1 + int(k)))
+    for k in np.flatnonzero(np.array([s * lhs_scale >= rhs and (not BAND or s <= D2) for s in S], bool)): E.append((i, i + 1 + int(k)))
 # greedy 5-clique for symmetry breaking
 adj = [set() for _ in range(n)]
 for a, b in E: adj[a].add(b); adj[b].add(a)
@@ -59,7 +60,7 @@ with open(cnf, 'w') as f:
         for c in range(k): f.write('-%d -%d 0\n' % (a * k + c + 1, b * k + c + 1))
     for c, q in enumerate(Q): f.write('%d 0\n' % (q * k + c + 1))
 T = os.environ.get('CRUX_TOOLS', 'Borsuk/.scratch/tools')
-print('points', n, 'edges', len(E), 'clique', len(Q), 'membership exact OK', flush=True)
+print('points', n, 'edges', len(E), 'band' if BAND else 'far', 'clique', len(Q), 'membership exact OK', flush=True)
 r = subprocess.run([T + '/kissat/build/kissat', '-q', cnf, drat, '--no-binary'], capture_output=True, text=True)
 print('kissat', {10: 'SAT', 20: 'UNSAT'}.get(r.returncode, r.returncode), flush=True)
 if r.returncode == 20 and '--no-drat' not in sys.argv:

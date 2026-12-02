@@ -106,4 +106,4 @@ Uncovered: graphs with α ≥ 3 whose chromatic number comes from counting (k-di
 for k = 4, 5 and d = 4–7) or from ad hoc reasons. An exact exclusion of the counting class with α = 3 needs target K4
 (notes/E_K4_open.md), open. The only known mechanisms beyond these caps are counting (Kahn–Kalai, Bondarenko: dimension ≥ 64)
 and equality-case topology (OpenAI ℝP³ ⊂ ℝ⁹; agent n8, T3).
-Lean obligation for any future candidate: exact coordinates → code/lean_cert.py (integer points; ℤ[φ], ℤ[√2] still open).
+Lean obligation for any future candidate: exact coordinates → Borsuk/code/lean_cert.py (integer points; ℤ[φ], ℤ[√2] still open).

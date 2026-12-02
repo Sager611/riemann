@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-12-02 04:22
+UTC: 2026-12-02 05:33
 Node: n = 4 open regimes (Borsuk/LEDGER.md): m = 3, r ∈ [0.3, 1/3] (crux + cex4, the crux); m = 4, r ∈ [0.3, 0.369) (crux3); m = 5, r ∈ [0.3, 0.3795) (p7cert). Lean P7Cell end to end (lean4 + lean5). n = 5–7 non-topological graph hedge (graph).
-Last round: R075 (T4; power cells to 0.3795; Lean P7 reduction half)
+Last round: R076 (Lean P7Cell to 0.38305; borsuk4_iff_mid; graph screens; Paley(17) candidate)
 Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): crux + cex4 (three-contact crux at r ≈ 1/3: X-dependent lemma vs exact adversary), crux3 (four contacts below 0.369), p7cert (five contacts below 0.3795, structural reduction), lean4 + lean5 (P7Cell in Lean, then lean5 DONE), graph (three named non-topological critical graphs). Orchestrator: integrate into rounds and LEDGER.md; review every 4 h (next ≈08:13 UTC); AWS box borsuk-n8 for agent jobs.
 
 ## Decisions
@@ -58,3 +58,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): crux 
 - 2026-12-02 02:33 sph DONE (tab closed); new agent crux3 on Mid4 (r ∈ [3/10, 3/8], ≤ 4 contacts), seeded with Theorem E (tightness). Heavy audit replays moved to AWS (local load 22).
 - 2026-12-02 03:17 simplex8 DONE (P7 audit: no gap, two independent implementations); tab closed. New agent lean5 (Lean reduction half of P7Cell; lean4 keeps the checker; interface agents/lean4/p7lean/INTERFACE.md).
 - 2026-12-02 04:22 Review reviews/2026-12-02_0420.md adopted: distinct deliverables per agent (crux + cex4 → m = 3 crux at r ≈ 1/3; crux3 → m = 4 below 0.369; p7cert → m = 5 below 0.3795, no more threshold polishing; lean5 → integrate P7Cell then DONE; graph → three named non-topological graphs). One dependency ledger Borsuk/LEDGER.md (CHANGE 4). Review digest: agents and ledger first, tree compressed (the reviewer's input was truncated).
+- 2026-12-02 05:33 lean5 DONE (tab closed). graph: top priority Paley(17) in ℝ⁴ (6-chromatic; a realisation would be a counterexample for n = 4).

@@ -1,12 +1,10 @@
 WORKING
-2026-12-02 03:55 UTC
-Node: Mid4 (r ∈ [3/10, 3/8]). Current claim: the band's difficulty sits entirely in normal cones of vertices near the circumsphere (L8, L9); fans cannot cross it (L7).
-Results (files lemmas.md = proofs, notes.md = derivations):
-- proved, reviewer NO GAPS: L1 Lemma DP (unit pairs 1-Lipschitz in direction; midpoints 1/2-Lipschitz); L2 cone inequality with equality cases (Petersen pairs); L3 Lemma A (unit pair in one closed cone of a simplex fan at apex a ⇒ |m−a|² ≥ 1/20; K splits if all unit-pair midpoints lie in B°(a,1/√20), any r); L4 Theorem T: every K with r = 3/10 exactly splits (Haar-generic rotation; closes the left endpoint of Mid4 on paper).
-- proved, reviewer NO GAPS: L6 N24 — a constant-width body whose normal cones all have angular diameter < 24.09° splits.
-- proved (corrected after review): L5 Theorem E (cex4) cannot discharge Mid4: Mid4 reduces to complete bodies, which have no virtual points; unit-graph colourings of finite subsets do not give compact splits (S² example). Tightness constrains finite counterexamples only.
-- proved (new, not yet reviewed): L8 normal cones lie in the radial cap of radius α(|P|), α_R = arccos(1/(2R)) (24.09° at 3/10, 30° at 1/3); L9 Borsuk for complete K ⟺ antipodal-free saturated 5-cover of the normal sphere.
-- numerical (fanblock.py, L7): one diameter-1 set blocks ≥ 24 random simplex fans (free apex ≤ 0.08) at r = 0.31 (min pair 1.006 ⇒ blocking at r ≈ 0.306); central fans 14 of 30. STOP TRIGGER of the fan experiment REACHED: fans (P9/P12-type) die just above 3/10; rotation-only rigorous extension is O(ε) in measure (tiny).
-Suggested NOGO: "P9/P12 simplex fans (central or random apex): one set blocks ≥ 24 random fans at r ≈ 0.306 (numerical, crux3 L7)". Suggested TREE: Lemma A, Theorem T (r = 3/10), L9 reformulation.
-Next: falsify-first test of the 'pushed position' rule P ↦ P + λN(P) (radial labels for smooth/near-inner points, normal labels at vertices) against a finite adversary at r = 0.31–1/3; if it dies like fans, record and turn to the contact-set (spherical) subproblem, which Mid4 contains (spherical K = contact sets, θ ∈ [109.47°, 131.81°]).
-PREDICTION (pushed rule): blocking needs vertices with ≥ 2 spread partners; a finite adversary blocks ≤ 8 random rotations at r = 0.31 (vs ≥ 24 for fans). STOP TRIGGER: ≥ 16 blocked at r = 0.31 ⇒ pushed rule no better than fans; stop it.
+2026-12-02 04:27 UTC
+SCOPE (orchestrator, review 2026-12-02_0420): FOUR contacts (m = 4) for r ∈ [0.3, 0.369) — extend crux's Theorem T4 (cap rule, certified for r ≥ 0.369) downward, or reduce m = 4 to the other types. (crux + cex4: m = 3 near 1/3; p7cert: m = 5 below 0.3795.)
+Current step: falsify-first on the m = 4 worst family (five unit edges + one short edge; the vertices of crux's defect simplex): sampled β₅ of the outer body Ω₄ = B(0,R) ∩ ⋂B(q_i,1) ∩ {x₄ ≤ ½} at r = 0.36 (CEGAR + CaDiCaL, beta5.py = copy of crux_beta3.py), then read the structure of the best colouring to design a rule that beats the cap rule (crux: cap rule family ≥ 1.014 at 0.365, ≥ 1.03 at 0.36).
+PREDICTION: β₅(Ω₄, short-edge vertex, r = 0.36) ∈ [0.95, 0.98] (room exists: crux R021 had type 4 at 0.36 in [0.95, 0.97]); the colouring separates {q₁}, {q₂}, {q₃,q₄} and uses the (x₃, x₄)-plane (wing direction, frame direction) like the crux's sector colourings. STOP TRIGGER: if β₅(sample) ≥ 0.99 at r = 0.36, no configuration-only rule has room → m = 4 below 0.369 needs K-dependent data (frame witnesses), switch to that.
+Results so far (all proved unless marked; files lemmas.md, anatomy.md, notes.md):
+- L1 Lemma DP, L2 cone equality, L3 Lemma A (apex/midpoint criterion), L4 Theorem T (r = 3/10 splits; measure-free Baire proof), L5 Theorem E finite-only, L6 N24, L8 normal cones in the radial cap α_R, L9 normal-cone reformulation, L10 Theorem L (circumcentre labels: complete K splits if every diametral pair has ρ(P)+ρ(P′) < 48.19°) — reviewers: NO GAPS / repaired.
+- anatomy.md: Mid4 ⊇ D13 window (finite spherical, r ∈ (0.3, 0.3427)); fans blocked at r ≈ 0.306 (numerical, spherical sets suffice).
+- In progress (paused by the scope change): lean/EndpointT.lean (Lean proof that r ≤ 3/10 splits; coordinate part compiles, 67 s, 2.4 GB).
+Next: β₅ structure at r = 0.36 → candidate rule → crux_adv-style adversary → certificate with a t4vert-style vertex reduction.

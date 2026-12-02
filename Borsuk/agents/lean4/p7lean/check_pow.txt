@@ -1,0 +1,109 @@
+
+/-! ## Power-cell checker (Interface v2): per-vertex offsets c_v, extra multipliers t for ‖x − p₀‖ ≤ 1 -/
+
+namespace P7Chk
+
+/-- Multipliers of one leaf: (ν⁺, θ⁺, t⁺) for direction d, (ν⁻, θ⁻, t⁻) for -d. -/
+structure MultP (α : Type) where
+  nu1 : V4 α
+  th1 : V4 α
+  t1 : α
+  nu2 : V4 α
+  th2 : V4 α
+  t2 : α
+
+section OpsP
+variable {α : Type} [Field α] [LinearOrder α]
+
+def MultP.T1 (m : MultP α) : α := m.th1.sum + m.t1
+def MultP.T2 (m : MultP α) : α := m.th2.sum + m.t2
+def lpW1 (d0 : V4 α) (m : MultP α) : V4 α := (d0.add m.nu1).sub (m.th1.smul 2)
+def lpW2 (d0 : V4 α) (m : MultP α) : V4 α := (d0.neg.add m.nu2).sub (m.th2.smul 2)
+/-- Value of the bound at the patch centre (vertex Gram matrix E, offsets cv). -/
+def lpA (E : M4 α) (cv d0 : V4 α) (m : MultP α) (n : α) : α :=
+  (lpW1 d0 m).dot (E.mulV (lpW1 d0 m)) / (4 * m.T1) + (lpW1 d0 m).dot E.diag / 2 - m.nu1.dot cv + m.T1 +
+  ((lpW2 d0 m).dot (E.mulV (lpW2 d0 m)) / (4 * m.T2) + (lpW2 d0 m).dot E.diag / 2 - m.nu2.dot cv + m.T2) -
+  d0.dot (E.mulV d0) / n
+/-- Gradient in z. -/
+def lpG (E : M4 α) (cv : V4 α) (F : Facet α) (σ : V3 α) (d0 : V4 α) (m : MultP α) (n : α) : V4 α :=
+  ((((maskV (lcRad F σ) m.nu1).hmul (((E.mulV (lpW1 d0 m)).smul (1 / (2 * m.T1))).add (E.diag.smul (1 / 2)))).sub
+    ((maskV (lcRad F σ) m.nu2).hmul (((E.mulV (lpW2 d0 m)).smul (1 / (2 * m.T2))).add (E.diag.smul (1 / 2))))).sub
+    ((E.mulV d0).smul (1 / n))).add (((maskV (lcRad F σ) m.nu2).sub (maskV (lcRad F σ) m.nu1)).hmul cv)
+/-- Hessian in z applied to x. -/
+def lpQ (E : M4 α) (F : Facet α) (σ : V3 α) (m : MultP α) (x : V4 α) : V4 α :=
+  Qmul E (maskV (lcRad F σ) m.nu1) (maskV (lcRad F σ) m.nu2) m.T1 m.T2 x
+
+/-- The leaf bound at one vertex (E, cv): A + lin + quad. -/
+def leafCoreP (E : M4 α) (cv : V4 α) (F : Facet α) (d0 : V4 α) (σ : V3 α) (m : MultP α) (n : α) : α :=
+  let g := lpG E cv F σ d0 m n
+  let q0 := lpQ E F σ m F.c0
+  let q1 := lpQ E F σ m F.c1
+  let q2 := lpQ E F σ m F.c2
+  lpA E cv d0 m n + (σ.x0 * |F.c0.dot g| + σ.x1 * |F.c1.dot g| + σ.x2 * |F.c2.dot g|) +
+    (σ.x0 * σ.x0 * |F.c0.dot q0| + σ.x0 * σ.x1 * |F.c0.dot q1| + σ.x0 * σ.x2 * |F.c0.dot q2| +
+      (σ.x1 * σ.x0 * |F.c1.dot q0| + σ.x1 * σ.x1 * |F.c1.dot q1| + σ.x1 * σ.x2 * |F.c1.dot q2|) +
+      (σ.x2 * σ.x0 * |F.c2.dot q0| + σ.x2 * σ.x1 * |F.c2.dot q1| + σ.x2 * σ.x2 * |F.c2.dot q2|))
+
+end OpsP
+
+/-- Certificate tree (binary splits), power-cell leaves. -/
+inductive CTreeP where
+  | leaf (m : MultP ℚ)
+  | node (ax : Fin 3) (l r : CTreeP)
+
+def defectQ (q : Fin 5 → Fin 5 → ℚ) (a : Fin 5) : ℚ := ∑ b, if b = a then 0 else 1 - q a b
+def cvecQ (β D : ℚ) (v : Fin 11) (j : Fin 4) : ℚ := β * (defectQ (qvQ D v) j.succ - defectQ (qvQ D v) 0) / 2
+
+def leafValP (E : M4 ℚ) (cv : V4 ℚ) (F : Facet ℚ) (d0 : V4 ℚ) (σ : V3 ℚ) (m : MultP ℚ) : ℚ :=
+  leafCoreP E cv F d0 σ m (sqrtUp (d0.dot (E.mulV d0)))
+
+def leafOKP (Vs : Array (M4 ℚ × V4 ℚ)) (η : ℚ) (F : Facet ℚ) (c σ : V3 ℚ) (m : MultP ℚ) : Bool :=
+  let d0 := Tmul (V4.ins F.k (sgn F.s) c)
+  decide m.nu1.nonneg && decide m.th1.nonneg && decide m.nu2.nonneg && decide m.th2.nonneg &&
+  decide (0 ≤ m.t1) && decide (0 ≤ m.t2) && decide (0 < m.T1) && decide (0 < m.T2) &&
+  Vs.all (fun Ec => decide (leafValP Ec.1 Ec.2 F d0 σ m ≤ -η))
+
+def treeOKP (Vs : Array (M4 ℚ × V4 ℚ)) (η : ℚ) (F : Facet ℚ) : V3 ℚ → V3 ℚ → CTreeP → Bool
+  | c, σ, .leaf m => leafOKP Vs η F c σ m
+  | c, σ, .node ax l r => treeOKP Vs η F (cL ax c σ) (sH ax σ) l && treeOKP Vs η F (cR ax c σ) (sH ax σ) r
+
+def vertArrP (β D : ℚ) : Array (M4 ℚ × V4 ℚ) :=
+  Array.ofFn (fun v : Fin 11 => (M4.ofFn (vertQ D v), V4.ofFn (cvecQ β D v)))
+
+def certOKP (β D η : ℚ) (ts : Fin 8 → CTreeP) : Bool :=
+  let Vs := vertArrP β D
+  (List.finRange 8).all fun f => treeOKP Vs η (mkFacet (facetK f) (facetS f)) ⟨0, 0, 0⟩ ⟨1, 1, 1⟩ (ts f)
+
+/-! ## Parser: "N ax" | "L" + 18 integers (ν⁺ θ⁺ t⁺ ν⁻ θ⁻ t⁻, numerators over 2^24); facets 0..7 in preorder -/
+
+def parseTreeP : ℕ → List String → Option (CTreeP × List String)
+  | 0, _ => none
+  | fuel + 1, "N" :: ax :: rest => do
+      let a ← ax.toNat?
+      let (l, r1) ← parseTreeP fuel rest
+      let (r, r2) ← parseTreeP fuel r1
+      if h : a < 3 then pure (.node ⟨a, h⟩ l r, r2) else none
+  | _ + 1, "L" :: rest =>
+      match rest with
+      | a0 :: a1 :: a2 :: a3 :: b0 :: b1 :: b2 :: b3 :: s1 :: c0 :: c1 :: c2 :: c3 :: e0 :: e1 :: e2 :: e3 :: s2 ::
+          rest' =>
+        some (.leaf ⟨⟨toQ a0, toQ a1, toQ a2, toQ a3⟩, ⟨toQ b0, toQ b1, toQ b2, toQ b3⟩, toQ s1,
+          ⟨toQ c0, toQ c1, toQ c2, toQ c3⟩, ⟨toQ e0, toQ e1, toQ e2, toQ e3⟩, toQ s2⟩, rest')
+      | _ => none
+  | _ + 1, _ => none
+
+def parseFacetsP : ℕ → List String → Option (List CTreeP)
+  | 0, _ => some []
+  | n + 1, ts => do
+      let (t, rest) ← parseTreeP ts.length ts
+      let more ← parseFacetsP n rest
+      pure (t :: more)
+
+def leafDummyP : CTreeP := .leaf ⟨⟨0, 0, 0, 0⟩, ⟨0, 0, 0, 0⟩, 0, ⟨0, 0, 0, 0⟩, ⟨0, 0, 0, 0⟩, 0⟩
+
+def certTreesPL (data : String) : List CTreeP :=
+  (parseFacetsP 8 ((data.splitOn " ").filter (· ≠ ""))).getD []
+
+def certTreesP (data : String) (f : Fin 8) : CTreeP := (certTreesPL data).getD f.val leafDummyP
+
+end P7Chk

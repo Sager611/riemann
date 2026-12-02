@@ -1,0 +1,1 @@
+pkill -f "red5b.jsonl"; pkill -f "t5cap_adv.py [0-9.]* 24 21 "; sleep 2; echo left $(pgrep -fc t5cap_adv.py) t4h $(pgrep -fc t4h_adv.py)

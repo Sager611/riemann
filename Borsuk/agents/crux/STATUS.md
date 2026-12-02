@@ -1,19 +1,22 @@
 WORKING
-2026-12-02 03:21 UTC (date -u)
-PROVED (certified + refereed; T4_note.md): Theorem T4 — every compact K ⊂ ℝ⁴ of diameter 1 with circumradius² r ≥ 0.369 that has
-four contacts with the circumcentre o in their convex hull splits into 5 parts of diameter < 1: deep cap {⟨x − o, n⟩ ≤ −7/32} plus
-the four contact cylinders above it (n = unit normal of the contact 3-space, signed so that K ⊂ {⟨x − o, n⟩ ≤ ½}). Certificate:
-t4vert.c (vertex reduction over the defect simplex conv{0, D e_k}, D = 1653/16384 ≥ d₄(0.369) = 12/119; interval dual bounds,
-fail-closed), 23,440 direction patches, 2 min 43 s. Referees: reviewer 1 (≈03:10 UTC) two gaps (NaN fail-open, inexact decimal C)
-→ fixed; fresh reviewer 2 (≈03:19 UTC) NO GAPS (review/T4_review_1.md, _2.md). Sharp to ≈0.0015 (rule fails at r ≈ 0.3685).
-PAIR with cex4 on R5 = five contacts, r ∈ (3/8, 0.384] (PAIR.md, AGREED). Prediction/trigger unchanged (rules (A) power, (B) frame
-cap); trigger not reached: (A) any power weights fail on the split apex F2 at r ≤ 0.3753, (B) merged-pair cap handles F2 (0.983).
-Numerical results: R5 ≥ 0.3795 by power cells with weights 0.25·(defect degree) (handed to p7cert, HANDOFF_p7cert.md); type-3 crux
-outer body β₅(sample) ∈ [0.99, 1.0] (obstruction on the circumsphere; option (ii) 'β₅ > 1' not supported); type 4 cap rule
-numerically down to 0.3685 (now proved from 0.369).
-Files: T4_note.md, t4vert.c (+bin/), cert/ (t4_0.369.in/.out, test run), review/, t4_vertex_check.py, t4_random_check.py, crux_adv*.py,
-crux_powopt.py, crux_beta2/3.py, notes.md, PAIR.md, HANDOFF_p7cert.md.
-Suggested TREE line: P17 (new) — four-contact case: deep-cap + contact-cylinder rule, PROVED for r ≥ 0.369 (certificate t4vert.c,
-vertex reduction over the defect simplex; refereed); numerically sharp (fails below ≈0.3685).
-Next: extend the vertex method to rule parameters affine in the defects (per-vertex cap level / Voronoi shifts) to push type 4
-below 0.369; R5 near 3/8 needs frame rules (nonlinear in the defects).
+2026-12-02 05:30 UTC (date -u)
+Scope (orchestrator review 0420): three-contact crux m = 3, r ∈ [0.3, 1/3], first r = 1/3; paired with cex4 (PAIR.md).
+Current claim: PROVED (2 fresh reviewers; S120_note.md, review/S120_review_{1,2}.md) — the X-dependent lemma: Lemma D3 (not all three
+contact-partner direction sets can be 90°-dense) + sph's Lemma Tri120 give Theorem S120: every finite spherical set in ℝ⁴ at
+diametral angle 120° whose diameter graph has a triangle splits into 5 parts; Corollary: every finite diameter-1 set at the crux
+(m = 3, r = 1/3) whose contact-plane projections lie in the contact triangle (e.g. all spherical ones) splits. Novelty scout: not in
+arXiv (KMW 2301.13076 only conjectural; Chalmers 2611.17375 and Tolmachev 2611.16775 prove b(4) ≤ 6); sph left 120° open.
+Results:
+- PROVED: Theorem S120 + bulge-free crux corollary (above). Removes the fixed-partition obstruction where it lives (on the sphere).
+- PROVED (elementary, PAIR.md F3): band principle — fixed rules only need to avoid distances in [1 − ε, 1] inside classes.
+- numerical (exact certificate running, AWS bcert1b): band-UNSAT of Ω₃^fr at [0.98, 1] on a 13,476-point sample (2,203 working
+  points, 874 of them interior): fixed contacts+frame rules have margin < 2 % even with the band relaxation.
+- certified (kissat UNSAT; DRAT check running, AWS drat1): far graph of 3,576 exact points of Ω₃^fr at 0.9899 not 5-colourable (β₅ ≥ 0.9899).
+- PROVED (R075): Theorem T4 (four contacts, r ≥ 0.369). CERTIFIED, not refereed: T4h (T4h_note.md), handed to p7cert.
+Files: S120_note.md, dense3.py, s120_test.py, PAIR.md, crux_band.py, band_test.py, crux_cert.py (--band), T4_note.md, T4h_note.md,
+t4vert.c, cert/, review/, notes.md, HANDOFF_p7cert.md.
+Next: bulge extension ('Tri120 with fat contacts'): near-contact points and near-planar bulge points take contact colours, D3 for
+the remaining neighbours (D3 has slack 2√2); then the compact (ε-margin) version. Band ε = 0.01 runs and both certificates continue.
+Suggested TREE line: "Type-3 crux, spherical/bulge-free finite sets: PROVED (S120 = Lemma D3 + Tri120; crux). Open: bulge points
+(always present in complete bodies) and compact sets." Suggested NOGO: "fixed contacts+frame rules at the type-3 crux: margin < 2 %
+even with the unit-band relaxation (numerical; certificate running)."

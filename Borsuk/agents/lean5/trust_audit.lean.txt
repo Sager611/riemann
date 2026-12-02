@@ -1,0 +1,69 @@
+
+/-! ## Audit block (agent lean5): elaborated statements, foundational definitions, native_decide trust scan -/
+
+#check @Settle4.P7Cell_1957
+#check @Settle4.borsuk4_of_mid
+#check @Settle4.borsuk4_iff_mid
+#print Settle4.E
+#print Settle4.Borsuk4
+#print Settle4.Splits
+#print Settle4.IsMinBall
+#print Settle4.Mid4
+#print Settle4.Mid5
+#print Settle4.P7Cell
+#print Settle4.contactCell
+#print P7Chk.cert_ok._native.native_decide.ax_1_1
+
+/- Trust scan: starting from every constant in the statement of the native_decide axiom (the whole evaluated
+expression, its Decidable instance and numerals), follow logical definitions, implemented_by targets and @[csimp]
+compiler substitutions (with the axioms of each csimp theorem); report every constant whose compiled code is not
+its logical definition (implemented_by / extern / csimp) and every unsafe constant reached. -/
+open Lean Meta Elab Command in
+#eval show CommandElabM Unit from do
+  let env ← getEnv
+  let some ax := env.find? ``P7Chk.cert_ok._native.native_decide.ax_1_1 | throwError "native axiom not found"
+  let roots := ax.type.getUsedConstants
+  let cs := Compiler.CSimp.ext.getState env
+  let mut todo : Array Name := roots
+  let mut seen : NameSet := {}
+  let mut impl : Array String := #[]
+  let mut implN : Array Name := #[]
+  let mut ext : Array Name := #[]
+  let mut csimp : Array String := #[]
+  let mut csN : Array Name := #[]
+  let mut csAx : NameSet := {}
+  let mut unsafeN : Array Name := #[]
+  while !todo.isEmpty do
+    let n := todo.back!
+    todo := todo.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    if let some i := Compiler.getImplementedBy? env n then
+      impl := impl.push s!"{n} ↦ {i}"
+      implN := implN.push n
+      todo := todo.push i
+    if let some e := cs.map.find? n then
+      let axs ← collectAxioms e.thmName
+      csimp := csimp.push s!"{n} ↦ {e.toDeclName}"
+      csN := csN.push n
+      for a in axs do
+        csAx := csAx.insert a
+      todo := todo.push e.toDeclName
+    if isExtern env n then
+      ext := ext.push n
+    if let some ci := env.find? n then
+      if ci.isUnsafe then
+        unsafeN := unsafeN.push n
+      for d in ci.getUsedConstantsAsSet do
+        if !seen.contains d then todo := todo.push d
+  logInfo m!"trust scan roots (constants of the axiom statement): {roots.toList}"
+  logInfo m!"reachable constants: {seen.size}; implemented_by: {impl.size}; extern: {ext.size}; csimp: {csimp.size}; unsafe: {unsafeN.size}"
+  logInfo m!"implemented_by: {impl.toList}"
+  logInfo m!"extern roots: {(ext.toList.map (fun n => n.getRoot)).eraseDups}"
+  logInfo m!"csimp substitutions: {csimp.toList}"
+  logInfo m!"axioms used by those csimp theorems: {csAx.toList}"
+  logInfo m!"unsafe constants reached: {unsafeN.toList}"
+  let ours := (ext.toList ++ implN.toList ++ csN.toList ++ unsafeN.toList).filter (fun n =>
+    n.getRoot == `P7Chk || n.getRoot == `P7Red || n.getRoot == `Settle4)
+  logInfo m!"implemented_by/extern/csimp/unsafe in P7Chk, P7Red, Settle4: {ours}"
+

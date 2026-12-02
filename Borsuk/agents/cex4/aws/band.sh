@@ -1,0 +1,1 @@
+timeout 14400 $PY Borsuk/agents/cex4/s_band.py Borsuk/agents/cex4/aws/t3_0.99_s51_S.npy 3 0.99,0.98,0.97 1800 > Borsuk/agents/cex4/aws/band_s51.out 2>&1 & timeout 14400 $PY Borsuk/agents/cex4/s_band.py Borsuk/agents/cex4/aws/t3_1_s52_S.npy 3 0.995,0.99,0.98 1800 > Borsuk/agents/cex4/aws/band_s52.out 2>&1 & wait

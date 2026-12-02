@@ -1,0 +1,5 @@
+# lake env lean Borsuk/agents/lean4/p7lean/P7Cell_1957.lean (2026-12-02 04:23 UTC, Lean v4.35.0-rc2, Mathlib 065356127b), 298 s, peak 3.0 GB; 0 errors, no sorry; assembled by Borsuk/agents/lean5/assemble_p7.py from P7Check_1957.lean + lean5/P7Red.lean
+'P7Chk.cover_1957' depends on axioms: [propext, Classical.choice, Quot.sound, P7Chk.cert_ok._native.native_decide.ax_1_1]
+'P7Chk.Tmat_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P7Cell_final' depends on axioms: [propext, Classical.choice, Quot.sound, P7Chk.cert_ok._native.native_decide.ax_1_1]
+# P7Cell_final : P7Red.P7Cell (1957/5000); P7Red.P7Cell is textually Settle4.P7Cell (Borsuk4Obligations.lean). native_decide: certOK (215/871) (1/2^24) (certTrees certData) = true, 1,542 leaves, ~31 s in the IR interpreter.

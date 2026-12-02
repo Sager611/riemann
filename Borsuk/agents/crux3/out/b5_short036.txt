@@ -1,0 +1,3 @@
+{"inst": "Borsuk/agents/crux3/out/inst4_short_0.36.json", "nsamples": 5984, "thr": 0.95, "res": "UNSAT", "n": 900}
+{"inst": "Borsuk/agents/crux3/out/inst4_short_0.36.json", "nsamples": 5984, "thr": 0.97, "res": "COL", "n": 1350}
+memcap: peak 252 MB, rc 0, 132 s

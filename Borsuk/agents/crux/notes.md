@@ -193,3 +193,30 @@ Bodies Ω₃^frame ∩ (Π × D(c, ρ)) with the three touching points (0, v_j),
 - Certificate: 23,440 patches (r₀ = 0.369), refereed NO GAPS after one fix round. Rule fails below r ≈ 0.3685 (vertex value 1.00008).
 - Observation: any rule whose parameters are affine in the defects keeps the vertex reduction, and an affine function on the simplex
   can take arbitrary values at its 7 vertices: per-vertex optimised rules come for free in the certificate.
+
+## T4h (certified, not refereed) — see T4h_note.md
+- T4 rule with the contact 3-space at height h from o, h ∈ [−13/256, 1/16], r ≥ 3/8, o′ ∈ conv: C = −15/64 (h < 0), −13/64 (h ≥ 0).
+  Three interval certificates ALL OK (A_lo, A_hi, B). Covers R5 light contacts (λ ≤ 0.0915) and split apexes (λδ ≤ 13/256).
+- Adversary (crux_adv4h.py, r ∈ [0.3751, 0.3901]): h ∈ [−0.05, 0] C −0.24: 0.9906; h ∈ [0, 0.065] C −0.20: 0.984; h ∈ [0, 0.092]
+  C −0.18: 0.9925; h ∈ [−0.075, 0]: ≥ 1.003 for all C. At ρ ≈ 0.369 (T4's edge) any h ≥ 0.03 fails (1.016).
+- t4_vertex_opt.py: at the T4 extremal vertex (5 unit edges + 1 short) the best (C, short-edge power weight W) gives 1.014 at
+  r0 = 0.365 and 1.030 at 0.36: the cap rule family cannot be pushed below ≈ 0.3685 by per-vertex parameters.
+
+## Three-contact crux, band principle (PAIR.md F3; 2026-12-02 ≈05:00 UTC)
+- A fixed partition of the outer body only has to avoid distances in [1 − ε, 1] inside classes; classes may contain pairs > 1.
+  In the continuum a connected class still has diameter < 1 − ε, so the gain is only through classes made of pieces > 1 apart
+  (cross distances of two connected pieces form an interval).
+- Data: the certified 0.99 core (3,576 points): 91 % of its far pairs are > 1. The 0.98 core (1,907 points) is band-colourable
+  at [0.98, 1] (CaDiCaL 248 s) — but its band classes are single 0.98-linkage clusters containing pairs > 1, i.e. a sparse-sample
+  artefact; the continuum test is the band CEGAR with interior shell points (crux_band.py, AWS bc1).
+- w-coordinates (μ, √2 b) make the sphere part an orthogonality problem: diametral ⇔ ⟨w, w′⟩ = 0, non-contact pairs need b-angles
+  > 90° apart (closed b-quadrants are diametral-free), the obstruction sits at the contacts and their partner spheres S_k.
+
+## PROVED: Theorem S120 (spherical sets at 120° with a triangle) and the bulge-free crux — see S120_note.md
+- Lemma D3: σ_m(y) = √(τ/(1−τ)) (τ = position of a contact neighbour on its side, measured from vertex m), σ_q = 1/σ_r on the same
+  side; neighbours y, z of two contacts sharing vertex m satisfy cos∠(π_y, π_z) ≥ −1/(2σ_m(y)σ_m(z)); dense shadows give opposite
+  pairs (≥ 135°) everywhere, hence σσ′ ≤ 1/√2, and the cyclic chain over the three vertices is contradictory (factor 2√2).
+- dense3.py: SAT search for three dense shadows: UNSAT on uniform grids 8×24, 16×36, 24×48 and geometric grids to 1e-7.
+- s120_test.py: Tri120 colouring after D3 on 40 random sets with ~350 exact edges: 0 monochromatic edges.
+- Reviewers: 1 — D3, S120 NO GAPS, corollary (a′) overstatement (fixed); 2 — corollary NO GAPS.
+- Bulges break D3 as stated: neighbours of p on the R_T arc region with tiny b are compatible with everything and fill gaps.

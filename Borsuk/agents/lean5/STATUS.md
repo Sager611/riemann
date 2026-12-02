@@ -1,17 +1,18 @@
-WORKING
-2026-12-02 04:21 UTC
-New task (orchestrator, review 2026-12-02_0420): help lean4 integrate P7Cell end to end — P7Cell (1957/5000) with no hypotheses, plugged into Settle4.borsuk4_route; audit axioms and sorries of the combined files.
-Previous result (DONE, integrated R075):
-Claim (proved, Lean 4 + Mathlib, no sorry, axioms propext/Classical.choice/Quot.sound): lean5's half of INTERFACE v1 (Borsuk/agents/lean4/p7lean/INTERFACE.md) — for any 3/8 < r₀, 0 < D < 1 with 2 − 5r₀ ≤ D(3r₀ − 1), a shared-multiplier direction cover implies P7Cell r₀:
-- P7Red.P7Cell_of_dirGood : (∀ d ≠ 0, DirGood (vertR D) d) → P7Cell r₀ (exact §2 signature).
-- P7Red.dirGood_of_cover : T surjective → (∀ u ∈ ∂[−1,1]⁴, DirGood (vertR D) (T u)) → ∀ d ≠ 0, DirGood (vertR D) d (exact §2 signature).
-- P7Red.P7Cell_1957_of_cover: P7Cell (1957/5000) from lean4's (Tmat, Tmat_surj, cover_1957) as hypotheses — the §2 assembly term typechecks; P7Red.Tmat_example_surj: I − J/7 is surjective.
-- Extra: DirGoodB/ValidFor admit p7cert's rule B (ω = 0, Θ ≥ 0): P7Cell_of_dirGoodB, dirGoodB_of_cover (for p7cert's B/Q/V certificates, e.g. r₀ = 0.38305, D = 1695/2983).
-- P7Cell, contactCell = Settle4's text; shared header verbatim (script check). Reviewer (fresh): FAITHFUL, no blocking issue (REVIEW.md).
-Lean ↔ certificate steps (LEAN_CERT.md S1–S11, P7_note): S1 jung_sum/jung_pairs; S2 = Lemma E/S: poly_defect (identity (5+3T)·gap = (1−T)/2(A²+B²) + T/2(A+B)² + ΣC²/2 + (T+1)(3T+5)(Σx−1), py/poly_defect.py), poly_pair, total_defect; S3 bary, bary_sum, bary_nonneg; S4 q_decomp, gramOf_lin, Gm_decomp, vert_pd ((1−D)/2·|x|² ≤ xᵀE_v x for 0 ≤ D ≤ 1); S5 aco_eq, mem_cell0, dist_identity, norm_comb_sq; S6 lemmaD (Lemma D, coordinate free; rule-B case); S7 Gb_sum (shared multipliers ⇒ affine in E); S8 replaced by cs_lite (c_vᵀE_v d)² ≤ dᵀE_v d and sq_sum_le (variance), no √; S10 cover_of_scale (cube boundary + homogeneity Gb_smul); S11 cell0_dist_lt, cell_isCompact, diam_lt_one_of; relabelling P7Cell_of_cell0. Lemma R (box exclusion) and Lemma L (Lipschitz) are not needed by the vertex method or by either certificate format (B/Q/V corner checks; lean4's masked-Q leaves), so they are not formalized.
-Files: Borsuk/agents/lean5/P7Red.lean (+ P7Red.axioms.txt, P7Red.log), assemble_p7.py (assembly: header + lean5 body + lean4 body + P7Cell_final; tested on a mock), REVIEW.md, py/poly_defect.py.
-Remaining for O5 in Lean: only lean4's P7Chk.cover_1957 (checker soundness + native_decide run); then `uv run --no-project python Borsuk/agents/lean5/assemble_p7.py <lean4 file> <out>` and compile.
+DONE
+2026-12-02 05:05 UTC
+Task (orchestrator, review 2026-12-02_0420): integrate P7Cell end to end, plug into Settle4.borsuk4_route, audit axioms and sorries — DONE.
+Result (Lean, compiled; Borsuk/agents/lean5/Borsuk4_P7.lean = lean4's Borsuk4Obligations.lean + lean4's p7lean/P7Cell_1957.lean, both verbatim, + plug-in + audit block; 0 errors, 213–408 s, peak 3.3 GB):
+- Settle4.P7Cell_1957 : Settle4.P7Cell (1957 / 5000) — O5 with no hypotheses.
+- Settle4.borsuk4_of_mid : Settle4.Mid4 → Settle4.Mid5 (1957 / 5000) → Settle4.Borsuk4 (:= borsuk4_route P7Cell_1957).
+- Settle4.borsuk4_iff_mid : Settle4.Borsuk4 ↔ Settle4.Mid4 ∧ Settle4.Mid5 (1957 / 5000). Remaining hypotheses: Mid4, Mid5 only (open band r ∈ [3/10, 1957/5000)).
+Audit (AUDIT.md; fresh reviewer: ADEQUATE, no blocking issues after 3 fix rounds):
+- Axioms: all Settle4 theorems standard (propext, Classical.choice, Quot.sound); the P7 chain adds exactly P7Chk.cert_ok._native.native_decide.ax_1_1 : decide (certOK (215/871) (1/2^24) (certTrees certData) = true) = true (certificate run, compiler-trusted, not kernel-checked).
+- Sorries: 0 (code scan; no sorryAx). Code scan: no axiom decls, 1 native_decide, no implemented_by/extern/unsafe/opaque/partial/notation/macro/attribute/csimp in our files.
+- native_decide trust scan in the assembled environment from the axiom statement: 6,602 constants; implemented_by 11, extern 108, csimp 40 (theorems use standard axioms only), unsafe 14 — all Lean core or Mathlib compile_inductive; none in P7Chk/P7Red/Settle4.
+- Linkage: Lean v4.35.0-rc2, Mathlib 065356127b; sha256 of all inputs; certData = cert_1957_5000.txt; P7Cell_1957.lean byte-identical to assemble_p7.py output.
+Open trust gap: the native_decide axiom (removing it needs kernel evaluation or a proof-producing checker; not attempted, per orchestrator).
+Files: Borsuk/agents/lean5/Borsuk4_P7.lean (+ .log, .axioms.txt), assemble_settle.py, audit_p7.py, trust_audit.lean.txt, AUDIT.md, REVIEW.md; earlier: P7Red.lean, assemble_p7.py.
 Suggested lines:
-- TREE P7: "Lean: reduction half proved (lean5, P7Red.lean: DirGood cover ⇒ P7Cell r₀ for every r₀ > 3/8, D ∈ [d_max, 1); reviewer FAITHFUL); open: lean4's checker soundness cover_1957."
-- DEPMAP O5: "Lean (reduction): P7Red.P7Cell_of_dirGood + dirGood_of_cover; certified data → Lean: P7Chk.cover_1957 (lean4, in progress)."
+- DEPMAP O5: "Lean (native_decide for the certificate run): Settle4.P7Cell_1957 (lean5/Borsuk4_P7.lean); Settle4.borsuk4_iff_mid : Borsuk4 ↔ Mid4 ∧ Mid5 (1957/5000)."
+- TREE P7: "Lean: P7Cell (1957/5000) proved end to end (lean4 checker + lean5 reduction), plugged into borsuk4_route; only trust addition: one native_decide axiom (AUDIT.md)."
 - NOGO: none.

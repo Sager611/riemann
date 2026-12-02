@@ -1,2 +1,10 @@
 facet 0 leaves 429 solves 536 fails 0 time 75
 facet 1 leaves 429 solves 536 fails 0 time 122
+facet 2 leaves 429 solves 535 fails 0 time 147
+facet 3 leaves 429 solves 535 fails 0 time 169
+facet 4 leaves 429 solves 536 fails 0 time 196
+facet 5 leaves 429 solves 536 fails 0 time 236
+facet 6 leaves 429 solves 536 fails 0 time 272
+facet 7 leaves 429 solves 536 fails 0 time 301
+total {'leaves': 3432, 'solves': 4286, 'fail': 0, 'exact_rej': 0} allok True time 301 s
+memcap: peak 88 MB, rc 0, 308 s

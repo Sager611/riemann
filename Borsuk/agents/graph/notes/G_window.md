@@ -1,7 +1,7 @@
 # Theorem W (window for 4-diametral sets) and the two explicit counting targets (agent graph)
 
-Status: reviewer 1 (609d1212, ~04:20 UTC): GAPS (small N, d = 4 triangle-free wording, floor in Yi's numbers, sharpness
-not verifiable inline) — all repaired below; fresh reviewer 2 requested. Computations certified (exact). Records go to the
+Status: **proved** — reviewer 1 (609d1212, ~04:20 UTC): GAPS (small N, d = 4 triangle-free wording, floor in Yi's numbers,
+sharpness not verifiable inline), all repaired below; fresh reviewer 2 (db406d79, ~04:27 UTC): COMPLETE. Computations certified (exact). Records go to the
 orchestrator.
 
 ## Statement

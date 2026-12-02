@@ -1,0 +1,3 @@
+facet 0 leaves 2962 solves 3506 fails 0 time 157
+total {'leaves': 2962, 'solves': 3506, 'fail': 0, 'exact_rej': 0} allok True time 157 s
+memcap: peak 88 MB, rc 0, 160 s
