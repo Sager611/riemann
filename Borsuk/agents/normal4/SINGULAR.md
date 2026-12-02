@@ -2,7 +2,8 @@
 
 Status: §§1–6 PROVED — fresh reviewers: review_singular_1.md (GAP as written: compactness in NM(c), conditional remark, completion
 qualifier, unit-distance convention; all repaired), review_singular_2.md (all theorem proofs stand; Summary item 3 overstated QN — repaired),
-review_singular_3.md (UM-NC, Lemma FP, E1 U-fit, K6 bound: COMPLETE, two wording fixes applied).
+review_singular_3.md (UM-NC, Lemma FP, E1 U-fit, K6 bound: COMPLETE, two wording fixes applied), review_singular_4.md (Theorem FPN:
+NO GAPS, one remark repaired), review_singular_5.md (Lemma NB: NO GAPS).
 §7 NUMERICAL.
 
 Labels: PROVED (proof here), NUMERICAL. Setting: K ⊂ ℝⁿ (n ≥ 2) of constant width 1, S = S^{n−1}, support map x : S → ∂K,
