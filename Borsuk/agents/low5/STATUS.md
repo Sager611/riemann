@@ -396,3 +396,37 @@ general measure lemma here.
   chain 0.54 at 159k. T = 0.99 adversary at r = 0.36: train E 0.994 at 24k steps (UB(0.99) about to fail in the core too).
 - fanD (fans per K in Band D, T = 0.92): best fans 0.844 (r = 0.372), 0.875 (light r = 0.3705), 0.852 (light, T = 0.95) after 700–790
   rounds — not blocked; P35 on track.
+
+Update (date -u 19:00 UTC):
+- Final r = 0.372 warm-3 chain: fresh E(0.999) = 0.926 (P_good 0.369, 2,119 points) — new maximum; r = 0.36 warm: 0.758.
+- Caveat for ub: exactify5 shrinks non-contact points (κ ≈ 10⁻⁷), so exact/*.json have NO pair at distance exactly 1 except possibly
+  contacts: they bound sup E_T for T ≤ 0.999, not E_1. For UB(1) itself, new starub5.py builds exact-unit-pair adversaries: star points
+  x = p_a + u (|u| = 1; rational u gives |x − p_a| = 1 exactly), all other distances ≤ 1 − 10⁻⁹. Pilot r = 1/3 (60 points): E₁ 0.19
+  train / 0.11 fresh. Prediction before AWS star runs (6,000 training rotations, 600 steps, r = 1/3, 0.36, 0.372, 0.3727): P36 — fresh
+  E₁ of contact-star adversaries stays below 0.5 everywhere (60%) — i.e. exact diametral pairs with contacts alone are far from
+  refuting UB(1). Stop: 600 steps.
+
+Update (date -u 19:02 UTC): process cap breach (17 > 12) found and fixed — cause: earlier 'pkill -f <pattern>' inside the ssh
+command string killed its own shell (pattern matched the command line), so the 16:59 fanW kill missed one job (fa032) and the 19:06
+exactE batch was launched on top of everything. Now pkill uses '[x]yz' patterns; exactE (exact-set E with 20,000 rotations) will be
+rerun after the star runs; 12 processes running.
+
+Update (date -u 19:30 UTC):
+- exact/README.md posted for ub: 9 exact admissible five-contact sets with E_T (T = 0.999 / 0.99 / 0.97, 10,000 rotations): r = 0.372:
+  0.911 / 1.237 / 1.83 (ub_drq0372_w3.json); 0.3727 regular: 0.812 / 1.170; 0.371: 0.833 / 1.143; 0.36: 0.761 / 1.086; 0.345: 0.454 /
+  0.660; 1/3: 0.281 / 0.489; 0.32: 0.061 / 0.177. UB(0.99) fails on five exact sets at r = 0.36–0.3727.
+- NUMERICAL (starub5, E₁ adversaries with exact unit pairs only to contacts — contact stars; fresh 20,000 rotations): 1/3: 0.165;
+  0.36: 0.613; 0.372: 0.644; 0.3727: 0.613. P36 FALSIFIED (> 0.5 from r = 0.36). Rerun with margin 10⁻⁶ (needed for exact
+  rationalisation of the stars) launched: star2 (r = 1/3, 0.345, 0.36, 0.372, 0.3727; 900 steps).
+- ub5 core warm chains: 1/3: 0.369; 0.345: 0.548; 0.36: 0.758 (T = 0.999). T = 0.99-targeted adversary at 0.36: 0.974.
+- fanD after ≈ 1,200 rounds: best fans 0.857 (r = 0.372), 0.885 / 0.847 (light r = 0.3705, T = 0.92 / 0.95): not blocked.
+
+Update (date -u 19:32 UTC): EXACT E₁ adversaries posted (exact/README.md): exactstar5.py makes starub5 outputs exact (rational
+unit vectors → |x − p_a| = 1 exactly; all other constraints verified with Fractions: VERIFIED ×4); e1measure.py (20,000 rotations):
+E₁ = 0.646 ± 0.005 (r = 0.372, DRq), 0.611 (0.36), 0.604 (0.3727 regular), 0.164 (1/3). These are lower bounds on sup E₁ that any UB(1)
+proof must respect (agent ub). Bug caught on the way: unit-pair indices were off by the five contacts (E₁ 2.80 → fixed 0.114 on the pilot).
+
+Update (date -u 19:33 UTC): treeub5.py — E₁ adversary with a TREE of exact unit pairs (new point = existing point + unit
+vector; stars are the depth-1 case); pilot r = 0.372, 40 steps: fresh E₁ 0.44. Prediction before AWS tree runs (r = 0.372, 0.36; 6,000
+rotations, 1,500 steps): P37 — tree adversaries exceed the star value (0.646) and reach E₁ ≥ 0.8 at r = 0.372 (45%); E₁ ≥ 1 would
+refute UB(1) at r = 0.372 for five-contact sets (then ub's M3 target r₀ = 3/8 is false). Stop: 1,500 steps.

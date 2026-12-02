@@ -1,6 +1,6 @@
 # Borsuk n = 4 — dependency ledger
 
-The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-02 18:41 UTC.
+The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-02 19:33 UTC.
 
 **Trust levels:** Lean (standard axioms) > Lean with native_decide (one compiler-trusted certificate run; certificates also checked exactly in Python) > certified (exact or interval computation, script, reviewer) > proved on paper (fresh reviewer) > numerical.
 
@@ -22,7 +22,7 @@ The single source for what a proof of n = 4 still needs (review 2026-12-02_0420,
 | m = 5, r ∈ (77/208, 3/8], λ_min ≤ λ*(r) | T4h′ | proved, reviewed | agents/p7cert/ | — | — |
 | m = 5, r ∈ (3/8, 0.3795), outside the deep rest DR(r) | T4h / T4h′ via Lemma P (Corollary M5) | proved, reviewed, exact certificates | agents/p7cert/R5_reduction.md | — | — |
 | m = 5, r ∈ (3/8, 0.3795), DR(r) outside DR* | direct T4h′ cover (four certified height instances) | proved, reviewed | agents/p7cert/DR_note.md | — | — |
-| m = 5, r ∈ (3/8, 0.3795), DR* | configuration-dependent power diagrams (ExPowDR); fixed weights fail (PowDR false, exact 7-point falsifier) | **nearly certified** (dr5, ExPowDR on all of DR(r): Lemma Δ proved; cover certified; 70/75 direction trees certified) | agents/dr5/METHOD.md | lean7 (planned) | dr5 |
+| m = 5, r ∈ [3/8, 0.3795), deep rest DR(r) | configuration-dependent power diagrams (ExPowDR): Lemma Δ (Σs ≤ 205/277) + dr5 certificates (Σs ≥ D″) | **certified + proved** (two exact checkers; reviewer) | agents/dr5/COVERAGE.md, CERT_SUMMARY.md | lean7 in progress (band5_of modulo certificate inputs) | — |
 | m = 5, r ∈ [0.3, 0.3795), dist(o, ∂Δ) < δ₀(𝒯) | homothety onto 3-/4-contact sets (Lemma SNAP) | proved, reviewed; conditional on a uniform margin 𝒯 for Open3/Open4 (δ₀ = 0.1359 / 0.0684 / 0.0412 for 𝒯 ≤ 0.90 / 0.95 / 0.97); complete reduction dead (needs 𝒯 ≤ 0.887, but certified T* ≥ 0.902793) | agents/low5/SNAP.md | — | — |
 | m = 5, r ∈ [0.3, 3/8], all other cases | — | **OPEN** (𝒯(0.28125) ≤ 0.887 would close all of Open5 via SNAP) | — | — | low5 |
 | m = 4, r ∈ [0.3, 0.369) | — | **OPEN** | — | — | crux3 |

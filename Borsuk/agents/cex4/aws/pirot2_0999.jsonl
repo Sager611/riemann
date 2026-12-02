@@ -1,0 +1,10 @@
+{"start": true, "T": 0.999, "K0": 36, "cands": 2902, "sec": 62.9}
+{"rnd": 0, "grid": 36, "chosen_pairs": 6, "points": 15, "lazy": 3444519, "maxdist": 1.0, "uncovered": 0.085333, "sec": 72.1}
+{"rnd": 1, "grid": 48, "chosen_pairs": 6, "points": 15, "lazy": 6380221, "maxdist": 1.0, "uncovered": 0.084194, "sec": 109.1}
+{"rnd": 2, "grid": 60, "chosen_pairs": 6, "points": 15, "lazy": 9791317, "maxdist": 1.0, "uncovered": 0.066069, "sec": 146.1}
+{"rnd": 3, "grid": 72, "chosen_pairs": 8, "points": 19, "lazy": 14308663, "maxdist": 1.0, "uncovered": 0.098556, "sec": 217.7}
+{"rnd": 4, "grid": 84, "chosen_pairs": 5, "points": 13, "lazy": 19168120, "maxdist": 1.0, "uncovered": 0.073194, "sec": 298.8}
+{"rnd": 5, "grid": 96, "chosen_pairs": 7, "points": 17, "lazy": 25182880, "maxdist": 1.0, "uncovered": 0.060861, "sec": 404.2}
+{"rnd": 6, "grid": 108, "chosen_pairs": 9, "points": 21, "lazy": 31341789, "maxdist": 1.0, "uncovered": 0.056069, "sec": 614.7}
+{"rnd": 7, "grid": 120, "chosen_pairs": 8, "points": 19, "lazy": 38873205, "maxdist": 1.0, "uncovered": 0.034083, "sec": 1024.7}
+{"rnd": 8, "grid": 132, "chosen_pairs": 6, "points": 15, "lazy": 46825980, "maxdist": 1.0, "uncovered": 0.074222, "sec": 1295.7}

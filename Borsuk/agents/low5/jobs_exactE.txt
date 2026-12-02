@@ -1,0 +1,8 @@
+20000 11 tmp/ub_drq0372_w3_exact.npy
+20000 12 tmp/ub_drq0372b_exact.npy
+20000 13 tmp/ub_drq0371_exact.npy
+20000 14 tmp/ub_reg03727_exact.npy
+20000 15 tmp/ub_adv036_exact.npy
+20000 16 tmp/ub_fa0345_exact.npy
+20000 17 tmp/ub_nr0333_exact.npy
+20000 18 tmp/ub_fa032_exact.npy

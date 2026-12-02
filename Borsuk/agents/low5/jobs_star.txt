@@ -1,0 +1,4 @@
+conf_nearreg0333.json 6000 600 1 aws/star_nr0333.npz
+conf_powadv036.json 6000 600 2 aws/star_adv036.npz
+confs/drq_0.372_1.json 6000 600 3 aws/star_drq0372.npz
+confs/reg_0.3727.json 6000 600 4 aws/star_reg03727.npz

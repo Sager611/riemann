@@ -16,6 +16,22 @@ s5 = np.sqrt(5); V5 = np.vstack([s5 / 2 * np.eye(4) + (1 - s5) / 8, -0.5 * np.on
 def haar(n):
     M = rng.normal(size=(n, 4, 4)); Qs, Rs = np.linalg.qr(M); return Qs * np.sign(np.diagonal(Rs, axis1=1, axis2=2))[:, None, :]
 DIRS = np.einsum('kd,ned->nke', V5, haar(NROT)).astype(np.float32)          # (NROT, 5, 4)
+if os.environ.get('ALIGN'):            # contact-aligned rotation measure: 4 contacts near 4 cell centres, perturbation angle <= ALIGN deg
+    from itertools import permutations
+    from scipy.linalg import expm
+    alpha = np.radians(float(os.environ['ALIGN'])); Ph = P / np.linalg.norm(P, axis=1, keepdims=True); bestQ, bestc = None, 1e9
+    for omit in range(5):
+        idx = [k for k in range(5) if k != omit]
+        for perm in permutations(idx):
+            A = V5[list(perm)]; U_, _, Vt_ = np.linalg.svd(Ph.T @ A); Qc = U_ @ Vt_          # Q A^T ~ Ph^T  (Q v_perm(i) ~ q_i)
+            c = np.sum((A @ Qc.T - Ph) ** 2)
+            if c < bestc: bestc, bestQ = c, Qc
+    iu4 = np.triu_indices(4, 1); Rs_ = []
+    for _ in range(NROT):
+        w = rng.normal(size=6); w *= alpha * rng.uniform(0, 1) ** (1 / 6) / np.linalg.norm(w)
+        S = np.zeros((4, 4)); S[iu4] = w; S = S - S.T; Rs_.append(expm(S) @ bestQ)
+    DIRS = np.einsum('kd,ned->nke', V5, np.array(Rs_)).astype(np.float32)
+    print(json.dumps({'align_deg': float(os.environ['ALIGN']), 'procrustes_residual': float(bestc)}), flush=True)
 def cells(Y): return np.argmax(np.einsum('pd,nkd->pnk', Y.astype(np.float32), DIRS), 2).astype(np.int8)   # (p, NROT)
 def inbody(Z, tol=1e-12):
     ok = (Z * Z).sum(1) <= r - tol
@@ -77,6 +93,25 @@ for step in range(1, STEPS + 1):
         if len(F) == 0: continue
         hit = np.any(CX[F][:, G] == CZ[ci, G][None], 0).sum()               # good rotations this point would block
         if hit > bscore: best, bscore = ci, hit
+    if (best is None or bscore <= 0) and len(A) > 1:     # two-point move: a far pair of alive pool points in one cell of a good rotation
+        bp, bps = None, 0
+        for _ in range(40):
+            nrot = G[rng.integers(len(G))]; k = rng.integers(5)
+            cl = np.argmax(POOL[A] @ DIRS[nrot].T.astype(np.float64), 1); Ak = A[cl == k]
+            if len(Ak) < 2: continue
+            z1i = Ak[rng.integers(len(Ak))]; d2 = ((POOL[Ak] - POOL[z1i]) ** 2).sum(1)
+            cand2 = Ak[(d2 >= T * T) & (d2 <= 1 - 1e-12)]
+            if len(cand2) == 0: continue
+            Z2 = POOL[cand2[:200]]; C2 = cells(Z2); c1 = cells(POOL[z1i][None])[0]
+            hits = ((C2 == c1[None]) & good[None]).sum(1); j = int(np.argmax(hits))
+            if hits[j] > bps: bps, bp = int(hits[j]), (z1i, cand2[j], C2[j], c1)
+        if bp is not None:
+            z1i, z2i, c2, c1 = bp
+            for zi, cz in ((z1i, c1), (z2i, c2)):
+                X = np.vstack([X, POOL[zi]]); CX = np.vstack([CX, cz[None]]); alive &= ((POOL - POOL[zi]) ** 2).sum(1) <= 1 - 1e-12
+            BC = measures(X, CX); globals()['stalls'] = 0
+            if step % 10 == 0: rec = report(step)
+            continue
     if best is None or bscore <= 0:
         stalls = globals().get('stalls', 0) + 1; globals()['stalls'] = stalls
         if stalls >= int(os.environ.get('MAXSTALL', '3')): print(json.dumps({'event': 'stall', 'n': len(X)}), flush=True); break

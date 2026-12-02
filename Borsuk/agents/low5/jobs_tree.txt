@@ -1,0 +1,2 @@
+confs/drq_0.372_1.json 6000 1500 21 aws/tree_drq0372.npz 1e-6
+conf_powadv036.json 6000 1500 22 aws/tree_adv036.npz 1e-6

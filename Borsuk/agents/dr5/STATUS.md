@@ -1,37 +1,27 @@
 WORKING
-2026-12-02 18:56 UTC (date -u)
-Claim: **the upper Open5 interval** — every five-contact K with 3/8 ≤ r < 759/2000 splits into five parts of diameter < 1 (COVERAGE.md:
-M5 cases (a) λ_min ≤ 183/2000, (b) some η_m ≤ H₀(r) via T4h′; case (c) DR(r) via Lemma Δ (Σs ≤ 205/277) or the dr5 certificates
-(Σs ≥ D″ = 813717991675/2^40 ≤ 205/277): 15-slice cover + 75 LP-method trees, exact).  Status: proved given certified inputs; the D″
-certificates are being regenerated in Lean-checkable text form (below).  Compact bridge: none needed (statement for compact K, strict).
+2026-12-02 19:09 UTC (date -u)
+**Upper Open5 interval: COMPLETE (certified + proved).**  Every five-contact K with 3/8 ≤ r < 759/2000 splits into five parts of diameter
+< 1 (COVERAGE.md; reviewer 17:07 UTC: A–C OK, D fixed).  Orchestrator review 1617 (START 3): (1) last tree + all exact checks — done;
+(2) COVERAGE.md — done; (3) LEAN_IFACE.md v3 (FROZEN; formats DR5Q/DR5TREE 2/DR5COVER, executable spec ref_check.py) — done, lean7 uses it.
 
-Orchestrator review 1617 (START 3): (1) last tree + all exact checks; (2) COVERAGE.md — done; (3) LEAN_IFACE.md v2.1 FROZEN — done
-(lean7 reads it; DR5Q.txt committed; ref_check.py = executable spec).
+Proof (labels): Lemma R (i) / Lemma P (d) via T4h′(529/8192, [−9/128, 3/32]) [proved/certified, p7cert + crux]; Lemma Δ, Σs ≤ 205/277
+[proved from lean4's P7Pow_3795 certificate]; DR(r) with Σs ≥ D″ = 813717991675/2^40 [certified, exact, this agent]:
+- cover: 15 slices × 1,911 sorted λ-boxes: ALL SLICES VERIFIED twice — cover_check2/3.py (aws/ccD + aws/ccD3) and export_cover.py +
+  ref_check.py (aws/cert/DR5COVER_<j>.txt, 99 MB): 4,472 boxes inside Q″_j, the rest empty;
+- trees: 75 LP-method trees (whole direction sphere, no sampling), 56,615 leaves: export_tree.py (exact, multipliers rounded to 2^-40
+  and re-verified) + ref_check.py (independent, reads only the text): ALL DR5TREE OK, worst exact piece bound −1.33e-7 (CERT_SUMMARY.md).
+  Variant D (p7cert's constant, binary64 slice ends) superseded: ~1e-17 slice-boundary gaps between cover and trees (fixed in D″).
+- Compact bridge: closed (statement for compact K; exact strict bounds on closed parameter sets).
+Lean (lean7): band5_of, borsuk4_iff_open_dr proved modulo T4hAll, PowDelta5, DRObl; DRObl = these certificates (feasibility being measured).
 
-Results (band A):
-- Slice [0, 0.26] cell 0 (the last tree): generated per facet after a 10x generator speedup (active-set PSD cuts, cut pruning):
-  4 facets 197/239/211/253 leaves, 0 failures, merged (merge_facets.py, 900 leaves, 9,645 PSD rows).
-- Exact checks, variant D (p7cert's constant): 74/75 trees CERTIFICATE OK; cover ALL SLICES VERIFIED (13:15).  Found 16:30: v1 Q_j bounds
-  used the binary64 values of the decimal slice ends while the cover used exact decimals: ~1e-17 gaps at slice boundaries.  Fixed in the
-  D″ variant (qbuild v2: dyadic outer bounds of the decimal slices; tree_rebase.py v2), which supersedes D.
-- D″ variant, cover: **ALL SLICES VERIFIED** (17:55; cc_agg.py over aws/ccD (cover_check2.py) + aws/ccD3 (cover_check3.py, the 7 boxes
-  that failed by ≤ 7.7e-6 pass with slack ≈ −1e-5)): 4,472 boxes inside Q″_j, the rest empty.
-- D″ certificates (Lean format, LEAN_IFACE v3): export_tree.py (DR5TREE 2, per-corner pieces: 1 piece for most corners) +
-  export_cover.py, each re-verified by ref_check.py (independent, reads only the text files): 26/75 trees and 17/75 cover chunks done
-  so far, all OK (queue qE3 on AWS).  18:56: all 75 trees DR5TREE OK; covers of slices 0-6 pruned (prune_cover.py:
-  ~1% of the cuts are referenced) and DR5COVER OK; last 2 cover chunks running.
-Prediction (16:58): all 75 D″ trees and 15 covers export and pass ref_check by 2026-12-02 23:00 UTC.  Stop trigger: a tree claim failing
-after rounding → re-export that tree with MS 60; failing exactly → regenerate that tree once on Q″_j; a box failing at depth 2 → report.
-
-Bands below 3/8 (secondary, BRIEF "if time remains"; paused for the band-A certificates):
-- Found: V2 gives only λ_a ≤ 1 − 2r, > 1/4 below 3/8; the first band-B/C box lists stopped at 1/4.  Fixed: mk_extra_boxes.py appends
-  1,391 (B) / 1,469 (C) boxes; LMAX per band in cover_check3/slicelib.  Band B: the extra boxes are feasible (float) and raise facet bounds by
-  up to 0.008, so Q_j must grow: aggB2 (all 3,479 boxes), q_subset.py: Q_old ⊆ Q_new on all 15 slices; V-pilot of the old rules on aggB2
-  negative on all 75 (slice, cell) (worst −0.0073, numerical).  Running (18:56, queue qB, ≤ 10 processes): 75 trees on aggB2 with D″
-  (fast generator) → export_tree → ref_check (DR5Q_B.txt); exact cover with the standard enumeration up to 1 − 2r_lo (2,088 boxes,
-  boxes_exact_128_Bstd.pkl) → export_cover.  Prediction: 0 tree failures and every file passes ref_check by 2026-12-03 00:00 UTC.
-  Stop trigger: a tree with failures → that slice of band B is reported open (no retuning); a cover box failing at depth 2 → report it.  Band C: float cover 7,381/53,355 boxes.  Band D (77/208 < r < 0.3727): parked
-  (numerical pairavg 1.006 at s_01 = 0.79).
-AWS: ≤ 12 processes (7 ccD + 5 export queue).
-Files: COVERAGE.md, LEAN_IFACE.md (+ LEAN_IFACE_v1.md), METHOD.md, DR5Q.txt, export_dr5q.py, export_tree.py, export_cover.py, ref_check.py,
-mk_qE.py, tree_rebase.py, merge_facets.py, qbuild.py, slicetree.py, slice_run.py, tree_check.py, cover_check2/3.py, aws/{trees,tchk,cc,ccD,cert}/.
+Band B (secondary, BRIEF "if time remains"; five contacts with 50351/135868 + 1/256 ≤ r ≤ 3/8):
+- Fixed (found 16:20): V2 gives only λ_a ≤ 1 − 2r (> 1/4 below 3/8); box lists now go up to 1 − 2r_lo.  The new boxes enlarge Q_j by up to
+  0.008 (aggB2; q_subset.py: Q_old ⊆ Q_new); the old rules keep V < 0 on all 75 (slice, cell) (worst −0.0073, numerical).
+- Running (18:56, queue qB, ≤ 10 processes): 75 trees on aggB2 with D″ → export_tree → ref_check (DR5Q_B.txt); exact cover with the
+  standard enumeration (boxes_exact_128_Bstd.pkl) → export_cover.  Prediction: 0 tree failures, every file passes ref_check by
+  2026-12-03 00:00 UTC.  Stop trigger: a tree with failures → that slice of band B is reported open (no retuning); a box failing at depth 2
+  → report it.  Band B needs its own Lean chain (Lemma R′, Lemma P (b): T4h′(1311/16384, [−41/1024, 1/16]), T4h′(1199/16384, [−1/16, 17/256])).
+- Band C (0.3727 ≤ r ≤ 0.374494): not started beyond a partial float cover; band D (77/208 < r < 0.3727): parked (numerical pairavg 1.006).
+Files: COVERAGE.md, LEAN_IFACE.md (+ _v1), METHOD.md (§7), CERT_SUMMARY.md, DR5Q.txt, DR5Q_B.txt, cert_sample/, export_dr5q.py,
+export_tree.py, export_cover.py, prune_cover.py, ref_check.py, cert_final.py, mk_qE.py, mk_qB.py, run_queue.sh, tree_rebase.py,
+merge_facets.py, qbuild.py, slicetree.py, slice_run.py, tree_check.py, cover_check2/3.py, aws/{trees,ccD,ccD3,cert,certB,treesB2}/.

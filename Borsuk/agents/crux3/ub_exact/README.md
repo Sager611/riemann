@@ -1,6 +1,6 @@
 # ub_exact — exact Open4 adversaries for the union bound (agent crux3)
 
-Each JSON is an EXACT finite set in the Open4 regime: four rational contacts on the sphere |q|² = R2 (R2 rational, field "R2"),
+Each JSON is an EXACT finite set in the Open4 regime (ubx_check.py: EXACT_OK, R2 ∈ [3/10, 369/1000)): four rational contacts on the sphere |q|² = R2 (R2 rational, field "R2"),
 positive barycentric weights for the centre 0, every other point rational and strictly inside the ball, all pairwise distances
 ≤ 1 (checked in Fractions by exactify.py). So the smallest ball is B(0, √R2), the set has a 4-contact and no 3-contact representation.
 Fields: config, R2, weights, contacts, points (strings "a/b"; contacts first), E = {T: {E, P_good, far_pairs}} measured for the
@@ -22,3 +22,51 @@ None has an exact unit pair, so E at T = 1 is 0; they are adversaries for UB(T) 
 
 Also exact, with certified far-graph obstructions (cert/um_*.json, cert4u.py): their best central fan equals t(X) ≈ 0.875–0.924 and
 E(0.999) ≤ 0.146 (STATUS.md table).
+
+## Exact UB(1) adversaries: exact unit pairs (ub4x.py; independently re-checked by ubx_check.py: EXACT_OK)
+Each new point is z = x + u with u an exact rational unit vector (inverse stereographic projection), placed in x's cell of a currently
+good rotation: an EXACT diametral pair in one closed cell. Field unit_pairs lists them (all exact unit pairs of the set). E1 = mean
+number of cells containing an exact unit pair, central simplex fan at 0, 4,000 Haar rotations (numerical measurement of an exact set).
+
+| file | configuration | R2 | points | exact unit pairs | E1 |
+|---|---|---|---|---|---|
+| open4_short0368_E1exact_lns.json | short-edge vertex, after LNS | 46/125 | 190 | 186 | 0.768 |
+| open4_short0365_E1exact_lns.json | short-edge vertex, after LNS | 73/200 | 200 | 196 | 0.758 |
+| open4_reg036_E1exact_lns.json | regular, after LNS | 9/25 | 222 | 217 | 0.641 |
+| open4_short0365_E1exact.json | short-edge vertex | 73/200 | 196 | 192 | 0.707 |
+| open4_short0368_E1exact.json | short-edge vertex | 46/125 | 188 | 184 | 0.655 |
+| open4_reg036_E1exact.json | regular | 9/25 | 217 | 213 | 0.652 |
+| open4_short036_E1exact.json | short-edge vertex | 9/25 | 209 | 205 | 0.606 |
+| open4_crux4_E1exact.json | regular | 1/3 | 263 | 259 | 0.283 |
+| open4_neardeg_E1exact.json | near three-contact degeneration | 1/3 | 223 | 219 | 0.282 |
+| open4_reg032_E1exact.json | regular | 8/25 | 115 | 111 | 0.050 |
+| open4_reg03125_E1exact.json | regular | 5/16 | 53 | 49 | 0.015 |
+At R2 = 3/10 (regular) the same search places no unit pair in a common cell (consistent with open3b's Theorem E: E1 = 0 at r = 0.3).
+R2 = 31/100 has no rational point on the contacts' 2-sphere (31k² is never a sum of three squares); r = 5/16 is used instead.
+(E1 values from ub4x's own 4,000-rotation sample; LNS = large-neighbourhood search: drop the 20 % least useful points, regrow, 10 rounds.)
+
+## Anatomy of the largest exact adversaries (anatomyE.py, 20,000 rotations)
+| set | E1 | Σ single-pair p | pair angles (median, range) | pairs through a contact (their Σp) |
+|---|---|---|---|---|
+| short-edge r = 0.365 | 0.673 | 3.60 | 112.6°, 111.8–126.1° | 172 of 192 (3.44) |
+| regular r = 0.36 | 0.606 | 2.82 | 114.5°, 112.9–126.4° | 123 of 213 (1.84) |
+| regular r = 1/3 | 0.206 | 0.50 | 120.9°, 120.1–126.0° | 103 of 259 (0.23) |
+| regular r = 0.32 | 0.017 | 0.02 | 125.1°, 124.3–129.5° | 32 of 111 (0.01) |
+Reading: E1 is carried by exact unit pairs whose directions are at nearly the minimal angle θ_r = 2 arcsin(1/(2R)) (both points within
+1–3 % of the circumsphere), and at the upper end mostly by pairs THROUGH A CONTACT: the extremal sets are partial "contact stars"
+(contacts plus points of their unit spheres next to the circumsphere; cf. open3b's contact star at r = 1/3). Pairs sharing a contact
+block heavily overlapping rotation sets (E1 ≈ Σp / 5.4 at r = 0.365), so a UB proof can afford per-contact accounting.
+
+## Fresh-sample measurements (measureE.py: 20,000 Haar rotations, seed 12345, independent of the search sample; T = 1 counts exact unit pairs)
+| file | E(0.95) | E(0.97) | E(0.99) | E(0.995) | E(0.999) | E1 |
+|---|---|---|---|---|---|---|
+| open4_short0368_E1exact_lns.json | 1.486 | 1.176 | 0.852 | 0.779 | 0.729 | 0.715 |
+| open4_short0365_E1exact_lns.json | 1.483 | 1.173 | 0.819 | 0.745 | 0.708 | 0.693 |
+| open4_reg036_E1exact_lns.json | 1.564 | 1.167 | 0.766 | 0.669 | 0.592 | 0.573 |
+| open4_crux4_E1exact.json | 1.329 | 0.819 | 0.336 | 0.262 | 0.219 | 0.210 |
+| open4_neardeg_E1exact.json | 1.196 | 0.726 | 0.325 | 0.263 | 0.214 | 0.204 |
+Selection tends to make the search-sample estimates in the tables above optimistic (the greedy optimises against its own sample):
+use these. Among the tested exact sets, the ESTIMATED E(0.99) stays below 1 (max 0.852), while the ESTIMATED E(0.97) exceeds 1 on
+exact witnesses at r = 0.36–0.368 (≈ 1.17). A proved E(0.97) ≥ 1 on one set would force any universal threshold with E_T < 1 to have
+T > 0.97 (monotonicity in T); it would not rule out a successful rotation (the union bound is only sufficient). All files: R2 checked in
+[3/10, 369/1000) by ubx_check.py; E at T = 1 counts all exact unit pairs of the set (measureE.py), not only the listed ones.

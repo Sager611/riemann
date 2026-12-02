@@ -10,13 +10,15 @@ name, rn, rd, cf, src = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys
 SCALE = 2 ** 28; X = np.load(src)[:, :4].astype(float)
 Xs = X * (1 - 2.0 ** -20); Z = np.rint(Xs * SCALE).astype(np.int64)
 # exact checks
-n2 = np.sum(Z * Z, 1)                                   # <= 4 * (2^28)^2 < 2^59
-assert np.all(n2 * rd <= rn * SCALE * SCALE), 'ball check failed'
+if rd <= 0 or rn < 0: raise SystemExit('bad r')
+n2 = np.sum(Z * Z, 1)                                   # |Z_i| < SCALE, so n2 < 4 * 2^56 = 2^58 (int64-safe)
+if not all(int(v) * rd <= rn * SCALE * SCALE for v in n2): raise SystemExit('ball check failed')   # Python ints: no overflow
 worst = 0
 for s in range(0, len(Z), 256):
     D = Z[s:s + 256, None, :] - Z[None, :, :]; d2 = np.sum(D * D, -1)
     worst = max(worst, int(d2.max()))
-assert worst <= SCALE * SCALE, 'diameter check failed'
+if np.abs(Z).max() >= SCALE: raise SystemExit('coordinate bound violated')   # keeps d2 < 16 * 2^56 = 2^60 (int64-safe)
+if worst > SCALE * SCALE: raise SystemExit('diameter check failed')
 Xe = Z / SCALE
 E5 = np.eye(5) - 0.2; U_, S_, Vt = np.linalg.svd(E5); V5 = U_[:, :4] * S_[:4]; V5 /= np.linalg.norm(V5, axis=1, keepdims=True)
 rng = np.random.default_rng(0); NR = 4000

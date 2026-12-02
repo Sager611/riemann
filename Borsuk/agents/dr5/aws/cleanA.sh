@@ -1,0 +1,1 @@
+bash Borsuk/agents/dr5/clean_parts.sh; echo ALLDONE

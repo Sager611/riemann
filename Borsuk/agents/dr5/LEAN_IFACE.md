@@ -151,6 +151,10 @@ END
   (box chunks; concatenating the parts of slice j in I0 order gives DR5COVER_<j>.txt).  **ref_check.py** (reads only DR5Q + these files,
   exact rationals, no LP solver, independent of the generators) is the executable specification of §3–§5: if this text and ref_check.py
   differ, ref_check.py wins.  aws/cert/*.txt are gitignored (regenerate: mk_qE.py → AWS queue); *.ok files hold ref_check's OK lines.
+- **Full certificate (band A, D″), 2026-12-02 19:08 UTC: ALL VERIFIED** (CERT_SUMMARY.md): aws/cert/DR5TREE_<j>_c<i>.txt (75 files, 56,615 leaves, 86 MB)
+  and aws/cert/DR5COVER_<j>.txt (15 files, 99 MB; assembled from the chunks and pruned by prune_cover.py: cuts that no certificate
+  references are dropped and the cut rows renumbered, ≈ 1% of the cuts remain); every file passes ref_check.py with DR5Q.txt;
+  worst exact piece bound −1.33e-7.  These files are on this machine (gitignored); regenerate with mk_qE.py + cert_final.py.
 - **Samples for the Lean pilot (committed):** cert_sample/DR5TREE_14_c0.txt and cert_sample/DR5COVER_14.txt (slice 14 = [0.78, 0.92]; both
   pass ref_check.py with DR5Q.txt).
 - Measured (slice j = 14 = [0.78, 0.92]): DR5TREE 2 cell 0: 697 leaves, 5,576 corners, K = 1 for 5,485 corners (2: 67, 3: 12, 6: 12),
@@ -177,6 +181,7 @@ END
 - **Regime** for T4h′ parts and for powerCellW: parts cover K, each part ∩ K inside the certified body (lean6 T4Rule_of_T4Cell, P7Rule_of_P7Pow).
 
 ## Changes
+- 2026-12-02 19:08 UTC (dr5, no format change): full band-A D″ certificate exported and verified (§6); covers pruned (prune_cover.py).
 - 2026-12-02 17:30 UTC **v3 (dr5): DR5TREE format version 2** — the number of pieces K is per corner ("R r0 r1 K", K pieces follow; the
   NPIECE header line is gone).  K = 1 suffices for 98% of the corners of the sample, so the file is 3.2x smaller and has 5.8x fewer piece
   certificates.  ref_check.py reads versions 1 and 2; all exported files are version 2.  DR5Q and DR5COVER unchanged.

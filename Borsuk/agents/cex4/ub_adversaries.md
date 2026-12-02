@@ -16,10 +16,31 @@ distance ≥ T. UB(1): E_1(X) < 1 for every compact X of diameter 1 at circumrad
   (p̂ and −p̂ never share a cell); they agree within error — possibly an identity E_1(X_0) = 2q*(120°).
 - Room for UB(1) at r = 1/3: factor 1/0.405 = 2.47. Finite samples UNDER-estimate it at T = 1 (the antipodal pairs of Σ_p are
   missed): 20,000 points of Σ_p give 0.41 (T = 0.999) but only 0.33 (T = 0.99999) with the older non-Haar sampler.
-- **Along the row:** for r < 1/3 the star {p} ∪ Σ_p(r) (points of the circumsphere at distance 1 from p, angle θ_r = 2 arcsin(1/(2√r))
-  from p̂) is still admissible, but the antipodal pairs of Σ_p(r) are SHORTER than 1, so E_1 = q*(θ_r) only: θ_r = 131.8° at r = 0.3
-  (E_1 = 0, Theorem E), 127.8° at 0.31, 124.3° at 0.32 (q* ≈ 0.05; q*(121°) = 0.164, q*(125°) = 0.038, cex4/qstar_check.py), 120° at 1/3. E_1 jumps at r = 1/3 (upper semicontinuous).
-  For r > 1/3 the full star is not admissible (antipodal points of Σ_p(r) are > 1 apart).
+- **Along the row (EXACT family, 2026-12-02 19:27 UTC; cex4/star_family.py):** for 0.3 ≤ r ≤ 1/3 let θ_r = 2 arcsin(1/(2√r)) (central angle
+  of a chord of length 1 on the circumsphere; 131.81° at r = 0.3, 120° at 1/3) and
+  X_0(r) = {p, q, r} ∪ S_p(r) ∪ ∂Cap(−p̂, θ_r/2),
+  S_p(r) = circumsphere points at angle θ_r from p (a 2-sphere of angular radius 180° − θ_r about −p̂), ∂Cap(−p̂, θ_r/2) =
+  circumsphere points at angle θ_r/2 from −p̂. All cross angles are ≤ θ_r for θ_r ≥ 120° (p–cap 180° − θ_r/2; q, r–cap ≤ 60° + θ_r/2;
+  q, r–S_p ≤ 240° − θ_r; S_p–cap ≤ 180° − θ_r/2; S_p internal ≤ 360° − 2θ_r), so diam = 1, circumradius √r, 3 contacts (sampled
+  check: max distance 1.000000000000). At r = 1/3 both spheres are Σ_p (the contact star). Diametral pairs: (p, S_p(r)) and the
+  antipodal pairs of the cap boundary; no others for r < 1/3. Hence **E_1(X_0(r)) = q*(θ_r) + s*(θ_r)**, q*(θ) = P(cell of a
+  random u reaches angle ≥ θ from u), s*(θ) = P(cell of a random c contains c cos(θ/2) ± e sin(θ/2) for some unit e ⊥ c).
+  NUMERICAL (50,000 uniform directions, fixed closed-form fan, exact per-sample tests):
+
+  | r | 0.30 | 0.305 | 0.31 | 0.315 | 0.32 | 0.325 | 0.33 | 1/3 |
+  |---|---|---|---|---|---|---|---|---|
+  | θ_r | 131.81° | 129.74° | 127.80° | 125.97° | 124.23° | 122.58° | 121.01° | 120° |
+  | q*(θ_r) | 0 | 0.0010 | 0.0059 | 0.0207 | 0.0558 | 0.1059 | 0.1613 | 0.2017 |
+  | s*(θ_r) | 0 | 0.0057 | 0.0220 | 0.0470 | 0.0838 | 0.1289 | 0.1720 | 0.1988 |
+  | E_1(X_0(r)) | 0 | 0.007 | 0.028 | 0.068 | 0.140 | 0.235 | 0.333 | 0.400 |
+
+  (standard errors ≤ 0.003; at r = 1/3 the star_exact.py run gives 0.405 ± 0.003.) This dominates every finite-set row scan I know
+  (open3b at T = 0.999: 0.006 at r = 0.31, 0.07–0.08 at 0.32, 0.14 at 0.325, 0.25 at 0.33, 0.31 at 1/3). E_1(X_0(r)) is continuous
+  in r; the bare star {p} ∪ S_p(r) alone has only q*(θ_r) (it loses the internal pairs for r < 1/3).
+- **Rigidity at r = 1/3 (EXACT, elementary):** a 2-sphere of diameter 1 on the circumsphere (cap boundary of angular radius 60°
+  about c) is compatible with the contacts only if each contact is within 60° of c or antipodal to it — c ∈ {−p̂, −q̂, −r̂}; two
+  different such spheres, and two full corner stars, are never compatible; for r < 1/3 the full cap ∂Cap(−p̂, θ_r/2) excludes every
+  point at angle θ_r from q or r (triangle inequality: θ_r − 60° > θ_r/2). So the cheap ways to add a third "unit" (≈ 0.2) are closed.
 
 ## 2. Other sets (NUMERICAL, cex4/ub_eval.py, 3,000 fresh Haar fans, closed cells, T = 0.999)
 | set (cex4/) | points | E(0.999) |

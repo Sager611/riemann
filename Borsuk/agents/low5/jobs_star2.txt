@@ -1,0 +1,5 @@
+conf_nearreg0333.json 6000 900 11 aws/star2_nr0333.npz 1e-6
+conf_fanadv0345.json 6000 900 12 aws/star2_fa0345.npz 1e-6
+conf_powadv036.json 6000 900 13 aws/star2_adv036.npz 1e-6
+confs/drq_0.372_1.json 6000 900 14 aws/star2_drq0372.npz 1e-6
+confs/reg_0.3727.json 6000 900 15 aws/star2_reg03727.npz 1e-6

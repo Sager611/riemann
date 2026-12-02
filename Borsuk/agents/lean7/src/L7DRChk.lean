@@ -11,34 +11,34 @@ open T4Chk
 
 /-! ## 1. Small linear algebra over ℚ -/
 
-def sum11 {α : Type} [Add α] (f : Fin 11 → α) : α :=
+@[noinline] def sum11 {α : Type} [Add α] (f : Fin 11 → α) : α :=
   f 0 + f 1 + f 2 + f 3 + f 4 + f 5 + f 6 + f 7 + f 8 + f 9 + f 10
 
-def sumL {α : Type} [AddCommMonoid α] : List α → α
+@[noinline] def sumL {α : Type} [AddCommMonoid α] : List α → α
   | [] => 0
   | a :: l => a + sumL l
 
 /-- Memoised 11-vector (the array is built once). -/
-def mat11 (f : Fin 11 → ℚ) : Fin 11 → ℚ :=
+@[noinline] def mat11 (f : Fin 11 → ℚ) : Fin 11 → ℚ :=
   let a := Array.ofFn f
   fun k => a.getD k.val 0
 
 /-- Memoised 4-vector and 4×4 matrix (arrays built once, captured by the closure). -/
-def mem4 (f : Fin 4 → ℚ) : Fin 4 → ℚ :=
+@[noinline] def mem4 (f : Fin 4 → ℚ) : Fin 4 → ℚ :=
   let a := Array.ofFn f
   fun k => a.getD k.val 0
-def mem44 (f : Fin 4 → Fin 4 → ℚ) : Fin 4 → Fin 4 → ℚ :=
+@[noinline] def mem44 (f : Fin 4 → Fin 4 → ℚ) : Fin 4 → Fin 4 → ℚ :=
   let a := Array.ofFn (fun t : Fin 16 => f ⟨t.val / 4, by omega⟩ ⟨t.val % 4, by omega⟩)
   fun j l => a.getD (4 * j.val + l.val) 0
-def memE (f : Fin 11 → Fin 4 → Fin 4 → ℚ) : Fin 11 → Fin 4 → Fin 4 → ℚ :=
+@[noinline] def memE (f : Fin 11 → Fin 4 → Fin 4 → ℚ) : Fin 11 → Fin 4 → Fin 4 → ℚ :=
   let a := Array.ofFn (fun t : Fin 176 => f ⟨t.val / 16, by omega⟩ ⟨t.val % 16 / 4, by omega⟩ ⟨t.val % 4, by omega⟩)
   fun k j l => a.getD (16 * k.val + 4 * j.val + l.val) 0
-def memC (f : Fin 11 → Fin 4 → ℚ) : Fin 11 → Fin 4 → ℚ :=
+@[noinline] def memC (f : Fin 11 → Fin 4 → ℚ) : Fin 11 → Fin 4 → ℚ :=
   let a := Array.ofFn (fun t : Fin 44 => f ⟨t.val / 4, by omega⟩ ⟨t.val % 4, by omega⟩)
   fun k j => a.getD (4 * k.val + j.val) 0
 
 /-- Bilinear form of a 4×4 matrix, unrolled. -/
-def qf4 {α : Type} [Add α] [Mul α] (M : Fin 4 → Fin 4 → α) (x y : Fin 4 → α) : α :=
+@[noinline] def qf4 {α : Type} [Add α] [Mul α] (M : Fin 4 → Fin 4 → α) (x y : Fin 4 → α) : α :=
   x 0 * (M 0 0 * y 0 + M 0 1 * y 1 + M 0 2 * y 2 + M 0 3 * y 3) +
   x 1 * (M 1 0 * y 0 + M 1 1 * y 1 + M 1 2 * y 2 + M 1 3 * y 3) +
   x 2 * (M 2 0 * y 0 + M 2 1 * y 1 + M 2 2 * y 2 + M 2 3 * y 3) +
@@ -55,24 +55,24 @@ def pIdx (a b : Fin 5) : Fin 10 :=
 def cellPerm (i : Fin 5) : Fin 5 → Fin 5 := Fin.cons i (Fin.succAbove i)
 
 /-- Gram matrix of the cell frame from the defects s (generic field). -/
-def Egram {α : Type} [Field α] (i : Fin 5) (s : Fin 10 → α) (j l : Fin 4) : α :=
+@[noinline] def Egram {α : Type} [Field α] (i : Fin 5) (s : Fin 10 → α) (j l : Fin 4) : α :=
   let q : Fin 5 → Fin 5 → α := fun a b => 1 - s (pIdx (cellPerm i a) (cellPerm i b))
   if j = l then q 0 j.succ else (q 0 j.succ + q 0 l.succ - q j.succ l.succ) / 2
 
 def unitS (k : Fin 11) : Fin 10 → ℚ := fun k' => if k'.val = k.val then 1 else 0
 
 /-- E(y) = Ez + Σ_k y_k Ey_k for the cell i. -/
-def Ez (i : Fin 5) : Fin 4 → Fin 4 → ℚ := Egram i (fun _ => 0)
-def Ey (i : Fin 5) (k : Fin 11) : Fin 4 → Fin 4 → ℚ := fun j l => Egram i (unitS k) j l - Egram i (fun _ => 0) j l
+@[noinline] def Ez (i : Fin 5) : Fin 4 → Fin 4 → ℚ := Egram i (fun _ => 0)
+@[noinline] def Ey (i : Fin 5) (k : Fin 11) : Fin 4 → Fin 4 → ℚ := fun j l => Egram i (unitS k) j l - Egram i (fun _ => 0) j l
 
 /-- The rule of a slice: W_a(y) = W0 a + Σ_k Wm a k y_k (dr5's RULE BH BL GL KAP K0, sorted labels). -/
-def Dm (a : Fin 5) (k : Fin 11) : ℚ := if h : k.val < 10 then (if pA ⟨k, h⟩ = a ∨ pB ⟨k, h⟩ = a then 1 else 0) else 0
-def W0 (rule : Fin 5 → ℚ) (a : Fin 5) : ℚ := if a.val ≤ 1 then rule 4 else 0
-def Wm (rule : Fin 5 → ℚ) (a : Fin 5) (k : Fin 11) : ℚ :=
+@[noinline] def Dm (a : Fin 5) (k : Fin 11) : ℚ := if h : k.val < 10 then (if pA ⟨k, h⟩ = a ∨ pB ⟨k, h⟩ = a then 1 else 0) else 0
+@[noinline] def W0 (rule : Fin 5 → ℚ) (a : Fin 5) : ℚ := if a.val ≤ 1 then rule 4 else 0
+@[noinline] def Wm (rule : Fin 5 → ℚ) (a : Fin 5) (k : Fin 11) : ℚ :=
   if a.val ≤ 1 then rule 1 * (Dm 0 k + Dm 1 k) / 2 + rule 2 * Dm a k + (if k.val = 0 then rule 3 else 0)
   else rule 0 * Dm a k
-def c0v (rule : Fin 5 → ℚ) (i : Fin 5) (j : Fin 4) : ℚ := (W0 rule (cellPerm i j.succ) - W0 rule (cellPerm i 0)) / 2
-def cyv (rule : Fin 5 → ℚ) (i : Fin 5) (k : Fin 11) (j : Fin 4) : ℚ :=
+@[noinline] def c0v (rule : Fin 5 → ℚ) (i : Fin 5) (j : Fin 4) : ℚ := (W0 rule (cellPerm i j.succ) - W0 rule (cellPerm i 0)) / 2
+@[noinline] def cyv (rule : Fin 5 → ℚ) (i : Fin 5) (k : Fin 11) (j : Fin 4) : ℚ :=
   (Wm rule (cellPerm i j.succ) k - Wm rule (cellPerm i 0) k) / 2
 
 /-! ## 2. Data -/
@@ -89,10 +89,10 @@ structure Mlt where
   h3 : ℚ
   t : ℚ
 
-def Mlt.nu (m : Mlt) : Fin 4 → ℚ := ![m.n0, m.n1, m.n2, m.n3]
-def Mlt.th (m : Mlt) : Fin 4 → ℚ := ![m.h0, m.h1, m.h2, m.h3]
-def Mlt.T (m : Mlt) : ℚ := m.h0 + m.h1 + m.h2 + m.h3 + m.t
-def Mlt.ok (m : Mlt) : Bool :=
+@[noinline] def Mlt.nu (m : Mlt) : Fin 4 → ℚ := ![m.n0, m.n1, m.n2, m.n3]
+@[noinline] def Mlt.th (m : Mlt) : Fin 4 → ℚ := ![m.h0, m.h1, m.h2, m.h3]
+@[noinline] def Mlt.T (m : Mlt) : ℚ := m.h0 + m.h1 + m.h2 + m.h3 + m.t
+@[noinline] def Mlt.ok (m : Mlt) : Bool :=
   decide (0 ≤ m.n0) && decide (0 ≤ m.n1) && decide (0 ≤ m.n2) && decide (0 ≤ m.n3) &&
   decide (0 ≤ m.h0) && decide (0 ≤ m.h1) && decide (0 ≤ m.h2) && decide (0 ≤ m.h3) && decide (0 ≤ m.t) &&
   decide (0 < m.T)
@@ -122,17 +122,17 @@ def row0 : Row := (fun _ => 0, 0)
 /-! ## 3. Certificates -/
 
 /-- Bound certificate value: c0 + Σ u_i H_i + Σ_k max(e_k lo_k, e_k hi_k), e = c - Σ u_i R_i. -/
-def certVal (rowAt : ℕ → Row) (c0 : ℚ) (c : Fin 11 → ℚ) (ent : List (ℕ × ℚ)) (lo hi : Fin 11 → ℚ) : ℚ :=
+@[noinline] def certVal (rowAt : ℕ → Row) (c0 : ℚ) (c : Fin 11 → ℚ) (ent : List (ℕ × ℚ)) (lo hi : Fin 11 → ℚ) : ℚ :=
   let e := mat11 (fun k => c k - sumL (ent.map fun p => p.2 * (rowAt p.1).1 k))
   c0 + sumL (ent.map fun p => p.2 * (rowAt p.1).2) + sum11 (fun k => max (e k * lo k) (e k * hi k))
 
 /-- Phase-1 value (t ∈ [0, 1]); negative ⇒ the rows and the box have no common point. -/
-def certVal1 (rowAt : ℕ → Row) (ent : List (ℕ × ℚ)) (lo hi : Fin 11 → ℚ) : ℚ :=
+@[noinline] def certVal1 (rowAt : ℕ → Row) (ent : List (ℕ × ℚ)) (lo hi : Fin 11 → ℚ) : ℚ :=
   let e := mat11 (fun k => -sumL (ent.map fun p => p.2 * (rowAt p.1).1 k))
   sumL (ent.map fun p => p.2 * (rowAt p.1).2) + sum11 (fun k => max (e k * lo k) (e k * hi k))
     + max 0 (-1 + sumL (ent.map Prod.snd))
 
-def entPos (ent : List (ℕ × ℚ)) : Bool := ent.all fun p => decide (0 < p.2)
+@[noinline] def entPos (ent : List (ℕ × ℚ)) : Bool := ent.all fun p => decide (0 < p.2)
 
 /-! ## 4. Corner, leaf, tree -/
 
@@ -152,7 +152,7 @@ structure Ctx where
 def Ctx.rowAt (C : Ctx) (i : ℕ) : Row := C.rows.getD i row0
 
 /-- G(x; m)(y) = g0 + Σ_k g_k y_k (LEAN_CERT S6 with E(y), c(y) affine). -/
-def gAff (C : Ctx) (x : Fin 4 → ℚ) (m : Mlt) : ℚ × (Fin 11 → ℚ) :=
+@[noinline] def gAff (C : Ctx) (x : Fin 4 → ℚ) (m : Mlt) : ℚ × (Fin 11 → ℚ) :=
   let w : Fin 4 → ℚ := mem4 fun a => x a + m.nu a - 2 * m.th a
   let T := m.T
   let E0 := C.E0
@@ -164,19 +164,19 @@ def gAff (C : Ctx) (x : Fin 4 → ℚ) (m : Mlt) : ℚ × (Fin 11 → ℚ) :=
       - (m.n0 * C.cy k 0 + m.n1 * C.cy k 1 + m.n2 * C.cy k 2 + m.n3 * C.cy k 3))
 
 /-- Range of an affine function over the y-box. -/
-def rngLo (C : Ctx) (c0 : ℚ) (c : Fin 11 → ℚ) : ℚ := c0 + sum11 (fun k => min (c k * C.ylo k) (c k * C.yhi k))
-def rngHi (C : Ctx) (c0 : ℚ) (c : Fin 11 → ℚ) : ℚ := c0 + sum11 (fun k => max (c k * C.ylo k) (c k * C.yhi k))
+@[noinline] def rngLo (C : Ctx) (c0 : ℚ) (c : Fin 11 → ℚ) : ℚ := c0 + sum11 (fun k => min (c k * C.ylo k) (c k * C.yhi k))
+@[noinline] def rngHi (C : Ctx) (c0 : ℚ) (c : Fin 11 → ℚ) : ℚ := c0 + sum11 (fun k => max (c k * C.ylo k) (c k * C.yhi k))
 
 def pc0 : PCert := ⟨false, []⟩
 
 /-- Rows of a piece: the file rows, then n(y) ≤ rb², then -n(y) ≤ -ra². -/
-def pieceRow (C : Ctx) (n0 : ℚ) (nk : Fin 11 → ℚ) (ra rb : ℚ) (i : ℕ) : Row :=
+@[noinline] def pieceRow (C : Ctx) (n0 : ℚ) (nk : Fin 11 → ℚ) (ra rb : ℚ) (i : ℕ) : Row :=
   if i < C.rows.size then C.rowAt i
   else if i = C.rows.size then (nk, rb ^ 2 - n0)
   else if i = C.rows.size + 1 then (fun k => -nk k, n0 - ra ^ 2) else row0
 
 /-- One piece claim. -/
-def pieceOK (C : Ctx) (gp gm : ℚ × (Fin 11 → ℚ)) (n0 : ℚ) (nk : Fin 11 → ℚ) (dl0 : ℚ) (dlk : Fin 11 → ℚ)
+@[noinline] def pieceOK (C : Ctx) (gp gm : ℚ × (Fin 11 → ℚ)) (n0 : ℚ) (nk : Fin 11 → ℚ) (dl0 : ℚ) (dlk : Fin 11 → ℚ)
     (dmax ra rb : ℚ) (pc : PCert) : Bool :=
   let io := 2 / (ra + rb)
   let cc := dmax * max |1 / ra - io| |1 / rb - io|
@@ -186,7 +186,7 @@ def pieceOK (C : Ctx) (gp gm : ℚ × (Fin 11 → ℚ)) (n0 : ℚ) (nk : Fin 11 
     (if pc.z then decide (certVal1 (pieceRow C n0 nk ra rb) pc.ent C.ylo C.yhi < 0)
      else decide (certVal (pieceRow C n0 nk ra rb) (gp.1 + gm.1 - l0) c pc.ent C.ylo C.yhi < 0))
 
-def cornerOK (C : Ctx) (x d0 : Fin 4 → ℚ) (cn : Cnr) : Bool :=
+@[noinline] def cornerOK (C : Ctx) (x d0 : Fin 4 → ℚ) (cn : Cnr) : Bool :=
   cn.mp.ok && cn.mm.ok &&
   (let gp := gAff C x cn.mp
    let gm := gAff C (fun a => -x a) cn.mm
@@ -206,17 +206,17 @@ def cornerOK (C : Ctx) (x d0 : Fin 4 → ℚ) (cn : Cnr) : Bool :=
          (cn.r0 + (cn.r1 - cn.r0) * (i + 1) / cn.K) (cn.pcs.getD i pc0))
 
 /-- T applied to a point of the cube (general 4×4 matrix). -/
-def TQ4 (T : Fin 4 → Fin 4 → ℚ) (u : U4) : Fin 4 → ℚ :=
+@[noinline] def TQ4 (T : Fin 4 → Fin 4 → ℚ) (u : U4) : Fin 4 → ℚ :=
   fun a => T a 0 * u.x0 + T a 1 * u.x1 + T a 2 * u.x2 + T a 3 * u.x3
 
 def cnr0 : Cnr := ⟨⟨0, 0, 0, 0, 0, 0, 0, 0, 0⟩, ⟨0, 0, 0, 0, 0, 0, 0, 0, 0⟩, 0, 0, 0, []⟩
 
-def leafOK (C : Ctx) (k : Fin 4) (c σ : V3) (cs : List Cnr) : Bool :=
+@[noinline] def leafOK (C : Ctx) (k : Fin 4) (c σ : V3) (cs : List Cnr) : Bool :=
   let d0 := mem4 (TQ4 C.T (insQ k (-1) c))
   (List.finRange 8).all fun i =>
     cornerOK C (mem4 (TQ4 C.T (insQ k (-1) (corner c σ i)))) d0 (cs.getD i cnr0)
 
-def treeOK (C : Ctx) (k : Fin 4) : V3 → V3 → DTree → Bool
+@[noinline] def treeOK (C : Ctx) (k : Fin 4) : V3 → V3 → DTree → Bool
   | c, σ, .leaf cs => leafOK C k c σ cs
   | c, σ, .node ax l r => treeOK C k (cL ax c σ) (sH ax σ) l && treeOK C k (cR ax c σ) (sH ax σ) r
 
@@ -238,13 +238,13 @@ structure QData where
 def slice0 : SliceQ := ⟨0, 0, [], fun _ => 0, fun _ => 0, fun _ => 0⟩
 
 /-- Q_j rows: 65 facets DIR_c · s ≤ BETA_c, then -Σ s ≤ -D. -/
-def qRows (Q : QData) (j : ℕ) : List Row :=
+@[noinline] def qRows (Q : QData) (j : ℕ) : List Row :=
   (List.zipWith (fun (c : Fin 10 → ℚ) (b : ℚ) =>
       ((fun k : Fin 11 => if h : k.val < 10 then c ⟨k, h⟩ else 0), b)) Q.dirs (Q.slices.getD j slice0).beta) ++
     [((fun k : Fin 11 => if k.val < 10 then -1 else 0), -Q.D)]
 
 /-- PSD row of v: -Σ_k v_a v_b s_k - (Σ v)² r ≤ -Σ_k v_a v_b. -/
-def psdRow (v : Fin 5 → ℚ) : Row :=
+@[noinline] def psdRow (v : Fin 5 → ℚ) : Row :=
   ((fun k : Fin 11 => if h : k.val < 10 then -(v (pA ⟨k, h⟩) * v (pB ⟨k, h⟩))
       else -((v 0 + v 1 + v 2 + v 3 + v 4) ^ 2)),
    -(v 0 * v 1 + v 0 * v 2 + v 0 * v 3 + v 0 * v 4 + v 1 * v 2 + v 1 * v 3 + v 1 * v 4 + v 2 * v 3 + v 2 * v 4
@@ -260,9 +260,9 @@ structure TreeFile where
   ycert : List PCert
   facets : List DTree
 
-def memRow (r : Row) : Row := (mat11 r.1, r.2)
+@[noinline] def memRow (r : Row) : Row := (mat11 r.1, r.2)
 
-def TreeFile.ctx (Q : QData) (F : TreeFile) (i : Fin 5) : Ctx :=
+@[noinline] def TreeFile.ctx (Q : QData) (F : TreeFile) (i : Fin 5) : Ctx :=
   let rule := (Q.slices.getD F.slice slice0).rule
   ⟨i, rule, ((qRows Q F.slice ++ F.psd.map psdRow).map memRow).toArray, mat11 F.ylo, mat11 F.yhi, mem44 F.T,
     mem44 (Ez i), memE (Ey i), mem4 (c0v rule i), memC (cyv rule i)⟩
@@ -270,7 +270,7 @@ def TreeFile.ctx (Q : QData) (F : TreeFile) (i : Fin 5) : Ctx :=
 def unitV (k : Fin 11) (s : ℚ) : Fin 11 → ℚ := fun k' => if k' = k then s else 0
 
 /-- YCERT: Q_j ∩ BOUNDS ⊆ YBOX (22 bound certificates over the file rows, box = BOUNDS). -/
-def ycertOK (Q : QData) (F : TreeFile) (i : Fin 5) : Bool :=
+@[noinline] def ycertOK (Q : QData) (F : TreeFile) (i : Fin 5) : Bool :=
   let C := F.ctx Q i
   let S := Q.slices.getD F.slice slice0
   (List.finRange 11).all fun k =>
@@ -281,7 +281,7 @@ def ycertOK (Q : QData) (F : TreeFile) (i : Fin 5) : Bool :=
 
 /-- Determinant of a 4×4 matrix (Laplace along the first row). -/
 def det3 (a b c d e f g h i : ℚ) : ℚ := a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
-def det4 (T : Fin 4 → Fin 4 → ℚ) : ℚ :=
+@[noinline] def det4 (T : Fin 4 → Fin 4 → ℚ) : ℚ :=
   T 0 0 * det3 (T 1 1) (T 1 2) (T 1 3) (T 2 1) (T 2 2) (T 2 3) (T 3 1) (T 3 2) (T 3 3)
   - T 0 1 * det3 (T 1 0) (T 1 2) (T 1 3) (T 2 0) (T 2 2) (T 2 3) (T 3 0) (T 3 2) (T 3 3)
   + T 0 2 * det3 (T 1 0) (T 1 1) (T 1 3) (T 2 0) (T 2 1) (T 2 3) (T 3 0) (T 3 1) (T 3 3)
@@ -290,7 +290,7 @@ def det4 (T : Fin 4 → Fin 4 → ℚ) : ℚ :=
 def dtree0 : DTree := .leaf []
 
 /-- **The file check** for slice j, cell i. -/
-def treeFileOK (Q : QData) (j : ℕ) (i : Fin 5) (F : TreeFile) : Bool :=
+@[noinline] def treeFileOK (Q : QData) (j : ℕ) (i : Fin 5) (F : TreeFile) : Bool :=
   let C := F.ctx Q i
   decide (F.slice = j) && decide (F.cell = i.val) && ycertOK Q F i && decide (det4 F.T ≠ 0) &&
   (List.finRange 4).all fun k => treeOK C k ⟨0, 0, 0⟩ ⟨1, 1, 1⟩ (F.facets.getD k dtree0)

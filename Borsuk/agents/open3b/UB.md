@@ -63,7 +63,9 @@ is 1-Lipschitz) loses a factor ~20; correlations of nearby pairs must be used.
 Sigma_k = {x on the circumsphere : |x − p_k| = 1, x ∈ Omega_3} (a on the edge [p_l, p_m], b on the circle |b|^2 = R^2 − |a|^2) is a
 2-sphere of radius 1/2, so it has diameter exactly 1 and X_k = {p_0, p_1, p_2} ∪ Sigma_k is admissible (1,500-point samples: exact
 check passes).  E[#bad cells] for X_0 (2,000 rotations): T = 0.99: 0.63 (0.19 from the pairs (p_0, y), 0.44 inside Sigma_0);
-T = 0.999: 0.37 (0.19 + 0.18); T = 1: 0.19 (all from p_0's pairs).  This single explicit set beats every adversarial set built
+T = 0.999: 0.37 (0.19 + 0.18); T = 1: 0.19 from p_0's pairs on random samples, but with EXACT antipodes in the sample
+(star_E1.py, 2026-12-02 19:00 UTC) the continuum value is E_1(X_0) ≈ 0.40 = 0.2025 (pairs (p_0, y)) + ≈ 0.20 (antipodal pairs (y, −p_0 − y) of Σ_0;
+0.140 / 0.169 / 0.185 / 0.192 at 500 / 2,000 / 8,000 / 32,000 sample points), nearly disjoint events.  This single explicit set beats every adversarial set built
 (fresh 0.28–0.38 at 0.999).  Two full stars are incompatible (Sigma_0 ∪ Sigma_1 is not admissible; greedily only 6 points of Sigma_1, Sigma_2
 fit next to Sigma_0).  Reading: the capture probability of one full star (≈ 0.19 at T = 1) is the natural unit; UB(1) asks that X
 cannot hold the equivalent of 5 independent full stars.
@@ -134,3 +136,6 @@ s >= h -> the W sector of the winning a_i, else the Pi class of the winning g_j 
   (Pi-pole stars).  PREDICTION P-PIROT (2026-12-02 18:05 UTC, before runs): blockopt blocks 72 equally spaced members (5°) at T 0.999 within 50
   starts and the set covers >= 95 % of the circle; a good-frame-targeting adversary covers 100 %.  STOP TRIGGER: 72 members not
   blocked in 50 starts => the continuum Pi-rotation family may be unblockable: a 1-dimensional proof target (Lemma SYM).
+  OUTCOME (2026-12-02 18:57 UTC): a good-frame-targeting adversary started from the 36- and 48-member blocking sets covers 98.9 % / 96.2 % of the
+  continuum beta-circle (beta_cover.py, closed cells; 115 / 134 points, E 1.23-1.27): the continuum family is effectively blockable;
+  Lemma SYM dropped.  Finite members: 36 and 48 blocked; 60 and 72 undecided after 1-2 NLP starts (runs stopped).

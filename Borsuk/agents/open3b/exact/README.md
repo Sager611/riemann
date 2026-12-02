@@ -2,7 +2,9 @@
 
 Format (exact3b.py): JSON {r (rational string), SCALE = 2^28, n, contacts_first3, source, E_est, points}; point = integer 4-vector / SCALE.
 EXACT (verified in integers): every point has |x|^2 <= r and every pair |x − y|^2 <= 1 — so each file is a set of diameter <= 1 in the
-closed ball of radius sqrt(r) around 0 (the contact-free UB setting).  The sets were shrunk by (1 − 2^-20), so near-diametral pairs have
+closed ball of radius sqrt(r) around 0 (the contact-free UB setting).  Checks: radius in Python integers, pairs in int64 with the
+coordinate bound |Z| < SCALE enforced (d2 < 2^60), explicit failures (no asserts); reviewer 2026-12-02 19:05 UTC: the first version's radius check
+could overflow int64 for large denominators (not for the r used here) — fixed and all files regenerated.  The sets were shrunk by (1 − 2^-20), so near-diametral pairs have
 |x − y|^2 ≈ 0.999998; the first three points approximate the contacts (slightly inside the sphere) when contacts_first3.
 E_est[T] = ESTIMATE (not a bound) of E_T = expected number of closed cells of a Haar-random central simplex fan (centre 0) holding a pair
 at distance >= T, on 4,000 Haar rotations (numpy seed 0).  Built by the cell-targeting NLP adversary (ubinc_r.py; star start: star.py).
@@ -21,11 +23,25 @@ at distance >= T, on 4,000 Haar rotations (numpy seed 0).  Built by the cell-tar
 | open3_iso_r032.json | 8/25 | 591 | 0.259 | 0.084 | 0.064 | sides 1, 1, 0.9355 |
 | open3_eq_r031.json | 31/100 | 241 | 0.021 | 0.005 | 0.004 | equilateral |
 
+**EXACT contact stars with EXACT diametral pairs (exact_star.py, 2026-12-02 19:15 UTC):** open3_star_exact_4000.json (8,003 points) and
+open3_star_exact_200.json (403 points): rational frame p0 = (1,1,1,0)/3, p1 = (−1,−1,−1,3)/6, p2 = (−1,−1,−1,−3)/6; Σ_0 points y = −p0/2 + v
+with rational v ⊥ p0, |v|^2 = 1/4 (second intersections of rational lines through (0,0,0,1/2) with the quadric), each with its antipode
+−p0 − y.  Exact (Fractions): |x|^2 = 1/3 for all points, |p0 − y| = 1 and |y − y'| = 1 exactly, diameter <= 1 (Σ_0 is a 2-sphere of
+radius 1/2; brute-force exact check on the 403-point file).  E_1 (exact pairs, T = 1) ≈ 0.364 (4,000 pairs) / 0.25 (200 pairs) with
+random rational directions; open3_star_exact_4000_grid.json (rationalised Fibonacci grid, 8,003 points): **E_1 ≈ 0.378** — the
+largest E_1 on an exact set at r = 1/3 (continuum limit ≈ 0.40).
+**Continuum value of the contact star at T = 1 (star_E1.py, 2026-12-02 19:00 UTC; estimate):** sampling Σ_0 with N points AND their exact antipodes
+(y, −p_0 − y) gives E_1 = 0.320 / 0.364 / 0.3825 / 0.3927 for N = 500 / 2,000 / 8,000 / 32,000 (4,000 Haar rotations, closed cells): the
+(p_0, y) part → 0.2005 (limit q*(120°) ≈ 0.2025), the antipodal part 0.140 / 0.169 / 0.1845 / 0.1923 (increments halving: limit ≈ 0.200);
+the two events are almost disjoint.  So E_1(X_0) ≈ 0.40 for the exact continuum star — the largest E_1 known at r = 1/3 (with or without
+contacts).  E_T curve of the continuum star (starET.py, 16,000-point antipode-closed grid of Σ_0, 3,000 rotations; slightly low at T = 1):
+T = 1: 0.377 (0.40 on a 64,000-point grid), 0.9999: 0.383, 0.999: **0.458**, 0.995: 0.601 — so at T = 0.999 the best known value is the
+continuum star (≈ 0.46), above every finite set built.  X_0 is the union of the 2-parameter family of 120°-triangles {p_0, y, −p_0 − y}, y ∈ Σ_0 (all three sides diametral).
 Exact structure behind the top line (UB.md): the contact star X_0 = {p_0} ∪ Σ_0, Σ_0 = the whole 120°-sphere of p_0 on the circumsphere
 (a 2-sphere of radius 1/2, diameter exactly 1); E_1(X_0) = q*(120°) ≈ 0.2025 (estimate) from the pairs (p_0, y) plus the antipodal pairs
 of Σ_0.  The contacts are not needed: any point of the circumsphere with its full 120°-sphere is a contact-free set of diameter 1.
 CONTACT-FREE adversary (ubinc_free.py: no contacts, only the ball and diameter <= 1; from one point; 40,000 steps; 2026-12-02 18:57 UTC):
-| free_r0333_a.json | 1/3 | 702 | see file | ≈ 0.28 | see file | from scratch (second seed: 0.21) |
-| free_r032.json | 8/25 | 479 | see file | ≈ 0.07 | see file | from scratch |
-| free_r031.json | 31/100 | 182 | see file | ≈ 0.003 | see file | from scratch |
+| free_r0333_a.json | 1/3 | 702 | 0.561 | 0.273 | 0.225 | from scratch (second seed: 0.21) |
+| free_r032.json | 8/25 | 479 | 0.234 | 0.072 | 0.056 | from scratch |
+| free_r031.json | 31/100 | 182 | 0.012 | 0.003 | 0.002 | from scratch |
 Dropping the contacts did not help the adversary (same E as with contacts at each r); the contact star (also contact-free) stays on top.

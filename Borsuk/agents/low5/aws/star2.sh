@@ -1,0 +1,1 @@
+cd Borsuk/agents/low5 && bash run_jobs.sh jobs_star2.txt aws/star2.log 5 starub5.py

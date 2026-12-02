@@ -11,13 +11,13 @@ Certificate text files (LEAN_IFACE.md §3–§5) in aws/cert/, each verified by 
 | 4 | [0.38, 0.42] | 760 / 914 / 697 / 627 / 606 | 525 inside, 1386 empty, 0 split |
 | 5 | [0.42, 0.46] | 683 / 851 / 697 / 641 / 613 | 545 inside, 1366 empty, 0 split |
 | 6 | [0.46, 0.5] | 690 / 865 / 641 / 599 / 571 | 532 inside, 1379 empty, 0 split |
-| 7 | [0.5, 0.54] | 676 / 809 / 620 / 606 / 585 | pending |
-| 8 | [0.54, 0.58] | 676 / 795 / 753 / 732 / 578 | pending |
-| 9 | [0.58, 0.62] | 676 / 774 / 683 / 676 / 578 | pending |
-| 10 | [0.62, 0.66] | 697 / 767 / 830 / 830 / 711 | pending |
-| 11 | [0.66, 0.7] | 732 / 767 / 984 / 949 / - | pending |
-| 12 | [0.7, 0.74] | - / - / - / - / - | pending |
-| 13 | [0.74, 0.78] | - / - / - / - / - | pending |
-| 14 | [0.78, 0.92] | - / - / - / - / - | pending |
+| 7 | [0.5, 0.54] | 676 / 809 / 620 / 606 / 585 | 483 inside, 1428 empty, 0 split |
+| 8 | [0.54, 0.58] | 676 / 795 / 753 / 732 / 578 | 346 inside, 1565 empty, 0 split |
+| 9 | [0.58, 0.62] | 676 / 774 / 683 / 676 / 578 | 335 inside, 1576 empty, 0 split |
+| 10 | [0.62, 0.66] | 697 / 767 / 830 / 830 / 711 | 178 inside, 1733 empty, 0 split |
+| 11 | [0.66, 0.7] | 732 / 767 / 984 / 949 / 851 | 176 inside, 1735 empty, 0 split |
+| 12 | [0.7, 0.74] | 802 / 816 / 970 / 949 / 907 | 75 inside, 1836 empty, 0 split |
+| 13 | [0.74, 0.78] | 977 / 928 / 1117 / 1117 / 1061 | 40 inside, 1871 empty, 0 split |
+| 14 | [0.78, 0.92] | 697 / 739 / 956 / 956 / 928 | 8 inside, 1903 empty, 0 split |
 
-Trees: 41844 leaves, 65 MB, worst exact piece bound -2.65e-07.  **INCOMPLETE**
+Trees: 56615 leaves, 86 MB, worst exact piece bound -1.33e-07.  **ALL VERIFIED**

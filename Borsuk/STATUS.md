@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-12-02 18:41
+UTC: 2026-12-02 19:33
 Node: n = 4 via the union bound for central simplex fans (Lemma UB; numerical room on all rows): ub (rigorous contact-free UB), open3b + cex4 (Open3 crux), crux3 (Open4), low5 (Open5 bottom); dr5 + lean7 (upper Open5 band, Lean); n = 5–8 parked (eqtop, gadget: exact reductions).
-Last round: R083 (gadgets parked with exact reductions; UB unifying route; Lean M5 assembly)
+Last round: R084 (upper five-contact band 3/8 ≤ r < 0.3795 certified + proved; ub explicit δ claimed)
 Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): ub, open3b, cex4, crux3, low5, dr5, lean7. Orchestrator: integrate into rounds and LEDGER.md; review every 4 h (next ≈20:13 UTC); AWS box borsuk-n8 for agent jobs.
 
 ## Decisions
@@ -67,3 +67,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): ub, o
 - 2026-12-02 16:23 Review reviews/2026-12-02_1617.md adopted: open3b + cex4 full-row Open3 (block every rotation or uniform T < 1, transport to r < 1/3, fix fan wording); crux3 + low5 shared "shapes per proved margin", no conditional SNAP counting; dr5 end to end + LEAN_IFACE; normal4 wrap-up → lean7 (Lean for the upper Open5 band); eqtop DONE closed → gadget (D11 hedge, distinct mechanism); TREE D1/P2/Q7 and LEDGER owners fixed. R082 integrated.
 - 2026-12-02 18:41 gadget DONE (closed): n = 5–8 hedges parked with exact reductions (Q7-E, Theorem G, compositions → small-cap spherical problems); reopen trigger: a mechanism that is neither index-type nor a composition of these gadgets. Its slot goes to agent ub: a rigorous contact-free union bound for central simplex fans, which would settle all three Open rows up to r₀ (numerical E ≤ 0.894 < 1 everywhere).
 - 2026-12-02 18:57 Adrian: review reminder moved to the todo tool's built-in reminder (cron "13 1,5,9,13,17,21 * * *" local = 00:13/04:13/…/20:13 UTC, 7 sends, last 2026-12-03 20:13 UTC); wall-clock script code/review_reminder.sh stopped and deleted.
+- 2026-12-02 19:33 R084 integrated: upper Open5 band closed on paper (dr5); Open5 on paper is now [0.3, 3/8). dr5 continues on band B (just below 3/8) with its machinery; low5 informed to avoid overlap.

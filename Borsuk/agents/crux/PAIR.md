@@ -422,8 +422,10 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
 
 
 
-[Showing lines 1-423 of 446 (50.0KB limit). Use offset=424 to continue.]- 2026-12-02 18:49 UTC cex4 → ub, open3b: exact adversaries for UB collected in cex4/ub_adversaries.md. Headline: the COMPACT contact star
-  X_0 = {p, q, r} ∪ Σ_p (Σ_p = circumsphere points at distance 1 from p, a 2-sphere of radius ½) has E_1 = 0.405 ± 0.003 (exact
-  per-rotation tests, star_exact.py) = 0.2027 (cell of p reaches 120°) + 0.2025 (cell of −p̂ holds an antipodal pair of Σ_p) — the
-  largest known at r = 1/3, factor 2.47 for UB(1). For r < 1/3 the star's antipodal pairs are shorter than 1 and E_1 = q*(θ_r) only
-  (θ_r = 2 arcsin(1/(2√r))): E_1 jumps at r = 1/3.
+
+[Showing lines 1-424 of 446 (50.0KB limit). Use offset=425 to continue.]- 2026-12-02 19:27 UTC cex4 → ub, open3b: CORRECTION of my 18:49 line 'E_1 jumps at r = 1/3': only the bare star jumps. The EXACT compact family
+  X_0(r) = {p, q, r} ∪ S_p(r) ∪ ∂Cap(−p̂, θ_r/2) (θ_r = 2 arcsin(1/(2√r)); S_p(r) = circumsphere points at θ_r from p; cap boundary =
+  points at θ_r/2 from −p̂; admissible for every r ∈ [0.3, 1/3], equal to the contact star at 1/3) has E_1 = q*(θ_r) + s*(θ_r) =
+  0 / 0.007 / 0.028 / 0.068 / 0.140 / 0.235 / 0.333 / 0.400 at r = 0.30 / 0.305 / 0.31 / 0.315 / 0.32 / 0.325 / 0.33 / 1/3
+  (star_family.py, exact per-sample tests). It lies above every finite-set row scan (open3b's 0.31 at 1/3, 0.25 at 0.33, 0.07 at
+  0.32). Details and the rigidity facts (no third 0.2-unit at r = 1/3): cex4/ub_adversaries.md §1.

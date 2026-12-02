@@ -51,3 +51,4 @@ Read the row of a dimension n: its link opens the proof or disproof once that di
 | 2026-12-02 13:02 | n = 4: Lean reduces each remaining statement to a finite statement with a uniform margin; fixed partitions fail at the symmetric four-contact case ([R081](rounds/R081.md)) |
 | 2026-12-02 16:23 | n = 5–8: the equality-case topological route (the 11-part mechanism of ℝ⁹) has no analogue in ℝ⁵–ℝ⁸; n = 4: five contacts with 3/8 < r < 0.3795 almost certified ([R082](rounds/R082.md)) |
 | 2026-12-02 18:41 | n = 5–8: colour-forcing gadgets exist but only force triples, and their compositions reduce to problems as hard as n = 4 (parked); n = 4: a random-rotation union bound is the unifying proof route ([R083](rounds/R083.md)) |
+| 2026-12-02 19:33 | n = 4: every five-contact configuration with r ≥ 3/8 now splits (exact certificates, reviewed); Lean formalization under way ([R084](rounds/R084.md)) |
