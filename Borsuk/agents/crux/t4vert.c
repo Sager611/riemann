@@ -34,7 +34,7 @@ static const int PR[6][2] = {{0,1},{0,2},{0,3},{1,2},{1,3},{2,3}};
 #define NV 7
 typedef struct { I E[3][3], eps[3], F; double Ed[3][3], epsd[3]; } Vert;
 static Vert V[NV];
-static double C_, ZT, R0, DMAX;
+static double C_, ZT, R0, DMAX, HLO = 0, HHI = 0, HM = 0;
 // ---- vertex data: s = 0 (v = 0) and s = DMAX e_{v-1}
 static int setup_vertex(int v) {
   I q[4][4]; for (int a = 0; a < 4; a++) for (int b = 0; b < 4; b++) q[a][b] = mk(a == b ? 0.0 : 1.0);
@@ -66,7 +66,8 @@ static int nconsL(int cell) { return cell == 0 ? 5 : 1; }
 static void cons_eval(const Vert *X, int cell, const double *u, double *sq, double *ln) {
   double Eg[3]; for (int j = 0; j < 3; j++) { Eg[j] = 0; for (int k = 0; k < 3; k++) Eg[j] += X->Ed[j][k] * u[k]; }
   double gEg = u[0]*Eg[0] + u[1]*Eg[1] + u[2]*Eg[2], ge = u[0]*X->epsd[0] + u[1]*X->epsd[1] + u[2]*X->epsd[2], z2 = u[3]*u[3];
-  sq[0] = ge - gEg - z2; sq[1] = 1 - gEg - z2; for (int j = 0; j < 3; j++) sq[j+2] = 1 - gEg + 2*Eg[j] - X->epsd[j] - z2;
+  double zh2 = (u[3] - HM) * (u[3] - HM);
+  sq[0] = ge - gEg - z2 + HM * HM; sq[1] = 1 - gEg - zh2; for (int j = 0; j < 3; j++) sq[j+2] = 1 - gEg + 2*Eg[j] - X->epsd[j] - zh2;
   if (cell == 0) { for (int j = 0; j < 3; j++) ln[j] = X->epsd[j]/2 - Eg[j]; ln[3] = ZT - u[3]; ln[4] = u[3] - C_; }
   else ln[0] = C_ - u[3];
 }
@@ -97,8 +98,8 @@ static int support(const Vert *X, int cell, const double *d, double dz, Sup *S) 
       // gradients of constraints wrt u
       double gs[5][4], gl[5][4];
       for (int j = 0; j < 3; j++) { gs[0][j] = X->epsd[j] - 2*Eg[j]; gs[1][j] = -2*Eg[j]; }
-      gs[0][3] = -2*u[3]; gs[1][3] = -2*u[3];
-      for (int m = 0; m < 3; m++) { for (int j = 0; j < 3; j++) gs[m+2][j] = -2*Eg[j] + 2*X->Ed[m][j]; gs[m+2][3] = -2*u[3]; }
+      gs[0][3] = -2*u[3]; gs[1][3] = -2*(u[3] - HM);
+      for (int m = 0; m < 3; m++) { for (int j = 0; j < 3; j++) gs[m+2][j] = -2*Eg[j] + 2*X->Ed[m][j]; gs[m+2][3] = -2*(u[3] - HM); }
       if (cell == 0) { for (int m = 0; m < 3; m++) { for (int j = 0; j < 3; j++) gl[m][j] = -X->Ed[m][j]; gl[m][3] = 0; }
         gl[3][0] = gl[3][1] = gl[3][2] = 0; gl[3][3] = -1; gl[4][0] = gl[4][1] = gl[4][2] = 0; gl[4][3] = 1; }
       else { gl[0][0] = gl[0][1] = gl[0][2] = 0; gl[0][3] = -1; }
@@ -161,7 +162,8 @@ static int bound(const Vert *X, const Cand *Cd, const I *d, I dz, I *G) {
     I num = add(add(sub(wEw, mul(mk(2.0), mul(th0, we))), mul(mul(th0, th0), X->F)), mul(zeta, zeta));
     I q = dvd(num, mul(mk(4.0), Th));
     I lin = mk(0); for (int j = 0; j < 3; j++) if (!Cd->fz[j]) lin = add(lin, mul(d[j], X->eps[j])); lin = mul(lin, mk(0.5));
-    *G = add(add(q, lin), Kz); return isfinite(G->lo) && isfinite(G->hi); }
+    I hI = {HLO, HHI}; I h2 = mul(hI, hI); if (HLO <= 0 && HHI >= 0) h2.lo = 0;
+    *G = add(add(add(q, lin), Kz), mul(th0, h2)); return isfinite(G->lo) && isfinite(G->hi); }
   I nu[3]; for (int j = 0; j < 3; j++) { nu[j] = Cd->fz[j] ? sub(mk(Cd->nu0[j]), sub(d[j], mk(Cd->d0[j]))) : mk(Cd->nu0[j]); if (!(nu[j].lo >= 0)) return 0; }
   I mut = mk(0), muc = mk(0);
   if (Cd->cell == 0) { mut = Cd->fzt ? add(mk(Cd->mut0), sub(dz, mk(Cd->dz0))) : mk(Cd->mut0); muc = Cd->fzc ? sub(mk(Cd->muc0), sub(dz, mk(Cd->dz0))) : mk(Cd->muc0); }
@@ -175,11 +177,15 @@ static int bound(const Vert *X, const Cand *Cd, const I *d, I dz, I *G) {
   if (Cd->cell == 0) { zeta = add(sub(dz, mut), muc); Kz = sub(mul(mut, mk(ZT)), mul(muc, mk(C_))); }
   else { zeta = sub(dz, muc); Kz = mul(muc, mk(C_)); }
   I th0 = mk(Cd->th[0]);
+  I hI = {HLO, HHI}; I h2 = mul(hI, hI); if (HLO <= 0 && HHI >= 0) h2.lo = 0;
+  I Thp = add(add(mk(Cd->th[1]), mk(Cd->th[2])), add(mk(Cd->th[3]), mk(Cd->th[4])));
+  zeta = add(zeta, mul(mk(2.0), mul(hI, Thp)));
   I num = add(add(sub(wEw, mul(mk(2.0), mul(th0, we))), mul(mul(th0, th0), X->F)), mul(zeta, zeta));
   I q = dvd(num, mul(mk(4.0), Th));
   I lin = mk(0); for (int j = 0; j < 3; j++) lin = add(lin, mul(add(d[j], nu[j]), X->eps[j])); lin = mul(lin, mk(0.5));
   I cst = mk(Cd->th[1]); for (int j = 0; j < 3; j++) cst = add(cst, mul(mk(Cd->th[j+2]), sub(mk(1.0), X->eps[j])));
-  *G = add(add(add(q, lin), cst), Kz); return isfinite(G->lo) && isfinite(G->hi);
+  I hterm = mul(h2, sub(th0, Thp));
+  *G = add(add(add(add(q, lin), cst), Kz), hterm); return isfinite(G->lo) && isfinite(G->hi);
 }
 static double T3[3][3];  // direction map for d: d = T3 v[0..2], dz = v[3]
 static long NPATCH = 0, NFAIL = 0; static int VERB = 0; static double MINSIG = 1e-3; static long MAXPATCH = 1000000;
@@ -271,6 +277,7 @@ static int patch(int cell, const double *v0, int ax, double sig) {
 int main(void) {
   double minsig; long maxpatch; int verbose;
   if (scanf("%lf %lf %lf %lf %lf %ld %d", &R0, &DMAX, &C_, &ZT, &minsig, &maxpatch, &verbose) != 7) return 1;
+  if (scanf("%lf %lf", &HLO, &HHI) != 2) { HLO = HHI = 0; } HM = 0.5 * (HLO + HHI); printf("h in [%.6f, %.6f]\n", HLO, HHI);
   MINSIG = minsig; MAXPATCH = maxpatch; VERB = verbose; { const char *tk = getenv("T4TEST"); if (tk) TESTK = atoi(tk); }
   // Lemma S4 check (double, informative): dmax(r0) = (3 - 8 r0)/(4 r0 - 1) <= DMAX
   double dm = (3 - 8 * R0) / (4 * R0 - 1); printf("r0 %.6f dmax(r0) %.9f DMAX %.9f C %.4f ZT %.4f\n", R0, dm, DMAX, C_, ZT);

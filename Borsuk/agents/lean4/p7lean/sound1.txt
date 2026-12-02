@@ -1,0 +1,229 @@
+
+/-! ## Soundness: checker success ⇒ DirGood on the cube surface -/
+
+namespace P7Chk
+open P7Red
+
+/-! ### Casts ℚ → ℝ -/
+
+noncomputable def V3.cast (v : V3 ℚ) : V3 ℝ := ⟨v.x0, v.x1, v.x2⟩
+noncomputable def V4.cast (v : V4 ℚ) : V4 ℝ := ⟨v.x0, v.x1, v.x2, v.x3⟩
+noncomputable def M4.cast (M : M4 ℚ) : M4 ℝ := ⟨M.r0.cast, M.r1.cast, M.r2.cast, M.r3.cast⟩
+noncomputable def Mult.cast (m : Mult ℚ) : Mult ℝ := ⟨m.nu1.cast, m.th1.cast, m.nu2.cast, m.th2.cast⟩
+noncomputable def Facet.cast (F : Facet ℚ) : Facet ℝ := ⟨F.k, F.s, F.c0.cast, F.c1.cast, F.c2.cast⟩
+
+@[simp] theorem Mult.cast_nu1 (m : Mult ℚ) : m.cast.nu1 = m.nu1.cast := rfl
+@[simp] theorem Mult.cast_th1 (m : Mult ℚ) : m.cast.th1 = m.th1.cast := rfl
+@[simp] theorem Mult.cast_nu2 (m : Mult ℚ) : m.cast.nu2 = m.nu2.cast := rfl
+@[simp] theorem Mult.cast_th2 (m : Mult ℚ) : m.cast.th2 = m.th2.cast := rfl
+@[simp] theorem Facet.cast_c0 (F : Facet ℚ) : F.cast.c0 = F.c0.cast := rfl
+@[simp] theorem Facet.cast_c1 (F : Facet ℚ) : F.cast.c1 = F.c1.cast := rfl
+@[simp] theorem Facet.cast_c2 (F : Facet ℚ) : F.cast.c2 = F.c2.cast := rfl
+@[simp] theorem Facet.cast_k (F : Facet ℚ) : F.cast.k = F.k := rfl
+@[simp] theorem Facet.cast_s (F : Facet ℚ) : F.cast.s = F.s := rfl
+@[simp] theorem V3.cast_x0 (v : V3 ℚ) : v.cast.x0 = (v.x0 : ℝ) := rfl
+@[simp] theorem V3.cast_x1 (v : V3 ℚ) : v.cast.x1 = (v.x1 : ℝ) := rfl
+@[simp] theorem V3.cast_x2 (v : V3 ℚ) : v.cast.x2 = (v.x2 : ℝ) := rfl
+
+theorem cast_mask1 (a b : ℚ) : (((if a ≤ b then 0 else 1 : ℚ)) : ℝ) = if (a : ℝ) ≤ (b : ℝ) then 0 else 1 := by
+  by_cases h : a ≤ b
+  · have h' : (a : ℝ) ≤ (b : ℝ) := by exact_mod_cast h
+    simp [h, h']
+  · have h' : ¬ (a : ℝ) ≤ (b : ℝ) := by exact_mod_cast h
+    simp [h, h']
+
+theorem V4.cast_dot (x y : V4 ℚ) : ((x.dot y : ℚ) : ℝ) = x.cast.dot y.cast := by
+  simp [V4.dot, V4.cast]
+theorem V4.cast_sum (x : V4 ℚ) : ((x.sum : ℚ) : ℝ) = x.cast.sum := by
+  simp [V4.sum, V4.cast]
+theorem V4.cast_add (x y : V4 ℚ) : (x.add y).cast = x.cast.add y.cast := by
+  simp [V4.add, V4.cast]
+theorem V4.cast_sub (x y : V4 ℚ) : (x.sub y).cast = x.cast.sub y.cast := by
+  simp [V4.sub, V4.cast]
+theorem V4.cast_smul (a : ℚ) (x : V4 ℚ) : (x.smul a).cast = x.cast.smul (a : ℝ) := by
+  simp [V4.smul, V4.cast]
+theorem V4.cast_hmul (x y : V4 ℚ) : (x.hmul y).cast = x.cast.hmul y.cast := by
+  simp [V4.hmul, V4.cast]
+theorem V4.cast_abs (x : V4 ℚ) : x.abs.cast = x.cast.abs := by
+  simp [V4.abs, V4.cast]
+theorem V4.cast_neg (x : V4 ℚ) : x.neg.cast = x.cast.neg := by
+  simp [V4.neg, V4.cast]
+theorem M4.cast_mulV (M : M4 ℚ) (x : V4 ℚ) : (M.mulV x).cast = M.cast.mulV x.cast := by
+  simp [M4.mulV, M4.cast, V4.cast, V4.dot]
+theorem M4.cast_diag (M : M4 ℚ) : M.diag.cast = M.cast.diag := by
+  simp [M4.diag, M4.cast, V4.cast]
+theorem maskV_cast (rad ν : V4 ℚ) : (maskV rad ν).cast = maskV rad.cast ν.cast := by
+  simp only [maskV, V4.cast, V4.mk.injEq]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> split_ifs <;> simp_all [Rat.cast_le]
+
+theorem Qmul_cast (E : M4 ℚ) (P1 P2 : V4 ℚ) (Θ1 Θ2 : ℚ) (x : V4 ℚ) :
+    (Qmul E P1 P2 Θ1 Θ2 x).cast = Qmul E.cast P1.cast P2.cast (Θ1 : ℝ) (Θ2 : ℝ) x.cast := by
+  simp only [Qmul, V4.cast_add, V4.cast_smul, V4.cast_hmul, M4.cast_mulV]
+  push_cast; rfl
+theorem lcW1_cast (d0 : V4 ℚ) (m : Mult ℚ) : (lcW1 d0 m).cast = lcW1 d0.cast m.cast := by
+  simp only [lcW1, V4.cast_sub, V4.cast_add, V4.cast_smul]; push_cast; rfl
+theorem lcW2_cast (d0 : V4 ℚ) (m : Mult ℚ) : (lcW2 d0 m).cast = lcW2 d0.cast m.cast := by
+  simp only [lcW2, V4.cast_sub, V4.cast_add, V4.cast_smul, V4.cast_neg]; push_cast; rfl
+theorem lcRad_cast (F : Facet ℚ) (σ : V3 ℚ) : (lcRad F σ).cast = lcRad F.cast σ.cast := by
+  simp only [lcRad, V4.cast_add, V4.cast_smul, V4.cast_abs]; rfl
+theorem lcA_cast (E : M4 ℚ) (d0 : V4 ℚ) (m : Mult ℚ) (n : ℚ) :
+    ((lcA E d0 m n : ℚ) : ℝ) = lcA E.cast d0.cast m.cast (n : ℝ) := by
+  simp only [lcA]; push_cast
+  simp only [V4.cast_dot, V4.cast_sum, M4.cast_mulV, M4.cast_diag, lcW1_cast, lcW2_cast, Mult.cast_th1,
+    Mult.cast_th2]
+theorem lcG_cast (E : M4 ℚ) (F : Facet ℚ) (σ : V3 ℚ) (d0 : V4 ℚ) (m : Mult ℚ) (n : ℚ) :
+    (lcG E F σ d0 m n).cast = lcG E.cast F.cast σ.cast d0.cast m.cast (n : ℝ) := by
+  simp only [lcG, V4.cast_sub, V4.cast_hmul, V4.cast_add, V4.cast_smul, M4.cast_mulV, M4.cast_diag,
+    maskV_cast, lcRad_cast, lcW1_cast, lcW2_cast]
+  push_cast
+  simp only [V4.cast_sum, Mult.cast_nu1, Mult.cast_nu2, Mult.cast_th1, Mult.cast_th2]
+theorem lcQ_cast (E : M4 ℚ) (F : Facet ℚ) (σ : V3 ℚ) (m : Mult ℚ) (x : V4 ℚ) :
+    (lcQ E F σ m x).cast = lcQ E.cast F.cast σ.cast m.cast x.cast := by
+  simp only [lcQ, Qmul_cast, maskV_cast, lcRad_cast, V4.cast_sum, Mult.cast_nu1, Mult.cast_nu2, Mult.cast_th1,
+    Mult.cast_th2]
+theorem leafCore_cast (E : M4 ℚ) (F : Facet ℚ) (d0 : V4 ℚ) (σ : V3 ℚ) (m : Mult ℚ) (n : ℚ) :
+    ((leafCore E F d0 σ m n : ℚ) : ℝ) = leafCore E.cast F.cast d0.cast σ.cast m.cast (n : ℝ) := by
+  simp only [leafCore]; push_cast
+  simp only [V4.cast_dot, lcA_cast, lcG_cast, lcQ_cast, Facet.cast_c0, Facet.cast_c1, Facet.cast_c2, V3.cast_x0,
+    V3.cast_x1, V3.cast_x2]
+
+/-! ### sqrtUp -/
+
+theorem sqrtUp_pos (N : ℚ) : 0 < sqrtUp N := by
+  unfold sqrtUp p30; positivity
+
+theorem le_sqrtUp_sq (N : ℚ) : N ≤ sqrtUp N ^ 2 := by
+  unfold sqrtUp p30 p60
+  have h1 : N * 4 ^ 30 ≤ ((⌈N * 4 ^ 30⌉.toNat : ℕ) : ℚ) := by
+    calc N * 4 ^ 30 ≤ (⌈N * 4 ^ 30⌉ : ℚ) := Int.le_ceil _
+      _ ≤ (((⌈N * 4 ^ 30⌉.toNat : ℕ) : ℤ) : ℚ) := by exact_mod_cast Int.self_le_toNat _
+      _ = ((⌈N * 4 ^ 30⌉.toNat : ℕ) : ℚ) := by push_cast; rfl
+  set M := ⌈N * 4 ^ 30⌉.toNat
+  have h2 : M < (Nat.sqrt M + 1) * (Nat.sqrt M + 1) := Nat.lt_succ_sqrt M
+  have h3 : (M : ℚ) ≤ ((Nat.sqrt M + 1 : ℕ) : ℚ) * ((Nat.sqrt M + 1 : ℕ) : ℚ) := by exact_mod_cast h2.le
+  rw [div_pow, le_div_iff₀ (by positivity)]
+  nlinarith
+
+/-! ### Vertex matrices -/
+
+theorem qvQ_symm (D : ℚ) (v : Fin 11) (a b : Fin 5) : qvQ D v a b = qvQ D v b a := by
+  unfold qvQ
+  split_ifs <;> first | rfl | (exfalso; tauto)
+
+theorem vertQ_symm (D : ℚ) (v : Fin 11) (j l : Fin 4) : vertQ D v j l = vertQ D v l j := by
+  unfold vertQ gramQ
+  by_cases h : j = l
+  · subst h; rfl
+  · rw [if_neg h, if_neg (Ne.symm h), qvQ_symm D v j.succ l.succ]; ring
+
+theorem vertR_cast (D : ℚ) (v : Fin 11) (j l : Fin 4) :
+    vertR (D : ℝ) v j l = ((vertQ D v j l : ℚ) : ℝ) := by
+  simp only [vertR, vertQ, gramOf, gramQ, qv, qvQ]
+  split_ifs <;> push_cast <;> ring
+
+theorem ofFn_cast_get (f : Fin 4 → Fin 4 → ℚ) (j l : Fin 4) : (M4.ofFn f).cast.get j l = (f j l : ℝ) := by
+  fin_cases j <;> fin_cases l <;> rfl
+
+/-! ### The real leaf lemma -/
+
+theorem zrad (δ0 δ1 δ2 s0 s1 s2 a b c : ℝ) (h0 : |δ0| ≤ s0) (h1 : |δ1| ≤ s1) (h2 : |δ2| ≤ s2) :
+    |δ0 * a + δ1 * b + δ2 * c| ≤ s0 * |a| + s1 * |b| + s2 * |c| := by
+  calc |δ0 * a + δ1 * b + δ2 * c| ≤ |δ0 * a + δ1 * b| + |δ2 * c| := abs_add_le _ _
+    _ ≤ |δ0 * a| + |δ1 * b| + |δ2 * c| := by gcongr; exact abs_add_le _ _
+    _ = |δ0| * |a| + |δ1| * |b| + |δ2| * |c| := by rw [abs_mul, abs_mul, abs_mul]
+    _ ≤ s0 * |a| + s1 * |b| + s2 * |c| := by gcongr
+
+theorem nu_minus_ok (r ν zj : ℝ) (hν : 0 ≤ ν) (hz : |zj| ≤ r) : 0 ≤ ν - (1 - (if r ≤ ν then 0 else 1)) * zj := by
+  split_ifs with h
+  · have := le_abs_self zj
+    linarith
+  · simpa using hν
+
+theorem nu_plus_ok (r ν zj : ℝ) (hν : 0 ≤ ν) (hz : |zj| ≤ r) : 0 ≤ ν + (1 - (if r ≤ ν then 0 else 1)) * zj := by
+  split_ifs with h
+  · have := neg_abs_le zj
+    linarith
+  · simpa using hν
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 0 in
+theorem key_identity (E : M4 ℝ) (hE : ∀ j l, E.get j l = E.get l j) (F : Facet ℝ) (σ : V3 ℝ)
+    (d0 : V4 ℝ) (m : Mult ℝ) (n : ℝ) (δ : Fin 3 → ℝ) :
+    Gb E.get (fun j => d0.get j + (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j))
+        (fun j => m.nu1.get j - (1 - (maskV (lcRad F σ) m.nu1).get j) *
+          (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j)) m.th1.get +
+      Gb E.get (fun j => -(d0.get j + (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j)))
+        (fun j => m.nu2.get j + (1 - (maskV (lcRad F σ) m.nu2).get j) *
+          (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j)) m.th2.get -
+      qf E.get (fun j => d0.get j / n) (fun j => d0.get j + (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j))
+    = lcA E d0 m n + (δ 0 * F.c0.dot (lcG E F σ d0 m n) + δ 1 * F.c1.dot (lcG E F σ d0 m n) +
+        δ 2 * F.c2.dot (lcG E F σ d0 m n)) +
+      (δ 0 * δ 0 * F.c0.dot (lcQ E F σ m F.c0) + δ 0 * δ 1 * F.c0.dot (lcQ E F σ m F.c1) +
+        δ 0 * δ 2 * F.c0.dot (lcQ E F σ m F.c2) +
+       (δ 1 * δ 0 * F.c1.dot (lcQ E F σ m F.c0) + δ 1 * δ 1 * F.c1.dot (lcQ E F σ m F.c1) +
+        δ 1 * δ 2 * F.c1.dot (lcQ E F σ m F.c2)) +
+       (δ 2 * δ 0 * F.c2.dot (lcQ E F σ m F.c0) + δ 2 * δ 1 * F.c2.dot (lcQ E F σ m F.c1) +
+        δ 2 * δ 2 * F.c2.dot (lcQ E F σ m F.c2))) := by
+  have h10 := hE 1 0
+  have h20 := hE 2 0
+  have h30 := hE 3 0
+  have h21 := hE 2 1
+  have h31 := hE 3 1
+  have h32 := hE 3 2
+  simp only [M4.get, M4.row, V4.get] at h10 h20 h30 h21 h31 h32
+  simp only [lcA, lcG, lcQ, Qmul, lcW1, lcW2, Gb, qf, Fin.sum_univ_four, M4.get, M4.row, V4.get, V4.dot,
+    V4.sum, V4.add, V4.sub, V4.smul, V4.hmul, V4.neg, M4.mulV, M4.diag]
+  rw [h10, h20, h30, h21, h31, h32]
+  generalize maskV (lcRad F σ) m.nu1 = P1
+  generalize maskV (lcRad F σ) m.nu2 = P2
+  generalize m.th1.x0 + m.th1.x1 + m.th1.x2 + m.th1.x3 = S1
+  generalize m.th2.x0 + m.th2.x1 + m.th2.x2 + m.th2.x3 = S2
+  ring
+
+/-- One vertex: if the leaf bound is negative, the Lemma D bounds with the leaf multipliers beat the
+linear minorant of the E-norm on the whole patch. -/
+theorem leaf_real (E : M4 ℝ) (hE : ∀ j l, E.get j l = E.get l j) (F : Facet ℝ) (σ : V3 ℝ)
+    (d0 : V4 ℝ) (m : Mult ℝ) (n : ℝ) (hval : leafCore E F d0 σ m n < 0)
+    (δ : Fin 3 → ℝ) (hδ0 : |δ 0| ≤ σ.x0) (hδ1 : |δ 1| ≤ σ.x1) (hδ2 : |δ 2| ≤ σ.x2) :
+    Gb E.get (fun j => d0.get j + (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j))
+        (fun j => m.nu1.get j - (1 - (maskV (lcRad F σ) m.nu1).get j) *
+          (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j)) m.th1.get +
+      Gb E.get (fun j => -(d0.get j + (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j)))
+        (fun j => m.nu2.get j + (1 - (maskV (lcRad F σ) m.nu2).get j) *
+          (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j)) m.th2.get <
+      qf E.get (fun j => d0.get j / n) (fun j => d0.get j + (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j)) := by
+  have key := key_identity E hE F σ d0 m n δ
+  have b : ∀ (d s X : ℝ), |d| ≤ s → d * X ≤ s * |X| := fun d s X h => by
+    calc d * X ≤ |d * X| := le_abs_self _
+      _ = |d| * |X| := abs_mul _ _
+      _ ≤ s * |X| := mul_le_mul_of_nonneg_right h (abs_nonneg _)
+  have b2 : ∀ (d d' s s' Y : ℝ), |d| ≤ s → |d'| ≤ s' → d * d' * Y ≤ s * s' * |Y| := fun d d' s s' Y h h' => by
+    calc d * d' * Y ≤ |d * d' * Y| := le_abs_self _
+      _ = |d| * |d'| * |Y| := by rw [abs_mul, abs_mul]
+      _ ≤ s * s' * |Y| := by
+          gcongr <;> first | exact (abs_nonneg _).trans h | exact abs_nonneg _
+  have hv := hval
+  simp only [leafCore] at hv
+  have := b _ _ (F.c0.dot (lcG E F σ d0 m n)) hδ0
+  have := b _ _ (F.c1.dot (lcG E F σ d0 m n)) hδ1
+  have := b _ _ (F.c2.dot (lcG E F σ d0 m n)) hδ2
+  have := b2 _ _ _ _ (F.c0.dot (lcQ E F σ m F.c0)) hδ0 hδ0
+  have := b2 _ _ _ _ (F.c0.dot (lcQ E F σ m F.c1)) hδ0 hδ1
+  have := b2 _ _ _ _ (F.c0.dot (lcQ E F σ m F.c2)) hδ0 hδ2
+  have := b2 _ _ _ _ (F.c1.dot (lcQ E F σ m F.c0)) hδ1 hδ0
+  have := b2 _ _ _ _ (F.c1.dot (lcQ E F σ m F.c1)) hδ1 hδ1
+  have := b2 _ _ _ _ (F.c1.dot (lcQ E F σ m F.c2)) hδ1 hδ2
+  have := b2 _ _ _ _ (F.c2.dot (lcQ E F σ m F.c0)) hδ2 hδ0
+  have := b2 _ _ _ _ (F.c2.dot (lcQ E F σ m F.c1)) hδ2 hδ1
+  have := b2 _ _ _ _ (F.c2.dot (lcQ E F σ m F.c2)) hδ2 hδ2
+  linarith
+
+theorem qf_c_le (E : M4 ℝ) (d0 : V4 ℝ) (n : ℝ) (hn : 0 < n) (hN : d0.dot (E.mulV d0) ≤ n ^ 2) :
+    qf E.get (fun j => d0.get j / n) (fun j => d0.get j / n) ≤ 1 := by
+  have h : qf E.get (fun j => d0.get j / n) (fun j => d0.get j / n) = d0.dot (E.mulV d0) / n ^ 2 := by
+    simp only [qf, Fin.sum_univ_four, V4.dot, M4.mulV, M4.get, M4.row, V4.get]
+    field_simp
+  rw [h, div_le_one (by positivity)]
+  exact hN
+
+end P7Chk

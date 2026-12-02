@@ -28,11 +28,12 @@ def rand_fan():
 def sample_omega(n):
     out = []
     while len(out) < n:
-        V = rng.normal(size=(20000, 4)); V /= np.linalg.norm(V, axis=1)[:, None]; V *= R * rng.uniform(size=(20000, 1)) ** 0.25
+        V = rng.normal(size=(20000, 4)); V /= np.linalg.norm(V, axis=1)[:, None]; V *= R * (1.0 if SPH else rng.uniform(size=(20000, 1)) ** 0.25)
         ok = np.all(np.sum((V[:, None] - P[None]) ** 2, 2) <= 1, 1)
         out.extend(V[ok][:n - len(out)])
     return np.array(out)
 
+SPH = __import__('os').environ.get('SPH') == '1'
 def make_cons(m, ks, Ws, Cs):
     npnt = 2 * m; nv = 4 * npnt + 1
     iu = np.triu_indices(npnt, 1); keep = ~((iu[0] < m) & (iu[1] == iu[0] + m)); ia, ib = iu[0][keep], iu[1][keep]
@@ -49,6 +50,7 @@ def make_cons(m, ks, Ws, Cs):
         D = Z[ia] - Z[ib]; o3 = 1 - np.sum(D ** 2, 1)
         X, Y = Z[:m], Z[m:]; o4 = np.sum((X - Y) ** 2, 1) - s
         o5 = np.concatenate([G @ Z[pidx] - bb for (pidx, G), bb in zip(A_cone, b_cone)])
+        if SPH: return np.concatenate([o1, o2, o3, o4, o5, -o1])
         return np.concatenate([o1, o2, o3, o4, o5])
     def jac(z):
         Z = z[:-1].reshape(npnt, 4)
@@ -67,6 +69,7 @@ def make_cons(m, ks, Ws, Cs):
         J5 = []
         for (pidx, G) in A_cone:
             Jb = np.zeros((4, nv)); Jb[:, 4 * pidx:4 * pidx + 4] = G; J5.append(Jb)
+        if SPH: return np.vstack([J1, J2, J3, J4] + J5 + [-J1])
         return np.vstack([J1, J2, J3, J4] + J5)
     return fun, jac, nv
 
@@ -82,7 +85,8 @@ def solve(X, Y, ks, Ws, Cs, s0):
 
 fans = [rand_fan() for _ in range(M)]
 Wall = np.array([f[0] for f in fans]); Call = np.array([f[1] for f in fans])
-best = (0, 0.0)
+best = (0, 0.0, None)
+OUTF = __import__('os').environ.get('SAVE')
 for st in range(NS):
     S = sample_omega(4000)
     X = np.zeros((0, 4)); Y = np.zeros((0, 4)); ks = []; order = rng.permutation(M); sv = 2.0
@@ -110,5 +114,7 @@ for st in range(NS):
         print(json.dumps({'start': st, 'fans': step + 1, 'min_pair': round(float(np.sqrt(max(s, 0))), 5)}), flush=True)
         if s >= 1 - 1e-9: nblk = step + 1
         else: break
-    if nblk > best[0]: best = (nblk, float(np.sqrt(max(sv, 0))))
+        if OUTF and nblk == step + 1:
+            np.savez(OUTF, X=X, Y=Y, ks=np.array(ks), order=order[:step + 1], W=Wall, C=Call, P=P, r=r)
+    if nblk > best[0]: best = (nblk, float(np.sqrt(max(sv, 0))), None)
 print(json.dumps({'r': r, 'M': M, 'apex': AS, 'seed': seed, 'best_fans_blocked': best[0], 'note': 'greedy; blocked = min pair >= 1'}), flush=True)

@@ -1,0 +1,1 @@
+bash Borsuk/agents/p7cert/aws_powcert2.sh 759 2000 1 4 813717991676 40 3795 13

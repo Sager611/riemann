@@ -1,0 +1,4 @@
+{"nv": 50, "name": "SG(10,3)", "n": 4, "n_violations": 0, "first": [], "sets_checked": {"1": 50, "2": 1110}, "clique_only_violation": false}
+{"nv": 105, "name": "SG(12,4)", "n": 4, "n_violations": 0, "first": [], "sets_checked": {"1": 105, "2": 3726}, "clique_only_violation": false}
+{"nv": 20, "name": "SG(8,2)", "n": 4, "n_violations": 1, "first": [{"K": [0], "type": "D:dense", "cert": [5, 6, 7, 8, 9, 14, 15, 16, 17, 18, 19]}], "sets_checked": {"1": 1}, "clique_only_violation": true}
+{"nv": 28, "name": "KG(8,2)", "n": 4, "n_violations": 1, "first": [{"K": [0], "type": "D:dense", "cert": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27]}], "sets_checked": {"1": 1}, "clique_only_violation": true}

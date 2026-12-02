@@ -1,0 +1,24 @@
+{"start": 0, "fans": 1, "min_pair": 1.01653}
+{"start": 0, "fans": 2, "min_pair": 1.01653}
+{"start": 0, "fans": 3, "min_pair": 1.01653}
+{"start": 0, "fans": 4, "min_pair": 1.01169}
+{"start": 0, "fans": 5, "min_pair": 1.01053}
+{"start": 0, "fans": 6, "min_pair": 1.01053}
+{"start": 0, "fans": 7, "min_pair": 1.01053}
+{"start": 0, "fans": 8, "min_pair": 1.00905}
+{"start": 0, "fans": 9, "min_pair": 1.00441}
+{"start": 0, "fans": 10, "min_pair": 1.00441}
+{"start": 0, "fans": 11, "min_pair": 1.00254}
+{"start": 0, "fans": 12, "min_pair": 1.00141}
+{"start": 0, "fans": 13, "min_pair": 1.00142}
+{"start": 0, "fans": 14, "min_pair": 1.00132}
+{"start": 0, "fans": 15, "min_pair": 0.99729}
+{"start": 1, "fans": 1, "min_pair": 1.01653}
+{"start": 1, "fans": 2, "min_pair": 1.01653}
+{"start": 1, "fans": 3, "min_pair": 1.01653}
+{"start": 1, "fans": 4, "min_pair": 1.0154}
+{"start": 1, "fans": 5, "min_pair": 1.00722}
+{"start": 1, "fans": 6, "min_pair": 1.00722}
+{"start": 1, "fans": 7, "min_pair": 0.99984}
+{"r": 0.31, "M": 30, "apex": 0.0, "seed": 5, "best_fans_blocked": 14, "note": "greedy; blocked = min pair >= 1"}
+memcap: peak 78 MB, rc 0, 134 s

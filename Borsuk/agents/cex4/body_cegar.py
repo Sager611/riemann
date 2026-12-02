@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""cex4: CEGAR with continuous kill points inside a convex outer body
+    Omega = B(0, sqrt r) cap_i B(p_i, 1) cap_j {<n_j, x> <= c_j}.
+UNSAT: a finite S in Omega whose far graph at threshold t (pairs at distance >= t) is not 5-colourable => beta_5(Omega) >= t.
+STALL: a 5-colouring of S that extends greedily to all candidates: heuristic evidence beta_5 < t; the colouring is saved.
+Kill point for a colouring c: x in Omega maximising g(x) = min_k max_{y in class k} |x - y| (boundary candidates + SLSQP);
+if g < t, the colouring is extended greedily over the candidates (most constrained first) and the first candidate that fits
+no class is the kill point (single-point kills miss absorbing classes, e.g. a class {contact} when t > 1).
+Incremental CaDiCaL (one vertex + its far edges per step). Contact pairs at distance 1 (up to float noise) count as far for t <= 1.
+BODY: EQ:r       equilateral triangle on the circle of radius sqrt r in the x1x2-plane (side sqrt(3r); r = 1/3: unit side)
+      TRI:r:A:B  triangle at angles 0, A, A + B degrees on that circle
+      suffix +F  adds the one-sided frame x3 <= 1/2, x4 <= 1/2 (WLOG by the sign choice of e3, e4: width <= 1)
+      suffix +S  restricts to the circumsphere part Omega cap S(0, sqrt r) (candidates and kill points on the sphere)
+      JSON path  {"r": r, "P": [[...4], ...], "cuts": [[n1, n2, n3, n4, c], ...]}
+r may be a fraction (1/3).
+Usage: body_cegar.py BODY t MAXPTS SEED OUTPREFIX [NCAND] [NSEED]"""
+import sys, json, time, numpy as np
+from fractions import Fraction
+from scipy.optimize import minimize
+from pysat.solvers import Cadical153
+
+def body(spec):
+    spec = spec.replace('+S', ''); frame = spec.endswith('+F'); spec = spec[:-2] if frame else spec
+    if spec.startswith('EQ:') or spec.startswith('TRI:'):
+        f = spec.split(':'); r = float(Fraction(f[1])); R = np.sqrt(r)
+        ang = [0.0, 120.0, 240.0] if f[0] == 'EQ' else [0.0, float(f[2]), float(f[2]) + float(f[3])]
+        P = np.array([[R * np.cos(np.radians(a)), R * np.sin(np.radians(a)), 0, 0] for a in ang]); cuts = []
+    else:
+        J = json.load(open(spec)); r = float(J['r']); P = np.array(J['P'], float); cuts = [list(map(float, c)) for c in J.get('cuts', [])]
+    if frame: cuts += [[0, 0, 1, 0, 0.5], [0, 0, 0, 1, 0.5]]
+    return r, P, np.array(cuts, float).reshape(-1, 5)
+
+if __name__ == '__main__':
+    spec, t = sys.argv[1], float(sys.argv[2]); MAXPTS, seed, outp = int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
+    NC = int(sys.argv[6]) if len(sys.argv) > 6 else 20000; NSEED = int(sys.argv[7]) if len(sys.argv) > 7 else 300
+    rng = np.random.default_rng(seed); r, P, CU = body(spec); R = np.sqrt(r); SPH = '+S' in spec
+    assert max(np.linalg.norm(P[i] - P[j]) for i in range(len(P)) for j in range(i)) <= 1 + 1e-12
+    def feas(x): return np.r_[r - x @ x, 1 - ((P - x) ** 2).sum(1), CU[:, 4] - CU[:, :4] @ x]
+    def inside(x): return feas(x).min() >= -1e-12
+    def ray(d):                                     # boundary point of Omega in the unit directions d (rows)
+        s = np.full(len(d), R)
+        for p in P:
+            dp = d @ p; s = np.minimum(s, dp + np.sqrt(dp * dp + 1 - p @ p))
+        for c in CU:
+            dn = d @ c[:4]; pos = dn > 1e-12; s[pos] = np.minimum(s[pos], c[4] / dn[pos])
+        return d * s[:, None] * (1 - 1e-12)
+    if SPH:                                         # sphere part: directions whose sphere point is feasible
+        L = []
+        while sum(len(x) for x in L) < NC:
+            d = rng.normal(size=(20 * NC, 4)); d /= np.linalg.norm(d, axis=1, keepdims=True); y = R * d
+            ok = (((y[:, None, :] - P[None]) ** 2).sum(-1) <= 1).all(1) & (y @ CU[:, :4].T <= CU[:, 4]).all(1)
+            L.append(y[ok])
+        CAND = np.vstack(L)[:NC]; ray = lambda dd: R * dd
+    else:
+        d = rng.normal(size=(NC, 4)); d /= np.linalg.norm(d, axis=1, keepdims=True); CAND = ray(d)
+    poles = ray(np.array([[0, 0, 1, 0], [0, 0, -1, 0], [0, 0, 0, 1], [0, 0, 0, -1.0]]))
+    if SPH: poles = poles[[inside(p) for p in poles]]
+    S = np.vstack([P, poles, CAND[rng.choice(NC, NSEED, replace=False)]])
+    DC = np.zeros((NC, MAXPTS + 1), np.float32)       # candidate-to-S distances (columns appended)
+    sol = Cadical153(); V = lambda i, c: 5 * i + c + 1; sym = [False]
+    def add_vertex(i):
+        x = S[i]; sol.add_clause([V(i, c) for c in range(5)])
+        DC[:, i] = np.sqrt(((CAND - x) ** 2).sum(1))
+        if i == 0: return 0
+        dd = np.sqrt(((S[:i] - x) ** 2).sum(1)); far = dd >= t
+        if i < len(P) and t <= 1 + 1e-12: far |= dd >= 1 - 1e-9   # exact unit contact pairs (float noise) are far at t <= 1
+        nb = np.flatnonzero(far)
+        for j in nb.tolist():
+            for c in range(5): sol.add_clause([-V(i, c), -V(j, c)])
+        if len(nb) and not sym[0]: sol.add_clause([V(int(nb[0]), 0)]); sol.add_clause([V(i, 1)]); sym[0] = True
+        return len(nb)
+    nE = sum(add_vertex(i) for i in range(len(S)))
+    def model(N):
+        if not sol.solve(): return None
+        mm = set(l for l in sol.get_model() if l > 0); col = np.array([next(c for c in range(5) if V(i, c) in mm) for i in range(N)])
+        for c in range(5):                          # every class non-empty (recolour a vertex of a class of size >= 2)
+            if not (col == c).any():
+                k = np.bincount(col, minlength=5).argmax(); col[np.flatnonzero(col == k)[0]] = c
+        return col
+    def gval_cand(N, col):
+        G = np.full(NC, np.inf, np.float32)
+        for k in range(5): G = np.minimum(G, DC[:, :N][:, col == k].max(1))
+        return G
+    def gval(x, N, col):
+        dd = np.sqrt(((S[:N] - x) ** 2).sum(1)); return min(dd[col == k].max() for k in range(5))
+    def kill(N, col):
+        G = gval_cand(N, col); order = np.argsort(-G)[:15]; best = (float(G[order[0]]), CAND[order[0]].copy())
+        for o in order:
+            x = CAND[o].copy(); gx = float(G[o])
+            for it in range(2):
+                dd = np.sqrt(((x - S[:N]) ** 2).sum(1)); wit = [np.flatnonzero(col == k)[np.argmax(dd[col == k])] for k in range(5)]
+                cons = [{'type': 'ineq', 'fun': lambda z: feas(z[:4])}] + ([{'type': 'eq', 'fun': lambda z: z[:4] @ z[:4] - r}] if SPH else []) + [
+                        {'type': 'ineq', 'fun': lambda z, wit=wit: ((z[:4] - S[wit]) ** 2).sum(1) - z[4] ** 2}]
+                res = minimize(lambda z: -z[4], np.r_[x, gx], constraints=cons, method='SLSQP', options={'maxiter': 300, 'ftol': 1e-13})
+                y = res.x[:4]
+                if SPH: y = y * (R / np.linalg.norm(y)) * (1 - 1e-13)
+                if inside(y):
+                    gy = gval(y, N, col)
+                    if gy > best[0]: best = (gy, y.copy())
+                    x, gx = y, gy
+        return best
+    def greedy(N, col):
+        M = np.stack([DC[:, :N][:, col == k].max(1) for k in range(5)], 1)
+        G = M.min(1); order = np.argsort(-G)
+        for o in order.tolist():
+            ok = np.flatnonzero(M[o] < t)
+            if len(ok) == 0: return CAND[o].copy()
+            k = ok[np.argmin(M[o, ok])]
+            M[:, k] = np.maximum(M[:, k], np.sqrt(((CAND - CAND[o]) ** 2).sum(1)).astype(np.float32))
+        return None
+    t0 = time.time(); res = 'MAXPTS'; N = len(S); S = np.vstack([S, np.zeros((MAXPTS + 1 - N, 4))]); col = None
+    while N < MAXPTS:
+        col = model(N)
+        if col is None: res = 'UNSAT'; break
+        g, x = kill(N, col)
+        if g < t:
+            x = greedy(N, col)
+            if x is None: res = 'STALL'; print(json.dumps({'event': 'stall', 'N': N, 'best_g': round(g, 5)}), flush=True); break
+            g = -1.0
+        S[N] = x; nE += add_vertex(N); N += 1
+        if N % 50 == 0:
+            print(json.dumps({'N': N, 'farE': nE, 'g': round(g, 4), 'sec': round(time.time() - t0, 1)}), flush=True)
+        if N % 500 == 0: np.save(outp + '_S.npy', S[:N])
+    out = {'body': spec, 'r': r, 't': t, 'result': res, 'N': N, 'farE': nE, 'sec': round(time.time() - t0, 1)}
+    print(json.dumps(out), flush=True); np.save(outp + '_S.npy', S[:N])
+    if res == 'STALL': np.save(outp + '_col.npy', col)

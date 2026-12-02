@@ -1,0 +1,1 @@
+bash Borsuk/agents/p7cert/aws_powscan.sh Borsuk/agents/p7cert/aws/powscan2.jsonl 2500 25 9 '0.3795 0.23 0' '0.3795 0.25 0' '0.3795 0.27 0' '0.3793 0.23 0' '0.3793 0.25 0' '0.3793 0.27 0' '0.3791 0.23 0' '0.3791 0.25 0' '0.3791 0.27 0'

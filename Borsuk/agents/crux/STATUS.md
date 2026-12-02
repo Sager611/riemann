@@ -1,22 +1,19 @@
 WORKING
-2026-12-02 02:22 UTC (date -u)
-PAIR with cex4: regime R5 = five contacts, r ∈ (3/8, 0.384] (PAIR.md, AGREED).
-PREDICTION (falsifiable): on R5 every configuration is split with margin ≥ 1 % by (A) power cells or (B) a frame cap rule (facet cap /
-merged-pair cap), with an explicit switch. STOPPING TRIGGER: one R5 configuration where (A) and (B) both reach ≥ 1, surviving three
-rule modifications (≤ 3 h) ⇒ stop, hand it to cex4 (pair/). Trigger status: not reached — (A) any power weights fail on the split
-apex F2 at r ≤ 0.3753 (1.006), but (B) merged-pair cap handles F2 there (0.983); three-region switch under test (AWS p8).
-Results (numerical unless marked):
-1. R5 ≥ 0.3795: power cells with weights affine in the squared edges, w_a = 0.25·Σ_b(1 − |p_a − p_b|²): adversary max 0.979 (0.3795),
-   0.975 (0.38), 0.961 (0.382); 0.989 at 0.379. Handed to p7cert for vertex-method certification (HANDOFF_p7cert.md; p7cert's own
-   pow_adv.py uses the same rule).
-2. R5 near 3/8: power diagrams of the contacts (ANY weights) fail on F2 at r = 0.3752 (best 1.006, all five cells equal) ⇒ rules
-   must use the frame there; merged-pair cap ≤ 0.988 when the two lightest contacts are ≤ 0.3 apart.
-3. Type 4 (four contacts): cap rule survives for r ≥ 0.368 (0.978 at 0.375).
-4. Crux (type 3, r = 1/3): β₅(Ω₃^frame) ∈ [0.99, 1.0] on samples (UNSAT at 0.99 on 10–13k samples, COL at 1.0 on 25k) — option (ii)
-   'β₅ > 1' is not supported; the obstruction sits on the circumsphere (three half-2-spheres H_k). Knowing Q = disc of radius ½
-   still leaves ≥ 0.97. One diameter-1 set blocks 24 random apex-0 fans (greedy adversary).
-Running (AWS): R5 three-region switch (p8); core minimisation + kissat of the 0.99 UNSAT sets (core1) for an exact certificate
-β₅(Ω₃^frame) ≥ 0.99; denser 0.995 runs (x1).
-Files: crux_adv.py, crux_adv5.py, crux_powopt.py, crux_beta2/3.py, crux_core.py, crux_rationalize.py, crux_cert.py, crux_mfan.py,
-ucirc*.py, col_struct.py, notes.md, PAIR.md, HANDOFF_p7cert.md, pair/, out/, aws/.
-Next: finish the R5 switch; certificate of the crux lower bound; then a K-adapted (contact-set) fan rule at the crux.
+2026-12-02 03:21 UTC (date -u)
+PROVED (certified + refereed; T4_note.md): Theorem T4 — every compact K ⊂ ℝ⁴ of diameter 1 with circumradius² r ≥ 0.369 that has
+four contacts with the circumcentre o in their convex hull splits into 5 parts of diameter < 1: deep cap {⟨x − o, n⟩ ≤ −7/32} plus
+the four contact cylinders above it (n = unit normal of the contact 3-space, signed so that K ⊂ {⟨x − o, n⟩ ≤ ½}). Certificate:
+t4vert.c (vertex reduction over the defect simplex conv{0, D e_k}, D = 1653/16384 ≥ d₄(0.369) = 12/119; interval dual bounds,
+fail-closed), 23,440 direction patches, 2 min 43 s. Referees: reviewer 1 (≈03:10 UTC) two gaps (NaN fail-open, inexact decimal C)
+→ fixed; fresh reviewer 2 (≈03:19 UTC) NO GAPS (review/T4_review_1.md, _2.md). Sharp to ≈0.0015 (rule fails at r ≈ 0.3685).
+PAIR with cex4 on R5 = five contacts, r ∈ (3/8, 0.384] (PAIR.md, AGREED). Prediction/trigger unchanged (rules (A) power, (B) frame
+cap); trigger not reached: (A) any power weights fail on the split apex F2 at r ≤ 0.3753, (B) merged-pair cap handles F2 (0.983).
+Numerical results: R5 ≥ 0.3795 by power cells with weights 0.25·(defect degree) (handed to p7cert, HANDOFF_p7cert.md); type-3 crux
+outer body β₅(sample) ∈ [0.99, 1.0] (obstruction on the circumsphere; option (ii) 'β₅ > 1' not supported); type 4 cap rule
+numerically down to 0.3685 (now proved from 0.369).
+Files: T4_note.md, t4vert.c (+bin/), cert/ (t4_0.369.in/.out, test run), review/, t4_vertex_check.py, t4_random_check.py, crux_adv*.py,
+crux_powopt.py, crux_beta2/3.py, notes.md, PAIR.md, HANDOFF_p7cert.md.
+Suggested TREE line: P17 (new) — four-contact case: deep-cap + contact-cylinder rule, PROVED for r ≥ 0.369 (certificate t4vert.c,
+vertex reduction over the defect simplex; refereed); numerically sharp (fails below ≈0.3685).
+Next: extend the vertex method to rule parameters affine in the defects (per-vertex cap level / Voronoi shifts) to push type 4
+below 0.369; R5 near 3/8 needs frame rules (nonlinear in the defects).

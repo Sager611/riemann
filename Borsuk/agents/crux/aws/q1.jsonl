@@ -15,3 +15,8 @@
 {"inst": "Borsuk/agents/crux/out/inst_q_reul.json", "nsamples": 7476, "thr": 0.95, "res": "COL", "n": 2202}
 {"inst": "Borsuk/agents/crux/out/inst_q_r056_p30.json", "nsamples": 7490, "thr": 0.95, "res": "COL", "n": 2424}
 {"inst": "Borsuk/agents/crux/out/inst_q_r056_p270.json", "nsamples": 7489, "thr": 0.95, "res": "COL", "n": 2438}
+{"inst": "Borsuk/agents/crux/out/inst_q_r054_p270.json", "nsamples": 7485, "thr": 0.97, "res": "COL", "n": 2725}
+{"inst": "Borsuk/agents/crux/out/inst_q_r054_p30.json", "nsamples": 7487, "thr": 0.97, "res": "COL", "n": 2780}
+{"inst": "Borsuk/agents/crux/out/inst_q_r052_p270.json", "nsamples": 7484, "thr": 0.97, "res": "COL", "n": 2832}
+{"inst": "Borsuk/agents/crux/out/inst_q_d050.json", "nsamples": 7492, "thr": 0.99, "res": "COL", "n": 2932}
+{"inst": "Borsuk/agents/crux/out/inst_q_r052_p30.json", "nsamples": 7483, "thr": 0.97, "res": "COL", "n": 2816}

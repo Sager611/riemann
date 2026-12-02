@@ -23,6 +23,7 @@ Adrian approved parallel agents for 48 h, until **2026-12-03 22:00 UTC**.
 
 ## Rules
 - **Where to write.** Only in Borsuk/agents/<name>/ (code, notes, results). Never edit TREE.md, NOGO.md, STATUS.md, PROGRESS.md, rounds/, dims/, notes/ or README.md: the orchestrator integrates your results. Never commit or push; the orchestrator commits.
+- **File sizes.** DRAT/CNF/LRAT, .npy/.npz and Lean build outputs are gitignored (Borsuk/agents/.gitignore). Keep committed files under 5 MB; regenerate big proofs with a script.
 - **Your STATUS.md** (Borsuk/agents/<name>/STATUS.md):
   - First line exactly one of WORKING, DONE, BLOCKED.
   - Then: UTC time (from `date -u`); current claim; best results with their status; files; next step.

@@ -1,0 +1,61 @@
+==> Borsuk/agents/p7cert/aws/pw_3795_-1.log <==
+powlean facet -1 nodes 0 leaves 0 fails 0 worst -inf
+
+==> Borsuk/agents/p7cert/aws/pw_3795_0.log <==
+FAIL patch [-1.         -0.99145508 -0.98071289 -0.98999023] 0.000244140625 0
+
+==> Borsuk/agents/p7cert/aws/pw_3795_1.log <==
+FAIL patch [ 1.         -0.9831543  -0.97729492 -0.98754883] 0.000244140625 0
+
+==> Borsuk/agents/p7cert/aws/pw_3795_2.log <==
+FAIL patch [-0.9855957  -1.         -0.97387695 -0.99633789] 0.000244140625 1
+
+==> Borsuk/agents/p7cert/aws/pw_3795_3.log <==
+FAIL patch [-0.98120117  1.         -0.97094727 -0.98657227] 0.000244140625 1
+
+==> Borsuk/agents/p7cert/aws/pw_3795_4.log <==
+FAIL patch [-0.98022461 -0.99145508 -1.         -0.99145508] 0.000244140625 2
+
+==> Borsuk/agents/p7cert/aws/pw_3795_5.log <==
+FAIL patch [-0.9777832  -0.97241211  1.         -0.98950195] 0.000244140625 2
+
+==> Borsuk/agents/p7cert/aws/pw_3795_6.log <==
+FAIL patch [-0.97094727 -0.99389648 -0.98510742 -1.        ] 0.000244140625 3
+
+==> Borsuk/agents/p7cert/aws/pw_3795_7.log <==
+FAIL patch [-0.97631836 -0.9699707  -0.98657227  1.        ] 0.000244140625 3
+==> Borsuk/agents/p7cert/aws/powcheck_3795_-1.out <==
+    assert sorted(seen) == list(range(8)), 'facets missing'
+AssertionError: facets missing
+
+==> Borsuk/agents/p7cert/aws/powcheck_3795_0.out <==
+    assert ONLY in seen, 'facet absent'
+AssertionError: facet absent
+
+==> Borsuk/agents/p7cert/aws/powcheck_3795_1.out <==
+    assert ONLY in seen, 'facet absent'
+AssertionError: facet absent
+
+==> Borsuk/agents/p7cert/aws/powcheck_3795_2.out <==
+    assert ONLY in seen, 'facet absent'
+AssertionError: facet absent
+
+==> Borsuk/agents/p7cert/aws/powcheck_3795_3.out <==
+    assert ONLY in seen, 'facet absent'
+AssertionError: facet absent
+
+==> Borsuk/agents/p7cert/aws/powcheck_3795_4.out <==
+    assert ONLY in seen, 'facet absent'
+AssertionError: facet absent
+
+==> Borsuk/agents/p7cert/aws/powcheck_3795_5.out <==
+    assert ONLY in seen, 'facet absent'
+AssertionError: facet absent
+
+==> Borsuk/agents/p7cert/aws/powcheck_3795_6.out <==
+    assert ONLY in seen, 'facet absent'
+AssertionError: facet absent
+
+==> Borsuk/agents/p7cert/aws/powcheck_3795_7.out <==
+    assert ONLY in seen, 'facet absent'
+AssertionError: facet absent

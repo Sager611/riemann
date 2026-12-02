@@ -1,0 +1,39 @@
+
+/-! ## Identity test -/
+namespace P7Chk
+open P7Red
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 0 in
+theorem key_identity (E : M4 ℝ) (hE : ∀ j l, E.get j l = E.get l j) (F : Facet ℝ) (σ : V3 ℝ)
+    (d0 : V4 ℝ) (m : Mult ℝ) (n : ℝ) (δ : Fin 3 → ℝ) :
+    let z : Fin 4 → ℝ := fun j => δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j
+    let P1 := maskV (lcRad F σ) m.nu1
+    let P2 := maskV (lcRad F σ) m.nu2
+    Gb E.get (fun j => d0.get j + z j) (fun j => m.nu1.get j - (1 - P1.get j) * z j) m.th1.get +
+      Gb E.get (fun j => -(d0.get j + z j)) (fun j => m.nu2.get j + (1 - P2.get j) * z j) m.th2.get -
+      qf E.get (fun j => d0.get j / n) (fun j => d0.get j + z j)
+    = lcA E d0 m n + (δ 0 * F.c0.dot (lcG E F σ d0 m n) + δ 1 * F.c1.dot (lcG E F σ d0 m n) +
+        δ 2 * F.c2.dot (lcG E F σ d0 m n)) +
+      (δ 0 * δ 0 * F.c0.dot (lcQ E F σ m F.c0) + δ 0 * δ 1 * F.c0.dot (lcQ E F σ m F.c1) +
+        δ 0 * δ 2 * F.c0.dot (lcQ E F σ m F.c2) +
+       (δ 1 * δ 0 * F.c1.dot (lcQ E F σ m F.c0) + δ 1 * δ 1 * F.c1.dot (lcQ E F σ m F.c1) +
+        δ 1 * δ 2 * F.c1.dot (lcQ E F σ m F.c2)) +
+       (δ 2 * δ 0 * F.c2.dot (lcQ E F σ m F.c0) + δ 2 * δ 1 * F.c2.dot (lcQ E F σ m F.c1) +
+        δ 2 * δ 2 * F.c2.dot (lcQ E F σ m F.c2))) := by
+  intro z P1 P2
+  have h10 := hE 1 0
+  have h20 := hE 2 0
+  have h30 := hE 3 0
+  have h21 := hE 2 1
+  have h31 := hE 3 1
+  have h32 := hE 3 2
+  simp only [M4.get, M4.row, V4.get] at h10 h20 h30 h21 h31 h32
+  simp only [lcA, lcG, lcQ, Qmul, lcW1, lcW2, Gb, qf, z, Fin.sum_univ_four, M4.get, M4.row, V4.get, V4.dot,
+    V4.sum, V4.add, V4.sub, V4.smul, V4.hmul, V4.neg, M4.mulV, M4.diag]
+  rw [h10, h20, h30, h21, h31, h32]
+  generalize m.th1.x0 + m.th1.x1 + m.th1.x2 + m.th1.x3 = S1
+  generalize m.th2.x0 + m.th2.x1 + m.th2.x2 + m.th2.x3 = S2
+  ring
+
+end P7Chk

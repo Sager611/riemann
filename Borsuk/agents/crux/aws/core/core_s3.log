@@ -1,0 +1,13 @@
+Exception in thread Thread-12:
+Traceback (most recent call last):
+kept 3890 chunk 389 time 1677
+  File "/home/ec2-user/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/home/ec2-user/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/threading.py", line 1433, in run
+    self.function(*self.args, **self.kwargs)
+  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_core.py", line 26, in <lambda>
+    t = threading.Timer(tl, lambda: s.interrupt()); t.start(); ok = s.solve_limited(expect_interrupt=True); t.cancel(); s.delete()
+                                    ^^^^^^^^^^^^^
+  File "/home/ec2-user/venv/lib/python3.12/site-packages/pysat/solvers.py", line 2419, in interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.

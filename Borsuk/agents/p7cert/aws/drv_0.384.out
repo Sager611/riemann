@@ -80,3 +80,5 @@ gen done: nodes 165143 {'fund': 1893, 'r': 52739, 'cert': 15250, 'split_proxy': 
 gen done: nodes 190523 {'fund': 1893, 'r': 57137, 'cert': 17030, 'split_proxy': 114463, 'split_fail': 0} patches 93817632 next 38404 elapsed 8911
 gen done: nodes 228927 {'fund': 2965, 'r': 70927, 'cert': 19423, 'split_proxy': 135612, 'split_fail': 0} patches 103166832 next 42298 elapsed 9787
 gen done: nodes 271225 {'fund': 3360, 'r': 86558, 'cert': 22484, 'split_proxy': 158823, 'split_fail': 0} patches 115122128 next 46422 elapsed 10903
+gen done: nodes 317647 {'fund': 3574, 'r': 92471, 'cert': 25975, 'split_proxy': 195627, 'split_fail': 0} patches 128740064 next 73608 elapsed 12174
+gen done: nodes 391255 {'fund': 3623, 'r': 107083, 'cert': 29328, 'split_proxy': 251221, 'split_fail': 0} patches 141846976 next 111188 elapsed 13421

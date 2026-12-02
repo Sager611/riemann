@@ -1,6 +1,6 @@
 # cex4 — Theorem E: virtual-edge colouring of finite sets in ℝ⁴ (non-spherical edge-plane lemma)
 
-Status: **proved** — fresh reviewer 2026-12-02 ≈02:25 UTC (statement and full proof inline): LEMMA 2′ NO GAPS, THEOREM E NO GAPS, OVERALL COMPLETE. Numerical checks: lemma2_adv.py, lemma2_2d.py (adversaries), thmE_test.py.
+Status: **proved** — fresh reviewer 2026-12-02 ≈02:20 UTC (statement and full proof inline): LEMMA 2′ NO GAPS, THEOREM E NO GAPS, OVERALL COMPLETE. Numerical checks: lemma2_adv.py, lemma2_2d.py (adversaries), thmE_test.py.
 
 ## Lemma 2′ (edge-plane projection, non-spherical)
 Let c ∈ ℝ⁴, r ∈ (1/4, 1/2], p, q ∈ ℝ⁴ with |p − c|² = |q − c|² = r and |p − q| = 1; m = (p + q)/2;
@@ -60,3 +60,26 @@ nonzero vectors in one half-open quarter make an angle < 90°. ∎
   116°, 118°, 122°, 126° (120 points each), on a 10-point strongly self-dual set (ssd_4_10_1, r = 0.359), and on a 7-point
   crux configuration; none found (penalty ≈ 5·10⁻¹², i.e. only degenerate/real edges) on the 10-point set with minimum
   degree 5 at θ = 108° (ssd_4_10_10, r = 0.382): "tight" sets, where every candidate edge is blocked, are the residue.
+
+## Corollary E1 (finite free contact neighbourhoods)
+Let X ⊂ ℝ⁴ be finite with all pairwise distances ≤ 1 and χ(G(X)) ≥ 6. Let B(o, √r) be a closed ball containing X with
+r ∈ (¼, ½], and let p ∈ X with |p − o|² = r such that no other point of X lies on the line through o and p. Then
+  F_p := {q ∈ ℝ⁴ : |q − o|² = r, |q − p| = 1, |q − x| ≤ 1 for all x ∈ X}
+is a finite set.
+*Proof.* Suppose F_p is infinite; then F_p \ X is infinite. For q ∈ F_p, the vectors p − o and q − o are linearly
+independent: both have length √r, q ≠ p, and q = 2o − p would give |q − p| = 2√r > 1. Call q bad if some
+x ∈ X \ {p} lies in the plane o + span(p − o, q − o). For such x, x − o and p − o are independent (x is not on the line
+op), so span(p − o, q − o) = span(p − o, x − o) =: W_x and q ∈ o + W_x. In the 2-plane o + W_x the circles
+|q − o| = √r and |q − p| = 1 (distinct centres) meet in at most two points; so each x gives at most two bad q, and
+there are finitely many bad q. Pick q ∈ F_p \ X not bad. Theorem E applies with c = o: |p − q| = 1, p, q ∈ S(o, √r),
+q ∉ X; (a) |x − p| ≤ 1 (pairwise distances ≤ 1, p ∈ X) and |x − q| ≤ 1 (q ∈ F_p); (b) X ⊂ B(o, √r); (c) q is not bad.
+So χ(G(X)) ≤ 5, a contradiction. ∎
+*Remarks.* (1) Every neighbour of p on the sphere S(o, √r) lies in F_p, so F_p ⊇ N(p) ∩ S(o, √r); the corollary says the
+region of the 2-sphere Σ_p = S(o, √r) ∩ S(p, 1) left free by the balls B(x, 1) has no interior and no arcs: all its points are
+isolated. (2) Each B(x, 1) ∩ Σ_p is a closed cap of Σ_p containing at least a closed hemisphere of Σ_p when |x − o|² ≤ r (the
+centre of Σ_p is o − ((½ − r)/r)(p − o) and ⟨x − o, p − o⟩ ≤ r), so the complementary open caps are at most open hemispheres
+and the points of X must cover Σ_p up to finitely many points with such caps. (3) The line hypothesis excludes only points x = o + λ(p − o), x ≠ p. Such an x lies in every plane through o and p, so it
+breaks Theorem E's condition (c) for every q unless x ∈ B°(m, ½) (e.g. x = (o + p)/2 has |x − m|² = r/4 < ¼ and joins colour 5).
+Open note: a counterexample with χ ≥ 6 is "totally tight": no configuration (c, r, p, q) satisfying all hypotheses of Theorem E.
+Status: **proved** — fresh reviewer 2026-12-02 ≈03:38 UTC: COROLLARY E1 NO GAPS; Remarks (1), (2) correct; Remark (3) corrected
+as above (collinear points inside B°(m, ½) are harmless).

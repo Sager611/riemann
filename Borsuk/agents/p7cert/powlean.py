@@ -1,8 +1,9 @@
 """Generator of corner-form certificates for P7Pow(r0, beta): power cells, weights w_a = beta*D_a, D_a = sum_{b != a} (1 - |p_a - p_b|^2).
 Cell of p_0 in a-coordinates: a_j >= c_j(s) = beta (D_{j+1}(s) - D_0(s))/2, |x - p_j| <= 1 (j = 0..4).  Floating point, NOT trusted:
 the output is verified exactly by powlean_check.py.  Format: LEAN_CERT.md section 5.
-Usage: powlean.py R0NUM R0DEN BNUM BDEN DNUM DEXP FACET OUT [MINH_LOG2]   (FACET k = 0..7 <-> ax = k//2, sg = -1 if k%2 == 0 else 1;
-FACET -1 writes only the header)."""
+Usage: powlean.py R0NUM R0DEN BNUM BDEN DNUM DEXP FACET OUT [MINH_LOG2] [SYM]   (FACET k = 0..7 <-> ax = k//2, sg = -1 if k%2 == 0
+else 1; FACET -1 writes only the header (SYM = 1 adds the line 'SYM 1': only the facets with sg = -1 are required)).
+Rules: B, Q (multipliers at the centre, nu adapting on zm), M (multipliers at the 8 corners, LEAN_CERT.md section 4)."""
 import sys, numpy as np
 from fractions import Fraction as F
 from scipy.optimize import minimize
@@ -39,6 +40,7 @@ def Fz(z, d):
         J[:, off:off+4] = gw - CV; J[:, off+4:off+8] = -2*gw + (1 - dQ)[:, None]; J[:, off+8] = 1 - dQ
     out -= np.sqrt(np.einsum('i,vij,j->v', d, EV, d))
     return out, J
+ZINIT = np.r_[[0.05]*4, [0.1]*4, 0.1, [0.05]*4, [0.1]*4, 0.1, 0.0]
 A2 = np.zeros((2, 19)); A2[0, 4:9] = 1; A2[1, 13:18] = 1
 BND = [(0, None)] * 18 + [(None, None)]
 def minimax(d, z0):
@@ -50,19 +52,36 @@ def minimax(d, z0):
     cons = [{'type': 'ineq', 'fun': lambda z: z[18] - FF(z)[0], 'jac': lambda z: np.c_[-FF(z)[1][:, :18], np.ones(NV)]},
             {'type': 'ineq', 'fun': lambda z: A2 @ z - 1e-7, 'jac': lambda z: A2}]
     z0 = z0.copy(); z0[18] = Fz(z0, d)[0].max()
-    res = minimize(lambda z: z[18], z0, jac=lambda z: np.eye(19)[18], method='SLSQP', bounds=BND, constraints=cons,
-                   options={'maxiter': 300, 'ftol': 1e-13})
-    z = np.maximum(res.x, 0); z[18] = Fz(z, d)[0].max()
-    return z
+    best = None
+    for start in (z0, ZINIT):
+        s0 = start.copy(); s0[18] = Fz(s0, d)[0].max()
+        res = minimize(lambda z: z[18], s0, jac=lambda z: np.eye(19)[18], method='SLSQP', bounds=BND, constraints=cons,
+                       options={'maxiter': 400, 'ftol': 1e-13})
+        z = np.maximum(res.x, 0)
+        if z[4:9].sum() <= 0: z[8] = 1e-7
+        if z[13:18].sum() <= 0: z[17] = 1e-7
+        z[18] = Fz(z, d)[0].max()
+        if best is None or z[18] < best[18]: best = z
+        if res.success and best[18] < 0: break
+    return best
 def rnd(v): return np.maximum(np.round(np.asarray(v) * 2**SC), 0).astype(np.int64)
 def G_Q(rule, X, X0):
     zm, nu0, th, t00 = rule
     nu = nu0[None, :] - zm[None, :] * (X - X0[None, :]); w = X + nu - 2*th[None, :]; Tp = th.sum() + t00
-    if Tp <= 0 or nu.min() < 1e-12: return None
+    if Tp <= 0 or (zm.any() and nu[:, zm > 0].min() < 1e-12): return None   # non-adapting nu = nu0 >= 0 exactly (dyadic)
     quad = np.einsum('ci,vij,cj->cv', w, EV, w)
     return quad/(4*Tp) + (w @ EPS.T)/2 - nu @ CV.T + th.sum() + t00
+def G_M(ms, X):
+    out = np.empty((8, NV))
+    for c in range(8):
+        nu, th, t00 = ms[c]
+        g = G_Q((np.zeros(4), nu, th, t00), X[c:c+1], X[c])
+        if g is None: return None
+        out[c] = g[0]
+    return out
 def G_B(X): return np.maximum(X[:, None, :]*CV[None, :, :], X[:, None, :]/2).sum(-1)
-nleaf = 0; nnode = 0; worst = -np.inf; fails = 0
+nleaf = 0; nnode = 0; worst = -np.inf; fails = 0; NRULE = {'B': 0, 'Q': 0, 'M': 0}
+SYM = len(a) > 10 and a[10] == '1'; USE_M = True
 def patch(v0, h, ax, z0, out, depth):
     global nleaf, nnode, worst, fails
     nnode += 1
@@ -93,8 +112,28 @@ def patch(v0, h, ax, z0, out, depth):
                 vm = viol.max()
                 if best is None or vm < best[0]: best = (vm, rp, rm)
         if best[0] < -1e-9:
-            nleaf += 1; worst = max(worst, best[0])
+            nleaf += 1; worst = max(worst, best[0]); NRULE[best[1][0]] += 1; NRULE[best[2][0]] += 1
             out.append(' L ' + fmt(best[1]) + ' ' + fmt(best[2])); return
+        if USE_M:
+            zc = [minimax(X[c], z) for c in range(8)]
+            mcand = []
+            for side, XX in ((0, X), (1, -X)):
+                off = 9*side; ms = []; msi = []
+                for c in range(8):
+                    nu0 = rnd(zc[c][off:off+4]); th = rnd(zc[c][off+4:off+8]); t00 = rnd([zc[c][off+8]])[0]
+                    if th.sum() + t00 == 0: t00 = 1
+                    ms.append((nu0 / 2.0**SC, th / 2.0**SC, t00 / 2.0**SC)); msi.append((nu0, th, t00))
+                gm_ = G_M(ms, XX)
+                mcand.append([(('M', msi), gm_)] if gm_ is not None else [])
+            for rp, gp in mcand[0] + cand[0]:
+                for rm, gm in mcand[1] + cand[1]:
+                    if rp[0] != 'M' and rm[0] != 'M': continue
+                    viol = ((gp + gm) * np.sqrt(n)[None, :] - m) / m
+                    vm = viol.max()
+                    if vm < best[0]: best = (vm, rp, rm)
+            if best[0] < -1e-9:
+                nleaf += 1; worst = max(worst, best[0]); NRULE[best[1][0]] += 1; NRULE[best[2][0]] += 1
+                out.append(' L ' + fmt(best[1]) + ' ' + fmt(best[2])); return
     if h / 2 < MINH:
         fails += 1; nleaf += 1; out.append(' L B B'); print('FAIL patch', v0, h, ax, file=sys.stderr); return
     out.append(' N')
@@ -104,16 +143,17 @@ def patch(v0, h, ax, z0, out, depth):
         patch(v, h/2, ax, z, out, depth + 1)
 def fmt(r):
     if r[0] == 'B': return 'B'
+    if r[0] == 'M': return 'M ' + ' '.join('%s %s %d' % (' '.join(str(int(x)) for x in nu), ' '.join(str(int(x)) for x in th), int(t00)) for nu, th, t00 in r[1])
     _, zm, nu0, th, t00 = r
     return 'Q %d %s %s %d' % (zm, ' '.join(str(int(x)) for x in nu0), ' '.join(str(int(x)) for x in th), int(t00))
 with open(OUT, 'w') as f:
     if FACET < 0:
         f.write('P7POW 1\nR0 %d %d\nBETA %d %d\nD %s %s\nSCALE %d\nT %s\n' % (r0.numerator, r0.denominator, beta.numerator, beta.denominator,
-                a[5], a[6], SC, ' '.join(str(int(x)) for x in Tint.flatten())))
+                a[5], a[6], SC, ' '.join(str(int(x)) for x in Tint.flatten())) + ('SYM 1\n' if SYM else ''))
     else:
         ax, sg = FACET // 2, (-1 if FACET % 2 == 0 else 1)
         v0 = np.zeros(4); v0[ax] = sg; out = []
         z0 = np.r_[[0.05]*4, [0.1]*4, 0.1, [0.05]*4, [0.1]*4, 0.1, 0.0]
         patch(v0, 1.0, ax, z0, out, 0)
         f.write('FACET %d %d\n' % (ax, sg)); f.write('\n'.join(out) + '\n')
-print('powlean facet', FACET, 'nodes', nnode, 'leaves', nleaf, 'fails', fails, 'worst', worst)
+print('powlean facet', FACET, 'nodes', nnode, 'leaves', nleaf, 'fails', fails, 'worst', worst, 'rules', NRULE)

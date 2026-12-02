@@ -18,3 +18,9 @@ cell CAP face ax 0 sg -1: ok, patches 1816, fails 0, worst -7.06915e-06
 cell CAP face ax 0 sg +1: ok, patches 1816, fails 0, worst -7.06915e-06
 cell CAP face ax 1 sg -1: ok, patches 2328, fails 0, worst -7.06915e-06
 cell CAP face ax 1 sg +1: ok, patches 2328, fails 0, worst -7.06915e-06
+cell CAP face ax 2 sg -1: ok, patches 2840, fails 0, worst -2.10969e-06
+cell CAP face ax 2 sg +1: ok, patches 2840, fails 0, worst -2.10969e-06
+cell CAP face ax 3 sg -1: ok, patches 72, fails 0, worst -2.10969e-06
+cell CAP face ax 3 sg +1: ok, patches 72, fails 0, worst -2.10969e-06
+test: 205260 samples, max(true Phi - certified bound) = -2.394e-03, max true Phi = -0.005497 (diam - 1 scale)
+ALL OK  total patches 23440

@@ -1,0 +1,13 @@
+{"start": 0, "fans": 1, "min_pair": 1.0083}
+{"start": 0, "fans": 2, "min_pair": 1.0083}
+{"start": 0, "fans": 3, "min_pair": 1.0083}
+{"start": 0, "fans": 4, "min_pair": 1.00414}
+{"start": 0, "fans": 5, "min_pair": 0.99174}
+{"start": 1, "fans": 1, "min_pair": 1.0083}
+{"start": 1, "fans": 2, "min_pair": 1.0083}
+{"start": 1, "fans": 3, "min_pair": 1.0083}
+{"start": 1, "fans": 4, "min_pair": 1.00337}
+{"start": 1, "fans": 5, "min_pair": 1.00337}
+{"start": 1, "fans": 6, "min_pair": 0.9997}
+{"r": 0.305, "M": 30, "apex": 0.0, "seed": 5, "best_fans_blocked": 5, "note": "greedy; blocked = min pair >= 1"}
+memcap: peak 75 MB, rc 0, 6 s

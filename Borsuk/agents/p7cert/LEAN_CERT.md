@@ -1,44 +1,61 @@
-# LEAN_CERT — P7Cell(r₀) as a finite exact check (agent p7cert, for agent lean4)
+# LEAN_CERT — P7Cell and P7Pow as finite exact checks (agent p7cert, for agent lean4)
 
-Target: lean4's `P7Cell r₀` (Borsuk4Obligations.lean): for p : Fin 5 → E, w, o, r with dist(p a, o)² = r, dist(p a, p b) ≤ 1, w > 0, Σ w = 1, Σ w a • p a = o, r₀ ≤ r: every `contactCell p i` has diameter < 1, where `contactCell p i = {x | ∀ j, dist x (p i) ≤ dist x (p j) ∧ dist x (p j) ≤ 1}` (Borsuk4Obligations.lean): closed (finite intersection of closed sets), bounded, contains p i (so nonempty), hence compact.
-Certificates: **lean_cert_0.3914.txt** (r₀ = 1957/5000; 2,444 leaves; 225 KB; exact check OK) and **lean_cert_0.38305.txt** (r₀ = 7661/20000; 21,106 leaves; ≈ 2 MB; exact check: lean_check_0.38305.out). Exact reference checker: **p7lean_check.py** (Fractions only; prints CERTIFICATE OK). Generator: p7lean.c. Reviews: §4.
+**Certificates (unified format P7POW, rules B/Q/M, `SYM 1`; exact checker powlean_check.py, Fractions only; generator powlean.py, untrusted):**
 
-## 1. Proof, step by step (index i = 0; other i: apply to p ∘ (0 i), all hypotheses are permutation invariant)
-Pairs PR = (0,1),(0,2),(0,3),(0,4),(1,2),(1,3),(1,4),(2,3),(2,4),(3,4); q_k = dist(p a, p b)², s_k = 1 − q_k ∈ [0,1] for PR[k] = (a,b).
-E(s) ∈ ℝ⁴ˣ⁴ (affine in s with rational coefficients; rational at the vertices): E_jj = q_{0,j+1}, E_jk = (q_{0,j+1} + q_{0,k+1} − q_{j+1,k+1})/2 (j ≠ k), affine in s; ε(s) = diag E(s). Vertices s_0 = 0, s_k = D·e_k (k = 1..10).
-- **S1 (Jung identity).** r = Σ_{a<b} w_a w_b q_ab. [Expand ‖Σ_a w_a (p_a − o)‖² = 0 using ⟨p_a − o, p_b − o⟩ = r − q_ab/2.]
-- **S2 (total defect).** Σ_k s_k ≤ D. [With c_k = w_a w_b and T = Σ s_k: r = Σ_k c_k − Σ_k c_k s_k ≤ (1 − Σw²)/2 − c_{k*} T for k* = argmin c. Polynomial inequality: for w in the simplex, pair (a,b), 0 ≤ T ≤ 1: (1 − Σw²)/2 − T w_a w_b ≤ (2 + T)/(5 + 3T); certificate: the gap equals ½|δ|² + T δ_a δ_b ≥ ½(1 − T)(δ_a² + δ_b²) ≥ 0 with δ = w − w*, w*_a = w*_b = 1/(5+3T), others (1+T)/(5+3T), Σδ = 0. For T ≥ 1 the left side is ≤ 3/8 < r₀. Then r₀ ≤ r gives T ≤ (2 − 5r₀)/(3r₀ − 1) ≤ D (check H1).]
-- **S3 (barycentric).** β_0 = 1 − Σs/D, β_k = s_k/D: β ≥ 0, Σβ = 1, s = Σ_v β_v s_v.
-- **S4 (Gram).** Gram(p_j − p_0)_{j=1..4} = E(s) = Σ_v β_v E(s_v) ≻ 0 (H2). So e_j = p_j − p_0 is a basis.
-- **S5 (coordinates).** x − p_0 = Σ γ_j e_{j+1}; a_j := (‖x − p_{j+1}‖² − ‖x − p_0‖²)/2 = ε_j/2 − (Eγ)_j. On the cell (by its definition): 0 ≤ a_j ≤ ½ and ‖x − p_{j+1}‖² = γᵀEγ − 2(Eγ)_j + ε_j ≤ 1. ‖x − y‖² = (γ_x − γ_y)ᵀE(γ_x − γ_y).
-- **S6 (rule bounds = weak duality at the true s).** For x in the cell and a direction d at which the rule is valid: ⟨d, a(x)⟩ ≤ G_R(d; E(s)). B: from 0 ≤ a ≤ ½. Q, V (ν, θ ≥ 0, Θ = Σθ > 0, w = d + ν − 2θ): ⟨d,a⟩ ≤ ⟨d,a⟩ + Σν_j a_j + Σθ_j(1 − ‖x − p_{j+1}‖²) = −⟨Ew, γ⟩ − Θ γᵀEγ + ⟨w, ε⟩/2 + Θ ≤ wᵀEw/(4Θ) + ⟨w, ε⟩/2 + Θ (the difference is Θ (γ + w/(2Θ))ᵀE(γ + w/(2Θ)) ≥ 0).
-- **S7 (affine interpolation).** G_R(d; E(s)) = Σ_v β_v G_R(d; E(s_v)) (G_R is affine in (E, ε) for fixed d; B is constant).
-- **S8 (concavity).** √(dᵀE(s)d) ≥ Σ_v β_v √(dᵀE(s_v)d).
-- **S9 (leaf lemma; this is what the certificate checks).** For a leaf (centre v₀, half-width h, facet axis ax), every x = T(v₀ + δ) with δ_ax = 0, |δ_i| ≤ h, and every vertex v: both rules are valid at ±x and G_{R+}(x; v) + G_{R−}(−x; v) < √(xᵀE(s_v)x). [Validity is linear in x, so the 8 corners suffice. F_v(δ) = G_{R+}(x) + G_{R−}(−x) − ⟨d₀,x⟩_{E_v}/√(d₀ᵀE_v d₀) (d₀ = Tv₀) is convex in δ (Q: convex quadratic since E_v ≻ 0; V: linear; B: convex), so its maximum is at a corner, where the check gives F_v < 0. Cauchy–Schwarz: ⟨d₀,x⟩_{E_v}/‖d₀‖_{E_v} ≤ ‖x‖_{E_v}.]
-- **S10 (covering).** The leaves of the 8 facet trees (closed boxes) cover ∂[−1,1]⁴; T is invertible (H3).
-- **S11 (conclusion).** For x ≠ y in the cell let d = γ_y − γ_x. Then ⟨d, a_x − a_y⟩ = dᵀEd = ‖x − y‖² and √(dᵀEd) = ‖x − y‖. Write T⁻¹d = λu, λ = ‖T⁻¹d‖_∞ > 0, u in a leaf, x' = Tu. By S6, S7, S9, S8: ‖x − y‖² = λ(⟨x',a_x⟩ + ⟨−x',a_y⟩) ≤ λ Σ_v β_v (G⁺_v(x') + G⁻_v(−x')) < λ Σ_v β_v ‖x'‖_{E(s_v)} ≤ λ‖x'‖_{E(s)} = ‖x − y‖. So ‖x − y‖ < 1; the cell is compact, so its diameter is attained and < 1. ∎
+| file | statement | r₀ | β | leaves | size | exact check |
+|---|---|---|---|---|---|---|
+| cell_cert_0.3914.txt | P7Cell r₀ | 1957/5000 | 0 | 249 | 103 KB | OK |
+| cell_cert_0.38302.txt | P7Cell r₀ | 19151/50000 | 0 | 5,849 | 1.25 MB | OK |
+| pow_cert_0.3795.txt | P7Pow(r₀, β) | 759/2000 | 1/4 | 5,436 | 2.17 MB | OK |
 
-## 2. Rules (direction x of one side; x₀ = that side's direction at the leaf centre: +Tv₀ or −Tv₀)
-- **B**: G = ½ Σ_j max(x_j, 0). Always valid.
-- **Q zm ν⁰ θ**: ν_j = ν⁰_j − [j ∈ zm](x_j − x₀_j); valid iff ν ≥ 0, θ ≥ 0, Θ = Σθ > 0; G = wᵀE_v w/(4Θ) + ⟨w, ε_v⟩/2 + Θ, w = x + ν − 2θ.
-- **V sm zm g** (sm, zm partition {0,1,2,3}, sm ≠ ∅): g_S = Σ_{j∈sm} g_j, require 1 − g_S > 0; Θ = Σ_{j∈sm} x_j / (2(1 − g_S)) > 0; θ_j = (x_j + 2Θg_j)/2 ≥ 0 (j ∈ sm); ν_j = −x_j − 2Θg_j ≥ 0 (j ∈ zm). Then w = −2Θg identically and G = Θ(1 + gᵀE_v g − ⟨g, ε_v⟩).
+Legacy: lean_cert_0.3914.txt (format P7CERT 1, rules B/Q/V, 8 facets, 2,444 leaves, checker p7lean_check.py: OK). Exact checks: aws/pmcheck_*.out (K = −1 structure, K = 0, 2, 4, 6 facets).
 
-## 3. File format (whitespace-separated tokens; all numbers are integers)
+**Targets.** Hypotheses of lean4's `P7Cell r₀`: p : Fin 5 → E, w, o, r with dist(p a, o)² = r, dist(p a, p b) ≤ 1, w > 0, Σw = 1, Σ w a • p a = o, r₀ ≤ r.
+- P7Cell r₀: every `contactCell p i = {x | ∀ j, dist x (p i) ≤ dist x (p j) ∧ dist x (p j) ≤ 1}` has diameter < 1.
+- P7Pow(r₀, β): with D_a = Σ_{b≠a}(1 − dist(p a, p b)²), w_a = β·D_a, every `powerCell p i = {x | ∀ j, ‖x − p i‖² − w_i ≤ ‖x − p j‖² − w_j ∧ dist x (p j) ≤ 1}` has diameter < 1. β = 0 gives contactCell (squares are monotone), so P7Cell r₀ = P7Pow(r₀, 0). The cells are closed and bounded (compact); if empty, diam = 0. They cover ⋂_j B(p_j, 1) ⊇ K (x lies in the cell of argmin_a ‖x − p_a‖² − w_a), so P7Pow(r₀, β) ⇒ Splits K for r ≥ r₀.
+
+## 1. Proof (cell index 0; other i: apply to p ∘ (0 i), hypotheses and D_a are permutation invariant)
+PR = (0,1),(0,2),(0,3),(0,4),(1,2),(1,3),(1,4),(2,3),(2,4),(3,4); q_k = dist(p a, p b)², s_k = 1 − q_k ∈ [0,1] for PR[k] = (a,b).
+E(s) ∈ ℝ⁴ˣ⁴: E_jj = q_{0,j+1}, E_jk = (q_{0,j+1} + q_{0,k+1} − q_{j+1,k+1})/2; ε(s) = diag E(s); D_a(s) = Σ_{k ∋ a} s_k; c_j(s) = β(D_{j+1}(s) − D_0(s))/2. All affine in s with rational coefficients. Vertices s_0 = 0, s_k = D·e_k (k = 1..10).
+- **S1 (Jung).** r = Σ_{a<b} w_a w_b q_ab [expand ‖Σ_a w_a(p_a − o)‖² = 0 with ⟨p_a − o, p_b − o⟩ = r − q_ab/2].
+- **S2 (total defect).** Σ_k s_k ≤ D. [c_k = w_a w_b, T = Σs_k: r ≤ (1 − Σw²)/2 − c_{k*}T, k* = argmin c. For w in the simplex, 0 ≤ T ≤ 1: (1 − Σw²)/2 − T w_a w_b ≤ (2+T)/(5+3T), gap = ½|δ|² + Tδ_aδ_b ≥ ½(1 − T)(δ_a² + δ_b²) ≥ 0, δ = w − w*, w*_a = w*_b = 1/(5+3T), others (1+T)/(5+3T). T ≥ 1 gives r ≤ 3/8 < r₀. So T ≤ (2 − 5r₀)/(3r₀ − 1) ≤ D (H1).]
+- **S3.** β_0 = 1 − Σs/D, β_k = s_k/D: β ≥ 0, Σβ = 1, s = Σ_v β_v s_v.
+- **S4.** Gram(p_j − p_0)_{j=1..4} = E(s) = Σ_v β_v E(s_v) ≻ 0 (H2); e_j = p_j − p_0 is a basis.
+- **S5.** x − p_0 = Σγ_j e_{j+1}; a_j := (‖x − p_{j+1}‖² − ‖x − p_0‖²)/2 = ε_j/2 − (Eγ)_j. On the cell: c_j ≤ a_j ≤ ½, ‖x − p_0‖² = γᵀEγ ≤ 1, ‖x − p_{j+1}‖² = γᵀEγ − 2(Eγ)_j + ε_j ≤ 1. ‖x − y‖² = (γ_x − γ_y)ᵀE(γ_x − γ_y).
+- **S6 (weak duality).** Multipliers ν, θ ∈ ℝ⁴₊, θ₀₀ ≥ 0, Θ′ = Σθ + θ₀₀ > 0, w = x + ν − 2θ: ⟨x,a⟩ ≤ ⟨x,a⟩ + Σν_j(a_j − c_j) + Σθ_j(1 − ‖x − p_{j+1}‖²) + θ₀₀(1 − ‖x − p_0‖²) = ⟨w,ε⟩/2 − ⟨Ew,γ⟩ − Θ′γᵀEγ − ⟨ν,c⟩ + Θ′ ≤ G_Q := wᵀEw/(4Θ′) + ⟨w,ε⟩/2 − ⟨ν,c⟩ + Θ′ (gap Θ′(γ + w/(2Θ′))ᵀE(γ + w/(2Θ′)) ≥ 0). Also ⟨x,a⟩ ≤ G_B := Σ_j max(x_j c_j, x_j/2).
+- **S7 (vertex interpolation).** For fixed x and multipliers, G_Q is affine in (E, ε, c), hence in s: G_Q(s) = Σ_v β_v G_Q(s_v). G_B is convex in s: G_B(s) ≤ Σ_v β_v G_B(s_v).
+- **S8.** √(xᵀE(s)x) ≥ Σ_v β_v √(xᵀE(s_v)x) (concavity).
+- **S9 (leaf lemma; checked by the certificate).** Leaf: centre v₀, half-width h, facet axis ax; u = v₀ + Σ_q t_q h e_{f_q}, t ∈ [−1,1]³; x(u) = Tu; d₀ = Tv₀. Weights μ_c(u) = Π_q(1 + σ_q(c)t_q)/2 ≥ 0 (σ_q(c) = ±1 by bit q of c): Σμ_c = 1, Σμ_c corner_c = u, x(u) = Σμ_c x_c. Each rule's bound at u is ≤ Σ_c μ_c (its bound at corner c): Q (ν affine in x, θ fixed) and B are convex in x with validity affine in x; M uses m(u) = Σμ_c m_c, and G_Q is jointly convex in (x, m) on Θ′ > 0 (perspective of a convex quadratic). Hence F_v(u) := G⁺_v(x(u)) + G⁻_v(−x(u)) − ⟨d₀,x(u)⟩_{E_v}/‖d₀‖_{E_v} ≤ Σ_c μ_c F_v(corner c) < 0 by the corner check, and Cauchy–Schwarz gives ⟨d₀,x⟩_{E_v}/‖d₀‖_{E_v} ≤ ‖x‖_{E_v}.
+- **S10 (covering).** The leaves (closed boxes) of the facet trees cover the facets; with `SYM 1` only facets (ax, −1): every u ≠ 0 has u/‖u‖_∞ or −u/‖u‖_∞ in one, and S11 may swap x, y. T invertible (H3).
+- **S11.** For x ≠ y in the cell, d = γ_y − γ_x: ⟨d, a_x − a_y⟩ = dᵀEd = ‖x − y‖². T⁻¹d = λu (λ = ‖T⁻¹d‖_∞ > 0, u in a leaf, swapping x, y if needed), x′ = Tu: ‖x − y‖² = λ(⟨x′,a_x⟩ + ⟨−x′,a_y⟩) ≤ λΣ_vβ_v(G⁺_v(x′) + G⁻_v(−x′)) < λΣ_vβ_v‖x′‖_{E(s_v)} ≤ λ‖x′‖_{E(s)} = ‖x − y‖ (S6, S7, S9, S8; multipliers fixed at u). So ‖x − y‖ < 1; compactness gives diam < 1. ∎
+
+## 2. Rules (x = direction of one side; x₀ = that side's direction at the leaf centre, +Tv₀ or −Tv₀)
+- **B**: G = Σ_j max(x_j c_{v,j}, x_j/2). Always valid.
+- **Q zm ν⁰ θ θ₀₀**: ν = ν⁰ − Π_zm(x − x₀) (bit j of zm: ν_j adapts); valid iff ν ≥ 0, θ ≥ 0, θ₀₀ ≥ 0, Θ′ > 0; G = G_Q.
+- **M** m_0 … m_7 (m_c = (ν_c, θ_c, θ₀₀_c), one per corner): valid iff each m_c ≥ 0 and Θ′_c > 0; at corner c, G = G_Q with multipliers m_c.
+- Legacy V (P7CERT 1 only): V sm zm g: Θ = Σ_{j∈sm} x_j/(2(1 − g_S)) > 0, θ_j = (x_j + 2Θg_j)/2 ≥ 0 (j ∈ sm), ν_j = −x_j − 2Θg_j ≥ 0 (j ∈ zm), G = Θ(1 + gᵀE_v g − ⟨g, ε_v⟩); β = 0 and no θ₀₀.
+
+## 3. Format P7POW (whitespace-separated integer tokens)
 ```
-P7CERT 1
-R0 n d                    r0 = n/d
-D N e                     D = N / 2^e   (vertices 0 and D e_k)
-SCALE k                   rule numbers and T entries are integers / 2^k
-T t11 t12 ... t44         T (row-major), / 2^k
-FACET ax sg  <tree>       8 times (ax ∈ 0..3, sg ∈ {−1, 1}); root = facet {v_ax = sg, |v_i| ≤ 1}: centre sg·e_ax, half-width 1
-tree := N tree×8 | L rule rule        (L: rule for +x, then rule for −x)
-rule := B | Q zm n1 n2 n3 n4 t1 t2 t3 t4 | V sm zm g1 g2 g3 g4
+P7POW 1
+R0 n d                 r0 = n/d
+BETA n d               beta = n/d (0 1 for contact cells)
+D N e                  D = N / 2^e   (vertices 0 and D e_k)
+SCALE k                rule numbers and T entries are integers / 2^k
+T t11 t12 ... t44      T row-major / 2^k
+SYM 1                  optional: exactly the 4 facets with sg = -1 follow
+FACET ax sg <tree>     root: centre sg·e_ax, half-width 1
+tree := N tree×8 | L rule rule          (rule for +x, then for −x)
+rule := B | Q zm n1 n2 n3 n4 t1 t2 t3 t4 t00 | M (n1 n2 n3 n4 t1 t2 t3 t4 t00)×8   (corners c = 0..7)
 ```
-Children of a node (centre c, half-width h): for a = 0..7, centre c + Σ_{q=0..2} (bit q of a ? +h/2 : −h/2)·e_{f_q}, half-width h/2, where f_0 < f_1 < f_2 are the free coordinates (≠ ax).
-**Checks:** H1: 3/8 < r0 < 2/5 and D ≥ (2 − 5r0)/(3r0 − 1). H2: E(s_v) ≻ 0 for the 11 vertices (exact LDLᵀ). H3: det T ≠ 0. Per leaf, per corner c (8), per vertex v (11): x = T v_c, d₀ = T v₀; G⁺ = G_{R+}(x), G⁻ = G_{R−}(−x) valid; L = G⁺ + G⁻, n = d₀ᵀE_v d₀, m = d₀ᵀE_v x; require m > 0 and (L ≤ 0 or L²·n < m²). Size: ≈ 2,444 × 8 × 11 ≈ 2.2·10⁵ corner checks, each ≈ 100 rational operations (p7lean_check.py: 2.5 CPU-minutes).
+Children of (centre c, half-width h): a = 0..7, centre c + Σ_{q=0..2}(bit q of a ? +h/2 : −h/2)e_{f_q}, half-width h/2; f_0 < f_1 < f_2 the free coordinates. Corner c of a leaf: bit q of c chooses ±h along f_q.
+Legacy P7CERT 1: no BETA (β = 0), no SYM (8 facets), rules B | Q zm n1..n4 t1..t4 (θ₀₀ = 0) | V sm zm g1..g4.
+**Checks.** H1: 3/8 < r0 < 2/5, D ≥ (2 − 5r0)/(3r0 − 1). H2: E(s_v) ≻ 0, 11 vertices (exact LDLᵀ). H3: det T ≠ 0. Per leaf, corner c, vertex v: x = Tu_c, d₀ = Tv₀, both rules valid, L = G⁺_v(x) + G⁻_v(−x), n = d₀ᵀE_v d₀, m = d₀ᵀE_v x; require m > 0 and (L ≤ 0 or L²n < m²). Cost: leaves × 88 corner checks (pow_cert_0.3795: 4.8·10⁵ checks, ≈ 1 CPU-hour in Python Fractions).
 
-## 4. Status and reviews
-- S1–S5, S6 (Lemma D), S7–S8 and the vertex reduction (Lemma S + Lemma V: convexity in s, 11 vertices): reviewers NO GAPS (2026-12-01 ≈23:58; 2026-12-02 01:10 UTC, fresh reviewer on the vertex method).
-- S9 in this corner form (Cauchy–Schwarz + convexity in δ, exact rational check, rules B/Q/V as in §2): fresh reviewer 2026-12-02 ≈02:24 UTC NO GAPS.
-- lean_cert_0.3914.txt: generated by p7lean.c (interval arithmetic), verified exactly by p7lean_check.py: CERTIFICATE OK (2,444 leaves, 7 min).
-- lean_cert_0.38305.txt: generated (21,106 leaves, 15 min); exact check running (lean_check_0.38305.out).
+## 4. Numerics behind the certificates
+Vertex method for power cells (powvert.py; shared multipliers over the 11 vertices, worst direction after 2,500 samples + 25 refinements), β = ¼: r₀ = 0.3795 → −0.0044, 0.3793 → −0.0016, 0.3791 → +0.0014 (fails); β = 0.27: 0.3793 → −0.00002. The circumball is not needed (identical values with and without). Direct primal check at the F2 vertex (r₀ = 0.3795, β = ¼): cell diameters 0.953/0.979 (crux's adversary: 0.979).
+
+## 5. Reviews
+- Lemmas S + V (vertex reduction): NO GAPS (2026-12-01 ≈23:58; 2026-12-02 01:10 UTC).
+- Corner lemma (S9, Q/B/V): NO GAPS (02:24 UTC). Whole chain S1–S11 → P7Cell (β = 0): GAPS only for the missing contactCell definition (added), then fresh reviewer NO GAPS (03:35 UTC).
+- Power cells (S5–S7 with c(s), θ₀₀, rule B with c, covering, SYM): NO GAPS (03:45 UTC). Rule M (multilinear weights, joint convexity) + unified checker (β = 0): NO GAPS (03:51 UTC).

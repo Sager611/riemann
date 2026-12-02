@@ -1,0 +1,1 @@
+bash Borsuk/agents/crux/aws_drat.sh

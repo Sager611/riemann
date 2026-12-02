@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-12-02 03:17
+UTC: 2026-12-02 04:00
 Node: n = 4 middle band r ∈ [0.3, 0.38305) (Mid4 ∧ Mid5; crux + cex4 paired), Lean P7Cell (lean4 + p7cert); spherical window (115.61°, 131.81°) (sph); n = 5–7 graph barriers (graph); audit of P7 (simplex8)
-Last round: R074 (P7 audited; Mid4 lemmas; Lean split)
+Last round: R075 (T4; power cells to 0.3795; Lean P7 reduction half)
 Next: seven Orca agents until 2026-12-03 22:00 UTC (rules agents/COMMON.md, watchdog code/agent_watchdog.py): p7cert (P7 certified, box budget), crux + cex4 (paired on one n = 4 contact regime: rule versus obstruction), sph (capped, DONE ≈03:00), graph (non-topological, simplex-free critical graphs; rank feasibility), simplex8 (now auditor of the R070 barriers), lean4 (Lean proof of Lemma REG; n = 4 dependency map). AWS: borsuk-n8 box for agent jobs only. Review every 4 h (code/review_reminder.sh, wall-clock).
 
 ## Decisions

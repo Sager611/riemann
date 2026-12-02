@@ -1,0 +1,4 @@
+core size 1550
+core size 1550
+core size 1550
+{"r2": "37503902665849/100000000000000", "r2_float": 0.37503902665849, "T2": "47044863/50000000", "T": 0.9699985876278377, "N_all": 1914, "N_core": 1550, "far_edges_core": 367519, "kissat_rc": 20, "drat_trim": ["s VERIFIED"]}

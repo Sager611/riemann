@@ -1,5 +1,8 @@
 """Exact checker for P7Pow certificates (power cells, LEAN_CERT.md section 5).  Fractions only.
-Usage: powlean_check.py CERT.txt [FACETINDEX]   (FACETINDEX: check only that facet tree; default all, requires all 8)."""
+Rules: B, Q (centre multipliers, nu adapting on zm), M (multipliers given at the 8 corners).  Optional header line 'SYM 1':
+only the 4 facets with sg = -1 are present/required.
+Usage: powlean_check.py CERT.txt [K]   (no K: full check; K = 0..7: leaves of facet K only; K = -1: structure only (H1-H3, syntax,
+all 8 facets).  Full verdict = (K = -1 OK) and (K = 0..7 OK), or the run without K)."""
 import sys
 from fractions import Fraction as F
 PR = [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]
@@ -13,6 +16,9 @@ assert nxt() == 'BETA'; beta = F(int(nxt()), int(nxt()))
 assert nxt() == 'D'; Dn = int(nxt()); De = int(nxt()); D = F(Dn, 2 ** De)
 assert nxt() == 'SCALE'; K = int(nxt()); S = F(1, 2 ** K)
 assert nxt() == 'T'; T = [[F(int(nxt())) * S for j in range(4)] for i in range(4)]
+SYM = False
+if toks[pos] == 'SYM': nxt(); assert nxt() == '1'; SYM = True   # only facets with sg = -1 required (d <-> -d symmetry)
+NEED = [0, 2, 4, 6] if SYM else list(range(8))
 assert F(3, 8) < r0 < F(2, 5), 'H1: r0 out of range'
 assert D >= (2 - 5 * r0) / (3 * r0 - 1), 'H1: D below dmax'
 def Emat(s):
@@ -52,12 +58,20 @@ def read_rule():
     if t == 'Q':
         zm = int(nxt()); nu = [F(int(nxt())) * S for _ in range(4)]; th = [F(int(nxt())) * S for _ in range(4)]; t00 = F(int(nxt())) * S
         return ('Q', zm, nu, th, t00)
+    if t == 'M':
+        ms = []
+        for _ in range(8):
+            nu = [F(int(nxt())) * S for _ in range(4)]; th = [F(int(nxt())) * S for _ in range(4)]; t00 = F(int(nxt())) * S
+            ms.append((nu, th, t00))
+        return ('M', ms)
     raise ValueError('bad rule ' + t)
-def rule_G(R, x, x0, v):
+def rule_G(R, x, x0, v, cc):
     E = EV[v]; eps = EPS[v]; c = CV[v]
     if R[0] == 'B': return sum(max(x[j] * c[j], x[j] / 2) for j in range(4))
-    _, zm, nu0, th, t00 = R
-    nu = [nu0[j] - ((x[j] - x0[j]) if (zm >> j) & 1 else 0) for j in range(4)]
+    if R[0] == 'M': nu, th, t00 = R[1][cc]                    # multipliers given at corner cc
+    else:
+        _, zm, nu0, th, t00 = R
+        nu = [nu0[j] - ((x[j] - x0[j]) if (zm >> j) & 1 else 0) for j in range(4)]
     Th = sum(th); Tp = Th + t00
     if min(nu) < 0 or min(th) < 0 or t00 < 0 or Tp <= 0: return None
     w = [x[j] + nu[j] - 2 * th[j] for j in range(4)]
@@ -71,7 +85,7 @@ def leaf(v0, h, ax, Rp, Rm):
         for qq in range(3): vc[fr[qq]] += h if (cc >> qq) & 1 else -h
         x = mv(T, vc); mx = [-t for t in x]
         for v in range(11):
-            Gp = rule_G(Rp, x, d0, v); Gm = rule_G(Rm, mx, md0, v)
+            Gp = rule_G(Rp, x, d0, v, cc); Gm = rule_G(Rm, mx, md0, v, cc)
             assert Gp is not None and Gm is not None, ('invalid rule', v0, h, cc, v)
             L = Gp + Gm; n = qf(EV[v], d0, d0); m = qf(EV[v], d0, x)
             assert m > 0, ('m <= 0', v0, h, cc, v)
@@ -94,9 +108,11 @@ while pos < len(toks):
     assert nxt() == 'FACET'; ax = int(nxt()); sg = int(nxt()); assert sg in (-1, 1) and 0 <= ax < 4
     k = 2 * ax + (0 if sg == -1 else 1); seen.append(k); v0 = [F(0)] * 4; v0[ax] = F(sg)
     tree(v0, F(1), ax, ONLY is None or ONLY == k)
-if ONLY is None:
-    assert sorted(seen) == list(range(8)), 'facets missing'
-    print('CERTIFICATE OK (P7Pow): r0 =', r0, '=', float(r0), '; beta =', beta, '; D =', D, '; leaves', nleaf, '; 8 facets; exact')
+if ONLY is None or ONLY == -1:
+    assert sorted(seen) == NEED, 'facets missing or extra'
+if ONLY == -1: print('STRUCTURE OK (P7Pow): H1-H3, facets', NEED, 'syntax; r0 =', r0, '; beta =', beta, '; D =', D)
+elif ONLY is None:
+    print('CERTIFICATE OK (P7Pow): r0 =', r0, '=', float(r0), '; beta =', beta, '; D =', D, '; leaves', nleaf, '; facets', NEED, '; exact')
 else:
     assert ONLY in seen, 'facet absent'
     print('FACET', ONLY, 'OK: leaves', nleaf, '; r0 =', r0, '; beta =', beta)

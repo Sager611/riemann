@@ -1,0 +1,28 @@
+==> Borsuk/agents/p7cert/aws/pm_3795_-1.log <==
+powlean facet -1 nodes 0 leaves 0 fails 0 worst -inf rules {'B': 0, 'Q': 0, 'M': 0}
+
+==> Borsuk/agents/p7cert/aws/pm_3795_0.log <==
+powlean facet 0 nodes 817 leaves 715 fails 0 worst -1.6664302642614892e-05 rules {'B': 18, 'Q': 596, 'M': 816}
+
+==> Borsuk/agents/p7cert/aws/pm_3795_2.log <==
+powlean facet 2 nodes 1649 leaves 1443 fails 0 worst -6.870521591452998e-06 rules {'B': 8, 'Q': 1301, 'M': 1577}
+
+==> Borsuk/agents/p7cert/aws/pm_3795_4.log <==
+powlean facet 4 nodes 1785 leaves 1562 fails 0 worst -8.990648971127256e-06 rules {'B': 4, 'Q': 1318, 'M': 1802}
+
+==> Borsuk/agents/p7cert/aws/pm_3795_6.log <==
+powlean facet 6 nodes 1961 leaves 1716 fails 0 worst -4.76959299904827e-07 rules {'B': 4, 'Q': 1327, 'M': 2101}
+==> Borsuk/agents/p7cert/aws/pmcheck_3795_-1.out <==
+STRUCTURE OK (P7Pow): H1-H3, 8 facets, syntax; r0 = 759/2000 ; beta = 1/4 ; D = 203429497919/274877906944
+
+==> Borsuk/agents/p7cert/aws/pmcheck_3795_0.out <==
+FACET 0 OK: leaves 715 ; r0 = 759/2000 ; beta = 1/4
+
+==> Borsuk/agents/p7cert/aws/pmcheck_3795_2.out <==
+FACET 2 OK: leaves 1443 ; r0 = 759/2000 ; beta = 1/4
+
+==> Borsuk/agents/p7cert/aws/pmcheck_3795_4.out <==
+FACET 4 OK: leaves 1562 ; r0 = 759/2000 ; beta = 1/4
+
+==> Borsuk/agents/p7cert/aws/pmcheck_3795_6.out <==
+FACET 6 OK: leaves 1716 ; r0 = 759/2000 ; beta = 1/4

@@ -219,3 +219,272 @@
 {"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_40.npy", "N": 16, "theta": 113.6665, "E": 52, "n_virtual": 0}
 {"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_41.npy", "N": 16, "theta": 117.0261, "E": 49, "n_virtual": 0}
 {"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_42.npy", "N": 16, "theta": 114.9694, "E": 55, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_43.npy", "N": 16, "theta": 116.8094, "E": 60, "n_virtual": 10, "used_p": 5, "margin": 1.0642728365262144e-09, "B5": 4, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_44.npy", "N": 16, "theta": 117.1452, "E": 46, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_45.npy", "N": 16, "theta": 115.6321, "E": 55, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_46.npy", "N": 16, "theta": 116.439, "E": 45, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_48.npy", "N": 16, "theta": 116.3224, "E": 47, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_5.npy", "N": 16, "theta": 109.0475, "E": 67, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_50.npy", "N": 16, "theta": 117.907, "E": 42, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_51.npy", "N": 16, "theta": 113.973, "E": 52, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_52.npy", "N": 16, "theta": 114.8561, "E": 70, "n_virtual": 6, "used_p": 0, "margin": 3.924083280537616e-13, "B5": 3, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_53.npy", "N": 16, "theta": 117.7482, "E": 40, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_54.npy", "N": 16, "theta": 116.5834, "E": 46, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_56.npy", "N": 16, "theta": 115.2317, "E": 67, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_57.npy", "N": 16, "theta": 115.7299, "E": 49, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_58.npy", "N": 16, "theta": 116.1386, "E": 56, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_59.npy", "N": 16, "theta": 117.4038, "E": 44, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_6.npy", "N": 16, "theta": 115.9249, "E": 65, "n_virtual": 6, "used_p": 2, "margin": 4.0945580259688086e-12, "B5": 2, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_8.npy", "N": 16, "theta": 116.6152, "E": 49, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_16_9.npy", "N": 16, "theta": 116.5444, "E": 45, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_11.npy", "N": 18, "theta": 115.9422, "E": 72, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_15.npy", "N": 18, "theta": 116.9759, "E": 59, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_17.npy", "N": 18, "theta": 117.7176, "E": 58, "n_virtual": 2, "used_p": 4, "margin": 5.751898957129242e-12, "B5": 1, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_18.npy", "N": 18, "theta": 130.7588, "E": 44, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_2.npy", "N": 18, "theta": 118.1237, "E": 46, "n_virtual": 2, "used_p": 10, "margin": 1.0337064537679908e-11, "B5": 6, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_21.npy", "N": 18, "theta": 117.6216, "E": 53, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_23.npy", "N": 18, "theta": 117.7964, "E": 49, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_24.npy", "N": 18, "theta": 117.6758, "E": 49, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_25.npy", "N": 18, "theta": 115.4836, "E": 63, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_28.npy", "N": 18, "theta": 118.0501, "E": 52, "n_virtual": 2, "used_p": 7, "margin": 8.857081734703343e-12, "B5": 4, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_29.npy", "N": 18, "theta": 117.741, "E": 58, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_32.npy", "N": 18, "theta": 117.5709, "E": 54, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_33.npy", "N": 18, "theta": 117.837, "E": 49, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_36.npy", "N": 18, "theta": 117.7587, "E": 59, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_39.npy", "N": 18, "theta": 118.0285, "E": 51, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_40.npy", "N": 18, "theta": 115.2967, "E": 56, "n_virtual": 4, "used_p": 5, "margin": 1.1519157294692661e-09, "B5": 2, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_41.npy", "N": 18, "theta": 119.3809, "E": 49, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_42.npy", "N": 18, "theta": 115.7842, "E": 70, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_43.npy", "N": 18, "theta": 118.813, "E": 57, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_44.npy", "N": 18, "theta": 116.1134, "E": 62, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_45.npy", "N": 18, "theta": 116.0079, "E": 57, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_46.npy", "N": 18, "theta": 116.9622, "E": 62, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_47.npy", "N": 18, "theta": 117.5419, "E": 54, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_48.npy", "N": 18, "theta": 116.1176, "E": 58, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_5.npy", "N": 18, "theta": 115.0615, "E": 56, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_52.npy", "N": 18, "theta": 118.093, "E": 50, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_53.npy", "N": 18, "theta": 116.3909, "E": 53, "n_virtual": 1}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_56.npy", "N": 18, "theta": 116.854, "E": 66, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_58.npy", "N": 18, "theta": 116.2014, "E": 62, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_59.npy", "N": 18, "theta": 130.8552, "E": 43, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_60.npy", "N": 18, "theta": 131.537, "E": 43, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_7.npy", "N": 18, "theta": 116.3493, "E": 57, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_8.npy", "N": 18, "theta": 130.3572, "E": 45, "n_virtual": 2, "used_p": 7, "margin": 3.1795543975476903e-10, "B5": 3, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_18_9.npy", "N": 18, "theta": 117.5591, "E": 51, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_10.npy", "N": 20, "theta": 115.5943, "E": 69, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_12.npy", "N": 20, "theta": 119.6046, "E": 54, "n_virtual": 3, "used_p": 7, "margin": 1.9916068794145758e-11, "B5": 3, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_15.npy", "N": 20, "theta": 118.6441, "E": 59, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_17.npy", "N": 20, "theta": 117.6605, "E": 62, "n_virtual": 4, "used_p": 8, "margin": 4.652944696204031e-13, "B5": 3, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_18.npy", "N": 20, "theta": 131.7883, "E": 48, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_2.npy", "N": 20, "theta": 117.9437, "E": 53, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_23.npy", "N": 20, "theta": 117.4744, "E": 88, "n_virtual": 12, "used_p": 3, "margin": 7.405187574249794e-14, "B5": 5, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_25.npy", "N": 20, "theta": 115.9283, "E": 67, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_32.npy", "N": 20, "theta": 117.7838, "E": 69, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_33.npy", "N": 20, "theta": 117.3606, "E": 70, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_35.npy", "N": 20, "theta": 131.7991, "E": 48, "n_virtual": 3, "used_p": 5, "margin": 7.329215012674695e-11, "B5": 4, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_36.npy", "N": 20, "theta": 131.821, "E": 50, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_39.npy", "N": 20, "theta": 118.1741, "E": 65, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_40.npy", "N": 20, "theta": 114.9544, "E": 69, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_41.npy", "N": 20, "theta": 118.3403, "E": 57, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_42.npy", "N": 20, "theta": 118.7645, "E": 57, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_43.npy", "N": 20, "theta": 118.9896, "E": 69, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_45.npy", "N": 20, "theta": 119.1991, "E": 62, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_46.npy", "N": 20, "theta": 118.0282, "E": 61, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_49.npy", "N": 20, "theta": 118.2747, "E": 56, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_5.npy", "N": 20, "theta": 114.6275, "E": 70, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_50.npy", "N": 20, "theta": 116.3471, "E": 73, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_54.npy", "N": 20, "theta": 116.5003, "E": 81, "n_virtual": 3, "used_p": 7, "margin": 3.883005028626485e-12, "B5": 4, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_56.npy", "N": 20, "theta": 116.7287, "E": 73, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_58.npy", "N": 20, "theta": 118.9285, "E": 57, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_6.npy", "N": 20, "theta": 131.5554, "E": 54, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_60.npy", "N": 20, "theta": 130.9902, "E": 59, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_7.npy", "N": 20, "theta": 115.9976, "E": 68, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_20_8.npy", "N": 20, "theta": 130.5136, "E": 58, "n_virtual": 5, "used_p": 1, "margin": 2.2027601964680343e-11, "B5": 4, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_1.npy", "N": 22, "theta": 132.3625, "E": 55, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_10.npy", "N": 22, "theta": 115.4988, "E": 74, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_16.npy", "N": 22, "theta": 119.7187, "E": 63, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_17.npy", "N": 22, "theta": 117.8085, "E": 76, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_18.npy", "N": 22, "theta": 130.9224, "E": 65, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_19.npy", "N": 22, "theta": 132.0922, "E": 57, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_2.npy", "N": 22, "theta": 118.1738, "E": 79, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_21.npy", "N": 22, "theta": 131.3642, "E": 57, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_22.npy", "N": 22, "theta": 132.354, "E": 56, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_25.npy", "N": 22, "theta": 119.6146, "E": 62, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_27.npy", "N": 22, "theta": 131.1592, "E": 60, "n_virtual": 2, "used_p": 7, "margin": 3.518296765037121e-13, "B5": 2, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_30.npy", "N": 22, "theta": 131.8039, "E": 56, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_31.npy", "N": 22, "theta": 131.4004, "E": 57, "n_virtual": 3, "used_p": 12, "margin": 3.149702720861569e-13, "B5": 5, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_32.npy", "N": 22, "theta": 117.4616, "E": 69, "n_virtual": 5, "used_p": 0, "margin": 1.3946066523828904e-12, "B5": 6, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_37.npy", "N": 22, "theta": 117.0489, "E": 72, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_38.npy", "N": 22, "theta": 131.2557, "E": 61, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_40.npy", "N": 22, "theta": 117.7199, "E": 68, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_41.npy", "N": 22, "theta": 119.4128, "E": 64, "n_virtual": 5, "used_p": 1, "margin": 5.229150445984487e-14, "B5": 3, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_42.npy", "N": 22, "theta": 130.8487, "E": 61, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_43.npy", "N": 22, "theta": 119.2993, "E": 69, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_44.npy", "N": 22, "theta": 130.9647, "E": 61, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_46.npy", "N": 22, "theta": 118.9484, "E": 73, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_47.npy", "N": 22, "theta": 130.7028, "E": 69, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_48.npy", "N": 22, "theta": 117.7498, "E": 71, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_49.npy", "N": 22, "theta": 119.5807, "E": 59, "n_virtual": 3, "used_p": 3, "margin": 3.3292713030874665e-10, "B5": 4, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_5.npy", "N": 22, "theta": 115.0615, "E": 81, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_53.npy", "N": 22, "theta": 119.6854, "E": 65, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_56.npy", "N": 22, "theta": 117.2296, "E": 81, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_57.npy", "N": 22, "theta": 119.7228, "E": 68, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_60.npy", "N": 22, "theta": 131.2836, "E": 58, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_22_9.npy", "N": 22, "theta": 119.1795, "E": 68, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_13.npy", "N": 24, "theta": 132.9048, "E": 63, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_14.npy", "N": 24, "theta": 131.2028, "E": 66, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_16.npy", "N": 24, "theta": 132.8848, "E": 60, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_17.npy", "N": 24, "theta": 115.9953, "E": 104, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_23.npy", "N": 24, "theta": 119.3573, "E": 78, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_27.npy", "N": 24, "theta": 131.9558, "E": 63, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_29.npy", "N": 24, "theta": 131.8419, "E": 69, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_30.npy", "N": 24, "theta": 132.3475, "E": 59, "n_virtual": 3, "used_p": 9, "margin": 1.549582684390316e-10, "B5": 6, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_33.npy", "N": 24, "theta": 118.0893, "E": 83, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_36.npy", "N": 24, "theta": 119.5801, "E": 69, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_37.npy", "N": 24, "theta": 117.1481, "E": 85, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_38.npy", "N": 24, "theta": 132.3319, "E": 61, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_44.npy", "N": 24, "theta": 118.7829, "E": 79, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_46.npy", "N": 24, "theta": 118.8744, "E": 72, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_49.npy", "N": 24, "theta": 131.5016, "E": 64, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_52.npy", "N": 24, "theta": 130.5311, "E": 72, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_53.npy", "N": 24, "theta": 119.3473, "E": 82, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_54.npy", "N": 24, "theta": 131.3387, "E": 71, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_55.npy", "N": 24, "theta": 132.3184, "E": 61, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_57.npy", "N": 24, "theta": 130.3815, "E": 78, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_58.npy", "N": 24, "theta": 131.5724, "E": 68, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_59.npy", "N": 24, "theta": 132.1995, "E": 65, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_24_60.npy", "N": 24, "theta": 131.9976, "E": 69, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_25_10.npy", "N": 25, "theta": 117.8586, "E": 86, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_25_12.npy", "N": 25, "theta": 131.9245, "E": 71, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_25_4.npy", "N": 25, "theta": 117.9366, "E": 92, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_25_5.npy", "N": 25, "theta": 115.8383, "E": 103, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_25_8.npy", "N": 25, "theta": 131.2137, "E": 72, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_25_9.npy", "N": 25, "theta": 131.345, "E": 73, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_28_1.npy", "N": 28, "theta": 131.7948, "E": 78, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_28_10.npy", "N": 28, "theta": 119.1676, "E": 91, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_28_12.npy", "N": 28, "theta": 131.7729, "E": 79, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_28_2.npy", "N": 28, "theta": 132.6687, "E": 76, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_28_3.npy", "N": 28, "theta": 131.8405, "E": 97, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_28_5.npy", "N": 28, "theta": 116.7204, "E": 135, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_28_6.npy", "N": 28, "theta": 131.9014, "E": 89, "n_virtual": 2, "used_p": 16, "margin": 2.1673451922055165e-10, "B5": 5, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_28_7.npy", "N": 28, "theta": 131.6841, "E": 81, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_28_8.npy", "N": 28, "theta": 131.9574, "E": 79, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_28_9.npy", "N": 28, "theta": 131.8984, "E": 94, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_32_10.npy", "N": 32, "theta": 131.6576, "E": 115, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_32_11.npy", "N": 32, "theta": 133.2521, "E": 89, "n_virtual": 1}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_32_12.npy", "N": 32, "theta": 134.0282, "E": 89, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_32_3.npy", "N": 32, "theta": 133.0931, "E": 92, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_32_4.npy", "N": 32, "theta": 133.014, "E": 98, "n_virtual": 4, "used_p": 15, "margin": 1.6064927166326015e-13, "B5": 4, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_32_8.npy", "N": 32, "theta": 133.4239, "E": 94, "n_virtual": 2, "used_p": 30, "margin": 1.7519208306282508e-11, "B5": 11, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_36_1.npy", "N": 36, "theta": 134.7481, "E": 101, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_36_10.npy", "N": 36, "theta": 131.9475, "E": 118, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_36_11.npy", "N": 36, "theta": 133.9377, "E": 109, "n_virtual": 1, "used_p": 31, "margin": 4.977129819394577e-13, "B5": 10, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_36_12.npy", "N": 36, "theta": 132.584, "E": 144, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_36_2.npy", "N": 36, "theta": 135.0143, "E": 114, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_36_3.npy", "N": 36, "theta": 133.4052, "E": 125, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_36_4.npy", "N": 36, "theta": 134.0562, "E": 110, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_36_6.npy", "N": 36, "theta": 133.3389, "E": 131, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_36_9.npy", "N": 36, "theta": 135.1704, "E": 99, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_40_1.npy", "N": 40, "theta": 135.6126, "E": 128, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_40_11.npy", "N": 40, "theta": 137.5933, "E": 111, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_40_12.npy", "N": 40, "theta": 135.4045, "E": 116, "n_virtual": 2, "used_p": 12, "margin": 1.253230852427123e-11, "B5": 10, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_40_3.npy", "N": 40, "theta": 135.6396, "E": 123, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_40_4.npy", "N": 40, "theta": 134.5016, "E": 132, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_40_6.npy", "N": 40, "theta": 136.7931, "E": 110, "n_virtual": 4, "used_p": 2, "margin": 1.2712053631958042e-12, "B5": 10, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_40_9.npy", "N": 40, "theta": 135.4862, "E": 133, "n_virtual": 2, "used_p": 4, "margin": 8.344114288405535e-11, "B5": 11, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_5_1.npy", "N": 5, "theta": 104.4775, "E": 10, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_1.npy", "N": 6, "theta": 104.4775, "E": 14, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_10.npy", "N": 6, "theta": 88.1329, "E": 1, "n_virtual": 3, "used_p": 1, "margin": 0.6894633358301298, "B5": 3, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_11.npy", "N": 6, "theta": 75.3574, "E": 1, "n_virtual": 3, "used_p": 0, "margin": 0.5370719368845505, "B5": 1, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_12.npy", "N": 6, "theta": 84.7304, "E": 1, "n_virtual": 3, "used_p": 0, "margin": 0.5938915739283323, "B5": 2, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_2.npy", "N": 6, "theta": 84.9301, "E": 1, "n_virtual": 3, "used_p": 0, "margin": 0.5542957522646614, "B5": 2, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_3.npy", "N": 6, "theta": 85.8138, "E": 1, "n_virtual": 3, "used_p": 1, "margin": 0.14842845331632604, "B5": 3, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_4.npy", "N": 6, "theta": 11.6079, "E": 1, "n_virtual": 4, "used_p": 0, "margin": 0.006805209876304619, "B5": 4, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_5.npy", "N": 6, "theta": 72.171, "E": 1, "n_virtual": 5, "used_p": 0, "margin": 0.3744399867513538, "B5": 1, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_6.npy", "N": 6, "theta": 104.4775, "E": 14, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_7.npy", "N": 6, "theta": 104.4775, "E": 14, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_8.npy", "N": 6, "theta": 104.4775, "E": 14, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_6_9.npy", "N": 6, "theta": 77.5395, "E": 1, "n_virtual": 3, "used_p": 0, "margin": 0.23625043963665834, "B5": 3, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_1.npy", "N": 7, "theta": 108.0, "E": 16, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_10.npy", "N": 7, "theta": 88.1151, "E": 1, "n_virtual": 3, "used_p": 1, "margin": 0.689055300681475, "B5": 4, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_11.npy", "N": 7, "theta": 108.0, "E": 16, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_12.npy", "N": 7, "theta": 104.4775, "E": 19, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_2.npy", "N": 7, "theta": 104.4775, "E": 18, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_3.npy", "N": 7, "theta": 104.4775, "E": 19, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_4.npy", "N": 7, "theta": 108.0, "E": 16, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_5.npy", "N": 7, "theta": 104.4775, "E": 19, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_6.npy", "N": 7, "theta": 104.4775, "E": 19, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_7.npy", "N": 7, "theta": 108.0, "E": 16, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_8.npy", "N": 7, "theta": 104.4775, "E": 18, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_7_9.npy", "N": 7, "theta": 104.4775, "E": 19, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_1.npy", "N": 8, "theta": 113.8435, "E": 16, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_10.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_11.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_12.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_13.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_14.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_15.npy", "N": 8, "theta": 109.0475, "E": 19, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_16.npy", "N": 8, "theta": 109.0475, "E": 19, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_17.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_18.npy", "N": 8, "theta": 104.4775, "E": 24, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_19.npy", "N": 8, "theta": 109.0475, "E": 19, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_2.npy", "N": 8, "theta": 109.0475, "E": 19, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_20.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_21.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_22.npy", "N": 8, "theta": 104.4775, "E": 24, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_23.npy", "N": 8, "theta": 109.0475, "E": 19, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_24.npy", "N": 8, "theta": 114.1879, "E": 16, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_25.npy", "N": 8, "theta": 113.6532, "E": 16, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_26.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_27.npy", "N": 8, "theta": 104.4775, "E": 22, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_28.npy", "N": 8, "theta": 104.4775, "E": 22, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_29.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_3.npy", "N": 8, "theta": 114.1685, "E": 17, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_30.npy", "N": 8, "theta": 114.0919, "E": 17, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_31.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_32.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_33.npy", "N": 8, "theta": 109.0475, "E": 19, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_34.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_35.npy", "N": 8, "theta": 114.0118, "E": 17, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_36.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_37.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_38.npy", "N": 8, "theta": 108.0, "E": 22, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_39.npy", "N": 8, "theta": 108.0, "E": 22, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_4.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_40.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_41.npy", "N": 8, "theta": 113.8288, "E": 16, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_42.npy", "N": 8, "theta": 80.3847, "E": 1, "n_virtual": 3, "used_p": 0, "margin": 0.37116245258579483, "B5": 5, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_43.npy", "N": 8, "theta": 108.0, "E": 22, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_44.npy", "N": 8, "theta": 109.0475, "E": 19, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_45.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_46.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_47.npy", "N": 8, "theta": 113.9716, "E": 16, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_48.npy", "N": 8, "theta": 109.0475, "E": 19, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_49.npy", "N": 8, "theta": 104.4775, "E": 25, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_5.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_50.npy", "N": 8, "theta": 104.4775, "E": 24, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_52.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_53.npy", "N": 8, "theta": 108.0, "E": 22, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_54.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_55.npy", "N": 8, "theta": 114.0053, "E": 16, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_56.npy", "N": 8, "theta": 114.1515, "E": 16, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_57.npy", "N": 8, "theta": 109.0475, "E": 19, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_58.npy", "N": 8, "theta": 104.4775, "E": 24, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_59.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_6.npy", "N": 8, "theta": 108.0, "E": 22, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_60.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_7.npy", "N": 8, "theta": 108.0, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_8.npy", "N": 8, "theta": 104.4775, "E": 25, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_8_9.npy", "N": 8, "theta": 108.0, "E": 22, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_9_1.npy", "N": 9, "theta": 113.6388, "E": 21, "n_virtual": 3, "used_p": 0, "margin": 8.26561041833429e-13, "B5": 1, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_9_10.npy", "N": 9, "theta": 104.4775, "E": 30, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_9_11.npy", "N": 9, "theta": 113.6388, "E": 22, "n_virtual": 6, "used_p": 0, "margin": 3.668171322246394e-11, "B5": 1, "monochromatic": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_9_12.npy", "N": 9, "theta": 114.0751, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_9_2.npy", "N": 9, "theta": 114.5875, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_9_3.npy", "N": 9, "theta": 108.0, "E": 27, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_9_4.npy", "N": 9, "theta": 109.0475, "E": 23, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_9_5.npy", "N": 9, "theta": 108.0, "E": 25, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_9_6.npy", "N": 9, "theta": 114.2009, "E": 20, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_9_7.npy", "N": 9, "theta": 108.0, "E": 24, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_9_8.npy", "N": 9, "theta": 109.0475, "E": 23, "n_virtual": 0}
+{"file": "Borsuk/agents/cex4/ssd4/ssd_4_9_9.npy", "N": 9, "theta": 113.3002, "E": 20, "n_virtual": 0}

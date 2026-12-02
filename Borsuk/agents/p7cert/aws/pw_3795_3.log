@@ -1,0 +1,7 @@
+/home/ec2-user/riemann/Borsuk/agents/p7cert/powlean.py:37: RuntimeWarning: divide by zero encountered in divide
+  out += quad/(4*Tp) + we/2 - CV @ nu + Th + t00
+/home/ec2-user/riemann/Borsuk/agents/p7cert/powlean.py:38: RuntimeWarning: divide by zero encountered in divide
+  gw = EPS/2 + Ew/(2*Tp); dQ = quad/(4*Tp*Tp)
+/home/ec2-user/riemann/Borsuk/agents/p7cert/powlean.py:39: RuntimeWarning: invalid value encountered in add
+  J[:, off:off+4] = gw - CV; J[:, off+4:off+8] = -2*gw + (1 - dQ)[:, None]; J[:, off+8] = 1 - dQ
+powlean facet 3 nodes 12801 leaves 11201 fails 0 worst -2.735956846441327e-07

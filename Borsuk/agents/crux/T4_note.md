@@ -1,6 +1,7 @@
 # Theorem T4: four contacts, r ≥ 0.369 — the cap rule splits K into five parts (agent crux)
 
-Status: CERTIFIED (interval-arithmetic certificate, t4vert.c), proof below; reviewer verdict: see STATUS.md.
+Status: PROVED — certified (interval-arithmetic certificate t4vert.c) and refereed: reviewer 1 (2026-12-02 ≈03:10 UTC) two gaps
+(NaN fail-open; inexact decimal C) → fixed; fresh reviewer 2 (≈03:19 UTC): NO GAPS (review/T4_review_1.md, T4_review_2.md).
 
 ## Statement
 Let K ⊂ ℝ⁴ be compact, diam K = 1, with smallest enclosing ball B(o, R), r = R² ≥ r₀ = 0.369. Suppose K contains four
@@ -47,8 +48,8 @@ vanish identically): (P) for CYL with ν = −d ≥ 0, θ = 0, μ_t = d_z ≥ 0 
 **(e) Lemma S4 (configurations lie in a simplex).** g(s) := max_{μ∈Δ₃} Σ_{a<b} μ_aμ_b(1 − s_ab) equals r for every
 configuration (identity Σ_a μ_a|q_a|² = Σ_{a<b} μ_aμ_b|q_a − q_b|² + |Σ_a μ_a q_a|², equality at the barycentric weights of o,
 which exist as o ∈ conv{q_a}). g is convex (max of affine). On F_T = {s ≥ 0, Σ s = T} its maximum is at a vertex T e_k, where
-for T ≤ 1 (strictly concave in μ, symmetric optimum μ_a = μ_b = 1/(2(2+T))) g = (3 + T)/(4(2 + T)), strictly decreasing; for
-T ≥ 1, g(T e_k) ≤ g(e_k) = 1/3. Hence r ≥ r₀ implies Σ s ≤ d₄(r₀) = (3 − 8r₀)/(4r₀ − 1) (= 0.1008403 at r₀ = 0.369), i.e.
+for T < 1 (strictly concave in μ, symmetric optimum μ_a = μ_b = 1/(2(2+T))) g = (3 + T)/(4(2 + T)), strictly decreasing, and
+by continuity also at T = 1; for T ≥ 1, g(T e_k) ≤ g(e_k) = 1/3. Hence r ≥ r₀ implies Σ s ≤ d₄(r₀) = (3 − 8r₀)/(4r₀ − 1) (= 0.1008403 at r₀ = 0.369), i.e.
 s ∈ Δ := conv{0, D e₁, …, D e₆} for any D ≥ d₄(r₀); the certificate uses D = 1653/16384 = 0.10089111328125 (exact
 binary64; D ≥ d₄(0.369) = 12/119 checked in exact rationals: 12·16384 = 196608 < 1653·119 = 196707).
 
@@ -76,8 +77,8 @@ Result: r₀ = 0.369, D = 1653/16384, C = −7/32: ALL OK, 23,440 patches (both 
 **(h) Conclusion.** For every configuration (s ∈ Δ) and every direction, Φ ≤ Ψ < 0, so diam CYL₁, diam CAP < 1. ∎
 
 ## Checks (not part of the proof)
-- Test mode (T4TEST=20): 239,720 random (direction in patch, configuration = random convex combination of vertices) samples:
-  true Φ ≤ certified patch bound − 0.0032 everywhere; largest true Φ −0.020 (r₀ = 0.372).
+- Test mode (T4TEST): final run r₀ = 0.369: 205,260 random (direction in patch, configuration = random convex combination of
+  vertices) samples, true Φ ≤ certified patch bound − 0.0024 everywhere, largest true Φ −0.0055; r₀ = 0.372: 239,720 samples, margin 0.0032.
 - Independent 4D check (t4_random_check.py, SLSQP, 40 random configurations of Δ at r₀ = 0.369): largest cell 0.9930.
 - Vertex values (t4_vertex_check.py): r₀ = 0.369, C = −0.22: regular 0.9792, short-edge vertices 0.99596.
 

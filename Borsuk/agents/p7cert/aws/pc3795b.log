@@ -1,0 +1,52 @@
+==> Borsuk/agents/p7cert/aws/pw_3795_-1.log <==
+powlean facet -1 nodes 0 leaves 0 fails 0 worst -inf
+
+==> Borsuk/agents/p7cert/aws/pw_3795_0.log <==
+powlean facet 0 nodes 4185 leaves 3662 fails 0 worst -1.6664302642614892e-05
+
+==> Borsuk/agents/p7cert/aws/pw_3795_1.log <==
+powlean facet 1 nodes 4185 leaves 3662 fails 0 worst -1.6664302642614892e-05
+
+==> Borsuk/agents/p7cert/aws/pw_3795_2.log <==
+powlean facet 2 nodes 12801 leaves 11201 fails 0 worst -2.735956846441327e-07
+
+==> Borsuk/agents/p7cert/aws/pw_3795_3.log <==
+powlean facet 3 nodes 12801 leaves 11201 fails 0 worst -2.735956846441327e-07
+
+==> Borsuk/agents/p7cert/aws/pw_3795_4.log <==
+powlean facet 4 nodes 16361 leaves 14316 fails 0 worst -4.384057952417214e-06
+
+==> Borsuk/agents/p7cert/aws/pw_3795_5.log <==
+powlean facet 5 nodes 16361 leaves 14316 fails 0 worst -4.384057952417214e-06
+
+==> Borsuk/agents/p7cert/aws/pw_3795_6.log <==
+powlean facet 6 nodes 24353 leaves 21309 fails 0 worst -2.0750422284170552e-07
+
+==> Borsuk/agents/p7cert/aws/pw_3795_7.log <==
+powlean facet 7 nodes 24353 leaves 21309 fails 0 worst -2.0750422284170552e-07
+==> Borsuk/agents/p7cert/aws/powcheck_3795_-1.out <==
+STRUCTURE OK (P7Pow): H1-H3, 8 facets, syntax; r0 = 759/2000 ; beta = 1/4 ; D = 203429497919/274877906944
+
+==> Borsuk/agents/p7cert/aws/powcheck_3795_0.out <==
+FACET 0 OK: leaves 3662 ; r0 = 759/2000 ; beta = 1/4
+
+==> Borsuk/agents/p7cert/aws/powcheck_3795_1.out <==
+FACET 1 OK: leaves 3662 ; r0 = 759/2000 ; beta = 1/4
+
+==> Borsuk/agents/p7cert/aws/powcheck_3795_2.out <==
+FACET 2 OK: leaves 11201 ; r0 = 759/2000 ; beta = 1/4
+
+==> Borsuk/agents/p7cert/aws/powcheck_3795_3.out <==
+FACET 3 OK: leaves 11201 ; r0 = 759/2000 ; beta = 1/4
+
+==> Borsuk/agents/p7cert/aws/powcheck_3795_4.out <==
+FACET 4 OK: leaves 14316 ; r0 = 759/2000 ; beta = 1/4
+
+==> Borsuk/agents/p7cert/aws/powcheck_3795_5.out <==
+FACET 5 OK: leaves 14316 ; r0 = 759/2000 ; beta = 1/4
+
+==> Borsuk/agents/p7cert/aws/powcheck_3795_6.out <==
+FACET 6 OK: leaves 21309 ; r0 = 759/2000 ; beta = 1/4
+
+==> Borsuk/agents/p7cert/aws/powcheck_3795_7.out <==
+FACET 7 OK: leaves 21309 ; r0 = 759/2000 ; beta = 1/4

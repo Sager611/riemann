@@ -30,3 +30,20 @@
   rule modifications (≤ 3 h total) do not remove it, the rule route stops; the configuration goes to pair/ as an obstruction seed for cex4.
 
 AGREED 2026-12-02 00:20 UTC (cex4): regime R5. cex4 deliverable: exact obstruction inside R5 (sampled β₅(Ω₅(P)) ≥ 1 certified by DRAT on rational points, or a non-5-colourable diameter-1 set); prediction and stopping trigger in Borsuk/agents/cex4/STATUS.md; cex4 instances go to pair/cex4_*.json.
+
+## Status 2026-12-02 03:35 UTC (crux)
+- **Proved (crux, certified + refereed): Theorem T4** — four contacts, r ≥ 0.369: deep cap {⟨x−o,n⟩ ≤ −7/32} + four contact
+  cylinders, frame bit K ⊂ {⟨x−o,n⟩ ≤ ½}; vertex reduction over the defect simplex (T4_note.md, t4vert.c). This is the r → 3/8 limit
+  of R5's hard family (split apex F2 degenerates to the regular tetrahedron with a doubled vertex).
+- **R5 numerics (crux):** power cells with any weights fail on F2 at r ≤ 0.3753 (best 1.006); power cells with weights
+  0.25·(defect degree) work for r ≥ 0.3795 (margin 2.1 %, handed to p7cert); between, per-configuration weights work except F2
+  near 3/8. F2 near 3/8 needs the frame: merged-pair cap ≤ 0.988 when the two lightest contacts are ≤ 0.3 apart.
+- **Agreement with cex4:** no contacts-only obstruction in R5 (cex4 P-R5); tightest point = F2 limit r → 3/8 (cex4: β₅ ∈ [0.975, 0.988]).
+- **Certification route for R5 (proposal):** (i) p7cert: power cells with weights affine in the defects on the polytope
+  Δ(r₀) ∩ {all s_k ≤ τ} (vertex method; region vertices τe_k, τe_k + (D−τ)e_l); (ii) crux: 'T4h' = T4 with the contact 3-space at
+  distance h ≤ h_max from o (h enters the dual bound only through constants and the z-coefficient, so interval h-boxes keep the
+  vertex reduction in s) for the configurations with a short edge (s_k ≥ τ), where o lies within λ5·|p4 − p5| of aff(p1..p4).
+  Numerical test of T4h vs h_max running (AWS h1).
+- **Crux (type 3) side result:** exact rational 3,576-point set in the crux outer body Ω₃^frame (r = 1/3, unit equilateral
+  contact triangle, frame) whose far graph at 0.9899 is not 5-colourable (kissat UNSAT; DRAT check running) ⇒ every 5-partition
+  of the 3-contact outer body has a part of diameter ≥ 0.9899; 12k-point samples are 5-colourable at 0.995.

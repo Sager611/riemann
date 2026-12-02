@@ -1,4 +1,4 @@
-# P7 certified: nearest-contact cells split K into 5 parts when r ≥ 0.38305 (n = 4); sharp at r* = 0.3830014
+# P7 certified: nearest-contact cells split K into 5 parts when r ≥ 0.38302 (n = 4), sharp at r* = 0.3830014; power cells extend this to r ≥ 0.3795
 
 Agent p7cert, December 2026. Labels: **proved** (Lemmas C, E, R, D, L, the patch bounds; reviewer subagents 2026-12-01: reduction NO GAPS, box certificate two minor gaps fixed below), **certified** (Theorem, by exact rational and outward-rounded interval computation; scripts below), **numerical** (marked).
 
@@ -91,5 +91,10 @@ Target (Mathlib, E = EuclideanSpace ℝ (Fin 4)): for p : Fin 5 → E admissible
 Finite-to-bounded: none needed (the theorem is for arbitrary compact K; bounded K → closure). Strict margin: each part has diameter < 1 (strict), as Borsuk requires; no uniform margin is claimed.
 Cost estimate: algebraic steps 1–2 weeks of Lean; checker soundness about 1 week; the computation itself minutes.
 
+## 7. Power cells below r* (P7Pow(0.3795, ¼); certified, method reviewed)
+Rule (crux, powd:β): weights w_a = β D_a, D_a = Σ_{b≠a}(1 − |p_a − p_b|²), cell a = {x : |x − p_a|² − w_a ≤ |x − p_b|² − w_b, |x − p_b| ≤ 1 ∀ b}. The weights are affine in the squared-edge defects s, so the cell constraint a_j ≥ c_j(s) = β(D_{j+1} − D_0)/2 is affine in s and Lemma V (11 vertices) still holds; the extra constraint |x − p_0| ≤ 1 gets its own multiplier θ₀₀; the circumball is not used. **Theorem P7Pow(759/2000, ¼)**: for r ≥ 0.3795 the 5 power cells split K into parts of diameter < 1 — certified by an exact rational check (pow_cert_0.3795.txt, 5,436 direction leaves, rules B/Q/M), proof chain LEAN_CERT.md (reviewers NO GAPS 03:45 and 03:51 UTC 2026-12-02). Limits (numerical): the single-simplex vertex method fails below ≈ 0.3792 (β ∈ [0.23, 0.27]); crux's adversary puts the limit of powd:¼ itself at ≈ 0.3785; any power diagram of the contacts fails on F2 at r ≤ 0.3753 (crux).
+Contact cells in the same format: P7Cell(19151/50000 = 0.38302), cell_cert_0.38302.txt (5,849 leaves), and P7Cell(1957/5000), cell_cert_0.3914.txt (249 leaves); both exactly checked.
+
 ## Files (Borsuk/agents/p7cert/)
+LEAN_CERT.md (Lean-ready statements and certificate format), powlean.py (certificate generator), powlean_check.py (exact checker), cell_cert_0.3914.txt, cell_cert_0.38302.txt, pow_cert_0.3795.txt, powvert.py (vertex-method feasibility), powcheck.py (primal cross-check), aws_powcert2.sh, 
 p7vert.c + p7vert_run.py (main certificate, convexity reduction), p7cert.c (box certifier), p7drive.py (box driver), verify_p7.py (box checker), drv_0.3914.jsonl, verify_0.3914.out, aws/ (box runs 0.388–0.384 and verifications), c_sound.py, c_sound2.py, c_test3.py (soundness tests), falsifier.py, falsifier_points.json, compromise.py, compromise2.py (shared-multiplier experiments), p7c.py (float prototype), regular_cell.md (Lemma REG).

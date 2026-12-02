@@ -185,3 +185,11 @@ Bodies Ω₃^frame ∩ (Π × D(c, ρ)) with the three touching points (0, v_j),
 | β₅(sample) | ≥ 0.97 | ≥ 0.95 | ≥ 0.95 | [0.93, 0.95) | [0.93, 0.95) |
 - The ROUND case is the hard one: knowing that Q is the disc of radius ½ still leaves β₅ ≥ 0.97 (fixed partitions ≤ 3 % room).
   The Reuleaux end (K ⊃ T ∪ T′) is easier. So the circumcircle of Q is not a sufficient feature.
+
+## PROVED: Theorem T4 (four contacts, r ≥ 0.369) — see T4_note.md
+- Rule: deep cap {⟨x − o, n⟩ ≤ −7/32} + four contact cylinders, frame bit K ⊂ {⟨x − o, n⟩ ≤ ½}.
+- Method: vertex reduction (configurations with r ≥ r₀ lie in conv{0, D e_k} of the six squared-edge defects; dual bound convex in
+  the defects incl. the circumball term θ₀²εᵀE⁻¹ε (matrix-fractional)), direction patches with corner bounds; interval arithmetic.
+- Certificate: 23,440 patches (r₀ = 0.369), refereed NO GAPS after one fix round. Rule fails below r ≈ 0.3685 (vertex value 1.00008).
+- Observation: any rule whose parameters are affine in the defects keeps the vertex reduction, and an affine function on the simplex
+  can take arbitrary values at its 7 vertices: per-vertex optimised rules come for free in the certificate.
