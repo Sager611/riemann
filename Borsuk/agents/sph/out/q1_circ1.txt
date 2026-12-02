@@ -6,3 +6,9 @@ memcap: peak 36 MB, rc 0, 79 s
 memcap: peak 37 MB, rc 0, 363 s
 {"K": 8, "GAM": 180.0, "R_feasible": 92.5, "R_infeasible_found": 92.188, "diam": 176.08}
 memcap: peak 36 MB, rc 0, 360 s
+{"K": 9, "GAM": 180.0, "R_feasible": 94.062, "R_infeasible_found": 93.75, "diam": 176.68}
+memcap: peak 36 MB, rc 0, 205 s
+{"K": 10, "GAM": 180.0, "R_feasible": 92.5, "R_infeasible_found": 92.188, "diam": 176.85}
+memcap: peak 37 MB, rc 0, 586 s
+{"K": 12, "GAM": 180.0, "R_feasible": 93.125, "R_infeasible_found": 92.812, "diam": 179.33}
+memcap: peak 36 MB, rc 0, 550 s

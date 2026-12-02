@@ -1,0 +1,2 @@
+Borsuk/agents/crux/out/inst_r5_f2_0.3752.json 6000 1500 2201 0.95,0.97,0.99,1.0 r5_f2_03752
+Borsuk/agents/crux/out/inst_r5_f2_0.376.json 6000 1500 2202 0.93,0.95,0.97,0.99 r5_f2_0376

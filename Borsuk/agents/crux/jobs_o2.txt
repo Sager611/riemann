@@ -1,0 +1,4 @@
+Borsuk/agents/crux/out/inst_r5_pd_0.376_8066.json 12 41
+Borsuk/agents/crux/out/inst_r5_pd_0.378_8078.json 12 42
+Borsuk/agents/crux/out/inst_r5_pd_0.376_8055.json 12 43
+Borsuk/agents/crux/out/inst_r5_pd_0.376_8059.json 12 44

@@ -61,7 +61,7 @@ def colour(n, U, V, tl):
     m = set(l for l in s.get_model() if l > 0)
     return 'SAT', np.array([next(c for c in range(5) if var(a, c) in m) for a in range(n)])
 
-def cegar(thr, TL=1800, B=150):
+def cegar(thr, TL=float(__import__('os').environ.get('CEGAR_TL', '1800')), B=int(__import__('os').environ.get('CEGAR_B', '150'))):
     t0 = time.time(); Y = list(rng.choice(M, min(300, M), replace=False))
     while time.time() - t0 < TL:
         X = S[Y]; U, V = far_edges(X, thr)
@@ -88,4 +88,5 @@ for thr in thrs:
     st, n, X = cegar(thr)
     print(json.dumps(dict(info, thr=thr, res=st, n=n)), flush=True)
     if st == 'UNSAT' and OUTP: np.save('%s_unsat_%s.npy' % (OUTP, thr), X)
+    if st == 'TIME' and OUTP: np.save('%s_time_%s.npy' % (OUTP, thr), X)
     if st == 'COL': break

@@ -269,6 +269,7 @@ static int setup_box(Box *B, const double *slo, const double *shi, double r0) {
   // rigour: T must be invertible (directions T v, v on the cube surface, cover all directions): ||L'T - I||_F < 1/2
   { double nr = 0; for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) { I s = mk(0); for (int k = 0; k < 4; k++) s = add(s, mul(mk(L[k][i]), mk(B->T[k][j]))); s = sub(s, mk(i == j ? 1.0 : 0.0)); nr = uadd(nr, umul(amax(s), amax(s))); }
     if (!(nextafter(sqrt(nr), INFINITY) < 0.5)) return 0; }
+  for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) if (B->T[i][j] != 0 && fabs(B->T[i][j]) < 0x1p-1000) return 0;   // audit fix 3
   return 1;
 }
 int main(void) {

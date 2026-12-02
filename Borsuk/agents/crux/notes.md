@@ -119,3 +119,69 @@ Greedy incremental adversary (fans added one by one, all 5 cones tried, warm sta
 so 16 random fans ARE blockable (the random-start values 0.98–0.997 were adversary weakness). Greedy M = 24: 1.0036 (blocked);
 M = 32: 0.981 (one greedy start, not blocked). Blocking capacity grows with adversary strength (≈ 24 fans now); the multi-fan route
 has ≤ 2 % margin even at 32 fans and no certification path (the blocking problem is a 260-variable nonconvex QCQP). Parked.
+
+
+## R5 (five contacts, r ∈ (3/8, 0.384]) — paired with cex4 (PAIR.md)
+### Fixed rules vs adversary (crux_adv5.py; frame witnesses a± realised; AWS p1–p4)
+- P7 power cells w = −1.5 λ: r = 0.382: 0.976; 0.380: 0.995; 0.378: 1.049; 0.376: 1.077 (worst = split apex F2: 3 heavy contacts
+  forming a unit triangle, 2 light contacts at unit distance from all three and close to each other; 9 unit edges).
+- Cap rule on the four heavy contacts (p5 = lightest, frame n ⊥ aff(p1..p4)): fails once λ5 ≥ 0.11–0.13 (1.00–1.03 at 0.376–0.38).
+- Merged-pair cap rule mcap (p4, p5 merged, frame n ⊥ aff(p1, p2, p3, (p4+p5)/2)): closest pair ≤ 0.65: 0.982 (r = 0.378), 1.024 (0.376),
+  1.030 (0.3752); closest pair ≤ 0.75: 1.02–1.06.
+### Best power diagram per configuration (crux_powopt.py: Nelder–Mead over the 4 relative weights, cells by multistart SLSQP; contacts only)
+| configuration | r | contact cells | P7 −1.5λ | best power | weights (light pair lift Δ) |
+|---|---|---|---|---|---|
+| F2 split apex | 0.384 | 0.984 | 0.933 | 0.933 | Δ = 0.12 |
+| F2 | 0.382 | 1.018 | 0.954 | 0.944 | 0.156 |
+| F2 | 0.380 | 1.072 | 0.986 | 0.956 | 0.204 |
+| F2 | 0.378 | 1.161 | 1.061 | 0.972 | 0.282 |
+| F2 | 0.376 | 1.217 | 1.176 | 0.995 | 0.443 |
+| F2 | 0.3752 | 1.223 | 1.199 | **1.006** | 0.565 (all five cells equal) |
+| adversary worst configs (EC, EA, EM, W1/W2 classes) | 0.3752–0.378 | 0.93–1.21 | 0.98–1.15 | 0.926–0.993 | various |
+- So power diagrams of the contacts (any weights) fail on the split apex at r ≤ ≈0.3753 (numerical): near 3/8 the rule must use
+  more than the contacts (frame or non-power cells). The optimal lift is symmetric (w_heavy = 0, w_light = Δ), Δ ≈ β·s45 with
+  β = 0.23 (0.384), 0.29 (0.38), 0.34 (0.378), 0.47 (0.376) — weights affine in the squared edges (p7cert's Lemma V) are natural:
+  rule powd:β, w_a = β Σ_b (1 − |p_a − p_b|²) (AWS p5 running).
+- Sampled β₅ of the contacts-only outer bodies (crux_beta3.py, w2): F2 at 0.378 ∈ [0.90, 0.93) (UNSAT 0.90, COL 0.93); F2 at 0.38
+  and four adversary configurations at 0.3752: COL at 0.90. Large room for non-power partitions.
+
+### Weights affine in the squared edges (rule powd:β, w_a = β Σ_b (1 − |p_a − p_b|²)), adversary (AWS p5, p7)
+- r = 0.382: β = 0.25 → 0.961; 0.380: 0.975; 0.3795: 0.979; 0.379: 0.989 (β = 0.3: 0.991); 0.378: ≥ 1.0007 for all β; 0.376: ≥ 1.046.
+- Two competing worst families: F2 (vertex of Lemma S's simplex, wants a large lift) and F4 V-shape (one light contact with two
+  equal short edges, an interior point of the simplex; wants a smaller lift). Best power per configuration: F4 0.961 (0.378),
+  0.978 (0.376). Handoff to p7cert: HANDOFF_p7cert.md (certify powd:0.25 for r ≥ 0.3795 by their vertex method).
+### Merged-pair cap rule with frame near 3/8 (EL: two lightest within s0)
+| r | s0 = 0.3 | 0.45 | 0.6 |
+|---|---|---|---|
+| 0.3752 | 0.983 (C = −0.18) / 0.988 (−0.22) | 1.005 / 0.996 | 1.031 / 1.020 |
+| 0.376 | 0.976 / 0.979 | 0.984 / 0.986 | 1.024 / – |
+| 0.378 | – | 0.971 / 0.974 | 0.991 / 0.980 |
+- β₅ of the contacts-only F2 bodies: 0.376 ∈ [0.93, 0.95), 0.3752 ∈ [0.95, 0.97) (sampled; one colour class = the side of the
+  lower light contact, as in the cap rule).
+
+## Type-3 crux, deeper (r = 1/3, equilateral unit contact triangle T on a great circle, frame |x3| ≤ ½, x4 ≤ ½)
+### β₅ of Ω₃^frame with denser samples (crux_beta2.py; AWS b5, x1)
+| samples (rays + support) | thr 0.99 | 0.995 | 1.0 |
+|---|---|---|---|
+| 7.4k (seed 1001) | COL | | |
+| 9.9k (1301) / 12.9k (1303) | **UNSAT** (3,576 / 3,893 working points) | | |
+| 9.9k (1302) | | COL | |
+| 9.9k (1306) / 24.9k (1401, 1402) | | | COL (1,168 / 5,686 working points) |
+- So β₅(sample) ≥ 0.99 on two dense samples (exact-able lower bound), while 25k-point samples are 5-colourable at threshold 1:
+  fixed partitions of the crux outer body have room ≤ ≈1 %; β₅ > 1 (brief option ii) is NOT supported (sampled colourings at 1.0).
+- Structure of the UNSAT cores at 0.99: ≈ 80 % of the points lie ON the circumsphere |x| = R; their Π-directions cluster within
+  ±30° of the contact directions P̂_k, |a| ∈ [0.2, 0.5], |b| ∈ [0.3, 0.58], all b-angles. The obstruction to fixed partitions is
+  spherical: the sphere part W = S(0, R) ∩ Ω₃^frame near the three half-2-spheres H_k = {R(cos α P̂_k, sin α b)}.
+- Structured three-hemisphere sets H_1 ∪ H_2 ∪ H_3 (grids 30°→10°, up to 798 points, ucirc3.py) are 5-colourable at threshold 1.
+- Structure of the 5-colouring at threshold 1 (24.9k samples, col_struct.py): four classes are sectors of the complement-plane
+  angle (≈ 135–180° wide), one small class; the a-sector barely matters.
+- New exact facts at r = 1/3 (equilateral T): (1) the projection of K to Π is exactly the Reuleaux triangle R_T and R_T ⊂ K
+  (boundary arcs are forced into Π); (2) Ω₃^frame contains a second unit triangle T′ = {(0, b) : b at 30°, 150°, 270° on |b| = R}
+  (rigid: it touches x3 = ±½), orthogonal to T; so the double-triangle configuration T ∪ T′ lies in the crux body.
+### Case split by the circumcircle of Q = projection of K to Π^⊥ (a constant-width-1 disc-like body in D(0, R) ∩ frame)
+Bodies Ω₃^frame ∩ (Π × D(c, ρ)) with the three touching points (0, v_j), |v_j − c| = ρ, as extra unit-ball centres (c = 0):
+| ρ = circumradius of Q | 0.50 (Q = disc) | 0.52 | 0.54 | 0.56 | 1/√3 (Q = R_{T′}) |
+|---|---|---|---|---|---|
+| β₅(sample) | ≥ 0.97 | ≥ 0.95 | ≥ 0.95 | [0.93, 0.95) | [0.93, 0.95) |
+- The ROUND case is the hard one: knowing that Q is the disc of radius ½ still leaves β₅ ≥ 0.97 (fixed partitions ≤ 3 % room).
+  The Reuleaux end (K ⊃ T ∪ T′) is easier. So the circumcircle of Q is not a sufficient feature.

@@ -52,13 +52,25 @@ def h(P, o, d, x0):
     return best
 leaves = [json.loads(l) for l in open(LF)]; cert = [l for l in leaves if l['leaf'] == 'cert']
 idx = rng.choice(len(cert), size=min(NB, len(cert)), replace=False)
-t0 = time.time(); nadm = 0; maxD = 0; viol_D = 0; viol_bound = 0; maxgap = -np.inf; rows = []
+t0 = time.time(); nb_empty = 0; nadm = 0; maxD = 0; viol_D = 0; viol_bound = 0; maxgap = -np.inf; rows = []
 for bi in idx:
     l = cert[bi]; lo = np.array(l['lo']); hi = np.array(l['hi']); worst = float(l['res'].split()[4])
     sc = (lo + hi) / 2; Ec, _ = Eof(sc); Lc = np.linalg.cholesky(Ec); T = np.linalg.inv(Lc).T; Tinv = np.linalg.inv(T)
-    for c in range(NC):
-        u = rng.random(10); u = np.where(u < 0.2, 0.0, np.where(u > 0.8, 1.0, rng.random(10)))
-        s = lo + u * (hi - lo); g_ = geometry(s)
+    # admissible configurations: 4000 corner-biased candidates, keep E > 0, lam > 0, r >= r0; half the picks have the
+    # smallest r (largest cells), half are random
+    U = rng.random((4000, 10)); U = np.where(U < 0.15, 0.0, np.where(U > 0.85, 1.0, rng.random((4000, 10))))
+    Sc = lo + U * (hi - lo); Es = np.array([Eof(x)[0] for x in Sc]); eps = np.diagonal(Es, axis1=1, axis2=2)
+    ev = np.linalg.eigvalsh(Es)[:, 0]; good = ev > 1e-9
+    lam4 = np.full((len(Sc), 4), -1.0); lam4[good] = np.linalg.solve(Es[good], eps[good][..., None] / 2)[..., 0]
+    rr = np.einsum('ni,ni->n', lam4, eps) / 2
+    adm = np.flatnonzero(good & (lam4.min(1) > 0) & (1 - lam4.sum(1) > 0) & (rr >= r0))
+    pick = []
+    if len(adm):
+        k1 = max(1, NC // 2); pick = list(adm[np.argsort(rr[adm])][:k1])
+        rest = np.setdiff1d(adm, pick); pick += list(rng.choice(rest, size=min(len(rest), NC - k1), replace=False))
+    nb_empty += len(pick) == 0
+    for ii in pick:
+        s = Sc[ii]; g_ = geometry(s)
         if g_ is None: continue
         P, o, lam, r, E = g_
         if lam.min() <= 0 or r < r0: continue
@@ -71,6 +83,6 @@ for bi in idx:
         phi = h(P, o, d, x) + h(P, o, -d, y) - math.sqrt(d @ E @ d)
         gap = phi - worst; maxgap = max(maxgap, gap); viol_bound += gap > 1e-9
         rows.append(dict(r=round(r, 5), D=round(D, 6), phi=round(phi, 6), worst=worst))
-print(json.dumps(dict(r0=R0S, boxes=len(idx), admissible_configs=nadm, max_diam=round(maxD, 6), diam_ge_1=int(viol_D),
+print(json.dumps(dict(r0=R0S, boxes=len(idx), boxes_without_admissible_sample=nb_empty, admissible_configs=nadm, max_diam=round(maxD, 6), diam_ge_1=int(viol_D),
                       max_phi_minus_certified_worst=float(maxgap), bound_violations=int(viol_bound), sec=round(time.time() - t0, 1))))
 print('closest to 1:', sorted(rows, key=lambda t: -t['D'])[:3])

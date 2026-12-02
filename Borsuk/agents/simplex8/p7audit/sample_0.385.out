@@ -1,0 +1,3 @@
+{"r0": "0.385", "boxes": 60, "boxes_without_admissible_sample": 39, "admissible_configs": 57, "max_diam": 0.959537, "diam_ge_1": 0, "max_phi_minus_certified_worst": -0.054169258940203927, "bound_violations": 0, "sec": 225.5}
+closest to 1: [{'r': 0.3851, 'D': 0.959537, 'phi': np.float64(-0.054203), 'worst': -3.35422232e-05}, {'r': 0.38502, 'D': 0.959256, 'phi': np.float64(-0.055165), 'worst': -3.35422232e-05}, {'r': 0.38503, 'D': 0.959076, 'phi': np.float64(-0.055672), 'worst': -3.35422232e-05}]
+memcap: peak 87 MB, rc 0, 232 s

@@ -1,0 +1,8 @@
+Borsuk/agents/crux/out/inst_q_d050.json 6000 1500 2301 0.95,0.97,0.99 q_d050
+Borsuk/agents/crux/out/inst_q_r052_p30.json 6000 1500 2302 0.93,0.95,0.97,0.99 q_r052_p30
+Borsuk/agents/crux/out/inst_q_r052_p270.json 6000 1500 2303 0.93,0.95,0.97,0.99 q_r052_p270
+Borsuk/agents/crux/out/inst_q_r054_p30.json 6000 1500 2304 0.93,0.95,0.97,0.99 q_r054_p30
+Borsuk/agents/crux/out/inst_q_r054_p270.json 6000 1500 2305 0.93,0.95,0.97,0.99 q_r054_p270
+Borsuk/agents/crux/out/inst_q_r056_p30.json 6000 1500 2306 0.93,0.95,0.97,0.99 q_r056_p30
+Borsuk/agents/crux/out/inst_q_r056_p270.json 6000 1500 2307 0.93,0.95,0.97,0.99 q_r056_p270
+Borsuk/agents/crux/out/inst_q_reul.json 6000 1500 2308 0.90,0.93,0.95,0.97 q_reul

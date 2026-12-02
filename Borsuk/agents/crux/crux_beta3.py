@@ -16,6 +16,7 @@ OUTP = sys.argv[6] if len(sys.argv) > 6 else None
 R = np.sqrt(r); rng = np.random.default_rng(seed)
 P = np.array(inst['centers'], float)
 cuts = [(np.array(c[:4], float), float(c[4])) for c in inst.get('cuts', [])]
+CYL = [(np.array(c[:2], float), float(c[2])) for c in inst.get('cyl', [])]   # |x[2:4] - c| <= rho
 info = {'inst': sys.argv[1]}
 
 def boundary(N):
@@ -24,8 +25,12 @@ def boundary(N):
         dp = d @ p; s = np.minimum(s, dp + np.sqrt(dp * dp + 1 - p @ p))
     for n, c in cuts:
         dn = d @ n; pos = dn > 1e-12; s[pos] = np.minimum(s[pos], c / dn[pos])
+    for cc, rho in CYL:
+        db = d[:, 2:4]; A = np.sum(db * db, 1); B = db @ cc; C = cc @ cc - rho * rho
+        disc = np.maximum(B * B - A * C, 0); smax = np.where(A > 1e-15, (B + np.sqrt(disc)) / np.maximum(A, 1e-15), np.inf)
+        s = np.minimum(s, smax)
     return d * s[:, None] * (1 - 1e-12)
-def feas(x): return np.r_[r - x @ x, 1 - np.sum((P - x) ** 2, 1), [c - n @ x for n, c in cuts]]
+def feas(x): return np.r_[r - x @ x, 1 - np.sum((P - x) ** 2, 1), [c - n @ x for n, c in cuts], [rho * rho - np.sum((x[2:4] - cc) ** 2) for cc, rho in CYL]]
 S = [boundary(NRAY)]
 sup = []
 for k in range(NSUP):

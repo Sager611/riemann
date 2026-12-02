@@ -37,6 +37,17 @@ theorem thmB3 (X : Finset E4) (t : ℝ) (hX : Admissible X t)
     (ht1 : -4323 / 10000 ≤ t) (ht2 : t < 0) : FiveColourable X t := by
   sorry
 
+/-- Theorem B'''' (uses the published Folkman number F_v(2,2,2,2,2;4) = 16): diametral angle ≤ arccos (-0.445). -/
+theorem thmB4 (X : Finset E4) (t : ℝ) (hX : Admissible X t)
+    (ht1 : -445 / 1000 ≤ t) (ht2 : t < 0) : FiveColourable X t := by
+  sorry
+
+/-- Theorem B5 (Lemma 7' refined close-point bound; uses F_v(2,2,2,2,2;4) = 16): diametral angle ≤ arccos (-0.4579)
+≈ 117.2517°. -/
+theorem thmB5 (X : Finset E4) (t : ℝ) (hX : Admissible X t)
+    (ht1 : -4579 / 10000 ≤ t) (ht2 : t < 0) : FiveColourable X t := by
+  sorry
+
 /-- Theorem V (ssd reduction): if some unit vector has inner product > t with every point of X
 (equivalently conv X does not contain the ball of radius |t|), the graph is 5-colourable; any θ ∈ (90°, 180°). -/
 theorem thmV (X : Finset E4) (t : ℝ) (hX : Admissible X t) (ht1 : -1 < t) (ht2 : t < 0)
@@ -58,10 +69,10 @@ theorem propC60 (Y : Finset E4) (t : ℝ) (hne : Y.Nonempty) (h1 : ∀ y ∈ Y, 
     ∃ y ∈ Y, deg Y t y ≤ 5 := by
   sorry
 
-/-- Borsuk form of Theorem B''': a finite set on a sphere of radius R (centre 0) whose diameter D satisfies
-2R² < D² ≤ 2R²(1 + 0.4323) (diametral angle in (90°, arccos(-0.4323)]) splits into 5 parts of smaller diameter. -/
+/-- Borsuk form of Theorem B5: a finite set on a sphere of radius R (centre 0) whose diameter D satisfies
+2R² < D² ≤ 2R²(1 + 0.4579) (diametral angle in (90°, arccos(-0.4579)]) splits into 5 parts of smaller diameter. -/
 theorem borsuk_sph (S : Set E4) (hS : S.Finite) (R : ℝ) (hR : 0 < R) (hSR : ∀ x ∈ S, ‖x‖ = R)
-    (hD1 : 2 * R ^ 2 < Metric.diam S ^ 2) (hD2 : Metric.diam S ^ 2 ≤ 2 * R ^ 2 * (1 + 4323 / 10000)) :
+    (hD1 : 2 * R ^ 2 < Metric.diam S ^ 2) (hD2 : Metric.diam S ^ 2 ≤ 2 * R ^ 2 * (1 + 4579 / 10000)) :
     ∃ A : Fin 5 → Set E4, S ⊆ ⋃ k, A k ∧ ∀ k, Metric.diam (A k ∩ S) < Metric.diam S := by
   sorry
 

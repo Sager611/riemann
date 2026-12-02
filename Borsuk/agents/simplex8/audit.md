@@ -312,11 +312,12 @@ Hidden hypotheses:
 - The cells are those of the 5 Lemma-C contacts; ties go to the smallest index.
 - diam K′_i < 1 is a maximum over a compact set, so there is no strict-margin gap.
 
-**Computational part — not audited (code).**
-- verify_p7.py re-proves the partition and the symmetry and r-pruned leaves exactly.
-- The 61 certified leaves are re-run with the same p7cert.c, so their soundness rests on one implementation plus code
-  review.
-- Label: "certified (interval, single implementation)". The Lean checker plan (P7_note §6) would make it independent.
+**Computational part — superseded by the full audit: audit_p7.md (2026-12-02).**
+- There, every cert leaf of 0.3914, 0.388, 0.386 and 0.385 is re-certified by an independent certifier (icert.c).
+- The cover is re-checked exactly with own code.
+- p7cert.c has a minor implementation gap, closed by a 3-line fix.
+- The earlier label "certified (interval, single implementation)" is replaced by "certified, two independent
+  implementations" for those levels.
 
 **Lemma REG (regular contacts, analytic) — OK.**
 - I re-verified the point identity (every j), the pair identity, G2 and G3 with my own sympy script

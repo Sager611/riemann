@@ -13,6 +13,7 @@ import os
 DEG = int(sys.argv[1]); TS = [Fr(x) for x in sys.argv[2:]]
 SFIX = Fr(os.environ['S_FIXED']) if os.environ.get('S_FIXED') else None
 OUT = os.environ.get('CERT_OUT', 'Borsuk/agents/sph/out/lp_rig_certs.json')
+NMAX = int(os.environ['NMAX']) if os.environ.get('NMAX') else None   # with d0 = 1: N <= g(1) + 6 g(t) < NMAX contradicts N >= NMAX
 def s_of(t):
     if SFIX is not None: return SFIX
     T2 = (1 - t * t) * (1 + 2 * t) / (t * t * (3 + 2 * t)); return (1 - T2) / (1 + T2)
@@ -23,8 +24,8 @@ U = [[Fr(1)], [Fr(0), Fr(2)]]
 for k in range(2, DEG + 1):
     a = [Fr(0)] + [2 * c for c in U[k - 1]]; b = U[k - 2] + [Fr(0)] * (len(a) - len(U[k - 2]))
     U.append([x - y for x, y in zip(a, b)])
-def poly(d):  # monomial coefficients of g
-    c = [Fr(0)] * (DEG + 1)
+def poly(d, d0=Fr(0)):  # monomial coefficients of g
+    c = [Fr(0)] * (DEG + 1); c[0] = d0
     for k in range(1, DEG + 1):
         for i, u in enumerate(U[k]): c[i] += d[k - 1] * u / (k + 1)
     return c
@@ -52,12 +53,17 @@ for i in range(len(TS) - 1):
     xs = np.linspace(float(tb), float(s), 2500); ys = np.linspace(float(tb), float(ta), 60)
     A1 = np.array([[Gf(k, x) for k in range(1, DEG + 1)] for x in xs])
     A2 = np.array([[1.0 + 6 * Gf(k, y) for k in range(1, DEG + 1)] for y in ys])
-    r = linprog(np.zeros(DEG), A_ub=np.vstack([A1, A2]), b_ub=np.r_[-1e-4 * np.ones(len(xs)), -1.0 * np.ones(len(ys))], bounds=[(0, None)] * DEG, method='highs')
+    if NMAX is None:
+        r = linprog(np.zeros(DEG), A_ub=np.vstack([A1, A2]), b_ub=np.r_[-1e-4 * np.ones(len(xs)), -1.0 * np.ones(len(ys))], bounds=[(0, None)] * DEG, method='highs')
+        d0 = Fr(0)
+    else:  # g = 1 + sum d_k G_k: g <= -1e-4 on [tb, s] (constant 1 moved to rhs), 1 + sum d_k(1 + 6G_k(y)) + 6 <= NMAX - 0.05
+        r = linprog(np.zeros(DEG), A_ub=np.vstack([A1, A2]), b_ub=np.r_[(-1e-4 - 1) * np.ones(len(xs)), (NMAX - 0.05 - 7) * np.ones(len(ys))], bounds=[(0, None)] * DEG, method='highs')
+        d0 = Fr(1)
     if r.status != 0: out.append({'tb': str(tb), 'ta': str(ta), 'lp': int(r.status)}); print(json.dumps(out[-1]), flush=True); continue
-    d = [Fr(max(v, 0)).limit_denominator(10 ** 9) for v in r.x]; c = poly(d)
+    d = [Fr(max(v, 0)).limit_denominator(10 ** 9) for v in r.x]; c = poly(d, d0)
     c1 = neg_on(c, tb, s)
-    h = [6 * a for a in c]; h[0] += ev(c, Fr(1))
+    h = [6 * a for a in c]; h[0] += ev(c, Fr(1)) - (NMAX if NMAX is not None else 0)
     c2 = neg_on(h, tb, ta)
-    rec = {'tb': str(tb), 'ta': str(ta), 's': float(s), 'C1': c1, 'C2': c2, 'g1': float(ev(c, Fr(1))), 'd': [str(x) for x in d]}
+    rec = {'tb': str(tb), 'ta': str(ta), 's': float(s), 'C1': c1, 'C2': c2, 'g1': float(ev(c, Fr(1))), 'd0': str(d0), 'd': [str(x) for x in d]}
     out.append(rec); print(json.dumps({k: v for k, v in rec.items() if k != 'd'}), flush=True)
 json.dump(out, open(OUT, 'w'))

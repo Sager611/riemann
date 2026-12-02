@@ -2,3 +2,13 @@
 memcap: peak 36 MB, rc 0, 343 s
 {"K": 7, "GAM": 141.3, "R_feasible": 108.438, "R_infeasible_found": 108.125, "diam": 141.3}
 memcap: peak 36 MB, rc 0, 475 s
+{"K": 8, "GAM": 141.3, "R_feasible": 108.75, "R_infeasible_found": 108.438, "diam": 141.27}
+memcap: peak 36 MB, rc 0, 521 s
+{"K": 9, "GAM": 141.3, "R_feasible": 108.438, "R_infeasible_found": 108.125, "diam": 141.0}
+memcap: peak 36 MB, rc 0, 736 s
+{"K": 10, "GAM": 141.3, "R_feasible": 109.062, "R_infeasible_found": 108.75, "diam": 141.11}
+memcap: peak 36 MB, rc 0, 417 s
+{"K": 6, "GAM": 152.3, "R_feasible": 104.062, "R_infeasible_found": 103.75, "diam": 152.29}
+memcap: peak 37 MB, rc 0, 229 s
+{"K": 7, "GAM": 152.3, "R_feasible": 103.75, "R_infeasible_found": 103.438, "diam": 152.27}
+memcap: peak 36 MB, rc 0, 496 s

@@ -1,17 +1,20 @@
-WORKING
-UTC 2026-12-02 01:06
-Claim: every finite spherical set in R^4 with diametral angle θ ∈ (90°, 115.6136°] splits into 5 parts (Theorem B‴, PROVED); in the rest of the window a minimal counterexample is ssd-type, min degree ≥ 6 and has two points at angle < 60° (Proposition C60, PROVED).
-PROVED (fresh reviewer, statement and full proof inline; verdicts recorded in notes/edgeplane.md):
-1. Theorem B″ — θ ∈ (90°, arccos(−1/√6) ≈ 114.0948°): 5 parts. Reviewer 2026-12-01: CORRECT WITH MINOR FIXES (applied). (Theorem B, θ < 110.148°, reviewer 2026-12-01 23:04 UTC.)
-2. Theorem V (ssd reduction) — every θ ∈ (90°, 180°): if conv X ⊉ B(0, |cos θ|) (equivalently the closed caps of radius 180°−θ around X do not cover S³), X splits into 5 parts. Every spherical counterexample in R^4 is of ssd type (node D14). Reviewer 2026-12-01 23:36 UTC: CORRECT WITH MINOR FIXES (applied).
-3. Minimum degree six — a 6-critical spherical configuration has minimum degree ≥ 6 for every θ ∈ (90°, 180°) (Lemma D5, Lemmas 3*/4* for θ > 120°, Lemma Tri120 at θ = 120°). Reviewers 2026-12-02 00:06 and 00:20 UTC: CORRECT WITH MINOR FIXES (applied).
-4. Conditional — KMW Conjecture 4.23 (e ≤ 3|X| − 5 on S³, arXiv:2301.13076) implies Borsuk for all finite spherical sets in R^4 (reviewed 00:20 UTC).
-ALSO PROVED (reviewer c744e8ce, 2026-12-02 01:05 UTC, statements, proofs and verifier inline, reran both verifications: CORRECT WITH MINOR FIXES — nonempty Y, ≥ φ₀, wording, verifier safeguards — applied):
-5. Lemma LP6 + Theorem B‴ — θ ≤ arccos(−0.4323) ≈ 115.6136°: 5 parts. Method: 6-critical Y has min degree ≥ 6 and all angles ≥ φ₀(θ); a degree-weighted Delsarte LP certificate (Chebyshev U_k, g(1) + 6g(t) < 0, g < 0 on [t, cos φ₀]) excludes it. 13 exact rational certificates, out/thmB3_certs.json, verified by code/lp_verify.py (standard library, exact Bernstein checks): ALL OK.
-6. Proposition C60 — for θ ∈ [115.47°, 131.81°] no finite Y ⊂ S³ with all angles ≥ 60° has min degree ≥ 6; so a minimal counterexample has a close pair (< 60°). 14 certificates, out/C60_certs.json: ALL OK. (Weak form of KMW Conj 4.23 for spread sets.)
-Effect on D13: open window (90°, 131.81°) → (115.6136°, 131.81°), restricted to clustered ssd-type configurations with min degree ≥ 6.
-Lean: statements compile (sorry proofs): lean/SphD13.lean.
-Numerical (not proofs): single-vertex arguments fail near 113° (q1_anneal.py; with separation still fails at 114.5°, q1_sep.py); LP angle needed 51°–59° across the window (lp_smax.py); every D14 ssd set (503) has a good directed edge (tmove.py).
-Files: notes/edgeplane.md (all proofs), notes/SUMMARY.md, lean/SphD13.lean, code/lp_rig.py (certificate search), code/lp_verify.py (exact checker), out/thmB3_certs.json, out/C60_certs.json, code/*.py, out/.
-Next: apply review of B‴/C60; then the close-pair lemma (two points at angle < 60° in a 6-critical configuration ⇒ 5 colours); prediction: for θ < 120° a two-vertex version of the close-point argument extends B‴; stop trigger: no rigorous gain by 2026-12-03 12:00 UTC → write DONE summary.
-Suggested TREE/NOGO lines: D13 — proved for θ ≤ 115.6136° (Theorem B‴); for every θ > 90° reduced to ssd-type sets (Theorem V) with min degree ≥ 6 and a pair at angle < 60° (C60); agents/sph/notes/edgeplane.md.
+DONE
+UTC 2026-12-02 02:13
+Claim (D13): every finite spherical set in R^4 with diametral angle θ ∈ (90°, arccos(−0.4579)] (= (90°, 117.2516…°]) splits into 5 parts of smaller diameter (Theorem B5; uses the published Folkman number F_v(2,2,2,2,2;4) = 16; without literature input θ ≤ arccos(−0.4323) ≈ 115.6136°, Theorem B‴). For every θ > 90° a counterexample must be of ssd type (Theorem V); in the open window (117.25°, 131.81°) a minimal counterexample has min degree ≥ 6, ≥ 16 points (≥ 32 above 120°) and two points at angle < 50° (< 42.004° above 120°).
+PROVED (each refereed by a fresh reviewer with statement, full proof and verifier inline; all verdicts CORRECT WITH MINOR FIXES, fixes applied; dates in notes/edgeplane.md):
+1. Theorem V (ssd reduction), all θ ∈ (90°, 180°): if some point of S³ is at angle < θ from all of X (equivalently conv X ⊉ B(0, |cos θ|)), X splits into 5 parts. Reviewer 2026-12-01 23:36 UTC.
+2. Minimum degree six: a 6-critical spherical configuration has min degree ≥ 6, all θ ∈ (90°, 180°) (Lemma D5; Lemmas 3*, 4*; Lemma Tri120). Reviewers 2026-12-02 00:06, 00:20 UTC.
+3. Theorems B (θ < 110.148°), B″ (θ < 114.0948°, Welch), B‴ (θ ≤ 115.6136°, degree-weighted Delsarte LP, Lemma LP6), B⁗ (θ ≤ 116.4233°, bounded LP + |Y| ≥ 16), B5 (θ ≤ arccos(−0.4579), Lemma 7′ two-back-point close-point bound). Reviewers 2026-12-01 23:04, 2026-12-02 01:05, 01:35, 02:07 UTC.
+4. Proposition C60 (θ ∈ [115.47°, 131.81°]: all angles ≥ 60° ⇒ a point with ≤ 5 diametral partners; weak KMW Conj 4.23) and Proposition C42 (close pair < 50° resp. < 42.004°). Reviewers 01:05, 01:57 UTC.
+5. Conditional: KMW Conjecture 4.23 (arXiv:2301.13076) implies Borsuk for all finite spherical sets in R^4. Reviewer 00:20 UTC.
+Certificates (exact, rational, standard-library checker): code/lp_verify.py with out/thmB3_certs.json (b3), out/thmB4_certs.json (n16), out/thmB5_certs.json (b5), out/C60_certs.json (1/2), out/C50_certs.json (c50), out/C42_certs.json (c42): all ALL OK.
+BARRIERS (numerical): single-vertex close-point arguments + LP stop below 118° (all-bad 6-direction set in a cap of radius 104.0°, diameter 152.3°, separation 67.9°) and give nothing for θ ≥ 120° (circumradius ≈ 92.5° with near-antipodal directions); two-point LP bounds cannot see clusters; fixed 5-partitions of S³: isodiametric bound 121.1°, simplex cells 131.81°, local edge reassignments worsen it.
+Lean: lean/SphD13.lean — Mathlib statements thmB2, thmB3, thmB4, thmB5, thmV, mindeg6, propC60, borsuk_sph (proofs sorry); compiles.
+Files: notes/SUMMARY.md (one-page summary), notes/edgeplane.md (all statements and proofs, review records), code/lp_verify.py, code/lp_rig.py, code/b5.py, code/closept2.py, code/q1_circ.py, code/*.py, out/*.
+Whole window [110.15°, 131.81°): NOT within reach (orchestrator review 2026-12-02_0015, capped). Left: (117.25°, 131.81°), which needs a cluster lemma (equivalently the weak form of KMW Conj 4.23). Single-vertex + LP methods stop below 118° and give nothing for θ ≥ 120° (numerical barriers above). Dependency map (statement ← inputs; Lean obligation): notes/SUMMARY.md.
+Open (next node work): a cluster lemma — two points at angle < 50° (< 42° above 120°) in a 6-critical configuration give 5 colours; equivalently enough: every finite X ⊂ S³ (θ in the window) has a point with ≤ 5 diametral partners (weak KMW Conj 4.23).
+Suggested TREE/NOGO lines:
+- TREE D13: proved for θ ≤ arccos(−0.4579) ≈ 117.25° (B5; ≤ 115.61° without Folkman numbers); every θ > 90° reduced to ssd-type configurations (V) with min degree ≥ 6, ≥ 16 points and a pair at angle < 50° (< 42.004° above 120°) (C60, C42); open (117.25°, 131.81°), needs a cluster lemma; agents/sph/notes/edgeplane.md.
+- TREE D14: D13 ⊂ D14 exactly (spherical counterexamples are ssd type, Theorem V).
+- NOGO (proved): spherical sets with θ ≤ 117.25° — 5 parts (B5); non-ssd spherical sets, any θ > 90° — 5 parts (V); spread spherical sets (all angles ≥ 60°), θ ∈ [115.47°, 131.81°] — a vertex of degree ≤ 5 (C60).
+- NOGO (numerical): single-vertex close-point lemmas + degree-weighted LP stop below 118°; nothing for θ ≥ 120°.

@@ -1,0 +1,139 @@
+
+/-! ## Checker (computable, exact rationals) -/
+
+namespace P7
+
+/-- Multipliers of one leaf: (ν⁺, θ⁺) for direction d, (ν⁻, θ⁻) for -d. -/
+structure Mult where
+  nu1 : Fin 4 → ℚ
+  th1 : Fin 4 → ℚ
+  nu2 : Fin 4 → ℚ
+  th2 : Fin 4 → ℚ
+
+/-- Certificate tree over a box of free coordinates (binary splits). -/
+inductive CTree where
+  | leaf (m : Mult)
+  | node (ax : Fin 3) (l r : CTree)
+
+/-- Direction preconditioner T = I - J/7 (T⁻¹ = I + J/3). -/
+def Tm (i j : Fin 4) : ℚ := (if i = j then 1 else 0) - 1/7
+
+/-- The 10 pairs a < b of Fin 5. -/
+def pa : Fin 10 → Fin 5 := ![0, 0, 0, 0, 1, 1, 1, 2, 2, 3]
+def pb : Fin 10 → Fin 5 := ![1, 2, 3, 4, 2, 3, 4, 3, 4, 4]
+
+/-- Squared distances of vertex v of Δ: all 1, except 1 - D on pair v - 1 (v ≠ 0). -/
+def qv (D : ℚ) (v : Fin 11) (a b : Fin 5) : ℚ :=
+  if h : v = 0 then 1 else
+    if (a = pa (v.pred h) ∧ b = pb (v.pred h)) ∨ (a = pb (v.pred h) ∧ b = pa (v.pred h)) then 1 - D else 1
+
+/-- Gram matrix of e_j = p_{j+1} - p_0 from squared distances. -/
+def gramOf {α : Type*} [Field α] (q : Fin 5 → Fin 5 → α) (j k : Fin 4) : α :=
+  if j = k then q 0 j.succ else (q 0 j.succ + q 0 k.succ - q j.succ k.succ) / 2
+
+/-- Vertex Gram matrices. -/
+def vert (D : ℚ) (v : Fin 11) : Fin 4 → Fin 4 → ℚ := gramOf (qv D v)
+
+def sgn (s : Bool) : ℚ := if s then 1 else -1
+
+/-- Patch centre on the facet v_k = ±1. -/
+def cfull (k : Fin 4) (s : Bool) (c : Fin 3 → ℚ) : Fin 4 → ℚ := Fin.insertNth k (sgn s) c
+
+def mv (M : Fin 4 → Fin 4 → ℚ) (x : Fin 4 → ℚ) : Fin 4 → ℚ := fun j => ∑ l, M j l * x l
+def dot (x y : Fin 4 → ℚ) : ℚ := ∑ j, x j * y j
+
+/-- Rational upper bound of √N (for N ≥ 0): (⌊√⌈N·4^30⌉⌋ + 1)/2^30. -/
+def sqrtUp (N : ℚ) : ℚ := ((Nat.sqrt (⌈N * 4 ^ 30⌉).toNat + 1 : ℕ) : ℚ) / 2 ^ 30
+
+/-- Patch radius of coordinate j of z = d - d₀. -/
+def rad (k : Fin 4) (σ : Fin 3 → ℚ) (j : Fin 4) : ℚ := ∑ i, σ i * |Tm j (k.succAbove i)|
+
+/-- Mask: 0 (multiplier follows d) if ν_j ≥ rad_j, else 1 (fixed multiplier). -/
+def mask (k : Fin 4) (σ : Fin 3 → ℚ) (ν : Fin 4 → ℚ) (j : Fin 4) : ℚ := if rad k σ j ≤ ν j then 0 else 1
+
+def d0 (k : Fin 4) (s : Bool) (c : Fin 3 → ℚ) : Fin 4 → ℚ := mv Tm (cfull k s c)
+def w1 (k : Fin 4) (s : Bool) (c : Fin 3 → ℚ) (m : Mult) (j : Fin 4) : ℚ := d0 k s c j + m.nu1 j - 2 * m.th1 j
+def w2 (k : Fin 4) (s : Bool) (c : Fin 3 → ℚ) (m : Mult) (j : Fin 4) : ℚ := -d0 k s c j + m.nu2 j - 2 * m.th2 j
+
+/-- The leaf bound at one vertex Gram matrix E: A + lin + quad. -/
+def leafVal (E : Fin 4 → Fin 4 → ℚ) (k : Fin 4) (s : Bool) (c σ : Fin 3 → ℚ) (m : Mult) : ℚ :=
+  let x0 := d0 k s c
+  let Θ1 := ∑ j, m.th1 j
+  let Θ2 := ∑ j, m.th2 j
+  let u1 := w1 k s c m
+  let u2 := w2 k s c m
+  let P1 := mask k σ m.nu1
+  let P2 := mask k σ m.nu2
+  let Eu1 := mv E u1
+  let Eu2 := mv E u2
+  let Ex0 := mv E x0
+  let N := dot x0 Ex0
+  let n := sqrtUp N
+  let A := dot u1 Eu1 / (4 * Θ1) + (∑ j, u1 j * E j j) / 2 + Θ1 +
+    (dot u2 Eu2 / (4 * Θ2) + (∑ j, u2 j * E j j) / 2 + Θ2) - N / n
+  let g : Fin 4 → ℚ := fun j =>
+    P1 j * (Eu1 j / (2 * Θ1) + E j j / 2) - P2 j * (Eu2 j / (2 * Θ2) + E j j / 2) - Ex0 j / n
+  let Q : Fin 4 → Fin 4 → ℚ := fun j l => P1 j * E j l * P1 l / (4 * Θ1) + P2 j * E j l * P2 l / (4 * Θ2)
+  let lin := ∑ i, σ i * |∑ j, Tm j (k.succAbove i) * g j|
+  let quad := ∑ i, ∑ i', σ i * σ i' * |∑ j, ∑ l, Tm j (k.succAbove i) * Q j l * Tm l (k.succAbove i')|
+  A + lin + quad
+
+/-- Leaf check: multipliers nonnegative, Θ± > 0, bound ≤ -η at all 11 vertices. -/
+def leafOK (D η : ℚ) (k : Fin 4) (s : Bool) (c σ : Fin 3 → ℚ) (m : Mult) : Bool :=
+  decide (∀ j, 0 ≤ m.nu1 j) && decide (∀ j, 0 ≤ m.th1 j) && decide (∀ j, 0 ≤ m.nu2 j) &&
+  decide (∀ j, 0 ≤ m.th2 j) && decide (0 < ∑ j, m.th1 j) && decide (0 < ∑ j, m.th2 j) &&
+  decide (∀ v : Fin 11, leafVal (vert D v) k s c σ m ≤ -η)
+
+/-- Children boxes of a split along axis ax. -/
+def cL (ax : Fin 3) (c σ : Fin 3 → ℚ) : Fin 3 → ℚ := fun i => if i = ax then c i - σ i / 2 else c i
+def cR (ax : Fin 3) (c σ : Fin 3 → ℚ) : Fin 3 → ℚ := fun i => if i = ax then c i + σ i / 2 else c i
+def sH (ax : Fin 3) (σ : Fin 3 → ℚ) : Fin 3 → ℚ := fun i => if i = ax then σ i / 2 else σ i
+
+def treeOK (D η : ℚ) (k : Fin 4) (s : Bool) : (c σ : Fin 3 → ℚ) → CTree → Bool
+  | c, σ, .leaf m => leafOK D η k s c σ m
+  | c, σ, .node ax l r => treeOK D η k s (cL ax c σ) (sH ax σ) l && treeOK D η k s (cR ax c σ) (sH ax σ) r
+
+/-- Facet f = 2k + (0 if v_k = +1 else 1). -/
+def facetK (f : Fin 8) : Fin 4 := ⟨f.val / 2, by omega⟩
+def facetS (f : Fin 8) : Bool := f.val % 2 == 0
+
+def certOK (D η : ℚ) (ts : Fin 8 → CTree) : Bool :=
+  (List.finRange 8).all fun f => treeOK D η (facetK f) (facetS f) (fun _ => 0) (fun _ => 1) (ts f)
+
+/-! ## Parser of the certificate text: "N ax" | "L" + 16 integers (numerators over 2^24), facets 0..7 in preorder. -/
+
+def toQ (t : String) : ℚ := ((t.toInt?.getD 0 : ℤ) : ℚ) / 2 ^ 24
+
+def parseTree : ℕ → List String → Option (CTree × List String)
+  | 0, _ => none
+  | fuel + 1, "N" :: ax :: rest => do
+      let a ← ax.toNat?
+      let (l, r1) ← parseTree fuel rest
+      let (r, r2) ← parseTree fuel r1
+      if h : a < 3 then pure (.node ⟨a, h⟩ l r, r2) else none
+  | _ + 1, "L" :: rest =>
+      let xs := rest.take 16
+      if xs.length = 16 then
+        let f := fun (o : ℕ) (j : Fin 4) => toQ (xs.getD (o + j.val) "0")
+        some (.leaf ⟨f 0, f 4, f 8, f 12⟩, rest.drop 16)
+      else none
+  | _ + 1, _ => none
+
+def parseFacets (toks : List String) : Option (List CTree) :=
+  let rec go : ℕ → List String → Option (List CTree)
+    | 0, _ => some []
+    | n + 1, ts => do
+        let (t, rest) ← parseTree ts.length ts
+        let more ← go n rest
+        pure (t :: more)
+  go 8 toks
+
+def leafDummy : CTree := .leaf ⟨fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0⟩
+
+def certTrees (data : String) : Fin 8 → CTree :=
+  let toks := (data.splitOn " ").filter (· ≠ "")
+  match parseFacets toks with
+  | some ts => fun f => ts.getD f.val leafDummy
+  | none => fun _ => leafDummy
+
+end P7

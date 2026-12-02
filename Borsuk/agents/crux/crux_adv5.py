@@ -46,6 +46,13 @@ def part_cons(v, P, lam, n, k):
         Q4 = np.vstack([P[0], P[1], P[2], (P[3] + P[4]) / 2])
         Pt = Q4 - np.outer(Q4 @ n, n); i = k - 1
         return np.r_[v @ n - C, [(Pt[i] - Pt[j]) @ v for j in range(4) if j != i]]
+    if kind in ('powd', 'powg'):
+        # power cells with weights w_a = alpha*lam_a + beta*D_a, D_a = sum_b (1 - |p_a - p_b|^2) (defect degree; affine in squared edges)
+        if kind == 'powd': al_, be_ = 0.0, par[0]
+        else: al_, be_ = par[0], par[1]
+        Dq = np.sum((P[:, None] - P[None]) ** 2, 2); Dd = np.sum(1 - Dq, 1) - 1.0   # exclude the diagonal term (1 - 0)
+        w = al_ * lam + be_ * Dd; i = k - 1
+        return np.array([(P[i] - P[j]) @ v - (w[j] - w[i]) / 2 for j in range(5) if j != i])
     if kind == 'pow':
         al = par[0]; i = k - 1
         return np.array([(P[i] - P[j]) @ v - al * (lam[j] - lam[i]) / 2 for j in range(5) if j != i])
@@ -69,6 +76,14 @@ def ineqf(z):
             wcon = base + [wv[0] - lam[4], wv[1] - lam[3], lam[3] - lam[4]]
         elif wk == 'WA':   # all weights >= mu0 (power cells)
             wcon = base + list(lam - wv[0])
+        elif wk == 'R3':   # region (iii): all weights >= lam*, two lightest (p4, p5) at distance >= s0
+            d45 = np.sum((P[3] - P[4]) ** 2)
+            wcon = base + list(lam - wv[0]) + [d45 - wv[1] ** 2]
+        elif wk == 'R1':   # region (i): p5 lightest with lam5 <= lam*
+            wcon = [wv[0] - lam[4]] + list(lam[:4] - lam[4])
+        elif wk in ('EL', 'EG'):   # p4, p5 = two lightest; EL: |p4 - p5| <= s0, EG: |p4 - p5| >= s0
+            d45 = np.sum((P[3] - P[4]) ** 2)
+            wcon = base + [(wv[0] ** 2 - d45) if wk == 'EL' else (d45 - wv[0] ** 2)]
         elif wk in ('EM', 'EA', 'EC'):
             Dq = np.sum((P[:, None] - P[None]) ** 2, 2); iu_ = np.triu_indices(5, 1); dq = Dq[iu_]
             s02 = wv[0] ** 2

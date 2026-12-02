@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """simplex8 audit: INDEPENDENT re-implementation of the exact parts of a P7 certificate (own code, own algorithms).
  1. DMAX >= (2 - 5 r0)/(3 r0 - 1)  (edge lemma bound), all leaves inside [0, DMAX]^10.
- 2. Tiling of the root box: bottom-up sibling merging of dyadic boxes until only the root remains
-    (p7cert's verify uses top-down midpoint reconstruction).
+ 2. Tiling of the root box [0, DMAX]^10: leaves inside the root, pairwise disjoint interiors, total volume = root volume
+    (exact integers); closed boxes with these properties cover the root (p7cert's verify uses top-down midpoint reconstruction).
  3. 'fund' leaves: some defining inequality of F = {s4 >= s5..s9, s0 >= s1, s2 >= s3} fails on the whole box.
  4. 'r' leaves: N = -V'QV positive definite by Sylvester minors (exact), b'N^{-1}b/2 < r0 via adjugate (Cramer), exact
     rationals (p7cert uses LDL').

@@ -35,8 +35,10 @@ def hom(T_n, T_E, H_n, H_E):
         for h in range(H_n):
             s.add_clause([-var(t1, h)] + [var(t2, g) for g in adj[h]])
             s.add_clause([-var(t2, h)] + [var(t1, g) for g in adj[h]])
-    ok = s.solve()
+    s.conf_budget(int(__import__('os').environ.get('TC_BUDGET', '300000')))
+    ok = s.solve_limited()
     f = None
+    if ok is None: s.delete(); return 'unknown'
     if ok:
         model = set(l for l in s.get_model() if l > 0)
         f = [next(h for h in range(H_n) if var(t, h) in model) for t in range(T_n)]
@@ -47,12 +49,12 @@ VS, ES = schrijver(9, 2); VK, EK = kaiser_stehlik(9)
 n5, E5 = 5, [(i, (i + 1) % 5) for i in range(5)]
 nm, Em = n5, E5
 for _ in range(4): nm, Em = mycielski(nm, Em)
-sources = [('SG(9,2)', len(VS), ES), ('KS G_9', len(VK), EK), ('M^4(C5)', nm, Em)]
+sources = [('KS G_9', len(VK), EK), ('SG(9,2)', len(VS), ES), ('M^4(C5)', nm, Em)]
 for line in open(sys.argv[1]):
     r = json.loads(line); Hn = len(r['verts']); HE = [tuple(e) for e in r['edges']]
     res = {'trial': r.get('trial'), 'nv': Hn, 'ne': len(HE)}
     for name, Tn, TE in sources:
         f = hom(Tn, TE, Hn, HE)
-        res[name] = 'hom' if f is not None else 'none'
-        if f is not None: break
+        res[name] = 'unknown' if f == 'unknown' else ('hom' if f is not None else 'none')
+        if res[name] == 'hom': break
     print(json.dumps(res), flush=True)

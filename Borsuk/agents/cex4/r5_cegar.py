@@ -15,7 +15,7 @@ rng = np.random.default_rng(seed); P, r = embed(e); R = np.sqrt(r)
 def inside(X): return ((X * X).sum(1) <= r + 1e-12) & (((X[:, None, :] - P[None]) ** 2).sum(-1) <= 1 + 1e-12).all(1)
 CAND = sample(P, r, NC, 0, rng)          # boundary candidates
 def colour(S, t):
-    N = len(S); D2 = ((S[:, None] - S[None]) ** 2).sum(-1); iu = np.triu_indices(N, 1); m = D2[iu] >= t * t
+    N = len(S); nn = (S * S).sum(1); D2 = nn[:, None] + nn[None] - 2 * S @ S.T; iu = np.triu_indices(N, 1); m = D2[iu] >= t * t
     U, V = iu[0][m], iu[1][m]; s = Cadical153(); v = lambda i, c: i * 5 + c + 1
     for i in range(N):
         s.add_clause([v(i, c) for c in range(5)])
@@ -30,7 +30,7 @@ def colour(S, t):
         mm = set(l for l in s.get_model() if l > 0); col = np.array([next(c for c in range(5) if v(i, c) in mm) for i in range(N)])
     s.delete(); return col, int(m.sum())
 def gval(X, S, col):
-    D = np.sqrt(np.maximum(((X[:, None, :] - S[None]) ** 2).sum(-1), 0)); G = np.full(len(X), np.inf)
+    D = np.sqrt(np.maximum((X * X).sum(1)[:, None] + (S * S).sum(1)[None] - 2 * X @ S.T, 0)); G = np.full(len(X), np.inf)
     for k in range(5):
         idx = np.flatnonzero(col == k)
         if len(idx) == 0: return np.full(len(X), -1.0)

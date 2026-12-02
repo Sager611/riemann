@@ -27,12 +27,13 @@ static V ing(V a) { V r = {-a.hi, -a.lo}; return r; }
 static V imu(V a, V b) { double p0 = a.lo * b.lo, p1 = a.lo * b.hi, p2 = a.hi * b.lo, p3 = a.hi * b.hi;
   if (isnan(p0) || isnan(p1) || isnan(p2) || isnan(p3)) { V r = {-INFINITY, INFINITY}; return r; }
   return ivw(fmin(fmin(p0, p1), fmin(p2, p3)), fmax(fmax(p0, p1), fmax(p2, p3))); }
-static V idv(V a, V b) { if (!(b.lo > 0)) { V r = {-INFINITY, INFINITY}; return r; }
+static V idv(V a, V b) { if (!(b.lo > 0) || !(b.hi >= b.lo)) { V r = {-INFINITY, INFINITY}; return r; }
   double p0 = a.lo / b.lo, p1 = a.lo / b.hi, p2 = a.hi / b.lo, p3 = a.hi / b.hi;
+  if (isnan(p0) || isnan(p1) || isnan(p2) || isnan(p3)) { V r = {-INFINITY, INFINITY}; return r; }
   return ivw(fmin(fmin(p0, p1), fmin(p2, p3)), fmax(fmax(p0, p1), fmax(p2, p3))); }
 static double mag(V a) { double m = fmax(fabs(a.lo), fabs(a.hi)); return isnan(a.lo) || isnan(a.hi) ? INFINITY : m; }
 static double sqdn(double x) { return x > 0 ? dn_(sqrt(x)) : 0; }
-static double squp(double x) { return up_(sqrt(x > 0 ? x : 0)); }
+static double squp(double x) { if (isnan(x)) return INFINITY; return up_(sqrt(x > 0 ? x : 0)); }   // NaN -> +inf (fail closed)
 static double pu(double a, double b) { return up_(a + b); }            // upward sum
 static double mu_(double a, double b) { return up_(a * b); }           // upward product, a, b >= 0
 // ---------------- configuration
@@ -179,7 +180,9 @@ static void cand_V(const Box *B, const V *d0, const double D[4][3], double sig, 
     for (int k = 0; k < 10; k++) { cki[k] = iv(0); for (int j = 0; j < 4; j++) cki[k] = iad(cki[k], imu(iv(D[j][i]), psik[k][j])); }
     Vc->bd[i] = aff(cen, cki, B); for (int m = 0; m < 3; m++) Vc->Q[i][m] = iv(0); }
   // residual r_d = (I + K Lm) d ;  extra >= r'E r / (4 Thmin) over patch x box
-  double Nr[4][4]; for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) { V s = iv(i == j ? 1.0 : 0.0); for (int l = 0; l < 4; l++) s = iad(s, imu(iv(K[i][l]), iv(Lm[l][j]))); Nr[i][j] = mag(s); }
+  // exact K: column j = e_j (Z) or 2(g - e_j) (S), enclosed in intervals (g[i] - 1 need not be a double)
+  V KI[4][4]; for (int i = 0; i < 4; i++) for (int l = 0; l < 4; l++) KI[i][l] = inZ[l] ? iv(i == l ? 1.0 : 0.0) : imu(iv(2.0), isb(iv(g[i]), iv(i == l ? 1.0 : 0.0)));
+  double Nr[4][4]; for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) { V s = iv(i == j ? 1.0 : 0.0); for (int l = 0; l < 4; l++) s = iad(s, imu(KI[i][l], iv(Lm[l][j]))); Nr[i][j] = mag(s); }
   double dmax[4]; for (int l = 0; l < 4; l++) { double v = mag(d0[l]); for (int i = 0; i < 3; i++) v = pu(v, mu_(fabs(D[l][i]), sig)); dmax[l] = v; }
   double rs = 0; for (int i = 0; i < 4; i++) { double ri = 0; for (int l = 0; l < 4; l++) ri = pu(ri, mu_(Nr[i][l], dmax[l])); rs = pu(rs, ri); }
   double em = 0; for (int i = 0; i < 4; i++) for (int l = 0; l < 4; l++) em = fmax(em, mag(Ebox(B, i, l)));
@@ -189,11 +192,12 @@ static void cand_V(const Box *B, const V *d0, const double D[4][3], double sig, 
 static double combine(const Box *B, const Cand *P, const Cand *M, const V *d0, const double D[4][3], double sig) {
   // n(s) = d0' E(s) d0 (affine), u(s) = D' E(s) d0
   V nc = qE(B->Ec, d0, d0); V nk[10]; double dnv = 0; for (int k = 0; k < 10; k++) { nk[k] = qD(DE[k], d0, d0); dnv = pu(dnv, mu_(mag(nk[k]), B->h[k])); }
-  double nlo = dn_(nc.lo - dnv), nhi = pu(nc.hi, dnv); if (!(nlo > 0)) return INFINITY;
+  double nlo = dn_(nc.lo - dnv), nhi = pu(nc.hi, dnv); if (!(nlo > 0) || !isfinite(nlo) || !isfinite(nhi) || !(nhi >= nlo)) return INFINITY;
   double slo = sqdn(nlo), shi = squp(nhi);
   double bn = 1 / (sqrt(nlo) + sqrt(nhi));                       // any slope; the line an + bn n lies below sqrt on [nlo, nhi]
   double an = fmin(dn_(slo - mu_(bn, nhi > 0 ? nlo : 0)), dn_(sqdn(nhi) - mu_(bn, nhi)));
   // NB: an + bn n <= sqrt(n) at n = nlo and n = nhi (with rounding toward smaller an), hence on [nlo, nhi] (sqrt concave)
+  if (!isfinite(an) || !isfinite(bn)) return INFINITY;
   V tot = isb(iad(P->c0, M->c0), iad(iv(an), imu(iv(bn), nc)));
   double t = tot.hi;
   for (int k = 0; k < 10; k++) { V v = isb(iad(P->cs[k], M->cs[k]), imu(iv(bn), nk[k])); t = pu(t, mu_(mag(v), B->h[k])); }
@@ -201,7 +205,7 @@ static double combine(const Box *B, const Cand *P, const Cand *M, const V *d0, c
   if (sig > 0) {
     for (int i = 0; i < 3; i++) { V uc = iv(0); double du = 0;
       for (int j = 0; j < 4; j++) for (int l = 0; l < 4; l++) if (D[j][i] != 0) uc = iad(uc, imu(iv(D[j][i]), imu(B->Ec[j][l], d0[l])));
-      for (int k = 0; k < 10; k++) { V e = iv(0); for (int j = 0; j < 4; j++) for (int l = 0; l < 4; l++) if (DE[k][j][l] != 0 && D[j][i] != 0) e = iad(e, imu(iv(D[j][i] * DE[k][j][l]), d0[l])); du = pu(du, mu_(mag(e), B->h[k])); }
+      for (int k = 0; k < 10; k++) { V e = iv(0); for (int j = 0; j < 4; j++) for (int l = 0; l < 4; l++) if (DE[k][j][l] != 0 && D[j][i] != 0) e = iad(e, imu(imu(iv(D[j][i]), iv(DE[k][j][l])), d0[l])); du = pu(du, mu_(mag(e), B->h[k])); }
       V u = ivw(uc.lo - du, uc.hi + du); V gi = idv(u, ivw(slo, shi)); if (u.lo < 0 || u.hi > 0) { V g1 = idv(u, iv(slo)), g2 = idv(u, iv(shi)); gi = ivw(fmin(g1.lo, g2.lo), fmax(g1.hi, g2.hi)); }
       V df = isb(iad(P->bd[i], M->bd[i]), gi); t = pu(t, mu_(mag(df), sig)); }
     double cq = 0; for (int i = 0; i < 3; i++) for (int m = 0; m < 3; m++) cq = pu(cq, mag(iad(P->Q[i][m], M->Q[i][m])));
@@ -212,17 +216,22 @@ static double combine(const Box *B, const Cand *P, const Cand *M, const V *d0, c
         nd = pu(nd, mag(s)); }
       t = pu(t, mu_(lip, mu_(sig, squp(nd)))); }
   }
+  if (!(t < INFINITY)) return INFINITY;   // NaN or +inf: reject
   return t;
 }
 typedef struct { double v[4], s; int ax; } Patch;
+static int DBG = 0;
 static double patch_bound(const Box *B, const Patch *p) {
   int fr[3], q = 0; for (int i = 0; i < 4; i++) if (i != p->ax) fr[q++] = i;
   V d0[4]; double d0m[4]; for (int j = 0; j < 4; j++) { V s = iv(0); for (int i = 0; i < 4; i++) s = iad(s, imu(iv(B->T[j][i]), iv(p->v[i]))); d0[j] = s; d0m[j] = 0.5 * (s.lo + s.hi); }
   double Dp[4][3], Dm[4][3]; for (int j = 0; j < 4; j++) for (int i = 0; i < 3; i++) { Dp[j][i] = B->T[j][fr[i]]; Dm[j][i] = -B->T[j][fr[i]]; }
   V md0[4]; double mdm[4]; for (int j = 0; j < 4; j++) { md0[j] = ing(d0[j]); mdm[j] = -d0m[j]; }
-  Cand Cp[4], Cm[4];
+  Cand Cp[5], Cm[5];
   for (int side = 0; side < 2; side++) { Cand *C = side == 0 ? Cp : Cm; const V *dd = side == 0 ? d0 : md0; double (*Dd)[3] = side == 0 ? Dp : Dm; const double *dm = side == 0 ? d0m : mdm;
-    for (int x = 0; x < 4; x++) C[x].ok = 0;
+    for (int x = 0; x < 5; x++) C[x].ok = 0;
+    // P (positive part): h(d) <= Rx sum_j max(d_j, 0) over the patch (valid for admissible s; all leaves have s >= 0)
+    { double sp = 0; for (int j = 0; j < 4; j++) { double v = dd[j].hi; for (int i = 0; i < 3; i++) v = pu(v, mu_(fabs(Dd[j][i]), p->s)); if (v > 0) sp = pu(sp, v); }
+      cand_zero(&C[4]); C[4].kind = 4; C[4].c0 = iv(mu_(B->Rx, sp)); }
     // Z: d <= 0 on the patch
     int neg = 1; for (int j = 0; j < 4; j++) { double v = dd[j].hi; for (int i = 0; i < 3; i++) v = pu(v, mu_(fabs(Dd[j][i]), p->s)); if (!(v <= 0)) neg = 0; }
     if (neg) { cand_zero(&C[0]); continue; }
@@ -232,7 +241,8 @@ static double patch_bound(const Box *B, const Patch *p) {
     cand_V(B, dd, Dd, p->s, g, a, c, &C[3]);
   }
   double best = INFINITY;
-  for (int x = 0; x < 4; x++) if (Cp[x].ok) for (int y = 0; y < 4; y++) if (Cm[y].ok) { double b = combine(B, &Cp[x], &Cm[y], d0, Dp, p->s); if (b < best) best = b; }
+  for (int x = 0; x < 5; x++) if (Cp[x].ok) for (int y = 0; y < 5; y++) if (Cm[y].ok) { double b = combine(B, &Cp[x], &Cm[y], d0, Dp, p->s); if (DBG) fprintf(stderr, "   cand %d %d bound %.6g\n", x, y, b); if (b < best) best = b; }
+  if (DBG) { fprintf(stderr, "patch ax %d v %.4f %.4f %.4f %.4f s %.5f best %.6g okP %d%d%d%d%d okM %d%d%d%d%d\n", p->ax, p->v[0], p->v[1], p->v[2], p->v[3], p->s, best, Cp[0].ok, Cp[1].ok, Cp[2].ok, Cp[3].ok, Cp[4].ok, Cm[0].ok, Cm[1].ok, Cm[2].ok, Cm[3].ok, Cm[4].ok); }
   return best;
 }
 static int setup(Box *B, const double *lo, const double *hi, double r0) {
@@ -247,11 +257,13 @@ static int setup(Box *B, const double *lo, const double *hi, double r0) {
   return 1;
 }
 int main(void) {
-  init_cfg(); double r0, minsig; long maxp; int nbox;
+  init_cfg(); double r0, minsig; long maxp; int nbox; { const char *e = getenv("ICDBG"); if (e) DBG = atoi(e); }
   if (scanf("%lf %lf %ld %d", &r0, &minsig, &maxp, &nbox) != 4) return 1;
+  if (!(minsig >= 0x1p-40) || !(r0 > 0.375 && r0 < 0.5)) return 1;   // patch centres/half-widths stay exact (dyadic, >= 2^-41); 3/8 < r0
   for (int b = 0; b < nbox; b++) {
     double lo[10], hi[10]; for (int k = 0; k < 10; k++) if (scanf("%lf", &lo[k]) != 1) return 1; for (int k = 0; k < 10; k++) if (scanf("%lf", &hi[k]) != 1) return 1;
     Box B; if (!setup(&B, lo, hi, r0)) { printf("box %d 0 0 setupfail\n", b); fflush(stdout); continue; }
+    if (DBG == 2) { for (int ax = 0; ax < 4; ax++) for (int sg = -1; sg <= 1; sg += 2) for (int t = 0; t < 3; t++) { Patch P; for (int i = 0; i < 4; i++) P.v[i] = (i == ax) ? sg : 0.37 * (t - 1) * (i + 1) / 4.0; P.ax = ax; P.s = 0; patch_bound(&B, &P); } return 0; }
     long cap = 1 << 14, top = 0, n = 0; Patch *st = malloc(sizeof(Patch) * cap); int ok = 1; double worst = -INFINITY;
     for (int ax = 0; ax < 4; ax++) for (int sg = -1; sg <= 1; sg += 2) { Patch P; for (int i = 0; i < 4; i++) P.v[i] = 0; P.v[ax] = sg; P.s = 1.0; P.ax = ax; st[top++] = P; }
     while (top > 0) { Patch P = st[--top]; n++; if (n > maxp) { ok = 0; break; }

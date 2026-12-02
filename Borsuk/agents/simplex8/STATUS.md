@@ -1,6 +1,6 @@
 WORKING
-2026-12-02 00:50 UTC (date -u).  NEW TASK (orchestrator): independent audit of p7cert's computer-assisted Theorem P7
-(reduction, per-box bound, interval arithmetic, rerun independence, falsifier) → audit_p7.md.  Previous audit (audit.md) DONE.
+2026-12-02 02:21 UTC (date -u).  CURRENT TASK (orchestrator): independent audit of p7cert's computer-assisted Theorem P7 → audit_p7.md (draft written; final numbers pending).
+Progress: no GAP in P7's reduction or per-box mathematics. p7cert.c has a minor implementation GAP (2 rounding slips + 1 unchecked exactness assumption), closed by a 3-line fix (replay running). Own independent certifier icert.c (math review NO GAPS, code review CORRECT) re-certified 0.3914 (61/61, v1), 0.388 (444/444) and 0.386 (1347/1347, v1); v2 reruns and 0.385 running on AWS. Own exact cover checks PASSED at all 4 levels. Falsifier exact. P7(0.384) unfinished (p7cert run), so the strip (0.384, 0.385) is open for n = 4.
 
 ## Audit (audit.md) — verdicts
 **No GAP** in any audited proof.  REWORDs:

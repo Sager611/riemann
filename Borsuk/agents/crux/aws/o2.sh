@@ -1,0 +1,1 @@
+bash Borsuk/agents/crux/aws_powopt.sh Borsuk/agents/crux/jobs_o2.txt Borsuk/agents/crux/aws/o2.jsonl 4
