@@ -82,8 +82,9 @@ A five-contact K splits if (a) T4h′ via Lemma R′ / Lemma P (a)–(d) / the d
 or (b) SNAP with a PROVED four-contact margin: r − d² ≥ 0.369 and d < 0.0054, or r − d² ≥ 0.37 and d < 0.0139 (SHAPEMAP.md), or
 (c) 3/10 ≤ r ≤ 3/10 + δ (non-explicit δ > 0; open3b's Theorem E, contact-free, reviewed).
 **Residual family R₅ (OPEN):** all configurations p_1..p_5 ∈ S(o, √r), |p_a − p_b| ≤ 1, o = Σ λ_a p_a, λ > 0, with either
-r ∈ (3/10 + δ, 77/208], or r ∈ (77/208, 3/8] in DRq (λ_min > λ*(r), η_m > max(H_a..H_d), no Lemma P (c)/(d) or direct-cover instance;
-frontier.py in_DRp) outside (b). dr5 certifies power-diagram rules on parts of (0.3727, 3/8] (Bands A–C). By the compactness principle
+r ∈ (3/10 + δ, 77/208], or r ∈ (77/208, 0.374495) in DRq (λ_min > λ*(r), η_m > max(H_a..H_d), no Lemma P (c)/(d) or direct-cover instance;
+frontier.py in_DRp) outside (b). dr5 closed the upper band 3/8 ≤ r < 0.3795 and owns band B (50351/135868 + 1/256 ≈ 0.374495 ≤ r ≤ 3/8); low5's
+scope is [3/10, 0.374495) (Bands C, D and below). By the compactness principle
 each part needs a T < 1 for all finite admissible K. Conditional (not counted): with a margin η on SNAP's window, d < ≈ 1.39 η also goes.
 Status of candidate rules on R₅ (NUMERICAL unless marked):
 | r | contact-determined: power diagrams of the contacts | regular simplex fans | general 5-cell power diagrams | X-dependent fans |

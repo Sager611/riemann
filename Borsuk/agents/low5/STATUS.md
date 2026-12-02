@@ -430,3 +430,6 @@ Update (date -u 19:33 UTC): treeub5.py — E₁ adversary with a TREE of exact u
 vector; stars are the depth-1 case); pilot r = 0.372, 40 steps: fresh E₁ 0.44. Prediction before AWS tree runs (r = 0.372, 0.36; 6,000
 rotations, 1,500 steps): P37 — tree adversaries exceed the star value (0.646) and reach E₁ ≥ 0.8 at r = 0.372 (45%); E₁ ≥ 1 would
 refute UB(1) at r = 0.372 for five-contact sets (then ub's M3 target r₀ = 3/8 is false). Stop: 1,500 steps.
+
+Update (date -u 19:33 UTC) — orchestrator: dr5 closed the upper Open5 band 3/8 ≤ r < 0.3795 and runs band B (five contacts,
+50351/135868 + 1/256 ≈ 0.374495 ≤ r ≤ 3/8). Band B is dr5's; low5's scope is now [3/10, ≈0.374495) (incl. Bands C and D).
