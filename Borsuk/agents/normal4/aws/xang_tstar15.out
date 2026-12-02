@@ -1,0 +1,1 @@
+{"set": "sets/tstar15.npy", "n": 15, "active": 15, "pairs_slsqp": 105, "finite_angles": 105, "margin_deg": 44.601, "unsat_at": 44.604, "sec": 0.6}

@@ -51,7 +51,9 @@ directions) inside U_k(Q) = {u : d(u, QT_k) < d(−u, QT_k)} (no apex; 6 paramet
 pairs at distance exactly 1 (pairs at 0.99 are allowed), and for compact bodies it gives a split through Proposition N without a
 controlled margin. Neither implies the other: a U-success gives no bound ≤ 0.95 on class diameters, and a CF-success (position cones)
 does not place each normal cone in one antipodal-free U_k (a cell meeting all five sets {d(u, QT_k) ≥ d(−u, QT_k)} fails U whatever its
-position). Shared ingredient: a rotated regular simplex; for circumsphere points and apex 0 both look at the cell of ŷ. Since the
-compactness principle needs uniform margins, CF is the route to settlement; U is parked (reopen trigger: a uniform-margin version,
-e.g. U-classes of diameter ≤ 1 − μ, or a proof that a U-rotation exists for every body of a regime). Last U evidence: the spherical
+position). Shared ingredient: a rotated regular simplex; for circumsphere points and apex 0 both look at the cell of ŷ.
+Correction (SINGULAR.md Theorem NM, 13:45 UTC): margin-freeness is not the obstacle — a proof that EVERY crux body has a fitting
+rotation settles the row (uniformity follows by compactness); what U lacks is such a per-body proof, and its finite-set successes
+transfer to bodies only with a normal margin (SINGULAR.md NFR). U stays parked per the orchestrator (overlap with CF); reopen trigger:
+a per-body existence argument uniform over all bodies (e.g. fatness packing + bad-rotation measure < 1 for every body). Last U evidence: the spherical
 fat-cell adversary (uadv.py, 6 AWS chains, 1,000 rotations each) STALLED with 87–96 % of rotations still good.

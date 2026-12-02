@@ -1,0 +1,8 @@
+{"eps": 0.5, "pairs_tested": 3690, "edges": 209, "sat": true, "sec": 0.8}
+{"eps": 2.0, "pairs_tested": 4477, "edges": 269, "sat": true, "sec": 1.7}
+{"eps": 5.0, "pairs_tested": 6210, "edges": 500, "sat": true, "sec": 2.9}
+{"eps": 10.0, "pairs_tested": 9137, "edges": 1194, "sat": true, "sec": 4.6}
+{"eps": 15.0, "pairs_tested": 11986, "edges": 1940, "sat": true, "sec": 6.8}
+{"eps": 20.0, "pairs_tested": 14536, "edges": 2889, "sat": true, "sec": 9.3}
+{"eps": 25.0, "pairs_tested": 16617, "edges": 4042, "sat": false, "sec": 12.1}
+{"set": "sets/d3b_sub200.npy", "n": 203, "active": 203, "tri": [0, 1, 2], "runs": [{"eps": 0.5, "pairs_tested": 3690, "edges": 209, "sat": true, "sec": 0.8}, {"eps": 2.0, "pairs_tested": 4477, "edges": 269, "sat": true, "sec": 1.7}, {"eps": 5.0, "pairs_tested": 6210, "edges": 500, "sat": true, "sec": 2.9}, {"eps": 10.0, "pairs_tested": 9137, "edges": 1194, "sat": true, "sec": 4.6}, {"eps": 15.0, "pairs_tested": 11986, "edges": 1940, "sat": true, "sec": 6.8}, {"eps": 20.0, "pairs_tested": 14536, "edges": 2889, "sat": true, "sec": 9.3}, {"eps": 25.0, "pairs_tested": 16617, "edges": 4042, "sat": false, "sec": 12.1}], "best_eps_sat": 20.0}
