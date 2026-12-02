@@ -1,0 +1,6 @@
+1. DMAX 0.4430379867553711 >= (2 - 5 r0)/(3 r0 - 1) = 0.4430379746835443 OK
+2. partition of the root box by 5565 leaves: OK
+3. fundamental-domain leaves: 366 OK
+4. r-pruned leaves: 3852 OK (exact rational)
+5. certified leaves re-run: 1347 OK, direction patches 13520032
+ALL CHECKS PASSED: P7(r0) for r0 = 0.386 (cells of the contact configuration have diameter < 1)

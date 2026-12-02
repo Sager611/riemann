@@ -28,9 +28,9 @@ One line per item: id — claim — evidence (round).
 - Q1, Q2 (n = 8) — the ℂP² projector set {uu*} ⊂ trace-one Herm₃ ≅ ℝ⁸ splits into 9 parts of diameter < √2 (certificate certs/cp2_9part: interval cell radii + exact pair check). So neither ℂP² nor any subset of it is a counterexample; χ(O(ℂ³)) ≤ 9 — R045.
 - Q5 (part) — every X ⊂ ℝ⁸ containing a copy of ℂP² with diam X = diam ℂP² lies in the ball hull (spectra in a Reuleaux triangle, constant width) and splits into 9 parts — Lemma R, notes/p21_cp2_ballhull.md, R045, R067.
 - Regular simplex (n = 3–8) — every bounded set of diameter 1 in ℝⁿ containing a unit regular simplex splits into n + 1 parts; ℝ⁸ exactly critical — agents/simplex8/proof.md, R070.
-- Spherical sets in ℝ⁴, diametral angle θ ∈ (90°, 110.148°) — 5 parts (edge-plane colouring) — agents/sph/notes/edgeplane.md, R070.
-- Index ceiling (all d) — topological lower bounds of compact sets in ℝ^d are ≤ d + 1; Kneser/Schrijver graphs with χ ≥ d + 2 are not diameter subgraphs in ℝ^d — agents/n8/lemma_T.md, R070.
-- Spectral and α ≤ 2 bounds (all d) — vector chromatic number ≤ d + 1; α(G) ≤ 2 ⇒ χ ≤ d + 1 — agents/graph/notes/, R070.
+- Finite spherical sets in ℝ⁴, diametral angle θ ∈ (90°, 110.148°) — 5 parts (edge-plane colouring) — agents/sph/notes/edgeplane.md, R070.
+- Index ceiling (all d) — for compact X ⊂ ℝ^d the ℤ₂-index of the box space of the diameter relation (also ε-thickened, ε < D(1 − √(d/(d+1)))) is ≤ d, so index lower bounds (Lovász N(G), B₀(G), Hom(K₂,·), the Borsuk–Ulam step of OpenAI #156) give at most d + 1 parts; Kneser/Schrijver/generalised-Mycielski/Borsuk graphs with χ ≥ d + 2 admit no homomorphism into a diameter graph in ℝ^d. NOT excluded: equality-case obstructions at index d (OpenAI ℝP³ ⊂ ℝ⁹: index 9, b ≥ 11), counting, gadgets, direct SAT/DRAT certificates — agents/n8/lemma_T.md, agents/simplex8/audit.md, R070.
+- Spectral and α ≤ 2 bounds (all d) — for every finite X ⊂ ℝ^d of diameter 1 with squared circumradius r: ϑ(Ḡ) and every signed Hoffman ratio are ≤ 1/(1 − 2r) ≤ d + 1 (Lemma V+, audit); vector chromatic number ≤ d + 1 (Lemma V); α(G) ≤ 2 ⇒ χ ≤ d + 1 (Theorem A_α) — agents/graph/notes/, agents/simplex8/audit.md, R070.
 - n = 8 continua — ℝP³ cannot be folded into ℝ⁸ keeping orthogonal pairs diametral (T2); spectral sets and U(3)-invariant convex bodies split into 9 (Lemma S); sections of ℝP³ (several types), orbits with unique or antipodal partners, tiny perturbations of ℂP² — agents/n8/, R070.
 
 ## Computational exclusion (exact integer arithmetic; branch-and-bound logs, not independently certified)
@@ -57,7 +57,7 @@ One line per item: id — claim — evidence (round).
 - P5, P3 — Tolmachev's outer bodies H(u) to 5 parts ("beyond reach": 4–5-contact normal forms, 6–10 parameters; never shown impossible) — R003, R006. Trigger: a contact-type reduction lemma or a certifier ≥ 10× faster.
 - P1 — universal covers: the known ones fail — R006. Trigger: a cover family with a computable diameter test.
 - P2 — constant-width classes: no reduction to the proved classes — R004, R006. Trigger: a reduction lemma.
-- P4 — topology: the tried invariants (ℤ₂-index, genus, LS) are capped at 5 (L5) — R001, R004, R006. Trigger: an invariant that can exceed 5.
+- P4 — topology: the tried invariants (ℤ₂-index, genus, LS) are capped at 5 (L5) — R001, R004, R006. Trigger: a non-index invariant, or an equality obstruction at 5 labels on an index-tight X ⊂ ℝ⁴ (audit, R070).
 - D4b (r < D/√2, angle > 90°) — fixed partitions fail; the D1 lens search covers orbit subsets — R006, R043. Trigger: a structural lemma for the window (90°, 131.81°) (D13).
 - D5 — algebraic constructions at d = 4: only known families checked — R006. Trigger: a family with a predicted obstruction.
 - D6 — OpenAI-type continua in ℝ⁴: projector sets do not fit d = 4 — R001. Trigger: a continuum in ℝ⁴ with a codimension-1 diametral relation.

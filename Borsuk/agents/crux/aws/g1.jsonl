@@ -1,2 +1,6 @@
 {"M": 16, "seed": 1216, "r": 0.3333333333333333, "mode": "greedy", "best_min_pair_dist": 1.011527}
 {"M": 16, "seed": 1116, "r": 0.3333333333333333, "mode": "greedy", "best_min_pair_dist": 1.011517}
+{"M": 32, "seed": 1232, "r": 0.3333333333333333, "mode": "greedy", "best_min_pair_dist": 0.98139}
+{"M": 24, "seed": 1224, "r": 0.3333333333333333, "mode": "greedy", "best_min_pair_dist": 1.003592}
+{"M": 24, "seed": 1124, "r": 0.3333333333333333, "mode": "greedy", "best_min_pair_dist": 1.003572}
+{"M": 32, "seed": 1132, "r": 0.3333333333333333, "mode": "greedy", "best_min_pair_dist": 0.994822}

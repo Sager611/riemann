@@ -14,11 +14,18 @@ from scipy.optimize import minimize
 r, NS, seed, PART, SIDE, LAM5MAX = float(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), float(sys.argv[6])
 LMIN = float(sys.argv[7]) if len(sys.argv) > 7 else 1e-4
 RULE = os.environ.get('RULE', 'cap:-0.2'); R = np.sqrt(r); rng = np.random.default_rng(seed)
+WREG = os.environ.get('WREG'); NOWIT = os.environ.get('NOWIT') == '1'   # 'A:theta' or 'B:theta' (two lightest = indices 4, 5)
 iu = np.triu_indices(5, 1)
 
 def unpack(z): return z[:20].reshape(5, 4), z[20:25], z[25:29], z[29:33], z[33:37]
 
 def normal(P):
+    if RULE.startswith('mcap'):
+        m = (P[3] + P[4]) / 2
+        A = np.vstack([P[1] - P[0], P[2] - P[0], m - P[0]])
+        _, _, Vt = np.linalg.svd(A); n = Vt[-1]
+        s_ = (P[4] - P[3]) @ n
+        return n * (-np.sign(s_) * SIDE if s_ != 0 else 1.0)
     A = P[1:4] - P[0]
     # unit normal of aff(p1..p4): null vector of the 3x4 matrix A
     _, _, Vt = np.linalg.svd(A)
@@ -33,6 +40,12 @@ def part_cons(v, P, lam, n, k):
         if k == 5: return np.array([C - v @ n])
         Pt = P[:4] - np.outer(P[:4] @ n, n); i = k - 1
         return np.r_[v @ n - C, [(Pt[i] - Pt[j]) @ v for j in range(4) if j != i]]
+    if kind == 'mcap':
+        C = par[0] + P[0] @ n
+        if k == 5: return np.array([C - v @ n])
+        Q4 = np.vstack([P[0], P[1], P[2], (P[3] + P[4]) / 2])
+        Pt = Q4 - np.outer(Q4 @ n, n); i = k - 1
+        return np.r_[v @ n - C, [(Pt[i] - Pt[j]) @ v for j in range(4) if j != i]]
     if kind == 'pow':
         al = par[0]; i = k - 1
         return np.array([(P[i] - P[j]) @ v - al * (lam[j] - lam[i]) / 2 for j in range(5) if j != i])
@@ -45,7 +58,27 @@ def eqf(z):
 def ineqf(z):
     P, lam, a, x, y = unpack(z); n = normal(P); am = a - n; t = a @ n
     D = np.sum((P[:, None] - P[None]) ** 2, 2)[iu]
-    out = [lam - LMIN, [LAM5MAX - lam[4]], lam[:4] - lam[4], 1 - D, [r - a @ a, r - am @ am, 0.5 - t],
+    if WREG:
+        wp = WREG.split(':'); wk = wp[0]; wv = [float(q) for q in wp[1:]]
+        base = [lam[0] - lam[3], lam[1] - lam[3], lam[2] - lam[3], lam[0] - lam[4], lam[1] - lam[4], lam[2] - lam[4]]
+        if wk == 'A': wcon = base + [lam[3] + lam[4] - wv[0]]
+        elif wk == 'B': wcon = base + [wv[0] - lam[3] - lam[4]]
+        elif wk == 'W1':   # one light contact: lam5 <= mu0, lam4 >= mu1, lam5 <= lam4
+            wcon = base + [wv[0] - lam[4], lam[3] - wv[1], lam[3] - lam[4]]
+        elif wk == 'W2':   # two light contacts: lam5 <= mu0, lam4 <= mu1, lam5 <= lam4
+            wcon = base + [wv[0] - lam[4], wv[1] - lam[3], lam[3] - lam[4]]
+        elif wk == 'WA':   # all weights >= mu0 (power cells)
+            wcon = base + list(lam - wv[0])
+        else: raise ValueError(WREG)
+    else:
+        wcon = [LAM5MAX - lam[4]] + list(lam[:4] - lam[4])
+    if NOWIT:   # no frame witnesses: only the frame bit <x, n> <= 1/2 (short side up) is used
+        out = [lam - LMIN, wcon, 1 - D, [r - a @ a], P @ n - 0.5 + 0 * t]
+        out[-1] = 0.5 - P @ n
+        for v in (x, y):
+            out += [[r - v @ v], 1 - np.sum((P - v) ** 2, 1), [0.5 - v @ n], part_cons(v, P, lam, n, PART)]
+        return np.concatenate([np.atleast_1d(np.asarray(o, float)) for o in out])
+    out = [lam - LMIN, wcon, 1 - D, [r - a @ a, r - am @ am, 0.5 - t],
            1 - np.sum((P - a) ** 2, 1), 1 - np.sum((P - am) ** 2, 1), t - P @ n, P @ n - t + 1]
     for v in (x, y):
         out += [[r - v @ v], 1 - np.sum((P - v) ** 2, 1), [1 - np.sum((v - a) ** 2), 1 - np.sum((v - am) ** 2)],
@@ -55,7 +88,7 @@ def ineqf(z):
 cons = [{'type': 'eq', 'fun': eqf}, {'type': 'ineq', 'fun': ineqf}]
 T0 = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], float) / np.sqrt(3)
 
-def start():
+def start_old():
     hmin = np.sqrt(max(r - 3 / 8, 0)) * 1.0001
     for _ in range(20000):
         Q, _ = np.linalg.qr(rng.normal(size=(4, 4)))
@@ -86,6 +119,49 @@ def start():
         return np.r_[P.ravel(), lam, a, V[i], V[j]]
     raise RuntimeError('no start')
 
+
+E5 = np.eye(5) - 1 / 5; _U, _s, _ = np.linalg.svd(E5); B0 = _U[:, :4] * _s[:4]; B0 /= np.linalg.norm(B0, axis=1)[:, None]
+
+def f2_config():
+    """split-apex configuration (9 unit edges) for this r, random rotation"""
+    c2 = (1 / 24) / (r - 1 / 3); c = np.sqrt(min(c2, 1.0)); d = (1 / (2 * np.sqrt(6))) / c
+    th_ = np.radians([0, 120, 240]); sq = np.sqrt(2 / 3)
+    P = np.zeros((5, 4)); P[:3, 0] = np.cos(th_) / np.sqrt(3); P[:3, 1] = np.sin(th_) / np.sqrt(3); P[:3, 2] = -d
+    sp = np.sqrt(max(1 - c * c, 0))
+    P[3] = [0, 0, -d + sq * c, sq * sp]; P[4] = [0, 0, -d + sq * c, -sq * sp]
+    return P
+
+def start():
+    if not WREG: return start_old()
+    for _ in range(20000):
+        Q, _ = np.linalg.qr(rng.normal(size=(4, 4)))
+        if rng.uniform() < 0.6 and r > 3 / 8:
+            P = f2_config() + rng.uniform(0, 0.03) * rng.normal(size=(5, 4))
+        else:
+            P = B0 + rng.uniform(0, 0.3) * rng.normal(size=(5, 4))
+        P = R * P / np.linalg.norm(P, axis=1)[:, None]; P = P @ Q.T
+        if np.max(np.sum((P[:, None] - P[None]) ** 2, 2)) > 1 + 2e-3: continue
+        A = np.vstack([P.T, np.ones(5)])
+        try: lam = np.linalg.solve(A, np.r_[0, 0, 0, 0, 1.0])
+        except np.linalg.LinAlgError: continue
+        if np.any(lam <= 0): continue
+        o = np.argsort(-lam); P, lam = P[o], lam[o]          # two lightest last
+        n = normal(P); hs = P @ n
+        lo = max(1 - R, hs.max()); hi = min(0.5, 1 + hs.min())
+        if lo > hi: continue
+        t = rng.uniform(lo, hi); w = rng.normal(size=4); w -= (w @ n) * n
+        amax = np.sqrt(max(r - max(t, 1 - t) ** 2, 0)); w *= amax * rng.uniform() / max(np.linalg.norm(w), 1e-12)
+        a = w + t * n; am = a - n
+        V = rng.uniform(-R, R, (20000, 4))
+        ok = (np.sum(V ** 2, 1) <= r) & np.all(np.sum((V[:, None] - P[None]) ** 2, 2) <= 1, 1)
+        ok &= (V @ n <= t) & (V @ n >= t - 1)
+        idx = np.flatnonzero(ok)[:3000]
+        idx = idx[np.array([np.all(part_cons(V[i], P, lam, n, PART) >= 0) for i in idx], bool)] if len(idx) else idx
+        if len(idx) < 2: continue
+        i, j = rng.choice(idx, 2, replace=False)
+        return np.r_[P.ravel(), lam, a, V[i], V[j]]
+    raise RuntimeError('no start')
+
 best = (-1, None)
 for st in range(NS):
     try: z0 = start()
@@ -103,9 +179,9 @@ P, lam, a, x, y = unpack(best[1]); n = normal(P)
 ed = np.sqrt(np.sum((P[:, None] - P[None]) ** 2, 2))[iu]
 allp = {'p%d' % (i + 1): P[i] for i in range(5)}; allp.update({'a+': a, 'a-': a - n, 'x': x, 'y': y})
 act = [k1 + '-' + k2 for k1 in allp for k2 in allp if k1 < k2 and abs(np.linalg.norm(allp[k1] - allp[k2]) - 1) < 1e-6]
-print(json.dumps({'type': 't5', 'r': r, 'rule': RULE, 'part': PART, 'side': SIDE, 'lam5max': LAM5MAX, 'best': round(float(best[0]), 6),
+print(json.dumps({'type': 't5', 'r': r, 'rule': RULE, 'part': PART, 'side': SIDE, 'lam5max': LAM5MAX, 'wreg': WREG, 'nowit': NOWIT, 'best': round(float(best[0]), 6),
                   'lam': [round(float(v), 4) for v in lam], 'edges': [round(float(v), 4) for v in sorted(ed)], 't': round(float(a @ n), 4),
                   'p5n': round(float(P[4] @ n), 4), 'unit_pairs': act}))
 OUT = os.environ.get('OUTDIR', 'Borsuk/agents/crux/out'); os.makedirs(OUT, exist_ok=True)
-json.dump({'type': 't5', 'r': r, 'rule': RULE, 'part': PART, 'side': SIDE, 'z': best[1].tolist(), 'val': float(best[0])},
+json.dump({'type': 't5', 'r': r, 'rule': RULE, 'part': PART, 'side': SIDE, 'wreg': WREG, 'nowit': NOWIT, 'z': best[1].tolist(), 'val': float(best[0])},
           open('%s/adv5_%s_%s_p%d_s%d_l%s_%d.json' % (OUT, r, RULE.replace(':', '_'), PART, SIDE, LAM5MAX, seed), 'w'))

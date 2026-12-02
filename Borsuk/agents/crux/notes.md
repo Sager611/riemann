@@ -116,4 +116,6 @@ maximise min_i |x_i − y_i| with all 2M points + four frame witnesses in Ω₃ 
 |---|---|---|---|---|---|---|---|
 | adversary max (random-start SLSQP) | 1.054 (= √(10/9), central fan) | 1.037 | 1.016–1.017 (greedy 1.023) | 1.001–1.004 | 0.982–0.997 | 0.980–0.983 | 0.967–0.971 |
 Greedy incremental adversary (fans added one by one, all 5 cones tried, warm start): M = 8: 1.023; M = 16: 1.0115 (both seeds) —
-so 16 random fans ARE blockable (the random-start values 0.98–0.997 were adversary weakness). M = 24, 32 greedy: pending.
+so 16 random fans ARE blockable (the random-start values 0.98–0.997 were adversary weakness). Greedy M = 24: 1.0036 (blocked);
+M = 32: 0.981 (one greedy start, not blocked). Blocking capacity grows with adversary strength (≈ 24 fans now); the multi-fan route
+has ≤ 2 % margin even at 32 fans and no certification path (the blocking problem is a 260-variable nonconvex QCQP). Parked.

@@ -1,0 +1,6 @@
+{"family": "KG", "m": 8, "k": 2, "trial": 0, "nv": 28, "ne": 140, "n": 4, "violation": ["D:two_disjoint_odd_cycles", [3], [7, 11, 17, 19]]}
+{"family": "KG", "m": 8, "k": 2, "trial": 1, "nv": 27, "ne": 135, "n": 4, "violation": ["D:two_disjoint_odd_cycles", [1], [9, 19, 23]]}
+{"family": "KG", "m": 8, "k": 2, "trial": 2, "nv": 27, "ne": 136, "n": 4, "violation": ["D:two_disjoint_odd_cycles", [0], [13, 14, 19, 23]]}
+{"family": "KG", "m": 8, "k": 2, "trial": 3, "nv": 28, "ne": 139, "n": 4, "violation": ["D:two_disjoint_odd_cycles", [0], [14, 20, 26]]}
+{"family": "KG", "m": 8, "k": 2, "trial": 4, "nv": 28, "ne": 139, "n": 4, "violation": ["D:two_disjoint_odd_cycles", [4], [8, 16, 24]]}
+{"family": "KG", "m": 8, "k": 2, "trial": 5, "nv": 28, "ne": 143, "n": 4, "violation": ["D:two_disjoint_odd_cycles", [1], [8, 24, 25]]}

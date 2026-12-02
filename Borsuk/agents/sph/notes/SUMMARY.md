@@ -7,7 +7,7 @@ Full statements and proofs: notes/edgeplane.md. Every item below marked **proved
 |---|---|---|
 | B″ | every finite X ⊂ S³ with diametral angle θ ∈ (90°, arccos(−1/√6)) ≈ (90°, 114.0948°) splits into 5 parts of smaller diameter | proved |
 | V | for every θ ∈ (90°, 180°): if conv X ⊉ B(0, |cos θ|) — equivalently the closed caps of radius 180° − θ around X do not cover S³, equivalently some point of S³ is at angle < θ from all of X — then X splits into 5 parts. Every spherical counterexample is of ssd type (node D14; Katz "pointwise extremal") | proved |
-| D5, D5*, Tri120 | a vertex of degree 1…5 forces 5 parts (θ ≠ 120°; at 120° also via Tri120) ⇒ a 6-critical spherical configuration has minimum degree ≥ 6, for every θ ∈ (90°, 180°) | D5, D5* proved; Tri120 review pending |
+| D5, D5*, Tri120 | a vertex of degree 1…5 forces 5 parts (θ ≠ 120°; at 120° also via Tri120) ⇒ a 6-critical spherical configuration has minimum degree ≥ 6, for every θ ∈ (90°, 180°) | proved |
 | 3*, 4* | θ > 120°: points of X on the great circle through an edge pq lie on the arc opposite the midpoint and have all neighbours in the cap B5 ∪ {p, q}; the edge-plane colouring needs no genericity there | proved |
 
 ## Structure of a counterexample (6-critical spherical configuration Y)

@@ -1,0 +1,12 @@
+{"family": "SG", "m": 8, "k": 2, "trial": 0, "nv": 20, "ne": 83, "n": 4, "violation": ["D:two_disjoint_odd_cycles", [2], [7, 13, 15]]}
+{"family": "SG", "m": 8, "k": 2, "trial": 1, "nv": 20, "ne": 83, "n": 4, "violation": ["D:two_disjoint_odd_cycles", [6], [0, 15, 19]]}
+{"family": "SG", "m": 8, "k": 2, "trial": 2, "nv": 20, "ne": 93, "n": 4, "violation": ["D:two_disjoint_odd_cycles", [1], [6, 9, 10, 11, 19]]}
+{"family": "SG", "m": 8, "k": 2, "trial": 3, "nv": 20, "ne": 100, "n": 4, "violation": ["D:dense", [1], [6, 7, 8, 9, 10, 11, 12, 13, 17, 18, 19]]}
+{"family": "SG", "m": 8, "k": 2, "trial": 0, "nv": 20, "ne": 88, "n": 4, "violation": ["D:two_disjoint_odd_cycles", [2], [5, 9, 12, 14]]}
+{"family": "SG", "m": 8, "k": 2, "trial": 1, "nv": 20, "ne": 87, "n": 4, "violation": ["D:dense", [5], [2, 3, 4, 11, 12, 13, 17, 18, 19]]}
+{"family": "SG", "m": 8, "k": 2, "trial": 2, "nv": 20, "ne": 87, "n": 4, "violation": ["D:two_disjoint_odd_cycles", [5], [0, 3, 12, 18]]}
+{"family": "SG", "m": 8, "k": 2, "trial": 3, "nv": 20, "ne": 83, "n": 4, "violation": ["D:dense", [2], [5, 7, 8, 11, 12, 13, 15, 16, 19]]}
+{"family": "SG", "m": 8, "k": 2, "trial": 4, "nv": 20, "ne": 88, "n": 4, "violation": ["D:two_disjoint_odd_cycles", [2], [7, 9, 12, 14]]}
+{"family": "SG", "m": 8, "k": 2, "trial": 5, "nv": 20, "ne": 100, "n": 4, "violation": ["D:two_disjoint_odd_cycles", [0], [5, 7, 16, 17]]}
+{"family": "SG", "m": 8, "k": 2, "trial": 6, "nv": 20, "ne": 87, "n": 4, "violation": ["D:two_disjoint_odd_cycles", [4], [5, 11, 18]]}
+{"family": "SG", "m": 8, "k": 2, "trial": 7, "nv": 20, "ne": 85, "n": 4, "violation": ["D:dense", [1], [6, 7, 8, 10, 11, 12, 13, 18, 19]]}

@@ -1,5 +1,48 @@
-WORKING
-2026-12-02 00:17 UTC (date -u) — NEW ROLE (orchestrator, review 2026-12-02_0015): independent auditor of the R070 barriers (n8 Lemma T/Q7, graph A_alpha + Lemma V, sph B + V, cex4 B1-B6); output audit.md. Theorem B work below is finished (DONE state of 00:01 kept as record).
+DONE
+2026-12-02 00:42 UTC (date -u).  Audit role finished (orchestrator, review 2026-12-02_0015).  Output: audit.md.  The Theorem B work
+below was finished earlier (DONE at 00:01 UTC).
+
+## Audit (audit.md) — verdicts
+**No GAP** in any audited proof.  REWORDs:
+
+**n8 Lemma T, T1, T2 — OK** (all steps re-derived).
+- **NOGO l.32 — REWORD (critical).**  "topological lower bounds of compact sets in R^d are <= d + 1" is false as
+  worded.  OpenAI Thm 1.1 is a topological bound b >= 11 = d + 2 in R^9.  Lemma T caps only index bounds (strict excess);
+  it allows the equality case ind M = d, which is exactly where OpenAI gets its extra part.
+- **TREE Q7 / R070 — REWORD.**  "a disproof needs an equality-case or counting argument" is not proved: no
+  classification of methods exists.  Lemma T does not touch SAT/DRAT finite certificates, gadgets, or non-index
+  invariants.
+- **n8 T3 — REWORD.**  "10 parts in R^8 need ind M = 8 exactly" holds only for one-step index + equality arguments.
+- **Auditor extension.**  Lemma T also caps the ε-thickened relation, so lim_{ε→0} ind M_ε(X) + 1 <= d + 1.
+
+**graph Theorem A_α — OK.**  "χ <= pos(J − D)" (ledger) needs 2 interlacing lines added to the note.
+
+**graph Lemma V — OK.**
+- **NEW Lemma V+ — PROVED** (fresh reviewer 2026-12-02: NO GAPS).  For every finite X in R^d with diameter 1 and
+  squared circumradius r, Lovász ϑ(Ḡ) and every Hoffman ratio with edge weights of any sign are <= 1/(1 − 2r) <= d + 1.
+- Sharp: regular simplex, pentagon.  Numerical check: thetacheck.py, 23 configurations.
+- So ϑ/eigenvalue certificates can never prove a Borsuk counterexample.  This corrects my first audit draft, which the
+  audit reviewer caught.
+- Novelty scout: exact statement NOT FOUND (closest framework arXiv:0801.1059).
+
+**sph Theorems B, B″, V — OK** (all lemmas re-derived; B″ reaches 114.0948°).  NOGO l.31 must say FINITE.  Tri120 is
+still pending, but B, B″ and V do not use it.
+
+**cex4 B1–B6 — OK.**
+- B1 and B5 depend on unchecked [lit] constants.
+- The name clashes (Lemma V/T/S/F) need agent prefixes.
+- The B4 wording should say "no fractional / independence-ratio certificate", not "no counting".
+
+**Self-audit.**  R070's "1.0176 for n = 9" should read "> 1: an explicit pair at 1.0176; the maximum is numerical".
+
+**Extra (light audit of p7cert).**
+- P7 reduction lemmas C, E, R, D, L re-derived: OK.
+- The 61 certified leaves are re-run by the same p7cert.c, so they rest on a single implementation; the Lean checker
+  would make them independent.
+- Lemma REG identities re-verified with my own sympy script (audit_reg_check.py): OK.  This independently confirms
+  Theorem A(4).
+
+Exact replacement NOGO/TREE wording for every item is in audit.md.
 
 ## Summary
 The regular simplex is exactly critical in R^8, and it is a barrier in every dimension 3..8: a set of diameter D
@@ -33,7 +76,7 @@ that contains n+1 points pairwise at distance D always splits into n+1 parts.
   - m = n-1: X is fine if its projection lies in a wedge of angle arccos(1/n).
   - Reviewer: no gaps.
 - **R^9, goal 3 — numerical / structural, no proof.**  No counterexample mechanism found; details in notes/r9.md.
-  - The cell diameter is 1.0176 (6+5 pairs).
+  - The cell diameter is > 1: an explicit 6+5 pair at 1.0176 (exact two-level points); that this is the maximum is numerical.
   - The bad set is a connected 6–5 network with codimension-1 partner sets.
   - The coarse Hall model (one colour per critical neighbourhood) is SAT-colourable up to neighbourhood radius 0.03 and not
     at 0.05.
@@ -46,6 +89,8 @@ that contains n+1 points pairwise at distance D always splits into n+1 parts.
     version (balls of radius 1+η, η_4 ≈ 0.06 numerically) would cover it.
 
 ## Files (Borsuk/agents/simplex8/)
+- `audit.md` — the audit: a verdict table, the re-derivations, and exact replacement NOGO/TREE wording.
+  Scripts: `thetacheck.py` (Lemma V+ numerics), `audit_reg_check.py` (Lemma REG identities).
 - `proof.md` — statements and full proofs (Theorems A and B, Lemma B, tie-break, Corollaries C and D).
 - `notes/reduction.md` — derivation of the reduction.
 - `notes/r9.md` — R^9 (goal 3).
@@ -59,7 +104,7 @@ that contains n+1 points pairwise at distance D always splits into n+1 parts.
   nearjung.py, eta.py, inscribe.py, inscribe_search.py.
 
 ## Suggested TREE lines
-- n = 4–8, new row, dead by proof: "Q7: sets whose diameter graph contains K_{n+1} (regular simplex of edge D, i.e. Jung
+- n = 4–8, new row, dead by proof (do NOT call it Q7: that id is the index ceiling): "Regular simplex: sets whose diameter graph contains K_{n+1} (regular simplex of edge D, i.e. Jung
   equality) — every such set splits into n+1 parts (Theorem B, agents/simplex8/proof.md).  R^8 cells are exactly
   critical, resolved by the cyclic run-end tie-break."
 - n = 4, new node: "D17: diameter graphs containing K_4.  The one-sided case is proved (Corollary D); the straddling case is

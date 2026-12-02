@@ -28,3 +28,5 @@
   contact) — with an explicit switching criterion in the weights.
 - Stopping trigger: if the adversary finds one configuration in R5 on which both (A) and (B) give a part of diameter ≥ 1, and three
   rule modifications (≤ 3 h total) do not remove it, the rule route stops; the configuration goes to pair/ as an obstruction seed for cex4.
+
+AGREED 2026-12-02 00:20 UTC (cex4): regime R5. cex4 deliverable: exact obstruction inside R5 (sampled β₅(Ω₅(P)) ≥ 1 certified by DRAT on rational points, or a non-5-colourable diameter-1 set); prediction and stopping trigger in Borsuk/agents/cex4/STATUS.md; cex4 instances go to pair/cex4_*.json.

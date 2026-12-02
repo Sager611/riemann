@@ -193,3 +193,133 @@
 {"N": 24, "S": [2, 5, 6, 7, 8, 11, 12], "deg": 13, "chi_v": 6.3656, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.1535413407113073, "starts": 10}
 {"N": 24, "S": [2, 5, 6, 7, 9, 11, 12], "deg": 13, "chi_v": 5.9975, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.3133033618928973, "starts": 10}
 {"N": 24, "S": [3, 4, 5, 6, 9, 10, 11], "deg": 14, "chi_v": 6.294, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.345016111930331, "starts": 10}
+{"N": 24, "S": [3, 4, 5, 7, 9, 10, 12], "deg": 13, "chi_v": 6.3094, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.2959871469387787, "starts": 10}
+{"N": 24, "S": [3, 5, 6, 7, 10, 11, 12], "deg": 13, "chi_v": 5.7296, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.1852358859584564, "starts": 10}
+{"N": 24, "S": [3, 6, 7, 8, 9, 10, 11], "deg": 14, "chi_v": 6.3192, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.350203145235185, "starts": 10}
+{"N": 24, "S": [1, 2, 3, 5, 6, 7, 8, 12], "deg": 15, "chi_v": 6.3754, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.4278602174980466, "starts": 10}
+{"N": 24, "S": [1, 3, 6, 7, 8, 10, 11, 12], "deg": 15, "chi_v": 6.3754, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.4238156562554325, "starts": 10}
+{"N": 24, "S": [1, 5, 6, 8, 9, 10, 11, 12], "deg": 15, "chi_v": 6.3754, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.3743094482040106, "starts": 10}
+{"N": 24, "S": [2, 5, 6, 7, 8, 9, 11, 12], "deg": 15, "chi_v": 6.3754, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.374309448204011, "starts": 10}
+{"N": 25, "S": [1, 2, 3, 4, 6, 10, 12], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.992002931564384, "starts": 10}
+{"N": 25, "S": [1, 2, 3, 5, 6, 7, 8], "deg": 14, "chi_v": 6.5776, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.152603224583208, "starts": 10}
+{"N": 25, "S": [1, 2, 3, 5, 6, 11, 12], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.855764344234128, "starts": 10}
+{"N": 25, "S": [1, 2, 3, 5, 7, 10, 12], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.981041289869513, "starts": 10}
+{"N": 25, "S": [1, 2, 4, 5, 6, 8, 12], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.990260144569663, "starts": 10}
+{"N": 25, "S": [1, 2, 4, 5, 6, 10, 11], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.8557479263356207, "starts": 10}
+{"N": 25, "S": [1, 2, 4, 5, 7, 8, 9], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.9920057409446765, "starts": 10}
+{"N": 25, "S": [1, 2, 4, 8, 9, 10, 12], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.8557411539528643, "starts": 10}
+{"N": 25, "S": [1, 2, 6, 8, 9, 10, 11], "deg": 14, "chi_v": 6.5776, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.2485840325288144, "starts": 10}
+{"N": 25, "S": [1, 3, 4, 5, 7, 8, 12], "deg": 14, "chi_v": 6.5776, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.158182935036767, "starts": 10}
+{"N": 25, "S": [1, 3, 4, 6, 7, 9, 10], "deg": 14, "chi_v": 6.5776, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.248577158218567, "starts": 10}
+{"N": 25, "S": [1, 3, 4, 9, 10, 11, 12], "deg": 14, "chi_v": 6.5776, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.2005688598329742, "starts": 10}
+{"N": 25, "S": [1, 3, 6, 7, 10, 11, 12], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.986948078769902, "starts": 10}
+{"N": 25, "S": [1, 4, 5, 6, 8, 9, 10], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.8557643372251307, "starts": 10}
+{"N": 25, "S": [1, 4, 5, 7, 9, 10, 11], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.8557758750525775, "starts": 10}
+{"N": 25, "S": [1, 4, 6, 7, 8, 10, 11], "deg": 14, "chi_v": 6.5776, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.2198781242625802, "starts": 10}
+{"N": 25, "S": [1, 5, 6, 9, 10, 11, 12], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.8557479262897427, "starts": 10}
+{"N": 25, "S": [2, 3, 4, 5, 7, 9, 12], "deg": 14, "chi_v": 6.5776, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.2092857635102288, "starts": 10}
+{"N": 25, "S": [2, 3, 4, 5, 8, 10, 12], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.85576433722513, "starts": 10}
+{"N": 25, "S": [2, 3, 5, 7, 8, 10, 11], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.855756129309281, "starts": 10}
+{"N": 25, "S": [2, 3, 5, 8, 9, 11, 12], "deg": 14, "chi_v": 6.5776, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.163517563448332, "starts": 10}
+{"N": 25, "S": [2, 4, 6, 9, 10, 11, 12], "deg": 14, "chi_v": 6.5776, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.193227984059785, "starts": 10}
+{"N": 25, "S": [2, 4, 7, 8, 9, 10, 11], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.855736301536534, "starts": 10}
+{"N": 25, "S": [2, 5, 6, 7, 8, 11, 12], "deg": 14, "chi_v": 6.5776, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.2033833470080246, "starts": 10}
+{"N": 25, "S": [2, 5, 7, 8, 9, 10, 12], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.8557479262897454, "starts": 10}
+{"N": 25, "S": [3, 4, 5, 6, 9, 10, 11], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.855756129309284, "starts": 10}
+{"N": 25, "S": [3, 4, 5, 7, 8, 9, 11], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.9464670564309614, "starts": 10}
+{"N": 25, "S": [3, 5, 6, 7, 8, 10, 12], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.0181589620044997, "starts": 10}
+{"N": 25, "S": [3, 5, 6, 7, 9, 11, 12], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.9934853844075215, "starts": 10}
+{"N": 25, "S": [3, 6, 7, 8, 9, 10, 11], "deg": 14, "chi_v": 6.3652, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 2.9816494648066776, "starts": 10}
+{"N": 26, "S": [1, 2, 3, 4, 6, 7, 11, 13], "deg": 15, "chi_v": 6.2577, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.8907877150743038, "starts": 10}
+{"N": 26, "S": [1, 2, 3, 5, 7, 10, 12, 13], "deg": 15, "chi_v": 6.2577, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.6909047238687394, "starts": 10}
+{"N": 26, "S": [1, 2, 3, 7, 9, 10, 12, 13], "deg": 15, "chi_v": 6.9479, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.566509502920616, "starts": 10}
+{"N": 26, "S": [1, 2, 4, 5, 6, 7, 11, 13], "deg": 15, "chi_v": 6.9479, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.566509502920609, "starts": 10}
+{"N": 26, "S": [1, 2, 5, 8, 9, 10, 11, 13], "deg": 15, "chi_v": 6.2577, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.6813300007120286, "starts": 10}
+{"N": 26, "S": [1, 3, 4, 5, 6, 9, 10, 13], "deg": 15, "chi_v": 6.9479, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.5664678076897918, "starts": 10}
+{"N": 26, "S": [1, 3, 4, 8, 9, 11, 12, 13], "deg": 15, "chi_v": 6.9479, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.5664678076897904, "starts": 10}
+{"N": 26, "S": [1, 4, 7, 8, 9, 11, 12, 13], "deg": 15, "chi_v": 6.2577, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.8726465396703773, "starts": 10}
+{"N": 26, "S": [2, 5, 7, 8, 9, 10, 11, 13], "deg": 15, "chi_v": 6.9479, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.566467807689791, "starts": 10}
+{"N": 26, "S": [3, 4, 5, 6, 9, 10, 11, 13], "deg": 15, "chi_v": 6.2577, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.7909664567297283, "starts": 10}
+{"N": 26, "S": [3, 5, 6, 7, 8, 9, 12, 13], "deg": 15, "chi_v": 6.2577, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.7577545776318533, "starts": 10}
+{"N": 26, "S": [3, 5, 6, 7, 8, 11, 12, 13], "deg": 15, "chi_v": 6.9479, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 3.5664678076897953, "starts": 10}
+{"N": 27, "S": [1, 2, 3, 4, 6, 8, 12], "deg": 14, "chi_v": 6.337, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.549461366729659, "starts": 10}
+{"N": 27, "S": [1, 2, 3, 4, 6, 12, 13], "deg": 14, "chi_v": 6.337, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.637364267992304, "starts": 10}
+{"N": 27, "S": [1, 2, 3, 6, 7, 12, 13], "deg": 14, "chi_v": 6.337, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.597721873837889, "starts": 10}
+{"N": 27, "S": [1, 3, 6, 7, 10, 12, 13], "deg": 14, "chi_v": 6.337, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.663079109666924, "starts": 10}
+{"N": 27, "S": [2, 3, 4, 6, 8, 11, 12], "deg": 14, "chi_v": 6.337, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.6259980948668815, "starts": 10}
+{"N": 27, "S": [3, 4, 5, 6, 8, 11, 12], "deg": 14, "chi_v": 6.337, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.636318833546897, "starts": 10}
+{"N": 27, "S": [3, 5, 6, 7, 10, 11, 12], "deg": 14, "chi_v": 6.337, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.577690145681871, "starts": 10}
+{"N": 27, "S": [3, 5, 6, 7, 10, 12, 13], "deg": 14, "chi_v": 6.337, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.561704681083209, "starts": 10}
+{"N": 27, "S": [3, 5, 6, 8, 10, 11, 12], "deg": 14, "chi_v": 6.337, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.640067459737248, "starts": 10}
+{"N": 27, "S": [1, 2, 3, 4, 6, 7, 8, 12], "deg": 16, "chi_v": 6.6765, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.693642227157657, "starts": 10}
+{"N": 27, "S": [1, 2, 3, 4, 6, 7, 12, 13], "deg": 16, "chi_v": 6.6239, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.805730166400457, "starts": 10}
+{"N": 27, "S": [1, 2, 3, 4, 6, 8, 11, 12], "deg": 16, "chi_v": 6.6239, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.766633031128462, "starts": 10}
+{"N": 27, "S": [1, 2, 3, 4, 6, 8, 12, 13], "deg": 16, "chi_v": 6.6239, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.703135393648084, "starts": 10}
+{"N": 27, "S": [1, 2, 3, 4, 6, 10, 12, 13], "deg": 16, "chi_v": 6.6765, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.636199750723051, "starts": 10}
+{"N": 27, "S": [1, 2, 3, 5, 6, 7, 12, 13], "deg": 16, "chi_v": 6.6765, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.624734946073151, "starts": 10}
+{"N": 27, "S": [1, 2, 3, 6, 7, 10, 12, 13], "deg": 16, "chi_v": 6.6239, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.679196172126765, "starts": 10}
+{"N": 27, "S": [1, 3, 4, 5, 6, 8, 11, 12], "deg": 16, "chi_v": 6.6765, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.693642227157656, "starts": 10}
+{"N": 27, "S": [1, 3, 5, 6, 7, 10, 12, 13], "deg": 16, "chi_v": 6.6239, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.714593974469879, "starts": 10}
+{"N": 27, "S": [1, 3, 6, 7, 10, 11, 12, 13], "deg": 16, "chi_v": 6.6765, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.570516104304081, "starts": 10}
+{"N": 27, "S": [2, 3, 4, 5, 6, 8, 11, 12], "deg": 16, "chi_v": 6.6239, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.673370794568857, "starts": 10}
+{"N": 27, "S": [2, 3, 4, 6, 8, 11, 12, 13], "deg": 16, "chi_v": 6.6765, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.714175085858514, "starts": 10}
+{"N": 27, "S": [2, 3, 5, 6, 8, 10, 11, 12], "deg": 16, "chi_v": 6.6765, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.570516104304083, "starts": 10}
+{"N": 27, "S": [3, 4, 5, 6, 7, 10, 11, 12], "deg": 16, "chi_v": 6.6765, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.660557177793079, "starts": 10}
+{"N": 27, "S": [3, 4, 5, 6, 8, 10, 11, 12], "deg": 16, "chi_v": 6.6239, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.679196172126767, "starts": 10}
+{"N": 27, "S": [3, 5, 6, 7, 8, 10, 11, 12], "deg": 16, "chi_v": 6.6239, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.725345974406595, "starts": 10}
+{"N": 27, "S": [3, 5, 6, 7, 8, 10, 12, 13], "deg": 16, "chi_v": 6.6765, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.570516104304087, "starts": 10}
+{"N": 27, "S": [3, 5, 6, 7, 10, 11, 12, 13], "deg": 16, "chi_v": 6.6239, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 4.6852711402356295, "starts": 10}
+{"N": 28, "S": [1, 2, 3, 4, 6, 7, 9, 13], "deg": 16, "chi_v": 6.7583, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.889923751167945, "starts": 10}
+{"N": 28, "S": [1, 2, 3, 4, 6, 7, 13, 14], "deg": 15, "chi_v": 6.4391, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.599570768269036, "starts": 10}
+{"N": 28, "S": [1, 2, 3, 5, 7, 8, 9, 10], "deg": 16, "chi_v": 6.7583, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.856569778546007, "starts": 10}
+{"N": 28, "S": [1, 2, 4, 5, 6, 7, 11, 13], "deg": 16, "chi_v": 6.7583, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.770347760012193, "starts": 10}
+{"N": 28, "S": [1, 2, 4, 6, 7, 11, 13, 14], "deg": 15, "chi_v": 6.4391, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.533390537176297, "starts": 10}
+{"N": 28, "S": [1, 2, 5, 7, 8, 9, 10, 14], "deg": 15, "chi_v": 6.4391, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.49492075370441, "starts": 10}
+{"N": 28, "S": [1, 3, 6, 7, 9, 10, 11, 12], "deg": 16, "chi_v": 6.7583, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.712267298640354, "starts": 10}
+{"N": 28, "S": [2, 5, 7, 8, 9, 10, 11, 13], "deg": 16, "chi_v": 6.7583, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.712267298640356, "starts": 10}
+{"N": 28, "S": [2, 5, 7, 8, 9, 10, 13, 14], "deg": 15, "chi_v": 6.4391, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.595671456854898, "starts": 10}
+{"N": 28, "S": [3, 5, 6, 7, 10, 11, 12, 13], "deg": 16, "chi_v": 6.7583, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.847263164107275, "starts": 10}
+{"N": 28, "S": [3, 5, 6, 7, 10, 11, 12, 14], "deg": 15, "chi_v": 6.4391, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.518380946522514, "starts": 10}
+{"N": 28, "S": [3, 6, 7, 9, 10, 11, 12, 14], "deg": 15, "chi_v": 6.4391, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.681935946978516, "starts": 10}
+{"N": 28, "S": [1, 2, 3, 4, 6, 7, 9, 13, 14], "deg": 17, "chi_v": 6.7583, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.867736862481985, "starts": 10}
+{"N": 28, "S": [1, 2, 3, 5, 7, 8, 9, 10, 14], "deg": 17, "chi_v": 6.7583, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.887469777628116, "starts": 10}
+{"N": 28, "S": [1, 2, 4, 5, 6, 7, 9, 13, 14], "deg": 17, "chi_v": 6.6998, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.891244358747979, "starts": 10}
+{"N": 28, "S": [1, 2, 4, 5, 6, 7, 11, 13, 14], "deg": 17, "chi_v": 6.7583, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.890501702956778, "starts": 10}
+{"N": 28, "S": [1, 3, 6, 7, 9, 10, 11, 12, 14], "deg": 17, "chi_v": 6.7583, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.843280476658419, "starts": 10}
+{"N": 28, "S": [1, 3, 6, 7, 10, 11, 12, 13, 14], "deg": 17, "chi_v": 6.6998, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.011599826649839, "starts": 10}
+{"N": 28, "S": [2, 3, 5, 7, 8, 9, 10, 11, 14], "deg": 17, "chi_v": 6.6998, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.022240725875692, "starts": 10}
+{"N": 28, "S": [2, 5, 7, 8, 9, 10, 11, 13, 14], "deg": 17, "chi_v": 6.7583, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.851063124288338, "starts": 10}
+{"N": 28, "S": [3, 5, 6, 7, 10, 11, 12, 13, 14], "deg": 17, "chi_v": 6.7583, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 5.795709744607365, "starts": 10}
+{"N": 29, "S": [1, 2, 3, 4, 6, 7, 13, 14], "deg": 16, "chi_v": 6.7276, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.5251381347582615, "starts": 10}
+{"N": 29, "S": [1, 2, 3, 4, 6, 8, 12, 14], "deg": 16, "chi_v": 6.7276, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.548121684828706, "starts": 10}
+{"N": 29, "S": [1, 2, 3, 5, 6, 7, 12, 14], "deg": 16, "chi_v": 6.4435, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.59313673351401, "starts": 10}
+{"N": 29, "S": [1, 2, 3, 7, 8, 11, 13, 14], "deg": 16, "chi_v": 6.7276, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.541929363827027, "starts": 10}
+{"N": 29, "S": [1, 2, 4, 5, 6, 8, 12, 13], "deg": 16, "chi_v": 6.7276, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.526085922963789, "starts": 10}
+{"N": 29, "S": [1, 2, 4, 5, 6, 10, 12, 14], "deg": 16, "chi_v": 6.4435, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.61250154436104, "starts": 10}
+{"N": 29, "S": [1, 2, 4, 5, 7, 9, 10, 11], "deg": 16, "chi_v": 6.7276, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.528345820821029, "starts": 10}
+{"N": 29, "S": [1, 2, 4, 5, 8, 9, 10, 12], "deg": 16, "chi_v": 6.4435, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.692504361391249, "starts": 10}
+{"N": 29, "S": [1, 2, 5, 9, 10, 11, 12, 14], "deg": 16, "chi_v": 6.7276, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.468395597408016, "starts": 10}
+{"N": 29, "S": [1, 3, 6, 7, 11, 12, 13, 14], "deg": 16, "chi_v": 6.4435, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.6487158623674745, "starts": 10}
+{"N": 29, "S": [1, 4, 7, 8, 9, 11, 13, 14], "deg": 16, "chi_v": 6.7276, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.511344800479481, "starts": 10}
+{"N": 29, "S": [1, 5, 6, 7, 9, 10, 12, 14], "deg": 16, "chi_v": 6.7276, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.53793154507676, "starts": 10}
+{"N": 29, "S": [2, 3, 4, 5, 8, 10, 12, 13], "deg": 16, "chi_v": 6.7276, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.558513402822346, "starts": 10}
+{"N": 29, "S": [2, 4, 5, 8, 9, 10, 11, 13], "deg": 16, "chi_v": 6.4435, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.675429012507998, "starts": 10}
+{"N": 29, "S": [2, 4, 7, 8, 9, 10, 11, 14], "deg": 16, "chi_v": 6.7276, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.519340301819282, "starts": 10}
+{"N": 29, "S": [3, 4, 5, 6, 8, 9, 10, 13], "deg": 16, "chi_v": 6.7276, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.553002947965087, "starts": 10}
+{"N": 29, "S": [3, 4, 7, 8, 9, 10, 11, 13], "deg": 16, "chi_v": 6.4435, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.704679096435722, "starts": 10}
+{"N": 29, "S": [3, 5, 6, 7, 9, 11, 12, 13], "deg": 16, "chi_v": 6.7276, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.543925269493745, "starts": 10}
+{"N": 29, "S": [3, 5, 6, 7, 10, 11, 12, 14], "deg": 16, "chi_v": 6.7276, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.607047646786407, "starts": 10}
+{"N": 29, "S": [3, 6, 7, 8, 9, 11, 13, 14], "deg": 16, "chi_v": 6.4435, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.699693966581732, "starts": 10}
+{"N": 29, "S": [3, 6, 8, 9, 10, 11, 12, 13], "deg": 16, "chi_v": 6.7276, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 6.625111673921475, "starts": 10}
+{"N": 30, "S": [1, 2, 3, 4, 6, 7, 9, 13, 15], "deg": 17, "chi_v": 6.95, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 7.7827280589609025, "starts": 10}
+{"N": 30, "S": [1, 2, 3, 5, 6, 7, 12, 13, 15], "deg": 17, "chi_v": 6.95, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 7.596744205040144, "starts": 10}
+{"N": 30, "S": [1, 2, 3, 7, 9, 11, 12, 14, 15], "deg": 17, "chi_v": 6.95, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 7.790957176154201, "starts": 10}
+{"N": 30, "S": [1, 2, 6, 7, 9, 11, 12, 13, 15], "deg": 17, "chi_v": 6.8764, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 7.649001940227642, "starts": 10}
+{"N": 30, "S": [1, 3, 4, 6, 7, 11, 12, 13, 15], "deg": 17, "chi_v": 6.8764, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 7.734504435898712, "starts": 10}
+{"N": 30, "S": [1, 3, 4, 8, 9, 11, 12, 13, 15], "deg": 17, "chi_v": 6.95, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 7.847285495108592, "starts": 10}
+{"N": 30, "S": [1, 3, 6, 7, 11, 12, 13, 14, 15], "deg": 17, "chi_v": 6.8764, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 7.686800308339423, "starts": 10}
+{"N": 30, "S": [1, 4, 5, 6, 9, 11, 12, 13, 15], "deg": 17, "chi_v": 6.95, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 7.646384410429543, "starts": 10}
+{"N": 30, "S": [1, 5, 6, 7, 9, 11, 12, 14, 15], "deg": 17, "chi_v": 6.95, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 7.700552905106541, "starts": 10}
+{"N": 30, "S": [1, 6, 7, 8, 9, 11, 12, 13, 15], "deg": 17, "chi_v": 6.8764, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 7.671558958764479, "starts": 10}
+{"N": 30, "S": [3, 5, 6, 7, 8, 11, 12, 13, 15], "deg": 17, "chi_v": 6.95, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 7.693923299892766, "starts": 10}
+{"N": 30, "S": [3, 6, 7, 8, 9, 11, 13, 14, 15], "deg": 17, "chi_v": 6.95, "ok_v": true, "d": 6, "cyclic": null, "min_penalty": 7.64436544704621, "starts": 10}

@@ -1,0 +1,361 @@
+
+Diameter graphs in ℝ^4
+Skip to main content
+ Report GitHub Issue
+ ×
+ Title:
+ Content selection saved. Describe the issue below:
+ Description:
+ Submit without GitHub
+ Submit in GitHub
+ Why HTML?
+ Report Issue
+ Back to Abstract
+ Download PDF
+ Contents
+ Reading mode
+ Colour theme
+Abstract
+1 Introduction
+2 Diameter graphs on the three-dimensional sphere
+3 Diameter graphs in ${\mathbb{R}}^{4}$ 
+3.1 Number of edges
+3.2 Number of triangles
+3.3 Schur’s conjecture in ${\mathbb{R}}^{4}$ 
+4 Acknowledgements
+References
+ License: arXiv.org perpetual non-exclusive license
+arXiv:1306.3910v2 [math.CO] 15 Feb 2014
+Diameter graphs in ${\mathbb{R}}^{4}$ 
+Andrey Kupavskii
+Note: Moscow Institute of Physics and Technology
+Abstract
+A diameter graph in ${\mathbb{R}}^{d}$ is a graph, whose set of vertices is a finite subset of ${\mathbb{R}}^{d}$ and whose set of edges is formed by pairs of vertices that are at diameter apart. This paper is devoted to the study of different extremal properties of diameter graphs in ${\mathbb{R}}^{4}$ and on a three-dimensional sphere. We prove an analogue of Vázsonyi’s and Borsuk’s conjecture for diameter graphs on a three-dimensional sphere with radius greater than $1/\sqrt{2}$ . We prove Schur’s conjecture for diameter graphs in ${\mathbb{R}}^{4}.$ We also establish the maximum number of triangles a diameter graph in ${\mathbb{R}}^{4}$ can have, showing that the extremum is attained only on specific Lenz configurations.
+1 Introduction
+The following question was raised by Borsuk in 1933 [3]: is it true that any set of diameter 1 in ${\mathbb{R}}^{d}$ can be partitioned into $d+1$ parts of strictly smaller diameter? The positive answer to this question is called Borsuk’s conjecture. Borsuk gave a positive answer to this question for $d=2,$ and later the same was proved for $d=3$ (see [16, 17]). Borsuk’s conjecture was disproved by Kahn and Kalai in 1993 [13]. In that paper they constructed a finite set of points in dimension 2016 such that it cannot be partitioned into 2017 parts of smaller diameter. The bounds on the minimum dimension of the counterexample were obtained by several authors. Very recently, Bondarenko [2] disproved Borsuk’s conjecture in dimensions $d\geq 65$ .
+An analogue of Borsuk’s conjecture for finite sets is well-studied. A natural notion to work with in the finite case is that of diameter graph.
+A diameter graph in ${\mathbb{R}}^{d}$ is a graph, whose set of vertices is a finite subset of ${\mathbb{R}}^{d}$ and whose set of edges is formed by the pairs of vertices that are at diameter apart. Next we work only with sets of diameter 1. For a finite set $X$ of unit diameter denote by $G(X)$ the diameter graph with the vertex set $X$ . In terms of diameter graphs, Borsuk’s problem for finite sets can be formulated as follows: is it true that for any $X\subset{\mathbb{R}}^{d}$ we have $\chi(G(X))\leq d+1$ ? Here $\chi(G)$ is the chromatic number of the graph.
+In [12] Hopf and Pannwitz proved that the number of edges in any diameter graph in ${\mathbb{R}}^{2}$ is at most $n$ , which easily implies Borsuk’s conjecture for finite sets on the plane. Vázsonyi conjectured, that any diameter graph in ${\mathbb{R}}^{3}$ on $n$ vertices can have at most $2n-2$ edges. It is easy to see that Borsuk’s conjecture for finite sets in ${\mathbb{R}}^{3}$ follows from this statement. This conjecture was proved independently by Grünbaum [9], Heppes [10] and Straszewicz [19].
+In this paper we prove Borsuk’s and Vázsonyi’s conjecture for finite sets on a three-dimensional sphere $S^{3}_{r}$ of radius $r>1/\sqrt{2}$ (note that we consider sets of Euclidean diameter 1). It is easy to see that Vázsonyi’s conjecture fails for $S^{3}_{1/\sqrt{2}}$ and that Borsuk’s conjecture fails for $S^{3}_{\sqrt{2/5}}$ . Diameter graphs on $S^{3}_{r}$ are discussed in Section 2.
+As we already discussed, the study of the maximum number of edges in a diameter graph is related to Borsuk’s conjecture. Surely, it has an independent interest. Extremal properties of diameter graphs and unit distance graphs were extensively studied. A Unit distance graph in ${\mathbb{R}}^{d}$ is a graph, whose set of vertices is a finite subset of ${\mathbb{R}}^{d}$ and whose set of edges is formed by pairs of vertices that are at unit distance apart (here we do not demand that the set of vertices is of diameter 1).
+Denote by $D_{d}(l,n)$ ( $U_{d}(l,n)$ ) the maximum number of cliques of size $l$ in a diameter (unit distance) graph on $n$ vertices in ${\mathbb{R}}^{d}$ . Erdős [7, 8] studied $U_{d}(2,n)$ and $D_{d}(2,n)$ for different $d$ . He showed that for $d\geq 4$ we have $U_{d}(2,n),D_{d}(2,n)=\frac{\lfloor d/2\rfloor-1}{2\lfloor d/2\rfloor}n^{2}+\bar{o}(n^{2}).$ Brass [4] and van Wamelen [22] determined $U_{4}(2,n)$ 
+for all $n$ . Swanepoel [20] determined $U_{d}(2,n)$ for even $d\geq 6$ and sufficiently large $n$ and determined
+ $D_{d}(2,n)$ for $d\geq 4$ and sufficiently large $n$ . He also proved some results concerning the stability of the extremal configurations. We refine the result of Swanepoel concerning $D_{4}(2,n)$ by giving a reasonable bound on $n$ : we show that his result holds for $n\geq 52$ .
+Functions $D_{d}(l,n),$ $U_{d}(l,n)$ and similar functions were studied in several papers. In particular, the following conjecture was raised in [18]:
+Conjecture (Schur et. al., [18]).
+We have $D_{d}(d,n)=n$ for $n\geq d+1$ .
+This was proved by Hopf and Pannwitz for $d=2$ in [12] and for $d=3$ by Schur et. al. in [18]. They also proved that $D_{d}(d+1,n)=1$ . In [15] the authors proved that Schur’s conjecture holds in some special case:
+Theorem 1 (Morić, Pach, [15]).
+The number of $d$ -cliques in a graph of diameters on $n$ vertices in ${\mathbb{R}}^{d}$ is at most $n$ , provided that any two $d$ -cliques share at least $d-2$ vertices.
+In this paper we prove Schur’s conjecture for $d=4$ . Moreover, we determine the exact value of $D_{4}(3,n)$ for large $n$ . This completes the full description of functions $D_{4}(l,n)$ for large $n$ . We also improve the result from Theorem 1 (in Section 3).
+In the next section we discuss diameter graphs on three-dimensional spheres, and in Section 3 we discuss diameter graphs in ${\mathbb{R}}^{4}$ .
+2 Diameter graphs on the three-dimensional sphere
+In this section we prove the following theorem:
+Theorem 2.
+Let $X$ be a finite subset of diameter 1 on $S^{3}_{r}$ , $|X|=n$ . If $r>1/\sqrt{2}$ , then:
+1. 
+ $G=G(X)$ has at most $2n-2$ edges.
+2. 
+ $\chi(G)\leq 4$ .
+3. 
+Any two odd cycles in $G$ have a common vertex.
+The proof is based on the approach which was suggested by V. Dol’nikov [6] and developed by K. Swanepoel [21]. The author is grateful to A.V. Akopyan, who suggested the key idea of reduction to the great sphere $S$ (see the proof of the theorem). A.V. Akopyan proved Borsuk’s and Vázsonyi’s conjecture on the sphere before the author (private communication) but he has not written the proof. Moreover, he claims that the proof works also for the three-dimensional hyperbolic space.
+We will need the following lemmas.
+Lemma 1.
+Fix some natural $d\geq 2$ . Let $X$ be a subset of $S^{d-1}_{r}$ of unit diameter. If $r>\sqrt{d/(2d+2)}$ , then $X$ lies in an open hemisphere of $S^{d-1}_{r}.$ 
+Proof.
+Since $X$ is a subset in ${\mathbb{R}}^{d}$ , by Jung’s theorem, $X$ can be covered by a ball $B$ of radius $\sqrt{d/(2d+2)}$ . The sphere that bounds the ball $B$ and $S^{d-1}_{r}$ intersect in a sphere $S$ of radius not greater than $\sqrt{d/(2d+2)}$ , and the intersection of $B$ and $S^{d-1}_{r}$ lies entirely in the open hemisphere bounded by the great sphere $S^{\prime}\subset S^{d-1}_{r},$ which is parallel to $S$ .
+∎
+The next lemma is a modification of Lemma 3 from [21].
+Lemma 2.
+Fix some natural $d\geq 2$ . Let $x_{1},\ldots,x_{k}$ and $\sum_{i=1}^{k}\lambda_{i}x_{i}$ be distinct vectors of length $a>0$ in ${\mathbb{R}}^{d}$ , where $\lambda_{i}\geq 0$ . Fix some $b>0$ . Suppose that for some vector $y\in{\mathbb{R}}^{d}$ we have $\|y-x_{i}\|\leq b$ for each $i=1,\ldots,k$ . Then $\|y-\sum_{i=1}^{k}\lambda_{i}x_{i}\|0$ .
+Proof.
+Since none of the $x_{i}$ are collinear, from the strict convexity of the Euclidean norm we get:
+ $1=\frac{\|\sum_{i=1}^{k}\lambda_{i}x_{i}\|}{a}
+For each $i$ we have
+ $b^{2}\geq\langle y-x_{i},y-x_{i}\rangle=a^{2}+\|y\|^{2}-2\langle y,x_{i}\rangle,$ 
+and we obtain
+ $\|y\|^{2}+a^{2}-b^{2}\leq 2\langle y,x_{i}\rangle.$ 
+Thus we have
+ $\|y-\sum_{i=1}^{k}\lambda_{i}x_{i}\|^{2}=\|y\|^{2}-2\sum_{i=1}^{k}\lambda_{i}\langle y,x_{i}\rangle+a^{2}\leq\|y\|^{2}-\\
+-(\|y\|^{2}+a^{2}-b^{2})\sum_{i=1}^{k}\lambda_{i}+a^{2}=(\|y\|^{2}+a^{2}-b^{2})(1-\sum_{i=1}^{k}\lambda_{i})+b^{2}
+since $\|y\|^{2}+a^{2}-b^{2}>0$ .
+∎
+Definition 1.
+The spherical convex hull $\conv_{S}(x_{1},\ldots,x_{k})$ of the points $x_{1},\ldots,x_{k}$ that lie in a hemisphere on the sphere $S^{\prime}$ centered at the point $O$ is the intersection of the sphere $S^{\prime}$ and the cone, formed by the vectors $Ox_{i}$ (the cone consists of all vectors of the form $\sum_{i=1}^{k}\lambda_{i}Ox_{i},\lambda_{i}\geq 0$ ). The vertices of $\conv_{S}(x_{1},\ldots,x_{k})$ are the points of $\conv_{S}(x_{1},\ldots,x_{k})$ that correspond to vectors that cannot be expressed as a non-trivial convex combination of the other vectors forming the cone. Alternatively, these are such points $y_{1},\ldots,y_{l}$ of $\conv_{S}(x_{1},\ldots,x_{k})$ that $\conv_{S}(y_{1},\ldots,y_{l})=\conv_{S}(x_{1},\ldots,x_{k})$ and the set $\{y_{1},\ldots,y_{l}\}$ is minimal.
+It is fairly easy to show that the set of vertices of $\conv_{S}(x_{1},\ldots,v_{k})$ is a subset of $\{x_{1},\ldots,x_{k}\}$ .
+For two points $x_{1},x_{2}$ on the sphere $S$ we denote by $\overset{\frown}{x_{1}x_{2}}$ the shorter arc of the great circle that contains these two points. By $\|x_{1}-x_{2}\|_{S}$ we denote the length of the arc. For the points $x_{1},\ldots,x_{k}$ on the sphere $S$ we denote by $S(x_{1},\ldots,x_{k})\subseteq S$ the great sphere of minimal dimension that contains $x_{1},\ldots,x_{k}$ .
+Lemma 3.
+Let $X$ be a subset of $S^{2}_{r}$ of diameter 1. If $r>\sqrt{3/8}$ then for any $a_{1},b_{1},a_{2},b_{2}$ such that $(a_{i},b_{i})\in E(G(X)),i=1,2,$ the arcs $\overset{\frown}{a_{1}b_{1}}$ and $\overset{\frown}{a_{2}b_{2}}$ intersect.
+Proof.
+By Lemma 1, $X$ lies in an open hemisphere of $S^{2}_{r}$ . Suppose that the arcs do not intersect. Consider the spherical convex hull of the points $a_{1},a_{2},b_{1},b_{2}$ . We have the following two possibilities.
+First, the spherical convex hull is a spherical triangle. Without loss of generality, assume that the vertices of the triangle are $a_{1},b_{1},b_{2}$ . Then we can apply Lemma 2 for the points $a_{1},b_{1},b_{2}$ as $x_{i}$ , $a_{2}$ as $\sum_{i=1}^{3}\lambda_{i}x_{i}$ and $b_{2}$ as $y$ . We put $a=b=1$ and obtain that, on the one hand, $\|a_{2}-b_{2}\|$ should be strictly less than one, but on the other, these two vertices are connected by an edge, a contradiction.
+Second, the convex hull is a spherical quadrilateral with $\overset{\frown}{a_{1}b_{1}}$ and $\overset{\frown}{a_{2}b_{2}}$ as two edges. Suppose that the other two edges of the quadrilateral are $\overset{\frown}{a_{1}a_{2}}$ and $\overset{\frown}{b_{1}b_{2}}$ , so $\overset{\frown}{a_{1}b_{2}}$ and $\overset{\frown}{a_{2}b_{1}}$ are diagonals, and that they intersect at a point $x$ . By the triangle inequality for the sphere we obtain that $\|a_{1}-x\|_{S}+\|x-b_{1}\|_{S}>\|a_{1}-b_{1}\|_{S},$ $\|a_{2}-x\|_{S}+\|x-b_{2}\|_{S}>\|a_{2}-b_{2}\|_{S}.$ Consequently, at least one of the following two inequalities hold: $\|a_{1}-b_{2}\|_{S}=\|a_{1}-x\|_{S}+\|x-b_{2}\|_{S}>\|a_{1}-b_{1}\|_{S}$ or $\|a_{2}-b_{1}\|_{S}=\|a_{2}-x\|_{S}+\|x-b_{1}\|_{S}>\|a_{1}-b_{1}\|_{S}$ . Thus, either $\|a_{1}-b_{2}\|>1$ or $\|a_{2}-b_{1}\|>1$ .
+∎
+Proof of Theorem 2.
+Consider a set $X$ of diameter 1 on the sphere $S^{3}_{r}$ and the graph $G=G(X)=(V,E)$ . By $N(v)$ we denote the set of neighbors of $v\in V$ . Hereinafter $\conv_{S}(N(v))$ is the set on the two-dimensional sphere $S^{2}(v)$ , which is the intersection of $S^{3}_{r}$ and the sphere of unit radius with the center $v$ . The convex hull is taken with respect to $S^{2}(v)$ .
+Lemma 4.
+For any two points $u,v\in V$ and any two points $x\in\conv_{S}(N(v)),y\in\conv_{S}(N(u))$ we have $\|x-y\|,\|x-u\|\leq 1$ . Moreover, if $x$ is not a vertex of $\conv_{S}(N(v))$ , then $\|x-y\|,\|x-u\|
+Proof.
+Consider an arbitrary point $z$ on the sphere $S^{3}_{r}$ such that $\|z-v\|\leq 1$ and for any $w\in N(v)$ we have $\|z-w\|\leq 1$ . We will prove that if $x^{\prime}$ is not a vertex of $\conv_{S}(N(v))$ , then $\|z-x^{\prime}\|
+For some $w\in N(v)$ consider a vector $Ow$ , where $O$ is the center of $S^{2}(v)$ , and the hyperplane $\pi$ that is orthogonal to $Ow$ and passes through $O$ . The intersection of $\pi$ and $S^{3}_{r}$ is the great sphere $S^{\prime}$ that contains $v$ . The great circle $S(v,w)$ that contains $v,w$ lies in the plane which is orthogonal to $\pi$ , which means that the minimum of the distance between $w$ and the points of $S^{\prime}$ is attained at one of the two points of $S(v,w)\cap S^{\prime}$ . Since $r>1/\sqrt{2}$ , the point $O$ lies on the segment that connects the center of $S^{3}_{r}$ and $v,$ and thus $v$ is closer to $w$ than to the other point from $S(v,w)\cap S^{\prime}$ . Consequently, for any point $s\neq v$ that lies on $S^{\prime}$ we have $\|s-w\|>1$ , so all points of $X\backslash\{v\}$ and $z$ must lie on the side of $\pi$ that contains $w$ . Otherwise $S^{\prime}$ and $S^{2}(w)$ would intersect in at least two points, which is impossible. Therefore, $X\backslash\{v\}$ lies in the intersection of the open hemisphere of $S^{3}_{r}$ , which is bounded by $S^{\prime}$ and contains $w$ , and the spherical cap with the center at $v$ bounded by $S^{2}(v)$ .
+Consider the projection $z^{\prime}$ of $z$ on the hyperplane that contains $S^{2}(v)$ .
+From the above considerations carried out for an arbitrary vertex of $\conv_{S}(N(v))$ denoted by $w$ we get that $\langle Oz^{\prime},Ow\rangle>0.$ If $\|z^{\prime}-w\|=b$ and $\|O-w\|=a,$ then $\|O-z^{\prime}\|^{2}=b^{2}-a^{2}+2\langle Oz^{\prime},Ow\rangle>b^{2}-a^{2}.$ Thus we can apply Lemma 2 and obtain that $\|z^{\prime}-x\|
+From Lemma 4 we obtain that the set $X^{\prime}=\bigcup_{v\in X}\Bigl(\{v\}\cup\conv_{S}(N(v))\Bigr)$ is a set of diameter 1.
+By Lemma 1 $X^{\prime}$ lies in an open hemisphere $H\subset S^{3}_{r}$ . Denote by $S$ the diametral sphere which bounds $H$ .
+For a vertex $v\in V$ we denote by $w_{1},\ldots w_{s}\in V$ the neighbors of $v$ in $G$ . For $i=1,\ldots,s$ let $u_{i},u_{i}^{\prime}$ be the points of the intersection of the sphere $S$ and the great circle $S(v,w_{i})$ in $S^{3}_{r}$ , where $u_{i}$ is closer to $w_{i}$ and $u_{i}^{\prime}$ is closer to $v$ . Denote by $R(v)$ the set $\conv_{S}(u_{1},\ldots,u_{s})$ on the sphere $S,$ and by $B(v)$ the set $\conv_{S}(u^{\prime}_{1},\ldots,u^{\prime}_{s}),$ which is symmetric to $R(v)$ with respect to the center of $S$ .
+We note that the following important property of this ‘‘projection’’ holds. Namely, for any point $u$ in $\conv_{S}(u_{1},\ldots,u_{s})$ the arc $\overset{\frown}{vu}$ intersects $\conv_{S}(N(v))$ at some point $w$ . We argue in terms of the vectors that correspond to the points on the sphere $S_{r}^{3}$ . By abuse of notation for the vectors in this paragraph we use the same notation as for the points. Suppose the vector $u=\sum_{i=1}^{k}\lambda_{i}u_{i},$ where $\lambda_{i}\geq 0$ . Then the great circle $S(v,u)$ is formed by vectors of the form
+ $c_{1}v+c_{2}(\sum_{i=1}^{k}\lambda_{i}u_{i})$ , where $c_{1},c_{2}\in{\mathbb{R}}$ are arbitrary, with the only condition that one of them is non-zero. Remind that the points $w_{1},\ldots,w_{s}$ lie on the sphere $S^{2}(v)$ with the center at $O$ . For each point $w$ in $\conv_{S}(N(v))$ the corresponding vector on $S_{r}^{3}$ may be expressed as a combination of vector $v$ and of vectors $Ow_{i}$ . On the other hand, for each $i=1,\ldots,k$ vector $Ow_{i}$ is a combination of $v$ and $u_{i}$ . Put $w$ to be a point on $S^{2}(v)$ such that the corresponding vector on $S_{r}^{3}$ is $c^{\prime}v+\sum_{i=1}^{k}\lambda_{i}Ow_{i}$ . Then, if instead of $Ow_{i}$ we substitute a combination of $u_{i}$ and $v$ , we obtain a point on $S(v,u)$ . Surely, this is a point of the arc $\overset{\frown}{vu}$ . The property is justified.
+Lemma 5.
+1. For $u\neq v\in V$ the sets $R(v)$ and $R(w)$ do not intersect.
+2. Suppose that for some $u,v\in V$ the sets $R(v)$ and $B(u)$ intersect. Then the intersection is a single point and in this case $(u,v)\in E$ . Moreover, this point is a vertex of a spherical polyhedron $R(v)$ , if $\deg u\geq 2$ , and is a vertex of a spherical polyhedron $R(u)$ , if $\deg v\geq 2.$ 
+Proof.
+1. Suppose that the sets $R(v)$ and $R(w)$ intersect at a point $x$ . Consider the arcs $\overset{\frown}{vx}$ and $\overset{\frown}{wx}.$ Suppose they do not lie on the same diametral circle. By the property discussed befor the lemma, the arcs $\overset{\frown}{vx}$ and $\overset{\frown}{wx}$ intersect $\conv_{S}(N(v))$ and $\conv_{S}(N(w))$ at points $x_{v}$ and $x_{w}$ respectively.
+Consider the great two-dimensional sphere $S(x,v,w)$ in $S_{r}^{3}$ . The arcs $\overset{\frown}{vx_{v}}$ and $\overset{\frown}{wx_{w}}$ do not intersect. Applying Lemma 3 we get that the distance between some of the points $v,w,x_{v},x_{w}$ is greater than 1. On the other hand, all these points belong to $X^{\prime}$ , which is of diameter 1, a contradiction. Thus the arcs lie on the same diametral circle, and $v$ and $w$ must coincide. Indeed, if not then $v,w,x_{v},x_{w}$ are four distinct points on one half-circle, and either $\|v-x_{w}\|>1$ or $\|w-x_{v}\|>1$ .
+2. Suppose that the sets $R(v)$ and $B(w)$ intersect at a point $x$ . If the arcs $\overset{\frown}{vx}$ and $\overset{\frown}{wx}$ do not lie on the same diametral circle, then we can apply the considerations from the previous part.
+If these two arcs lie on the same diametral circle, then $v\in N(w)$ and vice versa. Indeed, if $\|v-w\|1$ , where $x_{v}=S(v,x)\cap\conv_{S}(N(v))$ . On the other hand, according to Lemma 4, $\|x_{v}-x_{w}\|\leq 1$ .
+The second statement of point 2 of Lemma 5 follows easily from the second part of Lemma 4. ∎
+We may assume that $G$ does not have vertices of degree $\leq 1$ .
+We construct a bipartite double cover $C=(V(C),E(C))$ of $G$ , which has a symmetric drawing on $S$ . We choose a point $c(v)$ in the interior of $R(v)$ , and the antipodal point $c^{\prime}(v)$ in the interior of $B(v)$ . We connect all vertices of $R(v)$ with $c(v)$ by great arcs (since all the vertices in $G$ have degree $\geq 2$ , by Lemma 5 each neighbor of $v$ corresponds to some vertex of $R(v)$ ). We also draw antipodal arcs from vertices of $B(v)$ to $c^{\prime}(v)$ . The set $V(C)$ consists of $c(v),c^{\prime}(v)$ , where $v\in V$ ; the set of edges $E(C)$ consists of all pairs $c(v),c^{\prime}(w),v,w\in V$ , that are joined by curves that consist of two great arcs (one in R(v), the other in B(w)) that share a point. What we described before is thus the drawing of $C$ on $S$ . It is easy to see that if for any $v\in V$ we correspond $c(v),c^{\prime}(v)$ to $v$ , then we indeed get a double covering of $G$ . Moreover, $C$ is bipartite, since we can color $c(v),v\in V,$ in red and $c^{\prime}(v),v\in V$ in blue. This is a proper coloring according to Lemma 5.
+The graph $C$ is a planar bipartite graph on $2n$ vertices, so it has at most $4n-4$ edges. Consequently, graph $G$ has at most $2n-2$ edges and the first point of Theorem 2 is proved.
+For any graph $G$ such that any subgraph $H=(V(H),E(H))$ of $G$ satisfies $|E(H)|\leq 2|E(H)|-2$ it is easy to show that $\chi(G)\leq 4$ . Indeed, assume that $n_{0}$ is the minimal $n$ such that there is a graph $G$ of order $n$ satisfying the above described property and such that $\chi(G)\geq 5$ . $G$ contains a vertex $v$ of degree $\leq 3$ . By minimality of $n_{0},$ $\chi(G\backslash\{x\})\leq 4.$ But then we can color $v$ in the color that differs from colors of its neighbors and obtain a proper coloring of $G$ in four colors.
+To prove the last point of Theorem 2 we note that each odd cycle in $G$ corresponds in the drawing of $C$ described above to a closed self-symmetric curve on the sphere without self-intersections. Any two such curves must intersect. But they can intersect only in $c(v)$ (and $c^{\prime}(v)$ ) for some $v\in V$ . That means that the corresponding odd cycles in $G$ share vertex $v$ . The proof of the theorem is complete. ∎
+It is worth noting that in the proof the analogous statement for diameter graphs in ${\mathbb{R}}^{3}$ given in the paper [21] there is a slight inaccuracy related to the intersections of sets $R(x),B(y)$ . In [21] Swanepoel used the following lemma, which is an analogue of point 2 of Lemma 5:
+Lemma 6 (Lemma 2 from [21]).
+If $R(x)$ and $B(y)$ intersect, then $xy$ is a diameter and $R(x)\cap B(y)=\{y-x\}$ .
+Then Swanepoel constructed a bipartite double cover using the same considerations as above. However, this lemma is not enough to construct a bipartite double cover which is a planar graph, so the final conclusion from [21], ‘‘By Lemmas 1 and 2 no edges cross, and the theorem follows,’’ is wrong. The important thing missing is that, after deleting all the vertices of degree 1, each point in $R(x),B(x)$ that correspond to diameters in the graph must be a vertex of the spherical polygon $R(x),B(x)$ . The problem is that Lemma 2 does not exclude the following configuration: $R(x)$ and $B(y)$ are arcs $\overset{\frown}{u_{x}v_{x}}$ and $\overset{\frown}{u_{y}v_{y}}$ that intersect at the interior point $z=y-x.$ This correspond to the situation when $x$ is connected by an edge to $y,x+u_{x},x+v_{x}$ (see [21]), and $y$ is connected to $x,u_{y},v_{y}$ . The conditions of Lemma 2 from [21] are satisfied in this situation, but if one tries to construct a drawing of $C$ as described above, he ends up with a drawing that has self-intersections.
+Fortunately, this configuration is impossible to get in ${\mathbb{R}}^{3}$ , since the statement, analogous to the second part of the point 2 of Lemma 5 holds for diameter graphs in ${\mathbb{R}}^{3}$ (and it is in fact easy to deduce from Lemma 3 from [21]).
+Nevertheless, if we consider the sphere $S^{3}_{r}$ with $r=1/\sqrt{2}$ , then we indeed can get the configuration described above, if we try to carry out the proof of Theorem 2 in this case. The graph $G$ we need to consider is a complete bipartite graph on $2n$ vertices with equal part sizes. It has a standard realization on $S^{3}_{r}$ , with two parts placed on two orthogonal diametral circles. The statement of the theorem indeed does not hold for such a graph since it has $n^{2}$ edges. Besides, this example show that the bound on $r$ in Theorem 2 is sharp.
+3 Diameter graphs in ${\mathbb{R}}^{4}$ 
+As we already mentioned,
+Brass [4] and Van Wamelen [22] determined $U_{4}(2,n)$ :
+Theorem 3.
+For $n\geq 5,$ 
+ $U_{4}(2,n)=\begin{cases}\lfloor n^{2}/4\rfloor+n,\ \ \ \ \ \ \text{ if $n$ is divisible by 8 or 10},\\
+\lfloor n^{2}/4\rfloor+n-1,\ \text{ otherwise. }\end{cases}$ 
+Thus, we have $U_{4}(2,n)\leq n^{2}/4+n$ for any $n\geq 1$ .
+In [20] Swanepoel established the maximum number of edges in a diameter graph in ${\mathbb{R}}^{4},$ if $n$ is sufficiently large:
+Theorem 4.
+For all sufficiently large $n$ ,
+ $D_{4}(2,n)=F_{2}(n)$ , where
+ $F_{2}(n)=\begin{cases}t_{2}(n)+\lceil n/2\rceil+1,\text{ if }n\not\equiv 3\ \mathrm{mod}\ 4,\\
+t_{2}(n)+\lceil n/2\rceil,\ \ \ \ \ \text{ if }n\equiv 3\ \mathrm{mod}\ 4,\end{cases}$ 
+where $t_{2}(n)=\lfloor n/2\rfloor\lceil n/2\rceil$ is the number of edges in a complete bipartite graph on $n$ vertices with almost equal part sizes.
+In this section we prove the following theorem:
+Theorem 5.
+1. 
+The statement of Theorem 4 holds for $n\geq 52$ .
+2. 
+For all sufficiently large $n$ we have
+ $D_{4}(3,n)=F_{3}(n)$ , where
+ $F_{3}(n)=\begin{cases}(n-1)^{2}/4+n,\ \ \ \ \ \text{ if }n\equiv 1\ \mathrm{mod}\ 4,\\
+(n-1)^{2}/4+n-1,\text{ if }n\equiv 3\ \mathrm{mod}\ 4,\\
+n(n-2)/4+n,\ \ \ \ \ \!\text{ if }n\equiv 0\ \mathrm{mod}\ 2.\end{cases}$ 
+3. 
+(Schur’s conjecture in ${\mathbb{R}}^{4}$ ) For all $n\geq 5$ we have $D_{4}(4,n)=n$ .
+Remark. It seems hard to derive any reasonable bound on $n$ from the proof of Theorem 4 by Swanepoel. It is due to the fact that the proof relies on the stability theorem due to Erdős and Simonovits ([1], Theorem 4.2, Section 6).
+To prove the third part of Theorem 5 we will need the following theorem, which is derived easily from Theorems 1 and 2:
+Theorem 6.
+Two $d$ -cliques in a diameter graph $G$ in ${\mathbb{R}}^{d}$ cannot share exactly $d-3$ vertices. In particular, if any two $d$ -cliques in $G$ share at least $d-3$ vertices, then the number of $d$ -cliques in $G$ is at most the number of vertices of $G$ .
+Proof.
+Consider two $d$ -cliques $K_{1},K_{2}$ in $G$ that share $d-3$ vertices $v_{1},\ldots,v_{d-3}$ . The vertices $w_{1},w_{2},w_{3}\in K_{1}$ and $u_{1},u_{2},u_{3}\in K_{2}$ that are different from $v_{1},\ldots,v_{d-3}$ lie on a 3-dimensional sphere $S_{r}^{3}$ of radius $r=\sqrt{1-\frac{d-4}{2d-6}}>1/\sqrt{2}$ . Thus, we can apply part 3 of Theorem 2 to the points of $G$ that lie on $S_{r}^{3}$ and obtain that any two triangles on $S_{r}^{3}$ must share a vertex. So, some of the vertices of the triangles $u_{1}u_{2}u_{3},w_{1}w_{2}w_{3}$ must coincide. We obtain that $K_{1},K_{2}$ must share at least $d-2$ vertices. To finish the proof we apply Theorem 1.
+∎
+In Subsections 3.1, 3.2, 3.3 we prove the first, the second and the third part of Theorem 5 respectively.
+3.1 Number of edges
+The configuration that gives the lower bound in Theorem 4 is called a Lenz configuration (see [20]).
+Consider two circles $C_{1}$ and $C_{2}$ with a common center of radius $r_{1}$ and $r_{2},$ respectively. Suppose that the circles lie in two orthogonal planes and that $r_{1}^{2}+r_{2}^{2}=1$ . A finite set $S$ is a Lenz configuration, if $S\subset C_{1}\cup C_{2}$ for some circles $C_{1},C_{2}$ that satisfy the above described conditions.
+Note that if a diameter graph in ${\mathbb{R}}^{4}$ contains a complete bipartite graph with at least three vertices in each part as a spanning subgraph, then its vertices form a Lenz configuration.
+Thus, we need to prove only the upper bound. As in [20], we prove that, indeed, the maximum number of edges is attained only on the Lenz configurations.
+We will need the lemma which is a version of the famous Kővári-Sós-Turán theorem [14]:
+Lemma 7.
+Let $s,n\in{\mathbb{N}},0(s-1)(n-1)(n-2)$ , then $G$ contains a copy of $K_{s,3}$ as a subgraph.
+Proof.
+Suppose $V=\{v_{1},\ldots,v_{n}\}$ and $d_{i}$ is the degree of $v_{i}$ . If
+ $\sum_{i=1}^{n}{d_{i}\choose 3}>(s-1){n\choose 3},$ 
+(1)
+then, by the pigeonhole principle, some $s$ vertices from $V$ have three common neighbors. These $s$ vertices together with their three common neighbors form a copy of $K_{s,3}.$ Applying Jensen’s inequality, one can check that the left-hand side is minimized when all $d_{i}$ are equal, so (1) follows from the inequality:
+ $\displaystyle n\frac{2e}{n}\left(\frac{2e}{n}-1\right)\left(\frac{2e}{n}-2\right)>(s-1)n(n-1)(n-2)\ \Leftrightarrow$ 
+ $\displaystyle 2cn(2cn-1)(2cn-2)>(s-1)(n-1)(n-2).$ 
+∎
+From Lemma 7 we obtain the following corollary:
+Corollary 1.
+If $G=(V,E)$ is a graph on $n\geq 52$ vertices, $e=|E|\geq n^{2}/4$ , then $G$ contains a copy of $K_{7,3}$ as a subgraph.
+Let $G$ be a graph of diameters in ${\mathbb{R}}^{4}$ on $n$ vertices with $D_{4}(2,n)\geq F_{2}(n)$ edges. Since $n\geq 52$ , from Corollary 1 we obtain that $G$ contains a copy of $K_{7,3}$ . Suppose the set $V_{1}\subset V$ is a maximal subset such that $G[V_{1}]$ contains $K_{l,m},l\geq 7,m\geq 3,$ as a spanning subgraph.
+The number of edges between $V_{1}$ and $V\backslash V_{1}$ is at most $4(|V|-|V_{1}|)$ . Indeed, if some vertex $v$ from $V\backslash V_{1}$ is connected to five vertices in $V_{1}$ , then it is connected to at least three vertices from one part of $K_{l,m}$ and it must be cocircular with the vertices of the other part. Thus we can add $v$ to the bipartite graph and obtain a contradiction with the maximality of $V_{1}$ .
+Denote $x=|V_{1}|\geq 10.$ We obtain the following inequality on $D_{4}(2,n)$ :
+ $D_{4}(2,n)\leq F_{2}(x)+4(n-x)+|E(G[V\backslash V_{1}])|\leq F_{2}(x)+4(n-x)+(n-x)^{2}/4+(n-x),$ 
+where the last inequality follows from the fact that $D_{4}(2,n)\leq U_{4}(2,n)\leq n^{2}/4+n.$ We use that $n^{2}/4+n/2\leq F_{2}(n)\leq n^{2}/4+n/2+5/4$ :
+ $\displaystyle D_{4}(2,n)\leq$ 
+ $\displaystyle x^{2}/4+x/2+5/4+5(n-x)+(n-x)^{2}/4=n^{2}/4+n/2-$ 
+ $\displaystyle-$ 
+ $\displaystyle x(n-x)/2+5/4+9(n-x)/2\leq F_{2}(n)-(x-9)(n-x)/2+5/4.$ 
+Thus, if $n-x\geq 3,$ then by the inequality above the graph $G$ cannot have the maximum number of edges. If $n-x=1$ or $2$ , then we can use the improved bound $|E(G[V\backslash V_{1}])|\leq(n-x)^{2}/4+(n-x)-5/4$ and obtain that $G$ cannot have the maximum number of edges in this case either. Thus, $n-x=0$ and the vertices of the graph $G$ form a Lenz configuration. The first part of Theorem 5 is proved.
+3.2 Number of triangles
+First we show that there is a Lenz configuration on $n$ vertices with $F_{3}(n)$ triangles and that it is indeed the maximum number of triangles among $n$ -vertex Lenz configurations.
+The following lemma was stated in [20]:
+Lemma 8.
+Let $S$ be an $n$ -vertex subset of the circle, $G=(S,E)$ is the diameter graph of $S$ .
+1. 
+If the radius of the circle $>1/\sqrt{3}$ , then we have $|E|\leq 1$ .
+2. 
+ $|E|\leq\begin{cases}n,\ \ \ \ \ \ \text{ if $n$ is odd},\\
+n-1,\ \text{if $n$ is even. }\end{cases}$ 
+Consider a Lenz configuration $V,|V|=n\geq 5$ , that lies on two orthogonal circles $C_{1}$ and $C_{2}$ , where $C_{2}$ has radius $\geq 1/\sqrt{2}$ . Put $V_{1}=V\cap C_{1},|V_{1}|=a$ , $V_{2}=V\cap C_{2},|V_{2}|=n-a$ . The number of diameters in $V_{2}$ is at most one, while the number of diameters in $V_{1}$ is at most $2\lfloor(a-1)/2\rfloor+1$ . Thus the number of triangles in $G(V)$ is at most
+ $a+(n-a)\bigl(2\lfloor(a-1)/2\rfloor+1\bigr)=n+2(n-a)\lfloor(a-1)/2\rfloor,$ 
+and for each $n-2\geq a\geq 2,n\geq 5$ there is a Lenz configuration with that exact number of triangles.
+It is not difficult to show that the maximum over $a$ of the number of triangles is exactly $F_{3}(n).$ 
+Next we prove the following auxiliary statement concerning the number of triangles in a diameter graph:
+Lemma 9.
+Any diameter graph $G=(V,E)$ in ${\mathbb{R}}^{4}$ on $n$ vertices has at most $4|E|/3-2n/3$ triangles. In particular, this quantity is at most $n^{2}/3+2n/3$ .
+Proof.
+Suppose $V=\{v_{1},\ldots,v_{n}\},$ and $v_{i}$ has degree $d_{i}$ . All neighbors of $v_{i}$ lie on a three-dimensional unit sphere, thus, by Theorem 2, there are at most $2d_{i}-2$ edges among the neighbors of $v_{i}$ . So the vertex $v_{i}$ is contained in at most $2d_{i}-2$ triangles. This gives the first bound on the number of triangles $t(G)$ in $G:$ $t(G)\leq\sum_{i=1}^{n}\frac{2d_{i}-2}{3}=4|E|/3-2n/3.$ As for the second bound, we know that $|E|\leq n^{2}/4+n$ for all $n.$ One only has to ombine these two bounds.
+∎
+Now we go on to the proof of the second part of Theorem 5. Consider a graph $G=(V,E)$ with at least $F_{3}(n)$ triangles. We will show that, if $n$ is sufficiently large, then $G$ has exactly $F_{3}(n)$ triangles, and $V$ forms a Lenz configuration.
+By Lemma 9, $|E|\geq 3n^{2}/16$ . Choose $n$ large enough, so that
+ $(\sqrt{n}-8/3)(\sqrt{n}-16/3)>\frac{2^{4}}{3^{3}}(\sqrt{n}-1)(\sqrt{n}-2).$ 
+(2)
+This choice will be explained later.
+We apply Lemma 7 to the graph $G$ with $s=n/32.$ Simple calculations show that, since $|E|\geq 3n^{2}/16$ , the conditions of Lemma 7 are satisfied. Thus, $G$ contains a subgraph $K_{s,3}$ on a set $V^{\prime}$ . Next, as in the proof of the previous part of the theorem, we choose a maximal set $V_{1}\supset V^{\prime}$ , such that $V_{1}$ contains a copy of $K_{s_{1},t_{1}},s_{1}\geq s,t_{1}\geq 3,$ as a spanning subgraph. We run the following inductive procedure. Denote by $V(i)$ the set of available vertices at the moment $i$ . At the initial moment the set of available vertices is equal to $V$ . The procedure at the step $i$ is as follows:
+1. We choose $V_{i}\subset V(i-1)$ to be a maximal set in $V(i-1)$ that contains a copy of $K_{s_{1},t_{1}},s_{1}\geq s,t_{1}\geq 3,$ as a spanning subgraph. We require that $|V_{i}|\geq|V(i-1)|/32$ .
+2. We set $V(i)=V(i-1)\backslash V_{i}$ . 
+3. If $|V(i)|\leq\sqrt{n}$ , we stop, otherwise we go on to the step $i+1$ .
+Note that at each step we have $E(G[V(i)])\geq 3|V(i)|^{2}/16$ . This can be checked similar to the end of the proof of the first part of Theorem 5. We again rely on the fact that each vertex in $V(i-1)\backslash V_{i}$ has at most 4 neighbors in $V_{i}$ .
+We need to prove that it is always possible to execute step 1. For that we need to verify that we can apply Lemma 7 with $c=3/16$ . The inequality from Lemma 7 we need to check looks almost exactly like inequality (2), but with $|V(i)|$ instead of $\sqrt{n}$ . If we are to apply the step 1, then by step 3 we have $|V(i)|>\sqrt{n},$ and the inequality (2) with $|V(i)|$ instead of $\sqrt{n}$ also holds.
+It is easy to see that procedure terminates in $k\leq 20\ln n$ steps, since $|V(i)|\leq(1-1/32)^{i}n=e^{\ln n-i\ln(32/31)}.$ 
+For convenience put $V_{k+1}=V(k)$ .
+Now we can estimate the number $t(G)$ of triangles in $G$ . Denote by $e_{i}$ ( $t_{i}$ ) the number of edges (triangles) in $V_{i}$ . We obtain the following estimate:
+ $t(G)\leq\sum_{i=1}^{k+1}t_{i}+{k\choose 2}(8(2n-2)+6n)+4ke_{k+1}+(4k)^{2}n=\sum_{i=1}^{k}t_{i}+O(n\ln^{2}n).$ 
+(3)
+Let us explain the inequality. The first sum counts triangles that lie entirely in one of the parts of the vertex set partition.
+The second summand bounds from above the number of triangles that have one vertex in some $V_{i}$ and and two vertices in some $V_{j}$ , $k\geq j>i$ . First we choose $i$ and $j$ . Next, the vertices of $V_{i},V_{j}$ lie on two pairs of circles. There are at most 8 vertices of $V_{i}$ that lie on the circles that contain $V_{j}$ , since otherwise we could find three vertices from $V_{i}$ that lie on the same circle in $V_{i}$ and that fall onto the same circle of $V_{j}$ . Consequently, these two circles would coincide, and $V_{i}$ and $V_{j}$ would have to lie on the same pair of circles. This contradicts the maximality of $V_{i}$ . The number of triangles with these 8 vertices is at most $8(2n-2)$ . All vertices that do not lie on the circles that contain $V_{j}$ have at most four neighbors in $V_{j}$ , thus, each is contained in at most 6 triangles. We bound the number of such triangles by $6n$ .
+The third term counts the number of triangles that have exactly two vertices in $V_{k+1}$ . We bound their number from above as follows. First we choose an edge in $V_{k+1}$ , and then for one of its endpoints we choose a neighbor from some $V_{i}$ (there are at most $4k$ possibilities for this choice).
+The fourth summand bounds from above the number of triangles that we did not count in the first three summands. For each triangle of this type there is a part $V_{i}$ of the partition that contains exactly one vertex $v$ of the triangle, and two other vertices lie in the parts $V_{j},V_{l},\ j,lj$ , is connected to at most four vertices from $V_{j}$ .
+The equality in (3) is due to the following. First, $k=O(\ln n)$ . Second, $|V(k)|\leq\sqrt{n},$ thus $e_{k+1},t_{k+1}=O(n)$ by Lemma 9.
+Suppose $|V_{1}|\leq n-n^{0.2}.$ One can verify that for given $a,b>0$ we have $F_{3}(a+b)\geq F_{3}(a)+F_{3}(b)$ for $a,b\in{\mathbb{N}}$ . Besides, if $a,b\in{\mathbb{N}},a>2b$ and $a+b$ is sufficiently large, then $F_{3}(a+1)+F_{3}(b-1)\geq F_{3}(a)+F_{3}(b)$ . Therefore, we have the following bound:
+ $\sum_{i=1}^{k+1}t_{i}\leq F_{3}(n-n^{0.2})+F_{3}(n^{0.2})\leq n+n^{2}/4-n^{0.2}(n-n^{0.2})/2=F_{3}(n)-\Omega(n^{1.2}).$ 
+It follows that if $|V_{1}|\leq n-n^{0.2},$ then for sufficiently large $n$ we have $t(G)n-n^{0.2}.$ Remind that $V(1)=V\backslash V_{1}$ . We have $|V(1)|9, we can easily show that the number of triangles that contain $v$ is $O(n^{0.2})$ . On the other hand, if we remove the vertex $v$ from the graph and add a vertex to a Lenz configuration formed by $V_{1}$ , then, from the behavior of the function $F_{3}(n)$ we can see that the number of triangles formed by the points of $V_{1}$ will increase by $\Omega(n)$ , and the total number of triangles in $G$ will surely increase, if $n$ is large enough.
+Thus ‘‘moving’’ all vertices from $V(1)$ to $V_{1}$ will increase the total number of triangles. At the end we obtain that the vertices of $G$ form a Lenz configuration, which concludes the proof of this part of the theorem.
+3.3 Schur’s conjecture in ${\mathbb{R}}^{4}$ 
+Consider a diameter graph $G=(V,E)$ .
+By Theorem 6 any two 4-cliques in $G$ either have at least two common vertices, or do not have any. We show that $V$ can be decomposed into disjoint sets of vertices $V_{1},\ldots,V_{k}$ with the following properties. First, any 4-clique lies entirely in one of the sets $V_{1},\ldots,V_{k}$ . Second, inside any of $V_{i}$ any pair of 4-cliques intersect in at least two vertices. In other words, we want to split the set of all 4-cliques into equivalence classes, in which we consider cliques equivalent if they intersect. Next, we put $V_{i}$ to be the union of all vertices of the cliques from the $i$ -th equivalence class.
+To prove that such a partition exists we need to show that this is indeed an equivalence relation. All we need to check is transitivity, i.e. that there is no such triple of 4-cliques $K^{1},K^{2},K^{3}$ , such that $|K^{1}\cap K^{2}|=|K^{1}\cap K^{3}|=2,|K^{2}\cap K^{3}|=0.$ Note that if the cardinality of the intersection of $K^{1}$ with one of the rest is greater than 2, then, by the pigeonhole principle, the other two also have to intersect.
+Denote by $v_{1},v_{2},v_{3},v_{4}$ the vertices of $K^{1}$ , where $v_{1},v_{2}\in K^{2},v_{3},v_{4}\in K^{3}$ . The other vertices are $w_{1},w_{2}\in K^{2},w_{3},w_{4}\in K^{3}$ . The hyperplane that passes through $v_{1},v_{2},v_{3},v_{4}$ we denote by $\pi$ . The points $v_{1},v_{2},w_{3},w_{4}$ lie on a two-dimensional sphere $S_{1}$ of radius $\sqrt{3}/2.$ Its center is the middle of the segment that connects $v_{3},v_{4}$ , while the sphere itself lies in the hyperplane $\gamma$ that is orthogonal to the segment. Analogously, the points $v_{3},v_{4},w_{1},w_{2}$ lie on the two-dimensional sphere $S_{2}$ of radius $\sqrt{3}/2,$ whose center is the midpoint of the segment $v_{1}v_{2}$ .
+According to Lemma 3, the arcs $\overset{\frown}{v_{3}v_{4}}$ and $\overset{\frown}{w_{1}w_{2}}$ (as well as $\overset{\frown}{v_{1}v_{2}}$ and $\overset{\frown}{w_{3}w_{4}}$ ) intersect, which implies that $w_{1}$ and $w_{2}$ (as well as $w_{3}$ and $w_{4}$ ) lie in the different closed halfspaces bounded by $\pi$ . Indeed, $\pi\cap S_{1}$ is the great circle that passes through $v_{1},v_{2}$ , and $w_{3},w_{4}$ have to be on the opposite sides of this great circle. Moreover, it is easy to derive from the proof of Lemma 3 that none of the $w_{i}$ lie in the plane $\pi$ . Otherwise it would be either an interior point of the arc $v_{1}v_{2}$ (or $v_{3}v_{4}$ ), or it would coincide with one of the $v_{j}$ . In the first case, based on Lemma 3, we would obtain a contradiction with the fact that $\|v_{i}-w_{j}\|\leq 1$ , while $\|w_{1}-w_{2}\|=\|w_{3}-w_{4}\|=1.$ In the second case the intersection of some two of the cliques $K_{i}$ would be greater than 2.
+Denote by $\pi^{+},\pi^{-}$ two open halfspaces bounded by $\pi$ . W.l.o.g., $w_{1},w_{3}\in\pi^{+},$ $w_{2},w_{4}\in\pi^{-}$ . Consider three-dimensional spheres $S^{w}_{1},S^{w}_{2}$ of unit radius with centers in $w_{1},w_{2}$ . They intersect with $S_{1}$ in the points $v_{1},v_{2}$ , and none of the two spheres $S^{w}_{i}$ contain $S_{1}$ . Otherwise the distance from $w_{1}$ (or $w_{2}$ ) to any point of $S_{1}$ would be the same, and, by the law of cosines, the vector that connects the center $o$ of $S_{1}$ with $w_{1}$ ( $w_{2}$ ) would be orthogonal to $\gamma$ , which is not true. Indeed, since $w_{1},w_{2}$ do not lie in $\pi$ but $o$ lies in $\pi,$ both $\overline{ow_{1}}$ and $\overline{ow_{2}}$ have a non-zero component that is orthogonal to $\pi$ . On the other hand, since $v_{3},v_{4}\in\pi$ , the vector $\bar{u}$ that is orthogonal to $\pi$ is also orthogonal to $v_{3}v_{4}$ and, consequently, lies in the hyperplane $\gamma$ . As we already established, the scalar product of $\overline{ow_{1}}$ ( $\overline{ow_{2}}$ ) and $\bar{u}$ is nonzero, which means that $\overline{ow_{1}}$ and $\overline{ow_{2}}$ are not orthogonal to $\gamma$ . Therefore, the intersections of $S_{1}$ and $S^{w}_{i}$ are circles $S^{\prime}_{i}$ on $S_{1}$ which pass through the points $v_{1},v_{2}$ (see Fig. 1).
+Our goal is to show that there is no room for the points $w_{3},w_{4}$ such that all the conditions based on the fact that $G$ is a diameter graph are satisfied. The points $w_{3},w_{4}$ lie on the sphere $S_{1}$ . At the same time $w_{3},w_{4}\in B^{w}_{1}\cap B^{w}_{2}\cap B^{v}_{1}\cap B_{2}^{v},$ where $B_{i}^{w}$ are unit balls with centers at $w_{i}$ , while $B^{v}_{i}$ are unit balls of unit radius with centers at $v_{i}$ . By $S^{v}_{i}$ we denote the boundary sphere of $B_{v}^{i}$ . We prove that the intersection $S_{1}\cap B^{w}_{1}\cap B^{w}_{2}\cap B^{v}_{1}\cap B_{2}^{v}$ cannot contain a pair of points at unit distance apart except for $v_{1},v_{2}$ .
+Henceforth, all the considerations are limited to the hyperplane $\gamma$ , and, not willing to introduce excessive notations, we modify all the notations of balls, spheres, hyperplanes and halfspaces so that the notations now correspond to these objects intersected with $\gamma$ (instead of the objects in ${\mathbb{R}}^{4}$ ). In particular, we will denote by $S^{w}_{1},S^{w}_{2}$ two-dimensional spheres (with centers in $w_{1}^{\prime},w_{2}^{\prime}$ ), which are the intersections of the three-dimensional spheres $S^{w}_{1},S^{w}_{2}$ with $\gamma$ ; by $\pi$ we denote the plane $\pi\cap\gamma$ . Note that $w^{\prime}_{1}$ lies in $\pi^{+}$ and $w^{\prime}_{2}$ lies in $\pi^{-}$ .
+Let $\pi_{1}$ be the two-dimensional plane which is orthogonal to the segment $v_{1}v_{2}$ and passes through the midpoint of the segment. The center of $S_{1}$ and the points $w^{\prime}_{1},w^{\prime}_{2}$ all lie in $\pi_{1}$ . We denote by $\pi_{1}^{+}$ the open halfspace containing $v_{1}$ , and by $\pi_{1}^{-}$ the open halfspace containing $v_{2}$ . Let $\pi_{2}$ be the two-dimensional plane which is orthogonal to both $\pi$ and $\pi_{1}$ and passes through the center of $S_{1}$ . It is not difficult to see that the set $S_{1}\cap B^{v}_{1}\cap B_{2}^{v}$ lies entirely in the open halfspace $\pi_{2}^{+}$ that is bounded by $\pi_{2}$ and contains $v_{1},v_{2}$ . For $u^{\prime}\in S_{1}$ denote by $H_{u^{\prime}}$ an open hemisphere with center in $u^{\prime}$ . We intend to show that $S_{1}\cap B^{v}_{1}\cap B_{2}^{v}\subset H_{u}=S_{1}\cap\pi_{2}^{+}$ , where $u$ is the midpoint of the arc $\overset{\frown}{v_{1}v_{2}}$ . Since the radius of $S_{1}$ is greater than $1/\sqrt{2},$ we have $S_{1}\cap B_{i}^{v}\subset H_{v_{i}}$ for $i=1,2$ . On the other hand, since $u\in\overset{\frown}{v_{1}v_{2}},$ we surely have $H_{v_{1}}\cap H_{v_{2}}\subset H_{u}$ . Therefore, we have the following chain of inclusions: $S_{1}\cap B^{v}_{1}\cap B_{2}^{v}\subset H_{v_{1}}\cap H_{v_{2}}\subset H_{u}=S_{1}\cap\pi_{2}^{+}.$ 
+Fig. 1
+Next we prove that in the halfspace $\pi_{1}^{-}$ the circles $S^{\prime}_{1}$ and $S_{1}\cap S^{v}_{1}$ intersect only in $v_{2}$ . Surely, there are at most two intersection points in total. Due to the fact that $S^{\prime}_{1}$ lies on $S_{1}$ , the intersection of these two circles coincides with the intersection of the sphere $S_{1}^{v}$ and the circle $S^{\prime}_{1}$ . Further, since the center of $S^{v}_{1}$ lies on the circle $S^{\prime}_{1}$ , the intersection points of these two spheres should be symmetric in the plane that contains $S^{\prime}_{1}$ with respect to the line that contains their centers. But since one center lies in $\pi_{1}^{+}$ and the other lies in $\pi_{1}$ , one of the intersection points must lie in $\pi_{1}^{+}$ , and $v_{2}$ is indeed their only intersection point in $\pi_{1}^{-}$ . An analogous fact holds for the circles $S^{\prime}_{2}$ and $S_{1}\cap S^{v}_{1}$ , and also in the symmetric halfspace $\pi_{1}^{+}$ for the circles $S_{1}\cap S^{v}_{2}$ and $S^{\prime}_{i}$ and a point $v_{1}$ .
+Recall that $w^{\prime}_{1}\in\pi^{+},w^{\prime}_{2}\in\pi^{-}$ . The set $S_{1}\cap B^{w}_{1}$ is situated above the plane containing the circle $S^{\prime}_{1}$ (in the direction of the normal vector to the plane $\pi$ that points to $\pi^{+}$ ). Analogously, the set $S_{1}\cap B^{w}_{2}$ is situated below the plane containing the circle $S^{\prime}_{2}$ . We show this for $S_{1}\cap B^{w}_{1}$ . For this consider a reflection $\mathcal{R}:S_{1}\to S_{1}$ with respect to the plane $\pi$ . Then for any point $u\in S_{1}\cap\pi^{+}$ we have $\|w^{\prime}_{1}-u\|
+The circles $S_{1}^{\prime},S_{2}^{\prime}$ split the sphere $S_{1}$ into four parts, and one of them is the set $S_{1}\cap B^{w}_{1}\cap B^{w}_{2}$ .
+From the above considerations we get that, depending on the positions of the points $w^{\prime}_{1},w^{\prime}_{2},$ the set $S_{1}\cap B^{w}_{1}\cap B^{w}_{2}$ has two possible locations out of four. The reason is that it is impossible that the set $S_{1}\cap B^{w}_{1}\cap B^{w}_{2}$ 
+is bounded by a shorter arc $v_{1}v_{2}$ of $S_{1}^{\prime}$ and a greater arc $v_{1}v_{2}$ of $S_{2}^{\prime}$ (or vice versa), because in this case $v_{1}v_{2}$ of $S_{1}^{\prime}$ is either below or above both circles $S_{1}^{\prime},S_{2}^{\prime}$ . To prove this, we first note that from a parity argument follows that if move along the sphere $S_{1}$ and cross one of the circles (not in $v_{1},v_{2}$ ), then, if we were in an admissible region, we arrive to a not admissible region, and vice versa. Thus, it suffices to show that the region between two shorter arcs is admissible. We already know that $v_{1},v_{2}\in\pi_{2}^{+}$ . Consider the plane $\pi^{\prime}$ , which is parallel to $\pi_{2}$ and passes through $v_{1},v_{2}$ . Any circle on $S_{1}$ that contains $v_{1},v_{2}$ must have its shorter arc $v_{1}v_{2}$ in the halfspace with respect to $\pi^{\prime}$ in which the point $u$ lies, which shows that the region between the two shorter arcs $v_{1}v_{2}$ of $S_{1}^{\prime},S_{2}^{\prime}$ is above one of the two circles and below the other.
+We are left with the following two cases.
+Case 1: The set $S_{1}\cap B^{w}_{1}\cap B^{w}_{2}$ on $S_{1}$ is bounded by the greater arcs of the circles $S^{\prime}_{i}$ with the endpoints $v_{1},v_{2}$ . We specify the set $S_{1}\cap B^{v}_{1}\cap B^{v}_{2}$ in the following way:
+ $S_{1}\cap B^{v}_{1}\cap B^{v}_{2}=(S_{1}\cap B^{v}_{1}\cap\pi_{1}^{-})\bigcup(S_{1}\cap B^{v}_{2}\cap\pi_{1}^{+}).$ 
+Several paragraphs before we proved that the sets $S_{1}\cap B^{w}_{1}\cap B^{w}_{2}$ and $S_{1}\cap B^{v}_{2}\cap\pi_{1}^{+}$ intersect only in the vertex $v_{1},$ while the sets $S_{1}\cap B^{w}_{1}\cap B^{w}_{2}$ and $S_{1}\cap B^{v}_{1}\cap\pi_{1}^{-}$ intersect only in the vertex $v_{2}.$ Thus, we obtain that
+ $\bigl(S_{1}\cap B^{v}_{1}\cap B^{v}_{2}\bigr)\bigcap\bigl(S_{1}\cap B^{w}_{1}\cap B^{w}_{2}\bigr)=\{v_{1},v_{2}\},$ 
+and there is no room for $w_{3},w_{4}$ at all.
+Case 2: The set $S_{1}\cap B^{w}_{1}\cap B^{w}_{2}$ on the sphere is bounded by the shorter arcs of the circles $S^{\prime}_{i}$ with the endpoints in $v_{1},v_{2}$ . In that case the set $S_{1}\cap B^{w}_{1}\cap B^{w}_{2}$ lies entirely in the spherical cap $H$ , which is cut off by the plane $\pi^{\prime}$ , which is parallel to $\pi_{2}$ and passes through $v_{1},v_{2}$ . Moreover, only the points $v_{1},v_{2}$ lie in the intersection of $S_{1}\cap B^{w}_{1}\cap B^{w}_{2}$ and $\pi^{\prime}$ . Indeed, the set $S_{1}\cap B_{1}^{w}$ does not intersect with $\pi^{\prime}\cap S_{1}\cap\pi^{-}$ due to the description of the position of the set $S_{1}\cap B^{w}_{1}$ given before the case 1 (recall that the halfspace $\pi^{+},\pi^{-}$ are open). Analogously, $S_{1}\cap B_{2}^{w}$ does not intersect with $\pi^{\prime}\cap S_{1}\cap\pi^{+}$ .
+On the other hand, the shorter arcs of the circles $S^{\prime}_{i}$ must lie inside $H$ .
+The circle $S_{1}\cap\pi^{\prime}$ has diameter 1, and the points that lie on the sphere $S_{1}$ in the interior of $H$ , cannot be at unit distance apart. Thus, the distance between a pair of points in $S_{1}\cap B^{w}_{1}\cap B^{w}_{2}$ cannot be equal to one, if these points do not coincide with $v_{1},v_{2}$ . It means that inside $S_{1}\cap B^{w}_{1}\cap B^{w}_{2}$ there is no room for the points $w_{3},w_{4}$ .
+We proved that the above described partition of the vertex set $V$ into sets $V_{1},\ldots V_{k}$ indeed exists. We apply Theorem 1 to each $V_{i}$ and obtain that the number of 4-cliques on each set $V_{i}$ does not exceed $|V_{i}|$ , thus the total number of cliques does not exceed $\sum_{i}|V_{i}|=n$ . The proof of Schur’s conjecture in $\mathbb{R}^{4}$ is complete.
+4 Acknowledgements
+The author is grateful to Alexandr Polyanskiy, who read the first version of the manuscript and made several valuable comments, and to the anonymous referee for numerous comments that helped to improve both the style and the presentation of the paper.
+References
+[1]
+ B. Bollobás, Extremal Graph Theory, Academic Press, London, 1978. Reprinted by
+Dover, Mineola, NY, 2004.
+[2]
+ A.V. Bondarenko, On Borsuk’s conjecture for two-distance sets, 2013, arXiv:1305.2584
+[3]
+ K. Borsuk, Drei Sätze über die n-dimensionale euklidische Sphäre, Fund. Math. 20 (1933),
+177-190.
+[4]
+ P. Brass, On the maximum number of unit distances among n points in dimension
+four, in: Intuitive Geometry, I. Barany et al., eds., Bolyai Soc. Mathematical Studies
+6 (1997) 277–290.
+[5]
+ P. Brass, W. Moser, J. Pach,
+Research problems in discrete geometry, Springer,
+Berlin, 2005.
+[6]
+ V. L. Dol’nikov, Some properties of graphs of diameters, Discrete Comput. Geom. 24 (2000),
+293-299.
+[7]
+ P. Erdős, On sets of distances of n points, Amer. Math. Monthly, 53 (1946), 248–250.
+[8]
+ P. Erdős, On sets of distances of n points in Euclidean space, Magyar Tud. Akad.
+Mat. Kut. Int. Közl. 5 (1960), 165–169.
+[9]
+ B. Grünbaum, A proof of Vázsonyi’s conjecture, Bull. Res. Council Israel, Sect. A 6 (1956)
+77-78.
+[10]
+ A. Heppes, Beweis einer Vermutung von A. Vázsonyi, Acta Math. Acad. Sci. Hungar.
+7 (1957), 463–466.
+[11]
+ A. Heppes, P. Révész, Zum Borsukschen Zerteilungsproblem, Acta Math. Acad. Sci.
+Hungar. 7 (1956), 159-162.
+[12]
+ H. Hopf, E. Pannwitz, Aufgabe Nr. 167, Jahresbericht Deutsch. Math.-Verein. 43 (1934),
+p.
+114.
+[13]
+ J. Kahn, G. Kalai, A counterexample to Borsuk’s conjecture, Bulletin of the American Mathematical
+Society 29 (1993), 60-62.
+[14]
+ T. Kővári, V. Sós, P. Turán, On a problem of K. Zarankiewicz, Colloq. Math. 3 (1954) 50–57.
+[15]
+ F. Morić, J. Pach, Remarks on Schur’s conjecture, preprint.
+[16]
+ A.M. Raigorodskii, Borsuk’s problem and the chromatic numbers of some metric spaces, Russian Math. Surveys, 56 (2001), N1, 103 - 139.
+[17]
+ A.M. Raigorodskii, Three lectures on the Borsuk partition problem, London Mathematical Society Lecture note Series, 347 (2007), 202-248.
+[18]
+ Z. Schur, M. A. Perles, H. Martini, Y. S. Kupitz, On the number of maximal regular simplices
+determined by n points in ${\mathbb{R}}^{d}$ , Discrete and Computational Geometry, The Goodman-
+Pollack Festschrift, Aronov etc. eds., Springer, 2003.
+[19]
+ S. Straszewicz, Sur un problème géométrique de P. Erdős, Bull. Acad. Polon. Sci. Cl.
+III. 5 (1957), 39–40.
+[20]
+ K. J. Swanepoel, Unit distances and diameters in Euclidean spaces, Discrete and Computational
+Geometry, Vol. 41(1), 2009, 1-27.
+[21]
+ K. J. Swanepoel, A new proof of Vázsonyi’s conjecture, J. Comb. Theory, Ser. A, Vol. 115(5), 2008, 888-892.
+[22]
+P. van Wamelen, The maximum number of unit distances among n points in dimension
+four, Beiträge Algebra Geometrie 40 (1999), 475–477.
+ Experimental support, please
+ view the build logs
+ for errors. Generated by
+ L
+ A
+ T
+ E
+ xml
+ .
+ Instructions for reporting errors
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below:
+ Click the "Report Issue" (
+ ) button, located in the page header.
+ Tip: You can select the relevant text first, to include it in your report.
+ Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all.
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+ We gratefully acknowledge support from our major funders,
+ member institutions, ,
+ and all contributors.
+ About ·
+ Help ·
+ Contact ·
+ Subscribe ·
+ Copyright ·
+ Privacy ·
+ Accessibility ·
+ Operational Status (opens in new tab)

@@ -18,5 +18,14 @@ Put the circumcentre at 0, so |p_i|² = r = 2/5 and Σ p_i = 0. Fix i = 1 (symme
 ## Check
 regular_check.py: exact rational expansion and discriminant; numerical identities of steps 1–2 on 16k random cell points; the extremal vertex pair a = s(1,0,1,0), b = s(0,1,0,1), s = (√5 − 1)/4, gives √(3 − √5) = 0.87403.
 
-## Lean
-Elementary: finite-dimensional identities (steps 1–3, linear_combination on coordinates) plus a one-variable polynomial inequality (step 6, nlinarith). No computation.
+## Lean-ready certificate (for agent lean4; identities checked exactly by regular_identities.py, sympy)
+Coordinate-free set-up: e_j = v_j − v_1 (j = 2..5) is a basis (Gram G = ½(I + J), det G = 5/16). For x write x − v_1 = Σ c_k e_k and
+a_j := (|x − v_j|² − |x − v_1|²)/2 = ½ − ⟨x − v_1, e_j⟩ = ½ − (Gc)_j,   σ := Σ_j a_j.
+- (G1) x ∈ C_1 ⟺ a ≥ 0;  |x − v_j| ≤ 1 ⟺ C_j := 3/5 − 2|a|² + (2/5)σ² + (2/5)σ − 2a_j ≥ 0  (uses (G2)).
+- (G2) |x − v_1|² = cᵀGc = 2|a|² − (2/5)σ² − (2/5)σ + 2/5  (polynomial identity in c).
+- (G3) |x − y|² = (a − b)ᵀM(a − b), M = G⁻¹ = 2(I − J/5)  (b = coordinates of y).
+**Point identity** (j any index; use j = argmax a): with Φ(a) = 4|a|² − σ² + (σ − 9/10)²/5,
+  2(1 + σ)(41/100 − Φ(a)) = (18/25)(σ − 37/45)² + 52/5625 + 8 Σ_k a_k(a_j − a_k) + 4σ C_j.
+  For a ≥ 0 and a_j = max: every term on the right is ≥ 0 and 52/5625 > 0, so Φ(a) < 41/100.
+**Pair identity:** Φ(a) + Φ(b) − (a − b)ᵀM(a − b) = 2|a + b − ((σ_a + σ_b)/4)𝟙|² + (σ_a + σ_b − 9/5)²/10 ≥ 0.
+Hence |x − y|² < 41/50 for x, y in the same cell. In Lean: nlinarith/linear_combination with exactly these terms.
