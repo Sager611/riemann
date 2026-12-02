@@ -30,7 +30,7 @@ The single source for what a proof of n = 4 still needs (review 2026-12-02_0420,
 | m = 5, r ∈ [0.3, 3/8), all other cases | union bound (numerically E(0.999) ≤ 0.894) or set-dependent rules | **OPEN** (residual R₅ in (0.301, 3/8); margin ceiling 9.723 % near r = 1/3, DRAT) | agents/low5/NOTE.md | — | cap (r ≤ 1/3), ub38 (1/3 < r < 3/8) |
 | m = 4, r ∈ [0.3, 0.369) | — | **OPEN** | — | — | crux3; ub38 (r > 1/3); cap (r ≤ 1/3) |
 | m = 3, r = 1/3, finite K satisfying TRI2 (or bulge-free, or shallow bulges) | Theorem R / S120 / D3E | proved, reviewed; TRI2 does not always hold (Lemma X false, exact 435-point set) | agents/crux/S120_note.md, agents/open3/LEMMA_X_FALSE.md | — | — |
-| m = 3, r ∈ [0.3, 1/3] | — | **OPEN: the crux.** Needs a uniform margin T < 1 for finite sets (compactness principle); χ_f ≤ 5 at r = 1/3 | agents/open3/CRUX_AFTER_X.md | — | open3b + cex4 (rule CF under test; full row incl. transport to r < 1/3) |
+| m = 3, r ∈ [0.3, 1/3] | — | **OPEN: the crux.** Needs a uniform margin T < 1 for finite sets (compactness principle); χ_f ≤ 5 at r = 1/3 | agents/open3/CRUX_AFTER_X.md | — | cap (union bound, capacity inequality); open3b (non-fan rule via singular sets); cex4 (exact refutations) |
 
 **Bridges.** Each open row needs either a Lean proof or a certificate with a Lean checker. Done (lean6): `Settle4.borsuk4_iff_open_final : Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 (759/2000)`, no hypotheses; trust = two native_decide certificate runs (agents/lean6/AUDIT.md). Rows proved only on paper (T4h, T4h′, M5, direct cover) still need Lean.
 
