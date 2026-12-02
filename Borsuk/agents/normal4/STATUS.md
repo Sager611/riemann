@@ -39,4 +39,11 @@ Running (AWS): xsat s41–s44 (P-NM3), xadv s33, dense saturations (η = 0.09) +
 Prediction P-NM3 (written 2026-12-02 14:16 UTC, before the runs): the saturated adversary (xadv.py with SAT = 0.25: every evaluated set is completed
 to 0.25-saturation) cannot push the normal margin below 40° — 4 AWS chains × 2 h measured (starts: K6 s32, tstar15, contact triangle,
 s23). Falsifier: a 0.25-saturated crux set with SLSQP-verified margin < 40°. Stop trigger: 2 h wall per chain or 80 non-improving rounds.
-Next: theory for the fat-cell structure behind ≈ 45°.
+NEW (2026-12-02 14:34 UTC): fixed POSITION rules with a NORMAL margin (SINGULAR.md §8, Theorem FPN): if some 5-colouring of Ω₃ (any function)
+makes every pair y, y′ with |y − y′| ≤ 1 and ε-conflicting pair-lenses L_{y′}(y) = {u : y − u ∈ Ω₃ ∩ B̄(y′, 1)}, L_y(y′) bichromatic, then
+every crux body splits; by de Bruijn–Erdős this is a finite-subset property, and an explicit rule could be certified by interval arithmetic.
+Not dominated by the band barrier: cex4's CERTIFIED band set (band graph [0.95, 1] not 5-colourable, 392 points, frame) has G_ε
+5-colourable at ε = 0, 1, 2, 4° (superset test), and bandfr_0.96 (655 points) too; UNSAT under the loose superset test at 8°.
+Prediction P-FPN (written 2026-12-02 14:34 UTC, before the CEGAR runs): cegar_fixed.py with the pair-lens binary lensconf_p (no frame, crux Ω₃) finds
+NO UNSAT at ε = 1° and 2° within 2 h / 6,000 points per chain (2 chains each), and finds UNSAT at ε = 4° (2 chains). Falsifier of the route:
+UNSAT at ε = 1° (margin < 1°: useless for certification); UNSAT at ε = 0 would kill FPN. Stop trigger: 2 h wall or MAXN (measured).

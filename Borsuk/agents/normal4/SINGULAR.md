@@ -28,6 +28,8 @@ limits). α := arccos(2/3) = 48.1897° = 180° − arccos(−2/3); α/2 = 24.094
 5. **NUMERICAL:** the hard finite crux sets have large normal margins: cex4's T*-set (46 points; every colouring has a monochromatic pair
    ≥ 0.9028 apart, position margin ≤ 0.097) has normal margin ≥ 20°; C15* ≥ 25°; tstar15, tstar_s10 ≥ 20° (§7).
 6. **Remark E1:** margin-free transfer from finite subsets is impossible even inside V̄ at the crux (§6).
+7. **Theorem FPN (PROVED):** one FIXED colouring of Ω₃ whose monochromatic pairs (≤ 1 apart) have pair-lenses ε-far from antipodal
+   settles Open3 at r = 1/3; it is a finite-subset property (de Bruijn–Erdős) and is NOT blocked by the certified band barrier (§8).
 
 ## 1. Three facts
 **L1 (support map is 1-Lipschitz) — PROVED.** |x(u) − x(w)| ≤ |u − w| for u, w ∈ S.
@@ -216,3 +218,26 @@ margins exceed the smooth-body value α = 48.19° of the simplex tuple; as η �
 tends to ε(K) (≤ the best separation of a closed 5-cover of S³). The dense limit is the real test (runs at η = 0.12 and denser nets: STATUS).
 **Conjecture NM3(ε₀) (open; for any ε₀ > 0 it implies Open3 at r = 1/3 by NFR):** every finite crux set has a 5-colouring whose classes have pessimistic cells
 pairwise ≥ ε₀ from antipodal (tested at ε₀ = 30°). Adversary test (xadv.py; add/delete/move moves, SLSQP-verified edges): see STATUS.md (prediction P-NM2).
+
+## 8. Fixed position rules with a normal margin (Theorem FPN)
+Class 𝒦 = {K : A ⊂ K ⊂ Ω} as in §4 (crux: Ω = Ω₃, A = contacts; frame variant: Ω₃^fr). Pair-lens: L_z(y) := {u ∈ S³ : y − u ∈ Ω ∩ B̄(z, 1)}
+(y, z ∈ Ω; L_y(y) = the lens L(y)). Graph G_ε on the points of Ω: y ~ z iff |y − z| ≤ 1 and ∠(u, −w) < ε for some u ∈ L_z(y), w ∈ L_y(z).
+**Theorem FPN — PROVED.** Crux (cells and lenses inside caps of radius 30°), 0 < ε ≤ 120°. If G_ε has a proper 5-colouring c : Ω → {1..5}
+(any function), every K ∈ 𝒦 splits and ε(K) ≥ ε. By de Bruijn–Erdős, G_ε has a proper 5-colouring iff every finite subgraph has one.
+Proof. Let K ∈ 𝒦, y, z ∈ ∂K. u ∈ N_K(y) ⟹ y − u = x(−u) ∈ K ⊂ Ω ∩ B̄(z, 1) (z ∈ K, diam K = 1), so N_K(y) ⊂ L_z(y). Put
+F_k := closure of ⋃{N_K(y) : y ∈ ∂K, c(y) = k}. If c(y) = c(z), y ≠ z, then |y − z| ≤ 1 and y ≁ z, so ∠(u, −w) ≥ ε for u ∈ N_K(y),
+w ∈ N_K(z); for y = z, ∠(u, −w) ≥ 120° (one 30°-cap). Limits keep ∠ ≥ ε, so (F_k) is ε-separated, and it fits K (N_K(y) ⊂ F_{c(y)}).
+Theorem NM(a). ∎
+So Open3 at r = 1/3 follows from: some ε > 0 such that every FINITE point set of Ω₃ (no diameter condition) has a 5-colouring with no
+monochromatic G_ε-edge — a finite, falsifiable criterion for a FIXED rule; an explicit rule (e.g. read off from the colourings) could be
+certified by interval arithmetic over pairs of boxes of Ω₃ × Ω₃.
+Relation to the known barriers. (i) Fixed normal families (FIXED_FAMILY.md, Cor. 4: ⟹ β₅(Ω₃′) < 1) must separate the lenses L(y), L(z) of
+ALL same-coloured pairs, also at distance > 1 and without the mutual balls; G_ε drops both — one position rule, per-body normal classes.
+(ii) The band barrier (cex4, certified: no fixed position rule has position margin ≥ 5 %) forbids every monochromatic pair at distance in
+[0.95, 1]; G_ε forbids only those whose pair-lenses are nearly antipodal. (iii) Caveat: for points at depth ≥ μ inside Ω, every pair at
+distance ≥ 1 − μ is a 0-conflict (u = (y − z)/|y − z|), so deep in Ω the graph G_0 contains a band graph; G_ε is sparser only near ∂Ω
+(circumsphere, contact spheres), where far pairs concentrate.
+NUMERICAL (pairconf.py, lensconf_p.c, superset test as in §7; pval.py: C vs Python edge sets agree up to tangencies, 33 of 4,500 at 2°):
+cex4's certified band-UNSAT set (392 points, frame instance; band graph [0.95, 1] not 5-colourable, DRAT-verified) is G_ε-5-colourable at
+ε = 0°, 1°, 2°, 4° (938 / 2,325 / 3,570 / 5,958 edges; superset test UNSAT at 8°, inconclusive); cex4's bandfr_0.96 (655 points): the same
+pattern (5-colourable up to 4°). CEGAR test of the general crux (no frame): prediction P-FPN in STATUS.md.
