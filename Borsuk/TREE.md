@@ -146,3 +146,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R085 | union bound floor | every compact set with r ≤ 0.301 splits by one central simplex fan (explicit margin; all contact types); local union bounds barred at 1/3; capacity inequality open (agent cap) |
 | R086 | five-contact bulk; UB split | five contacts: margin ceiling 9.723 % near 1/3 (DRAT), residual R₅ in (0.301, 3/8); UB route split: cap (≤ 1/3), ub38 (1/3–3/8); n = 8 candidate C7[K4] numerically not in ℝ⁸ |
 | R087 | Lean upper five-contact band | Lean: Band5 (3/8 ≤ r < 0.3795) and Borsuk(4) ⟺ Open3 ∧ Open4(0.369) ∧ Open5(3/8), no hypotheses (103 native_decide certificate runs); kernel-checking agent kern |
+| R088 | n = 8 blow-ups; spherical crux capacity; Open4 ceilings | C7[K4] not a diameter graph in ℝ⁸ (Theorem C, Lemma K); tube capacity at the spherical crux proved but insufficient alone; Open4 margins ≤ 12 % at both ends |

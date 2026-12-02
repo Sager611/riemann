@@ -1,0 +1,210 @@
+parsing took 256ms
+parsing took 286ms
+parsing took 1.12ms
+parsing took 260ms
+parsing took 168ms
+linting took 3.02ms
+linting took 3.18ms
+compilation (LCNF base) took 1.3ms
+process pre-definitions took 3.7ms
+overlappingInstancesLinter took 1.47ms
+tacticAnalysis took 1.84ms
+linting took 6.52ms
+elaboration took 10.7ms
+typeclass inference of OfNat took 2.84ms
+typeclass inference of OfNat took 35.2ms
+typeclass inference of OfNat took 4.76ms
+typeclass inference of OfNat took 2.83ms
+typeclass inference of OfNat took 1.06ms
+typeclass inference of OfNat took 2.84ms
+typeclass inference of OfNat took 1.42ms
+typeclass inference of OfNat took 1.61ms
+typeclass inference of OfNat took 1.94ms
+typeclass inference of OfNat took 1.03ms
+typeclass inference of OfNat took 1.41ms
+typeclass inference of OfNat took 1.15ms
+typeclass inference of OfNat took 1.67ms
+typeclass inference of OfNat took 1.02ms
+typeclass inference of OfNat took 1.16ms
+share common exprs took 35.9ms
+fix level params took 2.29ms
+let-to-have transformation took 63.2ms
+type checking took 20.9ms
+compilation (LCNF base) took 1.23s
+compilation (LCNF mono) took 228ms
+compilation (LCNF mono) took 661ms
+compilation (LCNF impure) took 515ms
+compilation (IR) took 776ms
+process pre-definitions took 504ms
+overlappingInstancesLinter took 37.4ms
+tacticAnalysis took 689ms
+linting took 1.68s
+elaboration took 2.95s
+compilation (LCNF base) took 2.1ms
+process pre-definitions took 2ms
+"MARK tR"
+tacticAnalysis took 1.92ms
+linting took 5.21ms
+elaboration took 1.83ms
+type checking took 3.4s
+tacticAnalysis took 3.35ms
+linting took 7.88ms
+elaboration took 1.71ms
+compilation (LCNF base) took 1.24ms
+process pre-definitions took 4.76ms
+tacticAnalysis took 1.76ms
+linting took 7.24ms
+elaboration took 7.97ms
+share common exprs took 25.9ms
+fix level params took 1.85ms
+let-to-have transformation took 45.4ms
+type checking took 17.3ms
+compilation (LCNF base) took 544ms
+compilation (LCNF mono) took 153ms
+compilation (LCNF mono) took 455ms
+compilation (LCNF impure) took 382ms
+compilation (IR) took 365ms
+process pre-definitions took 361ms
+overlappingInstancesLinter took 31ms
+tacticAnalysis took 535ms
+linting took 1.41s
+elaboration took 1.57s
+"MARK tI"
+linting took 4.07ms
+elaboration took 1.46ms
+type checking took 470ms
+tacticAnalysis took 1.36ms
+linting took 6.69ms
+elaboration took 1.5ms
+compilation (LCNF base) took 1.21ms
+process pre-definitions took 3.34ms
+tacticAnalysis took 2.19ms
+linting took 7.59ms
+elaboration took 6.05ms
+process pre-definitions took 1.33ms
+tacticAnalysis took 1.68ms
+linting took 7.43ms
+elaboration took 3.49ms
+compilation (LCNF base) took 1.12ms
+process pre-definitions took 4.88ms
+tacticAnalysis took 2.33ms
+linting took 8.61ms
+elaboration took 8.11ms
+typeclass inference of OfNat took 1.04ms
+instantiate metavars took 10.2ms
+share common exprs took 21.7ms
+fix level params took 1.92ms
+let-to-have transformation took 54.9ms
+type checking took 16.5ms
+compilation (LCNF base) took 599ms
+compilation (LCNF mono) took 138ms
+compilation (LCNF mono) took 439ms
+compilation (LCNF impure) took 279ms
+compilation (IR) took 143ms
+process pre-definitions took 407ms
+overlappingInstancesLinter took 24.3ms
+tacticAnalysis took 386ms
+linting took 1.43s
+elaboration took 2.92s
+"MARK tN"
+linting took 4.14ms
+elaboration took 1.45ms
+type checking took 380ms
+tacticAnalysis took 1.7ms
+linting took 7.56ms
+elaboration took 2.54ms
+linting took 6.42ms
+elaboration took 9.23ms
+process pre-definitions took 1.45ms
+tacticAnalysis took 1.25ms
+linting took 4.73ms
+elaboration took 3.74ms
+compilation (LCNF base) took 1.39ms
+process pre-definitions took 1.68ms
+tacticAnalysis took 1.57ms
+linting took 6.08ms
+elaboration took 4.49ms
+compilation (LCNF base) took 1.13ms
+process pre-definitions took 3.9ms
+tacticAnalysis took 1.78ms
+linting took 7.94ms
+elaboration took 7.95ms
+instantiate metavars took 47.4ms
+share common exprs took 28.7ms
+fix level params took 2.43ms
+let-to-have transformation took 51.3ms
+type checking took 20ms
+compilation (LCNF base) took 724ms
+compilation (LCNF mono) took 191ms
+compilation (LCNF mono) took 556ms
+compilation (LCNF impure) took 319ms
+compilation (IR) took 266ms
+process pre-definitions took 434ms
+oveparsing took 73ms
+rlappingInstancesLinter took 36.3ms
+tacticAnalysis took 484ms
+linting took 1.33s
+elaboration took 2.88s
+"MARK tF"
+linting took 4.22ms
+elaboration took 1.47ms
+type checking took 956ms
+tacticAnalysis took 1.49ms
+linting took 7.17ms
+elaboration took 2.03ms
+compilation (LCNF base) took 1.19ms
+process pre-definitions took 4.75ms
+tacticAnalysis took 1.73ms
+linting took 7.32ms
+elaboration took 7.64ms
+instantiate metavars took 5.85ms
+share common exprs took 12.5ms
+fix level params took 1.52ms
+let-to-have transformation took 30.4ms
+type checking took 15.1ms
+compilation (LCNF base) took 337ms
+compilation (LCNF mono) took 60.8ms
+compilation (LCNF mono) took 220ms
+compilation (LCNF impure) took 140ms
+compilation (IR) took 36.6ms
+process pre-definitions took 269ms
+overlappingInstancesLinter took 12.3ms
+tacticAnalysis took 206ms
+linting took 551ms
+elaboration took 1.33s
+"MARK tP"
+linting took 2.9ms
+elaboration took 1.07ms
+type checking took 188ms
+tacticAnalysis took 1.35ms
+linting took 6.77ms
+elaboration took 1.7ms
+linting took 2.67ms
+"MARK end"
+linting took 2.79ms
+elaboration took 1.25ms
+linting took 2.63ms
+cumulative profiling times:
+	attribute application 0.568ms
+	compilation (IR) 1.59s
+	compilation (LCNF base) 3.45s
+	compilation (LCNF impure) 1.64s
+	compilation (LCNF mono) 3.11s
+	congr simp thm 0.106ms
+	elaboration 11.7s
+	fix level params 10.3ms
+	instantiate metavars 64.1ms
+	interpretation 1.22ms
+	let-to-have transformation 245ms
+	linting 6.55s
+	module linting 0.00688ms
+	overlappingInstancesLinter 151ms
+	parsing 1.05s
+	process pre-definitions 2.01s
+	share common exprs 130ms
+	simp 0.534ms
+	tactic execution 3.42ms
+	tacticAnalysis 2.33s
+	type checking 5.49s
+	typeclass inference 5.44s
+memcap: peak 1739 MB, rc 0, 55 s

@@ -1,0 +1,100 @@
+parsing took 177ms
+parsing took 74.5ms
+parsing took 251ms
+share common exprs took 20.3ms
+fix level params took 2.18ms
+let-to-have transformation took 39.2ms
+type checking took 17.2ms
+compilation (LCNF base) took 536ms
+compilation (LCNF mono) took 141ms
+compilation (LCNF mono) took 385ms
+compilation (LCNF impure) took 318ms
+compilation (IR) took 343ms
+process pre-definitions took 353ms
+linting took 150ms
+elaboration took 1.27s
+typeclass inference of OfNat took 12.1ms
+typeclass inference of OfNat took 1.02ms
+typeclass inference of OfNat took 1.29ms
+instantiate metavars took 5.05ms
+share common exprs took 18.5ms
+fix level params took 1.57ms
+let-to-have transformation took 40.5ms
+type checking took 16.4ms
+compilation (LCNF base) took 388ms
+compilation (LCNF mono) took 76.4ms
+compilation (LCNF mono) took 207ms
+compilation (LCNF impure) took 130ms
+compilation (IR) took 41.6ms
+process pre-definitions took 371ms
+linting took 84.6ms
+elaboration took 1.26s
+elaboration took 2.87ms
+elaboration took 5.55ms
+elaboration took 3.18ms
+elaboration took 4.28ms
+elaboration took 2.46ms
+elaboration took 7.55ms
+process pre-definitions took 1.1ms
+elaboration took 2.8ms
+elaboration took 1.84ms
+instantiate metavars took 48.1ms
+share common exprs took 38.5ms
+fix level params took 3.38ms
+let-to-have transformation took 57.9ms
+type checking took 31.1ms
+compilation (LCNF base) took 716ms
+compilation (LCNF mono) took 186ms
+compilation (LCNF mono) took 495ms
+compilation (LCNF impure) took 312ms
+compilation (IR) took 264ms
+process pre-definitions took 436ms
+linting took 251ms
+elaboration took 2.82s
+elaboration took 3.23ms
+"MARK cnt"
+elaboration took 1.12ms
+type checking took 30.8ms
+elaboration took 1.57ms
+"MARK Itc"
+elaboration took 1.12ms
+type checking took 403ms
+elaboration took 1.81ms
+"MARK Idir"
+elaboration took 1.55ms
+type checking took 361ms
+elaboration took 1.78ms
+"MARK Ntc"
+elaboration took 1.2ms
+type checking took 115ms
+elaboration took 1.61ms
+"MARK Ndir"
+elaboration took 1.13ms
+type checking took 75ms
+elaboration took 1.56ms
+"MARK KQ"
+elaboration took 1.1ms
+Borsuk/agents/kern/pilot/P7Ops.lean:31:8: error: `KernP7.KQ` has already been declared
+"MARK end"
+cumulative profiling times:
+	attribute application 0.393ms
+	compilation (IR) 650ms
+	compilation (LCNF base) 1.65s
+	compilation (LCNF impure) 764ms
+	compilation (LCNF mono) 1.49s
+	congr simp thm 0.087ms
+	elaboration 5.4s
+	fix level params 7.34ms
+	instantiate metavars 53.6ms
+	interpretation 0.644ms
+	let-to-have transformation 138ms
+	linting 494ms
+	module linting 0.00617ms
+	parsing 511ms
+	process pre-definitions 1.17s
+	share common exprs 78.2ms
+	simp 0.455ms
+	tactic execution 2.93ms
+	type checking 1.06s
+	typeclass inference 1.63s
+memcap: peak 660 MB, rc 1, 22 s

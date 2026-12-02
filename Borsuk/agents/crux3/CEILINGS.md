@@ -9,7 +9,7 @@ r₄ > R². Each set below: exact rationals; contacts on the sphere with unique 
 | file (cert/) | configuration | R² | points | T | ⇒ Open4Fin false for | checks |
 |---|---|---|---|---|---|---|
 | um_reg03_086.json | regular tetrahedron of contacts | 3/10 | 788 | 8599/10⁴ | r₄ > 3/10, η > 0.1401 | cert4u + cert4u_check |
-| um_reg03_088.json | regular | 3/10 | 3,977 | 8799/10⁴ | r₄ > 3/10, η > 0.1201 | cert4u VERIFIED (3-clique symmetry breaking); cert4u_check --symbreak running |
+| um_reg03_088.json | regular | 3/10 | 3,977 | 8799/10⁴ | r₄ > 3/10, η > 0.1201 | cert4u (3-clique symmetry breaking) + cert4u_check --symbreak |
 | um_neardeg_fam_0886.json | family δ ≤ 10⁻⁴°, 4.2δ < ε ≤ 10⁻²° (slack 1.2·10⁻⁴) | 1/3 | 154 | 8869/10⁴ | r₄ > 1/3, η > 0.1131, whole family | + family lemma (reviewed) |
 | um_crux4_0900.json | regular crux4 | 1/3 | 886 | 9006/10⁴ | r₄ > 1/3, η > 0.0994 | cert4u + cert4u_check |
 | um_neardeg_0909.json | near three-contact degeneration (weights 0.323/0.333/0.333/0.0099) | 1/3 | 1,206 | 9094/10⁴ | r₄ > 1/3, η > 0.0906 | cert4u + cert4u_check |

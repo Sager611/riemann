@@ -1,0 +1,1 @@
+cd Borsuk/agents/crit8 && ( ulimit -v 40000000; $PY code/circ_sos_gamma.py 53 1,4,6,7,9,10,11,13,15,16,17,24,25 8 1e-4 SCS aws/gamSA3_p53_d8.npz SA > aws/gamSA3_p53_d8.out 2>&1 )

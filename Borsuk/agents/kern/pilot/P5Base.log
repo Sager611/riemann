@@ -1,0 +1,118 @@
+parsing took 8.83ms
+parsing took 10.1ms
+parsing took 40.9ms
+parsing took 41.7ms
+parsing took 77.1ms
+elaboration took 4.51ms
+Borsuk/agents/kern/pilot/P5Base.lean:5:4: error: code generator does not support recursor `List.rec` yet, consider using 'match ... with' and/or structural recursion
+compilation (LCNF base) took 1.38ms
+elaboration took 2.09ms
+typeclass inference of OfNat took 1.36ms
+typeclass inference of OfNat took 1.1ms
+instantiate metavars took 2.41ms
+share common exprs took 4.09ms
+let-to-have transformation took 4.85ms
+process pre-definitions took 28.7ms
+elaboration took 572ms
+type checking took 2ms
+compilation (LCNF base) took 57.3ms
+compilation (LCNF mono) took 13.2ms
+compilation (LCNF mono) took 60.2ms
+compilation (LCNF impure) took 61.9ms
+compilation (IR) took 14.4ms
+linting took 32.8ms
+typeclass inference of OfNat took 1.83ms
+instantiate metavars took 2.95ms
+share common exprs took 6.03ms
+let-to-have transformation took 20ms
+process pre-definitions took 34.8ms
+elaboration took 634ms
+type checking took 9.76ms
+compilation (LCNF base) took 124ms
+compilation (LCNF mono) took 19.4ms
+compilation (LCNF mono) took 76.2ms
+compilation (LCNF impure) took 64.8ms
+compilation (IR) took 15ms
+linting took 38.6ms
+typeclass inference of OfNat took 1.16ms
+elaboration took 1.59ms
+type checking took 433ms
+type checking took 470ms
+type checking took 488ms
+elaboration took 2.29ms
+type checking took 583ms
+typeclass inference of OfNat took 19ms
+typeclass inference of OfNat took 1.03ms
+typeclass inference of OfNat took 1ms
+instantiate metavars took 12.1ms
+share common exprs took 19.3ms
+let-to-have transformation took 21ms
+process pre-definitions took 131ms
+elaboration took 2.87s
+type checking took 10.2ms
+compilation (LCNF base) took 311ms
+compilation (LCNF mono) took 78.9ms
+compilation (LCNF mono) took 276ms
+compilation (LCNF impure) took 263ms
+compilation (IR) took 59.8ms
+linting took 137ms
+typeclass inference of OfNat took 39.4ms
+typeclass inference of OfNat took 1.05ms
+typeclass inference of OfNat took 2.22ms
+typeclass inference of OfNat took 3.8ms
+typeclass inference of OfNat took 2.25ms
+instantiate metavars took 12ms
+share common exprs took 39.9ms
+fix level params took 3.06ms
+let-to-have transformation took 96.8ms
+process pre-definitions took 187ms
+elaboration took 2.95s
+type checking took 45.8ms
+compilation (LCNF base) took 760ms
+compilation (LCNF mono) took 169ms
+compilation (LCNF mono) took 422ms
+compilation (LCNF impure) took 314ms
+compilation (IR) took 126ms
+linting took 164ms
+typeclass inference of OfNat took 1.14ms
+elaboration took 1.47ms
+type checking took 2.41s
+elaboration took 1.03ms
+elaboration took 1.39ms
+type checking took 2.57s
+type checking took 2.66s
+elaboration took 1.03ms
+type checking took 3.07s
+instantiate metavars took 9.28ms
+share common exprs took 7.88ms
+process pre-definitions took 29.9ms
+elaboration took 348ms
+type checking took 2.87ms
+compilation (LCNF base) took 51ms
+compilation (LCNF mono) took 13.8ms
+compilation (LCNF mono) took 37.1ms
+compilation (LCNF impure) took 2.67ms
+linting took 41.4ms
+elaboration took 1.58ms
+typeclass inference of Decidable took 2.55ms
+type checking took 2.77s
+elaboration took 1.41ms
+cumulative profiling times:
+	attribute application 0.439ms
+	compilation (IR) 215ms
+	compilation (LCNF base) 1.31s
+	compilation (LCNF impure) 707ms
+	compilation (LCNF mono) 1.17s
+	elaboration 7.4s
+	fix level params 4.38ms
+	instantiate metavars 39ms
+	let-to-have transformation 143ms
+	linting 421ms
+	module linting 0.00308ms
+	parsing 183ms
+	process pre-definitions 415ms
+	share common exprs 77.6ms
+	tactic execution 5.94ms
+	type checking 15.5s
+	typeclass inference 2.15s
+memcap: peak 677 MB, rc 1, 19 s

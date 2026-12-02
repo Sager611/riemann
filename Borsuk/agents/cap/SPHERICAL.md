@@ -1,7 +1,8 @@
 # SPHERICAL.md — the crux r = 1/3 on the circumsphere: exact structure, tube capacity, plane-stars (agent cap)
 
 Labels: PROVED (proof below; fresh reviewer verdicts 2026-12-02 ≈22:40 UTC: A1, T1, T2, R, K33, P1 PASS; A2, M, L PASS WITH FIXES
-(applied); B-VOL FAIL as a universal barrier → downgraded to a remark) / NUMERICAL (script, Monte Carlo) / OPEN.  Notation: fan cells T = closed spherical regular tetrahedra
+(applied); B-VOL FAIL as a universal barrier → downgraded to a remark) / NUMERICAL (script, Monte Carlo; Q(φ) cross-checked by brute force, qcheck.py) / OPEN.
+Notation: fan cells T = closed spherical regular tetrahedra
 (circumradius 75.52°, diameter 131.81°, inward facet normals ν_1..ν_4 pairwise at 60°, 37.76° from the centre); Q Haar.
 Spherical case: X = R·Y, R² = 1/3, Y ⊂ S³ closed; diam X ≤ 1 ⟺ angular diameter of Y ≤ 120°; diametral pairs = pairs at exactly 120°.
 E(Y) := E_Q[#cells containing a diametral pair] (= E_1(R·Y)).  The extremal known set is the star Y₀ = {p} ∪ Σ, Σ = S(−p, 60°).
@@ -33,7 +34,8 @@ S (dn = −S dz) has |κ_i| ≤ √3.  ds = ½(√3 − S)dz, dt = −½(√3 + 
 Y ∩ B°(z,30°) = ∅, so s(z) is the unique closest point of Y to w and d(w,Y) = 30° − τ; also d(w,−Y) ≥ 60° − d(w,Y) = 30° + τ and
 ∠(w, c(z)) = 30° + τ.  So τ = (d(w,−Y) − d(w,Y))/2 and z = the point at distance 30° from s(z) = the closest point, beyond w: both are
 determined by w.  The c-side is symmetric, and the two sides are separated (d(·,Y) < d(·,−Y) on the s-side). ∎
-**T2.** Hence (area formula for the Lipschitz map Φ(z,τ) = cos τ·z + sin τ·n(z), Jacobian (cos τ − κ₁ sin τ)(cos τ − κ₂ sin τ) ≥ 0):
+**T2.** Hence (area formula for the Lipschitz map Φ(z,τ) = cos τ·z + sin τ·n(z), Jacobian J = (cos τ − κ₁ sin τ)(cos τ − κ₂ sin τ),
+≥ 0 at a.e. point of H since |κ_i| ≤ √3; in any case ∫J ≤ ∫|J| = vol(image)):
   ∫_H (a₀ + a₂ κ₁κ₂) dA = vol(tube) ≤ 2π²,   a₀ = π/6 + √3/4 = 0.95661,  a₂ = π/6 − √3/4 = 0.09059.
 With the Gauss equation K = 1 + κ₁κ₂ (a₀ − a₂ = √3/2): for closed H,  (√3/2)·area(H) + 2π a₂ χ(H) ≤ 2π².
 Pointwise κ₁κ₂ ≥ −3 gives area(H) ≤ 2π²/(a₀ − 3a₂) = 28.8.
@@ -61,7 +63,7 @@ diam(W) ≤ D(φ) = arccos c(φ): 180° at φ = 0, 60° (full spheres: Σ, star)
 an arc through q in a direction of W:  −A_j cot(60°−φ) ≤ ⟨w,ν_j⟩ ≤ A_j cot(60°+φ) (A_j = ⟨q,ν_j⟩).
 | φ | 0 | 10° | 20° | 30° | 40° | 50° | 60° |
 |---|---|---|---|---|---|---|---|
-| full W = S² (not admissible for 0<φ<60°) | 0.200 | 0.311 | 0.350 | 0.388 | 0.354 | 0.290 | 0.194–0.2025 |
+| full W = S² (not admissible for 0<φ<60°) | 0.200 | 0.311 | 0.350 | 0.388 | 0.354 | 0.290 | 0.200 |
 | W = admissible cap of diameter D(φ) | 0.200 | 0.169 | 0.158 | 0.146 | 0.135 | 0.126 | 0.2025 |
 P(the cell of q has SOME 120°-arc through q) = 0.993 (misc1.py).  So focal points are not scarce: the capacity is entirely in the
 diameter constraint on direction sets.  The admissible partial plane-star at φ = 30° has E/tube = 0.146/4.65 = 0.0314 > star's 0.0262.
@@ -74,7 +76,7 @@ witnesses are not excluded.  The natural capacity lives on the 2-dim object H (t
 **B-SMALL (PROVED).** No inequality E ≤ λ·tube(H) holds: one diametral pair has E = p(120°) ≈ 0.0033 > 0 and tube 0; partial
 plane-stars have E/tube → ∞ as diam(W) → 0.  Any valid inequality must combine the tube capacity (big pieces) with a clustering
 bound for nearby chords (small pieces) — the overlap problem.
-**B-FOCAL (PROVED + NUMERICAL).** Counting "stars/Σ-spheres" (focal points) is not a capacity: one focal point with all offsets and
+**B-FOCAL (NUMERICAL).** Counting "stars/Σ-spheres" (focal points) is not a capacity: one focal point with all offsets and
 directions captures with probability 0.993; the full φ = 30° plane-star alone 0.388.  Only the direction-set diameter bound D(φ)
 (and its cross-family analogues) brings single structures down to ≤ 0.2025.
 **OPEN (the missing lemma, spherical case).** A union bound for C^{1,1} medial surfaces: P(QC ∩ H̃ ≠ ∅) ≤ F(H) with F additive over
@@ -112,7 +114,7 @@ tube capacity does not control (B-SMALL persists in the form "B-BOUNDARY").
 - **No proof of UB(1) at r = 1/3.**  What exists: an exact spherical structure theory (§1–§4, §8, reviewed), a tight global capacity
   (tube capacity, equality for the star), and the reason it does not close the argument: E is a UNION probability over a 2-dim family, and
   every known way to bound a union (Kac–Rice/envelope: needs dS, unbounded for C^{1,1}; Markov/Fubini: grazing captures; patch covering:
-  the fat base (shared midpoint/endpoint/focal point) is counted once per patch, a factor ≥ 3 already on one Σ-sphere; volume charging:
+  the fat base (shared midpoint/endpoint/focal point) is counted once per patch — ≈ 2× on the star even with per-axis tiles (§11); volume charging:
   §6 remark) loses either regularity or a constant factor larger than the room 2.47.
 - **Reduction (spherical stratum).** UB(1) for X ⊂ S(0, 1/√3) ⟸ a first-order kinematic union bound
   P_cap(H) ≤ λ·Tube(H) + (boundary/cluster term) with λ < 1/(2π²) = 0.0507 and the extra term controlled for admissible H.
@@ -131,17 +133,16 @@ tube capacity does not control (B-SMALL persists in the form "B-BOUNDARY").
   star (i.e. λ ≤ 0.05 per tube volume, plus a cluster term), or a capacity for the off-sphere stratum.
 
 
-## 11. Barrier B-AXIS for the per-axis patch route (NUMERICAL, robust; axis_patch.py, axis_patch_180.out)
+## 11. The per-axis patch route on the star (NUMERICAL; axis_patch.py, axis_patch_180.out, axis_patch_vor.out)
 ub's proposed missing lemma ∫ min(1, c·N_a) da < 2π²/5 is a per-axis union bound over fibre patches.  Its best form,
-π(a) ≤ min(1, Σ_P b_P(a)) with the EXACT patch capture probabilities b_P (patches = caps of radius δ in the chord-direction sphere),
-evaluated on the contact star itself (axis angle α from the hub, 1° grid, 1,000 rotations per axis, 2,500 chord samples per family;
-samples under-estimate captures, so the bounds below are biased LOW):
+π(a) ≤ min(1, Σ_P b_P(a)) with the EXACT patch capture probabilities b_P, evaluated on the contact star (axis angle α from the hub, 1° grid,
+1,000 rotations per axis, 2,500 chord samples per family; samples under-estimate captures, so all bounds below are biased LOW):
 | patch radius δ | 10° | 15° | 20° | 30° | 45° | 60° |
 |---|---|---|---|---|---|---|
-| bound (5/2π²)∫min(1,Σ_P b_P) | 1.34 | 1.22 | 1.15 | 1.07 | 0.98 | 0.91 |
-(sampled exact value of the same integral: 0.366; true E = 0.405.)  Loss is at axes ≈ 60° from the hub: true π ≈ 0.24, bound saturates
-at 1 — every patch of the star's fibre shares the hub p (fat base), so per-axis conditioning removes the midpoint fat base (Σ part, exact)
-but not the endpoint fat base.  ⇒ The per-axis patch route cannot prove UB(1) at r = 1/3 with patches of radius ≤ 30° even on the
-extremal set; patches of radius ≥ 45° are partial stars whose capture is the original union problem.  A working union bound must group
-chords by shared endpoints (hubs) and shared midpoints simultaneously — i.e. by focal structure (§5), which general H does not have.
-
+| overlapping caps (5/2π²)∫min(1,Σ_P b_P) | 1.34 | 1.22 | 1.15 | 1.07 | 0.98 | 0.91 |
+| partition (Voronoi tiles of covering radius δ) | 1.23 | 1.08 | 0.98 | 0.79 | 0.71 | 0.59 |
+(sampled exact value of the same integral: 0.36; true E = 0.405.)  So the route is NOT barred on the extremal set, but it already spends
+≈ 2× the true value there (tiles ≥ 30°, each tile a partial star whose own capture is again a union problem): at axes ≈ 60° from the hub
+true π ≈ 0.24 vs tile bound 0.48–0.74 (hub = shared endpoint), at axes ≈ 150° (30° from the Σ-centre) true π ≈ 0.49 vs bound 1.
+Only axes within ≈ 20° of −p are exact (π = 1).  Decision: the per-axis route has at most ≈ 1.25× room left for everything else on top
+of the star; a working union bound must group chords by shared endpoints and shared midpoints (focal structure, §5).

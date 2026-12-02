@@ -1,29 +1,32 @@
 WORKING
-UTC: 2026-12-02 22:16
-Claim under test: C7[K4] = Cay(Z28, +-{1,6,7,8,13,14}) (28 vertices; Catlin-type blow-up) is the smallest natural 10-critical, non-topological, K9-free, alpha = 3 candidate for n = 8. It is NOT a diameter subgraph of R^8 (numerical, three independent relaxations); exact proof open. Notes: notes.md.
+UTC: 2026-12-02 22:59
+Claim: Theorem C (PROVED, elementary, 2 fresh reviewers): C7[K4] — the smallest natural 10-critical, non-topological, K9-free, alpha = 3 candidate for n = 8 — admits NO map into R^8 with unit edges and all distances <= 1 (coincidences allowed), i.e. no diameter graph in R^8 receives a homomorphism from C7[K4]. Barrier lemma for the Catlin-type class: Lemma K (robust Kneser chain). File: theorem_C.md.
 
-## Candidate C7[K4]: exact checks (all PASS, i.e. no known barrier excludes it)
-- chi = 10 (alpha = 3 counting + explicit 10-colouring); 10-critical: G - v, G - e (both edge orbits) 9-colourable (code/c7k4_colour.py, SAT + edge-by-edge check).
-- omega = 8 (K9-free: Theorem B silent), alpha = 3 (Theorem A silent), theta(G-bar) = 4(1 + sec(pi/7)) = 8.44 <= 9 (Lemma V+ passes; forces R^2 >= 0.4408).
-- Lambda, Lambda' (n = 8): pass; rank screen iota = 8 <= 9: pass (graph agent's code; screens/).
-- Topology: w^8 = 0 on Hom(K2, G) (Stiefel-Whitney height <= 7): Lemma T silent; chi = 10 is pure counting (chi_f = 28/3).
-
-## Realisation in R^8
-- P1 CONFIRMED (numerical): penalty 0.7257 in R^8 (collapse basin); R^9 realisable only with coincidences (injective, sep 0.1: 0.0018).
-- Lorentzian relaxation (M = J - D, pos <= 9, neg <= 1, M >= 0 off edges): infeasible numerically (0.63); needs both distance-2 and distance-3 sign constraints; = target K4 on C7[K4].
-- Lemma RV (PROVED, notes.md section 3): radial projection from the circumcentre gives unit vectors in R^d with <a_u,a_v> <= -1/d on edges. VC_8 for C7[K4]: infeasible numerically (0.01261, 30/30 starts).
-- Exact partial results (PROVED, notes.md section 6): no spherical realisation; no realisation with an "equidistant centre"; no VC_8 solution with all edge inner products exactly -1/8 (Kneser chains in R^9).
-- Certificates: level-2 SOS FEASIBLE in every formulation (geometric kappa -0.0011; VC kappa -0.0069; even the exact Kneser problem kappa -0.0061): P2, P3 FALSIFIED. Degree-4 certificates cannot prove C7[K4] not in R^8; a proof needs the rank (chain) argument.
-
-## Side results (tool)
-- VC_d (Lemma RV) excludes numerically: Paley(37), Paley(53), Paley(61) in R^8 (n = 8 counting candidates), and all open circulant targets of agents/graph (P29/R^6, P37/R^7, P41/R^7, C22_2, C22_4, C23b/R^6). VC level-2 SOS certifies P17/R^4 (kappa 0.060 vs geometric 0.0035) but not P29/R^6 or Gamma19/R^5.
-- Running (AWS): geometric Gamma-reduced level-2 SOS for P37, P53, P61 in R^8 (graph agent's circ_sos_gamma.py).
-
-## Predictions
-- P4 (22:16, before the AWS result): geometric level 2 is FEASIBLE for P37/R^8, P53/R^8, P61/R^8 (theta-law: sqrt(q) < 8). Decision: infeasible => exact certificates (circ_sos_cert/verify) => n = 8 Paley mechanism closed with Theorem Q's P73.
+## Results
+1. Theorem C — PROVED. Proof: Jung (R^2 <= 4/9) + regular 7-simplices on consecutive block pairs give a slack budget sum eps <= 1/18 per K8; the spherical lift z_u = (sqrt2(x_u - o), sqrt(1 - 2R^2)) in R^9 makes the 4-dim block spans nearly orthogonal (consecutive cosine <= 2/15); Lemma K forbids 7-cycles of 4-dim subspaces of R^9 with consecutive cosines < sin(pi/14) = 0.2225. Reviewer 1: Theorem C no gap (corollary gap fixed); reviewer 2: sound, wording gaps fixed.
+   Honest scope: for INJECTIVE realisations the statement already follows from Kupavskii–Polyanskii (arXiv:1402.3694, Moric–Pach: two unit d-simplices in R^d with union of diameter 1 share >= d - 2 vertices; consecutive K8's of C7[K4] share 4 < 6). Theorem C adds: all homomorphic images (coincident points), an elementary proof, and Lemma K. The existing screens (Lambda, Lambda', iota) do not test Moric–Pach: suggested new screen.
+2. Lemma K (robust Kneser chain) — PROVED, sharp: m-dim subspaces Y_0..Y_{2k} of R^D with m > k(D - 2m) have max_i ||P_{Y_i}P_{Y_{i+1}}|| >= sin(pi/(2(2k+1))). Numerically attained (code/kneser_robust.py: 0.222523 for (4,9), (3,6), (2,4)). Novelty scout (arXiv): NOT FOUND.
+3. Family: C_{2k+1}[K_m] (m >= k + 1, chi >= 2m + 2) is not a diameter subgraph of R^{2m} for k <= 8 and all m >= k + 1, and for every k when m is large (table: out/thmC_check.json). Blow-ups G[K4] in R^8 need odd girth(G) >= 9 (and, injectively, G a matching by Moric–Pach).
+4. Lemma RV (PROVED, elementary; notes.md section 3): radial projection from the circumcentre gives a rank-d vector colouring with threshold -1/d of any diameter subgraph of R^d. Numerically fails for C7[K4]/R^8, Paley 37/53/61 in R^8 and all open circulant targets of agents/graph. Exact VC certificates: P17/R^4 (CERTIFIED both programs, Gamma-reduced; second proof of Theorem P).
+5. Paley(61) is not a diameter subgraph of R^8: CERTIFIED (graph agent's reviewed pipeline, Gamma-reduced level 2, kappa = 836433/4649345; independent verifier running). Prediction P4 (feasible) FALSIFIED for q = 61; P37/R^8 and P53/R^8 level-2 FEASIBLE (kappa -0.0021, -0.0020): open; VC Gamma-reduced runs on AWS.
+6. Candidate checks for C7[K4] (all pass): chi = 10, 10-critical, omega = 8, alpha = 3, theta-bar 8.44, Lambda/Lambda' pass, iota = 8, SW height 6 (w^6 != 0, w^7 = 0).
+7. Negative (numerical): level-2 SOS is feasible for C7[K4]/R^8 in the geometric, VC and even the exact-Kneser formulation (P2, P3 FALSIFIED): degree-4 certificates cannot see Lemma K.
 
 ## Files
-notes.md; code/ (realize.py, lorentz*.py, veccol_*.py, vc_sos_{sym,cert,verify}.py, c7k4_colour.py, mk_c7k4.py, c7k4_margin.py; copies of the graph agent's circ_sos_*.py); screens/; out/; aws/.
+theorem_C.md (statement, proof, reviews); notes.md (structure, Lemma RV, numerics, SOS limits); code/ (thmC_check.py, kneser_robust.py, vc_sos_{sym,gamma,cert,verify}.py, veccol_*.py, lorentz*.py, realize.py, c7k4_colour.py, copies of graph agent's circ_sos_*); screens/; out/; aws/.
+
+## Suggested TREE/NOGO lines
+- NOGO (proved): C7[K4] (10-critical Catlin blow-up) admits no homomorphism into a diameter graph of R^8 (Theorem C; Lemma K robust Kneser chain) — agents/crit8/theorem_C.md.
+- NOGO (proved): C_{2k+1}[K_m] in R^{2m}, k <= 8, m >= k+1; K4-blow-ups G[K4] in R^8 need odd girth >= 9.
+- NOGO (certified): Paley(61) not in R^8 (with Theorem Q's P73: open n = 8 Paley candidates are P37, P53).
+- Tool: Lemma RV (rank-d vector colouring) — necessary condition, numerically decisive on all open counting targets; Moric–Pach screen (any two K_d share >= d - 2) should be added to the graph screens.
+
+## Predictions (cont.)
+- P5 (22:59, before the runs): Sherali–Adams products (circ_sos_gamma SA) and VC level 2 leave P37/R^8 and P53/R^8 FEASIBLE (kappa <= 0). Stop trigger: if all feasible, the Paley line stops here (record P37, P53 as open n = 8 counting candidates).
+
+## Reviews
+- Theorem C / Lemma K: reviewer 1 and 2 (fresh) — Theorem C no gap; corollary/wording gaps fixed.
+- Lemma RV + KP corollary: fresh reviewer (~22:55 UTC) VERDICT COMPLETE.
 
 ## Next
-Hand proof of the obtuse/non-spherical case (robust Kneser chain using the exact rank-2 defect structure Z = I - eps 1^T - 1 eps^T on cliques); Paley R^8 SOS results.
+P37/P53 SA and VC retries (CLARABEL2, AWS); then DONE.

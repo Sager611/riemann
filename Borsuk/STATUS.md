@@ -1,7 +1,7 @@
 WORKING
-UTC: 2026-12-02 22:32
-Node: n = 4 rows (LEDGER), starting at r > 0.301: union bound split by radius — cap (r ≤ 1/3, capacity inequality), ub38 (1/3 < r ≤ 3/8, m ≥ 4); open3b (non-fan Open3 rule) + cex4 (exact refutations); crux3 (Open4 set-dependent rules); lean7 (Lean upper Open5 band); crit8 (n = 8).
-Last round: R087 (Lean Band5; Borsuk4 ⟺ Open3 ∧ Open4(0.369) ∧ Open5(3/8), no hypotheses)
+UTC: 2026-12-02 23:17
+Node: n = 4 rows (LEDGER), from r > 0.301: open3b (non-fan Open3 rule) + cex4 (exact refutations); crux3 (Open4 set-dependent rules); ub38 (UB above 1/3, m ≥ 4); kern (kernel-checked certificates); crit8 (n = 8). One slot free pending review 00:13.
+Last round: R088 (n = 8 Theorem C; spherical crux tube capacity; Open4 ceilings 12 %)
 Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): cap, ub38, open3b, cex4, crux3, crit8, kern. Orchestrator: integrate into rounds and LEDGER.md; review every 4 h via todo reminder (next 00:13 UTC); AWS box borsuk-n8 for agent jobs.
 
 ## Decisions
@@ -72,3 +72,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): cap, 
 - 2026-12-02 21:03 ub and dr5 DONE (closed). ub's missing global lemma (capacity inequality) goes to new agent cap; cex4 adversary for cap and open3b. R085 integrated (floor r ≤ 0.301, all contact types).
 - 2026-12-02 21:48 low5 DONE (closed): residual R₅ in (0.301, 3/8) open, margin ceiling 9.723 %. Slot → ub38 (rigorous UB for 1/3 < r ≤ 3/8 using m ≥ 4 contacts), complementing cap (r ≤ 1/3). R086 integrated.
 - 2026-12-02 22:32 lean7 DONE (closed): Lean Borsuk4 ⟺ Open3 ∧ Open4(0.369) ∧ Open5(3/8). Slot → kern (kernel-checked certificates replacing native_decide, pilot-measured), which decides the native_decide trust question by construction. R087 integrated.
+- 2026-12-02 23:17 cap DONE (closed): tube capacity proved, UB(1) at 1/3 not reached; UB route at r ≤ 1/3 parked (trigger: first-order arc-family union bound or off-sphere capacity). Slot left free until the 00:13 review. R088 integrated.

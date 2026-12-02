@@ -73,4 +73,23 @@ Applications (C7[K4], m = 4, k = 3: needs D >= 28/3, i.e. D >= 10):
   makes U_i + R w_i consecutive-orthogonal 4-dim subspaces of R^9: contradiction in R^8. PROVED.
 - VC_8 with all edge inner products exactly -1/8: lifted vectors are orthonormal on cliques in R^9: contradiction. PROVED.
 - The same chain proves VC_3 fails for C7[K2] and VC_5 fails for C7[K3] (K_{d+1} rigidity forces exact -1/d on every edge).
-Open: the general (obtuse / non-spherical) case for C7[K4] in R^8.
+The general (non-spherical, coincident) case is CLOSED by Theorem C (theorem_C.md): robust version of (K) (Lemma K, sharp constant
+sin(pi/(2n))) + the spherical lift with slack budget 1/18 per K8 (consecutive cosine <= 2/15 < sin(pi/14)).
+
+## 7. Relation to Kupavskii–Polyanskii (honest scope)
+Kupavskii–Polyanskii (arXiv:1402.3694) confirm the Moric–Pach conjecture: two unit regular simplices on d vertices in R^d whose
+union has diameter 1 share >= d - 2 vertices. Consecutive K8's of C7[K4] share 4 < 6, so INJECTIVE realisations of C7[K4] in R^8
+are excluded by that theorem. The graph screens (Lambda, Lambda', iota) do not test it: code/kp_screen.py does (C7[K4]: violation).
+Theorem C adds: homomorphic images (coincidences), an elementary self-contained proof, and Lemma K (not found in the literature).
+Consequences of KP for blow-ups: G[K4] injective in R^8 forces G to be a matching (two edges at a vertex give K8's sharing 4).
+
+## 8. Paley candidates in R^8 (counting; chi(P37) = 10, chi(P53) = 11, chi(P61) = 13, chi(P73) = 15)
+- P61: NOT a diameter subgraph of R^8 — CERTIFIED (graph agent's reviewed Gamma-reduced pipeline, unchanged code; kappa = 836433/4649345;
+  circ_sos_cert.py CERTIFIED and the independent circ_sos_verify.py 'CERTIFIED: no realisation', 1,790,778 monomials;
+  out/gamcert_p61_d8.json.gz, out/cert_gam_p61_d8.out, out/verify_gam_p61_d8.out). Prediction P4 (theta-law: feasible since sqrt61 < 8) FALSIFIED.
+- P73: Theorem Q (graph agent).
+- P37, P53: level-2 FEASIBLE (geometric kappa -0.0021, -0.0020; VC Gamma-reduced P37 -0.27); numerically non-realisable
+  (VC penalties 0.0417, 2.77; graph agent's realisation penalty for P37/R^8 0.829). Open.
+- VC level 2 (Gamma-reduced, code/vc_sos_gamma.py) certifies P17/R^4 (kappa = 1756629/8235020, both programs; second proof of
+  Theorem P) but not P29/R^6 (-0.088), P37/R^7 (-0.068), P37/R^8 (-0.27): Lemma RV needs a rank argument, not degree 4.
+

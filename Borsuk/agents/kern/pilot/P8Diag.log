@@ -1,0 +1,44 @@
+"MARK leaf0"
+[diag] Diagnostics
+  [kernel] unfolded declarations (max: 25198, num: 38):
+    [kernel] Int.casesOn ↦ 25198
+    [kernel] Int.rec ↦ 24023
+    [kernel] Int.add.match_1 ↦ 12142
+    [kernel] Int.mul ↦ 9004
+    [kernel] Bool.rec ↦ 7238
+    [kernel] HMul.hMul ↦ 7140
+    [kernel] Mul.mul ↦ 7140
+    [kernel] decide ↦ 6296
+    [kernel] KQ.d ↦ 6198
+    [kernel] KQ.n ↦ 6111
+    [kernel] Bool.casesOn ↦ 6097
+    [kernel] Nat.casesOn ↦ 4971
+    [kernel] Nat.rec ↦ 4770
+    [kernel] Int.negOfNat.match_1 ↦ 4674
+    [kernel] Int.negOfNat ↦ 3877
+    [kernel] dite ↦ 3164
+    [kernel] Int.add ↦ 3122
+    [kernel] ite ↦ 3059
+    [kernel] instDecidableEqNat ↦ 3005
+    [kernel] Nat.decEq ↦ 3005
+    [kernel] BEq.beq ↦ 2924
+    [kernel] instDecidableEqBool ↦ 2917
+    [kernel] Bool.beq ↦ 2917
+    [kernel] Bool.decEq ↦ 2917
+    [kernel] Bool.Internal.and.match_1 ↦ 2917
+    [kernel] KQ.mul ↦ 2820
+    [kernel] KQ.add ↦ 2583
+    [kernel] Add.add ↦ 2571
+    [kernel] HAdd.hAdd ↦ 2571
+    [kernel] HSub.hSub ↦ 1261
+    [kernel] Sub.sub ↦ 1261
+    [kernel] Int.subNatNat ↦ 797
+    [kernel] OfNat.ofNat ↦ 717
+    [kernel] Int.neg.match_1 ↦ 698
+    [kernel] Int.neg ↦ 550
+    [kernel] Neg.neg ↦ 504
+    [kernel] Int.sub ↦ 481
+    [kernel] KQ.sub ↦ 333
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+"MARK end"
+memcap: peak 661 MB, rc 0, 10 s

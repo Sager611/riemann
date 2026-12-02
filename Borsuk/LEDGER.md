@@ -1,6 +1,6 @@
 # Borsuk n = 4 — dependency ledger
 
-The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-02 22:32 UTC.
+The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-02 23:17 UTC.
 
 **Trust levels:** Lean (standard axioms) > Lean with native_decide (one compiler-trusted certificate run; certificates also checked exactly in Python) > certified (exact or interval computation, script, reviewer) > proved on paper (fresh reviewer) > numerical.
 
@@ -27,10 +27,10 @@ The single source for what a proof of n = 4 still needs (review 2026-12-02_0420,
 | m = 5, r ∈ (3/8, 0.3795), DR(r) outside DR* | direct T4h′ cover (four certified height instances) | proved, reviewed | agents/p7cert/DR_note.md | — | — |
 | m = 5, r ∈ [3/8, 0.3795), deep rest DR(r) | configuration-dependent power diagrams (ExPowDR): Lemma Δ (Σs ≤ 205/277) + dr5 certificates (Σs ≥ D″) | **certified + proved** (two exact checkers; reviewer) | agents/dr5/COVERAGE.md, CERT_SUMMARY.md | **Lean** (native_decide certificate runs): Settle4.band5 (agents/lean7/src/L7DRFinal.lean) | — |
 | m = 5, r ∈ [0.3, 0.3795), dist(o, ∂Δ) < δ₀(𝒯) | homothety onto 3-/4-contact sets (Lemma SNAP) | proved, reviewed; conditional on a uniform margin 𝒯 for Open3/Open4 (δ₀ = 0.1359 / 0.0684 / 0.0412 for 𝒯 ≤ 0.90 / 0.95 / 0.97); complete reduction dead (needs 𝒯 ≤ 0.887, but certified T* ≥ 0.902793) | agents/low5/SNAP.md | — | — |
-| m = 5, r ∈ [0.3, 3/8), all other cases | union bound (numerically E(0.999) ≤ 0.894) or set-dependent rules | **OPEN** (residual R₅ in (0.301, 3/8); margin ceiling 9.723 % near r = 1/3, DRAT) | agents/low5/NOTE.md | — | cap (r ≤ 1/3), ub38 (1/3 < r < 3/8) |
-| m = 4, r ∈ [0.3, 0.369) | — | **OPEN** | — | — | crux3; ub38 (r > 1/3); cap (r ≤ 1/3) |
+| m = 5, r ∈ [0.3, 3/8), all other cases | union bound (numerically E(0.999) ≤ 0.894) or set-dependent rules | **OPEN** (residual R₅ in (0.301, 3/8); margin ceiling 9.723 % near r = 1/3, DRAT) | agents/low5/NOTE.md | — | ub38 (1/3 < r < 3/8) |
+| m = 4, r ∈ [0.3, 0.369) | — | **OPEN** | — | — | crux3; ub38 (r > 1/3) |
 | m = 3, r = 1/3, finite K satisfying TRI2 (or bulge-free, or shallow bulges) | Theorem R / S120 / D3E | proved, reviewed; TRI2 does not always hold (Lemma X false, exact 435-point set) | agents/crux/S120_note.md, agents/open3/LEMMA_X_FALSE.md | — | — |
-| m = 3, r ∈ [0.3, 1/3] | — | **OPEN: the crux.** Needs a uniform margin T < 1 for finite sets (compactness principle); χ_f ≤ 5 at r = 1/3 | agents/open3/CRUX_AFTER_X.md | — | cap (union bound, capacity inequality); open3b (non-fan rule via singular sets); cex4 (exact refutations) |
+| m = 3, r ∈ [0.3, 1/3] | — | **OPEN: the crux.** Needs a uniform margin T < 1 for finite sets (compactness principle); χ_f ≤ 5 at r = 1/3 | agents/open3/CRUX_AFTER_X.md | — | open3b (non-fan rule via singular sets); cex4 (exact refutations); UB route parked after cap (R088) |
 
 **Bridges.** Each open row needs either a Lean proof or a certificate with a Lean checker. Done (lean7, R087): `Settle4.borsuk4_iff_open_38_final : Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 (3/8)`, no hypotheses; trust = standard axioms + 103 native_decide certificate evaluations (agents/lean7/AUDIT.md). Earlier: lean6's version with Open5 (759/2000).
 
@@ -47,6 +47,7 @@ The single source for what a proof of n = 4 still needs (review 2026-12-02_0420,
 - Spherical subcase (agent sph): open only for diametral angles in (117.25°, 131.81°), strongly self-dual sets.
 
 **Barriers:**
+- Open4 margins ≤ 12 % at both ends of the row (Θ6, Θ7, DRAT; agents/crux3/). Spherical crux: tube capacity ∫_H (a₀ + a₂κ₁κ₂) ≤ 2π² (equality at the star) proved, but no capacity-only bound gives UB(1) (B-SMALL; agents/cap/SPHERICAL.md).
 - Local union bounds for central fans (Lemma-M conditioning, Lemma-K coverings, Fubini/Markov) cannot prove UB(1) at r = 1/3; a global capacity inequality is needed (agents/ub/MACHINERY.md §3, §7; agent cap).
 - Four-contact crux (r = 1/3, regular contacts): no fixed rule has margin ≥ 5.001 % (B95, 1,200 exact points, DRAT); colourings of fixed sign classes fail (K6, SQ/SQ′ false) (agents/crux3/).
 - Any Open3 rule has margin ≥ 0.902793 at r = 1/3 (certified, 46 exact points, DRAT; agents/cex4). C15* (15 exact points): fat-contact barrier 0.2989 and quarter rules with slack < 2.26 % (agents/open3b/BARRIERS.md). Fixed normal-space families are dominated by fixed position rules (agents/normal4/FIXED_FAMILY.md).

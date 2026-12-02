@@ -54,3 +54,4 @@ Read the row of a dimension n: its link opens the proof or disproof once that di
 | 2026-12-02 19:33 | n = 4: every five-contact configuration with r ≥ 3/8 now splits (exact certificates, reviewed); Lean formalization under way ([R084](rounds/R084.md)) |
 | 2026-12-02 21:03 | n = 4: every set with r ≤ 0.301 now splits by one rotated simplex fan (explicit margin); the route to r = 1/3 needs a global counting inequality ([R085](rounds/R085.md)) |
 | 2026-12-02 22:32 | n = 4: Lean closes the five-contact band 3/8 ≤ r < 0.3795; Borsuk(4) in Lean is now equivalent to the three-contact case (r ≤ 1/3), the four-contact case (r < 0.369) and the five-contact case (r < 3/8) ([R087](rounds/R087.md)) |
+| 2026-12-02 23:17 | n = 8: the smallest natural non-topological 10-chromatic candidate (C7[K4]) is proved impossible in ℝ⁸; n = 4: new barriers (margins ≤ 12 % for four contacts; capacity-only union bounds insufficient at the crux) ([R088](rounds/R088.md)) |

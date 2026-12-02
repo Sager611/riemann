@@ -10,7 +10,14 @@ T = 1 counts ALL exact unit pairs). Numerical estimates, not bounds.
 | open4_scan367_E1exact_lns.json / open4_scan366_… | random four-contact shapes | 367/1000, 366/1000 | 128 / 139 | 0.651 / 0.650 | 0.737 / 0.762 | 1.056 / 1.054 |
 | open4_reg036_E1exact_lns.json | regular | 9/25 | 222 | 0.573 | 0.766 | 1.167 |
 | open4_short036_E1exact.json | short-edge vertex | 9/25 | 209 | 0.557 | 0.732 | 1.200 |
+| open4_short0355_E1exact_lns.json | short-edge vertex | 71/200 | 165 | 0.488 | 0.640 | 1.015 |
+| open4_short0350_E1exact_lns.json | short-edge vertex | 7/20 | 154 | 0.479 | 0.589 | 0.998 |
+| open4_reg0350_E1exact_lns.json | regular | 7/20 | 135 | 0.458 | 0.586 | 0.935 |
+| open4_short0345_E1exact_lns.json | short-edge vertex | 69/200 | 141 | 0.350 | 0.455 | 0.794 |
+| open4_reg0340_E1exact_lns.json | regular | 17/50 | 168 | 0.314 | 0.441 | 0.859 |
 | outside_row/reg0373_E1exact_lns.json (not Open4: R2 > 0.369) | regular simplex contacts | 373/1000 | 122 | 0.709 | 0.797 | 1.078 |
+Profile of the best E1 found (fresh): 0.21 (1/3, inside the regime) → 0.31 (0.34) → 0.35 (0.345) → 0.48 (0.35) → 0.49 (0.355) → 0.57
+(0.36) → 0.69 (0.365) → 0.715 (0.368). Open4 overtakes Open3's X₀ (0.40 at 1/3) near r ≈ 0.347.
 What they show (m4_structure.md §J; lemmas.md L12):
 1. E1 is carried by unit pairs at nearly the minimal angle θ_r = 2 arcsin(1/(2√r)) (111.8–114° at 0.365), both ends within 1–3 % of
    the sphere, mostly THROUGH A CONTACT (172 of 192 pairs at 0.365): partial contact stars; overlap Σ_pairs p / E1 ≈ 5.4.
@@ -22,7 +29,8 @@ What they show (m4_structure.md §J; lemmas.md L12):
    0.87 / 0.88 at 0.345, 1.04 / 1.01 at 0.35, 1.17 / 1.16 at 0.355, 1.31 at 0.36, 1.38 at 0.365, 1.44 at 0.368. So contact-by-contact
    star accounting can only work for r ≲ 0.348; above, the diam ≤ 1 coupling between different stars must be used (actual max ≈ 0.72).
 3. Cellwise X-free bound E_Q #{k : diam(C_k ∩ Ω) ≥ 1} = 3.1–4.7 at r ≥ 1/3: useless (efree.py).
-4. L12 (proved, reviewed): for m = 4 and r > 1/3 every contact weight is ≥ s/(1+s), s = √(1 − 1/(3r)) (0.214 at 0.36, 0.2275 at 0.365,
+4. L12 (proved, reviewed; Lean: crux3/lean/ContactWeight.lean, contact_weight_lb / contact_weight_pos): for m = 4 and r > 1/3 every
+   contact weight is ≥ s/(1+s), s = √(1 − 1/(3r)) (0.214 at 0.36, 0.2275 at 0.365,
    0.2369 at 0.3689, 1/4 at 3/8, where the unit regular tetrahedron is the only configuration); for m = 5, ≥ s₅/(1+s₅),
    s₅ = √(1 − 3/(8r)), only above 3/8. The short-edge vertex (weights 2r − 1/2, 1 − 2r) nearly attains it. So above 1/3 the four-contact
    parameter space is compact with no degenerations.
@@ -30,7 +38,8 @@ What they show (m4_structure.md §J; lemmas.md L12):
    Densifying the stars (densify.py, +800 points) moves E1 only 0.715 → 0.725: finite adversaries ≈ compact closure.
 6. Lenz arcs (complete bipartite diameter graphs) are weak: E1 ≤ 0.16 at 0.365.
 7. Do not restrict the rotation measure to contact-aligned neighbourhoods: it removes contact-star captures but lets non-contact unit
-   pairs block the small rotation set (E1 = 1.03 with 14 points at α = 10°, 0.86 at α = 25°, r = 0.368; m4_structure.md §J).
+   pairs block the small rotation set (E1 = 1.03 with 14 points at α = 10°, 0.86 at α = 25°, r = 0.368; m4_structure.md §J). Do not
+   randomise the apex either: E1 rises with the shift radius (0.715 → 0.750 at ρ = 0.1, r = 0.368; 0.210 → 0.406 at crux4).
 8. Any uniform margin above 1/3 is ≤ 9.06 %: Open4Fin(r₄, η) is false for η > 0.0906 when r₄ > 1/3 (CEILINGS.md).
 
 # ub_exact — exact Open4 adversaries for the union bound (agent crux3)

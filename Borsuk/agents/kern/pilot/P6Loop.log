@@ -1,0 +1,122 @@
+parsing took 7.74ms
+parsing took 39.4ms
+compilation (LCNF base) took 1.06ms
+process pre-definitions took 2ms
+elaboration took 3.59ms
+compilation (LCNF base) took 1.06ms
+process pre-definitions took 2.03ms
+elaboration took 2.58ms
+process pre-definitions took 1.6ms
+elaboration took 2.47ms
+compilation (LCNF base) took 1.07ms
+process pre-definitions took 4.25ms
+elaboration took 5.23ms
+elaboration took 2.48ms
+compilation (LCNF base) took 1.07ms
+process pre-definitions took 4.97ms
+elaboration took 4.69ms
+compilation (LCNF base) took 1.12ms
+"MARK tn1000"
+elaboration took 4.02ms
+type checking took 20ms
+elaboration took 1.82ms
+"MARK tm1000"
+elaboration took 1.32ms
+type checking took 31ms
+elaboration took 1.78ms
+"MARK tb1000"
+elaboration took 1.23ms
+type checking took 26.8ms
+elaboration took 1.46ms
+"MARK ts1000"
+elaboration took 1.23ms
+type checking took 55.4ms
+elaboration took 1.91ms
+instantiate metavars took 2.16ms
+share common exprs took 4.02ms
+let-to-have transformation took 4.51ms
+type checking took 2.06ms
+compilation (LCNF base) took 62.9ms
+compilation (LCNF mono) took 16.2ms
+compilation (LCNF mono) took 65.1ms
+compilation (LCNF impure) took 59.4ms
+compilation (IR) took 13.1ms
+process pre-definitions took 71.5ms
+linting took 27.2ms
+elaboration took 562ms
+compilation (LCNF mono) took 1.09ms
+"MARK tz1000"
+type checking took 36ms
+elaboration took 1.06ms
+"MARK tzs1000"
+elaboration took 1.14ms
+type checking took 102ms
+elaboration took 2.21ms
+"MARK tl1000"
+elaboration took 1.21ms
+type checking took 101ms
+elaboration took 1.93ms
+"MARK tn4000"
+elaboration took 1.53ms
+type checking took 97.6ms
+elaboration took 1.72ms
+"MARK tm4000"
+elaboration took 1.26ms
+type checking took 150ms
+elaboration took 1.73ms
+"MARK tb4000"
+elaboration took 1.28ms
+type checking took 149ms
+elaboration took 1.55ms
+"MARK ts4000"
+elaboration took 1.25ms
+type checking took 281ms
+elaboration took 1.65ms
+typeclass inference of OfNat took 1.8ms
+typeclass inference of OfNat took 1.56ms
+typeclass inference of OfNat took 1.15ms
+instantiate metavars took 12.4ms
+share common exprs took 18.5ms
+let-to-have transformation took 19.5ms
+type checking took 8.66ms
+compilation (LCNF base) took 378ms
+compilation (LCNF mono) took 93.6ms
+compilation (LCNF mono) took 292ms
+compilation (LCNF impure) took 224ms
+compilation (IR) took 85.6ms
+process pre-definitions took 644ms
+linting took 158ms
+elaboration took 2.7s
+"MARK tz4000"
+elaboration took 1.43ms
+type checking took 176ms
+elaboration took 1.32ms
+"MARK tzs4000"
+type checking took 442ms
+elaboration took 1.25ms
+"MARK tl4000"
+elaboration took 1.26ms
+type checking took 464ms
+elaboration took 1.84ms
+"MARK end"
+elaboration took 1.25ms
+cumulative profiling times:
+	attribute application 0.714ms
+	compilation (IR) 101ms
+	compilation (LCNF base) 457ms
+	compilation (LCNF impure) 292ms
+	compilation (LCNF mono) 478ms
+	elaboration 3.33s
+	fix level params 0.685ms
+	instantiate metavars 15.1ms
+	interpretation 1.11ms
+	let-to-have transformation 24.2ms
+	linting 197ms
+	module linting 0.00662ms
+	parsing 55.6ms
+	process pre-definitions 742ms
+	share common exprs 23.8ms
+	tactic execution 8.49ms
+	type checking 2.15s
+	typeclass inference 825ms
+memcap: peak 661 MB, rc 0, 14 s

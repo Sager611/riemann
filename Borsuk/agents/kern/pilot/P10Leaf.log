@@ -1,0 +1,253 @@
+parsing took 2.14ms
+elaboration took 10.8ms
+compilation (LCNF base) took 1.75ms
+compilation (LCNF impure) took 1.02ms
+process pre-definitions took 2.77ms
+elaboration took 6.15ms
+elaboration took 1.51ms
+elaboration took 1.24ms
+process pre-definitions took 1.17ms
+elaboration took 3.48ms
+compilation (LCNF base) took 2.06ms
+compilation (LCNF impure) took 1.49ms
+process pre-definitions took 3.43ms
+elaboration took 5.86ms
+process pre-definitions took 1.17ms
+elaboration took 2.98ms
+process pre-definitions took 1.13ms
+elaboration took 2.81ms
+process pre-definitions took 1.57ms
+elaboration took 3.55ms
+elaboration took 1.95ms
+process pre-definitions took 1.4ms
+elaboration took 2.84ms
+elaboration took 2.38ms
+compilation (LCNF base) took 1.75ms
+compilation (LCNF mono) took 1.47ms
+compilation (LCNF impure) took 1.55ms
+interpretation of _private.Borsuk.agents.kern.pilot.P10Leaf.0.KT.term_+'_ took 1.95ms
+process pre-definitions took 1.85ms
+typeclass inference of CoeT took 1.73ms
+typeclass inference of CoeT took 2.28ms
+typeclass inference of MonadExcept took 1.37ms
+compilation (LCNF base) took 15.8ms
+compilation (LCNF mono) took 1.42ms
+compilation (LCNF mono) took 2.33ms
+compilation (LCNF impure) took 1.62ms
+process pre-definitions took 9.55ms
+typeclass inference of OfNat took 1.65ms
+typeclass inference of CoeT took 3.31ms
+typeclass inference of CoeT took 2.16ms
+typeclass inference of CoeT took 2.28ms
+typeclass inference of Pure took 1.53ms
+typeclass inference of MonadExcept took 1.5ms
+compilation (LCNF base) took 16.9ms
+compilation (LCNF mono) took 1.69ms
+process pre-definitions took 11.3ms
+linting took 2.18ms
+elaboration took 49ms
+compilation (LCNF base) took 1.59ms
+compilation (LCNF mono) took 1.23ms
+process pre-definitions took 1.53ms
+typeclass inference of CoeT took 1.72ms
+typeclass inference of CoeT took 2.75ms
+typeclass inference of MonadExcept took 1.18ms
+compilation (LCNF base) took 12.4ms
+compilation (LCNF mono) took 1.37ms
+compilation (LCNF mono) took 2.01ms
+compilation (LCNF impure) took 1.21ms
+process pre-definitions took 8.21ms
+typeclass inference of CoeT took 2.29ms
+typeclass inference of CoeT took 1.45ms
+typeclass inference of CoeT took 2.25ms
+typeclass inference of MonadExcept took 1.61ms
+compilation (LCNF base) took 16.9ms
+compilation (LCNF mono) took 1.11ms
+compilation (LCNF mono) took 1.79ms
+process pre-definitions took 11.6ms
+linting took 3.01ms
+elaboration took 40.5ms
+compilation (LCNF base) took 1.8ms
+compilation (LCNF mono) took 1.25ms
+process pre-definitions took 1.64ms
+typeclass inference of CoeT took 1.91ms
+typeclass inference of CoeT took 2.34ms
+typeclass inference of MonadExcept took 1.36ms
+compilation (LCNF base) took 11ms
+compilation (LCNF mono) took 1.33ms
+compilation (LCNF mono) took 2.14ms
+compilation (LCNF impure) took 1.36ms
+process pre-definitions took 8.26ms
+typeclass inference of CoeT took 2.25ms
+typeclass inference of CoeT took 1.55ms
+typeclass inference of CoeT took 2.19ms
+typeclass inference of MonadExcept took 1.24ms
+compilation (LCNF base) took 17.8ms
+compilation (LCNF mono) took 1.04ms
+compilation (LCNF mono) took 1.74ms
+process pre-definitions took 12.1ms
+linting took 1.82ms
+elaboration took 42.5ms
+process pre-definitions took 1.21ms
+typeclass inference of CoeT took 2.09ms
+typeclass inference of CoeT took 2.56ms
+typeclass inference of MonadExcept took 1.23ms
+compilation (LCNF base) took 12.1ms
+compilation (LCNF mono) took 1.38ms
+compilation (LCNF mono) took 2.04ms
+process pre-definitions took 8.74ms
+typeclass inference of CoeT took 2.24ms
+typeclass inference of CoeT took 1.85ms
+typeclass inference of CoeT took 2.87ms
+typeclass inference of MonadExcept took 1.68ms
+compilation (LCNF base) took 12ms
+compilation (LCNF mono) took 1.19ms
+process pre-definitions took 11.7ms
+linting took 3.07ms
+elaboration took 47.9ms
+elaboration took 8.85ms
+elaboration took 11.9ms
+elaboration took 9.65ms
+type checking took 1.07ms
+elaboration took 12.3ms
+type checking took 1.22ms
+type checking took 2.47ms
+elaboration took 18.9ms
+type checking took 1.71ms
+elaboration took 10.6ms
+elaboration took 2.33ms
+compilation (LCNF base) took 1.82mparsing took 2.98ms
+parsing took 1ms
+parsing took 1.51ms
+parsing took 1.65ms
+parsing took 4.47ms
+parsing took 4.31ms
+parsing took 4.6ms
+s
+compilation (LCNF mono) took 3.48ms
+compilation (LCNF impure) took 1.14ms
+process pre-definitions took 2.34ms
+elaboration took 5ms
+interpretation of _private.Borsuk.agents.kern.pilot.P10Leaf.0.KT._aux_Borsuk_agents_kern_pilot_P10Leaf___macroRules__private_Borsuk_agents_kern_pilot_P10Leaf_0_KT_term_-'__1._boxed took 1.19ms
+compilation (LCNF base) took 2.44ms
+compilation (LCNF mono) took 1.03ms
+compilation (LCNF impure) took 1.68ms
+process pre-definitions took 3.74ms
+linting took 1.24ms
+elaboration took 20.3ms
+compilation (LCNF base) took 17.7ms
+compilation (LCNF mono) took 3.59ms
+compilation (LCNF mono) took 2ms
+compilation (LCNF impure) took 2.57ms
+process pre-definitions took 12.9ms
+linting took 2.32ms
+elaboration took 12.6ms
+compilation (LCNF base) took 3.37ms
+compilation (LCNF mono) took 1.53ms
+compilation (LCNF mono) took 1.56ms
+compilation (LCNF impure) took 1.17ms
+process pre-definitions took 4.21ms
+elaboration took 7.71ms
+type checking took 9.15ms
+compilation (LCNF base) took 2.35ms
+compilation (LCNF mono) took 1.2ms
+compilation (LCNF mono) took 1.15ms
+compilation (LCNF impure) took 1.12ms
+process pre-definitions took 13ms
+elaboration took 45.5ms
+compilation (LCNF base) took 2.29ms
+compilation (LCNF mono) took 1.07ms
+process pre-definitions took 13.5ms
+elaboration took 47.4ms
+typeclass inference of Decidable took 1.39ms
+compilation (LCNF base) took 2.41ms
+compilation (LCNF mono) took 1.32ms
+process pre-definitions took 4.82ms
+linting took 1.17ms
+elaboration took 8.64ms
+compilation (LCNF base) took 1.69ms
+process pre-definitions took 3.22ms
+elaboration took 5.54ms
+elaboration took 1.7ms
+process pre-definitions took 1.99ms
+elaboration took 3.6ms
+compilation (LCNF base) took 1.94ms
+process pre-definitions took 3ms
+elaboration took 3.97ms
+typeclass inference of CoeT took 1.71ms
+process pre-definitions took 1.99ms
+elaboration took 2.15ms
+typeclass inference of CoeT took 2.17ms
+process pre-definitions took 1.46ms
+elaboration took 1.92ms
+compilation (LCNF base) took 1.07ms
+process pre-definitions took 1.73ms
+elaboration took 3.06ms
+compilation (LCNF base) took 1.39ms
+process pre-definitions took 2.81ms
+elaboration took 3.73ms
+compilation (LCNF base) took 1.67ms
+process pre-definitions took 3.32ms
+elaboration took 4.35ms
+compilation (LCNF base) took 1.45ms
+process pre-definitions took 2.93ms
+elaboration took 3.65ms
+process pre-definitions took 1.43ms
+elaboration took 3.78ms
+type checking took 5.93ms
+compilation (LCNF base) took 1.63ms
+process pre-definitions took 7.56ms
+elaboration took 32.7ms
+process pre-definitions took 1.53ms
+elaboration took 4.23ms
+process pre-definitions took 1.59ms
+elaboration took 3.76ms
+compilation (LCNF base) took 8.39ms
+compilation (LCNF mono) took 1.21ms
+process pre-definitions took 5.33ms
+linting took 1.5ms
+elaboration took 7.36ms
+compilation (LCNF base) took 1.4ms
+compilation (LCNF mono) took 1.07ms
+process pre-definitions took 2ms
+elaboration took 3.78ms
+process pre-definitions took 1.03ms
+"MARK leaf0"
+elaboration took 1.4ms
+type checking took 738ms
+linting took 1.94ms
+elaboration took 15.9ms
+"MARK leaf1"
+elaboration took 1.53ms
+type checking took 621ms
+linting took 1.76ms
+elaboration took 19ms
+"MARK leaf2"
+elaboration took 1.35ms
+type checking took 693ms
+linting took 1.73ms
+elaboration took 18.9ms
+"MARK end"
+elaboration took 1.25ms
+cumulative profiling times:
+	attribute application 3.26ms
+	compilation (IR) 7.91ms
+	compilation (LCNF base) 192ms
+	compilation (LCNF impure) 40.4ms
+	compilation (LCNF mono) 77.9ms
+	congr simp thm 0.488ms
+	elaboration 596ms
+	fix level params 1.24ms
+	instantiate metavars 1.3ms
+	interpretation 22.5ms
+	let-to-have transformation 1.23ms
+	linting 44.4ms
+	module linting 0.00717ms
+	parsing 45.1ms
+	process pre-definitions 205ms
+	share common exprs 8.22ms
+	simp 3.09ms
+	tactic execution 2.8ms
+	type checking 2.11s
+	typeclass inference 186ms
+memcap: peak 661 MB, rc 0, 9 s

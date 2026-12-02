@@ -1,5 +1,5 @@
 WORKING
-2026-12-02 22:24 UTC (date -u)
+2026-12-02 22:47 UTC (date -u)
 NEW TASK (orchestrator, review 2026-12-02_2013 START 1, received ~20:38 UTC): move OFF the UB expectation estimate (ub owns it);
 use the singular-set reduction (crux SR/FS, normal4 NM/NFR, FPN*/FF*) to construct an X-dependent colouring that need not be a central
 fan; test first on the 435-point Lemma X set and cex4's certified T* sets; name the decision each experiment changes.  Work file: NORMAL.md.
@@ -14,7 +14,9 @@ fan; test first on the 435-point Lemma X set and cex4's certified T* sets; name 
 Node: type-3 crux Open3 (m = 3 contacts), row 0.3 <= r <= 1/3, crux point r = 1/3 (equilateral).  Goal (BRIEF): X-dependent 5-colouring
 rule with a uniform margin T* < 1 for all finite admissible sets, or an exact obstruction.
 
-HEADLINE: no proof, no counterexample.  Open3 is reduced (PROVED) to ONE statement UB(1) — for every compact admissible X at every
+HEADLINE (2026-12-02 22:47 UTC): no proof, no counterexample.  Since review 2013 my attack is NORMAL-SPACE (NORMAL.md): Conjecture NC (per body,
+one angle β) ⇒ Open3 at r = 1/3 (proved reduction); every hard set fits; Theorem INV (Π-invariant bodies) being certified.  The union
+bound below is now agent ub's.  Earlier headline:  Open3 is reduced (PROVED) to ONE statement UB(1) — for every compact admissible X at every
 (r, triangle) of the row, a Haar-random central simplex fan has on average < 1 closed cell containing a diametral pair of X — and UB(1)
 is PROVED at r = 0.3 (Theorem E, giving the uniform split on 0.3 <= r <= 0.3 + δ, δ not explicit).  NUMERICALLY UB(1) holds with
 room ×2.5: the strongest set is the continuum contact star (E_1 ≈ 0.40, E_0.999 ≈ 0.46); E rises monotonically with r and peaks at the

@@ -1,0 +1,3 @@
+'CruxWeight.contact_weight_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CruxWeight.contact_weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+memcap: peak 2092 MB, rc 0, 31 s

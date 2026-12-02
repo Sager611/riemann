@@ -1,0 +1,147 @@
+parsing took 58.7ms
+parsing took 38ms
+parsing took 36.3ms
+overlappingInstancesLinter took 3.83ms
+linting took 44.5ms
+linting took 45.9ms
+typeclass inference of OfNat took 5.63ms
+typeclass inference of HPow took 1.46ms
+elaboration took 24.3ms
+type checking took 12.8ms
+tactic execution of Lean.Parser.Tactic.decide took 3.75ms
+process pre-definitions took 1.8ms
+elaboration took 4.36ms
+overlappingInstancesLinter took 17.5ms
+tacticAnalysis took 4.73ms
+linting took 15.4ms
+elaboration took 7.27ms
+typeclass inference of Decidable took 1.03ms
+type checking took 24.8ms
+tactic execution of Lean.Parser.Tactic.decide took 2.12ms
+elaboration took 5.07ms
+tacticAnalysis took 1.46ms
+linting took 18.5ms
+typeclass inference of OfNat took 1.57ms
+typeclass inference of OfNat took 1.52ms
+typeclass inference of OfNat took 1.22ms
+typeclass inference of OfNat took 1.04ms
+typeclass inference of HDiv took 1.3ms
+instantiate metavars took 6.36ms
+share common exprs took 3.37ms
+process pre-definitions took 21.4ms
+elaboration took 425ms
+type checking took 4.02ms
+compilation (LCNF base) took 115ms
+compilation (LCNF mono) took 18.8ms
+compilation (LCNF mono) took 56.8ms
+compilation (LCNF impure) took 52.3ms
+compilation (IR) took 22.1ms
+overlappingInstancesLinter took 4.3ms
+tacticAnalysis took 78.2ms
+linting took 249ms
+typeclass inference of OfNat took 1.1ms
+typeclass inference of LT took 1.53ms
+elaboration took 3.22ms
+type checking took 739ms
+tactic execution of Lean.Parser.Tactic.decide took 1.84ms
+tacticAnalysis took 1.89ms
+linting took 8.91ms
+typeclass inference of OfNat took 1.21ms
+typeclass inference of OfNat took 1.08ms
+instantiate metavars took 5.54ms
+share common exprs took 2.69ms
+process pre-definitions took 15.2ms
+elaboration took 253ms
+type checking took 3.65ms
+compilation (LCNF base) took 74.3ms
+compilation (LCNF mono) took 14ms
+compilation (LCNF mono) took 48.5ms
+compilation (LCNF impure) took 44.8ms
+compilation (IR) took 27ms
+overlappingInstancesLinter took 2.59ms
+tacticAnalysis took 73.2ms
+linting took 243ms
+typeclass inference of OfNat took 2.94ms
+elaboration took 3.21ms
+type checking took 627ms
+elaboration took 1.62ms
+tacticAnalysis took 1.38ms
+linting took 7.38ms
+typeclass inference of OfNat took 1.22ms
+typeclass inference of OfNat took 3ms
+typeclass inference of OfNat took 1.39ms
+typeclass inference of OfNat took 1.24ms
+typeclass inference of OfNat took 1.77ms
+typeclass inference of HDiv took 1.06ms
+typeclass inference of OfNat took 1.09ms
+typeclass inference of OfNat took 1.11ms
+typeclass inference of OfNat took 1.15ms
+typeclass inference of OfNat took 1.9ms
+typeclass inference of OfNat took 1.02ms
+typeclass inference of OfNat took 1.83ms
+typeclass inference of OfNat took 2.36ms
+typeclass inference of OfNat took 1.6ms
+typeclass inference of OfNat took 1.15ms
+typeclass inference of OfNat took 17.5ms
+typeclass inference of OfNat took 9.66ms
+typeclass inference of HDiv took 1.31ms
+typeclass inference of HDiv took 2.13ms
+typeclass inference of OfNat took 1.92ms
+typeclass inference of OfNat took 4.7ms
+typeclass inference of OfNat took 5.1ms
+typeclass inference of Neg took 2.49ms
+typeclass inference of OfNat took 1.35ms
+typeclass inference of HAdd took 1.36ms
+typeclass inference of HMul took 2.12ms
+typeclass inference of HMul took 1.06ms
+typeclass inference of HAdd took 1.18ms
+typeclass inference of HMul took 1.04ms
+typeclass inference of HMul took 2.02ms
+instantiate metavars took 10.8ms
+share common exprs took 3.53ms
+process pre-definitions took 17.9ms
+elaboration took 479ms
+type checking took 3.99ms
+compilation (LCNF base) took 149ms
+compilation (LCNF mono) took 14.5ms
+compilation (LCNF mono) took 33.1ms
+compilation (LCNF impure) took 12.4ms
+compilation (IR) took 3.39ms
+overlappingInstancesLinter took 2.97ms
+tacticAnalysis took 70.5ms
+linting took 187ms
+typeclass inference of OfNat took 3.84ms
+typeclass inference of HPow took 3.52ms
+typeclass inference of HPow took 1.86ms
+elaboration took 5.73ms
+typeclass inference of Decidable took 3.25ms
+type checking took 509ms
+tactic execution of Lean.Parser.Tactic.decide took 1.16ms
+tacticAnalysis took 1.49ms
+linting took 7.39ms
+overlappingInstancesLinter took 4.89ms
+tacticAnalysis took 1.29ms
+linting took 4.92ms
+overlappingInstancesLinter took 2.71ms
+linting took 7.42ms
+cumulative profiling times:
+	attribute application 0.274ms
+	compilation (IR) 52.5ms
+	compilation (LCNF base) 338ms
+	compilation (LCNF impure) 109ms
+	compilation (LCNF mono) 186ms
+	elaboration 1.21s
+	fix level params 0.668ms
+	instantiate metavars 22.9ms
+	let-to-have transformation 1.55ms
+	linting 886ms
+	module linting 0.00267ms
+	overlappingInstancesLinter 41.4ms
+	parsing 135ms
+	process pre-definitions 57.3ms
+	share common exprs 9.94ms
+	tactic execution 10.2ms
+	tacticAnalysis 236ms
+	type checking 1.93s
+	typeclass inference 851ms
+memcap: peak 2414 MB, rc 0, 90 s

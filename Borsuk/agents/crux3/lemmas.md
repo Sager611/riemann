@@ -205,7 +205,9 @@ Reading: simplex fans (central or random apex) are blocked in numbers just above
 easier to block. Together with the √ε tolerance (notes.md §4), rotation/apex freedom gives only a tiny rigorous
 extension above 3/10 (R009 confirmed). Fans are not a route through the band.
 
-## L12 Contact-weight lemma above 1/3 (PROVED; elementary; reviewer ≈22:05 UTC: CORRECT WITH MINOR FIXES, applied)
+## L12 Contact-weight lemma above 1/3 (PROVED; elementary; reviewer ≈22:05 UTC: CORRECT WITH MINOR FIXES, applied; m = 4 case
+## Lean-checked: lean/ContactWeight.lean, contact_weight_lb and contact_weight_pos, any real inner product space; rc 0, 31 s;
+## axioms propext, Classical.choice, Quot.sound)
 Let q_1..q_m ∈ S(0,R) ⊂ ℝ⁴ (R > 0, so λ_k = 1 is impossible: it would force q_k = 0) with |q_i − q_j| ≤ 1 and 0 = Σ λ_k q_k, λ_k ≥ 0, Σ λ_k = 1. Fix k and put μ_j = λ_j/(1 − λ_k) (j ≠ k).
 Since ⟨q_i,q_j⟩ = R² − |q_i − q_j|²/2 ≥ R² − 1/2 and μ_iμ_j ≥ 0,
   |Σ_{j≠k} μ_j q_j|² ≥ R²(Σμ_j)² − e₂(μ) = R² − e₂(μ) ≥ R² − (m−2)/(2(m−1)),

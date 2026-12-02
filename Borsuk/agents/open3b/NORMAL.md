@@ -1,5 +1,15 @@
 # NORMAL.md — a contact-anchored NORMAL-space colouring for the crux (open3b, after review 2013 START 1; started 2026-12-02 21:02 UTC)
 
+**Summary (2026-12-02 22:47 UTC).** A colouring of NORMAL CONES, not positions: the contact-anchored simplex cover NC(β) (one free angle β in Π).
+Proved reduction: if every crux body has some β whose cover contains each of its normal cones in one antipodal-free set (Conjecture NC),
+Open3 at r = 1/3 follows (Prop. N + normal4's Theorem NM) — no finite-set margin, no expectation estimate.  Evidence: the 435-point
+Lemma X set fits at every β (margin ≥ 48°), cex4's certified T* sets at 64–70 of 72 β (23–33°), every saturated and adversarial set
+tested fits (incl. the position-space UB extremes and cex4's dcegar/cb sets, margins ≥ 33°), row sets r = 0.30–0.33 with
+non-equilateral triangles fit; four adversaries block ≤ 35 % of β.  Proved structure: only near-spherical points far from the contacts
+can misfit; full-cap cells only at contacts; Π-invariant bodies have slice cells (F-inv) and so do locally Π-symmetric points (Lemma
+LI).  Theorem INV (all Π-invariant crux bodies, e.g. K_E1) by a certificate in progress.  Open: the general per-body conjecture (proof
+programme below; cex4 asked for an exact counterexample).
+
 Labels: PROVED, NUMERICAL.  Inputs (all PROVED, reviewed): crux SR (a constant-width body splits iff the closure V̄ of its singular set
 does), FS (finite V: iff the diameter graph is 5-colourable), normal4 Theorem NM (a margin-free splitting of EVERY body of a compact row
 settles the row; ε(K) l.s.c.), Theorem NFR (finite η-saturated sets with a uniform NORMAL margin settle the row), Proposition NC (a
@@ -34,6 +44,7 @@ margin is the least angle ∠(u, −w) over same-coloured cells.  Not a position
   | saturated completions (normal4, η = 0.18–0.25: 80–266 points) | 48–72 | 4.6–31° |
   | sparse K6 / K7 (6–7 points; pessimistic cells are huge) | 19 / **0** | 0.06° / — |
   | my UB adversaries: adv740, adv1281, contact-star sample, measure adversary | 72 each | 32.7–41.4° |
+  | cex4 dcegar dc_0.97_s6 (721), dc_0.9_s3 (548), cb_s1 (11,454; 702 active) — 36-β grid | 36/36 each | 33.2–34.9° |
 
   Reading: NC fails only on the 7-point K7 set, whose pessimistic cells are not those of any saturated set (its η = 0.25 and 0.18
   saturations: 70–71/72 good β, margin ≥ 18°); NFR needs only saturated sets, NM only bodies.  The sets that are HARDEST for the
@@ -111,6 +122,16 @@ proof needs the cell shapes, not just centres.
    full orbit), i.e. near-slice cells — and slices fit with slack >= 2.15° (N6), so small perturbations still fit.
 3. Make 1–2 quantitative (explicit arc lengths, perturbation bounds) and certify the residual cases as in Theorem INV.
 Status: programme only (no step proved beyond F-inv and the INV certificate).
+
+## Theorem INV — certificate status (2026-12-02 22:44 UTC)
+Claim: every Π-rotation-invariant crux body at r = 1/3 fits NC(β) for every β (hence splits).  Proof = F-inv (reviewed) + F-shell
+(reviewed) + W-plane lemma (reviewer's analytic proof: a W-plane point with |w| >= t* has nearest-contact angle δ with
+cos(120° + δ) >= (|w|² − 2/3)/(2|w|R) >= −1/√2, so δ <= 15°, and its cell lies in cap(p̂_k, 45°) ⊂ cap(p̂_k, 65.9°)) + a branch-and-bound
+certificate over (w-wedge, s ∈ (0, 1/2], γ ∈ [0°, 180°]) (cert_inv4.py).  Reviewer (2026-12-02 22:44 UTC) on cert_inv3: GAPS — patch radius used cos at
+the patch centre (must use the latitude nearest the equator), projection distances not certified, float gaps between boxes; all three
+fixed in cert_inv4.py (feasible-witness upper bounds on d(u, T_k), boxes enlarged by 1e-9).  Running on AWS in 9 γ-chunks (ci4_*).
+Remaining caveat: floating point (not interval) arithmetic; the margins (1e-6° on slack, 1e-9 on boxes) dominate rounding by orders
+of magnitude but are not a formal enclosure.
 - Lemma LI (local invariance ⇒ slice cell; elementary, to review): if K ∋ R_φ y for all φ in a two-sided neighbourhood of 0 (R_φ = rotation
   by φ in Π) and u ∈ N(y), z = y − u, then f(φ) = |R_φ y − z|² <= 1 = f(0), so f'(0) = −2<J b_y, b_z> = 0 and f''(0) = 2<b_y, b_z> <= 0
   (J = quarter turn in Π): b_z = −λ b_y, λ >= 0, i.e. u_Π = t b̂_y with t >= |b_y| — the cell lies in the slice of F-inv (without the

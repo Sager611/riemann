@@ -13,6 +13,8 @@ import numpy as np
 
 from qphi import simplex4
 
+VORONOI = len(sys.argv) > 5 and sys.argv[5] == 'voronoi'
+
 
 def fib_sphere(n: int) -> np.ndarray:
     k = np.arange(n) + 0.5
@@ -64,8 +66,14 @@ def main() -> None:
         upc = sym[sym[:, 2] >= 0]
         memb_sig = (np.abs(u3 @ upc.T) >= cosd)                    # Sigma: u ~ -u, centres from a symmetric cover
         assert memb_sig.any(axis=1).all()
-        patches[d] = ([np.nonzero(memb[:, j])[0] for j in range(memb.shape[1])],
-                      [np.nonzero(memb_sig[:, j])[0] for j in range(memb_sig.shape[1])])
+        if VORONOI:
+            own = np.argmax(u3 @ cen.T, axis=1)                        # nearest centre: a partition into tiles
+            own_s = np.argmax(np.abs(u3 @ upc.T), axis=1)
+            patches[d] = ([np.nonzero(own == j)[0] for j in range(cen.shape[0])],
+                          [np.nonzero(own_s == j)[0] for j in range(upc.shape[0])])
+        else:
+            patches[d] = ([np.nonzero(memb[:, j])[0] for j in range(memb.shape[1])],
+                          [np.nonzero(memb_sig[:, j])[0] for j in range(memb_sig.shape[1])])
         print(f"delta {d}: star patches {memb.shape[1]}, sigma patches {memb_sig.shape[1]}")
     hs = haar_so3(rng, k)                                          # rotations of p^perp
     # rotated facet normals for each h: nu_j -> p<p,nu> + B^T O B (nu - p<p,nu>)

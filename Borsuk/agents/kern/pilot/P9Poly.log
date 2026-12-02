@@ -1,0 +1,131 @@
+parsing took 2.4ms
+parsing took 2.02ms
+parsing took 50.1ms
+parsing took 2.93ms
+parsing took 66.3ms
+parsing took 3.24ms
+parsing took 77.2ms
+elaboration took 10.1ms
+compilation (LCNF base) took 4.29ms
+compilation (LCNF mono) took 1.02ms
+compilation (LCNF mono) took 1.8ms
+compilation (LCNF impure) took 2.36ms
+process pre-definitions took 6.02ms
+linting took 1.27ms
+elaboration took 17ms
+compilation (LCNF base) took 2.94ms
+compilation (LCNF mono) took 1.39ms
+compilation (LCNF impure) took 1.23ms
+process pre-definitions took 3.58ms
+linting took 1.31ms
+elaboration took 9.89ms
+instantiate metavars took 5.79ms
+share common exprs took 5.15ms
+let-to-have transformation took 10.1ms
+type checking took 5.07ms
+compilation (LCNF base) took 106ms
+compilation (LCNF mono) took 27.2ms
+compilation (LCNF mono) took 78.1ms
+compilation (LCNF impure) took 77.7ms
+compilation (IR) took 48.4ms
+process pre-definitions took 98ms
+linting took 23.5ms
+elaboration took 406ms
+elaboration took 5.07ms
+elaboration took 6.45ms
+elaboration took 1.89ms
+elaboration took 2.51ms
+elaboration took 1.27ms
+compilation (LCNF mono) took 2.18ms
+elaboration took 7.7ms
+compilation (LCNF base) took 3.14ms
+compilation (LCNF mono) took 2.03ms
+compilation (LCNF impure) took 2.13ms
+process pre-definitions took 4.06ms
+linting took 1.65ms
+elaboration took 11.4ms
+instantiate metavars took 6.76ms
+share common exprs took 6.64ms
+let-to-have transformation took 12.5ms
+type checking took 5.72ms
+compilation (LCNF base) took 101ms
+compilation (LCNF mono) took 14.3ms
+compilation (LCNF mono) took 91.6ms
+compilation (LCNF impure) took 71.6ms
+compilation (IR) took 18.9ms
+process pre-definitions took 104ms
+linting took 45.9ms
+elaboration took 451ms
+typeclass inference of CoeT took 3.73ms
+elaboration took 3.48ms
+elaboration took 6.72ms
+compilation (LCNF base) took 1.65ms
+process pre-definitions took 1.04ms
+elaboration took 2.63ms
+typeclass inference of BEq took 1.16ms
+compilation (LCNF base) took 2.26ms
+compilation (LCNF mono) took 1.12ms
+process pre-definitions took 2.75ms
+elaboration took 4.7ms
+process pre-definitions took 1.54ms
+elaboration took 1.78ms
+elaboration took 8.15ms
+compilation (LCNF base) took 3.21ms
+compilation (LCNF mono) took 2.28ms
+compilation (LCNF impure) took 2.23ms
+process pre-definitions took 3.25ms
+linting took 1.68ms
+elaboration took 7.85ms
+instantiate metavars took 6.82ms
+share common exprs took 5.48ms
+let-to-have transformation took 11.6ms
+type checking took 5.54ms
+compilation (LCNF base) took 106ms
+compilation (LCNF mono) took 23ms
+compilation (LCNF mono) took 78.8ms
+compilation (LCNF impure) took 78.9ms
+compilation (IR) took 9.86ms
+process pre-definitions took 100ms
+linting took 44.4ms
+elaboration took 444ms
+typeclass inference of CoeT took 3.91ms
+elaboration took 3.48ms
+"MARK Itc"
+elaboration took 1.05ms
+type checking took 956ms
+elaboration took 1.57ms
+"MARK Idir"
+elaboration took 1.14ms
+type checking took 848ms
+elaboration took 1.64ms
+"MARK Zpair"
+type checking took 222ms
+elaboration took 1.28ms
+"MARK Smag"
+elaboration took 1.17ms
+type checking took 763ms
+elaboration took 1.76ms
+"MARK end"
+elaboration took 1.2ms
+cumulative profiling times:
+	attribute application 0.456ms
+	compilation (IR) 79.9ms
+	compilation (LCNF base) 337ms
+	compilation (LCNF impure) 242ms
+	compilation (LCNF mono) 334ms
+	congr simp thm 0.248ms
+	elaboration 1.43s
+	fix level params 2.11ms
+	instantiate metavars 19.9ms
+	interpretation 0.609ms
+	let-to-have transformation 34.4ms
+	linting 129ms
+	module linting 0.00671ms
+	parsing 213ms
+	process pre-definitions 332ms
+	share common exprs 18.8ms
+	simp 1.92ms
+	tactic execution 2.28ms
+	type checking 2.82s
+	typeclass inference 387ms
+memcap: peak 661 MB, rc 0, 12 s

@@ -1,0 +1,47 @@
+[diag] Diagnostics
+  [kernel] unfolded declarations (max: 45646, num: 42):
+    [kernel] Int.casesOn ↦ 45646
+    [kernel] Int.rec ↦ 40068
+    [kernel] HMul.hMul ↦ 26504
+    [kernel] Mul.mul ↦ 26504
+    [kernel] Div.div ↦ 21567
+    [kernel] HDiv.hDiv ↦ 21567
+    [kernel] Int.add.match_1 ↦ 14280
+    [kernel] Nat.cast ↦ 11487
+    [kernel] NatCast.natCast ↦ 11487
+    [kernel] Add.add ↦ 11307
+    [kernel] HAdd.hAdd ↦ 11307
+    [kernel] Int.mul ↦ 8850
+    [kernel] Nat.rec ↦ 8067
+    [kernel] Nat.casesOn ↦ 7879
+    [kernel] Bool.rec ↦ 7608
+    [kernel] Int.divExact ↦ 6361
+    [kernel] Int.ediv ↦ 6361
+    [kernel] Nat.divExact ↦ 6361
+    [kernel] Int.ediv.match_1 ↦ 6361
+    [kernel] decide ↦ 6340
+    [kernel] Bool.casesOn ↦ 6274
+    [kernel] Rat.den ↦ 6207
+    [kernel] Rat.num ↦ 6180
+    [kernel] dite ↦ 5862
+    [kernel] Int.negOfNat.match_1 ↦ 5394
+    [kernel] Int.add ↦ 5338
+    [kernel] Int.neg.match_1 ↦ 4337
+    [kernel] Int.negOfNat ↦ 3901
+    [kernel] Int.natAbs ↦ 3562
+    [kernel] Rat.mul ↦ 3034
+    [kernel] Nat.instDecidableCoprime ↦ 2908
+    [kernel] Rat.add ↦ 2583
+    [kernel] HSub.hSub ↦ 2576
+    [kernel] Sub.sub ↦ 2576
+    [kernel] instDecidableEqNat ↦ 2516
+    [kernel] Nat.decEq ↦ 2516
+    [kernel] Rat.maybeNormalize ↦ 2363
+    [kernel] Int.subNatNat ↦ 1493
+    [kernel] Neg.neg ↦ 633
+    [kernel] Int.sub ↦ 608
+    [kernel] OfNat.ofNat ↦ 579
+    [kernel] Int.neg ↦ 568
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+'KernPilot.leaf_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+memcap: peak 2551 MB, rc 0, 17 s

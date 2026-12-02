@@ -262,6 +262,9 @@ fit of four simplex directions to the contacts and perturbing by ≤ α kills ev
 sees its cell within 75.5° + α < θ_r), but the adversary then blocks the small rotation set with non-contact unit pairs: at the
 short-edge vertex r = 0.368, a 14-point set has E₁ = 1.03 for α = 10° (UB fails; Haar E₁ of the same set 0.055) and a 99-point set
 0.86 for α = 25° (Haar 0.11; Haar's own maximum 0.72). As α → 0 this is the fixed-rule barrier. Use the full Haar measure.
+Random apex shifts are worse too (apexE.py; apex uniform in B(0, ρ), Haar rotation): E₁ of the best adversaries rises with ρ even
+before re-optimising (r = 0.368: 0.715 → 0.750 at ρ = 0.1; regular 0.36: 0.573 → 0.662; crux4: 0.210 → 0.406). The circumcentre apex,
+which maximises the smallest angle of a unit pair, is the right apex.
 Structural remark (proved, elementary): a unit equilateral triangle has circumradius 1/√3, so for R² < 1/3 no set in B̄(0,R) contains
 one, and for R² = 1/3 its vertices lie on the sphere with 0 at their centroid — a three-contact representation. Hence the Open3 crux
 structure X₀ (contact + full cap sphere ∂Cap(−p̂, 60°), E₁ ≈ 0.40 by open3b/cex4) is NOT in the Open4 regime (the cap-sphere pairs

@@ -53,6 +53,9 @@ One line per item: id — claim — evidence (round).
 - Colour-forcing pair gadgets in ℝ⁵–ℝ⁸ — equality gadgets need loose completions (Theorem G, robust index ceiling), two-sphere virtual edges over simplices and C-saturating covers have length ≥ 1 (TSC-Δ/Σ), compositions dead or reduce to small-cap spherical Borsuk failures (proved, reviewed); certified gadgets force only non-monochromatic triples — agents/gadget/, R083.
 - Local union bounds for central simplex fans at r = 1/3 — Lemma-K conditioning ≥ 2.1 for one Σ-family (truth 0.20), coverings ∝ h⁻³, Hopf chord field obeys all single-chord constraints with E₁ ≥ 4.98 (numerical); method barrier, proved — agents/ub/MACHINERY.md, R085. Trigger: a global capacity inequality (agent cap).
 - Margins for five contacts near r = 1/3 — Open5Fin(5592405/2²⁴, η) false for η > 9.723 % (exact set, DRAT); closed-cell power diagrams with K-dependent weights fail on a Petersen 15-point set (proved) — agents/low5/, R086.
+- Catlin-type blow-ups for n = 8 — C7[K4] (10-critical, non-topological, K₉-free, α = 3) admits no homomorphism into a diameter graph of ℝ⁸ (Theorem C, Lemma K); C_{2k+1}[K_m] not in ℝ^{2m} for k ≤ 8; Paley(61) ∉ ℝ⁸ (certified) — agents/crit8/, R088.
+- Margins at both ends of Open4 — Open4Fin false for η > 0.1201 at r = 3/10 and r = 73/200 (Θ6, Θ7; DRAT) — agents/crux3/, R088.
+- Capacity-only routes to UB(1) on the spherical crux — no bound E ≤ λ·tube (B-SMALL, proved); star counting is not a capacity (B-FOCAL, numerical) — agents/cap/SPHERICAL.md, R088. Trigger: a first-order union bound for 120°-arc families over C^{1,1} surfaces, or an off-sphere capacity.
 
 ## Computational exclusion (exact integer arithmetic; branch-and-bound logs, not independently certified)
 - Q4 (part) — single Weyl orbits: every threshold in ℝ⁵ (94), ℝ⁶ (40) and ℝ⁷ (16), and 26 of 29 in ℝ⁸, has no subset needing n + 2 parts. Open in ℝ⁸: the E8 second shell at 120°, 104.48°, 90° — R055, R061.

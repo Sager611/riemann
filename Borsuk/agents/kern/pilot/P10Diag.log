@@ -1,0 +1,25 @@
+"MARK leaf0"
+[diag] Diagnostics
+  [kernel] unfolded declarations (max: 6465, num: 19):
+    [kernel] KQ.d ↦ 6465
+    [kernel] KQ.n ↦ 6354
+    [kernel] KQ.p ↦ 6354
+    [kernel] Bool.rec ↦ 4504
+    [kernel] Bool.casesOn ↦ 3368
+    [kernel] cond ↦ 3111
+    [kernel] cond.match_1 ↦ 3111
+    [kernel] KQ.add ↦ 2916
+    [kernel] KQ.mul ↦ 2820
+    [kernel] Nat.rec ↦ 1081
+    [kernel] OfNat.ofNat ↦ 404
+    [kernel] KQ.sub ↦ 333
+    [kernel] Int.casesOn ↦ 321
+    [kernel] decide ↦ 316
+    [kernel] Int.toNat ↦ 298
+    [kernel] Int.toNat.match_1 ↦ 298
+    [kernel] dite ↦ 248
+    [kernel] and ↦ 238
+    [kernel] KQ.neg ↦ 219
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+"MARK end"
+memcap: peak 661 MB, rc 0, 7 s
