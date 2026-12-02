@@ -1,0 +1,3 @@
+confs/drq_0.372_1.json aws/tree2_drq0372.npz aws/polish_drq0372.npz 5000 12 61
+confs/reg_0.3727.json aws/tree2_reg03727.npz aws/polish_reg03727.npz 5000 12 62
+conf_powadv036.json aws/tree2_adv036.npz aws/polish_adv036.npz 5000 12 63

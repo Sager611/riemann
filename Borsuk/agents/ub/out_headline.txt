@@ -1,0 +1,2 @@
+delta     T^2        omega^    tau^      inf-margin inf(pmin-2b/pmin) E<=(Jung) E<=(iso)
+0.002000  1.0000000  0.100127  0.050013  +0.12001  +0.36751  0.99562  0.79307  (16310 boxes)

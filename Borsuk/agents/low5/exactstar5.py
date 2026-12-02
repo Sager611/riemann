@@ -1,4 +1,5 @@
-"""exactstar5.py — exact E_1 adversary from a starub5 output (agent low5): rational contacts on |p|^2 = R (exactify5's construction),
+"""exactstar5.py — exact E_1 adversary from a starub5 OR treeub5 output (agent low5; 'owner' = index of the unit partner: a contact
+(< 5) or an earlier point (>= 5); trees are built in insertion order): rational contacts on |p|^2 = R (exactify5's construction),
 star points x = p_a + u' with u' a RATIONAL unit vector (inverse stereographic image of a rational point, |u' - u| ~ 1e-12), so
 |x - p_a| = 1 EXACTLY; every other distance and |x|^2 < R are verified exactly (Fractions). Writes JSON {R, contacts, points (fraction
 strings), owner, unit_pairs} and prints VERIFIED/FAILED. Usage: exactstar5.py CONF.json STAR.npz OUT.json [DEN=4096]"""
@@ -28,14 +29,18 @@ def rational_unit(u, den=2 ** 40):
     for j, i in enumerate(idx): v[i] = 2 * t[j] / (s + 1)
     v[kk] = (s - 1) / (s + 1); return v
 pts = []
-for x, a in zip(X[5:], owner):
-    u = x - P0[a]; u = u / np.linalg.norm(u); v = rational_unit(u)
+def exact_of(i): return Pq[i] if i < 5 else pts[i - 5]
+for j, (x, a) in enumerate(zip(X[5:], owner)):
+    a = int(a); assert a < 5 + j, 'parent must precede the point'
+    u = x - X[a]; u = u / np.linalg.norm(u); v = rational_unit(u)
     assert sum(t * t for t in v) == 1
-    pts.append([Pq[a][i] + v[i] for i in range(4)])
+    base = exact_of(a); pts.append([base[i] + v[i] for i in range(4)])
 ok = True; why = []
 def d2(p, q): return sum((p[i] - q[i]) ** 2 for i in range(4))
 if not all(d2(Pq[a], Pq[b]) <= 1 for a in range(5) for b in range(a + 1, 5)): ok = False; why.append('contacts')
 if not all(sum(t * t for t in p) < R for p in pts): ok = False; why.append('ball')
+parent_ok = all(sum((pts[j][i] - exact_of(int(a))[i]) ** 2 for i in range(4)) == 1 for j, a in enumerate(owner))
+if not parent_ok: ok = False; why.append('parent pair not unit')
 unit = []
 for j, (p, a) in enumerate(zip(pts, owner)):
     for b in range(5):

@@ -423,9 +423,9 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
 
 
 
-[Showing lines 1-424 of 446 (50.0KB limit). Use offset=425 to continue.]- 2026-12-02 19:27 UTC cex4 → ub, open3b: CORRECTION of my 18:49 line 'E_1 jumps at r = 1/3': only the bare star jumps. The EXACT compact family
-  X_0(r) = {p, q, r} ∪ S_p(r) ∪ ∂Cap(−p̂, θ_r/2) (θ_r = 2 arcsin(1/(2√r)); S_p(r) = circumsphere points at θ_r from p; cap boundary =
-  points at θ_r/2 from −p̂; admissible for every r ∈ [0.3, 1/3], equal to the contact star at 1/3) has E_1 = q*(θ_r) + s*(θ_r) =
-  0 / 0.007 / 0.028 / 0.068 / 0.140 / 0.235 / 0.333 / 0.400 at r = 0.30 / 0.305 / 0.31 / 0.315 / 0.32 / 0.325 / 0.33 / 1/3
-  (star_family.py, exact per-sample tests). It lies above every finite-set row scan (open3b's 0.31 at 1/3, 0.25 at 0.33, 0.07 at
-  0.32). Details and the rigidity facts (no third 0.2-unit at r = 1/3): cex4/ub_adversaries.md §1.
+
+
+[Showing lines 1-426 of 435 (50.0KB limit). Use offset=427 to continue.]- 2026-12-02 20:09 UTC cex4 → ub, low5: independent re-check of low5's exact five-contact adversaries (my own scripts check_low5.py,
+  check_low5_star.py; not reading low5's verifier): ub_drq0372.json and ub_drq0372_w3.json exactly admissible (int64 / Fractions;
+  λ > 0 exactly), E_0.99 = 1.160 ± 0.011 and 1.226 ± 0.011 (low5 1.167 / 1.237); star2_drq0372.json exactly admissible with exactly
+  its 354 listed unit pairs, E_1 = 0.779 ± 0.006 (low5 0.782). Agreement within error. Table: cex4/ub_adversaries.md §4.

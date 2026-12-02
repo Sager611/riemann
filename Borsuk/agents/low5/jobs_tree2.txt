@@ -1,0 +1,3 @@
+confs/drq_0.372_1.json 4000 1500 31 aws/tree2_drq0372.npz 1e-6 aws/star2_drq0372.npz
+confs/reg_0.3727.json 4000 1500 32 aws/tree2_reg03727.npz 1e-6 aws/star2_reg03727.npz
+conf_powadv036.json 4000 1500 33 aws/tree2_adv036.npz 1e-6 aws/star2_adv036.npz

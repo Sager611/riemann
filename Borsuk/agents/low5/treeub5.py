@@ -23,10 +23,13 @@ def feasible(Zc, par):
     return ok & (D2 <= 1 - MARG).all(1)
 for step in range(STEPS):
     best = (0, None, None)
-    pars = list(range(5)) + (list(rng.choice(np.arange(5, len(X)), size=min(40, len(X) - 5), replace=False)) if len(X) > 5 else [])
+    pars = list(range(5)) + (list(rng.choice(np.arange(5, len(X)), size=min(20, len(X) - 5), replace=False)) if len(X) > 5 else [])
     for par in pars:
-        y = X[par]; Uc = rng.normal(size=(600, 4)); Uc /= np.linalg.norm(Uc, axis=1, keepdims=True)
-        w = -y / max(np.linalg.norm(y), 1e-9); Uc = np.where((Uc @ w)[:, None] < 0, -Uc, Uc)     # bias toward the far side
+        y = X[par]; ny = np.linalg.norm(y); c = (r - MARG - ny * ny - 1) / 2      # |y + u|^2 <= r - MARG  <=>  <y, u> <= c
+        if ny < 1e-9 or c < -ny: continue
+        w = -y / ny; cmin = max(-c / ny, -1.0)                                          # <w, u> >= cmin
+        cth = rng.uniform(cmin, 1, size=(1000, 1)); Uc = rng.normal(size=(1000, 4)); Uc -= (Uc @ w)[:, None] * w
+        Uc /= np.linalg.norm(Uc, axis=1, keepdims=True); Uc = cth * w + np.sqrt(np.maximum(1 - cth ** 2, 0)) * Uc
         Zc = y + Uc; Zc = Zc[feasible(Zc, par)]
         if len(Zc) == 0: continue
         gain = np.zeros(len(Zc), np.int64)

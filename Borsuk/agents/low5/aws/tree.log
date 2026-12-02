@@ -1,0 +1,19 @@
+{"step": 0, "n": 6, "E1_train": 0.0307, "sec": 0}
+{"step": 0, "n": 6, "E1_train": 0.0188, "sec": 0}
+{"step": 25, "n": 31, "E1_train": 0.4378, "sec": 3}
+{"step": 25, "n": 31, "E1_train": 0.3048, "sec": 4}
+{"step": 50, "n": 56, "E1_train": 0.553, "sec": 7}
+{"step": 50, "n": 56, "E1_train": 0.4203, "sec": 7}
+{"step": 75, "n": 81, "E1_train": 0.6232, "sec": 11}
+{"step": 75, "n": 81, "E1_train": 0.4683, "sec": 11}
+{"step": 100, "n": 106, "E1_train": 0.5128, "sec": 15}
+{"step": 100, "n": 106, "E1_train": 0.6582, "sec": 16}
+{"step": 125, "n": 131, "E1_train": 0.532, "sec": 20}
+{"step": 125, "n": 131, "E1_train": 0.6838, "sec": 20}
+{"step": 150, "n": 156, "E1_train": 0.55, "sec": 25}
+{"step": 150, "n": 156, "E1_train": 0.7018, "sec": 26}
+{"step": 175, "n": 181, "E1_train": 0.565, "sec": 30}
+{"step": 175, "n": 181, "E1_train": 0.7143, "sec": 31}
+{"final": true, "conf": "conf_powadv036.json", "r": 0.36, "n": 189, "contact_parents": 170, "E1_train": 0.5685, "E1_fresh": 0.5497, "P_good_fresh": 0.5487, "sec": 33}
+{"final": true, "conf": "confs/drq_0.372_1.json", "r": 0.372, "n": 204, "contact_parents": 198, "E1_train": 0.7227, "E1_fresh": 0.7166, "P_good_fresh": 0.438, "sec": 38}
+ALLDONE

@@ -16,32 +16,63 @@ NQ = len(A_f); assert NQ == 66
 psd = [np.array(v, float) for v in d['Q']['psd']]
 def I(x, e):
     v = Fr(x) * 2**e; assert v.denominator == 1, (x, e); return v.numerator
-ROWS = [[Fr(t) for t in r] for r in A_f]; RHS = [Fr(t) for t in b_f]
-for v in psd:
-    vv = [Fr(t) for t in v]; row = [Fr(0)] * 11
-    for k, (a, b) in enumerate(PR): row[k] = -vv[a] * vv[b]
-    row[10] = -sum(vv) ** 2; ROWS.append(row); RHS.append(-sum(vv[a] * vv[b] for a, b in PR))
-ROWS_f = np.array([[float(t) for t in r] for r in ROWS]); RHS_f = np.array([float(t) for t in RHS])
+class LazyRows:
+    """exact rows (Fractions) computed on demand: Q rows, then PSD rows (memory: only referenced rows are materialised)"""
+    def __init__(s): s.c = {}
+    def get(s, i):
+        if i not in s.c:
+            if i < NQ: s.c[i] = ([Fr(t) for t in A_f[i]], Fr(b_f[i]))
+            else:
+                vv = [Fr(t) for t in psd[i - NQ]]; row = [Fr(0)] * 11
+                for k, (a, b) in enumerate(PR): row[k] = -vv[a] * vv[b]
+                row[10] = -sum(vv) ** 2; s.c[i] = (row, -sum(vv[a] * vv[b] for a, b in PR))
+        return s.c[i]
+LR = LazyRows()
+V_ = np.array(psd) if psd else np.zeros((0, 5)); ia_ = np.array([a for a, b in PR]); ib_ = np.array([b for a, b in PR])
+Rp = np.zeros((len(V_), 11)); Rp[:, :10] = -V_[:, ia_] * V_[:, ib_]; Rp[:, 10] = -V_.sum(1) ** 2
+ROWS_f = np.vstack([A_f, Rp]); RHS_f = np.r_[b_f, -(V_[:, ia_] * V_[:, ib_]).sum(1)]
+NROW = len(ROWS_f)
 B0 = [(Fr(lo), Fr(hi)) for lo, hi in d['Q']['bounds']]
 YB = [(Fr(float(lo)), Fr(float(hi))) for lo, hi in zip(d['Q']['ylo'], d['Q']['yhi'])]
 out = []; W = out.append
+ACT = set()          # PSD rows used so far (warm start of the active set; generator only, the file lists global row indices)
+def lp_active(cf, Rf, Hf, bf, nfix):
+    """LP over the rows 0..nfix-1 (always) and an active subset of the PSD rows nfix..; rows violated by the optimum are added until
+    none is.  Returns (status, x, duals as a dict global row -> value)."""
+    npsd_ = len(Rf) - nfix - NX; act = sorted(i for i in ACT if i < npsd_)
+    while True:
+        idx = list(range(NQ)) + [NQ + i for i in act] + list(range(NQ + npsd_, len(Rf)))
+        res = linprog(-cf, A_ub=Rf[idx], b_ub=Hf[idx], bounds=bf, method='highs')
+        if res.status != 0: return res.status, None, None, idx
+        x = res.x; viol = Rf[NQ:NQ + npsd_] @ x - Hf[NQ:NQ + npsd_]
+        new = [i for i in np.argsort(-viol)[:50] if viol[i] > 1e-9 and i not in act]
+        if not new:
+            y = -res.ineqlin.marginals; du = {idx[k]: y[k] for k in range(len(idx)) if y[k] > 0}
+            for g in du:
+                if NQ <= g < NQ + npsd_: ACT.add(g - NQ)
+            return 0, x, du, idx
+        act = sorted(set(act) | set(int(i) for i in new))
 def certify(c0, c, extra, box, phase1_ok=True):
     """returns (kind, [(row, u_int)], exact value) with u = u_int / 2^MS"""
-    R = ROWS + [r for r, h in extra]; H = RHS + [h for r, h in extra]
+    global NX
+    NX = len(extra)
+    def RH(i): return LR.get(i) if i < NROW else extra[i - NROW]
     Rf = np.vstack([ROWS_f] + [np.array([[float(t) for t in r]]) for r, h in extra]) if extra else ROWS_f
     Hf = np.r_[RHS_f, [float(h) for r, h in extra]] if extra else RHS_f
     bf = [(float(lo), float(hi)) for lo, hi in box]
-    res = linprog(-np.array([float(t) for t in c]), A_ub=Rf, b_ub=Hf, bounds=bf, method='highs')
-    if res.status == 0:
-        y = -res.ineqlin.marginals; lst = []
-        for i in np.flatnonzero(y > 0):
-            u = int(round(float(y[i]) * 2**MS))
+    st, x, du, idx = lp_active(-np.array([float(t) for t in c]) * -1, Rf, Hf, bf, NQ)
+    class _R: pass
+    res = _R(); res.status = st; res.message = 'lp status %d' % st
+    if st == 0:
+        lst = []
+        for i, yv in sorted(du.items()):
+            u = int(round(float(yv) * 2**MS))
             if u > 0: lst.append((int(i), u))
         val = Fr(c0); e = list(c)
         for i, u in lst:
-            uf = Fr(u, 2**MS); val += uf * H[i]
+            uf = Fr(u, 2**MS); Ri, Hi = RH(i); val += uf * Hi
             for k in range(11):
-                if R[i][k] != 0: e[k] -= uf * R[i][k]
+                if Ri[k] != 0: e[k] -= uf * Ri[k]
         for k in range(11): lo, hi = box[k]; val += max(e[k] * lo, e[k] * hi)
         return 'U', lst, val
     assert res.status == 2 and phase1_ok, res.message
@@ -53,9 +84,9 @@ def certify(c0, c, extra, box, phase1_ok=True):
         if u > 0: lst.append((int(i), u))
     val = Fr(0); e = [Fr(0)] * 11; et = Fr(-1)
     for i, u in lst:
-        uf = Fr(u, 2**MS); val += uf * H[i]; et += uf
+        uf = Fr(u, 2**MS); Ri, Hi = RH(i); val += uf * Hi; et += uf
         for k in range(11):
-            if R[i][k] != 0: e[k] -= uf * R[i][k]
+            if Ri[k] != 0: e[k] -= uf * Ri[k]
     for k in range(11): lo, hi = box[k]; val += max(e[k] * lo, e[k] * hi)
     val += max(Fr(0), et)
     return 'Z', lst, val
@@ -133,7 +164,9 @@ def tree(v0, h, ax):
             u = v0[:]
             for q in range(3): u[fr[q]] += h if (c >> q) & 1 else -h
             corner(mv(Tm, u), d0, [Fr(float(v)) for v in zs[c]])
-        nleaf[0] += 1; return
+        nleaf[0] += 1
+        if nleaf[0] % 100 == 0: print('  leaves', nleaf[0], 't %.0f' % (time.time() - t0), 'act', len(ACT), file=sys.stderr, flush=True)
+        return
     assert t[0] == 'N'; W('N'); fr = [i for i in range(4) if i != ax]; h2 = h / 2
     for a in range(8):
         c = v0[:]

@@ -1,0 +1,4 @@
+{"start": true, "T": 0.99999, "K0": 36, "cands": 43353, "sec": 16.7}
+{"rnd": 0, "grid": 36, "chosen_pairs": 4, "points": 11, "lazy": 25, "maxdist": 1.0, "uncovered": 0.071847, "sec": 17.2}
+{"rnd": 1, "grid": 48, "chosen_pairs": 7, "points": 17, "lazy": 1023699, "maxdist": 1.0, "uncovered": 0.088153, "sec": 552.3}
+{"rnd": 2, "grid": 60, "chosen_pairs": 6, "points": 15, "lazy": 425757, "maxdist": 1.0, "uncovered": 0.087931, "sec": 1053.6}

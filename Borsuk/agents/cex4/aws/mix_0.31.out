@@ -1,0 +1,15 @@
+atoms 360 points 36000 compat density 0.677
+train events 291 12.4
+restart 0 atoms 120 train E 0.0245 12.5
+restart 1 atoms 66 train E 0.0045 12.5
+restart 2 atoms 113 train E 0.0160 12.6
+restart 3 atoms 93 train E 0.0155 12.7
+restart 4 atoms 88 train E 0.0105 12.7
+restart 5 atoms 74 train E 0.0085 12.7
+restart 6 atoms 109 train E 0.0155 12.8
+restart 7 atoms 76 train E 0.0075 12.8
+restart 8 atoms 56 train E 0.0060 12.8
+restart 9 atoms 81 train E 0.0085 12.9
+restart 10 atoms 115 train E 0.0160 12.9
+restart 11 atoms 67 train E 0.0085 12.9
+{"r": 0.31, "theta": 127.79972243542723, "atoms": 360, "chosen": 120, "E_fresh": 0.017166666666666667, "E_X0_fresh": 0.021833333333333333, "blocks_used": {"S0": 0, "C0": 0, "S1": 0, "C1": 0, "S2": 60, "C2": 60}, "sec": 17.8}

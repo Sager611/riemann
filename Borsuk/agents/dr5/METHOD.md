@@ -76,6 +76,9 @@ No finite-to-compact bridge is needed (statement for compact K; each part strict
 - Reproduction: Q_j: qbuild.py from out/agg_<T0>_<T1>.npz (coverbb2.py + cov_agg.py; exact data in DR5Q.txt).  Trees: slice_run.py
   T0 T1 AGG RULE t CELL 30000 1 OUT.pkl (rules_v1.json; DR5_FACETS for facet runs), tree_check.py PKL AGG.  D″: env DR5_DNUM=813717991675,
   tree_rebase.py, cover_check2.py / cover_check3.py, export_*.py, ref_check.py DR5Q.txt FILES (queue: mk_qE.py, run_queue.sh).
+- Falsification of ref_check.py (t_falsify_ref2.py, samples of slice 14): a facet bound lowered by 0.01, the rule's KAP changed, ρ lowered by
+  2^-10, a negative multiplier, and a y-box below the polytope are each rejected; random perturbations of single multipliers often still
+  pass (the claims have slack and any valid multipliers give valid bounds) — not a soundness issue (t_falsify_ref.py).
 - Generator note (untrusted code): slicetree.py v2 uses an active set of PSD cuts and stores only the cuts present at the y-box computation
   and those binding in its recorded check LPs (≈ 10x faster on slice [0, 0.26]; the checker re-solves every LP on the stored cuts).
 

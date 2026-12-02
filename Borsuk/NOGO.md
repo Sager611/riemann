@@ -75,7 +75,6 @@ One line per item: id — claim — evidence (round).
 ## Parked (reopen only on the stated trigger)
 - P5, P3 — Tolmachev's outer bodies H(u) to 5 parts ("beyond reach": 4–5-contact normal forms, 6–10 parameters; never shown impossible) — R003, R006. Trigger: a contact-type reduction lemma or a certifier ≥ 10× faster.
 - P1 — universal covers: the known ones fail — R006. Trigger: a cover family with a computable diameter test.
-- P2 — constant-width classes: no reduction to the proved classes — R004, R006. Trigger: a reduction lemma.
 - P4 — topology: the tried invariants (ℤ₂-index, genus, LS) are capped at 5 (L5) — R001, R004, R006. Trigger: a non-index invariant, or an equality obstruction at 5 labels on an index-tight X ⊂ ℝ⁴ (audit, R070).
 - D4b (r < D/√2, angle > 90°) — fixed partitions fail; the D1 lens search covers orbit subsets — R006, R043. Trigger: a structural lemma for the window (90°, 131.81°) (D13).
 - D5 — algebraic constructions at d = 4: only known families checked — R006. Trigger: a family with a predicted obstruction.

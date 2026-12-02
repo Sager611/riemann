@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-02 19:33
-Node: n = 4 via the union bound for central simplex fans (Lemma UB; numerical room on all rows): ub (rigorous contact-free UB), open3b + cex4 (Open3 crux), crux3 (Open4), low5 (Open5 bottom); dr5 + lean7 (upper Open5 band, Lean); n = 5–8 parked (eqtop, gadget: exact reductions).
+UTC: 2026-12-02 20:17
+Node: n = 4 rows (LEDGER): Open3 — ub (rigorous UB, whole row) + open3b (non-fan X-dependent rule via singular sets) + cex4 (exact refutations); Open4 — crux3; Open5 below 3/8 — low5; Lean upper Open5 band — lean7 (dr5 support only); n = 8 — crit8 (critical graphs, rank-8 realisation).
 Last round: R084 (upper five-contact band 3/8 ≤ r < 0.3795 certified + proved; ub explicit δ claimed)
-Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): ub, open3b, cex4, crux3, low5, dr5, lean7. Orchestrator: integrate into rounds and LEDGER.md; review every 4 h (next ≈20:13 UTC); AWS box borsuk-n8 for agent jobs.
+Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): ub, open3b, cex4, crux3, low5, lean7, crit8 (+ dr5 until DONE). Orchestrator: integrate into rounds and LEDGER.md; review every 4 h via todo reminder (next 00:13 UTC); AWS box borsuk-n8 for agent jobs.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -68,3 +68,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): ub, o
 - 2026-12-02 18:41 gadget DONE (closed): n = 5–8 hedges parked with exact reductions (Q7-E, Theorem G, compositions → small-cap spherical problems); reopen trigger: a mechanism that is neither index-type nor a composition of these gadgets. Its slot goes to agent ub: a rigorous contact-free union bound for central simplex fans, which would settle all three Open rows up to r₀ (numerical E ≤ 0.894 < 1 everywhere).
 - 2026-12-02 18:57 Adrian: review reminder moved to the todo tool's built-in reminder (cron "13 1,5,9,13,17,21 * * *" local = 00:13/04:13/…/20:13 UTC, 7 sends, last 2026-12-03 20:13 UTC); wall-clock script code/review_reminder.sh stopped and deleted.
 - 2026-12-02 19:33 R084 integrated: upper Open5 band closed on paper (dr5); Open5 on paper is now [0.3, 3/8). dr5 continues on band B (just below 3/8) with its machinery; low5 informed to avoid overlap.
+- 2026-12-02 20:17 Review reviews/2026-12-02_2013.md adopted: Open3 split into two attacks (ub owns UB on the whole row, M2 = 1/3 counts; open3b moves to a non-fan rule via singular sets, tested first on the 435-point set; cex4 refutes both exactly); dr5 band B stopped (shaving), support-only for lean7 then DONE; new agent crit8 (n = 8 from 10-critical graphs, rank-8 realisation; 8 agents while dr5 winds down); COMMON: decision per experiment; TREE "open (reopened)" rows → parked as in NOGO, D15/D16 statuses fixed; NOGO P2 parked line removed (P2 reduced, R078/R082); LEDGER "Discharged" list.

@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/exact3b.py open3_densestar_r0333 1 3 1 Borsuk/agents/open3b/out/cx/dstar95.npy && cp Borsuk/agents/open3b/exact/open3_densestar_r0333.json Borsuk/agents/open3b/aws/

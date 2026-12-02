@@ -37,10 +37,18 @@ distance ≥ T. UB(1): E_1(X) < 1 for every compact X of diameter 1 at circumrad
   (standard errors ≤ 0.003; at r = 1/3 the star_exact.py run gives 0.405 ± 0.003.) This dominates every finite-set row scan I know
   (open3b at T = 0.999: 0.006 at r = 0.31, 0.07–0.08 at 0.32, 0.14 at 0.325, 0.25 at 0.33, 0.31 at 1/3). E_1(X_0(r)) is continuous
   in r; the bare star {p} ∪ S_p(r) alone has only q*(θ_r) (it loses the internal pairs for r < 1/3).
+- **Samples for other evaluators:** cex4/x0r_points.py r N OUT.npy (contacts first; cap rows in exact antipodal pairs);
+  sets/X0r_{0.31, 0.32, 0.33, 0.3333333333333333}.npy (8,003 points each, max distance 1.000000000000). Finite samples
+  under-estimate E_1 (ub_eval.py at T = 1 − 10⁻⁶: 0.100 / 0.299 / 0.365 at r = 0.32 / 0.33 / 1/3 against the exact 0.140 / 0.333 / 0.400).
 - **Rigidity at r = 1/3 (EXACT, elementary):** a 2-sphere of diameter 1 on the circumsphere (cap boundary of angular radius 60°
   about c) is compatible with the contacts only if each contact is within 60° of c or antipodal to it — c ∈ {−p̂, −q̂, −r̂}; two
   different such spheres, and two full corner stars, are never compatible; for r < 1/3 the full cap ∂Cap(−p̂, θ_r/2) excludes every
   point at angle θ_r from q or r (triangle inequality: θ_r − 60° > θ_r/2). So the cheap ways to add a third "unit" (≈ 0.2) are closed.
+
+- **Mixtures and 3-parameter families do not beat X_0(r) (NUMERICAL, 2026-12-02 20:06 UTC):** atoms_search.py (partial corner stars + partial cap
+  spheres at all three contacts, 360 patches, greedy + seeded restarts + swap search) returns X_0(r) at one contact for r = 0.31 …
+  1/3. Lens sets X_c = contacts ∪ (B(c, ½) ∩ Ω₃) (a 3-parameter family of antipodal chords through c; lens_family.py): E_1 = 0.24 /
+  0.27 / 0.31 / 0.35 at |c| = 0.25 / 0.27 / 0.28 / 0.286 along −p̂ (→ the star at |c| = 1/√12), ≤ 0.21 in other directions.
 
 ## 2. Other sets (NUMERICAL, cex4/ub_eval.py, 3,000 fresh Haar fans, closed cells, T = 0.999)
 | set (cex4/) | points | E(0.999) |
@@ -61,3 +69,15 @@ partner is at 180°, so only rims and corners contribute; two full stars are inc
 
 Scripts: star_exact.py (compact star, exact tests), ub_eval.py (finite sets), rot_block.py + stuck_check.py (continuum blocking),
 ub_max.py / ub_max2.py (greedy E maximisers). All use a Haar sampler with the QR sign fix and a closed-form regular simplex.
+
+## 4. Independent re-checks of other agents' exact adversaries (2026-12-02 20:09 UTC)
+Scripts written without reading the authors' verifiers: cex4/check_low5.py (integer-row sets: exact admissibility in int64 / Fractions,
+λ > 0 by an exact linear solve, E_T with my Haar sampler and closed-form simplex) and cex4/check_low5_star.py (rational unit-pair sets:
+all squared distances in big integers, unit pairs exactly 1, E_1).
+| file (low5/exact/) | exact check | my estimate (Haar fans) | low5's value |
+|---|---|---|---|
+| ub_drq0372.json (r = 0.372, 1,318 points) | VERIFIED (max distance 0.99999986) | E_0.999 0.878 ± 0.009, **E_0.99 1.160 ± 0.011**, E_0.97 1.72 (10,000) | 0.880 / 1.167 / 1.74 |
+| ub_drq0372_w3.json (r = 0.372, 2,114 points) | VERIFIED | E_0.999 0.911 ± 0.010, **E_0.99 1.226 ± 0.011** (10,000) | 0.911 / 1.237 |
+| star2_drq0372.json (r = 0.372, 359 points, 354 exact unit pairs) | VERIFIED (no pair > 1; exactly the listed unit pairs; λ > 0) | **E_1 0.779 ± 0.006** (20,000) | 0.782 ± 0.005 |
+So UB with an explicit 1 % margin (E_0.99 < 1) is false at r = 0.372 on an exact set (CERTIFIED admissibility, NUMERICAL E), and
+sup E_1 ≥ 0.78 there.

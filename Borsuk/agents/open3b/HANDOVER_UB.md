@@ -42,3 +42,9 @@ certificate route failed for size reasons; the only proved pieces are reductions
   come from elsewhere.
 - All my exact sets (exact/README.md) are ready-made falsifiers for chord-structure lemmas: exact unit chords in the three star files;
   near-unit chords (|x−y|^2 ≈ 0.999998) elsewhere.
+
+## Contact-free above 1/3 (for M3; 2026-12-02 19:56 UTC, estimates)
+- Cell-targeting adversary, contact-free: E_0.99999 = 0.48 (r 0.35), 0.58 (0.36), 0.76 (3/8); E_0.999 0.53 / 0.62 / 0.79; E_0.99 up to
+  0.95 at 3/8.  Exact files exact/free_r035 … free_r0375*.json.
+- Truncated star (centre + diameter-1 cap of its unit-partner 2-sphere, radius sqrt((4r−1)/(4r)) > 1/2; exact unit pairs): E_1 ≈ 0.32 /
+  0.40 / 0.50 at r = 0.35 / 0.36 / 0.375 — above 1/3 the extremal structure is no longer a star but spread families.

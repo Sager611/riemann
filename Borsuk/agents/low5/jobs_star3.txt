@@ -1,0 +1,4 @@
+confs/reg_0.305.json 6000 600 41 aws/star3_reg0305.npz 1e-6
+confs/reg_0.31.json 6000 600 42 aws/star3_reg031.npz 1e-6
+confs/reg_0.32.json 6000 600 43 aws/star3_reg032.npz 1e-6
+confs/conf_fa3_fr_0.32_0.12.json 6000 600 44 aws/star3_fa032.npz 1e-6

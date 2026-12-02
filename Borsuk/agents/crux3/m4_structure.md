@@ -184,7 +184,9 @@ a uniform margin by compactness; Open4 alone does not).
 - Sphere vs bulk across the band (numerical, band4 with SPHERE_ONLY=1): sphere-only band UNSAT at 0.97 at crux4 (r = 1/3, angle
   120°) but COL at 0.95 and 0.97 at the short-edge vertex r = 0.36 (angle 112.9°, where sph's B5 proves exact spherical sets split),
   while the full r = 0.36 body is UNSAT at 0.95 and 0.97. So the fixed-rule barrier is spherical at r = 1/3 and non-spherical
-  (contact-sphere/lens region, where T4 also fails) at r = 0.36. Bulk-only runs (ball radius R − 0.02) pending.
+  (contact-sphere/lens region, where T4 also fails) at r = 0.36. Bulk-only (ball radius R − 0.02; numerical): r = 0.36 short-edge
+  UNSAT at 0.95 (1,800 points) and 0.97 (4,078) — the r = 0.36 barrier lives in the bulk; crux4 bulk-only hit TIME at 8,500 points at
+  0.97 (undecided). Both predictions (sphere-only COL at r = 1/3; bulk-only COL at r = 0.36) failed; line stopped.
 - Obstruction anatomy (numerical): CaDiCaL cores of the band obstructions hardly shrink (1,200 → 1,144; 1,600 → 1,555): the fixed-rule
   obstruction is global, not a small gadget; it has more over-unit pairs than band edges (64,717 vs 54,515), and moving its points
   until it is admissible (repair.py, L-BFGS penalty) fails at T = 0.95 (min band edge collapses to 0.31).
@@ -207,27 +209,45 @@ the regime; lower bounds need the whole space.
   154 points at 0.8869; family lemma reviewed: CORRECT WITH MINOR FIXES): the obstruction persists for every configuration
   q₁₋₃ = crux triangle tilted by δ, q₄ = p₁ tilted by ε, 0 < δ ≤ 10⁻⁴°, 4.2δ < ε ≤ 10⁻²° (proof: contacts move by ≤ R·10⁻²° < σ;
   contacts pairwise ≤ 1 since δ < ε/4 − ε³/48; weights > 0 since 2c·sin δ < sin ε); its two limits are λ₄ → 0 (δ/ε → 0) and
-  q₄ → q₁ (ε → 0). By-product (not done; Open3 lane): at δ = ε = 0 the same set with q₁, q₄ merged is an exact type-3 crux set
-  (contacts in Q(√3)), so the same certificate with Q(√3) sign tests would give Open3Fin(η) false for η > 0.1131.
+  q₄ → q₁ (ε → 0).
+- Best CERTIFIED ceilings (grow-and-lift with growlift2.py, then cert4u + cert4u_check, kissat + drat-trim VERIFIED twice): crux4 886
+  points at 9006/10000 (115,363 edges); near-degenerate 1,206 points at 9094/10000 (191,689 edges) ⇒ Open4Fin(r₄, η) FALSE for every
+  r₄ > 1/3 and η > 0.0906. Θ4 (8 %, t = 0.92): measured stall (best lift 0.90946; dcegar STALL at 0.9125 and 0.9175); Θ6 (r = 3/10 at
+  0.88): undecided (dcegar MAXPTS); Θ7 (r = 0.365 at 0.88): dcegar UNSAT with 2,761 points, exact certificate running.
+- Open3 by-product (DONE; cert3u.py + cert3u_check.py, exact Q(√3) sign tests; type-3 crux contacts): 153 points at 0.8869 and 418
+  points at 9044/10000 (28,786 edges) CERTIFIED ⇒ Open3Fin(η) false for η > 0.0956 (cex4 had T* ≥ 0.902793).
 - Contrast (numerical): random near-complete crux4 bodies (≈ 34k points) are 5-colourable at 0.85 and 0.90, and a rotated simplex
   fan from the centre already gives 0.834–0.848 on them (fanY.py): the ceiling is set by adversarial sets, not typical ones.
-- Fixed rules (per-configuration maps), uniform: Θ1 — crux's certified type-3 band obstruction transported into an exact
-  near-degenerate Open4 configuration (transport.py; certificate running) ⇒ uniform fixed-rule margin < 2.11 %.
+- Fixed rules (per-configuration maps), uniform: Θ1 DECIDED YES — crux's certified type-3 band obstruction (2,203 points, band
+  [0.9799, 1], DRAT-verified, CNF sha256 matched by regeneration) shrunk by 999/1000 into an exact near-degenerate Open4 configuration
+  (transport.py exact checks; transport_check.py: every crux edge lands in [0.9789, 1]) ⇒ uniform fixed-rule margin ≤ 1 − 0.999·0.9799
+  = 2.108 % (reviewer: CORRECT WITH MINOR FIXES, applied).
 
 ## J. A set-dependent, symmetry-breaking rule across the row (review 1617): central fans with a set-dependent rotation
 Rule CF0₄: central simplex fan at the circumcentre, rotation Q ∈ O(4) chosen per set (breaks the contact symmetry; the Lean low-regime
 cone rule made set-dependent). Proof route UB₄(T): E_Q[#cells with a pair at distance ≥ T] < 1 (open3b's Lemma UB; general rigorous
 version now owned by agent ub). Test (numerical; ub4.py greedy admissible adversaries, sets then made EXACT by exactify.py):
-| configuration | r | max E(0.999) found (exact set, 20k rotations) | CF0₄ at 0.95 |
+| configuration | r | max E₁ found (exact unit-pair sets, ub4x + LNS; fresh 20k-rotation sample) | E(0.99) / E(0.97) on the same set |
 |---|---|---|---|
-| regular | 0.30 | 0 (no same-cell pair ≥ 0.999 reachable) | — |
-| regular | 0.32 | 0.025 | — |
-| regular (crux4), near-degenerate (λ₄ ≈ 0.01), pyramid λ₄ = 0.04 | 1/3 | 0.207 / 0.209 / 0.217 | — |
-| regular | 0.36 | 0.536 | — |
-| short-edge vertex | 0.36 / 0.365 / 0.368 | 0.628 / 0.671 / 0.607 | P_good ≈ 0.10–0.15 at 0.365/0.368 |
+| regular | 0.30 | 0 (no unit pair can share a cell: θ_r = arccos(−2/3) = cell diameter) | — |
+| regular | 5/16 / 0.32 | 0.015 / 0.050 | — |
+| regular (crux4) / near-degenerate (λ₄ ≈ 0.01) | 1/3 | 0.210 / 0.204 | 0.336 / 0.819; 0.325 / 0.726 |
+| regular | 0.36 | 0.573 | 0.766 / 1.167 |
+| short-edge vertex | 0.365 / 0.368 | 0.693 / 0.715 | 0.819 / 1.173; 0.852 / 1.176 |
+(E(0.999) sets from ub4.py + exactify.py: max 0.671 at 0.365.) CF0₄ at 0.95 survives every certified obstruction (table below).
 On the certified far-graph obstructions (exact, T* ≥ 0.875–0.909) the best central fan equals or nearly equals t(X) (0.875–0.924),
 so CF0₄ at 0.95 is unrefuted on every exact adversary; UB₄(0.95) fails (E up to 2.8) while UB₄(0.999) has E ≤ 0.146 there.
-Reading: UB₄(0.999) holds on every adversary found, with room ×5 for r ≤ 1/3 (degenerations included) shrinking to ×1.5 at the upper
+Negative (numerical, efree.py): the X-free union bound E_free = E_Q #{k : diam(C_k(Q) ∩ Ω) ≥ 1} (≥ sup_X E₁ at one configuration,
+since C_k ∩ Ω is convex) is 3.1–4.7 at r ≥ 1/3 (regular 1/3, near-degenerate, regular 0.36, short-edge 0.365) and ≈ 0.95 (boundary-sample
+lower estimate) at regular 0.32: any UB(1) proof must use diam X ≤ 1 across cells, not only cellwise. The contact-aligned central fan as
+a FIXED rule (alignfan.py; Procrustes fit of four simplex directions to the contacts) has same-cell pairs in [0.999, 1] at short-edge
+0.365 and near-degenerate (consistent with the fixed-rule barriers), none at regular 0.36 (max 0.9958; cap rule 0.9945 there).
+Anatomy (anatomyE.py): E₁ comes from unit pairs at nearly the minimal angle θ_r (111.8–114° at 0.365), mostly through a contact
+(172 of 192 at 0.365): partial contact stars; overlap Σp/E₁ ≈ 5.4. Lenz arcs (lenz.py: two arcs on orthogonal circles with
+ρ₁² + ρ₂² = 1, complete bipartite unit graph, cut to the ball) give only E₁ ≤ 0.16 at r = 0.365: their pairs are mostly interior,
+hence at large angles. Random four-contact shapes (shapescan.py, R² ∈ [0.362, 0.367]) give E₁ ≈ 0.58–0.70 (search sample), no more
+than the short-edge vertex.
+Reading: UB₄(1) holds on every adversary found, with room ×4.8 for r ≤ 1/3 (degenerations included) shrinking to ×1.4 at the upper
 endpoint; for r > 1/3 no contact weight can tend to 0, so the row's degenerations are in [0.3, 1/3]. Exact adversaries for ub:
 ub_exact/ (README.md).
 

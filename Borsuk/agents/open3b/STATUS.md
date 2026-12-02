@@ -1,5 +1,5 @@
 WORKING
-2026-12-02 19:32 UTC (date -u)
+2026-12-02 20:12 UTC (date -u)
 Node: type-3 crux Open3 (m = 3 contacts), row 0.3 <= r <= 1/3, crux point r = 1/3 (equilateral).  Goal (BRIEF): X-dependent 5-colouring
 rule with a uniform margin T* < 1 for all finite admissible sets, or an exact obstruction.
 
@@ -66,4 +66,10 @@ PREDICTION P-DSTAR (2026-12-02 19:12 UTC, before runs): the cell-targeting adver
 PREDICTION P-FREE38 (2026-12-02 19:32 UTC, before runs; support for ub's contact-free M3): the contact-free cell-targeting adversary reaches fresh
   E_0.999 ≈ 0.6 / 0.8 / 1.1 at r = 0.35 / 0.36 / 0.375 and E_0.99999 crosses 1 near r ≈ 0.37.  STOP TRIGGER: E_0.99999 >= 1 at some
   r <= 3/8 => exact set + note for ub at once (contact-free UB(1) would fail below 3/8; M3 would need the contacts).
-Running (AWS): dstar_s95, dstar_s96 (P-DSTAR); free38_* (P-FREE38).
+OUTCOME P-FREE38 (2026-12-02 19:56 UTC): FAILED as stated (no crossing): contact-free E_0.999 = 0.53 / 0.62 / 0.79 and E_0.99999 <= 0.76 at
+  r = 0.35 / 0.36 / 0.375 (exact files posted); truncated stars lower (0.32-0.50).  Support data for ub's M3: room ×1.3 at r = 3/8.
+PREDICTION P-FREE38L (2026-12-02 19:56 UTC, before runs): 120,000-step contact-free adversary runs at r = 3/8, T 0.99999 (one from the 684-point
+  set, two from scratch) end at fresh E_0.99999 <= 0.9.  STOP TRIGGER: >= 1 => exact set + note for ub at once.
+OUTCOME P-DSTAR (2026-12-02 20:12 UTC): HOLDS — from the dense antipode-closed star the adversary adds ~60 points and ends at fresh E_0.999 0.43
+  (both seeds); exact file open3_densestar_r0333.json: E_est 0.729 / 0.436 / 0.380 at T 0.99 / 0.999 / 0.99999 (largest finite values).
+Running (AWS): free38L_* (P-FREE38L).

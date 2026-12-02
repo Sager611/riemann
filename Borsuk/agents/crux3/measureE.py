@@ -10,12 +10,13 @@ s5 = np.sqrt(5); V5 = np.vstack([s5 / 2 * np.eye(4) + (1 - s5) / 8, -0.5 * np.on
 M = rng.normal(size=(NH, 4, 4)); Qs, Rs = np.linalg.qr(M); H = Qs * np.sign(np.diagonal(Rs, axis1=1, axis2=2))[:, None, :]
 DIRS = np.einsum('kd,ned->nke', V5, H).astype(np.float32)
 for fn in sys.argv[2:]:
-    J = json.load(open(fn)); P = [[Fr(c) for c in p] for p in J['points']]; X = np.array([[float(c) for c in p] for p in P]); n = len(X)
+    J = json.load(open(fn)); FL = 'points_float' in J
+    P = None if FL else [[Fr(c) for c in p] for p in J['points']]; X = np.array(J['points_float']) if FL else np.array([[float(c) for c in p] for p in P]); n = len(X)
     CL = np.vstack([np.argmax(np.einsum('pd,nkd->pnk', X[s:s + 200].astype(np.float32), DIRS), 2).astype(np.int8) for s in range(0, n, 200)])
     D = np.sqrt(np.maximum(((X[:, None] - X[None]) ** 2).sum(-1), 0)); out = {'file': fn.split('/')[-1], 'n': n}
     for T in Ts:
         if T >= 1.0:
-            I, J2 = zip(*[(i, j) for i in range(n) for j in range(i + 1, n) if D[i, j] > 0.999999 and sum((a - b) ** 2 for a, b in zip(P[i], P[j])) == 1]) if n else ([], [])
+            I, J2 = zip(*[(i, j) for i in range(n) for j in range(i + 1, n) if (abs(D[i, j] - 1) <= 1e-9 if FL else (D[i, j] > 0.999999 and sum((a - b) ** 2 for a, b in zip(P[i], P[j])) == 1))]) if n else ([], [])
             I, J2 = np.array(I), np.array(J2)
         else:
             I, J2 = np.nonzero(np.triu(D >= T, 1))

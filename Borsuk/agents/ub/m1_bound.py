@@ -54,6 +54,7 @@ def quantities(box: Box, delta: I) -> dict[str, I] | str:
     omega = (5 * d.sq() + I.exact(5, 4) * a).sqrt() + SQ5 * musum
     tau = (d.sq() * I.exact(1, 4) + I.exact(5, 16) * a).sqrt()
     margin = (2 * pb - (3 * a).sqrt()) * I.exact(1, 4) - musum * I.exact(1, 2) - (I.exact(5, 4) * c).sqrt()
+    # key "pmin" is p_min - 2b/p_min (a lower bound for p_min and the denominator of musum)
     return {"omega": omega, "tau": tau, "margin": margin, "pmin": pm2, "slack": slack}
 
 
@@ -121,28 +122,60 @@ def g(x: float) -> float:
     return math.nextafter(v, math.inf) * (1 + 1e-13)
 
 
+def g_iv(x: I) -> I:
+    """Interval enclosure of the cap fraction (1 - sqrt(1 - x^2))/2, valid for 0 <= x < 1 (increasing in x).
+    For x >= 1 the cap lemma gives no bound below 1 (reviewer fix 2026-12-02): return the trivial bound [0, 1]."""
+    if x.hi >= 1.0:
+        return I(0.0, 1.0)
+    return (1 - (1 - x.sq()).sqrt()) * I.exact(1, 2)
+
+
 def bound(delta: I, T2: I) -> dict[str, float]:
     om, n1 = bnb(delta, T2, "omega", "max")
     ta, n2 = bnb(delta, T2, "tau", "max")
     mg, n3 = bnb(delta, T2, "margin", "min")
     pm, n4 = bnb(delta, T2, "pmin", "min")
-    up = 1 + 1e-12
-    Delta = math.sqrt((1.0 - T2.lo) + om * om) * up
-    rhoJ = (ta + SQ38.hi * Delta) * up
-    rhoI = (ta + Delta / 2) * up
-    s0 = S0.lo
+    if mg <= 0.0 or pm <= 0.0:
+        raise ValueError(f"Lemma C hypotheses fail: margin {mg}, pmin {pm}")
+    omI, taI = I(om), I(ta)
+    Delta = ((1 - T2) + omI.sq()).sqrt()
+    rhoJ = taI + SQ38 * Delta
+    rhoI = taI + Delta * I.exact(1, 2)
+    EJ = 15 * g_iv(rhoJ / S0)
+    EI = 15 * g_iv(rhoI / S0)
     return {"delta": delta.hi, "T2": T2.lo, "omega": om, "tau": ta, "margin_min": mg, "pmin_min": pm,
-            "E_jung": 15 * g(rhoJ / s0) * up, "E_iso": 15 * g(rhoI / s0) * up, "iters": n1 + n2 + n3 + n4}
+            "E_jung": EJ.hi, "E_iso": EI.hi, "iters": n1 + n2 + n3 + n4}
+
+
+def _up(x: float, nd: int) -> str:
+    return f"{math.ceil(x * 10 ** nd) / 10 ** nd:.{nd}f}"
+
+
+def _dn(x: float, nd: int) -> str:
+    return f"{math.floor(x * 10 ** nd) / 10 ** nd:+.{nd}f}"
 
 
 def show(r: dict[str, float]) -> None:
-    print(f"{r['delta']:.6f}  {r['T2']:.7f}  {r['omega']:.6f}  {r['tau']:.6f}  {r['margin_min']:+.5f}  "
-          f"{r['pmin_min']:.5f}  {r['E_jung']:.5f}  {r['E_iso']:.5f}  ({int(r['iters'])} boxes)")
+    """Upper bounds printed rounded up, lower bounds rounded down (reviewer fix)."""
+    print(f"{r['delta']:.6f}  {r['T2']:.7f}  {_up(r['omega'], 6)}  {_up(r['tau'], 6)}  {_dn(r['margin_min'], 5)}  "
+          f"{_dn(r['pmin_min'], 5)}  {_up(r['E_jung'], 5)}  {_up(r['E_iso'], 5)}  ({int(r['iters'])} boxes)")
     sys.stdout.flush()
 
 
 def main() -> None:
-    print("delta     T^2        omega^    tau^      inf-margin inf-pmin E<=(Jung) E<=(iso)")
+    print("delta     T^2        omega^    tau^      inf-margin inf(pmin-2b/pmin) E<=(Jung) E<=(iso)")
+    if len(sys.argv) > 1 and sys.argv[1] == "headline":
+        show(bound(I.exact(1, 500), I.exact(1)))
+        show(bound(I.exact(1, 1000), I.exact(999, 1000)))
+        show(bound(I.exact(15, 10000), I.exact(9997, 10000)))
+        return
+    if len(sys.argv) > 1 and sys.argv[1] == "margin":
+        # explicit uniform margins: (delta, T^2) pairs with E_T < 1
+        for dn, t2s in ((10, (99900, 99950, 99970, 99980)), (15, (99950, 99970, 99980, 99990)),
+                        (5, (99800, 99850, 99900, 99950))):
+            for t2 in t2s:
+                show(bound(I.exact(dn, 10000), I.exact(t2, 100000)))
+        return
     for dn in (5, 10, 15, 20, 22, 24, 25, 30):
         show(bound(I.exact(dn, 10000), I.exact(1)))
 

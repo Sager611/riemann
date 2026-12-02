@@ -1,0 +1,1 @@
+for rr in 0.32 0.33 0.3333333333333333; do SWAP=1 NR=4 timeout 7200 $PY Borsuk/agents/cex4/atoms_search.py $rr 6000 60 2000 6000 11 Borsuk/agents/cex4/aws/mixswap_$rr > Borsuk/agents/cex4/aws/mixswap_$rr.out 2>&1 & done; wait

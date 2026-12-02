@@ -34,7 +34,10 @@ o = Σ λ_a p_a (λ > 0), Δ = conv{p_a}, d = dist(o, ∂Δ) = min_m λ_m h_m (h
 
 5. **Set-dependent rules (review 1617).** (a) UB5.md: open3b's union-bound target UB(1) (a Haar-random central fan has on average
    < 1 bad cell ⇒ some fan splits X) survives every five-contact adversary up to r = 0.3795: worst E[#bad cells] at T = 0.999 grows from
-   0.004 (r = 0.31) and 0.29 (1/3) to 0.80–0.85 near r = 0.372 (dr5's Band D), NUMERICAL (ubinc5.py). Its contact-free form would serve
+   0.004 (r = 0.31) and 0.29 (1/3) to 0.93 near r = 0.372 (dr5's Band D), NUMERICAL (ubinc5.py). Exact admissible adversaries for
+   agent ub (exact/README.md): E_0.999 up to 0.911 and E_0.99 up to 1.237 (UB(0.99) false at r = 0.36–0.3727); exact-unit-pair (E_1)
+   sets built from contact stars and trees: E_1 = 0.805 ± 0.006 at r = 0.372 (exact/tree2_drq0372.json), 0.66 at 0.36–0.3727,
+   0.37 at 0.345, 0.17 at 1/3, 0.02 at 0.32, ≈ 0 at 0.31 — lower bounds any UB(1) proof must respect. Its contact-free form would serve
    Open3, Open4 and Open5 at once; near 3/10 it is a theorem (open3b's Theorem E, contact-free; transfer reviewed ≈17:25 UTC): Open5
    holds on [3/10, 3/10 + δ] for some non-explicit δ > 0. (b) Exact admissible adversary (CERTIFIED, reviewer NO GAPS): exact/b0333_610.json
    (exactify5.py, exactverify5.py VERIFIED) has no 5-colouring with all parts < 0.87 (betacert5.py: kissat UNSAT, drat-trim VERIFIED) — any rule needs

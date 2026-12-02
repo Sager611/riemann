@@ -180,7 +180,15 @@ END
   Σ μ′_aμ′_b q_ab = r − η² ≥ ρ₀.
 - **Regime** for T4h′ parts and for powerCellW: parts cover K, each part ∩ K inside the certified body (lean6 T4Rule_of_T4Cell, P7Rule_of_P7Pow).
 
+## 8. Band B (optional, below 3/8): r_B = 3256431/8695552 ≤ r ≤ 3/8 (COVERAGE_B.md) — certificates being exported
+Same formats; data file DR5Q_B.txt (slice polytopes from aggB2, rules_B.json, D″, r-bounds [r_B, ρ_j]); trees aws/certB/DR5TREE_<j>_c<i>.txt,
+covers aws/certB/DR5COVER_<j>.txt (header LMIN 2/27, LMAX 1 − 2r_B = 1091345/4347776, RLO r_B, RHI 3/8, H2 1/256; standard enumeration).
+Lean chain: (a) λ_min ≤ 2/27 ⇒ Lemma R′ ⇒ T4h′(1311/16384, [−41/1024, 1/16]); (b) some η ≤ 1/16 ⇒ Lemma P (b) ⇒ T4h′(1199/16384,
+[−1/16, 17/256]); (c) otherwise Lemma Δ or these certificates (λ ≥ 2/27, EtaOK, r_B ≤ r ≤ 3/8).  Target: `P7Rule r_B` restricted to
+five contacts, i.e. Open5 (3/8) shrinks to 3/10 ≤ R² < r_B.
+
 ## Changes
+- 2026-12-02 20:07 UTC (dr5): §8 band B (data and chain; certificates in progress).
 - 2026-12-02 19:08 UTC (dr5, no format change): full band-A D″ certificate exported and verified (§6); covers pruned (prune_cover.py).
 - 2026-12-02 17:30 UTC **v3 (dr5): DR5TREE format version 2** — the number of pieces K is per corner ("R r0 r1 K", K pieces follow; the
   NPIECE header line is gone).  K = 1 suffices for 98% of the corners of the sample, so the file is 3.2x smaller and has 5.8x fewer piece

@@ -70,3 +70,23 @@ use these. Among the tested exact sets, the ESTIMATED E(0.99) stays below 1 (max
 exact witnesses at r = 0.36–0.368 (≈ 1.17). A proved E(0.97) ≥ 1 on one set would force any universal threshold with E_T < 1 to have
 T > 0.97 (monotonicity in T); it would not rule out a successful rotation (the union bound is only sufficient). All files: R2 checked in
 [3/10, 369/1000) by ubx_check.py; E at T = 1 counts all exact unit pairs of the set (measureE.py), not only the listed ones.
+
+## Shape scan (shapescan.py + ub4x LNS=10; files aws/uxs_*.json, EXACT_OK; fresh 20k-rotation E)
+Eight random four-contact shapes (squared contact edges in [0.84, 1], weights ≥ 0.05, R² 0.362–0.367): E1 = 0.536–0.651, E(0.99) =
+0.67–0.76 — below the short-edge vertex (E1 0.693 at R² = 0.365, 0.715 at 0.368). The short-edge vertex (five near-unit contact edges)
+is the worst Open4 shape found.
+
+## Toward the compact closure (densify.py; numerical)
+Adding 800 further exact-unit partners to the stars of open4_short0368_E1exact_lns.json (all distances kept ≤ 1, points inside the
+ball; 986 unit pairs) raises E1 only from 0.715 to 0.725 (spread 0.03) / 0.722 (spread 0.1): the finite adversaries are within ≈ 1.5 %
+of their compact closures, so sup E1 over compact Open4 sets near the short-edge vertex is ≈ 0.73 by this evidence (not a bound).
+
+## Top of the row and just above (ub4x LNS=10; fresh 20k-rotation E; aws/uxt_*.json)
+| set | R² | n | E(0.97) | E(0.99) | E1 |
+|---|---|---|---|---|---|
+| open4_short03689_E1exact_lns.json (short-edge vertex; EXACT_OK) | 3689/10000 | 129 | 1.087 | 0.757 | 0.667 |
+| second seed | 3689/10000 | 133 | 1.081 | 0.731 | 0.613 |
+| outside_row/reg0373_E1exact_lns.json (regular simplex contacts; outside Open4, T4 covers it; for ub's M3) | 373/1000 | 122 | 1.078 | 0.797 | 0.709 |
+| second seed | 373/1000 | 134 | 1.118 | 0.762 | 0.627 |
+These shorter runs (≈ 130 points) stay below the longer r = 0.368 run (190 points, E1 0.715): search effort, not r, dominates the
+differences near the top; max E1 in the row found so far ≈ 0.715 (0.725 after densifying).

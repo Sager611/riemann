@@ -7,7 +7,7 @@ contact tetrahedron up to isometry (edges ≤ 1, circumcentre inside). Condition
 |---|---|---|
 | central cones, every rotation (Lean: BorsukCone.low_regime) | all shapes, r < 0.3; margin 1 − √(10r/3) | none in the row; the margin tends to 0 at 0.3 |
 | central fans, Haar-a.e. rotation at r = 0.3 (crux3 L4 Theorem T; open3b Theorem E) + compactness | every shape at r = 0.3 and all shapes with r < 0.3 + δ (radius increment δ > 0 not explicit; colouring margin η > 0 not explicit) | every shape at r = 0.3 exactly; no explicit interval above it (explicit δ = agent ub's M1, pending) |
-| T4: deep cap + 4 contact cylinders (Lean, native_decide certificate) | all 4-contact shapes, r ≥ 0.369 | none: the row stops below 0.369, and no transfer below 0.369 is certified here (the certificate's worst slack is −2.11·10⁻⁶ in its own normalisation, negative = satisfied with that much room) |
+| T4: deep cap + 4 contact cylinders (Lean, native_decide certificate); explicit margins 1/256 for r ≥ 0.369 and 1/100 for r ≥ 0.37 (low5's t4eta.c, reviewer NO GAPS) | all 4-contact shapes, r ≥ 0.369 | none certified: the row stops below 0.369; by continuity the margin 1/256 extends T4 a little below 0.369, but no such transfer is certified (T4's rule fails below ≈ 0.3685 numerically) |
 | P7 / P7Pow (Lean) | five contacts, r ≥ 0.3795 / 0.383 | none (outside the row's radius range anyway) |
 | SNAP (low5, proved) + an Open3 margin | light fourth contact | conditional on a proved Open3 margin: none |
 

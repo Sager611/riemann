@@ -9,17 +9,17 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | no counterexample among single orbits (diametral angle ≤ 90° proved; other thresholds float tolerance 10⁻⁷, the 120° cases certified, R048) or two-orbit unions (8,726 thresholds, float tolerance, R058); see NOGO classes | 1×5 | R005, R041, R043, R047, R048, R050, R053, R055 |
 | D13 | all finite spherical sets in ℝ⁴: proven outside the window (90°, 131.81°) (Proposition S); inside, closed 5-colourings of S³ avoiding one angle window or new arguments | open window (117.25°, 131.81°) (literature input F_v = 16; without it (115.61°, 131.81°)): strongly self-dual sets, minimum degree ≥ 6, ≥ 16 points; parked (agent sph DONE, R073) | 2×4 | R048, R051, R062, R066, R070, R071, R072, R073 |
 | D14 | strongly self-dual (ssd) point sets on S^{n−1} (Lovász: χ ≥ n + 1; χ ≥ n + 2 = counterexample): generator ssd_flow.py (r_in = c ⟺ antipodal deep-hole covering) | open: 172 (n = 4) and 87 (n = 5) numerical ssd sets, χ ≤ n + 1 | 2×3 | R054 |
-| D15 | icosian quasicrystal pools {x ∈ I : |x| ≤ R, |x*| ≤ R*} (H4-invariant, exact over ℤ[φ]), all distance thresholds, H4-reduced lenses by branch and bound | dead for 7 distinct windows (241–2,161 points; R062–R066); 2,881-point window running | 1×5 | R059–R066 |
-| D16 | octagonal quasicrystal pools {a + b√2 : |x| ≤ R, |x*| ≤ R*} in ℝ⁴ (B4-invariant, exact over ℤ[√2]), B4-reduced lenses | dead for 7 windows (417–2,601 points; R065, R066) | 1×5 | R065, R066 |
+| D15 | icosian quasicrystal pools {x ∈ I : |x| ≤ R, |x*| ≤ R*} (H4-invariant, exact over ℤ[φ]), all distance thresholds, H4-reduced lenses by branch and bound | no counterexample in 7 windows (241–2,161 points; exact by Lemma F, R068; branch-and-bound logs, NOGO computational exclusion); 2,881-point window partial; stopped (review 1218) | 1×5 | R059–R066, R068 |
+| D16 | octagonal quasicrystal pools {a + b√2 : |x| ≤ R, |x*| ≤ R*} in ℝ⁴ (B4-invariant, exact over ℤ[√2]), B4-reduced lenses | no counterexample in 7 windows (417–2,601 points; exact by Lemma F, R068; NOGO computational exclusion); stopped | 1×5 | R065, R066, R068 |
 | D2 | lattice subsets (ℤ⁴, D4, A4, A4*) in bounded regions, every squared-distance threshold | active: ℤ⁴, D4 s ≤ 70, A4 s ≤ 60 dead (R049, R058, R063, R064, R066); ℤ⁵ s ≤ 17, D5 s ≤ 16 (R059, R060, R064), ℤ⁶ s ≤ 11 (R053, R062, R063, R066), D6 s ≤ 10 (R060, R061), ℤ⁷ s ≤ 7 (R066) | 1×5 | R005, R049, R066 |
 | D3 | two-distance sets (≤ 10 points) | dead | – | R001, R002 |
 | D4a | spherical sets, circumradius > D/√2 | dead | – | R001 |
 | D4b | spherical sets, circumradius ≤ D/√2 | = D/√2 dead (proven, Lemma N′); < D/√2 open | 2×5 | R006, R041, R046 |
-| D5 | algebraic embeddings (strongly regular graphs, Frankl–Wilson counting) at d = 4 | open (reopened) | 2×5 | R006 |
-| D6 | OpenAI-type continua at d = 4 (orbits, Grassmannian/flag sections, unions) | open (reopened) | 2×5 | R001 |
+| D5 | algebraic embeddings (strongly regular graphs, Frankl–Wilson counting) at d = 4 | parked (trigger in NOGO) | 2×5 | R006 |
+| D6 | OpenAI-type continua at d = 4 (orbits, Grassmannian/flag sections, unions) | parked (trigger in NOGO) | 2×5 | R001 |
 | D7 | small counterexamples (11–16 points; includes three-distance sets) | open (M(K₅) proven); graph-first screening: Schrijver graphs SG(m, k) realise exactly in dimension χ − 1 (tight), not below (numerical, R069); Paley/circulant counting excluded at the tightest dimensions for n = 5–8 (Theorem Q, R080) | 2×5 | R001, R006, R069, R080 |
 | D8 | complete joins A ∨ B (Lenz-type) | dead | – | R001 |
-| D9 | optimisation of β₅/diam over finite sets (Gale-type multistart search) | open (reopened) | 2×5 | R004, R006 |
+| D9 | optimisation of β₅/diam over finite sets (Gale-type multistart search) | parked (reopen on a new search principle; multistart searches gave no candidate) | 2×5 | R004, R006 |
 | D10 | D1/D2 remainders with a stronger 2-level solver | done: branch and bound bnb_colour.py (min-degree reduction + colouring bound) closes what CEGAR could not | – | R058 |
 | D11 | colour-forcing rigidity gadgets (K5/K4 sharing patterns; non-topological, non-counting obstructions) | dead for K_{n+1} gadgets in ℝⁿ, n ≤ 8 (Theorem B, agent simplex8, R070); K_{n+1}-free gadgets open; R083 (agent gadget): certified K_{d+1}-free gadgets Γ_d (d = 5–8) force non-monochromatic triples; pair gadgets blocked (Theorem G, TSC); compositions dead or reduce to small-cap spherical Borsuk failures — parked | 1×5 | R070, R083 |
 | D12 | 2-level search inside the tightest outer bodies: diameter-≤1 subsets with large β₅ (fuzzy graphs, CEGAR over compatible sets) | open | 1×5 | R022 |
@@ -27,11 +27,11 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 ## Proof
 | id | node | status | rank | rounds |
 |---|---|---|---|---|
-| P5 | push the b(4) ≤ 6 proofs to 5 parts (5 simplex cones for r < 3/10; Tolmachev's outer bodies H(u) above) | open (reopened) | 3×5 | R002, R003, R006 |
-| P1 | universal cover of diameter-1 sets in ℝ⁴ cut into 5 parts of diameter < 1 | open (reopened) | 2×5 | R006 |
+| P5 | push the b(4) ≤ 6 proofs to 5 parts (5 simplex cones for r < 3/10; Tolmachev's outer bodies H(u) above) | parked (trigger in NOGO) | 3×5 | R002, R003, R006 |
+| P1 | universal cover of diameter-1 sets in ℝ⁴ cut into 5 parts of diameter < 1 | parked (trigger in NOGO) | 2×5 | R006 |
 | P2 | constant-width bodies: extend the smooth / centrally symmetric / revolution / belt cases | reduction proved (Theorem SR, any n; FS for finite singular sets; agent crux, R078); infinite singular closures are no separate obligation: each row reduces to its uniform margin (Theorems NM/NFR, normal4, R082; Lean bridge R081) | 2×5 | R004, R006, R078 |
-| P3 | reduction to finitely many configurations + exact computation (= P5's method) | open (reopened) | 3×5 | R006 |
-| P4 | topological (Lyusternik–Schnirelmann, genus, equivariant maps) | open (reopened) | 2×5 | R001, R004, R006 |
+| P3 | reduction to finitely many configurations + exact computation (= P5's method) | parked (trigger in NOGO) | 3×5 | R006 |
+| P4 | topological (Lyusternik–Schnirelmann, genus, equivariant maps) | parked (trigger in NOGO) | 2×5 | R001, R004, R006 |
 | P6 | case analysis by contact type (3, 4, 5 contacts) with explicit 5-partitions of the all-contact outer bodies Ω = B(0,√ρ) ∩ ⋂ B(pᵢ,1) | active: the n = 4 proof by contact type (Borsuk/LEDGER.md); Lean: Borsuk(4) ⟺ Open3 ∧ Open4(0.369) ∧ Open5(0.3795), no hypotheses (lean6, R079); each row ⟺ a uniform-margin finite statement (compactness principle) | 1×5 | R007, R020–R022, R075–R079 |
 | P7 | analytic large-r argument: contact-aligned cones/power cells + moment bound M ⪯ (1/2 − r)I (Chalmers/ABPR Lemma 6) | proved for r ≥ 0.38305 (computer-assisted, certified, reviewed; vertex-property method); sharp threshold r* = 0.3830014 (exact falsifier, Lean barrier below 0.3807); independently audited, two implementations (R074); **Lean: P7Cell proved down to 0.38305 (native_decide certificate run), borsuk4_iff_mid (R076)** | 3×5 | R068, R069, R071, R072, R074 |
 | P8 | fast C certifier + adaptive branch-and-bound that adds contacts only where the 3-contact form is near-critical | active | 2×5 | R015–R022 |

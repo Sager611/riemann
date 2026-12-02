@@ -14,3 +14,67 @@
 {"step": 40, "n": 46, "E1_train": 0.2555, "sec": 120}
 {"step": 60, "n": 66, "E1_train": 0.5257, "sec": 127}
 {"step": 40, "n": 46, "E1_train": 0.6138, "sec": 127}
+{"step": 60, "n": 66, "E1_train": 0.5112, "sec": 152}
+{"step": 60, "n": 66, "E1_train": 0.1405, "sec": 157}
+{"step": 80, "n": 86, "E1_train": 0.5543, "sec": 159}
+{"step": 60, "n": 66, "E1_train": 0.302, "sec": 166}
+{"step": 60, "n": 66, "E1_train": 0.6737, "sec": 175}
+{"step": 100, "n": 106, "E1_train": 0.5725, "sec": 192}
+{"step": 80, "n": 86, "E1_train": 0.541, "sec": 196}
+{"step": 80, "n": 86, "E1_train": 0.1573, "sec": 201}
+{"step": 80, "n": 86, "E1_train": 0.3292, "sec": 210}
+{"step": 80, "n": 86, "E1_train": 0.713, "sec": 224}
+{"step": 120, "n": 126, "E1_train": 0.587, "sec": 225}
+{"step": 100, "n": 106, "E1_train": 0.5625, "sec": 240}
+{"step": 100, "n": 106, "E1_train": 0.1685, "sec": 245}
+{"step": 100, "n": 106, "E1_train": 0.3487, "sec": 253}
+{"step": 140, "n": 146, "E1_train": 0.6, "sec": 256}
+{"step": 100, "n": 106, "E1_train": 0.739, "sec": 271}
+{"step": 120, "n": 126, "E1_train": 0.5792, "sec": 283}
+{"step": 160, "n": 166, "E1_train": 0.6078, "sec": 287}
+{"step": 120, "n": 126, "E1_train": 0.1778, "sec": 288}
+{"step": 120, "n": 126, "E1_train": 0.3633, "sec": 296}
+{"step": 120, "n": 126, "E1_train": 0.756, "sec": 318}
+{"step": 180, "n": 186, "E1_train": 0.615, "sec": 320}
+{"step": 140, "n": 146, "E1_train": 0.5928, "sec": 328}
+{"step": 140, "n": 146, "E1_train": 0.1855, "sec": 335}
+{"step": 140, "n": 146, "E1_train": 0.3738, "sec": 341}
+{"step": 200, "n": 206, "E1_train": 0.6208, "sec": 354}
+{"step": 140, "n": 146, "E1_train": 0.7705, "sec": 367}
+{"step": 160, "n": 166, "E1_train": 0.6033, "sec": 372}
+{"step": 160, "n": 166, "E1_train": 0.192, "sec": 380}
+{"step": 160, "n": 166, "E1_train": 0.3815, "sec": 384}
+{"step": 220, "n": 226, "E1_train": 0.6267, "sec": 385}
+{"final": true, "conf": "confs/reg_0.3727.json", "r": 0.3727, "n": 234, "stars": [15, 16, 24, 119, 55], "E1_train": 0.6283, "E1_fresh": 0.6109, "P_good_fresh": 0.4956, "sec": 400}
+{"step": 160, "n": 166, "E1_train": 0.7827, "sec": 413}
+{"step": 180, "n": 186, "E1_train": 0.6123, "sec": 416}
+{"step": 180, "n": 186, "E1_train": 0.197, "sec": 423}
+{"step": 180, "n": 186, "E1_train": 0.389, "sec": 426}
+{"step": 200, "n": 206, "E1_train": 0.62, "sec": 458}
+{"step": 180, "n": 186, "E1_train": 0.792, "sec": 458}
+{"step": 200, "n": 206, "E1_train": 0.2017, "sec": 466}
+{"step": 200, "n": 206, "E1_train": 0.3958, "sec": 467}
+{"final": true, "conf": "conf_nearreg0333.json", "r": 0.3333333333333333, "n": 217, "stars": [122, 48, 27, 13, 2], "E1_train": 0.2037, "E1_fresh": 0.1666, "P_good_fresh": 0.842, "sec": 493}
+{"step": 200, "n": 206, "E1_train": 0.8, "sec": 504}
+{"step": 220, "n": 226, "E1_train": 0.4012, "sec": 508}
+{"step": 220, "n": 226, "E1_train": 0.6267, "sec": 510}
+{"step": 220, "n": 226, "E1_train": 0.807, "sec": 548}
+{"step": 240, "n": 246, "E1_train": 0.4055, "sec": 549}
+{"step": 240, "n": 246, "E1_train": 0.6325, "sec": 561}
+{"step": 260, "n": 266, "E1_train": 0.4097, "sec": 589}
+{"step": 240, "n": 246, "E1_train": 0.8125, "sec": 592}
+{"step": 260, "n": 266, "E1_train": 0.6378, "sec": 612}
+{"step": 280, "n": 286, "E1_train": 0.4138, "sec": 630}
+{"step": 260, "n": 266, "E1_train": 0.8178, "sec": 637}
+{"step": 280, "n": 286, "E1_train": 0.6427, "sec": 663}
+{"step": 300, "n": 306, "E1_train": 0.4177, "sec": 670}
+{"final": true, "conf": "conf_fanadv0345.json", "r": 0.345, "n": 307, "stars": [54, 1, 44, 124, 79], "E1_train": 0.4178, "E1_fresh": 0.3669, "P_good_fresh": 0.6815, "sec": 675}
+{"step": 280, "n": 286, "E1_train": 0.8227, "sec": 681}
+{"step": 300, "n": 306, "E1_train": 0.6477, "sec": 713}
+{"step": 300, "n": 306, "E1_train": 0.8275, "sec": 725}
+{"step": 320, "n": 326, "E1_train": 0.6522, "sec": 763}
+{"step": 320, "n": 326, "E1_train": 0.8312, "sec": 768}
+{"step": 340, "n": 346, "E1_train": 0.8347, "sec": 812}
+{"final": true, "conf": "conf_powadv036.json", "r": 0.36, "n": 345, "stars": [120, 99, 65, 0, 56], "E1_train": 0.656, "E1_fresh": 0.6112, "P_good_fresh": 0.5081, "sec": 814}
+{"final": true, "conf": "confs/drq_0.372_1.json", "r": 0.372, "n": 359, "stars": [2, 111, 100, 67, 74], "E1_train": 0.8368, "E1_fresh": 0.7803, "P_good_fresh": 0.4088, "sec": 843}
+ALLDONE

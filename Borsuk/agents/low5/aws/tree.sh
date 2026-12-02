@@ -1,0 +1,1 @@
+cd Borsuk/agents/low5 && bash run_jobs.sh jobs_tree.txt aws/tree.log 2 treeub5.py

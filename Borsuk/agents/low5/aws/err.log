@@ -3,3 +3,8 @@ Traceback (most recent call last):
     assert ok(P), 'start not feasible'
            ^^^^^
 AssertionError: start not feasible
+Traceback (most recent call last):
+  File "/home/ec2-user/riemann/Borsuk/agents/low5/starub5.py", line 48, in <module>
+    print(json.dumps({'final': True, 'conf': sys.argv[1], 'r': r, 'n': len(Xa), 'stars': np.bincount(ow, minlength=5).tolist(), 'E1_train': round(float(bad.sum(1).mean()), 4), 'E1_fresh': round(float(badf.sum(1).mean()), 4), 'P_good_fresh': round(float((badf.sum(1) == 0).mean()), 4), 'sec': round(time.time() - t0)}))
+                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Cannot cast array data from dtype('float64') to dtype('int64') according to the rule 'safe'

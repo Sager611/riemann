@@ -433,3 +433,25 @@ refute UB(1) at r = 0.372 for five-contact sets (then ub's M3 target r₀ = 3/8 
 
 Update (date -u 19:33 UTC) — orchestrator: dr5 closed the upper Open5 band 3/8 ≤ r < 0.3795 and runs band B (five contacts,
 50351/135868 + 1/256 ≈ 0.374495 ≤ r ≤ 3/8). Band B is dr5's; low5's scope is now [3/10, ≈0.374495) (incl. Bands C and D).
+
+Update (date -u 19:53 UTC): star2 (margin 10⁻⁶, 900 steps), exact (exactstar5 VERIFIED ×5) E₁ (20,000 rotations): r = 0.372 DRq
+0.782 ± 0.005 (354 unit pairs to contacts); 0.3727: 0.613; 0.36: 0.614; 0.345: 0.367; 1/3: 0.167 — posted in exact/README.md.
+First tree runs stopped early (sampler too weak): 0.717 (0.372), 0.550 (0.36). Improved sampler (cap-uniform unit vectors) pilot 0.53
+after 30 steps. tree2: warm starts from the star2 sets (adds point–point unit pairs), 4,000 rotations, 1,500 steps. P37 pending.
+
+Update (date -u 19:55 UTC): star3 (E₁ stars near 3/10: regular r = 0.305, 0.31, 0.32 and fan-adversarial 0.32) running for
+ub's M1 calibration; starscan.py (walk over five-contact configurations at r = 0.372, quick star-E₁ per configuration; free and DRq)
+launched to find the contact shapes with the largest star E₁. Prediction: P38 — some configuration at r = 0.372 reaches quick star-E₁
+≥ 0.85 (50%); then a long star/tree run there is the best candidate for E₁ ≥ 1.
+
+Update (date -u 20:13 UTC):
+- tree2 (point–point unit pairs added on top of the star2 sets; exactifiable trees): fresh E₁ 0.807 (r = 0.372), 0.663 (0.3727), 0.664
+  (0.36) — +0.03–0.05 over stars; runs stopped early (no further gain found). P37 (≥ 0.8 at 0.372): HOLDS (0.807); E₁ ≥ 1 not reached.
+- star3 near 3/10 (for ub's M1): E₁ = 0.0003 (regular r = 0.31), 0.021 (regular 0.32), 0.019 (fan-adversarial 0.32).
+- starscan relaunched (bug: every proposal was rejected, the walk never moved; now adaptive step) at r = 0.372 (free, DRq) and 0.3727.
+- fanD ≈ 1,440 rounds: fans per K not blocked in Band D (0.849 at r = 0.372; 0.887 / 0.847 at the light r = 0.3705): P35 HOLDS.
+
+Update (date -u 20:16 UTC): exact trees posted (exact/tree2_*.json, VERIFIED): E₁ = 0.805 ± 0.006 (r = 0.372), 0.655 (0.3727),
+0.658 (0.36). starpolish.py (local search moving leaf points on their unit spheres + greedy additions) pilot: one pass, 68 moves, train E₁
+0.80 → 0.87 (1,500 rotations). Prediction before AWS polish (5,000 rotations, 12 passes): P39 — fresh E₁ ≥ 0.9 at r = 0.372 (50%),
+≥ 1 (20%). Stop: 12 passes.

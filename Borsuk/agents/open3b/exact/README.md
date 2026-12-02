@@ -11,7 +11,8 @@ at distance >= T, on 4,000 Haar rotations (numpy seed 0).  Built by the cell-tar
 
 | file | r | n | E_est(0.99) | E_est(0.999) | E_est(0.99999) | source |
 |---|---|---|---|---|---|---|
-| open3_starplus_r0333.json | 1/3 | 1912 | 0.646 | **0.397** | **0.344** | contact star + 409 adversary points |
+| open3_densestar_r0333.json | 1/3 | 6061 | **0.729** | **0.436** | **0.380** | antipode-closed 6,000-point star + 58 adversary points |
+| open3_starplus_r0333.json | 1/3 | 1912 | 0.646 | 0.397 | 0.344 | contact star + 409 adversary points |
 | open3_starplus_r0333_T99999.json | 1/3 | 1955 | 0.636 | 0.383 | 0.332 | same, adversary at T 0.99999 |
 | open3_star0_r0333.json | 1/3 | 1503 | 0.614 | 0.368 | 0.238 | contact star sample: p_0 + 1,500 points of the 120° sphere Σ_0 |
 | open3_adv1281_r0333_T99999.json | 1/3 | 1281 | 0.700 | 0.332 | 0.286 | adversary from scratch, 160k steps |
@@ -44,4 +45,12 @@ CONTACT-FREE adversary (ubinc_free.py: no contacts, only the ball and diameter <
 | free_r0333_a.json | 1/3 | 702 | 0.561 | 0.273 | 0.225 | from scratch (second seed: 0.21) |
 | free_r032.json | 8/25 | 479 | 0.234 | 0.072 | 0.056 | from scratch |
 | free_r031.json | 31/100 | 182 | 0.012 | 0.003 | 0.002 | from scratch |
-Dropping the contacts did not help the adversary (same E as with contacts at each r); the contact star (also contact-free) stays on top.
+| free_r035.json | 7/20 | 695 | 0.772 | 0.530 | 0.476 | from scratch |
+| free_r036.json | 9/25 | 648 | 0.766 | 0.611 | 0.583 | from scratch |
+| free_r036_T99999.json | 9/25 | 553 | 0.779 | 0.518 | 0.504 | adversary at T 0.99999 |
+| free_r0375.json | 3/8 | 684 | **0.948** | **0.793** | **0.760** | from scratch (for ub's M3) |
+| free_r0375_T99999.json | 3/8 | 397 | 0.892 | 0.714 | 0.704 | adversary at T 0.99999 |
+Dropping the contacts did not help the adversary at r <= 1/3 (same E as with contacts); the contact star (also contact-free) stays on top
+there.  Above 1/3 (2026-12-02 19:56 UTC): spread adversarial sets dominate — the contact-free TRUNCATED star (centre + the diameter-1 cap of its
+unit-partner sphere; tstar.py, exact unit pairs) gives only E_1 ≈ 0.32 / 0.40 / 0.50 at r = 0.35 / 0.36 / 0.375, below the adversary's
+0.48 / 0.58 / 0.76 (E_0.99999).  Prediction P-FREE38 (E_0.99999 crossing 1 near 0.37) FAILED: at r = 3/8 the best is 0.76.

@@ -22,6 +22,7 @@ Adrian approved parallel agents for 48 h, until **2026-12-03 22:00 UTC**.
 - **Records.** Improve lower bounds (such as T*) only when they can cross a decision threshold named in advance.
 - **Scope words.** numerical = heuristic success or failure; certified = exact for one finite set or box; proved = universal theorem. "Dead" only within the exact proved scope; otherwise "parked" with a reopen trigger.
 - **Time estimates** (Adrian, 2 Dec 2026). Agents overestimate durations by about 100×. Never stop, defer or shrink work because of an estimated duration; run a short pilot and measure. Stop triggers count only on measured time or measured counts.
+- **Decision per experiment** (review 2026-12-02_2013). Before running anything, write which decision its result changes. "Not proved dead" means open, not funded.
 - **Compact bridge.** Every result proved only for finite sets must state its bridge to bounded/compact sets (uniform margin, or crux's Theorems SR/FS: agents/crux/SR_note.md, FS_note.md) as an explicit open or closed obligation.
 - **Compute expansions.** Before any expansion (bigger pool, more boxes, longer run), write a falsifiable prediction and a stopping trigger in STATUS.md. Report certified gap reduction and reusable lemmas, not CPU-hours.
 - **Files over context.** Put long derivations into files in your directory.

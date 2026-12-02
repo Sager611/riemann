@@ -34,8 +34,15 @@ images of rational points) and verified in exact arithmetic (all distances ≤ 1
 E_1 = expected number of closed cells containing a unit pair (e1measure.py, 20,000 Haar rotations, ± standard error):
 | file | r (R) | points | unit pairs | E_1 | P(good fan) |
 |---|---|---|---|---|---|
+| tree2_drq0372.json | 0.372 (1560281/2²²), DRq, λ_min 0.080 | 475 | 475 (8 point–point) | **0.805 ± 0.006** | 0.40 |
+| star2_drq0372.json | same configuration | 354 | 354 | 0.782 ± 0.005 | 0.41 |
+| tree2_reg03727.json / tree2_adv036.json | 0.3727 / 0.36 | 317 / 452 | trees | 0.655 / 0.658 | 0.48 / 0.49 |
 | star_drq0372.json | 0.372 (1560281/2²²), DRq | 308 | 308 | 0.646 ± 0.005 | 0.48 |
 | star_adv036.json | 0.36 (3019899/2²³) | 287 | 287 | 0.611 ± 0.005 | 0.51 |
 | star_reg03727.json | 0.3727 (1563217/2²²), regular contacts | 277 | 277 | 0.604 ± 0.005 | 0.50 |
-| star_nr0333.json | 1/3 (5592405/2²⁴), near-regular | 195 | 195 | 0.164 ± 0.003 | 0.85 |
-So sup E_1 ≥ 0.646 at r = 0.372 using diametral pairs with the contacts only (open3b: no crux construction above 0.4 at r = 1/3).
+| star2_adv036.json / star2_reg03727.json | 0.36 / 0.3727 | 340 / 229 | same | 0.614 / 0.613 | 0.51 / 0.49 |
+| star2_fa0345.json | 0.345 (1447035/2²²) | 302 | 302 | 0.367 ± 0.004 | 0.68 |
+| star_nr0333.json / star2_nr0333.json | 1/3 (5592405/2²⁴), near-regular | 195 / 212 | same | 0.164 / 0.167 | 0.85 |
+star2_*: margin 10⁻⁶ on all non-unit distances, 900 greedy steps; tree2_*: treeub5.py warm-started from star2 (new point = earlier
+point or contact + rational unit vector; 'owner' = unit partner index). Near 3/10 (star3, float only): E_1 = 0.0003 (regular r = 0.31),
+0.021 (regular 0.32), 0.019 (fan-adversarial 0.32). So sup E_1 ≥ 0.80 at r = 0.372 using diametral pairs with the contacts only (open3b: no crux construction above 0.4 at r = 1/3).
