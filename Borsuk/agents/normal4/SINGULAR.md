@@ -228,7 +228,8 @@ Saturated completions (AWS sat1, saturate.py + xang.py with sampled-cell screeni
 
 **Conjecture NM3_sat(ε₀, η₀):** every η₀-saturated finite crux set has a 5-colouring whose classes have ε₀-separated pessimistic cells.
 For any ε₀, η₀ > 0 it implies Open3 at r = 1/3 (Theorem NFR). NUMERICAL: every saturated set tested has margin ≥ 45.2°; the sparse K6
-lows (≈ 31°) disappear on saturation (+18–22°). Caveat: at η = 0.25–0.18 the active cells (44–139) leave most of S³ uncovered, so these
+lows (≈ 31°) disappear on saturation (+18–22°). Dense trend (tstar15 completions): η = 0.25 / 0.18 / 0.12 / 0.09 → 45.25° / 45.25° / 46.58° (996 points, 227 active) / 47.58° (2,919 points,
+426 active): the margin rises toward α = 48.19° as the set approaches a body. Caveat: at η = 0.25–0.18 the active cells (44–139) leave most of S³ uncovered, so these
 margins exceed the smooth-body value α = 48.19° of the simplex tuple; as η → 0 the cells of nets of a body K tend to cover S³ and the margin
 tends to ε(K) (≤ the best separation of a closed 5-cover of S³). The dense limit is the real test (runs at η = 0.12 and denser nets: STATUS).
 **Conjecture NM3(ε₀) (open; for any ε₀ > 0 it implies Open3 at r = 1/3 by NFR):** every finite crux set has a 5-colouring whose classes have pessimistic cells
@@ -265,4 +266,6 @@ sharper fixed-rule criterion (pairs > 1 and misaligned near-unit pairs are free)
 far-graph questions at 0.99–1.0. Adapted colourings (§7) have ≈ 45° of normal room; fixed ones only ≈ ε of order a few degrees.
 NUMERICAL (P-FPN, AWS fpn1, cegar_fixed.py + lensconf_p, no frame): ε = 4°: superset-UNSAT at 843 / 783 points within 40 s — but with SLSQP
 angles (pang.py) the 843-point set is 5-colourable at 4° (11,651 exact conflicts, 14,362 below 1°): the superset test is too loose there;
-ε = 1°: 4,923 points, kill rate ≈ 1 %, no UNSAT at 26 min; ε = 2°: SAT solver still running at 2,043–2,103 points.
+ε = 2°: superset-UNSAT at 2,103 / 2,163 points (27–34 min) — but with SLSQP angles both sets are 5-colourable at 2° (64,540 / 65,859 exact
+conflicts, 99,916 / 103,307 pairs below 2°): artifacts again; ε = 1°: 5,043 points, kill rate ≈ 1 %, no UNSAT at 42 min. So no verified
+G_ε-obstruction at 1°, 2°, 4°; a CEGAR on G_ε needs verified edges in the loop (the ball-relaxation is too loose beyond ≈ 1°).

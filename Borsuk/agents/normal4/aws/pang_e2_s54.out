@@ -1,0 +1,1 @@
+{"set": "aws/Borsuk_n4_fpn_e2_s54_W_unsat.npy", "n": 2163, "flagged": 156832, "exact0": 65859, "below1": 84331, "below2": 103307, "margin_deg": 2.0, "unsat_at": null, "sec": 863.4}

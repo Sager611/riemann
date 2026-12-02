@@ -48,8 +48,8 @@ Prediction P-FPN (written 2026-12-02 14:34 UTC, before the CEGAR runs): cegar_fi
 NO UNSAT at ε = 1° and 2° within 2 h / 6,000 points per chain (2 chains each), and finds UNSAT at ε = 4° (2 chains). Falsifier of the route:
 UNSAT at ε = 1° (margin < 1°: useless for certification); UNSAT at ε = 0 would kill FPN. Stop trigger: 2 h wall or MAXN (measured).
 P-FPN so far (15:15 UTC): 4° superset-UNSAT fast (as predicted) but NOT confirmed by SLSQP angles (843-point set 5-colourable at 4°);
-1°: 4,983 points, kill rate ≈ 1 %, no UNSAT at 37 min; 2°: superset-UNSAT at 2,103 / 2,163 points (27–34 min) — SLSQP verification
-(pang.py, AWS) running: if confirmed, P-FPN's '2° survives' part is FALSIFIED (fixed rules would need ε < 2°). PROVED: on the circumsphere G_ε is the thin band
+1°: 4,983 points, kill rate ≈ 1 %, no UNSAT at 37 min; 2°: superset-UNSAT at 2,103 / 2,163 points, but SLSQP-verified angles make
+both 5-colourable at 2° → no verified obstruction at 1°, 2°, 4° (the 4° 'UNSAT' prediction is NOT confirmed; relaxation artifacts). PROVED: on the circumsphere G_ε is the thin band
 [2R sin(60° − ε/2), 1] → FPN's spherical part is a fixed-rule band problem at the 120° diametral angle (open even adapted, agent sph):
 FPN is a sharper fixed-rule criterion, not an easy route. Review 4 (FPN): NO GAPS + one repaired remark.
 Open4 (crux3's hard 4-contact sets, r = 1/3 and ballseeds r = 0.3–0.365): normal margins 50.8–58.0° (lift_neardeg_0903, position
