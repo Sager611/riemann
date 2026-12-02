@@ -25,11 +25,15 @@ limits). α := arccos(2/3) = 48.1897° = 180° − arccos(−2/3); α/2 = 24.094
    fixed-scale converse is false).
 4. **Finite diametral core (Corollary SR-E, PROVED):** if only finitely many points of V̄ have a diametral partner in V̄, K splits iff
    their diameter graph is (n+1)-colourable — FS for infinite V̄ (sufficient version with finitely many closed pieces).
-5. **NUMERICAL:** the hard finite crux sets have large normal margins: cex4's T*-set (46 points; every colouring has a monochromatic pair
-   ≥ 0.9028 apart, position margin ≤ 0.097) has normal margin ≥ 20°; C15* ≥ 25°; tstar15, tstar_s10 ≥ 20° (§7).
+5. **NUMERICAL (§7):** adapted (per-set) colourings have ≈ 45–58° of normal room on every hard set: cex4's T*-set (46 points; every
+   colouring has a monochromatic pair ≥ 0.9028 apart, position margin ≤ 0.097) 50.8° (≥ 20° by the sound superset test); C15* 53.6°;
+   lemmaX435 ≥ 60°; crux3's Open4 sets 50.8–58.0° (lift_neardeg_0903, position T ≥ 0.90297: 52.9°); saturated completions (η = 0.25–0.12)
+   45.2–54.1°; adversary: sparse K6 sets 30.8° (19.47° ≤ ε_K6 proved), saturated adversary ≥ 44.5°.
 6. **Remark E1:** margin-free transfer from finite subsets is impossible even inside V̄ at the crux (§6).
 7. **Theorem FPN (PROVED):** one FIXED colouring of Ω₃ whose monochromatic pairs (≤ 1 apart) have pair-lenses ε-far from antipodal
-   settles Open3 at r = 1/3; it is a finite-subset property (de Bruijn–Erdős) and is NOT blocked by the certified band barrier (§8).
+   settles Open3 at r = 1/3; it is a finite-subset property (de Bruijn–Erdős) and is NOT blocked by the certified band barrier (§8);
+   but on the circumsphere it is a thin-band fixed-rule problem at the 120° diametral angle (open even for adapted colourings): a sharper
+   fixed-rule criterion, not an easy route.
 
 ## 1. Three facts
 **L1 (support map is 1-Lipschitz) — PROVED.** |x(u) − x(w)| ≤ |u − w| for u, w ∈ S.
@@ -133,6 +137,16 @@ Proof. If u ∈ int N(y), u is a relative-interior point of geodesic arcs in N(y
 Hence for distinct such y, y′: int N(y) ∩ −int N(y′) = ∅ (u in both would make y′ = x(−u) the smooth partner of y), int N(y) ∩ int N(y′) = ∅
 (K4), and int N(y) ∩ −int N(y) = ∅ (N(y) ∩ (−N(y)) = ∅ by K4, since |y − y| = 0 ≠ 1). So the sets ±int N(y) are pairwise disjoint; cell boundaries are null. ∎ At the crux (cells in caps of radius ≤ 30°, σ = 0.569 each in S³)
 at most 17 cells can be full 30°-caps. Lower-dimensional fat cells (arcs, flat discs) have no such bound: K_E1 has a 2-sphere of 60° arcs.
+
+**Lemma NB (uniform fat-cell content) — PROVED (standard geometric measure theory).** Let K ⊂ ℝⁿ have constant width 1 and circumradius
+R, N(K) := {(y, u) : y ∈ ∂K, u ∈ N(y)} (normal bundle). Then H^{n−1}(N(K)) ≤ 5^{(n−1)/2} H^{n−1}(S^{n−1}(R + 1)), and for 0 ≤ k ≤ n − 1, ℓ > 0:
+H^{n−1−k}({y : H^k(N(y)) ≥ ℓ}) ≤ (ω_k ω_{n−1−k}/ω_{n−1}) H^{n−1}(N(K))/ℓ (outer measures; ω_j = volume of the unit j-ball).
+Proof. (y, u) ↦ y + u maps N(K) bijectively onto ∂(K + B̄); it is √2-Lipschitz and its inverse q ↦ (π_K(q), q − π_K(q)) is √5-Lipschitz
+(nearest-point map 1-Lipschitz), and H^{n−1}(∂(K + B̄)) ≤ H^{n−1}(S^{n−1}(R + 1)) (K + B̄ ⊂ B̄(o, R + 1), monotonicity of surface area of
+convex bodies). Eilenberg's inequality for the 1-Lipschitz projection (y, u) ↦ y, then Chebyshev. ∎
+In ℝ⁴ at the crux (R = 1/√3): H²{y : N(y) ⊇ an arc of length ≥ ℓ} ≤ 1.3·10³/ℓ, H¹{y : area N(y) ≥ a} ≤ C/a, and Lemma FP for 3-dim cells — for
+EVERY body (the uniformity a bad-rotation-measure argument needs). Not enough alone: the bad sets of nearby fat cells can still differ
+(cells may twist), and many short ridges carrying fat arcs have small total area.
 
 ## 6. Remark E1 (rotated Reuleaux triangle at the crux) — PROVED
 T := Reuleaux triangle in the (t, s)-plane with vertices (R, 0), (−R/2, ±1/2) (R = 1/√3); K_E1 := {(t, w) ∈ ℝ × ℝ³ : (t, |w|) ∈ T}.
