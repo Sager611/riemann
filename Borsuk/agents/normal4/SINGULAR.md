@@ -261,6 +261,16 @@ So FPN*(ε) is the ALIGNED relaxation of crux's Lemma B: a closed 5-partition of
 G*_ε-proper whenever 2 sin(ε/2) ≤ δ, but FPN* forbids only the band pairs whose pair-lenses are ε-close to antipodal. Since Ω₃^fr ⊂ Ω₃
 shrinks every pair-lens, a colouring proper for the Ω₃-graph is proper for the frame graph; crux's frame (half-spaces |x₃| ≤ ½, x₄ ≤ ½) is WLOG
 for bodies. (fixed_test.py's FRAME=1 uses balls B̄(±e₃/2, 1), B̄(−e₄/2, 1) instead — not WLOG; all claims below use FRAME=0.)
+**Corollary FF* (aligned version of open3b's Lemma FF, open3b/CERT.md) — PROVED.** Let c_1..c_M : Ω₃ → {1..5} be any colourings
+(e.g. a fixed family of fans). For a finite admissible X (contacts ⊂ X ⊂ Ω₃, diam X ≤ 1) call (y, z) ∈ X² ε-aligned in X if
+|y − z| ≥ 1 − 2 sin(ε/2) and ∠(u, −w) < ε for some u ∈ L_X(y), w ∈ L_X(z) (pessimistic cells, §4). If no X carries pairs (y_m, z_m),
+m ≤ M, with c_m(y_m) = c_m(z_m) and (y_m, z_m) ε-aligned in X, then every crux body K splits, with ε(K) ≥ ε.
+Proof. If c_m fails for K, i.e. (cl ⋃_{c_m(y)=k} N_K(y))_k is not ε-separated, approximation gives y_m, z_m ∈ ∂K, c_m(y_m) = c_m(z_m), and
+u ∈ N_K(y_m), w ∈ N_K(z_m) with ∠(u, −w) < ε (y_m ≠ z_m: cells lie in 30° caps); L1 gives |y_m − z_m| > 1 − 2 sin(ε/2). If every c_m failed,
+X := contacts ∪ {y_m, z_m}_m ⊂ K would be a blocking configuration (N_K ⊂ L_X, fact P1). So some c_m gives an ε-separated fitting tuple:
+Theorem NM(a). ∎ The position version (Lemma FF) blocks with ANY same-cell pair at distance ≥ T; FF* only with aligned pairs (cells relative
+to the whole configuration), so every FF certificate at T = 1 − 2 sin(ε/2) is an FF* certificate, and FF* families can be smaller.
+
 NUMERICAL (fpnstar.py, lensconf_p.c with PBAND, superset test, no frame; pval.py: C vs Python edge sets agree up to tangencies):
 the two CERTIFIED band barriers are FPN*-5-colourable at their band widths — crux's 2,203-point set (band [0.9799, 1] not 5-colourable,
 DRAT) at ε = 1.146° (= band [0.98, 1]; 64,975 aligned edges of 81,759 band pairs), and cex4's 392-point set (band [0.95, 1], DRAT) at

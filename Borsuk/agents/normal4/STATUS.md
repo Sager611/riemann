@@ -31,6 +31,10 @@ Both certified band barriers are 5-colourable for FPN* (no frame, superset test)
 at ε = 1.146° = band [0.98, 1] (64,975 aligned edges of 81,759 band pairs); cex4's 392-point set (band [0.95, 1]) at ε = 2.87° = band [0.95, 1].
 Prediction P-FPN* (written 2026-12-02 15:38 UTC, before the runs): cegar_fixed.py with lensconf_p (PBAND=1, no frame) finds no UNSAT at ε = 1.146°
 (band 0.98) and at ε = 0.573° (band 0.99) within 2 h / 6,000 points per chain (2 chains each). Falsifier: an SLSQP-verified UNSAT.
+HANDOFF to open3b + cex4 (Lemma FF programme): Corollary FF* (SINGULAR.md §8, PROVED): a blocking configuration may be required to be
+ALIGNED — each blocking pair (y_m, z_m) must also have pessimistic cells (relative to the whole configuration X, xconf_lib.rows_minus)
+ε-close to antipodal, with |y − z| ≥ 1 − 2 sin(ε/2). Every FF certificate at T = 1 − 2 sin(ε/2) is an FF* certificate; FF* needs fewer fans.
+For M = 1 (crux's Lemma B) the certified band barriers do NOT block FF*.
 Correction: fixed_test.py's FRAME=1 used balls B̄(±e₃/2, 1), B̄(−e₄/2, 1) — not WLOG (crux's frame is the half-spaces |x₃| ≤ ½, x₄ ≤ ½);
 all FPN* claims above use FRAME=0 (Ω₃ only), which has more conflicts, so they hold for the frame too. FIXED_FAMILY's fixF chains carry the
 same caveat (no claim depended on them).
