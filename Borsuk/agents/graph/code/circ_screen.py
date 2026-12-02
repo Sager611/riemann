@@ -41,7 +41,7 @@ for N in range(NMIN, NMAX + 1):
     H = N // 2
     for r_ in range(1, H + 1):
         for S in itertools.combinations(range(1, H + 1), r_):
-            if 1 not in S and all(np.gcd(N, s) > 1 for s in S): continue      # skip some disconnected
+            if np.gcd.reduce([N] + list(S)) > 1: continue      # skip exactly the disconnected circulants (2026-12-02 fix: earlier versions also skipped connected ones without a unit generator)
             cnt += 1
             Sfull = set(S) | {N - s for s in S}
             adj = [sum(1 << ((i + s) % N) for s in Sfull) for i in range(N)]

@@ -1,0 +1,26 @@
+h in [-0.050781, 0.000000]
+r0 0.372421 dmax(r0) 0.042128879 DMAX 0.042968750 C -0.2344 ZT 0.5000
+vertex 0: F = eps'E^-1 eps in [1.500000000, 1.500000000] (r = F/4)
+vertex 1: F = eps'E^-1 eps in [1.489483748, 1.489483748] (r = F/4)
+vertex 2: F = eps'E^-1 eps in [1.489483748, 1.489483748] (r = F/4)
+vertex 3: F = eps'E^-1 eps in [1.489483748, 1.489483748] (r = F/4)
+vertex 4: F = eps'E^-1 eps in [1.489483748, 1.489483748] (r = F/4)
+vertex 5: F = eps'E^-1 eps in [1.489483748, 1.489483748] (r = F/4)
+vertex 6: F = eps'E^-1 eps in [1.489483748, 1.489483748] (r = F/4)
+cell CYL face ax 0 sg -1: ok, patches 608, fails 0, worst -0.000203782
+cell CYL face ax 0 sg +1: ok, patches 608, fails 0, worst -0.000203782
+cell CYL face ax 1 sg -1: ok, patches 616, fails 0, worst -0.000203782
+cell CYL face ax 1 sg +1: ok, patches 616, fails 0, worst -0.000203782
+cell CYL face ax 2 sg -1: ok, patches 640, fails 0, worst -0.000152348
+cell CYL face ax 2 sg +1: ok, patches 640, fails 0, worst -0.000152348
+cell CYL face ax 3 sg -1: FAIL, patches 2899, fails 3, worst -2.01693e-07
+cell CYL face ax 3 sg +1: FAIL, patches 3174, fails 3, worst -2.01693e-07
+cell CAP face ax 0 sg -1: ok, patches 1496, fails 0, worst -2.01693e-07
+cell CAP face ax 0 sg +1: ok, patches 1496, fails 0, worst -2.01693e-07
+cell CAP face ax 1 sg -1: ok, patches 1688, fails 0, worst -2.01693e-07
+cell CAP face ax 1 sg +1: ok, patches 1688, fails 0, worst -2.01693e-07
+cell CAP face ax 2 sg -1: ok, patches 1480, fails 0, worst -2.01693e-07
+cell CAP face ax 2 sg +1: ok, patches 1480, fails 0, worst -2.01693e-07
+cell CAP face ax 3 sg -1: ok, patches 72, fails 0, worst -2.01693e-07
+cell CAP face ax 3 sg +1: ok, patches 72, fails 0, worst -2.01693e-07
+FAIL  total patches 19273

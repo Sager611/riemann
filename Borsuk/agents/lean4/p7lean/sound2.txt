@@ -1,0 +1,191 @@
+
+/-! ## Soundness, part 2: leaves, trees, facets -/
+
+namespace P7Chk
+open P7Red
+
+theorem V4.cast_get (v : V4 ℚ) (j : Fin 4) : v.cast.get j = ((v.get j : ℚ) : ℝ) := by
+  fin_cases j <;> rfl
+
+@[simp] theorem V4.cast_x0 (v : V4 ℚ) : v.cast.x0 = (v.x0 : ℝ) := rfl
+@[simp] theorem V4.cast_x1 (v : V4 ℚ) : v.cast.x1 = (v.x1 : ℝ) := rfl
+@[simp] theorem V4.cast_x2 (v : V4 ℚ) : v.cast.x2 = (v.x2 : ℝ) := rfl
+@[simp] theorem V4.cast_x3 (v : V4 ℚ) : v.cast.x3 = (v.x3 : ℝ) := rfl
+
+theorem vert_get_cast (D : ℚ) (v : Fin 11) : (M4.ofFn (vertQ D v)).cast.get = vertR (D : ℝ) v := by
+  funext j l; rw [ofFn_cast_get, vertR_cast]
+
+theorem vert_symm (D : ℚ) (v : Fin 11) (j l : Fin 4) :
+    (M4.ofFn (vertQ D v)).cast.get j l = (M4.ofFn (vertQ D v)).cast.get l j := by
+  rw [ofFn_cast_get, ofFn_cast_get, vertQ_symm]
+
+theorem V4.nonneg_cast {v : V4 ℚ} (h : v.nonneg) (j : Fin 4) : 0 ≤ v.cast.get j := by
+  obtain ⟨h0, h1, h2, h3⟩ := h
+  fin_cases j
+  · show (0 : ℝ) ≤ (v.x0 : ℝ); exact_mod_cast h0
+  · show (0 : ℝ) ≤ (v.x1 : ℝ); exact_mod_cast h1
+  · show (0 : ℝ) ≤ (v.x2 : ℝ); exact_mod_cast h2
+  · show (0 : ℝ) ≤ (v.x3 : ℝ); exact_mod_cast h3
+
+theorem sum_cast_get (v : V4 ℚ) : ∑ j, v.cast.get j = ((v.sum : ℚ) : ℝ) := by
+  simp [Fin.sum_univ_four, V4.get, V4.sum]
+
+/-- Multiplier validity on the patch (mask 0: the multiplier follows z; |z_j| ≤ rad_j). -/
+theorem mult_valid (F : Facet ℝ) (σ : V3 ℝ) (ν : V4 ℝ) (hν : ∀ j, 0 ≤ ν.get j)
+    (δ : Fin 3 → ℝ) (h0 : |δ 0| ≤ σ.x0) (h1 : |δ 1| ≤ σ.x1) (h2 : |δ 2| ≤ σ.x2) (j : Fin 4) :
+    0 ≤ ν.get j - (1 - (maskV (lcRad F σ) ν).get j) * (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j) ∧
+    0 ≤ ν.get j + (1 - (maskV (lcRad F σ) ν).get j) * (δ 0 * F.c0.get j + δ 1 * F.c1.get j + δ 2 * F.c2.get j) := by
+  have hz := zrad (δ 0) (δ 1) (δ 2) σ.x0 σ.x1 σ.x2 (F.c0.get j) (F.c1.get j) (F.c2.get j) h0 h1 h2
+  have hn := hν j
+  fin_cases j <;>
+    simp only [maskV, lcRad, V4.add, V4.smul, V4.abs, V4.get] at hz hn ⊢ <;>
+    exact ⟨nu_minus_ok _ _ _ hn (by linarith), nu_plus_ok _ _ _ hn (by linarith)⟩
+
+theorem leafOK_sound {D η : ℚ} (hη : 0 < η) (F : Facet ℚ) (c σ : V3 ℚ) (m : Mult ℚ)
+    (h : leafOK (vertArr D) η F c σ m = true) (δ : Fin 3 → ℝ)
+    (hδ0 : |δ 0| ≤ (σ.x0 : ℝ)) (hδ1 : |δ 1| ≤ (σ.x1 : ℝ)) (hδ2 : |δ 2| ≤ (σ.x2 : ℝ)) :
+    DirGood (vertR (D : ℝ)) (fun j => (Tmul (V4.ins F.k (sgn F.s) c)).cast.get j +
+      (δ 0 * F.c0.cast.get j + δ 1 * F.c1.cast.get j + δ 2 * F.c2.cast.get j)) := by
+  simp only [leafOK, Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨⟨⟨⟨⟨hν1, hθ1⟩, hν2⟩, hθ2⟩, hΘ1⟩, hΘ2⟩, hall⟩ := h
+  set d0 := Tmul (V4.ins F.k (sgn F.s) c) with hd0
+  have hv : ∀ v : Fin 11, leafVal (M4.ofFn (vertQ D v)) F d0 σ m ≤ -η := fun v => by
+    rw [Array.all_eq_true] at hall
+    have := hall v.val (by simp [vertArr])
+    simpa [vertArr] using this
+  have hσ0 : |δ 0| ≤ σ.cast.x0 := hδ0
+  have hσ1 : |δ 1| ≤ σ.cast.x1 := hδ1
+  have hσ2 : |δ 2| ≤ σ.cast.x2 := hδ2
+  refine ⟨fun j => m.cast.nu1.get j - (1 - (maskV (lcRad F.cast σ.cast) m.cast.nu1).get j) *
+      (δ 0 * F.cast.c0.get j + δ 1 * F.cast.c1.get j + δ 2 * F.cast.c2.get j), m.cast.th1.get,
+    fun j => m.cast.nu2.get j + (1 - (maskV (lcRad F.cast σ.cast) m.cast.nu2).get j) *
+      (δ 0 * F.cast.c0.get j + δ 1 * F.cast.c1.get j + δ 2 * F.cast.c2.get j), m.cast.th2.get,
+    ⟨fun j => (mult_valid F.cast σ.cast m.cast.nu1 (V4.nonneg_cast hν1) δ hσ0 hσ1 hσ2 j).1,
+      V4.nonneg_cast hθ1, by rw [Mult.cast_th1, sum_cast_get]; exact_mod_cast hΘ1⟩,
+    ⟨fun j => (mult_valid F.cast σ.cast m.cast.nu2 (V4.nonneg_cast hν2) δ hσ0 hσ1 hσ2 j).2,
+      V4.nonneg_cast hθ2, by rw [Mult.cast_th2, sum_cast_get]; exact_mod_cast hΘ2⟩,
+    fun v j => d0.cast.get j / ((sqrtUp (d0.dot ((M4.ofFn (vertQ D v)).mulV d0)) : ℚ) : ℝ), fun v => ?_⟩
+  rw [← vert_get_cast D v]
+  set E := M4.ofFn (vertQ D v)
+  set n : ℚ := sqrtUp (d0.dot (E.mulV d0))
+  have hn : (0 : ℝ) < (n : ℝ) := by exact_mod_cast sqrtUp_pos _
+  have hN : d0.cast.dot (E.cast.mulV d0.cast) ≤ (n : ℝ) ^ 2 := by
+    rw [← M4.cast_mulV, ← V4.cast_dot]; exact_mod_cast le_sqrtUp_sq _
+  have hval : leafCore E.cast F.cast d0.cast σ.cast m.cast (n : ℝ) < 0 := by
+    rw [← leafCore_cast]
+    have := hv v
+    have h2 : ((leafVal E F d0 σ m : ℚ) : ℝ) ≤ ((-η : ℚ) : ℝ) := by exact_mod_cast this
+    have h3 : (0 : ℝ) < (η : ℝ) := by exact_mod_cast hη
+    simp only [leafVal] at h2
+    push_cast at h2
+    linarith
+  exact ⟨qf_c_le E.cast d0.cast _ hn hN,
+    leaf_real E.cast (vert_symm D v) F.cast σ.cast d0.cast m.cast _ hval δ hσ0 hσ1 hσ2⟩
+
+/-- Columns of the facet are the derivative of its centre map. -/
+def FacetAffine (F : Facet ℚ) : Prop := ∀ (c : V3 ℚ) (j : Fin 4),
+  (Tmul (V4.ins F.k (sgn F.s) c)).get j =
+    (Tmul (V4.ins F.k (sgn F.s) ⟨0, 0, 0⟩)).get j + (c.x0 * F.c0.get j + c.x1 * F.c1.get j + c.x2 * F.c2.get j)
+
+theorem mkFacet_affine (k : Fin 4) (s : Bool) : FacetAffine (mkFacet k s) := by
+  intro c j
+  fin_cases k <;> fin_cases j <;>
+    simp [mkFacet, Tmul, V4.ins, V4.get, Tcol, V4.ofFn, V4.sum, Fin.succAbove] <;> ring
+
+theorem dir_shift (F : Facet ℚ) (hF : FacetAffine F) (c c' : V3 ℚ) (δ δ' : Fin 3 → ℝ)
+    (e0 : (c'.x0 : ℝ) + δ' 0 = c.x0 + δ 0) (e1 : (c'.x1 : ℝ) + δ' 1 = c.x1 + δ 1)
+    (e2 : (c'.x2 : ℝ) + δ' 2 = c.x2 + δ 2) :
+    (fun j => (Tmul (V4.ins F.k (sgn F.s) c')).cast.get j +
+      (δ' 0 * F.c0.cast.get j + δ' 1 * F.c1.cast.get j + δ' 2 * F.c2.cast.get j)) =
+    (fun j => (Tmul (V4.ins F.k (sgn F.s) c)).cast.get j +
+      (δ 0 * F.c0.cast.get j + δ 1 * F.c1.cast.get j + δ 2 * F.c2.cast.get j)) := by
+  funext j
+  have a1 : ((Tmul (V4.ins F.k (sgn F.s) c')).get j : ℝ) =
+      (((Tmul (V4.ins F.k (sgn F.s) (⟨0, 0, 0⟩ : V3 ℚ))).get j : ℚ) : ℝ) +
+      ((c'.x0 : ℝ) * (F.c0.get j : ℝ) + (c'.x1 : ℝ) * (F.c1.get j : ℝ) + (c'.x2 : ℝ) * (F.c2.get j : ℝ)) := by
+    rw [hF c' j]; push_cast; ring
+  have a2 : ((Tmul (V4.ins F.k (sgn F.s) c)).get j : ℝ) =
+      (((Tmul (V4.ins F.k (sgn F.s) (⟨0, 0, 0⟩ : V3 ℚ))).get j : ℚ) : ℝ) +
+      ((c.x0 : ℝ) * (F.c0.get j : ℝ) + (c.x1 : ℝ) * (F.c1.get j : ℝ) + (c.x2 : ℝ) * (F.c2.get j : ℝ)) := by
+    rw [hF c j]; push_cast; ring
+  simp only [V4.cast_get]
+  rw [a1, a2]
+  linear_combination (F.c0.get j : ℝ) * e0 + (F.c1.get j : ℝ) * e1 + (F.c2.get j : ℝ) * e2
+
+theorem treeOK_sound {D η : ℚ} (hη : 0 < η) (F : Facet ℚ) (hF : FacetAffine F) :
+    ∀ (t : CTree) (c σ : V3 ℚ), treeOK (vertArr D) η F c σ t = true →
+    ∀ δ : Fin 3 → ℝ, |δ 0| ≤ (σ.x0 : ℝ) → |δ 1| ≤ (σ.x1 : ℝ) → |δ 2| ≤ (σ.x2 : ℝ) →
+    DirGood (vertR (D : ℝ)) (fun j => (Tmul (V4.ins F.k (sgn F.s) c)).cast.get j +
+      (δ 0 * F.c0.cast.get j + δ 1 * F.c1.cast.get j + δ 2 * F.c2.cast.get j))
+  | .leaf m, c, σ, h, δ, h0, h1, h2 => leafOK_sound hη F c σ m h δ h0 h1 h2
+  | .node ax l r, c, σ, h, δ, h0, h1, h2 => by
+      simp only [treeOK, Bool.and_eq_true] at h
+      obtain ⟨hl, hr⟩ := h
+      have a0 := abs_le.mp h0
+      have a1 := abs_le.mp h1
+      have a2 := abs_le.mp h2
+      fin_cases ax
+      · by_cases hs : δ 0 ≤ 0
+        · have := treeOK_sound hη F hF l (cL 0 c σ) (sH 0 σ) hl ![δ 0 + σ.x0 / 2, δ 1, δ 2]
+            (by simp [sH]; rw [abs_le]; constructor <;> linarith) (by simpa [sH] using h1) (by simpa [sH] using h2)
+          rwa [dir_shift F hF c (cL 0 c σ) δ _ (by simp [cL] <;> ring) (by simp [cL]) (by simp [cL])] at this
+        · have := treeOK_sound hη F hF r (cR 0 c σ) (sH 0 σ) hr ![δ 0 - σ.x0 / 2, δ 1, δ 2]
+            (by simp [sH]; rw [abs_le]; constructor <;> linarith) (by simpa [sH] using h1) (by simpa [sH] using h2)
+          rwa [dir_shift F hF c (cR 0 c σ) δ _ (by simp [cR] <;> ring) (by simp [cR]) (by simp [cR])] at this
+      · by_cases hs : δ 1 ≤ 0
+        · have := treeOK_sound hη F hF l (cL 1 c σ) (sH 1 σ) hl ![δ 0, δ 1 + σ.x1 / 2, δ 2]
+            (by simpa [sH] using h0) (by simp [sH]; rw [abs_le]; constructor <;> linarith) (by simpa [sH] using h2)
+          rwa [dir_shift F hF c (cL 1 c σ) δ _ (by simp [cL]) (by simp [cL] <;> ring) (by simp [cL])] at this
+        · have := treeOK_sound hη F hF r (cR 1 c σ) (sH 1 σ) hr ![δ 0, δ 1 - σ.x1 / 2, δ 2]
+            (by simpa [sH] using h0) (by simp [sH]; rw [abs_le]; constructor <;> linarith) (by simpa [sH] using h2)
+          rwa [dir_shift F hF c (cR 1 c σ) δ _ (by simp [cR]) (by simp [cR] <;> ring) (by simp [cR])] at this
+      · by_cases hs : δ 2 ≤ 0
+        · have := treeOK_sound hη F hF l (cL 2 c σ) (sH 2 σ) hl ![δ 0, δ 1, δ 2 + σ.x2 / 2]
+            (by simpa [sH] using h0) (by simpa [sH] using h1) (by simp [sH]; rw [abs_le]; constructor <;> linarith)
+          rwa [dir_shift F hF c (cL 2 c σ) δ _ (by simp [cL]) (by simp [cL]) (by simp [cL] <;> ring)] at this
+        · have := treeOK_sound hη F hF r (cR 2 c σ) (sH 2 σ) hr ![δ 0, δ 1, δ 2 - σ.x2 / 2]
+            (by simpa [sH] using h0) (by simpa [sH] using h1) (by simp [sH]; rw [abs_le]; constructor <;> linarith)
+          rwa [dir_shift F hF c (cR 2 c σ) δ _ (by simp [cR]) (by simp [cR]) (by simp [cR] <;> ring)] at this
+
+/-- T = I − J/7 as a real matrix. -/
+noncomputable def Tmat : Matrix (Fin 4) (Fin 4) ℝ := Matrix.of fun i j => (if i = j then 1 else 0) - 1 / 7
+
+theorem Tmat_surj : Function.Surjective Tmat.mulVec := by
+  intro y
+  refine ⟨fun j => y j + (y 0 + y 1 + y 2 + y 3) / 3, ?_⟩
+  funext i
+  fin_cases i <;> simp [Tmat, Matrix.mulVec, dotProduct, Fin.sum_univ_four] <;> ring
+
+theorem dir_eq (k : Fin 4) (s : Bool) (u : Fin 4 → ℝ) (hk : u k = if s then 1 else -1) :
+    Tmat.mulVec u = fun j => (Tmul (V4.ins (mkFacet k s : Facet ℚ).k (sgn (mkFacet k s : Facet ℚ).s) ⟨0, 0, 0⟩)).cast.get j +
+      (u (k.succAbove 0) * (mkFacet k s : Facet ℚ).c0.cast.get j + u (k.succAbove 1) * (mkFacet k s : Facet ℚ).c1.cast.get j +
+        u (k.succAbove 2) * (mkFacet k s : Facet ℚ).c2.cast.get j) := by
+  funext j
+  fin_cases k <;> fin_cases j <;> cases s <;>
+    simp [Tmat, Matrix.mulVec, dotProduct, Fin.sum_univ_four, mkFacet, Tmul, V4.ins, V4.cast, V4.get, Tcol,
+      V4.ofFn, V4.sum, sgn, Fin.succAbove] at hk ⊢ <;> rw [hk] <;> ring
+
+theorem certOK_sound {D η : ℚ} (hη : 0 < η) (ts : Fin 8 → CTree) (h : certOK D η ts = true) :
+    ∀ u : Fin 4 → ℝ, (∀ j, |u j| ≤ 1) → (∃ k, |u k| = 1) → DirGood (vertR (D : ℝ)) (Tmat.mulVec u) := by
+  intro u hu ⟨k, hk⟩
+  simp only [certOK, List.all_eq_true, List.mem_finRange, true_implies] at h
+  have hb : ∀ i : Fin 3, |u (k.succAbove i)| ≤ (((1 : ℚ)) : ℝ) := fun i => by simpa using hu _
+  rcases (abs_eq zero_le_one).mp hk with hp | hm
+  · have hf := h ⟨2 * k.val, by omega⟩
+    have hfk : facetK ⟨2 * k.val, by omega⟩ = k := by ext; simp [facetK]
+    have hfs : facetS ⟨2 * k.val, by omega⟩ = true := by simp [facetS]
+    rw [hfk, hfs] at hf
+    have := treeOK_sound hη (mkFacet k true) (mkFacet_affine k true) _ ⟨0, 0, 0⟩ ⟨1, 1, 1⟩ hf
+      (fun i => u (k.succAbove i)) (hb 0) (hb 1) (hb 2)
+    rw [dir_eq k true u (by simpa using hp)]
+    simpa using this
+  · have hf := h ⟨2 * k.val + 1, by omega⟩
+    have hfk : facetK ⟨2 * k.val + 1, by omega⟩ = k := by ext; simp [facetK]; omega
+    have hfs : facetS ⟨2 * k.val + 1, by omega⟩ = false := by simp [facetS]
+    rw [hfk, hfs] at hf
+    have := treeOK_sound hη (mkFacet k false) (mkFacet_affine k false) _ ⟨0, 0, 0⟩ ⟨1, 1, 1⟩ hf
+      (fun i => u (k.succAbove i)) (hb 0) (hb 1) (hb 2)
+    rw [dir_eq k false u (by simpa using hm)]
+    simpa using this
+
+end P7Chk

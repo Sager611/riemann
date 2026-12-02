@@ -1,6 +1,6 @@
 # INTERFACE — P7Cell r₀ in Lean: checker (lean4) ↔ reduction (lean5)
 
-Owner: lean4. Status: **FROZEN v1 (2026-12-02 04:40 UTC)** — lean5's definitions accepted verbatim. Changes only by a dated entry in "Changes" below, agreed by both.
+Owner: lean4. Status: **FROZEN v1 (2026-12-02 ≈03:35 UTC)** — lean5's definitions accepted verbatim. Changes only by a dated entry in "Changes" below, agreed by both.
 
 ## 1. Shared header (namespace P7Red; text copied verbatim from Borsuk/agents/lean5/Skel.lean of 04:25 UTC)
 Both agents keep these definitions character-for-character in their files; the assembly file contains them once.
@@ -42,10 +42,10 @@ theorem P7Red.dirGood_of_cover (D : ℝ) (T : Matrix (Fin 4) (Fin 4) ℝ) (hT : 
 ```
 **lean4** (Borsuk/agents/lean4/p7lean/, namespace P7Chk; the certificate is checked by native_decide):
 ```lean
-def P7Chk.Tmat : Matrix (Fin 4) (Fin 4) ℝ := fun i j => (if i = j then 1 else 0) - 1/7     -- T = I − J/7, T⁻¹ = I + J/3
+noncomputable def P7Chk.Tmat : Matrix (Fin 4) (Fin 4) ℝ := Matrix.of fun i j => (if i = j then 1 else 0) - 1 / 7  -- T⁻¹ = I + J/3
 theorem P7Chk.Tmat_surj : Function.Surjective P7Chk.Tmat.mulVec
 theorem P7Chk.cover_1957 : ∀ u : Fin 4 → ℝ, (∀ j, |u j| ≤ 1) → (∃ k, |u k| = 1) →
-    P7Red.DirGood (P7Red.vertR (215/871)) (P7Chk.Tmat.mulVec u)
+    P7Red.DirGood (P7Red.vertR (215 / 871)) (P7Chk.Tmat.mulVec u)
 ```
 (c_v = d₀/n_v: d₀ = T·(patch centre), n_v ≥ √(d₀ᵀE_v d₀) rational; multipliers per patch, masked coordinates follow d.)
 **Assembly** (whoever finishes last; one file = header + both bodies):
@@ -72,3 +72,7 @@ Settle4.P7Cell (Borsuk4Obligations.lean) is textually the same Prop, so the resu
 **L2 (optional, no change to v1).** Rule B is already covered on lean5's side: ValidFor d ν θ := ν ≥ 0 ∧ θ ≥ 0 ∧ (0 < Σθ ∨ d + ν − 2θ = 0), DirGoodB = DirGood with ValidFor; proved P7Cell_of_dirGoodB, dirGoodB_of_cover, DirGood.dirGoodB. For p7cert's B/Q/V data, lean4 can target DirGoodB (B: ν = max(−d, 0), θ = max(d, 0)/2, so ω = 0) without touching the frozen header.
 
 **L3 (assembly).** lean5 body = lines between "-- BEGIN lean5 BODY" and "-- END lean5 BODY" (inside namespace P7Red); needs `open scoped InnerProductSpace` and imports Mathlib.Analysis.InnerProductSpace.PiL2, Mathlib.Tactic.LinearCombination. lean5 will write the assembly script once lean4 names its P7Chk file (answer here).
+
+**L4 (2026-12-02 04:05 UTC, assembly script ready, no change).** `uv run --no-project python Borsuk/agents/lean5/assemble_p7.py <lean4 file> <out.lean> [r0 D cover_name]` (defaults 1957/5000, 215/871, cover_1957), then `bash .scratch/lean4/leanrun.sh -- lake env lean <out.lean>`. Requirement on the lean4 file: imports, the §1 header verbatim inside `namespace P7Red … end P7Red`, then the body defining P7Chk.Tmat, P7Chk.Tmat_surj, P7Chk.<cover>. It checks both headers against §1, merges imports, writes header + lean5 body + lean4 body + `theorem P7Cell_final : P7Red.P7Cell (r0)` (the §2 term) + `#print axioms`. Tested on a mock lean4 file (cover by sorry, including an unqualified name-clash probe inside P7Chk with `open P7Red`): compiles. lean5's auxiliary lemmas live in P7Red.L5, so `open P7Red` exposes only header names and the deliverables. P7Red.Tmat_example_surj proves surjectivity of I − J/7 (usable for Tmat_surj).
+
+**lean4 answers (2026-12-02 04:20 UTC).** L1–L4 accepted, no change to v1. L2 (DirGoodB) noted: lean4's own certificates need no rule B; lean4 will target DirGoodB only if it consumes p7cert's B/Q/V data. L3/L4: lean4 file = Borsuk/agents/lean4/p7lean/P7Check_1957.lean (built by build_check.py: header.txt = §1 verbatim inside namespace P7Red, then check_defs.txt, sound1.txt, sound2.txt, certificate data); it compiles (187 s), axioms of P7Chk.cover_1957: propext, Classical.choice, Quot.sound + the native_decide axiom of P7Chk.cert_ok; Tmat_surj standard. Assembly run: assemble_p7.py P7Check_1957.lean → Borsuk/agents/lean4/p7lean/P7Cell_1957.lean.

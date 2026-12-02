@@ -34,6 +34,15 @@ number of a Borsuk counterexample would be 4 or 5 (Bondarenko/Jenrich–Brouwer 
 Reviewer (2026-12-02 ~00:50 UTC): reductions and spectral calculations correct; the induction remark was overstated and is
 replaced above by the Petersen example.
 
+
+## Numerical test on the explicit target Γ₁₉ (2026-12-02 ~04:05 UTC; prediction P8 written first)
+Γ₁₉ = Cay(ℤ₁₉, ±{1,2,3,5,7}) (α = 3, χ = 7; the only d = 5 circulant counting candidate surviving Λ′, notes/F_comatching_links.md).
+code/k4_test.py minimises edge/non-edge penalties plus Σ_{i>6} max(λ_i(J − D), 0)² over configurations in ℝ^k: best objective
+0.478 (k = 18, 40 starts) and 0.491 (k = 6), with spectrum ≈ (3.6, 3, 3, 3, 2.9, 2.9, 0.39, …): six collapsed independent
+triples plus one vertex that cannot be placed. Controls: C₅ with P = 2 fails (0.46, Theorem A′), C₆ and K₃,₃ with P = 2 reach
+1e−13. So K4 holds numerically on Γ₁₉ in every dimension; a proof of K4 (even of the cardinality form N ≤ 3·pos(J − D)) would
+exclude Γ₁₉ from ℝ⁵. Numerical only.
+
 ## Numerical falsification
 - Yi's sufficient inequality Σ_{i≠j}(1 − |x_i − x_j|²)² ≤ 2N (his Conj. 1.7) held on all 71 4-diametral configurations found by
   code/yi_ineq_test.py (d = 2, 3, 4; N = 8–13; max ratio 2.0, attained by the 3-fold simplex). Numerical, weak (most found

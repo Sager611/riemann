@@ -123,4 +123,4 @@ if __name__ == '__main__':
         if N % 500 == 0: np.save(outp + '_S.npy', S[:N])
     out = {'body': spec, 'r': r, 't': t, 'result': res, 'N': N, 'farE': nE, 'sec': round(time.time() - t0, 1)}
     print(json.dumps(out), flush=True); np.save(outp + '_S.npy', S[:N])
-    if res == 'STALL': np.save(outp + '_col.npy', col)
+    if res in ('STALL', 'MAXPTS') and col is not None: np.save(outp + '_col.npy', col)

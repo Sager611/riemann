@@ -82,12 +82,14 @@ def violations(Hadj, Eset, limit):
                     if len(ec) > len(comp): out.append(wit(sorted(comp), ec)); break
             elif s == 3:
                 Ls = sorted(L); found = False
-                # dense subsets (small sizes first)
-                for r in range(2, min(len(Ls), 9) + 1):
-                    for Y in itertools.combinations(Ls, r):
-                        Ys = set(Y); ey = [(a, b) for a, b in EL if a in Ys and b in Ys]
-                        if len(ey) >= 2 * r - 1: out.append(wit(list(Y), ey[:2 * r - 1])); found = True; break
-                    if found: break
+                li = {v: i for i, v in enumerate(Ls)}
+                a_ = [0] * len(Ls)
+                for x, y in EL: a_[li[x]] |= 1 << li[y]; a_[li[y]] |= 1 << li[x]
+                Ym = sparse22_violation(a_)
+                if Ym is not None:
+                    Y = [Ls[i] for i in range(len(Ls)) if Ym >> i & 1]; Ys = set(Y)
+                    ey = [(a, b) for a, b in EL if a in Ys and b in Ys]
+                    out.append(wit(Y, ey[:2 * len(Y) - 1])); found = True
                 if not found:
                     for r1 in (3, 5, 7):
                         for Y in itertools.combinations(Ls, r1):
@@ -100,6 +102,41 @@ def violations(Hadj, Eset, limit):
                         if found: break
             if len(out) >= limit: return out
     return out
+def sparse22_violation(a):
+    """(2,2)-pebble game: returns a vertex mask Y with |E(Y)| > 2|Y| - 2, or None if every subset is (2,2)-sparse."""
+    m = len(a); peb = [2] * m; out = [set() for _ in range(m)]          # directed pebble-covered edges u -> w
+    def find_pebble(start, avoid):
+        # DFS from start along directed edges to a vertex (not in avoid) with a free pebble; reverse path; return True
+        prev = {start: None}; stack = [start]
+        while stack:
+            x = stack.pop()
+            if x != start and x not in avoid and peb[x] > 0:
+                peb[x] -= 1; y = x
+                while prev[y] is not None:
+                    p_ = prev[y]; out[p_].discard(y); out[y].add(p_); y = p_
+                peb[start] += 1; return True
+            for y in out[x]:
+                if y not in prev: prev[y] = x; stack.append(y)
+        return False
+    def reach(u, v):
+        seen = {u, v}; stack = [u, v]
+        while stack:
+            x = stack.pop()
+            for y in out[x]:
+                if y not in seen: seen.add(y); stack.append(y)
+        return seen
+    for u in range(m):
+        for v in range(u + 1, m):
+            if not (a[u] >> v & 1): continue
+            while peb[u] + peb[v] < 3:
+                if peb[u] < 2 and find_pebble(u, {v}): continue
+                if peb[v] < 2 and find_pebble(v, {u}): continue
+                if peb[u] + peb[v] < 3:
+                    R = reach(u, v); return sum(1 << x for x in R)
+            if peb[u] > 0: peb[u] -= 1; out[u].add(v)
+            else: peb[v] -= 1; out[v].add(u)
+    return None
+
 from collections import deque
 def odd_cyc(Lset, Hadj):
     col = {}; par = {}
@@ -139,6 +176,8 @@ while it < MAXIT:
     Hadj = [set() for _ in range(NV)]
     for a, b in Eset: Hadj[a].add(b); Hadj[b].add(a)
     vs = violations(Hadj, Eset, 25)
+    if it % 10 == 0:
+        print(json.dumps({'it': it, 'clauses': nclauses, 'edges': len(Eset), 'viol': len(vs), 'sec': round(time.time() - t0, 1)}), flush=True)
     if vs:
         for w in vs: add([(-1, e) for _, e in w])
         continue
@@ -148,5 +187,3 @@ while it < MAXIT:
         print(json.dumps({k: msg[k] for k in ('result', 'iterations')})); fo.write(json.dumps(msg) + '\n'); break
     mono = [(1, e) for e in EB if c[e[0]] == c[e[1]]]
     add(mono)
-    if it % 50 == 0:
-        print(json.dumps({'it': it, 'clauses': nclauses, 'edges': len(Eset), 'sec': round(time.time() - t0, 1)}), flush=True)

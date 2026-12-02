@@ -57,6 +57,17 @@ transitively on V since ⟨d, d'⟩ = −2/3; the stabiliser of (d, d') is SO(2)
 Preimages of H⁵-null sets under a submersion between manifolds are Haar-null (local product coordinates + Fubini).
 So B = ⋃_e Φ_e⁻¹(P) is Haar-null and some Q ∉ B exists. For this Q no closed cone contains a unit pair; L0. ∎
 (The same argument shows: for every compact K with r = 3/10, Haar-almost every rotation works.)
+Elementary proof (no measure theory; Lean target lean/EndpointT.lean). Let T be the set of 5-tuples w ∈ E⁵ with the regular
+simplex Gram matrix (closed in E⁵, complete, hence a Baire space). For a Petersen edge e = ({a,b},{c,d}) (disjoint 2-subsets
+of {0..4}) put B_e := {w ∈ T : c − (w_a + w_b)/√5 ∈ K and c − (w_c + w_d)/√5 ∈ K} (closed). By L2 (equality, t = R, so
+x − c = R·d_ab = −(w_a + w_b)/√5) every fan w with a unit pair in one closed cone lies in some B_e. If every w were bad,
+T = ⋃_e B_e (15 closed sets) and by Baire some B_e contains a relatively open U ∋ w⁰. Let p = w⁰_a + w⁰_b, q = w⁰_c + w⁰_d
+(|p|² = |q|² = 3/2, ⟨p,q⟩ = −1) and ρ_t := refl_{q + tp} ∘ refl_q (refl_n v = v − 2⟨v,n⟩n/|n|²): a linear isometry,
+ρ_0 = id, continuous in t. Then ρ_t∘w⁰ ∈ U for small |t|, and ⟨p, ρ_t q⟩ = (−3/2 + 9t/2 − 3t²/2)/(3/2 − 2t + 3t²/2) < −1
+for t < 0, so the two points c − p/√5 (from w⁰ ∈ B_e) and c − ρ_t(q)/√5 (from ρ_t∘w⁰ ∈ B_e) of K are at distance
+|p − ρ_t q|/√5 > √(3 + 2)/√5 = 1: contradiction. Hence some fan has no unit pair in a closed cone. ∎
+(Also covers r < 3/10, where no cone contains a unit pair at all.)
+
 
 ## L5. Theorem E is finite-only — proved
 (a) A set K of diameter 1 is *complete* if K = ⋂_{x∈K} B̄(x, 1). Every compact K of diameter 1 lies in a complete K′
@@ -93,12 +104,13 @@ Review (fresh reviewer, ≈04:15 UTC): L6 NO GAPS (parenthetical corrected as ab
 If (P, y) is a unit pair of K ⊂ B̄(c, R) and ρ = |P − c| > 0, then v = P − y satisfies ⟨v, (P − c)/ρ⟩ ≥ (ρ² + 1 − r)/(2ρ).
 Proof: r ≥ |y − c|² = |P − c − v|² = ρ² − 2⟨P − c, v⟩ + 1. ∎
 For complete K (constant width 1, L6(a): N(P) = {P − y : y partner}) this gives N(P) ⊆ cap((P−c)/ρ, α(ρ)) with
-cos α(ρ) = (ρ² + 1 − r)/(2ρ); α is increasing on [1 − R, R] (derivative sign ρ² − 1 + r < 0), α(1 − R) = 0 (inner contacts are
-smooth), α(R) = α_R := arccos(1/(2R)): 24.09° (r = 3/10), 30° (1/3), 35.26° (3/8). So diam N(P) ≤ min(60°, 2α(ρ)): big
-normal cones occur only near the circumsphere, and a unit pair with two big cones is a far pair (|m − c|² near r − 1/4).
+cos α(ρ) = (ρ² + 1 − r)/(2ρ); for 1/2 ≤ R ≤ 1/√2 (our range) α is increasing on [1 − R, R] (derivative sign ρ² − 1 + r < 0;
+reviewer: monotonicity needs this radius restriction), α(1 − R) = 0 (inner contacts are smooth), α(R) = α_R := arccos(1/(2R)): 24.09° (r = 3/10), 30° (1/3), 35.26° (3/8). So diam N(P) ≤ min(60°, 2α(ρ)) and circumradius ρ(P) ≤ α(ρ): normal cones of circumradius ≥ β only occur at
+|P − c| ≥ α⁻¹(β), and |m − c|² = (|P − c|² + |P′ − c|²)/2 − 1/4 for a unit pair. (Reviewer 04:40: L8 NO GAPS after adding
+the radius restriction; "big" must be quantified as above.)
 Note 2α_R = 48.19° = 180° − arccos(−2/3) exactly at r = 3/10 (same threshold as Lemma A and N24).
 
-## L9. Normal-cone reformulation of Borsuk for complete bodies — proved
+## L9. Normal-cone reformulation of Borsuk for complete bodies — proved (reviewer 04:40: NO GAPS)
 For K of constant width 1 in ℝ⁴ (x(v) = unique support point in direction v; x(v) − x(−v) = v):
 K splits into 5 parts of diameter < 1 ⟺ S³ is covered by 5 closed sets G_i, each a union of normal cones (saturated:
 v ∈ G_i, x(v′) = x(v) ⇒ v′ ∈ G_i), with G_i ∩ (−G_i) = ∅.
@@ -109,6 +121,52 @@ covering; v, −v ∈ G_i would make x(v), x(−v) = x(v) − v a unit pair in C
 Reading: smooth parts of ∂K impose nothing (classes are points; v and −v lie in different simplex cells); all difficulty
 sits in the normal cones of vertices and ridges, which by L8 live near the circumsphere. Lemma A (radial labels), N24
 (normal labels) and the "pushed position" labels P + λN(P) (= ∂(K + λB)) are three ways of choosing the G_i.
+
+## L10. Theorem L (circumcentre labels) — proved (this agent; review pending)
+Let K ⊂ ℝ⁴ have constant width 1. For P ∈ ∂K let ρ(P) be the angular circumradius of its normal cone N(P) (diam N(P) ≤ 60°, L6(a), so
+ρ(P) ≤ arccos√(5/8) ≈ 37.76°, attained at the vertices of a completed regular simplex) and c_P its (unique) circumcentre. If every diametral pair (P, P′) satisfies
+  ρ(P) + ρ(P′) < Θ := 180° − arccos(−2/3) ≈ 48.19°,
+then K splits into 5 parts of diameter < 1 — using the cells of ANY rotation of the simplex fan.
+Labels. For 0 < s < 1 − R put L_s := ⋂_{x∈K} B̄(x, 1 − s) (= inner parallel body {z : B̄(z, s) ⊆ K}, convex, nonempty).
+For Q ∈ ∂K let p_s(Q) be the nearest point of L_s, t_s(Q) := |Q − p_s(Q)| ≥ s (B̄(p, s) ⊆ K for p ∈ L_s and Q ∈ ∂K), and
+ℓ_s(Q) := (Q − p_s(Q))/t_s(Q) ∈ S³. ℓ_s is continuous (p_s is 1-Lipschitz). Equivalently (t_s, ℓ_s) minimises t over
+{(t, u) : |Q − tu − x| ≤ 1 − s for all x ∈ K}.
+Step 1 (exact partners). If Q′ ∈ K, |Q − Q′| = 1, v := Q − Q′, then the constraint at x = Q′ reads
+⟨ℓ_s(Q), v⟩ ≥ τ(t_s(Q)), τ(t) := (2s − s² + t²)/(2t), which is decreasing on (0, √(2s − s²)).
+Step 2 (cap feasibility). Let c ∈ S³, 0 ≤ β < 90°, cos²β > 2s − s², s small enough that t̄ ≤ 1 − s, t̄ := cos β − √(cos²β − 2s + s²) (so τ(t̄) = cos β,
+t̄ < √(2s − s²)). If every x ∈ K with |Q − x| > 1 − s − t̄ has (Q − x)/|Q − x| ∈ cap(c, β), then (t̄, c) is feasible:
+for such x, d := |Q − x| ≤ 1 and d² − 2t̄ d⟨c, ŵ⟩ + t̄² ≤ d² − 2t̄ d cos β + t̄² ≤ max(1 − 2t̄cos β + t̄², t̄²) = (1 − s)²
+(convex in d, τ(t̄) = cos β, t̄ ≤ 1 − s); for the other x, (d + t̄)² ≤ (1 − s)². Hence t_s(Q) ≤ t̄, τ(t_s(Q)) ≥ cos β, and by
+Step 1: ∠(ℓ_s(Q), v) ≤ β for every exact partner direction v of Q. Moreover ℓ_s(Q) ∈ cap(c, β) (reviewer's repair): by KKT, Q − p_s(Q) is a positive combination of p_s(Q) − x over
+active x, hence (rearranging) ℓ_s(Q) is a positive combination of the vectors Q − x of active x; if t_s(Q) < t̄ the active x
+satisfy |Q − x| ≥ 1 − s − t_s > 1 − s − t̄, so their directions lie in the convex cap; if t_s = t̄, uniqueness of the
+projection gives ℓ_s(Q) = c.
+Step 3 (localisation). Fix P ∈ ∂K and η > 0 with ρ(P) + η < 90°. There are δ, s₀ > 0 such that for Q ∈ ∂K ∩ B(P, δ) and s < s₀ every x ∈ K with
+|Q − x| > 1 − s − t̄(s, ρ(P) + η) has (Q − x)/|Q − x| ∈ cap(c_P, ρ(P) + η). Otherwise take Q_n → P, s_n → 0, x_n with
+|Q_n − x_n| → 1 and directions outside the open cap; a limit x is a partner of P whose direction P − x ∈ N(P) ⊆ cap(c_P, ρ(P))
+lies outside the open cap of radius ρ(P) + η: impossible. With Step 2: ∠(ℓ_s(Q), v) ≤ ρ(P) + η for all exact partner
+directions v of Q.
+Step 4 (compactness). ρ is upper semicontinuous (N is), so max over the compact set of diametral pairs of ρ(P) + ρ(P′) is
+attained and ≤ Θ − 3η for some η > 0. If for every s some diametral pair (Q_s, Q′_s), v_s = Q_s − Q′_s, had
+∠(ℓ_s(Q_s), v_s) + ∠(ℓ_s(Q′_s), −v_s) ≥ Θ, a sequence s_n → 0 with (Q_n, Q′_n) → (P, P′) contradicts Step 3 at P and P′
+(sum ≤ ρ(P) + ρ(P′) + 2η < Θ). So for small s every diametral pair has ∠(ℓ_s(Q), ℓ_s(Q′)) ≥ 180° − (dev sum) > arccos(−2/3),
+the angular diameter of every closed simplex cell F_i: Q and Q′ never share a cell.
+Step 5. G_i := {v ∈ S³ : ℓ_s(x(v)) ∈ F_i} are closed, saturated, cover S³, and G_i ∩ −G_i = ∅; L9 (⇐). ∎
+Corollaries. (a) Hadwiger (smooth: ρ ≡ 0); N24 (ρ < 24.09° everywhere). (b) For complete K ⊂ B̄(c, R) with r < 3/10:
+ρ(P) ≤ α(|P − c|) ≤ α_R < 24.09° by L8, so K splits (low regime, complete case). (c) In the band: a complete K that does not split has a diametral pair with ρ(P) + ρ(P′) ≥ Θ; both endpoints are
+non-smooth points (vertices or ridge points — a geodesic arc of normals also has positive circumradius) with
+ρ ≥ Θ − α_R (≥ 12.9° at r = 3/8, 18.2° at 1/3, → 24.09° as r ↓ 3/10), lying in the outer shell α(|P − c|) ≥ Θ − α_R.
+Near r = 3/10 these are near-contacts with partners at nearly the maximal angle α_R from the radial direction on
+"opposite sides" (e.g. two antipodal points of the partner sphere S(c,R) ∩ S(P,1)): the spherical structure of D13.
+Refinement with rotation (sketch; reviewer: state for every diametral pair, ridges included): labels near P lie in
+cap(c_P, ρ(P) + η) ∩ cap(v, ρ(P) + η) for partner directions v; if some rotation has no closed cell meeting both lenses
+cap(c_P, ρ_P) ∩ cap(v, ρ_P) and cap(c_P′, ρ_P′) ∩ cap(−v, ρ_P′) for every diametral pair (P, P′), v = P − P′, then the same
+compactness argument splits K.
+Review (fresh reviewer 04:40): Steps 1, 3, 4, 5 and Corollaries (a), (b) NO GAPS; Step 2 parameter restrictions and KKT cap
+claim repaired as suggested; ρ ≤ 30° claim was false (fixed: ≤ 37.76°); Corollary (c) reworded (ridges).
+Novelty (scout): closest known results are Hadwiger 1945/46 (smooth bodies) and Dekster, "Borsuk's covering for blunt
+bodies", Arch. Math. 1988 (doi 10.1007/BF01194159; statement not accessible) and "belt of regular points" (Geom. Dedicata
+1993). Theorem L is likely a variant of Dekster's blunt-body theorem: do not claim novelty without his text.
 
 ## L7. Numerical calibration of fan rules (fanblock.py) — numerical
 Greedy adversary (SLSQP, analytic Jacobians), type-3 contacts at 0°/120°/240°, K ⊂ B(0,R) ∩ ⋂B(p_k,1), designated pairs

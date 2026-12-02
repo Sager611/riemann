@@ -54,7 +54,7 @@ theorem M4.cast_diag (M : M4 ℚ) : M.diag.cast = M.cast.diag := by
   simp [M4.diag, M4.cast, V4.cast]
 theorem maskV_cast (rad ν : V4 ℚ) : (maskV rad ν).cast = maskV rad.cast ν.cast := by
   simp only [maskV, V4.cast, V4.mk.injEq]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> split_ifs <;> simp_all [Rat.cast_le]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> split_ifs <;> simp_all [Rat.cast_le] <;> linarith
 
 theorem Qmul_cast (E : M4 ℚ) (P1 P2 : V4 ℚ) (Θ1 Θ2 : ℚ) (x : V4 ℚ) :
     (Qmul E P1 P2 Θ1 Θ2 x).cast = Qmul E.cast P1.cast P2.cast (Θ1 : ℝ) (Θ2 : ℝ) x.cast := by

@@ -12,7 +12,8 @@
 // Psi(s) = G(d) + G(-d) - N_s(d) is maximal at a vertex of the defect simplex conv{0, DMAX e_k} (contains all configurations
 // with r >= r0, Lemma S4).  In the direction patch, G is a convex quadratic in delta and -N <= tangent plane at the centre,
 // so the bound is maximal at a corner of the patch.  All accepted bounds use outward-rounded interval arithmetic.
-// Input (stdin): r0 DMAX C ZT minsig maxpatch verbose.  Output: summary per face and 'ALL OK' or 'FAIL'.
+// Input (stdin): r0 DMAX C ZT minsig maxpatch verbose [HLO HHI].  T4h: contacts in the hyperplane z = h, h in [HLO, HHI]
+// (constraints S0: h^2 + <g, eps> - g'E g - z^2 >= 0, S1..S4 with (z - h)^2); r0 then bounds the circumradius^2 of the q_a.  Output: summary per face and 'ALL OK' or 'FAIL'.
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -162,7 +163,7 @@ static int bound(const Vert *X, const Cand *Cd, const I *d, I dz, I *G) {
     I num = add(add(sub(wEw, mul(mk(2.0), mul(th0, we))), mul(mul(th0, th0), X->F)), mul(zeta, zeta));
     I q = dvd(num, mul(mk(4.0), Th));
     I lin = mk(0); for (int j = 0; j < 3; j++) if (!Cd->fz[j]) lin = add(lin, mul(d[j], X->eps[j])); lin = mul(lin, mk(0.5));
-    I hI = {HLO, HHI}; I h2 = mul(hI, hI); if (HLO <= 0 && HHI >= 0) h2.lo = 0;
+    I h2 = hull(mul(mk(HLO), mk(HLO)), mul(mk(HHI), mk(HHI)));   // G is affine increasing in h^2 here: max at an endpoint
     *G = add(add(add(q, lin), Kz), mul(th0, h2)); return isfinite(G->lo) && isfinite(G->hi); }
   I nu[3]; for (int j = 0; j < 3; j++) { nu[j] = Cd->fz[j] ? sub(mk(Cd->nu0[j]), sub(d[j], mk(Cd->d0[j]))) : mk(Cd->nu0[j]); if (!(nu[j].lo >= 0)) return 0; }
   I mut = mk(0), muc = mk(0);
@@ -177,15 +178,17 @@ static int bound(const Vert *X, const Cand *Cd, const I *d, I dz, I *G) {
   if (Cd->cell == 0) { zeta = add(sub(dz, mut), muc); Kz = sub(mul(mut, mk(ZT)), mul(muc, mk(C_))); }
   else { zeta = sub(dz, muc); Kz = mul(muc, mk(C_)); }
   I th0 = mk(Cd->th[0]);
-  I hI = {HLO, HHI}; I h2 = mul(hI, hI); if (HLO <= 0 && HHI >= 0) h2.lo = 0;
   I Thp = add(add(mk(Cd->th[1]), mk(Cd->th[2])), add(mk(Cd->th[3]), mk(Cd->th[4])));
-  zeta = add(zeta, mul(mk(2.0), mul(hI, Thp)));
-  I num = add(add(sub(wEw, mul(mk(2.0), mul(th0, we))), mul(mul(th0, th0), X->F)), mul(zeta, zeta));
-  I q = dvd(num, mul(mk(4.0), Th));
+  I base = add(sub(wEw, mul(mk(2.0), mul(th0, we))), mul(mul(th0, th0), X->F));
   I lin = mk(0); for (int j = 0; j < 3; j++) lin = add(lin, mul(add(d[j], nu[j]), X->eps[j])); lin = mul(lin, mk(0.5));
   I cst = mk(Cd->th[1]); for (int j = 0; j < 3; j++) cst = add(cst, mul(mk(Cd->th[j+2]), sub(mk(1.0), X->eps[j])));
-  I hterm = mul(h2, sub(th0, Thp));
-  *G = add(add(add(add(q, lin), cst), Kz), hterm); return isfinite(G->lo) && isfinite(G->hi);
+  // h enters as (zeta + 2 h Theta')^2/(4 Theta) + h^2 (th0 - Theta'): convex in h (coefficient th0^2/Theta >= 0), so the max over
+  // h in [HLO, HHI] is attained at an endpoint: evaluate both endpoints and take the hull.
+  double he[2] = {HLO, HHI}; I Ge[2];
+  for (int e = 0; e < 2; e++) { I hI = mk(he[e]); I ze = add(zeta, mul(mk(2.0), mul(hI, Thp)));
+    I q = dvd(add(base, mul(ze, ze)), mul(mk(4.0), Th)); I hterm = mul(mul(hI, hI), sub(th0, Thp));
+    Ge[e] = add(add(add(add(q, lin), cst), Kz), hterm); }
+  *G = hull(Ge[0], Ge[1]); return isfinite(G->lo) && isfinite(G->hi);
 }
 static double T3[3][3];  // direction map for d: d = T3 v[0..2], dz = v[3]
 static long NPATCH = 0, NFAIL = 0; static int VERB = 0; static double MINSIG = 1e-3; static long MAXPATCH = 1000000;

@@ -1,5 +1,5 @@
-# lake env lean Borsuk/agents/lean5/P7Red.lean (2026-12-02 03:57 UTC, Lean v4.35.0-rc2, Mathlib 065356127b), 45 s, peak 2.7 GB; no warnings, no sorry
-# shared header = INTERFACE.md §1 (FROZEN v1) character-for-character (checked by script); deliverable signatures = INTERFACE §2
+# lake env lean Borsuk/agents/lean5/P7Red.lean (2026-12-02 04:05 UTC, Lean v4.35.0-rc2, Mathlib 065356127b), 64 s, peak 2.7 GB; no warnings, no sorry
+# shared header = INTERFACE.md §1 (FROZEN v1) character-for-character (script check); deliverable signatures = INTERFACE §2
 'P7Red.P7Cell_of_dirGood' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P7Red.dirGood_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P7Red.P7Cell_of_dirGoodB' depends on axioms: [propext, Classical.choice, Quot.sound]

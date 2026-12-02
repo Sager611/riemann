@@ -61,8 +61,20 @@ for k, (h, c, res) in sorted(fam.items(), key=lambda kv: -kv[1][0]):
     P('- %s: %.1f CPU-h, %d lenses, %s' % (k, h, c, dict(res)))
 P('- (earlier local CEGAR/SAT/tabu work, R001-R057, is not in these logs; it ran on the 10-CPU Mac for ~3 days)')
 P('')
-P('## Exploration tree (Borsuk/TREE.md, verbatim)')
-out.append(open(B + 'TREE.md').read())
+P('')
+P('## Active Orca agents (parallel tree search since 2026-12-01 21:56 UTC; brief title + STATUS.md head)')
+for a in sorted(glob.glob(B + 'agents/*/BRIEF.md')):
+    name = a.split('/')[-2]; title = open(a).readline().strip()
+    st_ = open(B + 'agents/%s/STATUS.md' % name).read().split(chr(10)) if os.path.exists(B + 'agents/%s/STATUS.md' % name) else ['(no STATUS)']
+    P('- **%s** — %s' % (name, title.lstrip('# ')))
+    for l in st_[:8]:
+        if l.strip(): P('    ' + l[:260])
+P('')
+P('## Dependency ledger for n = 4 (Borsuk/LEDGER.md, verbatim)')
+out.append(open(B + 'LEDGER.md').read())
+P('')
+P('## Exploration tree (Borsuk/TREE.md node rows; round index omitted)')
+out.extend([l for l in open(B + 'TREE.md').read().split(chr(10)) if re.match(r'^\| [PDQ][0-9]+b? \|', l) or l.startswith('#')])
 P('')
 P('## Barriers (Borsuk/NOGO.md, verbatim)')
 out.append(open(B + 'NOGO.md').read())
@@ -74,13 +86,5 @@ out.append(head.strip())
 dl = [l for l in dec.split(chr(10)) if l.startswith('- ')]
 P('Decisions total:', len(dl))
 out.extend(dl[-45:])
-P('')
-P('## Active Orca agents (parallel tree search since 2026-12-01 21:56 UTC; brief title + STATUS.md head)')
-for a in sorted(glob.glob(B + 'agents/*/BRIEF.md')):
-    name = a.split('/')[-2]; title = open(a).readline().strip()
-    st_ = open(B + 'agents/%s/STATUS.md' % name).read().split(chr(10)) if os.path.exists(B + 'agents/%s/STATUS.md' % name) else ['(no STATUS)']
-    P('- **%s** — %s' % (name, title.lstrip('# ')))
-    for l in st_[:14]:
-        if l.strip(): P('    ' + l[:300])
 open(B + '.scratch/review_digest.md', 'w').write(chr(10).join(out) + chr(10))
 print('digest chars', len(chr(10).join(out)), 'rounds', len(rounds))

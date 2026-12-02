@@ -24,3 +24,6 @@
 | H_0, H_5: zig-zag-free proper 7-colourings ⇒ coind B₀ ≤ 5 (Simonyi–Tardos); no homomorphism from SG(9,2) or G_9 into H_0..H_2 | n = 5 | certified (SAT, colourings re-checked) | zigzag.py, tight_cert.py | — |
 | Exact exclusions in ℝ⁶ by Λ′: 257/325 circulant counting candidates (41/50 classes); 9 surviving classes (N = 22, 23, 25) have w⁶ = 0 | n = 6 | certified (comatch_screen.py; independent check running) | Λ′ | out/cm_circ_d6.jsonl |
 | Target Γ: Γ₁₉ not a diameter subgraph in ℝ⁵ | n = 5 | open (passes T/SW, V+, A, Λ′; penalty ≥ 0.73) | — | notes/F_comatching_links.md |
+| Theorem W: 4-diametral sets (α ≤ 3, distinct points) have ≤ 24 / 29 / 55 / 85 points in ℝ⁴ / ℝ⁵ / ℝ⁶ / ℝ⁷ | d = 4–7 | proof written; fresh reviewer pending | Theorem A on non-neighbourhoods, Λ′ pair links, double counting | notes/G_window.md |
+| Circulant counting candidates inside the windows: d = 4: only Paley(17); d = 5: only Γ₁₉ after Λ′ (44 listed, none with N = 25–29); both pass all local, ϑ and SW conditions (barrier for local methods) | d = 4, 5 | certified (circ_screen.py fixed + rerun; comatch_screen; sw_index; theta LP) | — | notes/G_window.md, out/circ2_*.jsonl |
+| Target P: Paley(17) not a diameter subgraph in ℝ⁴ | d = 4 | open (penalty ≥ 1.43, no cyclic realisation) | — | notes/G_window.md |

@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-02 04:00
-Node: n = 4 middle band r ∈ [0.3, 0.38305) (Mid4 ∧ Mid5; crux + cex4 paired), Lean P7Cell (lean4 + p7cert); spherical window (115.61°, 131.81°) (sph); n = 5–7 graph barriers (graph); audit of P7 (simplex8)
+UTC: 2026-12-02 04:22
+Node: n = 4 open regimes (Borsuk/LEDGER.md): m = 3, r ∈ [0.3, 1/3] (crux + cex4, the crux); m = 4, r ∈ [0.3, 0.369) (crux3); m = 5, r ∈ [0.3, 0.3795) (p7cert). Lean P7Cell end to end (lean4 + lean5). n = 5–7 non-topological graph hedge (graph).
 Last round: R075 (T4; power cells to 0.3795; Lean P7 reduction half)
-Next: seven Orca agents until 2026-12-03 22:00 UTC (rules agents/COMMON.md, watchdog code/agent_watchdog.py): p7cert (P7 certified, box budget), crux + cex4 (paired on one n = 4 contact regime: rule versus obstruction), sph (capped, DONE ≈03:00), graph (non-topological, simplex-free critical graphs; rank feasibility), simplex8 (now auditor of the R070 barriers), lean4 (Lean proof of Lemma REG; n = 4 dependency map). AWS: borsuk-n8 box for agent jobs only. Review every 4 h (code/review_reminder.sh, wall-clock).
+Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): crux + cex4 (three-contact crux at r ≈ 1/3: X-dependent lemma vs exact adversary), crux3 (four contacts below 0.369), p7cert (five contacts below 0.3795, structural reduction), lean4 + lean5 (P7Cell in Lean, then lean5 DONE), graph (three named non-topological critical graphs). Orchestrator: integrate into rounds and LEDGER.md; review every 4 h (next ≈08:13 UTC); AWS box borsuk-n8 for agent jobs.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -57,3 +57,4 @@ Next: seven Orca agents until 2026-12-03 22:00 UTC (rules agents/COMMON.md, watc
 - 2026-12-02 00:19 Review reviews/2026-12-02_0015.md adopted. STOP: the E8 escalation lane (borsuk-long terminated; E8 lattice s = 24 and second shell at 120°/104.48° unfinished, all lenses so far NONE), compute expansions without a prediction and stopping trigger (rule added to agents/COMMON.md). Reassigned: simplex8 → auditor of the R070 barriers; crux + cex4 paired on one regime; graph → rank-feasibility; sph capped; p7cert box budget 10⁷. New agent lean4 (Lean proof of Lemma REG; dependency map for n = 4). The reminder now uses a wall-clock loop (macOS delayed sleep 14400 by 2 min).
 - 2026-12-02 02:33 sph DONE (tab closed); new agent crux3 on Mid4 (r ∈ [3/10, 3/8], ≤ 4 contacts), seeded with Theorem E (tightness). Heavy audit replays moved to AWS (local load 22).
 - 2026-12-02 03:17 simplex8 DONE (P7 audit: no gap, two independent implementations); tab closed. New agent lean5 (Lean reduction half of P7Cell; lean4 keeps the checker; interface agents/lean4/p7lean/INTERFACE.md).
+- 2026-12-02 04:22 Review reviews/2026-12-02_0420.md adopted: distinct deliverables per agent (crux + cex4 → m = 3 crux at r ≈ 1/3; crux3 → m = 4 below 0.369; p7cert → m = 5 below 0.3795, no more threshold polishing; lean5 → integrate P7Cell then DONE; graph → three named non-topological graphs). One dependency ledger Borsuk/LEDGER.md (CHANGE 4). Review digest: agents and ledger first, tree compressed (the reviewer's input was truncated).
