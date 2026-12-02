@@ -16,9 +16,13 @@ Shape n = (n_1, ..., n_k): n_1 = 0, non-decreasing, positive entries strictly in
   C  (level j >= 3) no A with A and C-A both faces          [needs 2 n_{j-1} >= n_j]
   S  (level j >= 3) strong heredity                          [needs 3 n_{j-1} >= 2 n_j]
   X  (level j >= 3, with C) exactly one of A, C-A is a face  [barrier strengthening]
+  T3 (level j >= 3) no three facets with union C             [needs 3 n_{j-1} >= 2 n_j]
+  T4 (level j >= 3) no four facets with union C              [needs 4 n_{j-1} >= 3 n_j]
+  (T_r: any r points of X_j have a common partner; C = T2.)
 Levels with all of n_1..n_j = 0 are discrete (all labels, no edges).
 Modes: W = F0-F3; N; NC = N + C where the dimension count allows; NCS = NC + S where allowed;
-MAX = NCS + X wherever C is imposed; U<flags> = flags at every level >= 3 (ignores counts).
+MAX = NCS + X wherever C is imposed; T = N + C + T3 + T4 where the counts allow (weak heredity);
+TX = T + X wherever C is imposed; U<flags> = flags at every level >= 3 (ignores counts).
 Every SAT model is re-checked by check_tree (independent of the encoder) before reporting.
 """
 from __future__ import annotations
@@ -59,6 +63,8 @@ class Flags:
     comp: frozenset[int]
     strong: frozenset[int]
     exact: frozenset[int]
+    t3: frozenset[int] = frozenset()
+    t4: frozenset[int] = frozenset()
 
 
 def flags_for(shape: tuple[int, ...], mode: str) -> Flags:
@@ -70,6 +76,11 @@ def flags_for(shape: tuple[int, ...], mode: str) -> Flags:
         return Flags("N" in f, allv if "C" in f else frozenset(), allv if "S" in f else frozenset(),
                      allv if "X" in f else frozenset())
     n = shape
+    if mode in ("T", "TX"):
+        comp = frozenset(j for j in lv if 2 * n[j - 2] >= n[j - 1])
+        t3 = frozenset(j for j in lv if 3 * n[j - 2] >= 2 * n[j - 1])
+        t4 = frozenset(j for j in lv if 4 * n[j - 2] >= 3 * n[j - 1])
+        return Flags(True, comp, frozenset(), comp if mode == "TX" else frozenset(), t3, t4)
     comp = frozenset(j for j in lv if 2 * n[j - 2] >= n[j - 1]) if mode in ("NC", "NCS", "MAX") else frozenset()
     strong = frozenset(j for j in comp if 3 * n[j - 2] >= 2 * n[j - 1]) if mode in ("NCS", "MAX") else frozenset()
     exact = comp if mode == "MAX" else frozenset()
@@ -160,6 +171,19 @@ def encode(enc: Enc, node: Node, shape: tuple[int, ...], fl: Flags) -> None:
                 enc.add(g, [-v[a], -v[b]])
                 if j in fl.exact:
                     enc.add(g, [v[a], v[b]])
+    if j in fl.t3 or j in fl.t4:
+        fs = [a for a in subs if popcount(a) == s]
+        for x1 in range(len(fs)):
+            for x2 in range(x1 + 1, len(fs)):
+                u2 = fs[x1] | fs[x2]
+                for x3 in range(x2 + 1, len(fs)):
+                    u3 = u2 | fs[x3]
+                    if j in fl.t3 and u3 == cm:
+                        enc.add(g, [-v[fs[x1]], -v[fs[x2]], -v[fs[x3]]])
+                    elif j in fl.t4 and popcount(cm & ~u3) <= s:
+                        for x4 in range(x3 + 1, len(fs)):
+                            if u3 | fs[x4] == cm:
+                                enc.add(g, [-v[fs[x1]], -v[fs[x2]], -v[fs[x3]], -v[fs[x4]]])
     if j >= 2:
         for i in subs:
             if popcount(i) != s:
@@ -216,11 +240,22 @@ def check_tree(node: Node, model: set[int], shape: tuple[int, ...], fl: Flags, p
         errs.append(f"{tag}: C fails")
     if j in fl.exact and any(a not in K and (cm & ~a) not in K for a in submasks(cm)):
         errs.append(f"{tag}: X fails")
+    for r, lvls in ((3, fl.t3), (4, fl.t4)):
+        if j in lvls and r_cover(facets, cm, r):
+            errs.append(f"{tag}: T{r} fails")
     if j >= 2:
         kids = dict(node.children)
         for f in facets:
             errs += check_tree(kids[f], model, shape, fl, K) if f in kids else [f"{tag}: facet without child"]
     return errs
+
+
+def r_cover(facets: list[int], cm: int, r: int) -> bool:
+    """True iff some r facets (repetition allowed) have union cm (checker side)."""
+    reach = {0}
+    for _ in range(r):
+        reach = reach | {u | f for u in reach for f in facets}
+    return cm in reach
 
 
 def valid(shape: tuple[int, ...]) -> bool:

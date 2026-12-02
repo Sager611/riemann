@@ -1,8 +1,11 @@
 """qbuild: exact (dyadic) slice polytope Q_j from a cover aggregate (agent dr5).  Rows over y = (s(10), r):
 integer facet directions (e_k; e_0 + e_k; e_k - e_0; e_k + e_l (1 <= k < l); all-ones) with dyadic upper bounds beta (rounded up, +1e-5),
 sum s >= D (as -sum s <= -D), bounds: s_01 in [T0, T1], 0 <= s_k <= 0.92 (k >= 1)... (dyadic), r in [3/8, rho] (rho dyadic, rounded up)."""
-import numpy as np
+import numpy as np, os
 from fractions import Fraction as Fr
+BAND = os.environ.get('DR5_BAND', 'A')
+RLO_EXACT = Fr(3, 8) if BAND == 'A' else Fr(50351, 135868) + Fr(1, 256)
+def rlo_dyadic(): return float(np.floor(float(RLO_EXACT) * 2**30) / 2**30) if BAND != 'A' else 0.375
 D_NUM, D_EXP = 813717991676, 40
 def int_dirs():
     E = np.eye(10, dtype=np.int64); C = [E[k] for k in range(10)]; nrm = [1.0] * 10
@@ -20,6 +23,7 @@ def build(T0, T1, agg, margin=1e-5):
     A = [np.r_[C[i].astype(float), 0.0] for i in range(len(C))]; bb = list(b)
     A.append(np.r_[-np.ones(10), 0.0]); bb.append(-D_NUM / 2.0**D_EXP)
     rho = float(up(float(agg['rmax']) + 1e-6))
-    bounds = [(float(T0), float(T1))] + [(0.0, 0.92)] * 9 + [(0.375, rho)]
+    bounds = [(float(T0), float(T1))] + [(0.0, 0.92)] * 9 + [(rlo_dyadic(), rho)]
     return {'A': np.array(A), 'b': np.array(bb), 'bounds': bounds, 'slice': (float(T0), float(T1))}
+
 

@@ -57,6 +57,14 @@ configuration in the regime; lower bounds need the whole space. THRESHOLDS STATE
   contacts, all pairwise distances ≤ 1, only the contacts on the sphere, far graph at T′ = 0.85 − 10⁻⁶ refuted by kissat + drat-trim).
   Next (stated before compute): push the uniform X-dependent bound — dcegar at t = 0.86, 0.87 (crux4, near-degenerate) and t = 0.88
   at the endpoint-side configurations regular r = 0.30 and short-edge r = 0.36. PREDICTION: UNSAT at 0.86 somewhere, nothing at 0.88.
+  CERTIFIED (2026-12-02 13:03 UTC; cert4u.py + independent cert4u_check.py, kissat + drat-trim VERIFIED twice): 238 exact points at crux4 and 160 at
+  the near-degenerate configuration (weights 0.323/0.333/0.333/0.0099), each a finite Open4-regime set (R² = 1/3, only the contacts
+  on the sphere, diam ≤ 1) with far graph at 0.849999 not 5-colourable ⇒ Θ2 DECIDED: Open4Fin(r₄, η) fails for η > 0.150001 (r₄ > 1/3).
+  CERTIFIED (2026-12-02 13:05 UTC): near-degenerate configuration, 312 exact points, far graph at 0.859999 not 5-colourable (both checks VERIFIED)
+  ⇒ Open4Fin(r₄, η) fails for η > 0.140001: UNIFORM MARGIN CEILING 14 % for any proof of Open4 via uniform margins.
+  numerical: near-degenerate UNSAT at 0.86 (certified above); crux4 STALL at 0.86, 0.87; r = 0.36 STALL at 0.88. Next (before
+  compute): ball-seeded dcegar (contacts + points of S(0,½) inside the contact balls — cex4's growing seed type) at crux4 and the
+  near-degenerate configuration, t = 0.88, 0.90. PREDICTION: UNSAT at 0.88 at the near-degenerate one (type-3-like), STALL at 0.90.
 - Θ3: the same for η = 10 % (t = 0.90). PREDICTION: NOT decided by the deadline (no admissible 6-chromatic structure beyond cliques
   is known; repair.py failed at 0.90).
 STOP: decide Θ1–Θ2 once each, record; no sweeps.

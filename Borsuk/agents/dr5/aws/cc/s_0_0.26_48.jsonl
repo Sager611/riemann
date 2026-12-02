@@ -43,3 +43,6 @@
 {"i": 90, "status": "ok", "worst_slack": -1.0004043579101563e-05, "ncuts": 1970, "t": 19.66}
 {"i": 91, "status": "ok", "worst_slack": -1.0004043579101563e-05, "ncuts": 737, "t": 5.17}
 {"i": 92, "status": "ok", "worst_slack": -1.0004043579101563e-05, "ncuts": 1929, "t": 16.86}
+{"i": 93, "status": "ok", "worst_slack": -1.0004043579101563e-05, "ncuts": 1968, "t": 18.35}
+{"i": 94, "status": "ok", "worst_slack": -1.0004043579101563e-05, "ncuts": 1398, "t": 12.29}
+{"i": 95, "status": "ok", "worst_slack": -1.0004043579101563e-05, "ncuts": 1794, "t": 16.48}

@@ -9,17 +9,16 @@ from dr5lib import D0P7
 a = sys.argv; T0, T1 = float(a[1]), float(a[2]); G = np.load(a[3]); NEXT, SEED, OUT = int(a[4]), int(a[5]), a[6]
 x0 = np.array([float(v) for v in a[7].split(',')]) if len(a) > 7 else np.array([0.25, 0.25, 0.0, 0.03, 0.0])
 DIRS = np.load('Borsuk/agents/dr5/out/dirs3.npy'); beta = G['beta']
-def buildQ(G, T0, T1):
-    A = [np.r_[d, 0.0] for d in DIRS]; b = list(beta + 1e-7)
-    A.append(np.r_[-np.ones(10), 0.0]); b.append(-D0P7)
-    bounds = [(0, 0.92)] * 10 + [(3/8, float(G['rmax']) + 1e-7)]; bounds[0] = (T0, T1)
-    return QPoly(np.array(A), np.array(b), bounds)
-Q = buildQ(G, T0, T1); Q.tighten(); rng = np.random.default_rng(SEED)
+import qbuild, os
+QD = qbuild.build(a[1], a[2], G)
+Q = QPoly(QD['A'], QD['b'], QD['bounds']); Q.tighten(); rng = np.random.default_rng(SEED)
 pts = []
 for t in range(NEXT):
     g = np.zeros(11); g[:10] = rng.normal(size=10) * (rng.uniform(size=10) < 0.6); v, y = Q.lpmax(0.0, g)
     if y is not None: pts.append(y[:10])
-S1 = np.load('Borsuk/agents/dr5/out/sorted_samples.npy'); S2 = np.load('Borsuk/agents/dr5/out/rr_sorted.npz')['S']; S = np.vstack([S1, S2])
+if os.environ.get('DR5_BAND', 'A') == 'A':
+    S1 = np.load('Borsuk/agents/dr5/out/sorted_samples.npy'); S2 = np.load('Borsuk/agents/dr5/out/rr_sorted.npz')['S']; S = np.vstack([S1, S2])
+else: S = np.load('Borsuk/agents/dr5/out/B_sorted.npy')
 samp = S[(S[:, 0] >= T0) & (S[:, 0] <= T1)]
 if len(samp) > 100: samp = samp[rng.choice(len(samp), 100, replace=False)]
 TEST = np.vstack([np.array(pts), samp]) if len(samp) else np.array(pts)
@@ -43,4 +42,5 @@ vals = F(res.x, True); n_ext = len(pts)
 out = {'slice': [T0, T1], 'n_ext': n_ext, 'n_samp': len(TEST) - n_ext, 'f_x0': round(f0, 5), 'f_best': round(float(res.fun), 5), 'x': np.round(res.x, 5).tolist(),
        'max_ext': round(float(vals[:n_ext].max()), 5), 'max_samp': round(float(vals[n_ext:].max()), 5) if len(TEST) > n_ext else None}
 print(json.dumps(out)); json.dump(out, open(OUT, 'w'))
+
 

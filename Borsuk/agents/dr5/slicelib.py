@@ -11,7 +11,10 @@ KI = {pr: k for k, pr in enumerate(PR)}
 def kk(i, j): return KI[(min(i, j), max(i, j))]
 NV = 36
 def zi(a, b): return 16 + 4 * a + (b - (b > a))
-LMIN, LMAX = 183 / 2000, 0.25
+import os
+BAND = os.environ.get('DR5_BAND', 'A')
+if BAND == 'A': LMIN, LMAX, RLO, RHI = 183 / 2000, 0.25, 3/8, 0.3795
+else: LMIN, LMAX, RLO, RHI = 2 / 27, 0.25, 50351 / 135868 + 1 / 256, 3/8     # band B: 0.374494.. <= r <= 3/8, Lemma R', Lemma P (b)
 def Gmat(v):
     s = v[:10]; r = v[10]; G = np.full((5, 5), r)
     for k, (a, b) in enumerate(PR): G[a, b] = G[b, a] = r - (1 - s[k]) / 2
@@ -40,9 +43,10 @@ def eta_rows(v, lamhi):
             rows.append((row, const - (1 / 16) ** 2 / lamhi[m] ** 2))
     return rows
 class Slice:
-    def __init__(s, sl, sh, R1=0.3795, D0=D0P7, label='sorted'):
-        """sl, sh: initial s bounds (10); lam bounds start at [LMIN, LMAX]."""
-        s.lo = np.r_[np.asarray(sl, float), 3/8, np.full(5, LMIN)]; s.hi = np.r_[np.asarray(sh, float), R1, np.full(5, LMAX)]
+    def __init__(s, sl, sh, R1=None, D0=D0P7, label='sorted'):
+        """sl, sh: initial s bounds (10); lam bounds start at [LMIN, LMAX]; r in [RLO, RHI] (band)."""
+        R1 = RHI if R1 is None else R1
+        s.lo = np.r_[np.asarray(sl, float), RLO, np.full(5, LMIN)]; s.hi = np.r_[np.asarray(sh, float), R1, np.full(5, LMAX)]
         s.D0 = D0; s.cuts = []; s.label = label   # persistent valid cuts (row, rhs)
     def mats(s):
         lo, hi = s.lo, s.hi; Aub = []; bub = []; Aeq = []; beq = []
@@ -101,5 +105,6 @@ class Slice:
                 s.hi[k] = min(s.hi[k], v1 + 1e-12); s.lo[k] = max(s.lo[k], -v2 - 1e-12)
             if np.max(np.abs(np.r_[s.lo[:16], s.hi[:16]] - old)) < 1e-5: break
         return True
+
 
 

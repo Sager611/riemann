@@ -1,0 +1,11 @@
+{"boxes": 200, "leaves": 97, "stack": 7, "sec": 8.1}
+{"boxes": 600, "leaves": 298, "stack": 5, "sec": 24.4}
+{"boxes": 1000, "leaves": 497, "stack": 7, "sec": 33.5}
+{"done": true, "boxes": 1059, "leaves": 530, "sec": 35.2}
+{"done": true, "boxes": 1149, "leaves": 575, "sec": 42.1}
+{"boxes": 200, "leaves": 96, "stack": 9, "sec": 6.6}
+{"boxes": 800, "leaves": 398, "stack": 5, "sec": 23.5}
+{"done": true, "boxes": 1101, "leaves": 551, "sec": 32.0}
+{"boxes": 800, "leaves": 396, "stack": 9, "sec": 32.3}
+{"done": true, "boxes": 1223, "leaves": 612, "sec": 46.0}
+ALLDONE

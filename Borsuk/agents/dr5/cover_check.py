@@ -10,7 +10,8 @@ sys.path.insert(0, 'Borsuk/agents/dr5')
 import qbuild
 from slicelib import PR, kk, NV, zi, Gmat, psd_row
 from covlib import face_qp
-LMIN = Fr(183, 2000); LMAX = Fr(1, 4); D = Fr(qbuild.D_NUM, 2 ** qbuild.D_EXP); R0 = Fr(3, 8); R1 = Fr(759, 2000); H2 = Fr(1, 256)
+import os
+LMIN = Fr(183, 2000) if os.environ.get('DR5_BAND', 'A') == 'A' else Fr(2, 27); LMAX = Fr(1, 4); D = Fr(qbuild.D_NUM, 2 ** qbuild.D_EXP); R0 = Fr(3, 8); R1 = Fr(759, 2000); H2 = Fr(1, 256)
 SMAX = Fr(92, 100)
 if __name__ == '__main__':
     T0s, T1s = sys.argv[1], sys.argv[2]; T0, T1 = Fr(T0s), Fr(T1s); G = np.load(sys.argv[3]); I0, I1 = int(sys.argv[4]), int(sys.argv[5]); OUT = sys.argv[6]
@@ -174,6 +175,7 @@ else:
             c = [Fr(0)] * NV; c[10] = Fr(1); st, val = solve(c, gen=True)
             if st == 'val' and val > RHO: status = 'FAIL rho'
         f.write(json.dumps({'i': bi, 'status': status, 'worst_slack': worst, 'nlp': nlp, 'ncuts': len(cuts), 't': round(time.time() - t0, 2)}) + '\n'); f.flush()
+
 
 
 

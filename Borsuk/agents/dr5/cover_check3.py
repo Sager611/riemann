@@ -8,7 +8,11 @@ sys.path.insert(0, 'Borsuk/agents/dr5')
 import qbuild
 from slicelib import PR, kk, NV, zi, Gmat
 from covlib import face_qp_exact as face_qp
-LMIN = Fr(183, 2000); LMAX = Fr(1, 4); D = Fr(qbuild.D_NUM, 2 ** qbuild.D_EXP); R0 = Fr(3, 8); R1 = Fr(759, 2000); H2 = Fr(1, 256); SMAX = Fr(92, 100)
+import os
+BAND = os.environ.get('DR5_BAND', 'A')
+if BAND == 'A': LMIN = Fr(183, 2000); R0 = Fr(3, 8); R1 = Fr(759, 2000)
+else: LMIN = Fr(2, 27); R0 = Fr(50351, 135868) + Fr(1, 256); R1 = Fr(3, 8)
+LMAX = Fr(1, 4); D = Fr(qbuild.D_NUM, 2 ** qbuild.D_EXP); H2 = Fr(1, 256); SMAX = Fr(92, 100)
 MC = []   # McCormick descriptors (a, b, type) in row order
 for a in range(5):
     for b in range(5):
@@ -142,7 +146,7 @@ if __name__ == '__main__':
     QD = qbuild.build(T0s, T1s, G); C_int, _ = qbuild.int_dirs()
     BETA = [Fr(float(v)) for v in QD['b'][:len(C_int)]]; RHO = Fr(QD['bounds'][10][1])
     import os, pickle
-    PK = 'Borsuk/agents/dr5/out/boxes_exact_128.pkl'
+    PK = 'Borsuk/agents/dr5/out/boxes_exact_128%s.pkl' % ('' if BAND == 'A' else '_B')
     if os.path.exists(PK): boxes = pickle.load(open(PK, 'rb'))
     else:
         from cover_check import boxes_exact
@@ -230,6 +234,7 @@ if __name__ == '__main__':
                 if st == 'val' and val > RHO: status = 'FAIL rho'
                 if st == 'fail': status = 'FAIL lp'
             f.write(json.dumps({'i': bi, 'status': status, 'worst_slack': worst, 'ncuts': len(X.cut_exact), 't': round(time.time() - t0, 2)}) + '\n'); f.flush()
+
 
 
 

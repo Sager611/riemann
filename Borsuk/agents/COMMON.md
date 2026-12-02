@@ -21,6 +21,7 @@ Adrian approved parallel agents for 48 h, until **2026-12-03 22:00 UTC**.
 - **Uniform margins** (review 2026-12-02_1218). A rule counts only with a margin proved on its full parameter space, including contact degenerations (weights → 0, contacts merging) and interval endpoints. Certifying isolated configurations is not progress on a row unless it decides a threshold stated in advance.
 - **Records.** Improve lower bounds (such as T*) only when they can cross a decision threshold named in advance.
 - **Scope words.** numerical = heuristic success or failure; certified = exact for one finite set or box; proved = universal theorem. "Dead" only within the exact proved scope; otherwise "parked" with a reopen trigger.
+- **Time estimates** (Adrian, 2 Dec 2026). Agents overestimate durations by about 100×. Never stop, defer or shrink work because of an estimated duration; run a short pilot and measure. Stop triggers count only on measured time or measured counts.
 - **Compact bridge.** Every result proved only for finite sets must state its bridge to bounded/compact sets (uniform margin, or crux's Theorems SR/FS: agents/crux/SR_note.md, FS_note.md) as an explicit open or closed obligation.
 - **Compute expansions.** Before any expansion (bigger pool, more boxes, longer run), write a falsifiable prediction and a stopping trigger in STATUS.md. Report certified gap reduction and reusable lemmas, not CPU-hours.
 - **Files over context.** Put long derivations into files in your directory.

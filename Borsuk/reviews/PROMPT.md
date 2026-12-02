@@ -10,6 +10,8 @@ Review questions:
    - STOP: at most 5 items.
    - START: at most 5 items.
    - CHANGE in process: at most 5 items.
-   - The top 3 concrete actions for the next 4 hours, with expected-value reasoning.
+   - The top 3 concrete actions, ranked by expected value.
+
+Give no time estimates and no plans for "the next X hours": agents overestimate durations by about 100×, so time-framed advice misleads. Rank by value only.
 
 Be blunt and skip the praise. At most 800 words. Use ranked lists and cite node IDs and round numbers.

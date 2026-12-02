@@ -1,0 +1,6 @@
+{"i": 768, "status": "ok", "worst_slack": -0.011279612996862939, "ncuts": 0, "t": 0.42}
+{"i": 769, "status": "ok", "worst_slack": -1.0039806365966797e-05, "ncuts": 577, "t": 4.35}
+{"i": 770, "status": "ok", "worst_slack": -1.0039806365966797e-05, "ncuts": 813, "t": 6.69}
+{"i": 771, "status": "ok", "worst_slack": -1.0039806365966797e-05, "ncuts": 731, "t": 5.78}
+{"i": 772, "status": "empty", "worst_slack": -1.0, "ncuts": 0, "t": 0.01}
+{"i": 773, "status": "ok", "worst_slack": -1.0039806365966797e-05, "ncuts": 693, "t": 5.41}

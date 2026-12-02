@@ -1,0 +1,15 @@
+confs/drq_0.3705_0.json 4 300
+confs/drq_0.3705_1.json 4 300
+confs/drq_0.3705_2.json 4 300
+confs/drq_0.371_0.json 4 300
+confs/drq_0.371_1.json 4 300
+confs/drq_0.371_2.json 4 300
+confs/drq_0.372_0.json 4 300
+confs/drq_0.372_1.json 4 300
+confs/drq_0.372_2.json 4 300
+confs/drq_0.373_0.json 4 300
+confs/drq_0.373_1.json 4 300
+confs/drq_0.373_2.json 4 300
+confs/drq_0.374_0.json 4 300
+confs/drq_0.374_1.json 4 300
+confs/drq_0.374_2.json 4 300

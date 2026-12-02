@@ -1,0 +1,1 @@
+cd Borsuk/agents/low5 && mkdir -p cert && bash run_jobs.sh jobs_powcert2.txt aws/powcert2.out 2 powcert5.py

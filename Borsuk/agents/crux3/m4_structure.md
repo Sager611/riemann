@@ -189,6 +189,23 @@ a uniform margin by compactness; Open4 alone does not).
   obstruction is global, not a small gadget; it has more over-unit pairs than band edges (64,717 vs 54,515), and moving its points
   until it is admissible (repair.py, L-BFGS penalty) fails at T = 0.95 (min band edge collapses to 0.31).
 
+## I. Uniform margins over the FULL Open4 parameter space (orchestrator review 1218)
+Target (Lean, lean/FiniteMargin.lean): Open4 r₄ ⟸ Open4Fin r₄ η for any η > 0, where Open4Fin quantifies over finite sets in the Open4
+regime (all configurations, degenerations and endpoints included). Upper bounds on a uniform margin are decided by ONE finite set in
+the regime; lower bounds need the whole space.
+- CERTIFIED ceiling (cert4u.py + cert4u_check.py; exact rationals; kissat + drat-trim VERIFIED twice):
+  · crux4 (regular contacts, r = 1/3): 238 points, far graph at 0.849999 not 5-colourable;
+  · near-degenerate configuration (crux triangle tilted 10⁻⁴°, fourth contact 10⁻²° from a vertex; weights 0.323/0.333/0.333/0.0099):
+    160 points at 0.849999 and 312 points at 0.859999.
+  Each set: R² = 1/3, four affinely independent contacts with positive weights, every other point strictly inside the ball (so no
+  3-contact representation), diameter ≤ 1. ⇒ Open4Fin(r₄, η) is FALSE for every r₄ > 1/3 and η > 0.140001: a uniform-margin proof
+  of Open4 must work with η ≤ 14 %. Found by cex4's diameter-constrained CEGAR (dcegar.py, X-dependent re-colouring) at t = 0.85, 0.86;
+  the near-type-3 degeneration is the hardest place found (crux4 STALLs at 0.86–0.87, r = 0.36 at 0.88).
+- Contrast (numerical): random near-complete crux4 bodies (≈ 34k points) are 5-colourable at 0.85 and 0.90, and a rotated simplex
+  fan from the centre already gives 0.834–0.848 on them (fanY.py): the ceiling is set by adversarial sets, not typical ones.
+- Fixed rules (per-configuration maps), uniform: Θ1 — crux's certified type-3 band obstruction transported into an exact
+  near-degenerate Open4 configuration (transport.py; certificate running) ⇒ uniform fixed-rule margin < 2.11 %.
+
 ## Reading
 - "Reduce m = 4 to other types": true at the level of rule shape, not as a black-box reduction. Good m = 4 partitions are face
   (type-3) partitions; the short-edge family is the h-deformation of the type-3 crux. Recommendation: formulate the type-3 rules

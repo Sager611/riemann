@@ -58,3 +58,10 @@ Pieces cover the range of n on Q_j, so every real configuration lies in some pie
 3/8 < r < 0.3795: every five-contact K in DR* splits into five parts of diameter < 1 by a power diagram of its contacts:
 Lemma Delta if sum s <= D, else (sorted labelling) the slice j of s_01, Lemma C and the 5 certified trees of slice j with rule W_j.
 No finite-to-compact bridge is needed (statement for compact K; each part strictly < 1).
+
+## 6. Reviews
+- 2026-12-02 ≈13:02 UTC, fresh pi reviewer: GAPS — only the quantification of V4 (holds on R', not on all of DR; METHOD restricted it already;
+  Lemma Delta covers the rest; "does not affect §5").  Wording fixed in §2.
+- 2026-12-02 ≈13:04 UTC, fresh pi reviewer, per point: (A) Lemma Delta OK, (B) V1-V7/McCormick OK, (C) Lemma L OK, (D) leaf argument OK,
+  (E) safe LP bound and phase-1 emptiness OK, (F) theorem logic OK (sorted lam_0 <= 1/5, so s_01 <= 1 - (5/16)^2 = 231/256 < 0.92).
+  **OVERALL NO GAPS.**
