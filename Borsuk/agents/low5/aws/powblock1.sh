@@ -1,0 +1,1 @@
+cd Borsuk/agents/low5 && gcc -O2 -shared -fPIC -o bin/libfastdiam.so fastdiam.c -lm; OMP_NUM_THREADS=1 $PY powblock2.py conf_bulk0333.json aws/powblock1.json 200 1 > aws/powblock1.out 2>&1

@@ -1,0 +1,59 @@
+# ExPowDR on DR* by slice polytopes and LP-method certificates (agent dr5)
+
+Labels: **proved** (argument below), **certified** (exact re-check of every LP bound, script), **numerical**.  Notation as in
+p7cert's LEAN_CERT.md / R5_reduction.md / DR_note.md.  Five-contact K: compact, diam K <= 1, minimal ball B(o, sqrt r),
+3/8 < r < 0.3795, contacts p_0..p_4 on the sphere, o = sum lam_a p_a (lam > 0), s_ab = 1 - |p_a - p_b|^2 >= 0, D_a = sum_b s_ab.
+DR*: lam_min > 183/2000, eta_m > H0(r) for all m, no certified T4h' instance applies directly (DR_note Result 2).
+
+## 1. Lemma Delta (proved; reading of the P7Pow(0.3795, 1/4) certificate)
+Let D = 813717991676/2^40 (= 0.7400766...; the D line of pow_cert_0.3795.txt).  For ANY five points p_0..p_4 in R^4 with
+s_ab >= 0 and sum_{a<b} s_ab <= D, the powd:1/4 power cells {x : |x-p_i|^2 - D_i/4 <= |x-p_j|^2 - D_j/4, |x-p_j| <= 1 for all j}
+have diameter < 1.
+*Proof.* LEAN_CERT S1-S11 with S2 replaced by the hypothesis sum s <= D: S2 is the only step that uses r >= r0 (it derives
+sum s <= D); S3 (barycentric beta in Delta(D)), S4 (E(s) = sum beta_v E(s_v) > 0: affine independence), S5-S11 use only s in Delta(D),
+the five points and the weights D_a/4 (affine in s).  The vertex set {0, D e_k} is invariant under relabelling, so the certificate for
+cell 0 covers every cell (as in P7Pow).  Every x in K lies in the cell of argmin_a(|x - p_a|^2 - D_a/4) and in all B(p_b, 1).  QED
+Hence a five-contact K with sum s <= D splits (any r).  Remaining region: **R' = DR* ∩ {sum s > D}.**
+
+## 2. Labelling and valid relations (proved)
+Label the contacts so that lam_0 <= lam_1 <= ... <= lam_4 (sorted labelling; ties arbitrary).  Variables y = (s, r).
+- (V1) sum_{b != a} lam_b s_ab + 2r + lam_a = 1 for every a (R5_reduction R0(a)).
+- (V2) sum lam = 1; 183/2000 <= lam_a (DR); lam_a <= 1 - 2r < 1/4 (V1, s >= 0).
+- (V3) 3/8 < r < 0.3795.  (V4) sum s > D (R').  (V5) s_ab <= 1 - (1/16)^2/min(lam_a, lam_b)^2: eta_m <= lam_m |p_m - p_k| for k != m and
+  eta_m > H0(r) > 1/16 for r > 3/8 (R5_reduction, Corollary M5: H0(3/8+) = 0.062528...).
+- (V6) PSD: v'G v >= 0 for every v in R^5, G_aa = r, G_ab = r - (1 - s_ab)/2 (G = Gram matrix of p_a - o).
+- (V7) eta cut: for m, T = {a != m}, mu in the simplex on T: sum_k mu_k q_mk - sum_{k<l} mu_k mu_l q_kl = |p_m - sum mu_k p_k|^2
+  >= dist(p_m, conv T)^2 = eta_m^2/lam_m^2 > (1/16)^2/lam_m^2   (q = 1 - s).
+- McCormick: z_ab := lam_b s_ab with lam_b in [l, u], s_ab in [sig, tau]: (lam_b - l)(s_ab - sig) >= 0, (u - lam_b)(tau - s_ab) >= 0,
+  (u - lam_b)(s_ab - sig) >= 0, (lam_b - l)(tau - s_ab) >= 0, each linear in (lam_b, s_ab, z_ab); then (V1) is linear in (s, r, lam, z).
+
+## 3. Cover lemma (certified by cover_check.py; float runs aws/cov7)
+Slices: s_01 in [t_j, t_{j+1}], t = 0, 0.26, 0.30, 0.34, ..., 0.78, 0.92 (15 slices; s_01 <= 0.92 by V5).
+Boxes: lam_0..lam_3 on the grid of width 1/128 (lam_a in [g, g + 1/128] ∩ [183/2000, 1/4], sorted), lam_4 in
+[max(1 - sum hi, lo_3, 183/2000), min(1 - sum lo, 1/4)]: every sorted lam with sum 1 lies in a box.
+For box B and slice j, P_{B,j} = {(s, r, lam, z) : V1 (McCormick), V2 with lam in B, V3 (closed), V4 (>= D), V5 (with hi), slice,
+V6/V7 cuts, verified OBBT bounds}.  Claim per (B, j): P_{B,j} empty, or every facet c.s <= beta_{j,c} and r <= rho_j hold on it.
+Each claim is an LP; it is accepted only after an exact safe dual bound (Neumaier-Shcherbina: for any y >= 0,
+max c.v <= y.b + sum_k max(e_k lo_k, e_k hi_k), e = c - A'y, computed in Fractions) and emptiness by a phase-1 LP with the same check.
+**Lemma C (cover).** Every K in R' (sorted labelling) with s_01 in slice j has (s, r) in Q_j := {slice, sum s >= D, 0 <= s <= 0.92,
+c.s <= beta_{j,c} (65 directions), 3/8 <= r <= rho_j}.
+
+## 4. Certificate lemma (LP method; certified by tree_check.py)
+Rule W_j(s) = W0 + Wm s (dyadic): heavy a in {2,3,4}: W_a = BH D_a; light a in {0,1}: W_a = BL (D_0 + D_1)/2 + GL D_a + KAP s_01 + K0.
+Cell i relabelled to 0 (perm [i, others]); E(s), eps(s), c_j(s) = (W_{p(j+1)} - W_{p(0)})/2 affine in s (LEAN_CERT S5).
+For a direction x and multipliers m = (nu, th, t00) >= 0, T' = sum th + t00 > 0, G(x; m; s) (LEAN_CERT S6) is affine in s.
+Leaf (centre v0, half-width h, corners u_c, x_c = T u_c, d0 = T v0), multipliers m_c^+, m_c^- per corner (rule M).
+Leaf claim per corner c and piece k: max over y in Q_j ∩ {rho_k^2 <= n(y) <= rho_{k+1}^2} of
+   G(x_c; m_c^+; y) + G(-x_c; m_c^-; y) - l_k(y)  <  0,
+where n(y) = d0'E(s)d0, delta(y) = d0'E(s)(x_c - d0), rho_k dyadic with [rho_0^2, rho_K^2] ⊇ range of n on the y-box of Q_j, and
+   l_k(y) = rho_k + (n - rho_k^2)/(rho_k + rho_{k+1}) + iota_k delta - dmax |1/rho - iota_k|_max,   iota_k = 2/(rho_k + rho_{k+1}),
+dmax >= |delta| on the y-box.  **Lemma L.** l_k(y) <= <d0, x_c>_E/|d0|_E = sqrt n + delta/sqrt n on the piece: secant of the concave
+sqrt on [rho_k^2, rho_{k+1}^2]; |delta/sqrt n - iota_k delta| <= dmax max_piece|n^-1/2 - iota_k| (monotone, endpoints).
+Then for every real configuration in Q_j: F_s(corner c) = G+ + G- - <d0,x_c>_E/|d0|_E < 0 at all 8 corners; by S9 (joint convexity of G in
+(x, m) for fixed s, multilinear weights) F_s < 0 on the whole patch; S10 (covering of the cube facets, SYM 1), S11 => diam(cell) < 1.
+Pieces cover the range of n on Q_j, so every real configuration lies in some piece.
+
+## 5. Theorem (target)
+3/8 < r < 0.3795: every five-contact K in DR* splits into five parts of diameter < 1 by a power diagram of its contacts:
+Lemma Delta if sum s <= D, else (sorted labelling) the slice j of s_01, Lemma C and the 5 certified trees of slice j with rule W_j.
+No finite-to-compact bridge is needed (statement for compact K; each part strictly < 1).

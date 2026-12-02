@@ -168,7 +168,7 @@ Novelty (scout): closest known results are Hadwiger 1945/46 (smooth bodies) and 
 bodies", Arch. Math. 1988 (doi 10.1007/BF01194159; statement not accessible) and "belt of regular points" (Geom. Dedicata
 1993). Theorem L is likely a variant of Dekster's blunt-body theorem: do not claim novelty without his text.
 
-## L11. Lemma Q4 — the simplex-over identity (four contacts; type-m version) — proved (this agent; reviewer pending)
+## L11. Lemma Q4 — the simplex-over identity (four contacts; type-m version) — proved (this agent; reviewer 2026-12-02 ≈10:40 UTC: CORRECT WITH MINOR FIXES, applied: ball hypothesis kept in (b)–(d))
 Setting: contacts q_1..q_m ∈ S(0, R) (r = R²) with 0 in their convex hull, W := span{q_i} (dim m − 1 for affinely independent
 contacts with 0 in the relative interior), Π := W^⊥. Write x = y + π with y ∈ W, π ∈ Π; μ(x) := barycentric coordinates of y
 w.r.t. q_1..q_m (Σ μ_i = 1, y = Σ μ_i q_i); δ(x) := r − |x|²; s_ij := 1 − |q_i − q_j|² (s_ii := 1).
@@ -181,8 +181,8 @@ So diametral pairs over T have ⟨π, π′⟩ ≤ 0 (m = 4: z z′ ≤ 0 — th
 K ∩ (T × [0, ∞)) and K ∩ (T × (−∞, 0]) have diameter ≤ max edge of the contact tetrahedron for every K ⊂ B̄(0, R).
 (c) Equality in (b) at distance 1 (m = 4, edges ≤ 1): needs δ = δ′ = 0, z z′ = 0 and μ_iμ′_j s_ij = 0 for all i, j; a point of
 S(0, R) ∩ H over T is a vertex, so one of the two points is a contact and the other a sphere point over its unit-edge star.
-(d) Regular contacts at r = 1/3 (s_ij = 1/9, i ≠ j): Σ μ_iμ′_j s_ij = 1/9 + (8/9)⟨μ, μ′⟩, so |x − x′|² ≤ 8/9 whenever ⟨μ, μ′⟩ ≥ 0
-and z z′ ≥ 0 — in particular on each of the 22 sign classes of (μ, z) (prism halves, 8 face-bulge halves μ_i < 0, 12 edge-bulge
+(d) Regular contacts at r = 1/3 (s_ij = 1/9, i ≠ j): Σ μ_iμ′_j s_ij = 1/9 + (8/9)⟨μ, μ′⟩, so |x − x′|² ≤ 8/9 whenever x, x′ ∈ B̄(0, R),
+⟨μ, μ′⟩ ≥ 0 and z z′ ≥ 0 (the ball is needed: x = e₄, x′ = 0 give 1) — in particular on each of the 22 sign classes of (μ, z) (prism halves, 8 face-bulge halves μ_i < 0, 12 edge-bulge
 halves μ_i, μ_j < 0; at most two coordinates are negative there). numerical (pieces4.py): every sign class has diameter exactly
 √(8/9); their conflict graph is dense (the six upper edge-bulge halves are pairwise > 1 apart somewhere: K6), so the bulges must
 be cut finer than sign classes.

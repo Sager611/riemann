@@ -1,0 +1,1 @@
+export CELLDIAM=Borsuk/agents/dr5/bin/celldiam_linux OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; bash Borsuk/agents/dr5/slice_pilot.sh 0.5 0.54; echo ALLDONE

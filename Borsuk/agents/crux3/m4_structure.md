@@ -144,6 +144,50 @@ K6 = (F0,1+, F1,2+, F2,0+) + (F1,3−, F2,1−, F3,2−) by 34 points (max dista
 X-dependent colouring) cannot split all admissible crux4 sets at either granularity: the colouring has to split classes point by
 point. Methodological note: random growth stalls where the targeted pattern search succeeds — test a quotient lemma against
 its critical patterns, not only by growth.
+**CERTIFIED (exact rationals; reviewer 2026-12-02 ≈10:40 UTC: refutation valid, matching claim needed a check — added):**
+cert/k6_exact.json (k6exact.py: strict-margin SLSQP solution, a′ = round(a, 10⁻¹²), b′ = a′ + exact rational unit vector by inverse
+stereographic projection) checked by k6check.py (Fractions): 4 contacts + 30 points in Ω, all distances ≤ 1, the unit graph is
+exactly 15 disjoint pairs (+ 4 isolated contacts), every point strictly inside exactly one class of both families (all μ_i ≠ 0, x4 ≠ 0,
+no ties, outside the caps), the six classes pairwise joined ⇒ Q(X) ⊇ K6 for the coarse (26) and refined (60) families. ⇒ SQ, SQ′ false.
+
+## H. Fixed rules = band colourings; UM test (2026-12-02 ≈10:20 UTC)
+Convention: a rule has margin η on X if all monochromatic distances are < 1 − η (strict). Reviewer 2026-12-02 ≈12:10 UTC: A (certificate
+logic) CORRECT WITH MINOR FIXES (endpoint convention — fixed here), B (anchors) GAP → repaired below, C (sphere reading) overclaimed →
+restricted below, D (Lean finite form) CORRECT WITH MINOR FIXES (a stronger sufficient target, not an equivalent; full Borsuk(4) gives
+a uniform margin by compactness; Open4 alone does not).
+- Fact (proved; reviewer ≈10:40 UTC CORRECT): every pair x, y ∈ Ω₄ with |x − y| ≤ 1 lies in the admissible set {q₁..q₄, x, y}. So
+  a FIXED map c : Ω₄ → {1..5} splits all admissible crux4 sets with margin η ⟺ c has no monochromatic pair at distance in
+  [1 − η, 1]. Pairs > 1 are free: C1 (T_d covers have a part of diameter ≥ 1.009) does not exclude fixed band rules, even T_d ones.
+  A finite S ⊂ Ω₄ whose band graph [T, 1] is not 5-colourable excludes every fixed rule with margin ≥ 1 − T.
+- CERTIFIED (cert4.py + independent cert4_check.py, kissat + drat-trim VERIFIED twice): 492 exact points, band [0.8999, 1] ⇒ no
+  fixed rule at crux4 has margin ≥ 10.01 %. Sharper band CEGAR running (AWS band4, T = 0.95–0.99).
+- UM (uniform margin, the compact-bridge form; proved bridge, reviewer CORRECT): ∃ η > 0, every finite admissible crux4 set has a
+  5-colouring with monochromatic distances ≤ 1 − η ⟹ every compact admissible set splits (ε-net, ε < η/2). numerical support:
+  greedy near-complete bodies (≈ 34k points) 5-colourable at 0.95–0.995; diameter-constrained CEGAR STALLs at 0.99 (5/5).
+- Relaxed covers (diameter form): b5dense UNSAT at 0.985 on 32,938 samples (core 4,639 points; certificate running), COL at 1.0.
+- CERTIFIED (cert4_band_095: 1,200 exact points, band [0.94999, 1], kissat + drat-trim VERIFIED; cert4_check CERTIFIED): no fixed
+  rule splits all admissible crux4 sets with margin ≥ 5.001 %. numerical: band UNSAT at 0.97 (2,200 points; certificate running) ⇒
+  margin < 3 %; 0.98–0.99 undecided so far.
+- The barrier lives at the circumsphere (numerical; certificate running): band CEGAR on sphere points only (S(0,R) ∩ Ω₄) UNSAT at
+  0.97 (114.3°) with 2,482 points; the exact certificate uses points within 10⁻⁷ of the sphere (near-spherical: restoring the radii
+  can push band edges above 1). Reading (reviewer-restricted): every finite Y ⊂ S(0,R) with diam Y = 1, q_i ∈ Y, Y ⊂ {x4 ≤ ½} is an
+  admissible crux4 set in the Open4 regime at r = 1/3 (r₄ > 1/3; smallest ball B(0,R); 4-contact representation by the q_i) unless
+  it contains a centred equilateral unit triangle (its only 3-contact representations); such Y have diametral angle 120°, inside
+  sph's open window (117.25°, 131.81°). So a proof of Open4 must handle these spherical sets, and fixed rules fail near them.
+- One-anchor X-dependence (rule: a = topmost point of X in a fixed total order refining x4, then a fixed colouring c_a of
+  Ω_a = Ω₄ ∩ B̄(a,1) ∩ {x4 ≤ a4}; anchors must be feasible: a ∈ Ω₄, contacts precede a). Proved (reviewer-repaired): c_a has margin η
+  on all admissible X with anchor a ⟺ no monochromatic pair at distance in [1 − η, 1] in {x ∈ Ω_a : x ⪯ a} (a included), by the
+  admissible set {q₁..q₄, a, x, y}; a finite S ⊂ Ω_a ∩ {x4 < a4} with non-5-colourable band graph [T, 1] is an obstruction.
+  numerical — a = (0,0,0,½) UNSAT at 0.95 and 0.97, a top-toward-face UNSAT at 0.95;
+  lower anchors (x4 ≤ 0.3, or X below the contact hyperplane) COL at 0.95 and 0.97. ⇒ the topmost-anchor rule has margin < 5 %;
+  the hard admissible sets reach the top cap.
+- Sphere vs bulk across the band (numerical, band4 with SPHERE_ONLY=1): sphere-only band UNSAT at 0.97 at crux4 (r = 1/3, angle
+  120°) but COL at 0.95 and 0.97 at the short-edge vertex r = 0.36 (angle 112.9°, where sph's B5 proves exact spherical sets split),
+  while the full r = 0.36 body is UNSAT at 0.95 and 0.97. So the fixed-rule barrier is spherical at r = 1/3 and non-spherical
+  (contact-sphere/lens region, where T4 also fails) at r = 0.36. Bulk-only runs (ball radius R − 0.02) pending.
+- Obstruction anatomy (numerical): CaDiCaL cores of the band obstructions hardly shrink (1,200 → 1,144; 1,600 → 1,555): the fixed-rule
+  obstruction is global, not a small gadget; it has more over-unit pairs than band edges (64,717 vs 54,515), and moving its points
+  until it is admissible (repair.py, L-BFGS penalty) fails at T = 0.95 (min band edge collapses to 0.31).
 
 ## Reading
 - "Reduce m = 4 to other types": true at the level of rule shape, not as a black-box reduction. Good m = 4 partitions are face

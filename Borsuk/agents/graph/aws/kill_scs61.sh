@@ -1,0 +1,1 @@
+pkill -f "circ_sos_gamma.py 61 .* SCS"; sleep 1; ps aux | grep "circ_sos_gamma.py 61" | grep -v grep | wc -l

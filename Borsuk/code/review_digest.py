@@ -63,12 +63,17 @@ P('- (earlier local CEGAR/SAT/tabu work, R001-R057, is not in these logs; it ran
 P('')
 P('')
 P('## Active Orca agents (parallel tree search since 2026-12-01 21:56 UTC; brief title + STATUS.md head)')
+_act = set(k.replace('borsuk-', '') for k in json.load(open(B + '.scratch/agents.json'))) if os.path.exists(B + '.scratch/agents.json') else None
+_closed = []
 for a in sorted(glob.glob(B + 'agents/*/BRIEF.md')):
     name = a.split('/')[-2]; title = open(a).readline().strip()
     st_ = open(B + 'agents/%s/STATUS.md' % name).read().split(chr(10)) if os.path.exists(B + 'agents/%s/STATUS.md' % name) else ['(no STATUS)']
+    if _act is not None and name not in _act:
+        _closed.append('%s (%s)' % (name, st_[0].strip())); continue
     P('- **%s** — %s' % (name, title.lstrip('# ')))
     for l in st_[:8]:
         if l.strip(): P('    ' + l[:260])
+if _closed: P('- Closed agents (tabs closed, not active capacity; results integrated in rounds): ' + ', '.join(_closed))
 P('')
 P('## Dependency ledger for n = 4 (Borsuk/LEDGER.md, verbatim)')
 out.append(open(B + 'LEDGER.md').read())

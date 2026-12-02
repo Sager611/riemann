@@ -2,7 +2,7 @@ DONE
 2026-12-01 23:17 UTC
 
 ## Answer (n = 8 disproof lane)
-No natural continuum in ℝ⁸ needs 10 parts, and no topological (index) argument can ever show 10 in ℝ⁸. OpenAI's 11th part in ℝ⁹ comes from the rank-4 real equality case of ℝP³, which cannot be carried into ℝ⁸ (T2); the Jordan structures that do fit ℝ⁸ (ℂP², S⁷, joins) have realisable equality cases, and every set whose diametral pairs are spectrally aligned inherits ℂP²'s 9-cover (Lemma S). The brief's four classes are closed below.
+No natural continuum in ℝ⁸ needs 10 parts, and no index-type topological argument can ever show 10 in ℝ⁸ (other topological arguments are not excluded; orchestrator correction, review 2026-12-02_1218). OpenAI's 11th part in ℝ⁹ comes from the rank-4 real equality case of ℝP³, which cannot be carried into ℝ⁸ (T2); the Jordan structures that do fit ℝ⁸ (ℂP², S⁷, joins) have realisable equality cases, and every set whose diametral pairs are spectrally aligned inherits ℂP²'s 9-cover (Lemma S). The brief's four classes are closed below.
 
 ## Claims (proved = a fresh reviewer found no gaps)
 | claim | status | file |
@@ -27,7 +27,7 @@ lemma_T.md, spectral.md, sections.md, orbits.md, deformations.md; scripts lemmaT
 
 ## Suggested TREE lines (n = 5–8 table)
 - Q5 → status: dead by proof for supersets/unions of ℂP² (Lemma R), all Jordan-spectral sets in ℝ⁸ incl. every U(3)-invariant convex body (Lemma S), continuous images of ℝP³ (T2), C⁰-perturbations of ℂP² < 8.17·10⁻⁷, hyperplane sections of ℝP³ of types (3,1), two planes, isotropic tori (Clifford b = 7); numerical ≤ 7 for general tori/cones; relation-preserving deformations first-order trivial (numerical). Rounds: + agents/n8.
-- New Q7 (all n): index ceiling — topological bounds ≤ d + 1 in ℝ^d (Lemma T); a disproof needs an equality-case or counting argument; proved.
+- New Q7 (all n): index ceiling — index-type topological bounds ≤ d + 1 in ℝ^d (Lemma T; not all topological bounds, audit agents/simplex8/audit.md); a disproof needs an equality-case or counting argument; proved.
 
 ## Suggested NOGO lines
 Proved:

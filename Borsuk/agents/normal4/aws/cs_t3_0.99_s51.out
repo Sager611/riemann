@@ -1,0 +1,2 @@
+n=2298 edges=517695
+{"S": "../sets/t3_0.99_s51_S.npy", "n": 2298, "edges": 517695, "far": 510712, "parallel": 6983, "result": "SAT", "sec": 9.4}

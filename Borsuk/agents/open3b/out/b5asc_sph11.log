@@ -1,0 +1,26 @@
+start n 3 beta5 0.6
+step 0 n 4 beta5 0.60000
+step 4 n 8 beta5 0.60471
+step 5 n 9 beta5 0.60471
+step 6 n 10 beta5 0.60833
+step 7 n 11 beta5 0.65593
+step 8 n 12 beta5 0.66420
+step 9 n 13 beta5 0.66632
+step 10 n 14 beta5 0.66656
+step 15 n 19 beta5 0.68041
+step 18 n 22 beta5 0.68183
+step 20 n 24 beta5 0.69697
+step 21 n 25 beta5 0.72191
+step 25 n 29 beta5 0.72191
+step 30 n 34 beta5 0.72191
+step 32 n 36 beta5 0.72757
+step 33 n 37 beta5 0.73138
+step 34 n 38 beta5 0.73141
+step 35 n 39 beta5 0.73141
+step 37 n 41 beta5 0.73146
+step 40 n 44 beta5 0.73149
+step 45 n 49 beta5 0.73149
+step 50 n 54 beta5 0.73149
+step 55 n 59 beta5 0.73149
+step 60 n 64 beta5 0.73149
+step 65 n 69 beta5 0.73149

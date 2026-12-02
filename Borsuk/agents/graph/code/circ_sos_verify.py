@@ -8,14 +8,14 @@ For a centred realisation (sum x_i = 0) in R^d: D_e = 1, sum_b G_ib = 0, and eve
 so 0 <= Phi = -kappa - (1,G)^T W (1,G) < 0 if W >= 0 and kappa > 0 — contradiction.
 PSD: Zf exactly (Fraction LDL^T); ZS, ZA, W via their Fourier blocks (translation-invariant matrices), t = 0 exactly,
 t >= 1 in mpmath interval arithmetic (iv, 200 bits) — a different library than circ_sos_cert.py (python-flint).
-Usage: circ_sos_verify.py CERT.json"""
-import sys, json, time
+Usage: circ_sos_verify.py CERT.json[.gz]"""
+import sys, json, time, gzip
 from fractions import Fraction as F
 from mpmath import iv
 iv.prec = 200
 t0 = time.time()
-c = json.load(open(sys.argv[1]))
-q, S, d = c['q'], c['S'], c['d']; k2 = (q - 1) // 2
+c = json.load(gzip.open(sys.argv[1], 'rt') if sys.argv[1].endswith('.gz') else open(sys.argv[1]))
+q, S, d = c['q'], c['S'], c['d']; k2 = q // 2; kt = (q - 1) // 2; EVEN = (q % 2 == 0)
 SS = {s % q for s in S} | {(-s) % q for s in S}
 adj = lambda a, b: a != b and ((b - a) % q) in SS
 kap = F(c['kappa']); w00 = F(c['w00']); w0 = [F(v) for v in c['w0']]
@@ -30,6 +30,16 @@ def pr(i, dl): return key(i, i + dl)                                          # 
 # sanity of the orbit families against the graph
 assert all(not adj(0, f) for f in zf) and all(adj(0, e) for e in ell)
 assert sorted(list(zf) + list(ell)) == list(range(1, k2 + 1)), 'every difference class must be an edge or a non-edge orbit'
+# structural prerequisites of the PSD tests (reviewer a2a72b18): index ranges and exact symmetries
+for nm, z_, lo in (('zs', zs, 0), ('za', za, 1), ('w', w, 0)):
+    for (a, b, t), v in z_.items():
+        assert lo <= a <= k2 and lo <= b <= k2 and 0 <= t < q, (nm, 'index out of range', a, b, t)
+        assert z_.get((b, a, (-t) % q), F(0)) == v, (nm, 'not symmetric', a, b, t)
+for f, M in zf.items():
+    assert len(M) == q and all(len(row) == q for row in M), ('Zf shape', f)
+    assert all(M[a][b] == M[b][a] for a in range(q) for b in range(q)), ('Zf not symmetric', f)
+assert set(lam) == set(zf) and len(w0) == k2 + 1 and len(mu) == 1 + q * (k2 + 1) and all(len(L) == 1 + q * (k2 + 1) for L in ell.values())
+print(json.dumps({'structure': 'ok'}), flush=True)
 P = {}
 def add(m, v):
     if v == 0: return
@@ -100,7 +110,10 @@ def fourier_psd(z, dset, extra=None):
         c00, c0 = extra
         M0 = [[c00] + [c0[b] for b in dset]] + [[c0[a]] + [M0[i][j] / q for j in range(n)] for i, a in enumerate(dset)]
     if not ldl_exact(M0): return 't=0 fails'
-    for tt in range(1, k2 + 1):
+    if EVEN:
+        Mh = [[sum((z.get((a, b, t), F(0)) * (1 if t % 2 == 0 else -1) for t in range(q)), F(0)) for b in dset] for a in dset]
+        if not ldl_exact(Mh): return 't=q/2 fails'
+    for tt in range(1, kt + 1):
         Re = [[iv.mpf(0)] * n for _ in range(n)]; Im = [[iv.mpf(0)] * n for _ in range(n)]
         for i, a in enumerate(dset):
             for j, b in enumerate(dset):

@@ -1,0 +1,1 @@
+cd ~/riemann/Borsuk/agents/graph && ( $PY code/p17_real.py 22 1,2,3,4,7,11 6 1200 41 aws/real_c22_2_d6.json 2> aws/real_c22_2_d6.err ) & ( cd ~/riemann/Borsuk/agents/graph && $PY code/p17_real.py 22 1,2,3,5,10,11 6 1200 42 aws/real_c22_4_d6.json 2> aws/real_c22_4_d6.err ) & wait

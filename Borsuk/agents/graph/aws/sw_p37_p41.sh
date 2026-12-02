@@ -1,0 +1,1 @@
+cd ~/riemann/Borsuk/agents/graph && ( ulimit -v 30000000; /usr/bin/time -v $PY code/sw_index.py out/p37e.jsonl 0 6 > aws/sw_p37.out 2>&1 ) & ( cd ~/riemann/Borsuk/agents/graph && ulimit -v 30000000; /usr/bin/time -v $PY code/sw_index.py out/p41e.jsonl 0 6 > aws/sw_p41.out 2>&1 ) & wait

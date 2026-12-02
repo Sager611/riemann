@@ -42,6 +42,11 @@ One line per item: id — claim — evidence (round).
 - Theorem R / TRI2 at the three-contact crux (Lemma X, X″, D3′, TRI3, X₁) — false: an exact 435-point ℚ(√3) crux set (3-colourable) blocks every labelling, rotation and quarter pair (certified, reviewed) — agents/open3/LEMMA_X_FALSE.md, R079.
 - Fixed power weights on the five-contact deep rest (PowDR, β = ¼) — false: exact admissible 7-point falsifier at r = 0.37503499 (reviewed); split apex and V-shape want β ≈ 0.3 vs 0.15 — agents/p7cert/DR_note.md, R079.
 - Counting at the three-contact crux — χ_f ≤ 5 for every finite crux set (proved) — agents/open3/, R079.
+- Paley/circulant counting for n = 5–8 — Paley(29) ∉ ℝ⁵, Paley(37), Paley(41) ∉ ℝ⁶, Paley(53) ∉ ℝ⁷ (proved, SOS certificates, reviewed); Paley(61) ∉ ℝ⁷, Paley(73) ∉ ℝ⁸, six α ≤ 3 circulants ∉ ℝ⁶ (certified) — agents/graph/notes/K_paley_mechanism.md, R080.
+- Margins at the three-contact crux — every Open3 rule has margin ≥ 0.902793 at r = 1/3 (certified, 46 exact points, DRAT) — agents/cex4/, R080.
+- Fat-contact and quarter rules at the crux — C15* (15 exact points over ℚ(√3)): some contact is cut from a crown point at distance 0.2989 in every split; quarter-to-colour rules have slack < 2.26 % (proved + certified, reviewed) — agents/open3b/BARRIERS.md, R080.
+- Fixed normal-space families at the crux — exist only if β₅(Ω₃′) < 1, so they are dominated by fixed position rules (proved, reviewed) — agents/normal4/FIXED_FAMILY.md, R080.
+- Contact cells and fixed power weights β ∈ {0.15, 0.25, 0.35} in the five-contact bulk at R ≈ 1/3 — fail on the outer body (exact, two verifiers; a relaxation, not an admissible obstruction) — agents/low5/, R080.
 
 ## Computational exclusion (exact integer arithmetic; branch-and-bound logs, not independently certified)
 - Q4 (part) — single Weyl orbits: every threshold in ℝ⁵ (94), ℝ⁶ (40) and ℝ⁷ (16), and 26 of 29 in ℝ⁸, has no subset needing n + 2 parts. Open in ℝ⁸: the E8 second shell at 120°, 104.48°, 90° — R055, R061.

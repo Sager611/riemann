@@ -1,0 +1,1 @@
+ps aux | grep -E "agents/graph|code/(p17_real|circ_sos|sos_|sw_index|k4_sat)" | grep -v grep | grep -v final_check | wc -l; free -m | head -2

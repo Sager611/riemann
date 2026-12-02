@@ -1,0 +1,5 @@
+{"structure": "ok"}
+{"stage": "S,A", "monomials": 1788886, "sec": 59.0}
+{"stage": "nonedges", "monomials": 1790778, "sec": 133.1}
+{"stage": "identity", "monomials": 1790778, "nonzero": 0, "example": "[]", "sec": 225.4}
+{"identity_exact": true, "Zf_psd": true, "ZS": "ok", "ZA": "ok", "W": "ok", "lam>=0": true, "kappa": "1908198/4614635", "VERDICT": "CERTIFIED: no realisation", "sec": 640.4}

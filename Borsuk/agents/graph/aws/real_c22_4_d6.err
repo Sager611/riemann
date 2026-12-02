@@ -1,0 +1,8 @@
+{"starts": 1, "best": 0.7671571207993355, "strategy": 0, "sec": 0}
+{"starts": 2, "best": 0.7671253654213133, "strategy": 1, "sec": 0}
+{"starts": 3, "best": 0.7256814747335822, "strategy": 2, "sec": 0}
+{"starts": 6, "best": 0.725681474733577, "strategy": 2, "sec": 0}
+{"starts": 15, "best": 0.7256814747335752, "strategy": 2, "sec": 0}
+{"starts": 90, "best": 0.7256814747335751, "strategy": 2, "sec": 2}
+{"starts": 263, "best": 0.7256814747335749, "strategy": 1, "sec": 6}
+{"starts": 931, "best": 0.7256814747335747, "strategy": 0, "sec": 21}

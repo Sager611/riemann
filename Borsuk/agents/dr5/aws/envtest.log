@@ -1,0 +1,17 @@
+1
+ 11:35:37 up 16:27,  0 users,  load average: 40.94, 40.13, 40.09
+2.5.5 1.18.1
+0
+BRIEF.md
+STATUS.md
+__pycache__
+ana_bestw.py
+ana_canon.py
+ana_lamfix.py
+ana_maxpair.py
+ana_mc.py
+ana_rr.py
+ana_wfit.py
+/usr/bin/clang
+/usr/bin/gcc
+/usr/bin/cc

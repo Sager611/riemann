@@ -18,7 +18,7 @@ DEN = int(float(sys.argv[3])) if len(sys.argv) > 3 else 10 ** 12
 EPS = F(sys.argv[4]) if len(sys.argv) > 4 else F(1, 10 ** 7)
 KFRAC = F(sys.argv[5]) if len(sys.argv) > 5 else F(9, 10)
 Dz = np.load(IN, allow_pickle=True); xv = Dz['x']; q = int(Dz['q']); S = [int(s) for s in Dz['S']]; d = int(Dz['d'])
-k2 = (q - 1) // 2
+k2 = q // 2; kt = (q - 1) // 2; EVEN = (q % 2 == 0)
 SS = {s % q for s in S} | {(-s) % q for s in S}
 E_orb = [dl for dl in range(1, k2 + 1) if dl in SS]; F_orb = [dl for dl in range(1, k2 + 1) if dl not in SS]
 def pair(a, b):
@@ -41,7 +41,10 @@ def mono_eq(m):
     if len(m) == 0: return eq[('c',)]
     if len(m) == 1: return eq[('l', m[0][1])]
     return eq[('q',) + quad_rep(m[0], m[1])]
-STAB = lambda m: q if len(m) == 0 else 1
+def STAB(m):
+    if len(m) == 0: return q
+    if len(m) == 2 and EVEN and m[0][1] == m[1][1] and (m[1][0] - m[0][0]) % q == q // 2: return 2
+    return 1
 cols = {}; ncol = 0
 def block(name, size):
     global ncol
@@ -51,6 +54,7 @@ block('zs', (k2 + 1) ** 2 * q); block('za', k2 * k2 * q); block('w', (k2 + 1) **
 for f in F_orb: block(('zf', f), q * q); block(('lam', f), 1)
 for e_ in E_orb: block(('l', e_), 1 + (k2 + 1) * q)
 block('mu', 1 + (k2 + 1) * q)
+if EVEN: block('nu', 1 + (k2 + 1) * q)
 assert ncol == len(xv), (ncol, len(xv))
 zs_idx = lambda d1, d2, tau: cols['zs'][0] + (d1 * (k2 + 1) + d2) * q + tau
 za_idx = lambda d1, d2, tau: cols['za'][0] + ((d1 - 1) * k2 + (d2 - 1)) * q + tau
@@ -81,8 +85,9 @@ for f in F_orb:
 for e_ in E_orb:
     b0, sz = cols[('l', e_)]
     for j in range(sz): val[b0 + j] = R(xv[b0 + j])
-b0, sz = cols['mu']
-for j in range(sz): val[b0 + j] = R(xv[b0 + j])
+for nm_ in (['mu', 'nu'] if EVEN else ['mu']):
+    b0, sz = cols[nm_]
+    for j in range(sz): val[b0 + j] = R(xv[b0 + j])
 print(json.dumps({'rounded': len(val), 'sec': round(time.time() - t0, 1)}), flush=True)
 # ---- accumulate exact contributions of non-W variables to each equation
 contrib = [F(0)] * neq
@@ -117,6 +122,12 @@ add_poly(base, [(-c, m) for c, m in cen])
 for i in range(q):
     for dl in range(k2 + 1):
         p = (i, dl); add_poly(base + 1 + pidx(p), [(-c, (m[0], p)) for c, m in cen])
+if EVEN:
+    base = cols['nu'][0]; dup = [(F(1), ((0, k2),)), (F(-1), ((k2, k2),))]
+    add_poly(base, [(-c_, m) for c_, m in dup])
+    for i in range(q):
+        for dl in range(k2 + 1):
+            p = (i, dl); add_poly(base + 1 + pidx(p), [(-c_, (m[0], p)) for c_, m in dup])
 print(json.dumps({'contrib_sec': round(time.time() - t0, 1)}), flush=True)
 # ---- W from the identity
 w00 = -contrib[eq[('c',)]]
@@ -168,8 +179,12 @@ def fourier_check(getv, dset, name, extra=None):
         M0 = [[c00] + [c0[b] for b in dset]] + [[c0[a]] + [M0[i][j] / q for j in range(n)] for i, a in enumerate(dset)]
     ok, at = ldl_exact(M0)
     if not ok: return {'block': name, 't': 0, 'ok': False, 'at': at}
+    if EVEN:
+        Mh = [[sum((getv(a, b, tau) * (1 if tau % 2 == 0 else -1) for tau in range(q)), F(0)) for b in dset] for a in dset]
+        okh, ath = ldl_exact(Mh)
+        if not okh: return {'block': name, 't': q // 2, 'ok': False, 'at': ath}
     worst = None
-    for t in range(1, k2 + 1):
+    for t in range(1, kt + 1):
         Re = [[arb(0)] * n for _ in range(n)]; Im = [[arb(0)] * n for _ in range(n)]
         for i, a in enumerate(dset):
             for j, b in enumerate(dset):

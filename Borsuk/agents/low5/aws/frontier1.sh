@@ -1,0 +1,1 @@
+cd Borsuk/agents/low5 && bash run_jobs.sh jobs_frontier1.txt aws/frontier1.jsonl 12 frontier.py

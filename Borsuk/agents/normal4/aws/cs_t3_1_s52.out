@@ -1,0 +1,2 @@
+n=6000 edges=3547011
+{"S": "../sets/t3_1_s52_S.npy", "n": 6000, "edges": 3547011, "far": 3528306, "parallel": 18705, "result": "SAT", "sec": 27.4}

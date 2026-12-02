@@ -50,16 +50,29 @@ def colourable(A, k=5):
                 if bt(i + 1): return True
         col[v] = -1; return False
     return bt(0)
+def sat_colourable(v):
+    from pysat.solvers import Cadical153
+    S = Cadical153(); var = lambda u, c: u * 5 + c + 1
+    for u in range(n): S.add_clause([var(u, c) for c in range(5)])
+    for i in range(n):
+        for j in range(i + 1, n):
+            if fl[i][j] >= v - 1e-15:
+                for c in range(5): S.add_clause([-var(i, c), -var(j, c)])
+    r = S.solve(); S.delete(); return r
 if len(sys.argv) > 3: T2 = F(sys.argv[3])
 else:
     vals = sorted(set(np.round(fl[np.triu_indices(n, 1)], 15)), reverse=True); T2 = None
-    for v in vals:
-        A = [[fl[i][j] >= v - 1e-15 and i != j for j in range(n)] for i in range(n)]
-        if not colourable(A): T2 = F(v - 1e-12).limit_denominator(10 ** 15); break
+    lo, hi = 0, len(vals) - 1                  # find first index whose prefix graph is not 5-colourable
+    if sat_colourable(vals[hi]): raise SystemExit('5-colourable at every threshold')
+    while hi - lo > 1:
+        m = (lo + hi) // 2
+        if sat_colourable(vals[m]): lo = m
+        else: hi = m
+    T2 = F(vals[hi] - 1e-12).limit_denominator(10 ** 15)
 A = [[False] * n for _ in range(n)]; E = []
 for (i, j), (a, b) in D2.items():
     if sgn(a - T2, b) >= 0: A[i][j] = A[j][i] = True; E.append((i, j))
-nc = not colourable(A)
+nc = (not colourable(A)) if n <= 22 else 'skipped (N > 22)'
 res = {'N': n, 'admissible_exact': bool(ok), 'T2': str(T2), 'T': float(T2) ** 0.5, 'edges': len(E), 'not_5_colourable_backtrack': nc}
 # DRAT
 KS = 'Borsuk/.scratch/tools/kissat/build/kissat'; DT = 'Borsuk/.scratch/tools/drat-trim/drat-trim'

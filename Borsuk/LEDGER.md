@@ -1,6 +1,6 @@
 # Borsuk n = 4 — dependency ledger
 
-The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-02 09:56 UTC.
+The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-02 12:26 UTC.
 
 **Trust levels:** Lean (standard axioms) > Lean with native_decide (one compiler-trusted certificate run; certificates also checked exactly in Python) > certified (exact or interval computation, script, reviewer) > proved on paper (fresh reviewer) > numerical.
 
@@ -23,10 +23,11 @@ The single source for what a proof of n = 4 still needs (review 2026-12-02_0420,
 | m = 5, r ∈ (3/8, 0.3795), outside the deep rest DR(r) | T4h / T4h′ via Lemma P (Corollary M5) | proved, reviewed, exact certificates | agents/p7cert/R5_reduction.md | — | — |
 | m = 5, r ∈ (3/8, 0.3795), DR(r) outside DR* | direct T4h′ cover (four certified height instances) | proved, reviewed | agents/p7cert/DR_note.md | — | — |
 | m = 5, r ∈ (3/8, 0.3795), DR* | configuration-dependent power diagrams (ExPowDR); fixed weights fail (PowDR false, exact 7-point falsifier) | **OPEN** (numerically ≤ 0.9834; two hardest cases certified) | agents/p7cert/DR_note.md | — | dr5 |
-| m = 5, r ∈ [0.3, 3/8], all other cases | — | **OPEN** | — | — | low5 |
+| m = 5, r ∈ [0.3, 0.3795), dist(o, ∂Δ) < δ₀(𝒯) | homothety onto 3-/4-contact sets (Lemma SNAP) | proved, reviewed; conditional on a uniform margin 𝒯 for Open3/Open4 (δ₀ = 0.1359 / 0.0684 / 0.0412 for 𝒯 ≤ 0.90 / 0.95 / 0.97) | agents/low5/SNAP.md | — | — |
+| m = 5, r ∈ [0.3, 3/8], all other cases | — | **OPEN** (𝒯(0.28125) ≤ 0.887 would close all of Open5 via SNAP) | — | — | low5 |
 | m = 4, r ∈ [0.3, 0.369) | — | **OPEN** | — | — | crux3 |
 | m = 3, r = 1/3, finite K satisfying TRI2 (or bulge-free, or shallow bulges) | Theorem R / S120 / D3E | proved, reviewed; TRI2 does not always hold (Lemma X false, exact 435-point set) | agents/crux/S120_note.md, agents/open3/LEMMA_X_FALSE.md | — | — |
-| m = 3, r ∈ [0.3, 1/3] | — | **OPEN: the crux.** Needs a uniform margin T < 1 for finite sets (compactness principle); χ_f ≤ 5 at r = 1/3 | agents/open3/CRUX_AFTER_X.md | — | open3b + cex4; normal4 |
+| m = 3, r ∈ [0.3, 1/3] | — | **OPEN: the crux.** Needs a uniform margin T < 1 for finite sets (compactness principle); χ_f ≤ 5 at r = 1/3 | agents/open3/CRUX_AFTER_X.md | — | open3b + cex4 (rule CF under test); normal4 (infinite singular closures) |
 
 **Bridges.** Each open row needs either a Lean proof or a certificate with a Lean checker. Done (lean6): `Settle4.borsuk4_iff_open_final : Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 (759/2000)`, no hypotheses; trust = two native_decide certificate runs (agents/lean6/AUDIT.md). Rows proved only on paper (T4h, T4h′, M5, direct cover) still need Lean.
 
@@ -41,6 +42,7 @@ The single source for what a proof of n = 4 still needs (review 2026-12-02_0420,
 - Spherical subcase (agent sph): open only for diametral angles in (117.25°, 131.81°), strongly self-dual sets.
 
 **Barriers:**
+- Any Open3 rule has margin ≥ 0.902793 at r = 1/3 (certified, 46 exact points, DRAT; agents/cex4). C15* (15 exact points): fat-contact barrier 0.2989 and quarter rules with slack < 2.26 % (agents/open3b/BARRIERS.md). Fixed normal-space families are dominated by fixed position rules (agents/normal4/FIXED_FAMILY.md).
 - Counting route in ℝ⁴: sets with α ≤ 3 and ω ≤ 3 have ≤ 15 points (Corollary K4F, computer-assisted), so counting-type counterexamples contain a unit regular tetrahedron; Γ19 is not a diameter graph in ℝ⁵ (Theorem Γ).
 - Paley(17) is not a diameter subgraph in ℝ⁴ (Theorem P, degree-4 Positivstellensatz certificate, agents/graph/notes/I_paley17.md).
 - At the regular four-contact configuration (r = 1/3), every T_d-equivariant 5-cover fails (≥ 1.009, DRAT; agents/crux3).

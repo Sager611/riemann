@@ -1,68 +1,64 @@
 WORKING
-2026-12-02 10:05 UTC
-ORCHESTRATOR (review 2026-12-02_0820): Open4 = X-dependent, NON-equivariant rules; test ONE partition lemma against exact compatible
-adversaries (diameter-1 sets) before any sweep; state the compact bridge (crux SR/FS) of every finite-only result.
+2026-12-02 12:05 UTC (date -u)
+Node: Open4 (m = 4, r ∈ [0.3, 0.369)). Scope (reviews 2026-12-02_0420, _0820): X-dependent, non-equivariant rules; test against exact
+compatible (diameter-1) adversaries; compact/uniform-margin bridge for every finite-only result; prediction + stop trigger first.
+crux4 := regular contacts q_i = ⅓(±1,±1,±1) (even), r = 1/3, Ω₄ = B̄(0,1/√3) ∩ ⋂B̄(q_i,1) ∩ {x4 ≤ ½}; admissible X: X ⊂ Ω₄, diam ≤ 1, q_i ∈ X.
 
-LEMMA UNDER TEST — SQ (sign-quotient colouring at the four-contact crux; non-equivariant, X-dependent):
-Setting crux4: r = 1/3, contacts q_i = ⅓(±1,±1,±1) (even sign patterns), Ω = B̄(0,1/√3) ∩ ⋂B̄(q_i,1) ∩ {x4 ≤ ½}; admissible X:
-finite, X ⊂ Ω, diam X ≤ 1, q_1..q_4 ∈ X. Closed classes: contact caps Z_i = Ω ∩ B̄(q_i, ρ0) (ρ0 = 0.05) and the 22 sign classes
-S_σ = {x ∈ Ω \ ⋃B(q_j, ρ0) : σ_i μ_i(x) ≥ 0, σ_5 x4 ≥ 0} (μ = barycentric coordinates of the H-projection); every class has
-diameter < 1 (S_σ ≤ √(8/9) by L11(d), Z_i ≤ 2ρ0). Quotient Q(X): classes a ≠ b adjacent iff X has a unit pair x ∈ a, x′ ∈ b.
-CLAIM: Q(X) is 5-colourable for every admissible X (then colouring whole classes splits X; the colouring is chosen per X and breaks
-the T_d symmetry). COMPACT BRIDGE: finite ⟹ compact admissible Y (a non-5-colourable Q(Y) is realised by finitely many pairs);
-unions of closed classes with no unit pair are closed of diameter < 1; for K of constant width 1 with this circumball/contact
-tetrahedron and max x4 ≤ ½, Y = V̄ ∪ {q_i} ⊂ K ⟹ V̄ is a union of 5 sets of diameter < 1 ⟹ (crux Lemma P + Theorem SR) K splits;
-finite V: Theorem FS directly.
-PREDICTION (before compute): SQ FAILS — the class-conflict graph is dense (upper edge-bulge classes pairwise > 1 apart = K6; cross-side
-classes all conflict), so an exact compatible adversary (sqadv.py: grows admissible X by unit pairs between same-coloured classes,
-re-colours Q by SAT) reaches χ(Q(X)) = 6 within 300 points in ≥ 2 of 3 seeds; G(X) itself stays 5-colourable.
-STOP TRIGGER: (a) failure found ⇒ record the realised 6-chromatic class pattern as a barrier for sign-class rules, refine the classes
-ONCE along that pattern (SQ′) and retest with the same adversary; if SQ′ fails too, stop the quotient route. (b) no failure in 3 seeds ×
-300 points (STALL or cap) ⇒ SQ survives; attempt a proof via the 6-critical subgraphs of the 26-class conflict graph (finite
-realisability), no parameter sweep.
-RESULT (09:00 UTC, numerical, exact-compatible to 1e-12): SQ FAILS as predicted — 4/4 seeds UNSAT at N = 59–108 (sqadv.py), G(X)
-5-colourable; minimal cores are K6's: a same-side triangle of bulge classes on each side + all nine cross edges (m4_structure.md §G).
-SQ′ (the one refinement): bulge classes split by their largest non-negative barycentric coordinate (P_k, F_{i,j}, E_{ij,k}; 60 classes).
-Same-side conflict table (pieces4b.py, AWS): 102 conflicts among 28 pieces per side, NOT bipartite (e.g. F0,1 ~ F1,2 ~ F2,0 ~ F0,1).
-PREDICTION for SQ′: fails as well (same-side triangles survive the refinement). Trigger as above: if it fails, stop the quotient route.
-RESULT (09:55 UTC): SQ′ FAILS — random growth STALLed (4/4, N 178–263; false signal), but the K6 pattern adversary (k6adv.py) realises
-≈ 118 of 576 (triangle, triangle) K6 patterns by 34-point admissible sets (contacts + 30; edge pairs exactly 1, max distance 1 + 5e-14;
-verified independently; G(X) 5-colourable). QUOTIENT ROUTE STOPPED (trigger). Barrier (numerical, exact-compatible): no rule that
-colours fixed closed classes (sign classes or their nearest-vertex refinement) splits all admissible crux4 sets.
-SCOPE (orchestrator, review 2026-12-02_0420): FOUR contacts (m = 4), r ∈ [0.3, 0.369) — extend crux's T4 (certified r ≥ 0.369) downward, or reduce m = 4 to the other types.
+CLAIMS (margin η on X: all monochromatic distances < 1 − η; reviews ≈10:40 and ≈12:10 UTC, fixes applied)
+- PROVED (Lean; reviewer: a faithful stronger sufficient target, not an equivalent; rc 0, axioms propext/Classical.choice/Quot.sound; defs identical to lean6/Route6.lean): lean/FiniteMargin.lean —
+  Open3 ⟸ Open3Fin η, Open4 r₄ ⟸ Open4Fin r₄ η, Open5 r₅ ⟸ Open5Fin r₅ η (η > 0): the compact obligations follow from FINITE
+  statements (finite F, diam ≤ 1, same min ball/contact conditions, a 5-colouring with margin η). Notes lean/FINITE_MARGIN.md.
+- PROVED (reviewer ≈10:40 UTC: CORRECT): (i) band fact — every pair of Ω₄ at distance ≤ 1 lies in the admissible set {q₁..q₄, x, y},
+  so a FIXED rule c : Ω₄ → {1..5} has margin η on all admissible sets ⟺ no monochromatic pair at distance in [1 − η, 1]; (ii) UM
+  bridge (finite margin ⟹ compact splits; also in Lean above); (iii) L11 Lemma Q4 (CORRECT WITH MINOR FIXES, applied).
+- CERTIFIED (exact rationals; kissat + drat-trim VERIFIED; independent re-check):
+  C1 every T_d-equivariant closed 5-cover of Ω₄ has a part of diameter ≥ 1.009 (relaxed covers; NOT a barrier for band rules);
+  K6 an admissible crux4 set (4 contacts + 30 points, unit graph = 15 disjoint pairs) whose sign-class quotients (26 and 60 closed
+     classes) contain K6 ⇒ X-dependent colourings of FIXED classes fail (Lemmas SQ, SQ′ false; reviewer: valid);
+  B95 1,200 exact points of Ω₄ whose band graph [0.94999, 1] is not 5-colourable ⇒ no fixed rule splits all admissible crux4 sets
+     with margin ≥ 5.001 % (cert4.py + cert4_check.py).
+- NUMERICAL (CEGAR on ≈ 42k samples; UNSAT is exact-able):
+  fixed rules at crux4: band UNSAT at 0.97 (⇒ margin < 3 %; certificate running), 0.99 undecided (8k points, fails → 23);
+  the barrier lives at the circumsphere: sphere-only band UNSAT at 0.97 (114.3°); finite spherical Y with diam 1 through the regular
+     contacts (no centred equilateral unit triangle) are Open4 sets at r = 1/3 with diametral angle 120° — sph's open window — and
+     fixed rules fail near them (certificate running; near-spherical, points within 10⁻⁷ of the sphere);
+  elsewhere in Open4: short-edge vertex r = 0.36 (just below T4) band UNSAT at 0.95 and 0.97; regular r = 0.32 UNSAT at 0.95 ⇒
+     fixed rules have < 3–5 % room across the band;
+  one-anchor X-dependence (a = topmost point, fixed rule on Ω₄ ∩ B̄(a,1) ∩ {x4 ≤ a4}; equivalence proved for feasible anchors):
+     a = top centre UNSAT at 0.95 and 0.97 ⇒ margin < 5 %; anchors with a4 ≤ 0.3 COL ⇒ hard admissible sets reach the top cap;
+  full X-dependence (UM): near-complete crux4 bodies (≈ 34k points) 5-colourable at 0.95–0.995; diameter-constrained CEGAR STALLs at
+     0.99 (5/5) ⇒ UM plausible with margin ≥ 1 % (weak: greedy adversaries);
+  relaxed covers (diameter form): β₅(Ω₄) ≥ 0.985 (32,938 samples; certificate running).
+  Anatomy: band obstructions are global (CaDiCaL cores 1,200 → 1,144) with more over-unit pairs than band edges; moving them to an
+  admissible set fails at 0.95 (repair.py).
 
-MAIN RESULTS THIS ROUND (details: m4_structure.md):
-- CERTIFIED (kissat + drat-trim "s VERIFIED", independent Fraction re-check; reviewer: logic NO GAPS): at the regular four-contact
-  configuration with r = 1/3 (contacts ⅓(±1,±1,±1)), every T_d-equivariant closed 5-cover of Ω₄ = B(0,1/√3) ∩ ⋂B(q_i,1) ∩ {x4 ≤ ½}
-  (one invariant part, four parts permuted with the contacts) has a part of diameter ≥ 1.009. So every intrinsically defined
-  contacts-only rule that treats the four contacts alike (T4's cap rule and all its symmetric deformations: top caps, axis cones, …)
-  fails there; working rules must single out a face. Files: symcert.py, symcert_check.py, cert/sym_third_1009.*.
-- numerical: sampled colourings restricted to C₃ symmetry (one distinguished contact) reach ≤ 0.98 (r 0.32), ≤ 0.99 (0.33, 1/3), like
-  the unrestricted optimum, while S₄/A₄/V₄-equivariant ones are ≥ 1.01–1.02. The good C₃ partition is a FACE (type-3) partition:
-  3 twisted contact sectors for the face + 2 b-caps (top/bottom) covering the distinguished contact's side.
-- proved (reviewer NO GAPS): the short-edge family (crux's extremal T4 configurations) is the type-3 crux triangle lifted to height
-  h = √(r − 1/3) with the fourth contact mirrored; h → 0 is the type-3 crux; |q3 − q4|² = 36h²/(1+12h²). Sampled β₅ decreases from
-  ≈ 1.0 (h = 0) to [0.96, 0.97] (h = 0.178); T4 starts at h = 0.188.
-- proved (reviewer NO GAPS): lens-vertex pairs (partners of two contacts) have ρ + ρ′ ≥ 55.9° > 48.19° at r = 0.33: Theorem L fails on
-  the same sets as T4's cap rule.
-- numerical: T4's rule family dies in the whole band (regular 1.002–1.037 for r 0.30–0.35, peak at 1/3; light-contact pyramids up to
-  1.045; short-edge 1.030 at 0.36); top-cap, cone and slab (frame-dependent C) variants do not help.
-- numerical: sampled β₅ (far graph): regular [0.94,0.96] (0.30), [0.96,0.98] (0.32), [0.98,1.0] (0.33); short-edge [0.98,0.99] (0.34–0.355),
-  [0.97,0.98] (0.36), [0.96,0.97] (0.365). Fixed contacts-only rules have ≤ 1–2 % room near r = 1/3 for EVERY configuration type.
+RUNNING (AWS) + PREDICTIONS/TRIGGERS (written before compute)
+- WHERE IS THE DIFFICULTY (2026-12-02 12:11 UTC): band4 on the bulk only (ball radius R − 0.02, contacts kept) at crux4 and at the short-edge vertex
+  r = 0.36, and on the sphere only at r = 0.36; T = 0.95, 0.97. PREDICTION: bulk COL at 0.97 at both; sphere-only r = 0.36 UNSAT at
+  0.97. STOP TRIGGER: if both hold, the fixed-rule barrier is near-spherical at both points; write the hybrid plan (X-dependent
+  spherical colouring — sph's B5 covers exact spherical sets at r = 0.36, angle 112.9° — + fixed bulk rule + a gluing lemma) as the
+  next Open4 lemma, no sweep; if the bulk is UNSAT, record "bulk barrier" and stop this line.
+- band4 crux4 T = 0.98/0.985/0.99: PREDICTION UNSAT at 0.98, none at 0.99 (STOP: record; certify the best UNSAT).
+- sph4 T = 0.98, 0.99 (sphere only): trigger already met (UNSAT at 0.97) — finishing for the record.
+- bmap reg 0.32 T = 0.97: record only.
+- certificates: cert4_band_097, cert4_sph_097, cert4_far_0985 (kissat DRAT running).
+- bandcore deletion phase; repair.py at T = 0.9/0.88/0.85/0.8 (PREDICTION: success only at T ≤ 0.90; STOP: certify the best success
+  as a lower bound for T* := sup β₅ over admissible crux4 sets, then stop).
 
-READING / RECOMMENDATIONS:
-- m = 4 does not reduce to other types as a black box; it reduces at the level of rule shape: good m = 4 rules are face (type-3)
-  rules, and the short-edge family is the h-deformation of the type-3 crux. Suggest: state crux's type-3 lemmas for a lifted
-  triangle (centre at height h ≥ 0 over the contact plane, plus the extra contact's ball) so one lemma family covers m = 3 and m = 4.
-- Near r = 1/3 fixed rules have ≤ 1–2 % room for all m = 4 configurations (regular included), so X-dependent arguments (crux's
-  planned b-sector lemma) are needed there too; above ≈ 0.355 refined fixed rules may still extend T4 slightly (shaving; not pursued).
-- Suggested NOGO lines: (1) symmetric (T_d-equivariant) contacts-only rules for m = 4 at r = 1/3 — certified ≥ 1.009; (2) T4's cap
-  family below 0.355 (regular) / 0.3685 (short-edge) — numerical; (3) Theorem L on lens-vertex pairs — proved.
+READING
+- Ladder at crux4 (margin = 1 − threshold): relaxed covers < 1.5 %; T_d covers impossible; fixed rules < 5 % (cert), < 3 % (num), and
+  already on the sphere; one-anchor rules < 5 %; class-colouring rules impossible; full X-dependence ≥ 1 % (num). So a proof of Open4
+  near r = 1/3 needs genuinely X-dependent arguments, and at r = 1/3 it must contain a (restricted) solution of sph's D13 window at
+  120° — sph's tools (Theorem V ssd reduction, LP) stop at 117.25°.
+- m = 4 reduces to type 3 only at the level of rule shape (lifted triangle, proved); suggestion: state type-3 lemmas for a lifted
+  triangle (one lemma family for m = 3 and m = 4).
 
-CURRENT STEP: band version of the symmetric test (crux's band principle: only distances in [1 − ε, 1] matter) at r = 1/3 and 0.32.
-PREDICTION: symmetric band colourings are UNSAT for ε ≥ 0.01 at r = 1/3 (the symmetric NOGO survives the band principle).
-STOP TRIGGER: if symmetric band colourings are COL at ε = 0.01, record that the NOGO is diameter-only and do not pursue band rules
-further (that is crux's Lemma B line).
+SUGGESTED NOGO LINES
+- Open4 at r = 1/3 (regular contacts): fixed rules have margin < 5.001 % (certified B95; < 3 % numerical, already on the sphere);
+  T_d-equivariant relaxed covers ≥ 1.009 (certified C1); fixed-class X-dependent colourings impossible (certified K6).
+- T4's cap family below 0.355 (regular) / 0.3685 (short-edge) — numerical; Theorem L on lens-vertex pairs — proved.
 
-Earlier results (lemmas.md, anatomy.md): L1–L10 (Theorem T at r = 3/10, Theorem L, radial cap, normal-cone reformulation …).
-Paused: lean/EndpointT.lean. Caveat for the Lean obligation Mid4: completion can raise r out of [3/10, 3/8].
+FILES: m4_structure.md (§A–H), lemmas.md (L0–L11), notes.md, anatomy.md; lean/FiniteMargin.lean (+ FINITE_MARGIN.md, axioms, defcmp.py),
+lean/EndpointT.lean (paused); cert/ (sym_third_1009.*, k6_exact.json); certificates cert4_*.json on AWS (aws/); scripts band4.py,
+cert4.py, cert4_check.py, bandcore.py, repair.py, mk_anchor.py, k6exact.py, k6check.py, sqadv.py, k6adv.py, pieces4b.py, symcert*.py,
+beta5*.py, mk_inst4.py, mk_third.py and earlier rule scanners (capscan4, conescan4, facerule4, powopt4, partopt, partcegar …).

@@ -1,0 +1,5 @@
+{"q": 22, "d": 6, "neq": 1609, "ncol": 13557, "nnz": 39408, "sec": 0.0}
+{"built_sec": 0.1}
+/home/ec2-user/riemann/Borsuk/agents/graph/code/circ_sos_sym.py:154: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=SOLVER, verbose=False)
+{"status": "optimal_inaccurate", "kappa": -0.0010394897558905804, "sec": 36.3}

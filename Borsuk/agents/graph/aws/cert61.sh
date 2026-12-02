@@ -1,0 +1,1 @@
+cd ~/riemann/Borsuk/agents/graph && $PY code/circ_sos_cert.py aws/cert/gam_p61_d7.npz aws/cert/gamcert_p61_d7.json > aws/cert_gam_p61_d7.out 2>&1 && $PY code/circ_sos_verify.py aws/cert/gamcert_p61_d7.json > aws/verify_gam_p61_d7.out 2>&1

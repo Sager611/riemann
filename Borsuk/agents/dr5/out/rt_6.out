@@ -1,0 +1,2 @@
+rule BH 0.200 BL 0.250 GL 0.000 KAP 0.040 K0 0.000 | samples max 0.9806 q99 0.9757 | mixtures max 0.9740
+memcap: peak 36 MB, rc 0, 9 s

@@ -1,0 +1,22 @@
+n=302 edges=5866 kills=543/19995 t=6s
+n=362 edges=8274 kills=260/19997 t=14s
+n=422 edges=12473 kills=496/19997 t=23s
+n=482 edges=16186 kills=153/19997 t=34s
+n=542 edges=19559 kills=326/19997 t=47s
+n=602 edges=24219 kills=480/19997 t=61s
+n=662 edges=30736 kills=184/19997 t=79s
+n=722 edges=37115 kills=366/19997 t=93s
+n=782 edges=44131 kills=219/19997 t=110s
+n=842 edges=52343 kills=356/19997 t=131s
+n=902 edges=62047 kills=160/19997 t=162s
+n=962 edges=69538 kills=299/19997 t=196s
+n=1022 edges=80980 kills=365/19997 t=239s
+n=1082 edges=91609 kills=214/19997 t=289s
+n=1142 edges=102290 kills=215/19997 t=345s
+n=1202 edges=112925 kills=449/19997 t=421s
+n=1262 edges=125807 kills=206/19997 t=499s
+n=1322 edges=138319 kills=397/19997 t=590s
+n=1382 edges=152451 kills=334/19997 t=706s
+n=1442 edges=167326 kills=170/19997 t=775s
+LIMIT
+memcap: peak 147 MB, rc 0, 776 s

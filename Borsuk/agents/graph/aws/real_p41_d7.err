@@ -1,0 +1,14 @@
+{"starts": 1, "best": 4.2892772194193345, "strategy": 0, "sec": 0}
+{"starts": 3, "best": 3.841011981190042, "strategy": 2, "sec": 0}
+{"starts": 5, "best": 3.763169010181155, "strategy": 1, "sec": 1}
+{"starts": 12, "best": 3.4875358429308174, "strategy": 2, "sec": 1}
+{"starts": 17, "best": 2.9084659435085225, "strategy": 1, "sec": 1}
+{"starts": 38, "best": 2.836102128580536, "strategy": 1, "sec": 3}
+{"starts": 45, "best": 2.796144218327006, "strategy": 2, "sec": 3}
+{"starts": 159, "best": 2.7228107429618307, "strategy": 2, "sec": 12}
+{"starts": 448, "best": 2.7146290637949084, "strategy": 0, "sec": 35}
+{"starts": 1224, "best": 2.691253962951195, "strategy": 2, "sec": 98}
+{"starts": 1243, "best": 2.691253962951194, "strategy": 0, "sec": 100}
+{"starts": 1692, "best": 2.691253962951193, "strategy": 2, "sec": 137}
+{"starts": 2013, "best": 2.0000000000000004, "strategy": 2, "sec": 165}
+{"starts": 6072, "best": 2.0, "strategy": 2, "sec": 489}

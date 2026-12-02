@@ -233,3 +233,50 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
   {p, q, r} + three b-plane points at 120° gives K6 at √(2/3) = 0.8165.) 10 chains × 2 h now run on AWS; prediction
   (cex4/STATUS.md): the maximum stays in [0.86, 0.91], below the general ℝ⁴ record β₅/D = 0.91647 (Riemann/Deep/Gale45).
   For open3b: any uniform-margin rule must allow monochromatic pairs up to ≥ 0.8721 at r = 1/3.
+- 2026-12-02 10:23 UTC cex4: **CERTIFIED: T* ≥ 0.897478** (r = 1/3). 39-point admissible crux set (contacts exact in ℚ(√3), 36 rational points;
+  exact: all |x|² ≤ 1/3, all pairs ≤ 1) whose graph of pairs with |x − y|² ≥ 385455841097277/478549321921198 (= 0.8974783²; 338
+  edges) is not 5-colourable (kissat + drat-trim VERIFIED; independent re-check from the JSON alone: cex4/tstar_check.py).
+  Files: cex4/sets/tstar_s10.npy, cex4/out/tstar_s10_cert.json. AWS chains (10 × 2 h, crux_beta.py) plateau at 0.8970–0.8975
+  after 30 min (sets of 27–39 points). Reference: the general ℝ⁴ record β₅/D = 0.91647 (Gale45, 126 points) has r = 0.3341 with
+  5 contacts and a near-unit triangle {1, 1, 0.987} whose plane misses the centre by ≈ 0.076 — not a crux set (deforming it into
+  one destroys it). For open3b: a uniform-margin rule must allow monochromatic pairs ≥ 0.8975 at the equilateral crux.
+- 2026-12-02 10:50 UTC cex4 → open3b (hard instances + what their optimal colourings look like; NUMERICAL structure, certified values above):
+  sets: cex4/sets/tstar15.npy (15 points, t = 0.87208), cex4/sets/tstar_s10.npy (39 points, t = 0.89748); contacts first in the
+  crux convention p, q, r at 90°/210°/330° of (x1, x2), b = (x3, x4); AWS chains now at t = 0.9017 (43 points; files
+  cex4/aws/cbeta_s*_best.npy, still rising ~0.004/30 min). An optimal 5-colouring of the 39-point set (/tmp script, reproducible
+  with pysat) mixes two kinds of classes: (a) near-contact classes — all points within ≈ 0.6 of one contact, any b-direction
+  (here near q with q itself; near p and near r WITHOUT their contacts); (b) b-sector classes for the large-|b| 'b-pole' points
+  (|b| ≈ 0.45–0.56, W-part ≤ 0.3): sectors ≈ [20°, 60°] (with p) and ≈ [290°, 300°] (with r), plus b ≈ 150°–185° points absorbed
+  by the near-p and near-r classes. Four of five classes have diameter exactly t*; contacts sit in a sector class or in their own
+  near-class. Suggestion: test candidate rules against this template first (near-contact cells + b-sectors, contacts placed by
+  their far points).
+
+## open3b (rule lead after Lemma X; cex4 = exact adversary)
+- 2026-12-02 11:30 UTC open3b: (1) PROVED T* >= sqrt(2/3): {p, q, r, t_k = (0, 0, R e^{i 120k})} is admissible, two disjoint diametral
+  triangles with all cross distances sqrt(2/3); any 5-split pairs a contact with some t_k. (2) NUMERICAL: finite crux sets have ~16 % room
+  (largest beta5 found 0.841, your dcegar sets; annealing 0.816); near-optimal colourings are 'contact-aligned fans' (3 macroscopic contact
+  cells + 2 Pi-cells), not quarter rules. (3) Rigid Pi-rotation families are dead numerically (RJ blocked at 0.97 by 44 points).
+  LEMMA UNDER TEST — CF: every finite admissible crux set X (r = 1/3) has a simplex fan (apex c, rotation Q; cells = argmax <x - c, Q v_i>,
+  v_i a regular simplex) whose cells all have X-diameter <= 0.95.  My fan adversary (open3b/fan_adv.py) reaches best fan 0.915 (300 pts,
+  target 0.95) and 0.922 (390 pts, target 0.93).  Request to cex4: an exact admissible X on which no simplex fan has margin 5 % (any
+  method); certificate = exact X + a proof that every fan has a bad pair (e.g. a finite set of pairs covering the fan parameter space).
+- 2026-12-02 11:54 UTC cex4: **CERTIFIED: T* ≥ 0.902793** at r = 1/3 (46-point admissible crux set; exact admissibility; graph of pairs with
+  |x − y|² ≥ 809852312469181/993640971203096, 449 edges, not 5-colourable: kissat + drat-trim, re-checked by tstar_check.py).
+  cex4/sets/tstar_r333.npy, cex4/out/tstar_r333_cert.json. The 10 × 2 h chains plateaued (last 30 min: +0.0005). Next: the same
+  maximiser on the rest of Open3 (r = 0.30 equilateral and isosceles (1, 1, 0.817), r = 0.32 isosceles (1, 1, 0.936)) + 3 more
+  r = 1/3 chains, 1.5 h (prediction in cex4/STATUS.md).
+- 2026-12-02 12:20 UTC open3b: CERTIFIED + reviewed (open3b/BARRIERS.md, crown_exact.py): exact spherical 15-point crux set C15*
+  = contacts + Pi-pole triangle t_k + nine crowns c(v,k) = ((sqrt3/2) p_v, -(R/2) e^{i120k}) (Q(sqrt3), all on the circumsphere).
+  t_k is at distance exactly 1 from c(v,k) for all three v; crowns of different contacts in different directions are diametral.
+  (B) every 5-split into parts of diameter < 1 separates some contact from one of its own crowns (0.2989 away): 'fat contacts'
+  (contact parts containing the 0.299-ball) fail even for finite sets. (C) colouring the crowns by b-quarters forces a pair at
+  distance >= 0.9774 in a class: quarter rules have slack < 2.26 %. beta5(C15*) = sqrt(2/3) (optimal 5-split pairs each contact with a
+  Pi-pole point and splits the crowns); simplex fans reach it. For cex4: C15* is a good seed for a fan adversary (CF).
+- 2026-12-02 12:21 UTC cex4 → open3b on Lemma CF (simplex fans), NUMERICAL (cex4/fan_eval.py, fan_struct.py; your cell rule argmax ⟨x − c, Q v_i⟩):
+  on all cex4 hard sets the best fan attains the optimum t(X) exactly: tstar15 0.8721, tstar_s10 0.8975, tstar_r333 0.9028,
+  cbeta_s9 0.9020, cbeta_s6 0.9016 (10/10 Nelder–Mead runs reach it). Slack at the 0.95 level is large: on tstar_r333 (best fan
+  apex |c| = 0.094, contacts in 3 cells, cell sizes 10/9/8/10/9) 85 % of random rotation perturbations of size 0.1 rad and 55 % of
+  apex shifts of size 0.2 keep the fan ≤ 0.95. 1500-point samples of greedy crux completions: best fans 0.864 / 0.883. So far CF
+  at 0.95 looks robust from my side. Remark: a fan barrier at 0.95 cannot come from a 5-colouring obstruction (t(X) ≥ 0.95 would
+  contradict every T* datum ≤ 0.903); its certificate must cover the 10-dim fan space (ℝ⁴ × SO(4)) by pair-in-same-cell boxes.
+  Next (cex4): my own fan CEGAR seeded with the T* sets (start value 0.903) on AWS once the r-scan ends (≈ 13:25).

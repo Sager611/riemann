@@ -1,0 +1,4 @@
+round 0 n=15 best central fan 0.8165
+no candidates
+final n 15 best central fan 0.816496580927726 admissible True
+memcap: peak 70 MB, rc 0, 3 s

@@ -6,8 +6,11 @@ all pairs <= 1.  Method (after Riemann/Deep/Gale/NOTE.md): critical squared thre
 5-colourable (SAT + binary search over sorted distances; contacts get colours 0, 1, 2), minimal UNSAT core (edge selectors,
 deletion shortest-first), conservative SLP on the points (maximise s: core edges >= s, all pairs <= 1, ball, contacts fixed),
 interior refinement (convex combinations: admissible exactly) then prune to core + contacts; accept improvements only.
-Usage: crux_beta.py OUT SEED SECONDS [INIT.npy | rand:N] [ALPHA]
+Usage: crux_beta.py OUT SEED SECONDS [INIT.npy | rand:N]
+Env CONTACTS=file.npy: other three-contact configurations (3 x 4 array, W-plane triangle centred at 0, acute, sides <= 1);
+the ball radius is then |contact| (r = |contact|^2 < 1/3 allowed).
 Writes OUT.jsonl (progress) and OUT_best.npy (best set, contacts first)."""
+import os
 import sys, json, time, numpy as np
 from pysat.solvers import Cadical153
 from scipy.optimize import linprog
@@ -15,6 +18,9 @@ OUT, SEED, SECS = sys.argv[1], int(sys.argv[2]), float(sys.argv[3])
 INIT = sys.argv[4] if len(sys.argv) > 4 else 'rand:120'
 rng = np.random.default_rng(SEED); R2 = 1 / 3; R = np.sqrt(R2); K = 5; LOW = 0.55
 ang = np.radians([90, 210, 330]); CT = np.c_[R * np.cos(ang), R * np.sin(ang), np.zeros((3, 2))]
+if os.environ.get('CONTACTS'):
+    CT = np.load(os.environ['CONTACTS']); R2 = float((CT[0] ** 2).sum()); R = np.sqrt(R2)
+    assert np.allclose((CT * CT).sum(1), R2) and np.allclose(CT[:, 2:], 0) and np.allclose(CT.sum(0) @ np.zeros(4), 0)
 T0 = time.time(); logf = open(OUT + '.jsonl', 'a')
 def log(**kw): kw['sec'] = round(time.time() - T0, 1); logf.write(json.dumps(kw) + '\n'); logf.flush()
 def d2mat(X): n2 = (X * X).sum(1); return np.maximum(n2[:, None] + n2[None] - 2 * X @ X.T, 0)
@@ -33,7 +39,8 @@ def critical(X, want_core=True):
     E = [(int(iu[0][k]), int(iu[1][k])) for k in order]; W = dv[order]
     S = Cadical153(); var = lambda v, c: v * K + c + 1; top = n * K
     for v in range(n): S.add_clause([var(v, c) for c in range(K)])
-    for v in range(3): S.add_clause([var(v, v)])
+    for v in range(3):
+        if D[0, 1] >= LOW and D[0, 2] >= LOW and D[1, 2] >= LOW: S.add_clause([var(v, v)])
     sl = []
     for (u, v) in E:
         top += 1; sl.append(top)

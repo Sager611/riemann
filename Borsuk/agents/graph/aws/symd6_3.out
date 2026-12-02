@@ -1,0 +1,26 @@
+{"q": 25, "d": 6, "neq": 2133, "ncol": 17803, "nnz": 52627, "sec": 0.1}
+{"built_sec": 0.1}
+{"status": "optimal", "kappa": 0.0796177295044193, "sec": 84.9}
+	Command being timed: "/home/ec2-user/venv/bin/python code/circ_sos_sym.py 25 1,2,3,4,6,10,12 6 1e-4 CLARABEL aws/cert/symd6_3.npz"
+	User time (seconds): 867.24
+	System time (seconds): 222.70
+	Percent of CPU this job got: 1271%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:25.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2003280
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1495227
+	Voluntary context switches: 4938732
+	Involuntary context switches: 86898335
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 208
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

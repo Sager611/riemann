@@ -1,0 +1,1 @@
+cd ~/riemann/Borsuk/agents/graph && ulimit -v 20000000 && $PY code/sw_index.py out/c23b.jsonl 0 6 > aws/sw_c23b.out 2>&1

@@ -1,0 +1,1 @@
+nproc; uptime; $PY -c "import numpy, scipy; print(numpy.__version__, scipy.__version__)"; $PY -c "from scipy.optimize import linprog; print(linprog([1],bounds=[(0,1)],method=\"highs\").status)"; ls ~/riemann/Borsuk/agents/dr5 | head; which clang gcc cc

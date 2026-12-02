@@ -1,0 +1,6 @@
+{"rounded": 10376, "sec": 0.0}
+{"contrib_sec": 0.2}
+{"block": "ZS", "t": 0, "ok": false, "at": 6}
+{"block": "ZA", "t": 0, "ok": false, "at": 6}
+{"block": "W", "ok": true, "min_pivot_t>=1": "[0.0001273718662275829602683665353942812036761654979013086911062179897184243949170 +/- 1.75e-80]"}
+{"Zf_ok": true, "lam_ok": true, "kappa": "-3447/3684500", "VERDICT": "NOT CERTIFIED", "sec": 0.3}

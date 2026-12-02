@@ -1,0 +1,1 @@
+pkill -f "sqadv.py 12[12] " ; sleep 1; ps aux | grep "[p]ython" | wc -l > Borsuk/agents/crux3/aws/killsq.txt 2>&1

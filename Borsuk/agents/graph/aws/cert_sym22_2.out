@@ -1,0 +1,6 @@
+{"rounded": 10376, "sec": 0.0}
+{"contrib_sec": 0.2}
+{"block": "ZS", "t": 0, "ok": false, "at": 7}
+{"block": "ZA", "t": 0, "ok": false, "at": 5}
+{"block": "W", "t": 0, "ok": false, "at": 12}
+{"Zf_ok": true, "lam_ok": true, "kappa": "-8127/9712210", "VERDICT": "NOT CERTIFIED", "sec": 0.2}

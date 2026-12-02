@@ -3,6 +3,7 @@ import sys, glob, json, numpy as np
 sys.path.insert(0, 'Borsuk/agents/dr5')
 from dr5lib import *
 seed, NSTEP, OUT = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
+MODE = sys.argv[4] if len(sys.argv) > 4 else 'R'   # 'R' = R' (all DR* conditions); 'RR' = R'': drop eta (keep pair bound lam*delta > 1/16) and cover
 rng = np.random.default_rng(seed)
 def ok(P, r):
     if not (3/8 < r < 0.3795): return False, None
@@ -14,8 +15,13 @@ def ok(P, r):
     s = svec(P)
     if s.sum() <= D0P7: return False, None
     et = eta(P, lam)
-    if et.min() <= H0(r): return False, None
-    if covered(P, lam): return False, None
+    if MODE == 'R':
+        if et.min() <= H0(r): return False, None
+        if covered(P, lam): return False, None
+    else:
+        q = 1 - s
+        for k, (a, b) in enumerate(PR):
+            if min(lam[a], lam[b]) * np.sqrt(max(q[k], 0)) <= 1/16: return False, None
     return True, (s, lam, et)
 starts = []
 for f in sorted(glob.glob('Borsuk/agents/p7cert/aws/t5*/*.json')):
@@ -42,4 +48,5 @@ for it in range(NSTEP):
 R = np.array(recs)
 np.savez(OUT, R=R)
 print('steps', NSTEP, 'acc', acc, 'recs', len(R), 'sig', sig)
+
 

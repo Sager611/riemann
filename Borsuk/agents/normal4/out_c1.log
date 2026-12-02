@@ -1,0 +1,30 @@
+n=303 edges=6162
+n=303 edges=6162 kills=527/19998 t=14s
+n=60 edges=0
+/Users/adriansager/playground/riemann/Borsuk/agents/normal4/fixed_test.py:43: UserWarning: loadtxt: input contained no data: "/tmp/n4_c1n.edges"
+  E = np.loadtxt(out, ndmin=2)
+n=363 edges=8902 kills=71/19998 t=32s
+n=60 edges=0
+n=423 edges=13262 kills=128/19998 t=53s
+n=60 edges=1
+n=483 edges=17793 kills=162/19998 t=79s
+n=60 edges=435
+n=543 edges=21854 kills=49/19998 t=107s
+n=49 edges=7
+n=592 edges=25426 kills=14/19998 t=139s
+n=14 edges=16
+n=606 edges=26430 kills=63/19998 t=172s
+n=60 edges=53
+n=666 edges=33447 kills=61/19998 t=208s
+n=60 edges=255
+n=726 edges=41610 kills=31/19998 t=248s
+n=31 edges=60
+n=757 edges=45464 kills=195/19998 t=290s
+n=60 edges=42
+n=817 edges=55216 kills=491/19998 t=334s
+n=60 edges=53
+n=877 edges=61897 kills=689/19998 t=382s
+n=60 edges=264
+n=937 edges=70623 kills=389/19998 t=435s
+n=60 edges=123
+memcap: killed at 300 MB > 290 MB (peak 300 MB)
