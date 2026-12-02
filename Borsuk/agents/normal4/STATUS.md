@@ -1,23 +1,25 @@
 WORKING
-2026-12-02 12:59 UTC (date -u)
-Node (re-assigned by orchestrator after review 2026-12-02_1218): P2 — infinite singular closures of constant-width bodies in the
-Open3–Open5 regimes (structure of V̄; goal: a uniform-margin theorem or a reduction of infinite closures to finite ones, with crux SR/FS).
-Done before the re-assignment:
-- FIXED_FAMILY.md (PROVED, reviewer NO GAPS): fixed normal families ⟺ closed parallel-chord-free 5-colourings; they imply β₅(Ω₃′) < 1.
-  12 AWS CEGAR chains (fixA/fixF, final 4,203–5,465 points, two hit MAXN 6,000; aws/fixed_final.txt): all 5-colourable ⇒ budget-exhausted.
-- STRUCTURE.md (PROVED, reviewer NO GAPS after repair): Lemma AC, Proposition C, Lemma U, Theorem LW, Proposition NC.
-- U_RULE.md: U-rule PARKED (overlaps open3b's CF; U is margin-free, CF has a uniform 0.95 margin; neither implies the other — paragraph
-  "U versus CF"). Last U evidence: uadv2 (6 AWS chains) STALLED with 87–96 % of 1,000 rotations still good; s21 crashed. Stopped 12:35 UTC.
-  Prediction P-U survived only as "not falsified" (random-search failure proves nothing). Reopen trigger: a uniform-margin U-version.
-Now: P2 — SINGULAR.md written (NM, QN, NFR, SR-E, E1; reviewer 1: GAP as written → repairs applied, re-review pending).
-P-NM (13:17) HOLDS: all hard finite crux sets have normal margin ≥ 15° (sound superset test) and ≈ 45–57° (SLSQP angles):
-tstar_r333 50.8°, tstar_s10 49.7°, tstar15 44.6°, C15* 53.6°, o3b_fanadv2 56.8° (position margins of these sets ≤ 0.097).
-Prediction P-NM2 (written 2026-12-02 13:38 UTC, before the AWS runs): the adversary xadv.py (add/delete moves, SLSQP-verified edges) cannot push the
-normal margin of a finite crux set below 30° — 6 AWS chains × 2 h measured (starts tstar15, tstar_r333, C15*, contact triangle ×2,
-tstar_s10). Falsifier: a set with verified margin < 30°. Stop trigger: 2 h wall per chain (measured) or 40 non-improving rounds.
-
-Prediction P-NM (written 2026-12-02 13:17 UTC, before any run): normal-margin finite statement H′ (SINGULAR.md §3: colour a finite crux set X so that
-no monochromatic pair has X-relative pessimistic cells L_X(y), L_X(y′) within angle ε of antipodal) holds at ε = 0 (5-colourable) on all
-known hard diameter-1 crux sets (cex4 tstar_r333 [T* ≥ 0.9028], C15*, tstar15, tstar_s10, d3b_sub600, o3b_fanadv2_092; open3 lemmaX435),
-with normal margin ε(X) ≥ 2° on each. Falsifier: UNSAT at ε = 0 on any of them (H′ dead; exact check of the conflict edges + DRAT).
-Stop trigger (measured): a set not finished after 30 min wall → move it to AWS.
+2026-12-02 13:49 UTC (date -u)
+Node (orchestrator, after review 2026-12-02_1218): P2 — infinite singular closures of constant-width bodies in the Open3–Open5 regimes
+(structure of V̄; goal: a uniform-margin theorem or a reduction of infinite closures to finite ones, with crux SR/FS).
+Results (SINGULAR.md; PROVED = proof written + fresh reviewer; reviews review_singular_1.md, review_singular_2.md: all proofs stand):
+- Theorem NM (uniform normal margin): ε(K) := best angular separation of a closed 5-tuple fitting the cells of K. ε(K) > 0 ⟺ K splits;
+  ε is lower semicontinuous; on a compact class (a row): all bodies split ⟺ inf ε > 0 (attained). ε(K) ≥ α − 2ρ_max(K), α = arccos(2/3) =
+  48.19°. So a per-body, margin-free argument settles a row; infinite singular closures obstruct only the transfer of finite-set results.
+- Theorem NFR (reduction of infinite closures to finite sets, normal margin): if for some ε, η > 0 every η-saturated finite crux set has a
+  5-colouring whose classes have ε-separated pessimistic cells L_X(y), every crux body splits. (Equivalent to the row on extendible sets.)
+- Proposition QN (δ-cell fitting ⟹ position margin; position margin ⟹ δ-cell fitting at a smaller scale), Corollary UM-NC (uniform
+  position margin unless fat δ-cells lie outside the contact caps), Corollary SR-E (FS for infinite V̄ with finite diametral core),
+  Remark E1 (rotated Reuleaux triangle: a crux body with V̄ = {p₁} ∪ S²(½); finite subsets 3-colourable, V̄ needs 5 → no margin-free transfer).
+- NUMERICAL: P-NM (13:17) HOLDS — normal margins of the hard finite crux sets (pessimistic cells, SLSQP angles): tstar_r333 50.8°,
+  tstar_s10 49.7°, tstar15 44.6°, C15* 53.6°, d3b_sub200 56.9°, o3b_fanadv2 56.8° (position margins of the T* sets ≤ 0.097). The normal
+  formulation has far more room; Conjecture NM3(ε₀) (every finite crux set has a colouring with ε₀-separated pessimistic cells) ⟹ Open3.
+- U_RULE.md: U parked (overlap with open3b's CF); paragraph "U versus CF" + correction (per-body proof would settle; finite successes need NFR).
+  E1 is fitted by the U-rule (rotation with −Qv₅ = e₁): no kill of U from E1.
+Running (AWS, started 13:39–13:48 UTC, TL 2 h each): xadv adversary chains s21–s24, s31–s34 (add/delete/move, partner-face candidates);
+xang on d3b_sub600 and lemmaX435. Killed s11/s12/s16 (plain chains, plateaued 41.8–46.7°) to stay ≤ 12 processes.
+Prediction P-NM2 (13:38 UTC, before the runs): the adversary cannot push a finite crux set's normal margin below 30° (6 chains × 2 h).
+So far: 7-point sets (3 contacts + 4) at 33.9° (s23) and 34.1° (s21) — near-K6 conflict structures; ε_K6 > 0 by compactness (ω ≤ 5 at ε = 0).
+Stop trigger (measured): 2 h wall per chain or 80 non-improving rounds.
+Next: P-NM2 verdict; if margins fall below 30°, test whether they go to 0 (H′ dead, NFR then needs saturated sets); write a P2 summary for the
+orchestrator (normal-margin route as an alternative crux target to position rules).

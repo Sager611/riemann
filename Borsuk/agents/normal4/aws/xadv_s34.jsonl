@@ -1,0 +1,12 @@
+{"round": 0, "n": 15, "active": 15, "margin": 44.59, "sec": 0.7}
+{"round": 1, "n": 16, "active": 16, "move": "add", "score": 4, "margin": 44.59, "best": 44.59, "sec": 5.4}
+{"round": 2, "n": 17, "active": 17, "move": "add", "score": 4, "margin": 44.59, "best": 44.59, "sec": 10.4}
+{"round": 3, "n": 18, "active": 18, "move": "add", "score": 4, "margin": 44.59, "best": 44.59, "sec": 14.9}
+{"round": 4, "n": 19, "active": 19, "move": "add", "score": 4, "margin": 44.59, "best": 44.59, "sec": 21.0}
+{"round": 5, "n": 20, "active": 20, "move": "add", "score": 5, "margin": 44.59, "best": 44.59, "sec": 25.8}
+{"round": 6, "n": 21, "active": 21, "move": "add", "score": 4, "margin": 44.59, "best": 44.59, "sec": 30.4}
+{"round": 7, "n": 22, "active": 22, "move": "add", "score": 4, "margin": 44.59, "best": 44.59, "sec": 35.7}
+{"round": 8, "n": 23, "active": 23, "move": "add", "score": 4, "margin": 43.066, "best": 43.066, "sec": 41.9}
+{"round": 9, "n": 23, "active": 23, "move": "move", "score": -1, "margin": 42.041, "best": 42.041, "sec": 50.4}
+{"round": 10, "n": 24, "active": 24, "move": "add", "score": 4, "margin": 42.041, "best": 42.041, "sec": 56.0}
+{"round": 11, "n": 25, "active": 25, "move": "add", "score": 4, "margin": 42.041, "best": 42.041, "sec": 63.2}

@@ -1,5 +1,9 @@
 # Infinite singular closures (tree node P2): normal margins, finite reduction, finite diametral cores (agent normal4)
 
+Status: §§1–6 PROVED — fresh reviewers: review_singular_1.md (GAP as written: compactness in NM(c), conditional remark, completion
+qualifier, unit-distance convention; all repaired), review_singular_2.md (all theorem proofs stand; Summary item 3 overstated QN — repaired).
+§7 NUMERICAL.
+
 Labels: PROVED (proof here), NUMERICAL. Setting: K ⊂ ℝⁿ (n ≥ 2) of constant width 1, S = S^{n−1}, support map x : S → ∂K,
 cells N(y) = x⁻¹(y), facts K1–K4 and Proposition N (crux/FS_note.md), Theorem SR (crux/SR_note.md). V = non-smooth boundary points,
 V̄ its closure. ∠ = angle on S. N_t(F) = closed angular t-neighbourhood of F ⊂ S. "K splits" = K is a union of n + 1 sets of
@@ -15,7 +19,9 @@ limits). α := arccos(2/3) = 48.1897° = 180° − arccos(−2/3); α/2 = 24.094
 2. **Finite reduction with a normal margin (Theorem NFR, PROVED).** If for some ε, η > 0 every η-saturated finite set X of the row has a
    5-colouring whose classes have ε-separated pessimistic cells L_X(y), the row holds — for all bodies, whatever their singular closures.
    This is the compact bridge for finite results stated in normal space; it never needs a position margin.
-3. **Quantitative Proposition N (QN, PROVED):** position margin μ ⟺ fitting of δ-cells (normal images of δ-balls), δ = μ + √(2μ).
+3. **Quantitative Proposition N (QN, PROVED):** fitting of δ-cells (normal images of δ-balls) by an antipodal-free tuple ⟹ position margin μ
+   when μ + √(2μ) ≤ δ; position margin μ ⟹ fitting of δ-cells with chordal separation μ − 2δ when 2δ < μ (two different scales; the
+   fixed-scale converse is false).
 4. **Finite diametral core (Corollary SR-E, PROVED):** if only finitely many points of V̄ have a diametral partner in V̄, K splits iff
    their diameter graph is (n+1)-colourable — FS for infinite V̄ (sufficient version with finitely many closed pieces).
 5. **NUMERICAL:** the hard finite crux sets have large normal margins: cex4's T*-set (46 points; every colouring has a monochromatic pair
@@ -56,7 +62,7 @@ for some y, k; (N_θ(F_k))_k is (ε′ − 2θ)-separated. (c) ⇐ by (a). ⇒: 
 subsequence in 𝒦 (Blaschke), and (b) bounds the liminf below by ε(limit) > 0; the same argument shows the infimum is attained.
 (d) T_1..T_5: closed Voronoi cells of −v_1..−v_5 (regular simplex), diameter arccos(−2/3) = 180° − α, covering S³. A cell of circumradius
 ρ has its circumcentre in some T_j, hence lies in N_ρ(T_j); (N_ρ(T_k))_k is (α − 2ρ)-separated. ∎
-Remarks. (i) If some K has ε(K) < α, ε is not upper semicontinuous at K: the smooth bodies (1 − t)K + tB̄(0, ½) → K have ε ≥ α. The normal margin sees only
+Remarks. (i) In ℝ⁴: if some K has ε(K) < α, ε is not upper semicontinuous at K: the smooth bodies (1 − t)K + tB̄(0, ½) → K have ε ≥ α. The normal margin sees only
 the big cells; the position margin also sees smooth high-curvature regions. (ii) For every K: ε(K) ≥ 2 arcsin(μ(K)/2) ≥ μ(K), μ(K) := 1 −
 (best maximal part diameter) (QN(ii) with δ → 0). (iii) Consequence for P2: a proof that every body of a row splits — margin-free, body by
 body, e.g. by a Proposition N fitting chosen per body — is a proof of the row; uniform margins follow from (c) (or from the position
@@ -73,6 +79,15 @@ so e ∈ N^δ(y) ⊂ F_k and −e ∈ N^δ(y′) ⊂ F_k: contradiction. So diam
 ≤ max(1 − μ, R_K) and these sets cover K (every point of K lies on a segment [c, a], a ∈ ∂K). (ii) N^δ(y) ⊂ x⁻¹(∂K ∩ N_δ(P_k)) for y ∈ P_k.
 If u, w ∈ F_k, |u + w| < μ − 2δ: by L1, |x(w) − x(−u)| ≤ |w + u|, and |x(u) − x(−u)| = 1 (K2), so |x(u) − x(w)| > 1 − μ + 2δ, while x(u),
 x(w) ∈ N_δ(P_k) are within 1 − μ + 2δ: contradiction. ∎
+
+**Corollary UM-NC (uniform position margin away from fat δ-cells) — PROVED.** Crux, r = 1/3. For every τ ∈ (0°, 24°) there are δ, μ > 0
+(μ + √(2μ) = δ, any δ > 0) such that every crux body K each of whose δ-cells N^δ(y) (y ∈ ∂K) has angular circumradius ≤ α/2 − τ or lies in
+cap(p̂_k, 65.9° − τ) for some contact k is a union of 5 sets of diameter ≤ max(1 − μ, R).
+Proof. F_k := N_{α/2−τ}(T_k) ∪ cap(p̂_k, 65.9° − τ) (k ≤ 3), F_k := N_{α/2−τ}(T_k) (k = 4, 5), with the simplex of Proposition NC
+(STRUCTURE.md): closed, and antipodal-free by NC (ε = α/2 − τ < ε*, β = 65.9° − τ < 90° − ε). A δ-cell of circumradius ≤ α/2 − τ lies in
+N_{α/2−τ}(T_j) for the T_j containing its circumcentre. QN(i). ∎
+So a uniform position margin can fail only through bodies with fat δ-cells (normal images of δ-balls of circumradius ≥ α/2 − τ) outside the
+contact caps — near-singular regions; the smooth part never obstructs.
 
 ## 4. Finite reduction with a normal margin
 Ambient Ω ⊂ ℝⁿ compact (crux: Ω₃ = B̄(0, R) ∩ ⋂_k B̄(p_k, 1)), anchor A ⊂ Ω finite (crux: the contacts); class 𝒦 = {K : A ⊂ K ⊂ Ω}.
@@ -100,13 +115,13 @@ certificate has (§7).
 **Corollary SR-E — PROVED.** Let E := {y ∈ V̄ : |y − y′| = 1 for some y′ ∈ V̄}. If E is finite, K splits iff the diameter graph G(E) is
 (n+1)-colourable. More generally, if E is the union of finitely many pairwise disjoint closed sets E_1..E_m, none containing a diametral pair,
 K splits if the piece graph (E_a ~ E_b iff some pair in E_a × E_b is diametral) is (n+1)-colourable (pieces = points: iff).
-Proof. (⇒, E finite) parts of diameter < 1 contain no diametral pair. (⇐) E is closed (the set of diametral pairs in V̄ × V̄ is compact), so finitely many disjoint compact pieces
+Proof. (⇒, E finite) parts of diameter < 1 contain no diametral pair. (⇐) If E = ∅, A_1 := V̄ has no diametral pair. Otherwise E is closed (the set of diametral pairs in V̄ × V̄ is compact), so finitely many disjoint compact pieces
 have positive mutual distances; fix 0 < η < half the least distance between pieces, and a proper colouring c of the piece graph.
 A_k := V̄ ∩ ⋃_{c(a)=k} N_η(E_a) for k ≥ 2, A_1 := V̄ ∩ (⋃_{c(a)=1} N_η(E_a) ∪ (ℝⁿ \ ⋃_a N°_η(E_a))). These are closed and cover V̄.
 A diametral pair inside some A_k lies in V̄ × V̄, so both points lie in E, in pieces E_a, E_b; a point of E lies in A_k only through its own
 piece (η-neighbourhoods of different pieces are disjoint; the last term of A_1 avoids E), so c(a) = c(b) = k, and a ≠ b since pieces have
 no internal diametral pairs — contradiction with properness. So the A_k have diameter < 1 (compact, no diametral pair) and Theorem SR applies. ∎
-FS (V finite) and FS′ (V̄ itself in clopen pieces) are special cases; V̄ may be infinite and connected — only the diametral core counts.
+FS (V finite) and the sufficient direction of FS′ (V̄ itself in clopen pieces) are special cases; V̄ may be infinite and connected — only the diametral core counts.
 By Proposition C (STRUCTURE.md) a diametral pair in E with both cells non-singleton meets at extreme points of both cells, aligned (Lemma AC).
 
 ## 6. Remark E1 (rotated Reuleaux triangle at the crux) — PROVED
@@ -117,29 +132,46 @@ K_E1 ⊂ B̄(0, R) and contains p_1 = (R, 0) and p_2, p_3 = (−R/2, ±1/2, 0, 0
 N(p_1) = cap(e₁, 30°) and N(s) = {(−sin φ, cos φ ŵ) : 0 ≤ φ ≤ 60°} at s = (−R/2, w). The unit-distance graph of K_E1 (its diametral pairs)
 restricted to any finite subset is 3-colourable: p_1 ~ S and the bottom face; (−R/2, w) ~ (−R/2, −w) on S; a side point has a single
 partner on S; so colour p_1 with 3, S with 1/2 along the antipodal matching, the bottom face with 1, side points with 3 (p_1 and an
-antipodal pair of S form a triangle). Yet K_E1, like every constant-width body in ℝ⁴, needs 5 parts (Borsuk–Ulam), and V̄ alone needs
+antipodal pair of S form a triangle). Yet K_E1, like every constant-width body in ℝ⁴, needs at least 5 parts (Borsuk–Ulam), and V̄ alone needs
 exactly 5: the part containing p_1 misses S, and S, a round 2-sphere with diametral antipodes, needs 4 closed parts
 (Lusternik–Schnirelmann); {p_1} and the four closed tetrahedral Voronoi regions of S suffice (then SR splits K_E1). So passing to V̄ (Theorem SR)
 keeps the topological demand while finite subsets see χ = 3: exact colourability of the unit-distance graphs of finite subsets — of V̄
-or of K — does not bound the number of parts; a transfer from finite sets must carry a margin (position or normal). (The ball B̄(0, ½) is the classical example with V̄ = ∅.)
+or of K — does not bound the number of parts (E1 refutes transfer with the same colour count, 3 versus 5; it does not
+refute a criterion specifically at five colours); a transfer from finite sets must carry a margin (position or normal). (The ball B̄(0, ½) is the classical example with V̄ = ∅.)
 K_E1 is an explicit crux body with a continuum of fat cells (a 2-sphere of 60° arcs, half-length 30°) — a test case for rules (§8).
 
-## 7. Normal margins of the hard finite crux sets — NUMERICAL (xconf.py, xconf_lib.py, validate_x.py)
-H′ test: pessimistic cells relative to X itself, all pairs; ε-conflict tested by a superset relaxation (s = 2 sin(ε/2): the partner side
-relaxed to Ω_X + sB̄; rows redundant on the circumball caps dropped), so SAT at ε certifies (up to floating point) a colouring with normal
-margin ≥ ε; colourability by CaDiCaL. Validation: NNLS-LDP vs SLSQP on 210 random pairs: disagreements only at tangencies (|slack| < 2·10⁻⁹),
-which the relaxation counts as edges for every ε > 0.
+## 7. Normal margins of the hard finite crux sets — NUMERICAL (xconf.py, xang.py, xconf_lib.py, validate_x.py, validate_ang.py)
+H′ test: pessimistic cells relative to X itself, all pairs. Two computations. (A) Sound superset test (xconf.py): ε-conflict ⟹ the system
+{y − u ∈ Ω_X, y′ + u ∈ Ω_X + sB̄}, s = 2 sin(ε/2), has a point of norm ≤ 1 (LDP by NNLS; rows redundant on the circumball caps dropped);
+SAT at ε certifies (in floating point) a colouring with normal margin ≥ ε. Very loose for large ε (s ≈ 0.4 at 25°). (B) Angles (xang.py):
+θ_ij = min ∠(u, −w), u ∈ L_X(y_i), w ∈ L_X(y_j), by SLSQP from 3 starts (cells are spherically convex, inside 30° caps); margin = largest ε
+with {θ < ε} 5-colourable. Validation: (A) vs SLSQP feasibility on 210 random pairs: disagreements only at tangencies (|slack| < 2·10⁻⁹);
+(B) vs brute-force sampling (2,500 points per cell) on 80 pairs: one SLSQP miss of 1.9° on a pair at 97° (far from any threshold), none
+below 90°. Contacts pre-coloured 1, 2, 3.
 
-| set (points) | position: best monochromatic max | normal margin (SAT at / UNSAT at) |
-|---|---|---|
-| cex4 tstar_r333 (46) | ≥ 0.902793 (certified) | ≥ 20° / 25° |
-| cex4 C15* (15) | fat-contact barrier set | ≥ 25° / 30° |
-| cex4 tstar15 (15) | T* set | ≥ 20° / 25° |
-| cex4 tstar_s10 (39) | T* set | ≥ 20° / 25° |
-| cex4 d3b_sub200 (203) | dense-3b subsample | ≥ 20° / 25° |
-| cex4 d3b_sub600 (603; 599 active) | dense-3b subsample | ≥ 15° / 20° |
-| open3b o3b_fanadv2_092 (315; 59 active) | fan-adversary set | ≥ 20° / 25° |
-| open3 lemmaX435 (435) | Lemma X counterexample | ≥ 30° (largest tested) |
+| set (points; active) | position (best colouring's max monochromatic distance) | (A) SAT / UNSAT | (B) margin |
+|---|---|---|---|
+| cex4 tstar_r333 (46; 46) | ≥ 0.902793 (certified) | ≥ 20° / 25° | 50.8° |
+| cex4 tstar_s10 (39; 38) | T* set | ≥ 20° / 25° | 49.7° |
+| cex4 tstar15 (15; 15) | T* ≥ 0.87208 (certified) | ≥ 20° / 25° | 44.6° |
+| cex4 C15* (15; 15) | fat-contact barrier set | ≥ 25° / 30° | 53.6° |
+| cex4 d3b_sub200 (203; 203) | dense-3b subsample | ≥ 20° / 25° | 56.9° |
+| cex4 d3b_sub600 (603; 599) | dense-3b subsample | ≥ 15° / 20° | (running) |
+| open3b o3b_fanadv2_092 (315; 59) | fan-adversary set | ≥ 20° / 25° | 56.8° |
+| open3 lemmaX435 (435; 435) | Lemma X counterexample | ≥ 30° (largest tested) | (running) |
 
-("active": points with nonempty pessimistic cell; the others are interior to every completion and impose nothing.) Prediction P-NM
-(STATUS.md, 13:17 UTC: H′ at ε = 0 on all, margins ≥ 2°) holds. AWS logs aws/xconf_*.out.
+("active": nonempty pessimistic cell; the other points are interior to every completion and impose nothing.) Prediction P-NM (STATUS.md,
+13:17 UTC: 5-colourable at ε = 0 on all, margins ≥ 2°) holds. AWS logs aws/xconf_*.out, aws/xang_*.out.
+Reading: the sets that pin position margins at ≤ 0.097 (T* ≥ 0.9028: some monochromatic pair is ≥ 0.9028 apart in every colouring) have
+normal margins ≈ 45–57°: their near-diametral monochromatic pairs have pessimistic cells far from antipodal. By NFR, a uniform normal margin
+for finite crux sets (Conjecture NM3 below) implies Open3; the normal formulation has far more room than the position one.
+Three equivalent bridges for a compact row (tradeoffs):
+
+| bridge | finite / per-body object | margin | value on the hard sets | what a proof needs |
+|---|---|---|---|---|
+| position (compactness principle) | all finite crux sets | distance T < 1 | T ≥ 0.9028 forced (margin ≤ 0.097) | one rule with uniform T (CF claims 0.95) |
+| normal (NFR, this file) | finite crux sets, pessimistic cells | angle ε > 0 | ≈ 45–57° (adversary: see STATUS) | a colouring per set with uniform ε; no rule known |
+| per body (NM) | every body | none | — | a splitting of each body (e.g. a Proposition N fitting per body) |
+
+**Conjecture NM3(ε₀) (open; for any ε₀ > 0 it implies Open3 at r = 1/3 by NFR):** every finite crux set has a 5-colouring whose classes have pessimistic cells
+pairwise ≥ ε₀ from antipodal (tested at ε₀ = 30°). Adversary test (xadv.py; add/delete/move moves, SLSQP-verified edges): see STATUS.md (prediction P-NM2).

@@ -1,0 +1,6 @@
+{"round": 0, "n": 46, "active": 46, "margin": 50.771, "sec": 1.7}
+{"round": 1, "n": 47, "active": 47, "move": "add", "score": 4, "margin": 50.771, "best": 50.771, "sec": 11.2}
+{"round": 2, "n": 48, "active": 48, "move": "add", "score": 4, "margin": 50.771, "best": 50.771, "sec": 22.1}
+{"round": 3, "n": 49, "active": 49, "move": "add", "score": 4, "margin": 50.771, "best": 50.771, "sec": 32.1}
+{"round": 4, "n": 48, "active": 48, "move": "del", "score": -1, "margin": 49.995, "best": 49.995, "sec": 42.5}
+{"round": 5, "n": 49, "active": 49, "move": "add", "score": 4, "margin": 49.995, "best": 49.995, "sec": 52.6}

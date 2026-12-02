@@ -84,6 +84,16 @@ class State:
                 if sat(mid)[0]: lo = mid
                 else: hi = mid
         return lo, sat(lo - 1e-6, True)[1]
+def candidates_partner(st, N):
+    # partner-face candidates: c = y - u, u in L_X(y) (points of Omega_X at distance 1 from y along y's cell), slightly jittered
+    act = np.nonzero(st.act)[0]; out = []
+    for _ in range(N):
+        i = int(rng.choice(act)); S_ = st.S[i]
+        if len(S_) == 0: continue
+        u = S_[rng.integers(len(S_))]; c = st.X[i] - u * (1 - abs(rng.normal(0, 0.01)))
+        if np.linalg.norm(c) > R: c = c * (R / np.linalg.norm(c))
+        if np.all(((st.X - c) ** 2).sum(1) <= 1 + 1e-12): out.append(c)
+    return np.array(out) if out else np.zeros((0, 4))
 def candidates(X, N):
     # points of Omega_X = B(0,R) cap /\ B(z,1): half on the circumsphere (fat cells), half in the outer shell
     out = []; tot = 0; tries = 0
@@ -119,7 +129,8 @@ stall = 0
 def try_set(Xn):
     t = State(Xn); t.all_angles(EMAX); mm, cc = t.margin(EMAX); return t, mm, cc
 while time.time() - t0 < TL:
-    rnd += 1; C = candidates(s.X, NC); scored = []
+    rnd += 1; PF = float(os.environ.get('PFRAC', '0'))
+    C = np.vstack([candidates(s.X, int(NC * (1 - PF))), candidates_partner(s, int(NC * PF))]); scored = []
     for c in C:
         sc, _ = kill_score(s, c, col, m); scored.append((sc, rng.random(), c))
         if sc == 5 and sum(1 for q in scored if q[0] == 5) >= 3: break
@@ -128,8 +139,18 @@ while time.time() - t0 < TL:
         if sc < 0: continue
         t, mm, cc = try_set(np.vstack([s.X, c[None]])); moves.append((mm, 'add', sc, t, cc))
     nonc = [i for i in range(3, len(s.X))]
-    for i in rng.permutation(nonc)[:3]:
+    for i in rng.permutation(nonc)[:int(os.environ.get('NDEL', '3'))]:
         t, mm, cc = try_set(np.delete(s.X, i, axis=0)); moves.append((mm, 'del', -1, t, cc))
+    for _ in range(int(os.environ.get('NMOVE', '0'))):
+        if not nonc: break
+        i = int(rng.choice(nonc)); sig = float(os.environ.get('SIG', '0.03'))
+        y = s.X[i] + sig * rng.normal(size=4)
+        if rng.random() < 0.5: y = y * (R / np.linalg.norm(y))          # snap to the circumsphere half the time
+        elif np.linalg.norm(y) > R: y = y * (R / np.linalg.norm(y))
+        others = np.delete(s.X, i, axis=0)
+        if np.any(((others - y) ** 2).sum(1) > 1 + 1e-12): continue
+        Xn = s.X.copy(); Xn[i] = y
+        t, mm, cc = try_set(Xn); moves.append((mm, 'move', -1, t, cc))
     if not moves: break
     moves.sort(key=lambda q: q[0]); mm, kind, sc, t, cc = moves[0]
     if mm <= m + 1e-3:
