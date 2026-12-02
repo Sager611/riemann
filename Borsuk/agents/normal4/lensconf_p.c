@@ -123,6 +123,7 @@ int main(int argc,char**argv){
   int nr=m_+1; gen_combs(2*nr);
   if(getenv("PEPS")) S_=2*sin(atof(getenv("PEPS"))*M_PI/360.0)+1e-6;
   double lo=2-2*sqrt(r_)-S_;
+  if(getenv("PBAND")){ double lb=1-S_; if(lb>lo) lo=lb; }   // FPN*: per-body conflicts need |y - z| >= 1 - 2 sin(eps/2) (L1)
   Rows *RR=malloc(sizeof(Rows)*n); for(int i=0;i<n;i++) rows_of(X+4*i,&RR[i]);
   if(!strcmp(argv[1],"pairs")){
     FILE *o=fopen(argv[3],"w"); long ne=0;

@@ -12,6 +12,8 @@ fn = '/tmp/pang_%d.pts' % os.getpid(); fe = '/tmp/pang_%d.edges' % os.getpid()
 ft.write_pts(fn, S); env = dict(os.environ); env['PEPS'] = str(EM)
 subprocess.run([ft.BIN, 'pairs', fn, fe], check=True, env=env, stderr=subprocess.DEVNULL)
 E = np.fromfile(fe, sep=' ').reshape(-1, 4)[:, :2].astype(int)
+if os.environ.get('PBAND'):
+    dd = np.linalg.norm(S[E[:, 0]] - S[E[:, 1]], axis=1); E = E[dd >= 1 - 2 * np.sin(np.radians(EM) / 2) - 1e-9]
 def rows(y, z):
     D = y[None] - C; d = y - z
     return np.vstack([y[None], D, d[None]]), np.r_[(y @ y + 1 - r) / 2, (D * D).sum(1) / 2, d @ d / 2]

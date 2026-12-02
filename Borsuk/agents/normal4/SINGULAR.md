@@ -31,8 +31,8 @@ limits). α := arccos(2/3) = 48.1897° = 180° − arccos(−2/3); α/2 = 24.094
    lemmaX435 ≥ 60°; crux3's Open4 sets 50.8–58.0° (lift_neardeg_0903, position T ≥ 0.90297: 52.9°); saturated completions (η = 0.25–0.12)
    45.2–54.1°; adversary: sparse K6 sets 30.8° (19.47° ≤ ε_K6 proved), saturated adversary ≥ 44.5°.
 6. **Remark E1:** margin-free transfer from finite subsets is impossible even inside V̄ at the crux (§6).
-7. **Theorem FPN (PROVED):** one FIXED colouring of Ω₃ whose monochromatic pairs (≤ 1 apart) have pair-lenses ε-far from antipodal
-   settles Open3 at r = 1/3; it is a finite-subset property (de Bruijn–Erdős) and is NOT blocked by the certified band barrier (§8);
+7. **Theorems FPN, FPN* (PROVED):** one FIXED colouring of Ω₃ whose monochromatic pairs at distance in [1 − 2 sin(ε/2), 1] have pair-lenses
+   ε-far from antipodal settles Open3 at r = 1/3 — the aligned relaxation of crux's Lemma B; both certified band barriers are FPN*-colourable; it is a finite-subset property (de Bruijn–Erdős) and is NOT blocked by the certified band barrier (§8);
    but on the circumsphere it is a thin-band fixed-rule problem at the 120° diametral angle (open even for adapted colourings): a sharper
    fixed-rule criterion, not an easy route.
 
@@ -254,10 +254,18 @@ ALL same-coloured pairs, also at distance > 1 and without the mutual balls; G_ε
 u = (y − z)/|y − z| gives an exact conflict (y − u and z + u lie within 1 − |y − z| ≤ μ of z and y), an edge of every G_ε (ε > 0); so deep
 in Ω every G_ε contains a band graph [1 − μ, 1]; G_ε is sparser only near ∂Ω (circumsphere, contact spheres), where far pairs concentrate.
 Review: review_singular_4.md (FPN NO GAPS; (iii) repaired; at r = 1/3 one reference triangle suffices, all of Ω₃ is coloured).
-NUMERICAL (pairconf.py, lensconf_p.c, superset test as in §7; pval.py: C vs Python edge sets agree up to tangencies, 33 of 4,500 at 2°):
-cex4's certified band-UNSAT set (392 points, frame instance; band graph [0.95, 1] not 5-colourable, DRAT-verified) is G_ε-5-colourable at
-ε = 0°, 1°, 2°, 4° (938 / 2,325 / 3,570 / 5,958 edges; superset test UNSAT at 8°, inconclusive); cex4's bandfr_0.96 (655 points): the same
-pattern (5-colourable up to 4°). CEGAR test of the general crux (no frame): prediction P-FPN in STATUS.md.
+**Theorem FPN* (refinement) — PROVED.** In Theorem FPN it suffices that c is proper on G*_ε := {y ~ z in G_ε : |y − z| ≥ 1 − 2 sin(ε/2)}.
+Proof. If u ∈ N_K(y), w ∈ N_K(z), ∠(u, −w) < ε, then |u + w| < 2 sin(ε/2) and, by L1, |y − z + w| = |x(u) − x(−w)| ≤ |u + w|, so
+|y − z| ≥ 1 − |u + w| > 1 − 2 sin(ε/2): the offending pair is an edge of G*_ε. ∎
+So FPN*(ε) is the ALIGNED relaxation of crux's Lemma B: a closed 5-partition of Ω₃ (or Ω₃^fr) with no same-part pair in [1 − δ, 1] is
+G*_ε-proper whenever 2 sin(ε/2) ≤ δ, but FPN* forbids only the band pairs whose pair-lenses are ε-close to antipodal. Since Ω₃^fr ⊂ Ω₃
+shrinks every pair-lens, a colouring proper for the Ω₃-graph is proper for the frame graph; crux's frame (half-spaces |x₃| ≤ ½, x₄ ≤ ½) is WLOG
+for bodies. (fixed_test.py's FRAME=1 uses balls B̄(±e₃/2, 1), B̄(−e₄/2, 1) instead — not WLOG; all claims below use FRAME=0.)
+NUMERICAL (fpnstar.py, lensconf_p.c with PBAND, superset test, no frame; pval.py: C vs Python edge sets agree up to tangencies):
+the two CERTIFIED band barriers are FPN*-5-colourable at their band widths — crux's 2,203-point set (band [0.9799, 1] not 5-colourable,
+DRAT) at ε = 1.146° (= band [0.98, 1]; 64,975 aligned edges of 81,759 band pairs), and cex4's 392-point set (band [0.95, 1], DRAT) at
+ε = 2.3° and 2.87° (= band [0.95, 1]; 6,336 aligned edges of 8,017). So Lemma B is dead for widths ≥ 0.0201 but its aligned relaxation is not.
+CEGAR tests: G_ε without band cut (P-FPN) and G*_ε (P-FPN*), STATUS.md.
 **On the circumsphere G_ε is a thin band — PROVED.** For |y| = |z| = R: L_z(y) ⊂ cap(ŷ, 30°) and L_y(z) ⊂ cap(ẑ, 30°) (circumball row), so an
 ε-conflict needs ∠(ŷ, ẑ) ≥ 120° − ε, i.e. |y − z| ≥ 2R sin(60° − ε/2) (0.9898 at ε = 2°), and an exact conflict needs |y − z| = 1. So on spherical
 points a G_ε-colouring is a fixed rule with a position margin of order ε² (band [2R sin(60° − ε/2), 1]); at r = 1/3 the diametral angle is 120°,

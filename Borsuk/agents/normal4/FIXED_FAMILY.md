@@ -60,3 +60,7 @@ Reading: by Corollary 4 a fixed normal family needs β₅(Ω₃′) < 1; cex4 fo
 undecided at 1.0 after 6,000 points, stall at 1.01). The parallel-chord conflicts are too sparse to decide the borderline case.
 Status: budget-exhausted (evidence neither way); the fixed normal-space question is equivalent in difficulty to, and implies,
 "β₅(Ω₃′) < 1" (a fixed position rule with parts of diameter < 1 for the exact crux), which is critical.
+
+Correction (2026-12-02 15:40 UTC): fixed_test.py's FRAME=1 adds the balls B̄(±e₃/2, 1), B̄(−e₄/2, 1) ("K contains ±e₃/2, −e₄/2"), which is
+not WLOG; crux's frame Ω₃^fr is the half-spaces |x₃| ≤ ½, x₄ ≤ ½. The fixF chains therefore tested a smaller region; no claim above depends on them
+(the fixA chains, frame-free, carry the budget-exhausted verdict).
