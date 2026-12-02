@@ -38,6 +38,10 @@ homothety σ(x) = z + (1 − ε*)(x − z). Let K′ = σ(K) ∪ F. (0 < ε* < 1
    closed 5-cover with parts of diameter ≤ 𝒯(r − d²); scaling back, K′ ⊇ σ(K) has one with parts ≤ 𝒯(r − d²) diam K′ ≤ 𝒯;
    restrict to σ(K) and pull back by σ⁻¹ (distances × 1/(1 − ε*)). ∎
 
+**Remark (window, PROVED).** In step 5, diam K′ ≥ diam σ(K) = 1 − ε*, so r_J = R′²/(diam K′)² ∈ [r − d², (r − d²)/(1 − ε*)²]
+(and r_J ≤ 3/8 for four-contact J, ≤ 1/3 for three-contact J). Hence 𝒯(r − d²) may be replaced by the sup of t(J) over r_J in this
+window. Used in SHAPEMAP.md (which shapes disappear for each PROVED margin).
+
 ## Corollary SNAP5 (five contacts)
 Let K have a five-contact representation, contact simplex Δ = conv{p_1..p_5} ∋ o (interior), weights λ_a, heights
 h_m = dist(p_m, H_m), H_m = aff{p_a : a ≠ m}. Then dist(o, H_m) = λ_m h_m, and for an interior point the nearest boundary point of

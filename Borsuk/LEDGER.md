@@ -1,6 +1,6 @@
 # Borsuk n = 4 — dependency ledger
 
-The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-02 16:23 UTC.
+The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-02 18:41 UTC.
 
 **Trust levels:** Lean (standard axioms) > Lean with native_decide (one compiler-trusted certificate run; certificates also checked exactly in Python) > certified (exact or interval computation, script, reviewer) > proved on paper (fresh reviewer) > numerical.
 
@@ -34,6 +34,7 @@ The single source for what a proof of n = 4 still needs (review 2026-12-02_0420,
 **Compactness principle** (proved, agents/open3/CRUX_AFTER_X.md §4): each Open row ⟺ there is T < 1 such that every finite set in the row has a 5-colouring with all monochromatic pairs ≤ T apart. Exact finite colourability never suffices alone. The sufficient direction is in Lean with standard axioms: `open3_of_fin`, `open4_of_fin`, `open5_of_fin` (agents/crux3/lean/FiniteMargin.lean).
 
 **Tools (proved unless marked):**
+- **Lemma UB (central simplex fans, union bound; agents/open3b/UB.md, ROW.md)**: E_1(X) < 1 ⇒ X splits; UB(1) on a row ⇒ uniform margin ⇒ the row (FiniteMargin). Theorem E: E_1 = 0 at r = 0.3, so every row holds on [0.3, 0.3 + δ] (δ not explicit). Numerically E(0.999) ≤ 0.38 / 0.72 / 0.894 on Open3 / Open4 / Open5 bottom. A rigorous contact-free UB(1) up to r₀ is the unifying target (agent ub).
 - Theorem NM / NFR (agents/normal4/SINGULAR.md): splitting ⟺ positive normal margin ε(K), lower semicontinuous; infinite singular closures are no separate obligation.
 - Theorem SR (any n): a constant-width body splits iff the closure of its singular set does; Theorem FS: finite singular sets ⇒ colouring of their diameter graph (agents/crux/SR_note.md, FS_note.md). These are the compact bridge for finite-only results.
 - Theorem E, virtual-edge colouring: a counterexample is tight on its circumsphere (agents/cex4/thmE.md).

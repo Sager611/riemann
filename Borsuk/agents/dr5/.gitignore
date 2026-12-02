@@ -2,3 +2,7 @@
 out/*.jsonl
 out/*.log
 out/*.pkl
+# regenerable, large: rebased trees (tree_rebase.py) and exported certificate text (export_tree.py, export_cover.py; LEAN_IFACE.md §6)
+aws/treesD/*.pkl
+aws/treesD2/*.pkl
+aws/cert/*.txt

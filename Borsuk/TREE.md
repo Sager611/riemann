@@ -21,7 +21,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | D8 | complete joins A ∨ B (Lenz-type) | dead | – | R001 |
 | D9 | optimisation of β₅/diam over finite sets (Gale-type multistart search) | open (reopened) | 2×5 | R004, R006 |
 | D10 | D1/D2 remainders with a stronger 2-level solver | done: branch and bound bnb_colour.py (min-degree reduction + colouring bound) closes what CEGAR could not | – | R058 |
-| D11 | colour-forcing rigidity gadgets (K5/K4 sharing patterns; non-topological, non-counting obstructions) | dead for K_{n+1} gadgets in ℝⁿ, n ≤ 8 (Theorem B, agent simplex8, R070); K_{n+1}-free gadgets open | 1×5 | R070 |
+| D11 | colour-forcing rigidity gadgets (K5/K4 sharing patterns; non-topological, non-counting obstructions) | dead for K_{n+1} gadgets in ℝⁿ, n ≤ 8 (Theorem B, agent simplex8, R070); K_{n+1}-free gadgets open; R083 (agent gadget): certified K_{d+1}-free gadgets Γ_d (d = 5–8) force non-monochromatic triples; pair gadgets blocked (Theorem G, TSC); compositions dead or reduce to small-cap spherical Borsuk failures — parked | 1×5 | R070, R083 |
 | D12 | 2-level search inside the tightest outer bodies: diameter-≤1 subsets with large β₅ (fuzzy graphs, CEGAR over compatible sets) | open | 1×5 | R022 |
 
 ## Proof
@@ -141,3 +141,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R080 | Paley mechanism; crux margin; C15*; SNAP | Paley/circulant counting excluded for n = 5–8 (SOS); any Open3 rule needs margin ≥ 0.9028; fat-contact and quarter barriers; fixed normal families dominated; light-contact Open5 reduces to Open3/Open4 margins (SNAP) |
 | R081 | Lean finite-margin bridge; four-contact crux; singular structure | Lean (standard axioms): each open row follows from its finite statement with a uniform margin; fixed rules at the four-contact crux have margin < 5.001 % (DRAT); SQ/SQ′ false; singular-set structure lemmas (normal4) |
 | R082 | equality-case barrier; singular closures; SNAP; deep rest | equality-case route barred in ℝ⁵–ℝ⁸ (Q7-E); infinite singular closures no separate obligation (NM/NFR); SNAP's complete reduction dead (certified T*); deep rest: Lemma Δ, cover and 70/75 trees certified |
+| R083 | gadgets; union bound | n = 5–8 gadgets reduce to small-cap spherical problems (parked); n = 4: union bound for central simplex fans is the unifying route (numerical room on all rows; Theorem E at r = 0.3); Lean M5 assembly with named band inputs |

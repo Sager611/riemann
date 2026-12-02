@@ -1,0 +1,6 @@
+confs/drq_0.372_1.json 0.999 3000 8 100000 31 aws/ub5_drq0372_w2 aws/ub5_drq0372_w_X.npy 5000
+confs/drq_0.372_0.json 0.999 3000 8 100000 32 aws/ub5_drq0372b none 5000
+confs/drq_0.371_1.json 0.999 3000 8 100000 33 aws/ub5_drq0371 none 5000
+confs/reg_0.3727.json 0.999 3000 8 100000 34 aws/ub5_reg03727_w aws/ub5_reg03727_X.npy 5000
+confs/conf_faD_drq_0.3705_0.json 0.999 3000 8 100000 35 aws/ub5_faD03705 none 5000
+confs/drq_0.372_2.json 0.999 3000 8 100000 36 aws/ub5_drq0372c none 5000

@@ -1,0 +1,27 @@
+h in [0.000000, 0.000000]
+target: every part has diameter < XF = 0.99739583333333337
+r0 0.369000 dmax(r0) 0.100840336 DMAX 0.100891113 C -0.2200 ZT 0.5000
+vertex 0: F = eps'E^-1 eps in [1.500000000, 1.500000000] (r = F/4)
+vertex 1: F = eps'E^-1 eps in [1.475988495, 1.475988495] (r = F/4)
+vertex 2: F = eps'E^-1 eps in [1.475988495, 1.475988495] (r = F/4)
+vertex 3: F = eps'E^-1 eps in [1.475988495, 1.475988495] (r = F/4)
+vertex 4: F = eps'E^-1 eps in [1.475988495, 1.475988495] (r = F/4)
+vertex 5: F = eps'E^-1 eps in [1.475988495, 1.475988495] (r = F/4)
+vertex 6: F = eps'E^-1 eps in [1.475988495, 1.475988495] (r = F/4)
+cell CYL face ax 0 sg -1: ok, patches 616, fails 0, worst -0.000155662
+cell CYL face ax 0 sg +1: ok, patches 616, fails 0, worst -0.000155662
+cell CYL face ax 1 sg -1: ok, patches 552, fails 0, worst -1.90362e-05
+cell CYL face ax 1 sg +1: ok, patches 552, fails 0, worst -1.90362e-05
+cell CYL face ax 2 sg -1: ok, patches 616, fails 0, worst -1.90362e-05
+cell CYL face ax 2 sg +1: ok, patches 616, fails 0, worst -1.90362e-05
+cell CYL face ax 3 sg -1: ok, patches 3488, fails 0, worst -1.72742e-05
+cell CYL face ax 3 sg +1: ok, patches 3488, fails 0, worst -1.72742e-05
+cell CAP face ax 0 sg -1: ok, patches 2600, fails 0, worst -1.72742e-05
+cell CAP face ax 0 sg +1: ok, patches 2600, fails 0, worst -1.72742e-05
+cell CAP face ax 1 sg -1: ok, patches 3256, fails 0, worst -4.99846e-06
+cell CAP face ax 1 sg +1: ok, patches 3256, fails 0, worst -4.99846e-06
+cell CAP face ax 2 sg -1: ok, patches 4248, fails 0, worst -4.99846e-06
+cell CAP face ax 2 sg +1: ok, patches 4248, fails 0, worst -4.99846e-06
+cell CAP face ax 3 sg -1: ok, patches 72, fails 0, worst -4.99846e-06
+cell CAP face ax 3 sg +1: ok, patches 72, fails 0, worst -4.99846e-06
+ALL OK  total patches 30896

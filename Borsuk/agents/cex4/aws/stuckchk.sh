@@ -1,0 +1,1 @@
+for f in rb_c1 rb_c2 rb_star rb_tstar; do timeout 3000 $PY Borsuk/agents/cex4/stuck_check.py Borsuk/agents/cex4/aws/${f}_X.npy 0.999999 30 40000 1 > Borsuk/agents/cex4/aws/stuck_${f}.out 2>&1; done; timeout 3000 $PY Borsuk/agents/cex4/stuck_check.py Borsuk/agents/cex4/aws/rb_c0999_X.npy 0.999 30 40000 1 > Borsuk/agents/cex4/aws/stuck_rb_c0999.out 2>&1

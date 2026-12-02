@@ -1,0 +1,6 @@
+conf_bulk0333.json 0.999 3000 8 20000 1 aws/ub5_b0333 none 2000
+conf_nearreg0333.json 0.999 3000 8 20000 2 aws/ub5_nr0333 none 2000
+conf_fanadv0345.json 0.999 3000 8 20000 3 aws/ub5_fa0345 none 2000
+conf_fr037.json 0.999 3000 8 20000 4 aws/ub5_fr037 none 2000
+conf_powadv036.json 0.999 3000 8 20000 5 aws/ub5_adv036 none 2000
+confs/reg_0.31.json 0.999 3000 8 20000 6 aws/ub5_reg031 none 2000

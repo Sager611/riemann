@@ -1,0 +1,31 @@
+{"step": 0, "n": 46, "stuck": 1, "sec": 2.1}
+{"step": 1, "n": 47, "P_good_fresh": 0.927, "train_blocked": 35, "sec": 4.4}
+{"step": 1, "n": 47, "stuck": 2, "sec": 6.3}
+{"step": 1, "n": 47, "stuck": 3, "sec": 8.1}
+{"step": 1, "n": 47, "stuck": 4, "sec": 10.5}
+{"step": 1, "n": 47, "stuck": 5, "sec": 12.6}
+{"step": 1, "n": 47, "stuck": 6, "sec": 14.8}
+{"step": 1, "n": 47, "stuck": 7, "sec": 16.7}
+{"step": 1, "n": 47, "stuck": 8, "sec": 18.7}
+{"step": 1, "n": 47, "stuck": 9, "sec": 20.9}
+{"step": 1, "n": 47, "stuck": 10, "sec": 22.8}
+{"step": 1, "n": 47, "stuck": 11, "sec": 24.8}
+{"step": 1, "n": 47, "stuck": 12, "sec": 27.0}
+{"step": 1, "n": 47, "stuck": 13, "sec": 29.0}
+{"step": 1, "n": 47, "stuck": 14, "sec": 30.9}
+{"step": 1, "n": 47, "stuck": 15, "sec": 33.1}
+{"step": 2, "n": 48, "P_good_fresh": 0.927, "train_blocked": 36, "sec": 35.1}
+{"step": 2, "n": 48, "stuck": 16, "sec": 37.2}
+{"step": 2, "n": 48, "stuck": 17, "sec": 39.2}
+{"step": 2, "n": 48, "stuck": 18, "sec": 41.2}
+{"step": 3, "n": 50, "P_good_fresh": 0.927, "train_blocked": 38, "sec": 43.5}
+{"step": 4, "n": 52, "P_good_fresh": 0.927, "train_blocked": 41, "sec": 45.7}
+{"step": 4, "n": 52, "stuck": 19, "sec": 47.8}
+{"step": 4, "n": 52, "stuck": 20, "sec": 49.9}
+{"step": 4, "n": 52, "stuck": 21, "sec": 52.2}
+{"step": 5, "n": 54, "P_good_fresh": 0.926, "train_blocked": 43, "sec": 54.4}
+{"step": 5, "n": 54, "stuck": 22, "sec": 56.6}
+{"step": 5, "n": 54, "stuck": 23, "sec": 58.8}
+{"step": 5, "n": 54, "stuck": 24, "sec": 61.2}
+{"step": 5, "n": 54, "stuck": 25, "sec": 63.7}
+{"end": true, "n": 54, "P_good_fresh": 0.926, "sec": 63.8}

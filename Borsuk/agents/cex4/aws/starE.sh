@@ -1,0 +1,1 @@
+for n in 5000 20000; do for T in 0.999 0.9999 0.99999; do timeout 3000 $PY Borsuk/agents/cex4/ub_eval.py Borsuk/agents/cex4/sets/star_p0_${n}.npy $T 3000 1 >> Borsuk/agents/cex4/aws/starE.out 2>&1; done; done

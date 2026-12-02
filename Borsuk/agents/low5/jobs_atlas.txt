@@ -1,0 +1,6 @@
+conf_bulk0333.json 0.99 4 800 1 aws/atl_b0333_M4
+conf_bulk0333.json 0.99 16 800 2 aws/atl_b0333_M16
+conf_fanadv0345.json 0.99 4 800 3 aws/atl_fa0345_M4
+conf_fanadv0345.json 0.99 16 800 4 aws/atl_fa0345_M16
+conf_nearreg0333.json 0.99 4 800 5 aws/atl_nr0333_M4
+conf_nearreg0333.json 0.99 16 800 6 aws/atl_nr0333_M16

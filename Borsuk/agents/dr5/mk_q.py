@@ -32,13 +32,14 @@ def chk(pk, out, pre, a, b, env):
 q = []; info = []
 for sec in SECS:
     n0 = len(q)
-    if sec == 'Atree':
+    if sec in ('Atree', 'Atree2'):
+        TD, CD = ('treesD', 'tchkD') if sec == 'Atree' else ('treesD2', 'tchkD2')
         tA = sorted(glob.glob(D + '/aws/trees/tree_*.pkl'), key=lambda f: (not os.path.basename(f).startswith('tree_0_0.26'), f))
         for f in tA:
-            tag = os.path.basename(f)[5:-4]; a, b = tag.split('_')[:2]; pk = '%s/aws/treesD/tree_%s.pkl' % (D, tag); out = '%s/aws/tchkD/%s.out' % (D, tag)
+            tag = os.path.basename(f)[5:-4]; a, b = tag.split('_')[:2]; pk = '%s/aws/%s/tree_%s.pkl' % (D, TD, tag); out = '%s/aws/%s/%s.out' % (D, CD, tag)
             if os.path.exists(out) and 'CERTIFICATE OK' in open(out).read(): continue
-            q.append('mkdir -p %s/aws/treesD %s/aws/tchkD; { test -s %s || %s $PY %s/tree_rebase.py %s %s/out/agg_%s_%s.npz %s > %s/aws/treesD/tree_%s.log 2>&1; }; test -s %s && { %s; }'
-                     % (D, D, pk, DN, D, f, D, a, b, pk, D, tag, pk, chk(pk, out, 'agg', a, b, DN)))
+            q.append('mkdir -p %s/aws/%s %s/aws/%s; { test -s %s || %s $PY %s/tree_rebase.py %s %s/out/agg_%s_%s.npz %s > %s/aws/%s/tree_%s.log 2>&1; }; test -s %s && { %s; }'
+                     % (D, TD, D, CD, pk, DN, D, f, D, a, b, pk, D, TD, tag, pk, chk(pk, out, 'agg', a, b, DN)))
     elif sec == 'Acov':
         dn = done_idx('ccD')
         for sl in SL:

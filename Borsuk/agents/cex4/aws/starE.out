@@ -1,0 +1,6 @@
+star_p0_5000.npy N=5003 shell=5003 far_pairs=30076  E[#bad cells]=0.3767 (+-0.0114)  P(good fan)=0.701
+star_p0_5000.npy N=5003 shell=5003 far_pairs=7583  E[#bad cells]=0.3257 (+-0.0105)  P(good fan)=0.731
+star_p0_5000.npy N=5003 shell=5003 far_pairs=5254  E[#bad cells]=0.2780 (+-0.0095)  P(good fan)=0.757
+star_p0_20000.npy N=20003 shell=20003 far_pairs=419943  E[#bad cells]=0.4110 (+-0.0118)  P(good fan)=0.678
+star_p0_20000.npy N=20003 shell=20003 far_pairs=60097  E[#bad cells]=0.3530 (+-0.0110)  P(good fan)=0.714
+star_p0_20000.npy N=20003 shell=20003 far_pairs=24029  E[#bad cells]=0.3317 (+-0.0106)  P(good fan)=0.726

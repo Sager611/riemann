@@ -6,10 +6,12 @@ o = Σ λ_a p_a (λ > 0), Δ = conv{p_a}, d = dist(o, ∂Δ) = min_m λ_m h_m (h
 "Contact-determined rule": the partition depends only on the five contacts (not on the rest of K).
 
 ## Short answer
-1. **Boundary — partial reduction (PROVED, SNAP.md).** A homothety of ratio 1 − ε*, ε* ≈ 0.72 d, maps K into a 3-/4-contact set:
-   K splits whenever ε* < 1 − 𝒯 (𝒯 = best-cover margin of 3-/4-contact sets); d ≤ √r λ_min/(1 − λ_min) ≤ √r/4. cex4's certified crux
-   set gives 𝒯 ≥ 0.9028, so SNAP covers at most d < 0.132–0.136 (0.07 at 𝒯 = 0.95); a complete reduction (needs 𝒯 ≤ 0.887–0.899)
-   is impossible. The fat bulk is an independent obligation.
+1. **Boundary — partial reduction (PROVED, SNAP.md; counted only with PROVED margins, SHAPEMAP.md).** A homothety of ratio 1 − ε*,
+   ε* ≈ 0.72 d, maps K to a four-contact set J with r_J in the window [r − d², (r − d²)/(1 − ε*)²]; K splits if J's class has a PROVED
+   margin η > ε*. Proved today: T4's cap rule with explicit margins 1/256 (r_J ≥ 0.369) and 1/100 (r_J ≥ 0.37), CERTIFIED by rerunning
+   crux's certificate with N → (1 − η)N (t4eta.c, reviewer NO GAPS). So SNAP removes only {r − d² ≥ 0.369, d < 0.0054} ∪ {r − d² ≥
+   0.37, d < 0.0139} (sufficient, conservative cutoffs; reviewer ≈17:25 UTC); nothing else below r = 0.369 except the non-explicit strip
+   [3/10, 3/10 + δ] (item 5). The complete reduction is dead (cex4: crux margin ≥ 0.902793 at r = 1/3).
 2. **Power diagrams of the contacts (ExPow) are dead on [3/10, 0.3705] (CERTIFIED, POWCERT.md).** At twelve rational configurations
    (r = 3/10⁺, 0.305, 0.31, 0.32, 1/3 ×2, 0.345, 0.355, 0.36, 0.37, 0.3705 ×2; five near-regular, two in the deep rest below 3/8
    outside every T4h′/Lemma P cover) EVERY weight vector leaves a unit pair of an admissible 7-point set in one closed cell.
@@ -29,6 +31,15 @@ o = Σ λ_a p_a (λ > 0), Δ = conv{p_a}, d = dist(o, ∂Δ) = min_m λ_m h_m (h
    fans at 0.92, its own optimum t ∈ [0.85, 0.88)); power diagrams with K-dependent weights < 5 % (nearly blocked at 0.95); two or three
    fixed fans are jointly blocked (τ up to 1.047); closed-cell power diagrams with K-dependent weights fail on an explicit 15-point set
    (PROVED). Mechanism: ten "lens regions" S(p_a, 1) ∩ S(p_b, 1) ∩ Ω₅ whose far pairs follow the Petersen graph.
+
+5. **Set-dependent rules (review 1617).** (a) UB5.md: open3b's union-bound target UB(1) (a Haar-random central fan has on average
+   < 1 bad cell ⇒ some fan splits X) survives every five-contact adversary up to r = 0.3795: worst E[#bad cells] at T = 0.999 grows from
+   0.004 (r = 0.31) and 0.29 (1/3) to 0.80–0.85 near r = 0.372 (dr5's Band D), NUMERICAL (ubinc5.py). Its contact-free form would serve
+   Open3, Open4 and Open5 at once; near 3/10 it is a theorem (open3b's Theorem E, contact-free; transfer reviewed ≈17:25 UTC): Open5
+   holds on [3/10, 3/10 + δ] for some non-explicit δ > 0. (b) Exact admissible adversary (CERTIFIED, reviewer NO GAPS): exact/b0333_610.json
+   (exactify5.py, exactverify5.py VERIFIED) has no 5-colouring with all parts < 0.87 (betacert5.py: kissat UNSAT, drat-trim VERIFIED) — any rule needs
+   ≥ 0.87 there; numerically β₅ ≤ 0.874 on all five-contact adversaries (crux: ≥ 0.9028). (c) Fans chosen per K were not blocked at
+   0.95 (fanW, ≤ 2,100 rounds) and have best fans 0.74–0.82 on the UB-adversarial sets (UB is lossy: ≈ 25 % of margin); finite atlases of 4–16 contact-determined fans were not blocked at 0.99 by the greedy attacker (weak).
 
 ## 1. Lemma SNAP and Corollary SNAP5 — SNAP.md (PROVED; reviewer: no gap in the proof; presentation fixed)
 Lemma: F ⊂ contacts, k = |F| ∈ {3, 4}, o_F = projection of o on aff F ∈ conv F, d = |o − o_F|, r − d² > 1/4. With
@@ -66,13 +77,14 @@ Regular contacts: contact cells = √(10r/3) on (0.3, 0.310], fail to 0.3204, th
 Tried and failed: lens-cap recolouring (lcr.py, lcr2.py: 1.06–1.11), deep-cap case split (casesplit.py: invalid, lens supports of
 Petersen-adjacent regions only 0.91–1.03 apart).
 
-## 4. Cover map and explicit residual (r ∈ [3/10, 3/8])
+## 4. Cover map and explicit residual (r ∈ [3/10, 3/8]; PROVED covers only)
 A five-contact K splits if (a) T4h′ via Lemma R′ / Lemma P (a)–(d) / the direct T4h′ cover applies (p7cert, PROVED; only r > 77/208),
-or (b) d = min_m λ_m h_m < δ₀(T₀) and every 3-/4-contact set splits with parts ≤ T₀ (SNAP, PROVED; δ₀ = 0.1359 / 0.0684 / 0.0412 /
-0.0138 for T₀ = 0.90 / 0.95 / 0.97 / 0.99, uniform over r ≥ 3/10).
-**Residual family R₅(T₀) (OPEN):** configurations p_1..p_5 ∈ S(o, √r), |p_a − p_b| ≤ 1, o = Σ λ_a p_a, λ > 0, with d ≥ δ₀(T₀)
-(so λ_min ≥ δ₀/(√r + δ₀)) and either r ∈ [3/10, 77/208], or r ∈ (77/208, 3/8] in DRq (λ_min > λ*(r), η_m > max(H_a..H_d), no Lemma P
-(c)/(d) or direct-cover instance; frontier.py in_DRp). By the compactness principle the row needs a T < 1 for all finite K over R₅.
+or (b) SNAP with a PROVED four-contact margin: r − d² ≥ 0.369 and d < 0.0054, or r − d² ≥ 0.37 and d < 0.0139 (SHAPEMAP.md), or
+(c) 3/10 ≤ r ≤ 3/10 + δ (non-explicit δ > 0; open3b's Theorem E, contact-free, reviewed).
+**Residual family R₅ (OPEN):** all configurations p_1..p_5 ∈ S(o, √r), |p_a − p_b| ≤ 1, o = Σ λ_a p_a, λ > 0, with either
+r ∈ (3/10 + δ, 77/208], or r ∈ (77/208, 3/8] in DRq (λ_min > λ*(r), η_m > max(H_a..H_d), no Lemma P (c)/(d) or direct-cover instance;
+frontier.py in_DRp) outside (b). dr5 certifies power-diagram rules on parts of (0.3727, 3/8] (Bands A–C). By the compactness principle
+each part needs a T < 1 for all finite admissible K. Conditional (not counted): with a margin η on SNAP's window, d < ≈ 1.39 η also goes.
 Status of candidate rules on R₅ (NUMERICAL unless marked):
 | r | contact-determined: power diagrams of the contacts | regular simplex fans | general 5-cell power diagrams | X-dependent fans |
 |---|---|---|---|---|
@@ -89,19 +101,33 @@ dr5 (Bands B, C) certifies power-diagram rules on parts of (0.3727, 3/8]. Its pa
   climbs; alignscan.py). F_al is nonlinear in the contacts (polar factor): certifying it needs interval rotations, not dr5's linear LPs.
   Band D would close given F_al (or another fan rule) certified on d ≥ d0 and a four-contact margin 𝒯₄ ≤ 1 − ε*(d0) at r′ ≈ 0.37
   (0.9785 for d0 = 0.03, 0.9705 for d0 = 0.0412).
+- set-dependent fans (union bound, UB5.md): worst E[#bad cells] 0.89–0.90 at r = 0.372 (warm chains, still rising slowly); on the exact
+  admissible set exact/ub_drq0372.json UB(0.99) fails (E = 1.17) while 31 % of rotations still split it. Every rule family tried has
+  ≤ 1 % margin somewhere in Band D (ExPow 0.9995 at 0.372, F_al 0.989, UB < 1 % in T): Band D is the tightest part of Open5 below 3/8.
+
+## Next steps for this node (ranked by settlement value)
+1. Set-dependent fans are the only family with room everywhere in R₅ (≥ 8 % on every adversary, numerical). Proof targets, in order of
+   sharpness: CF-type statement "every admissible K has a fan with parts ≤ T₀" (open3b's Lemma FF/FF*: a finite fan family with no
+   blocking configuration), then UB(1) (contact-free, lossy, nearly exhausted near r = 0.372).
+2. Band D (77/208, 0.3727): all contact-determined rules and UB have ≤ 1 % margin; a proof needs either fans per K or a PROVED
+   four-contact margin ≥ 0.0215 on [0.369, 3/8] (SNAP then removes d < 0.03) plus a certified contact-determined fan on the fat part.
+3. An explicit δ in Theorem E would make the strip [3/10, 3/10 + δ] usable by other covers (non-explicit today).
 
 ## Suggested lines
-- LEDGER row "m = 5, r ∈ [0.3, 3/8], all other cases": light-contact boundary ⟸ Open3/Open4 with margin (SNAP, proved; covers at most
-  d < 0.136); fat bulk OPEN: [≈0.304, ≈0.36] X-dependent (ExPow false, certified ×12; contact-determined fans fail numerically);
-  [0.3, ≈0.303] and [≈0.36, 0.372] contact-determined fans (numerical); [0.372, 3/8] ExPow (numerical, extend dr5).
-- NOGO (proved): ExPow at r = 3/10⁺ … 0.3705 (twelve exact box certificates, low5/POWCERT.md).
-- NOGO (proved): contact cells and powd:β in the five-contact bulk below 0.37, even near-regular (low5/fals/).
-- NOGO (proved): closed-cell power diagrams with K-dependent weights — 15-point Petersen set (low5/petersen15.py).
-- TREE P6/P7: Open5 bottom = boundary (SNAP) + fat bulk; hard core [0.304, 0.36] crux-type (Petersen lens mechanism); P12/P14 (X-dependent
-  fans) is the live rule family there (≈ 8 % room on five-contact adversaries).
+- LEDGER row "m = 5, r ∈ [0.3, 0.3795), dist(o, ∂Δ) < δ₀(𝒯)": PROVED part only — r − d² ≥ 0.369 and d < 0.0054, or r − d² ≥ 0.37 and
+  d < 0.0139 (SNAP + T4 with certified explicit margins 1/256 and 1/100; low5/SHAPEMAP.md, t4eta.c); the rest of the row is conditional.
+- LEDGER row "m = 5, r ∈ [0.3, 3/8], all other cases": OPEN; contact-determined convex rules fail on [≈0.304, ≈0.36] (power diagrams
+  CERTIFIED ×12, fans and general power diagrams numerical); set-dependent rules needed there; Band D (77/208, 0.3727): fat part
+  numerically by contact-determined fans (≤ 0.974; explicit aligned fan ≤ 0.989 for d ≥ 0.03), light part needs a four-contact margin
+  ≥ 0.0215 on [0.369, 3/8] (cap rule: ≤ 0.012).
+- NOGO (proved): ExPow at r = 3/10⁺ … 0.3705 (twelve exact box certificates, low5/POWCERT.md); contact cells and powd:β in the bulk below
+  0.37, even near-regular (low5/fals/); closed-cell power diagrams with K-dependent weights — 15-point Petersen set (low5/petersen15.py,
+  reviewer: valid for 0 < c ≤ (√65 − 3)/8).
+- Shared with crux3: SNAP's reach is capped by the weakest PROVED four-contact margin on its window; windows reach 3/8 for d ≥ 0.03 at
+  r ≥ 0.36, so a proved four-contact rule better than the cap rule on [0.369, 3/8] is needed as much as an Open4 margin below 0.369.
 
 ## Files (Borsuk/agents/low5/)
-SNAP.md, snapnum*.py, snaptest.py; POWCERT.md, powcert5.py, powverify5.py, cert/powall_*.json, conf_*.json; falsify5.py, verify5.py,
+SHAPEMAP.md, shapemap.py, shapemap2.py, t4eta.c, t4eta_jobs*.sh, t4eta_check.py, jobs_t4eta*.txt, aws/t4eta_*.out; SNAP.md, snapnum*.py, snaptest.py; POWCERT.md, powcert5.py, powverify5.py, cert/powall_*.json, conf_*.json; falsify5.py, verify5.py,
 fals/*.json; petersen15.py; geom5.py, fastdiam.c, fd.py; bulkmap.py, frontier.py, powopt5.py, powadv.py, fanopt5.py, fanadv.py,
 fan_cegar5.py, multifan.py, fancert5.py, fanpilot.py, fanverify5.py (unused), petfan.py, petfan2.py, colcegar.py, beta5.py,
 midrad.py, colanat.py, tfar.py, bestrule.py, fantest.py, farpairs.py,

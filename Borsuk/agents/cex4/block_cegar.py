@@ -6,6 +6,10 @@ minimisation (L-BFGS-B, analytic gradient) over the 2M points for random cell ch
 configuration found gets a central fan with all cells < T on it (strong search) added to the family.
 Usage: block_cegar.py FAMILY.npy|none T ROUNDS RESTARTS SEED OUT"""
 import sys, json, time, numpy as np
+def _haar4(rng):
+    """Haar-distributed 4x4 orthogonal matrix (QR of a Gaussian with the sign correction of diag(R))."""
+    Qh, Rh = np.linalg.qr(rng.normal(size=(4, 4))); return Qh * np.sign(np.diag(Rh))
+
 from scipy.optimize import minimize
 from scipy.linalg import expm
 FAM, T, ROUNDS, RS, SEED, OUT = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
@@ -13,7 +17,7 @@ rng = np.random.default_rng(SEED); R2 = 1 / 3; R = np.sqrt(R2); T0 = time.time()
 def log(**k): k['sec'] = round(time.time() - T0, 1); logf.write(json.dumps(k) + '\n'); logf.flush()
 ang = np.radians([90, 210, 330]); CT = np.c_[R * np.cos(ang), R * np.sin(ang), np.zeros((3, 2))]
 s5_ = np.sqrt(5); V5 = np.vstack([s5_ / 2 * np.eye(4) + (1 - s5_) / 8, -0.5 * np.ones((1, 4))])   # closed-form regular simplex (machine independent)
-def haar(): return np.linalg.qr(rng.normal(size=(4, 4)))[0]
+def haar(): return _haar4(rng)
 fam = list(np.load(FAM)) if FAM != 'none' else [haar() for _ in range(8)]
 def d2(A, B): return np.maximum((A * A).sum(1)[:, None] + (B * B).sum(1)[None] - 2 * A @ B.T, 0)
 def penalty(z, M, W, Tt):

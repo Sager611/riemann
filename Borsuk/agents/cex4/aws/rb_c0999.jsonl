@@ -1,0 +1,38 @@
+{"step": 1, "n": 5, "P_good_fresh": 0.9917, "train_blocked": 10, "sec": 0.9}
+{"step": 2, "n": 7, "P_good_fresh": 0.986, "train_blocked": 17, "sec": 1.9}
+{"step": 3, "n": 9, "P_good_fresh": 0.9743, "train_blocked": 26, "sec": 3.0}
+{"step": 4, "n": 11, "P_good_fresh": 0.9633, "train_blocked": 31, "sec": 4.1}
+{"step": 5, "n": 13, "P_good_fresh": 0.9567, "train_blocked": 39, "sec": 5.4}
+{"step": 10, "n": 23, "P_good_fresh": 0.9267, "train_blocked": 62, "sec": 12.3}
+{"step": 15, "n": 33, "P_good_fresh": 0.9117, "train_blocked": 76, "sec": 20.2}
+{"step": 18, "n": 39, "stuck": 1, "sec": 27.4}
+{"step": 20, "n": 42, "P_good_fresh": 0.8997, "train_blocked": 90, "sec": 31.5}
+{"step": 20, "n": 42, "stuck": 2, "sec": 33.4}
+{"step": 22, "n": 45, "stuck": 3, "sec": 39.5}
+{"step": 22, "n": 45, "stuck": 4, "sec": 41.8}
+{"step": 25, "n": 51, "P_good_fresh": 0.8847, "train_blocked": 112, "sec": 48.2}
+{"step": 25, "n": 51, "stuck": 5, "sec": 50.3}
+{"step": 29, "n": 58, "stuck": 6, "sec": 61.5}
+{"step": 30, "n": 59, "P_good_fresh": 0.8767, "train_blocked": 125, "sec": 63.9}
+{"step": 30, "n": 59, "stuck": 7, "sec": 66.1}
+{"step": 30, "n": 59, "stuck": 8, "sec": 68.4}
+{"step": 30, "n": 59, "stuck": 9, "sec": 70.5}
+{"step": 32, "n": 61, "stuck": 10, "sec": 78.0}
+{"step": 32, "n": 61, "stuck": 11, "sec": 80.7}
+{"step": 32, "n": 61, "stuck": 12, "sec": 83.1}
+{"step": 33, "n": 63, "stuck": 13, "sec": 87.8}
+{"step": 35, "n": 66, "P_good_fresh": 0.8687, "train_blocked": 137, "sec": 93.5}
+{"step": 35, "n": 66, "stuck": 14, "sec": 96.3}
+{"step": 36, "n": 67, "stuck": 15, "sec": 102.0}
+{"step": 37, "n": 69, "stuck": 16, "sec": 107.8}
+{"step": 38, "n": 70, "stuck": 17, "sec": 113.0}
+{"step": 38, "n": 70, "stuck": 18, "sec": 115.5}
+{"step": 38, "n": 70, "stuck": 19, "sec": 118.2}
+{"step": 40, "n": 72, "P_good_fresh": 0.862, "train_blocked": 146, "sec": 124.1}
+{"step": 40, "n": 72, "stuck": 20, "sec": 126.8}
+{"step": 40, "n": 72, "stuck": 21, "sec": 129.7}
+{"step": 40, "n": 72, "stuck": 22, "sec": 132.1}
+{"step": 41, "n": 74, "stuck": 23, "sec": 137.6}
+{"step": 42, "n": 75, "stuck": 24, "sec": 143.3}
+{"step": 43, "n": 77, "stuck": 25, "sec": 149.1}
+{"end": true, "n": 77, "P_good_fresh": 0.857, "sec": 149.1}

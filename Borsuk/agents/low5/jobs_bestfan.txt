@@ -1,0 +1,4 @@
+tmp/ub_drq0372_exact.npy 1
+aws/ub5_adv036_X.npy 2
+aws/ub5_nr0333_X.npy 3
+aws/ub5_fa0345_X.npy 4

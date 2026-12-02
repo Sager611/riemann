@@ -1,0 +1,13 @@
+boxes 29968 (m=20) r_max 4.95 thT 119.80; candidate pairs 56667887; 37.7s
+20 random fans added; vars 359735; 94.3s
+iter 0: fake set 2805 boxes; best escape fan box-badness 109.81 deg (need < 119.80); fans 20; lazy 70081476; 485.7s
+iter 1: fake set 1857 boxes; best escape fan box-badness 107.83 deg (need < 119.80); fans 23; lazy 70081476; 579.8s
+iter 2: fake set 2000 boxes; best escape fan box-badness 111.67 deg (need < 119.80); fans 26; lazy 70081476; 667.1s
+iter 3: fake set 2781 boxes; best escape fan box-badness 105.09 deg (need < 119.80); fans 29; lazy 70081476; 921.9s
+iter 4: fake set 4844 boxes; best escape fan box-badness 110.16 deg (need < 119.80); fans 32; lazy 70081476; 1596.5s
+iter 5: fake set 1288 boxes; best escape fan box-badness 103.46 deg (need < 119.80); fans 35; lazy 70081476; 1639.5s
+iter 6: fake set 2206 boxes; best escape fan box-badness 109.74 deg (need < 119.80); fans 38; lazy 70081476; 1808.7s
+iter 7: fake set 2236 boxes; best escape fan box-badness 107.31 deg (need < 119.80); fans 41; lazy 70081476; 1981.0s
+iter 8: fake set 1372 boxes; best escape fan box-badness 105.79 deg (need < 119.80); fans 44; lazy 70081476; 2027.8s
+iter 9: fake set 2624 boxes; best escape fan box-badness 111.18 deg (need < 119.80); fans 47; lazy 70081476; 2270.0s
+iter 10: fake set 2189 boxes; best escape fan box-badness 93.36 deg (need < 119.80); fans 50; lazy 70081476; 2445.7s

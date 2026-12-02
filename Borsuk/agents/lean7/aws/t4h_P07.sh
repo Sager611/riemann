@@ -1,0 +1,1 @@
+bash Borsuk/agents/lean7/t4h_run.sh P07 0 0.01953125 -0.203125

@@ -96,3 +96,41 @@ stars.  A proof could therefore combine (i) a count/measure of the stars of V̄ 
 <= q*(120°) ≈ 0.2025) with (ii) the Fubini bound for any regular parts.  Finite V̄: a random fan fails with probability at most
 Σ over diametral pairs of p(angle) (≈ 0.0033 per circumsphere pair, far less for interior pairs), so finite singular sets with
 weighted pair count below 1 are 5-coloured by some fan (margin-free, enough for Theorem FS).
+
+## Decomposition by pair type (NUMERICAL, ub_split.py, T = 0.999, 2,000 rotations; union E vs. the three parts)
+| set | E | pairs with a contact | both on the circumsphere | an interior endpoint |
+|---|---|---|---|---|
+| ubinc s11 (549 pts, 52 % on the sphere) | 0.338 | 0.127 | 0.146 | 0.330 |
+| ubinc_r r = 1/3 (740 pts) | 0.309 | 0.107 | 0.147 | 0.302 |
+| ubinc_r T = 0.99999 (551 pts) | 0.281 | 0.088 | 0.067 | 0.229 |
+| contact star X_0 (1,503 pts) | 0.378 | 0.206 | 0.178 | 0 |
+| dcegar 0.97 (721 pts) | 0.215 | 0.123 | 0.064 | 0.072 |
+All three types matter; for adversarial sets the pairs with an interior endpoint (both radii >= 0.5178, central angle 120-131.8°,
+individual capture probability <= p(125°) ≈ 1.7e-4 already at radii (R, 0.55)) carry most of E, by sheer number (a 3-parameter
+family on the part of the boundary of a completion that runs just inside the circumsphere).  cex4's structural remark (PAIR.md 16:4x):
+points in the relative interior of K ∩ S(0, R) have the single normal x̂ and the partner x − x̂ at central angle 180°, so on the
+circumsphere only RIM points and corners (stars) give capturable pairs.
+
+## Symmetric fans (sym_fan.py, ubinc_sym.py, blockopt_fam.py, orbit_block.py; 2026-12-02 17:38 UTC)
+Frames whose 3-cycle (v0 v1 v2) is the contact rotation: v_i = (sqrt(5/6) a_i, c) (i <= 2), v3, v4 in Pi with v3 + v4 = −3c,
+|c| = 1/sqrt6; parameters alpha (rotation of the a_i in W) and beta (direction of c in Pi).  Cell rule: W-height
+s(w) = sqrt(5/6) max_i <w, a_i> against Pi-height h(b) = max(<b, g3>, <b, g4>) (g_j = v_j − c, |g_j| = sqrt(5/3), ±37.76° from −c):
+s >= h -> the W sector of the winning a_i, else the Pi class of the winning g_j ('3 contact + 2 Pi-sector').
+- NUMERICAL: best symmetric fan = t(X) on the DRAT-certified T* sets (0.9028 tstar_r333, 0.9036 cb_r333_f).
+- PROVED (one line each): for alpha = 0 the W cell C_k satisfies <w, p̂_k> >= <w, p̂_l> for all l, and summing over l (Σ p̂_l = 0)
+  gives <x, p̂_k> >= 0: C_k lies within 90° of p_k, so |p_k − y|^2 <= 2R^2 = 2/3 for y ∈ C_k, and p_k lies in no other cell — contact
+  pairs are never captured.  A nonzero x in a Pi cell C_j has <x, v_j> > 0 (Σ_i <x, v_i> = 0), so a Pi cell never holds two points
+  whose Pi parts are opposite multiples of one vector.
+- NUMERICAL: each fixed symmetric fan meets Omega_3 in cells of diameter 1.054 (W) and 1.041 (Pi) (sym_diam.py); a Pi-rotation
+  invariant admissible set puts at most 0.9900 into one cell (orbit_block.py).
+- **Negative (P-SYMBLK failed, stop trigger fired):** FINITE subfamilies of the 1-parameter family alpha = 0 (Pi rotations) are
+  blocked: blockopt_fam finds verified blocking configurations for 3, 4, 6, 8, 12, 16 and 24 equally spaced beta at T = 0.999 in the first start (24 fans: 48
+  points + contacts, float-verified: diameter 1.0000000000000002, all 24 fans have a far pair in one closed cell), almost all in
+  the W cell of p_0: three 'Pi-pole' clusters (w ≈ 0, |b| ≈ 0.55, Pi-angles ≈ 120° apart) with partners (w ≈ 0.45 â_0, b ≈ 0.35
+  opposite).  The cell-targeting adversary reaches fresh E = 0.52 (T = 0.999, 197 points) and **1.09** (T = 0.99999, 99 points,
+  P_good 0.22) on this family.  The 2-parameter family behaves like Haar fans (fresh E 0.30, P_good 0.72 at T = 0.999, 355 points).
+  The CONTINUUM family is not shown blocked: the 24-fan blocking set covers 75 % of the beta-circle, the T 0.99999 adversary set 77 %
+  (beta_cover.py, closed cells, 36,000-point grid).  Lesson so far: finite subfamilies of low-dimensional families are cheap to block
+  (Pi-pole stars).  PREDICTION P-PIROT (2026-12-02 18:05 UTC, before runs): blockopt blocks 72 equally spaced members (5°) at T 0.999 within 50
+  starts and the set covers >= 95 % of the circle; a good-frame-targeting adversary covers 100 %.  STOP TRIGGER: 72 members not
+  blocked in 50 starts => the continuum Pi-rotation family may be unblockable: a 1-dimensional proof target (Lemma SYM).

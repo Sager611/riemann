@@ -4,6 +4,10 @@
 Pool: NP points of the circumsphere inside Omega_3 (directions uniform) + NS points on each partner sphere S_v (120 deg from
 contact v) + optional shell interior points.  Usage: ub_max.py T NP NS NK SEED OUT"""
 import sys, json, time, numpy as np
+def _haar4(rng):
+    """Haar-distributed 4x4 orthogonal matrix (QR of a Gaussian with the sign correction of diag(R))."""
+    Qh, Rh = np.linalg.qr(rng.normal(size=(4, 4))); return Qh * np.sign(np.diag(Rh))
+
 T, NP, NSV, NK, SEED, OUT = float(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
 rng = np.random.default_rng(SEED); R2 = 1 / 3; R = np.sqrt(R2); t0 = time.time()
 ang = np.radians([90, 210, 330]); CT = np.c_[R * np.cos(ang), R * np.sin(ang), np.zeros((3, 2))]
@@ -18,7 +22,7 @@ for v in range(3):                      # partner sphere S_v: points at angle 12
     parts.append(R * (-0.5 * vh[None] + (np.sqrt(3) / 2) * e @ B))
 Pool = np.vstack(parts); Pool = Pool[(d2(Pool, CT) <= 1 + 1e-9).all(1) | (np.arange(len(Pool)) < 3)]; n = len(Pool)
 D2 = d2(Pool, Pool).astype(np.float32); far = (D2 >= np.float32(T * T - 1e-6)); np.fill_diagonal(far, False); comp = D2 <= np.float32(1 + 1e-7); del D2
-Qs = [np.linalg.qr(rng.normal(size=(4, 4)))[0] for _ in range(NK)]
+Qs = [_haar4(rng) for _ in range(NK)]
 cells = np.array([np.argmax(Pool @ (V5 @ Q.T).T, 1) for Q in Qs], dtype=np.int8)      # (NK, n)
 chosen = [0, 1, 2]; alive = comp[[0, 1, 2]].all(0); alive[[0, 1, 2]] = False
 covered = np.zeros((NK, 5), bool)

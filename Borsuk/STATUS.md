@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-02 16:23
-Node: n = 4 open rows of Borsuk/LEDGER.md, each ⟺ a finite uniform-margin statement (Lean bridge R081): Open3 (open3b + cex4, full row), Open4 (crux3), Open5 (dr5 upper band nearly certified → lean7 in Lean; low5 bulk below 3/8); n = 5–8 hedge (gadget, D11).
-Last round: R082 (Q7-E equality-case barrier; NM/NFR; SNAP complete reduction dead; deep rest nearly certified)
-Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, cex4, crux3, dr5, low5, gadget, lean7 (after normal4 DONE). Orchestrator: integrate into rounds and LEDGER.md; review every 4 h (next ≈20:13 UTC); AWS box borsuk-n8 for agent jobs.
+UTC: 2026-12-02 18:41
+Node: n = 4 via the union bound for central simplex fans (Lemma UB; numerical room on all rows): ub (rigorous contact-free UB), open3b + cex4 (Open3 crux), crux3 (Open4), low5 (Open5 bottom); dr5 + lean7 (upper Open5 band, Lean); n = 5–8 parked (eqtop, gadget: exact reductions).
+Last round: R083 (gadgets parked with exact reductions; UB unifying route; Lean M5 assembly)
+Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): ub, open3b, cex4, crux3, low5, dr5, lean7. Orchestrator: integrate into rounds and LEDGER.md; review every 4 h (next ≈20:13 UTC); AWS box borsuk-n8 for agent jobs.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -65,3 +65,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3
 - 2026-12-02 13:02 R081 integrated (crux3 Lean FiniteMargin, B95, K6; normal4 STRUCTURE, U-rule parked). Plan: if dr5 certifies ExPowDR on DR (predicted 20:00 UTC), its freed slot goes to a Lean agent for the Open5 top band (Lemmas R, R′, P, T4h, T4h′, M5 + dr5 certificates), turning Open5(0.3795) into Open5(3/8) in Lean.
 - 2026-12-02 13:07 Adrian: agents overestimate durations ~100×. Review prompt (reviews/PROMPT.md) no longer asks for "next 4 hours" actions and forbids time-framed advice; agents/COMMON.md: never stop, defer or shrink work on an estimated duration, measure with a pilot; broadcast to all 7 agents.
 - 2026-12-02 16:23 Review reviews/2026-12-02_1617.md adopted: open3b + cex4 full-row Open3 (block every rotation or uniform T < 1, transport to r < 1/3, fix fan wording); crux3 + low5 shared "shapes per proved margin", no conditional SNAP counting; dr5 end to end + LEAN_IFACE; normal4 wrap-up → lean7 (Lean for the upper Open5 band); eqtop DONE closed → gadget (D11 hedge, distinct mechanism); TREE D1/P2/Q7 and LEDGER owners fixed. R082 integrated.
+- 2026-12-02 18:41 gadget DONE (closed): n = 5–8 hedges parked with exact reductions (Q7-E, Theorem G, compositions → small-cap spherical problems); reopen trigger: a mechanism that is neither index-type nor a composition of these gadgets. Its slot goes to agent ub: a rigorous contact-free union bound for central simplex fans, which would settle all three Open rows up to r₀ (numerical E ≤ 0.894 < 1 everywhere).

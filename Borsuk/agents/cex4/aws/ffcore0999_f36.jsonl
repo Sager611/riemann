@@ -1,3 +1,8 @@
 {"start": true, "M": 36, "T": 0.999, "cand_min": 210, "cand_max": 736, "sec": 32.3}
 {"all_fans_blocking_among_candidates": false, "lazy": 21470189, "sec": 2091.5}
 {"solver_core": 36, "sec": 2091.5}
+{"core": 35, "lazy": 24492604, "sec": 3261.4}
+{"core": 34, "lazy": 30474350, "sec": 5947.3}
+{"core": 33, "lazy": 32790676, "sec": 7114.8}
+{"core": 32, "lazy": 35914043, "sec": 7886.2}
+{"core": 31, "lazy": 40219741, "sec": 8645.6}

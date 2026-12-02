@@ -5,6 +5,10 @@ distances (> 1) are added as clauses until a conflict-free choice (-> exact-cons
 configuration) or UNSAT (no blocking among the candidates).  Defender = strong central-fan search on the blocking configuration;
 its fan joins the family.  Usage: ff_cegar.py FAMILY.npy|none T NS NC ROUNDS SEED OUT"""
 import sys, json, time, numpy as np
+def _haar4(rng):
+    """Haar-distributed 4x4 orthogonal matrix (QR of a Gaussian with the sign correction of diag(R))."""
+    Qh, Rh = np.linalg.qr(rng.normal(size=(4, 4))); return Qh * np.sign(np.diag(Rh))
+
 from pysat.solvers import Cadical153
 from scipy.optimize import minimize
 from scipy.linalg import expm
@@ -15,7 +19,7 @@ ang = np.radians([90, 210, 330]); CT = np.c_[R * np.cos(ang), R * np.sin(ang), n
 s5_ = np.sqrt(5); V5 = np.vstack([s5_ / 2 * np.eye(4) + (1 - s5_) / 8, -0.5 * np.ones((1, 4))])   # closed-form regular simplex (machine independent)
 rho = np.sqrt(T * T - 5 * R2 / 9) - 2 * R / 3
 def d2(A, B): return np.maximum((A * A).sum(1)[:, None] + (B * B).sum(1)[None] - 2 * A @ B.T, 0)
-def haar(): return np.linalg.qr(rng.normal(size=(4, 4)))[0]
+def haar(): return _haar4(rng)
 def candidates(u):
     out = []
     for k in range(5):

@@ -1,6 +1,21 @@
 WORKING
-UTC 2026-12-02 11:35 (date -u)
-Node: Open5 bottom — five contacts, 3/10 ≤ r ≤ 3/8, no 3-/4-contact representation.
+UTC 2026-12-02 17:55 (date -u)
+Node: Open5 bottom — five contacts, 3/10 ≤ r ≤ 3/8, no 3-/4-contact representation. Main file: NOTE.md (short answer + cover map).
+
+Current summary (review 1617 START 2 applied; only PROVED margins counted)
+- PROVED: SNAP + window remark (SNAP.md); with T4's certified explicit margins (t4eta.c: 1/256 for r_J ≥ 0.369, 1/100 for r_J ≥ 0.37;
+  reviewer NO GAPS) SNAP removes {r − d² ≥ 0.369, d < 0.0054} ∪ {r − d² ≥ 0.37, d < 0.0139} (SHAPEMAP.md, reviewer: sufficient
+  conditions). Open5 holds on [3/10, 3/10 + δ] for a non-explicit δ > 0 (open3b's Theorem E, contact-free; transfer reviewed).
+  Petersen 15-point set (closed-cell power diagrams with K-dependent weights fail; reviewer: valid for 0 < c ≤ (√65 − 3)/8).
+- CERTIFIED: PowAll at 12 configurations r = 3/10⁺ … 0.3705 (POWCERT.md); fixed-rule falsifiers (fals/); exact admissible five-contact
+  adversaries exact/b0333_610.json (β₅ ≥ 0.87, DRAT) and exact/ub_drq0372.json (admissible, VERIFIED).
+- NUMERICAL: contact-determined fans work on [3/10, ≈0.303] and from ≈0.36; fail in [≈0.304, ≈0.36]; general power diagrams fail too;
+  Band D (77/208, 0.3727): fat part fans ≤ 0.974, light part fails for all contact-determined rules; UB(0.999) (open3b's union bound,
+  set-dependent fans) survives every adversary (worst E 0.894 at r = 0.372) but UB(0.99) fails on exact/ub_drq0372.json (E 1.167).
+- Open: the residual R₅ (NOTE.md §4) — needs set-dependent rules with a uniform margin; UB(1) (contact-free) is the common target.
+
+Log (oldest first)
+[superseded 11:35 summary]
 
 Results so far
 - PROVED (SNAP.md; reviewer 11:10 UTC: no gap in Steps 1–5, corollary geometry, compactness; presentation fixes applied):
@@ -261,3 +276,115 @@ band graph on exact points (+ DRAT) would certify "no contact-determined rule of
 (covers the non-convex rules colcegar could not decide). Pilot: 2,000 sphere points at bulk0333: SAT at [0.95, 1], [0.97, 1], [0.99, 1].
 P25 — with 8,000–14,000 sphere(+ray) samples the band graph [0.95, 1] at r = 1/3 becomes UNSAT (50%). Stop: one pass; measured memory
 > 8 GB per process kills.
+
+Update (date -u 16:30 UTC) — orchestrator review 1617 (START 2) adopted:
+- SNAP complete reduction: dead (recorded 12:30). SNAP stays a PARTIAL light-contact reduction; from now on coverage is counted only with
+  PROVED Open3/Open4 margins (nothing conditional). NOTE.md to be rewritten accordingly.
+- bandsat (random samples, any-shape contact-determined rules): band [0.95, 1] SAT at 6,000 sphere + 6,000 ray points; [0.97, 1] and
+  [0.99, 1] SAT at 14,000 sphere points (r = 1/3, bulk and near-regular). P25 FALSIFIED as run: no any-shape fixed-rule obstruction from
+  random samples (crux3 needed a CEGAR with ≈ 42k samples at four contacts). Not pursued further (set-dependent rules are the target).
+- Plan (shared target with crux3 + set-dependent attack):
+  T1 PROVED-margin shape map: which five-contact shapes SNAP removes for each proved margin; today's proved margins are the trivial ball
+     fan (r′ < 3/10) and T4 (four contacts, r′ ≥ 0.369, diam < 1 with an implicit margin). Make T4's margin explicit: rerun crux's t4vert
+     certificate (copy in low5/) with N replaced by (1 − η)N. Prediction P26: the certificate passes at η = 0.002 and fails at
+     η = 0.01 (60%); then SNAP removes only {nearest face a facet, r − d² ≥ 0.369, d ≲ 0.003}. Stop: η ∈ {0.001, 0.002, 0.004, 0.008}.
+  T2 exact admissible five-contact adversaries (rational, exact checks) from the CEGAR sets.
+  T3 set-dependent rules vs exact adversaries: (a) decision test "uniform margin of ANY set-dependent rule < 5 %?" via a
+     diameter-constrained SAT adversary (cex4's dcegar adapted to Ω₅) at T = 0.95; (b) set-dependent fans (fanW running).
+
+Update (date -u 16:49 UTC):
+- CERTIFIED (t4eta.c = crux's T4 certificate with N → x·N; reviewer ≈16:47 UTC: NO GAPS in the scaled certificate for full runs;
+  audit t4eta_check.py: 16/16 faces ok + ALL OK + exact D ≥ d₄(r₀)): T4's cap rule has parts < 1 − η for every four-contact set with
+  r ≥ r₀: η = 1/256 at r₀ = 0.369 (C = −0.225), η = 1/100 at r₀ = 0.37 (C = −0.22). Not certified: η = 0.005 at 0.369 (C = −0.225, −0.23),
+  η = 0.0117 at 0.37, η = 0.0125 at 0.3705 (method limit; T4's adversary gives ≥ 0.988–0.990 at 0.37). P26 roughly confirmed (passes at
+  0.002–0.0039, fails at 0.005–0.01 for r₀ = 0.369).
+- Shared target (PROVED-only SNAP map): with these margins SNAP removes exactly the five-contact shapes with r − d² ≥ 0.369 and
+  d < δ(1/256) ≈ 0.0054, or r − d² ≥ 0.37 and d < δ(0.01) ≈ 0.0139; nothing with r < 0.369 (no proved Open3/Open4 margin there).
+  SHAPEMAP.md to be written (parametric table for crux3/open3b).
+- dcegar5 (cex4's diameter-constrained SAT adversary, any set-dependent rule) STALLS at t = 0.90–0.95 on five contacts (N = 49–225)
+  but ALSO at the crux (t = 0.90, N = 101), where a certified 0.9028 set exists: calibration says it is too weak to decide anything.
+- Prediction before atlas_cegar (finite fan atlas rule: M contact-determined fans, K uses whichever splits it; CEGAR attacker at
+  T = 0.99; M = 4 and 16; bulk0333, near-regular 1/3, fan-adversarial 0.345): P28 — M = 4 is BLOCKED at 0.99 at all three (70%);
+  M = 16 is not blocked within 800 rounds at ≥ 2 of 3 (50%). Stop: BLOCKED or 800 rounds.
+
+Update (date -u 16:59 UTC):
+- fanW stopped on measured flatness (6,600 s; b0333 warm 0.906–0.908 after 830–890 rounds, cold fa032 0.867 / fa0345 0.847 after
+  1,850–2,100, nr0333 0.8965): P19 FALSIFIED as run — set-dependent fans were not blocked at 0.95 on any five-contact adversary.
+- atlas_cegar (finite atlas of M contact-determined fans, CEGAR attacker at T = 0.99, 800 rounds): not blocked — best atlas fan on X
+  0.930 / 0.984 / 0.842 (M = 4; bulk, fan-adversarial 0.345, near-regular) and 0.906 / 0.916 / 0.821 (M = 16). P28 FALSIFIED as run, but
+  the greedy attacker is weaker than multifan's pair-system NLP (2–3 fans jointly blocked at 1.008–1.047) and open3b's family blockers:
+  not evidence that small atlases work.
+- NUMERICAL (rotmeasure5.py, open3b's union-bound target UB(T), Haar rotations, apex o): E[#bad cells] on 19 five-contact adversarial
+  sets (r = 0.30–0.37, 101–2,117 points): T = 0.999: ≤ 0.279 (max at r = 0.37); T = 0.99: ≤ 0.50; T = 0.97: up to 1.18; T = 0.95: up to 2.35.
+  Same picture as open3b's crux (≤ 0.38 at 0.999): UB(1) is a plausible COMMON proof target for Open3 and the Open5 bulk.
+- Prediction before ubinc5 (open3b's UB adversary adapted to five contacts, T = 0.999, 20,000 steps, six configurations incl. r = 0.37):
+  P29 — fresh E[#bad cells] stays < 0.6 at every configuration (65%); E ≥ 1 anywhere would refute UB(0.999) for five contacts.
+  Stop: 20,000 steps or measured stall.
+
+Update (date -u 17:03 UTC):
+- CERTIFIED (exact admissible adversary): exact/b0333_610.json = the 610-point fan-blocking set made exact (exactify5.py: rational
+  contacts on |p|² = R = 5592405/2²⁴, points scaled by (1 − 2.9·10⁻⁷) and rounded to ℤ/2²⁸; exactverify5.py: VERIFIED — five contacts,
+  λ > 0, points strictly inside the ball, all distances ≤ 1). betacert5.py: far graph at t = 87/100 not 5-colourable (kissat UNSAT,
+  drat-trim VERIFIED), SAT at 22/25: every partition of this K into five parts has a part of diameter ≥ 0.87 (β₅ ∈ [0.87, 0.88)).
+- NUMERICAL (ubinc5 = open3b's UB adversary on five contacts, T = 0.999, 20,000 steps, fresh 5,000-rotation E): r = 0.31 regular 0.004;
+  1/3: 0.228 / 0.286; 0.345: 0.472; 0.36: 0.691; 0.37: 0.733. P29 FALSIFIED (≥ 0.6 at r = 0.36, 0.37) but UB(0.999) survives (E < 1
+  everywhere); E rises with r. Next: longer chains and r = 0.32–0.375 (P30 — some configuration reaches E ≥ 1 at T = 0.999 for
+  r ≥ 0.37 (45%); below 0.36 E stays < 0.8 (70%)). Stop: one pass.
+
+Update (date -u 17:10 UTC):
+- NUMERICAL (ubinc5 second pass, fresh E[#bad cells] at T = 0.999): r = 0.32: 0.057; 0.355: 0.569; 0.36: 0.588 at T = 0.99999 (0.691 at
+  0.999); 0.372 (DRq): 0.804; 0.375: 0.734; 0.37 with 100k steps: train 0.707 at step 72k (no growth past 0.733). Lower bounds for the
+  worst E by r: 0 (0.31) → 0.06 (0.32) → 0.29 (1/3) → 0.47 (0.345) → 0.57 (0.355) → 0.69 (0.36) → 0.73 (0.37) → 0.80 (0.372).
+  P30: E ≥ 1 for r ≥ 0.37 — FALSIFIED as run (max 0.80); E < 0.8 below 0.36 — HOLDS.
+- NUMERICAL (beta5bis, SAT bisection, any partition): large CEGAR sets have β₅ 0.840–0.874 (fcW_b0333_s31 0.8738–0.8742, 1,505 points).
+- Prediction before ubinc5 third pass (r = 0.3705 / 0.37 / 0.3727 / 0.3795 incl. regular contacts, warm restart at 0.372): P31 — the
+  worst E stays < 1 up to r = 0.3727 (60%) and reaches ≥ 0.9 at 0.3795 (50%). Stop: one pass (40k–60k steps).
+
+Update (date -u 17:17 UTC):
+- NUMERICAL (ubinc5 third pass, fresh E at T = 0.999): regular contacts 0.539 (r = 0.355), 0.641 (0.37), 0.713 (0.3727), 0.679 (0.3795);
+  DRq 0.647 (0.3705); 0.37 long run 0.710; warm restart at 0.372 (DRq) train 0.85 at 60k steps. P31: E < 1 up to 0.3727 HOLDS; ≥ 0.9 at
+  0.3795 FALSIFIED (0.68). Worst E found: 0.85 (r = 0.372).
+- Prediction before ubinc5 fourth pass (Band D, r = 0.3705–0.3727, six 100k-step chains incl. two warm restarts): P32 — E stays < 1
+  (65%); if some chain reaches E ≥ 1, UB(0.999) is refuted numerically in Band D. Stop: 100k steps.
+
+Update (date -u 17:25 UTC): reviewer on SHAPEMAP/window/Theorem E transfer: (A) window, (C), (D) HOLD; (B) wording — "exactly"
+→ sufficient conditions with conservative cutoffs (uniform ε* bound added), "nothing below 0.369" → only for the T4 certificates. Fixed in
+SHAPEMAP.md, UB5.md, NOTE.md. New PROVED coverage: Open5 on [3/10, 3/10 + δ] (non-explicit δ) via open3b's Theorem E (contact-free).
+ubinc5 warm restart at r = 0.372 (DRq): fresh E = 0.850 (P_good 0.40) — the worst so far; Band D chains (ub5d) running.
+
+Update (date -u 17:39 UTC):
+- NUMERICAL (ub5d, Band D chains, fresh E at T = 0.999): r = 0.3705: 0.673; 0.371: 0.789; 0.372: 0.740 / 0.819 / 0.894 (third warm stage of
+  one chain: 0.80 → 0.85 → 0.89 with 20k → 60k → 100k more steps); 0.3727 regular warm: 0.785. P32 holds so far (E < 1) but the warm chain
+  keeps rising. Four contacts (regular tetrahedron, ubinc5 with 4 contacts): 0.301 (r = 0.345), 0.570 (0.36) — the closure members behave
+  like five contacts.
+- Prediction before ub5e (warm restarts, 200k steps each, r = 0.371–0.3727): P33 — some chain reaches fresh E ≥ 1 at r ≈ 0.372 (40%);
+  then UB(0.999) is numerically false in Band D and set-dependent fans need more than the union bound there. Stop: 200k steps.
+
+Update (date -u 17:49 UTC): exact admissible UB adversary — exact/ub_drq0372.json (warm chain at r = 0.372, DRq; exactify5 →
+R = 1560281/2²², 1,318 points; exactverify5 VERIFIED: five contacts, λ_min 0.080, points strictly inside, all distances ≤ 1).
+NUMERICAL on the exact set (rotmeasure5, 20,000 Haar rotations): E[#bad cells] = 0.880 at T = 0.999 (P_good 0.385), 1.167 at T = 0.99
+(P_good 0.308), 1.74 at 0.97, 2.23 at 0.95. So UB(0.99) is FALSE (numerically) on an exact admissible five-contact set at r = 0.372,
+while fans still exist (31 % of rotations good): in Band D the union-bound route has < 1 % margin, like every other rule there
+(ExPow 0.9995 at r = 0.372).
+
+Update (date -u 17:55 UTC): four contacts (regular tetrahedron) at r = 0.37: UB adversary E = 0.794 (closure members as hard as
+five contacts). Prediction before ub5f (warm restarts, 200k steps, core r = 1/3, 0.345, 0.36): P34 — warm chains raise E by ≥ 0.1 in the
+core too (55%), i.e. the adversary is not converged and UB is tight beyond Band D. Stop: 200k steps.
+
+Update (date -u 18:15 UTC): reviewer (≈18:15 UTC) on exactify5/exactverify5/betacert5 + exact/b0333_610.json: NO GAPS (reran:
+VERIFIED; 610 vertices, 57,878 edges at t = 87/100, kissat UNSAT, drat-trim VERIFIED). Chains: r = 0.372 warm-3 train E 0.904 at 117k steps
+(still rising); core warm chains 0.74 (0.36?) at 97k; four contacts 0.374: 0.670, 0.372: train 0.835 at 56k.
+
+Update (date -u 18:32 UTC):
+- NUMERICAL (bestfan_set.py, 30,000 fans + Nelder–Mead, rotation + apex): the UB-adversarial sets are EASY for fans chosen per K —
+  best fan 0.752 on exact/ub_drq0372.json (r = 0.372; E = 0.88 at T = 0.999), 0.739 (0.345), 0.779 (0.36), 0.820 (1/3). The union bound
+  loses ≈ 25 % of margin there; fans per K keep ≥ 8 % on every five-contact adversary (worst: fan-CEGAR set, blocked at 0.92).
+- anchorfan.py (one-anchor rule, e = −p̂ of the lightest contact, r = 0.345, 6 anchors, light search): worst anchors 1.02–1.05 (search not
+  warm-started from the Ω₅-optimal fan, so these are weak upper bounds; the top anchor removes almost nothing): no evidence that one
+  anchor in a fixed direction helps. Not pursued (crux3 found the same at the four-contact crux).
+- Four contacts, regular tetrahedron: UB adversary E = 0.840 (r = 0.372), 0.670 (0.374). Chains: r = 0.372 warm-3 train 0.910 at 159k
+  steps; core warm chain 0.56 at 124k.
+
+Update (date -u 18:32 UTC): prediction before fanD (fan CEGAR, fans chosen per K, in Band D: light DRq r = 0.3705 where
+contact-determined fans fail at 1.031, and DRq r = 0.372; T = 0.92 and 0.95, 1,500 rounds): P35 — not blocked at 0.92 within 1,500 rounds
+at either configuration (65%): fans per K keep ≥ 8 % in Band D, unlike every contact-determined rule and UB. Stop: BLOCKED or 1,500 rounds.

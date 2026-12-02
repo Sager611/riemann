@@ -1,0 +1,6 @@
+conf_fr037.json 0.999 3000 8 100000 7 aws/ub5_fr037_L none 5000
+confs/conf_fa3_fr_0.32_0.12.json 0.999 3000 8 40000 8 aws/ub5_fa032 none 5000
+conf_powadv0355.json 0.999 3000 8 40000 9 aws/ub5_adv0355 none 5000
+confs/drq_0.372_1.json 0.999 3000 8 40000 10 aws/ub5_drq0372 none 5000
+confs/conf_fa_0.3750_fr_0.375_0.06.json 0.999 3000 8 40000 11 aws/ub5_fa0375 none 5000
+conf_powadv036.json 0.99999 3000 8 40000 12 aws/ub5_adv036_T1 none 5000

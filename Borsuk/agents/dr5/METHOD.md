@@ -64,9 +64,28 @@ Pieces cover the range of n on Q_j, so every real configuration lies in some pie
 Lemma Delta if sum s <= D, else (sorted labelling) the slice j of s_01, Lemma C and the 5 certified trees of slice j with rule W_j.
 No finite-to-compact bridge is needed (statement for compact K; each part strictly < 1).
 
+## 7. Results, variants and reproduction (band A)
+- **Variant D″ (final; composes with lean4's P7Pow_3795, D = 205/277):** Q″_j = Q_j with Σs ≥ D″ = 813717991675/2^40 and with the slice
+  bounds replaced by dyadic outer bounds of the exact decimal slices (qbuild.py v2).  Trees: aws/trees (75, incl. slice [0, 0.26] cell 0
+  merged from 4 facet runs, merge_facets.py) rebased by tree_rebase.py v2 (only the Σs right side, the bounds and the y-box change; every
+  leaf re-verified).  Certificates in Lean-checkable text (LEAN_IFACE.md §3–§5): export_tree.py, export_cover.py (exact, multipliers
+  rounded to 2^-40 and re-verified), checked independently by ref_check.py (reads only the text files).
+- **Variant D (p7cert's constant, 813717991676/2^40):** cover ALL SLICES VERIFIED (cc_agg.py over aws/cc, cc3, cc3local), 74 of 75 trees
+  CERTIFICATE OK (aws/tchk).  Superseded: its Q_j bounds were the binary64 values of the decimal slice ends, which differ from the
+  cover's exact decimals by ~1e-17 (a gap at each non-dyadic slice boundary); D″ fixes this.
+- Reproduction: Q_j: qbuild.py from out/agg_<T0>_<T1>.npz (coverbb2.py + cov_agg.py; exact data in DR5Q.txt).  Trees: slice_run.py
+  T0 T1 AGG RULE t CELL 30000 1 OUT.pkl (rules_v1.json; DR5_FACETS for facet runs), tree_check.py PKL AGG.  D″: env DR5_DNUM=813717991675,
+  tree_rebase.py, cover_check2.py / cover_check3.py, export_*.py, ref_check.py DR5Q.txt FILES (queue: mk_qE.py, run_queue.sh).
+- Generator note (untrusted code): slicetree.py v2 uses an active set of PSD cuts and stores only the cuts present at the y-box computation
+  and those binding in its recorded check LPs (≈ 10x faster on slice [0, 0.26]; the checker re-solves every LP on the stored cuts).
+
 ## 6. Reviews
 - 2026-12-02 ≈13:02 UTC, fresh pi reviewer: GAPS — only the quantification of V4 (holds on R', not on all of DR; METHOD restricted it already;
   Lemma Delta covers the rest; "does not affect §5").  Wording fixed in §2.
 - 2026-12-02 ≈13:04 UTC, fresh pi reviewer, per point: (A) Lemma Delta OK, (B) V1-V7/McCormick OK, (C) Lemma L OK, (D) leaf argument OK,
   (E) safe LP bound and phase-1 emptiness OK, (F) theorem logic OK (sorted lam_0 <= 1/5, so s_01 <= 1 - (5/16)^2 = 231/256 < 0.92).
   **OVERALL NO GAPS.**
+- 2026-12-02 17:07 UTC, fresh pi reviewer on COVERAGE.md, LEAN_IFACE.md v2.1 and the slice-boundary fix: (A) case split, endpoints, arithmetic OK;
+  (B) case (a) via T4h′(529/8192, [−9/128, 3/32]) (ρ₅ = 1225500/3301489 > ρ₀, d4 decreasing) and witness μ in case (b) OK; (C) slice-boundary
+  fix complete (cover conclusion ⇒ BOUNDS, PSD rows, YCERT ⇒ YBOX) OK; (D) GAP: the format must require r1 > 0 (0 < r0 ≤ r1) — fixed in
+  LEAN_IFACE v2.2 and ref_check.py.

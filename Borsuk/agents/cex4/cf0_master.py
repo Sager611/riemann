@@ -7,6 +7,10 @@ UNSAT (no admissible subset of P blocks the sampled fans: CF0 survives on P) or 
 Pool: crux band set (cex4 sets/band095_S.npy, rotated to the 90/210/330 convention), cex4 T* sets, random points of Omega_3.
 Usage: cf0_master.py T NRAND_POOL ROUNDS SEED OUT [NSAMPLE0]"""
 import sys, json, time, numpy as np
+def _haar4(rng):
+    """Haar-distributed 4x4 orthogonal matrix (QR of a Gaussian with the sign correction of diag(R))."""
+    Qh, Rh = np.linalg.qr(rng.normal(size=(4, 4))); return Qh * np.sign(np.diag(Rh))
+
 from pysat.solvers import Cadical153
 from scipy.optimize import minimize
 from scipy.linalg import expm
@@ -29,7 +33,7 @@ DP = np.sqrt(d2(P, P)); over = np.argwhere(np.triu(DP > 1 + 1e-12, 1))
 far = np.argwhere(np.triu(DP >= T, 1) & np.triu(DP <= 1 + 1e-12, 1))
 log(pool=n, far_pairs=len(far), over_pairs=len(over))
 def haar():
-    M = np.linalg.qr(rng.normal(size=(4, 4)))[0]; return M
+    M = _haar4(rng); return M
 iu = np.triu_indices(4, 1)
 def mat(p): A = np.zeros((4, 4)); A[iu] = p[:6]; A = A - A.T; return expm(A)
 REF = np.diag([1.0, 1, 1, -1])

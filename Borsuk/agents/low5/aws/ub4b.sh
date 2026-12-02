@@ -1,0 +1,1 @@
+cd Borsuk/agents/low5 && bash run_jobs.sh jobs_ub4b.txt aws/ub4b.log 2 ubinc5.py

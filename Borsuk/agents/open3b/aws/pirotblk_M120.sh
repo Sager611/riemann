@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/blockopt_fam.py Borsuk/agents/open3b/out/symfam_a0_M120.npy 0.999 2 30 && cp Borsuk/agents/open3b/out/blockfam_symfam_a0_M120*.npy Borsuk/agents/open3b/aws/ 2>/dev/null; true

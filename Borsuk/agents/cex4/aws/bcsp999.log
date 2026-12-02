@@ -1,0 +1,1 @@
+Borsuk/agents/cex4/aws/bcsp999.sh: line 1: 901209 Killed                  timeout 9000 $PY Borsuk/agents/cex4/block_csp.py Borsuk/agents/cex4/fams/rand_M20_s3.npy 0.999 8000 1500 0.0 3 Borsuk/agents/cex4/aws/bcsp999_M20 > Borsuk/agents/cex4/aws/bcsp999_M20.out 2>&1

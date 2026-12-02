@@ -1,0 +1,1 @@
+bash Borsuk/agents/dr5/kill_cov.sh; bash Borsuk/agents/dr5/run_queue.sh Borsuk/agents/dr5/q9.txt 3; echo ALLDONE

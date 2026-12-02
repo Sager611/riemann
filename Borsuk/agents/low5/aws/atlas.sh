@@ -1,0 +1,1 @@
+cd Borsuk/agents/low5 && bash run_jobs.sh jobs_atlas.txt aws/atlas.done 6 atlas_cegar.py

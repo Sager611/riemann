@@ -1,0 +1,4 @@
+start 0: best min far-pair length 0.9626 (need >= 0.999); 13s
+BLOCKING CONFIGURATION FOUND [0 1 0 2 0 1 0 0 0 0 0 0 0 0 0 3 4 0 0 0 0 0 0 0 0 0 0 0 0 3 3 3 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0]
+final best 0.9999999999996986

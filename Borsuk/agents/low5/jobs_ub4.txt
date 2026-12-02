@@ -1,0 +1,3 @@
+confs/tet4_0.345.json 0.999 3000 8 40000 41 aws/ub4_tet0345 none 5000
+confs/tet4_0.36.json 0.999 3000 8 40000 42 aws/ub4_tet036 none 5000
+confs/tet4_0.37.json 0.999 3000 8 40000 43 aws/ub4_tet037 none 5000

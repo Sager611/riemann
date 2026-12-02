@@ -36,6 +36,7 @@ if CONF.startswith('body:'):
         if base: break
     assert base, 'no rational point found'
     Q = [[*rat_sphere_general(p[:3], R2, base), Fr(0)] for p in Pf]
+    assert all(sum((a - b) ** 2 for a, b in zip(Q[i], Q[j])) < 1 for i in range(4) for j in range(i + 1, 4)), 'contact edge >= 1: use a body with edges < 1'
 elif CONF == 'crux4':
     Q = [[Fr(a, 3), Fr(b, 3), Fr(c, 3), Fr(0)] for a, b, c in [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]]
 else:

@@ -41,8 +41,9 @@ explicit ε(r) of the rigid midpoint pairs, giving E_1 <= C ε(r)^2 via a coveri
 If E_1(X) < 1 for every compact admissible X at every r ∈ [0.3, 1/3] (lemma UB(1) on the whole row), then there is ONE T_0 < 1 such that
 every compact admissible set of the row splits into five parts of diameter < T_0 (Open3 with a uniform margin).
 *Proof.* The argument of §2 verbatim on all of Z instead of the slice r = 0.3. ∎
-There is no monotone transport in r (admissible sets at different r are not related by any distance-preserving map), so the row is
-handled by stating UB(1) for all (r, triangle) at once; §2 settles a neighbourhood of r = 0.3, and the numerics below locate the
+We have no transport lemma in r (we know no map between admissible sets at different r that preserves both admissibility and
+same-cell far pairs), so the row is handled by stating UB(1) for all (r, triangle) at once (at r = 1/3 the only three-contact
+triangle is the equilateral one: 0 in the triangle and sides <= 1 = chords of 120° force it); §2 settles a neighbourhood of r = 0.3, and the numerics below locate the
 difficulty at r = 1/3.
 
 ## 4. Numbers along the row (NUMERICAL, rot_measure.py; cex4's hardest sets at each r)
@@ -51,6 +52,16 @@ difficulty at r = 1/3.
 | 0.30 equilateral / isosceles | cb_r030eq_a, cb_r030iso_a | 0.000 | 0.000 | 0.000 |
 | 0.32 isosceles | cb_r032iso_a / _c | 0.095 / 0.104 | 0.004 / 0.030 | 0.001 / 0.020 |
 | 1/3 equilateral | contact star; adversarial sets (UB.md) | > 1 | 0.6-0.85 | 0.28-0.38 (T = 1: contact star 0.19) |
+
+Row scan with the cell-targeting adversary (ubinc_r.py: NLP placement of far pairs into not-yet-bad (rotation, cell) slots, 40,000
+steps, training rotations resampled every 3,000 steps; FRESH 4,000-rotation estimate of E at T = 0.999; contacts of cex4's hardest sets
+or equilateral):
+| r | 0.30 eq / iso | 0.31 eq | 0.32 eq / iso | 0.325 eq | 0.33 eq | 1/3 eq |
+|---|---|---|---|---|---|---|
+| E (fresh) | 0.000 / 0.000 | 0.006 | 0.068 / 0.082 | 0.141 | 0.253 | 0.309 |
+| points | 65 / 47 | 241 | 477 / 591 | 639 | 681 | 740 |
+At r = 1/3 with T = 0.99999 (practically UB(1)): fresh 0.261 / 0.237 (two seeds, 551 / 518 points); contact star 0.2025 (exact constant
+q*(120°)).  So along the whole row the adversary stays below 0.31, increasing monotonically with r; r = 0.3 is 0 as Theorem E predicts.
 Capturable diametral pairs need angle >= γ_min(r) = arccos((2r − 1)/(2r)): 131.8° (0.30), 127.8° (0.31), 124.0° (0.32), 120° (1/3);
 a single pair is captured with probability p(γ) (UB.md: 0.0033 at 120°, 0.00017 at 125°, 0 observed at 130°).
 

@@ -1,0 +1,3 @@
+confs/conf_faD_drq_0.3705_0.json 0.92 1500 81 aws/fcD_faD03705
+confs/drq_0.372_1.json 0.92 1500 82 aws/fcD_drq0372
+confs/conf_faD_drq_0.3705_0.json 0.95 1500 83 aws/fcD_faD03705_095

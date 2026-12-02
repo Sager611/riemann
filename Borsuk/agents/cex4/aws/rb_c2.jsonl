@@ -1,0 +1,35 @@
+{"step": 1, "n": 5, "P_good_fresh": 0.992, "train_blocked": 11, "sec": 0.8}
+{"step": 2, "n": 7, "P_good_fresh": 0.9887, "train_blocked": 17, "sec": 1.7}
+{"step": 3, "n": 9, "P_good_fresh": 0.98, "train_blocked": 27, "sec": 2.7}
+{"step": 4, "n": 11, "P_good_fresh": 0.972, "train_blocked": 31, "sec": 3.8}
+{"step": 5, "n": 13, "P_good_fresh": 0.966, "train_blocked": 37, "sec": 4.9}
+{"step": 7, "n": 17, "stuck": 1, "sec": 8.6}
+{"step": 7, "n": 17, "stuck": 2, "sec": 9.9}
+{"step": 9, "n": 21, "stuck": 3, "sec": 14.3}
+{"step": 9, "n": 21, "stuck": 4, "sec": 15.7}
+{"step": 10, "n": 23, "P_good_fresh": 0.9433, "train_blocked": 57, "sec": 17.1}
+{"step": 10, "n": 23, "stuck": 5, "sec": 18.6}
+{"step": 12, "n": 26, "stuck": 6, "sec": 23.4}
+{"step": 13, "n": 28, "stuck": 7, "sec": 26.4}
+{"step": 14, "n": 30, "stuck": 8, "sec": 29.9}
+{"step": 15, "n": 32, "P_good_fresh": 0.9257, "train_blocked": 73, "sec": 31.7}
+{"step": 19, "n": 40, "stuck": 9, "sec": 40.5}
+{"step": 19, "n": 40, "stuck": 10, "sec": 42.2}
+{"step": 19, "n": 40, "stuck": 11, "sec": 44.0}
+{"step": 20, "n": 41, "P_good_fresh": 0.9147, "train_blocked": 82, "sec": 46.1}
+{"step": 21, "n": 42, "stuck": 12, "sec": 49.9}
+{"step": 22, "n": 44, "stuck": 13, "sec": 53.7}
+{"step": 22, "n": 44, "stuck": 14, "sec": 55.8}
+{"step": 25, "n": 49, "P_good_fresh": 0.9063, "train_blocked": 94, "sec": 62.3}
+{"step": 25, "n": 49, "stuck": 15, "sec": 64.4}
+{"step": 26, "n": 50, "stuck": 16, "sec": 69.0}
+{"step": 26, "n": 50, "stuck": 17, "sec": 71.0}
+{"step": 27, "n": 51, "stuck": 18, "sec": 75.2}
+{"step": 27, "n": 51, "stuck": 19, "sec": 77.3}
+{"step": 27, "n": 51, "stuck": 20, "sec": 79.2}
+{"step": 27, "n": 51, "stuck": 21, "sec": 81.2}
+{"step": 27, "n": 51, "stuck": 22, "sec": 83.1}
+{"step": 27, "n": 51, "stuck": 23, "sec": 85.3}
+{"step": 28, "n": 52, "stuck": 24, "sec": 89.5}
+{"step": 28, "n": 52, "stuck": 25, "sec": 91.4}
+{"end": true, "n": 52, "P_good_fresh": 0.9043, "sec": 91.4}

@@ -1,5 +1,5 @@
 WORKING
-2026-12-02 12:30 UTC (date -u)
+2026-12-02 16:31 UTC (date -u)
 Node: Open4 (m = 4, r ∈ [0.3, 0.369)). Scope (reviews 2026-12-02_0420, _0820): X-dependent, non-equivariant rules; test against exact
 compatible (diameter-1) adversaries; compact/uniform-margin bridge for every finite-only result; prediction + stop trigger first.
 crux4 := regular contacts q_i = ⅓(±1,±1,±1) (even), r = 1/3, Ω₄ = B̄(0,1/√3) ∩ ⋂B̄(q_i,1) ∩ {x4 ≤ ½}; admissible X: X ⊂ Ω₄, diam ≤ 1, q_i ∈ X.
@@ -32,6 +32,38 @@ CLAIMS (margin η on X: all monochromatic distances < 1 − η; reviews ≈10:40
   Anatomy: band obstructions are global (CaDiCaL cores 1,200 → 1,144) with more over-unit pairs than band edges; moving them to an
   admissible set fails at 0.95 (repair.py).
 
+ORCHESTRATOR (review 1617, START 2): Open4 needs a set-dependent, symmetry-breaking rule tested against exact admissible adversaries
+over the whole row 0.3 ≤ r < 0.369 incl. degenerations; shared target with low5: which contact shapes disappear for each PROVED margin
+(conditional SNAP coverage does not count). RULE UNDER TEST (2026-12-02 16:31 UTC): CF0₄ — central simplex fan at the circumcentre with a
+set-dependent rotation Q ∈ O(4) (breaks the tetrahedral symmetry; the low-regime cone rule made set-dependent); proof route UB₄(T):
+E_Q[#cells containing a pair at distance ≥ T] < 1 for every admissible X (open3b's Lemma UB, any Open4 configuration). Tool ub4.py
+(Haar sample of rotations; greedy admissible adversary blocking the most good rotations).
+PREDICTIONS (before compute): (U1) UB₄(0.999): adversaries keep E < 1 for r ≤ 1/3 (regular 0.30, 0.32, crux4, near-degenerate,
+pyramid λ₄ = 0.04) but reach E ≥ 1 at the short-edge vertex r = 0.365 (circumsphere unit chord 111.6°, single-pair blocking
+probability ≈ 3 % vs 0.33 % at 120°); (U2) CF0₄ at 0.95 survives (some rotation good) at r = 0.365. STOP: measured — 1,500 greedy
+steps per run or all sampled rotations blocked (then a 100,000-rotation re-check and an exact attempt).
+UB₄ / CF0₄ ACROSS THE ROW (2026-12-02 18:37 UTC; ub4.py greedy admissible adversaries, 4,000 Haar rotations; numerical): max E(0.999) found —
+regular r = 0.30: 0 (no same-cone pair ≥ 0.999 found); regular 0.32: 0.047; crux4 (1/3): 0.247; near-degenerate (1/3, λ₄ ≈ 0.01): 0.256;
+pyramid λ₄ = 0.04 (1/3): 0.258; short-edge vertex r = 0.36: 0.656, 0.365: 0.721, 0.368: 0.646. CF0₄ at 0.95: P_good stays ≈ 0.10–0.12 at
+r = 0.365/0.368 (E(0.95) ≈ 1.8). Prediction U1 (E ≥ 1 at 0.365) FAILED; U2 (CF0₄ at 0.95 survives) HELD. Reading: UB₄(0.999) has room
+×4 for r ≤ 1/3 (degenerations included) but only ×1.4 at the upper endpoint (short-edge vertex). For r > 1/3 no weight can tend to 0
+(a centred triangle with circumradius R > 1/√3 has a side > 1), so the row's degenerations live in [0.3, 1/3].
+NEXT (stated before compute): U3 — strengthened adversaries (NCAND 4,000, 60 targeted, 10 stalls allowed, 3,000 steps) at the
+short-edge vertex r = 0.36/0.365/0.368 and the regular shape r = 0.36. PREDICTION: E_max(0.999) ∈ [0.75, 1.0) at the short-edge vertex
+(UB₄ survives with room < ×1.3), < 0.6 at the regular shape. STOP: measured stalls.
+CF0₄ / UB₄ ON THE CERTIFIED EXACT ADVERSARIES (2026-12-02 16:37 UTC; evalcf.py: best central fan by 2×2,000 rotations + Nelder–Mead; E, P_good on
+20,000 Haar rotations; numerical):
+| certified set (configuration, points, certified T*) | best central fan | E(0.95) | E(0.99) | E(0.999) | P_good(0.95) |
+|---|---|---|---|---|---|
+| crux4, 168, ≥ 0.875 | 0.8751 | 0.93 | 0.13 | 0.054 | 0.45 |
+| near-degenerate (family), 154, ≥ 0.8869 | 0.8870 | 1.34 | 0.16 | 0.076 | 0.30 |
+| near-degenerate, 385, ≥ 0.9029 | 0.9030 | 2.13 | 0.28 | 0.104 | 0.11 |
+| type-3 crux (Open3 by-product), 418, ≥ 0.9044 | 0.9060 | 2.14 | 0.31 | 0.116 | 0.11 |
+| crux4, 886, ≥ 0.9006 | 0.9240 | 2.48 | 0.40 | 0.140 | 0.069 |
+| near-degenerate, 1,206, ≥ 0.9094 | 0.9216 | 2.77 | 0.44 | 0.146 | 0.023 |
+Reading: CF0₄ at 0.95 survives every certified adversary (best fan ≤ 0.924); the union bound UB₄ fails at T = 0.95 (E > 1) but has
+large room at T = 0.999 (E ≤ 0.146), like open3b's type-3 numbers. New certificates (2026-12-02 16:37 UTC): near-degenerate 1,206 points at
+9094/10000 and crux4 886 points at 9006/10000 (cert4u + cert4u_check VERIFIED) ⇒ Open4Fin(r₄, η) false for η > 0.0906.
 ORCHESTRATOR (review 1218): only a quantitative margin valid over the FULL Open4 parameter space (degenerations, endpoints) counts;
 isolated configurations count only if they decide a threshold stated in advance. Upper bounds on a uniform margin are decided by ONE
 configuration in the regime; lower bounds need the whole space. THRESHOLDS STATED IN ADVANCE (2026-12-02 12:30 UTC):
