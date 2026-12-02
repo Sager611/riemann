@@ -11,8 +11,8 @@ Refocus (orchestrator 00:15 review): non-topological, simplex-free critical grap
 - P3 (K4): if no proof route for the spherical (PSD, non-negative inner products) case appears within 3 h of work, record K4 as open with the reduction and stop.
 
 ## Proved so far (fresh reviewer COMPLETE)
-- Theorem A (notes/A_alpha2.md): alpha(G) <= 2 ⇒ chi(G) <= pos(J − D) <= d + 1, |X| <= 2d + 2.
-- Lemma V (notes/B_graph_caps.md): chi_v <= d + 1; weighted Hoffman <= d + 1; theta(H-bar) <= d + 1 (spherical).
+- Theorem A (notes/A_alpha2.md): alpha(G) <= 2 ⇒ chi(G) <= d + 1, |X| <= 2d + 2 (audit of R070: OK). Theorem A′ (chi <= pos(J − D)): interlacing lines added per the audit; fresh reviewer COMPLETE (~00:50 UTC).
+- Lemma V (notes/B_graph_caps.md): chi_v <= d + 1; weighted Hoffman <= d + 1. Superseded by the audit's Lemma V+ (agents/simplex8/audit.md §2): theta(H-bar) and every signed Hoffman ratio <= 1/(1 − 2r) <= d + 1 for every finite X.
 - Clique/D11 facts (B_graph_caps.md, reviewer ~00:10: correct after fixes; Ore claim withdrawn).
 ## Numerical so far
 - circulant counting candidates d = 5 (44): no cyclic realisation, penalty >= 0.73; d = 6 (325): realisability test running.

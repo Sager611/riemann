@@ -69,6 +69,16 @@ def ineqf(z):
             wcon = base + [wv[0] - lam[4], wv[1] - lam[3], lam[3] - lam[4]]
         elif wk == 'WA':   # all weights >= mu0 (power cells)
             wcon = base + list(lam - wv[0])
+        elif wk in ('EM', 'EA', 'EC'):
+            Dq = np.sum((P[:, None] - P[None]) ** 2, 2); iu_ = np.triu_indices(5, 1); dq = Dq[iu_]
+            s02 = wv[0] ** 2
+            if wk == 'EM':   # (p4, p5) is the closest pair and |p4 - p5| <= s0
+                others = np.array([Dq[i, j] for i, j in zip(*iu_) if (i, j) != (3, 4)])
+                wcon = [s02 - Dq[3, 4]] + list(others - Dq[3, 4])
+            elif wk == 'EA':  # all edges >= s0, all weights >= mu0
+                wcon = list(dq - s02) + list(lam - wv[1])
+            else:             # EC: all edges >= s0, p5 lightest with lam5 <= mu0
+                wcon = list(dq - s02) + [wv[1] - lam[4]] + list(lam[:4] - lam[4])
         else: raise ValueError(WREG)
     else:
         wcon = [LAM5MAX - lam[4]] + list(lam[:4] - lam[4])

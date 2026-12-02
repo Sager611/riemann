@@ -19,10 +19,11 @@ def configs(spec):
         r = float((P ** 2).sum(1).mean()); yield spec, P, r
     elif t[0] == 'RAND':
         k, sd = int(t[1]), int(t[2]); g = np.random.default_rng(sd); n = 0
+        rlo, rhi = (float(t[3]), float(t[4])) if len(t) > 4 else (0.375, 0.384)
         while n < k:
-            e = list(np.minimum(1.0, 1.0 - np.abs(g.normal(0, 0.12, 10)) * (g.uniform(size=10) < 0.35)))
+            e = list(np.minimum(1.0, 1.0 - np.abs(g.normal(0, 0.12 if rhi > 0.378 else 0.4, 10)) * (g.uniform(size=10) < (0.35 if rhi > 0.378 else 0.2))))
             P, r = embed(e)
-            if P is None or not (0.375 < r <= 0.384) or not admissible(P, r): continue
+            if P is None or not (max(0.375, rlo) < r <= min(0.384, rhi)) or not admissible(P, r): continue
             n += 1; yield 'RAND:%d:%d#%d' % (k, sd, n), P, r
 for spec in sys.argv[5:]:
     for name, P, r in configs(spec):

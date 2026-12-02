@@ -1,0 +1,14 @@
+Borsuk/agents/crux/out/inst_r5_f2_0.3752.json 12 7
+Borsuk/agents/crux/out/inst_r5_f2_0.376.json 12 8
+Borsuk/agents/crux/out/inst_r5_f2_0.38.json 12 9
+Borsuk/agents/crux/out/inst_r5_f2_0.382.json 12 10
+Borsuk/agents/crux/out/inst_r5_f2_0.384.json 12 11
+Borsuk/agents/crux/out/inst_r5_pow-1.5_EA_0.65_0.11_p1.json 12 12
+Borsuk/agents/crux/out/inst_r5_cap-0.2_EC_0.65_0.13_p5.json 12 13
+Borsuk/agents/crux/out/inst_r5_mcap-0.2_EM_0.75_p5.json 12 14
+Borsuk/agents/crux/out/inst_r5_mcap-0.2_EM_0.65_p5.json 12 15
+Borsuk/agents/crux/out/inst_r5_mcap-0.22_EM_0.65_p4.json 12 16
+Borsuk/agents/crux/out/inst_r5_p2_0.376_4001.json 12 17
+Borsuk/agents/crux/out/inst_r5_p2_0.376_4004.json 12 18
+Borsuk/agents/crux/out/inst_r5_p2_0.378_4046.json 12 19
+Borsuk/agents/crux/out/inst_r5_p2_0.378_4043.json 12 20

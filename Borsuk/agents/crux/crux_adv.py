@@ -21,7 +21,7 @@ from scipy.optimize import minimize
 typ, r, NS, seed, PART = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
 LMIN = float(sys.argv[6]) if len(sys.argv) > 6 else 1e-3
 RULE = os.environ.get('RULE', 'cap:-0.36')
-R = np.sqrt(r); rng = np.random.default_rng(seed)
+R = np.sqrt(r); rng = np.random.default_rng(seed); NOWIT = os.environ.get('NOWIT') == '1'
 
 blocks = {}; N = [0]
 def add(name, size): blocks[name] = (N[0], size); N[0] += size
@@ -103,6 +103,9 @@ def ineqf(z):
     out = [lam - LMIN, 1 - D, [r - ap @ ap, r - am @ am], 1 - np.sum((P - ap) ** 2, 1), 1 - np.sum((P - am) ** 2, 1),
            [t - (1 - R), 0.5 - t]]
     for v in (x, y):
+        if NOWIT:   # contacts + frame bit only: x4 <= 1/2
+            out += [[r - v @ v], 1 - np.sum((P - v) ** 2, 1), [0.5 - v[3]], part_cons(v, P, t, PART, ap, am)]
+            continue
         out += [[r - v @ v], 1 - np.sum((P - v) ** 2, 1), [1 - np.sum((v - ap) ** 2), 1 - np.sum((v - am) ** 2)], [t - v[3], v[3] - t + 1],
                 part_cons(v, P, t, PART, ap, am)]
     if KDEP:
@@ -159,7 +162,7 @@ P, lam, ap, am, t, x, y = pts(best[1])
 ed = np.sqrt(np.sum((P[:, None] - P[None]) ** 2, 2))[iu]
 allp = {'p%d' % (i + 1): P[i] for i in range(4)}; allp.update({'a+': ap, 'a-': am, 'x': x, 'y': y})
 act = [k1 + '-' + k2 for k1 in allp for k2 in allp if k1 < k2 and abs(np.linalg.norm(allp[k1] - allp[k2]) - 1) < 1e-6]
-print(json.dumps({'type': typ, 'r': r, 'rule': RULE, 'part': PART, 'best': round(float(best[0]), 6), 'lam': [round(float(v), 4) for v in lam],
+print(json.dumps({'type': typ, 'r': r, 'rule': RULE, 'part': PART, 'nowit': NOWIT, 'best': round(float(best[0]), 6), 'lam': [round(float(v), 4) for v in lam],
                   'edges': [round(float(v), 4) for v in sorted(ed)], 't': round(float(t), 4), 'al': [round(float(v), 4) for v in ap[:3]],
                   'x': [round(float(v), 4) for v in x], 'y': [round(float(v), 4) for v in y], 'unit_pairs': act}))
 OUT = os.environ.get('OUTDIR', 'Borsuk/agents/crux/out'); os.makedirs(OUT, exist_ok=True)

@@ -1,0 +1,4 @@
+{"K": 6, "GAM": 141.3, "R_feasible": 109.062, "R_infeasible_found": 108.75, "diam": 140.95}
+memcap: peak 36 MB, rc 0, 343 s
+{"K": 7, "GAM": 141.3, "R_feasible": 108.438, "R_infeasible_found": 108.125, "diam": 141.3}
+memcap: peak 36 MB, rc 0, 475 s

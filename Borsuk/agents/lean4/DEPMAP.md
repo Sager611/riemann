@@ -1,0 +1,62 @@
+# DEPMAP — Borsuk in ℝ⁴: settlement dependency map (agent lean4, 2 Dec 2026)
+
+Labels: **Lean** = proved in Lean 4 + Mathlib, no sorry, axioms propext, Classical.choice, Quot.sound only;
+**paper** = proved on paper (reviewer); **certified** = exact/interval computation with script; **open**.
+
+## Top statement (Lean, `Borsuk4Obligations.lean`, namespace `Settle4`)
+`Borsuk4 := ∀ K : Set E, IsBounded K → 0 < diam K → ∃ A : Fin 5 → Set E, K ⊆ ⋃ i, A i ∧ ∀ i, diam (A i ∩ K) < diam K`,
+E = `EuclideanSpace ℝ (Fin 4)`.
+
+**Lean:** `borsuk4_route : P7Cell (1957/5000) → Mid4 → Mid5 (1957/5000) → Borsuk4` and
+`mid_of_borsuk4 : Borsuk4 → Mid4 ∧ ∀ r₀, Mid5 r₀`.
+So, granted the certified O5, **Borsuk(4) ⟺ Mid4 ∧ Mid5(1957/5000)**: the whole remaining gap is the band below.
+
+```
+Borsuk4 ⟸ O1 ⟸ Borsuk4Norm (compact, diam ≤ 1)
+   diam K < 1: trivial;  diam K = 1: O2 min ball (c, R), r = R²
+   ├─ r < 3/10 ............ O4 central cones                       Lean
+   ├─ 3/10 ≤ r ≤ 3/8 ...... O7a Mid4                               OPEN
+   ├─ 3/8 < r < r₀ ........ O7b Mid5 r₀   (O3 gives 5 contacts)    OPEN
+   └─ r ≥ r₀ .............. O6 ⟸ O3 (⟸ O3a) + O5 P7Cell r₀        Lean ⟸ certified
+```
+
+## Steps
+| id | exact statement (Lean name) | hypotheses | status |
+|---|---|---|---|
+| O1 | `Borsuk4Norm → Borsuk4`; `Borsuk4Norm := ∀ K, IsCompact K → diam K ≤ 1 → Splits K` (`borsuk4_of_norm`: K ↦ (diam K)⁻¹ • closure K) | — | Lean |
+| O2 | compact nonempty K has a smallest enclosing ball: K ⊆ B̄(c, R), R ≤ R′ whenever K ⊆ B̄(c′, R′) (`exists_minBall`) | — | Lean |
+| O3a | `CenterInHull`: c ∈ conv(K ∩ S(c, R)) (`centerInHull`: separation + moving c; conv of compact is compact via Carathéodory, `isCompact_convexHull_of_isCompact`) | K compact, (c, R) min ball | Lean (the contact lemma used in p7cert's Lemma C, cited there as ABPR arXiv:2610.39078 Lemma 2; Chalmers arXiv:2611.17375 eq. (1)) |
+| O3 | r > 3/8, diam K ≤ 1 ⟹ 5 contacts p_a ∈ K ∩ S(c, R), w_a > 0, Σw = 1, Σ w_a p_a = c (`five_contacts`; Jung bound `jung_bound`: 2R² ≤ 1 − Σw_a²) | O3a | Lean |
+| O3n | contact normal form: c = Σ_{a<m} w_a p_a, m ≤ 5 affinely independent contacts, w > 0, and 2r ≤ 1 − 1/m; so m ≥ 3 for r > 1/4, m ≥ 4 for r > 1/3, m = 5 for r > 3/8 (`contact_normal_form`); Jung in ℝ⁴: r ≤ 2/5 (`jung`) | K compact nonempty, diam K ≤ 1 | Lean |
+| O4 | K ⊆ B̄(c, ρ), ρ² < 3/10 ⟹ Splits K (`Cone.low_regime`); cone ∩ B̄(c, ρ) has diameter exactly ρ√(10/3) (`BorsukCone.cone_ball_diam_eq`); key: \|x−y\|² ≤ 5/3(\|x−c\|² + \|y−c\|²) in one cone | — | Lean |
+| O5 | `P7Cell r₀`: p : Fin 5 → E, \|p_a − o\|² = r ≥ r₀, \|p_a − p_b\| ≤ 1, o = Σw_a p_a, w > 0, Σw = 1 ⟹ diam {x : \|x−p_i\| ≤ \|x−p_j\| ≤ 1 ∀j} < 1 ∀i | — | **certified** r₀ = 1957/5000 (p7cert: Lemmas C, E, R, D, L reviewed NO GAPS; 314-leaf box certificate, verify_p7.py ALL CHECKS PASSED); r₀ = 0.388 certified on AWS, verification pending; Lean: open |
+| O5-reg | O5 at the regular configuration (all edges 1, r = 2/5): cell diameter² ≤ 41/50 (`BorsukREG.cell_sq`); corollary for bounded K ∋ unit regular simplex (`BorsukREG.reg_corollary`) | — | Lean |
+| O5-bar | `¬ P7Cell (3807/10000)` (`not_P7Cell_3807`, p7cert's exact rational falsifier; `P7Cell.mono`) ⟹ O5 is false for every r₀ ≤ 0.3807 | — | Lean |
+| O6 | r ≥ r₀ > 3/8, diam K ≤ 1 ⟹ Splits K by nearest-contact cells (`high_regime`) | O3a, O5 | Lean (from O5) |
+| O7a | `Mid4`: compact K, diam K = 1, min ball with 3/10 ≤ r ≤ 3/8 ⟹ Splits K | — | **open** |
+| O7b | `Mid5 r₀`: same with 3/8 < r < r₀ (5 positive-weight contacts available, O3) | — | **open** |
+
+## Uncovered cases
+Exactly: compact K ⊂ ℝ⁴, diam K = 1, smallest-enclosing-ball radius² r ∈ [3/10, 1957/5000) = [0.3, 0.3914).
+Known inside the band:
+- Contact cells (the O5 rule): Lean-false at r = 0.3807 (O5-bar); numerical threshold r* = 0.3830014 (p7cert). So any rule for [0.3, 0.3807] differs from contact cells; between 0.3807 and 0.3914 contact cells may still work (AWS runs 0.388 … 0.384).
+- Contact types (O3n, Lean): r ∈ [0.3, 1/3]: ≥ 3 contacts hold the centre; (1/3, 3/8]: ≥ 4; (3/8, 0.3914): 5.
+- r ≤ 3/8: a contact weight can vanish (4 contacts); every contact-cell rule has worst value 2√r (R069, numerical). Deep cap + 4 contact cylinders: worst 0.978–0.990 for r ∈ [0.370, 0.375] (crux, numerical).
+- Power cells (weights −1.5λ) reach r = 0.38 (R069, numerical).
+- Spherical subcase (finite K on a sphere, agent sph, paper): open only for diametral angle θ ∈ [110.148°, 131.81°), i.e. sphere radius² 1/(2(1 − cos θ)) ∈ (0.300, 0.372]; not a regime lemma (general K are not spherical).
+- K ∋ 5 mutually diametral points: r = 2/5, outside the band (O5-reg, Lean).
+
+## Remaining Lean obligations
+1. **O5 in Lean** (`P7Cell (1957/5000)`): P7_note.md §6 — algebra (Lemmas E, R, D, L; a-coordinates as in BorsukREG/BorsukCone), a reflection checker over dyadic intervals with a soundness proof, the certificate (61 boxes ≈ 10⁶ patches, 236 r-pruned leaves in exact ℚ, 17 symmetry leaves). Estimated weeks; cheaper after shrinking the certificate (exact vertex-pair bound, P7_note §6.4).
+2. **O7 (Mid4, Mid5)**: open mathematics. A solution must arrive either as a Lean proof or as a certificate with a Lean checker; the statement to discharge is exactly `Mid4 ∧ Mid5 (1957/5000)` (or `Mid5 r₀` with r₀ certified lower).
+No finite-to-bounded or strict-margin gap remains on the proof side: O1 makes compactness free; every regime gives diam < 1 with an explicit margin.
+
+## Review
+Fresh reviewer subagent (2 Dec 2026, statement fidelity only): **FAITHFUL**. reg_corollary matches the brief exactly; no junk-value or vacuity loophole (bounded cells, nonempty K, R ≥ 0); P7Cell (1957/5000) is implied by p7cert's whole-cell certificate (affine independence follows from r > 3/8); the two route theorems give Borsuk4 ⟺ Mid4 ∧ Mid5(1957/5000) under P7Cell (1957/5000). Caveat: this rests on the certificate bounding the whole cell K′_i (P7_note §2: h(d) = max over K′_1), not only K ∩ C_i.
+
+## Files (Borsuk/agents/lean4/)
+- `Borsuk4Obligations.lean` (+ `.axioms.txt`): generated by `build_obligations.py` from `obl/part*.txt`, `BorsukCone.lean`, `falsifier_lean.py`.
+- `BorsukREG.lean` (+ `.axioms.txt`): Lemma REG, Goal 1; `reg_cert.py` (sympy identities), `reg_falsify.py` (numerics).
+- `BorsukCone.lean` (+ `.axioms.txt`): central cones, Goal 3; `cone_cert.py`.
+- `falsifier_check.py`: exact re-check of p7cert's falsifier data.
+Compile: `bash .scratch/lean4/leanrun.sh -- lake env lean Borsuk/agents/lean4/<File>.lean` (≈ 1–2 min, 2.6 GB each).

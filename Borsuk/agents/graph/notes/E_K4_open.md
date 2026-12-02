@@ -15,17 +15,29 @@ number of a Borsuk counterexample would be 4 or 5 (Bondarenko/Jenrich–Brouwer 
   for k = 3 (any 4 vectors contain an orthogonal pair), open in general (best O(m^{4/3}), Balla–Letzter–Sudakov).
 
 ## Observations (this node)
-- PSD case, Bessel: colour classes of H are orthonormal sets, so the frame operator F = Σ u_i u_iᵀ satisfies λ_max(F) ≤ χ(H)
-  and λ_max(F) ≤ ϑ(G) (Lovász's characterisation of ϑ); hence N = tr F ≤ rank · min(χ(H), ϑ(G)). Neither is ≤ 3 in general.
+- PSD case, Bessel: colour classes of H are orthonormal sets, so the frame operator F = Σ u_i u_iᵀ satisfies F ⪯ χ(H)·I;
+  and λ_max(F) ≤ ϑ(G) (with a the top eigenvector of the Gram M, diag(a) M diag(a) is feasible for the ϑ(G) SDP with value
+  λ_max); hence N = tr F ≤ rank · min(χ(H), ϑ(G)) (reviewer-checked). Neither factor is ≤ 3 in general.
 - λ_max(M) ≤ k − 1 fails already for k = 3: M = I + A(Higman–Sims)/8 is a valid non-negative Gram matrix with triangle-free
-  support, λ_max = 3.75, rank 78, N = 100 (≤ 2·78 as Theorem A requires). So any proof must use the whole spectrum, as the
-  k = 3 proof does through tr W³ = 0; K₄-free supports have no such trace identity.
-- Induction on a vertex v (N = 1 + |N_H(v)| + |N_G(v)|, N_H(v) has α ≤ 2, N_G(v) ⊂ v^⊥) closes only when
-  |N_H(v)| ≤ 2 + 3·(r − 1 − rank M[N_G(v)]); the octahedron configuration (Gram I + A(K_{2,2,2})/2, rank 4, N = 6) shows the
-  minimum near-degree can be 4, so a weighted choice of v would be needed.
+  support (eigenvalues 15/4, 5/4, 0 with multiplicities 1, 77, 22), λ_max = 3.75, rank 78, N = 100 (≤ 2·78 as Theorem A
+  requires). So no proof can rest on a cap λ_max ≤ k − 1; the k = 3 proof uses the identity tr W³ = 0, which has no analogue
+  for K₄-free supports.
+- Cardinality induction on a vertex v (N = 1 + |N_H(v)| + |N_G(v)|, N_G(v) ⊂ v^⊥ of rank s ≤ r − 1, so N ≤ 1 + |N_H(v)| + 3s
+  by induction) closes when |N_H(v)| ≤ 2 + 3(r − 1 − s). The step can fail at every vertex: the Petersen Gram
+  M = I + A(Petersen)/2 (eigenvalues 5/2, 3/2, 0; rank r = 6, N = 10, triangle-free support) has |N_H(v)| = 3 and
+  N_G(v) = 6 vertices inducing a hexagon with rank M[N_G(v)] = rank(I + A(C₆)/2) = 5 = r − 1, so 3 > 2 + 0 at every v,
+  although N = 10 ≤ 3r. (The octahedron Gram I + A(K_{2,2,2})/2 only shows that the minimum near-degree can be 4; it
+  satisfies the rank-sensitive step.) Any induction must therefore remove several vertices at once or use weights; and a
+  cardinality induction would not give the colouring statement anyway.
 - Λ (notes/D_link_lemma.md) gives no global bound here.
 
+Reviewer (2026-12-02 ~00:50 UTC): reductions and spectral calculations correct; the induction remark was overstated and is
+replaced above by the Petersen example.
+
 ## Numerical falsification
+- Yi's sufficient inequality Σ_{i≠j}(1 − |x_i − x_j|²)² ≤ 2N (his Conj. 1.7) held on all 71 4-diametral configurations found by
+  code/yi_ineq_test.py (d = 2, 3, 4; N = 8–13; max ratio 2.0, attained by the 3-fold simplex). Numerical, weak (most found
+  configurations have coincident points).
 k-diametral searches (notes/C_counting_route.md): (k, d) = (4, 4), (4, 5) locally, AWS batch kd1 for d = 4–7, k = 4, 5.
 
 ## Decision (stopping trigger P3, STATUS.md)

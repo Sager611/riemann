@@ -1,0 +1,2 @@
+{"r0": "0.3914", "binary": "Borsuk/agents/simplex8/p7audit/p7cert_fixed", "boxes": 61, "certified": 61, "mismatches_vs_record": 49, "max_worst_bound": -4.58830346e-07, "sec": 779.5}
+memcap: peak 16 MB, rc 0, 781 s

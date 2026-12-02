@@ -1,0 +1,94 @@
+
+/-! ## 7. Barrier: contact cells fail at r = 3807/10000 (exact falsifier of agent p7cert) -/
+
+namespace Settle4
+
+namespace Falsifier
+
+/-- Five contacts on the sphere |p|² = 3807/10000 around 0 (exact rationals). -/
+noncomputable def P : Fin 5 → E := ![!₂[(-11924366440046272229 / 23873867936325001900 : ℝ), (-6884536179514817869 / 23873867936325001900 : ℝ), (-2434051108124490937 / 11936933968162500950 : ℝ), (-1923173730941456457 / 23873867936325001900 : ℝ)],
+  !₂[(5337287943749442223 / 10685826194975005700 : ℝ), (-3081484615704360667 / 10685826194975005700 : ℝ), (-217893866853874749 / 1068582619497500570 : ℝ), (-172160625319561717 / 2137165238995001140 : ℝ)],
+  !₂[(-7748189317 / 33367692291298050300 : ℝ), (6414854524904489301 / 11122564097099350100 : ℝ), (-3401990355890571673 / 16683846145649025150 : ℝ), (-2687954440923429593 / 33367692291298050300 : ℝ)],
+  !₂[(-3766999063 / 7385420028424591700 : ℝ), (-555786747 / 7385420028424591700 : ℝ), (22589330535933653519 / 36927100142122958500 : ℝ), (-1487342337038894521 / 18463550071061479250 : ℝ)],
+  !₂[(6398275510953338107 / 20015684047389392700 : ℝ), (-3694046089904334209 / 20015684047389392700 : ℝ), (-435347506377351987 / 3335947341231565450 : ℝ), (9545262492266120983 / 20015684047389392700 : ℝ)]]
+
+/-- Positive barycentric weights of 0. -/
+noncomputable def W : Fin 5 → ℝ := ![(3001546264120556010853577714489807574921835130447249639957629698132831917189513074210194281 / 12665061065281635268049923304706486228667130602558329326151285153242017249157068077796624184 : ℝ),
+  (915105570619943206186949123547300626047568062404706225573342633627565882868481417069269273 / 6332530532640817634024961652353243114333565301279164663075642576621008624578534038898312092 : ℝ),
+  (197030144255959253282114516113593104162325452142177774284987910053941917939183027 / 831371096665669623273672944693734796763408091071042704304647172545526170178731024 : ℝ),
+  (12314384017050003521190439668484116941024168489199372064287412114725055988143050 / 51960693541604351454604559043358424797713005691940169019040448284095385636170689 : ℝ),
+  (7328560230140476722428285806435514375188108724821334170387852671027514560197085975 / 50713636896605847019694049626317822602567893555333604962583477525277096380902592464 : ℝ)]
+
+/-- Two points of the contact cell of P 0 at distance exactly 1. -/
+noncomputable def X : E := !₂[(-74921 / 250000000 : ℝ), (-76192337 / 250000000 : ℝ), (53784359 / 500000000 : ℝ), (-21510781 / 50000000 : ℝ)]
+
+noncomputable def Y : E := !₂[(-32380112533873979733281353 / 125724787846997448250000000 : ℝ), (17701678716893457139183759 / 125724787846997448250000000 : ℝ), (-52174353915757745084952313 / 251449575693994896500000000 : ℝ), (9235715298580791852541667 / 25144957569399489650000000 : ℝ)]
+
+theorem sqdist (u v : E) : dist u v ^ 2 = ∑ i, (u i - v i) ^ 2 := by
+  rw [EuclideanSpace.dist_eq, Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg _)]
+  simp only [Real.dist_eq, sq_abs]
+
+theorem dist_le_iff_sq (a b c e : E) : dist a b ≤ dist c e ↔ dist a b ^ 2 ≤ dist c e ^ 2 :=
+  (sq_le_sq₀ dist_nonneg dist_nonneg).symm
+
+theorem dist_le_one_iff_sq (a b : E) : dist a b ≤ 1 ↔ dist a b ^ 2 ≤ 1 := by
+  have h := sq_le_sq₀ (dist_nonneg (x := a) (y := b)) zero_le_one
+  rw [one_pow] at h
+  exact h.symm
+
+theorem hr : ∀ a, dist (P a) 0 ^ 2 = 3807/10000 := by
+  intro a
+  rw [sqdist]
+  fin_cases a <;> simp [P, Fin.sum_univ_four] <;> norm_num
+
+theorem hd : ∀ a b, dist (P a) (P b) ≤ 1 := by
+  intro a b
+  rw [dist_le_one_iff_sq, sqdist]
+  fin_cases a <;> fin_cases b <;> simp [P, Fin.sum_univ_four] <;> norm_num
+
+theorem hw : ∀ a, 0 < W a := by
+  intro a
+  fin_cases a <;> norm_num [W]
+
+theorem hw1 : ∑ a, W a = 1 := by
+  norm_num [W, Fin.sum_univ_five]
+
+theorem hwc : ∑ a, W a • P a = 0 := by
+  ext i
+  fin_cases i <;> simp [W, P, Fin.sum_univ_five] <;> norm_num
+
+theorem hX : X ∈ contactCell P 0 := by
+  intro j
+  rw [dist_le_iff_sq, dist_le_one_iff_sq, sqdist, sqdist]
+  fin_cases j <;> simp [X, P, Fin.sum_univ_four] <;> norm_num
+
+theorem hY : Y ∈ contactCell P 0 := by
+  intro j
+  rw [dist_le_iff_sq, dist_le_one_iff_sq, sqdist, sqdist]
+  fin_cases j <;> simp [Y, P, Fin.sum_univ_four] <;> norm_num
+
+theorem hXY : dist X Y = 1 := by
+  have h : dist X Y ^ 2 = 1 := by
+    rw [sqdist]
+    simp [X, Y, Fin.sum_univ_four]
+    norm_num
+  have h2 := sq_eq_sq₀ (dist_nonneg (x := X) (y := Y)) zero_le_one
+  rw [one_pow] at h2
+  exact h2.mp h
+
+end Falsifier
+
+/-- **Barrier (Lean-checked).** The contact-cell statement O5 is false at r₀ = 3807/10000: p7cert's exact
+configuration has two points of one contact cell at distance exactly 1. With `P7Cell.mono`, O5 fails for every
+r₀ ≤ 3807/10000, so the band [3/10, 3807/10000] needs a rule other than contact cells. -/
+theorem not_P7Cell_3807 : ¬ P7Cell (3807/10000) := by
+  intro h
+  have h1 := h Falsifier.P Falsifier.W 0 (3807/10000) Falsifier.hr Falsifier.hd Falsifier.hw Falsifier.hw1
+    Falsifier.hwc le_rfl 0
+  have h2 := Metric.dist_le_diam_of_mem (contactCell_bounded Falsifier.P 0) Falsifier.hX Falsifier.hY
+  rw [Falsifier.hXY] at h2
+  linarith
+
+end Settle4
+
+#print axioms Settle4.not_P7Cell_3807

@@ -2,8 +2,8 @@
 
 | claim | scope | status | certificate / evidence | file |
 |---|---|---|---|---|
-| Theorem A: α(G) ≤ 2 ⇒ χ(G) ≤ pos(J − D) ≤ d + 1 and N ≤ 2d + 2 | every d, finite configurations (repetitions allowed) | proved (2 reviewers; 2nd COMPLETE 2026-12-01 ~22:46 UTC) | Tutte–Berge + block ranks of J − D (Rosenfeld; Polyanskii/Perron–Frobenius) | notes/A_alpha2.md |
-| Lemma V: χ_v(H) ≤ d + 1; weighted Hoffman ratio ≤ d + 1; ϑ(H̄) ≤ d + 1 for spherical X | every d | proved (2nd reviewer COMPLETE ~22:55 UTC) | Jung lift | notes/B_graph_caps.md |
+| Theorem A: α(G) ≤ 2 ⇒ χ(G) ≤ d + 1 and N ≤ 2d + 2 (Theorem A′: χ ≤ pos(J − D); reviewer COMPLETE ~00:50 UTC) | every d, finite configurations (repetitions allowed) | proved (2 reviewers; 2nd COMPLETE 2026-12-01 ~22:46 UTC) | Tutte–Berge + block ranks of J − D (Rosenfeld; Polyanskii/Perron–Frobenius) | notes/A_alpha2.md |
+| Lemma V: χ_v(H) ≤ d + 1; nonnegative weighted Hoffman ratio ≤ d + 1 (superseded by the audit's Lemma V+: ϑ(H̄) and signed Hoffman ratios ≤ 1/(1 − 2r) ≤ d + 1 for every finite X) | every d | proved (2nd reviewer COMPLETE ~22:55 UTC; V+ by the audit's reviewer) | Jung lift | notes/B_graph_caps.md, agents/simplex8/audit.md §2 |
 | Topological cap (Hom(K₂,·), B₀, Lovász) ≤ d + 1 | every d | proved by agent n8 (Lemma T) — reused | barycentre map | Borsuk/agents/n8/lemma_T.md |
 | Kneser, Schrijver, generalised Mycielski of tight seeds, Borsuk graphs, Kaiser–Stehlík edge-critical G_n: dimension ≥ χ − 1 | all | proved (Lemma T + tightness; Stiebitz for Mycielski) | — | notes/B_graph_caps.md |
 | ≤ 1 K_{d+1}; K_{d+2} − e impossible; pure Hajós sums of K_{d+2} impossible; vertex-transitive ⇒ K_d-free for N ≥ d²/(d−2) | all | proved (reviewer ~00:10 UTC) | elementary; KP 2014 cited | notes/B_graph_caps.md |

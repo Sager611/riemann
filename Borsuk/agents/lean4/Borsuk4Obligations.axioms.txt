@@ -1,0 +1,13 @@
+# lake env lean Borsuk/agents/lean4/Borsuk4Obligations.lean (2026-12-02 01:14 UTC, Lean v4.35.0-rc2, Mathlib 065356127b), 124 s, peak 2.6 GB; warnings: deprecations only (stdSimplex)
+'Settle4.borsuk4_of_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.exists_minBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.five_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.Cone.low_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.high_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.borsuk4_of_obligations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.centerInHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.borsuk4_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.mid_of_borsuk4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.contact_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.jung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle4.not_P7Cell_3807' depends on axioms: [propext, Classical.choice, Quot.sound]

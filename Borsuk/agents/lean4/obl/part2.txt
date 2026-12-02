@@ -1,0 +1,123 @@
+
+/-! ## 3a. Centre in the hull of the contacts (O3a), proved in Lean -/
+
+/-- The convex hull of a compact set in ℝ⁴ is compact (Carathéodory: ≤ 5 points suffice). -/
+theorem isCompact_convexHull_of_isCompact (T : Set E) (hT : IsCompact T) :
+    IsCompact (convexHull ℝ T) := by
+  classical
+  let S : ℕ → Set E := fun k => (fun q : (Fin k → ℝ) × (Fin k → E) => ∑ i, q.1 i • q.2 i) ''
+    (stdSimplex ℝ (Fin k) ×ˢ Set.univ.pi (fun _ => T))
+  have hS : ∀ k, IsCompact (S k) := fun k =>
+    ((isCompact_stdSimplex ℝ (Fin k)).prod (isCompact_univ_pi fun _ => hT)).image
+      (continuous_finsetSum _ fun i _ =>
+        ((continuous_apply i).comp continuous_fst).smul ((continuous_apply i).comp continuous_snd))
+  have heq : convexHull ℝ T = ⋃ k ∈ Finset.range 6, S k := by
+    apply le_antisymm
+    · intro x hx
+      obtain ⟨ι, _, z, w, hz, hai, hw, hw1, hzx⟩ := eq_pos_convex_span_of_mem_convexHull hx
+      have hcard : Fintype.card ι ≤ 5 := by
+        have h1 := AffineIndependent.card_le_finrank_succ (k := ℝ) (p := z) hai
+        have h2 : Module.finrank ℝ (vectorSpan ℝ (Set.range z)) ≤ 4 := by
+          have := Submodule.finrank_le (vectorSpan ℝ (Set.range z))
+          simpa using this
+        omega
+      let e := Fintype.equivFin ι
+      refine Set.mem_iUnion₂.mpr ⟨Fintype.card ι, Finset.mem_range.mpr (by omega), ?_⟩
+      refine ⟨(w ∘ e.symm, z ∘ e.symm), ⟨⟨fun i => (hw _).le, ?_⟩, fun i _ => hz ⟨_, rfl⟩⟩, ?_⟩
+      · rw [← hw1]; exact Equiv.sum_comp e.symm w
+      · rw [← hzx]; exact Equiv.sum_comp e.symm (fun a => w a • z a)
+    · intro x hx
+      obtain ⟨k, -, hxk⟩ := Set.mem_iUnion₂.mp hx
+      obtain ⟨q, ⟨⟨hq0, hq1⟩, hqT⟩, rfl⟩ := hxk
+      exact (convex_convexHull ℝ T).sum_mem (fun i _ => hq0 i) hq1
+        (fun i _ => subset_convexHull ℝ T (hqT i (Set.mem_univ i)))
+  rw [heq]
+  exact (Finset.range 6).isCompact_biUnion fun k _ => hS k
+
+/-- **O3a, proved.** The centre of a smallest enclosing ball of a nonempty compact K lies in the convex hull
+of the contacts K ∩ S(c, R). (Otherwise a hyperplane separates c from the contacts, and moving c a little
+towards them gives a smaller enclosing ball.) -/
+theorem centerInHull : CenterInHull := by
+  intro K hK hne c R hmin
+  set T := K ∩ Metric.sphere c R with hT_def
+  have hTc : IsCompact T := hK.inter_right Metric.isClosed_sphere
+  by_contra hcT
+  obtain ⟨x₀, hx₀⟩ := hne
+  -- R > 0: otherwise K = {c} and c is a contact
+  have hRpos : 0 < R := by
+    have hR0 : 0 ≤ R := dist_nonneg.trans (Metric.mem_closedBall.mp (hmin.1 hx₀))
+    rcases hR0.lt_or_eq with h | h
+    · exact h
+    · exfalso
+      have hd : dist x₀ c = R := le_antisymm (Metric.mem_closedBall.mp (hmin.1 hx₀)) (h ▸ dist_nonneg)
+      have hx₀c : x₀ = c := dist_eq_zero.mp (hd.trans h.symm)
+      exact hcT (subset_convexHull ℝ T (hx₀c ▸ ⟨hx₀, Metric.mem_sphere.mpr hd⟩))
+  obtain ⟨f, u, hfc, hfT⟩ := geometric_hahn_banach_point_closed (convex_convexHull ℝ T)
+    (isCompact_convexHull_of_isCompact T hTc).isClosed hcT
+  set n : E := (InnerProductSpace.toDual ℝ E).symm f with hn
+  have hnf : ∀ x, ⟪n, x⟫_ℝ = f x := fun x => by rw [hn, InnerProductSpace.toDual_symm_apply]
+  set δ := u - f c with hδ
+  have hδpos : 0 < δ := by linarith
+  have hTn : ∀ t ∈ T, δ < ⟪n, t - c⟫_ℝ := fun t ht => by
+    rw [inner_sub_right, hnf, hnf]
+    linarith [hfT t (subset_convexHull ℝ T ht)]
+  -- far side: points with ⟪n, x - c⟫ ≤ δ/2 stay strictly inside the ball, uniformly
+  set KB := K ∩ {x | ⟪n, x - c⟫_ℝ ≤ δ / 2} with hKB
+  have hKBc : IsCompact KB :=
+    hK.inter_right (isClosed_le ((continuous_const.inner (continuous_id.sub continuous_const)))
+      continuous_const)
+  obtain ⟨RB, hRB, hRBlt⟩ : ∃ RB, (∀ x ∈ KB, dist x c ≤ RB) ∧ RB < R := by
+    rcases KB.eq_empty_or_nonempty with hemp | hKBne
+    · refine ⟨R - 1, fun x hx => ?_, by linarith⟩
+      rw [hemp] at hx
+      exact absurd hx (Set.notMem_empty x)
+    · obtain ⟨xB, hxB, hmax⟩ :=
+        hKBc.exists_isMaxOn hKBne (continuous_id.dist continuous_const).continuousOn
+      refine ⟨dist xB c, fun x hx => isMaxOn_iff.mp hmax x hx, ?_⟩
+      have hle : dist xB c ≤ R := Metric.mem_closedBall.mp (hmin.1 hxB.1)
+      refine lt_of_le_of_ne hle fun heq => ?_
+      have h1 := hTn xB ⟨hxB.1, Metric.mem_sphere.mpr heq⟩
+      have h2 : ⟪n, xB - c⟫_ℝ ≤ δ / 2 := hxB.2
+      linarith
+  -- the moved centre c' = c + ε n
+  set N := ‖n‖ with hN
+  have hN0 : 0 ≤ N := norm_nonneg n
+  have hRB' : 0 < R - RB := by linarith
+  set ε := min (δ / (2 * (N ^ 2 + 1))) ((R - RB) / (2 * (N + 1))) with hε
+  have hεpos : 0 < ε := lt_min (by positivity) (by positivity)
+  have hε1 : ε * N ^ 2 ≤ δ / 2 := by
+    have h1 : ε ≤ δ / (2 * (N ^ 2 + 1)) := min_le_left _ _
+    have h2 : ε * (2 * (N ^ 2 + 1)) ≤ δ := (le_div_iff₀ (by positivity)).mp h1
+    nlinarith
+  have hε2 : ε * N ≤ (R - RB) / 2 := by
+    have h1 : ε ≤ (R - RB) / (2 * (N + 1)) := min_le_right _ _
+    have h2 : ε * (2 * (N + 1)) ≤ R - RB := (le_div_iff₀ (by positivity)).mp h1
+    nlinarith
+  set c' : E := c + ε • n with hc'
+  have hcc' : dist c' c = ε * N := by
+    rw [hc', dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos hεpos]
+  set R' := max (√(R ^ 2 - ε * δ / 2)) (RB + ε * N) with hR'
+  have hR'lt : R' < R := by
+    refine max_lt ((Real.sqrt_lt' hRpos).mpr (by nlinarith)) (by linarith)
+  have hsub : K ⊆ Metric.closedBall c' R' := by
+    intro x hx
+    rw [Metric.mem_closedBall]
+    by_cases hxB : ⟪n, x - c⟫_ℝ ≤ δ / 2
+    · have h1 := hRB x ⟨hx, hxB⟩
+      have h2 := dist_triangle x c c'
+      rw [dist_comm c c', hcc'] at h2
+      exact (h2.trans (by linarith)).trans (le_max_right _ _)
+    · rw [not_le] at hxB
+      refine le_trans (Real.le_sqrt_of_sq_le ?_) (le_max_left _ _)
+      have hxc : dist x c ≤ R := Metric.mem_closedBall.mp (hmin.1 hx)
+      have hxc2 : dist x c ^ 2 ≤ R ^ 2 := pow_le_pow_left₀ dist_nonneg hxc 2
+      have hexp : dist x c' ^ 2 = dist x c ^ 2 - 2 * ε * ⟪n, x - c⟫_ℝ + ε ^ 2 * N ^ 2 := by
+        rw [dist_eq_norm, dist_eq_norm, hc', show x - (c + ε • n) = (x - c) - ε • n by abel,
+          norm_sub_sq_real, real_inner_smul_right, norm_smul, Real.norm_eq_abs, abs_of_pos hεpos,
+          real_inner_comm]
+        ring
+      rw [hexp]
+      nlinarith
+  have := hmin.2 c' R' hsub
+  linarith
+

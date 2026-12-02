@@ -15,7 +15,11 @@ Lovász / box-complex / Hom(K₂,·) bounds never certify χ ≥ d + 2. Conseque
   not an S_m-sphere of small index; so this argument gives no cap for them. We know of no finite graph where such bounds
   beat the K₂ bound, and they are not a known source of counterexamples.
 
-## Cap 2 — semidefinite (Lemma V, this node)
+## Cap 2 — semidefinite (Lemma V, this node; superseded in strength by Lemma V+)
+**Lemma V+ (audit of R070, Borsuk/agents/simplex8/audit.md §2, fresh reviewer: no gaps; use this form).** For every finite X
+of diameter ≤ 1 with squared circumradius r and every H ⊆ G(X): every signed Hoffman ratio 1 + λ_max(B)/|λ_min(B)| (B ≠ 0
+symmetric, zero diagonal, supported on E(H), any signs) and Lovász ϑ(H̄) are ≤ 1/(1 − 2r) ≤ d + 1. So no ϑ- or Hoffman-type
+certificate proves a counterexample, spherical or not. Lemma V below is the earlier, weaker form (ϑ′, nonnegative weights).
 Status: **proved** — reviewer 1 (2026-12-01, ~22:50 UTC): lemma correct, conventions/qualifications requested (applied);
 reviewer 2 (fresh, ~22:55 UTC): COMPLETE, no gaps. N = |V(H)| throughout.
 Conventions: d ≥ 1, N ≥ 1, H simple with at least one edge (edgeless H is trivially 1-colourable). B ≥ 0 means entrywise.
@@ -34,10 +38,10 @@ Consequences.
   Examples (necessary conditions only): K_{d+2} (ratio d + 1 > d) is excluded; Paley(q) (q ≡ 1 mod 4 a prime power,
   λ_max = (q−1)/2, λ_min = −(√q+1)/2, ratio √q − 1) needs d ≥ ⌈√q − 1⌉.
 - Spherical sets (X on a sphere about c of radius ρ ≤ R): w_i = (v_i − c, √(R² − ρ²))/R (one shared extra coordinate)
-  are unit vectors with ⟨w_i, w_j⟩ = 1 − 1/(2R²) = −1/d on every edge, so the strict vector chromatic number, i.e.
-  Lovász ϑ(H̄), is ≤ d + 1. If moreover H is vertex-transitive (a group acting transitively and preserving H), then
-  ϑ(H) = N/ϑ(H̄) ≥ N/(d + 1); a counting certificate N/α(H) > d + 1 therefore needs α(H) < N/(d+1) ≤ ϑ(H), i.e. it can
-  come from ϑ only through integer rounding (⌊ϑ(H)⌋ < N/(d+1)), never from the unrounded ratio N/ϑ(H).
+  are unit vectors with ⟨w_i, w_j⟩ = 1 − 1/(2R²) = −1/d on every edge, so ϑ(H̄) ≤ d + 1 (now for every X by Lemma V+).
+  If H is vertex-transitive (a group acting transitively and preserving H), then ϑ(H) = N/ϑ(H̄) ≥ N/(d + 1) (any X, by
+  Lemma V+); a counting certificate N/α(H) > d + 1 therefore needs α(H) < N/(d+1) ≤ ϑ(H), i.e. it can come from ϑ only
+  through integer rounding (⌊ϑ(H)⌋ < N/(d+1)), never from the unrounded ratio N/ϑ(H).
 
 ## Cap 3 — Lorentzian rank (Theorem 1.6 of Yi, Zenodo 23645265; and Theorem A)
 M = (1 − |v_i − v_j|²) has M_ii = 1, M = 0 on unit pairs, 0 ≤ M ≤ 1, at most one negative and at most d + 1 positive
@@ -90,8 +94,16 @@ Let q = d + 1 colours.
 | H4:01 63-vector orthogonality core (R043, χ ≥ 6 by DRAT) as a diameter subgraph in ℝ⁴ | weighted Hoffman lower bound for χ_v only 3.97 (no exclusion); random-start penalty 3.0 (30 starts; R043 had only local rigidity) | numerical |
 | counting route with α ≤ k − 1 (k-diametral configurations) | k = 3: Theorem A; k = 4, 5, d = 4–7: searches (notes/C_counting_route.md) | proved (k = 3) / numerical |
 
-## What a counterexample's diameter graph must be (n = 5, 6, 7)
-χ ≥ n + 2, but: χ − 1 > ind B₀ (topologically loose), χ_v ≤ n + 1 (SDP-loose), α ≥ 3, K_{n+1}-free (numerically), K_n's
-pairwise sharing ≥ n − 2, and not a join reducible to lower-dimensional spherical cases (R001 L1). The only known mechanisms
-beyond these caps are counting (α small relative to N; Kahn–Kalai, Bondarenko: dimension ≥ 64) and equality-case
-topology (OpenAI ℝP³ ⊂ ℝ⁹; n8 T3).
+## What a counterexample's diameter graph must be (n = 5, 6, 7) — dependency map
+Let H be an (n+2)-critical subgraph of the diameter graph of a finite counterexample X ⊂ ℝⁿ. Then (status in brackets):
+1. ind B₀(H) ≤ n, so H is topologically loose: χ(H) ≥ ind B₀(H) + 2 [proved: Lemma T, agent n8].
+2. ϑ(H̄) and every signed Hoffman ratio ≤ 1/(1 − 2r) ≤ n + 1 [proved: Lemma V+, audit; Lemma V].
+3. α(H) ≥ 3, indeed every (n+2)-chromatic induced sub-configuration has α ≥ 3 [proved: Theorem A].
+4. Every j-clique link satisfies Λ (A)–(E) [proved: Lemma Λ, notes/D_link_lemma.md]; in ℝ⁵–ℝ⁷ this constrains only links of
+   cliques of size ≥ n − 3 (vertex links can be Lenz configurations).
+5. ≤ 1 K_{n+1}, no K_{n+2} − e, K_n's pairwise share ≥ n − 2 vertices [proved / cited]; K_{n+1}-free [numerical, n ≤ 7].
+Uncovered: graphs with α ≥ 3 whose chromatic number comes from counting (k-diametral configurations: numerically negative
+for k = 4, 5 and d = 4–7) or from ad hoc reasons. An exact exclusion of the counting class with α = 3 needs target K4
+(notes/E_K4_open.md), open. The only known mechanisms beyond these caps are counting (Kahn–Kalai, Bondarenko: dimension ≥ 64)
+and equality-case topology (OpenAI ℝP³ ⊂ ℝ⁹; agent n8, T3).
+Lean obligation for any future candidate: exact coordinates → code/lean_cert.py (integer points; ℤ[φ], ℤ[√2] still open).

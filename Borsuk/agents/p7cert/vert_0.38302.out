@@ -1,0 +1,6 @@
+vertices r0 0.38302 dmax 0.56956930095293501 ok 1 patches 33792 worst -1.16275913e-07
+  kinds QQ 14130 QL 128 QV 6183 LQ 128 LL 0 LV 2 VQ 6183 VL 2 VV 2820
+  sizes: 0 0 8 2566 10454 9504 5284 1760 0 0 0 0
+  mixture iterations used: 21370 4578 2246 770 332 130 50 100
+rc 0 time 597.6 s dmax exact 0.5695693009526365 dmax used 0.569569300952935
+memcap: peak 16 MB, rc 0, 600 s

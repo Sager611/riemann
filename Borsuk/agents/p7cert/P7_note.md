@@ -1,9 +1,9 @@
-# P7 certified: nearest-contact cells split K into 5 parts when r ≥ 1957/5000 (n = 4)
+# P7 certified: nearest-contact cells split K into 5 parts when r ≥ 0.38305 (n = 4); sharp at r* = 0.3830014
 
 Agent p7cert, December 2026. Labels: **proved** (Lemmas C, E, R, D, L, the patch bounds; reviewer subagents 2026-12-01: reduction NO GAPS, box certificate two minor gaps fixed below), **certified** (Theorem, by exact rational and outward-rounded interval computation; scripts below), **numerical** (marked).
 
 ## Theorem P7(r₀)
-Let K ⊂ ℝ⁴ be compact, diam K = 1, with smallest enclosing ball B(o, √r), r ≥ r₀ = 1957/5000 = 0.3914. Let p_1, …, p_5 be the contacts of Lemma C and C_i = {x : |x − p_i| ≤ |x − p_j| ∀ j}. Then diam(K ∩ C_i) < 1 for every i, so K splits into 5 parts of smaller diameter (ties to the smallest index).
+Let K ⊂ ℝ⁴ be compact, diam K = 1, with smallest enclosing ball B(o, √r), r ≥ r₀ = 0.38305 (first version: r₀ = 1957/5000 = 0.3914). Let p_1, …, p_5 be the contacts of Lemma C and C_i = {x : |x − p_i| ≤ |x − p_j| ∀ j}. Then diam(K ∩ C_i) < 1 for every i, so K splits into 5 parts of smaller diameter (ties to the smallest index).
 
 It suffices to show diam K'_i < 1 for K'_i = {x : |x − p_i| ≤ |x − p_j| ≤ 1 ∀ j ≠ i} ⊇ K ∩ C_i (as p_j ∈ K). The ball B(o, √r) is not used.
 
@@ -47,19 +47,49 @@ Box s ∈ s_c + [−h, h] (dyadic). Directions d = Tv, T ≈ E(s_c)^{−1/2} (= 
 Φ ≤ [A_c − √n_c] + Σ_k|A_k − n_k/(2√n_c)|h_k + (Σ|n_k|h_k)²/(8n_min^{3/2}) + Σ_i max_s|b_i(s) − g_i(s)|σ + Σ|C_im(s)|σ² + lip·σ·(Σ|T_dᵀE(s)T_d|)^{1/2} + extras.
 Every quantity is evaluated in interval arithmetic with outward rounding (nextafter after each operation); √(1 − r₀) uses the double below r₀. A patch is accepted if the upper end is < −10⁻¹².
 
-## 4. Computation (certified)
+## 3′. Convexity reduction: 11 configurations suffice (main certificate)
+**Lemma S (total defect).** If s ≥ 0 and R(1 − s) ≥ r₀, then Σ_k s_k ≤ d_max(r₀). Hence every admissible configuration with r ≥ r₀ lies in the simplex Δ = conv{0, d_max e₁, …, d_max e₁₀} (vertices: the regular simplex and the ten extremal-family configurations at r = r₀).
+*Proof.* g(s) = R(1 − s) = max_μ Σ_{a<b} μ_aμ_b(1 − s_ab) is convex in s. On F_T = {s ≥ 0, Σ s = T} its maximum is at a vertex T e_k, where g = max_μ[(1 − Σμ²)/2 − Tμ_aμ_b] = (2 + T)/(5 + 3T) for T ≤ 1 (Lemma E) — strictly decreasing, = r₀ at T = d_max — and ≤ 3/8 < r₀ for T ≥ 1. So g < r₀ on F_T when T > d_max; Lemma R gives r = g(s) for admissible configurations. ∎
+
+**Lemma V (vertex reduction).** Fix a direction d and multipliers (or multiplier rules depending only on d) ν±, θ± ≥ 0, Θ± > 0. Then Ψ(s) = G(d; ν⁺, θ⁺; s) + G(−d; ν⁻, θ⁻; s) − ‖d‖_{E(s)} is convex on Δ: G is affine in s (Lemma D), and dᵀE(s)d is affine and positive on Δ (E(s_v) ≻ 0 at the 11 vertices, certified by interval Cholesky, hence on their convex hull), so −√(dᵀE(s)d) is convex. Therefore max_Δ Ψ = max_v Ψ(s_v), and Ψ(s_v) < 0 for all 11 vertices implies h_s(d) + h_s(−d) < ‖d‖_{E(s)} for every admissible s with r ≥ r₀. (For the Lipschitz candidate, R_x‖Tδ‖_{E(s)} is replaced by R_x max_v ‖Tδ‖_{E(s_v)}, valid because ‖Tδ‖²_{E(s)} is affine in s.)
+The configuration space thus disappears: the extremal family's endpoints and the regular simplex control everything, provided each direction admits **shared** multipliers. By Sion's theorem, min over shared multipliers of max_v Ψ(s_v) = max over mixtures w of [H(Σ w_v s_v) − Σ w_v ‖d‖_{E(s_v)}] (H(s) = h_s(d) + h_s(−d), concave), so near-optimal shared multipliers are the optimal multipliers of a mixture of vertices; p7vert finds the mixture by fictitious play.
+
+**Certificate (p7vert.c, p7vert_run.py).** One direction branch and bound (T from the barycentre of Δ, invertibility checked), each patch with one multiplier rule (Q, L or V per side, from a mixture reference) whose patch bound (§3, with h = 0) is < 0 at all 11 vertices; interval arithmetic throughout; d_max rounded up to a dyadic and checked exactly.
+
+| r₀ | patches | time | result |
+|---|---|---|---|
+| 0.3914 | 3,888 | 17 s | certified |
+| 0.386 | 6,336 | 28 s | certified |
+| 0.384 | 16,000 | 74 s | certified |
+| 0.3835 | 18,208 | 139 s | certified |
+| 0.3832 | 23,344 | 180 s | certified |
+| 0.3831 | 27,232 | 375 s | certified |
+| 0.38305 | 30,048 | 411 s | certified |
+| 0.3830, 0.38295 (< r* = 0.3830014) | — | — | fails (soundness check) |
+
+So nearest-contact cells give 5 parts for every r ≥ 0.38305, and they fail just below r* = 0.3830014: the threshold is sharp to 5·10⁻⁵. The box-based run (§4) is an independent confirmation down to r₀ = 0.385.
+
+## 4. Computation (certified, first method: configuration boxes)
 Driver p7drive.py: branch and bound over s ∈ [0, DMAX]¹⁰ (DMAX = dyadic ≥ d_max); leaves: outside the fundamental domain, r-pruned (Lemma R, exact rationals), or certified by p7cert. A float proxy (vertex-pair diameters with gradients) only decides when to call p7cert.
 **r₀ = 1957/5000:** 627 nodes, 314 leaves = 17 fundamental + 236 r-pruned + 61 certified (1,035,264 direction patches), 190 s on 2 cores. Independent check verify_p7.py: DMAX ≥ d_max exactly; the leaves partition the root box (recursive midpoint reconstruction, exact dyadics); every fundamental and r leaf re-proved exactly; every certified leaf re-run (ok). Output verify_0.3914.out: ALL CHECKS PASSED.
 
 ## 5. Sharpness (numerical)
 The worst configuration is the family (9 unit edges, short edge s between two contacts other than p_1), r = (2 + d)/(5 + 3d); the cell of a high-weight contact has diameter 0.874 (s = 1, = √(3 − √5)), 0.914 (r₀), 1 at s* = 0.655433, r* = 0.3830014. Below r*, x and y at opposite vertices (a = τ(1,0,1,0), τ(0,1,0,1)) of one cell are at distance > 1: contact cells fail. Lower r₀ runs (0.388 … 0.384) on AWS.
 
-## 6. Lean plan (main lemma)
-Target (Mathlib, EuclideanSpace ℝ (Fin 4)): for p : Fin 5 → E with ‖p a − o‖² = r ≥ 1957/5000, dist (p a) (p b) ≤ 1, o ∈ interior of the convex hull, every set {x | ∀ j, dist x (p i) ≤ dist x (p j) ∧ dist x (p j) ≤ 1} has diameter < 1. The Borsuk corollary additionally needs Lemma C (smallest enclosing ball, o ∈ conv of contacts, Jung in ℝ³; none in Mathlib: separate task).
-1. **Algebra (by hand, Mathlib):** Lemma E (concave quadratic on the simplex), Lemma R (identity + monotonicity), a-coordinates (Gram identities), Lemma D (complete the square in γ), Lemma L, diameter = max over directions of h(d) + h(−d) (only "≤" is needed: |x − y| = ⟨d, a_x − a_y⟩ for d = E⁻¹(a_x − a_y)/‖·‖), the patch inequalities (norm convexity, Taylor for √).
-2. **Checker (reflection):** a Lean function check : Certificate → Bool over exact dyadic intervals (Int mantissa, fixed exponent, directed rounding), mirroring p7cert's combine; soundness theorem check c = true → ∀ admissible s in the box, ∀ d ≠ 0, Φ(d, s) < 0; run with native_decide (as in Borsuk/lean's LRAT pipeline).
-3. **Certificate:** 61 boxes, ≈ 10⁶ patches (multipliers, vertex data, T as dyadics) exported by a modified p7cert; plus 236 r-pruned leaves (exact ℚ: LDLᵀ + one inequality each, decide) and 17 symmetry leaves; partition of the root box (dyadic tree, decide).
-4. **Cost:** step 1 ≈ 1–2 weeks of Lean work; step 2 soundness ≈ 1 week; runtime ≈ 10⁹ small-integer operations (minutes compiled). Shrinking the certificate (larger patches via the exact vertex-pair bound ‖z(s)‖_{E⁻¹} < 1, which needs no direction subdivision) would cut step 3 by 10–100×.
+## 6. Settlement obligations and Lean plan (main lemma)
+Target (Mathlib, E = EuclideanSpace ℝ (Fin 4)): for p : Fin 5 → E admissible (pairwise dist ≤ 1, circumcentre in the interior of the hull) with circumradius² ≥ r₀, every set {x | ∀ j, dist x (p 1) ≤ dist x (p j) ∧ dist x (p j) ≤ 1} has diameter < 1.
+| step | statement | status | Lean obligation |
+|---|---|---|---|
+| C | contacts: r > 3/8 ⇒ 5 affinely independent contacts, circumcentre interior | proved on paper (ABPR Lemma 2) | smallest enclosing ball (existence, o ∈ conv(contacts)), Jung in ℝ³ — not in Mathlib |
+| cells | K ∩ C_i ⊆ K'_i; parts cover K | proved | easy |
+| E, R, S | edge bound, r = max_μ Σμμq, total defect Σ s ≤ d_max | proved (reviewed) | quadratic optimisation on a simplex; convexity |
+| coord | a-coordinates, |x − y|² = (a − b)ᵀE⁻¹(a − b) | proved | linear algebra in a basis |
+| D, L | dual bound affine in s; Lipschitz √(1 − r₀) | proved (reviewed) | completing the square; Cauchy–Schwarz |
+| V | convexity reduction to the 11 vertices | proved (reviewed) | convexity of −√(affine) |
+| patch | patch bound (tangent plane of a norm, Taylor, candidates Q/L/V) | proved (reviewed) | real inequalities |
+| comp | 3,888 patches × 11 vertices (r₀ = 0.3914) or 30,048 (r₀ = 0.38305) | certified (interval arithmetic, p7vert.c) | reflective checker over exact dyadic intervals with a soundness proof, run by native_decide (≈ 10⁸ small-integer operations at r₀ = 0.3914) |
+Finite-to-bounded: none needed (the theorem is for arbitrary compact K; bounded K → closure). Strict margin: each part has diameter < 1 (strict), as Borsuk requires; no uniform margin is claimed.
+Cost estimate: algebraic steps 1–2 weeks of Lean; checker soundness about 1 week; the computation itself minutes.
 
 ## Files (Borsuk/agents/p7cert/)
-p7cert.c (certifier), p7drive.py (driver), verify_p7.py (checker), drv_0.3914.jsonl (leaves), verify_0.3914.out, p7c.py (float prototype), regular_cell.md (Lemma REG).
+p7vert.c + p7vert_run.py (main certificate, convexity reduction), p7cert.c (box certifier), p7drive.py (box driver), verify_p7.py (box checker), drv_0.3914.jsonl, verify_0.3914.out, aws/ (box runs 0.388–0.384 and verifications), c_sound.py, c_sound2.py, c_test3.py (soundness tests), falsifier.py, falsifier_points.json, compromise.py, compromise2.py (shared-multiplier experiments), p7c.py (float prototype), regular_cell.md (Lemma REG).

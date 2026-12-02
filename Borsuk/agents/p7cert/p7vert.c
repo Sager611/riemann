@@ -263,7 +263,7 @@ static int setup_box(Box *B, const double *slo, const double *shi, double r0) {
 }
 static double LASTB0, LASTC0;
 #define NV 11
-static Box BV[NV];
+static Box BV[NV]; static double BVS[NV]; static double R0G;
 static double lipnorm_patch(double sig) {   // max_v sig*sqrt(sum |Td' E(s_v) Td|) (upper bound)
   double best = 0;
   for (int v = 0; v < NV; v++) { const Box *B = &BV[v]; double nd = 0;
@@ -287,16 +287,28 @@ static double patch_bound_multi(const Patch *p, int *kp, int *km, int *kref) {
   LIPNORM = lipnorm_patch(p->s);
   double best = INFINITY; *kp = *km = -1; *kref = -1;
   static Cand Cp[NV][3], Cm[NV][3];
-  for (int rr = 0; rr < KREF && rr < NV; rr++) { int ref = ord[rr];
+  // reference configurations for the multiplier rule: mixtures s_ref = sum_v w_v s_v, starting at the most critical
+  // vertex; if the best rule still fails at some vertex, move weight toward that vertex (fictitious play).  The minimax
+  // over shared multipliers equals max_w [H(s_w) - sum_v w_v N_v], attained by multipliers optimal at a mixture s_w.
+  double w[NV]; for (int v = 0; v < NV; v++) w[v] = 0; w[ord[0]] = 1;
+  for (int it = 0; it < KREF; it++) {
+    double sref[10]; for (int k = 0; k < 10; k++) sref[k] = 0;
+    for (int v = 1; v < NV; v++) sref[v - 1] += w[v] * BVS[v];
+    Box Bref; if (!setup_box(&Bref, sref, sref, R0G)) break;
+    double ar[4], nr[4], tr[4], sr[4], am2[4], nm2[4], tm2[4], sm2[4];
+    support(Bref.Md, Bref.lamd, Bref.rd, c0d, ar, nr, tr, sr); support(Bref.Md, Bref.lamd, Bref.rd, mc, am2, nm2, tm2, sm2);
     for (int v = 0; v < NV; v++) {
-      cand_Q(&BV[v], 1, c0, p->s, nup[ref], thp[ref], ap[ref], &Cp[v][0], &Cp[v][1]); cand_V(&BV[v], &BV[ref], 1, c0, p->s, ap[ref], slp[ref], &Cp[v][2]);
-      cand_Q(&BV[v], -1, c0, p->s, num[ref], thm[ref], am[ref], &Cm[v][0], &Cm[v][1]); cand_V(&BV[v], &BV[ref], -1, c0, p->s, am[ref], slm[ref], &Cm[v][2]); }
+      cand_Q(&BV[v], 1, c0, p->s, nr, tr, ar, &Cp[v][0], &Cp[v][1]); cand_V(&BV[v], &Bref, 1, c0, p->s, ar, sr, &Cp[v][2]);
+      cand_Q(&BV[v], -1, c0, p->s, nm2, tm2, am2, &Cm[v][0], &Cm[v][1]); cand_V(&BV[v], &Bref, -1, c0, p->s, am2, sm2, &Cm[v][2]); }
+    double itbest = INFINITY; int vbad = -1;
     for (int x = 0; x < 3; x++) for (int y = 0; y < 3; y++) {
-      double worst = -INFINITY; int ok = 1;
-      for (int v = 0; v < NV && ok; v++) { if (!Cp[v][x].ok || !Cm[v][y].ok) { ok = 0; break; }
-        double b = combine(&BV[v], &Cp[v][x], &Cm[v][y], c0, p->s); if (b > worst) worst = b; if (!(worst < best)) ok = 0; }
-      if (ok && worst < best) { best = worst; *kp = x; *km = y; *kref = ref; } }
-    if (best < -1e-12) break;
+      double worst = -INFINITY; int ok = 1, vw = -1;
+      for (int v = 0; v < NV; v++) { if (!Cp[v][x].ok || !Cm[v][y].ok) { ok = 0; break; }
+        double b = combine(&BV[v], &Cp[v][x], &Cm[v][y], c0, p->s); if (b > worst) { worst = b; vw = v; } }
+      if (ok && worst < itbest) { itbest = worst; vbad = vw; }
+      if (ok && worst < best) { best = worst; *kp = x; *km = y; *kref = it < 7 ? it : 7; } }
+    if (best < -1e-12 || vbad < 0) break;
+    double gam = 1.0 / (it + 2); for (int v = 0; v < NV; v++) w[v] *= (1 - gam); w[vbad] += gam;
   }
   LIPNORM = -1;
   return best;
@@ -309,13 +321,19 @@ int main(void) {
   // vertices of Delta: s = 0 and s = dmax e_k (dmax given as a double >= (2 - 5 r0)/(3 r0 - 1), checked by the caller)
   double sb[10]; for (int k = 0; k < 10; k++) sb[k] = dmax / 11;
   Box Bc; if (!setup_box(&Bc, sb, sb, r0)) { printf("setup failed (barycentre)\n"); return 1; }
-  for (int v = 0; v < NV; v++) { double s[10]; for (int k = 0; k < 10; k++) s[k] = 0; if (v > 0) s[v - 1] = dmax;
+  R0G = r0;
+  for (int v = 0; v < NV; v++) { double s[10]; for (int k = 0; k < 10; k++) s[k] = 0; if (v > 0) s[v - 1] = dmax; BVS[v] = dmax;
     if (!setup_box(&BV[v], s, s, r0)) { printf("setup failed (vertex %d)\n", v); return 1; }
     for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) BV[v].T[i][j] = Bc.T[i][j];
-    for (int k = 0; k < 10; k++) if (BV[v].h[k] != 0) { BV[v].h[k] = 0; } }
+    for (int k = 0; k < 10; k++) if (BV[v].h[k] != 0) { BV[v].h[k] = 0; }
+    // rigour: E(s_v) positive definite (interval Cholesky of E(s_v) - 1e-6 I), so E(s) > 0 on Delta (convex combinations)
+    { I A[4][4], Lc[4][4]; int okc = 1; for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) A[i][j] = (i == j) ? sub(BV[v].Ec[i][j], mk(1e-6)) : BV[v].Ec[i][j];
+      for (int j = 0; j < 4 && okc; j++) { I s2 = A[j][j]; for (int k = 0; k < j; k++) s2 = sub(s2, mul(Lc[j][k], Lc[j][k])); if (s2.lo <= 0) { okc = 0; break; } Lc[j][j] = isq(s2);
+        for (int i = j + 1; i < 4; i++) { I t2 = A[i][j]; for (int k = 0; k < j; k++) t2 = sub(t2, mul(Lc[i][k], Lc[j][k])); Lc[i][j] = dvd(t2, Lc[j][j]); } }
+      if (!okc) { printf("vertex %d: E not certified positive definite\n", v); return 1; } } }
   // the common T is invertible: checked in setup_box(&Bc) (||L'T - I||_F < 1/2 for the barycentre's Cholesky factor)
   memset(nkind, 0, sizeof nkind);
-  long cap = 4096, top = 0, n = 0; Patch *st = malloc(sizeof(Patch) * cap); double worst = -INFINITY; int ok = 1; long nref[NV]; memset(nref, 0, sizeof nref);
+  long cap = 4096, top = 0, n = 0; Patch *st = malloc(sizeof(Patch) * cap); double worst = -INFINITY; int ok = 1; long nref[8]; memset(nref, 0, sizeof nref);
   for (int ax = 0; ax < 4; ax++) for (int sg = -1; sg <= 1; sg += 2) for (int a = 0; a < 8; a++) { Patch P; int tt = 0;
     for (int d = 0; d < 4; d++) { if (d == ax) P.v[d] = sg; else { P.v[d] = ((a >> tt) & 1) ? 0.5 : -0.5; tt++; } } P.s = 0.5; P.ax = ax; st[top++] = P; }
   while (top > 0) {
@@ -330,6 +348,6 @@ int main(void) {
   free(st);
   printf("vertices r0 %.10g dmax %.17g ok %d patches %ld worst %.9g\n", r0, dmax, ok, n, worst);
   printf("  kinds QQ %ld QL %ld QV %ld LQ %ld LL %ld LV %ld VQ %ld VL %ld VV %ld\n", nkind[1][1], nkind[1][2], nkind[1][3], nkind[2][1], nkind[2][2], nkind[2][3], nkind[3][1], nkind[3][2], nkind[3][3]);
-  printf("  sizes:"); for (int q = 0; q < 12; q++) printf(" %ld", SZ[q]); printf("\n  reference vertex counts:"); for (int v = 0; v < NV; v++) printf(" %ld", nref[v]); printf("\n");
+  printf("  sizes:"); for (int q = 0; q < 12; q++) printf(" %ld", SZ[q]); printf("\n  mixture iterations used:"); for (int v = 0; v < 8; v++) printf(" %ld", nref[v]); printf("\n");
   return ok ? 0 : 2;
 }

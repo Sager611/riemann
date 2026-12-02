@@ -59,7 +59,8 @@ block diagonal. By (F1) at most one block has a negative eigenvalue.
   blocks as in (i); by (F2), rank M[Y] ≤ d + 2.
 In both cases χ(G) = N − ν(H) = Σ_C ⌈|C|/2⌉ ≤ d + 1. Finally N ≤ α(G)·χ(G) ≤ 2(d + 1). ∎
 
-**Theorem A′ (same proof, sharper form; lines requested by the audit, Borsuk/agents/simplex8/audit.md §2).** Under the
+**Theorem A′ (same proof, sharper form; lines requested by the audit, Borsuk/agents/simplex8/audit.md §2; fresh reviewer
+2026-12-02 ~00:50 UTC: COMPLETE).** Under the
 hypotheses of Theorem A, χ(G) ≤ pos(M), the number of positive eigenvalues of M = J − D.
 Proof. Case (i): Σ_C ⌈|C|/2⌉ ≤ Σ_C rank M[C] = rank M[Y] = pos M[Y] (M[Y] ⪰ 0). Case (ii): Σ_C ⌈|C|/2⌉ ≤ Σ_C rank M[C] − 1
 = rank M[Y] − 1 = pos M[Y] (M[Y] has exactly one negative eigenvalue, by (F1)). Cauchy interlacing (M[Y] is a principal

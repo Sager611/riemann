@@ -7,7 +7,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | id | node | status | rank | rounds |
 |---|---|---|---|---|
 | D1 | subsets of uniform 4-polytope vertex sets and root systems (A4, B4, F4, H4 families; F4/B4/C4 roots) | single orbits dead (proven, R048); two-orbit unions dead (all 8,726 thresholds; float tolerance, R058) | 1×5 | R005, R041, R043, R047, R048, R050, R053, R055 |
-| D13 | all finite spherical sets in ℝ⁴: proven outside the window (90°, 131.81°) (Proposition S); inside, closed 5-colourings of S³ avoiding one angle window or new arguments | open window [114.09°, 131.81°), strongly self-dual sets only (Theorems B″, V; agent sph, R071) | 2×4 | R048, R051, R062, R066, R070, R071 |
+| D13 | all finite spherical sets in ℝ⁴: proven outside the window (90°, 131.81°) (Proposition S); inside, closed 5-colourings of S³ avoiding one angle window or new arguments | open window (115.61°, 131.81°), strongly self-dual sets of minimum degree ≥ 6 only (Theorems B‴, V; agent sph, R072) | 2×4 | R048, R051, R062, R066, R070, R071, R072 |
 | D14 | strongly self-dual (ssd) point sets on S^{n−1} (Lovász: χ ≥ n + 1; χ ≥ n + 2 = counterexample): generator ssd_flow.py (r_in = c ⟺ antipodal deep-hole covering) | open: 172 (n = 4) and 87 (n = 5) numerical ssd sets, χ ≤ n + 1 | 2×3 | R054 |
 | D15 | icosian quasicrystal pools {x ∈ I : |x| ≤ R, |x*| ≤ R*} (H4-invariant, exact over ℤ[φ]), all distance thresholds, H4-reduced lenses by branch and bound | dead for 7 distinct windows (241–2,161 points; R062–R066); 2,881-point window running | 1×5 | R059–R066 |
 | D16 | octagonal quasicrystal pools {a + b√2 : |x| ≤ R, |x*| ≤ R*} in ℝ⁴ (B4-invariant, exact over ℤ[√2]), B4-reduced lenses | dead for 7 windows (417–2,601 points; R065, R066) | 1×5 | R065, R066 |
@@ -33,7 +33,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | P3 | reduction to finitely many configurations + exact computation (= P5's method) | open (reopened) | 3×5 | R006 |
 | P4 | topological (Lyusternik–Schnirelmann, genus, equivariant maps) | open (reopened) | 2×5 | R001, R004, R006 |
 | P6 | case analysis by contact type (3, 4, 5 contacts) with explicit 5-partitions of the all-contact outer bodies Ω = B(0,√ρ) ∩ ⋂ B(pᵢ,1) | open | 1×5 | R007, R020–R022 |
-| P7 | analytic large-r argument: contact-aligned cones/power cells + moment bound M ⪯ (1/2 − r)I (Chalmers/ABPR Lemma 6) | proved for r ≥ 1957/5000 (computer-assisted, certified, reviewed; also 0.386, 0.388); sharp threshold r* = 0.3830014 (exact falsifier below); audit running (R071) | 3×5 | R068, R069, R071 |
+| P7 | analytic large-r argument: contact-aligned cones/power cells + moment bound M ⪯ (1/2 − r)I (Chalmers/ABPR Lemma 6) | proved for r ≥ 0.38305 (computer-assisted, certified, reviewed; vertex-property method); sharp threshold r* = 0.3830014 (exact falsifier, Lean barrier below 0.3807); Lean formalization in progress (agent lean4) (R071, R072) | 3×5 | R068, R069, R071, R072 |
 | P8 | fast C certifier + adaptive branch-and-bound that adds contacts only where the 3-contact form is near-critical | active | 2×5 | R015–R022 |
 | P9 | rotation-avoidance near ρ = 3/10: rotate the 5 simplex cones away from the near-contact diametral pairs (thin-shell lemma) | open | 1×4 | R008, R009 |
 | P10 | Hadwiger partition with canonical normals + repair of bad (singular–singular) diametral pairs | open | 2×5 | R010 |
@@ -130,3 +130,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R069 | P7 power cells; Lean pipeline; graph-first | power cells reach r = 0.38, contact rules fail at r ≤ 3/8; Lean pipeline end to end with Mathlib Euclidean statement; Schrijver graphs are Borsuk-tight diameter subgraphs |
 | R070 | parallel agents, first wave | sets containing a regular simplex split for n ≤ 8 (ℝ⁸ exactly critical); spherical window narrowed to [110.15°, 131.81°); index ceiling d + 1 for every compact set; n = 8 continua closed; graph barriers (α ≤ 2, vector χ) |
 | R071 | n = 4 large circumradius; Lean REG; spherical window | P7 certified for r ≥ 0.3914 (also 0.386); Lemma REG Lean-checked; spherical window [114.09°, 131.81°), strongly self-dual only; audit: Lemma V+ |
+| R072 | n = 4 Lean route; P7 sharp | Lean: Borsuk(4) ⟺ Mid4 ∧ Mid5 given P7Cell; low regime and regular simplex Lean-checked; P7 certified to r ≥ 0.38305 (threshold 0.3830014); open n = 4 band [0.3, 0.38305); spherical window (115.61°, 131.81°) |

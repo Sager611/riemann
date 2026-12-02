@@ -10,7 +10,7 @@ minsig = float(sys.argv[2]) if len(sys.argv) > 2 else 1 / 1024
 maxp = int(sys.argv[3]) if len(sys.argv) > 3 else 3000000
 kref = int(sys.argv[4]) if len(sys.argv) > 4 else 2
 binp = os.environ.get('P7VERT_BIN', 'Borsuk/agents/p7cert/bin_mac/p7vert')
-inp = '%s %r %r %d %d %d\n' % (r0s, x, minsig, maxp, 1, kref)
+inp = '%r %r %r %d %d %d\n' % (float(r), x, minsig, maxp, 1, kref)   # C uses nextafter(r0, -inf) for sqrt(1 - r0)
 t0 = time.time()
 res = subprocess.run([binp], input=inp, capture_output=True, text=True)
 print(res.stdout.strip()); print('rc', res.returncode, 'time %.1f s' % (time.time() - t0), 'dmax exact', float(d), 'dmax used', x)
