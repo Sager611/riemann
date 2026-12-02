@@ -96,9 +96,21 @@ class ExactRelax:
         for k, v in e.items():
             if v != 0: lo, hi = box[k]; bnd += max(v * lo, v * hi)
         return bnd
-    def lp(s, c):
+    def lp(s, c, eps=1e-9):
+        """float LP on a slightly enlarged set (rhs + eps, bounds widened by eps): only proposes multipliers; the bound is verified
+        exactly on the true rows/box (any multipliers u >= 0 are valid), so degenerate slivers do not break the check."""
         A, b, Aeq, beq, bnds = s.floats()
-        return linprog(-np.array([float(t) for t in c]), A_ub=A, b_ub=b, A_eq=Aeq, b_eq=beq, bounds=bnds, method='highs')
+        bw = [(lo - eps, hi + eps) for lo, hi in bnds]
+        A2 = np.vstack([A, Aeq, -Aeq]); b2 = np.r_[b + eps, beq + eps, -beq + eps]
+        res = linprog(-np.array([float(t) for t in c]), A_ub=A2, b_ub=b2, bounds=bw, method='highs')
+        if res.status == 0:
+            y = -res.ineqlin.marginals; nA = len(A)
+            class R_: pass
+            out = R_(); out.status = 0; out.x = res.x; out.fun = res.fun
+            out.ineqlin = R_(); out.ineqlin.marginals = -y[:nA]
+            out.eqlin = R_(); out.eqlin.marginals = -(y[nA:nA + 6] - y[nA + 6:nA + 12])
+            return out
+        return res
     def empty_proof(s):
         """phase 1: max -t over {A v - t <= b, Aeq v - t <= beq, -Aeq v - t <= -beq, box, 0 <= t <= 10}; exact bound < 0 => empty."""
         A, b, Aeq, beq, bnds = s.floats()
@@ -178,6 +190,7 @@ if __name__ == '__main__':
                 if st == 'val' and val > RHO: status = 'FAIL rho'
                 if st == 'fail': status = 'FAIL lp'
             f.write(json.dumps({'i': bi, 'status': status, 'worst_slack': worst, 'ncuts': len(X.cut_exact), 't': round(time.time() - t0, 2)}) + '\n'); f.flush()
+
 
 
 

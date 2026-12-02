@@ -1,0 +1,1 @@
+cd Borsuk/agents/normal4 && cc -O2 -o aws/lensconf_p lensconf_p.c -lm && for a in "1 51" "1 52" "2 53" "2 54" "4 55" "4 56"; do set -- $a; (PEPS=$1 LENSCONF=aws/lensconf_p FRAME=0 SEED=$2 TAG=fpn_e$1_s$2 NCAND=20000 BATCH=60 MAXN=6000 TL=7200 $PY cegar_fixed.py > aws/fpn_e$1_s$2.out 2>&1 &); done; sleep 1; echo ok

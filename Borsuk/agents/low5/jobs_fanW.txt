@@ -1,0 +1,6 @@
+conf_bulk0333.json 0.95 3000 31 aws/fcW_b0333_s31 aws/fc5L_b0333_X.npy
+conf_bulk0333.json 0.95 3000 32 aws/fcW_b0333_s32 aws/fc5L_b0333_X.npy
+conf_nearreg0333.json 0.95 3000 33 aws/fcW_nr0333 aws/fc5L_nr0333_X.npy
+conf_fanadv0345.json 0.95 3000 34 aws/fcW_fa0345
+confs/conf_fa3_fr_0.32_0.12.json 0.95 3000 35 aws/fcW_fa032
+conf_bulk0333.json 0.97 3000 36 aws/fcW_b0333_097 aws/fc5L_b0333_X.npy

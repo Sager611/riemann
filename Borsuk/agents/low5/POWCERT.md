@@ -1,6 +1,6 @@
 # Theorem PowAll — no power diagram of the contacts splits the five-contact outer body (agent low5)
 
-Status: CERTIFIED (exact rational box certificates, independent exact verifier: VERIFIED for all six configurations below).
+Status: CERTIFIED (exact rational box certificates, independent exact verifier: VERIFIED for all twelve configurations below).
 Reviewer 2026-12-02 ≈12:10 UTC: mathematics sound (normalisation, admissibility, coverage, exact arithmetic); GAPS in the verifier only
 (no dimension/index validation; asserts vanish under python -O) — fixed: unconditional structural checks, re-VERIFIED (also with -O). Refutes, at these configurations, every rule "parts = closed power cells of the five contacts with weights chosen
 from the contact configuration" (configuration-dependent power diagrams, the ExPow/ExPowDR type), with an admissible witness K_w
@@ -18,10 +18,16 @@ the five cells cover ℝ⁴; adding a constant to w changes nothing).
 | cert/powall_nearreg030.json | 5033165/2²⁴ = 0.3000000119 | 0.2017, 0.2019, 0.2005, 0.2003, 0.1956 | 0.1329 (0.137) | 1.0205 | 1213 / 607 |
 | cert/powall_adv0355.json | 744489/2²¹ = 0.3550000191 | 0.1549, 0.2663, 0.2034, 0.1478, 0.2276 | 0.0957 (0.149) | 1.0369 (powadv.py) | 1203 / 602 |
 | cert/powall_adv036.json | 3019899/2²³ = 0.3600000143 | 0.1692, 0.2588, 0.2280, 0.1489, 0.1951 | 0.0940 (0.150) | 1.0101 (powadv.py) | 1459 / 730 |
+| cert/powall_fr0305.json | 5117051/2²⁴ = 0.3050000072 | 0.1959, 0.2015, 0.2010, 0.2017, 0.1999 | 0.1341 (0.138) | 1.0283 | 1223 / 612 |
+| cert/powall_fr031.json | 5200937/2²⁴ = 0.3100000024 | 0.1955, 0.2008, 0.2012, 0.2014, 0.2012 | 0.1352 (0.139) | 1.0365 | 1149 / 575 |
+| cert/powall_fr032.json | 5368709/2²⁴ = 0.3199999928 | 0.1996, 0.2025, 0.1963, 0.2004, 0.2011 | 0.1374 (0.141) | 1.0419 | 1059 / 530 |
+| cert/powall_fr0345.json | 1447035/2²² = 0.3450000286 | 0.2011, 0.2034, 0.1998, 0.1998, 0.1960 | 0.1428 (0.147) | 1.0145 | 1101 / 551 |
+| cert/powall_drq03705.json | 6215959/2²⁴ = 0.3705000281 | 0.1285, 0.2506, 0.2530, 0.1236, 0.2443 | 0.0243 | 1.0309 (deep rest DRq) | 539 / 270 |
+| cert/powall_drq03705b.json | 6215959/2²⁴ = 0.3705000281 | 0.0481, 0.2462, 0.2532, 0.2310, 0.2215 | 0.0252 | 1.0117 (deep rest DRq) | 1059 / 530 |
 | cert/powall_fr037.json | 3103785/2²³ = 0.3700000048 | 0.1305, 0.2451, 0.2548, 0.1299, 0.2398 | 0.0600 (0.152) | 1.0118 (powopt5.py) | 671 / 336 |
 
 ## Theorem
-For each configuration in the table (r from 3/10 + 1/83886080 to 0.37) and EVERY w ∈ ℝ⁵ there is an admissible five-contact set K_w = {p_1, …, p_5, x, y′}
+For each configuration in the table (r from 3/10 + 1/83886080 to 0.3705; five of them near-regular, λ within 0.005 of 1/5) and EVERY w ∈ ℝ⁵ there is an admissible five-contact set K_w = {p_1, …, p_5, x, y′}
 (diam K_w = 1, smallest ball B̄(0, √R) whose only contacts are p_1..p_5, 0 interior to their simplex, so no 3- or 4-contact
 representation; 3/10 ≤ R ≤ 3/8 — i.e. K_w is in the regime of Lean's Open5) such that x, y′ (|x − y′| = 1) lie in one closed
 power cell cell_a(w).
@@ -47,6 +53,10 @@ power cell cell_a(w).
    no 3- or 4-contact representation. ∎
 
 ## Reading
+- The two r = 0.3705 configurations lie in the deep rest DRq below 3/8 (λ_min > λ*(r), every η_m above the Lemma P (a)–(d)
+  thresholds, no direct T4h′ cover; float check frontier.in_DRp with REGION = DRq on the exact contacts): even inside the M5-style
+  cover the remaining configurations need more than configuration-dependent power diagrams just above 77/208. Numerically ExPow
+  is viable there from r ≈ 0.372 (aws/powopt3.jsonl: ≤ 0.9995 at 0.372, ≤ 0.987 from 0.373).
 - Configuration-dependent power diagrams of the contacts (the rule family of p7cert's P7Pow / ExPowDR above 3/8) cannot prove
   Open5 at r ≈ 1/3 or at r = 3/10 + 1/83886080 (just above 3/10) — not even for near-regular contacts (all λ within 0.005 of 1/5). Numerically the same holds for
   all 76 adversarial configurations of the frontier grid with r ≤ 0.32 (optimised weights ≥ 1.02, aws/powopt1.jsonl).

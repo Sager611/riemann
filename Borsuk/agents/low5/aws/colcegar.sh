@@ -1,0 +1,1 @@
+cd Borsuk/agents/low5 && bash run_jobs.sh jobs_colcegar.txt aws/colcegar.log 6 colcegar.py

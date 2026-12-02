@@ -1,0 +1,22 @@
+boxes 29968 (m=20) r_max 4.95 thT 119.80; candidate pairs 56667887; 39.8s
+20 random fans added; vars 355003; 102.2s
+iter 0: fake set 5468 boxes; best escape fan box-badness 103.69 deg (need < 119.80); fans 20; lazy 70081476; 998.7s
+iter 1: fake set 1567 boxes; best escape fan box-badness 107.20 deg (need < 119.80); fans 21; lazy 70081476; 1046.1s
+iter 2: fake set 1729 boxes; best escape fan box-badness 98.54 deg (need < 119.80); fans 22; lazy 70081476; 1100.6s
+iter 3: fake set 3110 boxes; best escape fan box-badness 116.08 deg (need < 119.80); fans 23; lazy 70081476; 1350.4s
+iter 4: fake set 3398 boxes; best escape fan box-badness 114.48 deg (need < 119.80); fans 24; lazy 70081476; 1669.7s
+iter 5: fake set 1768 boxes; best escape fan box-badness 114.83 deg (need < 119.80); fans 25; lazy 70081476; 1732.3s
+iter 6: fake set 1863 boxes; best escape fan box-badness 111.31 deg (need < 119.80); fans 26; lazy 70081476; 1803.0s
+iter 7: fake set 1657 boxes; best escape fan box-badness 104.07 deg (need < 119.80); fans 27; lazy 70081476; 1860.8s
+iter 8: fake set 2265 boxes; best escape fan box-badness 107.33 deg (need < 119.80); fans 28; lazy 70081476; 1999.0s
+iter 9: fake set 4133 boxes; best escape fan box-badness 109.74 deg (need < 119.80); fans 29; lazy 70081476; 2511.6s
+iter 10: fake set 1581 boxes; best escape fan box-badness 111.48 deg (need < 119.80); fans 30; lazy 70081476; 2566.1s
+iter 11: fake set 3970 boxes; best escape fan box-badness 113.40 deg (need < 119.80); fans 31; lazy 70081476; 2986.5s
+iter 12: fake set 1652 boxes; best escape fan box-badness 101.46 deg (need < 119.80); fans 32; lazy 70081476; 3040.9s
+iter 13: fake set 1985 boxes; best escape fan box-badness 107.82 deg (need < 119.80); fans 33; lazy 70081476; 3128.4s
+iter 14: fake set 2925 boxes; best escape fan box-badness 111.90 deg (need < 119.80); fans 34; lazy 70081476; 3432.3s
+iter 15: fake set 1901 boxes; best escape fan box-badness 105.99 deg (need < 119.80); fans 35; lazy 70081476; 3512.7s
+iter 16: fake set 2604 boxes; best escape fan box-badness 121.09 deg (need < 119.80); fans 36; lazy 70081476; 3739.3s
+BOX-LEVEL OBSTRUCTION (no fan escapes at this resolution) -> refine
+end 3739.280272960663
+wall 3742.93 s, maxrss 17475984 KB

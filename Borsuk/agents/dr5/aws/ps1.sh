@@ -1,0 +1,1 @@
+bash Borsuk/agents/dr5/ps_dr5.sh; echo ALLDONE

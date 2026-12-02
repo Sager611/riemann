@@ -1,0 +1,1 @@
+cd Borsuk/agents/low5 && bash run_jobs.sh jobs_beta5.txt aws/beta5.jsonl 3 beta5.py

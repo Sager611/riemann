@@ -1,0 +1,1 @@
+cd Borsuk/agents/normal4 && (FRAME=0 LENSCONF=aws/lensconf_p $PY fpnstar.py sets/f1_s103_bandunsat_0.98.npy 1.6,2.3,3,4,6 > aws/fpnstar_f1s103.out 2>&1 &); (FRAME=0 LENSCONF=aws/lensconf_p $PY fpnstar.py sets/band095_S.npy 4,6,8 > aws/fpnstar_band095.out 2>&1 &); sleep 1; echo ok

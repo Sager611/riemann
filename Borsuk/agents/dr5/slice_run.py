@@ -48,9 +48,14 @@ elif MODE == 'v':
     print(json.dumps(out))
 else:
     cell = int(a[6]); tr = Tree(Q, cell, W0, Wm, False, yref, minh=2.0**-9, maxleaves=int(a[7]))
-    info = tr.run(); info.update({'slice': [T0, T1], 'rule': x}); print(json.dumps(info))
-    pickle.dump({'info': info, 'out': tr.out, 'Tint': tr.Tint, 'Q': {'A': Q.A, 'b': Q.b, 'bounds': Q.bounds, 'psd': Q.psd, 'ylo': Q.ylo, 'yhi': Q.yhi},
+    import os
+    FAC = tuple(int(v) for v in os.environ.get('DR5_FACETS', '0,2,4,6').split(','))
+    info = tr.run(facets=FAC); info.update({'slice': [T0, T1], 'rule': x, 'facets': FAC}); print(json.dumps(info))
+    PS = Q.kept_psd() if os.environ.get('DR5_PRUNE', '1') == '1' else Q.psd; info['npsd_kept'] = len(PS)
+    pickle.dump({'info': info, 'out': tr.out, 'Tint': tr.Tint, 'Q': {'A': Q.A, 'b': Q.b, 'bounds': Q.bounds, 'psd': PS, 'ylo': Q.ylo, 'yhi': Q.yhi},
                  'rule': x, 'W0': W0, 'Wm': Wm, 'slice': (T0, T1)}, open(a[9], 'wb'))
+
+
 
 
 

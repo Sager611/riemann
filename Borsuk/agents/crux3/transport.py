@@ -59,6 +59,16 @@ for i in range(n):
         if s <= DD and s * Td * Td >= Tn * Tn * DD: E.append((i, j))
 v = lambda a, c: 5 * a + c + 1
 cl = [[v(a, c) for c in range(5)] for a in range(n)] + [[-v(a, c), -v(b2, c)] for a, b2 in E for c in range(5)]
+import itertools
+adj = [set() for _ in range(n)]
+for a, b2 in E: adj[a].add(b2); adj[b2].add(a)
+clique = None                                     # symmetry breaking: colours of one 5-clique fixed (valid by colour permutation)
+for a in sorted(range(n), key=lambda i: -len(adj[i]))[:200]:
+    nb = sorted(adj[a], key=lambda i: -len(adj[i]))[:60]
+    for c4 in itertools.combinations(nb, 4):
+        if all(y in adj[x] for x, y in itertools.combinations(c4, 2)): clique = (a,) + c4; break
+    if clique: break
+if clique: cl += [[v(a, k)] for k, a in enumerate(clique)]
 with open(OUT + '.cnf', 'w') as f:
     f.write('p cnf %d %d\n' % (5 * n, len(cl)))
     for c in cl: f.write(' '.join(map(str, c)) + ' 0\n')
@@ -66,6 +76,6 @@ rk = subprocess.run([KIS, '-q', OUT + '.cnf', OUT + '.drat', '--no-binary'], cap
 dt = subprocess.run([DT, OUT + '.cnf', OUT + '.drat'], capture_output=True, text=True).stdout if rk == 20 else ''
 res = {'claim': 'Open4 configuration (exact contacts below, r = 1/3, weights all > 0): every map of the shrunk crux points to {1..5} has a monochromatic pair at distance in [T_prime, 1]',
        'contacts': [[str(c) for c in q] for q in Q], 'weights': [str(l) for l in lam], 'weights_float': [float(l) for l in lam],
-       'delta_deg': DEL, 'eps_deg': EPS, 'kappa': '1/%d' % KD, 'T_prime': '%d/%d' % (Tn, Td), 'n_points': n, 'band_edges': len(E), 'kissat_rc': rk,
+       'delta_deg': DEL, 'eps_deg': EPS, 'kappa': '1/%d' % KD, 'T_prime': '%d/%d' % (Tn, Td), 'n_points': n, 'band_edges': len(E), 'clique': clique, 'kissat_rc': rk,
        'drat_trim': 's VERIFIED' if 's VERIFIED' in dt else dt[-200:], 'sec': round(time.time() - t0, 1)}
 json.dump(res, open(OUT + '.json', 'w')); print(json.dumps(res), flush=True)

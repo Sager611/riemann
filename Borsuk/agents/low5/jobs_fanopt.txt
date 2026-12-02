@@ -1,0 +1,8 @@
+conf_nearreg030.json 0 3000 12 1
+conf_nearreg030.json 1 3000 12 2
+conf_bulk0333.json 0 3000 12 1
+conf_bulk0333.json 1 3000 12 2
+conf_nearreg0333.json 0 3000 12 1
+conf_nearreg0333.json 1 3000 12 2
+conf_fr037.json 0 3000 12 1
+conf_fr037.json 1 3000 12 2

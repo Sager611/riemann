@@ -1,0 +1,6 @@
+conf_bulk0333.json 8000 0 0.95,0.97,0.99 1
+conf_nearreg0333.json 8000 0 0.95,0.97,0.99 2
+conf_fanadv0345.json 8000 0 0.95,0.97,0.99 3
+conf_bulk0333.json 14000 0 0.97,0.99 4
+conf_nearreg0333.json 14000 0 0.97,0.99 5
+conf_bulk0333.json 6000 6000 0.95,0.97,0.99 6

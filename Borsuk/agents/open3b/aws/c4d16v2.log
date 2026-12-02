@@ -1,0 +1,4 @@
+boxes 46544 (m=16, L=2) r_max 6.18 deg, shell [0.5167, 0.5774], T=0.999; 0.0s
+candidate pairs 203619443; 130.0s
+20 random fans added (bad pairs per fan ~4702407); vars 578671; 340.1s
+Borsuk/agents/open3b/aws/c4d16v2.sh: line 1: 887105 Killed                  $PY Borsuk/agents/open3b/cegar4d2.py 16 2 0.999 20 400 5

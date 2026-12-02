@@ -12,25 +12,53 @@ class QPoly:
     def __init__(s, A, b, bounds, psd=None):
         s.A = np.asarray(A, float); s.b = np.asarray(b, float); s.bounds = list(bounds); s.psd = list(psd or [])
         s.ylo = np.array([l for l, h in bounds], float); s.yhi = np.array([h for l, h in bounds], float)
+    def psd_rows(s):
+        """PSD cut rows of the whole pool (cached incrementally)."""
+        n = len(s.psd)
+        if not hasattr(s, '_pr') or s._pr[0] > n: s._pr = [0, np.zeros((0, 11)), np.zeros(0)]
+        k, R, rb = s._pr
+        if k < n:
+            V = np.array(s.psd[k:]); ia = np.array([a for a, b in PR]); ib = np.array([b for a, b in PR])
+            Rn = np.zeros((len(V), 11)); Rn[:, :10] = -V[:, ia] * V[:, ib]; Rn[:, 10] = -V.sum(1) ** 2
+            R = np.vstack([R, Rn]); rb = np.r_[rb, -(V[:, ia] * V[:, ib]).sum(1)]; s._pr = [n, R, rb]
+        return s._pr[1], s._pr[2]
     def rows(s):
-        if not s.psd: return s.A, s.b
-        R = []; rb = []
-        for v in s.psd:
-            row = np.zeros(11)
-            for k, (a, b) in enumerate(PR): row[k] = -v[a] * v[b]
-            row[10] = -np.sum(v) ** 2; R.append(row); rb.append(-sum(v[a] * v[b] for a, b in PR))
-        return np.vstack([s.A, R]), np.r_[s.b, rb]
-    def lpmax(s, g0, g, maxcuts=50):
-        for it in range(maxcuts):
-            A, b = s.rows()
-            res = linprog(-g, A_ub=A, b_ub=b, bounds=s.bounds, method='highs')
+        R, rb = s.psd_rows(); return np.vstack([s.A, R]), np.r_[s.b, rb]
+    WIN = 400
+    def lpmax(s, g0, g, maxcuts=50, extra=None, record=False):
+        """max g0 + g.y over the facet rows, the extra rows and the PSD cut pool.  Cut management (float generator only; the checker
+        uses the whole pool): LPs use the cuts binding or added within the last WIN solves, pool cuts violated by the LP optimum are
+        added before a new eigenvector cut is generated."""
+        if not hasattr(s, '_lu'): s._lu = []; s._it = 0
+        while len(s._lu) < len(s.psd): s._lu.append(s._it)
+        A0 = s.A if extra is None else np.vstack([s.A, extra[0]]); b0 = s.b if extra is None else np.r_[s.b, extra[1]]
+        newc = 0; res = None
+        for it in range(maxcuts * 4):
+            s._it += 1; R, rb = s.psd_rows(); lu = np.array(s._lu)
+            act = np.flatnonzero(s._it - lu <= s.WIN)
+            res = linprog(-g, A_ub=np.vstack([A0, R[act]]), b_ub=np.r_[b0, rb[act]], bounds=s.bounds, method='highs')
             if res.status != 0: return None, None
-            y = res.x; G = np.full((5, 5), y[10])
+            y = res.x; viol = R @ y - rb
+            if len(act): bind = act[viol[act] > -1e-9]; lu[bind] = s._it
+            out = np.flatnonzero(viol > 1e-9)
+            out = out[s._it - lu[out] > s.WIN] if len(out) else out
+            if len(out):
+                top = out[np.argsort(-viol[out])[:20]]; lu[top] = s._it; s._lu = lu.tolist(); continue
+            s._lu = lu.tolist()
+            G = np.full((5, 5), y[10])
             for k, (a_, b_) in enumerate(PR): G[a_, b_] = G[b_, a_] = y[10] - (1 - y[k]) / 2
             w, V = np.linalg.eigh(G)
-            if w[0] >= -1e-10: return g0 - res.fun, y
-            s.psd.append(np.round(V[:, 0] * 2**20) / 2**20)
+            if w[0] >= -1e-10 or newc >= maxcuts:
+                if record:
+                    if not hasattr(s, 'keep'): s.keep = set()
+                    s.keep.update(act[viol[act] > -1e-7].tolist())
+                return g0 - res.fun, y
+            s.psd.append(np.round(V[:, 0] * 2**20) / 2**20); s._lu.append(s._it); newc += 1
         return g0 - res.fun, y
+    def kept_psd(s):
+        """cuts the checker needs: those present when the y-box was computed (tighten) and those binding in a recorded LP."""
+        keep = set(range(getattr(s, 'n_tight', len(s.psd)))) | getattr(s, 'keep', set())
+        return [s.psd[i] for i in sorted(keep)]
     def tighten(s):
         """float LP bounds widened by 1e-9 and rounded outward to 2^-30 (dyadic claims, verified by the checker)."""
         for k in range(11):
@@ -39,6 +67,7 @@ class QPoly:
                 if val is None: return False
                 if sg == 1: s.yhi[k] = min(s.yhi[k], np.ceil((val + 1e-9) * 2**30) / 2**30)
                 else: s.ylo[k] = max(s.ylo[k], np.floor((-val - 1e-9) * 2**30) / 2**30)
+        s.n_tight = len(s.psd)
         return True
 class Frame:
     def __init__(s, i, W0, Wm, circ):
@@ -124,20 +153,17 @@ def pieces(F, x, d0, Q):
         l0 = ra + (n0_ - a_) / (ra + rb) + (m0 - n0_) * inr - c; l = nk / (ra + rb) + (mk - nk) * inr
         out.append((a_, b_, l0, l, n0_, nk))
     return out
-def lp_value(F, Q, x, d0, z):
+def lp_value(F, Q, x, d0, z, record=False):
     """max over pieces of max_y in Q, piece of [G+ + G- - l]."""
     P = pieces(F, x, d0, Q)
     if P is None: return np.inf, None
     gp0, gp = G_aff(F, x, z[:NM]); gm0, gm = G_aff(F, -x, z[NM:2*NM]); best = (-np.inf, None)
-    A0, b0 = Q.A, Q.b
     for (a_, b_, l0, l, n0_, nk) in P:
-        Q.A = np.vstack([A0, np.r_[nk], -np.r_[nk]]); Q.b = np.r_[b0, b_ - n0_, -(a_ - n0_)]
-        try: val, y = Q.lpmax(gp0 + gm0 - l0, gp + gm - l)
-        finally: Q.A, Q.b = A0, b0
+        val, y = Q.lpmax(gp0 + gm0 - l0, gp + gm - l, extra=(np.vstack([nk, -nk]), np.r_[b_ - n0_, -(a_ - n0_)]), record=record)
         if val is not None and val > best[0]: best = (val, y)
     return best
 def check_mult(F, Q, x, d0, z):
-    return lp_value(F, Q, x, d0, z)
+    return lp_value(F, Q, x, d0, z, record=True)
 def rhs_exact(F, x, d0, y):
     E = F.at(y)[0]; return (d0 @ E @ x) / np.sqrt(d0 @ E @ d0)
 def kelley(F, Q, x, d0, Ys, z0=None, maxit=10):
@@ -188,7 +214,7 @@ class Tree:
         else: ok = False
         if ok:
             s.nleaf += 1; s.worst = max(s.worst, max(vals)); s.out.append(('L', zs))
-            if s.nleaf % 200 == 0: print('  leaves', s.nleaf, 'fails', s.nfail, 'worst %.5f' % s.worst, 'h', h, file=sys.stderr, flush=True)
+            if s.nleaf % 50 == 0: print('  leaves', s.nleaf, 'fails', s.nfail, 'worst %.5f' % s.worst, 'h', h, file=sys.stderr, flush=True)
             return
         if h / 2 < s.minh or s.nleaf >= s.maxleaves:
             s.nfail += 1; s.nleaf += 1; s.out.append(('F',)); return
@@ -204,6 +230,9 @@ class Tree:
             ax, sg = f // 2, (-1 if f % 2 == 0 else 1); v0 = np.zeros(4); v0[ax] = sg
             s.out.append(('FACET', ax, sg)); s.patch(v0, 1.0, ax, None)
         return {'cell': s.cell, 'leaves': s.nleaf, 'fails': s.nfail, 'worst': s.worst, 't': time.time() - t0, 'nY': len(s.Ys), 'npsd': len(s.Q.psd)}
+
+
+
 
 
 

@@ -1,0 +1,6 @@
+confs/conf_fa_0.3450_fr_0.345_0.06.json aws/fanopt2.jsonl 3000 3 1
+confs/conf_fa_0.3333_conf_bulk0333.json aws/fanopt2.jsonl 3000 3 2
+confs/conf_fa_0.3333_conf_nearreg0333.json aws/fanopt2.jsonl 3000 3 3
+confs/conf_fa3_fr_0.32_0.12.json aws/fanopt3.jsonl 3000 3 4
+confs/conf_fa3_fr_0.315_0.11.json aws/fanopt3.jsonl 3000 3 5
+confs/conf_fa3_fr_0.31_0.1.json aws/fanopt3.jsonl 3000 3 6

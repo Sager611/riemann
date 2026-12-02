@@ -3,7 +3,7 @@ import numpy as np
 import sys
 sys.path.insert(0, 'Borsuk/agents/dr5')
 import slicelib
-from slicelib import PR, kk, NV, LMIN, LMAX
+from slicelib import PR, kk, NV, LMIN, LMAX, HETA
 def face_qp(qm, QT, iters=60):
     """approx min over mu in the simplex of f(mu) = mu.qm - 1/2 mu' QT mu (Frank-Wolfe, exact line search); any mu gives a valid cut."""
     mu = np.zeros(4); mu[int(np.argmin(qm))] = 1.0
@@ -38,14 +38,14 @@ def eta_rows_fast(v, lamhi):
         T = [b for b in range(5) if b != m]
         d2, mu = face_qp(Q[m, T], Q[np.ix_(T, T)])
         if mu is None: continue
-        if lamhi[m] ** 2 * d2 < 1 / 256 - 1e-12:
+        if lamhi[m] ** 2 * d2 < HETA ** 2 - 1e-12:
             mu = np.round(mu * 2**20) / 2**20; mu[np.argmax(mu)] += 1 - mu.sum()     # dyadic, exact sum 1
             if np.any(mu < 0): continue
             row = np.zeros(NV); const = 0.0
             for i, kq in enumerate(T): row[kk(m, kq)] += mu[i]; const += mu[i]
             for i in range(4):
                 for j in range(i + 1, 4): row[kk(T[i], T[j])] -= mu[i] * mu[j]; const -= mu[i] * mu[j]
-            rows.append((row, const - (1 / 16) ** 2 / lamhi[m] ** 2))
+            rows.append((row, const - HETA ** 2 / lamhi[m] ** 2))
     return rows
 slicelib.eta_rows = eta_rows_fast
 def sorted_boxes(w, LR=None):
@@ -63,5 +63,6 @@ def sorted_boxes(w, LR=None):
                     if lo4 > hi4: continue
                     lo[4], hi[4] = lo4, hi4; boxes.append((lo, hi))
     return boxes
+
 
 

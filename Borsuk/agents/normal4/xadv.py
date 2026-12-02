@@ -122,12 +122,31 @@ def kill_score(s, c, col, eps):
         a = exact_angle(A, b, pc, A2, b2, pj, np.r_[Sc[k[0]], Sj[k[1]]])
         if a < eps: hit.add(int(col[j]))
     return len(hit), hit
+SATETA = float(os.environ.get('SAT', '0'))
+def saturate_set(X):
+    if SATETA <= 0: return X
+    X = X.copy()
+    for _ in range(3000):
+        Y = []; tot = 0; tries = 0
+        while tot < 3000 and tries < 100:
+            U_ = rng.normal(size=(12000, 4)); U_ /= np.linalg.norm(U_, axis=1, keepdims=True)
+            Z = U_ * (R * rng.uniform(0, 1, size=(12000, 1)) ** 0.25)
+            ok = np.ones(len(Z), bool)
+            for k in range(0, len(X), 256): ok &= np.all(((Z[:, None, :] - X[None, k:k + 256]) ** 2).sum(-1) <= 1 + 1e-12, axis=1)
+            Y.append(Z[ok]); tot += ok.sum(); tries += 1
+        Y = np.vstack(Y)[:3000]; m = np.full(len(Y), np.inf)
+        for k in range(0, len(X), 256): m = np.minimum(m, np.sqrt(((Y[:, None, :] - X[None, k:k + 256]) ** 2).sum(-1)).min(1))
+        i = int(np.argmax(m))
+        if m[i] <= SATETA: break
+        X = np.vstack([X, Y[i][None]])
+    return X
+X = saturate_set(X)
 log = open(os.path.join(OUTD, TAG + '.jsonl'), 'a'); EMAX = 60.0
 s = State(X); s.all_angles(EMAX); m, col = s.margin(EMAX); best = m; rnd = 0
 print(json.dumps({'round': 0, 'n': len(s.X), 'active': int(s.act.sum()), 'margin': round(m, 3), 'sec': round(time.time() - t0, 1)}), file=log, flush=True)
 stall = 0
 def try_set(Xn):
-    t = State(Xn); t.all_angles(EMAX); mm, cc = t.margin(EMAX); return t, mm, cc
+    t = State(saturate_set(Xn)); t.all_angles(EMAX); mm, cc = t.margin(EMAX); return t, mm, cc
 while time.time() - t0 < TL:
     rnd += 1; PF = float(os.environ.get('PFRAC', '0'))
     C = np.vstack([candidates(s.X, int(NC * (1 - PF))), candidates_partner(s, int(NC * PF))]); scored = []

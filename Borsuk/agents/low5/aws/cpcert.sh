@@ -1,0 +1,1 @@
+cd Borsuk/agents/low5 && cp cert/powall_fr0*.json aws/ 2>/dev/null; ls aws/ | grep powall

@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-02 13:02
-Node: n = 4 open rows of Borsuk/LEDGER.md, each ⟺ a uniform-margin finite statement: Open3 (open3b rule CF + cex4 adversary), infinite singular closures P2 (normal4), Open4 (crux3), Open5 (dr5 on DR*, low5 on [0.3, 3/8] + SNAP); n = 5–8 non-index hedge (eqtop).
-Last round: R081 (Lean finite-margin bridge open_m_of_fin; B95/K6 at the four-contact crux; singular-set structure)
-Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, cex4, normal4, crux3, dr5, low5, eqtop. Orchestrator: integrate into rounds and LEDGER.md; review every 4 h (next ≈16:13 UTC); AWS box borsuk-n8 for agent jobs.
+UTC: 2026-12-02 16:23
+Node: n = 4 open rows of Borsuk/LEDGER.md, each ⟺ a finite uniform-margin statement (Lean bridge R081): Open3 (open3b + cex4, full row), Open4 (crux3), Open5 (dr5 upper band nearly certified → lean7 in Lean; low5 bulk below 3/8); n = 5–8 hedge (gadget, D11).
+Last round: R082 (Q7-E equality-case barrier; NM/NFR; SNAP complete reduction dead; deep rest nearly certified)
+Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, cex4, crux3, dr5, low5, gadget, lean7 (after normal4 DONE). Orchestrator: integrate into rounds and LEDGER.md; review every 4 h (next ≈20:13 UTC); AWS box borsuk-n8 for agent jobs.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -64,3 +64,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3
 - 2026-12-02 12:26 Review reviews/2026-12-02_1218.md adopted: STOP T* record chasing (cex4 → decision thresholds CF 0.95, SNAP 0.887), pool enlargement (already stopped), isolated certifications; START uniform margins incl. degenerations/endpoints (COMMON.md), infinite singular closures (normal4 refocused from the U-rule, which overlaps open3b's CF), one non-index n = 5–8 mechanism (new agent eqtop; graph DONE and closed); CHANGE scope words (COMMON.md), digest lists closed agents separately, n8/Q7 overclaim and TRI2 optimism corrected. dr5: rigorous direction coverage + Lean interface; low5: test SNAP's 0.887 threshold before elaborating. R080 integrated.
 - 2026-12-02 13:02 R081 integrated (crux3 Lean FiniteMargin, B95, K6; normal4 STRUCTURE, U-rule parked). Plan: if dr5 certifies ExPowDR on DR (predicted 20:00 UTC), its freed slot goes to a Lean agent for the Open5 top band (Lemmas R, R′, P, T4h, T4h′, M5 + dr5 certificates), turning Open5(0.3795) into Open5(3/8) in Lean.
 - 2026-12-02 13:07 Adrian: agents overestimate durations ~100×. Review prompt (reviews/PROMPT.md) no longer asks for "next 4 hours" actions and forbids time-framed advice; agents/COMMON.md: never stop, defer or shrink work on an estimated duration, measure with a pilot; broadcast to all 7 agents.
+- 2026-12-02 16:23 Review reviews/2026-12-02_1617.md adopted: open3b + cex4 full-row Open3 (block every rotation or uniform T < 1, transport to r < 1/3, fix fan wording); crux3 + low5 shared "shapes per proved margin", no conditional SNAP counting; dr5 end to end + LEAN_IFACE; normal4 wrap-up → lean7 (Lean for the upper Open5 band); eqtop DONE closed → gadget (D11 hedge, distinct mechanism); TREE D1/P2/Q7 and LEDGER owners fixed. R082 integrated.

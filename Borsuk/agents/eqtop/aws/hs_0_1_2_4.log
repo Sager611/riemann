@@ -1,0 +1,1 @@
+{"shape": [0, 1, 2, 4], "m": 11, "d": 10, "mode": "T", "C_levels": [3, 4], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 211466, "clauses": 782105, "time_s": 2.45, "result": "SAT", "fvector": [11, 55, 164, 308, 304]}

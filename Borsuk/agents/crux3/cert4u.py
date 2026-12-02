@@ -12,7 +12,31 @@ from fractions import Fraction as Fr
 t0 = time.time(); Y = np.load(sys.argv[1])[:, :4]; CONF = sys.argv[2]; Tn, Td = int(sys.argv[3]), int(sys.argv[4]); OUT = sys.argv[5]
 KIS = 'Borsuk/.scratch/tools/kissat/build/kissat'; DT = 'Borsuk/.scratch/tools/drat-trim/drat-trim'
 R2 = Fr(1, 3)
-if CONF == 'crux4':
+def rat_sphere_general(target, R2, base, D=10 ** 12):
+    """exact rational point of the 2-sphere |u|^2 = R2 (u in R^3) near target, by stereographic projection from the rational point base"""
+    N = [Fr(c) for c in base]; assert sum(c * c for c in N) == R2
+    d = [Fr(round((target[k] - float(N[k])) * D), D) for k in range(3)]
+    dd = sum(c * c for c in d); s_ = -2 * sum(N[k] * d[k] for k in range(3)) / dd
+    u = [N[k] + s_ * d[k] for k in range(3)]; assert sum(c * c for c in u) == R2
+    return u
+if CONF.startswith('body:'):
+    # body:<json with float contacts P in the hyperplane x4 = 0>:<p>/<q> exact R^2
+    _, bj, r2s = CONF.split(':'); R2 = Fr(r2s); B = json.load(open(bj)); Pf = np.array(B['P'], float)
+    assert np.all(np.abs(Pf[:, 3]) < 1e-12), 'contacts must lie in x4 = 0'
+    base = None
+    for m in range(1, 200):
+        lim = int(math.isqrt(int(R2 * m * m))) + 1
+        for a in range(lim + 1):
+            for b in range(a + 1):
+                rest = R2 * m * m - a * a - b * b
+                if rest < 0: break
+                if rest.denominator == 1 and math.isqrt(int(rest)) ** 2 == int(rest):
+                    base = (Fr(a, m), Fr(b, m), Fr(math.isqrt(int(rest)), m)); break
+            if base: break
+        if base: break
+    assert base, 'no rational point found'
+    Q = [[*rat_sphere_general(p[:3], R2, base), Fr(0)] for p in Pf]
+elif CONF == 'crux4':
     Q = [[Fr(a, 3), Fr(b, 3), Fr(c, 3), Fr(0)] for a, b, c in [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]]
 else:
     def rat_sphere(target, D=10 ** 12):
@@ -45,7 +69,14 @@ assert all(sum(c * c for c in x) < R2 for x in pts[4:]), 'a non-contact point is
 assert len(set(tuple(x) for x in pts)) == n
 D = [[d2(pts[i], pts[j]) if j > i else None for j in range(n)] for i in range(n)]
 assert all(D[i][j] <= 1 for i in range(n) for j in range(i + 1, n)), 'diameter > 1'
-T2 = Fr(Tn * Tn, Td * Td); E = [(i, j) for i in range(n) for j in range(i + 1, n) if D[i][j] >= T2]
+import os
+NOC = os.environ.get('NOCONTACT', '0') == '1'; SL = Fr(os.environ.get('SLACK', '0'))
+if SL > 0:   # family mode: every non-contact point within 1 - SL of every contact (exact)
+    assert all(D[i][j] <= (1 - SL) ** 2 for i in range(4) for j in range(4, n)), 'slack violated'
+T2 = Fr(Tn * Tn, Td * Td); TS2 = (Fr(Tn, Td) + SL) ** 2
+# family mode (SL > 0): contact-contact pairs are not edges; contact-point pairs are edges only if >= T + SL (robust)
+E = [(i, j) for i in range(n) for j in range(i + 1, n)
+     if not (NOC and i < 4) and not (SL > 0 and j < 4) and D[i][j] >= (TS2 if (SL > 0 and i < 4) else T2)]
 adj = [set() for _ in range(n)]
 for a, b in E: adj[a].add(b); adj[b].add(a)
 clique = None
@@ -59,7 +90,7 @@ with open(OUT + '.cnf', 'w') as f:
     for c in cl: f.write(' '.join(map(str, c)) + ' 0\n')
 rk = subprocess.run([KIS, '-q', OUT + '.cnf', OUT + '.drat', '--no-binary'], capture_output=True, text=True).returncode
 dt = subprocess.run([DT, OUT + '.cnf', OUT + '.drat'], capture_output=True, text=True).stdout if rk == 20 else ''
-res = {'claim': 'finite Open4-regime set (R^2 = 1/3, contacts below with positive weights, only contacts on the sphere, diam <= 1) whose far graph at T is not 5-colourable => Open4Fin(r4, eta) fails for every r4 > 1/3 and eta > 1 - T',
+res = {'slack': str(SL), 'nocontact_graph': NOC, 'claim': 'finite Open4-regime set (R^2 = 1/3, contacts below with positive weights, only contacts on the sphere, diam <= 1) whose far graph at T is not 5-colourable => Open4Fin(r4, eta) fails for every r4 > 1/3 and eta > 1 - T',
        'conf': CONF, 'contacts': [[str(c) for c in q] for q in Q], 'weights': [float(l) for l in lam], 'T': '%d/%d' % (Tn, Td),
        'n_points': n, 'far_edges': len(E), 'clique': clique, 'kissat_rc': rk, 'drat_trim': 's VERIFIED' if 's VERIFIED' in dt else dt[-200:],
        'sec': round(time.time() - t0, 1), 'points': [[str(c) for c in x] for x in pts]}

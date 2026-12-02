@@ -13,8 +13,13 @@ NV = 36
 def zi(a, b): return 16 + 4 * a + (b - (b > a))
 import os
 BAND = os.environ.get('DR5_BAND', 'A')
+HETA = 1 / 16
 if BAND == 'A': LMIN, LMAX, RLO, RHI = 183 / 2000, 0.25, 3/8, 0.3795
-else: LMIN, LMAX, RLO, RHI = 2 / 27, 0.25, 50351 / 135868 + 1 / 256, 3/8     # band B: 0.374494.. <= r <= 3/8, Lemma R', Lemma P (b)
+elif BAND == 'B': LMIN, LMAX, RLO, RHI = 2 / 27, 0.25, 50351 / 135868 + 1 / 256, 3/8     # band B: 0.374494.. <= r <= 3/8, Lemma R', Lemma P (b)
+elif BAND == 'C': LMIN, LMAX, RLO, RHI, HETA = 2 / 27, 0.25, 3727 / 10000, 50351 / 135868 + 1 / 256, 3 / 64   # band C: Lemma R', Lemma P (c)
+elif BAND == 'D1': LMIN, LMAX, RLO, RHI, HETA = 55 / 1000, 0.25, 3715 / 10000, 3727 / 10000, 37 / 1000      # band D1: lam* >= 0.055, H >= 0.037
+else: raise ValueError(BAND)
+if BAND != 'A': LMAX = float(np.ceil((1 - 2 * RLO) * 2**30) / 2**30)    # (V2) lam_a <= 1 - 2r; > 1/4 below 3/8
 def Gmat(v):
     s = v[:10]; r = v[10]; G = np.full((5, 5), r)
     for k, (a, b) in enumerate(PR): G[a, b] = G[b, a] = r - (1 - s[k]) / 2
@@ -78,7 +83,7 @@ class Slice:
         return np.array(Aub), np.array(bub), np.array(Aeq), np.array(beq), bounds
     def pairbound(s):
         lamhi = s.hi[11:16]
-        for k, (a, b) in enumerate(PR): s.hi[k] = min(s.hi[k], max(0.0, 1 - (1/16) ** 2 / min(lamhi[a], lamhi[b]) ** 2))
+        for k, (a, b) in enumerate(PR): s.hi[k] = min(s.hi[k], max(0.0, 1 - HETA ** 2 / min(lamhi[a], lamhi[b]) ** 2))
     def lpmax(s, c, cuts=True, maxit=40):
         for it in range(maxit):
             Aub, bub, Aeq, beq, bounds = s.mats()
@@ -105,6 +110,9 @@ class Slice:
                 s.hi[k] = min(s.hi[k], v1 + 1e-12); s.lo[k] = max(s.lo[k], -v2 - 1e-12)
             if np.max(np.abs(np.r_[s.lo[:16], s.hi[:16]] - old)) < 1e-5: break
         return True
+
+
+
 
 
 

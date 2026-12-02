@@ -1,0 +1,3 @@
+{"i": 190, "status": "ok", "worst_slack": -0.03715379359875775, "ncuts": 2373, "t": 28.9}
+{"i": 191, "status": "empty", "worst_slack": -1.0, "ncuts": 0, "t": 0.0}
+{"i": 493, "status": "FAIL obbt (sub 12) (sub 12)", "worst_slack": -1.0, "ncuts": 0, "t": 0.17}

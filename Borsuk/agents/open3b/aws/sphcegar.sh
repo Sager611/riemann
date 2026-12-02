@@ -1,0 +1,1 @@
+free -g | head -2; nproc; for a in "12 0.999 20 40 1" "16 0.999 20 40 1" "12 0.99 20 40 1"; do /usr/bin/time -v $PY Borsuk/agents/open3b/cegar_sph.py $a 2>&1 | rg -v "^\s+(Page|Exit|Signals|Socket|Swaps|File|Average|Volun|Invol|Minor|Major|Percent|Elapsed \(|System|User)" ; done

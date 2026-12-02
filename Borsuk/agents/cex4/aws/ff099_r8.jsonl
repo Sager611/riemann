@@ -1,0 +1,7 @@
+{"start": true, "family": 8, "T": 0.99, "rho": 0.5067, "cand_min": 617, "sec": 8.4}
+{"rnd": 0, "family": 8, "blocking": 19, "lazy": 27634, "best_central_fan": 0.59681, "sec": 8.8}
+{"rnd": 1, "family": 9, "blocking": 21, "lazy": 20379835, "best_central_fan": 0.64336, "sec": 78.6}
+{"rnd": 2, "family": 10, "blocking": 23, "lazy": 22650718, "best_central_fan": 0.58932, "sec": 137.6}
+{"rnd": 3, "family": 11, "blocking": 25, "lazy": 32277343, "best_central_fan": 0.62486, "sec": 605.3}
+{"rnd": 4, "family": 12, "blocking": 27, "lazy": 28079264, "best_central_fan": 0.57675, "sec": 664.6}
+{"rnd": 5, "family": 13, "blocking": 29, "lazy": 40027487, "best_central_fan": 0.69824, "sec": 997.1}

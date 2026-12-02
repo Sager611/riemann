@@ -1,0 +1,1 @@
+cd Borsuk/agents/normal4 && (PBAND=1 FRAME=0 LENSCONF=aws/lensconf_p OUT=aws/pang_f1s103_e2.3 $PY pang.py sets/f1_s103_bandunsat_0.98.npy 2.3 > aws/pang_f1s103_e2.3.out 2>&1 &); sleep 1; echo ok

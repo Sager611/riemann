@@ -1,0 +1,16 @@
+872538 /home/ec2-user/venv/bin/python xang.py sets/d3b_sub600.npy 60  
+880318 /home/ec2-user/venv/bin/python xadv.py  SEED=33 TAG=xadv_s33 
+891197 /home/ec2-user/venv/bin/python xadv.py  SEED=41 TAG=xsat_s41 
+891199 /home/ec2-user/venv/bin/python xadv.py  SEED=42 TAG=xsat_s42 
+891201 /home/ec2-user/venv/bin/python xadv.py  SEED=43 TAG=xsat_s43 
+891203 /home/ec2-user/venv/bin/python xadv.py  SEED=44 TAG=xsat_s44 
+892948 /home/ec2-user/venv/bin/python saturate.py sets/k6_s32.npy aws/sat_k6_s32_e0.09_s5.npy 0.0 
+892950 /home/ec2-user/venv/bin/python xang.py aws/e1_net160.npy 60  
+894861 /home/ec2-user/venv/bin/python saturate.py sets/tstar15.npy aws/sat_tstar15_e0.09_s6.npy 0 
+895028 /home/ec2-user/venv/bin/python xang.py sets4/ballseed_reg_0.3.npy 60  
+895634 /home/ec2-user/venv/bin/python cegar_fixed.py  SEED=51 TAG=fpn_e1_s51 
+895636 /home/ec2-user/venv/bin/python cegar_fixed.py  SEED=52 TAG=fpn_e1_s52 
+895638 /home/ec2-user/venv/bin/python cegar_fixed.py  SEED=53 TAG=fpn_e2_s53 
+895640 /home/ec2-user/venv/bin/python cegar_fixed.py  SEED=54 TAG=fpn_e2_s54 
+895642 /home/ec2-user/venv/bin/python cegar_fixed.py  SEED=55 TAG=fpn_e4_s55 
+895644 /home/ec2-user/venv/bin/python cegar_fixed.py  SEED=56 TAG=fpn_e4_s56 

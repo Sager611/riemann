@@ -30,6 +30,7 @@ B0 = [(Fr(lo), Fr(hi)) for lo, hi in d['Q']['bounds']]
 if len(sys.argv) > 2:
     G = np.load(sys.argv[2]); QD = qbuild.build(str(T0) if T0 != 0 else '0', str(T1), G)
     assert np.array_equal(QD['A'], A_f) and np.array_equal(QD['b'], b_f), 'Q rows differ from qbuild'
+    assert [tuple(map(float, t)) for t in QD['bounds']] == [tuple(map(float, t)) for t in d['Q']['bounds']], 'Q bounds differ from qbuild'
 NEG_INF = None
 def _bound(c0, c, R, H, y, box):
     """exact: for any y >= 0, max c0 + c.v over {R v <= H, v in box} <= c0 + y.H + sum_k max(e_k lo_k, e_k hi_k), e = c - R'y."""
@@ -156,5 +157,6 @@ while pos < len(toks):
     tree(v0, Fr(1), ax)
 assert sorted(seen) == [0, 1, 2, 3], 'facets'
 print('CERTIFICATE OK (dr5 slice tree): slice', (T0, T1), 'cell', cell, 'leaves', nleaf, 'worst bound', float(worst), 't', round(time.time() - t0, 1))
+
 
 

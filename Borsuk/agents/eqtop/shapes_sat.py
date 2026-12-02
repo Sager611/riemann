@@ -16,13 +16,14 @@ Shape n = (n_1, ..., n_k): n_1 = 0, non-decreasing, positive entries strictly in
   C  (level j >= 3) no A with A and C-A both faces          [needs 2 n_{j-1} >= n_j]
   S  (level j >= 3) strong heredity                          [needs 3 n_{j-1} >= 2 n_j]
   X  (level j >= 3, with C) exactly one of A, C-A is a face  [barrier strengthening]
-  T3 (level j >= 3) no three facets with union C             [needs 3 n_{j-1} >= 2 n_j]
-  T4 (level j >= 3) no four facets with union C              [needs 4 n_{j-1} >= 3 n_j]
-  (T_r: any r points of X_j have a common partner; C = T2.)
+  T3 (level j >= 4) no three facets with union C   [needs 3 n_{j-1} >= 2 n_j and C at level j-1]
+  T4 (level j >= 5) no four facets with union C    [needs 4 n_{j-1} >= 3 n_j and T3 at level j-1]
+  (T_r: any r points of X_j have a common partner; C = T2.  T_r at level j restricted to r-1
+   points of one partner set R(x) is T_{r-1} at level j-1, and C fails at level 2: schema.md.)
 Levels with all of n_1..n_j = 0 are discrete (all labels, no edges).
 Modes: W = F0-F3; N; NC = N + C where the dimension count allows; NCS = NC + S where allowed;
 MAX = NCS + X wherever C is imposed; T = N + C + T3 + T4 where the counts allow (weak heredity);
-TX = T + X wherever C is imposed; U<flags> = flags at every level >= 3 (ignores counts).
+TX = T + X wherever C is imposed; Tn = T without N; U<flags> = flags at every level >= 3 (ignores counts).
 Every SAT model is re-checked by check_tree (independent of the encoder) before reporting.
 """
 from __future__ import annotations
@@ -36,7 +37,7 @@ from typing import TextIO
 
 from pysat.solvers import Cadical153
 
-MAX_CLAUSES = 6_000_000
+MAX_CLAUSES = int(os.environ.get("EQTOP_MAX_CLAUSES", "6000000"))
 
 
 def popcount(x: int) -> int:
@@ -76,11 +77,11 @@ def flags_for(shape: tuple[int, ...], mode: str) -> Flags:
         return Flags("N" in f, allv if "C" in f else frozenset(), allv if "S" in f else frozenset(),
                      allv if "X" in f else frozenset())
     n = shape
-    if mode in ("T", "TX"):
+    if mode in ("T", "TX", "Tn"):
         comp = frozenset(j for j in lv if 2 * n[j - 2] >= n[j - 1])
-        t3 = frozenset(j for j in lv if 3 * n[j - 2] >= 2 * n[j - 1])
-        t4 = frozenset(j for j in lv if 4 * n[j - 2] >= 3 * n[j - 1])
-        return Flags(True, comp, frozenset(), comp if mode == "TX" else frozenset(), t3, t4)
+        t3 = frozenset(j for j in lv if 3 * n[j - 2] >= 2 * n[j - 1] and j - 1 in comp)
+        t4 = frozenset(j for j in lv if 4 * n[j - 2] >= 3 * n[j - 1] and j - 1 in t3)
+        return Flags(mode != "Tn", comp, frozenset(), comp if mode == "TX" else frozenset(), t3, t4)
     comp = frozenset(j for j in lv if 2 * n[j - 2] >= n[j - 1]) if mode in ("NC", "NCS", "MAX") else frozenset()
     strong = frozenset(j for j in comp if 3 * n[j - 2] >= 2 * n[j - 1]) if mode in ("NCS", "MAX") else frozenset()
     exact = comp if mode == "MAX" else frozenset()
@@ -145,9 +146,11 @@ def encode(enc: Enc, node: Node, shape: tuple[int, ...], fl: Flags) -> None:
     for c in bits(cm):
         enc.add(g, [v[1 << c]])
     if zero_prefix(shape, j):
+        # discrete level: exactly the singletons; children need no clauses (reviewer 2026-12-02)
         for a in subs:
             if popcount(a) > 1:
                 enc.add(g, [-v[a]])
+        encode_cover_rules(enc, v, cm, j, 1, g, fl)
         return
     for a in subs:
         pa = popcount(a)
@@ -164,6 +167,27 @@ def encode(enc: Enc, node: Node, shape: tuple[int, ...], fl: Flags) -> None:
         for a in subs:
             if popcount(a) <= shape[1] + 1:
                 enc.add(g, [v[a]])
+    encode_cover_rules(enc, v, cm, j, s, g, fl)
+    if j >= 2:
+        for i in subs:
+            if popcount(i) != s:
+                continue
+            sub = cm & ~i
+            g2 = g + [v[i]]
+            if j in fl.strong:
+                child = Node(sub, j - 1, v, g2)
+            else:
+                w = {b: enc.new() for b in submasks(sub)}
+                for b, wb in w.items():
+                    enc.add(g2, [-wb, v[b]])
+                child = Node(sub, j - 1, w, g2)
+            node.children.append((i, child))
+            encode(enc, child, shape, fl)
+
+
+def encode_cover_rules(enc: Enc, v: dict[int, int], cm: int, j: int, s: int, g: list[int], fl: Flags) -> None:
+    """C (and X) on all subsets; T3/T4 on facets (faces of size s)."""
+    subs = submasks(cm)
     if j in fl.comp:
         for a in subs:
             b = cm & ~a
@@ -184,21 +208,6 @@ def encode(enc: Enc, node: Node, shape: tuple[int, ...], fl: Flags) -> None:
                         for x4 in range(x3 + 1, len(fs)):
                             if u3 | fs[x4] == cm:
                                 enc.add(g, [-v[fs[x1]], -v[fs[x2]], -v[fs[x3]], -v[fs[x4]]])
-    if j >= 2:
-        for i in subs:
-            if popcount(i) != s:
-                continue
-            sub = cm & ~i
-            g2 = g + [v[i]]
-            if j in fl.strong:
-                child = Node(sub, j - 1, v, g2)
-            else:
-                w = {b: enc.new() for b in submasks(sub)}
-                for b, wb in w.items():
-                    enc.add(g2, [-wb, v[b]])
-                child = Node(sub, j - 1, w, g2)
-            node.children.append((i, child))
-            encode(enc, child, shape, fl)
 
 
 def faces_of(node: Node, model: set[int]) -> set[int]:
@@ -226,7 +235,7 @@ def check_tree(node: Node, model: set[int], shape: tuple[int, ...], fl: Flags, p
     if zero_prefix(shape, j):
         if any(popcount(a) > 1 for a in K):
             errs.append(f"{tag}: discrete level has edges")
-        return errs
+        return errs + check_cover_rules(K, [a for a in K if popcount(a) == 1], cm, j, fl, tag)
     if any(popcount(a) > s for a in K):
         errs.append(f"{tag}: face too large")
     facets = [a for a in K if popcount(a) == s]
@@ -236,6 +245,23 @@ def check_tree(node: Node, model: set[int], shape: tuple[int, ...], fl: Flags, p
         errs.append(f"{tag}: not a cycle")
     if fl.neigh and j >= 2 and any(popcount(a) <= shape[1] + 1 and a not in K for a in submasks(cm)):
         errs.append(f"{tag}: N fails")
+    errs += check_cover_rules(K, facets, cm, j, fl, tag)
+    if j >= 2:
+        kids = dict(node.children)
+        for f in facets:
+            if f not in kids:
+                errs.append(f"{tag}: facet without child")
+                continue
+            kid = kids[f]
+            if kid.cmask != cm & ~f or kid.level != j - 1:
+                errs.append(f"{tag}: child has wrong label set or level")
+                continue
+            errs += check_tree(kid, model, shape, fl, K)
+    return errs
+
+
+def check_cover_rules(K: set[int], facets: list[int], cm: int, j: int, fl: Flags, tag: str) -> list[str]:
+    errs: list[str] = []
     if j in fl.comp and any((cm & ~a) in K for a in K):
         errs.append(f"{tag}: C fails")
     if j in fl.exact and any(a not in K and (cm & ~a) not in K for a in submasks(cm)):
@@ -243,10 +269,6 @@ def check_tree(node: Node, model: set[int], shape: tuple[int, ...], fl: Flags, p
     for r, lvls in ((3, fl.t3), (4, fl.t4)):
         if j in lvls and r_cover(facets, cm, r):
             errs.append(f"{tag}: T{r} fails")
-    if j >= 2:
-        kids = dict(node.children)
-        for f in facets:
-            errs += check_tree(kids[f], model, shape, fl, K) if f in kids else [f"{tag}: facet without child"]
     return errs
 
 
@@ -259,12 +281,18 @@ def r_cover(facets: list[int], cm: int, r: int) -> bool:
 
 
 def valid(shape: tuple[int, ...]) -> bool:
-    pos = [x for x in shape if x > 0]
-    return (shape[0] == 0 and all(x <= y for x, y in zip(shape, shape[1:]))
-            and all(x < y for x, y in zip(pos, pos[1:])))
+    """GSS shape (schema.md Lemma 2): n_1 = 0; all zero, or 1 <= n_2 < n_3 < ... with n_j <= 2 n_{j-1}."""
+    if not shape or shape[0] != 0:
+        return False
+    if all(x == 0 for x in shape):
+        return True
+    rest = shape[1:]
+    return (rest[0] >= 1 and all(x < y for x, y in zip(rest, rest[1:]))
+            and all(y <= 2 * x for x, y in zip(rest, rest[1:])))
 
 
-def shapes_with_m(m: int) -> list[tuple[int, ...]]:
+def shapes_with_m(m: int, every: bool = False) -> list[tuple[int, ...]]:
+    """Admissible shapes with sum (n_j + 1) = m; every=True: all non-decreasing shapes with n_1 = 0."""
     out: list[tuple[int, ...]] = []
 
     def rec(rest: int, minpart: int, acc: list[int]) -> None:
@@ -275,7 +303,7 @@ def shapes_with_m(m: int) -> list[tuple[int, ...]]:
             rec(rest - p, p, acc + [p])
 
     rec(m - 1, 1, [])
-    return [s for s in out if valid(s)]
+    return out if every else [s for s in out if valid(s)]
 
 
 def run(shape: tuple[int, ...], mode: str, dimacs_dir: str) -> dict[str, object]:
@@ -283,7 +311,8 @@ def run(shape: tuple[int, ...], mode: str, dimacs_dir: str) -> dict[str, object]
     m = sum(x + 1 for x in shape)
     full = (1 << m) - 1
     rec: dict[str, object] = {"shape": list(shape), "m": m, "d": m - 1, "mode": mode,
-                              "C_levels": sorted(fl.comp), "S_levels": sorted(fl.strong), "X_levels": sorted(fl.exact)}
+                              "C_levels": sorted(fl.comp), "S_levels": sorted(fl.strong), "X_levels": sorted(fl.exact),
+                              "T3_levels": sorted(fl.t3), "T4_levels": sorted(fl.t4)}
     t0 = time.time()
     path = os.path.join(dimacs_dir, f"s{'_'.join(map(str, shape))}_{mode}.body") if dimacs_dir else ""
     sink = open(path, "w") if path else None
@@ -332,14 +361,15 @@ def main() -> None:
     ap.add_argument("--modes", default="W,N,NC,NCS,MAX")
     ap.add_argument("--out", default="")
     ap.add_argument("--dimacs-dir", default="")
+    ap.add_argument("--every", action="store_true", help="also non-admissible non-decreasing shapes")
     a = ap.parse_args()
     if a.shapes:
         shapes = [tuple(int(t) for t in s.split(",")) for s in a.shapes.split(";")]
     else:
-        shapes = [sh for m in range(a.min_m, a.max_m + 1) for sh in shapes_with_m(m)]
+        shapes = [sh for m in range(a.min_m, a.max_m + 1) for sh in shapes_with_m(m, a.every)]
     for sh in shapes:
         if not valid(sh):
-            print(json.dumps({"shape": list(sh), "note": "not a valid GSS shape (schema.md Lemma 2)"}), flush=True)
+            print(json.dumps({"shape": list(sh), "note": "not a GSS shape (schema.md Lemma 2); run anyway"}), flush=True)
         for mode in a.modes.split(","):
             r = run(sh, mode, a.dimacs_dir)
             print(json.dumps({k: r[k] for k in r if k != "facets"}), flush=True)

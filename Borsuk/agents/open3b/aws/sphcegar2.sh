@@ -1,0 +1,1 @@
+for a in "12 0.999 20 40 1" "16 0.999 20 40 1" "12 0.99 20 40 1"; do echo "== $a"; /usr/bin/time -f "wall %e s, maxrss %M KB" $PY Borsuk/agents/open3b/cegar_sph.py $a 2>&1 | tail -8; done

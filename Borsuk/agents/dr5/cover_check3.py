@@ -10,9 +10,14 @@ from slicelib import PR, kk, NV, zi, Gmat
 from covlib import face_qp_exact as face_qp
 import os
 BAND = os.environ.get('DR5_BAND', 'A')
+H2 = Fr(1, 256)
 if BAND == 'A': LMIN = Fr(183, 2000); R0 = Fr(3, 8); R1 = Fr(759, 2000)
-else: LMIN = Fr(2, 27); R0 = Fr(50351, 135868) + Fr(1, 256); R1 = Fr(3, 8)
-LMAX = Fr(1, 4); D = Fr(qbuild.D_NUM, 2 ** qbuild.D_EXP); H2 = Fr(1, 256); SMAX = Fr(92, 100)
+elif BAND == 'B': LMIN = Fr(2, 27); R0 = Fr(50351, 135868) + Fr(1, 256); R1 = Fr(3, 8)
+elif BAND == 'C': LMIN = Fr(2, 27); R0 = Fr(3727, 10000); R1 = Fr(50351, 135868) + Fr(1, 256); H2 = Fr(9, 4096)    # band C, eta > 3/64
+elif BAND == 'D1': LMIN = Fr(55, 1000); R0 = Fr(3715, 10000); R1 = Fr(3727, 10000); H2 = Fr(37, 1000) ** 2
+else: raise ValueError(BAND)
+LMAX = Fr(1, 4) if BAND == 'A' else 1 - 2 * R0    # (V2) lam_a <= 1 - 2r: < 1/4 only for r > 3/8
+D = Fr(qbuild.D_NUM, 2 ** qbuild.D_EXP); SMAX = Fr(92, 100)
 MC = []   # McCormick descriptors (a, b, type) in row order
 for a in range(5):
     for b in range(5):
@@ -100,9 +105,21 @@ class ExactRelax:
         for k, v in e.items():
             if v != 0: lo, hi = box[k]; bnd += max(v * lo, v * hi)
         return bnd
-    def lp(s, c):
+    def lp(s, c, eps=1e-9):
+        """float LP on a slightly enlarged set (rhs + eps, bounds widened by eps): only proposes multipliers; the bound is verified
+        exactly on the true rows/box (any multipliers u >= 0 are valid), so degenerate slivers do not break the check."""
         A, b, Aeq, beq, bnds = s.floats()
-        return linprog(-np.array([float(t) for t in c]), A_ub=A, b_ub=b, A_eq=Aeq, b_eq=beq, bounds=bnds, method='highs')
+        bw = [(lo - eps, hi + eps) for lo, hi in bnds]
+        A2 = np.vstack([A, Aeq, -Aeq]); b2 = np.r_[b + eps, beq + eps, -beq + eps]
+        res = linprog(-np.array([float(t) for t in c]), A_ub=A2, b_ub=b2, bounds=bw, method='highs')
+        if res.status == 0:
+            y = -res.ineqlin.marginals; nA = len(A)
+            class R_: pass
+            out = R_(); out.status = 0; out.x = res.x; out.fun = res.fun
+            out.ineqlin = R_(); out.ineqlin.marginals = -y[:nA]
+            out.eqlin = R_(); out.eqlin.marginals = -(y[nA:nA + 6] - y[nA + 6:nA + 12])
+            return out
+        return res
     def empty_proof(s):
         """phase 1: max -t over {A v - t <= b, Aeq v - t <= beq, -Aeq v - t <= -beq, box, 0 <= t <= 10}; exact bound < 0 => empty."""
         A, b, Aeq, beq, bnds = s.floats()
@@ -128,7 +145,7 @@ class ExactRelax:
         for k_, (a, b) in enumerate(PR): Q[a, b] = Q[b, a] = q[k_]
         for m in range(5):
             T = [b for b in range(5) if b != m]; d2, mu = face_qp(Q[m, T], Q[np.ix_(T, T)])
-            if mu is None or float(s.ub[11 + m]) ** 2 * d2 >= 1 / 256 - 1e-12: continue
+            if mu is None or float(s.ub[11 + m]) ** 2 * d2 >= float(H2) - 1e-12: continue
             mq = [Fr(int(round(t * 2**20)), 2**20) for t in mu]; i = int(np.argmax(mu)); mq[i] += 1 - sum(mq)
             if min(mq) < 0: continue
             s.add_cut('eta', (m, mq)); added += 1
@@ -146,9 +163,10 @@ if __name__ == '__main__':
     QD = qbuild.build(T0s, T1s, G); C_int, _ = qbuild.int_dirs()
     BETA = [Fr(float(v)) for v in QD['b'][:len(C_int)]]; RHO = Fr(QD['bounds'][10][1])
     import os, pickle
-    PK = 'Borsuk/agents/dr5/out/boxes_exact_128%s.pkl' % ('' if BAND == 'A' else '_B')
+    PK = 'Borsuk/agents/dr5/out/boxes_exact_128%s.pkl' % ('' if BAND == 'A' else '_' + BAND)
     if os.path.exists(PK): boxes = pickle.load(open(PK, 'rb'))
     else:
+        assert BAND == 'A', 'bands B/C: box list = boxes_exact (LMAX 1/4) + mk_extra_boxes.py; build it first'
         from cover_check import boxes_exact
         boxes = boxes_exact(Fr(1, 128)); pickle.dump(boxes, open(PK, 'wb'))
     ONLY = None
@@ -163,7 +181,7 @@ if __name__ == '__main__':
             for sgn in (1, -1):
                 c = [0] * NV; c[k] = sgn; st, val = X.solve(c)
                 if st == 'empty': return 'empty', -1.0, len(X.cut_exact)
-                if st == 'fail': status = 'FAIL obbt'; break
+                if st == 'fail': continue          # OBBT is optional: keep the current bound
                 if sgn == 1: X.ub[k] = min(X.ub[k], Fr(math.ceil(val * 2**30), 2**30))
                 else: X.lb[k] = max(X.lb[k], Fr(math.floor(-val * 2**30), 2**30))
                 if X.lb[k] > X.ub[k]: return 'empty', -1.0, len(X.cut_exact)
@@ -234,6 +252,10 @@ if __name__ == '__main__':
                 if st == 'val' and val > RHO: status = 'FAIL rho'
                 if st == 'fail': status = 'FAIL lp'
             f.write(json.dumps({'i': bi, 'status': status, 'worst_slack': worst, 'ncuts': len(X.cut_exact), 't': round(time.time() - t0, 2)}) + '\n'); f.flush()
+
+
+
+
 
 
 

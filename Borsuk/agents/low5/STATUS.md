@@ -111,3 +111,153 @@ Update (date -u 13:05 UTC):
   power diagrams have < 5 % room on adversarial sets, fans ≈ 8 %.
 - NUMERICAL (powopt2): the ExPow-failing DR′ configurations at r = 0.3705/0.371 are covered by Lemma P instance (c) (my DRp region
   omitted (c) and the direct T4h′ cover); corrected region DRq running (aws/frontierDRq.jsonl, powadvq.jsonl).
+
+Update (date -u 13:20 UTC) — COMMON rule on estimates noted (pilots, measured triggers only). NOTE.md "Not pursued" will be replaced
+by measured pilots.
+- NUMERICAL (fanopt5.py, aws/fanopt.jsonl): best CONTACT-DETERMINED central fan for the outer body: nearreg030 (r = 3/10⁺) 0.9956
+  (apex o) / 0.9937 (free apex) — fans WORK there with ≈ 0.5 % where every power diagram fails (certified); bulk0333 1.0023 / 0.9987;
+  nearreg0333 1.0075 / 1.0028 — fail. So the brief's candidate 1 (central cones adapted to the contacts) survives near 3/10 with tiny
+  margin and dies by r ≈ 1/3 (near-regular); fan certificates need configurations with a larger fan value: adversary fanadv.py next.
+- NUMERICAL (powopt3, region DRq = deep rest below 3/8 outside every T4h′/Lemma P cover): best power diagram 1.031 and 1.012 at
+  r = 0.3705, 1.00016 at 0.371, ≤ 0.9995 at 0.372, ≤ 0.987 from 0.373. ExPow threshold inside the M5-style cover ≈ 0.372.
+  Certificates for the two r = 0.3705 configurations running (powcert3).
+- fan5L at ≈ 950 rounds: 0.875–0.900 (four configurations still climbing slowly); b0333 BLOCKED at 0.92 (610 points).
+- Prediction and stop trigger (before fanadv: 4 runs × 60 outer steps): P13 — the configuration adversary pushes the best
+  contact-determined fan to ≥ 1.02 at r ≈ 1/3 (70%); then a fan box-certificate pilot (apex o, O(4) via quaternion charts) is run and
+  its box count measured. Stop: 60 steps per run.
+
+Update (date -u 13:33 UTC):
+- CERTIFIED: PowAll now at twelve configurations (cert/powall_*.json, all VERIFIED): + near-regular r = 0.305, 0.31, 0.32, 0.345
+  and two deep-rest (DRq) configurations at r = 0.3705 (inside the M5-style cover's residual just above 77/208).
+- NUMERICAL (fanadv.py, running): contact-determined fans pushed to ≈ 1.009–1.012 at r ≈ 1/3 (fail), but only to 0.956–0.964 from
+  r = 0.36–0.37 starts: fans may be a contact-determined rule for the UPPER band where power diagrams fail (certified at 0.36, 0.37).
+- Prediction and stop trigger (before fanadv2: four starts at r = 0.345, 0.36, 0.371, 0.375 incl. light-contact frontier
+  configurations, 60 outer steps): P14 — best contact-determined fan stays ≤ 0.98 for r ≥ 0.36 and exceeds 1 at r = 0.345 (60%).
+  Stop: 60 steps per run.
+
+Update (date -u 13:47 UTC):
+- NUMERICAL, CAUTION: the multi-fan attacker (multifan.py) finds unit-or-longer pairs inside cones of fans whose fast estimate was
+  < 1 (e.g. pool fan 0.9857 at conf_fanadv0345 has a cone pair 1.015): fast fan estimates (4 random starts) are optimistic. fanadv's
+  F values (0.94–0.99 for r ≥ 0.36) are therefore NOT reliable; strong rechecks with fanopt5 (warm starts, final 24 starts × 30
+  iterations) running (fanopt2). Multi-fan rule: every 2- and 3-fan combination at conf_fanadv0345 (r = 0.345) and nearreg0333 is
+  jointly blocked by compatible pairs (τ = 1.008–1.047): "use whichever of 2–3 fixed fans works" fails there (numerical).
+- Fan certificate pilot (fancert5.py at conf_fanadv0345, apex o, all 64 charts): measured 13 boxes/s, 4,000 boxes → 1,988 leaves in
+  298 s, smallest half-width 1/64 so far, stack 88 (running).
+
+Update (date -u 14:12 UTC):
+- NUMERICAL (fanopt2: strong rechecks of contact-determined fans on fanadv's final configurations): best fan 0.948 (r = 0.375),
+  0.967 (0.371), 0.971 (0.37), 0.974 / 0.999 (0.36), 1.019 (0.345), 1.001 / 1.013 (1/3). Contact-determined central fans (rotation +
+  apex from the configuration) work numerically from r ≈ 0.36–0.37 (where every power diagram fails, certified at 0.36 and 0.37) and
+  fail at 0.345 and 1/3. P14 partly: > 1 at 0.345 ✓; ≤ 0.98 at 0.36 ✗ (0.999 at one configuration).
+- MEASURED (fanpilot.py, unbiased estimator E[1/leaf volume] over 100 uniform random rotations, aws/fanpilot.log): the fancert5 box
+  tree for "no central fan (apex o) splits Omega5" at r = 0.345 needs ≈ 2.4·10¹¹ leaves (median depth 31). At the measured 13 boxes/s
+  per process this is infeasible; per-chart runs stopped on this measured count (not on an estimate). A fan NOGO needs better bounds
+  (Taylor/second-order, S₅ symmetry) — not attempted.
+- Prediction and stop trigger (before fanadv3: contact-determined fan adversary at r = 0.30 (two starts), 0.305, 0.31, 0.315, 0.32;
+  60 outer steps, then strong rechecks): P15 — fans fail (> 1 after recheck) at every r ≥ 0.305 and work (< 1) only at r = 0.30
+  (55%). Stop: one pass + rechecks.
+
+Update (date -u 14:22 UTC):
+- Petersen 15-point set: reviewer GAPS (c > 0 needed; exact range r ≤ (37 − 3√65)/40 = 0.32033; converse of the Petersen
+  characterisation) — fixed in petersen15.py (assert c > 0; overlapping pairs checked at exactly 1/2; c = 0.6328 now FAILS) and NOTE.md.
+- NUMERICAL (midrad.py): the far-pair midpoint radius of Ω₅ equals the generic √(r − 1/4) for every configuration tested — Lemma A
+  gains nothing from the five contacts (as expected: two sphere points at distance 1 always exist in Ω₅).
+- NUMERICAL (colanat.py): an optimal 5-colouring (t = 0.88) of the 610-point fan-blocking set follows a Petersen list colouring of the
+  lens regions (lens (a,b) mostly coloured by a contact of the opposite face, Petersen-adjacent lenses apart), with some lens regions
+  split between two classes.
+- NUMERICAL (beta5.py, 1,605 boundary samples incl. lens circles): far graph of Ω₅ at conf_bulk0333 is 5-colourable at t = 0.95, 0.98, 1:
+  NON-CONVEX contact-determined partitions may exist where every convex one fails.
+- Prediction and stop trigger (before AWS beta5: N = 4,000–8,000 samples, four hard-core configurations, t ∈ [0.9, 1]): P16 — the far
+  graph stays 5-colourable at t = 0.95 for N = 8,000 at r ≈ 1/3 (60%), i.e. sampled β₅(Ω₅) < 0.95: the hard core may be handled by
+  contact-determined non-convex rules. Stop: one pass.
+
+Update (date -u 14:35 UTC): prediction and stop trigger before colcegar (CEGAR for a contact-determined NON-CONVEX cone partition of Ω₅
+— colour of x = colour of x/|x|; boundary far graph {|X(u) − X(v)| ≥ t} must be 5-coloured; nearest-sample colouring of 40,000 fresh
+test directions per round; four hard-core configurations, t = 0.97 and 1.0): P17 — at r ≈ 1/3 the sample far graph becomes UNSAT
+(no cone partition) before the test value drops below t, for t = 0.97 (65%) — then contact-determined cone partitions are dead too and
+the hard core is genuinely X-dependent; if instead the test value reaches < 1, the NOTE.md claim "X-dependent rules needed" must be
+withdrawn. Stop: UNSAT, no violation at 40,000 test directions, or 2,500 rounds.
+
+Update (≈15:03 UTC; the four stamps 15:10/15:20/15:30/15:45 were guessed ahead of the clock, corrected to ≈15:03/15:05/15:08/15:12):
+- NUMERICAL (fanopt3: strong rechecks, free apex, of fanadv3's adversarial configurations): best fan 0.992 / 0.994 (r = 0.30), 1.003
+  (0.305), 1.003 (0.31), 1.011 (0.315), 1.016 (0.32). Regular contacts (fanopt5 local): 0.9946 (r = 0.3001), 0.9979 (0.302), 1.0005
+  (0.305). P15 CONFIRMED: contact-determined fans fail from r ≈ 0.304; they work only on [3/10, ≈0.303] and again from ≈ 0.36.
+- MEASURED (colcegar, non-convex cone partitions): no convergence — after 300–360 rounds (n ≈ 20,000–23,000 samples) test values
+  1.000–1.030 with ≈ 2,800 violations per 40,000 test directions, SAT still satisfiable. Stopped on measured memory (11–14 GB per
+  process, host free memory down to 12 GB). P17 inconclusive (neither UNSAT nor convergence). beta5 (random samples, no CEGAR): far graph
+  UNSAT at t = 0.93 and SAT at 0.95 (n = 4,000–8,500, r = 1/3, 0.345, 3/10⁺) — the sampled threshold rises with n; P16 not decisive.
+- Next (prediction before compute): "rotating-pair" fan certificate. For each rotation Q, test fixed direction pairs (s, t) inside the
+  reference cone a, rotated with the fan — they stay inside cone a of fan Q, so no robust-in-box condition is needed and the margin is
+  h_D(Q) − 1 instead of the cone-boundary margin. P18 — at r = 0.32 and 0.345, min over Q of h_D (D = the 15 Petersen midpoint pairs,
+  pushed into the cone interior) exceeds 1.003 (55%). Stop: one minimisation per configuration (20,000 random Q + 20 local refinements).
+
+Update (≈15:05 UTC): P18 FALSIFIED — rotating Petersen midpoint pairs give min_Q h = 0.907 (r = 0.345) and 0.924 (r = 0.32);
+a 165-point grid per cone 0.997 (fan value ≈ 1.02): far pairs of cut cones move with Q. Exact fan NOGO dropped on measured counts
+(fanpilot 2.4·10¹¹ leaves; rotating-pair margin ≈ 2 % ⇒ ≈ 10¹² boxes of radius 0.01). NOTE.md updated (fan window [3/10, ≈0.303],
+hard core [≈0.304, 0.36], non-convex cone partitions undecided).
+
+Update (≈15:08 UTC): decision test for the X-dependent fan family at the Open5 hard core (does the CF decision threshold 0.95
+transfer to five contacts?). fanW: fan CEGAR at T = 0.95 warm-started from the 610-point set that blocks fans at 0.92 (bulk, r = 1/3,
+two seeds), from the 1,300-point nr0333 set, cold at the fan-adversarial configurations r = 0.345 and 0.32; T = 0.97 from the 610 set.
+P19 — at least one T = 0.95 run gets BLOCKED within 3,000 rounds (35%); if none, X-dependent fans keep ≥ 5 % room at the hard core
+(numerical). Stop: BLOCKED, 3,000 rounds, or measured RSS > 3 GB per process.
+
+Update (≈15:12 UTC): new contact-determined family not yet tested — GENERAL 5-cell power diagrams (cells argmax of 5 affine
+functionals <x, v_a> + c_a: free sites, i.e. simplex fans with IRREGULAR directions and any apex; contains PowAll's family and the
+regular fans). Pilot genpow.py at conf_bulk0333 (r = 1/3): 0.99865 from the contact-cell start in 600 evaluations (regular fans with free
+apex: 0.99873 there, so no gain at this configuration). P20 — at the fan-adversarial configurations (regular fans 1.003–1.019, r =
+0.31–0.345) general power diagrams reach < 1 at ≥ 3 of 6 (40%). Stop: 5 starts × 1,500 evaluations per configuration.
+
+Update (date -u 15:24 UTC):
+- NUMERICAL (genpow.py, general 5-cell power diagrams, 5 starts × 1,500 Nelder–Mead evaluations, starts: contact cells, farthest-contact
+  fan, random fans): 1.032 (r = 0.345), 1.023 / 1.034 (1/3), 1.005 (0.32), 1.014 (0.315), 1.011 (regular 0.31) — none < 1; P20
+  falsified as run, but the 20-dimensional search is weak (it misses regular fans that are better at 3 configurations).
+- Prediction before genpow2 (start AT the best regular fan, 4 × 3,000 evaluations inside the general family, six fan-adversarial
+  configurations r = 0.31–0.345): P21 — the general family improves the best fan by ≥ 0.01 at ≥ 3 configurations and reaches < 1 at
+  ≥ 2 (40%). Stop: one pass.
+
+Update (date -u 15:33 UTC):
+- NUMERICAL (genpow2, general power diagrams started at the best regular fan): 1/3 near-regular 1.00068 → 0.99841; 1/3 bulk 1.01292 →
+  1.00513; 0.345: 1.01917 → 1.00801; 0.31: 1.00282 → 1.00269 (two runs pending). Irregular simplex directions + any apex gain ≤ 0.011:
+  the contact-determined convex obstruction persists for general power diagrams (numerical).
+- Coordination: dr5's Band D (77/208 < r < 0.3727) is parked for lack of a rule; there ExPow is CERTIFIED false (powall_drq03705*.json:
+  any weights, two DRq configurations at r = 0.3705) while contact-determined regular fans give 0.967–0.971 at r = 0.37–0.371 (fan-
+  adversarial starts). Prediction before fanadvD (fan adversary constrained to DRq, FANADV_REGION=DRq, r = 0.3705 / 0.371 / 0.372, six
+  starts from the worst ExPow configurations, 60 steps, then strong rechecks): P22 — max over DRq of the best fan ≤ 0.985 at all three r
+  (55%), i.e. fans are a candidate rule for Band D with ≥ 1.5 % margin. Stop: one pass + rechecks.
+
+Update (date -u 15:43 UTC):
+- genpow2 final: 0.315: 1.01069 → 1.01063; 0.32: 1.01573 → 1.01573. P21 FALSIFIED (gain ≥ 0.01 at 1 of 6, < 1 at 1 of 6).
+- NUMERICAL (fanadvD, fan adversary inside DRq, fast values): r = 0.3705: 1.006 (d = 0.024) and 0.950; 0.371: 0.958, 0.945; 0.372: 0.957,
+  0.934. P22 FALSIFIED at r = 0.3705 — but the failing configuration is light (d = 0.024 < δ₀(0.97) = 0.0412: SNAP's side).
+- Prediction before fanadvD2 (same adversary with d ≥ 0.0412, r = 0.3703 / 0.3705 / 0.371) + strong rechecks of fanadvD's finals:
+  P23 — on fat DRq (d ≥ 0.0412) the best fan stays ≤ 0.98 (60%): then Band D = SNAP (d < δ₀) + contact-determined fans (d ≥ δ₀),
+  numerically. Stop: one pass + rechecks.
+
+Update (date -u 16:03 UTC):
+- NUMERICAL (strong rechecks of fanadvD finals, free apex): r = 0.3705, d = 0.024: 1.031 (fans FAIL); 0.371: 0.963; 0.372: 0.960.
+  fanadvD2 (DRq, d ≥ 0.0412): 0.946 (r = 0.3703), 0.938 (0.3705), 0.945 (0.371). P23 holds so far (adversary local; few starts).
+  Reading: dr5's Band D splits into a light part (d small: power diagrams CERTIFIED false, fans 1.031) — SNAP's side, needs an Open4
+  margin 𝒯 ≤ 1 − ε*(d) at r′ ≈ 0.37 (T4's cap rule gives only 0.988–0.990, too weak for d = 0.024) — and a fat part (d ≥ 0.0412) where
+  contact-determined fans give 0.94–0.96.
+- Prediction before drqscan (Metropolis walk over fat DRq, d ≥ 0.0412, r = 0.3703–0.3725, 100 fast fan evaluations each): P24 — worst
+  fast value ≤ 0.98 at every r (65%). Stop: one pass; worst three per r get strong rechecks.
+
+Update (date -u 16:17 UTC):
+- NUMERICAL (drqscan: Metropolis walk over fat DRq, d ≥ 0.0412, 100 samples per r, best fan with light search): worst 0.967 (r = 0.3703),
+  0.953 (0.3705), 0.962 (0.371), 0.974 (0.3715), 0.962 (0.372). P24 HOLDS (≤ 0.98 at every r; the 0.3725 start was outside DRq).
+- NUMERICAL (alignscan.py: EXPLICIT rule F_al = regular simplex fan, apex o, Procrustes-aligned u_a → p_a/|p_a|; hill climb maximising
+  it over DRq with d ≥ d0, strong recheck): r = 0.3705: 0.989 (d0 = 0.03), 0.986 (0.035), 0.983 (0.0412), 0.977 (0.05), 0.973 (0.06);
+  r = 0.3703: 0.973, 0.970, 0.969, 0.966; r = 0.371: 0.967 and r = 0.372: 0.976 (d0 = 0.0412). Maxima sit on d = d0 with λ_min ≈ 0.05–0.10.
+  F_al fails on the light configuration (1.049 at d = 0.024) and at r = 1/3 (1.027 bulk, 1.045 near-regular).
+- Band D picture (numerical): fat part d ≥ 0.03 — explicit fan F_al ≤ 0.989, optimised fans ≤ 0.974; light part d < 0.03 — SNAP with a
+  four-contact margin 𝒯₄ ≤ 1 − ε*(0.03) = 0.9785 at r′ ∈ [0.3693, 0.3727] (T4's cap rule is ≈ 0.99 there: insufficient).
+  F_al is nonlinear in the contacts (polar factor), so dr5's LP machinery (cells linear in p) does not apply as is.
+- fanW (T = 0.95) after ≈ 650 rounds (b0333 warm) / 1,600–1,800 (cold): best fans 0.906–0.909 / 0.846–0.867, not blocked.
+
+Update (date -u 16:19 UTC): next — the ANY-SHAPE contact-determined obstruction (crux3's band method, B95 for four contacts):
+by the band fact a fixed rule on Ω₅ has margin η on all admissible sets iff no monochromatic pair at distance in [1 − η, 1]; an UNSAT
+band graph on exact points (+ DRAT) would certify "no contact-determined rule of any shape has margin ≥ η" at that configuration
+(covers the non-convex rules colcegar could not decide). Pilot: 2,000 sphere points at bulk0333: SAT at [0.95, 1], [0.97, 1], [0.99, 1].
+P25 — with 8,000–14,000 sphere(+ray) samples the band graph [0.95, 1] at r = 1/3 becomes UNSAT (50%). Stop: one pass; measured memory
+> 8 GB per process kills.

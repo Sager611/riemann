@@ -1,0 +1,6 @@
+confs/conf_fa_0.3450_fr_0.345_0.06.json 4 1500 1
+confs/conf_fa_0.3333_conf_bulk0333.json 4 1500 2
+confs/conf_fa_0.3333_conf_nearreg0333.json 4 1500 3
+confs/conf_fa3_fr_0.32_0.12.json 4 1500 4
+confs/conf_fa3_fr_0.315_0.11.json 4 1500 5
+confs/reg_0.31.json 4 1500 6

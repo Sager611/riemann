@@ -1,0 +1,23 @@
+== 12 0.999 20 40 1
+boxes 7328 (m=12) r_max 8.21 thT 119.80; candidate pairs 5537943; 3.0s
+20 random fans added; vars 117249; 10.9s
+iter 0: fake set 1453 boxes; best escape fan box-badness 122.90 deg (need < 119.80); fans 20; lazy 3114436; 24.0s
+BOX-LEVEL OBSTRUCTION (no fan escapes at this resolution) -> refine
+end 24.036092042922974
+wall 24.62 s, maxrss 1356716 KB
+== 16 0.999 20 40 1
+boxes 16072 (m=16) r_max 6.18 thT 119.80; candidate pairs 20268755; 12.3s
+20 random fans added; vars 217981; 35.7s
+iter 0: fake set 3006 boxes; best escape fan box-badness 116.13 deg (need < 119.80); fans 20; lazy 18113648; 118.7s
+iter 1: fake set 1190 boxes; best escape fan box-badness 116.53 deg (need < 119.80); fans 21; lazy 18113648; 125.0s
+iter 2: fake set 1307 boxes; best escape fan box-badness 120.68 deg (need < 119.80); fans 22; lazy 18113648; 132.6s
+BOX-LEVEL OBSTRUCTION (no fan escapes at this resolution) -> refine
+end 132.55143547058105
+wall 133.53 s, maxrss 5018220 KB
+== 12 0.99 20 40 1
+boxes 7328 (m=12) r_max 8.21 thT 118.04; candidate pairs 5994247; 2.9s
+20 random fans added; vars 122410; 10.7s
+iter 0: fake set 1453 boxes; best escape fan box-badness 122.90 deg (need < 118.04); fans 20; lazy 3114436; 22.6s
+BOX-LEVEL OBSTRUCTION (no fan escapes at this resolution) -> refine
+end 22.56390118598938
+wall 23.13 s, maxrss 1420496 KB

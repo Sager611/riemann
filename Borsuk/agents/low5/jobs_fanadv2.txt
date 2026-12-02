@@ -1,0 +1,4 @@
+confs/fr_0.345_0.06.json 60 11
+confs/fr_0.36_0.06.json 60 12
+confs/drq_0.371_1.json 60 13
+confs/fr_0.375_0.06.json 60 14

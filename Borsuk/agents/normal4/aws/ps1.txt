@@ -1,0 +1,16 @@
+872538 18:14 xang.py sets/d3b_sub600.npy 60
+872542 18:14 xang.py sets/lemmaX435.npy 60
+876292 9:14 xadv.py  
+876294 9:17 xadv.py  
+876302 9:15 xadv.py  
+878343 4:46 xadv.py  
+878345 4:44 xadv.py  
+878347 4:46 xadv.py  
+878349 4:46 xadv.py  
+880314 0:15 xadv.py  
+880316 0:16 xadv.py  
+880318 0:16 xadv.py  
+880320 0:15 xadv.py  
+880500 0:00 86400 bash Borsuk/agents/normal4/aws/ps1.sh
+880501 0:00 Borsuk/agents/normal4/aws/ps1.sh  
+ 13:48:27 up 18:40,  0 users,  load average: 70.19, 64.21, 57.31

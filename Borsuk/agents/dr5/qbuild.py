@@ -4,9 +4,9 @@ sum s >= D (as -sum s <= -D), bounds: s_01 in [T0, T1], 0 <= s_k <= 0.92 (k >= 1
 import numpy as np, os
 from fractions import Fraction as Fr
 BAND = os.environ.get('DR5_BAND', 'A')
-RLO_EXACT = Fr(3, 8) if BAND == 'A' else Fr(50351, 135868) + Fr(1, 256)
+RLO_EXACT = {'A': Fr(3, 8), 'B': Fr(50351, 135868) + Fr(1, 256), 'C': Fr(3727, 10000), 'D1': Fr(3715, 10000)}[BAND]
 def rlo_dyadic(): return float(np.floor(float(RLO_EXACT) * 2**30) / 2**30) if BAND != 'A' else 0.375
-D_NUM, D_EXP = 813717991676, 40
+D_NUM, D_EXP = int(os.environ.get('DR5_DNUM', '813717991676')), 40    # DR5_DNUM=813717991675: D'' <= 205/277 (lean4's P7Pow_3795 constant)
 def int_dirs():
     E = np.eye(10, dtype=np.int64); C = [E[k] for k in range(10)]; nrm = [1.0] * 10
     for k in range(1, 10): C.append(E[0] + E[k]); nrm.append(np.sqrt(2)); C.append(E[k] - E[0]); nrm.append(np.sqrt(2))
@@ -25,5 +25,8 @@ def build(T0, T1, agg, margin=1e-5):
     rho = float(up(float(agg['rmax']) + 1e-6))
     bounds = [(float(T0), float(T1))] + [(0.0, 0.92)] * 9 + [(rlo_dyadic(), rho)]
     return {'A': np.array(A), 'b': np.array(bb), 'bounds': bounds, 'slice': (float(T0), float(T1))}
+
+
+
 
 

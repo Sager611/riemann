@@ -1,0 +1,1 @@
+cd Borsuk/agents/normal4 && cp Borsuk_n4_fpn_*_W*.npy aws/ 2>/dev/null; ls Borsuk_n4_fpn_* > aws/cp1.txt 2>&1

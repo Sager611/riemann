@@ -1,0 +1,1 @@
+{"shape": [0, 2, 3, 4], "m": 13, "d": 12, "mode": "T", "C_levels": [3, 4], "S_levels": [], "X_levels": [], "T3_levels": [4], "T4_levels": [], "vars": 3334372, "clauses": 15121657, "time_s": 784.71, "result": "UNSAT"}

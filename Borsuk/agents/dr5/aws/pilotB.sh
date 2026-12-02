@@ -1,0 +1,1 @@
+export CELLDIAM=Borsuk/agents/dr5/bin/celldiam_linux OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; printf '%s\n' '0 0.26' '0.26 0.3' '0.3 0.34' '0.34 0.38' '0.38 0.42' '0.42 0.46' '0.46 0.5' '0.5 0.54' '0.54 0.58' '0.58 0.62' '0.62 0.66' '0.66 0.7' '0.7 0.74' '0.74 0.78' '0.78 0.92' | xargs -P 15 -L 1 bash Borsuk/agents/dr5/slice_pilotB.sh; echo ALLDONE

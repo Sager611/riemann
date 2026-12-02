@@ -1,0 +1,5 @@
+{"set": "sets/f1_s103_bandunsat_0.98.npy", "n": 2203, "eps": 1.6, "band_lo": 0.97208, "band_pairs": 113893, "aligned_edges": 89523, "sat": true, "sec": 47.3}
+{"set": "sets/f1_s103_bandunsat_0.98.npy", "n": 2203, "eps": 2.3, "band_lo": 0.95986, "band_pairs": 164222, "aligned_edges": 126667, "sat": false, "sec": 231.6}
+{"set": "sets/f1_s103_bandunsat_0.98.npy", "n": 2203, "eps": 3.0, "band_lo": 0.94765, "band_pairs": 214722, "aligned_edges": 163239, "sat": false, "sec": 257.2}
+{"set": "sets/f1_s103_bandunsat_0.98.npy", "n": 2203, "eps": 4.0, "band_lo": 0.9302, "band_pairs": 287703, "aligned_edges": 214172, "sat": false, "sec": 260.2}
+{"set": "sets/f1_s103_bandunsat_0.98.npy", "n": 2203, "eps": 6.0, "band_lo": 0.89533, "band_pairs": 432719, "aligned_edges": 314184, "sat": false, "sec": 263.0}

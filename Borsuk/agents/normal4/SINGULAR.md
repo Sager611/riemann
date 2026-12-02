@@ -3,7 +3,7 @@
 Status: §§1–6 PROVED — fresh reviewers: review_singular_1.md (GAP as written: compactness in NM(c), conditional remark, completion
 qualifier, unit-distance convention; all repaired), review_singular_2.md (all theorem proofs stand; Summary item 3 overstated QN — repaired),
 review_singular_3.md (UM-NC, Lemma FP, E1 U-fit, K6 bound: COMPLETE, two wording fixes applied), review_singular_4.md (Theorem FPN:
-NO GAPS, one remark repaired), review_singular_5.md (Lemma NB: NO GAPS).
+NO GAPS, one remark repaired), review_singular_5.md (Lemma NB: NO GAPS), review_singular_6.md (FPN*: one wording fix).
 §7 NUMERICAL.
 
 Labels: PROVED (proof here), NUMERICAL. Setting: K ⊂ ℝⁿ (n ≥ 2) of constant width 1, S = S^{n−1}, support map x : S → ∂K,
@@ -229,7 +229,8 @@ Saturated completions (AWS sat1, saturate.py + xang.py with sampled-cell screeni
 **Conjecture NM3_sat(ε₀, η₀):** every η₀-saturated finite crux set has a 5-colouring whose classes have ε₀-separated pessimistic cells.
 For any ε₀, η₀ > 0 it implies Open3 at r = 1/3 (Theorem NFR). NUMERICAL: every saturated set tested has margin ≥ 45.2°; the sparse K6
 lows (≈ 31°) disappear on saturation (+18–22°). Dense trend (tstar15 completions): η = 0.25 / 0.18 / 0.12 / 0.09 → 45.25° / 45.25° / 46.58° (996 points, 227 active) / 47.58° (2,919 points,
-426 active): the margin rises toward α = 48.19° as the set approaches a body. Caveat: at η = 0.25–0.18 the active cells (44–139) leave most of S³ uncovered, so these
+426 active): the margin rises toward α = 48.19° as the set approaches a body. K6-start completions: η = 0.25 / 0.18 / 0.12 / 0.09 →
+48.96° / 49.55° / 52.17° / 52.21° (3,020 points, 583 active); E1 nets: 163 points 55.83°, 643 points (483 active) 55.87°. Caveat: at η = 0.25–0.18 the active cells (44–139) leave most of S³ uncovered, so these
 margins exceed the smooth-body value α = 48.19° of the simplex tuple; as η → 0 the cells of nets of a body K tend to cover S³ and the margin
 tends to ε(K) (≤ the best separation of a closed 5-cover of S³). The dense limit is the real test (runs at η = 0.12 and denser nets: STATUS).
 **Conjecture NM3(ε₀) (open; for any ε₀ > 0 it implies Open3 at r = 1/3 by NFR):** every finite crux set has a 5-colouring whose classes have pessimistic cells
@@ -257,7 +258,8 @@ Review: review_singular_4.md (FPN NO GAPS; (iii) repaired; at r = 1/3 one refere
 **Theorem FPN* (refinement) — PROVED.** In Theorem FPN it suffices that c is proper on G*_ε := {y ~ z in G_ε : |y − z| ≥ 1 − 2 sin(ε/2)}.
 Proof. If u ∈ N_K(y), w ∈ N_K(z), ∠(u, −w) < ε, then |u + w| < 2 sin(ε/2) and, by L1, |y − z + w| = |x(u) − x(−w)| ≤ |u + w|, so
 |y − z| ≥ 1 − |u + w| > 1 − 2 sin(ε/2): the offending pair is an edge of G*_ε. ∎
-So FPN*(ε) is the ALIGNED relaxation of crux's Lemma B: a closed 5-partition of Ω₃ (or Ω₃^fr) with no same-part pair in [1 − δ, 1] is
+So FPN*(ε) is the ALIGNED relaxation of crux's Lemma B: a closed 5-cover of Ω₃ (or Ω₃^fr; each point given any covering index) with no
+same-part pair in [1 − δ, 1] is
 G*_ε-proper whenever 2 sin(ε/2) ≤ δ, but FPN* forbids only the band pairs whose pair-lenses are ε-close to antipodal. Since Ω₃^fr ⊂ Ω₃
 shrinks every pair-lens, a colouring proper for the Ω₃-graph is proper for the frame graph; crux's frame (half-spaces |x₃| ≤ ½, x₄ ≤ ½) is WLOG
 for bodies. (fixed_test.py's FRAME=1 uses balls B̄(±e₃/2, 1), B̄(−e₄/2, 1) instead — not WLOG; all claims below use FRAME=0.)
@@ -274,7 +276,10 @@ to the whole configuration), so every FF certificate at T = 1 − 2 sin(ε/2) is
 NUMERICAL (fpnstar.py, lensconf_p.c with PBAND, superset test, no frame; pval.py: C vs Python edge sets agree up to tangencies):
 the two CERTIFIED band barriers are FPN*-5-colourable at their band widths — crux's 2,203-point set (band [0.9799, 1] not 5-colourable,
 DRAT) at ε = 1.146° (= band [0.98, 1]; 64,975 aligned edges of 81,759 band pairs), and cex4's 392-point set (band [0.95, 1], DRAT) at
-ε = 2.3° and 2.87° (= band [0.95, 1]; 6,336 aligned edges of 8,017). So Lemma B is dead for widths ≥ 0.0201 but its aligned relaxation is not.
+ε = 2.3°, 2.87° and 4° (band [0.93, 1]; 8,057 aligned edges of 10,583); superset test UNSAT (inconclusive) at 6° (392-point set) and
+at 2.3° (2,203-point set) — but with SLSQP angles (pang.py, PBAND) the 2,203-point set is 5-colourable at 2.3° = band [0.96, 1]
+(38,815 exact conflicts, 74,595 aligned pairs below 2.3°). So Lemma B is dead for widths ≥ 0.0201, while its aligned relaxation survives
+on the same certified set up to width ≥ 0.040 (and ≥ 0.07 on cex4's set).
 CEGAR tests: G_ε without band cut (P-FPN) and G*_ε (P-FPN*), STATUS.md.
 **On the circumsphere G_ε is a thin band — PROVED.** For |y| = |z| = R: L_z(y) ⊂ cap(ŷ, 30°) and L_y(z) ⊂ cap(ẑ, 30°) (circumball row), so an
 ε-conflict needs ∠(ŷ, ẑ) ≥ 120° − ε, i.e. |y − z| ≥ 2R sin(60° − ε/2) (0.9898 at ε = 2°), and an exact conflict needs |y − z| = 1. So on spherical

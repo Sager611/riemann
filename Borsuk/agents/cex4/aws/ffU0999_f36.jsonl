@@ -1,0 +1,3 @@
+{"start": true, "family": 36, "T": 0.999, "rho": 0.5167, "cand_min": 252, "sec": 30.0}
+{"rnd": 0, "family": 36, "blocking": "UNSAT among candidates", "lazy": 21175585, "sec": 1017.5}
+{"end": true, "family": 36, "sec": 1017.5}

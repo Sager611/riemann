@@ -1,0 +1,1 @@
+{"M": 16, "T": 0.99, "rho": 0.5067, "cands": [1231, 1326, 730, 1085, 1136], "conflict_clauses": 117354003, "sat": true, "sec_sat": 339.9, "repair_penalty": 3.0002999955591076e-14, "verified_blocking": true, "maxd": 1.0, "sec": 340.1}

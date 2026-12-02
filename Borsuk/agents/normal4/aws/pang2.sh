@@ -1,0 +1,1 @@
+cd Borsuk/agents/normal4 && cp Borsuk_n4_fpn_*_W*.npy aws/ && for s in 53 54; do (FRAME=0 LENSCONF=aws/lensconf_p OUT=aws/pang_e2_s$s $PY pang.py aws/Borsuk_n4_fpn_e2_s${s}_W_unsat.npy 2 > aws/pang_e2_s$s.out 2>&1 &); done; sleep 1; echo ok

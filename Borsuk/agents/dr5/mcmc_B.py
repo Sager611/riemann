@@ -5,6 +5,7 @@ import sys, glob, json, numpy as np
 sys.path.insert(0, 'Borsuk/agents/dr5')
 from dr5lib import *
 seed, NSTEP, OUT, RLO = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3], float(sys.argv[4])
+RHI = float(sys.argv[5]) if len(sys.argv) > 5 else 3/8
 rng = np.random.default_rng(seed); C77 = 77 / 208
 def lamstar(r):
     c = C77; A = c; B = 2 * r - 2 * c; Cc = c - r; disc = B * B - 4 * A * Cc
@@ -13,9 +14,10 @@ def lamstar(r):
     return min(2 / 27, L)
 def Hm(r):
     a = min(41 / 1024, np.sqrt(max(r - 50463 / 136316, 0))); b = min(1 / 16, np.sqrt(max(r - 50351 / 135868, 0)))
-    return max(a, b)
+    c = min(3 / 64, np.sqrt(max(r - 25251 / 68236, 0))); d = min(9 / 128, np.sqrt(max(r - 25105 / 67652, 0)))
+    return max(a, b, c, d)
 def ok(P, r):
-    if not (max(RLO, C77) < r <= 3/8): return False, None
+    if not (max(RLO, C77) < r <= RHI): return False, None
     D = np.sum((P[:, None] - P[None])**2, 2)
     if D.max() > 1 + 1e-9: return False, None
     try: lam = lam_of(P)
@@ -31,7 +33,7 @@ d = np.load('Borsuk/agents/dr5/out/mc1.npz')
 for f in sorted(glob.glob('Borsuk/agents/p7cert/aws/t5*/*.json')):
     J = json.load(open(f)); z = np.array(J['z']); P = z[:20].reshape(5, 4); r = float(np.mean(np.sum(P**2, 1)))
     P = np.sqrt(r) * P / np.linalg.norm(P, axis=1)[:, None]
-    for target in (0.3745, 0.374, 0.373):
+    for target in (0.3745, 0.374, 0.373, 0.3735, 0.3728, 0.3722, 0.3715, 0.371):
         al = np.sqrt(target / r); Q = al * P
         good, _ = ok(Q, target)
         if good: starts.append((Q, target))
@@ -52,4 +54,6 @@ for it in range(NSTEP):
         elif rate < 0.15: sig *= 0.7
         if rng.uniform() < 0.05: P, r = starts[rng.integers(len(starts))]
 np.savez(OUT, R=np.array(recs)); print('acc', acc, 'recs', len(recs), 'sig', sig)
+
+
 

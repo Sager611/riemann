@@ -1,0 +1,37 @@
+boxes 29968 (m=20) r_max 4.95 thT 119.80; candidate pairs 56667887; 42.4s
+20 random fans added; vars 359687; 109.4s
+iter 0: fake set 8298 boxes; best escape fan box-badness 118.36 deg (need < 119.80); fans 20; lazy 70081476; 2242.5s
+iter 1: fake set 1356 boxes; best escape fan box-badness 104.62 deg (need < 119.80); fans 21; lazy 70081476; 2287.9s
+iter 2: fake set 1897 boxes; best escape fan box-badness 112.34 deg (need < 119.80); fans 22; lazy 70081476; 2393.6s
+iter 3: fake set 1539 boxes; best escape fan box-badness 95.18 deg (need < 119.80); fans 23; lazy 70081476; 2451.9s
+iter 4: fake set 3057 boxes; best escape fan box-badness 117.64 deg (need < 119.80); fans 24; lazy 70081476; 2733.0s
+iter 5: fake set 1877 boxes; best escape fan box-badness 106.15 deg (need < 119.80); fans 25; lazy 70081476; 2805.8s
+iter 6: fake set 1936 boxes; best escape fan box-badness 115.21 deg (need < 119.80); fans 26; lazy 70081476; 2879.3s
+iter 7: fake set 3710 boxes; best escape fan box-badness 104.17 deg (need < 119.80); fans 27; lazy 70081476; 3265.1s
+iter 8: fake set 3888 boxes; best escape fan box-badness 104.34 deg (need < 119.80); fans 28; lazy 70081476; 3625.9s
+iter 9: fake set 3170 boxes; best escape fan box-badness 101.90 deg (need < 119.80); fans 29; lazy 70081476; 3872.8s
+iter 10: fake set 2792 boxes; best escape fan box-badness 110.58 deg (need < 119.80); fans 30; lazy 70081476; 4074.1s
+iter 11: fake set 1386 boxes; best escape fan box-badness 95.58 deg (need < 119.80); fans 31; lazy 70081476; 4108.7s
+iter 12: fake set 3121 boxes; best escape fan box-badness 113.25 deg (need < 119.80); fans 32; lazy 70081476; 4364.9s
+iter 13: fake set 1614 boxes; best escape fan box-badness 96.78 deg (need < 119.80); fans 33; lazy 70081476; 4413.5s
+iter 14: fake set 1809 boxes; best escape fan box-badness 101.80 deg (need < 119.80); fans 34; lazy 70081476; 4472.0s
+iter 15: fake set 1981 boxes; best escape fan box-badness 104.34 deg (need < 119.80); fans 35; lazy 70081476; 4540.8s
+iter 16: fake set 2625 boxes; best escape fan box-badness 106.88 deg (need < 119.80); fans 36; lazy 70081476; 4717.8s
+iter 17: fake set 3600 boxes; best escape fan box-badness 108.73 deg (need < 119.80); fans 37; lazy 70081476; 5040.2s
+iter 18: fake set 3787 boxes; best escape fan box-badness 115.10 deg (need < 119.80); fans 38; lazy 70081476; 5366.8s
+iter 19: fake set 1883 boxes; best escape fan box-badness 114.63 deg (need < 119.80); fans 39; lazy 70081476; 5422.2s
+iter 20: fake set 2774 boxes; best escape fan box-badness 113.36 deg (need < 119.80); fans 40; lazy 70081476; 5601.6s
+iter 21: fake set 1792 boxes; best escape fan box-badness 110.59 deg (need < 119.80); fans 41; lazy 70081476; 5660.2s
+iter 22: fake set 1838 boxes; best escape fan box-badness 105.69 deg (need < 119.80); fans 42; lazy 70081476; 5717.0s
+iter 23: fake set 1289 boxes; best escape fan box-badness 106.85 deg (need < 119.80); fans 43; lazy 70081476; 5745.4s
+iter 24: fake set 1450 boxes; best escape fan box-badness 107.88 deg (need < 119.80); fans 44; lazy 70081476; 5779.8s
+iter 25: fake set 4012 boxes; best escape fan box-badness 114.63 deg (need < 119.80); fans 45; lazy 70081476; 6172.1s
+iter 26: fake set 1311 boxes; best escape fan box-badness 98.91 deg (need < 119.80); fans 46; lazy 70081476; 6204.5s
+iter 27: fake set 1715 boxes; best escape fan box-badness 101.39 deg (need < 119.80); fans 47; lazy 70081476; 6258.5s
+iter 28: fake set 1504 boxes; best escape fan box-badness 107.18 deg (need < 119.80); fans 48; lazy 70081476; 6300.4s
+iter 29: fake set 3487 boxes; best escape fan box-badness 109.04 deg (need < 119.80); fans 49; lazy 70081476; 6602.7s
+iter 30: fake set 2922 boxes; best escape fan box-badness 113.55 deg (need < 119.80); fans 50; lazy 70081476; 6815.8s
+iter 31: fake set 857 boxes; best escape fan box-badness 96.97 deg (need < 119.80); fans 51; lazy 70081476; 6830.2s
+iter 32: fake set 3540 boxes; best escape fan box-badness 112.79 deg (need < 119.80); fans 52; lazy 70081476; 7148.2s
+iter 33: fake set 2027 boxes; best escape fan box-badness 106.92 deg (need < 119.80); fans 53; lazy 70081476; 7235.6s
+iter 34: fake set 2910 boxes; best escape fan box-badness 112.71 deg (need < 119.80); fans 54; lazy 70081476; 7457.2s

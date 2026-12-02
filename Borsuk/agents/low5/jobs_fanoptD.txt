@@ -1,0 +1,3 @@
+confs/conf_faD_drq_0.3705_0.json 1 3000 12 7
+confs/conf_faD_drq_0.371_0.json 1 3000 12 7
+confs/conf_faD_drq_0.372_1.json 1 3000 12 7

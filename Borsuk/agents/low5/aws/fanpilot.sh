@@ -1,0 +1,1 @@
+cd Borsuk/agents/low5 && gcc -O2 -shared -fPIC -o bin/libfastdiam.so fastdiam.c -lm; OMP_NUM_THREADS=1 $PY fanpilot.py conf_fanadv0345.json 300 5 > aws/fanpilot.log 2>&1

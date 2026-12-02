@@ -2,7 +2,7 @@ import numpy as np, sys
 from scipy.optimize import minimize
 from scipy.linalg import expm
 X = np.load(sys.argv[1]); rng = np.random.default_rng(1)
-E5 = np.eye(5) - 0.2; U, S_, Vt = np.linalg.svd(E5); V5 = U[:, :4] * S_[:4]; V5 /= np.linalg.norm(V5, axis=1, keepdims=True)
+s5_ = np.sqrt(5); V5 = np.vstack([s5_ / 2 * np.eye(4) + (1 - s5_) / 8, -0.5 * np.ones((1, 4))])   # closed-form regular simplex (machine independent)
 iu = np.triu_indices(4, 1)
 def mat(p): A = np.zeros((4, 4)); A[iu] = p[:6]; A = A - A.T; return expm(A)
 n2 = (X * X).sum(1); D = np.sqrt(np.maximum(n2[:, None] + n2[None] - 2 * X @ X.T, 0))

@@ -17,7 +17,7 @@ for f in sys.argv[2:]:
     if len(X) > 2000: X = np.vstack([X[:3], X[3:][rng.choice(len(X) - 3, 2000, replace=False)]])
     D2 = c3b.dist2(X)
     out = [f.split('/')[-1], len(X)]
-    for T in (0.92, 0.95, 0.97):
+    for T in (0.97, 0.99, 0.999):
         E = np.argwhere(np.triu(D2 >= T * T - 1e-12, 1))
         good = 0; bad0 = 0
         CH = max(10, min(500, 3_000_000 // max(1, len(E))))
@@ -28,4 +28,5 @@ for f in sys.argv[2:]:
             bad0 += int(np.sum((same & (C[:, E[:, 0]] == 0)).any(1)))
         out += [f'T={T}: |E|={len(E)} good={good / NROT:.3f} 5P0={5 * bad0 / NROT:.3f}']
     print(*out, flush=True)
+
 

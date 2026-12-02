@@ -1,0 +1,4 @@
+boxes 29864 (m=12, L=3) r_max 8.21 deg, shell [0.5167, 0.5774], T=0.999; 0.0s
+candidate pairs 87034523; 59.3s
+20 random fans added (bad pairs per fan ~3826076); vars 429933; 166.1s
+Terminated

@@ -1,0 +1,8 @@
+confs/conf_fa_0.3700_conf_fr037.json 1 3000 12 7
+confs/conf_fa_0.3600_conf_powadv036.json 1 3000 12 7
+confs/conf_fa_0.3333_conf_bulk0333.json 1 3000 12 7
+confs/conf_fa_0.3333_conf_nearreg0333.json 1 3000 12 7
+confs/conf_fa_0.3750_fr_0.375_0.06.json 1 3000 12 7
+confs/conf_fa_0.3710_drq_0.371_1.json 1 3000 12 7
+confs/conf_fa_0.3450_fr_0.345_0.06.json 1 3000 12 7
+confs/conf_fa_0.3600_fr_0.36_0.06.json 1 3000 12 7

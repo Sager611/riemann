@@ -1,0 +1,13 @@
+Terminated
+ 10, "est_leaves_total": 178700000000.0, "median_depth": 30.0, "max_depth": 33, "sec": 30}
+{"samples": 20, "est_leaves_total": 171800000000.0, "median_depth": 30.5, "max_depth": 33, "sec": 61}
+{"samples": 30, "est_leaves_total": 190100000000.0, "median_depth": 31.0, "max_depth": 33, "sec": 91}
+{"samples": 40, "est_leaves_total": 268000000000.0, "median_depth": 31.0, "max_depth": 35, "sec": 122}
+{"samples": 50, "est_leaves_total": 283100000000.0, "median_depth": 31.0, "max_depth": 35, "sec": 152}
+{"samples": 60, "est_leaves_total": 268000000000.0, "median_depth": 31.0, "max_depth": 35, "sec": 182}
+{"samples": 70, "est_leaves_total": 266000000000.0, "median_depth": 31.0, "max_depth": 35, "sec": 213}
+{"samples": 80, "est_leaves_total": 249100000000.0, "median_depth": 31.0, "max_depth": 35, "sec": 242}
+{"samples": 90, "est_leaves_total": 243600000000.0, "median_depth": 31.0, "max_depth": 35, "sec": 272}
+{"samples": 100, "est_leaves_total": 235700000000.0, "median_depth": 31.0, "max_depth": 35, "sec": 302}
+{"samples": 110, "est_leaves_total": 235500000000.0, "median_depth": 31.0, "max_depth": 35, "sec": 334}
+{"samples": 120, "est_leaves_total": 238800000000.0, "median_depth": 31.0, "max_depth": 35, "sec": 363}

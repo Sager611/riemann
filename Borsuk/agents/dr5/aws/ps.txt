@@ -1,0 +1,13 @@
+ 894383    1881     1880 107284 /home/ec2-user/venv/bin/python Borsuk/agents/dr5/slice_run.py 0 0.26 Borsuk/agents/dr5/out/agg_0_0.26.npz 0.240234375,0.197021484375,0.1337890625,0.020263671875,-0.0695
+ 894384    1881     1880 103188 /home/ec2-user/venv/bin/python Borsuk/agents/dr5/slice_run.py 0 0.26 Borsuk/agents/dr5/out/agg_0_0.26.npz 0.240234375,0.197021484375,0.1337890625,0.020263671875,-0.0695
+ 894385    1881     1880 126356 /home/ec2-user/venv/bin/python Borsuk/agents/dr5/slice_run.py 0 0.26 Borsuk/agents/dr5/out/agg_0_0.26.npz 0.240234375,0.197021484375,0.1337890625,0.020263671875,-0.0695
+ 894386    1881     1880 97836 /home/ec2-user/venv/bin/python Borsuk/agents/dr5/slice_run.py 0 0.26 Borsuk/agents/dr5/out/agg_0_0.26.npz 0.240234375,0.197021484375,0.1337890625,0.020263671875,-0.06958
+ 895625    1578     1577 96156 /home/ec2-user/venv/bin/python Borsuk/agents/dr5/tree_check.py Borsuk/agents/dr5/aws/treesD/tree_0_0.26_c3.pkl Borsuk/agents/dr5/out/agg_0_0.26.npz
+ 895626    1578     1577 85912 /home/ec2-user/venv/bin/python Borsuk/agents/dr5/tree_check.py Borsuk/agents/dr5/aws/treesD/tree_0_0.26_c2.pkl Borsuk/agents/dr5/out/agg_0_0.26.npz
+ 895627    1578     1577 88216 /home/ec2-user/venv/bin/python Borsuk/agents/dr5/tree_check.py Borsuk/agents/dr5/aws/treesD/tree_0_0.26_c1.pkl Borsuk/agents/dr5/out/agg_0_0.26.npz
+ 895629    1578     1577 85832 /home/ec2-user/venv/bin/python Borsuk/agents/dr5/tree_check.py Borsuk/agents/dr5/aws/treesD/tree_0_0.26_c4.pkl Borsuk/agents/dr5/out/agg_0_0.26.npz
+ 901522     200      200 60084 /home/ec2-user/venv/bin/python Borsuk/agents/dr5/tree_check.py Borsuk/agents/dr5/aws/treesD/tree_0.42_0.46_c0.pkl Borsuk/agents/dr5/out/agg_0.42_0.46.npz
+ 901954      56       56 81856 /home/ec2-user/venv/bin/python Borsuk/agents/dr5/tree_check.py Borsuk/agents/dr5/aws/treesD/tree_0.42_0.46_c1.pkl Borsuk/agents/dr5/out/agg_0.42_0.46.npz
+ 901990      38       38 81220 /home/ec2-user/venv/bin/python Borsuk/agents/dr5/tree_check.py Borsuk/agents/dr5/aws/treesD/tree_0.42_0.46_c2.pkl Borsuk/agents/dr5/out/agg_0.42_0.46.npz
+ 902130      12       12 79316 /home/ec2-user/venv/bin/python Borsuk/agents/dr5/coverbb2.py 0.3 0.34 Borsuk/agents/dr5/out/boxes_w7_B.npy 2568 2688 Borsuk/agents/dr5/out/dirs3.npy Borsuk/agents/dr5/aw
+ 15:01:14 up 19:53,  0 users,  load average: 41.70, 44.27, 48.88

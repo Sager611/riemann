@@ -1,0 +1,4 @@
+# dr5: scratch outputs only (certificate data in aws/ stays visible to the orchestrator)
+out/*.jsonl
+out/*.log
+out/*.pkl

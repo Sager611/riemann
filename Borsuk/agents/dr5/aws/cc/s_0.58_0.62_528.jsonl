@@ -45,3 +45,4 @@
 {"i": 572, "status": "ok", "worst_slack": -0.011969581709772541, "ncuts": 56, "t": 0.64}
 {"i": 573, "status": "ok", "worst_slack": -1.0018348693847657e-05, "ncuts": 226, "t": 1.45}
 {"i": 574, "status": "ok", "worst_slack": -1.0018348693847657e-05, "ncuts": 468, "t": 3.15}
+{"i": 575, "status": "ok", "worst_slack": -1.0018348693847657e-05, "ncuts": 484, "t": 3.32}

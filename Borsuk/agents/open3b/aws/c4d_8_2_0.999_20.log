@@ -1,0 +1,7 @@
+boxes 6528 (m=8, L=2) r_max 12.22 deg, shell [0.5167, 0.5774], T=0.999; 0.0s
+candidate pairs 6163363; 3.6s
+20 random fans added (bad pairs per fan ~784178); vars 122009; 14.9s
+iter 0: fake set 2200 boxes; best escape fan box-badness 1.0897 (need < 0.999); fans 20; lazy 313308; 536.4s
+BOX-LEVEL OBSTRUCTION -> refine
+end 536.4431784152985
+wall 537.09 s, maxrss 3129388 KB

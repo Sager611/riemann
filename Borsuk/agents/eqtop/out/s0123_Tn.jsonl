@@ -1,0 +1,1 @@
+{"shape": [0, 1, 2, 3], "m": 10, "d": 9, "mode": "Tn", "C_levels": [3, 4], "S_levels": [], "X_levels": [], "T3_levels": [4], "T4_levels": [], "vars": 96034, "clauses": 357667, "time_s": 13.74, "cnf": "Borsuk/agents/eqtop/out/cnf/s0_1_2_3_Tn.cnf", "result": "UNSAT"}

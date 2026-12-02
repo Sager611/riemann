@@ -1,0 +1,6 @@
+confs/conf_fa3_fr_0.3_0.06.json 1 3000 12 7
+confs/conf_fa3_fr_0.3_0.1329.json 1 3000 12 7
+confs/conf_fa3_fr_0.305_0.1.json 1 3000 12 7
+confs/conf_fa3_fr_0.31_0.1.json 1 3000 12 7
+confs/conf_fa3_fr_0.315_0.11.json 1 3000 12 7
+confs/conf_fa3_fr_0.32_0.12.json 1 3000 12 7

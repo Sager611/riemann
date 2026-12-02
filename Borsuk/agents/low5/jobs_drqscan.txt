@@ -1,0 +1,6 @@
+confs/drqfat_0.3703_2.json 0.3703 100 0.0412 61 aws/drqscan_0.3703 25 0.02
+confs/drqfat_0.3705_2.json 0.3705 100 0.0412 62 aws/drqscan_0.3705 25 0.02
+confs/drq_0.371_2.json 0.371 100 0.0412 63 aws/drqscan_0.371 25 0.02
+confs/drq_0.372_2.json 0.3715 100 0.0412 64 aws/drqscan_0.3715 25 0.02
+confs/drq_0.372_2.json 0.372 100 0.0412 65 aws/drqscan_0.372 25 0.02
+confs/drq_0.372_2.json 0.3725 100 0.0412 66 aws/drqscan_0.3725 25 0.02

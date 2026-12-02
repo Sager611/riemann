@@ -38,6 +38,8 @@ configuration in the regime; lower bounds need the whole space. THRESHOLDS STATE
 - Θ1 (fixed rules, uniform): is the uniform margin of per-configuration fixed rules over Open4 < 2.5 %? Decide by transporting crux's
   certified type-3 band obstruction (2,203 exact points, band [0.9799, 1]) into an exact NEAR-DEGENERATE Open4 configuration (r = 1/3,
   crux triangle tilted by δ, fourth contact next to a vertex, all weights > 0), points shrunk by 1 − κ. PREDICTION: YES (margin < 2.03 %).
+  2026-12-02 13:55 UTC: first run (no symmetry breaking) killed after 75 min measured (DRAT 3.6 GB) — crux's refutation of the same graph took
+  16 min WITH 5-clique symmetry breaking; restarted with it (transport_T2).
   Run (transport.py): δ = 10⁻⁴°, ε = 10⁻²°, κ = 1/1000 ⇒ exact weights (0.3234, 0.3333, 0.3333, 0.0099) — the weight → 0 degeneration;
   exact checks passed locally (contacts on the sphere, pairwise ≤ 1, points strictly inside and within 1 of all four contacts);
   band [0.9789, 1] (T′ ≤ 0.9799(1 − κ)) → kissat + drat-trim on AWS. A YES gives margin < 2.11 % (still decides Θ1 at 2.5 %).
@@ -62,10 +64,40 @@ configuration in the regime; lower bounds need the whole space. THRESHOLDS STATE
   on the sphere, diam ≤ 1) with far graph at 0.849999 not 5-colourable ⇒ Θ2 DECIDED: Open4Fin(r₄, η) fails for η > 0.150001 (r₄ > 1/3).
   CERTIFIED (2026-12-02 13:05 UTC): near-degenerate configuration, 312 exact points, far graph at 0.859999 not 5-colourable (both checks VERIFIED)
   ⇒ Open4Fin(r₄, η) fails for η > 0.140001: UNIFORM MARGIN CEILING 14 % for any proof of Open4 via uniform margins.
+  CERTIFIED (2026-12-02 13:15 UTC): lift.py (vertex core + maximise the minimum far-edge length keeping diam ≤ 1, L-BFGS penalty bisection) pushes
+  the crux4 set to 168 points with far graph at 875/1000 not 5-colourable (cert4u + cert4u_check VERIFIED) ⇒ CEILING 12.5 %
+  (Open4Fin(r₄, η) false for η > 0.125). Next (before compute): grow-and-lift — lift the near-degenerate 0.86/0.87 sets, reseed dcegar
+  with lifted sets at t = 0.88–0.90, lift again. PREDICTION: ceiling ≤ 11 % (t ≥ 0.89) at the near-degenerate configuration; Θ3
+  (t = 0.90) 50/50. STOP: only on measured stalls (two grow-and-lift rounds without a gain ≥ 0.002).
+  CERTIFIED (2026-12-02 13:30 UTC; reviewer ≈13:35 UTC: ceiling logic CORRECT, "persistence to the degeneration" needed a family — now done):
+  near-degenerate set lifted with slack σ = 1.2·10⁻⁴ (all point–contact distances ≤ 1 − σ, every far edge at a contact ≥ T + σ;
+  contact–contact pairs not used), 154 points, far graph at 8869/10000 not 5-colourable (cert4u family mode + cert4u_check VERIFIED).
+  Family lemma (triangle inequality; chord ≤ R·angle): for EVERY configuration q₁₋₃ = crux triangle tilted by δ, q₄ = p₁ tilted by ε,
+  with 0 < δ ≤ 10⁻⁴°, 4.2δ < ε ≤ 10⁻²° (weights > 0, contacts pairwise ≤ 1, contact moves ≤ R·10⁻²° = 1.008·10⁻⁴ < σ), the same points
+  with these contacts are an Open4-regime set whose far graph at 0.8869 contains the refuted graph. ⇒ CEILING 11.31 % along a family
+  reaching the three-contact degeneration (two distinct limits: δ/ε → 0 gives λ₄ → 0 even at fixed ε; ε → 0 gives q₄ → q₁).
+  Reviewer (2026-12-02 14:19 UTC): family lemma CORRECT WITH MINOR FIXES (1.0077·10⁻⁴ is a rounded upper bound; the two limits are distinct) — applied.
+  numerical (2026-12-02 13:11 UTC): near-degenerate UNSAT at 0.87 (1,283 points; exact certificate running on AWS); r = 0.30 regular and the
+  ball-seeded runs at 0.88/0.90 still growing (N ≈ 2,000–2,550).
   numerical: near-degenerate UNSAT at 0.86 (certified above); crux4 STALL at 0.86, 0.87; r = 0.36 STALL at 0.88. Next (before
   compute): ball-seeded dcegar (contacts + points of S(0,½) inside the contact balls — cex4's growing seed type) at crux4 and the
   near-degenerate configuration, t = 0.88, 0.90. PREDICTION: UNSAT at 0.88 at the near-degenerate one (type-3-like), STALL at 0.90.
-- Θ3: the same for η = 10 % (t = 0.90). PREDICTION: NOT decided by the deadline (no admissible 6-chromatic structure beyond cliques
+- Θ3: the same for η = 10 % (t = 0.90). DECIDED YES (2026-12-02 13:33 UTC; prediction "not decided" FAILED): grow-and-lift (growlift.py: dcegar
+  seeded with the lifted set UNSAT at 0.8935, 541 points; lifted to 0.90297, 385 points) — CERTIFIED (cert4u + cert4u_check, kissat +
+  drat-trim VERIFIED): 385 exact points at the near-degenerate configuration, far graph at 9029/10000 not 5-colourable ⇒ Open4Fin(r₄, η)
+  false for η > 0.0971. CEILING 9.71 %.
+- BY-PRODUCT for the Open3 lane (CERTIFIED 2026-12-02 14:35 UTC; cert3u.py with Q(√3) sign tests + independent cert3u_check.py, kissat + drat-trim
+  VERIFIED twice): the family set with q₁, q₄ merged into p₁ is an exact type-3 crux set (contacts p₁..p₃ in Q(√3), R² = 1/3, weights
+  1/3, 150 rational points strictly inside, diam ≤ 1), far graph at 0.8869 not 5-colourable ⇒ Open3Fin(η) false for η > 0.1131
+  (Open3Fin as in lean/FiniteMargin.lean). A grow-and-lift at the type-3 crux (body3_crux.json) runs alongside.
+- Θ4 (stated before compute): η = 8 % (t = 0.92). PREDICTION: YES by further grow-and-lift rounds (running, gains ≈ 0.01 per round).
+- (2026-12-02 13:55 UTC) bulk-only crux4 at 0.97: TIME at 8,500 points (undecided; killed). Grow-and-lift: crux4 lifted to 0.8925 (530 points),
+  dcegar UNSAT at 0.8955 (1,226), lifting; near-degenerate UNSAT at 0.906 (1,949), lifting; short-edge r = 0.365 UNSAT at 0.88 (2,761)
+  from ball seeds (Θ7 YES pending certificate); r = 0.30 dcegar at 0.88 running.
+- Θ6/Θ7 (endpoints; stated before compute, 2026-12-02 13:33 UTC): grow-and-lift from ball seeds at the regular configuration r = 3/10 (exact
+  certificate with contacts on R² = 3/10) and at the short-edge vertex r = 0.365 (next to T4's 0.369), threshold t = 0.88 (η = 12 %).
+  PREDICTION: YES at both (the ceiling is not a r = 1/3 phenomenon).
+- Θ5 (stated before compute): η = 5 % (t = 0.95). PREDICTION: NO (plateau below 0.95). Decided only by measured rounds. PREDICTION: NOT decided by the deadline (no admissible 6-chromatic structure beyond cliques
   is known; repair.py failed at 0.90).
 STOP: decide Θ1–Θ2 once each, record; no sweeps.
 RUNNING (AWS) + PREDICTIONS/TRIGGERS (written before compute)

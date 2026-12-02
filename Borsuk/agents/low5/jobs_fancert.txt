@@ -1,0 +1,1 @@
+conf_fanadv0345.json aws/fancert_0345.json 3000000 0,1 0-31

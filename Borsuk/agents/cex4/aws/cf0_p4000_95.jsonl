@@ -1,0 +1,12 @@
+{"pool": 4483, "far_pairs": 854385, "over_pairs": 1971864, "sec": 0.3}
+{"rnd": 0, "master": "SAT", "sample": 64, "X": 101, "best_central_fan": 0.75784, "sec": 122.8}
+{"rnd": 1, "master": "SAT", "sample": 68, "X": 82, "best_central_fan": 0.78698, "sec": 160.3}
+{"rnd": 2, "master": "SAT", "sample": 72, "X": 87, "best_central_fan": 0.76918, "sec": 229.9}
+{"rnd": 3, "master": "SAT", "sample": 76, "X": 108, "best_central_fan": 0.8029, "sec": 486.6}
+{"rnd": 4, "master": "SAT", "sample": 80, "X": 102, "best_central_fan": 0.8031, "sec": 537.6}
+{"rnd": 5, "master": "SAT", "sample": 84, "X": 108, "best_central_fan": 0.78831, "sec": 771.5}
+{"rnd": 6, "master": "SAT", "sample": 88, "X": 88, "best_central_fan": 0.82205, "sec": 987.5}
+{"rnd": 7, "master": "SAT", "sample": 92, "X": 104, "best_central_fan": 0.78784, "sec": 1823.1}
+{"rnd": 8, "master": "SAT", "sample": 96, "X": 109, "best_central_fan": 0.80219, "sec": 2384.2}
+{"rnd": 9, "master": "SAT", "sample": 100, "X": 75, "best_central_fan": 0.69051, "sec": 3906.2}
+{"rnd": 10, "master": "SAT", "sample": 104, "X": 93, "best_central_fan": 0.80032, "sec": 4447.0}

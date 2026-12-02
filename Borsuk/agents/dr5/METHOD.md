@@ -1,4 +1,4 @@
-# ExPowDR on DR* by slice polytopes and LP-method certificates (agent dr5)
+# ExPowDR on DR(r) by slice polytopes and LP-method certificates (agent dr5)
 
 Labels: **proved** (argument below), **certified** (exact re-check of every LP bound, script), **numerical**.  Notation as in
 p7cert's LEAN_CERT.md / R5_reduction.md / DR_note.md.  Five-contact K: compact, diam K <= 1, minimal ball B(o, sqrt r),
@@ -6,14 +6,16 @@ p7cert's LEAN_CERT.md / R5_reduction.md / DR_note.md.  Five-contact K: compact, 
 DR*: lam_min > 183/2000, eta_m > H0(r) for all m, no certified T4h' instance applies directly (DR_note Result 2).
 
 ## 1. Lemma Delta (proved; reading of the P7Pow(0.3795, 1/4) certificate)
-Let D = 813717991676/2^40 (= 0.7400766...; the D line of pow_cert_0.3795.txt).  For ANY five points p_0..p_4 in R^4 with
+Let D = 813717991676/2^40 (= 0.74007220216...; the D line of pow_cert_0.3795.txt).  The lemma holds for every D' <= D a fortiori;
+the Lean chain uses lean4's P7Pow_3795 certificate with D = 205/277 (< D by 5.6e-13), so §3-§4 are also certified with
+D'' = 813717991675/2^40 <= 205/277 (§7).  For ANY five points p_0..p_4 in R^4 with
 s_ab >= 0 and sum_{a<b} s_ab <= D, the powd:1/4 power cells {x : |x-p_i|^2 - D_i/4 <= |x-p_j|^2 - D_j/4, |x-p_j| <= 1 for all j}
 have diameter < 1.
 *Proof.* LEAN_CERT S1-S11 with S2 replaced by the hypothesis sum s <= D: S2 is the only step that uses r >= r0 (it derives
 sum s <= D); S3 (barycentric beta in Delta(D)), S4 (E(s) = sum beta_v E(s_v) > 0: affine independence), S5-S11 use only s in Delta(D),
 the five points and the weights D_a/4 (affine in s).  The vertex set {0, D e_k} is invariant under relabelling, so the certificate for
 cell 0 covers every cell (as in P7Pow).  Every x in K lies in the cell of argmin_a(|x - p_a|^2 - D_a/4) and in all B(p_b, 1).  QED
-Hence a five-contact K with sum s <= D splits (any r).  Remaining region: **R' = DR* ∩ {sum s > D}.**
+Hence a five-contact K with sum s <= D splits (any r).  Remaining region: **R' = DR(r) ∩ {sum s > D}.**
 
 ## 2. Labelling and valid relations (proved; for every K in R' = DR(r) ∩ {sum s > D}, 3/8 < r < 0.3795)
 Label the contacts so that lam_0 <= lam_1 <= ... <= lam_4 (sorted labelling; ties arbitrary).  Variables y = (s, r).
@@ -28,7 +30,7 @@ Label the contacts so that lam_0 <= lam_1 <= ... <= lam_4 (sorted labelling; tie
 - McCormick: z_ab := lam_b s_ab with lam_b in [l, u], s_ab in [sig, tau]: (lam_b - l)(s_ab - sig) >= 0, (u - lam_b)(tau - s_ab) >= 0,
   (u - lam_b)(s_ab - sig) >= 0, (lam_b - l)(tau - s_ab) >= 0, each linear in (lam_b, s_ab, z_ab); then (V1) is linear in (s, r, lam, z).
 
-## 3. Cover lemma (certified by cover_check.py; float runs aws/cov7)
+## 3. Cover lemma (certified by cover_check2.py, failures re-checked by cover_check3.py; float runs aws/cov7)
 Slices: s_01 in [t_j, t_{j+1}], t = 0, 0.26, 0.30, 0.34, ..., 0.78, 0.92 (15 slices; s_01 <= 0.92 by V5).
 Boxes: lam_0..lam_3 on the grid of width 1/128 (lam_a in [g, g + 1/128] ∩ [183/2000, 1/4], sorted), lam_4 in
 [max(1 - sum hi, lo_3, 183/2000), min(1 - sum lo, 1/4)]: every sorted lam with sum 1 lies in a box.
@@ -36,6 +38,9 @@ For box B and slice j, P_{B,j} = {(s, r, lam, z) : V1 (McCormick), V2 with lam i
 V6/V7 cuts, verified OBBT bounds}.  Claim per (B, j): P_{B,j} empty, or every facet c.s <= beta_{j,c} and r <= rho_j hold on it.
 Each claim is an LP; it is accepted only after an exact safe dual bound (Neumaier-Shcherbina: for any y >= 0,
 max c.v <= y.b + sum_k max(e_k lo_k, e_k hi_k), e = c - A'y, computed in Fractions) and emptiness by a phase-1 LP with the same check.
+The float LP only proposes y: it is solved on the rows widened by 1e-9 (degenerate slivers), the bound is always checked on the true rows;
+an OBBT step without a verified bound keeps the previous bound (cover_check3.py).  cover_check3.py also uses an exact face QP for the eta
+cuts and splits a failing box into 16 sub-boxes (depth <= 2).
 **Lemma C (cover).** Every K in R' (sorted labelling) with s_01 in slice j has (s, r) in Q_j := {slice, sum s >= D, 0 <= s <= 0.92,
 c.s <= beta_{j,c} (65 directions), 3/8 <= r <= rho_j}.
 
@@ -55,7 +60,7 @@ Then for every real configuration in Q_j: F_s(corner c) = G+ + G- - <d0,x_c>_E/|
 Pieces cover the range of n on Q_j, so every real configuration lies in some piece.
 
 ## 5. Theorem (target)
-3/8 < r < 0.3795: every five-contact K in DR* splits into five parts of diameter < 1 by a power diagram of its contacts:
+3/8 < r < 0.3795: every five-contact K in DR(r) splits into five parts of diameter < 1 by a power diagram of its contacts:
 Lemma Delta if sum s <= D, else (sorted labelling) the slice j of s_01, Lemma C and the 5 certified trees of slice j with rule W_j.
 No finite-to-compact bridge is needed (statement for compact K; each part strictly < 1).
 

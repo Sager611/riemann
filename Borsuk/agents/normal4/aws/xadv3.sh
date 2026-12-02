@@ -1,0 +1,1 @@
+cd Borsuk/agents/normal4 && for a in "31 tri" "32 aws/xadv_s23_X.npy" "33 sets/tstar_r333.npy" "34 sets/tstar15.npy"; do set -- $a; (SEED=$1 START=$2 TL=7200 NC=100 PFRAC=0.7 NMOVE=6 NDEL=2 STALL=80 TAG=xadv_s$1 OUTDIR=aws $PY xadv.py > aws/xadv_s$1.out 2>&1 &); done; sleep 1; echo ok

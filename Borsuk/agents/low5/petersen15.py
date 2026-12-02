@@ -1,12 +1,14 @@
 """petersen15.py — exact check of the 15-point set K_c (agent low5): regular contacts p_a = c (e_a - 1/5 * 1) and the ten points
-z_jk = -(1/2)(e_j + e_k - (2/5) * 1) in the hyperplane {sum = 0} of Q^5 (isometric to R^4). Checks (Fractions): |p_a|^2 = r = 4c^2/5,
+z_jk = -(1/2)(e_j + e_k - (2/5) * 1) in the hyperplane {sum = 0} of R^5 (isometric to R^4; rational points). Checks (Fractions) for ONE rational c > 0: |p_a|^2 = r = 4c^2/5,
 all distances <= 1, |z_jk - z_lm| = 1 exactly for disjoint pairs (Petersen graph), |z|^2 = 3/10 < r, z_jk equidistant from the
 three contacts p_c (c not in {j,k}) and strictly farther from p_j, p_k. Then for EVERY weight vector w, the closed power cell of a
 contact s with w_s = max w contains the six points z_jk with s not in {j,k}, among them three Petersen pairs: no closed-cell
-power diagram of the contacts splits K_c (any weights, chosen after seeing K). Usage: petersen15.py c (rational, e.g. 5/8)"""
+power diagram of the contacts splits K_c (any weights, chosen after seeing K). Valid range (reviewer): 0 < c <= (sqrt65 - 3)/8, i.e.
+3/10 < r <= (37 - 3 sqrt65)/40 = 0.32033...; overlapping pairs are at squared distance exactly 1/2. Usage: petersen15.py c (e.g. 5/8)"""
 import sys, itertools
 from fractions import Fraction as Fr
 c = Fr(sys.argv[1]) if len(sys.argv) > 1 else Fr(5, 8)
+assert c > 0, 'c must be positive (for c < 0 the nearest contacts of z_jk are p_j, p_k and closed contact cells split K)'
 e = lambda i: [Fr(int(t == i)) for t in range(5)]
 one = [Fr(1)] * 5
 P = [[c * (e(a)[t] - Fr(1, 5)) for t in range(5)] for a in range(5)]
@@ -21,6 +23,8 @@ X = P + Z
 ok &= all(d2(X[i], X[j]) <= 1 for i in range(15) for j in range(i + 1, 15))
 pet = [(i, j) for i in range(10) for j in range(i + 1, 10) if not set(Vp[i]) & set(Vp[j])]
 ok &= len(pet) == 15 and all(d2(Z[i], Z[j]) == 1 for i, j in pet)
+# converse: overlapping pairs are at squared distance exactly 1/2 (|z_A - z_B|^2 = 1 - |A ∩ B|/2), so the unit pairs among the z's are exactly the Petersen edges
+ok &= all(d2(Z[i], Z[j]) == Fr(1, 2) for i in range(10) for j in range(i + 1, 10) if (i, j) not in pet)
 ok &= all(d2(z, [Fr(0)] * 5) == Fr(3, 10) for z in Z)
 for i, (j, k) in enumerate(Vp):
     others = [a for a in range(5) if a not in (j, k)]

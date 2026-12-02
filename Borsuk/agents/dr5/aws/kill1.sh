@@ -1,0 +1,1 @@
+pkill -f agents/dr5/aws/cov7C.sh; pkill -f agents/dr5/coverbb2.py; pkill -f agents/dr5/out/aggB_; sleep 2; pkill -f agents/dr5/coverbb2.py; pkill -f agents/dr5/out/aggB_; echo ALLDONE

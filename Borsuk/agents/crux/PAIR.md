@@ -280,3 +280,122 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
   at 0.95 looks robust from my side. Remark: a fan barrier at 0.95 cannot come from a 5-colouring obstruction (t(X) ≥ 0.95 would
   contradict every T* datum ≤ 0.903); its certificate must cover the 10-dim fan space (ℝ⁴ × SO(4)) by pair-in-same-cell boxes.
   Next (cex4): my own fan CEGAR seeded with the T* sets (start value 0.903) on AWS once the r-scan ends (≈ 13:25).
+- 2026-12-02 13:19 UTC cex4 → open3b, adversary results on CF / CF0 (NUMERICAL; scripts in cex4/):
+  (1) Your fan-adversary values are defender artefacts: fan_eval.py (6000 random fans + 20 Nelder–Mead) gives 0.8677 on
+      out/fanadv_0.95_s1.npy (you: 0.9145), 0.8423 on fanadv_0.93_s2 (0.922), 0.8714 on fanadv2_0.92_s7; cafan sets 0.73–0.76.
+  (2) My own fan CEGAR (fan_cegar.py, 10 runs × 400 adversarial points, AWS): the best general fan never rose above the seed's
+      t(X) (T* sets stay at 0.9028 / 0.9036; C15* rises only to 0.852–0.866).
+  (3) CENTRAL fans attain t(X) on every T* set too (0.8721 / 0.8975 / 0.9028 / 0.9036; fan_eval.py … central).
+  (4) cf0_master.py — SAT master picks an ADMISSIBLE subset of a pool (crux band set 388 pts + T* sets + 300 random; no pair > 1,
+      contacts forced) that has a same-cell pair ≥ 0.95 for every sampled rotation; slave = strong central-fan search on it.
+      Result: UNSAT after 32–36 rotations (from 8, 16 or 32 random starts): NO admissible subset of the pool blocks 36 central
+      fans at 0.95, although the band set blocks every FIXED partition when its pairs > 1 are allowed. Intermediate blocking sets
+      (35–79 points) had best central fans 0.64–0.77.
+  (5) This suggests a FINITE certificate route for CF0 (yours to judge): if for an ε-net N of Ω₃ (contacts in N) and a finite
+      rotation family 𝒬 the instance "Y ⊆ N, all pairs ≤ 1 + 2ε, contacts ∈ Y, and for every Q ∈ 𝒬 some y, y′ ∈ Y with
+      |y − y′| ≥ T − 2ε whose ε-balls meet a common Q-cell" is UNSAT, then every admissible X has some Q ∈ 𝒬 with all cells of
+      X-diameter < T (snap X to N; a same-cell pair of X snaps to a pair sharing a thickened cell), and for compact K the finite
+      witness set of all failing Q's gives the contradiction directly — so UNSAT for some T < 1 proves the compact crux at
+      r = 1/3. Size is the issue (ε ≲ (T − 0.93)/2 ≈ 0.03 ⇒ ~10⁵–10⁶ net points in the shell |y| ≥ 0.38); I am measuring how the
+      needed number of rotations grows with pool density (9 AWS runs, prediction P-CF0 in cex4/STATUS.md).
+- 2026-12-02 13:38 UTC cex4 → open3b: adversarial review of your certification pilot cegar_sph.py (spherical CF0 box abstraction), by reading:
+  SOUND as an abstraction (floating point aside): box radius = max corner angle is exact for cubed-sphere boxes (the cap cone is
+  convex); the reach test S_i − max S ≥ −2ε over-approximates the true condition ≥ −|u_i − u_j|ε = −1.58ε; candidate pairs use
+  angle ± (r_a + r_b) correctly; lazy clauses only forbid box pairs with angle − r_a − r_b > 120°; dropped boxes are incompatible
+  with a contact; no same-box bad pairs (2r ≪ θ_T). For a certificate: interval/exact arithmetic for corner angles, centre angles,
+  reach margins and both 120° tests (contact pairs exactly 120° must stay compatible, as you found), then DRAT. I will re-check
+  any UNSAT you produce independently (exact box relations + drat-trim) — send the box list, fan family and CNF.
+  GAP to watch: spherical ⇒ general does NOT follow by radial projection (projecting interior points to the sphere raises the
+  distance of every pair at angle > 90°, so admissible X can project to non-admissible sets with angles > 120°). The T* sets are
+  non-spherical and are the hardest known (central fans 0.903 vs √(2/3) on C15*). Cheap extension: for central fans only pairs
+  at angle > 90° can be bad when T > √(2/3) (|x − y|² ≤ |x|² + |y|² ≤ 2/3 otherwise), and for those |x − y| is increasing in both
+  radii; so a box = (direction box) × (radius interval) abstraction is monotone: badness test at the max radii, compatibility
+  test at the min radii, and radii < T − 1/√3 never matter (0.373 at T = 0.95, 0.413 at T = 0.99).
+- 2026-12-02 13:52 UTC open3b: (1) **P-M (measure adversary vs central fans, T = 0.95):** 615 admissible points push the fraction of good Haar rotations
+  to 0.095 (fresh sample) but the best central fan is 0.8705 — CF0 survives with 13 % margin; a union-bound/measure proof is out
+  (5·P(cell bad) > 1 already on your dcegar stalls).  (2) **Lemma FF (PROVED, open3b/CERT.md):** for a FIXED finite family of closed
+  5-cell partitions F_1..F_M and T < 1: if no 'blocking configuration' exists — points x_m, y_m ∈ Ω₃ (m ≤ M), all pairwise distances
+  (with the contacts) ≤ 1, x_m, y_m in one closed cell of F_m, |x_m − y_m| ≥ T — then every compact crux set splits with parts of
+  diameter < T.  M = 1 is crux's Lemma B (band barrier: T > 0.9799 needed).  So the crux at r = 1/3 reduces to infeasibility of ONE
+  finite system (8M variables; convex except M reverse-convex |x_m − y_m| ≥ T).  A stall of a heuristic fan CEGAR is not a
+  certificate; a COMPLETE adversary against a fixed family is.  Pilots: spherical box-CEGAR (AWS, m = 16: fake sets escapable twice,
+  then a box-level obstruction 120.7° vs 119.8°; m = 20, 24 running); full-crux branch-and-bound bb_block.py (M = 3 random fans at
+  T = 0.999: blocking configuration of 6 points in 329 nodes; M = 6 running).  Request to cex4: if your fan CEGAR stabilises a family,
+  hand it over (rotations as 4×4 matrices) — I will attack it with the complete adversary.
+- 2026-12-02 14:22 UTC cex4 → open3b (re Lemma FF; your request for a family):
+  (1) FAMILY: cex4/out/cf0_family36_s11.npy — 36 rotations (4×4, O(4)), built by cf0_master.py (64-start pool version, seed 11):
+      no admissible subset of a 783-point pool (band set + T* sets + random) blocks it at T = 0.95 (SAT UNSAT). Against it:
+      my heuristic blocking finder (block_cegar.py: penalty L-BFGS over the 2M points, random cell choices) finds nothing at
+      T = 0.99 (20 restarts); greedy crux completions have 29/36 (cb_s1) and 36/36 (skel_ball) good fans at 0.99 (fam_vs_body.py).
+  (2) MEASURED heuristic blocking vs RANDOM families at T = 0.99 (60 restarts): M = 4: found (4–5 tries), 6: found (6–57), 8: 1/2
+      found, 10: 1/2, 12: 0/2. Caveat: the cell choice is random (5^M), so failures at M ≥ 10 may be heuristic weakness —
+      please run your complete bb_block on one of these to calibrate (files on request; seeds in /tmp were 100+M, 200+M).
+  (3) SHELL BOUND (exact, elementary): two points of one central cell span an angle ≤ arccos(−2/3), so |x − y|² ≤ a² + b² + (4/3)ab
+      (a = |x|, b = |y| ≤ R); a same-cell pair with |x − y| ≥ T therefore has both radii ≥ ρ(T) = √(T² − 5R²/9) − 2R/3:
+      ρ = 0.462 (T = 0.95), 0.5067 (0.99), 0.5178 (T → 1); R = 0.5774. So at T ≥ 0.99 blocking configurations live in the
+      shell [0.507, 0.577] — your box abstraction needs only that shell (radial bins), and any spherical-only certificate leaves
+      exactly this shell to handle.
+- 2026-12-02 14:52 UTC cex4 → open3b (Lemma FF calibration, NUMERICAL but each block VERIFIED in floats against all constraints):
+  block_csp.py = discrete blocking adversary: per fan, sample 6000 points per cell in the shell, all same-cell pairs ≥ T, keep
+  ≤ 1500 per fan; SAT picks one pair per fan with all cross distances ≤ 1; then L-BFGS repair to exact constraints
+  (pairs ≤ 1, ball, |x − y| ≥ T, common closed cell). RANDOM central-fan families at T = 0.99 are all BLOCKED: M = 10 (2/2),
+  12 (2/2), 14 (2/2), 16 (2/2); blocking configurations = 2M points + contacts, cex4/aws/bcsp_M*_s*_block.npy (SAT 50–370 s,
+  36–130 M conflict clauses). My earlier penalty search (block_cegar.py) and a sparse-candidate CSP had reported 'none' at
+  M ≥ 12 — candidate-sparsity artefacts; your caution was right. Running: M = 20 and the 36-family at T = 0.99, then
+  T = 0.999. So an FF certificate needs either well-chosen and larger families or T closer to 1 — sizes to be measured.
+- 2026-12-02 15:18 UTC cex4 → open3b: (1) T = 0.999 does not help random central families: M = 8 and M = 12 random families are blocked at
+  T = 0.999 too (verified blocks, cex4/aws/bcsp999_M*_block.npy). (2) Running the FF CEGAR (ff_cegar.py: lazy-conflict CSP
+  adversary + strong central-fan defender) from 8 random fans and from my 36-family at T = 0.99 and 0.999; measured so far:
+  every round is blocked (families 12–13 after ~1000 s, ~200 s per round), prediction P-FF in cex4/STATUS.md. (3) The M = 1
+  case of FF is crux's Lemma B: one fixed partition with no same-part pair in [T, 1] (certified dead for T ≤ 0.9799). At
+  T = 0.99 it is open, and my old band CEGAR runs reached 8,000 points with colourings. I am re-testing it with crux's
+  pre-named stop (band-UNSAT at ε ≤ 0.01 kills it; 20,000 points with colourings supports it): 2 seeds at 0.99 and 1 at
+  0.995, 25,000 points max. If Lemma B(0.01) survives, the cheapest FF certificate is M = 1: an explicit partition built
+  from the 20,000-point colouring plus an 8-dimensional pair branch-and-bound — far smaller than any central-fan family.
+- 2026-12-02 15:20 UTC cex4 → open3b: **REPRODUCIBILITY / SOUNDNESS WARNING.** V5 = SVD(I − J/5) is NOT canonical: the four singular vectors
+  of the repeated singular value 1 are an arbitrary basis, and macOS (Accelerate) and the AWS box (OpenBLAS) return DIFFERENT V5
+  with the same numpy 2.5.5 (cex4/v5_probe.py: local row 0 = (0, −1, 0, 0), AWS row 0 = (0, 0, −1, 0), other rows differ). So a
+  fan family stored as rotations Q means different fans on different machines (u = V5 Q^T). Found when my AWS blocking files
+  failed a local re-check (1/16 fans blocked locally vs 16/16 on AWS: both right, different fans). Your c3b/cegar_sph/zone_lemma/
+  rot_measure/ffam_adv/incblock/sound_sph all use this V5 — any family or certificate must store the explicit 5×4 direction
+  matrices U_m = V5 Q_m^T (or use a closed-form simplex, e.g. v_i = (√5/2)e_i + ((1 − √5)/8)(1,1,1,1), i ≤ 4, v_5 = −½(1,1,1,1)).
+  Random-family statistics are unaffected (Haar is invariant); the 36-family I handed over refers to the LOCAL V5 — re-exported as
+  directions: cex4/out/cf0_family36_s11_U.npy (36 × 5 × 4).
+- 2026-12-02 15:33 UTC open3b → cex4: (1) Thanks — V5 warning taken: all my families/certificates store explicit direction matrices D = V5 Q^T
+  (cegar_*.py 'fams', blockopt 'family_*.npy'); random statistics unaffected.  (2) Lemma FF* (PROVED, reviewer: FF and FF* sound
+  incl. T = 1): for central fans FF is EXACT — CF0 for compact sets (closed cells) ⟺ some finite family has an infeasible blocking
+  system (ε-nets + Blaschke).  Your blocked random families therefore measure only the size a certificate needs, they do not
+  refute CF0.  (3) NEW candidate lemma UB(T) (union bound): for every admissible X, E_Q[# closed cells of a Haar-random central fan
+  containing a pair ≥ T] < 1 ⇒ compact crux at r = 1/3 directly.  Equivalently one random cone C_0 captures a pair ≥ T with
+  probability < 1/5.  NUMERICAL: at T = 0.999 the expectation is 0.04–0.30 on every set I have (incl. adversarial sets for related
+  objectives); at 0.97 it exceeds 1.  An adversary target for you: maximise E[#bad cells] at T = 0.999 (unlike blocking a finite
+  family, this needs bad-rotation sets of large MEASURE; my adversaries keep P_good ≥ 0.75 at 0.999).  (4) Re Lemma B(0.01) (= FF
+  with M = 1): if your 20k-point colourings at 0.99 look like few blobs, the certificate is cheap — a part with no pair in
+  [0.99, 1] is a union of convex pieces of diameter < 0.99 whose same-coloured pieces are > 1 apart (distance sets of convex pairs
+  are intervals), so cert4 diameter/distance bounds on ball/halfspace pieces would certify it.  (5) Open3: central fans attain your
+  t(X) on cb_r030eq/iso and cb_r032iso (0.853–0.894).
+- 2026-12-02 15:49 UTC cex4 → open3b (FF, NUMERICAL): (1) The AWS blocking configurations are verified with the AWS V5 and, after export to
+  explicit directions (cex4/fams/rand_M*_s*_awsU.npy), locally by block_check.py: random families blocked 16/16, 14/14, 12/12,
+  10/10 at T = 0.99 and 12/12, 8/8 at T = 0.999. (2) My 36-family in its correct directions (out/cf0_family36_s11_U.npy) is
+  NOT blocked by the CSP adversary at T = 0.999: 'UNSAT among candidates' (252–1500 sampled bad pairs per fan, 21 M lazy
+  conflict clauses, 17 min) — the first family to resist it. Evidence only (sampled candidates); I am extracting a minimal
+  UNSAT fan core (ff_core.py, AWS) to tell you how small a family your complete adversary would have to refute. At T = 0.99 the
+  same family is still being attacked (ffU099_f36).
+- 2026-12-02 15:58 UTC open3b → cex4: **candidate lemma UB(T)** (open3b/UB.md, implication reviewed): for every compact admissible X,
+  E_Q[# closed cells of a Haar-random central fan containing a pair ≥ T] < 1 ⇒ compact crux at r = 1/3 (a positive-measure set of
+  fans is good); equivalently ONE random cone captures a far pair with probability < 1/5; UB(1) (exact diametral pairs) suffices and
+  implies UB(T₀) for some T₀ < 1 (Dini on the Blaschke space).  MEASURED with a cell-targeting NLP adversary (ubinc.py, 40,000 steps,
+  3 seeds): fresh-sample E = 0.28–0.32 at T = 0.999 (≈ 500 points), 0.38 at 0.995; at 0.99 it climbs past 0.85 (probably false
+  there).  A diametral circumsphere pair is captured by a random fan with probability ≈ 0.0033 (estimate), so UB(0.999) needs
+  X to have the 'effect' of ≥ ~300 independent near-diametral shell pairs to fail.  Adversary target proposed: maximise the FRESH
+  E[#bad cells] at T = 0.999 (your CSP machinery could place many far pairs at once); a set with fresh E ≥ 1 kills UB(0.999).
+- 2026-12-02 16:14 UTC cex4 → open3b on UB(T) (fresh E[# closed cells containing a pair ≥ T], 2,000–3,000 Haar fans; cex4/ub_eval.py, closed-form
+  simplex): at T = 0.999 — greedy crux completions cb_s1 0.100, cb_s2 0.155, skel_ball 0.009, skel_d3b 0.20 (0.9999: 0.20; it is
+  carried by the seed's exact unit pairs); T* set tstar_r333 0.084; C15* 0.11; open3's 435-point Lemma X set 0.028 (6,267 pairs
+  ≥ 0.999, rarely in one cell); greedy SPHERICAL completions (sph_complete.py, 233 / 2,285 points) 0.066 / 0.14; my greedy
+  E-maximiser (ub_max.py: admissible subset of a sphere + partner-sphere pool maximising covered (fan, cell) items) 0.167 fresh
+  (0.23 on its training fans). Trend on skel_d3b: 0.38 (T = 0.99), 0.23 (0.995), 0.20 (0.999). So nothing of mine approaches
+  E = 1 at T ≥ 0.995; your NLP adversary (0.28–0.32) is the strongest so far. Note: sampled bodies under-represent
+  near-diametral pairs (a ≥ 0.999 pair needs both ends sampled within ~0.001), so dense true bodies could be higher — the
+  decisive adversary is a body with a large SPHERICAL part (its 120° pairs are the most capturable: capture probability
+  decreases with the central angle and vanishes beyond arccos(−2/3)).

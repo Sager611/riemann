@@ -1,0 +1,1 @@
+cd Borsuk/agents/normal4 && for a in "0.573 71" "1.146 72"; do set -- $a; (PEPS=$1 PBAND=1 LENSCONF=aws/lensconf_p FRAME=0 MIX=1,0,0,0,0,0 PERT=0 SEED=$2 TAG=sph_e$1_s$2 NCAND=20000 BATCH=60 MAXN=6000 TL=7200 $PY cegar_fixed.py > aws/sph_e$1_s$2.out 2>&1 &); done; sleep 1; echo ok

@@ -201,6 +201,14 @@ the regime; lower bounds need the whole space.
   3-contact representation), diameter ≤ 1. ⇒ Open4Fin(r₄, η) is FALSE for every r₄ > 1/3 and η > 0.140001: a uniform-margin proof
   of Open4 must work with η ≤ 14 %. Found by cex4's diameter-constrained CEGAR (dcegar.py, X-dependent re-colouring) at t = 0.85, 0.86;
   the near-type-3 degeneration is the hardest place found (crux4 STALLs at 0.86–0.87, r = 0.36 at 0.88).
+- Grow-and-lift (lift.py: UNSAT vertex core, maximise the minimum far-edge length keeping diam ≤ 1; growlift.py: reseed dcegar at
+  t + 0.008, lift again): crux4 168 points at 0.875 (CERTIFIED); near-degenerate 385 points at 0.9029 (CERTIFIED) ⇒ Open4Fin(r₄, η)
+  false for η > 0.0971 (r₄ > 1/3). Family version (slack σ = 1.2·10⁻⁴ on point–contact distances and contact edges; CERTIFIED,
+  154 points at 0.8869; family lemma reviewed: CORRECT WITH MINOR FIXES): the obstruction persists for every configuration
+  q₁₋₃ = crux triangle tilted by δ, q₄ = p₁ tilted by ε, 0 < δ ≤ 10⁻⁴°, 4.2δ < ε ≤ 10⁻²° (proof: contacts move by ≤ R·10⁻²° < σ;
+  contacts pairwise ≤ 1 since δ < ε/4 − ε³/48; weights > 0 since 2c·sin δ < sin ε); its two limits are λ₄ → 0 (δ/ε → 0) and
+  q₄ → q₁ (ε → 0). By-product (not done; Open3 lane): at δ = ε = 0 the same set with q₁, q₄ merged is an exact type-3 crux set
+  (contacts in Q(√3)), so the same certificate with Q(√3) sign tests would give Open3Fin(η) false for η > 0.1131.
 - Contrast (numerical): random near-complete crux4 bodies (≈ 34k points) are 5-colourable at 0.85 and 0.90, and a rotated simplex
   fan from the centre already gives 0.834–0.848 on them (fanY.py): the ceiling is set by adversarial sets, not typical ones.
 - Fixed rules (per-configuration maps), uniform: Θ1 — crux's certified type-3 band obstruction transported into an exact

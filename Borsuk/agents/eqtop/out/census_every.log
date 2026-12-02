@@ -1,0 +1,115 @@
+{"shape": [0, 0], "m": 2, "d": 1, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 4, "clauses": 4, "time_s": 0.0, "result": "SAT", "fvector": [2]}
+{"shape": [0, 0, 0], "m": 3, "d": 2, "mode": "T", "C_levels": [3], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 8, "clauses": 12, "time_s": 0.0, "result": "SAT", "fvector": [3]}
+{"shape": [0, 1], "m": 3, "d": 2, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 17, "clauses": 52, "time_s": 0.0, "result": "SAT", "fvector": [3, 3]}
+{"shape": [0, 0, 0, 0], "m": 4, "d": 3, "mode": "T", "C_levels": [3, 4], "S_levels": [], "X_levels": [], "T3_levels": [4], "T4_levels": [], "vars": 16, "clauses": 24, "time_s": 0.0, "result": "SAT", "fvector": [4]}
+{"shape": [0, 0, 1], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 1], "m": 4, "d": 3, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 48, "clauses": 120, "time_s": 0.0, "result": "SAT", "fvector": [4, 4]}
+{"shape": [0, 2], "m": 4, "d": 3, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 30, "clauses": 106, "time_s": 0.0, "result": "SAT", "fvector": [4, 6, 4]}
+{"shape": [0, 0, 0, 0, 0], "m": 5, "d": 4, "mode": "T", "C_levels": [3, 4, 5], "S_levels": [], "X_levels": [], "T3_levels": [4, 5], "T4_levels": [5], "vars": 32, "clauses": 48, "time_s": 0.0, "result": "SAT", "fvector": [5]}
+{"shape": [0, 0, 0, 1], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 1], "m": 5, "d": 4, "mode": "T", "C_levels": [3], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 127, "clauses": 324, "time_s": 0.0, "result": "SAT", "fvector": [5, 10]}
+{"shape": [0, 0, 2], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 2], "m": 5, "d": 4, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 92, "clauses": 259, "time_s": 0.0, "result": "SAT", "fvector": [5, 9, 6]}
+{"shape": [0, 1, 1], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 1, 1], "m": 5, "d": 4, "mode": "T", "C_levels": [3], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 217, "clauses": 750, "time_s": 0.0, "result": "SAT", "fvector": [5, 10]}
+{"shape": [0, 3], "m": 5, "d": 4, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 52, "clauses": 209, "time_s": 0.0, "result": "SAT", "fvector": [5, 10, 10, 5]}
+{"shape": [0, 0, 0, 0, 0, 0], "m": 6, "d": 5, "mode": "T", "C_levels": [3, 4, 5, 6], "S_levels": [], "X_levels": [], "T3_levels": [4, 5, 6], "T4_levels": [5, 6], "vars": 64, "clauses": 96, "time_s": 0.0, "result": "SAT", "fvector": [6]}
+{"shape": [0, 0, 0, 0, 1], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 0, 1], "m": 6, "d": 5, "mode": "T", "C_levels": [3, 4], "S_levels": [], "X_levels": [], "T3_levels": [4], "T4_levels": [], "vars": 328, "clauses": 801, "time_s": 0.0, "result": "SAT", "fvector": [6, 8]}
+{"shape": [0, 0, 0, 2], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 2], "m": 6, "d": 5, "mode": "T", "C_levels": [3], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 269, "clauses": 749, "time_s": 0.0, "result": "SAT", "fvector": [6, 15, 20]}
+{"shape": [0, 0, 1, 1], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 1, 1], "m": 6, "d": 5, "mode": "T", "C_levels": [4], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 808, "clauses": 2273, "time_s": 0.01, "result": "SAT", "fvector": [6, 12]}
+{"shape": [0, 0, 3], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 3], "m": 6, "d": 5, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 164, "clauses": 519, "time_s": 0.0, "result": "SAT", "fvector": [6, 14, 16, 8]}
+{"shape": [0, 1, 2], "m": 6, "d": 5, "mode": "T", "C_levels": [3], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 449, "clauses": 1596, "time_s": 0.01, "result": "SAT", "fvector": [6, 15, 10]}
+{"shape": [0, 4], "m": 6, "d": 5, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 91, "clauses": 413, "time_s": 0.0, "result": "SAT", "fvector": [6, 15, 20, 15, 6]}
+{"shape": [0, 0, 0, 0, 0, 0, 0], "m": 7, "d": 6, "mode": "T", "C_levels": [3, 4, 5, 6, 7], "S_levels": [], "X_levels": [], "T3_levels": [4, 5, 6, 7], "T4_levels": [5, 6, 7], "vars": 128, "clauses": 192, "time_s": 0.0, "result": "SAT", "fvector": [7]}
+{"shape": [0, 0, 0, 0, 0, 1], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 0, 0, 1], "m": 7, "d": 6, "mode": "T", "C_levels": [3, 4, 5], "S_levels": [], "X_levels": [], "T3_levels": [4, 5], "T4_levels": [5], "vars": 835, "clauses": 1999, "time_s": 0.01, "result": "SAT", "fvector": [7, 21]}
+{"shape": [0, 0, 0, 0, 2], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 0, 2], "m": 7, "d": 6, "mode": "T", "C_levels": [3, 4], "S_levels": [], "X_levels": [], "T3_levels": [4], "T4_levels": [], "vars": 772, "clauses": 2020, "time_s": 0.01, "result": "SAT", "fvector": [7, 15, 12]}
+{"shape": [0, 0, 0, 1, 1], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 1, 1], "m": 7, "d": 6, "mode": "T", "C_levels": [3, 5], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 2830, "clauses": 7859, "time_s": 0.03, "result": "SAT", "fvector": [7, 21]}
+{"shape": [0, 0, 0, 3], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 3], "m": 7, "d": 6, "mode": "T", "C_levels": [3], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 513, "clauses": 1558, "time_s": 0.0, "result": "SAT", "fvector": [7, 21, 35, 35]}
+{"shape": [0, 0, 1, 2], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 1, 2], "m": 7, "d": 6, "mode": "T", "C_levels": [4], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 1892, "clauses": 5444, "time_s": 0.02, "result": "SAT", "fvector": [7, 15, 10]}
+{"shape": [0, 0, 4], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 4], "m": 7, "d": 6, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 282, "clauses": 1005, "time_s": 0.0, "result": "SAT", "fvector": [7, 20, 30, 25, 10]}
+{"shape": [0, 1, 1, 1], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 1, 1, 1], "m": 7, "d": 6, "mode": "T", "C_levels": [3, 4], "S_levels": [], "X_levels": [], "T3_levels": [4], "T4_levels": [], "vars": 4720, "clauses": 16826, "time_s": 0.06, "result": "SAT", "fvector": [7, 21]}
+{"shape": [0, 1, 3], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 1, 3], "m": 7, "d": 6, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 828, "clauses": 2979, "time_s": 0.01, "result": "SAT", "fvector": [7, 21, 35, 35]}
+{"shape": [0, 2, 2], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 2, 2], "m": 7, "d": 6, "mode": "T", "C_levels": [3], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 1262, "clauses": 5010, "time_s": 0.01, "result": "UNSAT"}
+{"shape": [0, 5], "m": 7, "d": 6, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 163, "clauses": 830, "time_s": 0.0, "result": "SAT", "fvector": [7, 21, 35, 35, 21, 7]}
+{"shape": [0, 0, 0, 0, 0, 0, 0, 0], "m": 8, "d": 7, "mode": "T", "C_levels": [3, 4, 5, 6, 7, 8], "S_levels": [], "X_levels": [], "T3_levels": [4, 5, 6, 7, 8], "T4_levels": [5, 6, 7, 8], "vars": 256, "clauses": 384, "time_s": 0.0, "result": "SAT", "fvector": [8]}
+{"shape": [0, 0, 0, 0, 0, 0, 1], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 0, 0, 0, 1], "m": 8, "d": 7, "mode": "T", "C_levels": [3, 4, 5, 6], "S_levels": [], "X_levels": [], "T3_levels": [4, 5, 6], "T4_levels": [5, 6], "vars": 2096, "clauses": 4990, "time_s": 0.01, "result": "SAT", "fvector": [8, 12]}
+{"shape": [0, 0, 0, 0, 0, 2], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 0, 0, 2], "m": 8, "d": 7, "mode": "T", "C_levels": [3, 4, 5], "S_levels": [], "X_levels": [], "T3_levels": [4, 5], "T4_levels": [5], "vars": 2188, "clauses": 5518, "time_s": 0.01, "result": "SAT", "fvector": [8, 28, 56]}
+{"shape": [0, 0, 0, 0, 1, 1], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 0, 1, 1], "m": 8, "d": 7, "mode": "T", "C_levels": [3, 4, 6], "S_levels": [], "X_levels": [], "T3_levels": [4], "T4_levels": [], "vars": 9488, "clauses": 24858, "time_s": 0.09, "result": "SAT", "fvector": [8, 20]}
+{"shape": [0, 0, 0, 0, 3], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 0, 3], "m": 8, "d": 7, "mode": "T", "C_levels": [3, 4], "S_levels": [], "X_levels": [], "T3_levels": [4], "T4_levels": [], "vars": 1600, "clauses": 4468, "time_s": 0.02, "result": "SAT", "fvector": [8, 22, 28, 16]}
+{"shape": [0, 0, 0, 1, 2], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 1, 2], "m": 8, "d": 7, "mode": "T", "C_levels": [3, 5], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 7508, "clauses": 21102, "time_s": 0.07, "result": "SAT", "fvector": [8, 28, 56]}
+{"shape": [0, 0, 0, 4], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 4], "m": 8, "d": 7, "mode": "T", "C_levels": [3], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 914, "clauses": 3040, "time_s": 0.01, "result": "SAT", "fvector": [8, 28, 56, 70, 56]}
+{"shape": [0, 0, 1, 1, 1], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 1, 1, 1], "m": 8, "d": 7, "mode": "T", "C_levels": [4, 5], "S_levels": [], "X_levels": [], "T3_levels": [5], "T4_levels": [], "vars": 22928, "clauses": 66074, "time_s": 0.33, "result": "SAT", "fvector": [8, 24]}
+{"shape": [0, 0, 1, 3], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 1, 3], "m": 8, "d": 7, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 3840, "clauses": 11188, "time_s": 0.04, "result": "SAT", "fvector": [8, 27, 42, 24]}
+{"shape": [0, 0, 2, 2], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 2, 2], "m": 8, "d": 7, "mode": "T", "C_levels": [4], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 5548, "clauses": 17462, "time_s": 0.07, "result": "SAT", "fvector": [8, 24, 32]}
+{"shape": [0, 0, 5], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 5], "m": 8, "d": 7, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 480, "clauses": 1934, "time_s": 0.01, "result": "SAT", "fvector": [8, 27, 50, 55, 36, 12]}
+{"shape": [0, 1, 1, 2], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 1, 1, 2], "m": 8, "d": 7, "mode": "T", "C_levels": [3, 4], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 12548, "clauses": 44986, "time_s": 0.16, "result": "SAT", "fvector": [8, 28, 56]}
+{"shape": [0, 1, 4], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 1, 4], "m": 8, "d": 7, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 1418, "clauses": 5308, "time_s": 0.02, "result": "SAT", "fvector": [8, 28, 56, 70, 56]}
+{"shape": [0, 2, 3], "m": 8, "d": 7, "mode": "T", "C_levels": [3], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 2580, "clauses": 10420, "time_s": 0.04, "result": "SAT", "fvector": [8, 28, 56, 35]}
+{"shape": [0, 6], "m": 8, "d": 7, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 300, "clauses": 1700, "time_s": 0.01, "result": "SAT", "fvector": [8, 28, 56, 70, 56, 28, 8]}
+{"shape": [0, 0, 0, 0, 0, 0, 0, 0, 0], "m": 9, "d": 8, "mode": "T", "C_levels": [3, 4, 5, 6, 7, 8, 9], "S_levels": [], "X_levels": [], "T3_levels": [4, 5, 6, 7, 8, 9], "T4_levels": [5, 6, 7, 8, 9], "vars": 512, "clauses": 768, "time_s": 0.0, "result": "SAT", "fvector": [9]}
+{"shape": [0, 0, 0, 0, 0, 0, 0, 1], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 0, 0, 0, 0, 1], "m": 9, "d": 8, "mode": "T", "C_levels": [3, 4, 5, 6, 7], "S_levels": [], "X_levels": [], "T3_levels": [4, 5, 6, 7], "T4_levels": [5, 6, 7], "vars": 5183, "clauses": 12358, "time_s": 0.04, "result": "SAT", "fvector": [9, 36]}
+{"shape": [0, 0, 0, 0, 0, 0, 2], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 0, 0, 0, 2], "m": 9, "d": 8, "mode": "T", "C_levels": [3, 4, 5, 6], "S_levels": [], "X_levels": [], "T3_levels": [4, 5, 6], "T4_levels": [5, 6], "vars": 6104, "clauses": 15121, "time_s": 0.04, "result": "SAT", "fvector": [9, 21, 18]}
+{"shape": [0, 0, 0, 0, 0, 1, 1], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 0, 0, 1, 1], "m": 9, "d": 8, "mode": "T", "C_levels": [3, 4, 5, 7], "S_levels": [], "X_levels": [], "T3_levels": [4, 5], "T4_levels": [5], "vars": 30635, "clauses": 77666, "time_s": 0.28, "result": "SAT", "fvector": [9, 36]}
+{"shape": [0, 0, 0, 0, 0, 3], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 0, 0, 3], "m": 9, "d": 8, "mode": "T", "C_levels": [3, 4, 5], "S_levels": [], "X_levels": [], "T3_levels": [4, 5], "T4_levels": [5], "vars": 4964, "clauses": 13087, "time_s": 0.05, "result": "SAT", "fvector": [9, 36, 84, 126]}
+{"shape": [0, 0, 0, 0, 1, 2], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 0, 1, 2], "m": 9, "d": 8, "mode": "T", "C_levels": [3, 4, 6], "S_levels": [], "X_levels": [], "T3_levels": [4], "T4_levels": [], "vars": 28280, "clauses": 74597, "time_s": 0.31, "result": "SAT", "fvector": [9, 27, 24]}
+{"shape": [0, 0, 0, 0, 4], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 0, 4], "m": 9, "d": 8, "mode": "T", "C_levels": [3, 4], "S_levels": [], "X_levels": [], "T3_levels": [4], "T4_levels": [], "vars": 3032, "clauses": 9055, "time_s": 0.02, "result": "SAT", "fvector": [9, 30, 50, 45, 20]}
+{"shape": [0, 0, 0, 1, 1, 1], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 1, 1, 1], "m": 9, "d": 8, "mode": "T", "C_levels": [3, 5, 6], "S_levels": [], "X_levels": [], "T3_levels": [6], "T4_levels": [], "vars": 102455, "clauses": 288626, "time_s": 1.12, "result": "SAT", "fvector": [9, 36]}
+{"shape": [0, 0, 0, 1, 3], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 1, 3], "m": 9, "d": 8, "mode": "T", "C_levels": [3], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 16934, "clauses": 47863, "time_s": 0.15, "result": "SAT", "fvector": [9, 36, 84, 126]}
+{"shape": [0, 0, 0, 2, 2], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 2, 2], "m": 9, "d": 8, "mode": "T", "C_levels": [3, 5], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 23324, "clauses": 70229, "time_s": 0.4, "result": "SAT", "fvector": [9, 36, 66]}
+{"shape": [0, 0, 0, 5], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 0, 5], "m": 9, "d": 8, "mode": "T", "C_levels": [3], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 1562, "clauses": 5737, "time_s": 0.03, "result": "SAT", "fvector": [9, 36, 84, 126, 126, 84]}
+{"shape": [0, 0, 1, 1, 2], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 1, 1, 2], "m": 9, "d": 8, "mode": "T", "C_levels": [4, 5], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 68600, "clauses": 198245, "time_s": 1.15, "result": "SAT", "fvector": [9, 35, 60]}
+{"shape": [0, 0, 1, 4], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 1, 4], "m": 9, "d": 8, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 7064, "clauses": 21151, "time_s": 0.09, "result": "SAT", "fvector": [9, 33, 64, 65, 26]}
+{"shape": [0, 0, 2, 3], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 2, 3], "m": 9, "d": 8, "mode": "T", "C_levels": [4], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 12524, "clauses": 39929, "time_s": 0.17, "result": "SAT", "fvector": [9, 36, 76, 51]}
+{"shape": [0, 0, 6], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 0, 6], "m": 9, "d": 8, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 824, "clauses": 3763, "time_s": 0.01, "result": "SAT", "fvector": [9, 35, 77, 105, 91, 49, 14]}
+{"shape": [0, 1, 1, 1, 1], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 1, 1, 1, 1], "m": 9, "d": 8, "mode": "T", "C_levels": [3, 4, 5], "S_levels": [], "X_levels": [], "T3_levels": [4, 5], "T4_levels": [5], "vars": 170495, "clauses": 611474, "time_s": 2.37, "result": "SAT", "fvector": [9, 36]}
+{"shape": [0, 1, 1, 3], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 1, 1, 3], "m": 9, "d": 8, "mode": "T", "C_levels": [3], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 28274, "clauses": 101575, "time_s": 0.38, "result": "SAT", "fvector": [9, 36, 84, 126]}
+{"shape": [0, 1, 2, 2], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 1, 2, 2], "m": 9, "d": 8, "mode": "T", "C_levels": [3, 4], "S_levels": [], "X_levels": [], "T3_levels": [4], "T4_levels": [], "vars": 38444, "clauses": 141693, "time_s": 0.85, "result": "UNSAT"}
+{"shape": [0, 1, 5], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 1, 5], "m": 9, "d": 8, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 2318, "clauses": 9133, "time_s": 0.03, "result": "SAT", "fvector": [9, 36, 84, 126, 126, 84]}
+{"shape": [0, 2, 4], "m": 9, "d": 8, "mode": "T", "C_levels": [3], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 4796, "clauses": 19763, "time_s": 0.08, "result": "SAT", "fvector": [9, 36, 84, 90, 36]}
+{"shape": [0, 3, 3], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
+{"shape": [0, 3, 3], "m": 9, "d": 8, "mode": "T", "C_levels": [3], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 7484, "clauses": 33875, "time_s": 0.11, "result": "SAT", "fvector": [9, 36, 84, 126]}
+{"shape": [0, 7], "m": 9, "d": 8, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 566, "clauses": 3535, "time_s": 0.01, "result": "SAT", "fvector": [9, 36, 84, 126, 126, 84, 36, 9]}
+memcap: peak 143 MB, rc 0, 13 s

@@ -1,0 +1,22 @@
+{"boxes": 500, "leaves": 238, "stack": 88, "min_halfwidth": 0.03125, "sec": 37}
+{"boxes": 1000, "leaves": 489, "stack": 86, "min_halfwidth": 0.015625, "sec": 78}
+{"boxes": 2000, "leaves": 987, "stack": 90, "min_halfwidth": 0.015625, "sec": 150}
+{"boxes": 3500, "leaves": 1738, "stack": 88, "min_halfwidth": 0.015625, "sec": 260}
+{"boxes": 4000, "leaves": 1988, "stack": 88, "min_halfwidth": 0.015625, "sec": 298}
+{"boxes": 4500, "leaves": 2237, "stack": 90, "min_halfwidth": 0.015625, "sec": 336}
+{"boxes": 5000, "leaves": 2487, "stack": 90, "min_halfwidth": 0.015625, "sec": 373}
+{"boxes": 5500, "leaves": 2738, "stack": 88, "min_halfwidth": 0.015625, "sec": 412}
+{"boxes": 6000, "leaves": 2988, "stack": 88, "min_halfwidth": 0.015625, "sec": 451}
+{"boxes": 7000, "leaves": 3488, "stack": 88, "min_halfwidth": 0.015625, "sec": 523}
+{"boxes": 7500, "leaves": 3738, "stack": 88, "min_halfwidth": 0.015625, "sec": 561}
+{"boxes": 8000, "leaves": 3988, "stack": 88, "min_halfwidth": 0.015625, "sec": 600}
+{"boxes": 8500, "leaves": 4240, "stack": 84, "min_halfwidth": 0.015625, "sec": 638}
+{"boxes": 9000, "leaves": 4488, "stack": 88, "min_halfwidth": 0.015625, "sec": 678}
+{"boxes": 10000, "leaves": 4988, "stack": 88, "min_halfwidth": 0.015625, "sec": 750}
+{"boxes": 11000, "leaves": 5488, "stack": 88, "min_halfwidth": 0.015625, "sec": 823}
+{"boxes": 12000, "leaves": 5988, "stack": 88, "min_halfwidth": 0.015625, "sec": 895}
+{"boxes": 12500, "leaves": 6240, "stack": 84, "min_halfwidth": 0.015625, "sec": 931}
+{"boxes": 13000, "leaves": 6488, "stack": 88, "min_halfwidth": 0.015625, "sec": 967}
+{"boxes": 14000, "leaves": 6988, "stack": 88, "min_halfwidth": 0.015625, "sec": 1037}
+{"boxes": 16000, "leaves": 7988, "stack": 88, "min_halfwidth": 0.015625, "sec": 1178}
+ALLDONE

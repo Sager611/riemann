@@ -1,0 +1,8 @@
+Borsuk_n4_fpn_e1_s51_W.npy
+Borsuk_n4_fpn_e1_s52_W.npy
+Borsuk_n4_fpn_e2_s53_W.npy
+Borsuk_n4_fpn_e2_s54_W.npy
+Borsuk_n4_fpn_e4_s55_W.npy
+Borsuk_n4_fpn_e4_s55_W_unsat.npy
+Borsuk_n4_fpn_e4_s56_W.npy
+Borsuk_n4_fpn_e4_s56_W_unsat.npy

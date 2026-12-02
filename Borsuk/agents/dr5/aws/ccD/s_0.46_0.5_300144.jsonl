@@ -1,0 +1,2 @@
+{"i": 144, "status": "empty", "worst_slack": -1.0, "ncuts": 0, "t": 0.01}
+{"i": 145, "status": "ok", "worst_slack": -1.0013580322265625e-05, "ncuts": 2422, "t": 27.2}

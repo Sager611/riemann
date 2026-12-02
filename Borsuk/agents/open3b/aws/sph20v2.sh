@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/cegar_sph2.py 20 0.999 20 400 3

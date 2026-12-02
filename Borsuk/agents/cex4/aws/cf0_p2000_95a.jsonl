@@ -1,0 +1,3 @@
+{"pool": 2483, "far_pairs": 266202, "over_pairs": 579300, "sec": 0.1}
+{"rnd": 0, "master": "SAT", "sample": 64, "X": 77, "best_central_fan": 0.77961, "sec": 73.7}
+{"rnd": 1, "master": "SAT", "sample": 68, "X": 85, "best_central_fan": 0.74317, "sec": 345.1}

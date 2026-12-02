@@ -1,0 +1,1 @@
+for p in 876292 876294 876302; do tr "\0" "\n" < /proc/$p/environ | grep -E "^SEED=" | tr "\n" " "; echo $p; kill $p; done > Borsuk/agents/normal4/aws/kill1.txt 2>&1

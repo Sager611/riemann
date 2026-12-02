@@ -1,0 +1,2 @@
+confs/drq_0.3705_0.json aws/cert_drq03705.json 4096 5/4 400000
+confs/drq_0.3705_1.json aws/cert_drq03705b.json 4096 5/4 400000

@@ -1,0 +1,7 @@
+boxes 50104 (m=24) r_max 4.13 thT 119.80; candidate pairs 132653111; 106.9s
+20 random fans added; vars 532616; 245.0s
+iter 0: fake set 7702 boxes; best escape fan box-badness 111.40 deg (need < 119.80); fans 20; lazy 209949576; 2341.2s
+iter 1: fake set 4736 boxes; best escape fan box-badness 107.16 deg (need < 119.80); fans 21; lazy 209949576; 2965.4s
+iter 2: fake set 6362 boxes; best escape fan box-badness 118.26 deg (need < 119.80); fans 22; lazy 209949576; 4201.8s
+Command terminated by signal 9
+wall 4228.56 s, maxrss 44835968 KB

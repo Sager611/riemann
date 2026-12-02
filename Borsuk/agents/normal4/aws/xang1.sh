@@ -1,0 +1,1 @@
+cd Borsuk/agents/normal4 && for S in d3b_sub600 o3b_fanadv2_092 lemmaX435 d3b_sub200 tstar_r333 tstar_s10 C15star tstar15; do (OUT=aws/xang_$S $PY xang.py sets/$S.npy 60 > aws/xang_$S.out 2>&1 &); done; sleep 1; echo launched
