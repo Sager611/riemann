@@ -24,3 +24,9 @@ gen done: nodes 2779 {'fund': 154, 'r': 859, 'cert': 0, 'split_proxy': 1766, 'sp
 gen done: nodes 3533 {'fund': 172, 'r': 1074, 'cert': 1, 'split_proxy': 2286, 'split_fail': 0} patches 31968 next 1040 elapsed 10
 gen done: nodes 4573 {'fund': 203, 'r': 1399, 'cert': 15, 'split_proxy': 2956, 'split_fail': 0} patches 321792 next 1340 elapsed 43
 gen done: nodes 5913 {'fund': 218, 'r': 1854, 'cert': 92, 'split_proxy': 3749, 'split_fail': 0} patches 1791504 next 1586 elapsed 196
+gen done: nodes 7499 {'fund': 230, 'r': 2487, 'cert': 373, 'split_proxy': 4409, 'split_fail': 0} patches 5609280 next 1320 elapsed 569
+gen done: nodes 8819 {'fund': 383, 'r': 2782, 'cert': 571, 'split_proxy': 5083, 'split_fail': 0} patches 7965040 next 1348 elapsed 798
+gen done: nodes 10167 {'fund': 536, 'r': 3027, 'cert': 753, 'split_proxy': 5851, 'split_fail': 0} patches 9850240 next 1536 elapsed 981
+gen done: nodes 11703 {'fund': 598, 'r': 3445, 'cert': 1017, 'split_proxy': 6643, 'split_fail': 0} patches 12408960 next 1584 elapsed 1238
+gen done: nodes 13287 {'fund': 619, 'r': 3918, 'cert': 1224, 'split_proxy': 7526, 'split_fail': 0} patches 14248160 next 1766 elapsed 1415
+gen done: nodes 15053 {'fund': 623, 'r': 4693, 'cert': 1507, 'split_proxy': 8230, 'split_fail': 0} patches 16517456 next 1408 elapsed 1631

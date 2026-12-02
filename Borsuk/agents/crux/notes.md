@@ -97,3 +97,23 @@ Reading: fixed partitions of the 3-contact outer body have at most ≈ 1–2 % r
 - Structure of the r = 0.31 colouring at 0.98 (col_struct.py): one class is the cylinder of one contact (all b-directions), the
   other four are sectors of the complement plane (b-angle ranges ≈ 135° each, overlapping between classes at different a), the other
   two contacts sit in two of the b-sector classes. Not a cone/fan structure.
+
+
+## Type 3 with the four frame witnesses fixed (crux_beta3.py, AWS w1): β₅ of Ω₃ ∩ B(p±, 1) ∩ B(q±, 1) ∩ slab, r = 1/3
+| witnesses | thr 0.94 | 0.96 | 0.98 |
+|---|---|---|---|
+| on the axis, t = 0.5 / 0.45 / 0.4227 | UNSAT | UNSAT | COL |
+| off-axis (two positions) | UNSAT | COL | |
+Reading: contacts + frame give ≥ 0.98, adding the four frame witnesses still leaves ≥ 0.96 (on-axis witnesses are the hardest);
+any rule that uses only these features has ≤ 4 % room at the crux.
+
+## Multi-fan rule at the crux (crux_mfan.py): can ONE diameter-1 set block M fixed fans?
+Rule: a fixed list of M regular-simplex fans (apex 0, random rotations that separate the contact triangle); K is split by the
+first fan of the list whose cones contain no diametral pair of K. Adversary: for every fan a cone and a pair x_i, y_i in it,
+maximise min_i |x_i − y_i| with all 2M points + four frame witnesses in Ω₃ (r = 1/3, equilateral T) and pairwise ≤ 1
+(except the pairs). Value ≥ 1 ⇒ a diameter-1 set defeating all M fans.
+| M | 1 | 3 | 8 | 12 | 16 | 24 | 32 |
+|---|---|---|---|---|---|---|---|
+| adversary max (random-start SLSQP) | 1.054 (= √(10/9), central fan) | 1.037 | 1.016–1.017 (greedy 1.023) | 1.001–1.004 | 0.982–0.997 | 0.980–0.983 | 0.967–0.971 |
+Greedy incremental adversary (fans added one by one, all 5 cones tried, warm start): M = 8: 1.023; M = 16: 1.0115 (both seeds) —
+so 16 random fans ARE blockable (the random-start values 0.98–0.997 were adversary weakness). M = 24, 32 greedy: pending.

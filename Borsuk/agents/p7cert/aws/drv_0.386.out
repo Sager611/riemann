@@ -23,3 +23,23 @@ gen done: nodes 2221 {'fund': 140, 'r': 663, 'cert': 0, 'split_proxy': 1418, 'sp
 gen done: nodes 2837 {'fund': 150, 'r': 866, 'cert': 3, 'split_proxy': 1818, 'split_fail': 0} patches 104768 next 800 elapsed 17
 gen done: nodes 3637 {'fund': 167, 'r': 1099, 'cert': 17, 'split_proxy': 2354, 'split_fail': 0} patches 418592 next 1072 elapsed 52
 gen done: nodes 4709 {'fund': 210, 'r': 1449, 'cert': 97, 'split_proxy': 2953, 'split_fail': 0} patches 1867072 next 1198 elapsed 202
+gen done: nodes 5907 {'fund': 246, 'r': 1906, 'cert': 259, 'split_proxy': 3496, 'split_fail': 0} patches 4208592 next 1086 elapsed 432
+gen done: nodes 6993 {'fund': 261, 'r': 2398, 'cert': 512, 'split_proxy': 3822, 'split_fail': 0} patches 6925264 next 652 elapsed 692
+gen done: nodes 7645 {'fund': 316, 'r': 2577, 'cert': 662, 'split_proxy': 4090, 'split_fail': 0} patches 8314608 next 536 elapsed 826
+gen done: nodes 8181 {'fund': 348, 'r': 2685, 'cert': 718, 'split_proxy': 4430, 'split_fail': 0} patches 8811920 next 680 elapsed 875
+gen done: nodes 8861 {'fund': 360, 'r': 2870, 'cert': 832, 'split_proxy': 4799, 'split_fail': 0} patches 9762416 next 738 elapsed 966
+gen done: nodes 9599 {'fund': 366, 'r': 3155, 'cert': 966, 'split_proxy': 5112, 'split_fail': 0} patches 10802816 next 626 elapsed 1069
+gen done: nodes 10225 {'fund': 366, 'r': 3447, 'cert': 1167, 'split_proxy': 5245, 'split_fail': 0} patches 12236960 next 266 elapsed 1214
+gen done: nodes 10491 {'fund': 366, 'r': 3569, 'cert': 1229, 'split_proxy': 5327, 'split_fail': 0} patches 12693104 next 164 elapsed 1257
+gen done: nodes 10655 {'fund': 366, 'r': 3642, 'cert': 1251, 'split_proxy': 5396, 'split_fail': 0} patches 12868352 next 138 elapsed 1274
+gen done: nodes 10793 {'fund': 366, 'r': 3701, 'cert': 1267, 'split_proxy': 5459, 'split_fail': 0} patches 12981712 next 126 elapsed 1285
+gen done: nodes 10919 {'fund': 366, 'r': 3755, 'cert': 1303, 'split_proxy': 5495, 'split_fail': 0} patches 13230176 next 72 elapsed 1309
+gen done: nodes 10991 {'fund': 366, 'r': 3791, 'cert': 1311, 'split_proxy': 5523, 'split_fail': 0} patches 13288416 next 56 elapsed 1314
+gen done: nodes 11047 {'fund': 366, 'r': 3819, 'cert': 1327, 'split_proxy': 5535, 'split_fail': 0} patches 13389456 next 24 elapsed 1324
+gen done: nodes 11071 {'fund': 366, 'r': 3829, 'cert': 1331, 'split_proxy': 5545, 'split_fail': 0} patches 13416208 next 20 elapsed 1326
+gen done: nodes 11091 {'fund': 366, 'r': 3836, 'cert': 1334, 'split_proxy': 5555, 'split_fail': 0} patches 13436480 next 20 elapsed 1329
+gen done: nodes 11111 {'fund': 366, 'r': 3844, 'cert': 1340, 'split_proxy': 5561, 'split_fail': 0} patches 13475072 next 12 elapsed 1332
+gen done: nodes 11123 {'fund': 366, 'r': 3849, 'cert': 1345, 'split_proxy': 5563, 'split_fail': 0} patches 13507600 next 4 elapsed 1336
+gen done: nodes 11127 {'fund': 366, 'r': 3851, 'cert': 1346, 'split_proxy': 5564, 'split_fail': 0} patches 13513808 next 2 elapsed 1337
+gen done: nodes 11129 {'fund': 366, 'r': 3852, 'cert': 1347, 'split_proxy': 5564, 'split_fail': 0} patches 13520032 next 0 elapsed 1338
+FINISHED r0 0.386 DMAX 0.4430379867553711 nodes 11129 {'fund': 366, 'r': 3852, 'cert': 1347, 'split_proxy': 5564, 'split_fail': 0} patches 13520032 elapsed 1338

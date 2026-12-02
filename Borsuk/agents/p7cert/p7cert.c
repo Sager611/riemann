@@ -215,6 +215,28 @@ typedef struct { double v[4], s; int ax; } Patch;
 static long SZ[12];
 static double ABORT = 0.05;
 static long nkind[4][4];
+// ---------------- test mode (not part of the certificate): primal Phi at random (delta, s) must not exceed the bound
+static int TESTK = 0; static double TESTMAX = -INFINITY; static long TESTN = 0;
+static unsigned long long rng_state = 88172645463325252ULL;
+static double urand(void) { rng_state ^= rng_state << 13; rng_state ^= rng_state >> 7; rng_state ^= rng_state << 17; return (rng_state >> 11) * (1.0 / 9007199254740992.0); }
+static void test_patch(const Box *B, const Patch *p, double bound) {
+  for (int t = 0; t < TESTK; t++) {
+    double s[10]; for (int k = 0; k < 10; k++) { double u = urand(); u = (u < 0.25) ? -1 : (u > 0.75 ? 1 : 2 * urand() - 1); s[k] = B->sc[k] + u * B->h[k]; }
+    double E[4][4]; for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) { E[i][j] = (i == j) ? 1.0 : 0.5; for (int k = 0; k < 10; k++) E[i][j] += EK[k][i][j] * s[k]; }
+    double M[4][4]; if (!inv4(E, M)) continue;
+    double eps[4], lam[4], r = 0; for (int i = 0; i < 4; i++) eps[i] = E[i][i];
+    for (int i = 0; i < 4; i++) { lam[i] = 0; for (int j = 0; j < 4; j++) lam[i] += M[i][j] * eps[j] / 2; r += lam[i] * eps[i] / 2; }
+    double l1 = 1 - lam[0] - lam[1] - lam[2] - lam[3]; if (lam[0] <= 0 || lam[1] <= 0 || lam[2] <= 0 || lam[3] <= 0 || l1 <= 0) continue;
+    double v[4]; for (int i = 0; i < 4; i++) v[i] = p->v[i]; for (int i = 0; i < 4; i++) if (i != p->ax) { double u = urand(); u = (u < 0.25) ? -1 : (u > 0.75 ? 1 : 2 * urand() - 1); v[i] += u * p->s; }
+    double d[4], md[4]; for (int i = 0; i < 4; i++) { d[i] = 0; for (int j = 0; j < 4; j++) d[i] += B->T[i][j] * v[j]; md[i] = -d[i]; }
+    double a1[4], n1[4], t1[4], s1[4], a2[4], n2[4], t2[4], s2[4];
+    support(M, lam, r, d, a1, n1, t1, s1); support(M, lam, r, md, a2, n2, t2, s2);
+    double h1 = 0, h2 = 0, nn = 0; for (int i = 0; i < 4; i++) { h1 += d[i] * a1[i]; h2 += md[i] * a2[i]; for (int j = 0; j < 4; j++) nn += d[i] * E[i][j] * d[j]; }
+    double phi = h1 + h2 - sqrt(nn);
+    if (phi - bound > TESTMAX) TESTMAX = phi - bound; TESTN++;
+  }
+}
+
 static double LASTB0, LASTC0;
 static double patch_bound(const Box *B, const Patch *p, int *kp, int *km) {
   int free_[3], t = 0; for (int i = 0; i < 4; i++) if (i != p->ax) free_[t++] = i;
@@ -243,7 +265,7 @@ static int setup_box(Box *B, const double *slo, const double *shi, double r0) {
     for (int i = j + 1; i < 4; i++) { double t = B->Ed[i][j]; for (int k = 0; k < j; k++) t -= L[i][k] * L[j][k]; L[i][j] = t / L[j][j]; } }
   double Li[4][4]; if (!inv4(L, Li)) return 0;
   for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) B->T[i][j] = Li[j][i];
-  I rx = isq(sub(mk(1.0), mk(r0))); B->Rx = rx.hi;
+  I rx = isq(sub(mk(1.0), mk(nextafter(r0, -INFINITY)))); B->Rx = rx.hi;   // r0 (decimal) may round up: use the next double below
   // rigour: T must be invertible (directions T v, v on the cube surface, cover all directions): ||L'T - I||_F < 1/2
   { double nr = 0; for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) { I s = mk(0); for (int k = 0; k < 4; k++) s = add(s, mul(mk(L[k][i]), mk(B->T[k][j]))); s = sub(s, mk(i == j ? 1.0 : 0.0)); nr = uadd(nr, umul(amax(s), amax(s))); }
     if (!(nextafter(sqrt(nr), INFINITY) < 0.5)) return 0; }
@@ -253,6 +275,7 @@ int main(void) {
   init_ek();
   double r0, minsig; long maxpatch; int verbose, nbox;
   if (scanf("%lf %lf %ld %d %d", &r0, &minsig, &maxpatch, &verbose, &nbox) != 5) return 1;
+  { const char *tk = getenv("P7TEST"); if (tk) TESTK = atoi(tk); }
   for (int bi = 0; bi < nbox; bi++) {
     double slo[10], shi[10]; for (int k = 0; k < 10; k++) if (scanf("%lf", &slo[k]) != 1) return 1; for (int k = 0; k < 10; k++) if (scanf("%lf", &shi[k]) != 1) return 1;
     Box B; if (!setup_box(&B, slo, shi, r0)) { printf("box %d 0 0 setupfail\n", bi); fflush(stdout); continue; }
@@ -263,7 +286,7 @@ int main(void) {
     while (top > 0) {
       Patch P = st[--top]; n++; if (n > maxpatch) { ok = 0; break; }
       int kp, km; double b = patch_bound(&B, &P, &kp, &km);
-      if (b < -1e-12) { if (b > worst) worst = b; nkind[kp + 1][km + 1]++; { int q = (int)round(-log2(P.s)); if (q >= 0 && q < 12) SZ[q]++; } continue; }
+      if (b < -1e-12) { if (TESTK) test_patch(&B, &P, b); if (b > worst) worst = b; nkind[kp + 1][km + 1]++; { int q = (int)round(-log2(P.s)); if (q >= 0 && q < 12) SZ[q]++; } continue; }
       if (P.s <= minsig || (ABORT > 0 && LASTB0 > ABORT * LASTC0)) { ok = 0; worst = b; if (verbose) { Patch Q = P; Q.s = 0; int a1, a2; double b0 = patch_bound(&B, &Q, &a1, &a2);
           printf("  fail patch v %.6f %.6f %.6f %.6f ax %d s %g bound %.6g kinds %d %d centre %.6g\n", P.v[0], P.v[1], P.v[2], P.v[3], P.ax, P.s, b, kp, km, b0);
           b = patch_bound(&B, &P, &kp, &km); printf("  parts: centre %.6g s-terms %.6g lin %.6g quad %.6g lip %.6g\n", DBG[0], DBG[1], DBG[2], DBG[3], DBG[4]); } break; }
@@ -275,6 +298,7 @@ int main(void) {
     if (verbose >= 2) { printf("  sizes:"); for (int q = 0; q < 12; q++) printf(" %ld", SZ[q]); printf("\n"); memset(SZ, 0, sizeof SZ); }
     printf("box %d %d %ld %.9g QQ %ld QL %ld QV %ld LQ %ld LL %ld LV %ld VQ %ld VL %ld VV %ld\n", bi, ok, n, worst,
       nkind[1][1], nkind[1][2], nkind[1][3], nkind[2][1], nkind[2][2], nkind[2][3], nkind[3][1], nkind[3][2], nkind[3][3]);
+    if (TESTK) printf("  test: %ld samples, max(primal Phi - bound) = %.3e\n", TESTN, TESTMAX);
     fflush(stdout);
   }
   return 0;

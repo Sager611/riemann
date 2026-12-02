@@ -112,7 +112,7 @@ then x_S ∈ B°(x_S, r) was removed from A_j: contradiction.
  - T ∉ 𝒮: |z - x_T| >= dist(x_T, K), so |y - z| <= r + sqrt(1 - κ dist(x_T, K)) < 1 by the choice of r.
 (iv) the symmetric case.  ∎
 
-## 4. Corollary C (completion criterion)
+## 4. Corollary C (completion criterion)  [reviewer 2026-12-02: no gaps, with §1 remark and Corollary D]
 Let 3 <= n <= 8.  Every set X ⊂ R^n with diam X = 1 and X ⊂ ⋂_j B(v_j, 1) for some regular simplex {v_j} of edge 1
 splits into n+1 parts of diameter < 1.
 *Proof.* K := X ∪ {v_j} has diameter 1 and contains the simplex; apply Theorem B and restrict the parts to X.  ∎
@@ -130,8 +130,8 @@ coordinate of λ(x) sits at a vertex of V, |λ|^2 <= 1 + 2 min λ <= 1 + 2λ_a; 
   of their hyperplane.  (Numerically, n = 8, both sides allowed: the Voronoi cells of V within ⋂B(v_j,1) can contain unit
   pairs of X (k8hard.py), so the ninth colour must be used X-dependently; open.)
 - m = n-1: the added pair (a, b) rotates in the 2-plane orthogonal to aff V; the sufficient condition says the projection
-  of X to that plane lies in a wedge at the centre of V with angle arccos((2h^2-1)/(2h^2)), h^2 = 1 - (n-2)/(2(n-1))
-  (n = 8: 82.8°), for some rotation.
+  of X to that plane lies in a wedge at the centre of V with angle arccos(1/n) (= arccos((2h^2-1)/(2h^2)), h^2 = n/(2(n-1));
+  n = 8: 82.8°), for some rotation.
 - Near-Jung contact simplices without unit edges (n = 8): random 1% perturbations of the regular simplex on a sphere,
   rescaled to max edge 1 (circumradius 0.97-0.985 R_8, min edge 0.95-0.97): Voronoi cells of the contact points inside
   B(c, r) ∩ ⋂B(p_j, 1) have diameter 1.03-1.06 (nearjung.py, numerical): the exact criticality of the regular simplex

@@ -18,6 +18,7 @@ Adrian approved parallel agents for 48 h, until **2026-12-03 22:00 UTC**.
 - **Scope.** Work on one tree node (your BRIEF). Stay on it until you have a theorem, an exact barrier or a clean negative.
 - **Falsify first.** Look for the smallest case where the key lemma fails before you improve anything.
 - **Labels.** Every claim carries one: proved (proof or exact certificate), certified (exact or interval computation with a reproducible script) or numerical. Never call numerical evidence a proof.
+- **Compute expansions.** Before any expansion (bigger pool, more boxes, longer run), write a falsifiable prediction and a stopping trigger in STATUS.md. Report certified gap reduction and reusable lemmas, not CPU-hours.
 - **Files over context.** Put long derivations into files in your directory.
 
 ## Rules

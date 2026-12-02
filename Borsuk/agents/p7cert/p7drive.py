@@ -5,7 +5,7 @@ Leaves: 'fund' (outside the S_4 fundamental domain: s_4 max inner, s_0 >= s_1, s
         'cert' (p7cert certified every direction patch).
 The proxy (float, vertex-pair diameter + gradient) only decides when to try p7cert; it plays no role in rigour.
 Usage: p7drive.py R0 OUTPREFIX NPROC [MAXNODES]"""
-import sys, json, time, math, itertools, subprocess, numpy as np
+import os, sys, json, time, math, itertools, subprocess, numpy as np
 from fractions import Fraction as Fr
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, 'Borsuk/agents/p7cert')
@@ -57,7 +57,7 @@ def r_prune(lo):
     return val < r0F
 def run_cert(boxes):
     inp = '%s %r %d %d %d\n' % (R0S, 1.0 / 512, MAXP, 1, len(boxes)) + '\n'.join(' '.join(repr(v) for v in list(lo) + list(hi)) for lo, hi in boxes) + '\n'
-    res = subprocess.run(['Borsuk/agents/p7cert/p7cert'], input=inp, capture_output=True, text=True).stdout.strip().split('\n')
+    res = subprocess.run([os.environ.get('P7CERT_BIN', 'Borsuk/agents/p7cert/bin_mac/p7cert')], input=inp, capture_output=True, text=True).stdout.strip().split('\n')
     outl = []; extra = []
     for ln in res:
         if ln.startswith('box'): outl.append((ln.split(), extra)); extra = []

@@ -1,12 +1,12 @@
 WORKING
-UTC 2026-12-01 23:37 (date -u)
-Claim under work: P7(r0) (contact cells C_i ∩ Ω have diameter < 1 for r ≥ r0), first r0 = 1957/5000.
+UTC 2026-12-02 00:01 (date -u)
+Current claim: P7(r0) for r0 below 1957/5000 (AWS runs), then write-up.
 Results:
-- PROVED (analytic; reviewer subagent 2026-12-01 23:03 UTC: "VERDICT: NO GAPS"; orchestrator request): Lemma REG. Regular unit-simplex contacts: every nearest-contact cell of ⋂B(p_j,1) has diameter ≤ √(41/50) < 0.906 (true √(3−√5) = 0.874). Corollary: every diameter-1 set in ℝ⁴ containing 5 mutually diametral points splits into 5 parts, so the diameter graph of a finite counterexample is K5-free. Files regular_cell.md, regular_check.py.
-- Key structure (proved, elementary): with E = Gram(p_j − p_1) (affine in the squared edges) and a_j = <x, p_1 − p_j>, the dual bound of the support function of the cell body K' = {x : |x−p_1| ≤ |x−p_j| ≤ 1} is h(c) ≤ w'Ew/(4Θ) + <w, diag E>/2 + Θ (w = c + ν − 2θ): AFFINE in the squared edges. So bounds over a box of configurations are first-order exact, no circumcentre needed.
-- Certifier p7cert.c (rigorous interval arithmetic, outward rounding): direction branch and bound with three dual candidates per side (fixed θ; exact vertex multipliers linear in the direction; Lipschitz |x| ≤ √(1−r0)). Extremal box at r0 = 0.3914 (half-width 0.04 in all 10 edge coordinates): certified in 2–5 s.
-- Driver p7drive.py: edge-space branch and bound over [0, d_max]^10 with exact S4 fundamental domain and exact rational r-pruning (R(q) ≤ −b'A⁻¹b/2 when V'QV ≺ 0). Running for r0 = 0.3914 (drv_0.3914.*).
-- Proved (Jung identity): every edge e satisfies r ≤ (2+d)/(5+3d), d = 1 − e²; the extremal family (9 unit edges + one short edge) attains it.
-- Numerical: family threshold r* = 0.3830014 (s* = 0.655433).
-Files: Borsuk/agents/p7cert/{regular_cell.md, regular_check.py, cellgeo.py, p7c.py (float prototype), p7cert.c, p7drive.py, proto2.py}.
-Next: finish the r0 = 0.3914 run; independent coverage/verification script; then lower r0 (0.388 … 0.384) on AWS; exact falsifier at r ≈ 0.38; note + reviewer.
+- CERTIFIED + REVIEWED: Theorem P7(1957/5000). For K ⊂ ℝ⁴, diam K = 1, smallest enclosing ball radius² r ≥ 0.3914, the 5 nearest-contact cells split K into 5 parts of diameter < 1 (stronger: each cell of ⋂_j B(p_j,1) has diameter < 1; the circumball is not needed). Proof: reduction lemmas C, E, R, D, L (reviewer 2026-12-01 23:58 UTC: NO GAPS) + box certificate (fresh reviewer 2026-12-02 00:03 UTC: NO GAPS after two minor fixes) + computation: 314 leaves (17 symmetry, 236 exact r-pruned, 61 interval-certified boxes, 1,035,264 direction patches), 190 s; independent check verify_p7.py: ALL CHECKS PASSED (verify_0.3914.out). Note P7_note.md.
+- CERTIFIED (AWS, verification pending): r0 = 0.388 finished (444 certified boxes, 1375 r-pruned). r0 = 0.386, 0.385, 0.384 running.
+- CERTIFIED (exact rational arithmetic): falsifier below the threshold. 7-point set X ⊂ ℚ⁴ with r = 3807/10000 (3/8 < r < r* = 0.3830014): contacts exactly on |p|² = r, barycentric weights > 0, all distances ≤ 1, |x − y| = 1 exactly, x, y in the cell of p_1, |x|², |y|² ≤ r. Contact cells fail there. Files falsifier.py, falsifier_points.json.
+- PROVED (reviewer: NO GAPS): Lemma REG (regular contacts, cells ≤ √(41/50) < 0.906); corollary: counterexamples have K5-free diameter graphs. regular_cell.md.
+- Numerical: extremal family = 9 unit edges + one short edge s; threshold s* = 0.655433, r* = 0.3830014 (cells have diameter > 1 below r*).
+Files (Borsuk/agents/p7cert/): P7_note.md, p7cert.c, p7drive.py, verify_p7.py, drv_0.3914.jsonl, verify_0.3914.out, falsifier.py, falsifier_points.json, regular_cell.md, regular_check.py, aws/ (AWS runs).
+Next: verify 0.388–0.384 on AWS; try 0.3835 and 0.3832; final note.
+Suggested TREE line: P7 — certified: nearest-contact cells give 5 parts for r ≥ 1957/5000 (interval B&B in edge space, dual bound affine in squared edges); falsified below r* = 0.3830014 (exact 7-point set at r = 0.3807).

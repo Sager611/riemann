@@ -1,0 +1,1 @@
+bash Borsuk/agents/p7cert/aws_verify.sh "0.388" 2

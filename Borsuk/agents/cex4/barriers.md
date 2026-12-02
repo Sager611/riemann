@@ -81,6 +81,46 @@ vertices any unit vector and put v_x = (x − c)/|x − c| otherwise. By the mon
 **Consequences.** ω(G) ≤ χ_v(G) gives B1 again (K_k needs r ≥ (k − 1)/(2k)). The vector-colouring SDP lower bound never
 exceeds d + 1 for diameter graphs in ℝᵈ, and in ℝ⁴ it is < 5 for r < 2/5 and ≤ 4 for r ≤ 3/8.
 
+## B7. Twin lemma (common neighbourhoods) and Mycielskians
+**Lemma TW.** For distinct points u ≠ v of X ⊂ ℝ⁴ (diam X = 1), the graph G(X)[N(u) ∩ N(v)] is a straight-line
+thrackle: it has at most one cycle, and that cycle is odd. Hence the same holds for H[N_H(u) ∩ N_H(v)] whenever H is
+a subgraph of G(X) (injective).
+*Proof.* N(u) ∩ N(v) ⊂ S(u, 1) ∩ S(v, 1), a 2-sphere of radius ρ = √(1 − |u − v|²/4) ≥ √3/2 in the bisector
+hyperplane. Its points are pairwise ≤ 1 apart, i.e. at angular distance ≤ 2 arcsin(1/(2ρ)) ≤ 2 arcsin(1/√3) < 90° on
+that sphere, and their diametral pairs (distance 1) are exactly the edges of G(X) among them. This is the situation of
+R001 L2 (there for adjacent u, v, ρ = √3/2): spherical Hopf–Pannwitz (any two diametral arcs of a spherical set of
+angular diameter < 90° intersect) and gnomonic projection make the graph a straight-line thrackle, which has at most
+one cycle, and an odd one [lit: Woodall 1971; Erdős–Perles]. Subgraphs of such graphs are again such. ∎
+**Corollary TW (Mycielski-type constructions).** If the Mycielskian M(G) (or a generalised Mycielskian with base
+level G) is a subgraph of G(X), X ⊂ ℝ⁴, then G[N_G(u)] is a thrackle for every u ∈ V(G): u and its shadow u′ are
+distinct points with N_G(u) ⊆ N(u) ∩ N(u′). Example: Paley P13 has C₆ neighbourhoods, so M(P13) (27 vertices, K₄-free,
+χ = 6, χ_v = 3.643, not topologically 6-chromatic) is not a diameter subgraph in ℝ⁴ (lc_check.py: 13 violations).
+
+## B6′. Rank-4 form of Lemma S
+In the proof of B6 the vectors v_x lie in S³. So G(X) maps to S³ with every edge at angle ≥ φ_min(r) =
+arccos(1 − 1/(2r)) (≥ 107.58° for r ≤ 0.384, ≥ 109.47° for r ≤ 3/8, ≥ 120° for r ≤ 1/3, ≥ 104.48° always by Jung).
+Define φ*₄(H) = sup over maps V(H) → S³ of the minimum edge angle. Then every H ⊆ G(X) (or with a homomorphism
+H → G(X)) has φ*₄(H) ≥ φ_min(r(X)). Numerical values (phistar.py, SLSQP, 40 starts; numerical, not certified):
+
+| H | χ | φ*₄ | ⇒ r ≥ | verdict |
+|---|---|---|---|---|
+| K₅ | 5 | 104.48° | 0.4 | tight (regular simplex) |
+| Paley P13 | 5 | 109.06° | 0.3769 | — |
+| P17 − v (K₄-free) | 6 | 101.01° | 0.4198 | > 2/5: not in ℝ⁴ (numerical) |
+| P17 | 6 | 97.23° | 0.4441 | not in ℝ⁴ (numerical) |
+| Hajós(P17 − v, P17 − v) | 6 | 100.08° | 0.4255 | not in ℝ⁴ (numerical) |
+
+The dimension-free SDP (rsdp.py: r_SDP(H), the least squared circumradius of a diameter-1 realisation of H in any
+dimension, = (1 − 1/χ_v)/2 in all cases computed) gives weaker bounds: P17 0.3787, P17 − v 0.3751, M(P13) 0.3628,
+C₅ ∨ C₅ 0.3882, Hajós(P17 − v, P17 − v) 0.3741, M(K₅) 0.40032 (> 2/5), Hajós(K₆, K₆) 0.40353 (> 2/5).
+**Reading (heuristic only).** SLSQP placements give lower estimates of φ*₄; an exclusion needs an upper bound, so the
+"⇒ r ≥" column and the verdicts are heuristic evidence for the tested graphs, not proofs, and say nothing about
+untested graphs. The tested small dense 6-chromatic graphs could not be spread over S³ with all edges ≥ 104.5° apart.
+Graph-first screening of the brief's families: generalised Mycielskians of odd cycles dead (B2, exact); Mycielskians
+of graphs with a non-thrackle neighbourhood dead (B7, exact); Hajós(C₅ ∨ C₅, C₅ ∨ C₅) dead (LC1/LC2 violations, exact
+via R001 L2/L3 and Kupavskii Thm 1); Paley-type graphs and their Hajós joins not realised numerically (φ*₄ estimates,
+penalty ≥ 0.75; heuristic).
+
 ## B5. Thin-direction barrier
 **Lemma W.** [lit: every set of diameter 1 in ℝ³ splits into 5 parts of diameter ≤ 0.9425, Kupavskii–Raigorodskii,
 Math. Notes 87 (2010) 218–229; into 4 parts of diameter ≤ 0.98.] If for some unit v every diametral pair (x, y) of
@@ -97,4 +137,6 @@ Fixed above. Reviewer 2 (re-review of B3, B4): proofs valid; scope fixes request
 realise below χ − 1, and the KG/SG conclusion needs the [lit] index bound; B4: state d = 4). Fixed above.
 Reviewer 3 (B3, B4, B6, fresh subagent, full text inline): B3 NO GAPS, B4 NO GAPS, B6 NO GAPS; OVERALL COMPLETE
 (polish: Schultz 2011 citation, decimals as approximations — applied).
-**Verdict: B1–B6 proved** (B1, B2, B5 by reviewer 1; B3, B4, B6 by reviewer 3).
+**Verdict: B1–B6 proved** (B1, B2, B5 by reviewer 1; B3, B4, B6 by reviewer 3). Reviewer 4 (B7, B6′, fresh subagent, full text inline): B7 NO GAPS (Woodall 1971: straight-line thrackles have at most
+one cycle, odd); B6′: the exact implication is valid, the "Reading" overstated — restricted above to heuristic evidence.
+**Verdict: B7 and the exact part of B6′ proved; φ*₄ values and verdicts numerical/heuristic.**

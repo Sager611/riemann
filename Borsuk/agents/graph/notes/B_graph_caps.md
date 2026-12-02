@@ -7,9 +7,9 @@ dimension* ddim(H) is the least such d. Borsuk (finite) in ℝ^d ⟺ every H wit
 ## Cap 1 — topology (agent n8, Lemma T; reused, not re-proved)
 Borsuk/agents/n8/lemma_T.md: ind B₀(H) ≤ d and ind Hom(K₂, H) ≤ d − 1 for every diameter subgraph in ℝ^d; so the
 Lovász / box-complex / Hom(K₂,·) bounds never certify χ ≥ d + 2. Consequences for this node:
-- ddim(H) ≥ ind B₀(H) for every graph H. Kneser KG(m,k), Schrijver SG(m,k): ddim ≥ m − 2k + 1 = χ − 1, and R069
-  realised SG(m,k) in dimension χ − 1 numerically: ddim(SG) = χ − 1 exactly (modulo exact realisation), so Schrijver graphs
-  are Borsuk-tight. Generalised Mycielski graphs of tight graphs, Borsuk graphs: likewise tight at best.
+- ddim(H) ≥ ind B₀(H) for every graph H. Kneser KG(m,k), Schrijver SG(m,k): ddim ≥ m − 2k + 1 = χ − 1; R069 realised the
+  tested SG(m,k) (k ≥ 2, χ ≥ 6) in dimension χ − 1 numerically, so those are Borsuk-tight. Generalised Mycielski graphs of
+  tight seeds, Borsuk graphs: ddim ≥ χ − 1 likewise.
 - Remark (scope, not a theorem): Lemma T concerns Hom(K₂,·)-type bounds. For S_m-equivariant bounds from Hom(K_m,·),
   m ≥ 3, the same barycentre argument only maps Hom(K_m, H) to the space of affinely independent m-tuples in ℝ^d, which is
   not an S_m-sphere of small index; so this argument gives no cap for them. We know of no finite graph where such bounds
@@ -46,38 +46,48 @@ eigenvalues, rank ≤ d + 2 (≤ d + 1 if M ⪰ 0). Yi: N² ≤ (d + 1) tr M², 
 Theorem A (notes/A_alpha2.md): if α(H) ≤ 2 then N ≤ 2d + 2 and χ ≤ d + 1 (complements of triangle-free graphs are never
 counterexamples; e.g. the complement of the cyclic (3,5)-Ramsey graph on 13 vertices (χ = 7) has ddim ≥ 6).
 
-## Cap 4 — cliques (literature + elementary)
-- At most one K_{d+1} (Schur–Perles–Martini–Kupitz 2003). Short proof: a K_{d+1} has circumradius R = Jung's bound, so the
-  unique minimal enclosing ball of X is its circumball; any second K_{d+1} has the same circumcentre c, and its vertices w
-  satisfy ⟨w, u_i⟩ ≥ −1/d for all vertices u_i of the first (as unit vectors from c), i.e. w ∈ conv{u_i}, so w is a vertex.
-- Any two K_d share ≥ d − 2 vertices; at most N copies of K_d (Kupavskii–Polyanskii, arXiv:1402.3694). Hence 3 vertices of
-  any K_d meet every K_d. A vertex-transitive diameter graph with N ≥ d²/(d − 2) vertices (N ≥ 9 for d = 5, 6; N ≥ d + 3
-  for d ≥ 7) is K_d-free: for the orbit F of a K_d A under a transitive group, Σ_{B∈F} |A ∩ B| = d²|F|/N, while pairwise
-  intersections ≥ d − 2 give ≥ d + (|F| − 1)(d − 2), so |F|(d²/N − d + 2) ≥ 2 > 0.
-- Sets containing a K_{d+1} split into d + 1 parts for d ≤ 7 (orchestrator, code/simplex_cells.py, numerical: nearest-vertex
-  cells 0.911, 0.950, 0.974 for d = 5, 6, 7).
+## Cap 4 — cliques (literature + elementary; reviewer 2026-12-02 ~00:10 UTC: items marked "proved" correct)
+Distinct points; d ≥ 3 where stated.
+- At most one K_{d+1} (Schur–Perles–Martini–Kupitz 2003) — proved. A K_{d+1} has circumradius R = Jung's bound, so its
+  circumball is the unique minimal enclosing ball of X; any second K_{d+1} has the same circumcentre c, and its vertices w
+  satisfy ⟨w, u_i⟩ ≥ −1/d for all vertices u_i of the first (unit vectors from c), i.e. w ∈ conv{u_i}; the only unit
+  vectors there are the u_i.
+- Any two K_d share ≥ d − 2 vertices (Kupavskii–Polyanskii, arXiv:1402.3694; Morić–Pach conjecture) — cited. At most N
+  copies of K_d (Schur's conjecture, proved in the same paper; not a consequence of the overlap bound alone) — cited.
+- For d ≥ 3, any 3 vertices of a K_d meet every K_d — proved (a second K_d misses at most 2 of them).
+- A vertex-transitive diameter graph (graph automorphisms suffice) on N ≥ d²/(d − 2) vertices, d ≥ 3, is K_d-free — proved:
+  for the orbit F of a K_d A (t = |F|), Σ_{B∈F} |A ∩ B| = d²t/N, while ≥ d + (t − 1)(d − 2) = t(d − 2) + 2; so a K_d needs
+  N < d²/(d − 2). Thresholds: N ≥ 9 (d = 5, 6), N ≥ d + 3 (d ≥ 7).
+- Sets containing a K_{d+1} split into d + 1 parts for d ≤ 7 — numerical only (orchestrator, code/simplex_cells.py:
+  nearest-vertex cells 0.911, 0.950, 0.974 for d = 5, 6, 7); not a proof.
 
-## D11 (colour-forcing gadgets) — reduction
-In an (d+1)-colouring, the only rigid colour-forcing pieces built from cliques are K_{d+1} (rainbow) and pairs of K_{d+1}
-sharing d vertices (apexes forced equal). The latter is impossible (two apexes at distance 2·√((d+1)/(2d)) > 1), and even
-one K_{d+1} is excluded from counterexamples (above). A general gadget (H, a, b) forcing c(a) = c(b) in every
-(d+1)-colouring is the same as H + ab having χ ≥ d + 2; realising H with |ab| < 1 is a "near-counterexample". Moser-type
-gluing (rotate a copy about a, so that b and its image are at distance 1) needs both copies inside one set of diameter 1;
-if the gadget has a unit pair through a, the rotation moves that partner by an angle ≤ 60° (necessary, not sufficient). So
-gadget constructions give no shortcut: D11 reduces to
-finding (d+2)-critical H with an edge e such that H − e is a diameter subgraph — i.e. to the main problem.
+## D11 (colour-forcing gadgets) — what is proved
+Let q = d + 1 colours.
+- Two K_{d+1} sharing d vertices (the "rhombus", which would force its two apexes to one colour) do not exist: the apexes
+  over a unit K_d are at heights ±√((d+1)/(2d)), so 2√((d+1)/(2d)) > 1 apart. Hence K_{d+2} − e is never a diameter
+  subgraph in ℝ^d — proved. Any graph obtained from copies of K_{d+2} by repeated Hajós sums (no further identifications)
+  contains K_{d+2} − e (each Hajós step keeps an edge-disjoint copy in each operand) — proved. (Ore compositions need not
+  contain K_{d+2} − e: reviewer counterexample; no claim.)
+- Equality gadget ⟺ critical edge: for a q-colourable H and nonadjacent a, b, every q-colouring of H has c(a) = c(b) iff
+  H + ab is not q-colourable; then a (q+1)-critical F ⊆ H + ab contains ab, and F − ab is a diameter subgraph. So a
+  gadget is a realised (d+2)-critical graph minus one edge — proved. This is a gadget *candidate*, not a counterexample:
+  the missing edge may stay shorter than 1, and a Moser-type gluing (a rotated copy about a, with |bb′| = 1, needing
+  |ab| ≥ 1/2) must keep all cross distances ≤ 1; for a unit partner v of a the move of v is ≤ 60° (necessary only).
+- Single K_{d+1} gadgets: at most one K_{d+1} exists, and sets containing one split for d ≤ 7 (numerical, above).
 
 ## Route 1 of the brief, family by family (status)
 | family | why it fails / status | label |
 |---|---|---|
-| Kneser KG(m,k), Schrijver SG(m,k), generalised Mycielski, Borsuk graphs | topologically tight ⇒ dimension ≥ χ − 1 (Lemma T); realised in χ − 1 (R069) | proved |
-| edge-critical subgraphs of SG(m,k), KG(m,k) (Lemma T does not apply automatically: a χ-critical subgraph may lose tightness) | Kaiser–Stehlík's edge-critical G_n ⊆ SG(n,2) is tight (homomorphism M(G_{n−1}) → G_n); random greedy edge-critical subgraphs of SG(8,2), KG(8,2) in ℝ⁴ and SG(9,2) in ℝ⁵: penalty 0.67–0.86 (out/critsub_*.jsonl) | numerical |
-| Hajós/Ore sums of complete graphs | contain K_{d+2} − e = two K_{d+1} sharing d vertices: apexes 2√((d+1)/(2d)) > 1 apart | proved |
-| complements of triangle-free graphs (Ramsey-type, odd antiholes, cyclic (3,5)-Ramsey complement on 13 vertices) | Theorem A | proved |
-| strongly regular graphs / two-distance sets | Hoffman-type χ certificates ≤ d + 1 (Lemma V); two-distance sets in ℝ^d, d ≤ 7: no counterexample (D. Radchenko, reported in Musin arXiv:2511.03668, not independently checked); E6/E7 orbits (Schläfli 27, Gosset 56) are Weyl orbits (Q4: NONE) | proved (certificates) / literature / computational |
-| SRG counting route (Bondarenko type, α(G) = ω(Γ)) with ω(Γ) = 3 | needs N > 3(f + 1) for the positive-eigenvalue multiplicity f; known K₄-free SRGs (λ = 1: (9,4,1,2), (15,6,1,3), (27,10,1,5), (81,20,1,6), (243,22,1,2)) all have N ≤ 3(f + 1) | checked |
-| Johnson/Hamming-scheme graphs J(m,k,T), Hamming distance graphs | S_m- (S_q ≀ S_m-)equivariant realisations in ℝ^{≤7} use the standard representation only (m ≥ 8): A_{m−1}/B_m Weyl orbits, covered by Q4 (NONE); vertex-transitive diameter graphs on ≥ d²/(d−2) vertices are K_d-free | proved (structure) + computational (Q4) |
-| circulant counting graphs Cay(ℤ_N, S), ω ≤ 4, α ≤ 3, χ ≥ 7 (d = 5, N = 19–24; 44 graphs) | no cyclic-orbit realisation (exact LP over all frequency sets), penalty ≥ 0.73 | certified (cyclic) / numerical (general) |
+| Kneser KG(m,k), Schrijver SG(m,k); generalised Mycielski graphs of topologically tight seeds; Borsuk graphs B(S^{n−1}, ε) for small ε | topologically tight (Lovász; Schrijver; Stiebitz 1985: the Mycielskian raises the neighbourhood-complex connectivity) ⇒ dimension ≥ χ − 1 (Lemma T); R069 realised the tested SG(m,k) in dimension χ − 1 | proved (lower bound) / numerical (R069 realisations) |
+| edge-critical subgraphs of SG(m,k), KG(m,k) (a χ-critical subgraph may lose tightness, so Lemma T does not apply automatically) | Kaiser–Stehlík's edge-critical G_n ⊆ SG(n,2) stays tight (their homomorphism M(G_{n−1}) → G_n, G_5 = C_5, Stiebitz; index is monotone under homomorphisms); random greedy edge-critical subgraphs of SG(8,2) (12), KG(8,2) (6) in ℝ⁴ and SG(9,2) (6) in ℝ⁵: penalty 0.67–0.86 (out/critsub_*.jsonl) | proved (G_n) / numerical |
+| pure Hajós sums of K_{d+2} | contain K_{d+2} − e | proved |
+| complements of triangle-free graphs (odd antiholes, Ramsey-type, e.g. complement of the cyclic (3,5)-Ramsey graph on 13 vertices) | Theorem A (notes/A_alpha2.md) | proved |
+| strongly regular graphs / two-distance sets | Hoffman-type certificates ≤ d + 1 (Lemma V); two-distance sets in ℝ^d, d ≤ 7: no counterexample (D. Radchenko, reported in Musin arXiv:2511.03668; not independently checked); E6/E7 orbits (Schläfli 27, Gosset 56) are Weyl orbits (Q4: NONE, computational) | proved (certificate cap) / literature / computational |
+| SRG counting (Bondarenko type, r-eigenspace embedding: G = Γ̄, α(G) = ω(Γ)) with ω(Γ) = 3 | the counting certificate needs N > 3(f + 1); the λ = 1 SRGs (9,4,1,2), (15,6,1,3), (27,10,1,5), (81,20,1,6), (243,22,1,2) have N ≤ 3(f + 1) (f = 4, 9, 20, 60, 132) | checked (reviewer) |
+| Johnson-scheme graphs J(m,k,T) | S_m-equivariant realisations in dimension ≤ 7: for m ≥ 9 only trivial ones (every nontrivial irreducible of S_m except the sign has dimension ≥ m − 1 ≥ 8); m = 8: standard representation = A₇ Weyl orbits (Q4: NONE). Non-equivariant realisations are not covered | proved (equivariant case only) |
+| binary Hamming graphs / ±1-vector graphs | B_m-equivariant: Weyl orbits (Q4) and the 90° class (Q6); q-ary Hamming not analysed | computational |
+| circulant counting graphs Cay(ℤ_N, S): d = 5, N = 19–24, ω ≤ 4, α ≤ 3, χ ≥ 7 (44 graphs) | no cyclic-orbit realisation (exact LP over all frequency sets; equivariant case only), penalty ≥ 0.73 for general realisations | computational (cyclic) / numerical |
+| H4:01 63-vector orthogonality core (R043, χ ≥ 6 by DRAT) as a diameter subgraph in ℝ⁴ | weighted Hoffman lower bound for χ_v only 3.97 (no exclusion); random-start penalty 3.0 (30 starts; R043 had only local rigidity) | numerical |
 | counting route with α ≤ k − 1 (k-diametral configurations) | k = 3: Theorem A; k = 4, 5, d = 4–7: searches (notes/C_counting_route.md) | proved (k = 3) / numerical |
 
 ## What a counterexample's diameter graph must be (n = 5, 6, 7)

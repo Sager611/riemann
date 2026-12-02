@@ -5,7 +5,7 @@
 4. 'r' leaves: exact rational proof that max_mu sum_{i<j} mu_i mu_j q_ij < r0 at q = 1 - s_lo.
 5. 'cert' leaves: p7cert (interval arithmetic) is re-run and must print ok = 1.
 Usage: verify_p7.py R0 LEAVES.jsonl [NPROC]"""
-import sys, json, math, subprocess
+import os, sys, json, math, subprocess
 from fractions import Fraction as Fr
 from concurrent.futures import ThreadPoolExecutor
 R0S = sys.argv[1]; r0F = Fr(R0S); leaves = [json.loads(l) for l in open(sys.argv[2])]; NPROC = int(sys.argv[3]) if len(sys.argv) > 3 else 1
@@ -71,7 +71,7 @@ cert = [l for l in leaves if l['leaf'] == 'cert']
 def run(ch):
     if not ch: return []
     inp = '%s %r %d %d %d\n' % (R0S, 1.0 / 512, 400000, 0, len(ch)) + '\n'.join(' '.join(repr(v) for v in l['lo'] + l['hi']) for l in ch) + '\n'
-    out = subprocess.run(['Borsuk/agents/p7cert/p7cert'], input=inp, capture_output=True, text=True).stdout.strip().split('\n')
+    out = subprocess.run([os.environ.get('P7CERT_BIN', 'Borsuk/agents/p7cert/bin_mac/p7cert')], input=inp, capture_output=True, text=True).stdout.strip().split('\n')
     return [ln for ln in out if ln.startswith('box')]
 chunks = [cert[i::NPROC] for i in range(NPROC)]
 with ThreadPoolExecutor(NPROC) as ex: res = list(ex.map(run, chunks))
