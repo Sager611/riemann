@@ -21,10 +21,25 @@ s = 2 * np.sin(np.radians(EM) / 2) + 1e-6
 Dm = np.sqrt(((X[:, None] - X[None]) ** 2).sum(-1))
 I, J = np.nonzero(np.triu(Dm >= 2 - 2 * R - s - 1e-9, 1))
 rows = []
+SCR = os.environ.get('SCREEN', '0') == '1'
+if SCR:
+    rng = np.random.default_rng(11)
+    def csamp(i, N=96):
+        A, b = RM[i]; c = X[i] / np.linalg.norm(X[i]); out = []; tot = 0; tries = 0
+        while tot < N and tries < 8:
+            U = rng.normal(size=(40 * N, 4)); U /= np.linalg.norm(U, axis=1, keepdims=True)
+            U = U[U @ c >= np.cos(np.radians(31))]; U = U[np.all(U @ A.T >= b - 1e-12, axis=1)]
+            out.append(U); tot += len(U); tries += 1
+        return np.vstack(out + [P0[i][None]])[:N + 1]
+    SS = [csamp(i) if act[i] else None for i in range(n)]
 for i, j in zip(I, J):
     if not (act[i] and act[j]): continue
-    Am, bm = RM[i]; Ap, bp = xl.rows_plus(X, X[j], r, s)
-    if xl.ldp(np.vstack([Am, Ap]), np.concatenate([bm, bp])) > 1 + 1e-9: continue
+    if SCR:
+        a0 = np.degrees(np.arccos(np.clip((-(SS[i] @ SS[j].T)).max(), -1, 1)))
+        if a0 > EM + 8: continue
+    else:
+        Am, bm = RM[i]; Ap, bp = xl.rows_plus(X, X[j], r, s)
+        if xl.ldp(np.vstack([Am, Ap]), np.concatenate([bm, bp])) > 1 + 1e-9: continue
     A1, b1 = RM[i]; A2, b2 = RM[j]
     cons = [{'type': 'ineq', 'fun': lambda z: A1 @ z[:4] - b1, 'jac': lambda z: np.hstack([A1, np.zeros((len(A1), 4))])},
             {'type': 'ineq', 'fun': lambda z: A2 @ z[4:] - b2, 'jac': lambda z: np.hstack([np.zeros((len(A2), 4)), A2])},

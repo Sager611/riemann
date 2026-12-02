@@ -16,10 +16,17 @@ Results (SINGULAR.md; PROVED = proof written + fresh reviewer; reviews review_si
   formulation has far more room; Conjecture NM3(ε₀) (every finite crux set has a colouring with ε₀-separated pessimistic cells) ⟹ Open3.
 - U_RULE.md: U parked (overlap with open3b's CF); paragraph "U versus CF" + correction (per-body proof would settle; finite successes need NFR).
   E1 is fitted by the U-rule (rotation with −Qv₅ = e₁): no kill of U from E1.
-Running (AWS, started 13:39–13:48 UTC, TL 2 h each): xadv adversary chains s21–s24, s31–s34 (add/delete/move, partner-face candidates);
-xang on d3b_sub600 and lemmaX435. Killed s11/s12/s16 (plain chains, plateaued 41.8–46.7°) to stay ≤ 12 processes.
-Prediction P-NM2 (13:38 UTC, before the runs): the adversary cannot push a finite crux set's normal margin below 30° (6 chains × 2 h).
-So far: 7-point sets (3 contacts + 4) at 33.9° (s23) and 34.1° (s21) — near-K6 conflict structures; ε_K6 > 0 by compactness (ω ≤ 5 at ε = 0).
-Stop trigger (measured): 2 h wall per chain or 80 non-improving rounds.
-Next: P-NM2 verdict; if margins fall below 30°, test whether they go to 0 (H′ dead, NFR then needs saturated sets); write a P2 summary for the
-orchestrator (normal-margin route as an alternative crux target to position rules).
+P2 VERDICT (2026-12-02 14:13 UTC): infinite singular closures are not an independent obligation for n = 4. Any proof of a row — finite sets with a
+uniform position margin (compactness principle), finite saturated sets with a uniform normal margin (NFR), or a per-body margin-free
+splitting (NM) — covers bodies with arbitrary singular closures; SR/FS are needed only for margin-free finite results, which cannot transfer
+by colour count (E1: 3 vs 5). Suggested TREE P2 status: "reduced to the uniform margin of each row (normal4 SINGULAR.md NM/NFR)".
+P-NM2 (13:38) HOLDS, barely: adversary minimum 30.79° (6-point K6 sets: 3 contacts + 3 points, pessimistic cells of a tiny set); chains
+from T* sets / large sets stay at 41.7–46.8°. ε_K6 > 0 proved (clique number ≤ 5 at ε = 0 + compactness).
+Saturation (AWS sat1): completing every adversarial or hard set to η = 0.25 / 0.18 (80–266 points) gives margins 45.2–54.1° (K6 lows +18–22°);
+a 163-point net of K_E1 55.8°; E1 fitted by the U-rule for 84 % of rotations (one explicit-body check). → Conjecture NM3_sat(ε₀, η₀)
+(every η₀-saturated finite crux set has a colouring with ε₀-separated pessimistic cells; ⟹ Open3 by NFR) looks true with ε₀ ≈ 45°.
+For the orchestrator: the normal formulation has ≈ 45° of room where position margins have ≤ 0.097; a rule achieving a uniform normal
+margin on saturated sets (e.g. a per-set rotated simplex = the parked U-rule with margin, or open3b's fans read in normal space) would
+settle Open3 via NFR. Reopening U is the orchestrator's call (directive 12:18).
+Running: AWS xadv s33/s34 (large-set chains, 41.7–46.8°, end ≈ 15:48 UTC), xang on d3b_sub600 / lemmaX435.
+Next: saturated adversary (prediction before running), then theory for the fat-cell structure behind ≈ 45°.

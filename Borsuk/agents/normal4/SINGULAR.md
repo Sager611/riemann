@@ -138,7 +138,10 @@ exactly 5: the part containing p_1 misses S, and S, a round 2-sphere with diamet
 keeps the topological demand while finite subsets see χ = 3: exact colourability of the unit-distance graphs of finite subsets — of V̄
 or of K — does not bound the number of parts (E1 refutes transfer with the same colour count, 3 versus 5; it does not
 refute a criterion specifically at five colours); a transfer from finite sets must carry a margin (position or normal). (The ball B̄(0, ½) is the classical example with V̄ = ∅.)
-K_E1 is an explicit crux body with a continuum of fat cells (a 2-sphere of 60° arcs, half-length 30°) — a test case for rules (§8).
+K_E1 is an explicit crux body with a continuum of fat cells (a 2-sphere of 60° arcs, half-length 30°) — a test case for rules. It is fitted by
+the U-rule (U_RULE.md) at the rotation with −Qv₅ = e₁ (each arc stays in one Voronoi cell: the walls between T_1..T_4 contain e₁), and —
+NUMERICAL (e1_urule.py: 400 Haar rotations, 400 arcs × 13 points, cap sampled) — by 84 % of all rotations: a 2-parameter family of maximal fat
+arcs costs only ≈ 16 % bad rotations. A 163-point net of K_E1 has normal margin 55.83° (§7).
 
 ## 7. Normal margins of the hard finite crux sets — NUMERICAL (xconf.py, xang.py, xconf_lib.py, validate_x.py, validate_ang.py)
 H′ test: pessimistic cells relative to X itself, all pairs. Two computations. (A) Sound superset test (xconf.py): ε-conflict ⟹ the system
@@ -173,5 +176,31 @@ Three equivalent bridges for a compact row (tradeoffs):
 | normal (NFR, this file) | finite crux sets, pessimistic cells | angle ε > 0 | ≈ 45–57° (adversary: see STATUS) | a colouring per set with uniform ε; no rule known |
 | per body (NM) | every body | none | — | a splitting of each body (e.g. a Proposition N fitting per body) |
 
+**Adversary (xadv.py; P-NM2, STATUS.md 13:38 UTC: margin stays ≥ 30°).** 11 AWS chains (add / delete / move moves, random and
+partner-face candidates, SLSQP-verified edges). Sparse sets win: the lowest margins are 6-point sets (3 contacts + 3 points) whose 15 pairs
+all conflict below the margin — K6 configurations: 30.79° (s32), 31.01° (s23, 7 points), 31.29° (s21), 31.67° (s31). Chains from the T* sets
+or with many points stay at 41.8–46.8°. P-NM2 holds (barely). A K6 needs pessimistic cells far larger than any body's cells (only 6 points
+cut Ω_X): at ε = 0 the conflict graph of any finite crux set has clique number ≤ 5 (a 0-conflict pair is ≥ 2 − 2R = 0.845 apart, so the
+directions of a clique have pairwise negative inner products), so by compactness of 6-point configurations the K6 threshold ε_K6 is
+positive; the adversary estimates ε_K6 ≈ 30.8°, an upper bound for any ε₀ in NM3 over all finite sets.
+**Saturation reverses it.** saturate.py adds, one at a time, the sampled point of Ω_X farthest from X (diameter stays ≤ 1) until Ω_X lies
+in the η-neighbourhood of X. The 6-point K6 set (30.80°) completed to η = 0.25 (84 points, 54 active) has margin 48.96°. A 163-point net of
+the body K_E1 (§6) has margin 55.83°. So for NFR the relevant statement is the saturated one:
+Saturated completions (AWS sat1, saturate.py + xang.py with sampled-cell screening; aws/sat_*):
+
+| start set (margin) | η = 0.25: points (active), margin | η = 0.18: points (active), margin |
+|---|---|---|
+| K6 s32 (30.80°) | 84 (54), 48.96° | 262 (127), 49.55° |
+| K6 s21 (31.29°) | 89 (59), 48.92° | 266 (139), 50.73° |
+| K6 s31 (31.67°) | 83 (53), 51.00° | 266 (122), 53.40° |
+| s23, 7 points (31.01°) | 85 (55), 49.56° | 253 (126), 49.92° |
+| s22, 7 points (35.11°) | 88 (58), 54.08° | 250 (116), 54.07° |
+| tstar15 (44.60°) | 80 (44), 45.25° | 249 (103), 45.25° |
+| tstar_r333 (50.78°) | 103 (52), 50.78° | 256 (72), 50.78° |
+| C15* (53.59°) | 83 (20), 53.59° | 243 (40), 53.59° |
+
+**Conjecture NM3_sat(ε₀, η₀):** every η₀-saturated finite crux set has a 5-colouring whose classes have ε₀-separated pessimistic cells.
+For any ε₀, η₀ > 0 it implies Open3 at r = 1/3 (Theorem NFR). NUMERICAL: every saturated set tested has margin ≥ 45.2°; the sparse K6
+lows (≈ 31°) disappear on saturation (+18–22°).
 **Conjecture NM3(ε₀) (open; for any ε₀ > 0 it implies Open3 at r = 1/3 by NFR):** every finite crux set has a 5-colouring whose classes have pessimistic cells
 pairwise ≥ ε₀ from antipodal (tested at ε₀ = 30°). Adversary test (xadv.py; add/delete/move moves, SLSQP-verified edges): see STATUS.md (prediction P-NM2).

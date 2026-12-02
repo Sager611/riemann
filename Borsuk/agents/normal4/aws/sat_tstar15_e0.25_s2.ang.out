@@ -1,0 +1,1 @@
+{"set": "aws/sat_tstar15_e0.25_s2.npy", "n": 80, "active": 44, "pairs_slsqp": 424, "finite_angles": 424, "margin_deg": 45.245, "unsat_at": 45.249, "sec": 2.5}

@@ -1,0 +1,1 @@
+{"set": "aws/sat_tstar_r333_e0.18_s3.npy", "n": 256, "active": 72, "pairs_slsqp": 1111, "finite_angles": 1111, "margin_deg": 50.779, "unsat_at": 50.782, "sec": 5.9}
