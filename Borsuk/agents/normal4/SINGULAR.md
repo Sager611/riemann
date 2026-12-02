@@ -234,10 +234,20 @@ certified by interval arithmetic over pairs of boxes of Ω₃ × Ω₃.
 Relation to the known barriers. (i) Fixed normal families (FIXED_FAMILY.md, Cor. 4: ⟹ β₅(Ω₃′) < 1) must separate the lenses L(y), L(z) of
 ALL same-coloured pairs, also at distance > 1 and without the mutual balls; G_ε drops both — one position rule, per-body normal classes.
 (ii) The band barrier (cex4, certified: no fixed position rule has position margin ≥ 5 %) forbids every monochromatic pair at distance in
-[0.95, 1]; G_ε forbids only those whose pair-lenses are nearly antipodal. (iii) Caveat: for points at depth ≥ μ inside Ω, every pair at
-distance ≥ 1 − μ is a 0-conflict (u = (y − z)/|y − z|), so deep in Ω the graph G_0 contains a band graph; G_ε is sparser only near ∂Ω
-(circumsphere, contact spheres), where far pairs concentrate.
+[0.95, 1]; G_ε forbids only those whose pair-lenses are nearly antipodal. (iii) Caveat: for points y, z at depth ≥ μ inside Ω with 1 − μ ≤ |y − z| ≤ 1,
+u = (y − z)/|y − z| gives an exact conflict (y − u and z + u lie within 1 − |y − z| ≤ μ of z and y), an edge of every G_ε (ε > 0); so deep
+in Ω every G_ε contains a band graph [1 − μ, 1]; G_ε is sparser only near ∂Ω (circumsphere, contact spheres), where far pairs concentrate.
+Review: review_singular_4.md (FPN NO GAPS; (iii) repaired; at r = 1/3 one reference triangle suffices, all of Ω₃ is coloured).
 NUMERICAL (pairconf.py, lensconf_p.c, superset test as in §7; pval.py: C vs Python edge sets agree up to tangencies, 33 of 4,500 at 2°):
 cex4's certified band-UNSAT set (392 points, frame instance; band graph [0.95, 1] not 5-colourable, DRAT-verified) is G_ε-5-colourable at
 ε = 0°, 1°, 2°, 4° (938 / 2,325 / 3,570 / 5,958 edges; superset test UNSAT at 8°, inconclusive); cex4's bandfr_0.96 (655 points): the same
 pattern (5-colourable up to 4°). CEGAR test of the general crux (no frame): prediction P-FPN in STATUS.md.
+**On the circumsphere G_ε is a thin band — PROVED.** For |y| = |z| = R: L_z(y) ⊂ cap(ŷ, 30°) and L_y(z) ⊂ cap(ẑ, 30°) (circumball row), so an
+ε-conflict needs ∠(ŷ, ẑ) ≥ 120° − ε, i.e. |y − z| ≥ 2R sin(60° − ε/2) (0.9898 at ε = 2°), and an exact conflict needs |y − z| = 1. So on spherical
+points a G_ε-colouring is a fixed rule with a position margin of order ε² (band [2R sin(60° − ε/2), 1]); at r = 1/3 the diametral angle is 120°,
+inside the range (117.25°, 131.81°) where agent sph reports the spherical subcase open even for adapted colourings. Assessment: FPN is a
+sharper fixed-rule criterion (pairs > 1 and misaligned near-unit pairs are free), not an easy route; it sits with cex4's undecided band /
+far-graph questions at 0.99–1.0. Adapted colourings (§7) have ≈ 45° of normal room; fixed ones only ≈ ε of order a few degrees.
+NUMERICAL (P-FPN, AWS fpn1, cegar_fixed.py + lensconf_p, no frame): ε = 4°: superset-UNSAT at 843 / 783 points within 40 s — but with SLSQP
+angles (pang.py) the 843-point set is 5-colourable at 4° (11,651 exact conflicts, 14,362 below 1°): the superset test is too loose there;
+ε = 1°: 4,923 points, kill rate ≈ 1 %, no UNSAT at 26 min; ε = 2°: SAT solver still running at 2,043–2,103 points.

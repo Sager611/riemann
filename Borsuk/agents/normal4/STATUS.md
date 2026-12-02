@@ -47,3 +47,9 @@ Not dominated by the band barrier: cex4's CERTIFIED band set (band graph [0.95, 
 Prediction P-FPN (written 2026-12-02 14:34 UTC, before the CEGAR runs): cegar_fixed.py with the pair-lens binary lensconf_p (no frame, crux Ω₃) finds
 NO UNSAT at ε = 1° and 2° within 2 h / 6,000 points per chain (2 chains each), and finds UNSAT at ε = 4° (2 chains). Falsifier of the route:
 UNSAT at ε = 1° (margin < 1°: useless for certification); UNSAT at ε = 0 would kill FPN. Stop trigger: 2 h wall or MAXN (measured).
+P-FPN so far (15:05 UTC): 4° superset-UNSAT fast (as predicted) but NOT confirmed by SLSQP angles (843-point set 5-colourable at 4°);
+1°: 4,923 points, no UNSAT; 2°: SAT solver busy at 2,043–2,103 points. PROVED: on the circumsphere G_ε is the thin band
+[2R sin(60° − ε/2), 1] → FPN's spherical part is a fixed-rule band problem at the 120° diametral angle (open even adapted, agent sph):
+FPN is a sharper fixed-rule criterion, not an easy route. Review 4 (FPN): NO GAPS + one repaired remark.
+Open4 (crux3's hard 4-contact sets, r = 1/3 and ballseeds r = 0.3–0.365): normal margins 50.8–58.0° (lift_neardeg_0903, position
+T ≥ 0.90297 certified: 52.9°). Saturated adversary: s42 final 44.50° (P-NM3 ≥ 40° holds so far), s44 46.7°.
