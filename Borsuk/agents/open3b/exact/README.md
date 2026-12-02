@@ -50,7 +50,10 @@ CONTACT-FREE adversary (ubinc_free.py: no contacts, only the ball and diameter <
 | free_r036_T99999.json | 9/25 | 553 | 0.779 | 0.518 | 0.504 | adversary at T 0.99999 |
 | free_r0375.json | 3/8 | 684 | **0.948** | **0.793** | **0.760** | from scratch (for ub's M3) |
 | free_r0375_T99999.json | 3/8 | 397 | 0.892 | 0.714 | 0.704 | adversary at T 0.99999 |
+| free_r0375_T99999_long.json | 3/8 | 1242 | **1.006** | 0.820 | 0.792 | 120,000 steps from free_r0375 (2026-12-02 22:12 UTC) |
+| free_r0375_T99999_long2.json | 3/8 | 1104 | **1.006** | **0.824** | **0.812** | 120,000 steps from scratch |
 Dropping the contacts did not help the adversary at r <= 1/3 (same E as with contacts); the contact star (also contact-free) stays on top
 there.  Above 1/3 (2026-12-02 19:56 UTC): spread adversarial sets dominate — the contact-free TRUNCATED star (centre + the diameter-1 cap of its
 unit-partner sphere; tstar.py, exact unit pairs) gives only E_1 ≈ 0.32 / 0.40 / 0.50 at r = 0.35 / 0.36 / 0.375, below the adversary's
-0.48 / 0.58 / 0.76 (E_0.99999).  Prediction P-FREE38 (E_0.99999 crossing 1 near 0.37) FAILED: at r = 3/8 the best is 0.76.
+0.48 / 0.58 / 0.76 (E_0.99999).  Prediction P-FREE38 (E_0.99999 crossing 1 near 0.37) FAILED: at r = 3/8 the best is 0.81 after 120,000 steps (P-FREE38L: <= 0.9, holds);
+E_0.99 crosses 1 there (1.006): contact-free UB(0.99) fails at r = 3/8 on an exact set, UB(0.99999) has room ×1.23.

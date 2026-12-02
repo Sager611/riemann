@@ -1,0 +1,4 @@
+star baseline: violation 2.22e-16  E_train 0.3907  E_fresh 0.4044
+restart 0: E_train 0.3453  E_fresh 0.3249  [phi 60.0 rho 90.0; phi 0.0 rho 90.0]  q-angles(deg) [180.0]
+BEST fresh E_lower 0.3249
+memcap: peak 63 MB, rc 0, 32 s

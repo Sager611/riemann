@@ -1,0 +1,143 @@
+{
+ "sin(pi/14) interval": "[0.2225209339563144042889025644967947591322, 0.2225209339563144042889025644967947596965]",
+ "sin(pi/14) > 2/15": true,
+ "bound exact": "2/15",
+ "LemmaZ max err": 1.0658141036401503e-14,
+ "block bound worst (random, 2e5 samples)": 0.11846870767655689,
+ "<= 2/15": true,
+ "family C_n[K_m] in R^{2m}": [
+  {
+   "n": 3,
+   "k": 1,
+   "threshold": 0.49999999999999994,
+   "excluded m in [k+1,59]": [
+    2,
+    59,
+    58
+   ],
+   "all m>=k+1 up to 59": true
+  },
+  {
+   "n": 5,
+   "k": 2,
+   "threshold": 0.3090169943749474,
+   "excluded m in [k+1,59]": [
+    3,
+    59,
+    57
+   ],
+   "all m>=k+1 up to 59": true
+  },
+  {
+   "n": 7,
+   "k": 3,
+   "threshold": 0.2225209339563144,
+   "excluded m in [k+1,59]": [
+    4,
+    59,
+    56
+   ],
+   "all m>=k+1 up to 59": true
+  },
+  {
+   "n": 9,
+   "k": 4,
+   "threshold": 0.17364817766693033,
+   "excluded m in [k+1,59]": [
+    5,
+    59,
+    55
+   ],
+   "all m>=k+1 up to 59": true
+  },
+  {
+   "n": 11,
+   "k": 5,
+   "threshold": 0.14231483827328512,
+   "excluded m in [k+1,59]": [
+    6,
+    59,
+    54
+   ],
+   "all m>=k+1 up to 59": true
+  },
+  {
+   "n": 13,
+   "k": 6,
+   "threshold": 0.12053668025532305,
+   "excluded m in [k+1,59]": [
+    7,
+    59,
+    53
+   ],
+   "all m>=k+1 up to 59": true
+  },
+  {
+   "n": 15,
+   "k": 7,
+   "threshold": 0.10452846326765347,
+   "excluded m in [k+1,59]": [
+    8,
+    59,
+    52
+   ],
+   "all m>=k+1 up to 59": true
+  },
+  {
+   "n": 17,
+   "k": 8,
+   "threshold": 0.09226835946330199,
+   "excluded m in [k+1,59]": [
+    9,
+    59,
+    51
+   ],
+   "all m>=k+1 up to 59": true
+  },
+  {
+   "n": 19,
+   "k": 9,
+   "threshold": 0.08257934547233232,
+   "excluded m in [k+1,59]": [
+    11,
+    59,
+    49
+   ],
+   "all m>=k+1 up to 59": false
+  },
+  {
+   "n": 21,
+   "k": 10,
+   "threshold": 0.07473009358642425,
+   "excluded m in [k+1,59]": [
+    13,
+    59,
+    47
+   ],
+   "all m>=k+1 up to 59": false
+  },
+  {
+   "n": 23,
+   "k": 11,
+   "threshold": 0.06824241336467098,
+   "excluded m in [k+1,59]": [
+    15,
+    59,
+    45
+   ],
+   "all m>=k+1 up to 59": false
+  },
+  {
+   "n": 25,
+   "k": 12,
+   "threshold": 0.06279051952931337,
+   "excluded m in [k+1,59]": [
+    18,
+    59,
+    42
+   ],
+   "all m>=k+1 up to 59": false
+  }
+ ]
+}
+memcap: peak 39 MB, rc 0, 37 s

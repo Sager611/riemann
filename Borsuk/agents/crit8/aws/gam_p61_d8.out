@@ -1,0 +1,13 @@
+{"q": 61, "d": 8, "g": 4, "n0": 2, "neq": 29358, "ncol": 258277, "sec": 0.7}
+{"nz": 5008, "forced_zero_orbits": 0, "eq_orbits": 1030, "sec": 1.7}
+/home/ec2-user/riemann/Borsuk/agents/crit8/code/circ_sos_gamma.py:226: FutureWarning: 
+    You didn't specify the order of the reshape expression. The default order
+    used in CVXPY is Fortran ('F') order. This default will change to match NumPy's
+    default order ('C') in a future version of CVXPY.
+    To suppress this warning, please specify the order explicitly.
+    
+  B0 = cp.bmat([[cp.reshape(w00, (1, 1)), math.sqrt(q) * cp.reshape(w0, (1, k2 + 1))], [math.sqrt(q) * cp.reshape(w0, (k2 + 1, 1)), Re0]])
+{"built_sec": 2.2}
+/home/ec2-user/riemann/Borsuk/agents/crit8/code/circ_sos_gamma.py:245: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=SOLVER, verbose=False)
+{"status": "optimal_inaccurate", "kappa": 0.19989267305261363, "max_eq_residual_all_rows": 5.97765261630941e-05, "sec": 144.9}

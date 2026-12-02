@@ -1,10 +1,10 @@
 # Borsuk n = 4 — dependency ledger
 
-The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-02 21:48 UTC.
+The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-02 22:32 UTC.
 
 **Trust levels:** Lean (standard axioms) > Lean with native_decide (one compiler-trusted certificate run; certificates also checked exactly in Python) > certified (exact or interval computation, script, reviewer) > proved on paper (fresh reviewer) > numerical.
 
-**Discharged** (obligations removed, not rounds): P7Cell r ≥ 0.38302 (Lean, R076); T4 r ≥ 0.369 (Lean, R077); P7Pow r ≥ 0.3795 (Lean, R078); Lean route Borsuk4 ⟺ Open3 ∧ Open4 ∧ Open5 with no other hypotheses (R079); finite uniform-margin bridge (Lean, R081); five contacts 3/8 ≤ r < 0.3795 (paper + certificates, R084; Lean pending).
+**Discharged** (obligations removed, not rounds): P7Cell r ≥ 0.38302 (Lean, R076); T4 r ≥ 0.369 (Lean, R077); P7Pow r ≥ 0.3795 (Lean, R078); Lean route Borsuk4 ⟺ Open3 ∧ Open4 ∧ Open5 with no other hypotheses (R079); finite uniform-margin bridge (Lean, R081); five contacts 3/8 ≤ r < 0.3795 (certificates R084, Lean R087); all contact types r ≤ 0.301 (paper + interval certificate, R085).
 
 **Statement** (Lean, Settle4.Borsuk4): every bounded K ⊂ ℝ⁴ with diam K > 0 splits into 5 parts of smaller diameter.
 
@@ -25,14 +25,14 @@ The single source for what a proof of n = 4 still needs (review 2026-12-02_0420,
 | m = 5, r ∈ (77/208, 3/8], λ_min ≤ λ*(r) | T4h′ | proved, reviewed | agents/p7cert/ | — | — |
 | m = 5, r ∈ (3/8, 0.3795), outside the deep rest DR(r) | T4h / T4h′ via Lemma P (Corollary M5) | proved, reviewed, exact certificates | agents/p7cert/R5_reduction.md | — | — |
 | m = 5, r ∈ (3/8, 0.3795), DR(r) outside DR* | direct T4h′ cover (four certified height instances) | proved, reviewed | agents/p7cert/DR_note.md | — | — |
-| m = 5, r ∈ [3/8, 0.3795), deep rest DR(r) | configuration-dependent power diagrams (ExPowDR): Lemma Δ (Σs ≤ 205/277) + dr5 certificates (Σs ≥ D″) | **certified + proved** (two exact checkers; reviewer) | agents/dr5/COVERAGE.md, CERT_SUMMARY.md | lean7 in progress (band5_of modulo certificate inputs) | — |
+| m = 5, r ∈ [3/8, 0.3795), deep rest DR(r) | configuration-dependent power diagrams (ExPowDR): Lemma Δ (Σs ≤ 205/277) + dr5 certificates (Σs ≥ D″) | **certified + proved** (two exact checkers; reviewer) | agents/dr5/COVERAGE.md, CERT_SUMMARY.md | **Lean** (native_decide certificate runs): Settle4.band5 (agents/lean7/src/L7DRFinal.lean) | — |
 | m = 5, r ∈ [0.3, 0.3795), dist(o, ∂Δ) < δ₀(𝒯) | homothety onto 3-/4-contact sets (Lemma SNAP) | proved, reviewed; conditional on a uniform margin 𝒯 for Open3/Open4 (δ₀ = 0.1359 / 0.0684 / 0.0412 for 𝒯 ≤ 0.90 / 0.95 / 0.97); complete reduction dead (needs 𝒯 ≤ 0.887, but certified T* ≥ 0.902793) | agents/low5/SNAP.md | — | — |
 | m = 5, r ∈ [0.3, 3/8), all other cases | union bound (numerically E(0.999) ≤ 0.894) or set-dependent rules | **OPEN** (residual R₅ in (0.301, 3/8); margin ceiling 9.723 % near r = 1/3, DRAT) | agents/low5/NOTE.md | — | cap (r ≤ 1/3), ub38 (1/3 < r < 3/8) |
 | m = 4, r ∈ [0.3, 0.369) | — | **OPEN** | — | — | crux3; ub38 (r > 1/3); cap (r ≤ 1/3) |
 | m = 3, r = 1/3, finite K satisfying TRI2 (or bulge-free, or shallow bulges) | Theorem R / S120 / D3E | proved, reviewed; TRI2 does not always hold (Lemma X false, exact 435-point set) | agents/crux/S120_note.md, agents/open3/LEMMA_X_FALSE.md | — | — |
 | m = 3, r ∈ [0.3, 1/3] | — | **OPEN: the crux.** Needs a uniform margin T < 1 for finite sets (compactness principle); χ_f ≤ 5 at r = 1/3 | agents/open3/CRUX_AFTER_X.md | — | cap (union bound, capacity inequality); open3b (non-fan rule via singular sets); cex4 (exact refutations) |
 
-**Bridges.** Each open row needs either a Lean proof or a certificate with a Lean checker. Done (lean6): `Settle4.borsuk4_iff_open_final : Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 (759/2000)`, no hypotheses; trust = two native_decide certificate runs (agents/lean6/AUDIT.md). Rows proved only on paper (T4h, T4h′, M5, direct cover) still need Lean.
+**Bridges.** Each open row needs either a Lean proof or a certificate with a Lean checker. Done (lean7, R087): `Settle4.borsuk4_iff_open_38_final : Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 (3/8)`, no hypotheses; trust = standard axioms + 103 native_decide certificate evaluations (agents/lean7/AUDIT.md). Earlier: lean6's version with Open5 (759/2000).
 
 **Compactness principle** (proved, agents/open3/CRUX_AFTER_X.md §4): each Open row ⟺ there is T < 1 such that every finite set in the row has a 5-colouring with all monochromatic pairs ≤ T apart. Exact finite colourability never suffices alone. The sufficient direction is in Lean with standard axioms: `open3_of_fin`, `open4_of_fin`, `open5_of_fin` (agents/crux3/lean/FiniteMargin.lean).
 

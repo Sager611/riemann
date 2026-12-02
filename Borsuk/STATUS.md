@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-02 21:48
+UTC: 2026-12-02 22:32
 Node: n = 4 rows (LEDGER), starting at r > 0.301: union bound split by radius — cap (r ≤ 1/3, capacity inequality), ub38 (1/3 < r ≤ 3/8, m ≥ 4); open3b (non-fan Open3 rule) + cex4 (exact refutations); crux3 (Open4 set-dependent rules); lean7 (Lean upper Open5 band); crit8 (n = 8).
-Last round: R086 (five-contact margin ceiling; UB split cap ≤ 1/3 / ub38 above)
-Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): cap, ub38, open3b, cex4, crux3, lean7, crit8. Orchestrator: integrate into rounds and LEDGER.md; review every 4 h via todo reminder (next 00:13 UTC); AWS box borsuk-n8 for agent jobs.
+Last round: R087 (Lean Band5; Borsuk4 ⟺ Open3 ∧ Open4(0.369) ∧ Open5(3/8), no hypotheses)
+Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): cap, ub38, open3b, cex4, crux3, crit8, kern. Orchestrator: integrate into rounds and LEDGER.md; review every 4 h via todo reminder (next 00:13 UTC); AWS box borsuk-n8 for agent jobs.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -71,3 +71,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): cap, 
 - 2026-12-02 20:17 Review reviews/2026-12-02_2013.md adopted: Open3 split into two attacks (ub owns UB on the whole row, M2 = 1/3 counts; open3b moves to a non-fan rule via singular sets, tested first on the 435-point set; cex4 refutes both exactly); dr5 band B stopped (shaving), support-only for lean7 then DONE; new agent crit8 (n = 8 from 10-critical graphs, rank-8 realisation; 8 agents while dr5 winds down); COMMON: decision per experiment; TREE "open (reopened)" rows → parked as in NOGO, D15/D16 statuses fixed; NOGO P2 parked line removed (P2 reduced, R078/R082); LEDGER "Discharged" list.
 - 2026-12-02 21:03 ub and dr5 DONE (closed). ub's missing global lemma (capacity inequality) goes to new agent cap; cex4 adversary for cap and open3b. R085 integrated (floor r ≤ 0.301, all contact types).
 - 2026-12-02 21:48 low5 DONE (closed): residual R₅ in (0.301, 3/8) open, margin ceiling 9.723 %. Slot → ub38 (rigorous UB for 1/3 < r ≤ 3/8 using m ≥ 4 contacts), complementing cap (r ≤ 1/3). R086 integrated.
+- 2026-12-02 22:32 lean7 DONE (closed): Lean Borsuk4 ⟺ Open3 ∧ Open4(0.369) ∧ Open5(3/8). Slot → kern (kernel-checked certificates replacing native_decide, pilot-measured), which decides the native_decide trust question by construction. R087 integrated.

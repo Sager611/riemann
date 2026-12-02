@@ -1,0 +1,1 @@
+cat ~/l7lean/clean/logs/BUILD.txt | tail -40; ls ~/l7lean/clean/mods/*.olean | wc -l

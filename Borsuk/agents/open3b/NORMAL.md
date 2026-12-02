@@ -63,6 +63,17 @@ margin is the least angle ∠(u, −w) over same-coloured cells.  Not a position
   diameter > 1.)  Candidate THEOREM INV: every Π-invariant crux body (= Π-rotation of an s-symmetric 3D constant-width profile, e.g.
   K_E1) fits NC(β) for every β, hence splits.  Status NUMERICAL; a certificate is a 4–6-parameter branch and bound.
 
+- **N7 (2026-12-02 22:24 UTC) the row r < 1/3, non-equilateral triangles** (nc_test_row.py: the NC frame of the best-matching equilateral triangle,
+  contact caps around the ACTUAL contacts with radius 180° − ε* − D_k, D_k = max angle from p̂_k to T_k — antipodal-free by Prop. NC's
+  argument; here D_k = 90° and the caps stay 65.9°): my iso row sets r = 0.33 (520 pts), 0.325 (613), 0.32 (591): 36/36 β without misfit,
+  margin bounds 28–34°; cex4's cb_r032iso_a, cb_r030iso_a: 35/36 and 36/36, margins 30–33°.  Decision: the NC rule transfers to the
+  row without change; Conjecture NC can be stated for every (r, triangle) of Open3.
+
+- **N8 (2026-12-02 22:27 UTC) partial orbits kill misfits** (nc_arc.py): 150 misfit-capable y with |b| <= 1/2 (115 misfit some β with their
+  full lens); adding the rotated copies R_φ y, φ ∈ [−30°, 30°] (every 5°), as compatibility constraints on y's partners: 0/150 misfit;
+  same for every longer arc.  Explanation = Lemma LI below.  Decision: in the proof programme the non-pole mechanism should be attacked
+  through local (not global) Π-symmetry; misfits need points where the body is NOT locally Π-symmetric, or Π-poles with |b| > 1/2.
+
 ## Proved facts used (elementary; fresh reviewer 2026-12-02 21:37 UTC: R, F-full, F-inv valid; F-depth, F-shell repaired as below)
 - F-cap (Prop. NC, normal4): cells of circumradius < ε* fit (the T_j of the circumcentre); cells inside cap(p̂_k, 65.9°) fit.
 - F-depth: a cell of y lies in cap(ŷ, θ(|y|)), cos θ(t) = (t² + 1 − R²)/(2t) (its partners lie in the ball); if ŷ lies in T_j(β) at
@@ -83,3 +94,24 @@ the statement is a 1-parameter covering problem: the closed sets M_y = {β : N(y
   so |w_y − w_z|² + (|b_y| + |b_z|)² <= 1 = |w_y − w_z|² + |b_y − b_z|², i.e. ⟨b_y, b_z⟩ <= −|b_y||b_z|: the Π-parts are opposite or one
   vanishes; and |b| <= 1/2 for every point (orbit diameter 2|b|).  Hence for b_y ≠ 0 every normal u = y − z has u_Π = t b̂_y with
   t = |b_y| + |b_z| ∈ [|b_y|, |b_y| + 1/2].
+
+## Where misfits live (NUMERICAL, nc_lens data, 2026-12-02 22:13 UTC)
+Misfits of maximal cells (lenses) at r = 1/3 occur at relative angles β − φ_y ≈ 180° (±7°) and ≈ ±(45°–75°) (φ_y = Π-angle of y), for
+near-spherical points with |b_y| >= 0.35, never within 37.9° of a contact.  Special points of the NC(β) cell complex: the centre of the
+T_4/T_5 face, −ĉ_β (a pure Π-direction: big cells of Π-poles straddle the T_4/T_5 wall there), the edge midpoints −(V_m + V_n)/|·| with
+m <= 3 < n (W-part −0.745 p̂_m, Π-part at ±75.5° from ĉ_β), and those with m, n <= 3 (41.8° from a contact, mostly inside its cap).  The
+nearest-special-point classification of misfitting (y, β) is loose (angles up to 50°: lenses are cut caps, not centred at ŷ), so a
+proof needs the cell shapes, not just centres.
+
+## Proof programme for Conjecture NC (per body; after Theorem INV)
+1. Π-poles (|b| >= ~0.55) at Π-angles Δ apart are > 1 apart once 2|b| sin(Δ/2) > 1, i.e. their Π-angles lie in an arc of <= 130.8°
+   (|b| = 0.55); so pole-type misfits block β only in an arc of <= 130.8° + 2·(blocking half-width ≈ 37°) < 360°.
+2. The other mechanism needs big cells at points whose Π-angles cover an arc of >= ~200°; for a partner z of such a point y_φ,
+   compatibility with the points y_φ' over that arc forces b_z nearly antiparallel to b_{y_φ} (the F-inv argument on an arc instead of the
+   full orbit), i.e. near-slice cells — and slices fit with slack >= 2.15° (N6), so small perturbations still fit.
+3. Make 1–2 quantitative (explicit arc lengths, perturbation bounds) and certify the residual cases as in Theorem INV.
+Status: programme only (no step proved beyond F-inv and the INV certificate).
+- Lemma LI (local invariance ⇒ slice cell; elementary, to review): if K ∋ R_φ y for all φ in a two-sided neighbourhood of 0 (R_φ = rotation
+  by φ in Π) and u ∈ N(y), z = y − u, then f(φ) = |R_φ y − z|² <= 1 = f(0), so f'(0) = −2<J b_y, b_z> = 0 and f''(0) = 2<b_y, b_z> <= 0
+  (J = quarter turn in Π): b_z = −λ b_y, λ >= 0, i.e. u_Π = t b̂_y with t >= |b_y| — the cell lies in the slice of F-inv (without the
+  bound t <= |b_y| + 1/2, which needs |b_z| <= 1/2).

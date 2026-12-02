@@ -213,11 +213,15 @@ the regime; lower bounds need the whole space.
 - Best CERTIFIED ceilings (grow-and-lift with growlift2.py, then cert4u + cert4u_check, kissat + drat-trim VERIFIED twice): crux4 886
   points at 9006/10000 (115,363 edges); near-degenerate 1,206 points at 9094/10000 (191,689 edges) ⇒ Open4Fin(r₄, η) FALSE for every
   r₄ > 1/3 and η > 0.0906. Θ4 (8 %, t = 0.92): measured stall (best lift 0.90946; dcegar STALL at 0.9125 and 0.9175); Θ7 (r = 0.365
-  at 0.88): dcegar UNSAT with 2,761 points, exact certificate running.
+  at 0.88) DECIDED: 2,763 exact points at the short-edge vertex R² = 73/200, far graph at 8799/10⁴ (736,566 edges) not 5-colourable
+  (kissat + drat-trim VERIFIED in 26 min with the four contacts as symmetry-breaking clique) ⇒ Open4Fin(r₄, η) false for η > 0.1201,
+  r₄ > 73/200.
 - Bottom endpoint (CERTIFIED; cert4u body:…:3/10 + independent cert4u_check with R2 read from the certificate): at the regular
   configuration r = 3/10, 407 points (far graph at 8499/10⁴) and 788 points (8599/10⁴, 58,138 edges) not 5-colourable ⇒ Open4Fin(r₄, η)
   false for every r₄ > 3/10 and η > 0.1401. With ub's Theorem M1-T (margin 1 − √0.999 for r ≤ 0.301, contact-free) the optimal
-  uniform margin on the slice 3/10 ≤ r ≤ 0.301 lies in [5·10⁻⁴, 0.1401]. Θ6 (0.88 at r = 3/10): dcegar running (MAXPTS 6000).
+  uniform margin on the slice 3/10 ≤ r ≤ 0.301 lies in [5·10⁻⁴, 0.1201]: Θ6 (0.88 at r = 3/10) DECIDED — 3,977 points, far graph at
+  8799/10⁴ (1,020,225 edges) not 5-colourable (kissat + drat-trim VERIFIED; 3-clique symmetry breaking; a 5-clique cannot exist since
+  the regular simplex inscribed in B̄(0,√0.3) has edge 0.866 < 0.88). Ceilings: ≈ 12 % at both ends, 9.06 % next to the degeneration.
 - Open3 by-product (DONE; cert3u.py + cert3u_check.py, exact Q(√3) sign tests; type-3 crux contacts): 153 points at 0.8869 and 418
   points at 9044/10000 (28,786 edges) CERTIFIED ⇒ Open3Fin(η) false for η > 0.0956 (cex4 had T* ≥ 0.902793).
 - Contrast (numerical): random near-complete crux4 bodies (≈ 34k points) are 5-colourable at 0.85 and 0.90, and a rotated simplex
@@ -253,6 +257,11 @@ Anatomy (anatomyE.py): E₁ comes from unit pairs at nearly the minimal angle θ
 hence at large angles. Random four-contact shapes (shapescan.py, R² ∈ [0.362, 0.367]) give E₁ ≈ 0.58–0.70 (search sample), no more
 than the short-edge vertex. Triangle moves (tri4.py: new points on S(a,1) ∩ S(b,1), two unit pairs at once) do not help: fresh E₁ 0.646
 (triangle + single) vs 0.655 (single) at r = 0.368 from the contacts, below ub4x + LNS (0.715).
+Contact-aligned measures are WORSE (numerical; tri4.py ALIGN, measureE.py ALIGN on fresh samples): rotating the fan to the Procrustes
+fit of four simplex directions to the contacts and perturbing by ≤ α kills every contact-star capture (a contact near its cell centre
+sees its cell within 75.5° + α < θ_r), but the adversary then blocks the small rotation set with non-contact unit pairs: at the
+short-edge vertex r = 0.368, a 14-point set has E₁ = 1.03 for α = 10° (UB fails; Haar E₁ of the same set 0.055) and a 99-point set
+0.86 for α = 25° (Haar 0.11; Haar's own maximum 0.72). As α → 0 this is the fixed-rule barrier. Use the full Haar measure.
 Structural remark (proved, elementary): a unit equilateral triangle has circumradius 1/√3, so for R² < 1/3 no set in B̄(0,R) contains
 one, and for R² = 1/3 its vertices lie on the sphere with 0 at their centroid — a three-contact representation. Hence the Open3 crux
 structure X₀ (contact + full cap sphere ∂Cap(−p̂, 60°), E₁ ≈ 0.40 by open3b/cex4) is NOT in the Open4 regime (the cap-sphere pairs
@@ -261,7 +270,9 @@ c(p − εt) with a cap point t off the plane of p, q, s, so c⁻¹p_ε + q + s 
 adjoin an ε-net of X₀ shrunk by 1 − ε; rescale to diameter ≤ 1; reviewer ≈20:50 UTC: CORRECT WITH MINOR FIXES, applied). For the Dini step on the Open4 row the relevant supremum is therefore
 max(≈ 0.40 at the Open3 boundary, ≈ 0.72 at the short-edge top), while inside the regime at r = 1/3 the best found is ≈ 0.21–0.24.
 Contact-aware X-free bound for STAR pairs (starbound.py, numerical): F_k = P_Q(cell of q_k contains a point of S(q_k,1) ∩ Ω);
-Σ_k F_k = 0.41 (regular 1/3), 0.39 (near-degenerate 1/3), 1.31 (regular 0.36), 1.38 (short-edge 0.365), 1.44 (0.368). For the
+Σ_k F_k = 0.41 (regular 1/3 with the cut x4 ≤ 1/2; 0.46 without), 0.39 (near-degenerate 1/3), 0.71 / 0.87 / 1.04 / 1.17 (regular
+0.34 / 0.345 / 0.35 / 0.355; short-edge family 0.79 / 0.88 / 1.01 / 1.16), 1.31 (regular 0.36), 1.38 (short-edge 0.365), 1.44 (0.368):
+crossing 1 at r ≈ 0.348. For the
 LISTED contacts the expected number of cells holding a unit pair through a contact is ≤ Σ_k F_k for every admissible X (rigorous;
 reviewer CORRECT WITH MINOR FIXES); Monte Carlo estimates this upper bound at 0.41 at r = 1/3, suggesting a star contribution below 1
 there (not certified; it does not bound unlisted sphere points or total E₁). At the top, Σ F_k > 1: the coupling between different

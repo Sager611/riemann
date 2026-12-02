@@ -35,7 +35,7 @@ def member(a: np.ndarray, phi_deg: float) -> np.ndarray:
     l1 = np.radians(60.0 + phi_deg)
     l2 = np.radians(60.0 - phi_deg)
     lo = -a / np.tan(l1)
-    hi = a / np.tan(l2) if l2 > 1e-12 else np.full_like(a, 1e6)
+    hi = a / np.tan(l2) if l2 > 1e-12 else np.full_like(a, 2.0)
     gnu = 0.5 * (np.eye(4) + np.ones((4, 4)))
     gq = gnu[None, :, :] - a[:, :, None] * a[:, None, :]
     tol = 1e-11

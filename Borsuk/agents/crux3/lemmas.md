@@ -204,3 +204,21 @@ inside one cone of each fan, all other pairs ≤ 1; "min pair" s ≥ 1 ⇒ by re
 Reading: simplex fans (central or random apex) are blocked in numbers just above 3/10; random apex shifts make fans
 easier to block. Together with the √ε tolerance (notes.md §4), rotation/apex freedom gives only a tiny rigorous
 extension above 3/10 (R009 confirmed). Fans are not a route through the band.
+
+## L12 Contact-weight lemma above 1/3 (PROVED; elementary; reviewer ≈22:05 UTC: CORRECT WITH MINOR FIXES, applied)
+Let q_1..q_m ∈ S(0,R) ⊂ ℝ⁴ (R > 0, so λ_k = 1 is impossible: it would force q_k = 0) with |q_i − q_j| ≤ 1 and 0 = Σ λ_k q_k, λ_k ≥ 0, Σ λ_k = 1. Fix k and put μ_j = λ_j/(1 − λ_k) (j ≠ k).
+Since ⟨q_i,q_j⟩ = R² − |q_i − q_j|²/2 ≥ R² − 1/2 and μ_iμ_j ≥ 0,
+  |Σ_{j≠k} μ_j q_j|² ≥ R²(Σμ_j)² − e₂(μ) = R² − e₂(μ) ≥ R² − (m−2)/(2(m−1)),
+because e₂ of m − 1 non-negative numbers with sum 1 is at most C(m−1,2)/(m−1)² = (m−2)/(2(m−1)). As Σ_{j≠k} λ_j q_j = −λ_k q_k,
+  λ_k² R² = (1 − λ_k)² |Σ μ_j q_j|² ≥ (1 − λ_k)² (R² − (m−2)/(2(m−1))).
+- m = 4 (Open4, r = R² > 1/3): λ_k ≥ s/(1 + s), s = √(1 − 1/(3r)). Values: 0.123 (r = 0.34), 0.214 (0.36), 0.2275 (0.365),
+  0.2369 (0.3689), 1/4 (3/8). Equality needs the opposite face to be a unit equilateral triangle with μ uniform; the short-edge vertex
+  nearly attains it: with five unit edges, Σ_j λ_j|q_i − q_j|² = 2r gives weight 2r − 1/2 at the short-edge endpoints and 1 − 2r at
+  the others (0.23 vs bound 0.2275 at r = 0.365; 0.2378 vs 0.2369 at 0.3689; our scaled 0.3689 body: 0.2379). At r = 3/8 every weight
+  is 1/4 and every k attains the bound, so every face is unit equilateral: the only four-contact configuration is the unit regular
+  tetrahedron. A positive bound needs r > 1/3 strictly (at r = 1/3 it gives 0).
+- m = 5 (r > 3/8): λ_k ≥ s₅/(1 + s₅), s₅ = √(1 − 3/(8r)) (0.098 at r = 0.3795); no positive bound for r ≤ 3/8 (e.g. a centred regular
+  tetrahedron of radius √r plus a fifth sphere point of weight 0 on the orthogonal axis, at distance √(2r) < 1 from the others).
+- m = 3: r = Σ_{i<j} λ_iλ_j|q_i − q_j|² ≤ e₂(λ) ≤ 1/3 (the degeneration bound used in §I: three contacts force r ≤ 1/3).
+Use: above 1/3 the four contacts are uniformly spread (no weight below s/(1+s)), so the parameter space of Open4 on (1/3, 0.369) is
+compact without degenerations.

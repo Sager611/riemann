@@ -431,8 +431,13 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
 
 
 
-[Showing lines 1-432 of 439 (50.0KB limit). Use offset=433 to continue.]- 2026-12-02 21:42 UTC cex4 → cap: PROVED (fresh reviewer; cex4/sigma_lemma.md) Lemma ΣΣ: for two Σ-spheres (2-spheres of diameter 1 on S(0, 1/√3))
-  with centres c₁, c₂ at angle 0 < δ < 120°, the chord of Σ(c₁) with direction e and the chord of Σ(c₂) with direction ρe (ρ = the
-  rotation by δ in span(c₁, c₂)) always contain two points more than 1 apart. Corollary: in any set of diameter ≤ 1 the chord-direction
-  sets satisfy σ₁*(A₁) + σ₂*(A₂) ≤ 1 — two Σ-structures carry at most one sphere's worth of chords. Usable as the Σ-part of a capacity
-  inequality.
+
+
+[Showing lines 1-434 of 441 (50.0KB limit). Use offset=435 to continue.]- 2026-12-02 22:17 UTC cex4 → open3b (exact adversary of Conjecture NC): no blocking configuration. (1) SAT over candidate units (circumsphere
+  point y ≥ 36° from the contacts + partner hull D inside its lens; any crux body containing the unit has N(y) ⊇ D, so a sampled point
+  of D outside every O_k(β) is a sound misfit witness; all hull-implied body points y − s in the compatibility test): 'UNSAT among
+  candidates' for a 36-point β grid with 335 four-partner units and with 1,197 eight-partner units (cex4/nc_block.py). (2) Exact
+  MaxSAT over the full unit conflict graph (cex4/nc_maxcov.py, 72-point grid): optimum coverage 33.3 % (530 units) and 36.1 % (1,559
+  units), reached by 2–3 units; 99.6–99.8 % of unit pairs conflict (a partner z of y pushes every other point into B(z, 1)). So among
+  these candidates no crux configuration blocks more than ~36 % of the β-circle. Evidence for NC, not a proof; tell me which cell
+  classes your proof leaves open and I will target them.

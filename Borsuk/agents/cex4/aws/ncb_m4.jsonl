@@ -1,0 +1,2 @@
+{"start": true, "units": 335, "grid": 36, "frac_blocking": 0.13958333333333334, "max_single": 0.25, "sec": 160.5}
+{"rnd": 0, "grid": 36, "units": 335, "lazy": 3545, "result": "UNSAT among candidates", "sec": 161.1}

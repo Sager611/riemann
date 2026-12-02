@@ -1,0 +1,24 @@
+delta 20.0: star patches 66, sigma patches 66
+delta 30.0: star patches 30, sigma patches 30
+delta 45.0: star patches 13, sigma patches 14
+delta 60.0: star patches 8, sigma patches 8
+exact E(star) via axis integral: 0.3657
+delta  10.0: patch bound B = 1.3373
+delta  15.0: patch bound B = 1.2229
+delta  20.0: patch bound B = 1.1493
+delta  30.0: patch bound B = 1.0745
+delta  45.0: patch bound B = 0.9756
+delta  60.0: patch bound B = 0.9086
+  alpha    0.5: pi 0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  alpha   15.5: pi 0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  alpha   30.5: pi 0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  alpha   45.5: pi 0.012  0.026  0.025  0.031  0.031  0.036  0.024
+  alpha   60.5: pi 0.237  1.000  1.000  1.000  1.000  0.843  0.767
+  alpha   75.5: pi 0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  alpha   90.5: pi 0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  alpha  105.5: pi 0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  alpha  120.5: pi 0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  alpha  135.5: pi 0.000  0.000  0.000  0.000  0.000  0.000  0.000
+  alpha  150.5: pi 0.512  1.000  1.000  1.000  1.000  1.000  1.000
+  alpha  165.5: pi 1.000  1.000  1.000  1.000  1.000  1.000  1.000
+memcap: peak 132 MB, rc 0, 292 s

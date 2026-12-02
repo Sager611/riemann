@@ -208,7 +208,12 @@ theorem drObl : Settle4.DRObl := by
   have h := qd_ok
   simp only [qdOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, List.mem_range] at h
   obtain ⟨⟨⟨hD, hdl⟩, hsl⟩, hall⟩ := h
-  refine drObl_of qd (by exact_mod_cast hD) hdl hsl (fun j hj => (hall j hj).1) (fun j hj => (hall j hj).2)
+  have hD' : (qd.D : ℝ) ≤ 205/277 := by
+    have h1 : ((qd.D : ℚ) : ℝ) ≤ ((205/277 : ℚ) : ℝ) := Rat.cast_le.mpr hD
+    have h2 : ((205/277 : ℚ) : ℝ) = 205/277 := by push_cast; ring
+    rw [h2] at h1
+    exact h1
+  refine drObl_of qd hD' hdl hsl (fun j hj => (hall j hj).1) (fun j hj => (hall j hj).2)
     covers_ok trees_ok
 
 end DRC

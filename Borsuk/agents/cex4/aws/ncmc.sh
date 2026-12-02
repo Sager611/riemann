@@ -1,0 +1,1 @@
+timeout 7200 $PY Borsuk/agents/cex4/nc_maxcov.py 800 4 72 11 Borsuk/agents/cex4/aws/ncmc_m4 > Borsuk/agents/cex4/aws/ncmc_m4.out 2>&1 & timeout 7200 $PY Borsuk/agents/cex4/nc_maxcov.py 800 8 72 12 Borsuk/agents/cex4/aws/ncmc_m8 > Borsuk/agents/cex4/aws/ncmc_m8.out 2>&1 & wait

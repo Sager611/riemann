@@ -1,18 +1,18 @@
 	Command being timed: "lake env lean -o mods/L7DRC_1.olean -i mods/L7DRC_1.ilean mods/L7DRC_1.lean"
-	User time (seconds): 18.84
-	System time (seconds): 1.12
+	User time (seconds): 17.97
+	System time (seconds): 1.00
 	Percent of CPU this job got: 100%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:19.92
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:18.93
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 3025236
+	Maximum resident set size (kbytes): 3022744
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 97073
-	Voluntary context switches: 276
-	Involuntary context switches: 40
+	Minor (reclaiming a frame) page faults: 95749
+	Voluntary context switches: 270
+	Involuntary context switches: 33
 	Swaps: 0
 	File system inputs: 8
 	File system outputs: 14368

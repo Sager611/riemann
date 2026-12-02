@@ -1,0 +1,1 @@
+cd Borsuk/agents/crit8 && $PY code/vc_sos_sym.py 29 1,4,5,6,7,9,13 6 1/6 1e-4 CLARABEL aws/vc_p29_d6.npz > aws/vc_p29_d6.out 2>&1
