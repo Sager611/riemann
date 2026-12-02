@@ -17,3 +17,5 @@
 {"round": 160, "n": 19, "edges": 30, "stuck": 150, "choice": [0, 1, 71.2, 1], "sec": 827.5}
 {"round": 170, "n": 19, "edges": 30, "stuck": 160, "choice": [0, 1, 71.2, 1], "sec": 887.7}
 {"round": 180, "n": 19, "edges": 30, "stuck": 170, "choice": [0, 1, 71.2, 1], "sec": 944.0}
+{"round": 190, "n": 19, "edges": 30, "stuck": 180, "choice": [0, 1, 71.2, 1], "sec": 996.3}
+{"round": 200, "n": 19, "edges": 30, "stuck": 190, "choice": [0, 1, 71.2, 1], "sec": 1052.5}

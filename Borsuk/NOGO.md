@@ -39,6 +39,9 @@ One line per item: id — claim — evidence (round).
 
 - Counting route (ℝ⁴, ℝ⁵) — diameter-1 sets in ℝ⁴ with α ≤ 3 and ω ≤ 3 have ≤ 15 points (Corollary K4F; input McKay's (4,4)-graph list); Γ19 is not a diameter subgraph in ℝ⁵ (Theorem Γ); computer-assisted SOS certificates — agents/graph/notes/J_sos_certificates.md, R078.
 - Fixed contacts+frame rules at the three-contact crux — margin < 2.01 % (2,203 exact points, DRAT) — agents/crux/, R078.
+- Theorem R / TRI2 at the three-contact crux (Lemma X, X″, D3′, TRI3, X₁) — false: an exact 435-point ℚ(√3) crux set (3-colourable) blocks every labelling, rotation and quarter pair (certified, reviewed) — agents/open3/LEMMA_X_FALSE.md, R079.
+- Fixed power weights on the five-contact deep rest (PowDR, β = ¼) — false: exact admissible 7-point falsifier at r = 0.37503499 (reviewed); split apex and V-shape want β ≈ 0.3 vs 0.15 — agents/p7cert/DR_note.md, R079.
+- Counting at the three-contact crux — χ_f ≤ 5 for every finite crux set (proved) — agents/open3/, R079.
 
 ## Computational exclusion (exact integer arithmetic; branch-and-bound logs, not independently certified)
 - Q4 (part) — single Weyl orbits: every threshold in ℝ⁵ (94), ℝ⁶ (40) and ℝ⁷ (16), and 26 of 29 in ℝ⁸, has no subset needing n + 2 parts. Open in ℝ⁸: the E8 second shell at 120°, 104.48°, 90° — R055, R061.

@@ -1,6 +1,6 @@
 # Borsuk n = 4 — dependency ledger
 
-The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-02 08:24 UTC.
+The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-02 09:56 UTC.
 
 **Trust levels:** Lean (standard axioms) > Lean with native_decide (one compiler-trusted certificate run; certificates also checked exactly in Python) > certified (exact or interval computation, script, reviewer) > proved on paper (fresh reviewer) > numerical.
 
@@ -17,17 +17,20 @@ The single source for what a proof of n = 4 still needs (review 2026-12-02_0420,
 | K contains a unit regular simplex (r = 2/5) | nearest-vertex cells | proved | — | **Lean** (BorsukREG.reg_corollary) | — |
 | m = 5, r ≥ 0.38305 | contact cells (P7Cell) | certified: two implementations, audited, no gap | agents/p7cert/LEAN_CERT.md; audit agents/simplex8/audit_p7.md | **Lean** (native_decide for the certificate run): agents/lean4/p7lean/P7Cell_38305.lean; end to end with borsuk4_iff_mid: agents/lean5/Borsuk4_P7.lean | — |
 | m = 5, r ≥ 0.3795 | power cells, weights ¼ (P7Pow) | certified; method reviewed | agents/p7cert/pow_cert_0.3795.txt | **Lean** (native_decide certificate run): agents/lean4/p7lean/P7Pow_3795.lean; Borsuk4 ↔ Mid4 ∧ Mid5(0.3795): Borsuk4_Pow.lean | — |
-| m = 4, r ≥ 0.369 | deep cap + 4 contact cylinders (T4) | certified and refereed | agents/crux/T4_note.md, t4vert.c | **Lean** (native_decide certificate run): agents/lean6/T4Cell_0369.lean | — |
+| m = 4, r ≥ 0.369 | deep cap + 4 contact cylinders (T4) | certified and refereed | agents/crux/T4_note.md, t4vert.c | **Lean** (native_decide certificate run): agents/lean6/T4Cell_0369.lean; Settle4.T4Rule_final | — |
 | m = 5, r ∈ (3/8, 0.38305], λ_min ≤ 0.0915 or split apex | T4h (cap + 4 cylinders on the other contacts) | proved, exact dyadic certificate, reviewed | agents/p7cert/R5_reduction.md | — | — |
 | m = 5, r ∈ (77/208, 3/8], λ_min ≤ λ*(r) | T4h′ | proved, reviewed | agents/p7cert/ | — | — |
 | m = 5, r ∈ (3/8, 0.3795), outside the deep rest DR(r) | T4h / T4h′ via Lemma P (Corollary M5) | proved, reviewed, exact certificates | agents/p7cert/R5_reduction.md | — | — |
-| m = 5, r ∈ (3/8, 0.3795), deep rest DR(r) | power cells (PowDR) | **OPEN** (numerically ≤ 0.9987) | — | — | p7cert |
-| m = 5, r ∈ [0.3, 3/8], all other cases | — | **OPEN** | — | — | p7cert |
+| m = 5, r ∈ (3/8, 0.3795), DR(r) outside DR* | direct T4h′ cover (four certified height instances) | proved, reviewed | agents/p7cert/DR_note.md | — | — |
+| m = 5, r ∈ (3/8, 0.3795), DR* | configuration-dependent power diagrams (ExPowDR); fixed weights fail (PowDR false, exact 7-point falsifier) | **OPEN** (numerically ≤ 0.9834; two hardest cases certified) | agents/p7cert/DR_note.md | — | dr5 |
+| m = 5, r ∈ [0.3, 3/8], all other cases | — | **OPEN** | — | — | low5 |
 | m = 4, r ∈ [0.3, 0.369) | — | **OPEN** | — | — | crux3 |
-| m = 3, r = 1/3, finite K satisfying TRI2 (or bulge-free) | Theorem R / S120 | proved, reviewed | agents/crux/S120_note.md | — | — |
-| m = 3, r ∈ [0.3, 1/3] | — | **OPEN: the crux** (Lemma X / TRI2 numerically always true; infinite singular closures) | — | — | open3 + cex4 |
+| m = 3, r = 1/3, finite K satisfying TRI2 (or bulge-free, or shallow bulges) | Theorem R / S120 / D3E | proved, reviewed; TRI2 does not always hold (Lemma X false, exact 435-point set) | agents/crux/S120_note.md, agents/open3/LEMMA_X_FALSE.md | — | — |
+| m = 3, r ∈ [0.3, 1/3] | — | **OPEN: the crux.** Needs a uniform margin T < 1 for finite sets (compactness principle); χ_f ≤ 5 at r = 1/3 | agents/open3/CRUX_AFTER_X.md | — | open3b + cex4; normal4 |
 
-**Bridges.** Each open row needs either a Lean proof or a certificate with a Lean checker. The Lean route by contact type is done: agents/lean6/Route6.lean, borsuk4_of_types (Open3 ∧ Open4 r₄ ∧ Open5 r₅ with T4Rule, P7Rule).
+**Bridges.** Each open row needs either a Lean proof or a certificate with a Lean checker. Done (lean6): `Settle4.borsuk4_iff_open_final : Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 (759/2000)`, no hypotheses; trust = two native_decide certificate runs (agents/lean6/AUDIT.md). Rows proved only on paper (T4h, T4h′, M5, direct cover) still need Lean.
+
+**Compactness principle** (proved, agents/open3/CRUX_AFTER_X.md §4): each Open row ⟺ there is T < 1 such that every finite set in the row has a 5-colouring with all monochromatic pairs ≤ T apart. Exact finite colourability never suffices alone.
 
 **Tools (proved unless marked):**
 - Theorem SR (any n): a constant-width body splits iff the closure of its singular set does; Theorem FS: finite singular sets ⇒ colouring of their diameter graph (agents/crux/SR_note.md, FS_note.md). These are the compact bridge for finite-only results.

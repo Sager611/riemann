@@ -81,6 +81,18 @@ def dist_conv(p, X):   # p7cert: distance from p to conv(rows of X), 4 points; m
         best = min(best, np.sum((p - Y[0] - B @ cc) ** 2))
     return np.sqrt(best)
 
+T4INST = [(529 / 8192, 9 / 128, 3 / 32), (1199 / 16384, 1 / 16, 17 / 256), (675 / 8192, 3 / 64, 9 / 128), (1311 / 16384, 41 / 1024, 1 / 16)]
+def t4cover_g(P, lam):   # p7cert DR*: g >= 0 for all (m, instance) <=> no certified T4h' instance (D, H-, H+) applies to any four contacts
+    out = []
+    for m_ in range(5):
+        T_ = [b_ for b_ in range(5) if b_ != m_]; PT = P[T_]
+        sT = sum(1 - np.sum((PT[i] - PT[j]) ** 2) for i in range(4) for j in range(i + 1, 4))
+        n_ = np.linalg.svd(PT[1:] - PT[0])[2][-1]; dist = abs(PT[0] @ n_)
+        lm = lam[m_]; neg_ok = lm / (2 * (1 - lm))   # h = -dist impossible when dist > lm/(2(1-lm)) (frame bit)
+        for D_, Hm, Hp in T4INST:
+            out.append(max(sT - D_, dist - Hp, min(dist - Hm, neg_ok - dist)))
+    return out
+
 def ineqf(z):
     P, lam, a, x, y = unpack(z); n = normal(P); am = a - n; t = a @ n
     D = np.sum((P[:, None] - P[None]) ** 2, 2)[iu]
@@ -128,6 +140,13 @@ def ineqf(z):
             Dq = np.sum((P[:, None] - P[None]) ** 2, 2); iu_ = np.triu_indices(5, 1); dd = np.sqrt(np.maximum(Dq[iu_], 1e-12)); cs = 13 / 256
             others = np.array([Dq[i, j] for i, j in zip(*iu_) if (i, j) != (3, 4)])
             wcon = list(lam - 0.0915) + list(lam[iu_[0]] * dd - cs) + list(lam[iu_[1]] * dd - cs) + [wv[0] ** 2 - Dq[3, 4]] + list(others - Dq[3, 4])
+        elif wk in ('DRS', 'DRSP', 'DRSM'):   # p7cert DR*: lam >= 0.0915 and no certified T4h' instance applies (direct cover)
+            Dq = np.sum((P[:, None] - P[None]) ** 2, 2); iu_ = np.triu_indices(5, 1)
+            wcon = list(lam - 0.0915) + t4cover_g(P, lam)
+            if wk == 'DRSP': wcon += list(Dq[iu_] - wv[0] ** 2)
+            if wk == 'DRSM':
+                others = np.array([Dq[i, j] for i, j in zip(*iu_) if (i, j) != (3, 4)])
+                wcon += [wv[0] ** 2 - Dq[3, 4]] + list(others - Dq[3, 4])
         elif wk in ('ETA', 'ETAP', 'ETAM', 'ETAX', 'ETAMX'):   # p7cert Lemma P deep rest: lam >= 0.0915 (ETAX/ETAMX: >= wv2) and lam_m dist(p_m, conv(others)) >= wv0 for all m
             Dq = np.sum((P[:, None] - P[None]) ** 2, 2); iu_ = np.triu_indices(5, 1)
             eta = [lam[m_] * dist_conv(P[m_], P[[b_ for b_ in range(5) if b_ != m_]]) for m_ in range(5)]

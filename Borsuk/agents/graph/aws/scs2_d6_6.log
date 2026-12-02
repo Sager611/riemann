@@ -1,0 +1,3 @@
+Terminated
+{"m": 253, "nvar": 155828, "nmono": 32385, "edges": 138, "nonedges": 115}
+{"built_sec": 0.4, "A_nnz": 541752, "rows": 153161}

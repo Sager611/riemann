@@ -7,3 +7,6 @@
 - Minor 3: positive weights vs convex hull, no affine independence in T4Cell: no mismatch (degenerate supports force r ≤ 1/3 < 0.369).
 - Minor 4: Splits/Borsuk4 give 5 covering sets; assigning overlaps gives a partition without increasing diameters.
 Blocking issues: none.
+
+## R2 — adequacy of the audit (2026-12-02 ≈09:20 UTC; fresh pi reviewer, evidence inline)
+**ADEQUATE**, no blocking issues. Minor: state the trust precisely as "Lean kernel-checked modulo the standard Lean axioms and two native_decide certificate axioms" (the kernel, the standard axioms and the native compiler/runtime with the reachable core/Mathlib implementations stay trusted).

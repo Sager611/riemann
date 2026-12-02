@@ -100,18 +100,11 @@ For an index m let T = {a ≠ m}, H_m = aff{p_a : a ∈ T} and **η_m = λ_m · 
   **Pair bound.** For a pair (a, b) with δ = |p_a − p_b|: λ_a ≤ 1 − 2r − λ_b s_ab and λ_b ≤ 1 − 2r − λ_a s_ab (identity, s ≥ 0), so
   min(λ_a, λ_b) ≤ (1 − 2r)/(1 + s_ab) = (1 − 2r)/(2 − δ²) and the lighter m has η_m ≤ λ_m δ ≤ (1 − 2r)δ/(2 − δ²) (increasing in δ). Hence in
   DR(r) every pair has δ > δ₀(r), (1 − 2r)δ₀/(2 − δ₀²) = H₀(r): δ₀ = 0.4497 (r ↓ 3/8), 0.4736 (0.3755), 0.4971 (0.37604), 0.5033 (0.378).
-- **Remaining obligations (numerical evidence; adversary t5cap_adv.py on DR with exact η; aws/eta*.jsonl).**
-  - PowDR: powd:¼ power cells have diameter < 1 on DR(r) ∩ {all pairs ≥ δ₁}. With H₀ = 9/128, δ₁ = δ₀: max 0.9969 (r = 0.3752),
-    0.9952 (0.3755), 0.9935 (0.3758), 0.9929 (0.376), 0.9875 (0.377), 0.9826 (0.378), 0.9791 (0.379). With H₀ = 1/16 (< H₀(r)) and δ₁ = 0.55: 0.9987
-    (0.37505), 0.9981 (0.3752), 0.9970 (0.3755). Fails with H₀ = 0.0664, δ₁ = δ₀ (1.003–1.006 for r ≤ 0.3755) and with H₀ = 1/16, δ₁ = 0.5
-    (1.0016 at 0.3752). Worst shapes: split apex at the cover boundary (λ ≈ 0.142, pair ≈ 0.49–0.52) and V-shape (λ_min ≈ 0.10–0.11,
-    two edges ≈ 0.79–0.82). Without λ_min > 0.0915 power cells fail (light V-shape, λ = 0.057: 1.019 at r = 0.37604; aws/ea1.jsonl).
-  - McapDR (only for r < 0.37604, where H₀ < 9/128): crux's merged-pair cap (C = −0.21) on DR(r) ∩ {closest pair ≤ 0.55}: max 0.9757
-    (r = 0.3752), 0.9875 (0.3755); on closest pair ≤ 0.5: 0.982 (0.3752), 0.976 (0.376) (aws/eta1m, eta3m).
-  - So Mid5 on [0.37604, 0.3795) ⟸ PowDR alone; on (3/8, 0.37604) ⟸ PowDR (pairs ≥ 0.55) + McapDR (closest pair ≤ 0.55). Certifying
-    PowDR with the vertex method needs λ-boxes (the s-polytope alone fails at inadmissible two-edge vertices): one box of width 0.008 at
-    the worst split apex passes (maxV −0.0125, 684 vertices, pbox2.py); coarse boxes pass for all λ ≥ 0.17 (aws/pbox_0.377.jsonl) and
-    fail by ≤ 0.04 elsewhere — a box tree plus a direction certificate per box is a multi-day computation (not started).
+- **Deep rest — status (DR_note.md).** PowDR (powd:¼ power cells alone on DR(r)) is FALSE near 3/8: exact admissible falsifier at
+  r = 37503499/10⁸ (powfals_DR.json, verify_powfals.py; reviewer 09:13 UTC NO GAPS). DR reduces rigorously to DR* (direct T4h′ cover
+  with the frame-bit sign rule). Numerically DR* splits: powd:¼ on pairs ≥ 0.55 (≤ 0.9934) + crux's merged-pair cap on closest pair ≤ 0.55
+  (≤ 0.9858) near 3/8, powd:¼ alone from r = 0.376 (≤ 0.9928); the best power diagram at 45 hard instances is ≤ 0.9834. Open obligation:
+  ExPowDR (some configuration-dependent power diagram splits every K in DR*); a certificate is a multi-thousand-box computation.
 - Falsified first: identity P2 and P1 on 2,000 random configurations (max error 2.7e-15, numpy). Reviewer 2026-12-02 07:28 UTC: GAPS
   (remark only: η-bound alone does not give r − η² ≥ ρ₀; fixed); fresh reviewer 07:30 UTC: NO GAPS (P1, P2, statement, remark, arithmetic).
 

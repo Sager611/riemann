@@ -1,0 +1,17 @@
+               total        used        free      shared  buff/cache   available
+Mem:          126076       13611      105818          11        6646      111391
+ 08:56:29 up 13:48,  0 users,  load average: 32.51, 25.56, 26.43
+1.5 1.99796 68:25 Borsuk/agents/crux3/out/inst4_reg_third.json 30000
+1.0 1.33237 0:12 Borsuk/agents/crux3/aws/b5r_third_unsat_0.98.npy 979
+0.9 1.256 68:29 Borsuk/agents/crux3/out/inst4_reg_third.json 30000
+0.7 1.02486 232:26 Borsuk/agents/crux3/out/inst4_reg_0.31.json 8000
+0.7 0.927048 47:04 circ:25:1,2,3,4,6,10,12 6
+0.5 0.685552 47:20 circ:23:1,2,3,5,6,8 6
+0.5 0.681856 47:53 circ:23:1,2,3,4,6,10 6
+0.5 0.675392 47:37 circ:23:1,2,3,4,8,11 6
+0.4 0.580412 48:28 circ:22:1,2,3,4,10,11 6
+0.4 0.572828 48:44 circ:22:1,2,3,4,7,11 6
+0.4 0.567796 48:10 circ:22:1,2,3,5,10,11 6
+0.4 0.5666 49:12 circ:22:1,2,3,4,6,10 6
+0.4 0.562844 48:58 circ:22:1,2,3,4,6,10,11 6
+0.2 0.288396 0:03 Borsuk/agents/crux/aws/core/s1_099.txt 9899

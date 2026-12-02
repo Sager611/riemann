@@ -85,8 +85,11 @@ With ρ₀(D) = (3 + D)/(8 + 4D) (so d4(ρ₀) = D): Lemma P instances (D, H₀,
 (1199/16384, 1/16, 50351/135868), (675/8192, 3/64, 25251/68236), (1311/16384, 41/1024, 50463/136316).
 **Corollary M5 (proved, 08:12 UTC NO GAPS).** 3/8 < r < 0.3795, H₀(r) = min(9/128, √(r − 25105/67652)) (> 1/16): λ_min ≤ 183/2000 or
 some η_m ≤ H₀(r) ⇒ K splits. Pair bound: min(λ_a, λ_b) ≤ (1 − 2r)/(2 − |p_a − p_b|²), so the deep rest has all pairs > δ₀(r) ≥ 0.4496.
-**Open obligation (Lean statement shape).** PowDR(r₁, r₂): for r ∈ [r₁, r₂], λ_min > 183/2000, η_m > H₀(r) ∀m ⇒ every powerCell with
-weights w_a = ¼ Σ_b s_ab has diam < 1 (numerically ≤ 0.997; R5_reduction.md). Below 0.37604 add the merged-pair cap for pairs ≤ 0.55.
+**Do not formalize PowDR** (powd:¼ power cells alone on DR): false near 3/8 — exact admissible falsifier at r = 37503499/10⁸
+(powfals_DR.json; DR_note.md Result 1; reviewed 09:13 UTC). **Open obligation (numerical) ExPowDR:** for 3/8 < r < 0.3795 and K in
+DR*(r) (DR minus every configuration where a certified T4h′ instance applies directly, DR_note.md Result 2), some power diagram of the
+five contacts has all parts of diameter < 1 (best power diagram ≤ 0.9834 at all hard instances found; the two hardest split
+rigorously, P7ONE certificates one/*.txt, checker powone_check.py, reviewed 09:26 UTC). Direct-cover lemma DR → DR*: reviewed 09:26 UTC.
 **Lean obligations.** (1) identities Σ_b λ_b q_ab = 2r, the variance identity, P1/P2 (algebra); (2) frame orientation (width ≤ 1);
 (3) Lemma S4 (crux T4_note (e)) and Lemma S (§1 S2); (4) Lemma R only: tetrahedron heights, det G₃ − c·det G₂ > 0 on [q_lo, 1]⁶
 (tet_height_cert.py: 1,905 boxes, exact) and barycentric coordinates of the projected fifth contact; (5) T4h′ = crux's T4 machinery

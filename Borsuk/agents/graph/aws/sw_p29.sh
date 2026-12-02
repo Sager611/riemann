@@ -1,0 +1,1 @@
+cd Borsuk/agents/graph && /usr/bin/time -v $PY code/sw_index.py out/p29e.jsonl 0 6 > aws/sw_p29.out 2>&1

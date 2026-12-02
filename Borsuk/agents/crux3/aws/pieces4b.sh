@@ -1,0 +1,1 @@
+$PY Borsuk/agents/crux3/pieces4b.py Borsuk/agents/crux3/out/inst4_reg_third.json 6 Borsuk/agents/crux3/aws/pieces4b_third.json > Borsuk/agents/crux3/aws/pieces4b_third.txt 2>&1

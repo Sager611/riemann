@@ -1,0 +1,28 @@
+{"q": 29, "d": 5, "neq": 3286, "ncol": 28133, "nnz": 84189, "sec": 0.1}
+{"built_sec": 0.2}
+/home/ec2-user/riemann/Borsuk/agents/graph/code/circ_sos_sym.py:135: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=SOLVER, verbose=False)
+{"status": "optimal_inaccurate", "kappa": 0.07661274245114812, "sec": 215.4}
+	Command being timed: "/home/ec2-user/venv/bin/python code/circ_sos_sym.py 29 1,4,5,6,7,9,13 5 1e-4 CLARABEL aws/cert/sym_p29_d5.npz"
+	User time (seconds): 2325.02
+	System time (seconds): 393.69
+	Percent of CPU this job got: 1252%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:37.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4919928
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2775587
+	Voluntary context switches: 9057317
+	Involuntary context switches: 129278755
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 296
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

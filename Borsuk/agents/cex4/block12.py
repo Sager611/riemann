@@ -38,4 +38,4 @@ for s in range(NS):
     ok = np.abs(eqs(res.x)).max() < 1e-9 and ineqs(res.x).min() > -1e-9
     if ok and res.x[-1] > best[0]: best = (float(res.x[-1]), res.x.copy())
 print(json.dumps({'pairs': ['%d%d' % p for p in pairs], 'numin': NUMIN, 'starts': NS, 'best_margin': None if best[1] is None else round(best[0], 3)}))
-if best[1] is not None: np.save('/tmp/bc/block12_best.npy', best[1])
+if best[1] is not None: np.save('Borsuk/agents/cex4/out/block12_best_%s.npy' % '_'.join('%d%d' % p for p in pairs), best[1])

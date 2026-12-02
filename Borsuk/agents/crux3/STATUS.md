@@ -1,5 +1,34 @@
 WORKING
-2026-12-02 07:10 UTC
+2026-12-02 10:05 UTC
+ORCHESTRATOR (review 2026-12-02_0820): Open4 = X-dependent, NON-equivariant rules; test ONE partition lemma against exact compatible
+adversaries (diameter-1 sets) before any sweep; state the compact bridge (crux SR/FS) of every finite-only result.
+
+LEMMA UNDER TEST — SQ (sign-quotient colouring at the four-contact crux; non-equivariant, X-dependent):
+Setting crux4: r = 1/3, contacts q_i = ⅓(±1,±1,±1) (even sign patterns), Ω = B̄(0,1/√3) ∩ ⋂B̄(q_i,1) ∩ {x4 ≤ ½}; admissible X:
+finite, X ⊂ Ω, diam X ≤ 1, q_1..q_4 ∈ X. Closed classes: contact caps Z_i = Ω ∩ B̄(q_i, ρ0) (ρ0 = 0.05) and the 22 sign classes
+S_σ = {x ∈ Ω \ ⋃B(q_j, ρ0) : σ_i μ_i(x) ≥ 0, σ_5 x4 ≥ 0} (μ = barycentric coordinates of the H-projection); every class has
+diameter < 1 (S_σ ≤ √(8/9) by L11(d), Z_i ≤ 2ρ0). Quotient Q(X): classes a ≠ b adjacent iff X has a unit pair x ∈ a, x′ ∈ b.
+CLAIM: Q(X) is 5-colourable for every admissible X (then colouring whole classes splits X; the colouring is chosen per X and breaks
+the T_d symmetry). COMPACT BRIDGE: finite ⟹ compact admissible Y (a non-5-colourable Q(Y) is realised by finitely many pairs);
+unions of closed classes with no unit pair are closed of diameter < 1; for K of constant width 1 with this circumball/contact
+tetrahedron and max x4 ≤ ½, Y = V̄ ∪ {q_i} ⊂ K ⟹ V̄ is a union of 5 sets of diameter < 1 ⟹ (crux Lemma P + Theorem SR) K splits;
+finite V: Theorem FS directly.
+PREDICTION (before compute): SQ FAILS — the class-conflict graph is dense (upper edge-bulge classes pairwise > 1 apart = K6; cross-side
+classes all conflict), so an exact compatible adversary (sqadv.py: grows admissible X by unit pairs between same-coloured classes,
+re-colours Q by SAT) reaches χ(Q(X)) = 6 within 300 points in ≥ 2 of 3 seeds; G(X) itself stays 5-colourable.
+STOP TRIGGER: (a) failure found ⇒ record the realised 6-chromatic class pattern as a barrier for sign-class rules, refine the classes
+ONCE along that pattern (SQ′) and retest with the same adversary; if SQ′ fails too, stop the quotient route. (b) no failure in 3 seeds ×
+300 points (STALL or cap) ⇒ SQ survives; attempt a proof via the 6-critical subgraphs of the 26-class conflict graph (finite
+realisability), no parameter sweep.
+RESULT (09:00 UTC, numerical, exact-compatible to 1e-12): SQ FAILS as predicted — 4/4 seeds UNSAT at N = 59–108 (sqadv.py), G(X)
+5-colourable; minimal cores are K6's: a same-side triangle of bulge classes on each side + all nine cross edges (m4_structure.md §G).
+SQ′ (the one refinement): bulge classes split by their largest non-negative barycentric coordinate (P_k, F_{i,j}, E_{ij,k}; 60 classes).
+Same-side conflict table (pieces4b.py, AWS): 102 conflicts among 28 pieces per side, NOT bipartite (e.g. F0,1 ~ F1,2 ~ F2,0 ~ F0,1).
+PREDICTION for SQ′: fails as well (same-side triangles survive the refinement). Trigger as above: if it fails, stop the quotient route.
+RESULT (09:55 UTC): SQ′ FAILS — random growth STALLed (4/4, N 178–263; false signal), but the K6 pattern adversary (k6adv.py) realises
+≈ 118 of 576 (triangle, triangle) K6 patterns by 34-point admissible sets (contacts + 30; edge pairs exactly 1, max distance 1 + 5e-14;
+verified independently; G(X) 5-colourable). QUOTIENT ROUTE STOPPED (trigger). Barrier (numerical, exact-compatible): no rule that
+colours fixed closed classes (sign classes or their nearest-vertex refinement) splits all admissible crux4 sets.
 SCOPE (orchestrator, review 2026-12-02_0420): FOUR contacts (m = 4), r ∈ [0.3, 0.369) — extend crux's T4 (certified r ≥ 0.369) downward, or reduce m = 4 to the other types.
 
 MAIN RESULTS THIS ROUND (details: m4_structure.md):

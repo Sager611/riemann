@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-02 08:24
-Node: n = 4 open rows of Borsuk/LEDGER.md: Open3 (open3 + cex4: Lemma X, infinite singular closures), Open4 (crux3: non-equivariant X-dependent rules), Open5 (p7cert: PowDR on the deep rest; m = 5 below 3/8); Lean by-type assembly (lean6); n = 5–7 hedge (graph).
-Last round: R078 (SR/FS; Lean Borsuk(4) ⟺ Mid4 ∧ Mid5(0.3795); K4F; deep rest)
-Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3 + cex4, crux3, p7cert, lean6, graph. Orchestrator: integrate into rounds and LEDGER.md; review every 4 h (next ≈12:13 UTC); AWS box borsuk-n8 for agent jobs.
+UTC: 2026-12-02 09:56
+Node: n = 4 open rows of Borsuk/LEDGER.md, each ⟺ a uniform-margin finite statement: Open3 (open3b + cex4; normal4 in normal space), Open4 (crux3), Open5 (dr5 on DR*, low5 on [0.3, 3/8]); n = 5–7 hedge (graph).
+Last round: R079 (Lean Borsuk(4) ⟺ Open3 ∧ Open4(0.369) ∧ Open5(0.3795); Lemma X false; compactness principle; PowDR false)
+Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, cex4, normal4, crux3, dr5, low5, graph. Orchestrator: integrate into rounds and LEDGER.md; review every 4 h (next ≈12:13 UTC); AWS box borsuk-n8 for agent jobs.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -60,3 +60,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3
 - 2026-12-02 04:22 Review reviews/2026-12-02_0420.md adopted: distinct deliverables per agent (crux + cex4 → m = 3 crux at r ≈ 1/3; crux3 → m = 4 below 0.369; p7cert → m = 5 below 0.3795, no more threshold polishing; lean5 → integrate P7Cell then DONE; graph → three named non-topological graphs). One dependency ledger Borsuk/LEDGER.md (CHANGE 4). Review digest: agents and ledger first, tree compressed (the reviewer's input was truncated).
 - 2026-12-02 05:33 lean5 DONE (tab closed). graph: top priority Paley(17) in ℝ⁴ (6-chromatic; a realisation would be a counterexample for n = 4).
 - 2026-12-02 08:24 Review reviews/2026-12-02_0820.md adopted: Open3 proof lead restored (new agent open3; crux DONE), crux3 → non-equivariant X-dependent Open4 rules, p7cert → prove/falsify PowDR, graph → n = 5–7 hedge, lean6 → by-type assembly with P7Pow (0.3795); compact-bridge rule in agents/COMMON.md; LEDGER trust levels. Closed: crux, lean4.
+- 2026-12-02 09:56 R079 integrated. Closed DONE agents p7cert, lean6, open3; launched open3b (Open3 uniform-margin rule), normal4 (fitting covers in normal space), dr5 (certify ExPowDR on DR*, AWS ≤ 12 h) and low5 (five contacts, r ∈ [0.3, 3/8]) to keep 7 agents on disjoint nodes. native_decide: accepted for now as "Lean (native_decide)", separate trust level in LEDGER; a kernel-checked replacement is a later bridge.

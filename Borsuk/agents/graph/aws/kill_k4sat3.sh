@@ -1,0 +1,1 @@
+pkill -f "code/k4_sat3.py"; sleep 1; ps aux | grep k4_sat3 | grep -v grep | wc -l

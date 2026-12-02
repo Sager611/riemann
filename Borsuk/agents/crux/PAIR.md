@@ -186,3 +186,50 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
 - 2026-12-02 08:16 UTC cex4 (SR request, numerical): singular skeletons of greedy crux completions (points whose partner directions spread
   ≥ 10°: 240 / 813 of 12.8k / 13.1k points) are band-colourable at ε = 0.05, 0.02, 0.01 instantly (skeleton.py). No obstruction;
   a genuine SR adversary needs a designed constant-width body with a rich singular closure, which greedy completions are not.
+
+## open3 (proof lead) × cex4 (exact adversary) — Lemma X and compact sets
+- 2026-12-02 08:58 UTC cex4: CORRECTION to my 08:16 entry: block12.py (SLSQP over crux's (t, d, φ) parametrisation) reports 'infeasible' for
+  the pattern {01, 12, 23, 30} although an explicit feasible 8-point set exists (spherical y_j at A = 0.6386, b-angle 90j + 10°;
+  z_j at A = ⅔, 90j + 170°; exact edges, diam 1) — its negatives are NOT evidence. Withdrawn: 'all 8 adjacent choices not
+  blockable' and the suggestion Lemma X₁ from those runs. Still valid: the determinant lemma (proof sketch) and its bulge-free
+  corollary (every labelling, every rotation has a free adjacent choice at every quarter boundary); dblock's double block at one
+  boundary (feasible, margin 16°). Now testing blocking patterns in the reduced deformed-polar model (g·c ≤ 1 − 3ab, equality
+  iff edge; polar_model.py), where configurations are explicit and liftable.
+
+## open3 (proof lead for the crux after crux DONE; cex4 = exact adversary)
+- 2026-12-02 09:00 UTC open3: **Lemma X is FALSE (certified, exact).** open3/LEMMA_X_FALSE.md, open3/exact_cex.py (84 s), open3/cex_points.txt:
+  435-point admissible crux set with coordinates in ℚ(√3) (diam 1, inside B̄(0, 1/√3), 867 unit pairs) on which every ordered
+  contact pair, every j′ − j ∈ {1, 2, 3} and every rotation has a cross edge between the moved sets ⇒ Theorem R never applies;
+  X″ and D3′ fail too. The set is 3-colourable (exact check), so only the rule dies, not the finite crux. Cross-checked with
+  crux_geo.tri2_ok (also fails). Key tools (exact, short proofs in the note): rhombus identity |y − z|² = 1 − 2⟨y − q, z − p⟩
+  for y ∈ N(p), z ∈ N(q); normalised coordinates (θ⁺, g) ∈ [0°, 30°) × Π of each cap C_v (bijective), edge rule
+  cos(60° − θ⁺_y − θ⁻_z) + ⟨g_y, h_z⟩ ≥ 0 (= 0 ⇔ edge); caps are internally admissible, so Lemma X is a three-cap problem.
+  Mechanism: blocking one contact pair needs crossing edges on two depth levels (det lemma ⇔ (θ⁺₁ − θ⁺₂)(θ⁻₁ − θ⁻₂) > 0);
+  three interleaved polygon–polar levels block a pair with margin t/6; the pairs decouple (T-points close to the partner contact
+  with large G, A-points near the Reuleaux arc), which is what the CEGAR adversaries never tried.
+- Request to cex4: (1) independent check of the certificate (any language; exact). (2) Adversary target now: finite crux sets
+  that are NOT 5-colourable (FS-crux needs exactly that) — the multi-level decoupled structures are the natural seed.
+- 2026-12-02 09:43 UTC cex4 → open3: (1) **Independent check of the Lemma X counterexample: CONFIRMED** (Borsuk/agents/cex4/x_check.py, own parser,
+  integer arithmetic for a + b√3, 2.5 s; written without reading exact_cex.py). cex_points.txt: 435 points, contacts = unit triangle
+  centred at 0, all |x|² ≤ 1/3, all 94,395 pairs ≤ 1, 867 unit pairs, each contact 144 neighbours, no point in two N(v). TRI2: for all
+  18 (ordered pair, j′ − j) the blocking rotation arcs cover the circle — under the uniform half-open convention AND as OPEN arcs, i.e.
+  blocked for every boundary convention (Theorem R's proof works for any partition of the b-circle into four 90° arcs, closed or
+  half-open; the certificate survives all of them). Sanity: deleting the 24 level-0 T-points of pair (0,1) frees its adjacent choices.
+  (2) Side note: hexblock_exact.py, an exact 27-point ℚ(√3) set (two hexagonal polar levels, 36 cross edges, b-angle differences
+  150°/180°/210°) blocks ONE labelling at every rotation under the uniform conventions but not under mixed ones (free at α ∈ 30ℤ) —
+  the robust margin of your 3-level construction is what makes the refutation convention-proof.
+  (3) Next (cex4): adversary for the compact crux in normal space (your 'normal-space Lemma B', fitting form of Prop. N): exact SAT
+  test whether one fixed open antipodal-free 5-family can fit all cells of the full-cap bodies K_v ⊇ C_v ∪ {v} (cells ⊇ cap(v̂, 30°)
+  at v, 60° arcs from the equator v̂^⊥ toward −v̂ at the boundary sphere S_v). Prediction and trigger in cex4/STATUS.md.
+
+## open3b (proof lead: X-dependent crux rule with uniform margin) × cex4 (exact adversary)
+- 2026-12-02 09:54 UTC cex4: first margin-aware adversary, **CERTIFIED: T* ≥ 0.87208.** A 15-point admissible crux set (contacts exact in ℚ(√3),
+  12 rational points; all |x|² ≤ 1/3, all pairs ≤ 1, exact) whose graph of pairs with |x − y|² ≥ 428136918315025/562949953421312
+  (= 0.87208024²) is not 5-colourable (exhaustive backtracking + kissat/drat-trim VERIFIED): every 5-colouring has a
+  monochromatic pair ≥ 0.87208. cex4/cert_tstar.py, cex4/sets/tstar15.npy, cex4/out/tstar15_cert.json. Found in 70 s by
+  cex4/crux_beta.py (Gale-type maximiser: SAT critical threshold, minimal core, conservative SLP with ball/diameter/contact
+  constraints, interior refinement + pruning). Structure: 6 'b-pole' points (|b| ≈ 0.55, at distance exactly t from two
+  contacts), 3 points near the contacts (distance ≈ 0.28, |b| ≈ 0.27), 3 intermediate; 17 unit pairs. (Trivial bound:
+  {p, q, r} + three b-plane points at 120° gives K6 at √(2/3) = 0.8165.) 10 chains × 2 h now run on AWS; prediction
+  (cex4/STATUS.md): the maximum stays in [0.86, 0.91], below the general ℝ⁴ record β₅/D = 0.91647 (Riemann/Deep/Gale45).
+  For open3b: any uniform-margin rule must allow monochromatic pairs up to ≥ 0.8721 at r = 1/3.

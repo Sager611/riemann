@@ -1,0 +1,45 @@
+{"q": 61, "d": 7, "g": 4, "n0": 2, "neq": 29358, "ncol": 258277, "sec": 0.9}
+{"nz": 5008, "forced_zero_orbits": 0, "eq_orbits": 1030, "sec": 2.2}
+/home/ec2-user/riemann/Borsuk/agents/graph/code/circ_sos_gamma.py:204: FutureWarning: 
+    You didn't specify the order of the reshape expression. The default order
+    used in CVXPY is Fortran ('F') order. This default will change to match NumPy's
+    default order ('C') in a future version of CVXPY.
+    To suppress this warning, please specify the order explicitly.
+    
+  B0 = cp.bmat([[cp.reshape(w00, (1, 1)), math.sqrt(q) * cp.reshape(w0, (1, k2 + 1))], [math.sqrt(q) * cp.reshape(w0, (k2 + 1, 1)), Re0]])
+{"built_sec": 3.3}
+Traceback (most recent call last):
+  File "/home/ec2-user/riemann/Borsuk/agents/graph/code/circ_sos_gamma.py", line 216, in <module>
+    prob.solve(solver=SOLVER, verbose=False)
+  File "/home/ec2-user/venv/lib/python3.12/site-packages/cvxpy/problems/problem.py", line 687, in solve
+    return solve_func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ec2-user/venv/lib/python3.12/site-packages/cvxpy/problems/problem.py", line 1148, in _solve
+    self.unpack_results(solution, solving_chain, inverse_data)
+  File "/home/ec2-user/venv/lib/python3.12/site-packages/cvxpy/problems/problem.py", line 1453, in unpack_results
+    raise error.SolverError(
+cvxpy.error.SolverError: Solver 'CLARABEL' failed. Try another solver, or solve with verbose=True for more information.
+Command exited with non-zero status 1
+	Command being timed: "/home/ec2-user/venv/bin/python code/circ_sos_gamma.py 61 1,3,4,5,9,12,13,14,15,16,19,20,22,25,27 7 1e-4 CLARABEL aws/cert/gam_p61_d7.npz"
+	User time (seconds): 1317.18
+	System time (seconds): 224.61
+	Percent of CPU this job got: 880%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:55.13
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4111132
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1682705
+	Voluntary context switches: 6470403
+	Involuntary context switches: 53229549
+	Swaps: 0
+	File system inputs: 128
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

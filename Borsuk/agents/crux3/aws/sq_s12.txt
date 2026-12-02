@@ -1,0 +1,5 @@
+{"N": 22, "Qedges": 9, "classes": 8, "last": ["S+--++", "S-+++-", 2], "sec": 35.8}
+{"N": 37, "Qedges": 19, "classes": 10, "last": ["S+-+--", "S--+++", 1], "sec": 47.1}
+{"N": 54, "Qedges": 29, "classes": 11, "last": ["S++-+-", "S--+++", 1], "sec": 68.9}
+{"result": "UNSAT", "N": 59}
+{"result": "UNSAT", "N": 59, "unit_pairs": 34, "Qedges": 34, "classes": ["Z0", "Z1", "Z2", "Z3", "S+++-+", "S++-+-", "S++--+", "S+-+--", "S+--++", "S+--+-", "S-+++-", "S--+++"], "maxdist": 1.0000000000000013, "G(X)_5colourable": true, "sec": 73.4}

@@ -1,0 +1,1 @@
+pkill -f "inst4_reg_0.31.json 8000" ; pkill -f "b5dense" ; pkill -f "30000 3000 61"; sleep 1; ps aux | grep -c "[p]ython" > Borsuk/agents/crux3/aws/killstale.txt 2>&1

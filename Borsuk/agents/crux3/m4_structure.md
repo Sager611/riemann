@@ -116,6 +116,35 @@ m = 4's lives in the face and edge bulges beyond T (the lens vertices of section
 ⟨b, b′⟩ in place of zz′ is crux's Lemma Q for m = 3. At the regular r = 1/3 all 22 sign classes have diameter √(8/9), but their
 conflict graph needs more than 5 colours (pieces4.py), and pinning the prism halves costs ≈ 1 % (template test).
 
+## G. X-dependent test 1: Lemma SQ (sign-quotient colouring) FAILS (numerical, exact-compatible to 1e-12)
+Lemma SQ (claim, prediction "fails" written first): at crux4, for every admissible finite X (X ⊂ Ω = B̄(0,1/√3) ∩ ⋂B̄(q_i,1) ∩ {x4 ≤ ½},
+diam X ≤ 1, contacts ∈ X) the quotient Q(X) on the 26 closed classes (contact caps Z_i = B̄(q_i, 0.05) ∩ Ω and the 22 sign classes
+S_σ of (μ, x4) outside the caps; each class has diameter < 1 by L11(d)) is 5-colourable — colour whole classes, choice per X,
+non-equivariant. Compact bridge (if it had held): finite ⟹ compact admissible Y (a non-5-colourable Q(Y) is realised by finitely
+many pairs) ⟹ 5 closed classes of diameter < 1 on Y = V̄ ∪ {q_i} ⟹ (crux Lemma P + Theorem SR) every constant-width body at crux4
+splits; finite V: Theorem FS.
+Adversary sqadv.py (grows admissible X by unit pairs between two classes of the current colour; one new point at distance exactly 1
+from an existing point, or two new points; all other distances ≤ 1 − 10⁻⁷; re-colours Q by SAT): **UNSAT in 4/4 seeds** at
+N = 59, 89, 100, 108 points (34–69 unit pairs, |d − 1| ≤ 10⁻⁹, max distance 1 + 4·10⁻¹⁵), while G(X) itself stays 5-colourable.
+Minimal 6-chromatic cores: K6 = {F3+, E12+, E01+} ∪ {F2−, E13−, F0−} (seed 12) and {F1+, F2+, F3+} ∪ {E12−, E13−, E23−} (seed 14):
+a same-side triangle of bulge classes on each side plus all nine cross edges (P± and caps not needed). Files aws/sq_s1{1..4}_{X.npy,Q.json}.
+Barrier: rules that colour whole sign classes cannot split all admissible crux4 sets; same-side bulge triangles must be broken.
+(Mechanism, from L11: a same-side edge between face bulges F_i, F_j needs ⟨μ, μ′⟩ ≤ −1/8, i.e. a deep point of one bulge with a
+point of the other near the first one's contact.)
+
+### G′. The one refinement SQ′ fails too (numerical, exact-compatible to 1e-13) — quotient route stopped
+SQ′: bulge classes split by their largest non-negative barycentric coordinate (P_k, F_{i,j}, E_{ij,k} per side + 4 caps = 60 closed
+classes, each of diameter ≤ 0.734). Same-side conflict graph (pieces4b.py, max distance > 1 between pieces): 102 edges among the 24
+bulge pieces per side, 24 triangles, no K4 (P_k have no same-side conflicts). Random-growth adversary (sqadv.py, REFINED=1): STALL in
+4/4 seeds at N = 178–263 (Q 5-colourable, no kill found) — a false signal. Pattern adversary k6adv.py (for every pair of same-side
+triangles, one per side, realise all 15 K6 edges by an admissible set: contacts + 2 points per edge, edge pairs exactly 1, all other
+distances ≤ 1, points strictly inside their pieces and Ω; multistart SLSQP): **≈ 118 of the 576 triangle pairs realised**, e.g.
+K6 = (F0,1+, F1,2+, F2,0+) + (F1,3−, F2,1−, F3,2−) by 34 points (max distance 1 + 5·10⁻¹⁴, 19 unit pairs; refined quotient not
+5-colourable; G(X) 5-colourable; independent re-check /tmp-free in k6_w*.json). So class-quotient rules (fixed closed classes,
+X-dependent colouring) cannot split all admissible crux4 sets at either granularity: the colouring has to split classes point by
+point. Methodological note: random growth stalls where the targeted pattern search succeeds — test a quotient lemma against
+its critical patterns, not only by growth.
+
 ## Reading
 - "Reduce m = 4 to other types": true at the level of rule shape, not as a black-box reduction. Good m = 4 partitions are face
   (type-3) partitions; the short-edge family is the h-deformation of the type-3 crux. Recommendation: formulate the type-3 rules

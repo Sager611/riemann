@@ -1,0 +1,1 @@
+pkill -f "sos_dual_scs.py circ:23"; pkill -f "sos_dual_scs.py circ:25"; sleep 1; ps aux | grep -E "sos_dual_scs|circ_sos_gamma" | grep -v grep | wc -l

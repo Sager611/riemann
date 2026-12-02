@@ -1,0 +1,1 @@
+free -m | head -2; ps aux --sort=-%mem | grep -v grep | grep circ_sos | awk "{print \$4, \$6/1e6, \$10, \$14, \$15, \$16}"

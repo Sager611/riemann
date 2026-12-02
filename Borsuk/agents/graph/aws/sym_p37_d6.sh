@@ -1,0 +1,1 @@
+ulimit -v 45000000; cd Borsuk/agents/graph && /usr/bin/time -v $PY code/circ_sos_sym.py 37 1,3,4,7,9,10,11,12,16 6 1e-4 CLARABEL aws/cert/sym_p37_d6.npz > aws/sym_p37_d6.out 2>&1
