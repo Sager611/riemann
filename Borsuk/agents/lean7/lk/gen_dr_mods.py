@@ -42,7 +42,7 @@ def main() -> None:
             'import L7DRQ\nimport L7CovChk\n\nnamespace DRC\n\n'
             'def ctxt_%d : String := include_str "data/%s"\n\n' % (j, f) +
             '/-- dr5 cover certificate, slice %d (DR5COVER 1). -/\n' % j +
-            'theorem cover_ok_%d : coverFileOK qd %d ((parseCover ctxt_%d).getD cover0) = true := by\n'
+            'theorem cover_ok_%d : coverOK qd %d ctxt_%d = true := by\n'
             '  native_decide\n\nend DRC\n' % (j, j, j))
         lines.append('%s sha256 %s' % (f, sha(MODS / 'data' / f)))
     (LK / 'DATA_SHA256.txt').write_text('\n'.join(lines) + '\n')

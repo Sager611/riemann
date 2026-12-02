@@ -111,7 +111,7 @@ theorem pcell0_dist_lt_T (β D : ℝ) (hD0 : 0 < D) (hD1 : D < 1)
 
 end L7D
 
-open L7D
+open L7D L5 L4P
 
 /-- **Lemma Δ** (dr5 METHOD.md §1): five points at pairwise distance ≤ 1 with total defect Σ_k (1 - |p_a - p_b|²) ≤ D
 ⇒ every β-power cell (weights β·D_a, cut by the unit balls) has diameter < 1. -/
