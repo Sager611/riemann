@@ -1,0 +1,18 @@
+{"seed": "seeds/cert_al_h1.json", "r": 0.367353, "ok": true, "d": 0.03, "sec": 45.3}
+{"seed": "seeds/cert_al_h3.json", "r": 0.36712, "ok": true, "d": 0.03, "sec": 57.8}
+{"seed": "seeds/cert_al_h7.json", "r": 0.366757, "ok": true, "d": 0.03, "sec": 60.3}
+{"seed": "seeds/cert_al_h8.json", "r": 0.367693, "ok": true, "d": 0.03, "sec": 62.6}
+{"seed": "seeds/cert_al_m2.json", "r": 0.367375, "ok": true, "d": 0.03, "sec": 73.7}
+{"seed": "seeds/cert_al_m3b.json", "r": 0.367375, "ok": true, "d": 0.03, "sec": 75.6}
+{"seed": "seeds/cert_al_m3c.json", "r": 0.367353, "ok": true, "d": 0.03, "sec": 122.2}
+{"seed": "seeds/cert_al_p1.json", "r": 0.369273, "ok": true, "d": 0.03, "sec": 125.0}
+{"seed": "seeds/cert_al_p2.json", "r": 0.368012, "ok": true, "d": 0.03, "sec": 128.9}
+{"seed": "seeds/cont_h3_d0.020.json", "r": 0.367694, "ok": true, "d": 0.03, "sec": 129.1}
+{"seed": "seeds/cont_h3_d0.040.json", "r": 0.367353, "ok": true, "d": 0.03, "sec": 129.4}
+{"seed": "seeds/cont_h3_d0.060.json", "r": 0.36712, "ok": true, "d": 0.03, "sec": 129.9}
+{"seed": "seeds/cont_h3_d0.080.json", "r": 0.367693, "ok": true, "d": 0.03, "sec": 130.5}
+{"seed": "seeds/cont_h3_d0.100.json", "r": 0.367353, "ok": true, "d": 0.03, "sec": 168.8}
+{"seed": "seeds/cont_h3_d0.120.json", "r": 0.36712, "ok": true, "d": 0.03, "sec": 172.1}
+{"seed": "seeds/cont_h3_d0.140.json", "r": 0.367199, "ok": true, "d": 0.03, "sec": 186.2}
+FINAL 0.03 0.3692726176172639 486.6
+memcap: peak 69 MB, rc 0, 489 s

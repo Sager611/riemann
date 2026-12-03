@@ -1,0 +1,1 @@
+cd Borsuk/agents/open5b && for r in 0.345 0.35 0.355 0.36 0.3625 0.365 0.3675 0.37 0.372 0.3735 0.3744 0.3749; do $PY symscan.py $r 16 16 12 1 aws/sym_$r.jsonl > aws/sym_$r.err 2>&1 & done; wait; echo ALLDONE

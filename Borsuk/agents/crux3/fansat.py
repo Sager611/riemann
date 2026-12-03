@@ -31,7 +31,7 @@ def haar(n):
 iu = np.triu_indices(4, 1)
 def mval(Y, V):
     E = ((Y[:, None] - Y[None]) ** 2).sum(-1); cl = np.argmax(Y @ V.T, 1); same = cl[:, None] == cl[None]; return float(np.sqrt((E * same).max()))
-def best_rots(Y, nh=20000, top=6):
+def best_rots(Y, nh=20000, top=int(__import__('os').environ.get('TOPROT', '30'))):
     Hs = haar(nh); E = ((Y[:, None] - Y[None]) ** 2).sum(-1); vals = np.empty(nh)
     CL = np.argmax(np.einsum('pd,nkd->pnk', Y, np.einsum('kd,ned->nke', V5, Hs)), 2)
     for i in range(nh): same = CL[:, i][:, None] == CL[:, i][None]; vals[i] = (E * same).max()
@@ -47,13 +47,13 @@ base_clauses = [[-x(i), -x(j)] for i, j in inc] + [[x(i)] for i in range(4)]
 for p, (i, j) in enumerate(far): base_clauses += [[-y(p), x(i)], [-y(p), x(j)]]
 rots = list(haar(NR0)); log = {'pool': M, 'far_pairs': len(far), 'incompatible_pairs': len(inc), 't': t, 'iters': []}
 print(json.dumps({k: log[k] for k in ('pool', 'far_pairs', 'incompatible_pairs', 't')}), flush=True)
+S = Cadical195()                                   # incremental: rotation clauses are only ever added
+for c in base_clauses: S.add_clause([int(l) for l in c])
+def add_rot(h):
+    cl = np.argmax(X @ (V5 @ h.T).T, 1); same = cl[far[:, 0]] == cl[far[:, 1]]; idx = np.flatnonzero(same)
+    S.add_clause([int(y(int(p))) for p in idx] if len(idx) else [-x(0)])
+for h in rots: add_rot(h)
 for it in range(ITERS):
-    S = Cadical195()
-    for c in base_clauses: S.add_clause([int(l) for l in c])
-    for h in rots:
-        cl = np.argmax(X @ (V5 @ h.T).T, 1); same = cl[far[:, 0]] == cl[far[:, 1]]; idx = np.flatnonzero(same)
-        if len(idx) == 0: S.add_clause([x(0), -x(0)] if False else [-x(0)]); break
-        S.add_clause([int(y(int(p))) for p in idx])
     sat = S.solve(); rec = {'it': it, 'rotations': len(rots), 'SAT': bool(sat)}
     if not sat: rec['verdict'] = 'UNSAT: no subset of the pool defeats the sampled rotations at t'; log['iters'].append(rec); print(json.dumps(rec), flush=True); break
     mdl = S.get_model(); chosen = [i for i in range(M) if mdl[i] > 0]; Y = X[chosen]
@@ -61,5 +61,7 @@ for it in range(ITERS):
     if br[0][0] >= t: rec['verdict'] = 'FOUND: an admissible set defeating every fan found at t (CF0₄ margin < 1 − t)'; log['iters'].append(rec); print(json.dumps(rec), flush=True)
     np.save('/tmp/crux3_fansat_X_%s_%d.npy' % (t, seed), Y)
     if br[0][0] >= t: break
-    rots += [h for v, h in br if v < t]; log['iters'].append(rec); print(json.dumps(rec), flush=True)
+    new = [h for v, h in br if v < t]; rots += new
+    for h in new: add_rot(h)
+    log['iters'].append(rec); print(json.dumps(rec), flush=True)
 json.dump(log, open('/tmp/crux3_fansat_%s_%d.json' % (t, seed), 'w'))

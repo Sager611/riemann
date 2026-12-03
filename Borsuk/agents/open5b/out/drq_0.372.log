@@ -1,0 +1,6 @@
+{"R0": 0.372, "lam*": 0.06517, "H": 0.04411}
+{"seed": "drq_0.3715_best.json", "T": 0.981933, "ok": true, "inDRq": true, "d": 0.0449, "eta_min": 0.0451, "lam_min": 0.1266, "sec": 6.0}
+{"seed": "front_d0.03_best.json", "T": 0.981933, "ok": true, "inDRq": true, "d": 0.0449, "eta_min": 0.0451, "lam_min": 0.1266, "sec": 13.5}
+{"seed": "front_d0.04_best.json", "T": 0.981933, "ok": true, "inDRq": true, "d": 0.0449, "eta_min": 0.0451, "lam_min": 0.1266, "sec": 20.0}
+{"seed": "front_d0.06_best.json", "T": 0.979848, "ok": true, "inDRq": true, "d": 0.0451, "eta_min": 0.0451, "lam_min": 0.1358, "sec": 22.6}
+{"seed": "symE3.json", "T": 0.981933, "ok": true, "inDRq": true, "d": 0.0449, "eta_min": 0.0451, "lam_min": 0.1266, "sec": 29.3}

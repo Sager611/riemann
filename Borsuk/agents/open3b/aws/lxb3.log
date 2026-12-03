@@ -1,0 +1,41 @@
+it 0: n 5, blocked 60/2160 (0.028), slack 1.00e-03, fails 0, 0s
+it 5: n 15, blocked 420/2160 (0.194), slack 1.00e-03, fails 0, 0s
+it 15: n 29, blocked 812/2160 (0.376), slack 1.00e-03, fails 3, 1s
+it 20: n 37, blocked 1030/2160 (0.477), slack 1.00e-03, fails 4, 1s
+it 35: n 45, blocked 1184/2160 (0.548), slack 6.39e-04, fails 15, 2s
+it 40: n 49, blocked 1204/2160 (0.557), slack 1.00e-03, fails 18, 3s
+  it 44: 20 failed pair solves; open 894
+it 45: n 55, blocked 1268/2160 (0.587), slack 1.00e-03, fails 20, 3s
+it 50: n 59, blocked 1280/2160 (0.593), slack 1.00e-03, fails 23, 4s
+it 55: n 65, blocked 1312/2160 (0.607), slack 1.00e-03, fails 25, 4s
+it 60: n 69, blocked 1392/2160 (0.644), slack 6.52e-04, fails 28, 5s
+  it 76: 40 failed pair solves; open 714
+it 80: n 81, blocked 1450/2160 (0.671), slack 1.00e-03, fails 42, 7s
+  it 102: 60 failed pair solves; open 698
+  it 124: 80 failed pair solves; open 694
+  it 146: 100 failed pair solves; open 690
+  it 167: 120 failed pair solves; open 688
+it 185: n 101, blocked 1474/2160 (0.682), slack 1.00e-03, fails 137, 23s
+  it 188: 140 failed pair solves; open 686
+it 210: n 107, blocked 1480/2160 (0.685), slack 4.12e-04, fails 159, 28s
+  it 212: 160 failed pair solves; open 678
+it 230: n 111, blocked 1484/2160 (0.687), slack 6.72e-04, fails 177, 31s
+  it 234: 180 failed pair solves; open 674
+  it 257: 200 failed pair solves; open 652
+  it 278: 220 failed pair solves; open 650
+  it 303: 240 failed pair solves; open 638
+  it 324: 260 failed pair solves; open 636
+it 330: n 135, blocked 1526/2160 (0.706), slack 1.00e-03, fails 265, 46s
+  it 346: 280 failed pair solves; open 632
+  it 367: 300 failed pair solves; open 628
+it 370: n 141, blocked 1534/2160 (0.710), slack 5.09e-04, fails 302, 52s
+  it 388: 320 failed pair solves; open 626
+it 400: n 147, blocked 1544/2160 (0.715), slack 2.18e-04, fails 329, 57s
+it 410: n 149, blocked 1546/2160 (0.716), slack 3.23e-04, fails 338, 59s
+  it 412: 340 failed pair solves; open 614
+  it 433: 360 failed pair solves; open 612
+it 450: n 153, blocked 1550/2160 (0.718), slack 7.81e-04, fails 376, 67s
+  it 454: 380 failed pair solves; open 610
+  it 474: 400 failed pair solves; open 610
+final diameter 1.0
+FINAL n 153: blocked 1550/2160; per ordered pair [((0, 1), np.float64(0.728)), ((0, 2), np.float64(0.722)), ((1, 0), np.float64(0.728)), ((1, 2), np.float64(0.703)), ((2, 0), np.float64(0.722)), ((2, 1), np.float64(0.703))]; saved Borsuk/agents/open3b/out/lxadv_T0.999_b0.22_s3.npy

@@ -1,0 +1,1 @@
+cd Borsuk/agents/open5b && mkdir -p aws/rot && for c in E1b E2 E3; do for k in aligned near:0.05 near:0.1 haar; do $PY rotsearch.py certs/eq/${c}_conf.json $k 1 aws/rot/rot_${c}.jsonl > aws/rot/${c}_$k.err 2>&1 & done; done; wait; echo ALLDONE

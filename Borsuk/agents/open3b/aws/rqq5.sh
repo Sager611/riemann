@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/rq_test.py 0.999 0.25 3 Borsuk/agents/open3b/aws/rqadv_T0.999_b0.25_s4.npy Borsuk/agents/open3b/aws/rqadv_T0.999_b0.25_s5.npy

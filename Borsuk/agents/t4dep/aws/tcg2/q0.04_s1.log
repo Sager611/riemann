@@ -1,0 +1,23 @@
+init points 304 far 14414 clique 2 r 0.3342927998148549
+outer 0 points 337 far 16806 radon 0 fitted max diam 1.15629 margin 0.020077 sizes [108, 147, 39, 5, 5] added 33 7.0 s
+outer 1 colouring not PD-separable (margin -0.0 )
+outer 1 points 357 far 18190 radon 6 fitted max diam 1.15114 margin None sizes [115, 153, 50, 9, 10] added 20 12.5 s
+outer 2 colouring not PD-separable (margin -0.0 )
+outer 2 points 387 far 20868 radon 12 fitted max diam 1.12129 margin None sizes [117, 154, 53, 17, 16] added 30 17.7 s
+outer 3 colouring not PD-separable (margin -2.165169155462252e-15 )
+outer 3 points 414 far 23446 radon 27 fitted max diam 1.1021 margin None sizes [117, 157, 55, 33, 25] added 27 22.0 s
+outer 4 colouring not PD-separable (margin -0.0 )
+outer 4 points 454 far 27517 radon 986 fitted max diam 1.09636 margin None sizes [104, 40, 122, 75, 73] added 40 28.4 s
+outer 5 colouring not PD-separable (margin -0.0 )
+outer 5 points 485 far 30765 radon 2559 fitted max diam 1.13202 margin None sizes [130, 143, 42, 54, 85] added 31 38.0 s
+outer 6 colouring not PD-separable (margin -0.0 )
+outer 6 points 520 far 34580 radon 13951 fitted max diam 1.11031 margin None sizes [66, 156, 51, 112, 100] added 35 86.8 s
+outer 7 colouring not PD-separable (margin -0.0 )
+outer 7 points 552 far 38159 radon 29535 fitted max diam 1.08018 margin None sizes [136, 101, 86, 127, 70] added 32 157.0 s
+outer 8 points 588 far 41952 radon 36822 fitted max diam 1.10643 margin 0.00066 sizes [110, 252, 59, 58, 73] added 36 194.4 s
+outer 9 colouring not PD-separable (margin -0.0 )
+outer 9 points 633 far 47866 radon 46894 fitted max diam 1.10574 margin None sizes [93, 171, 133, 86, 105] added 45 243.7 s
+outer 10 colouring not PD-separable (margin -0.0 )
+outer 10 points 668 far 52688 radon 59802 fitted max diam 1.08652 margin None sizes [184, 131, 106, 129, 83] added 35 308.6 s
+outer 11 colouring not PD-separable (margin -0.0 )
+outer 11 points 692 far 55728 radon 179913 fitted max diam 1.09313 margin None sizes [173, 171, 107, 127, 90] added 24 1093.3 s

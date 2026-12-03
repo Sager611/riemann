@@ -1,9 +1,15 @@
 WORKING
-2026-12-03 05:39 UTC (date -u)
+2026-12-03 06:05 UTC (date -u)
 Goal reviewer (05:42): INCOMPLETE — (1) certified cover only to r₁ = 0.365 > 1/3; (2) no failure region proved. Continuing:
-(a) certified barrier: no convex 5-partition (T4 family) of Ω at the regular configuration at r = 1/3, then higher r (SAT + Radon/Kirchberger
-clauses + DRAT); PREDICTION: UNSAT at r = 1/3 with ≤ 2000 points (PD5 optimum > 1 there); STOP: no UNSAT after 3 h of CEGAR at r = 1/3.
-(b) r₁ below 0.365 with PD rules (≤ 0.36) if (a) leaves time.
+(a) Hardest configurations (cfgscan.py, numerical, r = 1/3): short-edge limit s₂₃ → 1 (four contacts → equilateral triangle of side 1)
+    best PD value 1.016–1.023; regular 1.0076; two opposite short edges 1.008–1.013. Short-edge family (1,1,1,1,1,q): value rises from
+    ≈ 1.000 at q = 0.5 (r = 0.35) to ≈ 1.02 at q → 0 (r → 1/3); these have r > 1/3.
+(b) Certified barrier attempt (tilecegar.py, AWS tcg2): exact rational configurations cfg/short_q{0.04,0.1,0.25}.txt (five edges² 0.9995,
+    r = 0.3343, 0.3360, 0.3407; mkcfg.py) + regular r = 1/3. Claim if UNSAT: every partition of Ω (z ≤ ½ frame) into 5 convex parts has a
+    part with two points at distance exactly 1 ⇒ no contact-dependent rule with convex parts (T4 family, power diagrams) works there ⇒
+    r₁ ≤ 1/3 impossible for that family. Certificate: exact points, far + Radon (Kirchberger) + at-least-one clauses, DRAT.
+    PREDICTION: UNSAT at q = 0.04 with ≤ 3000 points. STOP TRIGGER: no UNSAT at q = 0.04 by 14:00 UTC → park with CEGAR evidence.
+(c) r₁ below 0.365 with PD rules: practical limit ≈ 0.3625 (short-edge margin 0.5 %, regular family fails at 0.355): low value, not run.
 Node: Open4 top, contact-dependent T4 family. Orchestrator review 0413 START 2 (independent check + Lean): both done.
 
 CLAIMS

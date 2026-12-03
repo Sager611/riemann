@@ -1,0 +1,36 @@
+it 0: n 5, blocked 30/1080 (0.028), slack 1.00e-03, fails 0, 0s
+it 5: n 15, blocked 174/1080 (0.161), slack 1.00e-03, fails 0, 0s
+it 10: n 23, blocked 354/1080 (0.328), slack 1.00e-03, fails 1, 0s
+it 15: n 33, blocked 466/1080 (0.431), slack 1.00e-03, fails 1, 0s
+it 20: n 37, blocked 568/1080 (0.526), slack 1.00e-03, fails 4, 1s
+it 25: n 43, blocked 598/1080 (0.554), slack 1.00e-03, fails 6, 1s
+  it 43: 20 failed pair solves; open 444
+it 45: n 55, blocked 656/1080 (0.607), slack 1.00e-03, fails 20, 2s
+it 55: n 59, blocked 682/1080 (0.631), slack 1.00e-03, fails 28, 3s
+  it 69: 40 failed pair solves; open 382
+it 75: n 67, blocked 704/1080 (0.652), slack 7.03e-05, fails 44, 5s
+  it 95: 60 failed pair solves; open 348
+  it 118: 80 failed pair solves; open 342
+it 120: n 83, blocked 740/1080 (0.685), slack 1.00e-03, fails 81, 9s
+  it 142: 100 failed pair solves; open 334
+  it 162: 120 failed pair solves; open 334
+  it 183: 140 failed pair solves; open 332
+it 185: n 93, blocked 750/1080 (0.694), slack 1.59e-04, fails 141, 16s
+it 200: n 97, blocked 754/1080 (0.698), slack 5.01e-04, fails 154, 18s
+  it 206: 160 failed pair solves; open 326
+it 215: n 99, blocked 758/1080 (0.702), slack 1.00e-03, fails 168, 19s
+  it 227: 180 failed pair solves; open 322
+it 230: n 101, blocked 760/1080 (0.704), slack 4.78e-04, fails 182, 21s
+  it 250: 200 failed pair solves; open 316
+  it 270: 220 failed pair solves; open 316
+  it 290: 240 failed pair solves; open 316
+  it 310: 260 failed pair solves; open 316
+  it 330: 280 failed pair solves; open 316
+  it 350: 300 failed pair solves; open 316
+  it 370: 320 failed pair solves; open 316
+  it 390: 340 failed pair solves; open 316
+  it 411: 360 failed pair solves; open 314
+  it 431: 380 failed pair solves; open 314
+  it 451: 400 failed pair solves; open 314
+final diameter 1.0
+FINAL n 107: blocked 766/1080; per ordered pair [((0, 1), np.float64(0.706)), ((0, 2), np.float64(0.711)), ((1, 0), np.float64(0.706)), ((1, 2), np.float64(0.711)), ((2, 0), np.float64(0.711)), ((2, 1), np.float64(0.711))]; saved Borsuk/agents/open3b/out/lxadv_T0.999_b0.22_s1.npy

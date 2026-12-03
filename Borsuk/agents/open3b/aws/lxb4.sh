@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/lx_adv.py 0.999 0.25 3 1 1500 4 && cp Borsuk/agents/open3b/out/lxadv_T0.999_b0.25_s4.npy Borsuk/agents/open3b/aws/

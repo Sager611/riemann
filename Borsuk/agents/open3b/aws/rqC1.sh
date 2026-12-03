@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/rqe_fast.py 0.999 0.22 -1e-9 3 Borsuk/agents/open3b/exact/open3_densestar_r0333.json

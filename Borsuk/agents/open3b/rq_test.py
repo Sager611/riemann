@@ -7,6 +7,7 @@ import numpy as np
 from pysat.solvers import Cadical153
 import xlib
 T, BETA, STEP = float(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3])
+import os; NOMOVE = os.environ.get('NOMOVE') == '1'          # QR0: far points keep their quarter colour exactly (no move to colour 5)
 def var(i, c): return int(5 * int(i) + int(c) + 1)
 for f in sys.argv[4:]:
     X = xlib.load(f); n = len(X); ci = xlib.contacts(X)
@@ -25,8 +26,8 @@ for f in sys.argv[4:]:
         q = (((ba - phi) % 360) // 90).astype(int)
         ass = []
         for i in np.flatnonzero(far):
-            ass += [-var(i, c) for c in range(4) if c != q[i]]
+            ass += [-var(i, c) for c in range(5 if NOMOVE else 4) if c != q[i]]
         if s.solve(assumptions=ass): good.append(phi)
     s.delete()
-    print(f'{f.split("/")[-1]:40s} n {n:5d} T {T} beta {BETA}: far {far.sum():4d}, near {n - far.sum():4d}; 5-colourable {ok_any}; '
+    print(f'{f.split("/")[-1]:40s} n {n:5d} T {T} beta {BETA}{" NOMOVE" if NOMOVE else ""}: far {far.sum():4d}, near {n - far.sum():4d}; 5-colourable {ok_any}; '
           f'quarter-extension works for {len(good)}/{len(np.arange(0, 90, STEP))} rotations' + (f' (e.g. phi = {good[0]:.1f})' if good else ''), flush=True)

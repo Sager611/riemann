@@ -1,0 +1,2 @@
+rqadv_T0.999_b0.25_s4.npy                n  3046 T 0.999 beta 0.25: far  435, near 2611; 5-colourable True; quarter-extension works for 30/30 rotations (e.g. phi = 0.0)
+rqadv_T0.999_b0.25_s5.npy                n  3048 T 0.999 beta 0.25: far  188, near 2860; 5-colourable True; quarter-extension works for 30/30 rotations (e.g. phi = 0.0)

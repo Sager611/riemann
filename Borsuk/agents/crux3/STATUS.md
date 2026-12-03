@@ -3,7 +3,7 @@ WORKING
 equivariant covers fail, R077; fixed rules < 5.001 % (B95) and < 3.001 % (band 0.97), any rule ≤ 9.94 % (886-point certificate)):
 a rule whose choice depends on K with a uniform margin, tested against the exact adversaries. Candidate: CF0₄ (central simplex fan,
 rotation chosen per set). First question: is its margin at crux4 above the fixed-rule ceilings (3 %, 5 %)?
-Node: Open4 (m = 4, 0.3 ≤ r < 0.369). Scope (reviews 0820, 1218, 1617 + orchestrator notes): set-dependent, symmetry-breaking rules
+Node: Open4 (m = 4, 0.3 ≤ r < 0.369; since t4dep's Lean T4Rule(365/1000) the open row is 0.3 ≤ r < 0.365). Scope (reviews 0820, 1218, 1617 + orchestrator notes): set-dependent, symmetry-breaking rules
 tested against exact admissible adversaries over the whole row incl. degenerations; quantitative margins valid over the FULL parameter
 space; shared target with low5 (SHAPES.md); exact UB adversaries for agents ub and ub38 (ub_exact/). Margin η: monochromatic distances
 ≤ 1 − η (Lean MarginCol).

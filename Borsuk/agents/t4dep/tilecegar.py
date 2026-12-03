@@ -20,6 +20,13 @@ NADD = int(sys.argv[9]) if len(sys.argv) > 9 else 6
 a = Fr(an, ad); r = 3 * a * a; ZT = Fr(1, 2); T2 = T * T; Tf = float(T)
 SG = [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]
 Q = [tuple(a * s for s in sg) + (Fr(0),) for sg in SG]
+import os as _os
+if _os.environ.get('CFGQ'):
+    # general configuration: exact rational contacts from CFGQ (file: 4 lines of 3 rationals; circumcentre at 0, H = R^3 x {0});
+    # r := max |q|^2 (contacts must be concyclic up to rounding: we take the exact maximum so that every q lies in the ball)
+    _L = [l.split() for l in open(_os.environ['CFGQ']).read().strip().split('\n')]
+    Q = [tuple(Fr(v) for v in l) + (Fr(0),) for l in _L]
+    r = max(sum(x * x for x in q) for q in Q)
 Qf = np.array([[float(x) for x in q] for q in Q]); rf = float(r); Rf = rf ** 0.5
 rng = np.random.default_rng(SEED)
 K = 5
@@ -178,10 +185,21 @@ for outer in range(MAXOUT):
     else:
         W, b, mg = fit
     if W is None:
-        # fallback: nearest-class assignment by class centroids (heuristic extension)
-        cen = np.array([np.mean([Sf[p] for p in range(len(S)) if col[p] == k], axis=0) if any(c == k for c in col) else
-                        np.zeros(4) for k in range(K)])
-        lab = np.argmin(((EV[:, None, :] - cen[None]) ** 2).sum(2), axis=1)
+        # fallback: pairwise max-margin separators; assign to argmax_k min_l s_kl (convex cells where they overlap the sample)
+        Xf = np.array(Sf); sc = np.full((len(EV), K), np.inf)
+        for k, l in itertools.permutations(range(K), 2):
+            if k > l: continue
+            Ik = [p for p in range(len(S)) if col[p] == k]; Il = [p for p in range(len(S)) if col[p] == l]
+            if not Ik or not Il: continue
+            rows = [np.r_[-Xf[p], Xf[p], -1, 1, 1] for p in Ik] + [np.r_[Xf[p], -Xf[p], 1, -1, 1] for p in Il]
+            # max-margin separator w.x + b (w = w+ - w-, b = b+ - b-, |w_i| <= 1): class k side >= delta, class l side <= -delta
+            res = linprog(np.r_[np.zeros(10), -1.0], A_ub=np.array(rows), b_ub=np.zeros(len(rows)),
+                          bounds=[(0, 1)] * 8 + [(0, 1), (0, 1), (None, 1)], method='highs')
+            if res.status != 0: continue
+            z = res.x; w = z[:4] - z[4:8]; b0 = z[8] - z[9]; nw = np.abs(w).sum() + 1e-12
+            s = (EV @ w + b0) / nw; sc[:, k] = np.minimum(sc[:, k], s); sc[:, l] = np.minimum(sc[:, l], -s)
+        sc[np.isinf(sc)] = -1e9
+        lab = np.argmax(sc, axis=1)
     else:
         lab = np.argmax(EV @ W.T + b, axis=1)
     worst = 0.0; newpts = []

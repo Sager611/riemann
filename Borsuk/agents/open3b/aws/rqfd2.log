@@ -1,0 +1,8 @@
+rho0 0.1: best bad 152 at phi 6.0, map (4, 0, 3); group sizes [0, 918, 918]; T-far counts per contact [8002, 429, 429]
+bad edge types: {('contact0', 'near'): 149, ('near', 'near'): 3}
+   1.0 | contact0 col4 || near col4 |b| 0.128 ang 2.7 dcon [1.0, 0.129, 0.992]
+   1.0 | contact0 col4 || near col4 |b| 0.101 ang 40.2 dcon [1.0, 0.995, 0.101]
+   1.0 | contact0 col4 || near col4 |b| 0.123 ang 12.7 dcon [1.0, 0.992, 0.124]
+   1.0 | contact0 col4 || near col4 |b| 0.134 ang 22.3 dcon [1.0, 0.991, 0.136]
+   1.0 | contact0 col4 || near col4 |b| 0.102 ang 337.8 dcon [1.0, 0.103, 0.995]
+   1.0 | contact0 col4 || near col4 |b| 0.103 ang 11.0 dcon [1.0, 0.995, 0.104]

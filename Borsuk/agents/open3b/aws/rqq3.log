@@ -1,0 +1,2 @@
+open3_star_exact_4000.json               n  8003 T 0.9999 beta 0.125: far 5784, near 2219; 5-colourable True; quarter-extension works for 30/30 rotations (e.g. phi = 0.0)
+open3_densestar_r0333.json               n  6061 T 0.9999 beta 0.125: far 5868, near  193; 5-colourable True; quarter-extension works for 30/30 rotations (e.g. phi = 0.0)

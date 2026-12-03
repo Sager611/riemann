@@ -1,0 +1,8 @@
+{"R0": 0.371, "lam*": 0.04458, "H": 0.03076}
+{"seed": "drqtest_best.json", "T": 0.99607, "ok": true, "inDRq": true, "d": 0.0312, "eta_min": 0.0318, "lam_min": 0.1232, "sec": 5.7}
+{"seed": "front_d0.03_best.json", "T": 0.99607, "ok": true, "inDRq": true, "d": 0.0312, "eta_min": 0.0318, "lam_min": 0.1232, "sec": 11.4}
+{"seed": "front_d0.04_best.json", "T": 0.99607, "ok": true, "inDRq": true, "d": 0.0312, "eta_min": 0.0318, "lam_min": 0.1232, "sec": 17.6}
+{"seed": "front_d0.06_best.json", "T": 0.992026, "ok": true, "inDRq": true, "d": 0.0318, "eta_min": 0.0318, "lam_min": 0.1329, "sec": 23.3}
+{"seed": "symE3.json", "T": 0.99607, "ok": true, "inDRq": true, "d": 0.0312, "eta_min": 0.0318, "lam_min": 0.1232, "sec": 29.9}
+FINAL 0.371 0.9960695972680988 165.9
+memcap: peak 69 MB, rc 0, 167 s

@@ -1,0 +1,24 @@
+init points 304 far 15992 clique 2 r 0.336040278884365
+outer 0 points 324 far 17483 radon 0 fitted max diam 1.11685 margin 0.000989 sizes [82, 108, 51, 15, 48] added 20 5.4 s
+outer 1 points 339 far 18656 radon 1 fitted max diam 1.10524 margin 0.00202 sizes [81, 110, 58, 17, 58] added 15 10.5 s
+outer 2 points 355 far 19805 radon 1 fitted max diam 1.10113 margin 0.001739 sizes [86, 112, 58, 19, 64] added 16 15.6 s
+outer 3 points 376 far 21428 radon 1 fitted max diam 1.10204 margin 0.001179 sizes [89, 112, 59, 22, 73] added 21 20.0 s
+outer 4 points 391 far 22672 radon 1 fitted max diam 1.09404 margin 0.000911 sizes [89, 115, 67, 23, 82] added 15 24.3 s
+outer 5 points 410 far 24395 radon 3 fitted max diam 1.08345 margin 0.000222 sizes [89, 117, 68, 23, 94] added 19 28.3 s
+outer 6 colouring not PD-separable (margin -0.0 )
+outer 6 points 451 far 28428 radon 284 fitted max diam 1.10487 margin None sizes [137, 122, 72, 50, 29] added 41 33.9 s
+outer 7 colouring not PD-separable (margin -0.0 )
+outer 7 points 493 far 31971 radon 1842 fitted max diam 1.11552 margin None sizes [47, 131, 64, 124, 85] added 42 45.4 s
+outer 8 points 528 far 35969 radon 1883 fitted max diam 1.15934 margin 0.002613 sizes [150, 223, 119, 1, 0] added 35 51.2 s
+outer 9 colouring not PD-separable (margin -0.0 )
+outer 9 points 572 far 41154 radon 15840 fitted max diam 1.14675 margin None sizes [124, 108, 131, 60, 105] added 44 120.4 s
+outer 10 colouring not PD-separable (margin -0.0 )
+outer 10 points 612 far 46698 radon 22591 fitted max diam 1.12635 margin None sizes [85, 222, 59, 51, 155] added 40 155.6 s
+outer 11 colouring not PD-separable (margin -0.0 )
+outer 11 points 656 far 53148 radon 31626 fitted max diam 1.1165 margin None sizes [206, 186, 74, 62, 84] added 44 201.1 s
+outer 12 colouring not PD-separable (margin -0.0 )
+outer 12 points 690 far 57854 radon 129336 fitted max diam 1.08406 margin None sizes [41, 169, 189, 132, 125] added 34 814.1 s
+outer 13 colouring not PD-separable (margin 7.831345261240221e-16 )
+outer 13 points 721 far 62505 radon 134761 fitted max diam 1.09367 margin None sizes [198, 97, 141, 136, 118] added 31 857.6 s
+outer 14 colouring not PD-separable (margin -0.0 )
+outer 14 points 763 far 69082 radon 138489 fitted max diam 1.13235 margin None sizes [138, 135, 127, 74, 247] added 42 887.6 s

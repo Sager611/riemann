@@ -1,5 +1,5 @@
 WORKING
-2026-12-03 05:13 UTC (date -u)
+2026-12-03 06:18 UTC (date -u)
 TASK (orchestrator, review 2013 START 1; review 0012 START 1): an X-dependent colouring that need not be a central fan, from the
 singular-set reduction (SR/FS, normal4 NM/NFR, FPN*/FF*); decision of review 0012: can compatible normal cones forbid every β of NC(β)?
   ANSWER (one page: NC_BARRIER.md): YES (PROVED, CAP60; and CERTIFIED by a transversal forbidden-arc certificate covering every anchored frame, every cap
@@ -31,10 +31,12 @@ PREDICTION P-ADAPT (written 2026-12-03 00:36 UTC, before the AWS runs; decision:
 Node: type-3 crux Open3 (m = 3 contacts), row 0.3 <= r <= 1/3, crux point r = 1/3 (equilateral).  Goal (BRIEF): X-dependent 5-colouring
 rule with a uniform margin T* < 1 for all finite admissible sets, or an exact obstruction.
 
-PATCH RESULT SO FAR (2026-12-03 05:13 UTC; PATCH.md): forced patch = near-W slab N_β = {|b| < β} ∪ contacts; far points F_β coloured by closed
-b-quarters.  Robust Lemma Q (NUMERICAL, tight): far points in one closed quarter are within √(1 − c0²), c0 = (1 − √(1 − 4β²))/2
-(0.99870 at β = 0.22).  Rules A/B ('Theorem R with margin', near patch by nearest contact) colour C15*, the 435 set and all certified
-T* sets at T = 0.999, β = 0.22; C15*(T) forces β < 0.287.  Open step: robust Lemma X for far points (adversary running).
+PATCH RESULT SO FAR (2026-12-03 06:18 UTC; PATCH.md §§3–5; T = 0.999 explicit): forced patch = near-W slab N_β = {|b| < β} ∪ contacts, β >= 0.212
+(robust Lemma Q, NUMERICAL and tight: far points in one closed b-quarter are within √(1 − c0²), c0 = (1 − √(1 − 4β²))/2).  Extension
+claim QR (far points keep their quarter colour or take colour 5, the patch is coloured freely) holds for EVERY rotation on C15*, the
+435 set, all certified T* sets, dense contact stars (6061/8003 points) and adversarial sets.  Every canonical patch colouring fails
+somewhere (Voronoi: dense stars; Z2-only: 435 set; contact balls: dense stars) — no proof route yet.  Far-only robust Lemma X: CEGAR
+adversary stalls at 70–79 % blocked (P-LX holds); robust D3 is false for far points (21-point example).
 TASK NOW (orchestrator, review 2026-12-03_0413 START 1 + STOP 2, received 2026-12-03 04:22 UTC): contact-adapted union-bound test DROPPED (it changes
 no barrier hypothesis of R085–R089).  Refocus: an INTEGRAL colouring lemma at r = 1/3 — a geometrically forced patch whose deletion lets
 a 5-colouring of the near-diameter graph G_T (pairs at distance >= T, T < 1 explicit) extend to the whole set; test the extension claim
@@ -122,4 +124,4 @@ PREDICTION P-FREE38L (2026-12-02 19:56 UTC, before runs): 120,000-step contact-f
   set, two from scratch) end at fresh E_0.99999 <= 0.9.  STOP TRIGGER: >= 1 => exact set + note for ub at once.
 OUTCOME P-DSTAR (2026-12-02 20:12 UTC): HOLDS — from the dense antipode-closed star the adversary adds ~60 points and ends at fresh E_0.999 0.43
   (both seeds); exact file open3_densestar_r0333.json: E_est 0.729 / 0.436 / 0.380 at T 0.99 / 0.999 / 0.99999 (largest finite values).
-Running: AWS rqa1–rqa6 (rq_adv.py, greedy adversary vs Claim ILQ at T = 0.999, β = 0.22/0.25; prediction P-ILQ in PATCH.md), f23mc (parked F23, finishing) (2026-12-03 05:13 UTC)
+Running: AWS rqfd1–2 (rule F diagnostics on dense stars) (2026-12-03 06:18 UTC)

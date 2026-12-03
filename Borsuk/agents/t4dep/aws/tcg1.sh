@@ -1,0 +1,1 @@
+mkdir -p Borsuk/agents/t4dep/aws/tcg; for spec in "1 3 1" "1 3 2" "17 50 1" "17 50 2" "43 125 1" "43 125 2"; do set -- $spec; ( $PY Borsuk/agents/t4dep/tilecegar.py $1 $2 1 200 $3 400 Borsuk/agents/t4dep/aws/tcg/a$1_$2_s$3 100000 10 > Borsuk/agents/t4dep/aws/tcg/a$1_$2_s$3.log 2>&1 ) & done; wait; echo ALLDONE

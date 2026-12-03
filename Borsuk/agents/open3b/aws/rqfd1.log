@@ -1,0 +1,8 @@
+rho0 0.1: best bad 35 at phi 42.0, map (1, 4, 0); group sizes [4, 60, 60]; T-far counts per contact [6056, 17, 17]
+bad edge types: {('grp1', 'near'): 29, ('near', 'near'): 6}
+   0.99939 | grp1 col4 |b| 0.085 ang 5.5 dcon [1.0, 0.085, 0.996] || near col4 |b| 0.116 ang 192.8 dcon [1.0, 0.993, 0.117]
+   0.99942 | grp1 col4 |b| 0.085 ang 5.5 dcon [1.0, 0.085, 0.996] || near col4 |b| 0.116 ang 191.6 dcon [1.0, 0.993, 0.117]
+   0.99951 | grp1 col4 |b| 0.085 ang 5.5 dcon [1.0, 0.085, 0.996] || near col4 |b| 0.104 ang 170.6 dcon [1.0, 0.995, 0.104]
+   0.99911 | grp1 col4 |b| 0.085 ang 5.5 dcon [1.0, 0.085, 0.996] || near col4 |b| 0.107 ang 206.9 dcon [1.0, 0.994, 0.108]
+   0.99965 | near col4 |b| 0.107 ang 43.7 dcon [1.0, 0.107, 0.994] || near col4 |b| 0.122 ang 212.9 dcon [1.0, 0.992, 0.123]
+   0.99942 | near col4 |b| 0.107 ang 43.7 dcon [1.0, 0.107, 0.994] || near col4 |b| 0.139 ang 219.6 dcon [1.0, 0.99, 0.14]

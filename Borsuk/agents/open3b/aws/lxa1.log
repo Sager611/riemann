@@ -1,0 +1,29 @@
+it 0: n 5, blocked 30/1080 (0.028), slack 1.00e-03, fails 0, 0s
+it 5: n 15, blocked 224/1080 (0.207), slack 1.00e-03, fails 0, 0s
+it 10: n 25, blocked 466/1080 (0.431), slack 1.00e-03, fails 0, 0s
+it 15: n 31, blocked 532/1080 (0.493), slack 1.00e-03, fails 2, 1s
+it 20: n 33, blocked 560/1080 (0.519), slack 1.00e-03, fails 6, 1s
+  it 40: 20 failed pair solves; open 406
+it 50: n 51, blocked 682/1080 (0.631), slack 9.87e-04, fails 27, 3s
+  it 69: 40 failed pair solves; open 366
+  it 90: 60 failed pair solves; open 362
+  it 114: 80 failed pair solves; open 346
+  it 134: 100 failed pair solves; open 346
+it 150: n 79, blocked 746/1080 (0.691), slack 4.17e-04, fails 113, 14s
+  it 159: 120 failed pair solves; open 328
+  it 179: 140 failed pair solves; open 328
+  it 199: 160 failed pair solves; open 328
+it 220: n 87, blocked 756/1080 (0.700), slack 7.75e-04, fails 179, 23s
+  it 221: 180 failed pair solves; open 324
+  it 243: 200 failed pair solves; open 320
+  it 263: 220 failed pair solves; open 320
+  it 284: 240 failed pair solves; open 318
+  it 304: 260 failed pair solves; open 318
+  it 324: 280 failed pair solves; open 318
+  it 344: 300 failed pair solves; open 318
+  it 364: 320 failed pair solves; open 318
+  it 385: 340 failed pair solves; open 316
+  it 405: 360 failed pair solves; open 316
+  it 426: 380 failed pair solves; open 314
+  it 446: 400 failed pair solves; open 314
+FINAL n 97: blocked 766/1080; per ordered pair [((0, 1), np.float64(0.678)), ((0, 2), np.float64(0.728)), ((1, 0), np.float64(0.678)), ((1, 2), np.float64(0.722)), ((2, 0), np.float64(0.728)), ((2, 1), np.float64(0.722))]; saved Borsuk/agents/open3b/out/lxadv_T0.999_b0.22_s1.npy
