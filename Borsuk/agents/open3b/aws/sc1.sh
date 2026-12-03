@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/sdp_cegar.py 36 10 200 101; cp Borsuk/agents/open3b/out/sdpcegar_s101.json Borsuk/agents/open3b/aws/

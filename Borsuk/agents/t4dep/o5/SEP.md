@@ -1,4 +1,4 @@
-# Open5 — separator + boundary-list extension (agent t4dep, orchestrator review 1113 START 2)
+# Open5 — separator + boundary-list extension (agent t4dep, orchestrator review 1113 START 2; PARKED at review 1613, see first section)
 
 Labels: **proved** (proof here; adversarial reviewer rounds 13:05–16:05, fixes applied), **proved in Lean** (lean/SepW.lean, SepBIP.lean),
 **certified** (exact rational arithmetic), **numerical** (floating point; SAT is exact on the float near-diameter graphs).
@@ -9,6 +9,44 @@ of plain SEP-1 (contact distances 0.044 and 0.093); SEP-1c was then re-tested at
 Route to the Lean statement (to be checked against FiniteMargin.lean): Lemma SEP for all finite admissible sets of R₅ (each containing the
 five contacts) gives the uniform margin 1/100 on R₅ only; Open5Fin(3/8, η) also needs the other five-contact pieces (M1-T region, SNAP
 strips, band B) with margins ≥ η, the uniform η being the minimum; the compact statement then follows by crux3's finite-margin bridge.
+
+## Review 1613 — what do the five contacts buy? Lemma R and the residual test ⇒ SEP-1c PARKED
+**Lemma R (what the contacts force on the residual H = G_T(K) − contacts; PROVED, vertex level; W′, W2′, S0, BIP₀ also in Lean).**
+For x ∈ K let F(x) = {contacts at distance ≥ T}, L(x) = complement (SEP-1 list). (R0, S0) L(x) ≠ ∅. (R1, W′) F(x) ⊇ F forces
+Λ_F (T² − 2r) ≤ 2√r |q_F|; with Σ λ_a = 1 a singleton list {a} needs λ_a ≥ 1 − 2r/T². (R2, W2′) two residual vertices with the same
+far set F are non-adjacent unless Λ_F (T² − 2r) ≤ √(4r − T²) |q_F|. (R3, BIP₀) for pairwise non-acute F (|F| = 3), adjacent vertices of
+Ω_F lie on opposite sides of span(p_F). What is contact-specific: R0 and the weight consequences of R1–R2 need the balance Σ λ_a p_a = 0
+with λ > 0 (0 inside the contact simplex; it makes |q_F| small against Λ_F); the displayed inequalities themselves use only norm bounds
+and nonnegative weights, and R3 uses the balance only for linear independence. A generic 5-point separator S ⊂ K has no balance
+(0 need not lie in conv S): its lists can be empty.
+
+**Test (residual.py, residual_summary.py; all 95 exact blockers of R086/R091/R092 + the Petersen set at c = 0.625, 0.63; T = 0.99,
+0.95 and each set's tight level v + 0.003; numerical, SAT exact on the float graphs).** Control: a generic separator = 5 random
+non-contact points of K (3 draws per set; lists relative to them, clustered as in SEP-1c) — it changes both the lists and the residual
+vertex set, so it is a control, not an isolation of the balance. "Core" = what remains after iteratively deleting x with
+deg_H(x) < |L(x)|: any obstruction lives there (S3), but a nonempty core is not itself an obstruction.
+| T = 0.99 | contacts as separator | generic separators (control) |
+|---|---|---|
+| empty lists (sets ≤ 700 points) | 0 of 7,694 residual vertices | 13 of ≈ 23,082 vertex exposures |
+| adjacent short-list (≤ 3 colours) vertices with the same list | 0 (97 sets) | 32 in 20 of 291 draws |
+| nonempty core (sets / draws) | 65 of 97 (15,509 vertices, 879,006 edges) | 134 of 291 |
+| core vertices with ≥ 4 colours | 67 % (low5 cores, 17–2,114 vertices); KKM/Petersen cores 6–20 vertices, mostly 3 colours | — |
+| all residual components bipartite | 18 of 97 sets | 56 of 291 draws |
+Per family at T = 0.99 (contacts: nonempty cores, all-bipartite residual; control draws in brackets): Petersen 2/2, 0/2 (0/6, 0/6);
+PowK 8/12, 8/12 (2/36, 10/36); d5 6/21, 3/21 (0/63, 36/63); EQ/E 12/24, 4/24 (28/72, 10/72); AL-R5 9/9, 3/9 (19/27, 0/27); ATLAS2 3/3,
+0/3 (9/9, 0/9); low5 25/26, 0/26 (76/78, 0/78). At T = 0.95 and the tight levels same-list short edges do occur with the contacts
+(1,936 resp. 6,479), never where W2′'s inequality excludes them.
+Reading: the contacts restrict single vertices (non-empty lists; same-list short vertices never adjacent at 0.99) but not the residual
+COMPONENTS where an obstruction would live: at T = 0.99 every one of the 879,006 core edges joins vertices with different lists or with
+≥ 4 colours — exactly the edges Lemma R does not address; two thirds of the core vertices keep ≥ 4 colours; residual odd cycles are as
+frequent as in the control; the anchoring makes cores more frequent than in the control (lists shrink). The Petersen residual is the
+Petersen graph with 3-lists and degree 3 = list size; its colourability follows from the degree-choosability theorem (Erdős–Rubin–
+Taylor; its only block is neither a clique nor an odd cycle) — geometry is unnecessary there.
+**Conclusion: no contact-specific component restriction sufficient for extension emerged ⇒ SEP-1c PARKED (not refuted: no
+counterexample on admissible sets; not worth a separate bet — the remaining problem is the list-extension problem open3b pursues).**
+Reopen on a named mechanism: a lemma using Σ λ_a p_a = 0 for edges between different type regions, or a degree bound in the
+≥ 4-colour cores. Kept as tools: Lemma R (proved; Lean), the certified admission (95/95 + Petersen), the certified plain-SEP-1 barrier,
+the near-losslessness data (SEP-1c = COL on 29 of 30 adversarial sets).
 
 ## Rule SEP-1c (separator = the five contacts, partitioned by proximity) — SEP-1 when the contacts are pairwise ≥ 1/2 apart
 Partition the separator: the clusters are the connected components of the graph on the contacts with edges |p_i − p_j| < δ = 1/2; SEP-1c
@@ -208,6 +246,7 @@ contact–contact pairs. If K′ has an SEP-1 colouring at level T − 2ε, then
   at all 10 configurations: β₅ ≥ 0.85 there, float); plain SEP-1 loses up to 0.156 at E6 and 0.004 at rc01 (contacts 0.478 apart).
 
 ## Decisions
+- Review 1613 (16:36): SEP-1c PARKED — see the first section (no contact-specific restriction on residual components; not refuted).
 - SEP-1c survived every admission test and every adversary run so far (numerical); it is the Open5 candidate of the separator/list route,
   and Lemma SEP (SEP-1c, T = 0.99) is the proof target. Observed: the 2-choice and greedy simplifications failed on float sets, radius-1
   patch repair failed in 10 of 135 blocked insertions and single Kempe swaps in all — a proof attempt should aim at global or radius-2

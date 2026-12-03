@@ -1,0 +1,5 @@
+Borsuk/agents/open3b/out/sdpcegar_s108.json relaxation-feasible candidates 4
+3 26 pts 59 edges: BEST true-geometry slack -0.06286 -> not realised
+4 25 pts 57 edges: BEST true-geometry slack -0.08413 -> not realised
+6 22 pts 51 edges: BEST true-geometry slack -0.08895 -> not realised
+20 21 pts 43 edges: BEST true-geometry slack -0.07789 -> not realised

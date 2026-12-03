@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-03 16:16
-Node: n = 4 rows (LEDGER; Lean ⟺ Open3 ∧ Open4(0.365) ∧ Open5(3/8)): open3b (PLE lemma, Open3), chords4 (joint chord compatibility, Open4), t4dep (what five contacts buy, Open5). n = 5–8 parked.
+UTC: 2026-12-03 16:59
+Node: n = 4 rows (LEDGER; Lean ⟺ Open3 ∧ Open4(0.365) ∧ Open5(3/8)): open3b (PLE lemma, Open3), chords4 (joint chord compatibility ⇒ δ² law, contact-free: all rows). Open5 parked (SEP-1c). n = 5–8 parked.
 Last round: R095 (SEP4 parked, PLE4 refuted; review 1613)
-Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, chords4, t4dep. Orchestrator: integrate; last review 20:13 UTC (todo reminder); commits via .scratch/commit.sh; wrap-up 21:30–22:00 UTC (WRAP message by the watchdog; close tabs; fetch AWS; terminate i-0ce1ce800b7df71fd).
+Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, chords4. Orchestrator: integrate; last review 20:13 UTC (todo reminder); commits via .scratch/commit.sh; wrap-up 21:30–22:00 UTC (WRAP message by the watchdog; close tabs; fetch AWS; terminate i-0ce1ce800b7df71fd).
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -89,3 +89,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3
 - 2026-12-03 12:44 crit8c DONE (closed; H3a parked). New agent sep4 transfers t4dep's SEP-1c separator + list-extension rule to Open4 (Open4 had no owner after crux3). R093 integrated.
 - 2026-12-03 14:09 cap2 DONE (closed): local barrier corrected/certified (M1 method stops ≈ 0.317), Lemma TL proved, δ² conjecture Q2 stated. R094 integrated. Slots: 3 active; the 16:13 review decides on more.
 - 2026-12-03 16:16 Review reviews/2026-12-03_1613.md adopted: open3b exact PLE lemma (frozen exterior lists, geometric reason or exact refutation); sep4 DONE (closed; SEP4 parked, PLE4 refuted); new agent chords4 for Open4 (joint chord compatibility, quantitative implication required); t4dep must show what five contacts buy or park SEP-1c. R095 integrated.
+- 2026-12-03 16:59 t4dep DONE (closed): SEP-1c parked (five contacts force only vertex-level restrictions; Lemma R proved, parts in Lean). No new Open5 owner (review 1613: one list-extension bet suffices; chords4 is contact-free).

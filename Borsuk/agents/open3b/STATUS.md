@@ -1,6 +1,24 @@
 WORKING
-2026-12-03 15:02 UTC (date -u)
-ONE-PAGE SUMMARY: Borsuk/agents/open3b/PLE.md (reviewed; fixes applied).  Details: PATCH.md §8–§10b.
+2026-12-03 16:56 UTC (date -u)
+ONE-PAGE SUMMARY: Borsuk/agents/open3b/PLE.md.  Details: PATCH.md §10–§11.
+TASK NOW (review 2026-12-03_1613 START 1): the precise patch-extension lemma PLE(1/4) at T = 0.999, exterior FROZEN: (1) actual
+forbidden colours on C15* and the 435-point blocker; (2) a GEOMETRIC reason why an uncolourable residual list configuration cannot
+occur, or an exact admissible refutation; colourings that change the exterior do not count; (3) classify every failure.
+STATE (2026-12-03 16:56 UTC):
+- (1) DONE, EXACT (ple_lists.py): C15* at β = 1/4 — no forbidden colour at all (12 patch points, full lists); the 435 blocker has max
+  |b| = 0.0627, so its patch is EMPTY — the whole blocker is frozen exterior, proper (classes 145/145/145).  (C15* at β = 0.29: the poles
+  lose 0, 1, 2 to the crowns → lists {3, 4} on a triangle — the exact refutation of PLE(β > t*).)
+- (2) PARTIAL: a dimension-free GEOMETRIC REASON, certified per configuration: weighted spectral packing in the ball B(0, 1/√3)
+  (Σ w_e|x_i − x_j|² <= λ_max(L_w)·Σ|x_i|²; SDP dual = optimal weights).  It excludes 79 % (610/777) of the edge-critical uncolourable
+  residual configurations of the outer-body search (lists {cell, 3, 4}, edges at b-angle > 90° — U2 certified); 21 exact rational
+  certificates so far (Π7 = the 7-antihole core of the first outer-body obstruction, plus 20 critical configurations of 12–27 points).
+  The other 21 % are feasible in the rank-relaxed SDP (high rank) and not realised in the true 2 + 2-dimensional geometry (SLSQP slack
+  −0.05 … −0.14): their exclusion needs the dimension — necessarily so, since Borsuk fails in high dimension.  No full lemma.
+- No exact admissible refutation of PLE(1/4) (all searches: solver limit, excludes nothing).
+- (3) DONE: classification table in PATCH.md §11 (admissible set / outer-body relaxation / solver limit).
+Running: AWS rb1–rb8 (true-geometry realisation of the 167 relaxation-feasible candidates).  Prediction P-SDP: none realised.
+NEXT: a dimension-sensitive certificate for the relaxation-feasible residual configurations (rank-2 information for W or Π).
+OLDER STATE (review 1113):
 TASK NOW (review 2026-12-03_1113 START 1): patch EXTENSION at T = 0.999 — freeze the exterior colouring, delete from each patch list
 every colour of an exterior neighbour at distance > T, prove list-colourability or give an exact admissible obstruction; C15* and the
 435 set first; directed-endpoint audit before row claims; label what fails.

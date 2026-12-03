@@ -47,6 +47,13 @@ cb_r333_f 0.90357).
 - RELAXATION: the angle-only abstraction of (L1)–(L3) is NOT sufficient — it has a 15-point non-colourable instance; NUMERICAL: no
   admissible realisation of it was found (best observed slack −0.072 — not an infeasibility bound).
 
+## Geometric reason found so far (review 1613; PATCH.md §11)
+- Exact lists: C15* at β = 1/4 has no forbidden colour; the 435 blocker has an empty patch (max |b| ≈ 0.0627) — EXACT.
+- Spectral packing (PROVED, dimension-free): Σ w_e|x_i − x_j|² <= λ_max(L_w)·n·R² in B(0, R); an edge set with
+  T² Σ w_e > λ_max(L_w) n/3 (+ diameter terms) cannot be 0.999-far.  CERTIFIED (exact rational SDP duals) for 21 residual
+  configurations incl. Π7 (7-antihole, cells 2,2,1,2,2,1,1); the metric SDP excludes 610 of 777 (79 %) edge-critical uncolourable
+  outer-body configurations.  The other 167 are realisable only in high rank (OUTER-BODY RELAXATION); none realised in 2 + 2 dimensions.
+
 ## Missing lemma
 No proof of PLE(1/4).  Admissibility must enter beyond (L1)–(L3).  Two candidate routes, both open: (a) a separating Kempe pair for
 every stuck point of Kempe-greedy (candidate KS: one of (own, 3), (own, 4), (3, 4) always works — observed stuck points have

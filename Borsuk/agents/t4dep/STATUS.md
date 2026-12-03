@@ -1,5 +1,13 @@
-WORKING
-2026-12-03 16:12 UTC (date -u)
+DONE
+2026-12-03 16:37 UTC (date -u)
+CLAIM (review 1613 scope): the five contacts force only VERTEX-level restrictions on the residual (Lemma R: non-empty lists, short
+lists only at heavy contacts, same-list short vertices independent, BIP₀ — PROVED, Lean for W′/W2′/S0/BIP₀); no contact-specific
+restriction on residual COMPONENTS emerged on the 95 exact blockers + Petersen ⇒ SEP-1c PARKED (not refuted). Next step: none in
+this scope; reopen trigger in the 1613 block below.
+ORCHESTRATOR 1613 (START 3): refocus on what FIVE CONTACTS buy — the separator must force a restriction on the residual components
+that fails without the contacts; state it as a lemma, test it on the Petersen and KKM blockers (R086, R091–R093); if none emerges, park
+SEP-1c (DONE). Generic list extension is open3b's bet. SEP-1c evidence runs stopped 16:20 (LOWT2 E5/bulk0333/rh02, CALIB crux5 0.85,
+BREADTH97 rc03: undecided — solver limit, not a failure).
 ORCHESTRATOR 1113 (START 2): NEW RULE for Open5 — partition a SEPARATOR of the near-diameter graph, then extend component
 colourings subject to boundary lists (list-colouring extension); demand a lemma using five-contact geometry that survives the Petersen
 and KKM blockers (R086, R091–R092) as admission tests; no aligned fans, no threshold tuning (T fixed: T = 1 − η, η = 0.01, and T = 1
@@ -8,8 +16,33 @@ ORCHESTRATOR 0813 (START 2 + STOP 2): Open4 band banked (R092); contact-dependen
 NEW SCOPE: Open5 bulk (five contacts, 0.301 < r < r_B, outside SNAP strips): set-dependent colouring not tied to an aligned fan;
 exact blockers of R086/R091/R092 as admission tests. Work in Borsuk/agents/t4dep/o5/.
 
+## Open5 — review 1613: WHAT DO FIVE CONTACTS BUY? (residual restriction test)
+EXPERIMENT RESID (named 16:22 before running; residual.py on all 95 exact blockers + the Petersen set at T = 0.99, 0.95 and at the
+set's tight level v + 0.003, v = its COL value). Candidate restriction (stated as Lemma R, o5/SEP.md): with the contacts as separator,
+(R1) residual lists are short only at heavy weights (W′) and (R2) residual vertices with the same list of size ≤ 3 are pairwise
+non-adjacent (W2′ where its inequality holds). Measured: (a) R2 violations with the contacts; (b) the same with a GENERIC 5-point
+separator (5 non-contact points of K, 3 choices) — "fails without the contacts"; (c) the list-degenerate core (iteratively delete x with
+deg < |L(x)|; the minimal-counterexample structure S3 lives there): its size and list sizes, versus the no-contact 5-core.
+Prediction: R2 holds with the contacts and fails for generic separators, but the cores at tight levels consist mostly of vertices with
+|L| ≥ 4, where R1/R2 say nothing. Decision: cores dominated by |L| ≥ 4 ⇒ the contacts restrict no residual component where colouring is
+hard ⇒ park SEP-1c (DONE; generic list extension = open3b's bet); cores dominated by short lists with R2-structure ⇒ state the
+component restriction as the lemma and continue.
+RESULT (16:36; details and per-family table in o5/SEP.md, first section; reviewer 16:34: fixes applied). T = 0.99: with the contacts
+no residual vertex has an empty list (control: 13 of ≈ 23,082 exposures) and no two adjacent short-list vertices share a list (control:
+32 in 20 of 291 draws) — Lemma R holds and is contact-specific. But cores are nonempty in 65 of 97 sets (15,509 vertices, 879,006
+edges), 67 % of core vertices keep ≥ 4 colours, every core edge is of a kind Lemma R does not address (different lists or ≥ 4 colours),
+residual odd cycles are as frequent as in the control (all components bipartite: 18 of 97 sets vs 56 of 291 draws), and anchoring
+makes cores more frequent than the control (lists shrink). Petersen: residual = Petersen graph with 3-lists, degree = list size —
+coloured by the degree-choosability theorem (not a Gallai tree), geometry unnecessary. KKM cores: 6–20 vertices, mostly 3 colours.
+Prediction half right: at T = 0.99 the cores are dominated by ≥ 4 colours (67 %); at the tight levels they are short-list (99 %), but
+there same-list short edges occur with the contacts too (6,479 in 31 sets), so the branch "short-list cores with R2 structure" does
+not apply either. DECISION EXECUTED: SEP-1c PARKED — not refuted (no counterexample on admissible sets), not worth a
+separate bet (the remaining problem is the list-extension problem open3b pursues). REOPEN on a named mechanism: a lemma using
+Σ λ_a p_a = 0 for edges between different type regions, or a degree bound in the ≥ 4-colour cores. Failure classification
+(review 1613 CHANGE 2): the plain-SEP-1 gadgets are admissible-set refutations (exact); undecided CEGAR runs are solver limits.
+
 ## Open5 — review 1113 rule: SEPARATOR + BOUNDARY-LIST EXTENSION (full account o5/SEP.md; reviewers 13:05, 13:35, 13:55, 14:40: fixes applied)
-SHORT ANSWER (16:05):
+SHORT ANSWER (16:05; superseded at 16:36 by review 1613: SEP-1c PARKED, see block above):
  1. Rule SEP-1c (separator = the five contacts, partitioned by proximity < 1/2; one anchored colour per cluster + free colours;
     list-colouring extension of G_T(K) − contacts; set-dependent, no fan) passes every admission test — CERTIFIED in exact arithmetic on
     all 95 exact blockers of R086/R091/R092 (T = 99/100 and 19/20) and on the Petersen set — and every adversary run (NUMERICAL: no
@@ -133,15 +166,22 @@ CLAIMS
    Note: earlier cs1/cs2 maps agree with cs3 on optimum values; some individual stored cs1 rules re-evaluate higher (older solver).
 
 FILES (Open5 scope: Borsuk/agents/t4dep/o5/)
-- Notes: o5/SEP.md (rule SEP-1c, Lemma SEP, evidence, proofs S0–S4), o5/OPEN5.md (Lemma KKM′, admission E1, atlases E2/E5, landscapes E3).
+- Notes: o5/SEP.md (first section: review 1613 Lemma R + residual test ⇒ PARKED; rule SEP-1c, Lemma SEP, certified admission, barrier,
+  Lemmas W′/W2′/BIP₀, S0–S4, evidence, experiment log), o5/OPEN5.md (Lemma KKM′, admission E1, atlases E2/E5, landscapes E3).
+- Exact checkers and Lean: sep_cert.py, petersen_cert.py, gadget.py + gadget_check.py (gadgets/*.json, 17 certified), wexact.py;
+  lean/SepW.lean (W′, W2′, S0), lean/SepBIP.lean (BIP₀); logs o5/logs/*.log.
+- Residual test (review 1613): residual.py, residual_summary.py; results aws/o5resid/r0–r9.jsonl.
+- Adversaries/structure: cfgadv.py, cfggadget.py, bipcheck.py, wcheck.py, sepmin.py, sepdc.py (anchored dcegar), sepval2.py,
+  pairconf.py, lightconf.py + pconf/, lconf/, rconf2–rconf5/.
 - Separator/list tools: sep.py (SEP-1/SEP-1c analysis), sepval.py (rule values vs COL), sep1_cegar.py (exists-forall pool CEGAR; env
   SC_MERGE, SC_KNEAR, SC_GENERIC), sepadv.py, sepgreedy.py, gn_adv.py, tmpl.py, patch.py, sepc.py, ftypes.py, sepstruct.py, typediam.py,
   petersen_adm.py, randconf.py + rconf/ (random bulk configurations).
 - Fan/landscape tools (parked): blockers.py (95 exact blockers), adm.py, adm_summary.py, atlas_cegar.py, atlas_adv2.py, atlas_admit.py,
   atlas_transfer.py, atlas2opt.py, atlas_recheck.py, atlas_multi.py, a8_admit.py, kkmrule.py, e4_smt.py, e4_verify.py, e8_frames.py,
   ext/ (copies of open5's kkm_atlas.py (contact count generalised), kkm_block.py, geom5.py).
-- Results: aws/o5adm, o5ac, o5tr, o5kr2, o5free, o5e4b, o5s1, o5s1b, o5s1c, o5s2, o5t95, o5sc, o5sc95, o5sc95b, o5big, o5rc (jsonl/out;
-  *.npy counterexample sets are gitignored).
+- Results: aws/o5adm, o5ac, o5tr, o5kr2, o5free, o5e4b, o5s1, o5s1b, o5s1c, o5s2, o5t95, o5sc, o5sc95, o5sc95b, o5big, o5rc,
+  o5br97, o5hr99, o5delta, o5t93, o5lowt, o5lowt2, o5calib, o5calib2, o5dc, o5dc2, o5loss, o5loss2, o5loss3, o5loss4, o5resid (jsonl/out;
+  *.npy sets are gitignored).
 FILES
 lean/: T4PRed.lean, T4PChk.lean, T4PAsm.lean, T4PFinal.lean, T4PC_07.example.lean.txt, gen_mods.py, lean_cert.py, aws_lean.sh, LEAN.md.
   Data (215 MB, not committed): AWS ~/l7lean/t4p/data, Borsuk/.scratch/t4lean/data; sha256 aws/lean/DATA_SHA256.txt.
@@ -152,14 +192,15 @@ Reviews: review/R1_band0365.md, R2_band0365.md, R3_lean365.md. Earlier map/tools
   hullcover.py, jointmult.py, tilemip.py, tilebar.py; aws/cs1, cs2, band03625b, tilemip.
 
 SUGGESTED LINES (Open5, this scope; Open4 lines below are already banked in R092)
-- TREE (Open5 bulk, separator/list route, review 1113): "Rule SEP-1c — separator = the five contacts partitioned by proximity (< 1/2),
-  one anchored colour per cluster + free colours, list-colouring extension of G_T − contacts (set-dependent). CERTIFIED admission: all 95
-  exact blockers (T = 99/100, 19/20) and the Petersen set; NUMERICAL: no counterexample at T = 0.88–0.99 (~50 configurations; pool
-  CEGAR and gadget adversaries), value = unrestricted COL on the hardest known sets and on 29 of 30 dcegar-built sets. Proof target
-  Lemma SEP (T = 0.99, finite admissible R5 sets ⇒ the 1/100 margin on R5) — agents/t4dep/o5/SEP.md".
+- TREE (Open5 bulk, separator/list route; PARKED at review 1613): "Rule SEP-1c (contacts as separator, clustered by proximity < 1/2,
+  anchored colours, list extension of G_T − contacts). Admission CERTIFIED (95 exact blockers at T = 99/100, 19/20; Petersen). What the
+  five contacts buy: only vertex-level restrictions (Lemma R: non-empty lists, short lists only at heavy contacts, same-list short
+  vertices independent, BIP₀; PROVED, Lean); no contact-specific restriction on residual components on the 97 blocker sets (cores keep
+  ≥ 4 colours / odd cycles as in a generic-separator control) ⇒ parked, not refuted; reopen on a cross-type-region or core-degree
+  lemma using Σλp = 0 — agents/t4dep/o5/SEP.md".
 - LEDGER tool (PROVED): "Lemmas W′/W2′: a point (pair) near-diametral to all contacts of F needs Λ_F (T² − 2r) ≤ 2√r |q_F|
   (≤ 2√(r − T²/4) |q_F|), q_F = Σ_F λ_b p_b; BIP₀: for pairwise non-acute F, same-side points of the 3-far type region are ≤ √(2r) apart
-  — agents/t4dep/o5/SEP.md".
+  (also PROVED IN LEAN: agents/t4dep/lean/SepW.lean, SepBIP.lean) — agents/t4dep/o5/SEP.md".
 - NOGO (PROVED, exact): "plain SEP-1 (unpartitioned contact separator) fails at T = 197/200 at the crux5 configuration and at T = 19/20 at
   E6: 17 certified 10–26-point parity gadgets (gadget_check.py) — agents/t4dep/o5/gadgets/".
 - LEDGER tool (PROVED, reviewed): "Lemma KKM′: a rule colouring x by argmax_k g_k(x) + β_k(K) (continuous contact-determined g, shift chosen
@@ -171,7 +212,8 @@ SUGGESTED LINES (Open5, this scope; Open4 lines below are already banked in R092
 - TREE (NUMERICAL, record only): "finite fan atlas A8 (8 rotations of the aligned frame, apex per K): best blockers ≤ 0.986 at 35 R5
   configurations; no exact method for its 44m-dimensional witnesses — agents/t4dep/o5/OPEN5.md".
 - METHOD note: "adversary calibration — pool CEGAR finds known obstructions ≈ 5 % below a certified floor (b0333: at 0.83, not 0.86);
-  low5's dcegar ≈ 1.4–3.3 %; read 'no counterexample at T' as 'threshold ≲ T + 0.05' — agents/t4dep/STATUS.md (CALIB, DCEGAR)".
+  low5's dcegar ≈ 1.4–3.3 %; heuristic only: 'no counterexample at T' suggests 'threshold ≲ T + 0.05', configuration-dependent
+  (crux5: > 5.8 %) — agents/t4dep/o5/SEP.md (experiment log CALIB, DCEGAR)".
 
 SUGGESTED LINES (Open4)
 TREE (Open4): "Top of Open4 lowered 0.369 → 0.365 in Lean: T4P.T4Rule_365 (t4dep; contact-frame 5-site power diagrams on 30 Kuhn
