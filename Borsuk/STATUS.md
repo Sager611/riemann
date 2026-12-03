@@ -1,6 +1,6 @@
 WORKING
-UTC: 2026-12-03 18:24
-Node: n = 4 rows (LEDGER; Lean ⟺ Open3 ∧ Open4(0.365) ∧ Open5(3/8); paper floor 0.3042): open3b (PLE lemma, Open3). Union-bound route: two-family capture needed beyond 0.3101. n = 5–8 parked.
+UTC: 2026-12-03 19:16
+Node: n = 4 rows (LEDGER; Lean ⟺ Open3 ∧ Open4(0.365) ∧ Open5(3/8); paper floor 0.3042, not Lean): open3b (PLE, Open3), capture2 (two-family capture, contact-free), crit5 (reducible configurations, Open5). n = 5–8 parked; n = 8 only on a credible rank-8 nomination.
 Last round: R096 (Theorem L: floor 0.3042 all rows; Proposition VF barrier at 0.3101)
 Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, chords4. Orchestrator: integrate; last review 20:13 UTC (todo reminder); commits via .scratch/commit.sh; wrap-up 21:30–22:00 UTC (WRAP message by the watchdog; close tabs; fetch AWS; terminate i-0ce1ce800b7df71fd).
 
@@ -92,3 +92,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3
 - 2026-12-03 16:59 t4dep DONE (closed): SEP-1c parked (five contacts force only vertex-level restrictions; Lemma R proved, parts in Lean). No new Open5 owner (review 1613: one list-extension bet suffices; chords4 is contact-free).
 - 2026-12-03 18:24 chords4 DONE (closed): Theorem L (floor 0.3042, all contact types, δ² law), Proposition VF (balanced capture fails at 0.3101). R096 integrated. Active: open3b only until the 20:13 review.
 - 2026-12-03 18:24 New short-run agent capture2 (until 22:00): two-family capture for the union bound beyond r_vf ≈ 0.3101 — decides whether the contact-free route survives past Proposition VF.
+- 2026-12-03 19:16 Review reviews/2026-12-03_1913.md adopted: open3b states the radii a PLE lemma would cover; capture2 only its distinguishing test (VF chords vs lost correlation); new short-run agent crit5 on Open5 (critical-graph reducible configurations); LEDGER owners reconciled; R096 floor marked "not Lean-checked".

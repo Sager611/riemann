@@ -32,10 +32,11 @@ print(f'zones {NR}x{NA}, D {D}, margin {MARGIN}: cross-cell min θ {min(TH[a, b]
 def solve(cells, E):
     m = cp_model.CpModel(); n = len(cells)
     ph = [m.NewIntVar(0, K - 1, f'p{i}') for i in range(n)]; m.Add(ph[0] == 0)
-    zv = [m.NewIntVarFromDomain(cp_model.Domain.FromValues(zones_of[c]), f'z{i}') for i, c in enumerate(cells)]
-    table = [int(need[a, b]) for a in range(NZ) for b in range(NZ)]
+    zl = [zones_of[c] for c in cells]
+    zv = [m.NewIntVar(0, len(zl[i]) - 1, f'z{i}') for i in range(n)]          # local zone index within the cell
     for e, (i, j) in enumerate(E):
-        ix = m.NewIntVar(0, NZ * NZ - 1, f'ix{e}'); m.Add(ix == NZ * zv[i] + zv[j])
+        nb = len(zl[j]); table = [int(need[za, zb]) for za in zl[i] for zb in zl[j]]
+        ix = m.NewIntVar(0, len(table) - 1, f'ix{e}'); m.Add(ix == nb * zv[i] + zv[j])
         req = m.NewIntVar(0, K, f'r{e}'); m.AddElement(ix, table, req)
         df = m.NewIntVar(-(K - 1), K - 1, f'd{e}'); m.Add(df == ph[j] - ph[i])
         ad = m.NewIntVar(0, K - 1, f'a{e}'); m.AddAbsEquality(ad, df)
@@ -45,10 +46,12 @@ def solve(cells, E):
     st = s.Solve(m)
     return {cp_model.OPTIMAL: 'EMBEDDABLE', cp_model.FEASIBLE: 'EMBEDDABLE', cp_model.INFEASIBLE: 'NOT embeddable'}.get(st, 'unknown (time limit)')
 cnt = {}
+PART = os.environ.get('PART'); pi_, pn_ = (map(int, PART.split('/')) if PART else (0, 1))
 for f in sys.argv[7:]:
     for k, c in enumerate(json.load(open(f))):
+        if k % pn_ != pi_: continue
         if os.environ.get('ONLYFEAS', '1') == '1' and (c['t'] is None or c['t'] < -1e-6): continue
         cells = [p[1] for p in c['points']]; E = [tuple(e) for e in c['edges']]
         r = solve(cells, E); cnt[r] = cnt.get(r, 0) + 1
-        print(f'{f.split("/")[-1]} #{k}: {len(cells)} pts {len(E)} edges: {r}', flush=True)
+        print(f'{c.get("src", f.split("/")[-1] + "#" + str(k))}: {len(cells)} pts {len(E)} edges: {r}', flush=True)
 print('summary', cnt)

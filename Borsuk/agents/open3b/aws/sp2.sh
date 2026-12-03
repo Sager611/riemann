@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/cert_sep.py 0 119 998001/1000000 30000000

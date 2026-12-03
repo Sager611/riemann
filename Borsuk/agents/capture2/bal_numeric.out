@@ -1,0 +1,5 @@
+delta=0.0040 r=0.3040 s0=0.22361: omega=0.14178 tau=0.07075 rho=0.14164 eps=0.01323 mlow=0.16149 hubrho(hub)=0.06325 hubeps(hub)=0.00380
+delta=0.0070 r=0.3070 s0=0.22361: omega=0.19915 tau=0.09362 rho=0.18758 eps=0.02303 mlow=0.13917 hubrho(hub)=0.08367 hubeps(hub)=0.00664
+delta=0.0086 r=0.3086 s0=0.22361: omega=0.23332 tau=0.10380 rho=0.20805 eps=0.02821 mlow=0.12541 hubrho(hub)=0.09274 hubeps(hub)=0.00814
+delta=0.0101 r=0.3101 s0=0.22361: omega=0.26804 tau=0.11251 rho=0.22559 eps=0.03305 mlow=0.11114 hubrho(hub)=0.10050 hubeps(hub)=0.00955
+memcap: peak 67 MB, rc 0, 363 s

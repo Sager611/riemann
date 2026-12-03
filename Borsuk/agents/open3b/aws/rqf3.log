@@ -1,3 +1,1 @@
-open3_starplus_r0333.json                  n  1912 T 0.999 beta 0.22 d0 -0.1: |Z2| 15, deep near 38 | E-A valid 64/2160 (best bad 0) | E-B valid 306/4320 (best bad 0)
-open3_star0_r0333.json                     n  1503 T 0.999 beta 0.22 d0 -0.1: |Z2| 6, deep near 29 | E-A valid 66/2160 (best bad 0) | E-B valid 408/4320 (best bad 0)
-open3_adv740_r0333.json                    n   740 T 0.999 beta 0.22 d0 -0.1: |Z2| 15, deep near 35 | E-A valid 1350/2160 (best bad 0) | E-B valid 1416/4320 (best bad 0)
+open3_starplus_r0333.json                  n  1912 T 0.999 beta 0.25: far 1644, near 268, |E| 18505 | rule A valid 0/2160 | rule B valid 6/4320 | max class-5 size 568

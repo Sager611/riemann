@@ -4,3 +4,9 @@
   ... 8000000 boxes, stack 15
   ... 10000000 boxes, stack 15
   ... 12000000 boxes, stack 11
+  ... 14000000 boxes, stack 17
+  ... 16000000 boxes, stack 17
+  ... 18000000 boxes, stack 17
+  ... 20000000 boxes, stack 15
+  ... 22000000 boxes, stack 15
+memcap: killed after 1500 s (peak 26 MB)
