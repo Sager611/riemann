@@ -1,0 +1,4 @@
+round 1 |Y| 286 locked 277 no bounded lock 9 elapsed 57
+round 2 |Y| 276 locked 275 no bounded lock 1 elapsed 110
+round 3 |Y| 275 locked 275 no bounded lock 0 elapsed 161
+LOCK-EVERYTHING subset of size 275 written to aws/klock_b0333_099.json

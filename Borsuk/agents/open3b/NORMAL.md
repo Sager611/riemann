@@ -175,3 +175,8 @@ of magnitude but are not a formal enclosure.
   by φ in Π) and u ∈ N(y), z = y − u, then f(φ) = |R_φ y − z|² <= 1 = f(0), so f'(0) = −2<J b_y, b_z> = 0 and f''(0) = 2<b_y, b_z> <= 0
   (J = quarter turn in Π): b_z = −λ b_y, λ >= 0, i.e. u_Π = t b̂_y with t >= |b_y| — the cell lies in the slice of F-inv (without the
   bound t <= |b_y| + 1/2, which needs |b_z| <= 1/2).
+
+**Side check fpn_poly.py (recorded 2026-12-03 20:30 UTC; EXACT unit pairs, float coordinates of regular polytopes):** normal4's fixed-colouring route
+FPN*(ε) — every exact unit pair is an edge of every G*_ε.  600-cell scaled to radius 1/√3, three contacts at mutual 120° spanning W,
+restricted to Ω₃ on the sphere and the frame {|x3| <= 1/2, x4 <= 1/2} (best Π rotation): 76 points, 509 unit pairs, 5-colourable, not
+4-colourable.  24-cell likewise: 21 points, 75 unit pairs, 4-colourable.  So these polytopes do not kill FPN*; FPN* stays untested otherwise.

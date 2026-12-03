@@ -220,7 +220,29 @@ def assemble(delta: I, n_events: int = 20) -> dict[str, float]:
     gI = (1 - mpmath.iv.sqrt(1 - x * x)) / 2
     E = 2 * n_events * epsI * gI / (mpmath.iv.mpf([gv, gv]) * mpmath.iv.mpf([Flo, Flo]))
     res.update({"g_v": float(gv), "rho0": float(rho0), "F": float(Flo), "cap": float(gI.b), "E_vf": float(E.b)})
+    # review 2, fix 3: exact directed displays (exact binary endpoints -> Fraction -> floor/ceil at 6 decimals), no float rounding
+    ex = {"g_v": ("lo", gv), "F": ("lo", Flo), "cap": ("hi", gI.b), "E_vf": ("hi", E.b)}
+    for k in ["omega", "tau", "eps", "rho", "absL"]:
+        ex[k] = ("hi", res[k])
+    for k in ["mlow", "p2"]:
+        ex[k] = ("lo", res[k])
+    disp = {}
+    for k, (side, val) in ex.items():
+        fr = to_frac(val)
+        n = math.floor(fr * 10**6) if side == "lo" else math.ceil(fr * 10**6)
+        shown = Fraction(n, 10**6)
+        assert (shown <= fr) if side == "lo" else (shown >= fr), k
+        disp[k] = f"{'>=' if side == 'lo' else '<='} {n // 10**6}.{n % 10**6:06d}"
+    res["display"] = disp   # type: ignore[assignment]
     return res
+
+
+def to_frac(x: "mpmath.mpf | float") -> Fraction:
+    """Exact rational value of a binary float or mpmath mpf."""
+    if isinstance(x, float):
+        return Fraction(x)
+    man, exp = mpmath.mpf(x).man_exp
+    return Fraction(man) * (Fraction(2) ** exp)
 
 
 def main() -> None:
@@ -237,13 +259,17 @@ def main() -> None:
         res = assemble(delta)
         dd = num / den - DVF.hi
         for k, v in res.items():
-            print(f"  {k} = {v}")
+            if k != "display":
+                print(f"  {k} = {v}")
+        for k, v in res["display"].items():   # type: ignore[union-attr]
+            print(f"  DISPLAY {k} {v}")
         if dd > 0:
             print(f"  eps/d' = {res['eps']/dd:.4f}  rho^2/d' = {res['rho']**2/dd:.4f}  E_vf/d'^2 = {res['E_vf']/dd**2:.1f}")
 
 
 if __name__ == "__main__":
     main()
+
 
 
 

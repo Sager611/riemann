@@ -1,0 +1,1 @@
+cd Borsuk/agents/crit5 && for t in 99 98 97 96; do ( $PY convert_core.py certs/b0333_610.json $t/100 aws/b0333_full_$t.json aws/b0333_core_$t.json && $PY kpeel.py aws/b0333_full_$t.json $t/100 --sub aws/b0333_core_$t.json --out aws/kpeel_b0333_$t.json > aws/kpeel_b0333_$t.out 2>&1 ) & done; wait; echo ALLDONE

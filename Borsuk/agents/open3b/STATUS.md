@@ -1,31 +1,46 @@
-WORKING
-2026-12-03 17:34 UTC (date -u)
-ONE-PAGE SUMMARY: Borsuk/agents/open3b/PLE.md.  Details: PATCH.md §10–§11.
-TASK NOW (review 2026-12-03_1613 START 1): the precise patch-extension lemma PLE(1/4) at T = 0.999, exterior FROZEN: (1) actual
-forbidden colours on C15* and the 435-point blocker; (2) a GEOMETRIC reason why an uncolourable residual list configuration cannot
-occur, or an exact admissible refutation; colourings that change the exterior do not count; (3) classify every failure.
-STATE (2026-12-03 16:56 UTC):
-- (1) DONE, EXACT (ple_lists.py): C15* at β = 1/4 — no forbidden colour at all (12 patch points, full lists); the 435 blocker has max
-  |b| = 0.0627, so its patch is EMPTY — the whole blocker is frozen exterior, proper (classes 145/145/145).  (C15* at β = 0.29: the poles
-  lose 0, 1, 2 to the crowns → lists {3, 4} on a triangle — the exact refutation of PLE(β > t*).)
-- (2) PARTIAL: a dimension-free GEOMETRIC REASON, certified per configuration: weighted spectral packing in the ball B(0, 1/√3)
-  (Σ w_e|x_i − x_j|² <= λ_max(L_w)·Σ|x_i|²; SDP dual = optimal weights).  It excludes (EXACTLY CERTIFIED) 610/777 (78.5 %) of the edge-critical uncolourable
-  residual configurations of the outer-body search (lists {cell, 3, 4}, edges at b-angle > 90° — U2 certified); 703 exact rational
-  certificates (Π7 = the 7-antihole core of the first outer-body obstruction, plus every SDP-excluded critical configuration found).
-  The other 167 are solver-reported feasible in the rank-relaxed SDP; rank-(2,2) realisability unknown (no realisation found, SLSQP
-  slack −0.05 … −0.14 — solver limit).  Reviewer: Π7 and the spectral reading SOUND.  No full lemma.
-- Lemma VC (PROVED, reviewed): G_0.999 in B(0, 1/√3) has vector chromatic number <= 3.0121 — the dimension-free core of the certificates;
-  the open step is a rounding statement using the 2 + 2 dimensions (false without them: the relaxation-feasible configurations).
-- No admissible counterexample to PLE(1/4) found (all searches: solver limit, excludes nothing).
-- (3) DONE: classification table in PATCH.md §11 (admissible set / outer-body relaxation / solver limit).
-Running: AWS rb4/rb7/rg6 (last realisation attempts).  P-SDP so far: none of 113 relaxation-feasible candidates realised (best slack
-−0.046; homotopy T 0.90 → 0.999 gives the same).
-NEXT (for the orchestrator): the open step is a ROUNDING lemma for residual list configurations with χ_v <= 3.0121 that uses the
-2 + 2 dimensions (planarity of Π / of W).  Convex cuts tried (U2, planar W-diameters, linearised G1) do not encode it; a certificate
-needs non-convex (rank) arguments — spatial branch and bound over b-angles combined with the SDP, or a new idea.  Options: (a) park PLE
-with the lines below (the certified VC/SDP exclusions stand); (b) one agent on the rank-2 certificate for the smallest relaxation-
-feasible residual configurations (17–19 points; out/sdpcegar_s101.json #38, s102 #12/#31); (c) cex-style realisation attempts of those
-configurations in the true geometry (a success would refute PLE).
+DONE
+2026-12-03 21:37 UTC (date -u)
+FINAL STATUS (DONE at the window end on the orchestrator's order; goal NOT achieved — RESULT.md, reviewer fixes applied).  One page: Borsuk/agents/open3b/PLE.md.  Details: PATCH.md §10–§11.
+CF (review 2026-12-02_1218 action 1, re-delivered 21:37 UTC): already executed 2026-12-02 — CERT.md + ROW.md.  Lemmas FF/FF*
+  (PROVED, reviewer 2026-12-02 15:14 UTC): certifying CF0 for every compact admissible crux set at r = 1/3 (rigid equilateral contacts, closed
+  cells; limits handled by Blaschke compactness) is EXACTLY equivalent to a finite fan family with an infeasible blocking
+  system — this is the "compactness + finite cover" route.  Row and contact degenerations: ROW.md (PROVED, reviewed) gives UB(1) on [0.3, 1/3] ⇒ one T_0;
+  UB(1) itself is proved only near r = 0.3 (Theorem E; ub/M1.md r <= 0.302), open up to 1/3.  Outcome: every tested family (random M <= 20, designed M <= 19) was blocked; exact search no outcome at M = 6; box
+  abstractions out of memory at m >= 16–24.  Bounded-witness certificates are impossible (fanwit/NW.md: a 3-sphere blocks every fan,
+  no finite subset does).  Status: CF0 PARKED (unrefuted, uncertified), reopen triggers in CERT.md §3.  Not resumed: window ends 22:00.
+SHORT ANSWER: PLE(1/4, 0.999) — the frozen-exterior patch list extension at the type-3 crux — is a CANDIDATE: not proved, not refuted;
+no admissible counterexample found.  Open3 itself (gaps 1 and 2 of the goal) is open.
+RADII (review 1913): PLE + C1 ⇒ a proper 5-colouring of G_0.999(X); C1 is CERTIFIED for every r ∈ [0.301, 1/3] and every admissible contact
+  triangle, so PLE proved at every r ∈ [0.301, 1/3] would give compact Open3 on the whole row 0.3042 < r <= 1/3 with one T = 0.999.  But the
+  patch-side tools (L3 = U2's 90° rule, Lemma BSEP, the residual-configuration search, the exact C15*/435 tests) exist only at r = 1/3; on the
+  row U2 fails numerically (isosceles r = 0.32: U2(0.35) gives 1.00544 > T²).  A PLE lemma along this route covers r = 1/3 ONLY.
+FROZEN EXTERIOR (review 1913): every PLE failure and every PLE-lemma failure FOUND keeps the exterior frozen — the exact failures (C15*,
+  C15*(T), only for t* < β < R, t* ≈ 0.28694), rules G/G′, KS-any, R3/R4, and the outer-body relaxations (frozen-exterior model with
+  worst-case lists).  Not frozen: V2 at T = 0.91 (every point may take vor, 3, 4), Rule U″ (repairs recolour exterior points); the quarter
+  barrier X96′ holds for every colouring of the other points.  Table: PLE.md "Classification".
+PROVED / CERTIFIED (review 1613):
+- (1) EXACT lists: C15* at β = 1/4 — no forbidden colour, extends; 435 blocker — patch empty (max |b| 0.0627), frozen exterior proper.
+- (2) Geometric reasons, r = 1/3: Lemma VC (PROVED: χ_v <= 3.0121 in B(0, 1/√3)) — 705 of the 888 edge-critical uncolourable residual
+  configurations found are excluded by EXACT rational SDP certificates (+ Π7); Lemma BSEP (CERTIFIED: 0.999-far patch points have b-angle
+  > 119.5° in one closed cell, > 91° across cells) — CP-SAT returned GRID INFEASIBLE for the circular embedding of 142 of the other 183;
+  ZONE (CERTIFIED, reviewer SOUND: BSEP refined by three, then five radial bins) — GRID INFEASIBLE for 24 more.  871 of 888 excluded; 17 lack a
+  proved exclusion (5 rejected only by NUMERICAL 4×4 zones; 12 — all G1-generated, 35–44 points — by nothing: solver time limits);
+  all 183 SDP-feasible ones unrealised (no realisation found, best slack −0.0457).  No full lemma: the missing step is a rounding lemma using the 2 + 2 dimensions.
+- (3) DONE: classification (admissible set / outer-body relaxation / solver limit) with a frozen-exterior column, PLE.md.
+Prediction P-SDP (none of the SDP-feasible candidates realisable, slack <= −0.02): HELD.  Reviewer verdicts: Π7 / spectral SOUND; VC SOUND
+after fixes; BSEP and circular-embedding reductions sound (fixes applied); final PLE.md fixes applied.
+Running: nothing (all AWS jobs finished or killed).  Goal review (2026-12-03 20:29 UTC): INCOMPLETE — gap 1: PLE unproved (17 residual configurations
+  without proved exclusion after ZONE); gap 2: no finite admissible set with best 5-colouring margin >= 1 (a frozen-exterior failure is not one).
+Suggested NOGO line (new): "Frozen-exterior patch extension at the crux, residual model: dimension-free convex relaxations (metric SDP, also
+  with U2, W-diameters, linearised G1, exterior witnesses) leave 183 of 888 uncolourable residual configurations feasible — a proof must use
+  the 2 + 2 dimensions (circular embedding of b-angles) — open3b/PATCH.md §11".
+Suggested LEDGER line (replaces the 1113 one): "open3b: PLE(1/4, 0.999) at the crux (frozen exterior) — CANDIDATE; reduction certified on
+  [0.301, 1/3]; patch tools r = 1/3 only; 871 of 888 residual configurations excluded (705 exact SDP + 142 BSEP/circular + 24 certified zones, CP-SAT); 17 open,
+  no realisation found; trust: interval certificates + rational duals + reviewer; reopening trigger: a 2 + 2 rounding lemma or a realised residual
+  configuration".
+NEXT (for the orchestrator): (a) park PLE with the lines above; (b) one agent on the 17 open residual configurations (finer certified zones
+  — angular splits; the certified 5-bin radial table closed only 2 of the 7 numerically rejected ones; or true-geometry realisation with exterior witnesses — a success refutes PLE at r = 1/3); (c) a row version of the
+  patch tools (U2 fails on the row: a different separation lemma is needed before any row claim).
 OLDER STATE (review 1113):
 TASK NOW (review 2026-12-03_1113 START 1): patch EXTENSION at T = 0.999 — freeze the exterior colouring, delete from each patch list
 every colour of an exterior neighbour at distance > T, prove list-colourability or give an exact admissible obstruction; C15* and the
@@ -196,7 +211,7 @@ ORCHESTRATOR (2026-12-02 18:42 UTC): agent ub owns the general, contact-free, ri
   my contact-free FF test (blockopt_ball.py) is handed over, not continued: random 5/10-fan families are blocked at once in the
   contact-free ball r1 = 0.31 (T 0.999), while WITH the equilateral contacts at r = 0.31 10/20-fan families were not blocked in 5 starts
   (best 0.993/0.988) — the contacts matter for finite-family certificates near 0.3 (not for E: P-FREE).
-  exact/ now 17 sets (3 contact-free; 3 EXACT rational contact stars with exact diametral pairs: E_1 ≈ 0.378 on the 8,003-point grid star).
+  exact/ now 17 sets (23 by 2026-12-03; 3 contact-free; 3 EXACT rational contact stars with exact diametral pairs: E_1 ≈ 0.378 on the 8,003-point grid star).
 PREDICTION P-FREE (2026-12-02 18:42 UTC, before runs): the CONTACT-FREE cell-targeting adversary (ubinc_free.py, 40,000 steps, from one point) at
   r = 1/3 reaches fresh E(0.999) <= 0.5; at r = 0.31 <= 0.1, at r = 0.32 <= 0.25.  STOP TRIGGER: E >= 0.8 at r = 1/3 => tell ub at once
   (threat to its contact-free M2), and isolate the structure.

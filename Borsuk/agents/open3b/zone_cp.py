@@ -26,6 +26,12 @@ for a in range(NZ):
         d = ((Ua[:, None] - Ub[None]) ** 2).sum(-1); mx = ((d + Sa[:, None] ** 2 + Sb[None] ** 2 - T2) / (2 * Sa[:, None] * Sb[None])).max()
         th = 0.0 if mx >= 1 else (180.0 if mx < -1 else math.degrees(math.acos(mx)))
         TH[a, b] = TH[b, a] = th
+if os.environ.get('THTAB'):            # certified radial table (NA = 1): {"same": NRxNR, "cross": NRxNR} in degrees; zone = cell*NR + rbin
+    tab = json.load(open(os.environ['THTAB']))
+    for a in range(NZ):
+        for b in range(NZ):
+            ca, ra_, cb_, rb_ = a // (NR * NA), (a % (NR * NA)) // NA, b // (NR * NA), (b % (NR * NA)) // NA
+            TH[a, b] = tab['same'][ra_][rb_] if ca == cb_ else tab['cross'][ra_][rb_]
 need = np.maximum(np.ceil((TH - MARGIN) / D) - 1, 0).astype(int)      # required grid distance
 zones_of = {k: [z for z in range(k * NR * NA, (k + 1) * NR * NA) if len(idx[z])] for k in range(3)}
 print(f'zones {NR}x{NA}, D {D}, margin {MARGIN}: cross-cell min θ {min(TH[a, b] for a in zones_of[0] for b in zones_of[1]):.2f}, same-cell min {min(TH[a, b] for a in zones_of[0] for b in zones_of[0]):.2f}', flush=True)
@@ -43,8 +49,14 @@ def solve(cells, E):
         cd = m.NewIntVar(0, K, f'c{e}'); m.AddMinEquality(cd, [ad, K - ad])
         m.Add(cd >= req)
     s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = TL; s.parameters.num_workers = 1
+    s.parameters.max_memory_in_mb = int(os.environ.get('MAXMB', '4000'))
     st = s.Solve(m)
-    return {cp_model.OPTIMAL: 'EMBEDDABLE', cp_model.FEASIBLE: 'EMBEDDABLE', cp_model.INFEASIBLE: 'NOT embeddable'}.get(st, 'unknown (time limit)')
+    if st in (cp_model.OPTIMAL, cp_model.FEASIBLE) and os.environ.get('SAVESOL'):
+        sol = {'zones': [int(zl[i][s.Value(zv[i])]) for i in range(n)], 'phi': [float(s.Value(ph[i]) * D) for i in range(n)],
+               'zone_pts': {str(z): U[idx[z]].tolist() for z in set(int(zl[i][s.Value(zv[i])]) for i in range(n))}}
+        SOLS.append(sol)
+    return {cp_model.OPTIMAL: 'GRID FEASIBLE', cp_model.FEASIBLE: 'GRID FEASIBLE', cp_model.INFEASIBLE: 'GRID INFEASIBLE'}.get(st, 'UNKNOWN (time limit)')
+SOLS = []
 cnt = {}
 PART = os.environ.get('PART'); pi_, pn_ = (map(int, PART.split('/')) if PART else (0, 1))
 for f in sys.argv[7:]:
@@ -55,3 +67,4 @@ for f in sys.argv[7:]:
         r = solve(cells, E); cnt[r] = cnt.get(r, 0) + 1
         print(f'{c.get("src", f.split("/")[-1] + "#" + str(k))}: {len(cells)} pts {len(E)} edges: {r}', flush=True)
 print('summary', cnt)
+if os.environ.get('SAVESOL'): json.dump(SOLS, open(os.environ['SAVESOL'], 'w'))

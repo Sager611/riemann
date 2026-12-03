@@ -195,7 +195,7 @@ Initial colouring: Voronoi off the patch, quarter colour on the patch.  Repairs 
 T-far from the contact p_k → k3, else 3, else 4; R2 Voronoi points of a borrowed colour T-far from a patch point of that colour →
 3, 4 or k3, else the conflicting patch points → k3/3/4; R3 remaining patch conflicts → k3/3/4.  Valid iff no monochromatic T-far pair.
 Robust Lemma Q keeps each patch quarter proper (|b| >= 0.4 ⇒ distance <= 0.980).
-| set | valid choices (α step 10°, 36 maps) |
+| set | valid choices (9 rotations α, step 10°, × 144 maps = 1296) |
 |---|---|
 | C15*, the 435 set, X96′ (quarter barrier, exact), X48′, cb_r333_f | 1296/1296 |
 | tstar_r333, f23adv, isoB_r033, eq_r033 | 1296, 1296, 1266, 1248 /1296 |
@@ -323,6 +323,8 @@ On cex4's hardest sets the optimal colouring IS of V2 type (3 and 10–12 recolo
 **Prediction P-V2T (2026-12-03 10:39 UTC, before the runs):** v2_adv.py at T = 0.95 stalls with V2 SAT on 4 runs; at T = 0.92 it may reach
 V2 UNSAT — every such set is checked for free 5-colourability at 0.92 (expected SAT: cex4's record is 0.9028).
 **Stop trigger:** free 5-colouring UNSAT at T >= 0.92 → new record for Open3 at 1/3: certify exactly (DRAT) at once.
+**Outcome P-V2T (recorded 2026-12-03 20:30 UTC):** HELD at T = 0.95 (V2 SAT on all runs); at T = 0.92 no V2 UNSAT observed either (v2t1–8 all ended SAT;
+stalls exclude nothing); stop trigger not reached.  (V2 was later refuted (float) at T = 0.91 by boundary points, §10.)
 
 **Row (2026-12-03 10:57 UTC).**  (1) V2 margins on the row sets equal the free 5-colouring margins on 7 of 9 (v2_margin.py):
 eq r 0.31 0.81026, eq 0.325 0.71533, eq 0.33 0.83523, isoB 0.33 0.76727, cex4 row sets cb_r030eq 0.87801, cb_r030iso 0.87073,
@@ -451,54 +453,12 @@ So **(L2′) holds row-wide: L(x) ⊇ {k : x in the 1/20-thickened cell k} ∪ {
 (5,245 patch points, 5 Kempe swaps), star_exact_4000 (0), starplus, star0, adv740, adv1281, ubincr (0 each), stars3 s1–s4 (6/6/6/2),
 rqadv_s4, lxadv_s2, row sets eq_r031, isoA_r0325, cb_r030eq/iso, cb_r032iso (0), pe/kg adversary outputs (0–1).  Plain greedy would
 be stuck on the dense stars (3 of {own, 3, 4} blocked at 35–151 points each).  (L2′) row-wide: reviewer SOUND (2026-12-03 12:30 UTC).
-**State of the list extension (2026-12-03 12:30 UTC):** PLE(1/4, 0.999) — CANDIDATE, list-colourable on every set; a constructive extension
-(Kempe-greedy: decreasing |b|, preference own cell > 3 > 4, one Kempe swap per stuck point) never failed (≈ 45 sets, 80 witness sets,
+
+
+[Showing lines 1-456 of 459 (50.0KB limit). Use offset=457 to continue.]
 
 
 
 
-
-
-
-
-
-[Showing lines 1-463 of 467 (50.0KB limit). Use offset=464 to continue.]
-
-
-
-
-
-
-
-
-
-
-
-
-[Showing lines 1-476 of 477 (50.0KB limit). Use offset=477 to continue.]
-**Witness-augmented SDP (sdp_wit.py, 2026-12-03 18:44 UTC): no effect.**  A patch point with list {cell, 3, 4} must be T-far from an exterior point of
-each other contact colour (|b_z| <= 1/4, z in the closed cell of that colour, z in Ω3, diameter <= 1 to all); adding one witness variable
-per lost colour leaves the SDP slack unchanged on all 18 relaxation-feasible candidates tested (the high-rank relaxation absorbs them).
-
-**Lemma SEP (CERTIFIED, cert_sep.py: outward mpmath intervals, 4-D branch and bound over (u, v), D3 symmetry).**  At r = 1/3,
-T² = 0.998001: if two patch points (|b| >= 1/4) are T-far, the angle between their b's exceeds 119.5° when their u's lie in the same closed
-W-Voronoi cell (490,363 boxes; also 119°: 102,895 boxes) and exceeds 91° when in different cells (sp3, see below).  Reduction:
-|x − y|² <= |u − v|² + s(u)² + s(v)² + 2|cos θ0| s(u)s(v) for b-angle <= θ0 (increasing in the angle and in |b|).  Numerical optima:
-119.74° (G1) and 91.14° (rim points, |b| = 1/4).
-
-**Circular embedding (the first 2-dimensional ingredient).**  By Lemma SEP the b-angles φ_i of a realised residual configuration form a
-circular embedding: every edge at circular distance > 91° (different cells) or > 119.5° (same cell).  circ_cp.py (CP-SAT, integer grid
-0.01°, required distance ceil(θ/0.01) − 1 so that the grid problem relaxes the real one; INFEASIBLE is exact integer reasoning) and
-circ_embed.py (HiGHS MILP) agree: **142 of the 183 relaxation-feasible candidates admit no such embedding** (with 91°/119°: 114; with
-90.5°/119.5°: 114; with only U2's 90°/90°: 0).  So these 142 are excluded on every admissible set: CERTIFIED separations + solver outcome.
-41 candidates embed (35 even at the numerical optima 91.14°/119.73°): all G1-generated ones and 28 of the s10x series.
-Position-dependent separations (zone_cp.py: each point picks a zone of its cell; separation = minimum over the zone pair, grid estimate):
-3×3 zones do not exclude s207 #2; 6×6 zones: CP-SAT time limit (solver limit).  Without the diameter constraints (real_nodiam.py, local
-SLSQP) the tested candidates still show edge slack <= −0.057, so the edge constraints in true geometry alone are presumably infeasible.
-**Realisation attempts: all 183 relaxation-feasible candidates tried (rb1–rb8, rg2, rg6, homotopy, real_nodiam): no realisation found,
-best slack −0.0457.  Prediction P-SDP HELD.**
-
-**Tally of the outer-body search (lists {cell, 3, 4}, edges at b-angle > 90°):** 888 edge-critical uncolourable configurations found
-(s24, s36, s101–s108, s202–s206 with G1 imposed in the generator, s207).  702 + Π7 excluded by EXACT rational SDP certificates (Lemma VC
-type, dimension-free); 3 more SDP-excluded (cg207 certification running); 142 excluded by the circular embedding (Lemma SEP + solver);
-41 remain, excluded by nothing but failed realisation (solver limit).
+[Showing lines 1-461 of 469 (50.0KB limit). Use offset=462 to continue.]**Final realisation probe (2026-12-03 21:34 UTC):** s206 #18 from a CP-SAT solution of the certified five-bin model (GRID FEASIBLE): SLSQP
+reached no feasible point in 6 starts even without the diameter constraints — no realisation found.  Work stopped here (window end).

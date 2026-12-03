@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-03 19:16
-Node: n = 4 rows (LEDGER; Lean ⟺ Open3 ∧ Open4(0.365) ∧ Open5(3/8); paper floor 0.3042, not Lean): open3b (PLE, Open3), capture2 (two-family capture, contact-free), crit5 (reducible configurations, Open5). n = 5–8 parked; n = 8 only on a credible rank-8 nomination.
-Last round: R096 (Theorem L: floor 0.3042 all rows; Proposition VF barrier at 0.3101)
-Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, chords4. Orchestrator: integrate; last review 20:13 UTC (todo reminder); commits via .scratch/commit.sh; wrap-up 21:30–22:00 UTC (WRAP message by the watchdog; close tabs; fetch AWS; terminate i-0ce1ce800b7df71fd).
+UTC: 2026-12-03 22:09
+Node: n = 4 (LEDGER; Lean ⟺ Open3 ∧ Open4(0.365) ∧ Open5(3/8); paper floor 0.3042): candidates PLE (three contacts) and a coupled balanced capture estimate (union bound, all rows). n = 5–8 parked.
+Last round: R097 (end of the 48 h agent window; final agent results)
+Next: Orca agent window closed (2026-12-03 22:00 UTC; no further Orca agents without Adrian). Orchestrator alone with scouts/reviewer: methodology review every 4 h (todo reminder), targeted work on the two candidates; AWS for computations only (instance terminated; ASG at 0; S3 archive final/agents_aws_final.tgz).
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -93,3 +93,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3
 - 2026-12-03 18:24 chords4 DONE (closed): Theorem L (floor 0.3042, all contact types, δ² law), Proposition VF (balanced capture fails at 0.3101). R096 integrated. Active: open3b only until the 20:13 review.
 - 2026-12-03 18:24 New short-run agent capture2 (until 22:00): two-family capture for the union bound beyond r_vf ≈ 0.3101 — decides whether the contact-free route survives past Proposition VF.
 - 2026-12-03 19:16 Review reviews/2026-12-03_1913.md adopted: open3b states the radii a PLE lemma would cover; capture2 only its distinguishing test (VF chords vs lost correlation); new short-run agent crit5 on Open5 (critical-graph reducible configurations); LEDGER owners reconciled; R096 floor marked "not Lean-checked".
+- 2026-12-03 22:09 Agent window ended: open3b, capture2, crit5 DONE; all tabs closed; watchdog exited 21:39. AWS outputs archived to S3 (final/agents_aws_final.tgz, 2.9 GB); i-0ce1ce800b7df71fd terminated; ASG at 0. R097 integrated. The 20:13 review slot was served early at 19:13 (reviews/2026-12-03_1913.md).

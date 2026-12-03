@@ -3,7 +3,8 @@ x = (u, b_x), y = (v, b_y) in Omega_3 with |b_x|, |b_y| >= 1/4 (patch points), u
 CV (CV = 0: same cell; CV = 1: different cells — every other pair of cells is equivalent by the D3 symmetry of the equilateral crux).
 Claim SEP(CV, θ0): if the angle between b_x and b_y is <= θ0 then |x - y|^2 < T^2.
 Proof reduction: |x - y|^2 = |u - v|^2 + a^2 + c^2 - 2 a c cos θ with a = |b_x| <= s(u), c = |b_y| <= s(v); for θ <= θ0 (cos θ0 < 0)
-this is <= |u - v|^2 + s(u)^2 + s(v)^2 + 2 |cos θ0| s(u) s(v) (increasing in θ, a, c); boxes with s^2 < 1/16 are not patch points.
+first replace θ by θ0 (-cos θ <= -cos θ0); the resulting bound |u - v|^2 + a^2 + c^2 + 2 |cos θ0| a c is increasing in a, c, so it is
+<= |u - v|^2 + s(u)^2 + s(v)^2 + 2 |cos θ0| s(u) s(v); boxes with s^2 < 1/16 are not patch points.
 Outward-rounded mpmath intervals; a box is closed when infeasible or its upper bound is < T^2.
 Usage: cert_sep.py CV THETA0_num/den(deg) T2num/T2den MAXBOXES"""
 import sys
@@ -13,7 +14,7 @@ iv.dps = 30
 CV = int(sys.argv[1]); TH = F(sys.argv[2]); T2f = F(sys.argv[3]); MAXB = int(sys.argv[4])
 T2 = iv.mpf(T2f.numerator) / T2f.denominator
 C = -iv.cos(iv.mpf(TH.numerator) / TH.denominator * iv.pi / 180)      # |cos θ0| (θ0 > 90 deg)
-if C.a <= 0: raise SystemExit('theta0 must exceed 90 deg')
+if C.a <= 0 or TH > 180: raise SystemExit('need 90 < theta0 <= 180 deg')
 B2 = iv.mpf(1) / 16
 def sq(a): return a * a if not (a.a < 0 < a.b) else iv.mpf([0, max(abs(a.a), abs(a.b)) ** 2])
 R2 = iv.mpf(1) / 3; R = iv.sqrt(R2)

@@ -25,5 +25,16 @@ delta = 102/10000 = 0.010200; delta_vf in [0.010102051443, 0.010102051443]; d' =
   F = 0.575418187671342
   cap = 0.0021500456011885
   E_vf = 0.0003196144711594425
+  DISPLAY g_v >= 0.233973
+  DISPLAY F >= 0.575418
+  DISPLAY cap <= 0.002151
+  DISPLAY E_vf <= 0.000320
+  DISPLAY omega <= 0.022712
+  DISPLAY tau <= 0.011356
+  DISPLAY eps <= 0.000501
+  DISPLAY rho <= 0.022711
+  DISPLAY absL <= 0.000494
+  DISPLAY mlow >= 0.233974
+  DISPLAY p2 >= 0.437749
   eps/d' = 5.1082  rho^2/d' = 5.2658  E_vf/d'^2 = 33314.3
-memcap: peak 32 MB, rc 0, 40 s
+memcap: peak 32 MB, rc 0, 36 s

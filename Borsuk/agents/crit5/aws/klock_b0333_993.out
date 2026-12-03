@@ -1,0 +1,4 @@
+round 1 |Y| 120 locked 113 no bounded lock 7 elapsed 23
+round 2 |Y| 88 locked 77 no bounded lock 11 elapsed 47
+round 3 |Y| 66 locked 52 no bounded lock 14 elapsed 737
+ended: |Y| 0 elapsed 737
