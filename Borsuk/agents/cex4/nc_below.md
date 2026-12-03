@@ -37,3 +37,7 @@ Same construction with t = 2669/10000 (b = (1 − t²)/(1 + t²), a = 2t/(1 + t�
 Row picture: symmetric family on a fine grid (0.5°): depth 0.952 / 0.885 / 0.313 / −0.0005 / −0.178 / −0.663° at r = 0.3332 / 0.333 /
 0.3325 / 0.332 / 0.3315 / 0.331 (r₀ ≈ 0.332; 2°-grid values were optimistic by 0.6–0.8°); asymmetric families (c15_stab2.py, 27–36
 parameters) gain ≤ 0.06° at 0.320–0.330.
+
+Hardening (2026-12-03 02:34 UTC): generator and checker use explicit checks (no asserts: dimension, unit length, lens membership, admissibility,
+step range); both certificates re-run under python -O: identical exact JSON, 180/180 (r ≈ 0.3332672, 2°) and 1,440/1,440
+(r ≈ 0.3325821, 0.25°) grid points certified.

@@ -20,10 +20,19 @@ independent contacts p_a, 0 = Σ λ_a p_a (λ > 0), Ω₅ = B(0, √r) ∩ ⋂ B
    sets at T = 1 (robust, score gap 0.002) for the Procrustes-aligned fan, the anti-aligned frame and five random rotations; atlases of 2–4
    random rotations (frame and apex chosen per K) are jointly blocked at τ ≥ 0.9945 (kkm_atlas.py). The rotation must depend on K.
    The aligned fan with set-dependent apex has room at r ≥ 0.345: τ = 0.995 (fr0345), 0.986 (adv0355), 0.980 (adv036), 0.978 (fr037),
-   0.997 (drq03705) (local search; τ is a lower bound of the exact threshold).
+   0.997 (drq03705) (local search; τ is a lower bound of the exact threshold). Map (kkm/map/*.jsonl, 16 starts): regular contacts τ = 1 for
+   r ≤ 0.32, 0.979 (1/3) → 0.898 (0.3745); low5's fan-adversarial configurations τ_al = τ_pow = 1 for r ≤ 0.345; DRq and fan-adversarial
+   configurations at 0.36–0.375: τ_al 0.938–0.997 (all < 1), τ_pow = 1 at 0.3705 (×2) and 0.371, 0.967–0.9995 elsewhere. Rotation search
+   (rotopt.py, 356 evaluations) at nearreg0333: no rotation with τ < 1 survives a 32-start recheck.
 4. **Numerical: a free apex cuts the union-bound failure 3–7×** (freeapex.py; Haar rotations, failure = no apex found by local search, an
    UPPER bound): low5's worst UB adversary ub_drq0372_w3 (r = 0.372): T = 0.999: E = 0.873, P(central fan bad) = 0.607, P(no apex works)
    ≤ 0.22; T = 0.99 (where UB fails, E = 1.317): ≤ 0.36. ub_adv036: 0.12 (T = 0.999), 0.22 (T = 0.99); ub_fa0345: 0.06; b0333_610: 0.027 (T = 0.99).
+   Other rows' worst UB sets (T = 0.999 / 0.99): cex4's certified 46-point Open3 crux set E 0.077 / 0.12 → P(no apex) ≤ 0.007 / 0.02;
+   ub38 polar stars (Open4 r = 0.3689: E 0.763 / 0.91 → ≤ 0.12 / 0.21; Open4 short-edge 0.368: 0.827 / 0.923 → 0.18 / 0.19; Open5 light
+   0.372: 0.767 / 0.937 → 0.14 / 0.29). Anatomy (ub_adv036, T = 0.99): rotations with one bad cell at the centre are fixed by the apex in
+   90 % of cases (85 of 94), with two bad cells in 55 % (46 of 83), with three in 8 %; so P(no apex) ≈ P(≥ 2 bad cells at the centre) − (fixable
+   pairs): a free-apex proof needs a bound on two simultaneous captures, i.e. correlation control (THEORY.md).
+   On the certified ceiling set exact/crux5_r333.json (every 5-partition has a part ≥ 0.90277): P(no apex) ≤ 0.16 (T = 0.95), 0.07 (0.97), 0.018 (0.99).
    By KKM a rotation fails with a free apex iff X holds a ≤ 10-point blocking set for it (one far pair per cell at a common apex).
 5. **Falsified (numerical): contact-determined piecewise-convex rules of lens type.** E1: power diagrams with 15 sites (5 contacts + 10 lens
    sites at the lens points L_ab), best of all 4368 Petersen list colourings, any scanned weights: ≥ 1.06 at fr031 (lpd.py). Coarse zone
@@ -31,6 +40,10 @@ independent contacts p_a, 0 = Σ λ_a p_a (λ > 0), Ω₅ = B(0, √r) ∩ ⋂ B
    p̂_d)/√5, |⟨x̂, p̂_e⟩| ≤ 0.559 < 0.613 for all e), 83 zone conflicts, the pairwise-realizable conflict sets are not 5-colourable.
 6. **Band B (running, AWS): dr5's certified power-diagram pipeline for r_B ≈ 0.374494 ≤ r ≤ 3/8** (COVERAGE_B.md case split, dr5 code read-only,
    outputs aws/bandB). Status in STATUS.md.
+
+Fan CEGAR with the exact KKM attacker (fancegar.py: add a ≤ 10-point blocking set for each winning rotation) gets STUCK early (bulk0333:
+T = 0.95 after 10 rounds, T = 0.92 after 17 rounds, 85–105 points) although low5 found a 610-point set blocking all fans at 0.92 there: whole
+blocking sets over-constrain X; this attacker is weaker than low5's — no evidence either way.
 
 ## Region map of R5 (what is known after this agent)
 | region | power diagrams of the contacts | fixed frames, apex per K | fans per K (rotation + apex) |
@@ -41,6 +54,8 @@ independent contacts p_a, 0 = Σ λ_a p_a (λ > 0), Ω₅ = B(0, √r) ∩ ⋂ B
 | 0.355 ≤ r ≤ 0.3705 | dead per K (PowK at 0.355, 0.36, 0.37, 0.3705) | τ_al 0.978–0.997 | numerical room |
 | 0.372 ≤ r < r_B (DRq) | ≤ 0.9995 at 0.372, ≤ 0.987 from 0.373 (low5, contact-determined) | — | — |
 | r_B ≤ r < 3/8 | certified if band B completes (dr5's rule family) | — | — |
+Fixed-frame room by r (numerical): none at r ≤ 0.345 on adversarial configurations; from 0.36 the aligned fan with per-K apex works at every
+tested configuration including the light DRq ones where every per-K power diagram fails (certified) and contact-determined fans fail (1.031).
 Light configurations (small d) need SNAP with proved Open3/Open4 margins (low5 SHAPEMAP.md); they are not Open5-specific.
 
 ## Reading for the orchestrator

@@ -30,6 +30,12 @@ def frame(P, kind):
         return U @ Q
     if kind.startswith('rot:'):
         return U @ rand_rot(np.random.default_rng(int(kind[4:])))
+    if kind.startswith('sym:'):            # sym:SEED:PERM  -> h(U Q) with h the linear map sending p_a to p_perm[a] (needs a symmetric configuration)
+        _, sd, pm = kind.split(':'); perm = [int(c) for c in pm]
+        V = U @ rand_rot(np.random.default_rng(int(sd)))
+        h = np.linalg.lstsq(P, P[perm], rcond=None)[0].T          # h p_a = p_perm[a]  (P h^T = P[perm])
+        assert np.allclose(P @ h.T, P[perm], atol=1e-9) and np.allclose(h @ h.T, np.eye(4), atol=1e-9), 'not a symmetry'
+        return V @ h.T
     raise ValueError(kind)
 
 PAIRS = [(i, j) for i in range(10) for j in range(i + 1, 10) if not (j == i + 5 and i < 5)]   # cross pairs (point k<5 is x_k, k+5 is y_k)

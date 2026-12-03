@@ -1,30 +1,33 @@
 WORKING
-2026-12-03 02:10 UTC (date -u)
-Node: Open4 top, contact-dependent T4 family. Claim: Theorem B(r₁) (BAND.md): every compact diameter-1 K with four contacts and
-r ≥ r₁ splits into five parts by a contact-frame power-diagram rule chosen per cone-simplex of configuration space.
+2026-12-03 02:52 UTC (date -u)
+Node: Open4 top, contact-dependent T4 family.
 
-RESULTS
-1. CERTIFIED (interval arithmetic, t4pd.c; independent exact re-check running; reviewer pending): **B(0.365)** — all 30 canonical
-   cone-simplices certified with constant 5-site rules at depth 0 (aws/band0365/, c00..c29 .in/.out; numerical worst 0.9952;
-   ~16–18k patches and ~3–4 min per cone). This lowers the T4 threshold 0.369 → 0.365 (Open4(0.369) ⟸ Open4(0.365)).
-2. Engine t4pd.c (ENGINE.md): reproduces Theorem T4 at 0.369 (ALL OK, 20,912 patches, 2 min). exact_check.py: rational re-check of a
-   t4pd certificate (vertex data, cone check, pieces, patch-tree completeness, all leaf × vertex × corner bounds); point test
-   (short-edge r = 0.365): EXACT CHECK OK, 17,317 leaves.
-3. Numerical map (pdopt/cpd/cpdsearch; AWS cs1, cs2; local): best power-diagram rule value per configuration (max cell diameter on
-   Ω₄ = B(0,√r) ∩ ⋂B(q_i,1) ∩ {z ≤ ½}):
-   short-edge vertex: 0.365 → 0.9896; 0.3625 → 0.9946; 0.36 → 0.9994 (K = 12 sites, 5 colours: 0.9982); 0.355 → 0.99915 (K = 8); 0.35 → ≥ 1.
-   regular: 0.355 → 1.0014 (K ≤ 12); 0.35 → 1.0084; 0.34 → 1.0081; 1/3 → 1.0071 (C-only T4: 1.012–1.037, crux3).
-   Anatomy (regular 0.355): the optimum stays T4-like and T_d-symmetric (cap: six antipodal lens vertices at z = −0.223; cylinders:
-   top points z = ½ ↔ far lens vertices) — exactly crux3's bottleneck; random fan/pole-fan/T4 starts do not find the C₃ face covers.
-   READING: polyhedral contact rules die at r ≈ 0.357 (regular) / 0.359 (short-edge); unrestricted fixed covers have sampled β₅ ≈
-   0.97–0.99 there (crux3): rule extraction, not existence. Contact-dependent PD rules cannot reach the decision threshold 1/3 (nor
-   0.354 = reach of a UB proof at r = 1/3 with margin T = 0.97, ub38 Lemma T).
+MAIN RESULT
+**Theorem B(0.365)** (BAND.md): compact K, diam K = 1, smallest ball B(o, √r), r ≥ 0.365, four affinely independent contacts with
+o = Σ w_a p_a, w_a > 0, Σ w_a = 1 ⇒ K splits into 5 parts of diameter < 1, by a contact-frame power-diagram rule chosen per
+cone-simplex of configuration space. Status: CERTIFIED — interval engine t4pd.c (30/30 cones ALL OK) + independent exact rational
+re-check exact_check.py (30/30 EXACT CHECK OK, 496,480 leaves, exact cone check F/4 < 73/200) + exact cover check cover_check.py
+(COVER CHECK OK). Reviewer R1 (review/R1_band0365.md): no mathematical gap ((A)–(F) OK); (G) gaps fixed (all exact logs; exact
+threshold check). Reviewer R2 on the fixes: running. Consequence: T4Rule(0.369) → T4Rule(0.365), i.e. Open4(0.369) ⟸ Open4(0.365).
+Compact bridge: none needed (statement for compact K; finitely many certified leaves give a uniform margin).
 
-RUNNING + PREDICTIONS
-- AWS band03625 (r₁ = 0.3625, per-vertex (β, b) affine in s, bisection up to depth 4, warm starts from band0365).
-  PREDICTION: certifies with ≤ 3 splits per cone near the short-edge direction (cone 0 depth-0 value 0.99794 numerically). DECISION:
-  success ⇒ try 0.36 with coloured power diagrams (K = 8–12) in the short-edge cones; failure at depth 4 ⇒ B(0.365) is the result.
-- local exact re-check of the 30 B(0.365) certificates (exact_band.sh, 2 streams).
+MAP (numerical; where contact-dependent rules fail)
+- Best power-diagram rule value (max cell diameter on Ω₄ = B(0,√r) ∩ ⋂B(q_i,1) ∩ {z ≤ ½}; AWS cs1/cs2, K ≤ 12 sites):
+  short-edge vertex 0.365 → 0.9896, 0.3625 → 0.9946, 0.36 → 0.9982, 0.355 → 0.99915, 0.35 → ≥ 1;
+  regular 0.355 → 1.0014, 0.35 → 1.0084, 0.34 → 1.0081, 1/3 → 1.0071 (C₃ face colourings as power diagrams: 1.020 at 1/3).
+  Regular 0.355 optimum = T4's symmetric bottleneck (antipodal lens vertices at z ≈ −0.22; cylinder tops ↔ far lens vertices).
+- Sampled covers are optimistic: crux3's C₃ colouring at regular r = 0.32 (threshold 0.98) has class hulls of diameter 0.98, but the
+  hulls leave 1.5 % of Ω's interior and 97.8 % of its boundary uncovered; covering needs facet slack ≈ 0.01 (hullcover.py) — so the
+  sampled β₅ ≈ 0.97–0.99 does not show that fixed covers with diameter < 1 exist below ≈ 0.357.
+- Certification gap at r₁ = 0.3625: depth-0 cone rules reach 0.9965–0.998 numerically but the certificate fails; the loss is the
+  sharing of one multiplier set over the 7 cone vertices (heuristic candidates +7·10⁻⁵ at the worst direction; jointly optimised
+  multipliers −0.0052 there, jointmult.py) — not the patch size (σ = 1/1024 fails the same way).
+READING: contact-dependent polyhedral rules end at r ≈ 0.36; they cannot reach the decision thresholds 1/3 or 0.354 (ub38 Lemma T reach).
 
-Files: BAND.md (statement + proof), ENGINE.md, t4pd.c, exact_check.py, exact_band.sh, band.py, band2.py, cones.py, pdcf.py, ruleopt*.py,
-aws_band*.sh, t4d_lib.c, t4dlib.py, pdopt.py, cpd.py, cpdsearch.py, anat.py, twist.py, aws/ (band0365, band03625, cs1, cs2), tests/, out/.
+NEXT (prediction + stop trigger): joint multiplier optimisation in t4pd (SLP over the 7 vertices × 8 corners at failing patches).
+PREDICTION: certifies r₁ = 0.3625 cones at depth ≤ 2. STOP: if cone c11 at 0.3625 still fails with joint multipliers, B(0.365) stays
+the result and the remaining time goes to the write-up and Lean-facing data.
+
+Files: BAND.md, ENGINE.md, t4pd.c, exact_check.py, cover_check.py, exact_band.sh, aws_exact.sh, band.py, band2.py, cones.py, pdcf.py,
+ruleopt*.py, aws_band*.sh, t4d_lib.c, t4dlib.py, pdopt.py, cpd.py, cpdsearch.py, facecpd.py, hullcover.py, jointmult.py, anat.py,
+twist.py; aws/band0365 (inputs, outputs, exact logs), aws/cs1, cs2, band03625b; review/R1_band0365.md.

@@ -33,13 +33,13 @@ for f in sys.argv[4:]:
     X = loadX(f); n = len(X)
     G = X @ X.T; nx = np.diag(G); D2 = nx[:, None] + nx[None] - 2 * G
     I, J = np.nonzero(np.triu(D2 >= T * T, 1))
-    bad0 = 0; nbad0 = 0; badfree = 0; shifts = []
+    bad0 = 0; nbad0 = 0; badfree = 0; shifts = []; hist = {}
     for k in range(NROT):
         V = V5 @ haar().T
         S = X @ V.T
         d0, nb = depth(S, np.zeros(5), I, J)
         if nb == 0: continue
-        bad0 += 1; nbad0 += nb
+        bad0 += 1; nbad0 += nb; hist.setdefault(nb, [0, 0]); hist[nb][0] += 1
         best = None
         for st in range(4):
             x0 = np.zeros(4) if st == 0 else rng.normal(scale=0.03, size=4)
@@ -47,11 +47,11 @@ for f in sys.argv[4:]:
                            options={'maxfev': 400, 'xatol': 1e-7, 'fatol': 1e-10, 'initial_simplex': x0 + 0.02 * np.vstack([np.zeros(4), np.eye(4)])})
             if best is None or res.fun < best.fun: best = res
             if best.fun < 0: break
-        if best.fun >= 0: badfree += 1
+        if best.fun >= 0: badfree += 1; hist[nb][1] += 1
         else:
             b = np.r_[0.0, best.x]; c = -np.linalg.lstsq(V, b - b.mean(), rcond=None)[0]; shifts.append(float(np.linalg.norm(c)))
     print(json.dumps({'set': f.split('/')[-1], 'n': n, 'T': T, 'far_pairs': int(len(I)), 'NROT': NROT,
                       'E_bad_central': round(nbad0 / NROT, 4), 'P_bad_central': round(bad0 / NROT, 4),
-                      'P_bad_free_upper': round(badfree / NROT, 4),
+                      'P_bad_free_upper': round(badfree / NROT, 4), 'by_nbad_central': {str(k): v for k, v in sorted(hist.items())},
                       'apex_shift_median': round(float(np.median(shifts)), 4) if shifts else None,
                       'apex_shift_max': round(float(np.max(shifts)), 4) if shifts else None}), flush=True)

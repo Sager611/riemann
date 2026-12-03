@@ -1,0 +1,1 @@
+bash Borsuk/agents/t4dep/aws_exact.sh band0365 0.365 'c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c22 c23 c24 c25 c26 c27 c28 c29'

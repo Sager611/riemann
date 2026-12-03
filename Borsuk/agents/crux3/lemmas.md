@@ -224,3 +224,24 @@ because e₂ of m − 1 non-negative numbers with sum 1 is at most C(m−1,2)/(m
 - m = 3: r = Σ_{i<j} λ_iλ_j|q_i − q_j|² ≤ e₂(λ) ≤ 1/3 (the degeneration bound used in §I: three contacts force r ≤ 1/3).
 Use: above 1/3 the four contacts are uniformly spread (no weight below s/(1+s)), so the parameter space of Open4 on (1/3, 0.369) is
 compact without degenerations.
+
+## L13 Hybrid compactness lemma (PROVED; generic; the proof obligation of the hybrid rule; reviewer ≈03:00 UTC 2026-12-03: CORRECT
+## WITH MINOR FIXES, applied: empty REST ⇒ take U = ∅, T₀ = 1/2; m = 0 ⇒ the plain union bound on all of 𝒦; ties only shrink parts)
+Setting: 𝒦 a Hausdorff-compact family of compact sets X ⊂ ℝ⁴ with diam X ≤ 1 and smallest ball B̄(0, √r(X)); finitely many "fixed" fans
+F_1(X), …, F_m(X) (closed simplex cones with apex 0) depending continuously on X ∈ 𝒦 (unit cone directions continuous in X).
+For a fan F and T ≤ 1 let d_F(X) = max{|x − y| : x, y ∈ X in one closed cell of F} and let E_T(X) be the Haar union-bound quantity
+(expected number of closed cells of a random central simplex fan holding a pair of X at distance ≥ T).
+Claim. If E_1(X) < 1 for every X in REST = {X ∈ 𝒦 : d_{F_i}(X) ≥ 1 for all i}, then there is η > 0 such that every X ∈ 𝒦 is split
+into five parts of diameter ≤ 1 − η by F_1(X), …, F_m(X) or by some rotation of the central simplex fan (cells closed, ties arbitrary).
+Proof. (1) (X, F) ↦ d_F(X) is upper semicontinuous when X varies in the Hausdorff metric and the cone directions vary continuously: if
+X_n → X, F_n → F and x_n, y_n ∈ X_n lie in one closed cell of F_n with |x_n − y_n| ≥ d, a subsequence of the cell index is constant and
+x_n → x, y_n → y with x, y ∈ X in the limit closed cell, |x − y| ≥ d. Hence g(X) = min_i d_{F_i(X)}(X) is upper semicontinuous on 𝒦.
+(2) E_T is upper semicontinuous on 𝒦 and E_T ↓ E_1 as T ↑ 1 (ub38 Corollary O; open3b ROW.md F3). REST = {g ≥ 1} is closed, hence
+compact; for each X ∈ REST pick T_X < 1 with E_{T_X}(X) < 1; the open sets {Y : E_{T_X}(Y) < 1} cover REST; finitely many give
+T₀ < 1 and an open U ⊃ REST with E_{T₀} < 1 on U (E_T is non-increasing in T). (3) 𝒦 \ U is compact and g < 1 there; an upper
+semicontinuous function attains its maximum on a compact set, so g ≤ 1 − η₁ on 𝒦 \ U for some η₁ > 0. (4) η = min(η₁, 1 − T₀): on
+𝒦 \ U some F_i(X) has all same-cell distances ≤ 1 − η₁; on U, E_{T₀}(X) < 1 gives a rotation with no cell holding a pair at distance
+≥ T₀, so all same-cell distances are < T₀ ≤ 1 − η. ∎
+Use. For Open4 at the top (configurations of r ∈ [r₁, 0.369], no degenerations by L12), F_1, F_2 = the pole fans P₊, P₋ (wherever their
+alignment is continuous; otherwise add all limit alignments as further fixed fans): Open4 with a uniform margin follows from E_1 < 1 on
+the two-sided REST alone (numerically ≤ 0.60, m4_structure §K) instead of on all sets (≤ 0.79).

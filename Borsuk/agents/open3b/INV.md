@@ -26,3 +26,17 @@ certified — cert_inv5 (depth-first, 9 chunks, 19 min each) stalled at 27 % of 
 is ≈ 1.4° (inv_corner.py), and the crude y-Lipschitz bound (≈ 188°·box width) needs boxes ~0.004 wide over a large region.  A tighter
 bound (exact separable maximisation of the concave constraints over y-boxes) would be the next step.  Stopped: INV concerns a dead rule
 and does not move Open3.  (Checked on the way: slice cells near the T_1/T_2 wall just above |y| = t* fit with slack >= 2.1°, inv_wall.py.)
+
+**Hard corner located (2026-12-03 02:31 UTC).**  The B&B stalls near y* = ((R/2) e(150°), ½, 0): a circumsphere point (|y*| = R) with the maximal Π-part
+|b| = ½ on the bisector between contacts 1 and 2.  SLSQP (300 starts) over the slice cell gives min slack 0.5167° for k = 1 and k = 2
+(minimiser u = (−0.35, −0.2598, 0.9, 0), d(u, T_k) = 23.578°, 105.06° from p̂_k; γ-independent), so the slice cell fits with a thin but
+positive slack; earlier sampled minima (2.16°, 1.40°) over-estimated it.  cert_inv5's patch floor 0.6° (patch radius ≈ 0.42°) left no room;
+cert_inv6 bounds the y-dependence exactly (separable concave maximisation), cert_inv7 lowers the floor to 0.2°.
+PREDICTION P-INV2 (written 2026-12-03 02:31 UTC, before the AWS runs ci8_0 … ci8_11, γ ∈ [0°, 60°] in 5° chunks, MAXD 60): every chunk finishes with
+0 failed boxes within 3 h.  Stop trigger: the 3 h limit (TLIM) or a failed box at MAXD (then evaluate it exactly; a true misfit of a
+slice cell would refute this proof of INV, not Π-invariant bodies' splitting).
+
+**Update (2026-12-03 03:08 UTC).**  γ ∈ [45°, 60°]: certified (cert_inv7, ci8_9–11, 0 failed boxes).  γ ∈ [0°, 45°]: cert_inv7 too slow at the corner
+(≈ 2 boxes/s); probe: boxes around y* certify at y-width 0.005 and γ-width 0.25° (cert_inv8: adaptive patch refinement, 2° coarse
+patches split only where the slack margin is <= 0, floor max(0.1°, γ-error); bisection weights 40/unit (y) and 0.5/° (γ)).  Relaunched
+as ci9_0 … ci9_8 (5° chunks, 4 h limit).  P-INV2 amended accordingly (same prediction: 0 failed boxes; stop at the time limit).

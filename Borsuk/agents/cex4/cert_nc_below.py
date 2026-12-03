@@ -18,6 +18,8 @@ def iv_acos(x):
     xx = iv.mpf([lo, hi])
     return 2 * iv.atan(iv.sqrt((one - xx) / (one + xx)))
 J = json.load(open(PRE + '.json'))
+if len(J['wp']) != 4 or len(J['wm']) != 4: raise SystemExit('FAIL: partner dimension')
+if not (0 < H <= 2.0): raise SystemExit('FAIL: step H must be in (0, 2]')
 S3 = iv.sqrt(3)
 def q(s):
     """JSON scalar (a rational string) -> exact interval: Fraction parsed directly, numerator/denominator as intervals (reviewer fix)."""

@@ -39,6 +39,10 @@ HEADLINES
 5. SHARED TARGET (SHAPES.md, reviewed): ub's M1-T removes EVERY Open4 shape with r ≤ 0.301 (explicit margin ≈ 5·10⁻⁴); nothing proved
    removes a shape in 0.302 < r < 0.369 (T4's explicit 1/256 starts at 0.369); UB(1) on (1/3, 0.369) (ub38) and on (0.302, 1/3]
    (ub/cap) would remove every shape (with compactness).
+7. PROVED (lemmas.md L13, reviewed CORRECT WITH MINOR FIXES): hybrid compactness lemma — fixed fans F_i(X) continuous on a compact
+   family 𝒦; if E₁ < 1 on REST = {X : every F_i has a same-cell pair at distance ≥ 1}, then every X ∈ 𝒦 is split with one uniform
+   margin η > 0 by some F_i or by a rotated central fan. With the pole fans (ub38) the Open4 top needs E₁ < 1 only on two-sided sets
+   (numerically ≤ 0.60 vs ≤ 0.79 for all sets; m4_structure §K).
 6. PROVED and LEAN-CHECKED (lemmas.md L12, reviewed CORRECT WITH MINOR FIXES; lean/ContactWeight.lean: contact_weight_lb,
    contact_weight_pos; rc 0; standard axioms): for m = 4 contacts and r > 1/3 every contact weight is ≥ s/(1+s),
    s = √(1 − 1/(3r)) (0.214 at 0.36, 0.2369 at 0.3689, 1/4 at 3/8 ⇒ only the unit regular tetrahedron); for m = 5 the analogue holds
@@ -57,10 +61,13 @@ FOR AGENT ub: the same files (all re-checked by ubx_check.py, R2 ∈ [3/10, 369/
 RUNNING (AWS) + PREDICTIONS
 - DONE 2026-12-03 02:06 UTC: FAMILY RE-CHECK — prediction HELD: 1,000-try searches block both "unblocked" CEGAR families (crux4 |F| = 8:
   t = −0.025; short-edge 0.365 |F| = 7: t = −0.028). Finite families of ≤ 11 fans are blockable at every configuration tested.
-- (2026-12-03 02:06 UTC) REST SIZE vs FAMILY SIZE: famblock CEGAR with saved blocking sets (short-edge 0.368, crux4; 8 rounds, 300 tries), exact
-  seeds (famseed.py) at |F| = 2, 5, 8, grown by ub4x (KEEPFIRST keeps the blocking pairs) ⇒ union-bound rest E1 for the hybrid
-  "family first, Haar fan on the rest". PREDICTION: rest E1 decreases with |F| (≤ 0.45 at |F| = 8 at the top). Decision: whether a
-  modest family plus the union bound gains room over the pole-fan hybrid (×1.66). STOP: runs end.
+- DONE 2026-12-03 02:51 UTC: REST SIZE vs FAMILY SIZE — prediction FAILED at the top: with CEGAR fans tailored to small blocking sets, the rest's
+  E1 does not drop at short-edge 0.368 (|F| = 2: 0.51 / 0.50; |F| = 5: 0.53 / 0.52) and drops slowly at crux4 (0.20 → 0.15 → 0.13 at
+  |F| = 2, 5, 7). Fans that kill small blocking sets do not kill the large rest sets.
+- (2026-12-03 02:51 UTC) E1-CEGAR (e1cegar.py): answer the WORST REST SET (largest E1 among K exact rest sets grown from fresh blocking seeds) by
+  its best central fan, repeat — targets the union-bound obligation directly. Short-edge 0.368 and regular 0.36, K = 5, 4 rounds.
+  PREDICTION: sup rest E1 at 0.368 drops from ≈ 0.6 to ≤ 0.45 by round 3. Decision: yes ⇒ a hybrid family of a few fans leaves a
+  union-bound obligation with room ≥ ×2.2 at the top; no ⇒ the pole-fan hybrid (×1.66) is the best fan-based reduction. STOP: rounds end.
 - DONE 2026-12-03 00:52 UTC: HYBRID RULE TEST — prediction HELD: sets defeating both pole fans (36 exact sets grown from exact witness quadruples,
   6 configurations) have fresh E1 ≤ 0.601 (short-edge 0.365: 0.528; 0.368: 0.601; 0.3689: 0.601; regular 0.36: 0.589; regular 0.35:
   0.444; random shape 0.367: 0.581) vs plain maxima ≈ 0.69–0.79 (polar stars): the hybrid needs UB only with room ≥ ×1.66.

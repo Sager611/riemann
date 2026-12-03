@@ -1,0 +1,12 @@
+{"round": 0, "n": 15, "tested": 1, "attack_tau": 1.0, "added": true, "sec": 1}
+{"round": 1, "n": 25, "tested": 2, "attack_tau": 1.0, "added": true, "sec": 5}
+{"round": 2, "n": 35, "tested": 3, "attack_tau": 1.0, "added": true, "sec": 9}
+{"round": 3, "n": 45, "tested": 4, "attack_tau": 0.95634, "added": true, "sec": 15}
+{"round": 4, "n": 55, "tested": 5, "attack_tau": 0.98163, "added": true, "sec": 21}
+{"round": 5, "n": 65, "tested": 6, "attack_tau": 0.99117, "added": true, "sec": 30}
+{"round": 6, "n": 75, "tested": 7, "attack_tau": 0.96601, "added": true, "sec": 37}
+{"round": 7, "n": 85, "tested": 8, "attack_tau": 0.99343, "added": true, "sec": 46}
+{"round": 8, "n": 85, "tested": 9, "attack_tau": 0.9384, "added": false, "sec": 53}
+{"round": 9, "n": 85, "tested": 9, "attack_tau": 0.93847, "added": false, "sec": 60}
+{"round": 10, "n": 85, "tested": 9, "attack_tau": 0.94318, "added": false, "sec": 67}
+{"round": 10, "n": 85, "status": "ATTACKER_STUCK", "sec": 67}

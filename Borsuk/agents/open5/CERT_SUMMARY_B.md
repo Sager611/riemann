@@ -1,0 +1,25 @@
+# CERT_SUMMARY_B — band B, r_B = 3256431/8695552 ≤ r ≤ 3/8 (agent open5; cert_final_B.py)
+
+dr5's band-B pipeline (COVERAGE_B.md; dr5 code and inputs read-only) re-run by open5 on AWS; certificate text files (dr5 LEAN_IFACE.md §3–§5)
+in Borsuk/agents/open5/aws/bandB/certB/ (gitignored, regenerate with bandB/mk_qB5.py + runB.sh), each verified by dr5 ref_check.py
+(exact, reads only the files) against DR5Q_B.txt.
+
+| j | slice s_01 | tree leaves, cells 0–4 (DR5TREE OK) | cover (DR5COVER OK) |
+|---|---|---|---|
+| 0 | [0, 0.26] | 760 / 1194 / 1285 / 1110 / 928 | 362 inside, 1811 empty, 6 split |
+| 1 | [0.26, 0.3] | 886 / 984 / 781 / 634 / 606 | 525 inside, 1668 empty, 7 split |
+| 2 | [0.3, 0.34] | 823 / 1173 / 1061 / 830 / 746 | 637 inside, 1555 empty, 7 split |
+| 3 | [0.34, 0.38] | 823 / 1229 / 1005 / 837 / 760 | 787 inside, 1476 empty, 12 split |
+| 4 | [0.38, 0.42] | 886 / 1208 / 760 / 704 / 662 | 810 inside, 1407 empty, 9 split |
+| 5 | [0.42, 0.46] | 795 / 1012 / 802 / 704 / 683 | parts 7/7 done |
+| 6 | [0.46, 0.5] | 809 / 1033 / 809 / 753 / 641 | parts 6/7 done |
+| 7 | [0.5, 0.54] | 809 / 984 / 893 / 886 / 669 | parts 3/7 done |
+| 8 | [0.54, 0.58] | 872 / 1082 / 907 / 893 / 676 | parts 1/7 done |
+| 9 | [0.58, 0.62] | 851 / 949 / 900 / 928 / 788 | parts 0/7 done |
+| 10 | [0.62, 0.66] | 872 / 914 / 970 / 963 / 865 | parts 0/7 done |
+| 11 | [0.66, 0.7] | 998 / - / 1187 / - / - | parts 0/7 done |
+| 12 | [0.7, 0.74] | 1194 / - / - / - / - | parts 0/7 done |
+| 13 | [0.74, 0.78] | - / - / - / - / - | parts 0/7 done |
+| 14 | [0.78, 0.92] | - / - / - / - / - | parts 0/7 done |
+
+Trees: 51766 leaves, 139 MB, worst exact piece bound -1.42e-07.  **INCOMPLETE**

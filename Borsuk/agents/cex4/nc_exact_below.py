@@ -35,7 +35,7 @@ if os.environ.get('TRAT'):
     b = (1 - t_ * t_) / (1 + t_ * t_); a = 2 * t_ / (1 + t_ * t_); R = 1 / (2 * b)
 else:
     R = F(3361, 5822); a = F(3360, 6722); b = F(5822, 6722)
-assert a * a + b * b == 1 and 2 * R * b == 1
+if not (a * a + b * b == 1 and 2 * R * b == 1): raise SystemExit('FAIL: a^2 + b^2 != 1 or 2Rb != 1')
 Ph = [[CS[t][0], CS[t][1], Q3(0), Q3(0)] for t in (90, 210, 330)]
 Bh = [[Q3(0), Q3(0), CS[t][0], CS[t][1]] for t in (0, 120, 240)]
 def rotPi(v, deg):
@@ -50,8 +50,9 @@ def wfloat(pol, az):
 PAR = [float(x) for x in (sys.argv[2:6] if len(sys.argv) >= 6 else (29.80, 0.35, 27.83, 177.25))]
 wp = rational_unit_near(wfloat(PAR[0], PAR[1])); wm = rational_unit_near(wfloat(PAR[2], PAR[3]))
 for w in (wp, wm):
-    assert sum(x * x for x in w) == 1, 'not a unit vector'
-    assert w[2] >= b, 'partner outside the lens'
+    if sum(x * x for x in w) != 1: raise SystemExit('FAIL: partner direction not a unit vector')
+    if not w[2] >= b: raise SystemExit('FAIL: partner outside the lens')
+    if len(w) != 4: raise SystemExit('FAIL: dimension')
 WpQ = [Q3(x) for x in wp]; WmQ = [Q3(x) for x in wm]
 P = [[R * c for c in p] for p in Ph]; Y = [[R * c for c in bb] for bb in Bh]
 U = {(i, k): [Q3(-a) * Ph[k][t] + Q3(b) * Bh[i][t] for t in range(4)] for i in range(3) for k in range(3)}
@@ -73,7 +74,8 @@ s3sum = [P[0][t] + P[1][t] + P[2][t] for t in range(4)]
 print('r = R^2 = %s = %.10f   EXACT admissibility (all |x|^2 <= R^2, all |x - y|^2 <= 1, signs decided in Q(sqrt3)): %s' % (R * R, float(R * R), ok))
 print('contacts sum to 0:', all(c == 0 for c in s3sum), ' on the circumsphere:', on_sphere)
 print('exact unit pairs (%d):' % len(units), ' '.join(a_ + '-' + b_ for a_, b_ in units))
-assert ok
+if not ok: raise SystemExit('FAIL: not admissible — nothing written')
+if len(pts) != 21 or any(len(x) != 4 for _, x in pts): raise SystemExit('FAIL: point count/dimension')
 OUT = sys.argv[1]
 np.save(OUT + '_X.npy', np.array([[float(c) for c in x] for _, x in pts]))
 json.dump({'R': str(R), 'a': str(a), 'b': str(b), 'wp': [str(t) for t in wp], 'wm': [str(t) for t in wm], 'names': [n for n, _ in pts],

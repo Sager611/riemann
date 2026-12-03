@@ -1,0 +1,1 @@
+{"conf": "Borsuk/agents/low5/cert/powall_nearreg0333.json", "r": 0.33333, "tau_aligned": 1.0, "trials": [0.9802, 0.99172, 0.99295], "best_search": 0.9802, "best_recheck32": 1.0, "z": [0.0615, 0.0429, -0.1061, 0.0452, -0.0186, 0.0447], "evals": 356, "sec": 1027.9}

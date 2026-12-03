@@ -304,7 +304,10 @@ ub_exact/ (README.md).
   Adversary: SLSQP, one unit pair per member in a random cell choice, all points mutually ≤ 1; each blocking set is answered by its
   best central fan. Results (400 tries/round): blocking sets keep existing for |F| up to 7 (short-edge 0.365, crux4 1/3), 9 (regular
   0.36), 11 (near-degenerate 1/3); at the top r = 0.3689 the adversary's slack shrinks fastest (−0.063, −0.017, −0.011, −0.0005 at
-  |F| = 4…7).
+  |F| = 4…7). The two chains that stopped ("no blocking set in 400 tries": crux4 |F| = 8, t = +0.0006; short-edge 0.365 |F| = 7,
+  t = +0.0037) were search artefacts: 1,000-try re-searches block both (t = −0.025, −0.028). So small finite families do not give a
+  rule without a union bound (as open3b found for Open3); each blocking set has 2|F| points and best-fan value 0.58–0.76, i.e. the
+  adversary rebuilds a fresh blocking set every round.
 
 ## Reading
 - "Reduce m = 4 to other types": true at the level of rule shape, not as a black-box reduction. Good m = 4 partitions are face

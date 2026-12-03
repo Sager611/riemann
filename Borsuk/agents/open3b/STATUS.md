@@ -1,5 +1,5 @@
 WORKING
-2026-12-03 02:06 UTC (date -u)
+2026-12-03 03:08 UTC (date -u)
 TASK (orchestrator, review 2013 START 1; review 0012 START 1): an X-dependent colouring that need not be a central fan, from the
 singular-set reduction (SR/FS, normal4 NM/NFR, FPN*/FF*); decision of review 0012: can compatible normal cones forbid every β of NC(β)?
   ANSWER (one page: NC_BARRIER.md): YES (PROVED, CAP60; and CERTIFIED by a transversal forbidden-arc certificate covering every anchored frame, every cap
@@ -107,5 +107,4 @@ PREDICTION P-FREE38L (2026-12-02 19:56 UTC, before runs): 120,000-step contact-f
   set, two from scratch) end at fresh E_0.99999 <= 0.9.  STOP TRIGGER: >= 1 => exact set + note for ub at once.
 OUTCOME P-DSTAR (2026-12-02 20:12 UTC): HOLDS — from the dense antipode-closed star the adversary adds ~60 points and ends at fresh E_0.999 0.43
   (both seeds); exact file open3_densestar_r0333.json: E_est 0.729 / 0.436 / 0.380 at T 0.99 / 0.999 / 0.99999 (largest finite values).
-Running: nothing (INV chunks ci7 stopped at 2026-12-03 02:06 UTC; 2026-12-03 01:25 UTC; all AWS jobs finished or stopped — INV certificate stopped with γ ∈ [60°, 180°] certified, [0°, 60°]
-  incomplete: side fact, not pursued after NC's refutation).
+Running (AWS, 2026-12-03 03:08 UTC): ci9_0 … ci9_8 — Theorem INV certificate for γ ∈ [0°, 45°] (cert_inv8.py, 4 h limit; [45°, 180°] certified).

@@ -1,0 +1,19 @@
+{"round": 0, "n": 15, "tested": 1, "attack_tau": 1.0, "added": true, "sec": 3}
+{"round": 1, "n": 25, "tested": 2, "attack_tau": 0.9943, "added": true, "sec": 13}
+{"round": 2, "n": 35, "tested": 3, "attack_tau": 0.97865, "added": true, "sec": 22}
+{"round": 3, "n": 45, "tested": 4, "attack_tau": 0.97073, "added": true, "sec": 40}
+{"round": 4, "n": 55, "tested": 5, "attack_tau": 0.98089, "added": true, "sec": 59}
+{"round": 5, "n": 65, "tested": 6, "attack_tau": 0.97437, "added": true, "sec": 79}
+{"round": 6, "n": 75, "tested": 7, "attack_tau": 0.95685, "added": true, "sec": 100}
+{"round": 7, "n": 85, "tested": 12, "attack_tau": 0.9431, "added": true, "sec": 119}
+{"round": 8, "n": 95, "tested": 10, "attack_tau": 0.96745, "added": true, "sec": 141}
+{"round": 9, "n": 105, "tested": 10, "attack_tau": 0.93985, "added": true, "sec": 162}
+{"round": 10, "n": 105, "tested": 16, "attack_tau": 0.91224, "added": false, "sec": 184}
+{"round": 11, "n": 105, "tested": 11, "attack_tau": 0.91594, "added": false, "sec": 207}
+{"round": 12, "n": 105, "tested": 11, "attack_tau": 0.91857, "added": false, "sec": 228}
+{"round": 13, "n": 105, "tested": 11, "attack_tau": 0.91857, "added": false, "sec": 252}
+{"round": 14, "n": 105, "tested": 11, "attack_tau": 0.91233, "added": false, "sec": 273}
+{"round": 15, "n": 105, "tested": 11, "attack_tau": 0.91326, "added": false, "sec": 293}
+{"round": 16, "n": 105, "tested": 11, "attack_tau": 0.91594, "added": false, "sec": 322}
+{"round": 17, "n": 105, "tested": 11, "attack_tau": 0.91768, "added": false, "sec": 341}
+{"round": 17, "n": 105, "status": "ATTACKER_STUCK", "sec": 341}

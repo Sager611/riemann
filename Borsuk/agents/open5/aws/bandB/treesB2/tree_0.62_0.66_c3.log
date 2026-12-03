@@ -1,0 +1,20 @@
+  leaves 50 fails 0 worst -0.03718 h 0.125
+  leaves 100 fails 0 worst -0.00813 h 0.125
+  leaves 150 fails 0 worst -0.00120 h 0.125
+  leaves 200 fails 0 worst -0.00120 h 0.0625
+  leaves 250 fails 0 worst -0.00005 h 0.0625
+  leaves 300 fails 0 worst -0.00005 h 0.0625
+  leaves 350 fails 0 worst -0.00005 h 0.0625
+  leaves 400 fails 0 worst -0.00005 h 0.125
+  leaves 450 fails 0 worst -0.00005 h 0.0625
+  leaves 500 fails 0 worst -0.00005 h 0.0625
+  leaves 550 fails 0 worst -0.00005 h 0.0625
+  leaves 600 fails 0 worst -0.00005 h 0.0625
+  leaves 650 fails 0 worst -0.00005 h 0.25
+  leaves 700 fails 0 worst -0.00005 h 0.125
+  leaves 750 fails 0 worst -0.00005 h 0.25
+  leaves 800 fails 0 worst -0.00005 h 0.125
+  leaves 850 fails 0 worst -0.00005 h 0.25
+  leaves 900 fails 0 worst -0.00005 h 0.125
+  leaves 950 fails 0 worst -0.00005 h 0.25
+{"cell": 3, "leaves": 963, "fails": 0, "worst": -5.192862329400638e-05, "t": 232.63854789733887, "nY": 12, "npsd": 14584, "slice": [0.62, 0.66], "rule": [0.2353515625, 0.172119140625, -0.05712890625, 0.05712890625, 0.06494140625], "facets": [0, 2, 4, 6]}

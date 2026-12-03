@@ -1,6 +1,10 @@
 # Band theorem B(r₁): four contacts, r ≥ r₁, contact-dependent power-diagram rules (agent t4dep)
 
-Status: see STATUS.md (certified = interval engine t4pd.c + independent exact re-check exact_check.py; reviewer pending).
+Status (2026-12-03 02:50 UTC): **B(0.365) CERTIFIED** — 30 canonical cone-simplices, constant 5-site rules (sites mode, all
+same-colour pairs), each: t4pd.c interval certificate ALL OK (aws/band0365/c*.out) + independent exact rational re-check
+EXACT CHECK OK with the exact cone check F/4 < 73/200 (aws/band0365/exact_c*.log; 496,480 leaves, worst exact margin −8.1·10⁻⁸)
++ exact cover check (cover_check.py: COVER CHECK OK, 30 certified leaves). Reviewer R1 (review/R1_band0365.md): items (A)–(F) OK,
+no mathematical gap; (G) gaps = missing exact logs (now all 30) and an inexact threshold test in cover_check.py (now exact).
 
 ## Statement
 **Theorem B(r₁).** Let K ⊂ ℝ⁴ be compact, diam K = 1, with smallest enclosing ball B(o, √r), r ≥ r₁, and four affinely
@@ -38,6 +42,17 @@ v and −v agree).
 **(f) Conclusion.** For K as in the statement, s ∈ Π for some certified Π ((a)–(c)); the five sets K ∩ cell_k have diameter < 1. ∎
 No finite-to-compact bridge is needed: the statement is for compact K and each part has diameter < 1 by a uniform certified margin.
 
-## Reproduce
+## Reproduce (B(0.365))
+```
+uv run --no-project --with numpy --with scipy python Borsuk/agents/t4dep/band.py 0.365 CONE OUTDIR 3 T4PD   # rules (numerical) + certificate, CONE = 0..29
+clang -O2 -o Borsuk/.scratch/t4pd Borsuk/agents/t4dep/t4pd.c -lm
+T4PD_R1=0.365 T4PD_CERT=c.cert Borsuk/.scratch/t4pd Borsuk/agents/t4dep/aws/band0365/c07.in            # ≈ 4 min, "ALL OK"
+uv run --no-project --with gmpy2 python Borsuk/agents/t4dep/exact_check.py Borsuk/agents/t4dep/aws/band0365/c07.in c.cert 0.365   # ≈ 4 min
+uv run --no-project python Borsuk/agents/t4dep/cover_check.py Borsuk/agents/t4dep/aws/band0365 0.365
+```
+Inputs aws/band0365/c00.in … c29.in hold the cone vertices (hex) and the five contact-frame sites; certificates are regenerated
+(16 MB each, not stored). bash exact_band.sh / aws_exact.sh run all cones.
+
+## Generic reproduction
 - cones (30 face simplices): band.py / band2.py r₁ CONE OUTDIR MAXDEPTH T4PD — rule optimisation (numerical, untrusted) + certificate.
 - certificate: T4PD_R1=r₁ T4PD_CERT=FILE t4pd CONE.in  → "cone check … ok" and "ALL OK"; exact: exact_check.py CONE.in FILE r₁.

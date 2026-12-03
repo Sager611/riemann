@@ -21,3 +21,9 @@ pair 2 2 face ax 3 sg +1: ok, patches 2504, fails 0, worst -9.76035e-05
 pair 3 3 face ax 0 sg +1: ok, patches 464, fails 0, worst -0.00134905
 pair 3 3 face ax 1 sg +1: ok, patches 312, fails 0, worst -0.000557803
 pair 3 3 face ax 2 sg +1: ok, patches 392, fails 0, worst -0.000418659
+pair 3 3 face ax 3 sg +1: ok, patches 2656, fails 0, worst -1.98292e-05
+pair 4 4 face ax 0 sg +1: ok, patches 496, fails 0, worst -0.000389389
+pair 4 4 face ax 1 sg +1: ok, patches 400, fails 0, worst -3.71069e-05
+pair 4 4 face ax 2 sg +1: ok, patches 336, fails 0, worst -5.60701e-07
+pair 4 4 face ax 3 sg +1: ok, patches 2528, fails 0, worst -1.56719e-05
+ALL OK  total patches 18240 leaves 15980

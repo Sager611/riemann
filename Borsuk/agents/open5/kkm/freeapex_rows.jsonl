@@ -1,0 +1,8 @@
+{"set": "cex4_tstar.npy", "n": 46, "T": 0.999, "far_pairs": 91, "NROT": 300, "E_bad_central": 0.0767, "P_bad_central": 0.0767, "P_bad_free_upper": 0.0067, "apex_shift_median": 0.0194, "apex_shift_max": 0.0626}
+{"set": "ub38_polar_reg_0.3689.npy", "n": 1296, "T": 0.999, "far_pairs": 1313, "NROT": 300, "E_bad_central": 0.7633, "P_bad_central": 0.5733, "P_bad_free_upper": 0.12, "apex_shift_median": 0.0601, "apex_shift_max": 0.2098}
+{"set": "ub38_polar_reg5-0.02_0.372.npy", "n": 1127, "T": 0.999, "far_pairs": 1145, "NROT": 300, "E_bad_central": 0.7667, "P_bad_central": 0.62, "P_bad_free_upper": 0.1433, "apex_shift_median": 0.055, "apex_shift_max": 0.2078}
+{"set": "ub38_polar_short_0.368.npy", "n": 1324, "T": 0.999, "far_pairs": 1356, "NROT": 300, "E_bad_central": 0.8267, "P_bad_central": 0.6233, "P_bad_free_upper": 0.1833, "apex_shift_median": 0.063, "apex_shift_max": 0.4245}
+{"set": "cex4_tstar.npy", "n": 46, "T": 0.99, "far_pairs": 137, "NROT": 300, "E_bad_central": 0.12, "P_bad_central": 0.0967, "P_bad_free_upper": 0.02, "apex_shift_median": 0.016, "apex_shift_max": 0.0655}
+{"set": "ub38_polar_reg_0.3689.npy", "n": 1296, "T": 0.99, "far_pairs": 1711, "NROT": 300, "E_bad_central": 0.91, "P_bad_central": 0.6667, "P_bad_free_upper": 0.2133, "apex_shift_median": 0.0629, "apex_shift_max": 0.2698}
+{"set": "ub38_polar_reg5-0.02_0.372.npy", "n": 1127, "T": 0.99, "far_pairs": 1422, "NROT": 300, "E_bad_central": 0.9367, "P_bad_central": 0.6967, "P_bad_free_upper": 0.29, "apex_shift_median": 0.0627, "apex_shift_max": 0.2655}
+{"set": "ub38_polar_short_0.368.npy", "n": 1324, "T": 0.99, "far_pairs": 2031, "NROT": 300, "E_bad_central": 0.9233, "P_bad_central": 0.7033, "P_bad_free_upper": 0.1867, "apex_shift_median": 0.0548, "apex_shift_max": 0.4475}

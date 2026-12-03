@@ -39,6 +39,15 @@ blocking set of at most 10 points (one far pair per cell at a common b*) exists.
 τ(V, config) := sup{T : an admissible 10-point blocking set at level T exists} decides the margin of the frame-V rule: it has margin
 1 − τ on every admissible K of that configuration (sup over K), and no more.
 
+Remark 3 (coloured cells; proved by the same argument). Let the frame have n vectors (n closed cells C_i(b), offsets b ∈ ℝⁿ) and let a
+fixed map φ: [n] → [5] colour the cells (a colour class = union of its cells, e.g. lens power diagrams with 15 sites). Call cell i *involved*
+at b if some x ∈ K ∩ C_i(b) has a partner y ∈ K ∩ C_j(b) with φ(j) = φ(i) (j = i allowed) and |x − y| ≥ T. If every b has a colour class
+with such a pair, every b has an involved cell; the sets B_i = {b : i involved} are closed and satisfy the face condition (cells t ∉ S are
+empty on the face b_t = −M, t ∉ S), so by KKM some b* has ALL n cells involved — a structure of at most 2n points of K.
+**Success criterion:** if no admissible configuration of ≤ 2n points has all n cells involved at a common b*, the rule "fixed coloured frame,
+offsets chosen after seeing K" works on every admissible K (any tie-breaking). (Without monotonicity the converse fails: such a structure
+does not by itself refute the rule.)
+
 ## Certified: K-dependent power diagrams of the contacts fail in the Open5 bulk (Theorem PowK)
 At each of low5's twelve PowAll configurations, kkm_block.py (SLSQP; score gap γ ∈ {0.002, 0.0005, 0.0002} inside each cell; slack 10⁻⁷
 on every other constraint) finds a blocking set with five UNIT pairs; kkm_certx.py makes it exact (points rational with denominator 2⁴⁰,
@@ -65,12 +74,19 @@ diameter 1. (By (iii): for any weights W = 2b, the cell s maximising b_t − b*_
 | fr037 | 0.3700000048 | 0.130 | 0.002 |
 | drq03705 | 0.3705000281 | 0.124 | 0.002 |
 | drq03705b | 0.3705000281 | 0.048 | 0.0005 |
-Files: kkm/certx_pow_<conf>.json (exact, T = 1), kkm/solx_pow_<conf>_g<γ>.json (float); reproduce:
+| drq_0.371 (low5 confs/conf_fa_0.3710_drq_0.371_1.json, rationalised by ratconf.py) | 0.3709999919 | 0.064 (d = 0.036; not covered by Lemma R′ / Lemma P (a), (b)) | 3·10⁻⁵ (T = 0.999983, kkm/cert_pow_drq0371.json, kkm_cert.py) |
+
+At drq_0.371 the robust threshold tends to 1 only as γ → 0 (0.99759 / 0.99948 / 0.99985 / 0.99994 / 0.99998 at γ = 2·10⁻³ … 3·10⁻⁵): the
+certificate there gives margin ≤ 1.7·10⁻⁵ (not a unit pair). Files: kkm/certx_pow_<conf>.json (exact, T = 1), kkm/solx_pow_<conf>_g<γ>.json (float); reproduce:
 `KKM_SLACK=1e-7 kkm_block.py CONF pow 24 3 γ SOL`, `kkm_certx.py CONF SOL OUT 40`, `kkm_verify.py OUT`. (Earlier variant without exact unit
 pairs: kkm/cert_pow_<conf>.json, T ≥ 0.9988, kkm_cert.py.)
 Reading: low5's PowAll refuted configuration-dependent weights (a witness K_w for each w); PowK refutes set-dependent weights with ONE
 15-point set per configuration, robust under tie-breaking (strict interiors) and with no margin at all. low5's Petersen K_c was the exactly
 regular, tie-only case (r ≤ 0.32033); PowK covers near-regular, bulk and deep-rest configurations from r = 0.3 to 0.3705.
+
+Second verifier: kkm_verify2.py (integer arithmetic over one common denominator, Bareiss determinants for the barycentric signs; shares no
+code with kkm_verify.py): 13 VERIFIED2 (python -O). Falsification (kkm_falsify.py): raising T2 by 10⁻⁹, moving one offset by 0.1, scaling
+one coordinate by 1.03, or moving R by 10⁻¹² is rejected by both verifiers.
 
 ## Numerical: other fixed frames (fans with fixed rotation, apex chosen after seeing K)
 fr031 (r = 0.31): kkm_block.py finds blocking sets at T = 1 with γ = 0.002 for the Procrustes-aligned fan, the anti-aligned frame (−p_t) and

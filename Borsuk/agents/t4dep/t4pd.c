@@ -31,7 +31,7 @@ static int fin(I a) { return isfinite(a.lo) && isfinite(a.hi); }
 #define MAXH 26
 static const int PR[6][2] = {{0,1},{0,2},{0,3},{1,2},{1,3},{2,3}};
 typedef struct { I E[3][3], eps[3], F; double Ed[3][3], epsd[3], ev[3][3], q1[3], r; } Vert;
-static int NV; static double SV[MAXV][6]; static Vert V[MAXV];
+static int NV, NXV = 0; static double SV[MAXV][6]; static Vert V[MAXV];   // V[NV..NV+NXV-1]: extra configurations used only to propose candidates
 typedef struct { int nh; double c[MAXH][3], m[MAXV][MAXH], k[MAXV][MAXH]; } Piece;   // m, k per configuration vertex (affine in s)
 static int NP; static Piece PC[MAXK]; static int COL[MAXK];
 static double ZT;
@@ -200,13 +200,87 @@ static int bound(int p, int v, const Cand *C, const I *d, I dz, I *G) {
   for (int h = 0; h < nh; h++) if (PC[p].k[v][h] != 0) cst = add(cst, mul(mu[h], mk(PC[p].k[v][h])));
   *G = add(add(q, mul(mk(0.5), De)), cst);
   return fin(*G); }
+
+static double NB[MAXV][8];
+// ---------------- joint multiplier optimisation (untrusted heuristic; its output is checked like every candidate) ----------------
+// double-precision G and gradient wrt (theta[5], mu[nh]) at vertex v for piece p, direction (d, dz); multipliers constant.
+static double Gd(int p, int v, const double *th, const double *mu, const double *d, double dz, double *grad) {
+  const Vert *X = &V[v]; int nh = PC[p].nh; double D[3], zeta = dz, w[3], Th = 0;
+  for (int k = 0; k < 5; k++) Th += th[k];
+  for (int j = 0; j < 3; j++) { D[j] = d[j]; for (int h = 0; h < nh; h++) D[j] += mu[h] * PC[p].c[h][j]; }
+  for (int h = 0; h < nh; h++) zeta += mu[h] * PC[p].m[v][h];
+  for (int j = 0; j < 3; j++) w[j] = D[j] - 2 * th[j + 2];
+  double Ew[3], u[3], wEw = 0, we = 0, De = 0, F = 0.5 * (X->F.lo + X->F.hi);
+  for (int j = 0; j < 3; j++) { Ew[j] = 0; for (int k = 0; k < 3; k++) Ew[j] += X->Ed[j][k] * w[k]; }
+  for (int j = 0; j < 3; j++) { wEw += w[j] * Ew[j]; we += w[j] * X->epsd[j]; De += D[j] * X->epsd[j]; u[j] = Ew[j] - th[0] * X->epsd[j]; }
+  double num = wEw - 2 * th[0] * we + th[0] * th[0] * F + zeta * zeta;
+  double cst = th[1]; for (int j = 0; j < 3; j++) cst += th[j + 2] * (1 - X->epsd[j]); for (int h = 0; h < nh; h++) cst += mu[h] * PC[p].k[v][h];
+  double G = num / (4 * Th) + 0.5 * De + cst;
+  if (grad) { double q = num / (4 * Th * Th);
+    grad[0] = (-2 * we + 2 * th[0] * F) / (4 * Th) - q; grad[1] = 1 - q;
+    for (int j = 0; j < 3; j++) grad[2 + j] = -u[j] / Th - q + 1 - X->epsd[j];
+    for (int h = 0; h < nh; h++) { double uc = 0, ce = 0; for (int j = 0; j < 3; j++) { uc += u[j] * PC[p].c[h][j]; ce += PC[p].c[h][j] * X->epsd[j]; }
+      grad[5 + h] = (uc + zeta * PC[p].m[v][h]) / (2 * Th) + 0.5 * ce + PC[p].k[v][h]; } }
+  return G; }
+// dense simplex: maximise c'x s.t. A x <= b (b >= 0), x >= 0.  A is m x n (row-major, stride n).  Returns 1 on optimum.
+static int simplex_max(int m, int n, double *A, const double *b, const double *cobj, double *x) {
+  int N = n + m; double *T = calloc((size_t)(m + 1) * (N + 1), sizeof(double)); int *basis = malloc(m * sizeof(int));
+  if (!T || !basis) { free(T); free(basis); return 0; }
+  for (int i = 0; i < m; i++) { for (int j = 0; j < n; j++) T[i * (N + 1) + j] = A[i * n + j]; T[i * (N + 1) + n + i] = 1; T[i * (N + 1) + N] = b[i]; basis[i] = n + i; }
+  for (int j = 0; j < n; j++) T[m * (N + 1) + j] = -cobj[j];
+  int ok = 0;
+  for (int it = 0; it < 5000; it++) {
+    int pc = -1; double mn = -1e-12; for (int j = 0; j < N; j++) if (T[m * (N + 1) + j] < mn) { mn = T[m * (N + 1) + j]; pc = j; }
+    if (pc < 0) { ok = 1; break; }
+    int pr = -1; double best = INFINITY;
+    for (int i = 0; i < m; i++) { double a = T[i * (N + 1) + pc]; if (a > 1e-12) { double rt = T[i * (N + 1) + N] / a; if (rt < best - 1e-15 || (rt < best + 1e-15 && pr >= 0 && basis[i] < basis[pr])) { best = rt; pr = i; } } }
+    if (pr < 0) break;   // unbounded (cannot happen: bounded variables)
+    double piv = T[pr * (N + 1) + pc]; for (int j = 0; j <= N; j++) T[pr * (N + 1) + j] /= piv;
+    for (int i = 0; i <= m; i++) { if (i == pr) continue; double f = T[i * (N + 1) + pc]; if (f != 0) for (int j = 0; j <= N; j++) T[i * (N + 1) + j] -= f * T[pr * (N + 1) + j]; }
+    basis[pr] = pc; }
+  for (int j = 0; j < n; j++) x[j] = 0; for (int i = 0; i < m; i++) if (basis[i] < n) x[basis[i]] = T[i * (N + 1) + N];
+  free(T); free(basis); return ok; }
+// SLP: minimise max_{v,c} [G+_v(m+; d_c) + G-_v(m-; -d_c) - NB[v][c]] over m = (th+, mu+, th-, mu-) >= 0 (constant on the patch).
+static double joint_opt(int pa, int pb, const Cand *A0, const Cand *B0, double dd[9][3], double vc[9][4], Cand *OA, Cand *OB) {
+  int na = 5 + PC[pa].nh, nb = 5 + PC[pb].nh, n = na + nb, ncon = NV * 8;
+  double m[2 * (5 + MAXH)], g1[5 + MAXH], g2[5 + MAXH];
+  for (int k = 0; k < 5; k++) { m[k] = A0->th[k]; m[na + k] = B0->th[k]; }
+  for (int h = 0; h < PC[pa].nh; h++) { double s = A0->mu0[h]; for (int i = 0; i < 4; i++) s += A0->M[h][i] * ((i < 3 ? dd[8][i] : vc[8][3]) - (i < 3 ? A0->d0[i] : A0->dz0)); m[5 + h] = s > 0 ? s : 0; }
+  for (int h = 0; h < PC[pb].nh; h++) { double s = B0->mu0[h]; for (int i = 0; i < 4; i++) s += B0->M[h][i] * ((i < 3 ? -dd[8][i] : -vc[8][3]) - (i < 3 ? B0->d0[i] : B0->dz0)); m[na + 5 + h] = s > 0 ? s : 0; }
+  if (m[0] < 1e-6) m[0] = 1e-6; if (m[na] < 1e-6) m[na] = 1e-6;
+  static double fv[MAXV * 8], gv[MAXV * 8][2 * (5 + MAXH)];
+  #define EVAL(mm, F, Gr) { for (int v = 0; v < NV; v++) for (int c = 0; c < 8; c++) { int i = v * 8 + c; double md[3] = {-dd[c][0], -dd[c][1], -dd[c][2]}; \
+      double a = Gd(pa, v, mm, mm + 5, dd[c], vc[c][3], Gr ? g1 : NULL), b2 = Gd(pb, v, mm + na, mm + na + 5, md, -vc[c][3], Gr ? g2 : NULL); \
+      F[i] = a + b2 - NB[v][c]; if (Gr) { for (int j = 0; j < na; j++) gv[i][j] = g1[j]; for (int j = 0; j < nb; j++) gv[i][na + j] = g2[j]; } } }
+  EVAL(m, fv, 1); double cur = -INFINITY; for (int i = 0; i < ncon; i++) if (fv[i] > cur) cur = fv[i];
+  double delta = 0.05; double *A = malloc(sizeof(double) * (ncon + n) * (n + 1)); double *bb = malloc(sizeof(double) * (ncon + n)); double cobj[2 * (5 + MAXH) + 1], x[2 * (5 + MAXH) + 1];
+  for (int it = 0; it < 60 && delta > 1e-9; it++) {
+    double lo[2 * (5 + MAXH)], up[2 * (5 + MAXH)]; for (int j = 0; j < n; j++) { double scale = fmax(fabs(m[j]), 0.05); lo[j] = fmax(-delta * scale, (j == 0 || j == na) ? 1e-6 - m[j] : -m[j]); up[j] = delta * scale; if (lo[j] > 0) lo[j] = 0; }
+    // variables y_j = Delta_j - lo_j in [0, up_j - lo_j], s'' = s_hi - s >= 0; rows: g_i'y + s'' <= s_hi - f_i - g_i'lo ; y_j <= up_j - lo_j
+    double shi = -INFINITY; for (int i = 0; i < ncon; i++) { double t = fv[i]; for (int j = 0; j < n; j++) t += gv[i][j] * lo[j]; double t2 = t; for (int j = 0; j < n; j++) if (gv[i][j] > 0) t2 += gv[i][j] * (up[j] - lo[j]); if (t2 > shi) shi = t2; }
+    shi += 1.0; int rows = ncon + n, cols = n + 1;
+    for (int i = 0; i < ncon; i++) { double t = fv[i]; for (int j = 0; j < n; j++) { A[i * cols + j] = gv[i][j]; t += gv[i][j] * lo[j]; } A[i * cols + n] = 1; bb[i] = shi - t; if (bb[i] < 0) bb[i] = 0; }
+    for (int j = 0; j < n; j++) { for (int k = 0; k < cols; k++) A[(ncon + j) * cols + k] = 0; A[(ncon + j) * cols + j] = 1; bb[ncon + j] = up[j] - lo[j]; }
+    for (int j = 0; j < n; j++) cobj[j] = 0; cobj[n] = 1;
+    if (!simplex_max(rows, cols, A, bb, cobj, x)) { delta *= 0.5; continue; }
+    double m2[2 * (5 + MAXH)]; for (int j = 0; j < n; j++) { m2[j] = m[j] + lo[j] + x[j]; if (m2[j] < 0) m2[j] = 0; } if (m2[0] < 1e-6) m2[0] = 1e-6; if (m2[na] < 1e-6) m2[na] = 1e-6;
+    double f2[MAXV * 8]; EVAL(m2, f2, 0); double nw = -INFINITY; for (int i = 0; i < ncon; i++) if (f2[i] > nw) nw = f2[i];
+    if (getenv("T4PD_JDBG2")) printf("     it %d cur %.6g trial %.6g delta %.3g\n", it, cur, nw, delta);
+    if (nw < cur - 1e-12) { memcpy(m, m2, sizeof(double) * n); EVAL(m, fv, 1); cur = nw; delta = fmin(delta * 1.5, 0.5); if (cur < -2e-4) break; }
+    else delta *= 0.5; }
+  free(A); free(bb);
+  memset(OA, 0, sizeof *OA); memset(OB, 0, sizeof *OB); OA->ok = OB->ok = 1; OA->nh = PC[pa].nh; OB->nh = PC[pb].nh;
+  for (int k = 0; k < 5; k++) { OA->th[k] = m[k]; OB->th[k] = m[na + k]; }
+  for (int h = 0; h < PC[pa].nh; h++) OA->mu0[h] = m[5 + h]; for (int h = 0; h < PC[pb].nh; h++) OB->mu0[h] = m[na + 5 + h];
+  for (int j = 0; j < 3; j++) { OA->d0[j] = dd[8][j]; OB->d0[j] = -dd[8][j]; } OA->dz0 = vc[8][3]; OB->dz0 = -vc[8][3];
+  #undef EVAL
+  return cur; }
 static double T3[3][3];
-static long NPATCH = 0, NFAIL = 0, NLEAF = 0; static int VERB = 0; static double MINSIG = 1e-3; static long MAXPATCH = 1000000;
+static long NPATCH = 0, NFAIL = 0, NLEAF = 0, NJOINT = 0, NJOINTOK = 0; static int VERB = 0; static double MINSIG = 1e-3; static long MAXPATCH = 1000000;
 static double WORST = -INFINITY; static FILE *CERT = NULL;
 static double X0[MAXK][MAXV][4]; static int HAVEX0[MAXK][MAXV];
 #define MAXC (MAXV * 9 * 4 + 8)
 static Cand CP[MAXC], CM[MAXC]; static double GP[MAXC][MAXV][8], GM[MAXC][MAXV][8]; static char OKP[MAXC][MAXV], OKM[MAXC][MAXV];
-static double NB[MAXV][8];
 // support candidate(s) for piece p at vertex v, direction (d, dz); corners dc[8][4] (signed like d) for the validity of frozen
 // multipliers; writes up to 4 candidates (base; boundary-crossing constraints unfrozen + circumball weight); returns the count.
 static int add_support_cands(int p, int v, const double *d, double dz, double dc[8][4], double sig, Cand *out) {
@@ -250,23 +324,47 @@ static int patch(int pa, int pb, const double *v0, int ax, double sig, int depth
       Cb.th[0] = fmax(sqrt(fmax(nE, 0)) / (2 * sqrt(V[0].r)), 1e-9); for (int j = 0; j < 3; j++) Cb.d0[j] = ds[j]; Cb.dz0 = dzs;
       if (sgn > 0) { CP[np] = Cb; eval_cand(pa, &CP[np], dI, dzI, 1, GP[np], OKP[np]); np++; } else { CM[nm] = Cb; eval_cand(pb, &CM[nm], dI, dzI, -1, GM[nm], OKM[nm]); nm++; } }
     double cP[8][4], cM[8][4]; for (int c2 = 0; c2 < 8; c2++) { for (int j = 0; j < 3; j++) { cP[c2][j] = dd[c2][j]; cM[c2][j] = -dd[c2][j]; } cP[c2][3] = vc[c2][3]; cM[c2][3] = -vc[c2][3]; }
-    for (int v = 0; v < NV; v++) for (int cc = c0; cc < c1; cc++) {
+    for (int v = 0; v < NV + NXV; v++) for (int cc = c0; cc < c1; cc++) {
       double md[3] = {-dd[cc][0], -dd[cc][1], -dd[cc][2]}; Cand tmp[4]; int n;
       n = add_support_cands(pa, v, dd[cc], vc[cc][3], cP, sig, tmp);
       for (int k = 0; k < n && np < MAXC; k++) { CP[np] = tmp[k]; eval_cand(pa, &CP[np], dI, dzI, 1, GP[np], OKP[np]); np++; }
       n = add_support_cands(pb, v, md, -vc[cc][3], cM, sig, tmp);
       for (int k = 0; k < n && nm < MAXC; k++) { CM[nm] = tmp[k]; eval_cand(pb, &CM[nm], dI, dzI, -1, GM[nm], OKM[nm]); nm++; } }
+    if (getenv("T4PD_AVG")) {   // averaged candidates: G is jointly convex in the multipliers, so averages of vertex-specialised candidates can serve all vertices
+      for (int sgn = 1; sgn >= -1; sgn -= 2) { Cand *L = sgn > 0 ? CP : CM; int n0 = sgn > 0 ? np0 : nm0, n1 = sgn > 0 ? np : nm; int cnt = 0; Cand A; memset(&A, 0, sizeof A);
+        for (int a = n0; a < n1; a++) { if (L[a].th[0] + L[a].th[1] + L[a].th[2] + L[a].th[3] + L[a].th[4] <= 0) continue; if (cnt == 0) { A = L[a]; } else {
+            for (int k = 0; k < 5; k++) A.th[k] += L[a].th[k]; for (int h = 0; h < A.nh; h++) { A.mu0[h] += L[a].mu0[h]; for (int i = 0; i < 4; i++) A.M[h][i] += L[a].M[h][i]; } } cnt++; }
+        if (cnt > 1) { for (int k = 0; k < 5; k++) A.th[k] /= cnt; for (int h = 0; h < A.nh; h++) { A.mu0[h] /= cnt; for (int i = 0; i < 4; i++) A.M[h][i] /= cnt; }
+          if (sgn > 0 && np < MAXC) { CP[np] = A; eval_cand(pa, &CP[np], dI, dzI, 1, GP[np], OKP[np]); np++; }
+          if (sgn < 0 && nm < MAXC) { CM[nm] = A; eval_cand(pb, &CM[nm], dI, dzI, -1, GM[nm], OKM[nm]); nm++; } } } }
     for (int a = 0; a < np; a++) for (int b = 0; b < nm; b++) { if (a < np0 && b < nm0) continue; double wst = -INFINITY; int good = 1;
       for (int v = 0; v < NV && good; v++) { if (!OKP[a][v] || !OKM[b][v]) { good = 0; break; }
         for (int c = 0; c < 8; c++) { double val = nextafter(nextafter(GP[a][v][c] + GM[b][v][c], INFINITY) - NB[v][c], INFINITY); if (!isfinite(val)) { good = 0; break; } if (val > wst) wst = val; } }
       if (good && wst < best) { best = wst; ba = a; bb = b; } }
   }
+  { static double JSIG = -1; if (JSIG < 0) { const char *e = getenv("T4PD_JOINT"); JSIG = e ? atof(e) : 0; }
+    if (!(best < -1e-12) && sig <= JSIG && np > 0 && nm > 0) {
+      int a0 = ba >= 0 ? ba : 0, b0 = bb >= 0 ? bb : 0; Cand JA, JB;
+      double jv = joint_opt(pa, pb, &CP[a0], &CM[b0], dd, vc, &JA, &JB); NJOINT++;
+      if (getenv("T4PD_JDBG")) printf("  joint sig %g v0 %.4f %.4f %.4f %.4f start best %.3g -> %.3g\n", sig, v0[0], v0[1], v0[2], v0[3], best, jv);
+      if (np < MAXC && nm < MAXC) { CP[np] = JA; eval_cand(pa, &CP[np], dI, dzI, 1, GP[np], OKP[np]); CM[nm] = JB; eval_cand(pb, &CM[nm], dI, dzI, -1, GM[nm], OKM[nm]);
+        int a = np, b = nm; np++; nm++; double wst = -INFINITY; int good = 1;
+        for (int v = 0; v < NV && good; v++) { if (!OKP[a][v] || !OKM[b][v]) { good = 0; break; }
+          for (int c2 = 0; c2 < 8; c2++) { double val = nextafter(nextafter(GP[a][v][c2] + GM[b][v][c2], INFINITY) - NB[v][c2], INFINITY); if (!isfinite(val)) { good = 0; break; } if (val > wst) wst = val; } }
+        if (good && wst < best) { best = wst; ba = a; bb = b; if (best < -1e-12) NJOINTOK++; } } } }
   if (isfinite(best) && best < -1e-12) { if (best > WORST) WORST = best; NLEAF++;
     if (CERT) { const Cand *A = &CP[ba], *B = &CM[bb];
       fprintf(CERT, "L %d %d %d %a %a %a %a %a %d\n", pa, pb, ax, v0[0], v0[1], v0[2], v0[3], sig, depth);
       for (int s2 = 0; s2 < 2; s2++) { const Cand *C = s2 ? B : A; fprintf(CERT, " C th %a %a %a %a %a d0 %a %a %a %a nh %d", C->th[0], C->th[1], C->th[2], C->th[3], C->th[4], C->d0[0], C->d0[1], C->d0[2], C->dz0, C->nh);
         for (int h = 0; h < C->nh; h++) fprintf(CERT, " | %a %a %a %a %a", C->mu0[h], C->M[h][0], C->M[h][1], C->M[h][2], C->M[h][3]); fprintf(CERT, "\n"); } }
     return 1; }
+  if (getenv("T4PD_DBG") && sig <= MINSIG) {
+    printf("  patch dbg: np %d nm %d  v0 %.5f %.5f %.5f %.5f\n", np, nm, v0[0], v0[1], v0[2], v0[3]);
+    for (int v = 0; v < NV; v++) { double mn = INFINITY; for (int c2 = 0; c2 < 8; c2++) if (NB[v][c2] < mn) mn = NB[v][c2]; printf("   NB v%d min %.6f\n", v, mn); }
+    for (int s2 = 0; s2 < 2; s2++) { int n = s2 ? nm : np; for (int a = 0; a < n; a++) { printf("   %ccand %2d:", s2 ? '-' : '+', a);
+        for (int v = 0; v < NV; v++) { if (!(s2 ? OKM[a][v] : OKP[a][v])) { printf("      X"); continue; } double mx = -INFINITY; for (int c2 = 0; c2 < 8; c2++) { double g = s2 ? GM[a][v][c2] : GP[a][v][c2]; if (g > mx) mx = g; } printf(" %.5f", mx); }
+        printf("\n"); } }
+    exit(3); }
   if (sig <= MINSIG) { NFAIL++; if (VERB) printf("  FAIL pair %d %d ax %d v0 %.5f %.5f %.5f %.5f sig %g best %.3g\n", pa, pb, ax, v0[0], v0[1], v0[2], v0[3], sig, best); return 0; }
   double h = sig / 2; int ok = 1;
   for (int c = 0; c < 8; c++) { double v1[4]; for (int i = 0; i < 4; i++) v1[i] = v0[i]; for (int b2 = 0; b2 < 3; b2++) v1[fr[b2]] += ((c >> b2) & 1) ? h : -h;
@@ -309,7 +407,16 @@ int main(int argc, char **argv) {
   if (npair < 0) { for (int a = 0; a < NP; a++) for (int b = a; b < NP; b++) if (COL[a] == COL[b] && nq < 400) { PA[nq] = a; PB[nq] = b; nq++; } }
   else for (int i = 0; i < npair && i < 400; i++) { if (scanf("%d %d", &PA[i], &PB[i]) != 2) { printf("bad pair\n"); return 1; } nq++; }
   // interior points of every piece at every vertex (double; only used to start the support solver)
-  for (int p = 0; p < NP; p++) for (int v = 0; v < NV; v++) { Body B; make_body(p, v, &B); double x0[4] = {0, 0, 0, 0}; double s = interiorB(&B, x0);
+  { const char *e = getenv("T4PD_EXTRA"); int want = e ? atoi(e) : 0;   // extra candidate configurations (untrusted; never checked)
+    if (want > 0 && NV + 2 <= MAXV) {
+      double cen[6] = {0}, ceo[6] = {0}; for (int v = 0; v < NV; v++) for (int p = 0; p < 6; p++) { cen[p] += SV[v][p] / NV; if (v > 0) ceo[p] += SV[v][p] / (NV - 1); }
+      for (int p = 0; p < 6; p++) { SV[NV][p] = cen[p]; SV[NV + 1][p] = ceo[p]; }
+      NXV = 0; if (setup_vertex(NV)) NXV = 1; if (NXV == 1 && NV > 1 && setup_vertex(NV + 1)) NXV = 2;
+      for (int x = 0; x < NXV; x++) for (int p = 0; p < NP; p++) { PC[p].nh = PC[p].nh; for (int h = 0; h < PC[p].nh; h++) {
+          double mm = 0, kk = 0, mo = 0, ko = 0; for (int v = 0; v < NV; v++) { mm += PC[p].m[v][h] / NV; kk += PC[p].k[v][h] / NV; if (v > 0) { mo += PC[p].m[v][h] / (NV - 1); ko += PC[p].k[v][h] / (NV - 1); } }
+          PC[p].m[NV + x][h] = x == 0 ? mm : mo; PC[p].k[NV + x][h] = x == 0 ? kk : ko; } }
+      printf("extra candidate configurations: %d\n", NXV); } }
+  for (int p = 0; p < NP; p++) for (int v = 0; v < NV + NXV; v++) { Body B; make_body(p, v, &B); double x0[4] = {0, 0, 0, 0}; double s = interiorB(&B, x0);
     HAVEX0[p][v] = s > 1e-9; memcpy(X0[p][v], x0, sizeof x0); if (VERB > 1) printf("piece %d vertex %d interior slack %.3g\n", p, v, s); }
   for (int v = 0; v < NV; v++) printf("vertex %d: r(embedding) %.6f F/4 in [%.9f, %.9f]\n", v, V[v].r, V[v].F.lo / 4, V[v].F.hi / 4);
   { const char *e = getenv("T4PD_R1"); if (e) {   // cone check: vertex 0 is the origin, every other vertex has F/4 <= r1 (so g <= r1)
@@ -341,5 +448,6 @@ int main(int argc, char **argv) {
     if (!ok) { allok = 0; if (!VERB) goto done; } }
 done:
   if (CERT) fclose(CERT);
+  if (NJOINT) printf("joint optimisations %ld, successful %ld\n", NJOINT, NJOINTOK);
   printf("%s  total patches %ld leaves %ld\n", allok ? "ALL OK" : "FAIL", NPATCH, NLEAF);
   return allok ? 0 : 2; }
