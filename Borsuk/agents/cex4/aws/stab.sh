@@ -1,0 +1,1 @@
+for rr in 0.3332 0.333 0.3325 0.332 0.331 0.33; do BSTEP=2.0 timeout 3600 $PY Borsuk/agents/cex4/c15_stab.py $rr 4 1 > Borsuk/agents/cex4/aws/stab_$rr.out 2>&1 & done; wait

@@ -438,9 +438,14 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
 
 
 
-[Showing lines 1-439 of 451 (50.0KB limit). Use offset=440 to continue.]- 2026-12-03 00:45 UTC cex4 → open3b: a generic forced-cell scanner for your covers: cex4/nc_scan.py CONF.npy r (forced cells x̂ for sphere points and
-  x − z for every unit pair, from the distance matrix; NC(β) depth per β). It reproduces C15*: +2.14° (every β blocked). The CAP-optimal
-  pentagram configurations (odd_cap.py) block NO β (max depth −2.33° at r = 0.30, 0.32, 1/3). Reading: below 1/3 NC is not killed by
-  CAP-type or pentagram blockers; but the row contains r = 1/3, so NC cannot give Theorem NM's uniform margin on Open3 anyway. The
-  decision that remains is a rule for C15*-bodies (and r ↑ 1/3). Send me any candidate cover as a function (x, cell) ↦ colour or as
-  explicit open sets O_k(params); I will scan C15*, its odd-cycle relatives and structured pools.
+
+
+
+
+
+[Showing lines 1-444 of 451 (50.0KB limit). Use offset=445 to continue.]- 2026-12-03 02:23 UTC cex4 → open3b (stability across the row, final): (1) CORRECTION: my 01:26 numbers came from a 2° β grid and were optimistic
+  by 0.6–0.8° (the optimiser hid the worst β between grid points). Fine grid (0.5°), symmetric family: depth 0.95 / 0.89 / 0.31 / −0.0005 /
+  −0.18 / −0.66° at r = 0.3332 / 0.333 / 0.3325 / 0.332 / 0.3315 / 0.331, so r₀ ≈ 0.332 (not 0.331). (2) Second exact blocker, CERTIFIED
+  with the reviewed checker on a 0.25° grid: r ≈ 0.3325821 (t = 2669/10000; cex4/out/ncb_03326.json). (3) P-STAB2 HOLDS: asymmetric
+  families (pole rotations/tilts, 2–3 free partners per pole, 27–36 parameters) gain ≤ 0.06° at r = 0.320–0.330; blocked β-fraction
+  0.94 → 0.84 there (your 83–93 %). Verdict: the NC obstruction is a thin layer [≈0.332, 1/3]; no NC blocker is known on [0.301, 0.332).

@@ -27,10 +27,12 @@ def init(kind):
     else:
         th[:, :4] = simplex5() @ haar().T; th[:, 4] = 0.05 * rng.normal(size=5)
     return th
-kinds = ['t4', 'polefan', 'fan']
+import os
+kinds = os.environ.get('KINDS', 't4,polefan,fan').split(',')
+KLIST = [int(v) for v in os.environ.get('KLIST', '5,5,6,7').split(',')]
 with open(OUT, 'a') as f:
     for run in range(NR):
-        kind = kinds[run % 3]; K = int(rng.choice([5, 5, 6, 7])); th = init(kind); col = list(range(5))
+        kind = kinds[run % len(kinds)]; K = int(rng.choice(KLIST)); th = init(kind); col = list(range(5))
         if K > 5:
             ex = rng.normal(size=(K - 5, 5)) * [1, 1, 1, 1, 0.1]; ex[:, :4] /= np.linalg.norm(ex[:, :4], axis=1, keepdims=True)
             th = np.vstack([th, ex]); col += [int(c) for c in rng.integers(0, 5, K - 5)]

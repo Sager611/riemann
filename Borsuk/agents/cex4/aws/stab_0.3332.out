@@ -1,0 +1,5 @@
+start 0: min_β max_i depth = 1.6781 deg  params(deg) [ 29.773   0.22   28.065 175.882]
+start 1: min_β max_i depth = 1.7128 deg  params(deg) [ 27.847   2.941  29.808 179.654]
+start 2: min_β max_i depth = 1.4979 deg  params(deg) [ 29.353   1.285  29.446 179.054]
+start 3: min_β max_i depth = 1.7052 deg  params(deg) [ 29.804   0.354  27.834 177.248]
+BEST r 0.33320 : 1.7128 deg  (lens radius 29.980 deg)

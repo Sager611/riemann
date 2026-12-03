@@ -44,18 +44,31 @@ HEADLINES
    s = √(1 − 1/(3r)) (0.214 at 0.36, 0.2369 at 0.3689, 1/4 at 3/8 ⇒ only the unit regular tetrahedron); for m = 5 the analogue holds
    only above 3/8. Above 1/3 Open4 has no degenerations; the short-edge vertex (weights 2r − 1/2, 1 − 2r) nearly attains the bound.
 
+FOR AGENT t4dep (configuration-dependent T4 rules = fixed rules per configuration): every fixed rule is a band colouring of the outer
+body (proved, m4_structure §H). Certified ceilings for fixed rules: ≤ 2.108 % at the near-degenerate configuration r = 1/3 (Θ1; fourth
+weight 0.0099 — by continuity, configurations just above 1/3 near the degeneration allow only ≈ 2 %; L12 gives the weight floor
+s/(1+s), s = √(1 − 1/(3r))); < 3.001 % at the regular crux4 configuration (band 0.97, 2,200 points; also on the circumsphere alone,
+2,482 points). Re-usable: band4.py (band CEGAR: decides "some fixed rule has margin ≥ 1 − T at this configuration" on samples),
+cert4.py / cert4_check.py (exact certificates), CEILINGS.md.
 FOR AGENT ub38 (1/3 < r ≤ 3/8): ub_exact/README.md, top section — exact Open4 sets above 1/3 with fresh E1/E(0.99)/E(0.97), the E1
 profile, anatomy and E1 split (stars vs non-star pairs), the per-contact star bound, L12, and the aligned-measure negative.
 FOR AGENT ub: the same files (all re-checked by ubx_check.py, R2 ∈ [3/10, 369/1000)); certified obstruction sets cert/um_*.json.
 
 RUNNING (AWS) + PREDICTIONS
+- DONE 2026-12-03 02:06 UTC: FAMILY RE-CHECK — prediction HELD: 1,000-try searches block both "unblocked" CEGAR families (crux4 |F| = 8:
+  t = −0.025; short-edge 0.365 |F| = 7: t = −0.028). Finite families of ≤ 11 fans are blockable at every configuration tested.
+- (2026-12-03 02:06 UTC) REST SIZE vs FAMILY SIZE: famblock CEGAR with saved blocking sets (short-edge 0.368, crux4; 8 rounds, 300 tries), exact
+  seeds (famseed.py) at |F| = 2, 5, 8, grown by ub4x (KEEPFIRST keeps the blocking pairs) ⇒ union-bound rest E1 for the hybrid
+  "family first, Haar fan on the rest". PREDICTION: rest E1 decreases with |F| (≤ 0.45 at |F| = 8 at the top). Decision: whether a
+  modest family plus the union bound gains room over the pole-fan hybrid (×1.66). STOP: runs end.
 - DONE 2026-12-03 00:52 UTC: HYBRID RULE TEST — prediction HELD: sets defeating both pole fans (36 exact sets grown from exact witness quadruples,
   6 configurations) have fresh E1 ≤ 0.601 (short-edge 0.365: 0.528; 0.368: 0.601; 0.3689: 0.601; regular 0.36: 0.589; regular 0.35:
   0.444; random shape 0.367: 0.581) vs plain maxima ≈ 0.69–0.79 (polar stars): the hybrid needs UB only with room ≥ ×1.66.
 - (2026-12-03 00:52 UTC) FINITE-FAMILY CEGAR (famblock.py; set-dependent rule = first fan of a finite family F that splits X; F starts with the two
   pole fans; continuous SLSQP adversary seeks one unit pair per fan in one cell, all mutually ≤ 1; each blocking set is answered by
   its best central fan). Local pilot at short-edge 0.365, 60 tries/round: blocked at |F| = 2, 3, 4, 5; at |F| = 6 no blocking set
-  (best attempt needs cross distance² 1.0013 — marginal). AWS: 400 tries/round, up to 25 rounds, configurations short-edge 0.365
+  (best attempt needs cross distance² 1.0013 — marginal; an artefact of 60 tries: with 400 tries/round the AWS chains block
+  |F| = 7 (short-edge 0.365, crux4), 8 (regular 0.36), 9 (near-degenerate) by 01:08 UTC, min t −0.01 … −0.07). AWS: 400 tries/round, up to 25 rounds, configurations short-edge 0.365
   (2 seeds), 0.3689, regular 0.36, crux4 (r = 1/3), near-degenerate. PREDICTION: every chain stops (no blocking set in 400 tries)
   at |F| ≤ 12. Decision: if yes, "finite family + selection" is a concrete certifiable set-dependent rule (per-configuration
   certificates à la dr5/t4dep; margin version next); if the adversary still blocks |F| = 20, the route is dead at this resolution

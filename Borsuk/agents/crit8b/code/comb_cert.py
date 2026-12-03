@@ -29,14 +29,20 @@ for i, e in enumerate(E):
     c = colour(N, E[:i] + E[i + 1:], 9)
     if c is None: raise SystemExit('edge %s not critical' % (e,))
     cols9['%d,%d' % e] = c
-GM = nx.algorithms.isomorphism.GraphMatcher(G, G)
-aut = 0; orbit0 = set()
-for m in GM.isomorphisms_iter():
-    aut += 1
-    if aut > 10 ** 7: break
-# vertex orbits via automorphisms found (twin classes + base symmetry); cheap alternative: Weisfeiler-Lehman colour classes
-wl = nx.weisfeiler_lehman_graph_hash(G)
+# |Aut(H)| = prod(|twin class|!) * |Aut of the quotient graph with class sizes as vertex colours| (closed-neighbourhood twins)
+from math import factorial
+cls = {}
+for v in range(N): cls.setdefault(frozenset(G[v]) | {v}, []).append(v)
+classes = list(cls.values()); cid = {v: i for i, c in enumerate(classes) for v in c}
+Q = nx.Graph(); Q.add_nodes_from((i, {'s': len(c)}) for i, c in enumerate(classes))
+Q.add_edges_from({tuple(sorted((cid[a], cid[b]))) for a, b in E if cid[a] != cid[b]})
+GMq = nx.algorithms.isomorphism.GraphMatcher(Q, Q, node_match=lambda x, y: x['s'] == y['s'])
+autq = sum(1 for _ in GMq.isomorphisms_iter())
+aut = autq
+for c in classes: aut *= factorial(len(c))
+orbits_q = len({frozenset(m[i] for m in GMq.isomorphisms_iter()) for i in range(len(classes))})
 deg = sorted(set(d for _, d in G.degree()))
 json.dump({'graph': rec.get('name'), 'N': N, 'E': len(E), 'alpha': alpha_nx, 'omega': omega_nx, 'degrees': deg,
-           'colouring10': col10, 'colourings9_minus_edge': cols9, 'aut_order': aut}, open(OUT, 'w'))
-print(json.dumps({'N': N, 'E': len(E), 'alpha': alpha_nx, 'omega': omega_nx, 'degrees': deg, 'col10': col10 is not None, 'critical_edges': len(cols9), 'aut_order': aut}))
+           'colouring10': col10, 'colourings9_minus_edge': cols9, 'aut_order': aut, 'twin_class_sizes': sorted(len(c) for c in classes),
+           'quotient_aut': autq, 'quotient_vertex_orbits': orbits_q}, open(OUT, 'w'))
+print(json.dumps({'N': N, 'E': len(E), 'alpha': alpha_nx, 'omega': omega_nx, 'degrees': deg, 'col10': col10 is not None, 'critical_edges': len(cols9), 'aut_order': aut, 'twin_classes': sorted(len(c) for c in classes), 'quotient_aut': autq, 'quotient_orbits': orbits_q}))

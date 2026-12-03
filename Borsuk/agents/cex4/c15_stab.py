@@ -28,7 +28,8 @@ def pn(V5, k, Uu):
         if oth: ok &= (Rr @ G[oth].T <= 1e-10).all(1)
         best[ok] = np.linalg.norm(Pr[ok], axis=1); done |= ok
     return best
-FR = [frame(b) for b in np.radians(np.arange(0, 120, 1.0))]   # 3-fold symmetry: β in [0, 120) suffices
+STEP = float(__import__('os').environ.get('BSTEP', '2.0'))
+FR = [frame(b) for b in np.radians(np.arange(0, 120, STEP))]   # 3-fold symmetry: β in [0, 120) suffices
 # lens frame at pole 0: radial b̂_0, in-Π tangent t0, and W directions e1, e2
 t0 = np.array([0, 0, -np.sin(0.0), np.cos(0.0)]); e1 = np.array([1.0, 0, 0, 0]); e2 = np.array([0, 1.0, 0, 0])
 def wvec(pol, az):
@@ -61,9 +62,9 @@ bestv = (-1e9, None)
 for st in range(NST):
     x0 = np.array(tg) + (rng.normal(size=4) * np.radians([1, 3, 1, 3]) if st else 0)
     x0[0] = min(x0[0], np.radians(thL)); x0[2] = min(x0[2], np.radians(thL))
-    res = minimize(lambda p: -score(p), x0, method='Nelder-Mead', options={'maxiter': 400, 'xatol': 1e-6, 'fatol': 1e-6})
+    res = minimize(lambda p: -score(p), x0, method='Nelder-Mead', options={'maxiter': 300, 'xatol': 1e-6, 'fatol': 1e-6})
     v = -res.fun
     if v > bestv[0]: bestv = (v, res.x)
     print('start %d: min_β max_i depth = %.4f deg  params(deg) %s' % (st, v, np.round(np.degrees(res.x), 3)), flush=True)
 print('BEST r %.5f : %.4f deg  (lens radius %.3f deg)' % (r_, bestv[0], thL))
-np.save('/tmp/c15_stab_%s.npy' % r_, build(bestv[1])[0])
+np.save('Borsuk/agents/cex4/out/c15_stab_%s.npy' % r_, build(bestv[1])[0])

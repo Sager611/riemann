@@ -17,15 +17,17 @@ t = (Ga @ T.T).T; n = np.array([0, 0, 0, 1.0])
 def pole(s): return np.vstack([s * n, np.hstack([np.sqrt(15) / 4 * t, -s / 4 * np.ones((4, 1))])])
 s5 = np.sqrt(5); V5 = np.vstack([s5 / 2 * np.eye(4) + (1 - s5) / 8, -0.5 * np.ones((1, 4))]); V5 /= np.linalg.norm(V5, axis=1, keepdims=True)
 F = [pole(1), pole(-1)]
+import os
+if os.environ.get('FAMILY_JSON'): F = [np.array(V) for V in json.load(open(os.environ['FAMILY_JSON']))['family']]
 def block(F, X0=None):
     N = len(F); NP = 2 * N; best = (np.inf, None)
     def pt(z, i): return z[4 * i:4 * i + 4]
     for tr in range(TRIES):
         ks = rng.integers(0, 5, N)
         cs = []
-        for i in range(NP):
-            cs.append({'type': 'ineq', 'fun': (lambda z, i=i: r - (pt(z, i) ** 2).sum())})
-            for p in P: cs.append({'type': 'ineq', 'fun': (lambda z, i=i, p=p: 1 - ((pt(z, i) - p) ** 2).sum())})
+        for i in range(NP):        # slack 2e-4 so that blocking sets can be made exact (points strictly inside)
+            cs.append({'type': 'ineq', 'fun': (lambda z, i=i: r * (1 - 2e-4) - (pt(z, i) ** 2).sum())})
+            for p in P: cs.append({'type': 'ineq', 'fun': (lambda z, i=i, p=p: 1 - 2e-4 - ((pt(z, i) - p) ** 2).sum())})
         for f in range(N):
             V = F[f]; k = ks[f]
             for i in (2 * f, 2 * f + 1):
@@ -63,5 +65,7 @@ for rd in range(ROUNDS):
     rec = {'round': rd, 'family': len(F), 'min_t': None if Xn is None else round(float(tval), 4)}
     if Xn is None or tval > 0:
         rec['verdict'] = 'no blocking set found (min t > 0)'; log.append(rec); print(json.dumps(rec), flush=True); break
-    X = Xn; Xall = np.vstack([P, X]); V, v = best_fan(Xall); rec['best_fan_value'] = round(v, 4); F.append(V); log.append(rec); print(json.dumps(rec), flush=True)
+    X = Xn; Xall = np.vstack([P, X]); V, v = best_fan(Xall); rec['best_fan_value'] = round(v, 4); rec['blocking_set'] = X.tolist(); rec['family_before'] = len(F)
+    F.append(V); log.append(rec); print(json.dumps({k: rec[k] for k in rec if k != 'blocking_set'}), flush=True)
+    json.dump({'body': sys.argv[1], 'r': r, 'log': log, 'family': [V.tolist() for V in F]}, open(OUT, 'w'))
 json.dump({'body': sys.argv[1], 'r': r, 'log': log, 'family': [V.tolist() for V in F]}, open(OUT, 'w'))

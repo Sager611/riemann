@@ -1,0 +1,13 @@
+== Thu Dec  3 02:15:21 UTC 2026 final verification run (agent crit8b)
+-- comb_verify (chi, alpha, omega, 10-criticality of H)
+{"VERDICT": "VERIFIED", "N": 37, "E": 245, "alpha": 4, "omega": 6, "chi_lower": 10, "chi_upper": 10, "edge_critical": true, "note": "chi >= ceil(N/alpha) = 10, 10-colouring explicit, every H - e 9-coloured"}
+-- rv_verify (RV_8 integer certificate)
+{"VERDICT": "RV_8 holds (exact)", "N": 37, "edges": 245, "max_edge_cos_sq_neg": "-16899784979903933962009/1000001318190401230875144", "bound": "-1/64"}
+-- p13_verify (Theorem P13, G13-specific verifier)
+{"VERDICT": "P13 CERTIFIED", "LAMBDA": "169/42", "mu_rows": 162, "nu_rows": 4, "pi": 0, "floor_bounds": {"3": 12, "8": 32, "9": 36, "10": 40, "12": 48, "41": 164, "42": 169}, "max_subset_size_used": 13}
+-- orth_verify c7
+{"VERDICT": "CERTIFIED", "graph": "C7", "aut": 14, "LAMBDA": "3", "float": 3.0}
+-- orth_verify g13
+{"VERDICT": "CERTIFIED", "graph": "g13", "aut": 52, "LAMBDA": "169/42", "float": 4.023809523809524}
+-- orth_verify clebsch
+{"VERDICT": "CERTIFIED", "graph": "clebsch", "aut": 1920, "LAMBDA": "5", "float": 5.0}

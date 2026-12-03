@@ -1,0 +1,10 @@
+vertex 0: r(embedding) 0.375000 F/4 in [0.375000000, 0.375000000]
+vertex 1: r(embedding) 0.362500 F/4 in [0.362500000, 0.362500000]
+vertex 2: r(embedding) 0.362500 F/4 in [0.362500000, 0.362500000]
+vertex 3: r(embedding) 0.362500 F/4 in [0.362500000, 0.362500000]
+vertex 4: r(embedding) 0.362500 F/4 in [0.362500000, 0.362500000]
+vertex 5: r(embedding) 0.362500 F/4 in [0.362500000, 0.362500000]
+vertex 6: r(embedding) 0.362500 F/4 in [0.362500000, 0.362500000]
+cone check r1 = 0.36249999999999999: ok
+pair 0 0 face ax 0 sg +1: FAIL, patches 163, fails 1, worst -9.49934e-05
+FAIL  total patches 163 leaves 140

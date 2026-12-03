@@ -1,0 +1,1 @@
+bash Borsuk/agents/t4dep/aws_band.sh 0.365 band0365

@@ -1,16 +1,18 @@
 # NORMAL.md — a contact-anchored NORMAL-space colouring for the crux (open3b, after review 2013 START 1; started 2026-12-02 21:02 UTC)
 
-**Summary (2026-12-03 00:10 UTC). CONJECTURE NC IS FALSE — PROVED by a three-line argument (Lemma CAP60, N9):** any cover whose colours 1, 2, 3
-contain the open contact caps of radius > 60° fails on every crux body containing C15* (the crown directions of each pole have their
-antipodes in all three caps, so the three mutually diametral poles must share the two remaining colours).  Numerically even more holds
-(N9, 'C15* blocks NC(β) for EVERY β' with ANY cap radius) — every crux body containing the 15-point set
-C15* has, for each β, a pole whose normal cone (it contains the witnessed directions ŷ_i, three crown directions, two pole directions)
-fits no O_k(β); min over β of the misfit depth = 2.04° (two independent implementations, 0.1° grid, depth 1-Lipschitz in β).  The
-earlier 'C15* fits 70/72 β' (N2/N3) was a SAMPLING ARTEFACT: 120 random samples per cell miss the thin misfit regions around the
-cell VERTICES (the partner directions); every β-count and margin in N2–N7 is therefore only an upper bound on fitting and is VOID as
-evidence.  The one-parameter contact-anchored simplex family is the whole family allowed by Prop. NC's anchoring (PROVED below), so
-normal4's NC cover with a body-dependent rotation cannot settle Open3.
-Earlier summary (now void): a colouring of NORMAL CONES via NC(β); reduction NC ⇒ Open3 (still PROVED, now vacuous).
+**RESULT (2026-12-03 01:17 UTC) — decision of review 0012: compatible normal cones DO forbid every β; the NC route to Open3 is dead.**
+- Lemma CAP60 (PROVED, reviewed; N9): if O_1, O_2, O_3 are antipodal-free and contain the open contact caps of radius > 60° (NC: 65.9°)
+  and O_4, O_5 are antipodal-free, no crux body ⊇ C15* has all cells fitting — pigeonhole on the three mutually diametral Π-poles.
+- Certificate N10 (CERTIFIED, interval arithmetic, reviewed and repaired): for EVERY anchored frame frame(α, β), α ∈ [−30°, 30°], every
+  β, every cap radius <= 90° − ε* and every ε <= ε*, some pole of C15* has a witnessed normal direction at distance > ε* from T_k and
+  outside the k-th cap, for each k — a transversal forbidden-arc argument (c15_arcs.py, 1° × 1° boxes).
+- Crux bodies containing C15* exist (completion of C15* ∪ B̄(0, 1 − R) lies in B̄(0, R)).
+- Row: below 1/3 no three points are mutually at distance 1 (PROVED), so CAP60 has no analogue; the natural pole blockers cover only
+  83–93 % of β at r = 0.32–0.33 (NUMERICAL).  NC may hold on parts of the open row, but cannot settle Open3 (r = 1/3 belongs to it).
+- WITHDRAWN: every 'fits' count and margin of N2–N8 (random samples of cells miss the thin misfit regions at the partner-direction
+  vertices; detected misfits were sound, 'no misfit' claims were not).  Lesson: test normal-space rules on EXACT witnessed directions.
+- Kept: F-cap, F-depth, F-shell, F-full, F-inv (reviewed); Lemma LI (unreviewed); Theorem INV certificate partial (γ ∈ [60°, 180°]
+  certified, [0°, 60°] incomplete; side fact).
 
 Labels: PROVED, NUMERICAL.  Inputs (all PROVED, reviewed): crux SR (a constant-width body splits iff the closure V̄ of its singular set
 does), FS (finite V: iff the diameter graph is 5-colourable), normal4 Theorem NM (a margin-free splitting of EVERY body of a compact row
@@ -29,11 +31,11 @@ margin is the least angle ∠(u, −w) over same-coloured cells.  Not a position
 - **N1 (2026-12-02 21:02 UTC) K_E1** (normal4's rotated-Reuleaux crux body: p_1's 30°-cap cell + a 2-sphere of 60° star arcs — the body version of the
   contact star, which is EXTREMAL for position-space UB, E_1 ≈ 0.40): e1_nc.py, 600 arcs × 31 points: every arc fits NC(0); K_E1 is
   Π-rotation invariant, so it fits NC(β) for EVERY β.  Decision: the contact star is no obstruction in normal space → continue with NC.
-- **N2 (2026-12-02 21:02 UTC) certified T* sets and the 435-point Lemma X set, pessimistic cells** (nc_test.py, 120 samples per cell + LDP point,
+- [WITHDRAWN: sampled cells] **N2 (2026-12-02 21:02 UTC) certified T* sets and the 435-point Lemma X set, pessimistic cells** (nc_test.py, 120 samples per cell + LDP point,
   72 values of β; approximate containment): β with no misfit cell: tstar15 66/72, C15* 70/72, tstar_s10 64/72, tstar_r333 70/72,
   **lemmaX435 72/72** (the TRI2-killer fits at every β).  Decision: NC survives the R079 obstruction and the T* sets → next: (N3) all
   saturated / adversarial sets, (N4) exact containment + normal margins, (N5) an adversary building fat misfit cells for every β.
-- **N3 (2026-12-02 21:22 UTC) normal4's adversarial and saturated sets + my position-space UB adversaries** (nc_test.py; 'margin' = 2 × the least
+- [WITHDRAWN: sampled cells] **N3 (2026-12-02 21:22 UTC) normal4's adversarial and saturated sets + my position-space UB adversaries** (nc_test.py; 'margin' = 2 × the least
   cell slack at the best β, a lower bound for the normal margin of the NC colouring because N_{ε*−σ}(T_k) ∪ cap(p̂_k, 65.9° − σ) is
   2σ-separated; sampled cells, so approximate):
 
@@ -52,19 +54,19 @@ margin is the least angle ∠(u, −w) over same-coloured cells.  Not a position
   saturations: 70–71/72 good β, margin ≥ 18°); NFR needs only saturated sets, NM only bodies.  The sets that are HARDEST for the
   position-space union bound (E up to 0.40) are EASY here (all β good, margins 33–41°).  Decision: NC is a genuinely different attack;
   go to the cell classes and the adversary.
-- **N4 (2026-12-02 21:22 UTC) which cells can misfit** (nc_cells.py, nc_lens.py; ŷ in the circumsphere part of Ω₃ farther than 35.9° from every contact,
+- [WITHDRAWN: sampled cells] **N4 (2026-12-02 21:22 UTC) which cells can misfit** (nc_cells.py, nc_lens.py; ŷ in the circumsphere part of Ω₃ farther than 35.9° from every contact,
   600 positions × 72 β): full 30°-caps misfit 18.5 % of (ŷ, β), 60° arcs (cap diameters) 1.6 %, 48° arcs 0 % (as Prop. NC predicts);
   none misfits every β (worst: 47 % / 32 % of β).  Crux LENSES L(y) = {u : y − u ∈ Ω₃} (the largest cell y can have in any crux body),
   1,500 points with |y| >= 0.5: misfit 3.3 % of (y, β); none for every β; misfit-capable points have |y| >= 0.557 and lie >= 37.9° from
   every contact.  Decision: only near-spherical points far from the contacts matter; a body must place several big cells to block all β.
-- **N5 (2026-12-02 21:22 UTC) adversaries for NC** (falsify first): (a) greedy 'lens stars' (y plus a dense sample of its whole partner set, i.e. the
+- [WITHDRAWN: sampled cells] **N5 (2026-12-02 21:22 UTC) adversaries for NC** (falsify first): (a) greedy 'lens stars' (y plus a dense sample of its whole partner set, i.e. the
   maximal cell): ONE fits (blocks 25 of 72 β), no second compatible one (nc_adv.py); (b) small witnesses (y + two partners, cell ⊇ their
   hull + ŷ): each blocks <= 4 % of β, greedy packs 4 compatible units = 9.7 % (nc_adv2.py); compatible unit pairs cluster at blocked-β
   centres 0–30° and 90–150° apart (the 3-fold contact symmetry); (c) the Π-pole mechanism that blocked the POSITION-space Π-rotation
   family (three 120°-rotated copies): for the 12 most misfit-capable y, the three copies are compatible only after pruning their partner
   sets, and then each blocks 0 % of β (nc_tri.py, hull-sampled cells).  Decision: no blocking configuration found; NC stays the candidate.
 
-- **N5d (2026-12-02 21:35 UTC) Π-poles** (nc_poles.py; y = (0, s e(φ)) with s = R, 0.56, 0.54; cell = hull of 150 lens directions + ŷ; greedy pruning
+- [WITHDRAWN: sampled cells] **N5d (2026-12-02 21:35 UTC) Π-poles** (nc_poles.py; y = (0, s e(φ)) with s = R, 0.56, 0.54; cell = hull of 150 lens directions + ŷ; greedy pruning
   of partner directions until the configuration has diameter <= 1): one pole blocks 31–33 % of β; two poles 120° apart: <= 32 % together
   (one loses its blocking); three poles at 0/120/240: 0 %; poles 180° or 90° apart are > 1 apart.  The mechanism that blocks the
   position-space Π-rotation family dies in normal space.  Decision: the remaining threat is a single body with several big cells at
@@ -76,13 +78,13 @@ margin is the least angle ∠(u, −w) over same-coloured cells.  Not a position
   diameter > 1.)  Candidate THEOREM INV: every Π-invariant crux body (= Π-rotation of an s-symmetric 3D constant-width profile, e.g.
   K_E1) fits NC(β) for every β, hence splits.  Status NUMERICAL; a certificate is a 4–6-parameter branch and bound.
 
-- **N7 (2026-12-02 22:24 UTC) the row r < 1/3, non-equilateral triangles** (nc_test_row.py: the NC frame of the best-matching equilateral triangle,
+- [WITHDRAWN: sampled cells] **N7 (2026-12-02 22:24 UTC) the row r < 1/3, non-equilateral triangles** (nc_test_row.py: the NC frame of the best-matching equilateral triangle,
   contact caps around the ACTUAL contacts with radius 180° − ε* − D_k, D_k = max angle from p̂_k to T_k — antipodal-free by Prop. NC's
   argument; here D_k = 90° and the caps stay 65.9°): my iso row sets r = 0.33 (520 pts), 0.325 (613), 0.32 (591): 36/36 β without misfit,
   margin bounds 28–34°; cex4's cb_r032iso_a, cb_r030iso_a: 35/36 and 36/36, margins 30–33°.  Decision: the NC rule transfers to the
   row without change; Conjecture NC can be stated for every (r, triangle) of Open3.
 
-- **N8 (2026-12-02 22:27 UTC) partial orbits kill misfits** (nc_arc.py): 150 misfit-capable y with |b| <= 1/2 (115 misfit some β with their
+- [WITHDRAWN: sampled cells] **N8 (2026-12-02 22:27 UTC) partial orbits kill misfits** (nc_arc.py): 150 misfit-capable y with |b| <= 1/2 (115 misfit some β with their
   full lens); adding the rotated copies R_φ y, φ ∈ [−30°, 30°] (every 5°), as compatibility constraints on y's partners: 0/150 misfit;
   same for every longer arc.  Explanation = Lemma LI below.  Decision: in the proof programme the non-pole mechanism should be attacked
   through local (not global) Π-symmetry; misfits need points where the body is NOT locally Π-symmetric, or Π-poles with |b| > 1/2.
@@ -112,6 +114,15 @@ margin is the least angle ∠(u, −w) over same-coloured cells.  Not a position
 - Fact (corrected after review, 2026-12-03 00:21 UTC): Prop. NC's anchoring (⟨p̂_k, V_j⟩ <= 0 for j != k, so D_k <= 90°) forces V_4, V_5 ∈ Π (Σ p̂_k = 0)
   but NOT W-parts along p̂_k: rotating the three W-parts by α (|α| <= 30°) keeps it (reviewer).  The anchored family is the
   2-parameter sym_fan.frame(α, β); CAP60 kills all of it at once, the numerical depth was checked at |α| <= 30°.
+
+- **N10 (2026-12-03 01:16 UTC) CERTIFIED transversal (forbidden-arc) argument — the whole anchored family is dead for every cap radius**
+  (c15_arcs.py, mpmath interval arithmetic; reviewer GAPS fixed: outward-rounded radians from exact degree endpoints, conservative cap
+  threshold, exact tiling checks; AWS run arcs30b).  For every box [α0, α0 + 1°] × [β0, β0 + 1°], α ∈ [−30°, 30°], the code exhibits, for
+  each colour k, a witness u ∈ W_0 (pole 0's witnessed directions) and a dual-cone vector n = Σ_j λ_j (V_k − V_j), λ >= 0, with
+  max_box <n(α, β), u> + |n|/√6 < 0, i.e. d(u, T_k(α, β)) > ε*; every witness has <u, p̂_k> <= 1/4 < sin ε*, so it also avoids every cap of
+  radius <= 90° − ε*.  Pole 0 is certified on 124 of the 360 β-boxes for every α-box; the three 120°-shifted copies cover all 360.
+  Hence: for every α ∈ [−30°, 30°], every β, every ε <= ε* and every cap radius ρ <= 90° − ε*, every crux body ⊇ C15* has a pole whose
+  normal cone fits no O_k.  With CAP60 (ρ > 60°) this is a second, cap-independent proof.  Status: CERTIFIED (interval arithmetic).
 
 ## Proved facts used (elementary; fresh reviewer 2026-12-02 21:37 UTC: R, F-full, F-inv valid; F-depth, F-shell repaired as below)
 - F-cap (Prop. NC, normal4): cells of circumradius < ε* fit (the T_j of the circumcentre); cells inside cap(p̂_k, 65.9°) fit.

@@ -16,3 +16,6 @@ here on which the rule's partition has a part with a pair ≥ T (exact distance)
 
 Normal-space harness: nc_scan.py CONF.npy r (forced cells, NC(β) depth per β); normal_conflict.py (forced-cell conflict graph, χ).
 Harness: give the rule as a function X ↦ labels; check every same-label pair with exact arithmetic (Fractions / a + b√3 as in x_check.py).
+
+- NC21_0.33327 (cex4, 2026-12-03 01:58 UTC; CERTIFIED, reviewed): 21 points in Q(√3) at r = (3361/5822)² ≈ 0.3332672 — contacts, poles R b̂_i, 9 crowns, 6 pole partners z_i± (rational unit w_±, Π-rotated) — blocks NC(β) for every β (cert_nc_below.py, 2° grid + Lipschitz). Files: out/ncb33327.json (exact), out/ncb33327_X.npy; nc_below.md. Use: any rule claimed below 1/3 must survive it.
+- NC21_0.33258 (cex4, 2026-12-03 02:23 UTC; CERTIFIED, same reviewed checker): as NC21_0.33327 with t = 2669/10000, r ≈ 0.3325821; every β blocked (0.25° grid + Lipschitz). Files: out/ncb_03326.json, out/ncb_03326_X.npy.

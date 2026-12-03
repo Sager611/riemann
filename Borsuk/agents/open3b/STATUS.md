@@ -1,11 +1,24 @@
 WORKING
-2026-12-03 00:36 UTC (date -u)
+2026-12-03 02:06 UTC (date -u)
 TASK (orchestrator, review 2013 START 1; review 0012 START 1): an X-dependent colouring that need not be a central fan, from the
 singular-set reduction (SR/FS, normal4 NM/NFR, FPN*/FF*); decision of review 0012: can compatible normal cones forbid every β of NC(β)?
-  ANSWER: YES (PROVED, CAP60).  Candidate rule NC(β) (normal4 Prop. NC, colour normal cones by contact-anchored simplex sets) is DEAD at
+  ANSWER (one page: NC_BARRIER.md): YES (PROVED, CAP60; and CERTIFIED by a transversal forbidden-arc certificate covering every anchored frame, every cap
+  radius and every β — c15_arcs.py, NORMAL.md N10).  Candidate rule NC(β) (normal4 Prop. NC, colour normal cones by contact-anchored simplex sets) is DEAD at
   r = 1/3: C15* blocks every β and every anchored frame.  My N2–N7 'fits every hard set' figures were sampling artefacts (withdrawn).
-  Kept facts (NORMAL.md): F-shell, F-depth, F-full, F-inv, Lemma LI (to review); Theorem INV (Π-invariant bodies fit NC; certificate
-  cert_inv4.py on AWS, γ in [40°, 180°] certified, [0°, 40°] at 99.9 % of the volume) — now a side fact.
+  Kept facts (NORMAL.md): F-shell, F-depth, F-full, F-inv, Lemma LI (to review); Theorem INV (Π-invariant bodies fit NC; INV.md)
+  certified for γ ∈ [60°, 180°] only, [0°, 60°] stalled (slack ≈ 1.4°, crude bound) and stopped — side fact.
+  GOAL REVIEW (2026-12-03 02:06 UTC, reviewer): INCOMPLETE — gap 1 = a rule with one T* < 1 for all finite admissible X at r = 1/3 (proof);
+  gap 2 = an exact admissible X at r = 1/3 with non-5-colourable diameter graph.  Gap 2: OBSTRUCTION.md (reviewer SOUND): ω(G(X)) <= 3,
+  triangles are great triangles at 1/3, triangle-free below; the CAP60 pigeonhole does not transfer to position colourings; no new
+  mechanism, so no sweep.  Gap 1: no proved step in reach with the known methods (central/normal frames = per-body existence problem;
+  NC dead; FPN* fixed colouring undecided).  Both gaps are the open problem itself.
+  NEXT (proposal for the orchestrator): the assigned decision is answered with proof + certificate.  No further non-fan rule is in
+  sight (OPEN below); open3b can take a new decision (e.g. the aligned fixed-colouring route FPN*/Lemma B* of normal4, or exact
+  witnessed-cell tests of any new rule), or be stopped.
+OUTCOME P-ADAPT (2026-12-03 01:08 UTC): HOLDS — adversary re-optimised against contact-adapted frames: fresh E_0.999 <= 0.178 (6 runs: 0.090–0.178);
+  contact star 0.377 → 0.091; room ×5.6 vs ×2.6 (NUMERICAL).  NOT a reopening trigger: under adaptation the remaining E is
+  dominated by pairs with an INTERIOR point (0.14–0.17 of 0.17) — the off-sphere stratum where no capacity is known — so it supplies
+  neither trigger clause (arc-family union bound, off-sphere capacity); ADAPT.md.  (For the LEDGER owner line: done, negative.)
 PREDICTION P-ADAPT (written 2026-12-03 00:36 UTC, before the AWS runs; decision: is there a reopening trigger for the parked UB(1) route at r = 1/3?):
   restricting central fans to CONTACT-ADAPTED frames (the three contact directions in three distinct cells, each cell staying < 118° from
   its contact, 36.9 % of Haar) never captures a pair involving a contact (PROVED: such pairs make >= 120° at the centre) and cuts the
@@ -58,13 +71,18 @@ OUTCOMES 2026-12-02 18:57 UTC: P-FREE HOLDS (contact-free adversary: r 1/3: 0.21
 PREDICTIONS (written before runs): P-M half-wrong; P-CAP void; P-UB holds; P-SYM holds except alpha = 0 at T 0.99999 (E 1.09);
   P-SYMBLK failed (stop trigger fired); P-STAR holds; P-SAT holds; P-ROWISO: iso values lower than equilateral (0.07-0.085 at
   r = 0.33, outside the predicted ±0.05, trigger not fired); P-CAPSYM: M = 36, 48 blocked as predicted, M = 60, 72 pending.
-OPEN (what would finish Open3): a proof of UB(1) (or of the weaker 'some central fan has no closed cell holding a diametral pair')
-  for all compact admissible X along the row.  Extremal structures to beat: the contact star (0.2025 + internal pairs) and spread
-  3-parameter families of near-diametral shell pairs.  Explicit δ in Theorem E is also open.
-Suggested NOGO lines: (1) 'Finite central-fan families: blockable up to 48 members (Π-rotations) / 20 (random) at T 0.999; FF
-  certificates need box sizes ~1e-3 (CERT.md)'; (2) 'Rows of Open3 are not related by monotone transport; UB(1) must hold at every
-  (r, triangle) (ROW.md §3)'.  Suggested TREE line for P6/Open3: 'Open3 ⟸ UB(1) on the row (PROVED); UB(1) proved at r = 0.3,
-  numerically E <= 0.39 at r = 1/3 (open3b)'.
+OPEN (2026-12-03 01:19 UTC; what would finish Open3): an X-dependent rule with a PROOF of a uniform margin at r = 1/3 — none known.  Status of the
+  candidates: central fans with a body-dependent frame (UB(1)): numerically room ×2.6 (×5.6 on contact-adapted frames, ADAPT.md),
+  rigorous route parked (method losses ×10–25); normal-space contact-anchored covers NC: dead (CAP60 + N10); normal-space general frames
+  (normal4's U-rule): parked, numerically no better than fans on the contact star (P_good 0.60 vs 0.62–0.80); fixed contact-dependent
+  fans: fail just above r = 0.3 (ADAPT.md side check).  Any successful rule must, on C15*-bodies, give some pole a contact's colour and
+  separate that contact from the pole's crown (BARRIERS (B), CAP60).
+Suggested NOGO lines: (1) 'Contact-anchored normal covers (normal4 Prop. NC with a body-dependent rotation; every anchored frame
+  frame(α, β), every cap radius, every ε <= ε*) fail at r = 1/3: C15* — PROVED (CAP60, caps > 60°) and CERTIFIED (c15_arcs.py, all
+  caps) — open3b NORMAL.md N9/N10'; (2) 'Finite central-fan families: blockable up to 48 members (Π-rotations) / 20 (random) at
+  T 0.999; FF certificates need box sizes ~1e-3 (CERT.md)'; (3) 'Rows of Open3 are not related by monotone transport (ROW.md §3)'.
+  Suggested LEDGER/TREE line for P6/Open3: 'non-fan normal-space rule NC refuted at the crux (C15*, proof + certificate); Open3 still
+  needs a set-dependent rule with a proved uniform margin at r = 1/3'.
 Files: HANDOVER_UB.md (one-page summary for agent ub), exact/README.md (exact adversaries), ROW.md, UB.md, CERT.md, BARRIERS.md, NOTES.md; code: c3b.py, crown_exact.py, eval_central.py, rot_measure.py, ubinc.py,
   ubinc_r.py, ubinc_sym.py, sym_fan.py, sym_diam.py, orbit_block.py, beta_cover.py, blockopt(_fam).py, ub_split.py, hub_struct.py,
   fan_vs_beta.py, cegar_sph(2,3,_final).py, cegar4d(2).py, star*.py, qstar.py (+ older); data in out/, aws/.
@@ -89,4 +107,5 @@ PREDICTION P-FREE38L (2026-12-02 19:56 UTC, before runs): 120,000-step contact-f
   set, two from scratch) end at fresh E_0.99999 <= 0.9.  STOP TRIGGER: >= 1 => exact set + note for ub at once.
 OUTCOME P-DSTAR (2026-12-02 20:12 UTC): HOLDS — from the dense antipode-closed star the adversary adds ~60 points and ends at fresh E_0.999 0.43
   (both seeds); exact file open3_densestar_r0333.json: E_est 0.729 / 0.436 / 0.380 at T 0.99 / 0.999 / 0.99999 (largest finite values).
-Running (AWS): free38L_* (P-FREE38L).
+Running: nothing (INV chunks ci7 stopped at 2026-12-03 02:06 UTC; 2026-12-03 01:25 UTC; all AWS jobs finished or stopped — INV certificate stopped with γ ∈ [60°, 180°] certified, [0°, 60°]
+  incomplete: side fact, not pursued after NC's refutation).

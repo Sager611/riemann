@@ -29,3 +29,13 @@ C15* = its diameter graph, χ = 3 (normal_conflict.py): C15*-bodies are not obst
 ## Lesson
 My random-candidate SAT/MaxSAT runs (P-NC, P-NCMAX) reported 'no blocker, ≤ 36 % of β' — they could not contain the 3-fold symmetric
 measure-zero C15*. Structured candidates (symmetric pole triples / cycles with crowns) must enter every adversarial pool.
+
+## Stability across the row — final (2026-12-03 02:26 UTC; details nc_below.md)
+- CERTIFIED (exact Q(√3) admissibility + interval coverage of every β; checker reviewed NO GAPS): 21-point blockers of NC(β) at
+  r = 0.3332672 and r = 0.3325821 (out/ncb33327.json, out/ncb_03326.json). With C15* at 1/3 (PROVED): exact blockers at three points of [0.3325, 1/3].
+- NUMERICAL: symmetric family on a 0.5° grid blocks down to r₀ ≈ 0.332 (depth −0.0005° at 0.332, −0.18° at 0.3315); asymmetric
+  families with 27–36 parameters gain ≤ 0.06° at r = 0.320–0.330 (P-STAB2). Earlier 2°-grid values were optimistic by 0.6–0.8°.
+- Why the layer is thin: the blocker needs pole normals ≈ 30° from b̂_i in Π (the pole–pole directions at 1/3); below 1/3 a pole's
+  normal cone lies in its lens cap of radius arccos(1/(2√r)) < 30°, and no three admissible points are pairwise at distance 1.
+- Scope check: NC_ε with ε > ε* is not a rule — simplex cells have angular diameter arccos(−2/3) = 131.81°, so N°_ε(T_k) is
+  antipodal-free iff ε ≤ ε* = (180° − 131.81°)/2; open3b's N10 covers every ε ≤ ε*, CAP60 every cap > 60°.

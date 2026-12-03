@@ -13,11 +13,16 @@ _lib.t4d_maxdist.argtypes = [ctypes.c_int, _dp, _dp, ctypes.c_int, _dp, _dp, _dp
 def _p(a): return a.ctypes.data_as(_dp)
 PAIRS = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
 def tet(q):
-    """q = squared edges (q01,q02,q03,q12,q13,q23) -> (X 4x3 centred at circumcentre, r, barycentric weights of 0)."""
-    D = np.zeros((4, 4))
-    for (a, b), v in zip(PAIRS, q): D[a, b] = D[b, a] = v
-    J = np.eye(4) - 0.25; G = -0.5 * J @ D @ J; w, V = np.linalg.eigh(G); X = V[:, 1:] * np.sqrt(np.maximum(w[1:], 0))
-    A = 2 * (X[1:] - X[0]); bb = np.sum(X[1:] ** 2, 1) - np.sum(X[0] ** 2); c = np.linalg.solve(A, bb); X = X - c
+    """q = squared edges (q01,q02,q03,q12,q13,q23) -> (X 4x3 centred at circumcentre, r, barycentric weights of 0).
+    Canonical, machine-independent embedding (as t4pd.c): E = Gram(e_j = q_{j+1} - q_1) = L L^T (Cholesky), e_j = row j of L,
+    q_1 solves L q_1 = -eps/2, q_{j+1} = q_1 + e_j."""
+    Q = np.zeros((4, 4))
+    for (a, b), v in zip(PAIRS, q): Q[a, b] = Q[b, a] = v
+    E = np.array([[Q[0, j + 1] if j == k else 0.5 * (Q[0, j + 1] + Q[0, k + 1] - Q[j + 1, k + 1]) for k in range(3)] for j in range(3)])
+    L = np.linalg.cholesky(E); eps = np.diag(E)
+    q1 = np.zeros(3)
+    for j in range(3): q1[j] = (-0.5 * eps[j] - L[j, :j] @ q1[:j]) / L[j, j]
+    X = np.vstack([q1, q1 + L[0], q1 + L[1], q1 + L[2]])
     r = float(np.mean(np.sum(X ** 2, 1))); lam = np.linalg.solve(np.vstack([X.T, np.ones(4)]), np.r_[0, 0, 0, 1.0])
     return X, r, lam
 class Body:

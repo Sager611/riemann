@@ -1,0 +1,29 @@
+vertex 0: r(embedding) 0.375000 F/4 in [0.375000000, 0.375000000]
+vertex 1: r(embedding) 0.365000 F/4 in [0.365000000, 0.365000000]
+vertex 2: r(embedding) 0.365000 F/4 in [0.365000000, 0.365000000]
+vertex 3: r(embedding) 0.365000 F/4 in [0.365000000, 0.365000000]
+vertex 4: r(embedding) 0.365000 F/4 in [0.365000000, 0.365000000]
+vertex 5: r(embedding) 0.365000 F/4 in [0.365000000, 0.365000000]
+vertex 6: r(embedding) 0.365000 F/4 in [0.365000000, 0.365000000]
+cone check r1 = 0.36499999999999999: ok
+pair 0 0 face ax 0 sg +1: ok, patches 944, fails 0, worst -0.000102336
+pair 0 0 face ax 1 sg +1: ok, patches 864, fails 0, worst -0.000121541
+pair 0 0 face ax 2 sg +1: ok, patches 1024, fails 0, worst -6.24526e-05
+pair 0 0 face ax 3 sg +1: ok, patches 72, fails 0, worst -0.0680455
+pair 1 1 face ax 0 sg +1: ok, patches 296, fails 0, worst -0.00231637
+pair 1 1 face ax 1 sg +1: ok, patches 392, fails 0, worst -0.00129077
+pair 1 1 face ax 2 sg +1: ok, patches 400, fails 0, worst -0.000425493
+pair 1 1 face ax 3 sg +1: ok, patches 3008, fails 0, worst -6.41412e-05
+pair 2 2 face ax 0 sg +1: ok, patches 352, fails 0, worst -0.000910373
+pair 2 2 face ax 1 sg +1: ok, patches 320, fails 0, worst -0.000212143
+pair 2 2 face ax 2 sg +1: ok, patches 320, fails 0, worst -0.000611444
+pair 2 2 face ax 3 sg +1: ok, patches 2584, fails 0, worst -6.78101e-05
+pair 3 3 face ax 0 sg +1: ok, patches 464, fails 0, worst -0.00122526
+pair 3 3 face ax 1 sg +1: ok, patches 416, fails 0, worst -0.000540796
+pair 3 3 face ax 2 sg +1: ok, patches 384, fails 0, worst -6.99681e-05
+pair 3 3 face ax 3 sg +1: ok, patches 2640, fails 0, worst -9.19363e-06
+pair 4 4 face ax 0 sg +1: ok, patches 456, fails 0, worst -0.000895635
+pair 4 4 face ax 1 sg +1: ok, patches 424, fails 0, worst -0.000185268
+pair 4 4 face ax 2 sg +1: ok, patches 408, fails 0, worst -6.23803e-05
+pair 4 4 face ax 3 sg +1: ok, patches 2656, fails 0, worst -3.12931e-05
+ALL OK  total patches 18424 leaves 16141

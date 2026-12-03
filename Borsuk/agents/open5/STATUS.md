@@ -1,21 +1,29 @@
 WORKING
-2026-12-03 00:45 UTC (date -u)
-Agent open5 (n = 4, Open5 below 3/8, residual R5).
+2026-12-03 02:35 UTC (date -u)
+Agent open5 (n = 4, Open5 below 3/8, residual R5). Main file: NOTE.md (short answer, region map, suggested lines).
+
+## Results so far
+1. Theorem KKM (proved; reviewer ≈01:40 UTC: NO GAPS after the wording fix "at most 10 points") — KKM.md. Fixed-frame rules with offsets
+   chosen after seeing K fail on K iff one offset b* has a far pair of K in all five cells iff they fail on a ≤10-point subset.
+2. Theorem PowK (certified + reviewed) — KKM.md, kkm/certx_pow_*.json, kkm_verify.py (12 VERIFIED, -O): at all twelve PowAll configurations
+   (r = 0.3 … 0.3705) an exact 15-point K* (five exact unit pairs) defeats every power diagram of the contacts with weights chosen after seeing
+   K*, any tie-breaking. Power diagrams are dead in R5 up to r = 0.3705 even set-dependently.
+3. Numerical: at fr031 (r = 0.31) seven fixed frames (aligned, anti, 5 random) are blocked at T = 1 with per-K apex; atlases of 2–4 random
+   rotations jointly blocked at ≥ 0.9945. Aligned fan + per-K apex has room from r ≈ 0.345 (τ 0.978–0.997 at 5 configurations).
+4. Numerical: free apex cuts union-bound failure 3–7× (freeapex.py): worst UB set r = 0.372: P(no apex) ≤ 0.22 at T = 0.999 (E 0.873),
+   ≤ 0.36 at T = 0.99 (E 1.317).
+5. Falsified (numerical): contact-determined lens power diagrams (E1, ≥ 1.06 at fr031); coarse zone colouring (zonecol.py).
 
 ## Running
-- AWS bandB (started 00:45 UTC, 12 processes): dr5's band-B pipeline (r_B = 3256431/8695552 ≈ 0.374494 ≤ r ≤ 3/8; COVERAGE_B.md
-  case split: Lemma R′ / Lemma P (b) / Lemma Δ / Cover B + Trees B) re-run under open5/aws/bandB with dr5's code and inputs read-only;
-  cell-0 trees split into 4 facet runs (dr5's band-A practice). Reuses dr5's 12 finished trees and 14 cover chunks.
-  Decision: certified ⇒ R5's upper end moves from 3/8 to r_B (power diagrams where they provably work, brief item 1);
-  a failing leaf ⇒ dr5's rule family needs retuning at that slice (record; resources go to the core).
-  Prediction P-B1: all 75 trees + 105 cover chunks pass (0 failures) within 8 h wall (70 %). Stop: 10 h wall, or 2 failures in one slice.
+- AWS bandB (since 00:45 UTC): dr5's band-B pipeline, r_B ≈ 0.374494 ≤ r ≤ 3/8. 02:22: 37/75 tree certificates OK, 31/105 cover parts done,
+  0 failures. P-B1 (0 failures within 8 h, 70 %) on track. Stop: 10 h wall or 2 failures in a slice.
 
-## E1 (done, numerical) — contact-determined lens power diagrams (lpd.py)
-15 sites (5 contacts + 10 lens sites at the lens points L_ab), any weights scanned, best of 4368 Petersen list colourings:
-value ≥ 1.06 at fr031 (r = 0.31 near-regular; every 5-cell power diagram is certified false there, best 1.0365).
-Every lens cell is ≥ 1.035 from every bulk contact cell of its admissible colours (diag: tmp/lpd_diag2.py). P-E1 FALSIFIED.
-Reason (structural): lens cell ab coloured c conflicts with contact cell c near L_{d'e'}, {d',e'} = complement of {a,b,c}
-(Petersen partner of ab avoiding c); the map ab → d'e' has cycles, so no fixed list colouring + fixed zone sizes resolves all
-conflicts. Contact-determined piecewise-convex rules of this type are out at fr031.
+## Next (predictions before runs)
+- Map: τ_al, τ_pow (KKM threshold, per-K offsets) at regular configurations r = 0.30 … 0.3745 and low5's fan-adversarial configurations.
+  Decision: where fixed frames with per-K offsets can work at all (τ < 1) = the region where a KKM certificate is a possible future route.
+  P-M: τ_al = 1 for r ≤ 0.33 and < 0.99 for r ≥ 0.35 at regular contacts (60 %). Stop: one pass.
+- Petersen blocking structures for fans near r = 0.3 (combinatorial enumeration; theory note).
+- Band B: verify + aggregate + reviewer when complete.
 
-Files: lpd.py, pcell.c + pc.py (robust convex-piece max distances), fd.py/fastdiam.c/geom5.py (copies of low5's), bandB/ (queue).
+Files: NOTE.md, KKM.md, kkm_block.py, kkm_cert.py, kkm_certx.py, kkm_verify.py, kkm_atlas.py, kkm/, freeapex.py, lpd.py, zonecol.py, pcell.c, pc.py,
+bandB/ (mk_qB5.py, runB.sh, qB5.txt); fd.py/fastdiam.c/geom5.py copied from low5.

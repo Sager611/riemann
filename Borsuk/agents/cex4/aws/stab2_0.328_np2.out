@@ -1,0 +1,6 @@
+r 0.32800 NP 2  lens 29.186 deg  STAGE1 symmetric: depth -1.3462 deg (worst β 184.0, blocked 0.933) params [ 26.871   5.365  25.231 170.311]  [53 s]
+  rest 0: this -1.3417  best -1.3417 deg (worst β 184.0, blocked 0.933)  [237 s]
+  rest 1: this -1.7872  best -1.3417 deg (worst β 184.0, blocked 0.933)  [452 s]
+  rest 2: this -3.0630  best -1.3417 deg (worst β 184.0, blocked 0.933)  [627 s]
+  rest 3: this -2.0035  best -1.3417 deg (worst β 184.0, blocked 0.933)  [843 s]
+BEST r 0.32800 NP 2: symmetric -1.3462 -> full -1.3417 deg (gain 0.0044), blocked fraction 0.933, worst β 184.0

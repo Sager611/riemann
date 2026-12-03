@@ -1,0 +1,1 @@
+cd Borsuk/agents/crit8b && /usr/bin/time -v $PY code/sw_index.py out/g13k3_m02.jsonl 0 8 > aws/sw_m02.out 2>&1; /usr/bin/time -v $PY code/sw_index.py out/g13k3_m01.jsonl 0 8 > aws/sw_m01.out 2>&1

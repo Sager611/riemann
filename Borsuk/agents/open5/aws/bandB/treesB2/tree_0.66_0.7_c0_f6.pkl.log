@@ -1,0 +1,7 @@
+  leaves 50 fails 0 worst -0.00304 h 0.125
+  leaves 100 fails 0 worst -0.00304 h 0.125
+  leaves 150 fails 0 worst -0.00304 h 0.125
+  leaves 200 fails 0 worst -0.00116 h 0.125
+  leaves 250 fails 0 worst -0.00016 h 0.125
+  leaves 300 fails 0 worst -0.00016 h 0.125
+{"cell": 0, "leaves": 323, "fails": 0, "worst": -0.00015892638650336077, "t": 187.1452133655548, "nY": 12, "npsd": 21338, "slice": [0.66, 0.7], "rule": [0.281005859375, 0.25, -0.05615234375, 0.03076171875, 0.03955078125], "facets": [6]}

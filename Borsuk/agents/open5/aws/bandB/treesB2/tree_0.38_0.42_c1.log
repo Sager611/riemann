@@ -1,0 +1,37 @@
+  leaves 50 fails 0 worst -0.00771 h 0.125
+  leaves 100 fails 0 worst -0.00577 h 0.125
+  leaves 150 fails 0 worst -0.00109 h 0.125
+  leaves 200 fails 0 worst -0.00109 h 0.25
+  leaves 250 fails 0 worst -0.00109 h 0.125
+  leaves 300 fails 0 worst -0.00007 h 0.125
+  leaves 350 fails 0 worst -0.00003 h 0.0625
+  leaves 400 fails 0 worst -0.00003 h 0.0625
+  leaves 450 fails 0 worst -0.00003 h 0.125
+  leaves 500 fails 0 worst -0.00003 h 0.125
+  leaves 550 fails 0 worst -0.00003 h 0.125
+  leaves 600 fails 0 worst -0.00003 h 0.125
+/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:96: RuntimeWarning: divide by zero encountered in scalar divide
+  out.append(quad/(4*Tp) + we/2 - nu @ c + Th + t00)
+/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:97: RuntimeWarning: divide by zero encountered in divide
+  gw = eps/2 + (2*Ew - 2*tc*eps)/(4*Tp); dT = -quad/(4*Tp*Tp)
+/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:97: RuntimeWarning: divide by zero encountered in scalar divide
+  gw = eps/2 + (2*Ew - 2*tc*eps)/(4*Tp); dT = -quad/(4*Tp*Tp)
+/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:98: RuntimeWarning: invalid value encountered in add
+  J.append(np.r_[gw - c, -2*gw + 1 + dT, 1 + dT, (-2*we + 8*tc*r)/(4*Tp) + dT])
+/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:98: RuntimeWarning: divide by zero encountered in scalar divide
+  J.append(np.r_[gw - c, -2*gw + 1 + dT, 1 + dT, (-2*we + 8*tc*r)/(4*Tp) + dT])
+/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:98: RuntimeWarning: invalid value encountered in scalar add
+  J.append(np.r_[gw - c, -2*gw + 1 + dT, 1 + dT, (-2*we + 8*tc*r)/(4*Tp) + dT])
+  leaves 650 fails 0 worst -0.00003 h 0.25
+  leaves 700 fails 0 worst -0.00003 h 0.0625
+  leaves 750 fails 0 worst -0.00003 h 0.125
+  leaves 800 fails 0 worst -0.00003 h 0.125
+  leaves 850 fails 0 worst -0.00003 h 0.125
+  leaves 900 fails 0 worst -0.00003 h 0.125
+  leaves 950 fails 0 worst -0.00003 h 0.125
+  leaves 1000 fails 0 worst -0.00003 h 0.125
+  leaves 1050 fails 0 worst -0.00003 h 0.125
+  leaves 1100 fails 0 worst -0.00003 h 0.125
+  leaves 1150 fails 0 worst -0.00003 h 0.125
+  leaves 1200 fails 0 worst -0.00003 h 0.125
+{"cell": 1, "leaves": 1208, "fails": 0, "worst": -2.841101599287965e-05, "t": 1010.6616172790527, "nY": 12, "npsd": 64408, "slice": [0.38, 0.42], "rule": [0.25732421875, 0.253662109375, 0.029541015625, 0.038818359375, -0.05078125], "facets": [0, 2, 4, 6]}

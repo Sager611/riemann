@@ -295,6 +295,16 @@ ub_exact/ (README.md).
   L = Ω ∩ B(p₊,1) ∩ B(p₋,1) ∩ {x4(p₋) ≤ x4 ≤ x4(p₊)}; on L the pole fans reach 1.0007 and the best of 300 random central fans 0.9999–1.005
   (two witness seeds): a fixed fan chosen from the two extreme points alone is at best marginal, so the two-sided case needs averaging
   (the union bound) or more anchors.
+- Hybrid H (P₊, else P₋, else Haar central fan): the union bound is needed only on the REST (sets defeating both pole fans). 36 exact
+  rest sets (6 configurations; exact witnesses + ub4x growth with the witnesses kept): fresh E₁ ≤ 0.601 (top of the row) vs ≈ 0.79 for
+  polar stars: room ×1.66 instead of ×1.27 (ub_exact/hybrid_rest/). Proof obligation (compactness, as in ub38's Corollary O): E₁ < 1
+  on the compact family of sets with a unit pair in a cell of P₊ and one in a cell of P₋; then H has a uniform margin.
+- Finite families (famblock.py CEGAR): rule = first fan of a finite family F (starting with P₊, P₋) that splits X. By compactness, if
+  no diameter-1 set has a unit pair in one cell of EVERY member, F splits every set with a uniform margin (no union bound at all).
+  Adversary: SLSQP, one unit pair per member in a random cell choice, all points mutually ≤ 1; each blocking set is answered by its
+  best central fan. Results (400 tries/round): blocking sets keep existing for |F| up to 7 (short-edge 0.365, crux4 1/3), 9 (regular
+  0.36), 11 (near-degenerate 1/3); at the top r = 0.3689 the adversary's slack shrinks fastest (−0.063, −0.017, −0.011, −0.0005 at
+  |F| = 4…7).
 
 ## Reading
 - "Reduce m = 4 to other types": true at the level of rule shape, not as a black-box reduction. Good m = 4 partitions are face

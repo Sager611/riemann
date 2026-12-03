@@ -1,0 +1,24 @@
+{"n_vertices": 37, "n_edges": 246, "cells_by_dim": [492, 6066, 30002, 85890, 169400, 248778, 278950, 239974, 157546], "w^1_support": 1257, "consistent_1": true, "w^2_support": 316, "consistent_2": true, "w^3_support": 390, "consistent_3": true, "w^4_support": 19, "consistent_4": true, "w^5_support": 0, "consistent_5": true, "w^6_support": 0, "consistent_6": true, "w^7_support": 0, "consistent_7": true, "w^8_support": 0, "consistent_8": true, "K": 8, "w^K_nonzero": false, "rank_delta": 50932, "sec": 6.9}
+	Command being timed: "/home/ec2-user/venv/bin/python code/sw_index.py out/g13k3_m01.jsonl 0 8"
+	User time (seconds): 7.00
+	System time (seconds): 0.22
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.22
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 378508
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 102204
+	Voluntary context switches: 0
+	Involuntary context switches: 10
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

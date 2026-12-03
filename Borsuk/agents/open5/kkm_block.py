@@ -34,7 +34,7 @@ def frame(P, kind):
 
 PAIRS = [(i, j) for i in range(10) for j in range(i + 1, 10) if not (j == i + 5 and i < 5)]   # cross pairs (point k<5 is x_k, k+5 is y_k)
 
-def solve(P, r, V, rng, nstart=20, maxiter=400, gamma=0.0, eps_in=0.0):
+def solve(P, r, V, rng, nstart=20, maxiter=400, gamma=0.0, eps_in=0.0, slack=0.0, fixed=None):
     """maximise tau over z = (b[1:5], X (10x4), tau). Returns best tau, b, X."""
     n = 10
     def unpack(z):
@@ -43,15 +43,17 @@ def solve(P, r, V, rng, nstart=20, maxiter=400, gamma=0.0, eps_in=0.0):
         b, X, tau = unpack(z)
         out = []
         out.append(r - eps_in - (X ** 2).sum(1))                          # in ball (strictly, by eps_in)
-        out.append((1 - ((X[:, None, :] - P[None]) ** 2).sum(2)).ravel())  # within 1 of contacts
+        out.append((1 - slack - ((X[:, None, :] - P[None]) ** 2).sum(2)).ravel())  # within 1 (- slack) of contacts
         S = X @ V.T + b                                                   # scores (10 x 5)
         cell = np.r_[np.arange(5), np.arange(5)]
         own = S[np.arange(10), cell]
         G = own[:, None] - S; G[np.arange(10), cell] = gamma
         out.append((G - gamma).ravel())                                   # own score >= every other score + gamma
         D2 = ((X[:, None, :] - X[None]) ** 2).sum(2)
-        out.append(np.array([1 - D2[i, j] for i, j in PAIRS]))           # compatibility (incl. pair partners <= 1)
+        out.append(np.array([1 - (0 if j == i + 5 else slack) - D2[i, j] for i, j in PAIRS]))  # compatibility (cross pairs <= 1 - slack)
         out.append(np.array([D2[k, k + 5] - tau * tau for k in range(5)]))
+        if fixed is not None and len(fixed):
+            out.append((1 - ((X[:, None, :] - fixed[None]) ** 2).sum(2)).ravel())   # compatible with fixed points
         out.append(np.array([1 - D2[k, k + 5] for k in range(5)]))
         return np.concatenate(out)
     best = (-1, None, None)
@@ -80,8 +82,11 @@ if __name__ == '__main__':
     conf, kind = sys.argv[1], sys.argv[2]
     ns = int(sys.argv[3]) if len(sys.argv) > 3 else 20; seed = int(sys.argv[4]) if len(sys.argv) > 4 else 1
     gam = float(sys.argv[5]) if len(sys.argv) > 5 else 0.0
+    slk = float(os.environ.get('KKM_SLACK', '0'))
     P, r = load(conf); V = frame(P, kind); t0 = time.time()
-    tau, b, X = solve(P, r, V, np.random.default_rng(seed), ns, gamma=gam, eps_in=1e-6)
+    tau, b, X = solve(P, r, V, np.random.default_rng(seed), ns, gamma=gam, eps_in=1e-6, slack=slk)
+    if len(sys.argv) > 6 and X is not None:
+        json.dump({'conf': conf, 'frame': kind, 'gamma': gam, 'tau': tau, 'b': b.tolist(), 'X': X.tolist(), 'V': V.tolist()}, open(sys.argv[6], 'w'))
     print(json.dumps({'conf': conf, 'r': round(r, 5), 'frame': kind, 'gamma': gam, 'tau': round(tau, 5), 'nstart': ns, 'sec': round(time.time() - t0, 1),
                       'b': None if b is None else np.round(b, 5).tolist(),
                       'X': None if X is None else np.round(X, 6).tolist()}), flush=True)

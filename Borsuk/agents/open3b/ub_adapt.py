@@ -42,7 +42,7 @@ for f in sys.argv[4:]:
         d2 = ((X[s:s + 1500, None] - X[None]) ** 2).sum(-1); a, b = np.nonzero(d2 >= T * T - 1e-12); m = a + s < b; I.append(a[m] + s); J.append(b[m])
     I = np.concatenate(I); J = np.concatenate(J)
     ga = ad = gad = 0; EH = 0.0; EA = 0.0; EAnc = 0.0
-    isc = np.isin(I, ci) | np.isin(J, ci)
+    isc = np.isin(I, ci) | np.isin(J, ci); nrmX = np.linalg.norm(X, axis=1); sph = (nrmX[I] >= R - 2e-3) & (nrmX[J] >= R - 2e-3); EAs = 0.0; EAi = 0.0
     for Q in Qs:
         V = V0 @ Q.T; G = U @ V.T; M = G.max(1, keepdims=True); inc = G >= M - 1e-9
         both = inc[I] & inc[J]; badcells = both.any(0); good = not badcells.any(); ga += good; EH += badcells.sum()
@@ -53,6 +53,6 @@ for f in sys.argv[4:]:
             for k in range(3):
                 d = np.degrees(np.arccos(np.clip(pn(-ph[k:k + 1], cell[k])[0], 0, 1)))
                 if d < 60 + MARG: ok = False; break
-            if ok: ad += 1; gad += good; EA += badcells.sum(); EAnc += badnc
+            if ok: ad += 1; gad += good; EA += badcells.sum(); EAnc += badnc; EAs += both[~isc & sph].any(0).sum(); EAi += both[~isc & ~sph].any(0).sum()
     print(f'{f.split("/")[-1]:34s} n {n:5d}, pairs >= {T}: {len(I):6d}; Haar: P_good {ga / NQ:.3f}, E {EH / NQ:.3f} | adapted ({ad / NQ:.3f} of frames): '
-          f'P_good {gad / max(ad, 1):.3f}, E {EA / max(ad, 1):.3f} (non-contact pairs only {EAnc / max(ad, 1):.3f})', flush=True)
+          f'P_good {gad / max(ad, 1):.3f}, E {EA / max(ad, 1):.3f} (non-contact {EAnc / max(ad, 1):.3f}: sphere-sphere {EAs / max(ad, 1):.3f}, with an interior point {EAi / max(ad, 1):.3f})', flush=True)

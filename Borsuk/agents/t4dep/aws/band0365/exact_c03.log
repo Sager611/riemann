@@ -1,0 +1,3 @@
+cone check ok: r1 = 0.365
+EXACT CHECK OK: pairs 5 leaves 15966 worst -8.772351032908021e-06
+memcap: peak 185 MB, rc 0, 270 s

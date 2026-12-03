@@ -5,7 +5,8 @@ the vertices).  Reports min over β of max_x depth (degrees; > 0 everywhere = ev
 Usage: nc_scan.py CONF.npy r [STEP_DEG] [TOL]     (CONF rows: contacts first (3), then other points; or a .npy saved by odd_cap.py)"""
 import sys, itertools, numpy as np
 f, r_ = sys.argv[1], float(sys.argv[2]); STEP = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0; TOL = float(sys.argv[4]) if len(sys.argv) > 4 else 1e-7
-R = np.sqrt(r_); EPS = np.degrees(np.arccos(np.sqrt(5 / 6))); CAP = 65.9
+import os
+R = np.sqrt(r_); EPS = float(os.environ.get('EPSDEG', np.degrees(np.arccos(np.sqrt(5 / 6))))); CAP = float(os.environ.get('CAPDEG', '65.9'))
 th = np.radians([90, 210, 330]); PH = np.c_[np.cos(th), np.sin(th), np.zeros(3), np.zeros(3)]; CT = R * PH
 Z = np.load(f)
 if Z.ndim == 1:          # odd_cap.py parameter vector: poles + crown directions + t
