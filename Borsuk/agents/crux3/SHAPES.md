@@ -22,6 +22,6 @@ Constraints any future margin must respect (certified, exact; m4_structure.md §
   already on the circumsphere (sphere-only band 0.97, VERIFIED); at a near-degenerate configuration (weights 0.323/0.333/0.333/0.0099):
   < 2.108 % (Θ1, by reduction to crux's DRAT-verified type-3 band certificate); X-dependent colourings of fixed classes: impossible (K6).
 What would make every Open4 shape disappear: UB(1) up to r = 0.369 (agent ub's M3), plus compactness (qualitative margin, provided the
-limiting configurations are covered too). Numerical room in the Open4 row, among tested exact sets: max estimated E1 = 0.715
+limiting configurations are covered too). Numerical room in the Open4 row, among tested exact sets: max estimated E1 = 0.762
 (short-edge vertex, r = 0.368), ≤ 0.21 for r ≤ 1/3 including degenerations (exact adversaries in ub_exact/).
 By-product for the Open3 row: Open3Fin(η) false for η > 0.0956 (418 exact points at the type-3 crux, Q(√3) contacts; cert3u.py).

@@ -1,14 +1,16 @@
 # NORMAL.md — a contact-anchored NORMAL-space colouring for the crux (open3b, after review 2013 START 1; started 2026-12-02 21:02 UTC)
 
-**Summary (2026-12-02 22:47 UTC).** A colouring of NORMAL CONES, not positions: the contact-anchored simplex cover NC(β) (one free angle β in Π).
-Proved reduction: if every crux body has some β whose cover contains each of its normal cones in one antipodal-free set (Conjecture NC),
-Open3 at r = 1/3 follows (Prop. N + normal4's Theorem NM) — no finite-set margin, no expectation estimate.  Evidence: the 435-point
-Lemma X set fits at every β (margin ≥ 48°), cex4's certified T* sets at 64–70 of 72 β (23–33°), every saturated and adversarial set
-tested fits (incl. the position-space UB extremes and cex4's dcegar/cb sets, margins ≥ 33°), row sets r = 0.30–0.33 with
-non-equilateral triangles fit; four adversaries block ≤ 35 % of β.  Proved structure: only near-spherical points far from the contacts
-can misfit; full-cap cells only at contacts; Π-invariant bodies have slice cells (F-inv) and so do locally Π-symmetric points (Lemma
-LI).  Theorem INV (all Π-invariant crux bodies, e.g. K_E1) by a certificate in progress.  Open: the general per-body conjecture (proof
-programme below; cex4 asked for an exact counterexample).
+**Summary (2026-12-03 00:10 UTC). CONJECTURE NC IS FALSE — PROVED by a three-line argument (Lemma CAP60, N9):** any cover whose colours 1, 2, 3
+contain the open contact caps of radius > 60° fails on every crux body containing C15* (the crown directions of each pole have their
+antipodes in all three caps, so the three mutually diametral poles must share the two remaining colours).  Numerically even more holds
+(N9, 'C15* blocks NC(β) for EVERY β' with ANY cap radius) — every crux body containing the 15-point set
+C15* has, for each β, a pole whose normal cone (it contains the witnessed directions ŷ_i, three crown directions, two pole directions)
+fits no O_k(β); min over β of the misfit depth = 2.04° (two independent implementations, 0.1° grid, depth 1-Lipschitz in β).  The
+earlier 'C15* fits 70/72 β' (N2/N3) was a SAMPLING ARTEFACT: 120 random samples per cell miss the thin misfit regions around the
+cell VERTICES (the partner directions); every β-count and margin in N2–N7 is therefore only an upper bound on fitting and is VOID as
+evidence.  The one-parameter contact-anchored simplex family is the whole family allowed by Prop. NC's anchoring (PROVED below), so
+normal4's NC cover with a body-dependent rotation cannot settle Open3.
+Earlier summary (now void): a colouring of NORMAL CONES via NC(β); reduction NC ⇒ Open3 (still PROVED, now vacuous).
 
 Labels: PROVED, NUMERICAL.  Inputs (all PROVED, reviewed): crux SR (a constant-width body splits iff the closure V̄ of its singular set
 does), FS (finite V: iff the diameter graph is 5-colourable), normal4 Theorem NM (a margin-free splitting of EVERY body of a compact row
@@ -84,6 +86,29 @@ margin is the least angle ∠(u, −w) over same-coloured cells.  Not a position
   full lens); adding the rotated copies R_φ y, φ ∈ [−30°, 30°] (every 5°), as compatibility constraints on y's partners: 0/150 misfit;
   same for every longer arc.  Explanation = Lemma LI below.  Decision: in the proof programme the non-pole mechanism should be attacked
   through local (not global) Π-symmetry; misfits need points where the body is NOT locally Π-symmetric, or Π-poles with |b| > 1/2.
+
+- **N9 (2026-12-02 23:56 UTC) C15* REFUTES CONJECTURE NC** (falsify-first, done late).  C15* (crux BARRIERS.md) = contacts + three Π-poles
+  y_i = (0, R e(120° i)) (|y_i − y_j| = R√3 = 1) + nine crowns c_ik = y_i − u_ik, u_ik = (−½ p̂_k, (√3/2) b̂_i) (33 unit pairs; out/p3c.npy
+  is the same set as out/C15star.npy).  In every crux body K ⊇ C15*, N(y_i) ⊇ W_i = {ŷ_i (K ⊂ B(0,R), |y_i| = R), u_i1, u_i2, u_i3,
+  y_i − y_j (j ≠ i)} (|y_i − x| = 1 ⇒ y_i − x ∈ N(y_i)).  Misfit depth dep_i(β) = min_k max_{u∈W_i} (−slack_k(u, β)); C15* blocks β
+  iff max_i dep_i(β) > 0.  c15_depth.py (sym_fan frame, explicit cone projection) and c15_check.py (closed-form frame, scipy NNLS):
+  min_β max_i dep_i = 2.0439° on a 0.1° grid; dep is 1-Lipschitz in β (a Π-rotation by Δ moves every direction by <= Δ), so EVERY β is
+  blocked.  Structure: pole i blocks |β − φ_i| <= 58.2° (crowns leave T_1, T_2, T_3 by 30° at β = φ_i: exact, d(u_ik, T_k) = 30° since
+  ŷ_i ∈ T_1 ∩ T_2 ∩ T_3 and T_k ⊂ {u_W in the 60°-wedge around p̂_k}) and |β − φ_i − 180°| <= 6.0°; C15* is invariant under the Π-rotation by 120°, and the
+  shifted copies cover S¹ because 58.2° + 6.0° > 60°.  Status: NUMERICAL (robust: margin 2.04° vs float error ~1e-12); it does not use the contact caps (the binding witnesses are 90°–120°
+  from the contacts), so it holds for every cap radius.
+- **Lemma CAP60 (PROVED, 2026-12-03 00:10 UTC; exact, no numerics).** Let O_1, O_2, O_3 be open antipodal-free sets with O_k ⊇ cap°(p̂_k, ρ), ρ > 60°
+  (any O_4, O_5).  Then no crux body K ⊇ C15* has every cell fitting some O_k.  Proof: −u_ik = (½ p̂_k, −(√3/2) b̂_i) makes angle 60° with
+  p̂_k, so −u_ik ∈ O_k and u_ik ∉ O_k; u_ik ∈ N(y_i), hence N(y_i) fits none of O_1, O_2, O_3, for each pole i.  The three poles must use
+  O_4, O_5, so two of them, y_i, y_j, fit the same O_m; but y_i − y_j ∈ N(y_i) and y_j − y_i ∈ N(y_j) (|y_i − y_j| = 1): O_m contains an
+  antipodal pair.  ∎  Normal4's Prop. NC has ρ = 65.9°, so NC(β) fails for every β.  This is BARRIERS.md (B) (every split separates a
+  contact from one of its own crowns) in normal-space form: a rule must leave some 60°-direction of each pole's crown fan outside the
+  contact's colour.
+  Decision: Conjecture NC and the whole contact-anchored one-parameter family are dead; Theorem INV (below) survives only as a statement
+  about Π-invariant bodies; the next attack needs covers with more freedom than Prop. NC's anchoring (see STATUS).
+- Fact (PROVED, 2026-12-02 23:56 UTC): the regular simplices with Prop. NC's anchoring (D_k = max ∠(p̂_k, T_k) <= 90°, needed for the contact caps) are
+  exactly NC(β): ⟨p̂_k, V_j⟩ <= 0 for j = 4, 5 and all k forces the W-parts of V_4, V_5 to vanish (Σ p̂_k = 0); then Σ V = 0 gives equal
+  W-weights a, and ⟨V_k, V_4⟩ = ⟨V_k, V_5⟩ = −1/4 fixes the common Π-part c (V_4, V_5 span Π), a² = 5/6, |c|² = 1/6.
 
 ## Proved facts used (elementary; fresh reviewer 2026-12-02 21:37 UTC: R, F-full, F-inv valid; F-depth, F-shell repaired as below)
 - F-cap (Prop. NC, normal4): cells of circumradius < ε* fit (the T_j of the circumcentre); cells inside cap(p̂_k, 65.9°) fit.

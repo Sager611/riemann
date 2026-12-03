@@ -1,0 +1,70 @@
+parsing took 1.8ms
+compilation (LCNF base) took 1.27ms
+compilation (LCNF mono) took 1.54ms
+process pre-definitions took 2.02ms
+interpretation of _private.Borsuk.agents.kern.pilot.P14Str.0._eval took 2.29ms
+"MARK eq"
+elaboration took 3.86ms
+typeclass inference of Decidable took 1.8ms
+type checking took 5.65ms
+tactic execution of Lean.Parser.Tactic.decide took 3.42ms
+elaboration took 7.86ms
+"MARK ne"
+elaboration took 4.04ms
+type checking took 5.83ms
+elaboration took 1.57ms
+process pre-definitions took 1.19ms
+"MARK toNat"
+elaboration took 1.44ms
+Borsuk/agents/kern/pilot/P14Str.lean:9:51: error: Tactic `decide` failed to reduce
+  @decide ("12345".toNat?.getD 0 = 12345) (instDecidableEqNat ("12345".toNat?.getD 0) 12345)
+to `true` or `false`.
+
+Reduction got stuck at
+  ("12345".toNat?.getD 0).beq 12345
+type checking took 6.78ms
+type checking took 1.22ms
+elaboration took 2.76ms
+"MARK toInt"
+elaboration took 1.95ms
+Borsuk/agents/kern/pilot/P14Str.lean:11:49: error: Tactic `decide` failed to reduce
+  @decide ("-678".toInt?.getD 0 = -678) (("-678".toInt?.getD 0).instDecidableEq (-678))
+to `true` or `false`.
+
+Reduction got stuck at
+  match "-678".toInt?.getD 0, -678 with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | { decide := true, reflects_decide := h } => isTrue ⋯
+    | { decide := false, reflects_decide := h } => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | { decide := true, reflects_decide := h } => isTrue ⋯
+    | { decide := false, reflects_decide := h } => isFalse ⋯
+type checking took 31.2ms
+elaboration took 4.37ms
+compilation (LCNF mono) took 1.67ms
+"MARK end"
+elaboration took 3.8ms
+cumulative profiling times:
+	attribute application 0.176ms
+	compilation (IR) 0.447ms
+	compilation (LCNF base) 4.1ms
+	compilation (LCNF impure) 2.27ms
+	compilation (LCNF mono) 5.21ms
+	elaboration 31.8ms
+	fix level params 0.0957ms
+	instantiate metavars 0.113ms
+	interpretation 2.51ms
+	let-to-have transformation 0.0556ms
+	linting 2.99ms
+	module linting 0.00354ms
+	parsing 6.78ms
+	process pre-definitions 5.6ms
+	share common exprs 0.265ms
+	tactic execution 5.77ms
+	type checking 51.3ms
+	typeclass inference 5.93ms
+memcap: peak 661 MB, rc 1, 9 s

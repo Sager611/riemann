@@ -11,6 +11,8 @@ import sys, json, time, itertools, numpy as np
 from pysat.solvers import Cadical153
 NCAND, MP, NG0, ROUNDS, SEED, OUT = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
 MINANG = float(sys.argv[7]) if len(sys.argv) > 7 else 36.0
+import os
+SHRINKS = tuple(float(x) for x in os.environ.get('SHRINKS', '1.0,0.8,0.6,0.4').split(','))
 rng = np.random.default_rng(SEED); t0 = time.time(); logf = open(OUT + '.jsonl', 'a')
 def log(**k): k['sec'] = round(time.time() - t0, 1); logf.write(json.dumps(k) + '\n'); logf.flush()
 R = 1 / np.sqrt(3); th = np.radians([90, 210, 330]); PH = np.c_[np.cos(th), np.sin(th), np.zeros(3), np.zeros(3)]; CT = R * PH
@@ -74,7 +76,7 @@ def make_units(n):
         for _ in range(3):
             m = MP; dirs = rng.normal(size=(m, 4)); dirs -= (dirs @ yh)[:, None] * yh
             pick = [int(np.argmax(L @ dv)) for dv in dirs]
-            for shrink in (1.0, 0.8, 0.6, 0.4):
+            for shrink in SHRINKS:
                 U = yh + shrink * (L[pick] - yh); U /= np.linalg.norm(U, axis=1, keepdims=True); D = np.vstack([yh[None], U])
                 S = hull_samples(D, 40); Z = y - S
                 if (d2(Z, CT) <= 1 + 1e-12).all() and ((Z * Z).sum(1) <= 1 / 3 + 1e-12).all(): break

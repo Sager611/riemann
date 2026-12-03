@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-02 23:17
-Node: n = 4 rows (LEDGER), from r > 0.301: open3b (non-fan Open3 rule) + cex4 (exact refutations); crux3 (Open4 set-dependent rules); ub38 (UB above 1/3, m ≥ 4); kern (kernel-checked certificates); crit8 (n = 8). One slot free pending review 00:13.
+UTC: 2026-12-03 00:17
+Node: n = 4 rows (LEDGER), from r > 0.301: Open3 — open3b + cex4 (NC(β) coverage decision); Open4 — crux3 (set-dependent) + t4dep (contact-dependent T4 family); Open5 below 3/8 — open5; n = 8 — crit8b (screened graph-first candidate); kern pausing (pilot write-up).
 Last round: R088 (n = 8 Theorem C; spherical crux tube capacity; Open4 ceilings 12 %)
-Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): cap, ub38, open3b, cex4, crux3, crit8, kern. Orchestrator: integrate into rounds and LEDGER.md; review every 4 h via todo reminder (next 00:13 UTC); AWS box borsuk-n8 for agent jobs.
+Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, cex4, crux3, t4dep, open5, crit8b, kern (pausing). Orchestrator: integrate into rounds and LEDGER.md; review every 4 h via todo reminder (next 04:13 UTC); AWS box borsuk-n8 for agent jobs.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -74,3 +74,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): cap, 
 - 2026-12-02 22:32 lean7 DONE (closed): Lean Borsuk4 ⟺ Open3 ∧ Open4(0.369) ∧ Open5(3/8). Slot → kern (kernel-checked certificates replacing native_decide, pilot-measured), which decides the native_decide trust question by construction. R087 integrated.
 - 2026-12-02 23:17 cap DONE (closed): tube capacity proved, UB(1) at 1/3 not reached; UB route at r ≤ 1/3 parked (trigger: first-order arc-family union bound or off-sphere capacity). Slot left free until the 00:13 review. R088 integrated.
 - 2026-12-02 23:19 Orca GUI quit between ≈23:07 and 23:16 UTC (orca CLI: runtime_unavailable); agent ptys and pi processes survived (pi-lean shows them as "pi"). Relaunched with `open -g -a Orca` at 23:18 UTC; all 6 agent terminals reconnected and working. Watchdog now relaunches Orca when orca-runtime.json is missing.
+- 2026-12-03 00:17 Review reviews/2026-12-03_0012.md adopted: open3b + cex4 on one decision (NC(β) coverage at the crux; cex4 stops attacking the parked UB route); Open5 gets a real owner (new agent open5: set-/configuration-dependent rules for R₅, dr5 template); crux3 stays on set-dependent Open4 rules (no more endpoint ceilings) and new agent t4dep takes the contact-dependent T4 family (dr5-style certificates); one conditional n = 8 scout (crit8b: screened asymmetric 10-critical candidate before realisation tests); kern paused after a reusable pilot write-up (resume trigger: kernel-only acceptance or a checker defect); LEDGER owners fixed (no closed agents). ub38 and crit8 DONE (closed).

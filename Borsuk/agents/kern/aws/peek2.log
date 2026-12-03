@@ -1,0 +1,10 @@
+39
+Borsuk/agents/kern/aws/peek2.sh: line 1: rg: command not found
+Borsuk/agents/kern/aws/peek2.sh: line 1: rg: command not found
+module KC_P04_27 rc=0 seconds=222 23:57:40
+module KC_P04_29 rc=0 seconds=219 23:57:41
+module KC_P04_3 rc=0 seconds=214 23:57:54
+39
+ 23:58:08 up 1 day,  4:50,  0 users,  load average: 29.17, 27.80, 24.33
+               total        used        free      shared  buff/cache   available
+Mem:             123          16          90           1          15         103

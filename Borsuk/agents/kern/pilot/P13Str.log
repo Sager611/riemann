@@ -1,0 +1,106 @@
+parsing took 1.28ms
+typeclass inference of CoeT took 1.72ms
+compilation (LCNF base) took 5.49ms
+compilation (LCNF mono) took 1.2ms
+compilation (LCNF impure) took 1.11ms
+process pre-definitions took 2.74ms
+elaboration took 4.98ms
+elaboration took 1.01ms
+compilation (LCNF base) took 1.08ms
+compilation (LCNF mono) took 1.91ms
+process pre-definitions took 1.59ms
+interpretation of _private.Borsuk.agents.kern.pilot.P13Str.0._eval took 1.15ms
+"MARK len200"
+linting took 1.32ms
+elaboration took 1.69ms
+Borsuk/agents/kern/pilot/P13Str.lean:9:48: error: Tactic `decide` failed to reduce
+  @decide ((toks s200).length = 200) (instDecidableEqNat (toks s200).length 200)
+to `true` or `false`.
+
+Reduction got stuck at
+  (toks s200).length.beq 200
+type checking took 3.74ms
+elaboration took 5.01ms
+compilation (LCNF base) took 1.4ms
+process pre-definitions took 1.08ms
+"MARK sum200"
+elaboration took 1.76ms
+Borsuk/agents/kern/pilot/P13Str.lean:11:87: error: Tactic `decide` failed to reduce
+  @decide ((List.map (fun t => t.toInt?.getD 0) (toks s200)).sum = 665420010869)
+    ((List.map (fun t => t.toInt?.getD 0) (toks s200)).sum.instDecidableEq 665420010869)
+to `true` or `false`.
+
+Reduction got stuck at
+  match (List.map (fun t => t.toInt?.getD 0) (toks s200)).sum, 665420010869 with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | { decide := true, reflects_decide := h } => isTrue ⋯
+    | { decide := false, reflects_decide := h } => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | { decide := true, reflects_decide := h } => isTrue ⋯
+    | { decide := false, reflects_decide := h } => isFalse ⋯
+typeclass inference of OfNat took 1.11ms
+typeclass inference of Decidable took 1.51ms
+type checking took 5.51ms
+tactic execution of Lean.Parser.Tactic.decide took 1.16ms
+elaboration took 12ms
+process pre-definitions took 2.02ms
+elaboration took 1.81ms
+compilation (LCNF base) took 1.29ms
+"MARK len2000"
+elaboration took 1.72ms
+Borsuk/agents/kern/pilot/P13Str.lean:14:51: error: Tactic `decide` failed to reduce
+  @decide ((toks s2000).length = 2000) (instDecidableEqNat (toks s2000).length 2000)
+to `true` or `false`.
+
+Reduction got stuck at
+  (toks s2000).length.beq 2000
+type checking took 4.01ms
+elaboration took 2.93ms
+compilation (LCNF base) took 1.42ms
+"MARK sum2000"
+elaboration took 1.67ms
+Borsuk/agents/kern/pilot/P13Str.lean:16:91: error: Tactic `decide` failed to reduce
+  @decide ((List.map (fun t => t.toInt?.getD 0) (toks s2000)).sum = -1068120399768)
+    ((List.map (fun t => t.toInt?.getD 0) (toks s2000)).sum.instDecidableEq (-1068120399768))
+to `true` or `false`.
+
+Reduction got stuck at
+  match (List.map (fun t => t.toInt?.getD 0) (toks s2000)).sum, -1068120399768 with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | { decide := true, reflects_decide := h } => isTrue ⋯
+    | { decide := false, reflects_decide := h } => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | { decide := true, reflects_decide := h } => isTrue ⋯
+    | { decide := false, reflects_decide := h } => isFalse ⋯
+type checking took 22.4ms
+elaboration took 6.82ms
+"MARK end"
+elaboration took 5.51ms
+cumulative profiling times:
+	attribute application 0.328ms
+	compilation (IR) 0.893ms
+	compilation (LCNF base) 11.9ms
+	compilation (LCNF impure) 4.33ms
+	compilation (LCNF mono) 7.61ms
+	elaboration 47.5ms
+	fix level params 0.181ms
+	instantiate metavars 0.427ms
+	interpretation 1.42ms
+	let-to-have transformation 0.0842ms
+	linting 6.18ms
+	module linting 0.00563ms
+	parsing 5.35ms
+	process pre-definitions 10.9ms
+	share common exprs 1.27ms
+	tactic execution 3.64ms
+	type checking 37.5ms
+	typeclass inference 13.3ms
+memcap: peak 661 MB, rc 1, 7 s

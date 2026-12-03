@@ -241,7 +241,7 @@ version now owned by agent ub). Test (numerical; ub4.py greedy admissible advers
 | regular | 5/16 / 0.32 | 0.015 / 0.050 | — |
 | regular (crux4) / near-degenerate (λ₄ ≈ 0.01) | 1/3 | 0.210 / 0.204 | 0.336 / 0.819; 0.325 / 0.726 |
 | regular | 0.36 | 0.573 | 0.766 / 1.167 |
-| short-edge vertex | 0.365 / 0.368 | 0.693 / 0.715 | 0.819 / 1.173; 0.852 / 1.176 |
+| short-edge vertex | 0.365 / 0.368 / 0.3689 | 0.693 / 0.762 / 0.730 (long searches) | 0.819 / 1.173; 0.849 / 1.200; 0.865 / 1.217 |
 (E(0.999) sets from ub4.py + exactify.py: max 0.671 at 0.365.) CF0₄ at 0.95 survives every certified obstruction (table below).
 On the certified far-graph obstructions (exact, T* ≥ 0.875–0.909) the best central fan equals or nearly equals t(X) (0.875–0.924),
 so CF0₄ at 0.95 is unrefuted on every exact adversary; UB₄(0.95) fails (E up to 2.8) while UB₄(0.999) has E ≤ 0.146 there.
@@ -262,6 +262,8 @@ fit of four simplex directions to the contacts and perturbing by ≤ α kills ev
 sees its cell within 75.5° + α < θ_r), but the adversary then blocks the small rotation set with non-contact unit pairs: at the
 short-edge vertex r = 0.368, a 14-point set has E₁ = 1.03 for α = 10° (UB fails; Haar E₁ of the same set 0.055) and a 99-point set
 0.86 for α = 25° (Haar 0.11; Haar's own maximum 0.72). As α → 0 this is the fixed-rule barrier. Use the full Haar measure.
+Structured cross-check (capstar.py): four spherical cap stars on the star spheres S(0,R) ∩ S(q_k,1), 12 parameters, hill-climbing,
+fresh E₁ 0.71 at r = 0.368 (cap radii 67–90°) vs the greedy's 0.72–0.76 (20,000-rotation search): sup E₁ at the top ≈ 0.75 ± 0.03.
 Random apex shifts are worse too (apexE.py; apex uniform in B(0, ρ), Haar rotation): E₁ of the best adversaries rises with ρ even
 before re-optimising (r = 0.368: 0.715 → 0.750 at ρ = 0.1; regular 0.36: 0.573 → 0.662; crux4: 0.210 → 0.406). The circumcentre apex,
 which maximises the smallest angle of a unit pair, is the right apex.

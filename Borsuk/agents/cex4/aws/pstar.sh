@@ -1,0 +1,1 @@
+for sd in 1 2 3 4; do NR=10 SWAPS=4 timeout 7200 $PY Borsuk/agents/cex4/plane_atoms.py 20 600 16 2000 8000 $sd Borsuk/agents/cex4/aws/pstar_s$sd 0,10,20,30,40,50,60 > Borsuk/agents/cex4/aws/pstar_s$sd.out 2>&1 & done; wait

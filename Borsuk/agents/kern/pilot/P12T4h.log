@@ -1,0 +1,42 @@
+parsing took 4.81ms
+parsing took 5.63ms
+parsing took 1.46ms
+elaboration took 4.32ms
+typeclass inference of OfNat took 1.01ms
+elaboration took 5.3ms
+"MARK t4hleaf"
+elaboration took 1.07ms
+typeclass inference of OfNat took 2.19ms
+type checking took 735ms
+linting took 1.72ms
+elaboration took 23.9ms
+process pre-definitions took 1.59ms
+linting took 1.95ms
+elaboration took 22.4ms
+compilation (LCNF base) took 1.04ms
+"MARK t4hsub2"
+elaboration took 1.81ms
+type checking took 1.5s
+elaboration took 11.9ms
+"MARK end"
+elaboration took 1.24ms
+cumulative profiling times:
+	attribute application 0.174ms
+	compilation (IR) 0.235ms
+	compilation (LCNF base) 2.54ms
+	compilation (LCNF impure) 1.11ms
+	compilation (LCNF mono) 1.35ms
+	elaboration 72.6ms
+	fix level params 0.153ms
+	instantiate metavars 0.535ms
+	interpretation 0.377ms
+	let-to-have transformation 0.108ms
+	linting 6.68ms
+	module linting 0.00875ms
+	parsing 14ms
+	process pre-definitions 5.56ms
+	share common exprs 1.31ms
+	tactic execution 1.67ms
+	type checking 2.24s
+	typeclass inference 18.1ms
+memcap: peak 661 MB, rc 0, 8 s

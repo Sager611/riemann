@@ -1,0 +1,1 @@
+wc -l < ~/l7lean/kern/logs/BUILD.txt; rg -c "rc=0" ~/l7lean/kern/logs/BUILD.txt; rg -v "rc=0" ~/l7lean/kern/logs/BUILD.txt | head; tail -3 ~/l7lean/kern/logs/BUILD.txt; ls ~/l7lean/kern/mods/*.olean | wc -l; uptime; free -g | head -2

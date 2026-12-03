@@ -63,6 +63,17 @@ So Y_i := span{z_u : u ∈ B_i} ⊂ R^9 is 4-dimensional, and with orthonormal b
 Where the hypotheses enter: edges (cliques K^(i) are regular 7-simplices; block Gram structure), non-edges only through
 diam X <= 1 (Jung). Coincidences are harmless (adjacent points are distinct; no injectivity is used).
 
+## Second proof (via Kupavskii–Polyanskii) — certified
+KP (arXiv:1402.3694, confirming the Moric–Pach conjecture): two unit regular simplices on d vertices in R^d whose union has
+diameter 1 share >= d - 2 vertices. Let phi: C7[K4] -> G(X) be a homomorphism into the diameter graph of a finite X ⊂ R^8, and
+P_j = phi(B_j) (4 distinct points), Sigma_j = P_j ∪ P_{j+1} (8 distinct points, a unit regular 7-simplex). By KP,
+|Sigma_i ∩ Sigma_j| >= 6 for all i, j; hence every Sigma_j has <= 2 points outside Sigma_0 and U = ∪ P_j has <= 20 points.
+Finite check (code/kp_comb.py n = 7: 4-sets P_0..P_6, P_0 = {0,1,2,3} wlog, consecutive disjoint, pairwise |Sigma_i ∩ Sigma_j| >= 6,
+every point of a V-set used): UNSAT for every V = 11..20 (kissat, DRAT verified by drat-trim; log out/kp_comb_c7.log). So
+|U| <= 10, and phi maps C7[K4] into G(X)[U]: chi(C7[K4]) = 10 <= chi(G(X)[U]) <= |U| <= 10 forces G(X)[U] = K10, i.e. 10
+mutually unit points in R^8 — impossible. (The same bound is SAT for n = 9: union 11 is possible, so this route does not
+extend to longer odd cycles without more geometry.)
+
 ## Corollaries and scope
 - (Family) For n = 2k + 1 and m >= k + 1, chi(C_n[K_m]) >= ceil(nm/k) = 2m + ceil(m/k) >= 2m + 2 (a colour class meets at most k
   blocks), so in R^{2m} it would be a Borsuk counterexample. (Equality holds: write m = qk + r; q disjoint palettes of the k-fold

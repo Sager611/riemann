@@ -1,0 +1,1 @@
+SHRINKS=0.7,0.5,0.35 timeout 7200 $PY Borsuk/agents/cex4/nc_maxcov.py 1200 6 72 21 Borsuk/agents/cex4/aws/ncmc2_s07 > Borsuk/agents/cex4/aws/ncmc2_s07.out 2>&1 & SHRINKS=0.5,0.35,0.25 timeout 7200 $PY Borsuk/agents/cex4/nc_maxcov.py 1200 8 72 22 Borsuk/agents/cex4/aws/ncmc2_s05 > Borsuk/agents/cex4/aws/ncmc2_s05.out 2>&1 & wait

@@ -1,0 +1,15 @@
+families 132 atoms 2112 points 38664 compat density 0.131 11.0
+train events 41671 12.1
+star atoms 32 compatible True star+fill train E 0.2910
+restart 0 atoms 32 train E 0.3145 offsets [0.0, 60.0] 12.7
+restart 1 atoms 10 train E 0.1405 offsets [10.0, 60.0] 12.8
+restart 2 atoms 10 train E 0.1300 offsets [0.0, 10.0, 60.0] 12.8
+restart 3 atoms 10 train E 0.1520 offsets [0.0, 10.0, 60.0] 12.9
+restart 4 atoms 8 train E 0.1240 offsets [0.0, 50.0, 60.0] 13.0
+restart 5 atoms 9 train E 0.1380 offsets [30.0, 50.0, 60.0] 13.1
+restart 6 atoms 11 train E 0.1400 offsets [60.0] 13.2
+restart 7 atoms 10 train E 0.1170 offsets [40.0, 60.0] 13.2
+restart 8 atoms 13 train E 0.1725 offsets [0.0, 10.0, 20.0, 30.0, 60.0] 13.4
+restart 9 atoms 13 train E 0.1435 offsets [20.0, 30.0, 60.0] 13.5
+swap 0 train E 0.3315 88.6
+{"E_fresh": 0.32675, "se": 0.006390911515582108, "E_star_fresh": 0.32825, "atoms": 32, "families": [[2, 60.0], [5, 0.0]], "sec": 174.7}

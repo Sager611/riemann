@@ -4,6 +4,12 @@ inside, diam ≤ 1, listed pairs exactly unit, R2 ∈ [3/10, 369/1000)); E by me
 T = 1 counts ALL exact unit pairs). Numerical estimates, not bounds.
 | file | configuration | R2 | n | E1 | E(0.99) | E(0.97) |
 |---|---|---|---|---|---|---|
+| open4_short0368_E1exact_best.json (LNS=30, 20,000-rotation search sample) | short-edge vertex | 46/125 | 273 | 0.762 | 0.915 | — |
+| open4_short0368_E099_best.json (largest E(0.99)) | short-edge vertex | 46/125 | 339 | 0.720 | 0.958 | — |
+| open4_short0368_E1exact_lns80.json (LNS=80, 6,000 rotations) | short-edge vertex | 46/125 | 189 | 0.737 | 0.874 | — |
+| open4_short0368_E1exact_long.json (LNS=30, 6,000 rotations) | short-edge vertex | 46/125 | 205 | 0.730 | 0.849 | 1.200 |
+| open4_short03689_E1exact_long.json (LNS=30) | short-edge vertex | 3689/10⁴ | 217 | 0.730 | 0.865 | 1.217 |
+| open4_short0368_E099_long.json (largest E(0.99)) | short-edge vertex | 46/125 | 215 | 0.720 | 0.914 | 1.319 |
 | open4_short0368_E1exact_lns.json | short-edge vertex | 46/125 | 190 | 0.715 | 0.852 | 1.176 |
 | open4_short0365_E1exact_lns.json | short-edge vertex | 73/200 | 200 | 0.693 | 0.819 | 1.173 |
 | open4_short03689_E1exact_lns.json | short-edge vertex | 3689/10⁴ | 129 | 0.667 | 0.757 | 1.087 |
@@ -17,7 +23,10 @@ T = 1 counts ALL exact unit pairs). Numerical estimates, not bounds.
 | open4_reg0340_E1exact_lns.json | regular | 17/50 | 168 | 0.314 | 0.441 | 0.859 |
 | outside_row/reg0373_E1exact_lns.json (not Open4: R2 > 0.369) | regular simplex contacts | 373/1000 | 122 | 0.709 | 0.797 | 1.078 |
 Profile of the best E1 found (fresh): 0.21 (1/3, inside the regime) → 0.31 (0.34) → 0.35 (0.345) → 0.48 (0.35) → 0.49 (0.355) → 0.57
-(0.36) → 0.69 (0.365) → 0.715 (0.368). Open4 overtakes Open3's X₀ (0.40 at 1/3) near r ≈ 0.347.
+(0.36) → 0.69 (0.365) → 0.762 (0.368; LNS 10 / 30 / 80 rounds with a 6,000-rotation search sample: 0.715 / 0.730 / 0.737; with a
+20,000-rotation search sample: 0.720–0.762 — the small sample overfits by ≈ 0.05, the large one by ≈ 0.01–0.03). E(0.99) up to 0.958. Open4 overtakes Open3's X₀ (0.40 at 1/3) near r ≈ 0.347.
+Room 1/E1 shrinks with r: ×2.5 at 1/3 (closure, Open3's X₀), ×3.2 (0.34), ×2.1 (0.35), ×1.75 (0.36), ×1.31 (0.368) — the
+union bound gets HARDER above 1/3, not easier, although contacts are confined there (L12).
 What they show (m4_structure.md §J; lemmas.md L12):
 1. E1 is carried by unit pairs at nearly the minimal angle θ_r = 2 arcsin(1/(2√r)) (111.8–114° at 0.365), both ends within 1–3 % of
    the sphere, mostly THROUGH A CONTACT (172 of 192 pairs at 0.365): partial contact stars; overlap Σ_pairs p / E1 ≈ 5.4.
@@ -34,6 +43,9 @@ What they show (m4_structure.md §J; lemmas.md L12):
    0.2369 at 0.3689, 1/4 at 3/8, where the unit regular tetrahedron is the only configuration); for m = 5, ≥ s₅/(1+s₅),
    s₅ = √(1 − 3/(8r)), only above 3/8. The short-edge vertex (weights 2r − 1/2, 1 − 2r) nearly attains it. So above 1/3 the four-contact
    parameter space is compact with no degenerations.
+5a. Independent structured search (capstar.py; floats): four CAP STARS {y ∈ S(0,R) ∩ S(q_k,1) : angle(y, c_k) ≤ ρ_k}, 12 parameters,
+   feasibility by shrinking caps, hill-climbing: fresh E1 0.71 at r = 0.368 with cap radii 67–90° on the four star 2-spheres (another
+   seed stuck at 0.53 with three caps) — consistent with the greedy's 0.72–0.76: sup E1 at the top ≈ 0.75 ± 0.03 by two methods.
 5. Unit equilateral triangles exist only for r > 1/3; "triangle moves" (two unit pairs per new point, tri4.py) did not raise E1.
    Densifying the stars (densify.py, +800 points) moves E1 only 0.715 → 0.725: finite adversaries ≈ compact closure.
 6. Lenz arcs (complete bipartite diameter graphs) are weak: E1 ≤ 0.16 at 0.365.
@@ -133,7 +145,7 @@ of their compact closures, so sup E1 over compact Open4 sets near the short-edge
 | outside_row/reg0373_E1exact_lns.json (regular simplex contacts; outside Open4, T4 covers it; for ub's M3) | 373/1000 | 122 | 1.078 | 0.797 | 0.709 |
 | second seed | 373/1000 | 134 | 1.118 | 0.762 | 0.627 |
 These shorter runs (≈ 130 points) stay below the longer r = 0.368 run (190 points, E1 0.715): search effort, not r, dominates the
-differences near the top; max E1 in the row found so far ≈ 0.715 (0.725 after densifying).
+differences near the top; max E1 in the row found so far ≈ 0.730 (long LNS runs, see the top table).
 
 ## Closure remark (for the Dini step)
 At R² ≤ 1/3 no Open4 set contains a unit equilateral triangle (circumradius 1/√3; at R² = 1/3 the triangle would be a three-contact
@@ -144,5 +156,5 @@ UB(1) on the CLOSURE of the Open4 regime must also cover it. Inside the regime a
 ## Where Open4 binds (for ub's milestones)
 On [0.3, 1/3] the Open4 adversaries (E1 0 / 0.015 / 0.05 / ≈ 0.21–0.24 at r = 0.3 / 5/16 / 0.32 / 1/3) stay below open3b's X₀(r)
 (0.028 / 0.14 / 0.40 at 0.31 / 0.32 / 1/3): M2's binding case is Open3, not Open4. The Open4-specific maximum is at the top of the row
-(≈ 0.715 found, ≈ 0.725 densified, r → 0.369), which matters for M3 only (with the regular simplex configuration 0.709 at r = 0.373 and
+(≈ 0.730 found by long LNS runs, r → 0.369), which matters for M3 only (with the regular simplex configuration 0.709 at r = 0.373 and
 low5's Open5 0.894 at 0.372).

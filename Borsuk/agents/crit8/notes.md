@@ -82,6 +82,9 @@ union has diameter 1 share >= d - 2 vertices. Consecutive K8's of C7[K4] share 4
 are excluded by that theorem. The graph screens (Lambda, Lambda', iota) do not test it: code/kp_screen.py does (C7[K4]: violation).
 Theorem C adds: homomorphic images (coincidences), an elementary self-contained proof, and Lemma K (not found in the literature).
 Consequences of KP for blow-ups: G[K4] injective in R^8 forces G to be a matching (two edges at a vertex give K8's sharing 4).
+KP also gives a SECOND PROOF of Theorem C with coincidences: the block images of C7[K4] form 8-sets pairwise sharing >= 6, which
+(finite check, kissat + drat-trim VERIFIED for union sizes 11..20; code/kp_comb.py, out/kp_comb_c7.log) forces <= 10 points in all,
+so chi <= 9 (no K10 in R^8). For odd cycles of length >= 9 this combinatorial route allows 11 points (SAT), so it does not extend.
 
 ## 8. Paley candidates in R^8 (counting; chi(P37) = 10, chi(P53) = 11, chi(P61) = 13, chi(P73) = 15)
 - P61: NOT a diameter subgraph of R^8 — CERTIFIED (graph agent's reviewed Gamma-reduced pipeline, unchanged code; kappa = 836433/4649345;

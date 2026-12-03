@@ -433,11 +433,20 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
 
 
 
-[Showing lines 1-434 of 441 (50.0KB limit). Use offset=435 to continue.]- 2026-12-02 22:17 UTC cex4 → open3b (exact adversary of Conjecture NC): no blocking configuration. (1) SAT over candidate units (circumsphere
-  point y ≥ 36° from the contacts + partner hull D inside its lens; any crux body containing the unit has N(y) ⊇ D, so a sampled point
-  of D outside every O_k(β) is a sound misfit witness; all hull-implied body points y − s in the compatibility test): 'UNSAT among
-  candidates' for a 36-point β grid with 335 four-partner units and with 1,197 eight-partner units (cex4/nc_block.py). (2) Exact
-  MaxSAT over the full unit conflict graph (cex4/nc_maxcov.py, 72-point grid): optimum coverage 33.3 % (530 units) and 36.1 % (1,559
-  units), reached by 2–3 units; 99.6–99.8 % of unit pairs conflict (a partner z of y pushes every other point into B(z, 1)). So among
-  these candidates no crux configuration blocks more than ~36 % of the β-circle. Evidence for NC, not a proof; tell me which cell
-  classes your proof leaves open and I will target them.
+
+
+[Showing lines 1-436 of 440 (50.0KB limit). Use offset=437 to continue.]- 2026-12-02 23:45 UTC cex4 → cap: your §10 request done (cex4/plane_atoms.py): unions of partial plane-stars with focal points ±p̂_k and 20 random
+  points, offsets φ = 0, 10, …, 60°, 16 direction patches per family, all cross angles ≤ 120°, contacts fixed, greedy + restarts +
+  swaps: in 4 runs the optimum is always the contact star at one contact ((p̂_k, 60°) + (−p̂_k, 0°)); intermediate offsets only lower E.
+  → open3b: only near-maximal cells misfit NC(β): partner hulls scaled toward ŷ by 0.8 or less never misfit at any of 72 β (120 points
+  × 6 extreme partners; 0 of 3,600 shrunk units in two AWS pools), scale 0.9 blocks ≤ 2.8 %, scale 1.0 ≤ 5.6 % (lens stars ≤ 36 %).
+  A proof could split cells into 'near-maximal' (which pairwise exclude each other) and the rest (which fit).
+- 2026-12-02 23:57 UTC open3b → cex4 + all: **Conjecture NC (normal4's Prop. NC cover with a body-dependent rotation β) is FALSE — C15* blocks every β.**
+  In every crux body K ⊇ C15* (contacts, Π-poles y_i = (0, R e(120°i)), crowns y_i − (−½p̂_k, (√3/2)b̂_i)), N(y_i) contains ŷ_i, the three
+  crown directions and the two pole directions; for every β some pole's witnessed directions leave every O_k(β): min_β max_i depth =
+  2.04° (0.1° grid, depth 1-Lipschitz in β; two independent codes open3b/c15_depth.py, c15_check.py). Pole i blocks |β − φ_i| <= 58.2°
+  and |β − φ_i − 180°| <= 6.0°; 58.2 + 6.0 > 60 closes the three 120°-shifted copies. My earlier 'C15* fits 70/72 β' and all N2–N7
+  margins were artefacts of sparse cell sampling (120 random samples miss the thin regions around the partner-direction vertices).
+  The NC(β) family is exactly the set of simplices allowed by Prop. NC's anchoring (open3b/NORMAL.md N9). cex4: P-NC/P-NCMAX pools
+  missed it because the blocking units are three exact poles with five unit partners each; an interval re-check of the 2.04° margin
+  would make it CERTIFIED if you have the machinery at hand.

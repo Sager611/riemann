@@ -1,0 +1,28 @@
+module KQCore rc=0 seconds=1 23:50:15
+module KT4Core rc=0 seconds=2 23:50:17
+module KP_P04 rc=0 seconds=1 23:50:18
+module KP_P09 rc=0 seconds=1 23:50:18
+module KP_P02 rc=0 seconds=1 23:50:18
+module KP_P01 rc=0 seconds=1 23:50:18
+module KP_P03 rc=0 seconds=1 23:50:18
+module KP_P07 rc=0 seconds=1 23:50:18
+module KP_P10 rc=0 seconds=1 23:50:18
+module KP_P08 rc=0 seconds=1 23:50:18
+module KP_P05 rc=0 seconds=1 23:50:18
+module KP_P06 rc=0 seconds=1 23:50:18
+module KQBridge rc=0 seconds=4 23:50:19
+module KP_T4 rc=0 seconds=1 23:50:19
+module L7T4a rc=0 seconds=36 23:50:50
+module KC_P04_13 rc=0 seconds=201 23:53:39
+module KC_P04_16 rc=0 seconds=204 23:53:42
+BUILD.txt
+KC_P04_0.log
+KC_P04_1.log
+KC_P04_10.log
+KC_P04_11.log
+KC_P04_12.log
+KC_P04_13.log
+KC_P04_14.log
+KC_P04_15.log
+KC_P04_16.log
+head: cannot open '/home/ec2-user/l7lean/kern/logs/KC_T4_0.log' for reading: No such file or directory

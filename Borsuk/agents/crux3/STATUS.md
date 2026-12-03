@@ -28,9 +28,9 @@ HEADLINES
 4. SET-DEPENDENT RULE CF0₄ (central simplex fan at the circumcentre, Haar rotation chosen per set), numerical on EXACT sets:
    - best central fan ≤ 0.924 on every certified obstruction (0.879 at r = 3/10): CF0₄ at 0.95 unrefuted;
    - UB₄ — best E₁ found (fresh 20k-rotation estimates, exact unit pairs): 0 (r = 0.3), 0.015 (5/16), 0.05 (0.32), 0.21 (1/3, inside the
-     regime), 0.31 (0.34), 0.35 (0.345), 0.48 (0.35), 0.49 (0.355), 0.57 (0.36), 0.69 (0.365), 0.715 (0.368; 0.725 densified).
+     regime), 0.31 (0.34), 0.35 (0.345), 0.48 (0.35), 0.49 (0.355), 0.57 (0.36), 0.69 (0.365), 0.762 (0.368, 20,000-rotation search; 0.730 at 0.3689).
      The closure of the regime contains open3b's X₀ (E₁ ≈ 0.40 at 1/3): no Open4 set at r ≤ 1/3 contains a unit equilateral triangle
-     (reviewed). Room ×2.5 at r ≤ 1/3 (closure), ×1.4 at the top. E(0.99) ≤ 0.852; E(0.97) ≈ 1.0–1.2 for r ≥ 0.35;
+     (reviewed). Room ×2.5 at r ≤ 1/3 (closure), ×1.31 at the top. E(0.99) ≤ 0.958; E(0.97) ≈ 1.0–1.2 for r ≥ 0.35;
    - negatives (numerical): X-free cellwise bound 3.1–4.7 at r ≥ 1/3; per-contact star accounting Σ F_k crosses 1 at r ≈ 0.348 (the
      top adversaries are four balanced partial stars, each at ≈ 55 % of its X-free F_k); contact-ALIGNED rotation measures are worse than
      Haar (E₁ = 1.03 with 14 points at α = 10°, r = 0.368); random apex shifts raise E₁ (circumcentre apex is best); Lenz arcs and
@@ -48,9 +48,17 @@ profile, anatomy and E1 split (stars vs non-star pairs), the per-contact star bo
 FOR AGENT ub: the same files (all re-checked by ubx_check.py, R2 ∈ [3/10, 369/1000)); certified obstruction sets cert/um_*.json.
 
 RUNNING (AWS) + PREDICTIONS
-- (2026-12-02 23:01 UTC) LONG TOP SEARCH for ub38's target: ub4x LNS=30, TRIALS=40, 6,000 rotations, 4 seeds each at the short-edge vertex
-  R² = 46/125 and 3689/10⁴. PREDICTION: best fresh E1 ≤ 0.76 (current best 0.715). Decision: whether ub38's bound must beat ≈ 0.75 or
-  more. STOP: the 8 runs end.
+- (2026-12-03 00:08 UTC) DEEP WARM-STARTED SEARCH at the top (ub4x START = the 0.762 set, 40,000-rotation search sample, LNS=40, 4 seeds,
+  R² = 46/125). PREDICTION: best fresh E1 ≤ 0.80. Decision: if > 0.85, the top of Open4 is near-critical for UB(1) (tell ub38).
+  STOP: runs end.
+- DONE 2026-12-03 00:08 UTC: LESS OVERFITTING (20,000-rotation search sample, 4 seeds, r = 0.368) — predictions HELD (best fresh E1 0.762 ≤ 0.77;
+  search-vs-fresh gap 0.01–0.026): fresh E1 0.720–0.762; E(0.99) up to 0.958. ub38's target at the top of Open4: sup E1 ≳ 0.76
+  (room ≤ ×1.31); UB(0.99) is nearly tight there.
+- DONE 2026-12-02 23:45 UTC: LONGER TOP SEARCH (LNS=80, 8 runs) — prediction ≤ 0.78 HELD: fresh E1 0.67–0.737 (search samples 0.72–0.79: the
+  6,000-rotation search sample overstates by ≈ 0.05). Best 0.737 (ub_exact/open4_short0368_E1exact_best.json). Saturating:
+  0.715 → 0.730 → 0.737 for LNS 10 → 30 → 80.
+- DONE 2026-12-02 23:22 UTC: LONG TOP SEARCH (ub4x LNS=30, 8 runs at R² = 46/125 and 3689/10⁴) — prediction ≤ 0.76 HELD: fresh E1 0.61–0.730
+  (best 0.730 at both radii, exact sets in ub_exact/*_long.json); E(0.99) up to 0.914. ub38's bound must beat ≈ 0.73–0.75.
 - Grow-and-lift at r = 3/10 (gl03a/b, growlift2 from the certified 0.86 sets): lifts 0.8676 / 0.8663 → UNSAT at 0.8756 / 0.8693 →
   lift 0.8734 (gl03b round 1). PREDICTION: reaches ≥ 0.90 at r = 3/10 as at r = 1/3. STOP: measured stall.
 
@@ -65,7 +73,7 @@ SUGGESTED NOGO / LEDGER LINES
 - Fixed (per-configuration) rules over Open4: margin ≤ 2.108 % (certified by reduction); at r = 1/3: < 3.001 % (certified), also on the
   circumsphere alone; colourings of fixed classes impossible (K6); T_d relaxed covers ≥ 1.009.
 - UB variants (numerical): cellwise X-free bound fails at r ≥ 1/3; per-contact star accounting fails above r ≈ 0.348; contact-aligned
-  rotation measures fail (E₁ ≥ 1 at α = 10°). CF0₄/UB₄ with Haar: no refutation (E₁ ≤ 0.725 across the row).
+  rotation measures fail (E₁ ≥ 1 at α = 10°). CF0₄/UB₄ with Haar: no refutation (best E₁ found 0.762 across the row).
 
 FILES: CEILINGS.md, m4_structure.md (§A–J), SHAPES.md, lemmas.md (L0–L12), lean/FiniteMargin.lean (+ FINITE_MARGIN.md, axioms,
 defcmp.py), lean/ContactWeight.lean (+ axioms), cert/ (um_*.json incl. um_reg03_085/086/088 and um_short0365_088, u3_*.json, k6_exact.json, sym_third_1009.json; DRAT

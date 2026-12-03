@@ -1,6 +1,6 @@
 # Borsuk n = 4 — dependency ledger
 
-The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-02 23:17 UTC.
+The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-03 00:17 UTC.
 
 **Trust levels:** Lean (standard axioms) > Lean with native_decide (one compiler-trusted certificate run; certificates also checked exactly in Python) > certified (exact or interval computation, script, reviewer) > proved on paper (fresh reviewer) > numerical.
 
@@ -27,17 +27,17 @@ The single source for what a proof of n = 4 still needs (review 2026-12-02_0420,
 | m = 5, r ∈ (3/8, 0.3795), DR(r) outside DR* | direct T4h′ cover (four certified height instances) | proved, reviewed | agents/p7cert/DR_note.md | — | — |
 | m = 5, r ∈ [3/8, 0.3795), deep rest DR(r) | configuration-dependent power diagrams (ExPowDR): Lemma Δ (Σs ≤ 205/277) + dr5 certificates (Σs ≥ D″) | **certified + proved** (two exact checkers; reviewer) | agents/dr5/COVERAGE.md, CERT_SUMMARY.md | **Lean** (native_decide certificate runs): Settle4.band5 (agents/lean7/src/L7DRFinal.lean) | — |
 | m = 5, r ∈ [0.3, 0.3795), dist(o, ∂Δ) < δ₀(𝒯) | homothety onto 3-/4-contact sets (Lemma SNAP) | proved, reviewed; conditional on a uniform margin 𝒯 for Open3/Open4 (δ₀ = 0.1359 / 0.0684 / 0.0412 for 𝒯 ≤ 0.90 / 0.95 / 0.97); complete reduction dead (needs 𝒯 ≤ 0.887, but certified T* ≥ 0.902793) | agents/low5/SNAP.md | — | — |
-| m = 5, r ∈ [0.3, 3/8), all other cases | union bound (numerically E(0.999) ≤ 0.894) or set-dependent rules | **OPEN** (residual R₅ in (0.301, 3/8); margin ceiling 9.723 % near r = 1/3, DRAT) | agents/low5/NOTE.md | — | ub38 (1/3 < r < 3/8) |
-| m = 4, r ∈ [0.3, 0.369) | — | **OPEN** | — | — | crux3; ub38 (r > 1/3) |
+| m = 5, r ∈ [0.3, 3/8), all other cases | union bound (numerically E(0.999) ≤ 0.894) or set-dependent rules | **OPEN** (residual R₅ in (0.301, 3/8); margin ceiling 9.723 % near r = 1/3, DRAT) | agents/low5/NOTE.md | — | open5 |
+| m = 4, r ∈ [0.3, 0.369) | — | **OPEN** | — | — | crux3 (set-dependent rules); t4dep (contact-dependent T4 family, certified) |
 | m = 3, r = 1/3, finite K satisfying TRI2 (or bulge-free, or shallow bulges) | Theorem R / S120 / D3E | proved, reviewed; TRI2 does not always hold (Lemma X false, exact 435-point set) | agents/crux/S120_note.md, agents/open3/LEMMA_X_FALSE.md | — | — |
-| m = 3, r ∈ [0.3, 1/3] | — | **OPEN: the crux.** Needs a uniform margin T < 1 for finite sets (compactness principle); χ_f ≤ 5 at r = 1/3 | agents/open3/CRUX_AFTER_X.md | — | open3b (non-fan rule via singular sets); cex4 (exact refutations); UB route parked after cap (R088) |
+| m = 3, r ∈ [0.3, 1/3] | — | **OPEN: the crux.** Needs a uniform margin T < 1 for finite sets (compactness principle); χ_f ≤ 5 at r = 1/3 | agents/open3/CRUX_AFTER_X.md | — | open3b + cex4 (decision: do compatible normal cones forbid every β in NC(β)?); UB route parked (R088) |
 
 **Bridges.** Each open row needs either a Lean proof or a certificate with a Lean checker. Done (lean7, R087): `Settle4.borsuk4_iff_open_38_final : Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 (3/8)`, no hypotheses; trust = standard axioms + 103 native_decide certificate evaluations (agents/lean7/AUDIT.md). Earlier: lean6's version with Open5 (759/2000).
 
 **Compactness principle** (proved, agents/open3/CRUX_AFTER_X.md §4): each Open row ⟺ there is T < 1 such that every finite set in the row has a 5-colouring with all monochromatic pairs ≤ T apart. Exact finite colourability never suffices alone. The sufficient direction is in Lean with standard axioms: `open3_of_fin`, `open4_of_fin`, `open5_of_fin` (agents/crux3/lean/FiniteMargin.lean).
 
 **Tools (proved unless marked):**
-- **Lemma UB (central simplex fans, union bound; agents/open3b/UB.md, ROW.md)**: E_1(X) < 1 ⇒ X splits; UB(1) on a row ⇒ uniform margin ⇒ the row (FiniteMargin). Theorem E: E_1 = 0 at r = 0.3, so every row holds on [0.3, 0.3 + δ] (δ not explicit). Numerically E(0.999) ≤ 0.38 / 0.72 / 0.894 on Open3 / Open4 / Open5 bottom. A rigorous contact-free UB(1) up to r₀ is the unifying target (agent ub).
+- **Lemma UB (central simplex fans, union bound; agents/open3b/UB.md, ROW.md)**: E_1(X) < 1 ⇒ X splits; UB(1) on a row ⇒ uniform margin ⇒ the row (FiniteMargin). Theorem E: E_1 = 0 at r = 0.3, so every row holds on [0.3, 0.3 + δ] (δ not explicit). Numerically E(0.999) ≤ 0.38 / 0.72 / 0.894 on Open3 / Open4 / Open5 bottom. Rigorous contact-free UB(1) proved only to r ≤ 0.301 (ub); local and capacity-only routes barred at 1/3 (R085, R088); parked (agents ub, cap, ub38 DONE).
 - Theorem NM / NFR (agents/normal4/SINGULAR.md): splitting ⟺ positive normal margin ε(K), lower semicontinuous; infinite singular closures are no separate obligation.
 - Theorem SR (any n): a constant-width body splits iff the closure of its singular set does; Theorem FS: finite singular sets ⇒ colouring of their diameter graph (agents/crux/SR_note.md, FS_note.md). These are the compact bridge for finite-only results.
 - Theorem E, virtual-edge colouring: a counterexample is tight on its circumsphere (agents/cex4/thmE.md).

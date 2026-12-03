@@ -74,12 +74,21 @@ def grow(STEPS):
           if sum((a - b) ** 2 for a, b in zip(z, pts[j])) == 1: units.append((j, len(pts) - 1))
       BC = badcells()
       if step % 10 == 0: print(json.dumps({'step': step, 'n': len(pts), 'unit_pairs': len(units), 'E1': float(BC.sum(1).mean()), 'P_good': float((~BC.any(1)).mean())}), flush=True)
-grow(STEPS)
 import os
+if os.environ.get('START'):            # warm start from an exact adversary of the same configuration (contacts must match exactly)
+    JS = json.load(open(os.environ['START'])); P0 = [[Fr(c) for c in p] for p in JS['points']]
+    assert [list(p) for p in P0[:4]] == [list(q) for q in pts[:4]], 'START contacts differ'
+    pts = [list(p) for p in P0]; F = np.array([[float(c) for c in p] for p in pts]); C = np.array([cell(f) for f in F])
+    units = [tuple(u) for u in JS['unit_pairs']]
+    assert all(sum((a - b) ** 2 for a, b in zip(pts[i], pts[j])) == 1 for i, j in units)
+    alive = np.ones(len(POOL), bool)
+    for f in F: alive &= ((POOL - f) ** 2).sum(1) <= 1
+    BC = badcells(); print(json.dumps({'start': os.environ['START'], 'n': len(pts), 'E1': float(BC.sum(1).mean())}), flush=True)
+grow(STEPS)
 best_E1, best_state = float(BC.sum(1).mean()), (list(pts), F.copy(), C.copy(), list(units))
 for lns in range(int(os.environ.get('LNS', '0'))):
     contrib = []
-    for i in range(4, len(pts)):
+    for i in range(int(os.environ.get('KEEPFIRST', '4')), len(pts)):
         keep = [j for j in range(len(pts)) if j != i]; idx = {j: k for k, j in enumerate(keep)}
         U2 = [(idx[a_], idx[b_]) for a_, b_ in units if a_ != i and b_ != i]
         bad = np.zeros((NROT, 5), bool); Ck = C[keep]

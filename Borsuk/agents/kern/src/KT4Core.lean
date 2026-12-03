@@ -117,7 +117,7 @@ noncomputable def gram3Q (q : Fin 4 → Fin 4 → KQ) (j k : Fin 3) : KQ :=
   if j = k then q 0 j.succ else (q 0 j.succ +' q 0 k.succ -' q j.succ k.succ) /' two
 noncomputable def vert3Q (D : KQ) (v : Fin 7) : Fin 3 → Fin 3 → KQ := gram3Q (qv4Q D v)
 noncomputable def rvQ (D : KQ) (v : Fin 7) : KQ :=
-  if v = 0 then KQ.mk1 3 0 7 else (KQ.nat 3 +' D) /' (four *' (two +' D))
+  if v = 0 then KQ.mk1 3 0 3 else (KQ.nat 3 +' D) /' (four *' (two +' D))
 def ztQ (cyl : Bool) (C : KQ) : KQ := if cyl then KQ.mk1 1 0 1 else C
 def zbQ (cyl : Bool) (C : KQ) : KQ := if cyl then C else KQ.zero
 
@@ -134,8 +134,8 @@ noncomputable def isqrt (n : Nat) : Nat :=
 
 /-- sqrtUp: ⌈N · 4^64⌉.toNat = ((p − n) · 4^64 + d − 1) / d (0 when N ≤ 0). -/
 noncomputable def sqrtUp (N : KQ) : KQ :=
-  ⟨Nat.add (isqrt (Nat.div (Nat.add (Nat.mul (Nat.sub N.p N.n) (Nat.pow 4 64)) (Nat.sub N.d 1)) N.d)) 1, 0,
-    Nat.pow 2 64, by decide⟩
+  ⟨Nat.add (isqrt (Nat.div (Nat.add (Nat.mul (Nat.sub N.p N.n) (Nat.pow 4 64)) (Nat.sub (Nat.shiftLeft N.q N.e) 1))
+    (Nat.shiftLeft N.q N.e))) 1, 0, 64, 1, Nat.one_pos⟩
 
 def cs0 : Fin 8 → KQ
   | 0 => KQ.negNat 1 | 1 => KQ.one | 2 => KQ.negNat 1 | 3 => KQ.one
@@ -235,6 +235,20 @@ noncomputable def treeOKh (T : TMat) (D h₀ h₁ : KQ) (cyl : Bool) (zt zb : KQ
   | c, σ, .leaf a b => leafOKh T D h₀ h₁ cyl zt zb k s c σ a b
   | c, σ, .node ax l r => treeOKh T D h₀ h₁ cyl zt zb k s (cL ax c σ) (sH ax σ) l &&
       treeOKh T D h₀ h₁ cyl zt zb k s (cR ax c σ) (sH ax σ) r
+
+/-! ## Assembly lemmas (a node passes when both children pass) -/
+
+theorem treeOK_node {T : TMat} {D : KQ} {cyl : Bool} {zt zb : KQ} {k : Fin 4} {s : KQ} {c σ : V3} {ax : Fin 3}
+    {l r : CTree} (hl : treeOK T D cyl zt zb k s (cL ax c σ) (sH ax σ) l = true)
+    (hr : treeOK T D cyl zt zb k s (cR ax c σ) (sH ax σ) r = true) :
+    treeOK T D cyl zt zb k s c σ (.node ax l r) = true := by
+  simp only [treeOK, hl, hr, Bool.and_self]
+
+theorem treeOKh_node {T : TMat} {D h₀ h₁ : KQ} {cyl : Bool} {zt zb : KQ} {k : Fin 4} {s : KQ} {c σ : V3}
+    {ax : Fin 3} {l r : CTree} (hl : treeOKh T D h₀ h₁ cyl zt zb k s (cL ax c σ) (sH ax σ) l = true)
+    (hr : treeOKh T D h₀ h₁ cyl zt zb k s (cR ax c σ) (sH ax σ) r = true) :
+    treeOKh T D h₀ h₁ cyl zt zb k s c σ (.node ax l r) = true := by
+  simp only [treeOKh, hl, hr, Bool.and_self]
 
 /-- Box of the root: centre 0, half-widths 1. -/
 def root0 : V3 := ⟨KQ.zero, KQ.zero, KQ.zero⟩

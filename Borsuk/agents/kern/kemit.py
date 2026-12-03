@@ -4,16 +4,19 @@ from fractions import Fraction as Fr
 from t4parse import Leaf, Node, QF
 
 def kq_frac(x):
+    """KQ literal (KQCore semantics: KQ.mk1 p n e = (p - n) / 2^e) of a dyadic rational."""
     x = Fr(x)
     p, d = x.numerator, x.denominator
+    e = d.bit_length() - 1
+    if d != 1 << e:
+        raise ValueError('non-dyadic literal %s' % x)
     if d == 1:
         return 'KQ.nat %d' % p if p >= 0 else 'KQ.negNat %d' % (-p)
-    return 'KQ.mk1 %d %d %d' % (max(p, 0), max(-p, 0), d - 1)
+    return 'KQ.mk1 %d %d %d' % (max(p, 0), max(-p, 0), e)
 
 def kq_int(v, den):
-    if den == 1:
-        return 'KQ.nat %d' % v if v >= 0 else 'KQ.negNat %d' % (-v)
-    return 'KQ.mk1 %d %d %d' % (max(v, 0), max(-v, 0), den - 1)
+    """KQ literal of v / den for den a power of two."""
+    return kq_frac(Fr(v, den))
 
 def cand(v, den=2 ** 28):
     return '⟨' + ', '.join('(' + kq_int(x, den if q else 1) + ')' for x, q in zip(v, QF)) + '⟩'
