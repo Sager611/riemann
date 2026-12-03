@@ -1,0 +1,11 @@
+[check1] longest unbalanced chord of C_0 ∩ B(0,1): 1.795757;  2 sin(theta_vf/2) = 1.795757;  r_vf = (4 - sqrt6)/5 = 0.310102
+[check2] hub (star) E_1 over the whole sphere of hub positions, split by nearest feature (edge midpoint / vertex)
+  r = 0.3040: E_edge = 7.125e-04  E_vertex = 0.000e+00
+  r = 0.3080: E_edge = 3.925e-03  E_vertex = 0.000e+00
+  r = 0.3100: E_edge = 6.262e-03  E_vertex = 0.000e+00
+  r = 0.3120: E_edge = 9.888e-03  E_vertex = 0.000e+00  E_vertex/(r - r_vf)^1.5 = 0.000
+  r = 0.3160: E_edge = 2.618e-02  E_vertex = 2.750e-04  E_vertex/(r - r_vf)^1.5 = 0.607
+  r = 0.3200: E_edge = 5.290e-02  E_vertex = 2.250e-03  E_vertex/(r - r_vf)^1.5 = 2.285
+  r = 0.3250: E_edge = 9.590e-02  E_vertex = 8.150e-03  E_vertex/(r - r_vf)^1.5 = 4.482
+  r = 0.3333: E_edge = 1.716e-01  E_vertex = 3.071e-02  E_vertex/(r - r_vf)^1.5 = 8.674
+memcap: peak 159 MB, rc 0, 40 s

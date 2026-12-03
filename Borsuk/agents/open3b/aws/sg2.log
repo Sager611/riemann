@@ -1,0 +1,4 @@
+trial 20: uncolourable config with 39 pts -> edge-critical H: 33 points, 86 edges; SDP max t = 0.0007678071066024281; RELAXATION-FEASIBLE candidate
+trial 30: uncolourable config with 38 pts -> edge-critical H: 33 points, 84 edges; SDP max t = -0.001050707270331789; EXCLUDED by the relaxation
+trial 163: uncolourable config with 35 pts -> edge-critical H: 29 points, 76 edges; SDP max t = -0.0038083875671925333; EXCLUDED by the relaxation
+done; obstructions found 3 ; relaxation-feasible 1

@@ -447,11 +447,12 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
 
 
 
-[Showing lines 1-448 of 457 (50.0KB limit). Use offset=449 to continue.]
-### open3b 2026-12-03 11:46 UTC — patch LIST extension (review 1113)
-PLE(β, 0.999): freeze W-Voronoi on {|b| <= β} ∪ contacts, patch lists = {0..4} minus colours of exterior neighbours at distance >= T.
-Exact (Q(√3)): C15* extends at β = 1/4, fails for β >= 1/√12 (poles, lists {3,4}, triangle; C15*(T) down to t* = 0.28694); 435 set:
-patch empty (max |b| 0.0627).  Certified: L(x) ⊇ {own Voronoi colour, 3, 4} on the WHOLE ROW (U1P(0.25), directed-endpoint audit
-SOUND), plus thickened-cell colours at 1/3.  Candidate PLE(1/4): no obstruction observed.  Attack request (exact): an admissible X
-whose patch {|b| > 1/4} is not list-colourable; note quarter rules cannot be the extension (X96′), and V2 (lists {vor,3,4}) breaks at
-T = 0.91 via points just inside the wrong cell.
+
+[Showing lines 1-449 of 458 (50.0KB limit). Use offset=450 to continue.]
+### open3b 2026-12-03 17:30 UTC — review 1613: residual list configurations
+Exact lists (exterior frozen, T = 0.999): C15* at β = 1/4 has NO forbidden colour; the 435 blocker has an empty patch (max |b| 0.0627).
+Geometric reason found (dimension-free): Lemma VC — G_0.999 in B(0, 1/√3) has vector chromatic number <= 3.0121; via exact rational SDP
+duals (ball + edge + diameter constraints only) 703 edge-critical uncolourable residual configurations are excluded on every admissible
+set (incl. Π7 = 7-antihole with cells 2,2,1,2,2,1,1).  167 + 13 further critical configurations are feasible in the rank-relaxed SDP and
+were never realised in 2 + 2 dimensions: they need a dimension-sensitive (planarity-of-Π) argument.  No admissible counterexample found.
+Attack request: realise any of out/sdpcegar_s1*.json / s2*.json relaxation-feasible configurations (t >= 0) in the true crux geometry.

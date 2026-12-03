@@ -1,5 +1,5 @@
 WORKING
-2026-12-03 16:56 UTC (date -u)
+2026-12-03 17:34 UTC (date -u)
 ONE-PAGE SUMMARY: Borsuk/agents/open3b/PLE.md.  Details: PATCH.md §10–§11.
 TASK NOW (review 2026-12-03_1613 START 1): the precise patch-extension lemma PLE(1/4) at T = 0.999, exterior FROZEN: (1) actual
 forbidden colours on C15* and the 435-point blocker; (2) a GEOMETRIC reason why an uncolourable residual list configuration cannot
@@ -9,15 +9,23 @@ STATE (2026-12-03 16:56 UTC):
   |b| = 0.0627, so its patch is EMPTY — the whole blocker is frozen exterior, proper (classes 145/145/145).  (C15* at β = 0.29: the poles
   lose 0, 1, 2 to the crowns → lists {3, 4} on a triangle — the exact refutation of PLE(β > t*).)
 - (2) PARTIAL: a dimension-free GEOMETRIC REASON, certified per configuration: weighted spectral packing in the ball B(0, 1/√3)
-  (Σ w_e|x_i − x_j|² <= λ_max(L_w)·Σ|x_i|²; SDP dual = optimal weights).  It excludes 79 % (610/777) of the edge-critical uncolourable
-  residual configurations of the outer-body search (lists {cell, 3, 4}, edges at b-angle > 90° — U2 certified); 21 exact rational
-  certificates so far (Π7 = the 7-antihole core of the first outer-body obstruction, plus 20 critical configurations of 12–27 points).
-  The other 21 % are feasible in the rank-relaxed SDP (high rank) and not realised in the true 2 + 2-dimensional geometry (SLSQP slack
-  −0.05 … −0.14): their exclusion needs the dimension — necessarily so, since Borsuk fails in high dimension.  No full lemma.
-- No exact admissible refutation of PLE(1/4) (all searches: solver limit, excludes nothing).
+  (Σ w_e|x_i − x_j|² <= λ_max(L_w)·Σ|x_i|²; SDP dual = optimal weights).  It excludes (EXACTLY CERTIFIED) 610/777 (78.5 %) of the edge-critical uncolourable
+  residual configurations of the outer-body search (lists {cell, 3, 4}, edges at b-angle > 90° — U2 certified); 703 exact rational
+  certificates (Π7 = the 7-antihole core of the first outer-body obstruction, plus every SDP-excluded critical configuration found).
+  The other 167 are solver-reported feasible in the rank-relaxed SDP; rank-(2,2) realisability unknown (no realisation found, SLSQP
+  slack −0.05 … −0.14 — solver limit).  Reviewer: Π7 and the spectral reading SOUND.  No full lemma.
+- Lemma VC (PROVED, reviewed): G_0.999 in B(0, 1/√3) has vector chromatic number <= 3.0121 — the dimension-free core of the certificates;
+  the open step is a rounding statement using the 2 + 2 dimensions (false without them: the relaxation-feasible configurations).
+- No admissible counterexample to PLE(1/4) found (all searches: solver limit, excludes nothing).
 - (3) DONE: classification table in PATCH.md §11 (admissible set / outer-body relaxation / solver limit).
-Running: AWS rb1–rb8 (true-geometry realisation of the 167 relaxation-feasible candidates).  Prediction P-SDP: none realised.
-NEXT: a dimension-sensitive certificate for the relaxation-feasible residual configurations (rank-2 information for W or Π).
+Running: AWS rb4/rb7/rg6 (last realisation attempts).  P-SDP so far: none of 113 relaxation-feasible candidates realised (best slack
+−0.046; homotopy T 0.90 → 0.999 gives the same).
+NEXT (for the orchestrator): the open step is a ROUNDING lemma for residual list configurations with χ_v <= 3.0121 that uses the
+2 + 2 dimensions (planarity of Π / of W).  Convex cuts tried (U2, planar W-diameters, linearised G1) do not encode it; a certificate
+needs non-convex (rank) arguments — spatial branch and bound over b-angles combined with the SDP, or a new idea.  Options: (a) park PLE
+with the lines below (the certified VC/SDP exclusions stand); (b) one agent on the rank-2 certificate for the smallest relaxation-
+feasible residual configurations (17–19 points; out/sdpcegar_s101.json #38, s102 #12/#31); (c) cex-style realisation attempts of those
+configurations in the true geometry (a success would refute PLE).
 OLDER STATE (review 1113):
 TASK NOW (review 2026-12-03_1113 START 1): patch EXTENSION at T = 0.999 — freeze the exterior colouring, delete from each patch list
 every colour of an exterior neighbour at distance > T, prove list-colourability or give an exact admissible obstruction; C15* and the

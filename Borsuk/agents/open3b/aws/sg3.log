@@ -1,0 +1,25 @@
+trial 1: uncolourable config with 47 pts -> edge-critical H: 33 points, 88 edges; SDP max t = -0.0022326380789290993; EXCLUDED by the relaxation
+trial 3: uncolourable config with 45 pts -> edge-critical H: 42 points, 115 edges; SDP max t = -0.0035193950167292758; EXCLUDED by the relaxation
+trial 8: uncolourable config with 45 pts -> edge-critical H: 39 points, 104 edges; SDP max t = -0.001272337533812416; EXCLUDED by the relaxation
+trial 32: uncolourable config with 42 pts -> edge-critical H: 30 points, 77 edges; SDP max t = -0.007317231846255853; EXCLUDED by the relaxation
+trial 38: uncolourable config with 46 pts -> edge-critical H: 39 points, 112 edges; SDP max t = -0.005406363480257048; EXCLUDED by the relaxation
+trial 44: uncolourable config with 44 pts -> edge-critical H: 37 points, 97 edges; SDP max t = -0.0103326891070469; EXCLUDED by the relaxation
+trial 45: uncolourable config with 44 pts -> edge-critical H: 37 points, 106 edges; SDP max t = -6.95848812877466e-05; EXCLUDED by the relaxation
+trial 50: uncolourable config with 40 pts -> edge-critical H: 36 points, 100 edges; SDP max t = -0.005768950767591984; EXCLUDED by the relaxation
+trial 66: uncolourable config with 44 pts -> edge-critical H: 36 points, 96 edges; SDP max t = -0.01536602786533612; EXCLUDED by the relaxation
+trial 69: uncolourable config with 43 pts -> edge-critical H: 38 points, 104 edges; SDP max t = -0.027829126578699948; EXCLUDED by the relaxation
+trial 73: uncolourable config with 45 pts -> edge-critical H: 34 points, 89 edges; SDP max t = -0.005788571045525355; EXCLUDED by the relaxation
+trial 84: uncolourable config with 44 pts -> edge-critical H: 40 points, 102 edges; SDP max t = -0.004279918225876183; EXCLUDED by the relaxation
+trial 94: uncolourable config with 42 pts -> edge-critical H: 34 points, 96 edges; SDP max t = -0.002633859306862878; EXCLUDED by the relaxation
+trial 96: uncolourable config with 43 pts -> edge-critical H: 38 points, 106 edges; SDP max t = -0.00338730189167056; EXCLUDED by the relaxation
+trial 104: uncolourable config with 49 pts -> edge-critical H: 43 points, 123 edges; SDP max t = -0.0005262440484673762; EXCLUDED by the relaxation
+trial 133: uncolourable config with 41 pts -> edge-critical H: 33 points, 86 edges; SDP max t = -0.0017257827489562732; EXCLUDED by the relaxation
+trial 160: uncolourable config with 46 pts -> edge-critical H: 41 points, 115 edges; SDP max t = -0.0005079214360188928; EXCLUDED by the relaxation
+trial 164: uncolourable config with 44 pts -> edge-critical H: 38 points, 95 edges; SDP max t = -0.00716232905426312; EXCLUDED by the relaxation
+trial 168: uncolourable config with 43 pts -> edge-critical H: 36 points, 96 edges; SDP max t = -0.0036662897751665933; EXCLUDED by the relaxation
+trial 170: uncolourable config with 43 pts -> edge-critical H: 36 points, 97 edges; SDP max t = -0.0003818830241906005; EXCLUDED by the relaxation
+trial 171: uncolourable config with 43 pts -> edge-critical H: 32 points, 85 edges; SDP max t = -0.006907689119903689; EXCLUDED by the relaxation
+trial 175: uncolourable config with 43 pts -> edge-critical H: 37 points, 93 edges; SDP max t = -0.011417106320109498; EXCLUDED by the relaxation
+trial 185: uncolourable config with 44 pts -> edge-critical H: 39 points, 102 edges; SDP max t = -0.00841104681511234; EXCLUDED by the relaxation
+trial 197: uncolourable config with 40 pts -> edge-critical H: 35 points, 94 edges; SDP max t = -0.002878198104856905; EXCLUDED by the relaxation
+done; obstructions found 24 ; relaxation-feasible 0

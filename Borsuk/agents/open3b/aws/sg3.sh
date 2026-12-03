@@ -1,0 +1,1 @@
+SAMEG1=119.7 $PY Borsuk/agents/open3b/sdp_cegar.py 54 10 200 203; cp Borsuk/agents/open3b/out/sdpcegar_s203.json Borsuk/agents/open3b/aws/

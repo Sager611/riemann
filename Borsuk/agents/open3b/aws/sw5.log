@@ -1,0 +1,5 @@
+sdpcegar_s106.json #2: 29 pts, 67 edges: SDP t 0.00001 -> with witnesses t = 1.0210794608324376e-05
+sdpcegar_s106.json #4: 28 pts, 67 edges: SDP t 0.00100 -> with witnesses t = 0.0009994997908574985
+sdpcegar_s106.json #9: 29 pts, 71 edges: SDP t 0.00012 -> with witnesses t = 0.00011807944584627252
+sdpcegar_s106.json #10: 27 pts, 72 edges: SDP t 0.00100 -> with witnesses t = 0.0009994999193775514
+Terminated

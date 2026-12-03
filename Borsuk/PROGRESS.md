@@ -56,3 +56,4 @@ Read the row of a dimension n: its link opens the proof or disproof once that di
 | 2026-12-02 22:32 | n = 4: Lean closes the five-contact band 3/8 ≤ r < 0.3795; Borsuk(4) in Lean is now equivalent to the three-contact case (r ≤ 1/3), the four-contact case (r < 0.369) and the five-contact case (r < 3/8) ([R087](rounds/R087.md)) |
 | 2026-12-02 23:17 | n = 8: the smallest natural non-topological 10-chromatic candidate (C7[K4]) is proved impossible in ℝ⁸; n = 4: new barriers (margins ≤ 12 % for four contacts; capacity-only union bounds insufficient at the crux) ([R088](rounds/R088.md)) |
 | 2026-12-03 06:28 | n = 4: Lean closes four-contact sets with r ≥ 0.365; Borsuk(4) in Lean ⟺ three contacts (r ≤ 1/3) ∧ four contacts (r < 0.365) ∧ five contacts (r < 3/8) ([R092](rounds/R092.md)) |
+| 2026-12-03 18:24 | n = 4: every set with r ≤ 0.3042 splits (layer theorem); the current union-bound method provably cannot pass r ≈ 0.31 ([R096](rounds/R096.md)) |

@@ -1,0 +1,2 @@
+delta^2 law on (0, 42/10000]: sup eps/delta <= 3.63067, sup rho1^2/delta <= 5.01853, inf margin >= 0.07259, inf pmin >= 0.31350; g1 >= 0.15120, F >= 0.37850, x <= 0.64911;  E_1 <= C delta^2 with C <= 54246.7 (asserted: C <= 54300)  (2645699 boxes)
+memcap: peak 43 MB, rc 0, 492 s

@@ -1,0 +1,10 @@
+{"set": "open4_reg03125_E1exact.json", "R2": 0.3125, "unit_pairs": 49, "E1": 0.0008, "bad_cells_with_balanced_pair": 1.0, "bad_cells_unbalanced_only": 0.0}
+{"set": "open4_reg032_E1exact.json", "R2": 0.32, "unit_pairs": 111, "E1": 0.0165, "bad_cells_with_balanced_pair": 0.939, "bad_cells_unbalanced_only": 0.061}
+{"set": "open4_crux4_E1exact.json", "R2": 0.33333, "unit_pairs": 259, "E1": 0.2072, "bad_cells_with_balanced_pair": 0.684, "bad_cells_unbalanced_only": 0.316}
+{"set": "open4_neardeg_E1exact.json", "R2": 0.33333, "unit_pairs": 222, "E1": 0.2012, "bad_cells_with_balanced_pair": 0.669, "bad_cells_unbalanced_only": 0.331}
+{"set": "open4_reg0340_E1exact_lns.json", "R2": 0.34, "unit_pairs": 164, "E1": 0.3018, "bad_cells_with_balanced_pair": 0.669, "bad_cells_unbalanced_only": 0.331}
+{"set": "open4_reg0350_E1exact_lns.json", "R2": 0.35, "unit_pairs": 131, "E1": 0.4498, "bad_cells_with_balanced_pair": 0.678, "bad_cells_unbalanced_only": 0.322}
+{"set": "open4_reg036_E1exact.json", "R2": 0.36, "unit_pairs": 213, "E1": 0.5875, "bad_cells_with_balanced_pair": 0.691, "bad_cells_unbalanced_only": 0.309}
+{"set": "open4_short0365_E1exact.json", "R2": 0.365, "unit_pairs": 197, "E1": 0.6602, "bad_cells_with_balanced_pair": 0.703, "bad_cells_unbalanced_only": 0.297}
+{"set": "open4_short0368_E1exact_best.json", "R2": 0.368, "unit_pairs": 269, "E1": 0.7638, "bad_cells_with_balanced_pair": 0.72, "bad_cells_unbalanced_only": 0.28}
+memcap: peak 37 MB, rc 0, 4 s

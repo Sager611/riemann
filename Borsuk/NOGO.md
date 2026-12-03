@@ -63,6 +63,7 @@ One line per item: id — claim — evidence (round).
 - Canonical (equivariant) regular-fan selections and per-K choice between aligned fan and contact power diagram, five contacts — fail at R ≈ 0.3485–0.3700 (Theorem EQ+, 20 exact witnesses) and R ≈ 0.3577–0.3673 (Theorem ATLAS2, 25-point witnesses); certified, two verifiers, reviewed — agents/open5b/, R092.
 - First-moment union bounds from single-chord constraints + Lemma M in both orientations (ub's M1 method) — cannot pass r ≈ 0.317 and provably not 1/3: a cap of the Hopf chord field is in the method's class with E₁ ≥ 1.0592 at r = 1/3 (certified, reviewed; corrects the earlier Hopf line, which did not cover M1's method) — agents/cap2/BARRIER2.md, R094.
 - PLE4 (frozen contact-cell slab + list-extended polar caps) for four contacts — refuted by certified counterexamples at r = 1/3 and 8/25 (polar pair) — agents/sep4/PLE4.md, R095.
+- Balanced-capture union bounds (ub's M1, cap2's TL/Q2, chords4's Theorem L) beyond r ≈ 0.3101 — Proposition VF (proved, reviewed): unbalanced vertex–facet unit chords appear in closed cells for r ≥ (4 − √6)/5 — agents/chords4/LAYER.md, R096. Trigger: a two-family capture analysis.
 
 ## Computational exclusion (exact integer arithmetic; branch-and-bound logs, not independently certified)
 - Q4 (part) — single Weyl orbits: every threshold in ℝ⁵ (94), ℝ⁶ (40) and ℝ⁷ (16), and 26 of 29 in ℝ⁸, has no subset needing n + 2 parts. Open in ℝ⁸: the E8 second shell at 120°, 104.48°, 90° — R055, R061.

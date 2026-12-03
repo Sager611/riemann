@@ -467,21 +467,11 @@ be stuck on the dense stars (3 of {own, 3, 4} blocked at 35–151 points each). 
 
 
 
-[Showing lines 1-468 of 482 (50.0KB limit). Use offset=469 to continue.]
-#### §11 classification of every failure so far (CHANGE 2 of review 1613)
-| item | what failed | on | class |
-|---|---|---|---|
-| PLE(β), β ∈ [1/√12, R) | list extension | C15* (exact) | ADMISSIBLE SET — refutes this family member |
-| PLE(β), β ∈ (t*, 1/√12) | list extension | C15*(T), β = 0.2875, 0.288 exact; all β proved | ADMISSIBLE SET |
-| Rule G, Rule G′ (one-pass greedy) | stuck point | witness sets (float, 10–13 pts) | ADMISSIBLE SET (float; not rationalised) |
-| static Kempe lemma KS-any | no working swap | 12-point witness (float) | ADMISSIBLE SET (float) |
-| lemmas R3, R4 | statement false | SLSQP configurations (float) | ADMISSIBLE SET (float) |
-| V2 at T = 0.91 | list extension with lists {own, 3, 4} | pv5–pv7 (float) | ADMISSIBLE SET (float); not at the claimed T |
-| Rule W (one rotation) | 91 % of rotations blocked | cwadv sets (float) | ADMISSIBLE SET, partial (rule not refuted) |
-| quarter/Theorem-R family | every choice blocked | X96′ (exact) | ADMISSIBLE SET |
-| NC(β) family | every β blocked | C15* (exact + CAP60) | ADMISSIBLE SET |
-| angle-only model of (L1)–(L3) | 15-point uncolourable instance | abstract | OUTER-BODY RELAXATION (its core Π7 is certified unrealisable) |
-| metric SDP model | 167 of 777 critical uncolourable instances feasible | rank-relaxed Gram | OUTER-BODY RELAXATION (not realised in rank 2 + 2) |
-| true realisation of those 167 | not found (slack <= −0.05) | SLSQP | SOLVER LIMIT (excludes nothing) |
-| pool CEGARs, kg/pe adversaries | stalls, "empty pool" | — | SOLVER LIMIT (excludes nothing) |
-No failure of PLE(1/4, 0.999) itself on any admissible set; no exact refutation.
+
+
+
+
+
+
+
+[Showing lines 1-475 of 486 (50.0KB limit). Use offset=476 to continue.]

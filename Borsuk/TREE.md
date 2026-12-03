@@ -154,3 +154,4 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | R093 | list-extension rules; PCF open; H3a parked | three contacts: patch list extension PLE(1/4, 0.999) with certified pieces; five contacts: separator + list extension SEP-1c colours all exact blockers (numerical); four contacts: PCF reduction proved, PCF open; n = 8 nominee H3a parked |
 | R094 | union-bound barrier sharpened; thin layer; δ² law | M1's method cannot pass r ≈ 0.317 (certified Hopf-cap family, E₁ ≥ 1.059 at 1/3); Lemma TL proved; conjecture Q2: E₁ ≲ 365 δ² (would cover r < 0.352) |
 | R095 | separator rule for four contacts; review 1613 | SEP4c numerically valid but not simplifying (parked); PLE4 refuted (certified); Open4 → chords4 (joint chord compatibility) |
+| R096 | joint chord compatibility | Theorem L: every compact diameter-1 set with r ≤ 0.3042 splits (contact-free, δ² law); balanced capture fails beyond ≈ 0.3101 (Proposition VF) |
