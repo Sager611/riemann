@@ -5,7 +5,7 @@ configuration carry four pairwise different frames (as sets). Contacts: symmetri
 kkm_verify_gen2.py. Usage: verify_sym2.py CERT.json [...]"""
 import sys, json
 from fractions import Fraction as Fr
-from math import lcm
+from math import lcm, gcd
 def bareiss_det(M):
     A = [r[:] for r in M]; n = len(A); sign = 1; prev = 1
     for k in range(n - 1):
@@ -24,6 +24,8 @@ def act(g, x):
     for i in range(5): y[g[i]] = x[i]
     return y
 def run(D):
+    if not (len(D['contacts5']) == len(D['frame5']) == len(D['x']) == len(D['y']) == len(D['b']) == 5 and all(len(v) == 5 for v in D['contacts5'] + D['frame5'] + D['x'] + D['y'])): return 'shape', None
+    if Fr(D['T2']) != 1: return 'T2 must equal 1', None
     vals = [Fr(D['R']), Fr(D['T2'])] + [Fr(t) for p in D['contacts5'] + D['x'] + D['y'] for t in p] + [Fr(t) for t in D['b']]
     L = 1
     for v in vals: L = lcm(L, v.denominator)
@@ -57,15 +59,20 @@ def run(D):
             if any(dt(z, [F[s][k] - F[t][k] for k in range(5)]) + B[s] - B[t] <= 0 for t in range(5) if t != s): return 'cell %d' % s, None
     if any(dd(X[s], Y[s]) < T2L2 for s in range(5)): return 'far pairs', None
     if not (0 < Fr(D['T2']) <= 1): return 'T2', None
-    return None, tuple(Fset)
+    g0 = 0
+    for f in F:
+        for t in f: g0 = gcd(g0, abs(t))
+    prim = tuple(sorted(tuple(t // g0 for t in f) for f in F))     # the frame as a set of directions modulo a common positive factor
+    return None, prim
 ok = True; groups = {}
-for f in sys.argv[1:]:
-    D = json.load(open(f)); e, fs = run(D); ok &= e is None
+for f in [x for x in sys.argv[1:] if not x.startswith('--')]:
+    D = json.load(open(f), parse_float=Fr, parse_int=Fr); e, fs = run(D); ok &= e is None
     print(('VERIFIED2 ' if e is None else 'FAILED2 (%s) ' % e) + f)
     if e is None:
-        # frames as sets of directions up to positive scale: normalise by gcd-free primitive form
-        groups.setdefault(json.dumps(D['contacts5']), set()).add(fs)
+        groups.setdefault(json.dumps([[str(t) for t in p] for p in D['contacts5']]), set()).add(fs)
+ALLOW = '--allow-incomplete' in sys.argv
 for k, fsets in groups.items():
-    print('CONFIG: %d pairwise different invariant regular frames blocked%s' % (len(fsets), ' -> ALL FOUR' if len(fsets) == 4 else ''))
+    full = len(fsets) == 4; ok &= full or ALLOW
+    print('CONFIG: %d pairwise different invariant regular frames (modulo a common positive factor) blocked%s' % (len(fsets), ' -> ALL FOUR' if full else ' -> INCOMPLETE'))
 print('ALL VERIFIED2' if ok else 'SOME FAILED2'); sys.exit(0 if ok else 1)
 

@@ -1,2 +1,1 @@
-open3_adv1281_r0333_T99999.json            n  1281 T 0.999 beta 0.25: far 1049, near 232, |E| 11600 | rule A valid 1024/2160 | rule B valid 1248/4320 | max class-5 size 391
-Borsuk/agents/open3b/exact/free_r0333_a.json: no contacts
+open3_star_exact_4000.json                 n  8003 T 0.999 beta 0.22 d0 -0.1: |Z2| 854, deep near 982 | E-A valid 0/2160 (best bad 152) | E-B valid 0/4320 (best bad 466)

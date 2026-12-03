@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/rot_measure.py 4000 Borsuk/agents/open3b/out/lvfar_X48p.npy Borsuk/agents/open3b/out/lvfar_X96p.npy Borsuk/agents/open3b/out/lvfar_X48.npy

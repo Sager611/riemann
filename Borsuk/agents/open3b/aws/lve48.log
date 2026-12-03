@@ -1,0 +1,22 @@
+points 867; mT ['47/487', '220/1919', '73/539'], mA ['22/1413', '73/1045', '83/597']
+admissible (exact): all 375411 pairs <= 1, all points in the ball; T-far edges 4387; 51s
+far points 576; shadow sizes [192, 192, 192]
+  (P, Q) = (0, 1), j'-j = 1: edges 544, arcs 272, covered True
+  (P, Q) = (0, 1), j'-j = 2: edges 544, arcs 544, covered True
+  (P, Q) = (0, 1), j'-j = 3: edges 544, arcs 272, covered True
+  (P, Q) = (0, 2), j'-j = 1: edges 544, arcs 272, covered True
+  (P, Q) = (0, 2), j'-j = 2: edges 544, arcs 544, covered True
+  (P, Q) = (0, 2), j'-j = 3: edges 544, arcs 272, covered True
+  (P, Q) = (1, 0), j'-j = 1: edges 544, arcs 272, covered True
+  (P, Q) = (1, 0), j'-j = 2: edges 544, arcs 544, covered True
+  (P, Q) = (1, 0), j'-j = 3: edges 544, arcs 272, covered True
+  (P, Q) = (1, 2), j'-j = 1: edges 560, arcs 280, covered True
+  (P, Q) = (1, 2), j'-j = 2: edges 560, arcs 560, covered True
+  (P, Q) = (1, 2), j'-j = 3: edges 560, arcs 280, covered True
+  (P, Q) = (2, 0), j'-j = 1: edges 544, arcs 272, covered True
+  (P, Q) = (2, 0), j'-j = 2: edges 544, arcs 544, covered True
+  (P, Q) = (2, 0), j'-j = 3: edges 544, arcs 272, covered True
+  (P, Q) = (2, 1), j'-j = 1: edges 560, arcs 280, covered True
+  (P, Q) = (2, 1), j'-j = 2: edges 560, arcs 560, covered True
+  (P, Q) = (2, 1), j'-j = 3: edges 560, arcs 280, covered True
+CERTIFIED (exact): far-only Theorem R blocked for every rotation: True; 52s

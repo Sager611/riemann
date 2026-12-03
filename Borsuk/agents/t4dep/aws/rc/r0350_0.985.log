@@ -1,0 +1,12 @@
+start fan 6 stored 1.008397 evaluated 1.008397
+sample 3750 far pairs 352037
+it 0 pieces 18 recoloured 13 value 1.058219 best 1.008397 parts [1.05822, 1.05822, 0.83607, 1.04493, 1.04857] sample 3915 far 398954 added 165 66.6 s
+it 1 LP fit failed, margin -0.0 pieces 80
+it 1 pieces 80 recoloured 347 value 1.058218 best 1.008397 parts [1.05822, 1.05822, 0.83603, 1.04493, 1.04857] sample 4073 far 448241 added 158 337.8 s
+it 2 LP fit failed, margin -0.0 pieces 80
+it 2 pieces 80 recoloured 1936 value 1.058218 best 1.008397 parts [1.05822, 1.05822, 0.83602, 1.04493, 1.04857] sample 4230 far 502853 added 157 613.0 s
+it 3 LP fit failed, margin -0.0 pieces 80
+it 3 pieces 80 recoloured 1613 value 1.058218 best 1.008397 parts [1.05822, 1.05822, 0.83602, 1.04493, 1.04857] sample 4385 far 560541 added 155 868.7 s
+it 4 LP fit failed, margin 0.0 pieces 80
+it 4 pieces 80 recoloured 774 value 1.058218 best 1.008397 parts [1.05822, 1.05822, 0.83602, 1.04493, 1.04857] sample 4540 far 622843 added 155 1124.0 s
+it 5 LP fit failed, margin -0.0 pieces 80

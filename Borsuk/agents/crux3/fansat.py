@@ -14,7 +14,10 @@ B = json.load(open(sys.argv[1])); t = float(sys.argv[2]); NR0, ITERS, NRAND, see
 rng = np.random.default_rng(seed); P = np.array(B['P'], float); r = float(np.mean((P ** 2).sum(1)))
 pts = [P]
 for fn in sys.argv[7:]:
-    Y = np.load(fn)[:, :4] if fn.endswith('.npy') else np.array([[float(Fr(c)) for c in p] for p in json.load(open(fn))['points']])
+    if fn.endswith('.npy'): Y = np.load(fn)[:, :4]
+    else:
+        JJ = json.load(open(fn)); dn = Fr(JJ['Dn']) if 'Dn' in JJ else Fr(1)      # cert4.py stores integer numerators over Dn
+        Y = np.array([[float(Fr(c) / dn) for c in p] for p in JJ['points']])
     pts.append(Y[4:] if np.allclose(Y[:4], P, atol=1e-6) else Y)
 D = rng.normal(size=(NRAND * 30, 4)); D /= np.linalg.norm(D, axis=1, keepdims=True); Z = D * np.sqrt(r) * rng.uniform(0.9, 1.0, (len(D), 1)) ** 0.25
 ok = (Z * Z).sum(1) < r

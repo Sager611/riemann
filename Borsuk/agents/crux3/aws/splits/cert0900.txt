@@ -1,0 +1,1 @@
+{"set": "um_crux4_0900.json", "n": 886, "max_same_cone_dist": 0.920534, "certified_margin": 0.079466, "cone_sizes": [153, 214, 200, 169, 150], "exact": true}

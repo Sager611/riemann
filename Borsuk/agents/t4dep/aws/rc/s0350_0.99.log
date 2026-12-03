@@ -1,0 +1,23 @@
+start polefan 6 stored 0.999989 evaluated 0.999989
+sample 3750 far pairs 351278
+it 0 pieces 6 recoloured 0 value 0.999995 best 0.999989 parts [0.99999, 0.99999, 0.99999, 0.99999, 0.99999] sample 3917 far 427880 added 167 8.5 s
+it 1 LP fit failed, margin -0.0 pieces 80
+it 1 pieces 80 recoloured 1700 value 0.999991 best 0.999989 parts [0.99999, 0.99999, 0.99999, 0.99999, 0.99999] sample 4083 far 509530 added 166 83.1 s
+it 2 LP fit failed, margin -0.0 pieces 80
+it 2 pieces 80 recoloured 150 value 0.99999 best 0.999989 parts [0.99999, 0.99999, 0.99999, 0.99999, 0.99999] sample 4238 far 590595 added 155 174.1 s
+it 3 LP fit failed, margin -0.0 pieces 80
+it 3 pieces 80 recoloured 242 value 0.99999 best 0.999989 parts [0.99999, 0.99999, 0.99999, 0.99999, 0.99999] sample 4388 far 674689 added 150 303.5 s
+it 4 LP fit failed, margin -0.0 pieces 80
+it 4 pieces 80 recoloured 283 value 0.99999 best 0.999989 parts [0.99999, 0.99999, 0.99999, 0.99999, 0.99999] sample 4539 far 765079 added 151 433.2 s
+it 5 LP fit failed, margin -0.0 pieces 80
+it 5 pieces 80 recoloured 377 value 0.99999 best 0.999989 parts [0.99999, 0.99999, 0.99999, 0.99999, 0.99999] sample 4686 far 858001 added 147 563.0 s
+it 6 LP fit failed, margin -0.0 pieces 80
+it 6 pieces 80 recoloured 397 value 0.99999 best 0.999989 parts [0.99999, 0.99999, 0.99999, 0.99999, 0.99999] sample 4830 far 953677 added 144 692.8 s
+it 7 LP fit failed, margin -0.0 pieces 80
+it 7 pieces 80 recoloured 523 value 0.99999 best 0.999989 parts [0.99999, 0.99999, 0.99999, 0.99999, 0.99999] sample 4970 far 1049423 added 140 822.9 s
+it 8 LP fit failed, margin -0.0 pieces 80
+it 8 pieces 80 recoloured 470 value 0.99999 best 0.999989 parts [0.99999, 0.99999, 0.99999, 0.99999, 0.99999] sample 5107 far 1150623 added 137 953.2 s
+it 9 LP fit failed, margin -0.0 pieces 80
+it 9 pieces 80 recoloured 556 value 0.99999 best 0.999989 parts [0.99999, 0.99999, 0.99999, 0.99999, 0.99999] sample 5239 far 1248170 added 132 1083.6 s
+it 10 LP fit failed, margin -0.0 pieces 80
+it 10 pieces 80 recoloured 713 value 0.99999 best 0.999989 parts [0.99999, 0.99999, 0.99999, 0.99999, 0.99999] sample 5380 far 1353113 added 141 1214.2 s

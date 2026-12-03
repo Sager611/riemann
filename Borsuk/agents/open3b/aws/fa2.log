@@ -1,0 +1,23 @@
+start: n 3, blocked 0/90
+it 0: n 7, blocked per circle [0, 0, 5]/30, fails 0, 40s
+it 5: n 15, blocked per circle [3, 5, 6]/30, fails 3, 144s
+it 10: n 15, blocked per circle [3, 5, 6]/30, fails 8, 229s
+it 15: n 23, blocked per circle [3, 7, 6]/30, fails 11, 318s
+it 20: n 23, blocked per circle [3, 7, 6]/30, fails 16, 380s
+it 25: n 23, blocked per circle [3, 7, 6]/30, fails 21, 471s
+it 30: n 23, blocked per circle [3, 7, 6]/30, fails 26, 545s
+it 35: n 27, blocked per circle [3, 7, 7]/30, fails 30, 618s
+it 40: n 31, blocked per circle [4, 7, 7]/30, fails 34, 697s
+it 45: n 31, blocked per circle [4, 7, 7]/30, fails 39, 771s
+it 50: n 31, blocked per circle [4, 7, 7]/30, fails 44, 852s
+it 55: n 31, blocked per circle [4, 7, 7]/30, fails 49, 953s
+it 60: n 35, blocked per circle [4, 7, 7]/30, fails 53, 1026s
+it 65: n 35, blocked per circle [4, 7, 7]/30, fails 58, 1097s
+it 70: n 39, blocked per circle [5, 7, 7]/30, fails 62, 1182s
+it 75: n 43, blocked per circle [5, 8, 7]/30, fails 66, 1261s
+it 80: n 43, blocked per circle [5, 8, 7]/30, fails 71, 1349s
+it 85: n 43, blocked per circle [5, 8, 7]/30, fails 76, 1419s
+it 90: n 43, blocked per circle [5, 8, 7]/30, fails 81, 1492s
+it 95: n 43, blocked per circle [5, 8, 7]/30, fails 86, 1575s
+it 100: n 47, blocked per circle [5, 9, 7]/30, fails 90, 1651s
+it 105: n 47, blocked per circle [5, 9, 7]/30, fails 95, 1740s

@@ -1,5 +1,5 @@
 WORKING
-2026-12-03 06:18 UTC (date -u)
+2026-12-03 07:45 UTC (date -u)
 TASK (orchestrator, review 2013 START 1; review 0012 START 1): an X-dependent colouring that need not be a central fan, from the
 singular-set reduction (SR/FS, normal4 NM/NFR, FPN*/FF*); decision of review 0012: can compatible normal cones forbid every β of NC(β)?
   ANSWER (one page: NC_BARRIER.md): YES (PROVED, CAP60; and CERTIFIED by a transversal forbidden-arc certificate covering every anchored frame, every cap
@@ -14,9 +14,14 @@ singular-set reduction (SR/FS, normal4 NM/NFR, FPN*/FF*); decision of review 001
   triangles are great triangles at 1/3, triangle-free below; the CAP60 pigeonhole does not transfer to position colourings; no new
   mechanism, so no sweep.  Gap 1: no proved step in reach with the known methods (central/normal frames = per-body existence problem;
   NC dead; FPN* fixed colouring undecided).  Both gaps are the open problem itself.
-  NEXT (proposal for the orchestrator): the assigned decision is answered with proof + certificate.  No further non-fan rule is in
-  sight (OPEN below); open3b can take a new decision (e.g. the aligned fixed-colouring route FPN*/Lemma B* of normal4, or exact
-  witnessed-cell tests of any new rule), or be stopped.
+  NEXT (proposal for the orchestrator, 2026-12-03 07:20 UTC, after the review-0413 refocus): the integral patch lemma was tested as asked (C15*,
+  the 435 set, certified T* sets: pass; dense stars: canonical patch colourings fail; generalisation: CERTIFIED barrier X48′ for the
+  quarter / Theorem-R family, BARRIER block below).  Options: (a) record the NOGO/LEDGER lines and stop open3b's rule search;
+  (b) a non-quarter canonical colouring of the far region {|b| >= β} with a provable margin (none known: 5 sectors leave no colour
+  for the contacts; contact-dependent sectors need robust D3, which X48′ also refutes since every shadow meets every quarter);
+  (c) FPN*/Lemma B* (normal4's fixed colouring) — untested by me;  (d) resume F23, the strongest surviving non-fan candidate: it
+  fits X96′/X48′ (slack >= 14.9°) and dense contact stars (each star stresses only its own circle, never blocks it; F23.md) —
+  falsify with an exact CEGAR adversary on witnessed cells, then try a forbidden-arc proof on the three circles.
 OUTCOME P-ADAPT (2026-12-03 01:08 UTC): HOLDS — adversary re-optimised against contact-adapted frames: fresh E_0.999 <= 0.178 (6 runs: 0.090–0.178);
   contact star 0.377 → 0.091; room ×5.6 vs ×2.6 (NUMERICAL).  NOT a reopening trigger: under adaptation the remaining E is
   dominated by pairs with an INTERIOR point (0.14–0.17 of 0.17) — the off-sphere stratum where no capacity is known — so it supplies
@@ -31,6 +36,21 @@ PREDICTION P-ADAPT (written 2026-12-03 00:36 UTC, before the AWS runs; decision:
 Node: type-3 crux Open3 (m = 3 contacts), row 0.3 <= r <= 1/3, crux point r = 1/3 (equilateral).  Goal (BRIEF): X-dependent 5-colouring
 rule with a uniform margin T* < 1 for all finite admissible sets, or an exact obstruction.
 
+BARRIER (2026-12-03 07:20 UTC; PATCH.md §6; CERTIFIED exact ℚ(√3); reviewer: lemma SOUND, certificate algorithm SOUND, scope wording fixed):
+**Theorem R with a margin cannot give the integral patch lemma.**  The Lemma X mechanism survives among FAR points: open3's levels
+construction with small θ-levels (levels.py), rescaled from ρ ≈ 10 to ρ ≈ 1.0 with re-optimised offsets (lv_opt.py), is admissible
+and every non-contact has |b| >= 0.3005 (exact).  X96′ (1731 points, aws/lvfar_exact_n96_m300.txt): for every rotation, every
+far-only Theorem-R choice is blocked by a unit edge.  PROVED (4 lines): hence for every T <= 1 and β <= 0.3005 no 5-colouring of
+G_T(X96′) colours the points with |b| >= β by half-open b-quarters plus one extra colour, whatever the near-W patch does (G_T(X)
+itself is 5-colourable).  Robust Lemma Q (NUMERICAL) needs β >= β_Q(T) ≈ (1 − T²)^{1/4}: the minimal patch is blocked for every
+T >= 0.995; earlier certificates: X48′ (|b| >= 0.2635), X48 (|b| >= 0.176), X48/X96 at T = 0.999 for β <= 0.22.  Thicker patches (β > 0.3)
+escape only by containing the near part of the Lemma X mechanism, the dense-star caps and the C15* crowns — no simplification.
+X96′ is easy for central fans (E_0.999 <= 0.03) and F23 (all φ, slack >= 14.9°): the barrier hits quarter rules only (PATCH.md §7).
+GOAL REVIEW (07:32 UTC): INCOMPLETE, same two gaps (a proved uniform-margin rule; a certified non-5-colourable exact set).
+Suggested NOGO line: "Theorem R with a margin — half-open b-quarters for |b| >= β, any near-W patch, one extra colour — fails for
+every T <= 1 when β <= 0.3005: the Lemma X levels construction rescaled to ρ ≈ 1 (open3b/PATCH.md §6, exact)".
+Suggested LEDGER line: "open3b: integral patch lemma via Theorem R with margin — refuted for thin patches (certified X96′, |b| >= 0.3005); trust:
+exact certificate + reviewer; reopening trigger: a non-quarter canonical colouring of {|b| >= β} with provable margin".
 PATCH RESULT SO FAR (2026-12-03 06:18 UTC; PATCH.md §§3–5; T = 0.999 explicit): forced patch = near-W slab N_β = {|b| < β} ∪ contacts, β >= 0.212
 (robust Lemma Q, NUMERICAL and tight: far points in one closed b-quarter are within √(1 − c0²), c0 = (1 − √(1 − 4β²))/2).  Extension
 claim QR (far points keep their quarter colour or take colour 5, the patch is coloured freely) holds for EVERY rotation on C15*, the
@@ -124,4 +144,4 @@ PREDICTION P-FREE38L (2026-12-02 19:56 UTC, before runs): 120,000-step contact-f
   set, two from scratch) end at fresh E_0.99999 <= 0.9.  STOP TRIGGER: >= 1 => exact set + note for ub at once.
 OUTCOME P-DSTAR (2026-12-02 20:12 UTC): HOLDS — from the dense antipode-closed star the adversary adds ~60 points and ends at fresh E_0.999 0.43
   (both seeds); exact file open3_densestar_r0333.json: E_est 0.729 / 0.436 / 0.380 at T 0.99 / 0.999 / 0.99999 (largest finite values).
-Running: AWS rqfd1–2 (rule F diagnostics on dense stars) (2026-12-03 06:18 UTC)
+Running: AWS fa1–fa4 (f23_adv.py: exact-witness CEGAR adversary against the parked F23 while awaiting the orchestrator; prediction P-F23ADV in F23.md) (2026-12-03 07:45 UTC)

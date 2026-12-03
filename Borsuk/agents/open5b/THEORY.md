@@ -32,7 +32,8 @@ orbit of size 1. This excludes 1⁵, 2·1³, 3·1².
 vectors lie in the plane E ⊕ S, but a regular frame spans H. Excluded.
 (iii) Subgroups of order 6: S3 × 1 (Fix = E ⊕ S), A3 × S2 (Fix = E), Δ = {(σ, sgn σ)} (contains A3, and ((0 2), τ) acts by −1 on S:
 Fix = E). In 2²·1 all five vectors lie in E ⊕ S: excluded.
-(iv) 3·2. The size-2 orbit has stabiliser of order 6; if its Fix is E the two vectors are f, −f: excluded; so the stabiliser is S3 × 1 and
+(iv) 3·2. The size-2 orbit has stabiliser of order 6; if its Fix is E = Fix(G), its vectors are G-fixed and the orbit has size 1, not 2
+(reviewer's shortcut); so the stabiliser is S3 × 1 and
 the orbit is {g, τg} with g = γê + δŝ, τg = γê − δŝ, δ ≠ 0 (hats: unit vectors). The size-3 orbit has a stabiliser of order 4, a conjugate of
 ⟨(0 2), τ⟩ with Fix = E ⊕ ℝw_4, so the orbit is {αê + βŵ_k : k = 0, 2, 4} (S3 permutes the w_k). With ℓ = 1, ⟨ê, ŵ_k⟩ = ⟨ê, ŝ⟩ = ⟨ŵ_k, ŝ⟩ = 0,
 ⟨ŵ_j, ŵ_k⟩ = −1/2: α² + β² = 1, α² − β²/2 = −1/4 ⇒ α² = 1/6, β² = 5/6; γ² + δ² = 1, γ² − δ² = −1/4 ⇒ γ² = 3/8, δ² = 5/8; αγ = −1/4 ⇒
@@ -43,18 +44,22 @@ g fixing 0 (frames as sets of directions, up to a common positive factor). The P
 simultaneous rotation; the maximiser is unique when M is nonsingular). If gP = P for all g ∈ G (G realised by the coordinate permutations,
 which are isometries of H), then V(P) = gV(P) is G-invariant, hence one of the four F(σ_a, σ_b).
 
-## Theorem EQ+ (certified; extends open5's Theorem EQ, which stops at r = 0.3409)
-At each of four exact S3×S2-symmetric configurations (contacts p_k = a e + b w_k, p_{1,3} = c e ± d s, rational a, b, c, d), each of the four
+## Theorem EQ+ (certified; extends open5's Theorem EQ, whose last D5 witness has R = 8523/25000 = 0.34092)
+At each of six exact S3×S2-symmetric configurations (five of them in R5) (contacts p_k = a e + b w_k, p_{1,3} = c e ± d s, rational a, b, c, d), each of the four
 frames F(σ_a, σ_b) has an exact KKM witness: offsets b* and ten points x_s, y_s ∈ H ∩ ℚ⁵ with |x_s − y_s| = 1, x_s, y_s strictly inside
 cell s, all 15 points (contacts included) pairwise ≤ 1, the ten points strictly inside B(0, √R), λ > 0. By KKM (iii) every apex and every
 tie-breaking leaves a unit pair in one part. Hence **every equivariant regular-fan selection with apex chosen per K fails** there.
 | set | R | d = dist(0, ∂conv p) | λ_min | in R5? |
 |---|---|---|---|---|
-| certs/eq/E1b_cert_*.json | 0.3485 | 0.100 | 0.160 | yes (r < 0.369) |
-| certs/eq/E2_cert_*.json | 0.3565 | 0.083 | 0.142 | yes |
-| certs/eq/E3_cert_*.json | 0.3625 | 0.030 | 0.141 | yes |
-| certs/eq/E5_cert_*.json | 0.3686 | 0.020 | 0.133 | yes (r − d² < 0.369) |
-| certs/eq/E4_cert_*.json | 0.37445 | 0.010 | 0.126 | NO (SNAP strip r − d² ≥ 0.37, d < 0.0139; T4h′/Lemma P) |
+| certs/eq/E1b_cert_*.json | ≈ 0.348499999999 | 0.100 | 0.160 | yes (0.301 < r < 0.369) |
+| certs/eq/E2_cert_*.json | ≈ 0.356499999999 | 0.083 | 0.142 | yes |
+| certs/eq/E3_cert_*.json | ≈ 0.362500000000 | 0.030 | 0.141 | yes |
+| certs/eq/E5_cert_*.json | ≈ 0.368600988038 | 0.020 | 0.133 | yes (r − d² < 0.369) |
+| certs/eq/E6_cert_*.json | ≈ 0.369999999999 | 0.012 | 0.130 | yes (r < 77/208; r − d² ≈ 0.36985 < 0.37 and d > 0.0054: no SNAP strip, exact) |
+| certs/eq/E4_cert_*.json | ≈ 0.374450000001 | 0.010 | 0.126 | NO (SNAP strip r − d² ≥ 0.37, d < 0.0139; T4h′/Lemma P) |
+
+Exact R: the field R of each certificate (rational); decimals above are rounded.
 Verifiers: verify_sym.py (Fractions; explicit frame list) and verify_sym2.py (integers; frame regular + G-invariant as a set, four
-pairwise different frames per configuration): 20/20 each, python -O; mutations rejected (mutate_sym.py). Reproduce: symscan.py (grid),
+pairwise different frames modulo a common positive factor per configuration; both parse JSON numbers exactly, require T2 = 1 and exit 1
+on incomplete groups): 24/24 each, python -O; mutations rejected (mutate_sym.py). Reproduce: symscan.py (grid),
 symjoint.py (frontier), eqplus.py (exact configuration + four blockers + cert_sym.py).

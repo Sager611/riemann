@@ -1,0 +1,18 @@
+start fan 7 stored 1.00742 evaluated 1.00742
+sample 3750 far pairs 426728
+it 0 pieces 13 recoloured 7 value 1.007154 best 1.007154 parts [1.00715, 1.00715, 1.00713, 1.00713, 1.00713] sample 3923 far 506680 added 173 31.5 s
+it 1 LP fit failed, margin -0.0 pieces 80
+it 1 pieces 80 recoloured 2411 value 1.007124 best 1.007124 parts [1.00712, 1.00712, 1.00712, 1.00712, 1.00712] sample 4087 far 593039 added 164 187.8 s
+it 2 LP fit failed, margin -0.0 pieces 80
+it 2 pieces 80 recoloured 275 value 1.007124 best 1.007124 parts [1.00712, 1.00712, 1.00712, 1.00712, 1.00712] sample 4244 far 682007 added 157 339.0 s
+it 3 LP fit failed, margin -0.0 pieces 80
+it 3 pieces 80 recoloured 423 value 1.007123 best 1.007123 parts [1.00712, 1.00712, 1.00712, 1.00712, 1.00712] sample 4402 far 777490 added 158 486.0 s
+it 4 LP fit failed, margin -0.0 pieces 80
+it 4 pieces 80 recoloured 510 value 1.007123 best 1.007123 parts [1.00712, 1.00712, 1.00712, 1.00712, 1.00712] sample 4562 far 879093 added 160 638.7 s
+it 5 LP fit failed, margin -0.0 pieces 80
+it 5 pieces 80 recoloured 602 value 1.007123 best 1.007123 parts [1.00712, 1.00712, 1.00712, 1.00712, 1.00712] sample 4715 far 980025 added 153 791.6 s
+it 6 LP fit failed, margin -0.0 pieces 80
+it 6 pieces 80 recoloured 412 value 1.007122 best 1.007122 parts [1.00712, 1.00712, 1.00712, 1.00712, 1.00712] sample 4877 far 1071287 added 162 945.3 s
+it 7 LP fit failed, margin -0.0 pieces 80
+it 7 pieces 80 recoloured 714 value 1.007122 best 1.007122 parts [1.00712, 1.00712, 1.00712, 1.00712, 1.00712] sample 5031 far 1184196 added 154 1099.6 s
+it 8 LP fit failed, margin -0.0 pieces 80

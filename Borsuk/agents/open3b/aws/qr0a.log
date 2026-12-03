@@ -1,0 +1,3 @@
+open3_densestar_r0333.json               n  6061 T 0.999 beta 0.22 NOMOVE: far 5444, near  617; 5-colourable True; quarter-extension works for 15/15 rotations (e.g. phi = 0.0)
+open3_starplus_r0333.json                n  1912 T 0.999 beta 0.22 NOMOVE: far 1705, near  207; 5-colourable True; quarter-extension works for 15/15 rotations (e.g. phi = 0.0)
+open3_star0_r0333.json                   n  1503 T 0.999 beta 0.22 NOMOVE: far 1348, near  155; 5-colourable True; quarter-extension works for 15/15 rotations (e.g. phi = 0.0)

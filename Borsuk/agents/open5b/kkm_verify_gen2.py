@@ -7,7 +7,7 @@ Conditions (all integers after scaling by the common denominator L):
  A:  |p_t|^2 = R (all t); 3/10 <= R < 3/8; lambda by Cramer with Bareiss determinants: det(A_t) det(A) > 0 for all t; contacts pairwise <= 1;
      ten points: |z|^2 < R, |z - p_t|^2 <= 1, pairwise <= 1.
  B:  cell s (frame e_t - 1/5): z_s - z_t + b_s - b_t > 0 for t != s.
- C:  |x_s - y_s|^2 >= T2.
+ C:  T2 == 1 and |x_s - y_s|^2 >= T2; explicit shape check (5 contacts, 5 + 5 points of length 5, 5 offsets).
 Usage: kkm_verify_gen2.py CERT.json [...]"""
 import sys, json
 from fractions import Fraction as Fr
@@ -25,7 +25,9 @@ def bareiss_det(M):
         prev = A[k][k]
     return sign * A[n - 1][n - 1]
 def run(path):
-    D = json.load(open(path))
+    D = json.load(open(path), parse_float=Fr, parse_int=Fr)
+    if not (len(D['contacts5']) == len(D['x']) == len(D['y']) == len(D['b']) == 5 and all(len(v) == 5 for v in D['contacts5'] + D['x'] + D['y'])): return 'shape'
+    if Fr(D['T2']) != 1: return 'T2 must equal 1'
     vals = [Fr(D['R']), Fr(D['T2'])] + [Fr(t) for p in D['contacts5'] + D['x'] + D['y'] for t in p] + [Fr(t) for t in D['b']]
     L = 1
     for v in vals: L = lcm(L, v.denominator)

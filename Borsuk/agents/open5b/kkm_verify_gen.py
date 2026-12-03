@@ -9,7 +9,7 @@ Checks:
       (exact barycentric solve; implies affine independence via a nonsingular system); contacts pairwise <= 1; ten points strictly inside
       the ball (|z|^2 < R), within 1 of every contact, all pairwise distances <= 1 (so diam K* = 1 with the unit pairs);
  (B)  x_s, y_s strictly inside cell s of U with offsets b: <z, U_s - U_t> + b_s - b_t > 0 for t != s;
- (C)  |x_s - y_s|^2 >= T2 (T2 = 1: unit pairs).
+ (C)  T2 == 1 and |x_s - y_s|^2 >= T2 (unit pairs).
 Usage: kkm_verify_gen.py [--lo=3/10] [--hi=3/8] CERT.json [...]"""
 import sys, json
 from fractions import Fraction as Fr
@@ -37,7 +37,7 @@ def det(M):
     return dt
 LO, HI = Fr(3, 10), Fr(3, 8)
 def check(path):
-    D = json.load(open(path)); R = Fr(D['R'])
+    D = json.load(open(path), parse_float=Fr, parse_int=Fr); R = Fr(D['R'])
     P = [[Fr(t) for t in p] for p in D['contacts5']]
     X = [[Fr(t) for t in p] for p in D['x']]; Y = [[Fr(t) for t in p] for p in D['y']]; b = [Fr(t) for t in D['b']]; T2 = Fr(D['T2'])
     if not (len(P) == len(X) == len(Y) == len(b) == 5 and all(len(v) == 5 for v in P + X + Y)): return 'shape', None
@@ -65,7 +65,7 @@ def check(path):
             for t in range(5):
                 if t != si and not (dot(z, [U[si][k] - U[t][k] for k in range(5)]) + b[si] - b[t] > 0): return 'cell %d/%d' % (si, t), None
     if any(d2(X[si], Y[si]) < T2 for si in range(5)): return 'far pairs', None
-    if not (0 < T2 <= 1): return 'T2 range', None
+    if T2 != 1: return 'T2 must equal 1 (unit-pair witness)', None
     return None, (R, lam, minors)
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 for a in sys.argv[1:]:
@@ -76,7 +76,7 @@ for f in args:
     e, info = check(f); ok &= e is None
     if e is None:
         R, lam, minors = info
-        print('VERIFIED %s  R = %.7f  lam_min = %.4f  T2 = 1' % (f, float(R), float(min(lam))))
+        print('VERIFIED %s  R ~ %.12f  lam_min = %.4f  T2 = %s' % (f, float(R), float(min(lam)), str(json.load(open(f), parse_float=Fr, parse_int=Fr)['T2'])))
     else:
         print('FAILED (%s) %s' % (e, f))
 print('ALL VERIFIED' if ok else 'SOME FAILED'); sys.exit(0 if ok else 1)

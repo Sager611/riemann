@@ -18,8 +18,8 @@ best = None
 for line in open(JS):
     try: d = json.loads(line)
     except Exception: continue
-    if d.get('K') == 5 and (best is None or d['val'] < best['val']): best = d
-th0 = np.array(best['theta']); col0 = list(best['col']); print('start rule', best['kind'], round(best['val'], 6), flush=True)
+    if best is None or d['val'] < best['val']: best = d
+th0 = np.array(best['theta']); col0 = list(best['col']); print('start rule', best['kind'], best['K'], round(best['val'], 6), flush=True)
 U = starts(24, 7)
 v0, cm0, _ = evaluate(th0, col0, cen, r2, A0, b0, U); print('re-evaluated', round(v0, 6), np.round(cm0, 5).tolist(), flush=True)
 P4 = np.c_[X, np.zeros(4)]
@@ -33,16 +33,16 @@ def boundary(n):
 
 
 S = np.vstack([boundary(NS), boundary(NS // 3) * rng.uniform(0, 1, size=(NS // 3, 1)) ** 0.25])
-n = len(S); lab = np.argmax(S @ th0[:, :4].T + th0[:, 4], axis=1); lab = np.array([col0[m] for m in lab])
+n = len(S); site0 = np.argmax(S @ th0[:, :4].T + th0[:, 4], axis=1); lab = np.array([col0[m] for m in site0])
 n2 = (S * S).sum(1); far = []
 for i0 in range(0, n, 300):
     d2 = n2[i0:i0 + 300, None] + n2[None] - 2 * S[i0:i0 + 300] @ S.T
     ii, jj = np.nonzero(d2 >= TC * TC)
-    far += [(i0 + i, j) for i, j in zip(ii, jj) if i0 + i < j]
+    far += [(int(i0 + i), int(j)) for i, j in zip(ii, jj) if i0 + i < j]
 viol = sum(1 for i, j in far if lab[i] == lab[j])
 print('sample', n, 'far pairs', len(far), 'violated by the rule', viol, flush=True)
 K = 5
-def var(p, k): return p * K + k + 1
+def var(p, k): return int(p) * K + int(k) + 1
 sat = Glucose4()
 for p in range(n): sat.add_clause([var(p, k) for k in range(K)])
 for i, j in far:
@@ -54,7 +54,7 @@ model = set(l for l in sat.get_model() if l > 0)
 colr = np.array([next(k for k in range(K) if var(p, k) in model) for p in range(n)])
 ch = np.nonzero(colr != lab)[0]; print('recoloured points', len(ch), flush=True)
 # patches: clusters of recoloured points of the same colour (single linkage at radius PR)
-sites = [th0[m] for m in range(5)]; scol = list(col0); assign = np.array([col0.index(c) for c in lab])
+sites = [th0[m] for m in range(len(col0))]; scol = list(col0); assign = site0.copy()
 for c in range(K):
     idx = [p for p in ch if colr[p] == c]
     left = set(idx)
@@ -65,8 +65,6 @@ for c in range(K):
             near = [v for v in list(left) if np.linalg.norm(S[u] - S[v]) < PR]
             for v in near: left.discard(v); comp.append(v); stack.append(v)
         sites.append(np.r_[S[comp].mean(0) * 3, 0.0]); scol.append(c); assign[comp] = len(sites) - 1
-for p in range(n):
-    if colr[p] == lab[p]: assign[p] = col0.index(colr[p])
 Ks = len(sites); print('sites', Ks, 'colours', scol, flush=True)
 # LP fit: l_{assign(p)}(p) - l_j(p) >= delta for all j with scol[j] != colr[p]
 rows = []

@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-03 06:28
-Node: n = 4 rows (LEDGER): Open3 — open3b (integral colouring lemma at the crux); Open4 — crux3 (set-dependent at the regular configuration) + t4dep (B(0.365) checks/Lean, failure-region barrier); Open5 — open5b (certify aligned fan + per-K apex on [0.345, r_B) via KKM). n = 5–8 parked.
+UTC: 2026-12-03 08:16
+Node: n = 4 rows (LEDGER; Lean ⟺ Open3 ∧ Open4(0.365) ∧ Open5(3/8)): Open3 — open3b (patch-extension lemma); Open4 — crux3 alone (regular → general configurations); Open5 — t4dep (set-dependent colouring, blocker admission tests); n = 8 — crit8c (independent graph-first nominee).
 Last round: R092 (Lean Borsuk4 ⟺ Open3 ∧ Open4(0.365) ∧ Open5(3/8); aligned fan refuted on R₅)
-Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, crux3, t4dep, open5b. Orchestrator: integrate; review every 4 h via todo reminder (next 08:13 UTC); commits via .scratch/commit.sh; AWS box borsuk-n8 for agent jobs.
+Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, crux3, t4dep, crit8c. Orchestrator: integrate; review every 4 h via todo reminder (next 12:13 UTC); commits via .scratch/commit.sh; AWS box borsuk-n8 for agent jobs.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -83,3 +83,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3
 - 2026-12-03 05:43 Repo hygiene (reported by open5): commits a481875b and d3bf48a3 picked up ≈ 0.9 GB of regenerable band-B outputs (cert .txt parts, tree pickles) and .so/.pkl files. Untracked now (1,015 files), agents/.gitignore extended (*.pkl, *.so, aws/bandB/, aws/certB/, aws/treesB2/); commits go through .scratch/commit.sh, which unstages new/changed files > 5 MB except .lean. Left in history (no force-push on public main). open5 DONE.
 - 2026-12-03 05:45 open5 DONE (closed): band B certified (R₅ shrinks to (0.301, r_B ≈ 0.3745)); canonical fan selections dead (Theorem EQ); aligned fan + per-K apex has numerical room for r ≥ 0.345. New agent open5b: KKM certification of that rule on [0.345, r_B).
 - 2026-12-03 06:28 R092 integrated: t4dep's Lean T4Rule(0.365) and route borsuk4_iff_open_365; open5b refuted the aligned fan + per-K apex on [0.345, 0.3705].
+- 2026-12-03 08:16 Review reviews/2026-12-03_0813.md adopted: open3b keeps the patch-extension lemma (explicit T, row argument); t4dep moved to Open5 (set-dependent colouring, admission tests on exact blockers; its Open4 contact-dependent CEGAR stopped); crux3 alone on Open4 (route regular → general); new independent n = 8 scout crit8c (non-blow-up 10-critical nominee, realisation numerics first). open5b DONE (closed; aligned fan refuted, Theorems EQ+, ATLAS2). LEDGER owners fixed.

@@ -1,0 +1,1 @@
+cd Borsuk/agents/open5b && for c in E1b E3 E5; do for k in haar near; do $PY rotrecheck.py certs/eq/${c}_conf.json aws/rot2/${k}_${c}.jsonl 96 5 aws/rot2/recheck_${k}_${c}.jsonl > /dev/null 2>&1 & done; done; for k in haar near; do $PY rotrecheck.py out/front_d0.14_best.json aws/rot2/${k}_F14.jsonl 96 5 aws/rot2/recheck_${k}_F14.jsonl > /dev/null 2>&1 & done; wait; echo ALLDONE

@@ -1,5 +1,14 @@
 # PATCH.md — integral patch-extension lemma at r = 1/3 (open3b; orchestrator review 2026-12-03_0413 START 1)
 
+**RESULT (2026-12-03 07:35 UTC).** Tested as asked: the extension claim (quarter colouring of the far points {|b| >= β}, extended to the
+forced near-W patch) holds on C15*, open3's 435-point set and all certified T* sets (T = 0.999, β = 0.22; §§3–5), and the SAT
+extension exists on dense contact stars, where every canonical patch colouring tried fails (§5).  Generalisation FAILS with a
+CERTIFIED barrier (§6, exact ℚ(√3), reviewer: lemma and certificate SOUND): open3's Lemma X levels construction rescaled to ρ ≈ 1
+(X96′, 1731 points, every non-contact |b| >= 0.3005) blocks every quarter rule — for every T <= 1 and β <= 0.3005 no 5-colouring
+of G_T(X96′) colours the points with |b| >= β by half-open b-quarters plus one extra colour, whatever the patch does.  Robust Lemma Q
+(NUMERICAL, tight) makes β >= (1 − T²)^{1/4} necessary, so the minimal patch fails for every T >= 0.995; thicker patches contain the
+Lemma X mechanism itself.  Theorem R with a margin does not give the integral lemma.  X96′ is easy for central fans and F23 (§7).
+
 Task: a geometrically forced patch whose deletion lets a 5-colouring of the near-diameter graph G_T(X) (pairs at distance >= T,
 T < 1 explicit) extend to X; test on C15*, the 435-point Lemma X set, cex4's certified T* sets, then generalise.
 Coordinates (crux): w = (μ, ν), ν = √2 b, |x − y|² = 1 − δ_x − δ_y − ⟨μ_x, μ_y⟩ − 2⟨b_x, b_y⟩, |x − p_k|² = 1 − δ − μ_k, η := 1 − T².
@@ -104,10 +113,10 @@ b-sector and distance; no clean rule found).  Robust Lemma Q excludes same-lune 
 T-band on Σ_0) of the poles.  **No canonical rule passes every test set; QR (extension exists) does.**
 
 ## 6. BARRIER: Theorem R with margin fails — the Lemma X mechanism survives among FAR points (2026-12-03 06:27 UTC; NUMERICAL, certification running)
-**Lemma (blocking ⇒ no quarter extension; PROVED, 4 lines).** Fix T, β, a rotation φ and put S_v := {far x ∈ X (|b| >= β, non-contact) :
-|x − p_v| >= T}.  If for every ordered pair of contacts (p, q) and all quarter colours j ≠ j′ some edge (|y − z| >= T) joins
+**Lemma (blocking ⇒ no quarter extension; PROVED, 4 lines; reviewer SOUND).** Quarters are HALF-OPEN [φ + 90°i, φ + 90°(i+1)).  Fix T <= 1, β, a rotation φ and put S_v := {far x ∈ X (|b| >= β, non-contact) :
+|x − p_v| >= T}.  If for every ordered pair of distinct contacts (p, q) and all quarter indices j ≠ j′ some edge (|y − z| >= T) joins
 S_p ∩ Q_j(φ) and S_q ∩ Q_j′(φ), then NO 5-colouring of G_T(X) gives every far point its closed φ-quarter colour or a fifth colour,
-whatever the colours of the other points.  Proof: the three contacts are pairwise at distance 1, so two of them, p and q, get quarter
+whatever the colours of the other points (this rules out the quarter rule, not 5-colourability).  Proof: the three contacts are pairwise at distance 1, so two of them, p and q, get quarter
 colours c_p ≠ c_q.  Take the edge (y, z) for (p, q, c_p, c_q): y lies in quarter c_p and is T-far from p, so y gets colour 5; likewise
 z; but |y − z| >= T.  ∎  (Near points, the patch, play no role: no patch colouring can repair it.)
 **Construction** (levels_far.py, lv_build.py): open3's Lemma X falsifier (LEMMA_X_FALSE.md: three interleaved depth levels per contact
@@ -116,13 +125,56 @@ pair, T-points on circles |g| = ρ_ℓ, A-points at the polar vertices) with θ-
 - n = 48, ρ = 1.9–2.0 × (1, 1.0334, 1.0610), offsets 0°/17°/41°: 867 points, admissible (max distance 1.000000, |x| <= R),
   576 points with |b| >= 0.22 (min |b| 0.173–0.179); the far points alone block all far-only rule-A choices (3° grid).
 - n = 96 (θ_T = 10.95°, 13.45°, 14.72°, θ_A = 1.67°, 5.42°, 14.46°), ρ = 2 × (1, 1.0423, 1.0582): 1731 points, admissible; far-only
-  rule A blocked for every choice on a 0.25° grid at β = 0.22, 0.24, 0.25 (1152 / 864 / 864 far points); QR (rq_test.py) fails for
+  rule A blocked for every choice on a 0.25° grid (grid evidence, NUMERICAL) at β = 0.22, 0.24, 0.25 (1152 / 864 / 864 far points); QR (rq_test.py) fails for
   all 30 rotations; G_0.999(X) is 5-colourable (SAT).  ρ = 1.6 is not admissible (max distance 1.017): decoupling needs ρ ≳ 1.9.
-**Consequence:** at T = 0.999 every rule that colours the points with |b| >= β (β <= 0.25) by closed b-quarters, moving exceptions to
-one extra colour, fails on an admissible set — however the near-W patch is coloured.  The patch would have to be thick (β >= ~0.3,
-beyond the construction's max |b| at admissible scales) and then contains the whole Lemma X mechanism, the dense-star caps and the
+**Consequence:** at T = 0.999 every rule that colours the points with |b| >= β (β <= 0.22 certified below; 0.25 grid evidence) by half-open b-quarters, moving exceptions to
+one extra colour, fails on an admissible set — however the near-W patch is coloured.  The patch would have to be thicker
+(NUMERICAL guess: β >= ~0.25–0.3, not a proved threshold) and then contains the whole Lemma X mechanism, the dense-star caps and the
 C15* crowns: no simplification of Open3.  Changed hypothesis vs R085–R089: none of the anchored/union-bound barriers; this is the
 quarter (Theorem R) family with a margin and an arbitrary patch.
 **Prediction P-CERT:** the exact ℚ(√3) version (lvfar_exact.py, n = 48, ρ = 1.95 × ratios, rationalised angles and g) is admissible
 and blocks all 18 (ordered pair, j′ − j) circles exactly at T² = 0.998001, β² = 0.0484.  **Stop trigger:** an exact check fails →
 re-tune (scale 2.0, n = 96) once, then report the float result as NUMERICAL only.
+
+**P-CERT HOLDS — CERTIFIED (2026-12-03 06:50 UTC; lvfar_exact.py, exact ℚ(√3) arithmetic of open3's reviewed exact_cex.py, copied as
+exact_q3_open3.py; points in out/lvfar_exact_n48.txt, aws/lvfar_exact_n96.txt).**  X48: n = 48, 867 points, rational half-angle
+tangents m_T = 47/487, 220/1919, 73/539, m_A = 22/1413, 73/1045, 83/597, ρ = 1.95 × (1, 1.03338, 1.06096), g rounded to 1/10⁴.
+Exact checks: all 375,411 pairs at distance <= 1, all points in B̄(0, 1/√3); min |b| over non-contacts 0.1762 (float).
+| (T², β²) | far points | blocked circles (ordered pair × j′ − j) | verdict |
+|---|---|---|---|
+| (1, 0) — unit edges only, all points far | 864 | 18/18 | CERTIFIED |
+| (0.99980001, 0.014161) — T = 0.9999, β = 0.119 | 864 | 18/18 | CERTIFIED |
+| (0.99900025, 0.030619) — T = 0.9995, β ≈ 0.17498 | 864 | 18/18 | CERTIFIED |
+| (0.998001, 0.0484) — T = 0.999, β = 0.22 | 576 | 18/18 | CERTIFIED (also X96: 1731 points, 1,497,315 pairs, 1152 far) |
+| (0.9995, 0.04) — T ≈ 0.99975, β = 0.2 | 576 | 6/18 | sufficient test fails (no extension claimed) |
+| (1, 0.0484) | 576 | 6/18 | sufficient test fails (the β = 0.22 blocking at T = 0.999 uses near-unit edges) |
+By monotonicity (smaller T adds edges, smaller β adds far points; the (1, 0) witnesses all stay far while β <= m48 := min |b| over
+the non-contacts of X48) the (1, 0) certificate gives: **for every T <= 1 and every β <= m48, no 5-colouring of G_T(X48) colours
+the points with |b| >= β by half-open b-quarters plus one extra colour.**  m48 < 0.1762 (reviewer: an A-point has |b|² < 0.031033);
+the exact run lvc5 (T² = 1, β² = 0.030976): all 864 non-contacts far, so m48 >= 0.176 EXACTLY, and 18/18 blocked (CERTIFIED).
+Hence: for every T <= 1 and every β <= 0.176, no such colouring of G_T(X48) exists.  Robust Lemma Q (NUMERICAL) needs β >= β_Q(T) with
+c0(β_Q)² = 1 − T²; β_Q(T) <= 0.176 for T >= 0.9995 (numerically), so for such T the minimal-patch quarter rule fails on X48; at
+T = 0.999 every β in [β_Q(0.999), 0.22] ≈ [0.2115, 0.22] fails (certificate (0.998001, 0.0484)).  Thicker patches escape these two
+certificates; they contain the near part of the Lemma X mechanism.
+
+**Escape region (2026-12-03 07:20 UTC).**  lv_opt.py searches offsets, scale and the θ-levels (kept feasible by levels.py) for admissible blocking
+constructions whose non-contacts ALL have |b| >= m, m maximal; non-designed pairs must stay <= 1 − 2·10⁻⁵ so that rationalisation
+keeps admissibility.  Best so far, CERTIFIED (lvx48m, exact; aws/lvfar_exact_n48_m264.txt): X48′ = 867 points, ρ = 1.065–1.120,
+offsets 98.57°/337.99°/110.39°, every non-contact |b|² >= 0.06943225 (|b| >= 0.2635), 18/18 circles blocked by unit edges.  Hence
+**for every T <= 1 and β <= 0.2635 no 5-colouring of G_T(X48′) colours the points with |b| >= β by half-open b-quarters plus one
+extra colour.**  With β_Q(T) (robust Lemma Q, NUMERICAL) this covers the minimal patch for every T >= 0.9972.  Float search without the
+margin reached m = 0.306 (n = 96, on the admissibility boundary, not certified).  The barrier is limited by |b| <= cos(60° + θ)·2ρ/(1+ρ²)
+on the deepest level (θ ≈ 11–15° for n <= 192), so constructions of this type stop near m ≈ 0.3–0.33.
+
+**Best certificate (2026-12-03 07:30 UTC; lvx96m, exact; aws/lvfar_exact_n96_m300.txt, parameters out/lvx96m_args.txt): X96′ = 1731 points**
+(n = 96; θ_T = 10.90°, 11.70°, 12.47°; θ_A = 4.85°, 8.12°, 11.84°; ρ = 1.0017, 1.0143, 1.0250; offsets 209.62°/300.74°/31.84°;
+rationalised: LIMDEN 10⁵, g to 10⁻⁶).  Exact: all 1,497,315 pairs <= 1, all points in the ball, all 1728 non-contacts have
+|b|² >= 0.09030025 (|b| >= 0.3005), 18/18 circles blocked by unit edges.  **For every T <= 1 and β <= 0.3005 no 5-colouring of
+G_T(X96′) colours the points with |b| >= β by half-open b-quarters plus one extra colour.**  With robust Lemma Q (NUMERICAL:
+β_Q(0.995) ≈ 0.2998) the minimal patch is blocked for every T >= 0.995.  Construction limit: |b| <= 2ρcos(60° + θ)/(1 + ρ²) on the
+deepest level (θ ≈ 12°: <= 0.31 at ρ = 1).
+
+## 7. The barrier sets are easy for the other families (2026-12-03 07:35 UTC; NUMERICAL)
+X48, X48′ (float) and X96′: central simplex fans (eval_central.py / rot_measure.py, 4000 Haar rotations) have P_good(0.999) =
+0.97–0.99, E_0.999 = 5·P(C₀ bad) = 0.016–0.029; F23 (f23_X.py on the exact witnessed cells: unit-partner directions, plus ŷ on the
+sphere) fits every φ for every k0 with slack 14.9° (X48) and 17.7° (X48′).  The barrier is specific to quarter (Theorem R) rules.

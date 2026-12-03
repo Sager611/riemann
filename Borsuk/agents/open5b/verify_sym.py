@@ -4,8 +4,8 @@ S3 x S2-symmetric five-contact configuration (agent open5b). Explicit checks, no
  (F) frame5 is exactly one of the four lists f_k = 2 (sa e + 5 sb w_k) (k = 0,2,4), f_1 = 3 (-sa e + 5 s), f_3 = 3 (-sa e - 5 s),
      e = (2,-3,2,-3,2), w_k = 3 e_k - (e_0 + e_2 + e_4), s = e_1 - e_3; Gram regular (|f|^2 = 720, <f_i, f_j> = -180);
  (A) |p_t|^2 = R, LO <= R < HI; lambda > 0 (exact solve); contacts pairwise <= 1; ten points strictly in the ball, within 1 of every contact,
-     pairwise <= 1;  (B) x_s, y_s strictly inside cell s: <z, f_s - f_t> + b_s - b_t > 0;  (C) |x_s - y_s|^2 >= T2.
- SET: certificates with identical contacts must cover all four labels (++, +-, -+, --) to count as an EQ+ configuration.
+     pairwise <= 1;  (B) x_s, y_s strictly inside cell s: <z, f_s - f_t> + b_s - b_t > 0;  (C) T2 == 1 and |x_s - y_s|^2 >= T2.
+ SET: certificates with identical contacts must cover all four labels (++, +-, -+, --); otherwise exit status 1 (unless --allow-incomplete).
 Usage: verify_sym.py [--lo=..] [--hi=..] CERT.json [...]"""
 import sys, json
 from fractions import Fraction as Fr
@@ -60,7 +60,7 @@ def check(D):
             for t in range(5):
                 if t != si and not (dot(z, [V[si][k] - V[t][k] for k in range(5)]) + b[si] - b[t] > 0): return 'cell %d/%d' % (si, t)
     if any(d2(X[si], Y[si]) < T2 for si in range(5)): return 'far pairs'
-    if not (0 < T2 <= 1): return 'T2'
+    if T2 != 1: return 'T2 must equal 1'
     return None
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 for a in sys.argv[1:]:
@@ -68,11 +68,13 @@ for a in sys.argv[1:]:
     if a.startswith('--hi='): HI = Fr(a[5:])
 ok = True; groups = {}
 for f in args:
-    D = json.load(open(f)); e = check(D); ok &= e is None
+    D = json.load(open(f), parse_float=Fr, parse_int=Fr); e = check(D); ok &= e is None
     print(('VERIFIED %s  R = %.7f  frame %s' % (f, float(Fr(D['R'])), D.get('frame_label'))) if e is None else 'FAILED (%s) %s' % (e, f))
-    if e is None: groups.setdefault(json.dumps(D['contacts5']), set()).add(D['frame_label'])
+    if e is None: groups.setdefault(json.dumps([[str(t) for t in p] for p in D['contacts5']]), set()).add(D['frame_label'])
+ALLOW = '--allow-incomplete' in sys.argv
 for k, labs in groups.items():
-    full = labs == set(FRAMES)
-    print('CONFIG R = %.7f: frames %s -> %s' % (float(sum(Fr(x) ** 2 for x in json.loads(k)[0])), sorted(labs), 'ALL FOUR EQUIVARIANT FRAMES BLOCKED' if full else 'incomplete'))
+    full = labs == set(FRAMES); ok &= full or ALLOW
+    R0 = sum(Fr(x) ** 2 for x in json.loads(k)[0])
+    print('CONFIG R ~ %.12f: frames %s -> %s' % (float(R0), sorted(labs), 'ALL FOUR EQUIVARIANT FRAMES BLOCKED' if full else 'INCOMPLETE'))
 print('ALL VERIFIED' if ok else 'SOME FAILED'); sys.exit(0 if ok else 1)
 

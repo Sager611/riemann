@@ -1,0 +1,22 @@
+points 1731; mT ['8989/94242', '8163/79699', '6663/60974'], mA ['1576/37217', '2005/28263', '4052/39071']
+admissible (exact): all 1497315 pairs <= 1, all points in the ball; T-far edges 3459; 290s
+far points 1728; shadow sizes [576, 576, 576]
+  (P, Q) = (0, 1), j'-j = 1: edges 576, arcs 288, covered True
+  (P, Q) = (0, 1), j'-j = 2: edges 576, arcs 576, covered True
+  (P, Q) = (0, 1), j'-j = 3: edges 576, arcs 288, covered True
+  (P, Q) = (0, 2), j'-j = 1: edges 576, arcs 288, covered True
+  (P, Q) = (0, 2), j'-j = 2: edges 576, arcs 576, covered True
+  (P, Q) = (0, 2), j'-j = 3: edges 576, arcs 288, covered True
+  (P, Q) = (1, 0), j'-j = 1: edges 576, arcs 288, covered True
+  (P, Q) = (1, 0), j'-j = 2: edges 576, arcs 576, covered True
+  (P, Q) = (1, 0), j'-j = 3: edges 576, arcs 288, covered True
+  (P, Q) = (1, 2), j'-j = 1: edges 576, arcs 288, covered True
+  (P, Q) = (1, 2), j'-j = 2: edges 576, arcs 576, covered True
+  (P, Q) = (1, 2), j'-j = 3: edges 576, arcs 288, covered True
+  (P, Q) = (2, 0), j'-j = 1: edges 576, arcs 288, covered True
+  (P, Q) = (2, 0), j'-j = 2: edges 576, arcs 576, covered True
+  (P, Q) = (2, 0), j'-j = 3: edges 576, arcs 288, covered True
+  (P, Q) = (2, 1), j'-j = 1: edges 576, arcs 288, covered True
+  (P, Q) = (2, 1), j'-j = 2: edges 576, arcs 576, covered True
+  (P, Q) = (2, 1), j'-j = 3: edges 576, arcs 288, covered True
+CERTIFIED (exact): far-only Theorem R blocked for every rotation: True; 292s

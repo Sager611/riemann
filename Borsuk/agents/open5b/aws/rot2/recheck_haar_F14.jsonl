@@ -1,0 +1,4 @@
+{"tau_old": 0.999904, "tau_new": 1.0, "eps": null, "k": 13}
+{"tau_old": 0.994505, "tau_new": 0.997107, "eps": null, "k": 28}
+{"tau_old": 0.995993, "tau_new": 1.0, "eps": null, "k": 81}
+{"tau_old": 0.995275, "tau_new": 1.0, "eps": null, "k": 344}

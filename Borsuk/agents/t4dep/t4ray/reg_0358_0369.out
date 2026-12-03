@@ -1,0 +1,24 @@
+vertex 0: r(embedding) 0.369003 F/4 in [0.369003296, 0.369003296] rv 0x1.79dc00000009p-2
+vertex 1: r(embedding) 0.357971 F/4 in [0.357971191, 0.357971191] rv 0x1.6e9000000008p-2
+pair 0 0 face ax 0 sg +1: ok, patches 1928, fails 0, worst -0.000451084
+pair 0 0 face ax 1 sg +1: ok, patches 1464, fails 0, worst -5.75523e-05
+pair 0 0 face ax 2 sg +1: ok, patches 1352, fails 0, worst -4.03259e-05
+pair 0 0 face ax 3 sg +1: ok, patches 72, fails 0, worst -0.0508016
+pair 1 1 face ax 0 sg +1: ok, patches 328, fails 0, worst -0.000202639
+pair 1 1 face ax 1 sg +1: ok, patches 424, fails 0, worst -0.00073769
+pair 1 1 face ax 2 sg +1: ok, patches 432, fails 0, worst -0.000678685
+pair 1 1 face ax 3 sg +1: ok, patches 2640, fails 0, worst -2.13278e-05
+pair 2 2 face ax 0 sg +1: ok, patches 320, fails 0, worst -0.000202639
+pair 2 2 face ax 1 sg +1: ok, patches 384, fails 0, worst -0.000795775
+pair 2 2 face ax 2 sg +1: ok, patches 336, fails 0, worst -0.000528166
+pair 2 2 face ax 3 sg +1: ok, patches 2240, fails 0, worst -5.94906e-05
+pair 3 3 face ax 0 sg +1: ok, patches 464, fails 0, worst -0.000174007
+pair 3 3 face ax 1 sg +1: ok, patches 248, fails 0, worst -0.000679633
+pair 3 3 face ax 2 sg +1: ok, patches 376, fails 0, worst -0.000701919
+pair 3 3 face ax 3 sg +1: ok, patches 2288, fails 0, worst -4.46137e-06
+pair 4 4 face ax 0 sg +1: ok, patches 496, fails 0, worst -0.000113227
+pair 4 4 face ax 1 sg +1: ok, patches 416, fails 0, worst -0.000159387
+pair 4 4 face ax 2 sg +1: ok, patches 280, fails 0, worst -8.27452e-05
+pair 4 4 face ax 3 sg +1: ok, patches 2168, fails 0, worst -3.32006e-06
+ALL OK  total patches 18656 leaves 16344
+memcap: peak 2 MB, rc 0, 21 s

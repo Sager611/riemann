@@ -1,0 +1,15 @@
+start t4 5 stored 1.00144 evaluated 1.00144
+sample 3750 far pairs 301350
+it 0 pieces 5 recoloured 0 value 1.001443 best 1.00144 parts [1.00144, 1.00144, 1.00144, 1.00144, 1.00144] sample 3916 far 358151 added 166 3.4 s
+it 1 pieces 13 recoloured 36 value 1.001446 best 1.00144 parts [1.00144, 1.00144, 1.00144, 1.00145, 1.00144] sample 4077 far 415841 added 161 31.8 s
+it 2 pieces 25 recoloured 123 value 1.001452 best 1.00144 parts [1.00145, 1.00145, 1.00145, 1.00145, 1.00145] sample 4233 far 476418 added 156 127.2 s
+it 3 LP fit failed, margin -0.0 pieces 40
+it 3 pieces 40 recoloured 120 value 1.001445 best 1.00144 parts [1.00145, 1.00145, 1.00145, 1.00145, 1.00145] sample 4391 far 542985 added 158 251.1 s
+it 4 pieces 53 recoloured 205 value 1.00145 best 1.00144 parts [1.00144, 1.00145, 1.00144, 1.00144, 1.00144] sample 4552 far 613894 added 161 422.6 s
+it 5 LP fit failed, margin -0.0 pieces 68
+it 5 pieces 68 recoloured 298 value 1.00144 best 1.00144 parts [1.00144, 1.00144, 1.00144, 1.00144, 1.00144] sample 4706 far 682631 added 154 596.6 s
+it 6 LP fit failed, margin -0.0 pieces 80
+it 6 pieces 80 recoloured 355 value 1.00144 best 1.00144 parts [1.00144, 1.00144, 1.00144, 1.00144, 1.00144] sample 4861 far 757726 added 155 806.2 s
+it 7 LP fit failed, margin -0.0 pieces 80
+it 7 pieces 80 recoloured 358 value 1.00144 best 1.00144 parts [1.00144, 1.00144, 1.00144, 1.00144, 1.00144] sample 5004 far 829063 added 143 1022.9 s
+it 8 LP fit failed, margin -0.0 pieces 80

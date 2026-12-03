@@ -37,7 +37,7 @@ def sqrt_le(a2, c, k, r):
     return a2 <= c * c and a2 <= max(r - k, Fr(0))
 RB = Fr(3256431, 8695552)
 for f in sys.argv[1:]:
-    D = json.load(open(f)); R = Fr(D['R']); P = [[Fr(t) for t in p] for p in D['contacts5']]
+    D = json.load(open(f), parse_float=Fr, parse_int=Fr); R = Fr(D['R']); P = [[Fr(t) for t in p] for p in D['contacts5']]
     lam = solve([[P[t][i] for t in range(5)] for i in range(4)] + [[Fr(1)] * 5], [Fr(0)] * 4 + [Fr(1)])
     hd2 = []                                   # dist(0, aff T_m)^2
     for m in range(5):

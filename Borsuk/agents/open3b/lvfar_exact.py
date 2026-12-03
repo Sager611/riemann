@@ -6,17 +6,19 @@ the blocked rotation arcs of the S_P–S_Q edges cover the circle (exact half-op
 Usage: lvfar_exact.py n den T2num/T2den B2num/B2den   (other parameters inside)."""
 import sys, math, time
 from fractions import Fraction as F
-exec(open('Borsuk/agents/open3/exact_cex.py').read().split('def build(')[0])        # Q3, helpers, P2, param, halfangle, ...
-exec('def half(' + open('Borsuk/agents/open3/exact_cex.py').read().split('def half(')[1].split('def tri2_fails(')[0])   # half, ang_lt, rot90
-exec('def covers(' + open('Borsuk/agents/open3/exact_cex.py').read().split('def covers(')[1].split("if __name__")[0])
+exec(open('Borsuk/agents/open3b/exact_q3_open3.py').read().split('def build(')[0])        # Q3, helpers, P2, param, halfangle, ...
+exec('def half(' + open('Borsuk/agents/open3b/exact_q3_open3.py').read().split('def half(')[1].split('def tri2_fails(')[0])   # half, ang_lt, rot90
+exec('def covers(' + open('Borsuk/agents/open3b/exact_q3_open3.py').read().split('def covers(')[1].split("if __name__")[0])
 n = int(sys.argv[1]); den = int(sys.argv[2]); T2 = Q3(F(sys.argv[3])); B2 = Q3(F(sys.argv[4]))
 L = 3
 thT = [11.025, 13.08, 15.426]; thA = [1.784, 7.992, 15.83]
 rho = [1.95 * v for v in (1.0, 1.03338, 1.06096)]; offs = [0.0, 17.0, 41.0]
 if len(sys.argv) > 5:                                     # optional overrides: thT thA rho offs (comma lists)
     thT, thA, rho, offs = [[float(v) for v in a.split(',')] for a in sys.argv[5:9]]
-mT = [F(math.tan(math.radians(t) / 2)).limit_denominator(2000) for t in thT]
-mA = [F(math.tan(math.radians(t) / 2)).limit_denominator(2000) for t in thA]
+import os
+LD = int(os.environ.get('LIMDEN', '2000')); rho = [v * float(os.environ.get('RHOMUL', '1')) for v in rho]
+mT = [F(math.tan(math.radians(t) / 2)).limit_denominator(LD) for t in thT]
+mA = [F(math.tan(math.radians(t) / 2)).limit_denominator(LD) for t in thA]
 t = 180.0 / n
 X = [P2[k] + [Q3(0), Q3(0)] for k in range(3)]; meta = [('c', k) for k in range(3)]
 for k in range(3):

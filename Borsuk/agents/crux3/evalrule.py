@@ -32,12 +32,16 @@ for fn in sys.argv[2:]:
     vals = np.empty(NH)
     for i in range(NH):
         cl = CL[:, i]; same = cl[:, None] == cl[None]; vals[i] = (D2 * same).max()
-    vals = np.sqrt(vals); iu = np.triu_indices(4, 1); bestv = vals.min()
+    vals = np.sqrt(vals); iu = np.triu_indices(4, 1); bestv = vals.min(); bestV = V5 @ H[int(np.argmin(vals))].T
     for i0 in np.argsort(vals)[:5]:
         def f(w, h0=H[i0]):
             A = np.zeros((4, 4)); A[iu] = w; return val(V5 @ (expm(A - A.T) @ h0).T)
-        res = minimize(f, np.zeros(6), method='Nelder-Mead', options={'maxiter': 600, 'xatol': 1e-6, 'fatol': 1e-7}); bestv = min(bestv, res.fun)
+        res = minimize(f, np.zeros(6), method='Nelder-Mead', options={'maxiter': 600, 'xatol': 1e-6, 'fatol': 1e-7})
+        if res.fun < bestv:
+            A = np.zeros((4, 4)); A[iu] = res.x; bestv = res.fun; bestV = V5 @ (expm(A - A.T) @ H[i0]).T
     out['t_CF'] = round(float(bestv), 4)
+    import os
+    if os.environ.get('SAVEV'): np.save(os.environ['SAVEV'] + '_' + fn.split('/')[-1].replace('.json', '').replace('.npy', '') + '_V.npy', bestV)
     for T in Ts:
         bad = np.zeros((NH, 5), bool); I, J = np.nonzero(np.triu(D2 >= T * T - 1e-12, 1))
         for s0 in range(0, len(I), 4000):

@@ -1,0 +1,3 @@
+lvfar_X48p.npy n 867 P_good(T=0.999) 0.9870 best random 0.8452 best after NM 0.0
+lvfar_X96p.npy n 1731 P_good(T=0.999) 0.9890 best random 0.8367 best after NM 0.8045
+lvfar_X48.npy n 867 P_good(T=0.999) 0.9725 best random 0.0 best after NM 0.0

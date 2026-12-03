@@ -17,10 +17,13 @@ m = copy.deepcopy(base); x = [F(t) for t in m['x'][0]]; x = [t * Fr(6, 5) for t 
 m = copy.deepcopy(base); x = [F(t) for t in m['x'][1]]; x[0] += Fr(1, 10 ** 9); m['x'][1] = [S(t) for t in x]; muts['x1 off H by 1e-9'] = m
 m = copy.deepcopy(base); m['x'][0], m['x'][1] = m['x'][1], m['x'][0]; muts['x0<->x1 swapped'] = m
 m = copy.deepcopy(base); y = [F(t) for t in m['y'][3]]; x = [F(t) for t in m['x'][3]]; y = [a + (b - a) * Fr(999999, 1000000) for a, b in zip(x, y)]; m['y'][3] = [S(t) for t in y]; muts['pair 3 shortened 1e-6'] = m
+m = copy.deepcopy(base); m['x'][0] = [S((F(a) + F(b)) / 2) for a, b in zip(m['x'][0], m['y'][0])]; m['T2'] = '1/4'; muts['x0 := midpoint, T2 = 1/4 (reviewer)'] = m
+m = copy.deepcopy(base); m['x'][0] = m['x'][0] + ['0']; muts['x0 with a 6th coordinate (reviewer)'] = m
+m = copy.deepcopy(base); m['T2'] = 'RAWNUM'; muts['T2 as JSON number 0.99999999999999999 (reviewer 2)'] = m
 ok = True
 with tempfile.TemporaryDirectory() as td:
     for name, m in muts.items():
-        fn = os.path.join(td, 'm.json'); json.dump(m, open(fn, 'w'))
+        fn = os.path.join(td, 'm.json'); open(fn, 'w').write(json.dumps(m).replace('"RAWNUM"', '0.99999999999999999'))
         r1 = subprocess.run([sys.executable, '-O', os.path.join(here, 'kkm_verify_gen.py'), fn], capture_output=True, text=True)
         r2 = subprocess.run([sys.executable, '-O', os.path.join(here, 'kkm_verify_gen2.py'), fn], capture_output=True, text=True)
         rej = r1.returncode != 0 and r2.returncode != 0

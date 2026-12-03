@@ -1,0 +1,12 @@
+stars3_s1.npy: 4455 points, 4455 witnessed cells, 17181 directions
+   k0 0: fitting fraction of phi 1.000 (grid 2.0 deg over the 120-deg period), best slack 20.494 deg
+   k0 1: fitting fraction of phi 0.933 (grid 2.0 deg over the 120-deg period), best slack 0.244 deg
+   k0 2: fitting fraction of phi 1.000 (grid 2.0 deg over the 120-deg period), best slack 20.458 deg
+stars3_s4.npy: 2103 points, 2103 witnessed cells, 7181 directions
+   k0 0: fitting fraction of phi 1.000 (grid 2.0 deg over the 120-deg period), best slack 0.521 deg
+   k0 1: fitting fraction of phi 1.000 (grid 2.0 deg over the 120-deg period), best slack 3.875 deg
+   k0 2: fitting fraction of phi 1.000 (grid 2.0 deg over the 120-deg period), best slack 20.536 deg
+stars3_s2.npy: 6001 points, 6001 witnessed cells, 23999 directions
+   k0 0: fitting fraction of phi 0.933 (grid 2.0 deg over the 120-deg period), best slack 0.311 deg
+   k0 1: fitting fraction of phi 1.000 (grid 2.0 deg over the 120-deg period), best slack 20.468 deg
+   k0 2: fitting fraction of phi 1.000 (grid 2.0 deg over the 120-deg period), best slack 20.468 deg
