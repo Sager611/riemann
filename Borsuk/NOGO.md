@@ -57,6 +57,8 @@ One line per item: id — claim — evidence (round).
 - Margins at both ends of Open4 — Open4Fin false for η > 0.1201 at r = 3/10 and r = 73/200 (Θ6, Θ7; DRAT) — agents/crux3/, R088.
 - Capacity-only routes to UB(1) on the spherical crux — no bound E ≤ λ·tube (B-SMALL, proved); star counting is not a capacity (B-FOCAL, numerical) — agents/cap/SPHERICAL.md, R088. Trigger: a first-order union bound for 120°-arc families over C^{1,1} surfaces, or an off-sphere capacity.
 - Normal-cone covers anchored at the contacts (NC(β), normal4 Prop. NC) at the three-contact crux — dead: on C15* compatible normal cones forbid every β and every anchored frame, and every cover whose contact colours contain open caps > 60° (Lemma CAP60, proved, reviewed; cex4 verified) — agents/open3b/NORMAL.md, R089.
+- Finite-witness certification of fully set-dependent fans — no witness bound N exists (Theorem NW: a 3-sphere blocks every fan at R√(10/3), no finite subset does; admissible versions in every row, NWC); fans themselves not refuted (margin ≥ 8.7 % on these examples) — agents/fanwit/NW.md, R091.
+- Contact-aligned frame selection for five contacts (FS_al: Procrustes-aligned regular fan, apex per K) — refuted on R₅ at nine D5-symmetric configurations r = 0.3035–0.3409 (exact 15-point blockers, KKM) — agents/open5/KKM_ALIGNED.md, R091.
 
 ## Computational exclusion (exact integer arithmetic; branch-and-bound logs, not independently certified)
 - Q4 (part) — single Weyl orbits: every threshold in ℝ⁵ (94), ℝ⁶ (40) and ℝ⁷ (16), and 26 of 29 in ℝ⁸, has no subset needing n + 2 parts. Open in ℝ⁸: the E8 second shell at 120°, 104.48°, 90° — R055, R061.

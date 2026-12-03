@@ -2,3 +2,10 @@
   leaves 200 t 5 act 23
   leaves 300 t 8 act 25
   leaves 400 t 10 act 25
+  leaves 500 t 13 act 30
+  leaves 600 t 16 act 30
+  leaves 700 t 19 act 30
+  leaves 800 t 21 act 30
+  leaves 900 t 24 act 30
+  leaves 1000 t 26 act 30
+EXPORT OK Borsuk/agents/open5/aws/bandB/certB/DR5TREE_14_c2.txt leaves 1068 pieces per corner {1: 8257, 2: 251, 3: 26, 6: 10} worst -2.76061154701598e-06 MS 40 t 27.9

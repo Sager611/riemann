@@ -58,7 +58,7 @@ def obj(z, X):
     return maxcell(X, V, b)
 
 z0 = np.zeros(10); z0[6] = 0.0
-print("tetrahedral fan (apex 0): sample1500 %.5f  sample12000 %.5f  exact 0.88807" % (obj(z0,Xs), obj(z0,Xf)))
+print("tetrahedral fan (apex 0): sample1200 %.5f  sample5000 %.5f  exact 0.88807" % (obj(z0,Xs), obj(z0,Xf)))
 best = (9, None)
 for start in range(16):
     if start < 6: z = z0 + rng.normal(0,0.02*(start+1),10)

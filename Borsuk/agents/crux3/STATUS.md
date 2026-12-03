@@ -1,7 +1,8 @@
 WORKING
-2026-12-03 00:21 UTC (date -u) — FOCUS (orchestrator review 0012): set-dependent, symmetry-breaking Open4 rules with a uniform margin; no further
-endpoint ceilings (grow-and-lift at r = 3/10 stopped). Coordination: t4dep owns configuration-dependent T4-family rules (fixed per
-configuration); ub38 (DONE) left the HYBRID lead "pole fans first, Haar union bound on the rest" to crux3 — now under test.
+2026-12-03 04:33 UTC (date -u) — FOCUS (orchestrator review 0413): genuinely SET-DEPENDENT Open4 rules at the REGULAR configuration crux4 (r = 1/3;
+equivariant covers fail, R077; fixed rules < 5.001 % (B95) and < 3.001 % (band 0.97), any rule ≤ 9.94 % (886-point certificate)):
+a rule whose choice depends on K with a uniform margin, tested against the exact adversaries. Candidate: CF0₄ (central simplex fan,
+rotation chosen per set). First question: is its margin at crux4 above the fixed-rule ceilings (3 %, 5 %)?
 Node: Open4 (m = 4, 0.3 ≤ r < 0.369). Scope (reviews 0820, 1218, 1617 + orchestrator notes): set-dependent, symmetry-breaking rules
 tested against exact admissible adversaries over the whole row incl. degenerations; quantitative margins valid over the FULL parameter
 space; shared target with low5 (SHAPES.md); exact UB adversaries for agents ub and ub38 (ub_exact/). Margin η: monochromatic distances
@@ -59,6 +60,12 @@ profile, anatomy and E1 split (stars vs non-star pairs), the per-contact star bo
 FOR AGENT ub: the same files (all re-checked by ubx_check.py, R2 ∈ [3/10, 369/1000)); certified obstruction sets cert/um_*.json.
 
 RUNNING (AWS) + PREDICTIONS
+- (2026-12-03 04:33 UTC) CF0₄ AT crux4: adversary = ub4.py (greedy + LNS, minimises the fraction P_good(T) of Haar rotations with no cell holding a
+  pair ≥ T) on the crux4 outer body without cut, T = 0.95 / 0.96 / 0.97, 2 seeds, 4,000 rotations; then the best-fan value t_CF(X)
+  (evalcf.py) of the worst sets. CF0₄'s margin at crux4 is 1 − sup_X t_CF(X). PREDICTION: P_good(0.95) stays ≥ 0.02 and every
+  t_CF ≤ 0.945 ⇒ CF0₄ beats the fixed-rule ceiling 5.001 % numerically. Decision: whether "set-dependent beats fixed" at crux4 holds
+  numerically (then: proof route); if t_CF reaches 0.95, CF0₄ alone does not beat B95. STOP: runs end.
+- famH (finite families at the top) — half killed for capacity; 6 runs continue.
 - DONE 2026-12-03 02:06 UTC: FAMILY RE-CHECK — prediction HELD: 1,000-try searches block both "unblocked" CEGAR families (crux4 |F| = 8:
   t = −0.025; short-edge 0.365 |F| = 7: t = −0.028). Finite families of ≤ 11 fans are blockable at every configuration tested.
 - DONE 2026-12-03 02:51 UTC: REST SIZE vs FAMILY SIZE — prediction FAILED at the top: with CEGAR fans tailored to small blocking sets, the rest's

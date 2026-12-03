@@ -1,0 +1,3 @@
+points 104 far pairs 2331 r 0.35
+status 0 Optimization terminated successfully. (HiGHS Status 7: Optimal) time 14.5
+colour counts [6, 25, 8, 8, 57]

@@ -1,0 +1,29 @@
+vertex 0: r(embedding) 0.375000 F/4 in [0.375000000, 0.375000000] rv 0x1.80000000000cp-2
+vertex 1: r(embedding) 0.365000 F/4 in [0.365000000, 0.365000000] rv 0x1.75c28f5c0071p-2
+vertex 2: r(embedding) 0.365000 F/4 in [0.365000000, 0.365000000] rv 0x1.75c28f5bfeebp-2
+vertex 3: r(embedding) 0.365000 F/4 in [0.365000000, 0.365000000] rv 0x1.75c28f5bfd18p-2
+vertex 4: r(embedding) 0.365000 F/4 in [0.365000000, 0.365000000] rv 0x1.75c28f5bfc0ap-2
+vertex 5: r(embedding) 0.365000 F/4 in [0.365000000, 0.365000000] rv 0x1.75c28f5bfc47p-2
+vertex 6: r(embedding) 0.365000 F/4 in [0.365000000, 0.365000000] rv 0x1.75c28f5bfc08p-2
+cone check r1 = 0.36499999999999999: ok
+pair 0 0 face ax 0 sg +1: ok, patches 912, fails 0, worst -4.48319e-05
+pair 0 0 face ax 1 sg +1: ok, patches 880, fails 0, worst -3.25813e-05
+pair 0 0 face ax 2 sg +1: ok, patches 1048, fails 0, worst -4.61417e-05
+pair 0 0 face ax 3 sg +1: ok, patches 72, fails 0, worst -0.0625114
+pair 1 1 face ax 0 sg +1: ok, patches 360, fails 0, worst -0.000266488
+pair 1 1 face ax 1 sg +1: ok, patches 360, fails 0, worst -0.00022616
+pair 1 1 face ax 2 sg +1: ok, patches 376, fails 0, worst -7.16714e-05
+pair 1 1 face ax 3 sg +1: ok, patches 3240, fails 0, worst -2.82597e-05
+pair 2 2 face ax 0 sg +1: ok, patches 360, fails 0, worst -0.000326004
+pair 2 2 face ax 1 sg +1: ok, patches 344, fails 0, worst -0.000897138
+pair 2 2 face ax 2 sg +1: ok, patches 304, fails 0, worst -0.000580347
+pair 2 2 face ax 3 sg +1: ok, patches 2552, fails 0, worst -0.000106272
+pair 3 3 face ax 0 sg +1: ok, patches 456, fails 0, worst -2.34224e-05
+pair 3 3 face ax 1 sg +1: ok, patches 456, fails 0, worst -0.000666835
+pair 3 3 face ax 2 sg +1: ok, patches 392, fails 0, worst -8.6787e-05
+pair 3 3 face ax 3 sg +1: ok, patches 2744, fails 0, worst -1.00513e-05
+pair 4 4 face ax 0 sg +1: ok, patches 472, fails 0, worst -0.000196162
+pair 4 4 face ax 1 sg +1: ok, patches 432, fails 0, worst -0.000456238
+pair 4 4 face ax 2 sg +1: ok, patches 384, fails 0, worst -0.00164279
+pair 4 4 face ax 3 sg +1: ok, patches 2552, fails 0, worst -9.47245e-06
+ALL OK  total patches 18696 leaves 16379

@@ -4,6 +4,11 @@ Labels: **proved** (proof + fresh reviewer), **certified** (exact computation, n
 values are lower or upper bounds as stated). Setting as in low5/NOTE.md: K compact, diam K = 1, smallest ball B(0, √r), five affinely
 independent contacts p_a, 0 = Σ λ_a p_a (λ > 0), Ω₅ = B(0, √r) ∩ ⋂ B(p_a, 1), d = dist(0, ∂ conv p) = min_m λ_m h_m.
 
+## Decision on the frame-selection rule (review 0413, START 2): EXHIBITED — KKM_ALIGNED.md
+FS_al (aligned regular fan selected from the contacts, apex per K) is refuted on R5 by exact KKM witnesses at nine D5-symmetric
+configurations r = 0.3035 … 0.3409 where the aligned frame is exactly rational (Lemma AL); the power-frame selection is refuted by PowK.
+Not proved: that every contact-chosen rotation fails (numerical only).
+
 ## Short answer
 1. **Theorem KKM (proved, reviewer NO GAPS after one wording fix; KKM.md).** For any fixed frame v_0..v_4 (power diagrams of the contacts;
    fans with a fixed rotation) with offsets chosen AFTER seeing K: the rule fails on K (every offset leaves a far pair in a closed cell)

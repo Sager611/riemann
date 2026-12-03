@@ -1,5 +1,14 @@
 WORKING
-2026-12-03 03:02 UTC (date -u)
+2026-12-03 04:54 UTC (date -u)
+
+## DECISION (orchestrator review 0413, START 2) — frame-selection rule: EXHIBITED (refuted on R5); KKM_ALIGNED.md
+FS_al = "select the Procrustes-aligned regular fan of the contacts, apex per K". At nine D5-symmetric configurations of R5 (r = 0.3035 …
+0.3409; λ = 1/5) the aligned frame is EXACTLY the regular frame (Lemma AL: contacts sCU_t, C circulant with 2|a| + 2|b| < 1 ⇒ Procrustes =
+identity), and an exact 15-point K* (five exact unit pairs) blocks it in all five cells at one offset, strict interiors
+(kkm/d5/cert_al_*.json; kkm_verify_hyp.py: 9 VERIFIED, -O; mutations rejected). By KKM (iii) every apex and tie-breaking fails ⇒ FS_al has
+no uniform margin on R5. Power-frame selection: refuted by PowK (13 configurations). Fresh reviewer ≈04:53 UTC: A–D OK; E GAP (wording:
+"rotation must depend on K" is NOT proved — only the aligned/power choices are refuted) — fixed. Open: other contact-chosen rotations at these
+configurations (numerically all tested rotations fail near 0.31–1/3); FS_al restricted to r ≥ 0.342 (numerically room; no exclusion method).
 Agent open5 (n = 4, Open5 below 3/8, residual R5). Main file: NOTE.md (short answer, region map, suggested lines).
 
 ## Results so far
@@ -30,7 +39,8 @@ Agent open5 (n = 4, Open5 below 3/8, residual R5). Main file: NOTE.md (short ans
   P-C1 undecided (attacker too weak); dropped.
 - Free apex on other rows' worst UB sets: 4–11× fewer failing rotations (NOTE.md point 4).
 - rotopt.py (local): min over rotations of τ(QU) at nearreg0333, bulk0333, fr031 (does any fixed rotation work at r ≈ 1/3?).
-- AWS bandB (since 00:45 UTC): dr5's band-B pipeline, r_B ≈ 0.374494 ≤ r ≤ 3/8. 02:22: 37/75 tree certificates OK, 31/105 cover parts done,
+- Band B pipeline FINISHED on AWS (pass 2, 04:11 UTC): 75/75 tree certificates DR5TREE OK (ref_check in the queue), 105/105 cover parts;
+  cover checks (prune + ref_check) slices 0–4 OK, 5–14 running locally. Earlier note: AWS bandB (since 00:45 UTC): dr5's band-B pipeline, r_B ≈ 0.374494 ≤ r ≤ 3/8. 02:22: 37/75 tree certificates OK, 31/105 cover parts done,
   0 failures. P-B1 (0 failures within 8 h, 70 %) on track. Stop: 10 h wall or 2 failures in a slice.
 
 ## Next (predictions before runs)

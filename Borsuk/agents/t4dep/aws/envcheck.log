@@ -1,0 +1,28 @@
+Riemann
+Riemann.lean
+clean
+kern
+lake-manifest.json
+lakefile.toml
+lean-toolchain
+mods
+346
+/home/ec2-user/l7lean/mods/L7DRFinal.ilean
+/home/ec2-user/l7lean/mods/L7DRFinal.lean
+/home/ec2-user/l7lean/mods/L7DRFinal.olean
+/home/ec2-user/l7lean/mods/L7Route.ilean
+/home/ec2-user/l7lean/mods/L7Route.olean
+/home/ec2-user/l7lean/mods/L7T4.ilean
+/home/ec2-user/l7lean/mods/L7T4.olean
+/home/ec2-user/l7lean/mods/L7T4hC_P01.ilean
+/home/ec2-user/l7lean/mods/L7T4hC_P01.lean
+/home/ec2-user/l7lean/mods/L7T4hC_P01.olean
+leanprover/lean4:v4.35.0-rc2
+elan
+lake
+lean
+               total        used        free      shared  buff/cache   available
+Mem:             123           3         101           1          17         116
+Swap:              0           0           0
+1
+0

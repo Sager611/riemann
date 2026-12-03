@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""evalrule.py (agent crux3): set-dependent rules on one set X (exact JSON with 'points', or .npy floats): pole fans P± (ub38; contacts =
+first four points, contact hyperplane normal n computed from them), CF0₄ = best central simplex fan (min over rotations of the max same-cell
+distance; 20,000 Haar rotations then Nelder–Mead from the best 5), and the union-bound quantities E_T, P_good(T) (20,000 Haar rotations).
+Margin of a rule on X = 1 − (max same-cell distance).  Usage: evalrule.py T1,T2 FILE..."""
+import sys, json, numpy as np
+from fractions import Fraction as Fr
+from scipy.optimize import minimize
+from scipy.linalg import expm
+Ts = [float(t) for t in sys.argv[1].split(',')]
+s5 = np.sqrt(5); V5 = np.vstack([s5 / 2 * np.eye(4) + (1 - s5) / 8, -0.5 * np.ones((1, 4))]); V5 /= np.linalg.norm(V5, axis=1, keepdims=True)
+rng = np.random.default_rng(12345); NH = 20000
+M = rng.normal(size=(NH, 4, 4)); Qs, Rs = np.linalg.qr(M); H = Qs * np.sign(np.diagonal(Rs, axis1=1, axis2=2))[:, None, :]
+DIRS = np.einsum('kd,ned->nke', V5, H).astype(np.float32)
+Tt = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], float) / np.sqrt(3)
+for fn in sys.argv[2:]:
+    if fn.endswith('.npy'): X = np.load(fn)[:, :4]
+    else: X = np.array([[float(Fr(c)) for c in p] for p in json.load(open(fn))['points']])
+    P = X[:4]; n_ = len(X); D2 = ((X[:, None] - X[None]) ** 2).sum(-1)
+    # contact hyperplane normal and pole fans (frame: n, and the contacts' 3-space)
+    u, s, vt = np.linalg.svd(P); n = vt[-1]; n = n if n[3] >= 0 else -n
+    Bm = vt[:3]; Pc = P @ Bm.T; Ph = Pc / np.linalg.norm(Pc, axis=1, keepdims=True)
+    U_, S_, Vt_ = np.linalg.svd(Ph.T @ Tt); Ga = U_ @ Vt_
+    if np.linalg.det(Ga) < 0: U_[:, -1] *= -1; Ga = U_ @ Vt_
+    t3 = (Ga @ Tt.T).T; t4 = t3 @ Bm
+    def pole(sg): return np.vstack([sg * n, np.sqrt(15) / 4 * t4 - sg / 4 * n])
+    def val(V):
+        cl = np.argmax(X @ V.T, 1); same = cl[:, None] == cl[None]; return float(np.sqrt((D2 * same).max()))
+    CL = np.argmax(np.einsum('pd,nkd->pnk', X.astype(np.float32), DIRS), 2)
+    out = {'file': fn.split('/')[-1], 'n': n_, 'pole_plus': round(val(pole(1)), 4), 'pole_minus': round(val(pole(-1)), 4)}
+    # best central fan
+    vals = np.empty(NH)
+    for i in range(NH):
+        cl = CL[:, i]; same = cl[:, None] == cl[None]; vals[i] = (D2 * same).max()
+    vals = np.sqrt(vals); iu = np.triu_indices(4, 1); bestv = vals.min()
+    for i0 in np.argsort(vals)[:5]:
+        def f(w, h0=H[i0]):
+            A = np.zeros((4, 4)); A[iu] = w; return val(V5 @ (expm(A - A.T) @ h0).T)
+        res = minimize(f, np.zeros(6), method='Nelder-Mead', options={'maxiter': 600, 'xatol': 1e-6, 'fatol': 1e-7}); bestv = min(bestv, res.fun)
+    out['t_CF'] = round(float(bestv), 4)
+    for T in Ts:
+        bad = np.zeros((NH, 5), bool); I, J = np.nonzero(np.triu(D2 >= T * T - 1e-12, 1))
+        for s0 in range(0, len(I), 4000):
+            same = CL[I[s0:s0 + 4000]] == CL[J[s0:s0 + 4000]]
+            for k in range(5): bad[:, k] |= np.any(same & (CL[I[s0:s0 + 4000]] == k), 0)
+        out['E_%s' % T] = round(float(bad.sum(1).mean()), 3); out['Pgood_%s' % T] = round(float((~bad.any(1)).mean()), 3)
+    print(json.dumps(out), flush=True)

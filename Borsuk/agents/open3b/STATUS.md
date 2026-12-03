@@ -1,5 +1,5 @@
 WORKING
-2026-12-03 04:12 UTC (date -u)
+2026-12-03 04:22 UTC (date -u)
 TASK (orchestrator, review 2013 START 1; review 0012 START 1): an X-dependent colouring that need not be a central fan, from the
 singular-set reduction (SR/FS, normal4 NM/NFR, FPN*/FF*); decision of review 0012: can compatible normal cones forbid every β of NC(β)?
   ANSWER (one page: NC_BARRIER.md): YES (PROVED, CAP60; and CERTIFIED by a transversal forbidden-arc certificate covering every anchored frame, every cap
@@ -31,7 +31,11 @@ PREDICTION P-ADAPT (written 2026-12-03 00:36 UTC, before the AWS runs; decision:
 Node: type-3 crux Open3 (m = 3 contacts), row 0.3 <= r <= 1/3, crux point r = 1/3 (equilateral).  Goal (BRIEF): X-dependent 5-colouring
 rule with a uniform margin T* < 1 for all finite admissible sets, or an exact obstruction.
 
-NEW CANDIDATE (2026-12-03 04:12 UTC; F23.md): the '2+3' normal cover F23(k0, φ) — NC with W and Π swapped: two simplex vertices in W next to two
+TASK NOW (orchestrator, review 2026-12-03_0413 START 1 + STOP 2, received 2026-12-03 04:22 UTC): contact-adapted union-bound test DROPPED (it changes
+no barrier hypothesis of R085–R089).  Refocus: an INTEGRAL colouring lemma at r = 1/3 — a geometrically forced patch whose deletion lets
+a 5-colouring of the near-diameter graph G_T (pairs at distance >= T, T < 1 explicit) extend to the whole set; test the extension claim
+on C15*, the 435-point Lemma X set, then cex4's certified T* sets, before generalising.  Work file: PATCH.md.
+PARKED (pending cex4's attack, no further work): 2026-12-03 04:12 UTC; F23.md): the '2+3' normal cover F23(k0, φ) — NC with W and Π swapped: two simplex vertices in W next to two
 contacts (caps 77.68°), three vertices (p̂_k0/√6, √(5/6) e(φ + 120°j)) tilted toward the free contact k0 (caps 41.81°); per body choose
 k0 ∈ {1,2,3} and φ.  It survives every exact blocker of NC: C15* blocks 9.2 % of each circle (slack 22°), its dual 2.5 %, pole families
 0 %, contact stars <= 1.7 %, single maximal lens units <= 37.5 % of one circle (12.5 % of all three); posted to cex4 for attack.  It is

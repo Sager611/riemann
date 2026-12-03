@@ -1,5 +1,5 @@
 WORKING
-2026-12-03 02:52 UTC (date -u)
+2026-12-03 04:27 UTC (date -u)
 Node: Open4 top, contact-dependent T4 family.
 
 MAIN RESULT
@@ -24,9 +24,17 @@ MAP (numerical; where contact-dependent rules fail)
   multipliers −0.0052 there, jointmult.py) — not the patch size (σ = 1/1024 fails the same way).
 READING: contact-dependent polyhedral rules end at r ≈ 0.36; they cannot reach the decision thresholds 1/3 or 0.354 (ub38 Lemma T reach).
 
-NEXT (prediction + stop trigger): joint multiplier optimisation in t4pd (SLP over the 7 vertices × 8 corners at failing patches).
-PREDICTION: certifies r₁ = 0.3625 cones at depth ≤ 2. STOP: if cone c11 at 0.3625 still fails with joint multipliers, B(0.365) stays
-the result and the remaining time goes to the write-up and Lean-facing data.
+r₁ = 0.3625 attempt (joint multipliers implemented in t4pd): STOPPED by its trigger — c11 still fails (per-vertex β: polyhedral
+directions with vertex-dependent ζ; constant rules: 1.0004–1.0012 even after 2 splits). B(0.365) is the PD result. Reviewer R2 on
+B(0.365): OVERALL NO GAPS (review/R2_band0365.md). Convex-tiling barrier pilot (tilemip.py, MILP): separable 5-colourings exist on
+100–200 sampled points at regular r = 0.35, T = 1 — no quick barrier; stopped for the Lean task.
+
+CURRENT TASK (orchestrator review 0413, START 2): Lean checker for the power-diagram certificates ⇒ T4Rule (365/1000) in Lean ⇒
+Borsuk4 ⟺ Open3 ∧ Open4 (365/1000) ∧ Open5 (3/8). Plan (LEAN_IFACE.md): (1) t4pd rounds candidates to 2⁻⁴⁰ and uses dyadic
+r_v ≥ F_v/4 (Lean semantics); regenerate the 30 certificates + exact check (AWS); (2) T4PRed.lean: generalized Lemma D4 for
+contact-frame halfspaces, vertex reduction with lean7's phi3 r-bound, DirGood ⇒ PDCell; (3) T4PChk.lean: checker + soundness
+(lean6 T4Chk pattern); (4) 30 certificate modules (native_decide, AWS ~/l7lean); (5) cover: canonical relabelling, Kuhn cones,
+barycentric coordinates, Σβ ≤ 1 from r ≥ 0.365; T4Rule (365/1000); (6) final route theorem.
 
 Files: BAND.md, ENGINE.md, t4pd.c, exact_check.py, cover_check.py, exact_band.sh, aws_exact.sh, band.py, band2.py, cones.py, pdcf.py,
 ruleopt*.py, aws_band*.sh, t4d_lib.c, t4dlib.py, pdopt.py, cpd.py, cpdsearch.py, facecpd.py, hullcover.py, jointmult.py, anat.py,

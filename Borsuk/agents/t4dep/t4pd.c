@@ -30,7 +30,7 @@ static int fin(I a) { return isfinite(a.lo) && isfinite(a.hi); }
 #define MAXK 24
 #define MAXH 26
 static const int PR[6][2] = {{0,1},{0,2},{0,3},{1,2},{1,3},{2,3}};
-typedef struct { I E[3][3], eps[3], F; double Ed[3][3], epsd[3], ev[3][3], q1[3], r; } Vert;
+typedef struct { I E[3][3], eps[3], F; double Ed[3][3], epsd[3], ev[3][3], q1[3], r, rv; } Vert;   // rv: dyadic (2^-50) upper bound of F/4 used in the bound (Lean semantics)
 static int NV, NXV = 0; static double SV[MAXV][6]; static Vert V[MAXV];   // V[NV..NV+NXV-1]: extra configurations used only to propose candidates
 typedef struct { int nh; double c[MAXH][3], m[MAXV][MAXH], k[MAXV][MAXH]; } Piece;   // m, k per configuration vertex (affine in s)
 static int NP; static Piece PC[MAXK]; static int COL[MAXK];
@@ -53,6 +53,7 @@ static int setup_vertex(int v) {
   if (!(m1.lo > 0 && m2.lo > 0 && det.lo > 0)) return 0;
   I s = mk(0); for (int j = 0; j < 3; j++) for (int k = 0; k < 3; k++) s = add(s, mul(X->eps[j], mul(A[j][k], X->eps[k])));
   X->F = dvd(s, det); if (!fin(X->F)) return 0;
+  X->rv = ldexp(ceil(ldexp(X->F.hi / 4, 50)), -50); if (!(X->rv * 4 >= X->F.hi)) return 0;
   for (int j = 0; j < 3; j++) { X->epsd[j] = 0.5 * (X->eps[j].lo + X->eps[j].hi); for (int k = 0; k < 3; k++) X->Ed[j][k] = 0.5 * (E[j][k].lo + E[j][k].hi); }
   // double embedding: Ed = L L', e_j = row j of L, q1 solves L q1 = -eps/2
   double L[3][3] = {{0}}; for (int j = 0; j < 3; j++) { double t = X->Ed[j][j]; for (int k = 0; k < j; k++) t -= L[j][k] * L[j][k]; if (!(t > 0)) return 0; L[j][j] = sqrt(t);
@@ -194,7 +195,7 @@ static int bound(int p, int v, const Cand *C, const I *d, I dz, I *G) {
   I wEw = mk(0), we = mk(0), De = mk(0);
   for (int j = 0; j < 3; j++) { we = add(we, mul(w[j], X->eps[j])); De = add(De, mul(D[j], X->eps[j])); for (int k = 0; k < 3; k++) wEw = add(wEw, mul(w[j], mul(X->E[j][k], w[k]))); }
   I th0 = mk(C->th[0]);
-  I num = add(add(sub(wEw, mul(mk(2.0), mul(th0, we))), mul(mul(th0, th0), X->F)), mul(zeta, zeta));
+  I num = add(add(sub(wEw, mul(mk(2.0), mul(th0, we))), mul(mul(th0, th0), mk(4 * X->rv))), mul(zeta, zeta));
   I q = dvd(num, mul(mk(4.0), Th));
   I cst = mk(C->th[1]); for (int j = 0; j < 3; j++) cst = add(cst, mul(mk(C->th[j + 2]), sub(mk(1.0), X->eps[j])));
   for (int h = 0; h < nh; h++) if (PC[p].k[v][h] != 0) cst = add(cst, mul(mu[h], mk(PC[p].k[v][h])));
@@ -210,7 +211,7 @@ static double Gd(int p, int v, const double *th, const double *mu, const double 
   for (int j = 0; j < 3; j++) { D[j] = d[j]; for (int h = 0; h < nh; h++) D[j] += mu[h] * PC[p].c[h][j]; }
   for (int h = 0; h < nh; h++) zeta += mu[h] * PC[p].m[v][h];
   for (int j = 0; j < 3; j++) w[j] = D[j] - 2 * th[j + 2];
-  double Ew[3], u[3], wEw = 0, we = 0, De = 0, F = 0.5 * (X->F.lo + X->F.hi);
+  double Ew[3], u[3], wEw = 0, we = 0, De = 0, F = 4 * X->rv;
   for (int j = 0; j < 3; j++) { Ew[j] = 0; for (int k = 0; k < 3; k++) Ew[j] += X->Ed[j][k] * w[k]; }
   for (int j = 0; j < 3; j++) { wEw += w[j] * Ew[j]; we += w[j] * X->epsd[j]; De += D[j] * X->epsd[j]; u[j] = Ew[j] - th[0] * X->epsd[j]; }
   double num = wEw - 2 * th[0] * we + th[0] * th[0] * F + zeta * zeta;
@@ -298,7 +299,12 @@ static int add_support_cands(int p, int v, const double *d, double dz, double dc
   double nd = sqrt(u[0]*u[0] + u[1]*u[1] + u[2]*u[2] + u[3]*u[3]); int n = 1; double f[3] = {0.5, 2.0, 8.0};
   for (int k = 0; k < 3; k++) { out[n] = base; out[n].th[0] += f[k] * sig * nd; n++; }
   return n; }
+static double rnd40(double x) { return ldexp(nearbyint(ldexp(x, 40)), -40); }
+static void round_cand(Cand *C) {   // all candidate data on the 2^-40 grid (exact rationals for the Lean checker)
+  for (int k = 0; k < 5; k++) C->th[k] = rnd40(C->th[k]); for (int j = 0; j < 3; j++) C->d0[j] = rnd40(C->d0[j]); C->dz0 = rnd40(C->dz0);
+  for (int h = 0; h < C->nh; h++) { C->mu0[h] = rnd40(C->mu0[h]); for (int i = 0; i < 4; i++) C->M[h][i] = rnd40(C->M[h][i]); } }
 static void eval_cand(int p, Cand *C, I dI[9][3], I *dzI, int sgn, double G[MAXV][8], char *ok) {
+  round_cand(C);
   for (int w = 0; w < NV; w++) { ok[w] = 1; for (int c = 0; c < 8; c++) { I dd[3]; I dz;
       if (sgn > 0) { for (int j = 0; j < 3; j++) dd[j] = dI[c][j]; dz = dzI[c]; } else { for (int j = 0; j < 3; j++) dd[j] = neg(dI[c][j]); dz = neg(dzI[c]); }
       I g; if (!bound(p, w, C, dd, dz, &g)) { ok[w] = 0; break; } G[w][c] = g.hi; } } }
@@ -418,10 +424,10 @@ int main(int argc, char **argv) {
       printf("extra candidate configurations: %d\n", NXV); } }
   for (int p = 0; p < NP; p++) for (int v = 0; v < NV + NXV; v++) { Body B; make_body(p, v, &B); double x0[4] = {0, 0, 0, 0}; double s = interiorB(&B, x0);
     HAVEX0[p][v] = s > 1e-9; memcpy(X0[p][v], x0, sizeof x0); if (VERB > 1) printf("piece %d vertex %d interior slack %.3g\n", p, v, s); }
-  for (int v = 0; v < NV; v++) printf("vertex %d: r(embedding) %.6f F/4 in [%.9f, %.9f]\n", v, V[v].r, V[v].F.lo / 4, V[v].F.hi / 4);
+  for (int v = 0; v < NV; v++) printf("vertex %d: r(embedding) %.6f F/4 in [%.9f, %.9f] rv %a\n", v, V[v].r, V[v].F.lo / 4, V[v].F.hi / 4, V[v].rv);
   { const char *e = getenv("T4PD_R1"); if (e) {   // cone check: vertex 0 is the origin, every other vertex has F/4 <= r1 (so g <= r1)
       double r1 = strtod(e, NULL); int okc = 1; for (int p = 0; p < 6; p++) if (SV[0][p] != 0) okc = 0;
-      I R1 = mk(r1); for (int v = 1; v < NV; v++) { I f4 = mul(V[v].F, mk(0.25)); if (!(f4.hi < R1.lo)) okc = 0; }   // strict: g < r1 on the outer facet
+      I R1 = mk(r1); for (int v = 1; v < NV; v++) { if (!(V[v].rv < R1.lo)) okc = 0; I f4 = mul(V[v].F, mk(0.25)); if (!(f4.hi < R1.lo)) okc = 0; }   // strict: g < r1 on the outer facet
       printf("cone check r1 = %.17g: %s\n", r1, okc ? "ok" : "FAIL"); if (!okc) { printf("FAIL  cone check\n"); return 2; } } }
   // T3 = L^{-T}, L = Cholesky of the regular Gram (1 diag, 1/2 off); any invertible T is valid
   double Ereg[3][3] = {{1, .5, .5}, {.5, 1, .5}, {.5, .5, 1}}, Lc[3][3] = {{0}};
@@ -437,7 +443,9 @@ int main(int argc, char **argv) {
       printf("  bound ok %d G [%.10f, %.10f]\n", ok, G.lo, G.hi);
       double nn = dz * dz; for (int j = 0; j < 3; j++) for (int k = 0; k < 3; k++) nn += d[j] * V[v].Ed[j][k] * d[k]; printf("  N %.10f |u| %.10f\n", sqrt(nn), sqrt(u[0]*u[0]+u[1]*u[1]+u[2]*u[2]+u[3]*u[3])); }
     return 0; } }
-  { const char *cf = getenv("T4PD_CERT"); if (cf) { CERT = fopen(cf, "w"); if (!CERT) { printf("cannot open cert\n"); return 1; } } }
+  { const char *cf = getenv("T4PD_CERT"); if (cf) { CERT = fopen(cf, "w"); if (!CERT) { printf("cannot open cert\n"); return 1; }
+      for (int v = 0; v < NV; v++) fprintf(CERT, "V %d %a\n", v, V[v].rv);
+      fprintf(CERT, "T %a %a %a %a %a %a\n", T3[0][0], T3[0][1], T3[0][2], T3[1][1], T3[1][2], T3[2][2]); } }
   int allok = 1;
   for (int q = 0; q < nq; q++) for (int ax = 0; ax < 4; ax++) for (int sg = -1; sg <= 1; sg += 2) {
     if (PA[q] == PB[q] && sg < 0) continue;   // diameter: direction v and -v give the same width

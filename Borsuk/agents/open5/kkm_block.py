@@ -20,7 +20,8 @@ def load(path):
         return np.array([[float(Fr(t)) for t in p] for p in J['contacts']]), float(Fr(J['R']))
     return np.array(J['P'], float), float(J['r'])
 
-def frame(P, kind):
+def frame(P, kind, J=None):
+    if kind == 'given': return np.array(J['V'], float)
     if kind == 'pow': return P.copy()
     if kind == 'anti': return -P.copy()
     U = simplex_dirs()
@@ -89,7 +90,7 @@ if __name__ == '__main__':
     ns = int(sys.argv[3]) if len(sys.argv) > 3 else 20; seed = int(sys.argv[4]) if len(sys.argv) > 4 else 1
     gam = float(sys.argv[5]) if len(sys.argv) > 5 else 0.0
     slk = float(os.environ.get('KKM_SLACK', '0'))
-    P, r = load(conf); V = frame(P, kind); t0 = time.time()
+    P, r = load(conf); V = frame(P, kind, json.load(open(conf)) if kind == 'given' else None); t0 = time.time()
     tau, b, X = solve(P, r, V, np.random.default_rng(seed), ns, gamma=gam, eps_in=1e-6, slack=slk)
     if len(sys.argv) > 6 and X is not None:
         json.dump({'conf': conf, 'frame': kind, 'gamma': gam, 'tau': tau, 'b': b.tolist(), 'X': X.tolist(), 'V': V.tolist()}, open(sys.argv[6], 'w'))

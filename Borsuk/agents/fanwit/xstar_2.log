@@ -1,3 +1,4 @@
+# NOTE: run of 2026-12-03 used this script with Xs = X0(1200), Xf = X0(5000), 16 starts; first log line labels were sample1500/sample12000 (mislabelled)
 tetrahedral fan (apex 0): sample1500 0.87733  sample12000 0.88584  exact 0.88807
 start 0: sampled 0.89457  fine 0.89698
 start 1: sampled 0.89730  fine 0.90490
