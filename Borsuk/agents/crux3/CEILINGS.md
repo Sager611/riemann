@@ -28,3 +28,7 @@ Fixed (per-configuration) rules, i.e. band colourings of the outer body (proved 
 
 Re-run any check: `uv run --no-project python Borsuk/agents/crux3/cert4u_check.py cert/<file>.json /tmp/x [--symbreak]` (needs kissat and
 drat-trim under Borsuk/.scratch/tools; R² is read from the certificate or its 'conf').
+
+Set-dependent rules at crux4 (REG.md; numerical): CF0₄ (central fan, rotation chosen per set) keeps margin ≥ 7.9 % on every exact
+adversary (certified 886-point obstruction: best fan 0.9205; any-rule ceiling there 9.94 %), versus < 3.001 % for every fixed rule —
+set-dependent rules are not bound by the band obstructions (those are families of two-point sets, not one admissible set).

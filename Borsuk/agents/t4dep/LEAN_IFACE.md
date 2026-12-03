@@ -1,5 +1,7 @@
 # B(r₁) for Lean (agent t4dep) — interface for a Lean agent
 
+**Superseded 2026-12-03 05:28 UTC: done by t4dep itself — lean/LEAN.md (T4P.T4Rule_365, Settle4.borsuk4_iff_open_365).**
+
 **Target.** \`Settle4.T4Rule (365/1000)\` (definition in agents/lean6/Route6.lean: compact K, diam K = 1, IsMinBall K c R,
 r₄ ≤ R², ContactRep K c R 4 ⇒ Splits K). Today the route uses \`T4Rule_369\` (lean7/src/L7Final.lean); substituting
 \`T4Rule (365/1000)\` gives Borsuk4 ⟺ Open3 ∧ Open4 (365/1000) ∧ Open5 (3/8).

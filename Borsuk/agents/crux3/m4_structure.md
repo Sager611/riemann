@@ -309,6 +309,11 @@ ub_exact/ (README.md).
   rule without a union bound (as open3b found for Open3); each blocking set has 2|F| points and best-fan value 0.58–0.76, i.e. the
   adversary rebuilds a fresh blocking set every round.
 
+## L. The regular configuration crux4: set-dependent rules (review 0413) — see REG.md
+Fixed rules < 3.001 % (certified); any rule ≤ 9.94 % (certified); CF0₄ ≥ 7.9 % on every exact adversary (numerical; best fan 0.9205 on
+the certified 886-point obstruction). The first-moment union bound cannot certify more than ≈ 1–2 % (E(0.97) = 1.26); pole fans fail
+X-free at crux4 (north cell 1.035); finite families ≤ 8 are blockable.
+
 ## Reading
 - "Reduce m = 4 to other types": true at the level of rule shape, not as a black-box reduction. Good m = 4 partitions are face
   (type-3) partitions; the short-edge family is the h-deformation of the type-3 crux. Recommendation: formulate the type-3 rules

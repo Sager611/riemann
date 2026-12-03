@@ -1,0 +1,1 @@
+bash Borsuk/agents/t4dep/lean/aws_lean.sh asm && bash Borsuk/agents/t4dep/lean/aws_lean.sh final

@@ -7,7 +7,13 @@ independent contacts p_a, 0 = Σ λ_a p_a (λ > 0), Ω₅ = B(0, √r) ∩ ⋂ B
 ## Decision on the frame-selection rule (review 0413, START 2): EXHIBITED — KKM_ALIGNED.md
 FS_al (aligned regular fan selected from the contacts, apex per K) is refuted on R5 by exact KKM witnesses at nine D5-symmetric
 configurations r = 0.3035 … 0.3409 where the aligned frame is exactly rational (Lemma AL); the power-frame selection is refuted by PowK.
-Not proved: that every contact-chosen rotation fails (numerical only).
+Stronger (Lemma EQ + Theorem EQ, reviewer NO GAPS): at a D5-symmetric configuration every equivariant (canonical) regular-fan selection picks
+one of exactly four frames ±U, ±F, and all four are blocked exactly at r = 0.3125, 0.3319, 0.3409 (12 certificates) — every canonical
+regular-fan selection fails on R5. Not proved: that symmetry-breaking contact-chosen rotations fail (numerical only).
+
+## Band B certified (BANDB.md, CERT_SUMMARY_B.md)
+dr5's band-B pipeline re-run: every five-contact K with r_B = 3256431/8695552 ≈ 0.374494 ≤ r ≤ 3/8 splits (75 trees + 15 covers verified by
+dr5's ref_check.py; case split reviewed NO GAPS). R5 shrinks to (0.301, r_B).
 
 ## Short answer
 1. **Theorem KKM (proved, reviewer NO GAPS after one wording fix; KKM.md).** For any fixed frame v_0..v_4 (power diagrams of the contacts;
@@ -42,12 +48,13 @@ Not proved: that every contact-chosen rotation fails (numerical only).
    cex4 crux E 0.31 → ≤ 0.04; T = 0.95: ub_fa0345 E 1.81 → ≤ 0.495, polar_short E 1.58 → ≤ 0.465, crux5_r333 E 0.555 → ≤ 0.14, cex4 E 0.545 →
    ≤ 0.11 (kkm/freeapex_lowT.jsonl). So the free-apex rule keeps P(fail) < 1/2 at T = 0.95 on sets where the union bound E is 1.6–1.8.
    By KKM a rotation fails with a free apex iff X holds a ≤ 10-point blocking set for it (one far pair per cell at a common apex).
+   Barrier check: on ub's Hopf chord field (Lemma-M-admissible but not a diameter-1 set) the free apex still fails for ≤ 93 % of rotations
+   (central 100 %): the free apex does not escape the Lemma-M barrier, so it is no reopening trigger for UB by itself (THEORY.md).
 5. **Falsified (numerical): contact-determined piecewise-convex rules of lens type.** E1: power diagrams with 15 sites (5 contacts + 10 lens
    sites at the lens points L_ab), best of all 4368 Petersen list colourings, any scanned weights: ≥ 1.06 at fr031 (lpd.py). Coarse zone
    colouring with set-dependent colours (zonecol.py, 15 zones): Ω₅ at fr031 contains antipodal pairs (e.g. directions ±(p̂_a + p̂_b − p̂_c −
    p̂_d)/√5, |⟨x̂, p̂_e⟩| ≤ 0.559 < 0.613 for all e), 83 zone conflicts, the pairwise-realizable conflict sets are not 5-colourable.
-6. **Band B (running, AWS): dr5's certified power-diagram pipeline for r_B ≈ 0.374494 ≤ r ≤ 3/8** (COVERAGE_B.md case split, dr5 code read-only,
-   outputs aws/bandB). Status in STATUS.md.
+6. **Band B certified: r_B ≈ 0.374494 ≤ r ≤ 3/8** (dr5's COVERAGE_B.md case split, reviewed; certificates re-run by open5, ALL VERIFIED; BANDB.md).
 
 Fan CEGAR with the exact KKM attacker (fancegar.py: add a ≤ 10-point blocking set for each winning rotation) gets STUCK early (bulk0333:
 T = 0.95 after 10 rounds, T = 0.92 after 17 rounds, 85–105 points) although low5 found a 610-point set blocking all fans at 0.92 there: whole
@@ -61,7 +68,7 @@ blocking sets over-constrain X; this attacker is weaker than low5's — no evide
 | bulk / near-regular 1/3 ≤ r ≤ 0.345 | dead per K (PowK) | τ_al = 0.995 at 0.345 | room ≈ 8–15 % (low5 CEGAR) |
 | 0.355 ≤ r ≤ 0.3705 | dead per K (PowK at 0.355, 0.36, 0.37, 0.3705) | τ_al 0.978–0.997 | numerical room |
 | 0.372 ≤ r < r_B (DRq) | ≤ 0.9995 at 0.372, ≤ 0.987 from 0.373 (low5, contact-determined) | — | — |
-| r_B ≤ r < 3/8 | certified if band B completes (dr5's rule family) | — | — |
+| r_B ≤ r ≤ 3/8 | **certified** (band B, dr5's rule family) | — | — |
 Fixed-frame room by r (numerical): none at r ≤ 0.345 on adversarial configurations; from 0.36 the aligned fan with per-K apex works at every
 tested configuration including the light DRq ones where every per-K power diagram fails (certified) and contact-determined fans fail (1.031).
 Light configurations (small d) need SNAP with proved Open3/Open4 margins (low5 SHAPEMAP.md); they are not Open5-specific.

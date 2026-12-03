@@ -1,0 +1,1 @@
+mkdir -p ~/l7lean/t4p && cp -r ~/t4d/lean/* ~/l7lean/t4p/ && rm -f Borsuk/agents/t4dep/aws/lean/BUILD.txt && bash Borsuk/agents/t4dep/lean/aws_lean.sh base && bash Borsuk/agents/t4dep/lean/aws_lean.sh certs

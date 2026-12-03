@@ -1,5 +1,10 @@
 # Band theorem B(r₁): four contacts, r ≥ r₁, contact-dependent power-diagram rules (agent t4dep)
 
+**Lean (2026-12-03 05:28 UTC): B(0.365) PROVED IN LEAN** — T4P.T4Rule_365 : Settle4.T4Rule (365/1000) and
+Settle4.borsuk4_iff_open_365 : Borsuk4 ↔ Open3 ∧ Open4 (365/1000) ∧ Open5 (3/8) (lean/LEAN.md; reviewer R3: no gaps). The Lean
+proof re-checks regenerated certificates (candidates on the 2⁻⁴⁰ grid, dyadic r_v) whose exact re-check in the same semantics is
+exact_check2.py (30/30 OK, aws/band0365/exact2_c*.log).
+
 Status (2026-12-03 02:50 UTC): **B(0.365) CERTIFIED** — 30 canonical cone-simplices, constant 5-site rules (sites mode, all
 same-colour pairs), each: t4pd.c interval certificate ALL OK (aws/band0365/c*.out) + independent exact rational re-check
 EXACT CHECK OK with the exact cone check F/4 < 73/200 (aws/band0365/exact_c*.log; 496,480 leaves, worst exact margin −8.1·10⁻⁸)

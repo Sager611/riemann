@@ -4,7 +4,10 @@ import numpy as np
 R = 1 / np.sqrt(3)
 def load(f):
     if f.endswith('.json'):
-        d = json.load(open(f)); X = np.array(d['points'], float) / d['SCALE']; return X[:, :4]
+        d = json.load(open(f))
+        if 'SCALE' in d: return (np.array(d['points'], float) / d['SCALE'])[:, :4]
+        from fractions import Fraction
+        return np.array([[float(Fraction(v)) for v in p] for p in d['points']])[:, :4]
     if f.endswith('.txt'):
         import c3b; return np.asarray(c3b.load_q3(f), float)[:, :4]
     return np.load(f)[:, :4]

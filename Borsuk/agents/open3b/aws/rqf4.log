@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/ec2-user/riemann/Borsuk/agents/open3b/rqv_fast.py", line 9, in <module>
+    X = xlib.load(f); n = len(X); ci = xlib.contacts(X)
+        ^^^^^^^^^^^^
+  File "/home/ec2-user/riemann/Borsuk/agents/open3b/xlib.py", line 7, in load
+    d = json.load(open(f)); X = np.array(d['points'], float) / d['SCALE']; return X[:, :4]
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: could not convert string to float: '1/3'

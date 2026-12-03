@@ -9,6 +9,10 @@ space; shared target with low5 (SHAPES.md); exact UB adversaries for agents ub a
 ≤ 1 − η (Lean MarginCol).
 
 HEADLINES
+0. REGULAR CONFIGURATION crux4 (review 0413; REG.md): set-dependent CF0₄ (central fan, rotation per set) splits every exact crux4
+   adversary with margin ≥ 7.9 % (numerical; certified 886-point obstruction: t_CF 0.9205 vs certified any-rule ceiling 9.94 %),
+   while every fixed rule has margin < 3.001 % (certified). Proof obligations: P_good(T) > 0 at T ≈ 0.95 (beats fixed rules; the
+   first-moment union bound fails there) or E₁ < 1 (some margin, via L13/compactness). Finite families (≤ 8) and pole fans fail here.
 1. PROVED (Lean; rc 0; axioms propext/Classical.choice/Quot.sound; defs identical to lean6/Route6.lean; reviewer: faithful stronger
    sufficient target): lean/FiniteMargin.lean — Open3 ⟸ Open3Fin η, Open4 r₄ ⟸ Open4Fin r₄ η, Open5 r₅ ⟸ Open5Fin r₅ η (η > 0).
 2. CERTIFIED UNIFORM CEILINGS (CEILINGS.md; exact rationals; kissat + drat-trim VERIFIED; independent cert4u_check VERIFIED; logic
@@ -60,12 +64,16 @@ profile, anatomy and E1 split (stars vs non-star pairs), the per-contact star bo
 FOR AGENT ub: the same files (all re-checked by ubx_check.py, R2 ∈ [3/10, 369/1000)); certified obstruction sets cert/um_*.json.
 
 RUNNING (AWS) + PREDICTIONS
-- (2026-12-03 04:33 UTC) CF0₄ AT crux4: adversary = ub4.py (greedy + LNS, minimises the fraction P_good(T) of Haar rotations with no cell holding a
-  pair ≥ T) on the crux4 outer body without cut, T = 0.95 / 0.96 / 0.97, 2 seeds, 4,000 rotations; then the best-fan value t_CF(X)
-  (evalcf.py) of the worst sets. CF0₄'s margin at crux4 is 1 − sup_X t_CF(X). PREDICTION: P_good(0.95) stays ≥ 0.02 and every
-  t_CF ≤ 0.945 ⇒ CF0₄ beats the fixed-rule ceiling 5.001 % numerically. Decision: whether "set-dependent beats fixed" at crux4 holds
-  numerically (then: proof route); if t_CF reaches 0.95, CF0₄ alone does not beat B95. STOP: runs end.
-- famH (finite families at the top) — half killed for capacity; 6 runs continue.
+- (2026-12-03 05:30 UTC) FAN-SAT at crux4 (fansat.py): can an admissible subset of a rich pool (886-, 238-, 168-point certified sets, six E_T-greedy
+  sets, 3,000 random near-sphere points of Ω) defeat EVERY central fan at threshold t? SAT over the pool with a CEGAR on rotations.
+  t = 0.92 (sanity: the 886-point set has t_CF 0.9205, so SAT expected), 0.93, 0.94, 0.95. PREDICTION: SAT at 0.92, UNSAT at 0.94
+  and 0.95 (pilot: a 702-point pool is UNSAT at 0.93 against 50 random rotations). Decision: UNSAT at 0.95 on a rich pool = strong
+  numerical evidence that CF0₄'s margin at crux4 exceeds 5 % (beats every fixed rule); SAT = CF0₄ < 5 % there. STOP: runs end.
+- DONE 2026-12-03 05:28 UTC: CF0₄ AT crux4 (REG.md) — prediction HELD on all tests: t_CF ≤ 0.9205 on every exact crux4 adversary (certified
+  886-point obstruction 0.9205; greedy E_T sets 0.75–0.85; P_good(0.95) ≥ 0.073) ⇒ CF0₄ keeps ≥ 7.9 % margin on every tested set, above
+  the fixed-rule ceilings 3.001 % / 5.001 % and within 2 % of the any-rule ceiling 9.94 % (numerical). UB(0.97) fails (E 1.26), so the
+  union bound cannot certify more than ≈ 1–2 % here: beating fixed rules needs a P_good-type argument. A fan-targeted lift (fanlift.py)
+  did not raise t_CF. Pole fans fail X-free at crux4 (north cell 1.035). famH (finite families at the top): killed after 2 h, inconclusive.
 - DONE 2026-12-03 02:06 UTC: FAMILY RE-CHECK — prediction HELD: 1,000-try searches block both "unblocked" CEGAR families (crux4 |F| = 8:
   t = −0.025; short-edge 0.365 |F| = 7: t = −0.028). Finite families of ≤ 11 fans are blockable at every configuration tested.
 - DONE 2026-12-03 02:51 UTC: REST SIZE vs FAMILY SIZE — prediction FAILED at the top: with CEGAR fans tailored to small blocking sets, the rest's

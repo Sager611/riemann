@@ -1,0 +1,7 @@
+# open5: regenerable, large band-B outputs (regenerate: bandB/mk_qB5.py -> qB5.txt, bandB/runB.sh on AWS, bandB/cert_final_B.py --check-covers)
+aws/bandB/treesB2/*.pkl
+aws/bandB/certB/*.txt
+aws/bandB/certB/*.raw
+aws/bandB/locks/
+# local builds
+bin/

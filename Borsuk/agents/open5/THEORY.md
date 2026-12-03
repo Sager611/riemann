@@ -47,3 +47,10 @@ unless X's midpoint field has a continuous symmetry aligning the whole template 
 family's codimension k′/2). Measured (NOTE.md point 4): P(fail) / P(some bad cell at the centre) = 0.1–0.6 on the worst known sets of all rows,
 smallest on the Open3 crux sets. The missing lemma: a quantitative transversality bound for 1/2-Lipschitz gradient midpoint fields against the
 rotated template, with the tolerance of Lemma C (the same global input that blocks UB(1), but for five simultaneous chords).
+
+## Test of Conjecture F against ub's barrier (numerical, hopf_free.py)
+ub's Hopf chord field (chords (R/2)iu ± u/2, R² = 1/3; satisfies Lemma M and every single-chord constraint, not admissible; E₁ ≥ 4.98) with 3,000
+chords as explicit far pairs: central apex bad for 100 % of 100 rotations (E = 3.84), free apex still bad for ≤ 93 %. So the free apex does
+NOT escape the Lemma-M barrier: any proof of Conjecture F must, like UB(1), use global admissibility (Lemma G / diameter of the whole set), not
+only single-chord (Lemma M) constraints. The 3–11× gain measured on admissible sets is therefore no reopening trigger by itself (review 0413,
+STOP 2): the barrier hypothesis that would change is "Lemma-M-only inputs", and the Hopf field shows it does not change.

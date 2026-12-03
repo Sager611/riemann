@@ -1,0 +1,11 @@
+import T4PChk
+
+namespace T4P
+
+def dat_07 : String := include_str "data/T4P_c07.txt"
+
+/-- t4dep cone c07 (chain [5, 1, 3, 4, 0, 2]): the certificate passes the checker. -/
+theorem cone_ok_07 : coneOK ![5, 1, 3, 4, 0, 2] ![4, 1, 5, 2, 3, 0] ((parseCone dat_07).getD coneZero) = true := by
+  native_decide
+
+end T4P

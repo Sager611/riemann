@@ -7,3 +7,8 @@
 *.olean
 *.ilean
 __pycache__/
+*.pkl
+*.so
+aws/bandB/
+aws/certB/
+aws/treesB2/

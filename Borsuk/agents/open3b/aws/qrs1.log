@@ -1,0 +1,15 @@
+open3_densestar_r0333.json: SAT True; far 5245: moved to 4: 1312; near non-contacts 813: own quarter 363, colour 4: 26, other quarter 424; contacts -> [0, 2, 1] (their quarters undefined)
+   near part 0: 4 pts; |b| range 0.001-0.002; colour = contact 0 colour: 4, own quarter: 1
+   near part 1: 404 pts; |b| range 0.007-0.250; colour = contact 1 colour: 202, own quarter: 171
+   near part 2: 405 pts; |b| range 0.007-0.250; colour = contact 2 colour: 185, own quarter: 191
+open3_starplus_r0333.json: SAT True; far 1644: moved to 4: 420; near non-contacts 265: own quarter 96, colour 4: 8, other quarter 161; contacts -> [3, 2, 1] (their quarters undefined)
+   near part 0: 9 pts; |b| range 0.000-0.004; colour = contact 0 colour: 8, own quarter: 4
+   near part 1: 128 pts; |b| range 0.022-0.249; colour = contact 1 colour: 20, own quarter: 40
+   near part 2: 128 pts; |b| range 0.014-0.249; colour = contact 2 colour: 32, own quarter: 52
+open3_star_exact_4000.json: SAT True; far 4136: moved to 4: 1333; near non-contacts 3864: own quarter 1051, colour 4: 78, other quarter 2735; contacts -> [2, 0, 1] (their quarters undefined)
+   near part 1: 1932 pts; |b| range 0.000-0.250; colour = contact 1 colour: 1754, own quarter: 663
+   near part 2: 1932 pts; |b| range 0.000-0.250; colour = contact 2 colour: 1640, own quarter: 388
+tstar_r333.npy: SAT True; far 36: moved to 4: 2; near non-contacts 7: own quarter 3, colour 4: 0, other quarter 4; contacts -> [1, 3, 0] (their quarters undefined)
+   near part 0: 3 pts; |b| range 0.170-0.235; colour = contact 0 colour: 2, own quarter: 1
+   near part 1: 1 pts; |b| range 0.175-0.175; colour = contact 1 colour: 0, own quarter: 0
+   near part 2: 3 pts; |b| range 0.091-0.231; colour = contact 2 colour: 1, own quarter: 2

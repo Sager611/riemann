@@ -1,0 +1,23 @@
+	Command being timed: "lake env lean -o /home/ec2-user/l7lean/t4p/T4PC_10.olean -i /home/ec2-user/l7lean/t4p/T4PC_10.ilean /home/ec2-user/l7lean/t4p/T4PC_10.lean"
+	User time (seconds): 145.71
+	System time (seconds): 1.16
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:26.86
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3099768
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 14
+	Minor (reclaiming a frame) page faults: 102590
+	Voluntary context switches: 566
+	Involuntary context switches: 89
+	Swaps: 0
+	File system inputs: 15992
+	File system outputs: 16016
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

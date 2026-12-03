@@ -1,0 +1,2 @@
+open3_star0_r0333.json                     n  1503 T 0.999 beta 0.25: far 1305, near 198, |E| 3679 | rule A valid 8/2160 | rule B valid 900/4320 | max class-5 size 468
+open3_adv740_r0333.json                    n   740 T 0.999 beta 0.25: far 602, near 138, |E| 5367 | rule A valid 1038/2160 | rule B valid 1278/4320 | max class-5 size 245

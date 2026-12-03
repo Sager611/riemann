@@ -48,10 +48,28 @@ the float solution (exact slack after rounding to 2⁻⁴⁰ and exact unit vect
 Reproduce: `d5conf.py a b s CONF`, `KKM_SLACK=1e-7 kkm_block.py CONF given 40 5 0.0005 SOL`, `kkm_cert_hyp.py CONF SOL CERT 40`,
 `kkm_verify_hyp.py CERT`.
 
+## Lemma EQ (proved) and Theorem EQ (certified): every canonical regular-fan selection fails
+D5 = ⟨S, ρ⟩ (S: t ↦ t + 1, ρ: t ↦ −t on coordinates) acts on H by isometries and maps the contact set {sCU_t} to itself (S P_t = P_{t+1},
+ρ P_t = P_{−t}: C is a symmetric circulant).
+**Lemma EQ.** A regular simplex frame in H (five vectors of equal length ℓ, pairwise inner products −ℓ²/4) that is D5-invariant as a set is,
+up to positive scale, one of ±U, ±F with U_t = e_t − 𝟙/5 and F_t = e_{t+1} + e_{t−1} − e_{t+2} − e_{t−2}.
+*Proof.* S has no fixed vector in H (eigenvalues e^{±2πik/5}, k = 1, 2), so ⟨S⟩ acts on the five vectors without fixed points: the frame is
+one S-orbit {S^k f₀}. ρf₀ = S^m f₀ for some m, so f₀ is fixed by the reflection S^{−m}ρ; replacing f₀ by S^k f₀ conjugates that reflection to
+ρ (all five reflections S^jρ are conjugate under ⟨S⟩ since 5 is odd), so WLOG ρf₀ = f₀, i.e. f₀ ∈ Fix(ρ) ∩ H = span(c₁, c₂),
+c_k = (cos(2πkt/5))_t, ⟨c₁, c₂⟩ = 0, |c_k|² = 5/2, and S preserves the two isotypic planes E_k ∋ c_k. With f₀ = αc₁ + βc₂, A = (5/2)α²,
+B = (5/2)β²: ⟨f₀, S^j f₀⟩ = A cos(2πj/5) + B cos(4πj/5). Regularity for j = 1: A(cos72° + 1/4) + B(cos144° + 1/4) = (√5/4)(A − B) = 0, so A = B
+(j = 2 then holds). Hence f₀ ∝ c₁ ± c₂, and the sign of α gives four frames; e_0 − 𝟙/5 = (2/5)(c₁ + c₂) and F_0 = (2/√5)(c₁ − c₂). ∎
+A frame-selection rule V(·) is *equivariant* if V(gP) = gV(P) for every isometry g (as sets of directions up to scale; e.g. the Procrustes
+frame, its negative). At a D5-symmetric configuration an equivariant regular-fan selection therefore picks one of ±U, ±F.
+**Theorem EQ (certified).** At each of the three configurations p2 (r = 0.312525), m3c (0.331913) and h3 (0.340920) all four frames ±U, ±F are
+blocked: kkm/d5/cert_eq_<conf>_<p1p1|m1m1|p1m1|m1p1>.json (frames +U, −U, +F, −F; offsets for ±F scaled by √5 before rounding), 12 VERIFIED by
+kkm_verify_hyp.py (which checks the frame against the exact list ±U, ±F and its regular Gram matrix). Hence **every equivariant (canonical)
+regular-fan selection with apex chosen per K fails on R5** (at each of the three configurations).
+
 ## What this decides, and what stays open
-- Decided: a frame-selection rule cannot always select the aligned frame (nor the power frame, PowK) at these configurations: FS_al and the
-  power-frame selection have no uniform margin on R5. NOT decided: whether some other rotation chosen from the contacts alone works at these
-  configurations — the certificates refute only the aligned (and power) choice; the numerics below suggest that every fixed rotation fails
+- Decided: a frame-selection rule cannot always select the aligned frame (nor the power frame, PowK), nor any equivariant regular fan
+  (Theorem EQ), at these configurations. NOT decided: whether some symmetry-breaking rotation chosen from the contacts alone works there —
+  the certificates refute the aligned, power and the four equivariant choices only; the numerics below suggest that every fixed rotation fails
   near r ≈ 0.31–1/3, i.e. that the rotation must depend on K (where KKM gives no finite witness; agent fanwit), but that is not proved.
 - In the D5 family FS_al is blocked (τ = 1, γ = 5·10⁻⁴) up to r = 0.3409 and has numerical room above (τ = 0.9997 at 0.3419, 0.9985 at 0.3475,
   0.979 at 0.354, 0.976 at 0.3587; kkm/d5/sol_h*.json).
@@ -68,3 +86,7 @@ Reproduce: `d5conf.py a b s CONF`, `KKM_SLACK=1e-7 kkm_block.py CONF given 40 5 
   |x₀ − y₀|² = 1, a cell gap 136659421505/274877906944 > 0), D OK (exact radii 7587/25000 … 829783/2500000 strictly inside (0.301, 77/208)),
   E GAP: the certificates do not prove that the rotation must depend on K (another contact-chosen rotation might work) — wording fixed above.
   The four h-certificates (added after the review) use the same verifier (9 VERIFIED).
+- 2026-12-03 ≈05:10 UTC, fresh pi reviewer on Lemma EQ / Theorem EQ / verifier update: (1) Lemma EQ OK (unique ρ-fixed orbit representative,
+  A = B, identities for U_0, F_0; exactly four unordered frames up to scale), (2) equivariance OK (Procrustes fit unique for affinely independent
+  contacts), (3) verifier and √5 offset scaling OK, (4) 12 VERIFIED rerun + independent check of cert_eq_p2_p1m1 (cell gap
+  1406154382091/1099511627776 > 0, |x₀ − y₀|² = 1), (5) scope OK (symmetry-breaking and K-dependent rotations not excluded). **OVERALL: NO GAPS.**
