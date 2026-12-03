@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-03 04:58
-Node: n = 4 rows (LEDGER): Open3 — open3b (integral colouring lemma at the crux); Open4 — crux3 (set-dependent rules at the regular configuration) + t4dep (independent check + Lean of B(0.365)); Open5 below 3/8 — open5 (KKM frame-selection decision); fanwit finishing NW (no witness bound); n = 5–8 parked.
+UTC: 2026-12-03 05:45
+Node: n = 4 rows (LEDGER): Open3 — open3b (integral colouring lemma at the crux); Open4 — crux3 (set-dependent at the regular configuration) + t4dep (B(0.365) checks/Lean, failure-region barrier); Open5 — open5b (certify aligned fan + per-K apex on [0.345, r_B) via KKM). n = 5–8 parked.
 Last round: R091 (no finite-witness theorem for set-dependent fans; FS_al refuted on R₅)
-Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, crux3, t4dep, open5, fanwit (finishing). n = 8 slot parked (no qualifying candidate). Orchestrator: integrate; review every 4 h via todo reminder (next 08:13 UTC); AWS box borsuk-n8 for agent jobs.
+Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, crux3, t4dep, open5b. Orchestrator: integrate; review every 4 h via todo reminder (next 08:13 UTC); commits via .scratch/commit.sh; AWS box borsuk-n8 for agent jobs.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -81,3 +81,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3
 - 2026-12-03 04:15 Review reviews/2026-12-03_0413.md adopted: open3b → integral colouring lemma at r = 1/3 (forced patch + extension, explicit T, test on C15* and the 435-point set first), contact-adapted UB test dropped unless a barrier hypothesis changes; open5 → KKM decision for the frame-selection rule; crux3 → set-dependent rules at the regular configuration; t4dep → independent check + Lean of B(0.365) (not a row closure; LEDGER row added); fanwit → write up NW (no finite witness bound for K-dependent rotation) then DONE; n = 8 slot parked (crit8b's nominee was the qualifying candidate and failed realisation); LEDGER owners fixed (no cex4).
 - 2026-12-03 04:58 fanwit DONE (closed): NW barrier (no finite witnesses for set-dependent fans; fans not refuted). open5 refuted the aligned frame-selection rule on R₅. R091 integrated. Active: open3b, crux3, t4dep, open5.
 - 2026-12-03 05:43 Repo hygiene (reported by open5): commits a481875b and d3bf48a3 picked up ≈ 0.9 GB of regenerable band-B outputs (cert .txt parts, tree pickles) and .so/.pkl files. Untracked now (1,015 files), agents/.gitignore extended (*.pkl, *.so, aws/bandB/, aws/certB/, aws/treesB2/); commits go through .scratch/commit.sh, which unstages new/changed files > 5 MB except .lean. Left in history (no force-push on public main). open5 DONE.
+- 2026-12-03 05:45 open5 DONE (closed): band B certified (R₅ shrinks to (0.301, r_B ≈ 0.3745)); canonical fan selections dead (Theorem EQ); aligned fan + per-K apex has numerical room for r ≥ 0.345. New agent open5b: KKM certification of that rule on [0.345, r_B).

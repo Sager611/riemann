@@ -1,0 +1,5 @@
+n 8003: far 5784, near 2219; far points T-far from a near point of part k: [5784, 55, 55], from contact k: [5784, 0, 0]
+best (parts variant): class-5 edges 2 at phi, rule, lab, colours (np.float64(0.0), 'B', (0, 1, 2), (0, 1, 3))
+  edge 1.0 | far part1 Tfar0 |b| 0.126 ang 348 delta -0.000 || far part2 Tfar0 |b| 0.126 ang 168 delta -0.000
+  edge 1.0 | far part1 Tfar0 |b| 0.127 ang 329 delta 0.000 || far part2 Tfar0 |b| 0.127 ang 149 delta -0.000
+far-points-only Theorem R (rule B, M_v = far points T-far from contact v itself): valid 4320/4320
