@@ -106,3 +106,38 @@ def write_t4pd_v(path, svs, Sc, Bv, col, ZT=0.5, minsig=1/256, maxpatch=3000000,
         for v in range(len(svs)):
             for k in range(len(Sc)): f.write(' '.join(float(x).hex() for x in Bv[v, k]) + '\n')
         f.write('-1\n')
+
+# ---------------- per-vertex offsets only: rule = (Sc: K x 4 shared c, beta; Bo: NV x K per-vertex b) ----------------
+def evaluate_multi_b(Sc, Bo, col, cfgs, U):
+    vals, acts = [], []; K = len(Sc)
+    for v, (X, r, cen, r2, A0, b0) in enumerate(cfgs):
+        S = np.c_[Sc, Bo[v]]; th = geom_from_sites(S, X); val, cm, a = cpd_evaluate(th, col, cen, r2, A0, b0, U)
+        vals.append(val); Em = emat(X)
+        for (w, k, g, u) in a:
+            g = g.reshape(K, 5); gc = np.c_[-(g[:, :3] @ Em), g[:, 3]]; gb = np.zeros((len(cfgs), K)); gb[v] = g[:, 4]
+            acts.append((w, np.r_[gc.ravel(), gb.ravel()], u))
+    return max(vals), vals, acts
+def slp_multi_b(Sc, Bo, col, cfgs, iters, nst=24, delta=0.02, log=True):
+    U = starts(nst, 7); val, vals, acts = evaluate_multi_b(Sc, Bo, col, cfgs, U); K = len(Sc); NV = len(cfgs)
+    for it in range(iters):
+        top = sorted(acts, key=lambda a: -a[0])[:48]; Ue = np.vstack([U] + [a[2][None] for a in top])
+        W = np.array([a[0] for a in acts]); G = np.array([a[1] for a in acts]); n = G.shape[1]
+        sc = np.r_[np.repeat(np.maximum(np.abs(Sc).max(1), 0.3), 4), np.full(NV * K, max(np.abs(Sc).max(), 0.3))]
+        res = linprog(np.r_[np.zeros(n), 1.0], A_ub=np.c_[G, -np.ones(len(W))], b_ub=-W,
+                      bounds=[(-delta * s_, delta * s_) for s_ in sc] + [(None, None)], method='highs')
+        if res.status != 0: delta *= 0.5; continue
+        x = res.x[:n]; Sc2 = Sc + x[:K * 4].reshape(K, 4); Bo2 = Bo + x[K * 4:].reshape(NV, K)
+        v2, vals2, acts2 = evaluate_multi_b(Sc2, Bo2, col, cfgs, Ue)
+        if v2 < val - 1e-9: Sc, Bo, val, vals, acts = Sc2, Bo2, v2, vals2, acts2; delta = min(delta * 1.5, 0.2)
+        else:
+            delta *= 0.5; top2 = sorted(acts2, key=lambda a: -a[0])[:24]
+            _, _, acts = evaluate_multi_b(Sc, Bo, col, cfgs, np.vstack([Ue] + [a[2][None] for a in top2]))
+        if log and it % 10 == 0: print(it, round(val, 6), np.round(vals, 5).tolist(), 'delta', round(delta, 6), flush=True)
+        if delta < 1e-7: break
+    return Sc, Bo, val, vals
+def normalize_b(Sc, Bo):
+    Sc = Sc - Sc.mean(0, keepdims=True); Bo = Bo - Bo.mean(1, keepdims=True); sc = np.abs(Sc).max()
+    return Sc / sc, Bo / sc
+def write_t4pd_b(path, svs, Sc, Bo, col, **kw):
+    Bv = np.stack([np.c_[np.repeat(Sc[None, :, 3], 1, 0)[0], Bo[v]] for v in range(len(svs))])
+    write_t4pd_v(path, svs, Sc[:, :3], Bv, col, **kw)

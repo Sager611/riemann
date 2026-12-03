@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-03 02:27
-Node: n = 4 rows (LEDGER), from r > 0.301: Open3 — open3b + cex4; Open4 — crux3 (set-dependent) + t4dep (config-dependent power diagrams, ≥ 0.365 certified pending checks); Open5 below 3/8 — open5. n = 5–8 parked (all hedges ended with barriers).
+UTC: 2026-12-03 04:15
+Node: n = 4 rows (LEDGER): Open3 — open3b (integral colouring lemma at the crux); Open4 — crux3 (set-dependent rules at the regular configuration) + t4dep (independent check + Lean of B(0.365)); Open5 below 3/8 — open5 (KKM frame-selection decision); fanwit finishing NW (no witness bound); n = 5–8 parked.
 Last round: R090 (n = 8 nominee barred on spheres; Open4 ≥ 0.365 pending checks; KKM)
-Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, cex4, crux3, t4dep, open5 (two slots free pending the 04:13 review). Orchestrator: integrate into rounds and LEDGER.md; review every 4 h via todo reminder (next 04:13 UTC); AWS box borsuk-n8 for agent jobs.
+Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, crux3, t4dep, open5, fanwit (finishing). n = 8 slot parked (no qualifying candidate). Orchestrator: integrate; review every 4 h via todo reminder (next 08:13 UTC); AWS box borsuk-n8 for agent jobs.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -78,3 +78,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3
 - 2026-12-03 01:00 kern DONE (paused, pilot written; closed). NC(β) decision settled negative (R089). One slot left free on purpose: no new line with a named decision is pending.
 - 2026-12-03 02:27 crit8b DONE (closed): nominee H barred on spheres (Theorem P13), off-sphere numerically impossible; n = 8 graph-first scouting parked. Two slots free; the 04:13 review decides their use. R090 integrated.
 - 2026-12-03 03:12 cex4 DONE (closed). t4dep: Theorem B(0.365) certified (interval + exact), contact-dependent rules fail below ≈ 0.357, so no second contact-dependent Open4 agent. open5: per-K power diagrams dead for five contacts up to 0.371 (PowK, certified); fixed frames work only from ≈ 0.36. New agent fanwit: finite-witness theorem for fully set-dependent fans (rotation + apex per K), the one rule class never blocked numerically.
+- 2026-12-03 04:15 Review reviews/2026-12-03_0413.md adopted: open3b → integral colouring lemma at r = 1/3 (forced patch + extension, explicit T, test on C15* and the 435-point set first), contact-adapted UB test dropped unless a barrier hypothesis changes; open5 → KKM decision for the frame-selection rule; crux3 → set-dependent rules at the regular configuration; t4dep → independent check + Lean of B(0.365) (not a row closure; LEDGER row added); fanwit → write up NW (no finite witness bound for K-dependent rotation) then DONE; n = 8 slot parked (crit8b's nominee was the qualifying candidate and failed realisation); LEDGER owners fixed (no cex4).

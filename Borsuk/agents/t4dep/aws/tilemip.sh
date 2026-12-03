@@ -1,0 +1,1 @@
+bash Borsuk/agents/t4dep/aws_tilemip.sh

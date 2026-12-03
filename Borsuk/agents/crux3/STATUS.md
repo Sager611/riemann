@@ -64,10 +64,13 @@ RUNNING (AWS) + PREDICTIONS
 - DONE 2026-12-03 02:51 UTC: REST SIZE vs FAMILY SIZE — prediction FAILED at the top: with CEGAR fans tailored to small blocking sets, the rest's
   E1 does not drop at short-edge 0.368 (|F| = 2: 0.51 / 0.50; |F| = 5: 0.53 / 0.52) and drops slowly at crux4 (0.20 → 0.15 → 0.13 at
   |F| = 2, 5, 7). Fans that kill small blocking sets do not kill the large rest sets.
-- (2026-12-03 02:51 UTC) E1-CEGAR (e1cegar.py): answer the WORST REST SET (largest E1 among K exact rest sets grown from fresh blocking seeds) by
-  its best central fan, repeat — targets the union-bound obligation directly. Short-edge 0.368 and regular 0.36, K = 5, 4 rounds.
-  PREDICTION: sup rest E1 at 0.368 drops from ≈ 0.6 to ≤ 0.45 by round 3. Decision: yes ⇒ a hybrid family of a few fans leaves a
-  union-bound obligation with room ≥ ×2.2 at the top; no ⇒ the pole-fan hybrid (×1.66) is the best fan-based reduction. STOP: rounds end.
+- DONE 2026-12-03 03:14 UTC: E1-CEGAR — prediction FAILED: answering the worst rest set by its best fan does not lower the rest's sup E1:
+  short-edge 0.368: 0.599 → 0.514 → 0.475 → 0.542 (|F| = 2…5); regular 0.36: 0.504 → 0.515 → 0.491 → 0.490. The two-sided rest keeps
+  E1 ≈ 0.5: the pole-fan hybrid (room ≈ ×1.66–2) is the best fan-based reduction found.
+- (2026-12-03 03:14 UTC) HEAVY RE-CHECK of two CEGAR families that stopped with a clear gap: short-edge r = 0.3689, |F| = 8 (min t = +0.0273) and
+  short-edge 0.365, |F| = 9 (+0.0257) — 6 × 1,500 tries each with new seeds. PREDICTION: blocking sets are found for both (60 %).
+  Decision: if not, these are candidate UNBLOCKABLE finite families at the top of the row (a set-dependent rule with a uniform margin
+  and no union bound, L13 with REST = ∅) — next: margin version, robustness, certification study. STOP: the 12 runs end.
 - DONE 2026-12-03 00:52 UTC: HYBRID RULE TEST — prediction HELD: sets defeating both pole fans (36 exact sets grown from exact witness quadruples,
   6 configurations) have fresh E1 ≤ 0.601 (short-edge 0.365: 0.528; 0.368: 0.601; 0.3689: 0.601; regular 0.36: 0.589; regular 0.35:
   0.444; random shape 0.367: 0.581) vs plain maxima ≈ 0.69–0.79 (polar stars): the hybrid needs UB only with room ≥ ×1.66.

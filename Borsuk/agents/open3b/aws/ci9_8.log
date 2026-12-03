@@ -1,0 +1,5 @@
+  certified 600 boxes (0.54571 of the volume), failed 0, stack 207, depth 12, 60s
+  certified 778 boxes (0.54618 of the volume), failed 0, stack 208, depth 14, 121s
+  certified 942 boxes (0.54674 of the volume), failed 0, stack 208, depth 12, 182s
+  certified 1170 boxes (0.65591 of the volume), failed 0, stack 157, depth 13, 242s
+CERT INV [40.0, 45.0] deg: certified boxes 1539 (1.000000 of the volume), FAILED boxes 0 (max depth 60); 279s

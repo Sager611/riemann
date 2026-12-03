@@ -35,3 +35,15 @@ the exact-geometry structures are rigid (finitely many rotations align a rigid 5
 rotations of a generic X form a set of dimension < 6 and measure O(δ^k) with k > 1 (versus Θ(δ) for one capture). The tolerance caveat
 of Lemma PB is the obstacle to making this rigorous. Trigger for a UB reopening (ub38's parking): a capacity bound for aligned
 five-chord structures (not single chords).
+
+## Template heuristic for Conjecture F (dimension count; not a proof)
+By KKM and Lemma S, Q fails with a free apex only if X has five far chords, one per cell at a common apex c* = O(δ), each within the
+Lemma-C tolerance (ω̂, τ̂ = O(√δ)) of a critical chord (Q d_{σ_s}, s₀ Q v_s + c*) of its cell. The five midpoints s₀ Q v_s form a regular
+simplex of radius s₀ = 1/√20. Write f: D(X) → ℝ⁴ for X's chord-midpoint relation (1/2-Lipschitz in the chord vector, ub's Lemma M; a
+gradient field, ub's Lemma G). A single capture is a 2-dimensional condition on Q (the midpoint must sit on X's midpoint for that direction:
+probability ≍ τ̂²/s₀² ≍ δ, as in M1); a blocking set needs the rotated 5-pair template to match f — 10 conditions on the 6-dimensional
+SO(4) (plus 4 for the apex). Generic X therefore have no failing rotation at small tolerance, and the failing set has measure O(δ^k), k > 1,
+unless X's midpoint field has a continuous symmetry aligning the whole template along a family of rotations (then still O(δ^{k′}) with the
+family's codimension k′/2). Measured (NOTE.md point 4): P(fail) / P(some bad cell at the centre) = 0.1–0.6 on the worst known sets of all rows,
+smallest on the Open3 crux sets. The missing lemma: a quantitative transversality bound for 1/2-Lipschitz gradient midpoint fields against the
+rotated template, with the tolerance of Lemma C (the same global input that blocks UB(1), but for five simultaneous chords).

@@ -39,7 +39,8 @@ blocking set of at most 10 points (one far pair per cell at a common b*) exists.
 τ(V, config) := sup{T : an admissible 10-point blocking set at level T exists} decides the margin of the frame-V rule: it has margin
 1 − τ on every admissible K of that configuration (sup over K), and no more.
 
-Remark 3 (coloured cells; proved by the same argument). Let the frame have n vectors (n closed cells C_i(b), offsets b ∈ ℝⁿ) and let a
+Remark 3 (coloured cells; proved by the same argument — B_i closed by compactness with a subsequence fixing the partner cell j; not separately
+reviewed). Let the frame have n vectors (n closed cells C_i(b), offsets b ∈ ℝⁿ) and let a
 fixed map φ: [n] → [5] colour the cells (a colour class = union of its cells, e.g. lens power diagrams with 15 sites). Call cell i *involved*
 at b if some x ∈ K ∩ C_i(b) has a partner y ∈ K ∩ C_j(b) with φ(j) = φ(i) (j = i allowed) and |x − y| ≥ T. If every b has a colour class
 with such a pair, every b has an involved cell; the sets B_i = {b : i involved} are closed and satisfy the face condition (cells t ∉ S are

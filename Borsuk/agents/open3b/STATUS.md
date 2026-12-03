@@ -1,12 +1,14 @@
 WORKING
-2026-12-03 03:08 UTC (date -u)
+2026-12-03 04:12 UTC (date -u)
 TASK (orchestrator, review 2013 START 1; review 0012 START 1): an X-dependent colouring that need not be a central fan, from the
 singular-set reduction (SR/FS, normal4 NM/NFR, FPN*/FF*); decision of review 0012: can compatible normal cones forbid every β of NC(β)?
   ANSWER (one page: NC_BARRIER.md): YES (PROVED, CAP60; and CERTIFIED by a transversal forbidden-arc certificate covering every anchored frame, every cap
   radius and every β — c15_arcs.py, NORMAL.md N10).  Candidate rule NC(β) (normal4 Prop. NC, colour normal cones by contact-anchored simplex sets) is DEAD at
   r = 1/3: C15* blocks every β and every anchored frame.  My N2–N7 'fits every hard set' figures were sampling artefacts (withdrawn).
-  Kept facts (NORMAL.md): F-shell, F-depth, F-full, F-inv, Lemma LI (to review); Theorem INV (Π-invariant bodies fit NC; INV.md)
-  certified for γ ∈ [60°, 180°] only, [0°, 60°] stalled (slack ≈ 1.4°, crude bound) and stopped — side fact.
+  Kept facts (NORMAL.md): F-shell, F-depth, F-full, F-inv, Lemma LI (to review).  SIDE THEOREM INV (INV.md, 2026-12-03 03:27 UTC): every Π-rotation-
+  invariant crux body at r = 1/3 fits NC(β) for every β, hence splits — CERTIFIED (floating-point B&B, all γ, 0 failed boxes; reviewer:
+  sound in exact arithmetic, floating-point caveats recorded).  Lemma CZ (ADAPT.md, reviewed): anchored fans never capture far pairs
+  touching the 25° cones of the contacts.
   GOAL REVIEW (2026-12-03 02:06 UTC, reviewer): INCOMPLETE — gap 1 = a rule with one T* < 1 for all finite admissible X at r = 1/3 (proof);
   gap 2 = an exact admissible X at r = 1/3 with non-5-colourable diameter graph.  Gap 2: OBSTRUCTION.md (reviewer SOUND): ω(G(X)) <= 3,
   triangles are great triangles at 1/3, triangle-free below; the CAP60 pigeonhole does not transfer to position colourings; no new
@@ -29,6 +31,11 @@ PREDICTION P-ADAPT (written 2026-12-03 00:36 UTC, before the AWS runs; decision:
 Node: type-3 crux Open3 (m = 3 contacts), row 0.3 <= r <= 1/3, crux point r = 1/3 (equilateral).  Goal (BRIEF): X-dependent 5-colouring
 rule with a uniform margin T* < 1 for all finite admissible sets, or an exact obstruction.
 
+NEW CANDIDATE (2026-12-03 04:12 UTC; F23.md): the '2+3' normal cover F23(k0, φ) — NC with W and Π swapped: two simplex vertices in W next to two
+contacts (caps 77.68°), three vertices (p̂_k0/√6, √(5/6) e(φ + 120°j)) tilted toward the free contact k0 (caps 41.81°); per body choose
+k0 ∈ {1,2,3} and φ.  It survives every exact blocker of NC: C15* blocks 9.2 % of each circle (slack 22°), its dual 2.5 %, pole families
+0 %, contact stars <= 1.7 %, single maximal lens units <= 37.5 % of one circle (12.5 % of all three); posted to cex4 for attack.  It is
+a 1-parameter (× 3) rule, so a proof would be a forbidden-arc covering argument on three circles.
 HEADLINE (2026-12-03 00:25 UTC): no proof, no counterexample of Open3.  DECISION (review 0012): compatible normal cones forbid EVERY β of
 normal4's contact-anchored cover NC(β) at the crux — PROVED exactly (Lemma CAP60 on C15*, NORMAL.md N9; reviewer: sound after wording
 fixes); NC is closed as a route to Open3 (the crux point belongs to the row).  Row: no triangle-pigeonhole below 1/3 (PROVED); pole
@@ -107,4 +114,4 @@ PREDICTION P-FREE38L (2026-12-02 19:56 UTC, before runs): 120,000-step contact-f
   set, two from scratch) end at fresh E_0.99999 <= 0.9.  STOP TRIGGER: >= 1 => exact set + note for ub at once.
 OUTCOME P-DSTAR (2026-12-02 20:12 UTC): HOLDS — from the dense antipode-closed star the adversary adds ~60 points and ends at fresh E_0.999 0.43
   (both seeds); exact file open3_densestar_r0333.json: E_est 0.729 / 0.436 / 0.380 at T 0.99 / 0.999 / 0.99999 (largest finite values).
-Running (AWS, 2026-12-03 03:08 UTC): ci9_0 … ci9_8 — Theorem INV certificate for γ ∈ [0°, 45°] (cert_inv8.py, 4 h limit; [45°, 180°] certified).
+Running: nothing (2026-12-03 03:27 UTC).

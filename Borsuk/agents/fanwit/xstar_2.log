@@ -1,0 +1,19 @@
+tetrahedral fan (apex 0): sample1500 0.87733  sample12000 0.88584  exact 0.88807
+start 0: sampled 0.89457  fine 0.89698
+start 1: sampled 0.89730  fine 0.90490
+start 2: sampled 0.94349  fine 0.94874
+start 3: sampled 0.94785  fine 0.95870
+start 4: sampled 0.98054  fine 0.98714
+start 5: sampled 0.96863  fine 0.97633
+start 6: sampled 1.00000  fine 1.00000
+start 7: sampled 0.99909  fine 0.99995
+start 8: sampled 0.97638  fine 0.98589
+start 9: sampled 1.00000  fine 1.00000
+start 10: sampled 0.98195  fine 0.98590
+start 11: sampled 1.00000  fine 1.00000
+start 12: sampled 0.99999  fine 1.00000
+start 13: sampled 1.00000  fine 1.00000
+start 14: sampled 1.00000  fine 1.00000
+start 15: sampled 0.99998  fine 1.00000
+BEST X_0 fan (fine sample): 0.8969787582472525
+memcap: peak 100 MB, rc 0, 86 s

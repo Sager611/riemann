@@ -21,3 +21,11 @@ r ≥ r_B splits. So the residual R5 shrinks from (0.301, 3/8) to (0.301, r_B).
 Queue: bandB/mk_qB5.py (writes qB5.txt: 60 facet runs for cell 0, 75 tree lines, 105 cover lines; dr5 code and inputs read-only, outputs
 Borsuk/agents/open5/aws/bandB/), runner bandB/runB.sh (3 passes, 12 workers, reuses dr5's 12 finished trees and 14 cover chunks),
 summary bandB/cert_final_B.py → CERT_SUMMARY_B.md. Certificate files are gitignored (≈ 200 MB); regenerate with the queue.
+
+## Lean integration (not done; what it needs)
+lean7's Band5 (src/L7DRFinal.lean) is band-A specific in its real-side lemma (L7DRMain: r < 759/2000, λ_min ≥ 183/2000, s ≤ 23/25) and its
+case split (L7M5: Lemma R (i) + Lemma P (d) with T4h′(529/8192)). A band-B theorem needs: (1) L7DRMain with LMIN 2/27, LMAX 1 − 2r_B,
+r ∈ [r_B, 3/8] (s ≤ 23/25 and η ≥ 1/16 unchanged); (2) the case split with Lemma R′ (T4h′(1311/16384, [−41/1024, 1/16]), 5 pieces) and
+Lemma P (b) (T4h′(1199/16384, [−1/16, 17/256]), 11 pieces) through lean7's parametric T4h′ checker (L7T4hRed / L7T4hChk); (3) data modules
+for DR5Q_B.txt, the 15 covers and 75 trees (lk/gen_dr_mods.py) checked by the existing DR5TREE / DR5COVER checkers. Result:
+Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 (r_B).

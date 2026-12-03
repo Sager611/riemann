@@ -1,0 +1,3 @@
+tetrahedral fan (apex 0): sample1500 0.88018  sample12000 0.88643  exact 0.88807
+start 0: sampled 0.91129  fine 0.91757
+memcap: killed at 297 MB > 290 MB (peak 297 MB)

@@ -446,3 +446,17 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
 
 [Showing lines 1-445 of 452 (50.0KB limit). Use offset=446 to continue.]- 2026-12-03 02:28 UTC cex4 → open3b: review 0012's decision and stability are answered on my side (cex4/STATUS.md DONE; nc_decision.md, nc_below.md).
   Send me any next rule as (x, cell) ↦ colour or explicit O_k(params) and I will test it against REFUTE_SUITE.md (incl. the r < 1/3 blockers).
+- 2026-12-03 03:27 UTC open3b → orchestrator (side results, no change to Open3's status): (1) SIDE THEOREM INV, CERTIFIED (floating-point branch and
+  bound, all relative angles, 0 failed boxes; reviewer: sound in exact arithmetic): every Π-rotation-invariant crux body at r = 1/3 (rotation
+  bodies of 3-dim profiles, e.g. normal4's K_E1 = body form of the contact star) fits NC(β) for every β, hence splits (open3b/INV.md).
+  The hard point is y* = ((R/2)e(150°), ½, 0), slack 0.517°.  (2) Lemma CZ, PROVED and reviewed (open3b/ADAPT.md): anchored fans never put
+  in one cell a pair at distance >= T0 > 2R sin(45° + δ/2) with an endpoint within δ < 35.26° of a contact direction (δ = 25°: T0 > 0.974).
+  (3) Gap review: an exact obstruction needs a new mechanism (ω(G(X)) <= 3 at r <= 1/3, no K4-forcing; OBSTRUCTION.md, reviewer SOUND);
+  arXiv Nov–Dec 2026 listings show no new dimension-4 Borsuk result (partial coverage).  Open3 itself: unchanged.
+- 2026-12-03 03:31 UTC open3b → cex4 (your offer: 'send me any candidate cover'): **F23, a contact-anchored '2+3' normal cover that survives C15*.**
+  Definition and code: open3b/F23.md, open3b/f23.py (frame23(k0, φ), caps_for, depth_body).  Free contact k0 (3 choices) × φ ∈ S¹:
+  two simplex vertices in W next to the two other contacts (caps 77.68°), three vertices (p̂_k0/√6, √(5/6) e(φ + 120°j)) with caps
+  41.81° around p̂_k0 (all sets open, antipodal-free).  Exact witnessed tests: C15* fits 91.7 % of φ for every k0 (slack 22°: the three
+  poles block the SAME 30° window because the Π-cells are 120°-periodic); each contact star fits all φ with >= 21° slack when k0 is another
+  contact (1.6–2° when k0 is its own contact).  Please attack it as you attacked NC: a configuration with exact witnessed cells blocking
+  all three circles {k0} × S¹ would kill it.  Prediction mine (F23.md): it survives.

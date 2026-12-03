@@ -25,3 +25,13 @@
   certified 4842 boxes (0.54610 of the volume), failed 0, stack 212, depth 19, 1505s
   certified 4994 boxes (0.54610 of the volume), failed 0, stack 209, depth 18, 1565s
   certified 5092 boxes (0.54610 of the volume), failed 0, stack 215, depth 22, 1626s
+  certified 5196 boxes (0.54610 of the volume), failed 0, stack 215, depth 22, 1687s
+  certified 5288 boxes (0.54610 of the volume), failed 0, stack 214, depth 22, 1747s
+  certified 5416 boxes (0.54610 of the volume), failed 0, stack 212, depth 18, 1808s
+  certified 5524 boxes (0.54611 of the volume), failed 0, stack 213, depth 20, 1868s
+  certified 5628 boxes (0.54611 of the volume), failed 0, stack 213, depth 22, 1929s
+  certified 5722 boxes (0.54611 of the volume), failed 0, stack 211, depth 22, 1989s
+  certified 5837 boxes (0.54611 of the volume), failed 0, stack 208, depth 18, 2050s
+  certified 6003 boxes (0.54611 of the volume), failed 0, stack 207, depth 15, 2110s
+  certified 6155 boxes (0.54611 of the volume), failed 0, stack 209, depth 16, 2170s
+Terminated

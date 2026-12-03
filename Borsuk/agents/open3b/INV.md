@@ -1,4 +1,4 @@
-# INV.md — Theorem INV: Π-rotation-invariant crux bodies at r = 1/3 split (open3b, 2026-12-03 01:55 UTC; certificate status below)
+# INV.md — Theorem INV: Π-rotation-invariant crux bodies at r = 1/3 split — CERTIFIED (floating point) 2026-12-03 03:27 UTC (open3b, started 2026-12-03 01:55 UTC; certificate status below)
 
 **Statement.**  Let K be a crux body at r = 1/3 (constant width 1, K ⊂ B̄(0, R), R = 1/√3, contacts p_1, p_2, p_3 ∈ K forming a unit
 equilateral triangle in the plane W) that is invariant under every rotation R_φ of Π = W^⊥.  Then for EVERY β every normal cone N(y)
@@ -40,3 +40,14 @@ slice cell would refute this proof of INV, not Π-invariant bodies' splitting).
 (≈ 2 boxes/s); probe: boxes around y* certify at y-width 0.005 and γ-width 0.25° (cert_inv8: adaptive patch refinement, 2° coarse
 patches split only where the slack margin is <= 0, floor max(0.1°, γ-error); bisection weights 40/unit (y) and 0.5/° (γ)).  Relaunched
 as ci9_0 … ci9_8 (5° chunks, 4 h limit).  P-INV2 amended accordingly (same prediction: 0 failed boxes; stop at the time limit).
+
+**RESULT (2026-12-03 03:27 UTC): all of γ ∈ [0°, 180°] certified with 0 failed boxes and an empty stack** (18 runs, none hit a time limit):
+[0°, 45°] cert_inv8 (ci9_0 … ci9_8; 1,539–1,975 boxes per 5° chunk, <= 697 s), [45°, 60°] cert_inv7 (ci8_9 … ci8_11), [60°, 180°] cert_inv4
+(ci4_3 … ci4_8).  Reviewer on cert_inv8 (2026-12-03 03:27 UTC): exclusion bound, patch radius, 'near' filter and the adaptive refinement (one colour,
+children tile the parent, floor rejects) are sound in exact arithmetic; gaps: (i) a time-limited run must also show an empty stack —
+checked: no run printed 'time limit reached', so each loop ended with an empty stack; (ii) floating point — acos(clip(dot)) + 1e-9° is not
+an outward angle bound when the dot rounds to 1 (hidden angle of order 1e-6°), and NaN slacks would not fail closed — not shown to affect
+any box (accepted boxes have slack margins far above 1e-6° except at the patch floor), but not excluded either.
+**Label: CERTIFIED (floating-point branch and bound with outward Lipschitz margins; not interval arithmetic).**  Theorem INV is a side
+result: Π-invariant crux bodies (rotation bodies of 3-dimensional profiles, e.g. K_E1, the body form of the contact star) split; it does
+not touch C15*-type bodies and does not settle Open3.

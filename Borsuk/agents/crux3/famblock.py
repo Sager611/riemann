@@ -19,6 +19,7 @@ s5 = np.sqrt(5); V5 = np.vstack([s5 / 2 * np.eye(4) + (1 - s5) / 8, -0.5 * np.on
 F = [pole(1), pole(-1)]
 import os
 if os.environ.get('FAMILY_JSON'): F = [np.array(V) for V in json.load(open(os.environ['FAMILY_JSON']))['family']]
+TB2 = float(os.environ.get('TBLOCK', '1.0')) ** 2      # margin version: far pairs only need distance >= TBLOCK
 def block(F, X0=None):
     N = len(F); NP = 2 * N; best = (np.inf, None)
     def pt(z, i): return z[4 * i:4 * i + 4]
@@ -33,7 +34,7 @@ def block(F, X0=None):
             for i in (2 * f, 2 * f + 1):
                 for j in range(5):
                     if j != k: cs.append({'type': 'ineq', 'fun': (lambda z, i=i, V=V, k=k, j=j: pt(z, i) @ (V[k] - V[j]))})
-            cs.append({'type': 'ineq', 'fun': (lambda z, f=f: ((pt(z, 2 * f) - pt(z, 2 * f + 1)) ** 2).sum() - 1)})
+            cs.append({'type': 'ineq', 'fun': (lambda z, f=f: ((pt(z, 2 * f) - pt(z, 2 * f + 1)) ** 2).sum() - TB2)})
         for i, j in itertools.combinations(range(NP), 2):
             if j == i + 1 and i % 2 == 0: continue
             cs.append({'type': 'ineq', 'fun': (lambda z, i=i, j=j: z[4 * NP] - ((pt(z, i) - pt(z, j)) ** 2).sum() + 1)})

@@ -33,6 +33,9 @@ independent contacts p_a, 0 = Σ λ_a p_a (λ > 0), Ω₅ = B(0, √r) ∩ ⋂ B
    90 % of cases (85 of 94), with two bad cells in 55 % (46 of 83), with three in 8 %; so P(no apex) ≈ P(≥ 2 bad cells at the centre) − (fixable
    pairs): a free-apex proof needs a bound on two simultaneous captures, i.e. correlation control (THEORY.md).
    On the certified ceiling set exact/crux5_r333.json (every 5-partition has a part ≥ 0.90277): P(no apex) ≤ 0.16 (T = 0.95), 0.07 (0.97), 0.018 (0.99).
+   Lower thresholds (200 rotations; E = central-apex union bound): T = 0.97: ub_fa0345 E 1.28 → ≤ 0.305, polar_short_0.368 E 1.23 → ≤ 0.34,
+   cex4 crux E 0.31 → ≤ 0.04; T = 0.95: ub_fa0345 E 1.81 → ≤ 0.495, polar_short E 1.58 → ≤ 0.465, crux5_r333 E 0.555 → ≤ 0.14, cex4 E 0.545 →
+   ≤ 0.11 (kkm/freeapex_lowT.jsonl). So the free-apex rule keeps P(fail) < 1/2 at T = 0.95 on sets where the union bound E is 1.6–1.8.
    By KKM a rotation fails with a free apex iff X holds a ≤ 10-point blocking set for it (one far pair per cell at a common apex).
 5. **Falsified (numerical): contact-determined piecewise-convex rules of lens type.** E1: power diagrams with 15 sites (5 contacts + 10 lens
    sites at the lens points L_ab), best of all 4368 Petersen list colourings, any scanned weights: ≥ 1.06 at fr031 (lpd.py). Coarse zone
