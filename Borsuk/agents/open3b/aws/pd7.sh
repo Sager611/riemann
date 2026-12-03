@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/ple_dcegar.py ple 0.999 1500 7 Borsuk/agents/open3b/aws/cwadv_T0.999_s14.npy 30000; cp Borsuk/agents/open3b/out/pledc_ple_T0.999_s7.npy Borsuk/agents/open3b/aws/

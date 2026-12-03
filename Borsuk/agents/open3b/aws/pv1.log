@@ -1,0 +1,7 @@
+start n 46, pool 30000, MODE v2, T 0.91
+n 50, pool 30000, last score 0.95935, 0s
+n 60, pool 29999, last score 0.94356, 2s
+n 70, pool 29987, last score 0.91449, 4s
+n 80, pool 29982, last score 0.91581, 8s
+UNSAT at n 81: obstruction saved
+FINAL n 81: v2 UNSAT; diameter 1.000000

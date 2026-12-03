@@ -13,6 +13,8 @@ mp.dps = 30
 iv.dps = 30
 BETA = iv.mpf(sys.argv[2 - 1]); T2f = F(sys.argv[2]); T2 = iv.mpf(T2f.numerator) / T2f.denominator
 R0, R1 = F(sys.argv[3]), F(sys.argv[4]); INNER = int(sys.argv[5])
+import os as _os
+_th = F(_os.environ.get('THICK', '0')); THICK = iv.mpf(_th.numerator) / _th.denominator   # x may lie in the THICK-thickened cell (|u - p_k|^2 <= |u - p_j|^2 + THICK)
 def I(a, b): return iv.mpf([a, b])
 def sq(a): return a * a if not (a.a < 0 < a.b) else iv.mpf([0, max(abs(a.a), abs(a.b)) ** 2])
 def thmax(r):
@@ -25,16 +27,16 @@ def inner(r, P, k):
     def s2(ux, uy):
         vals = [r - (sq(ux) + sq(uy))] + [1 - d2(ux, uy, p) for p in P]
         return iv.mpf([min(v.a for v in vals), min(v.b for v in vals)])
-    def feas(ux, uy):
+    def feas(ux, uy, thick=False):
         if (sq(ux) + sq(uy) - r).a > 0: return False
         if any((d2(ux, uy, p) - 1).a > 0 for p in P): return False
-        return all((d2(ux, uy, P[k]) - d2(ux, uy, P[j])).a <= 0 for j in range(3) if j != k)
+        return all((d2(ux, uy, P[k]) - d2(ux, uy, P[j]) - (THICK if thick else 0)).a <= 0 for j in range(3) if j != k)
     stack = [[(-rho, rho)] * 4]; nb = 0
     while stack:
         box = stack.pop(); nb += 1
         if nb > INNER: return False, nb
         ux, uy, vx, vy = [I(a, b) for a, b in box]
-        if not (feas(ux, uy) and feas(vx, vy)): continue
+        if not (feas(ux, uy, thick=True) and feas(vx, vy)): continue
         su, sv = s2(ux, uy), s2(vx, vy)
         if su.b < 0 or sv.b < 0: continue
         a = iv.sqrt(iv.mpf([0, su.b])); b = iv.sqrt(iv.mpf([0, sv.b])); b = iv.mpf([0, min(b.b, BETA.b)])
@@ -77,5 +79,5 @@ while stack:
     else: m = (Bb[0] + Bb[1]) / 2; stack += [(rb, Ab, (Bb[0], m)), (rb, Ab, (m, Bb[1]))]
     if outer % 50 == 0: print(f'outer {outer}, stack {len(stack)}, inner boxes {inner_tot}', flush=True)
 ok = stack is not None and not stack
-print(f'U1P row (beta {sys.argv[1]}, T^2 {sys.argv[2]}, r in [{sys.argv[3]}, {sys.argv[4]}]): outer boxes {outer} (invalid skipped {skipped}), '
+print(f'U1P row (THICK {_th}, beta {sys.argv[1]}, T^2 {sys.argv[2]}, r in [{sys.argv[3]}, {sys.argv[4]}]): outer boxes {outer} (invalid skipped {skipped}), '
       f'inner boxes {inner_tot}; {"CERTIFIED" if ok else "NOT certified"}', flush=True)

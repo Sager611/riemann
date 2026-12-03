@@ -1,21 +1,30 @@
 WORKING
-2026-12-03 11:06 UTC (date -u)
-TASK NOW (review 2026-12-03_0813 START 1): patch-extension lemma at r = 1/3 (forced patch + extension, explicit T < 1), tested on C15*
-and the 435 set, then an argument covering the row 0.301 < r <= 1/3.  State (2026-12-03 11:06 UTC; PATCH.md §8–§9, summary table at the end of §9):
-- T = 0.999.  Canonical colouring: W-Voronoi parts of the contact triangle.  Forced patch P = {|b| > 0.25}: every monochromatic
-  0.999-edge of the Voronoi colouring has both ends in P — CERTIFIED at r = 1/3 (U1P(0.28), reviewed SOUND) and over the WHOLE ROW
-  (cert_u1p_row.py, U1P(0.25), all r in [0.301, 1/3], all contact triangles; slices [0.305, 1/3] certified with the first version, rerun
-  with directed endpoints after review (GAPS fixed) running: crw1–10).  P cannot shrink below |b| ≈ 0.287 at 1/3 (C15*(T), PROVED).
-- Extension **V2**: colour P from {Voronoi colour, 3, 4}.  OPEN.  Holds on all 49 test sets incl. C15* (C = two poles + one crown),
-  the 435 set (pure Voronoi, margin 0.6876), cex4's certified T* sets, dense stars, all adversary outputs, row sets r 0.30–0.33.
-  **V2 margin = free 5-colouring margin** on the hardest sets (tstar_r333 0.90279, cb_r333_f 0.90357, C15* 0.81650, cex4 row sets
-  0.87801 / 0.87073 / 0.89037): the optimal colourings there are of V2 type.  V2 ⇒ Open3 at 1/3 with T = 0.999 (reviewed).
-- Canonical one-rotation extensions (Rule W semicircle, Rule S3 three 120° sectors) are test rules: W pushed to 9 % valid rotations by
-  its adversary; S3 >= 41 % on natural sets.  No proof of any extension step; the proof gap is a covering lemma over rotations.
-Running: AWS crw1–crw10 (row certificate rerun).  Prediction: all slices CERTIFIED (stop trigger: a FAILED outer box → locate, report).
-NEXT: (1) row certificate → PATCH.md; (2) goal review; (3) stronger V2 adversary (margin-raising dcegar on V2) — a V2 failure at
-T <= 0.999 would be a clean negative for the lemma; (4) per-part 3-colourability P3 (single Voronoi part) as a provable sub-lemma.
-TASK (orchestrator, review 2013 START 1; review 0012 START 1): an X-dependent colouring that need not be a central fan, from the
+2026-12-03 11:58 UTC (date -u)
+TASK NOW (review 2026-12-03_1113 START 1): patch EXTENSION at T = 0.999 — freeze the exterior colouring, delete from each patch list
+every colour of an exterior neighbour at distance > T, prove list-colourability or give an exact admissible obstruction; C15* and the
+435 set first; directed-endpoint audit before row claims; label what fails.  State (2026-12-03 11:33 UTC; PATCH.md §10):
+- PLE(β, 0.999): exterior = contacts + {|b| <= β} frozen with the W-Voronoi colouring; patch {|b| > β}; lists = {0..4} minus colours
+  of exterior neighbours at distance >= T (covers "> T").
+- Exact (ple_exact.py, Q(√3)): C15* at β = 1/4 extends (lists all {0..4}); **C15* at β >= 1/√12 does NOT extend** (three poles, lists
+  {3, 4}, triangle) and C15*(T) extends this to β > t* = 0.28694 — FAMILY members PLE(β > t*) fail (exact obstruction).  435 set: max
+  |b| 0.0627, patch empty for β >= 0.0628, exterior Voronoi colouring proper (exact); with patch = all non-contacts also list-colourable.
+- Certified list facts at β = 1/4: (L1) {3, 4} ⊆ L(x); (L2) own Voronoi colour ∈ L(x) — U1P(0.25) for EVERY r in [0.301, 1/3] and every
+  admissible contact triangle (cert_u1p_row.py; **directed-endpoint audit: reviewer SOUND**); (L3) at r = 1/3 patch edges have
+  b-angle > 90° (U2(0.25)), so every patch neighbourhood is bipartite.  Not certified on the row: (L3).
+- PLE(1/4, 0.999): CANDIDATE, unproved.  List-colourable on all 49 float sets + pe_adv; pool CEGAR (cex4 dcegar adapted) stalls
+  (C15*: 20 pts, blk48: 102, peadv_s6: 228; one run hit its 400-point cap still SAT — continued as pd6).  Margins on hard sets ≈ 0.90.
+  Proof gap: (L1)–(L3) alone do not imply PLE (dense b-circles with all three parts are not colourable from {vor, 3, 4});
+  admissibility must enter through a covering/capacity lemma — same type as the parked UB route.
+- Labels: Rule W, Rule S3, Rule U″ = RULES (not refuted; W pushed to 9 % valid rotations); V2 = CANDIDATE (sub-lists of PLE);
+  PLE(β > t*) = FAMILY members, exactly refuted; quarter/Theorem-R with margin = FAMILY, refuted (X96′); NC(β) = FAMILY, refuted.
+- Adversaries (PATCH §10): candidate V2 is refuted at T = 0.91 (float sets pv5–pv7: points 1e-6 inside the wrong Voronoi cell;
+  free margins unchanged 0.9028/0.9036 — no record); V2 survives at 0.95/0.97/0.999.  (L2′) CERTIFIED at 1/3: lists also keep the colour
+  of a 1/20-thickened neighbouring cell, so that boundary mechanism cannot act on PLE.  PLE(1/4, 0.999) pool CEGAR: stalls (20–228
+  pts) or keeps finding kill points with PLE still SAT (pd6 n 1180, pd8 n 1130, cap 1500).
+- pd6/pd8 hit the 1,500-point cap with PLE SAT but grew by near-duplicates (artefact; fixed: candidates >= 1e-3 from S).
+Running: AWS pe1–pe6 (PLE CEGAR at 0.999, dedup fix; 3 row starts r 0.30–0.32, 3 at 1/3), ctk1/3/4/6 (thick-cell U1P on the row;
+ctk2, ctk5 CERTIFIED).  Prediction P-PLE stands: all stall or cap with PLE SAT.
+NEXT: (1) adversary outcomes; (2) a covering lemma for the rotation choice is the missing proof step — no candidate lemma yet.
 singular-set reduction (SR/FS, normal4 NM/NFR, FPN*/FF*); decision of review 0012: can compatible normal cones forbid every β of NC(β)?
   ANSWER (one page: NC_BARRIER.md): YES (PROVED, CAP60; and CERTIFIED by a transversal forbidden-arc certificate covering every anchored frame, every cap
   radius and every β — c15_arcs.py, NORMAL.md N10).  Candidate rule NC(β) (normal4 Prop. NC, colour normal cones by contact-anchored simplex sets) is DEAD at

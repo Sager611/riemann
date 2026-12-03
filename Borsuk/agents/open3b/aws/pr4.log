@@ -1,0 +1,20 @@
+r = 0.3199993888760355 contacts [[0.0, 0.5657], [-0.5261, -0.2079], [0.4678, -0.3181]]
+start n 591, pool 30000, MODE ple, T 0.999
+n 600, pool 30000, last score 0.99980, 9s
+n 610, pool 30000, last score 0.99980, 19s
+n 620, pool 30000, last score 0.99980, 30s
+n 630, pool 30000, last score 0.99980, 42s
+n 640, pool 30000, last score 0.99980, 53s
+n 650, pool 30000, last score 0.99980, 64s
+n 660, pool 30000, last score 0.99980, 76s
+n 670, pool 30000, last score 0.99980, 87s
+n 680, pool 30000, last score 0.99980, 99s
+n 690, pool 30000, last score 0.99980, 112s
+n 700, pool 30000, last score 0.99980, 124s
+n 710, pool 30000, last score 0.99980, 136s
+n 720, pool 30000, last score 0.99980, 148s
+n 730, pool 30000, last score 0.99980, 160s
+n 740, pool 30000, last score 0.99980, 173s
+n 750, pool 30000, last score 0.99980, 185s
+n 760, pool 30000, last score 0.99980, 198s
+n 770, pool 30000, last score 0.99980, 211s

@@ -1,0 +1,36 @@
+start n 69, pool 30000, MODE ple, T 0.999
+n 70, pool 29992, last score 0.99941, 0s
+n 80, pool 29992, last score 0.99941, 3s
+n 90, pool 29992, last score 0.99941, 5s
+n 100, pool 29992, last score 0.99941, 8s
+n 110, pool 29992, last score 0.99941, 10s
+n 120, pool 29992, last score 0.99941, 13s
+n 130, pool 29992, last score 0.99941, 16s
+n 140, pool 29992, last score 0.99941, 19s
+n 150, pool 29992, last score 0.99941, 23s
+n 160, pool 29992, last score 0.99941, 26s
+n 170, pool 29992, last score 0.99941, 29s
+n 180, pool 29992, last score 0.99941, 33s
+n 190, pool 29992, last score 0.99941, 37s
+n 200, pool 29992, last score 0.99941, 41s
+n 210, pool 29992, last score 0.99941, 45s
+n 220, pool 29992, last score 0.99941, 49s
+n 230, pool 29992, last score 0.99941, 54s
+n 240, pool 29992, last score 0.99941, 58s
+n 250, pool 29992, last score 0.99941, 63s
+n 260, pool 29992, last score 0.99941, 67s
+n 270, pool 29992, last score 0.99941, 72s
+n 280, pool 29992, last score 0.99941, 77s
+n 290, pool 29992, last score 0.99941, 83s
+n 300, pool 29992, last score 0.99941, 88s
+n 310, pool 29992, last score 0.99941, 93s
+n 320, pool 29992, last score 0.99941, 99s
+n 330, pool 29992, last score 0.99941, 105s
+n 340, pool 29992, last score 0.99941, 110s
+n 350, pool 29992, last score 0.99941, 116s
+n 360, pool 29992, last score 0.99941, 122s
+n 370, pool 29992, last score 0.99941, 129s
+n 380, pool 29992, last score 0.99941, 135s
+n 390, pool 29992, last score 0.99941, 141s
+n 400, pool 29992, last score 0.99941, 148s
+FINAL n 400: ple SAT; diameter 1.000000

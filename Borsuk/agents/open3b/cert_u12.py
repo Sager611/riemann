@@ -37,8 +37,10 @@ def feas_dom(ux, uy):
     if (sq(ux) + sq(uy) - R2).a > 0: return False
     return all((d2(ux, uy, p) - 1).a <= 0 for p in P)
 CELL = int(os.environ.get('CELL', '0'))
-def feas_vor0(ux, uy):
-    return all((d2(ux, uy, P[CELL]) - d2(ux, uy, P[k])).a <= 0 for k in range(3) if k != CELL)
+THICK = iv.mpf(F(os.environ.get('THICK', '0')).numerator) / F(os.environ.get('THICK', '0')).denominator
+def feas_vor0(ux, uy, thick=False):
+    """closed cell of p_CELL; with thick=True the THICK-thickened cell |u - p_CELL|^2 <= |u - p_k|^2 + THICK"""
+    return all((d2(ux, uy, P[CELL]) - d2(ux, uy, P[k]) - (THICK if thick else 0)).a <= 0 for k in range(3) if k != CELL)
 def ub(box):
     ux, uy, vx, vy = [iv.mpf([a, b]) for a, b in box]
     if not (feas_dom(ux, uy) and feas_dom(vx, vy)): return None
@@ -46,7 +48,7 @@ def ub(box):
     if su.b < 0 or sv.b < 0: return None
     duv = sq(ux - vx) + sq(uy - vy)
     if WHICH in ('U1', 'U1P'):
-        if not (feas_vor0(ux, uy) and feas_vor0(vx, vy)): return None
+        if not (feas_vor0(ux, uy, thick=(WHICH == 'U1P')) and feas_vor0(vx, vy)): return None
         a = iv.sqrt(iv.mpf([0, max(su.b, 0)])); b = iv.sqrt(iv.mpf([0, max(sv.b, 0)]))
         if WHICH == 'U1': a = iv.mpf([0, min(a.b, BETA.b)])
         b = iv.mpf([0, min(b.b, BETA.b)])

@@ -1,6 +1,46 @@
-# ROUTE — a set-dependent rule with a uniform margin for GENERAL four-contact configurations, 0.301 < r < 0.365 (agent crux3)
-2026-12-03 08:29 UTC. Review 0813: crux3 alone on Open4; route from the regular configuration (REG.md) to all four-contact configurations.
-Margin η: every part has diameter ≤ 1 − η. Labels: PROVED / CERTIFIED / NUMERICAL.
+# ROUTE — set-dependent central fans for GENERAL four-contact configurations, 0.301 < r < 0.365 (agent crux3)
+
+## 0. Review 1113 (prove PCF or falsify it with an exact blocking set; T = 1, no threshold tuning) — ANSWER (2026-12-03 11:38 UTC; reviewer
+## fixes applied)
+PCF(r): every admissible X (compact, diam ≤ 1, circumcentre 0, circumradius² r, four contacts on the circumsphere with 0 in their
+convex hull) has a rotation Q of the regular-simplex fan at 0 whose closed cells contain no two points of X at distance 1.
+Ω = B̄(0, √r) ∩ ⋂_i B̄(q_i, 1) is the outer body of the contacts q_i.
+**Status: OPEN on the window; neither proved nor falsified.** Details:
+1. PROVED part: r ≤ 0.302 explicitly (ub's Theorem M1: E₁ ≤ 0.9957, so P_good ≥ 0.0043 for every compact X of diameter ≤ 1 in
+   B̄(0, √r), contact-free), and PCF on [0.302, 0.302 + ε) for some non-explicit ε > 0 (M1 + L14: blockers X_n with r_n ↓ 0.302 would
+   have a Hausdorff limit with r = 0.302, which M1 splits at some Q; upper semicontinuity makes the same Q split all late X_n). No
+   explicit cutoff above 0.302 is proved.
+2. Falsification — no blocking set found (NUMERICAL):
+   - PROVED necessary condition: a blocking set has a bad cell at every rotation, hence E₁(X) ≥ 1 (the converse fails).
+   - All 53 exact sets of the project with 0.3 ≤ r ≤ 0.365 (ub_exact, hybrid_rest, certified obstructions; exact unit pairs;
+     20,000 fresh rotations each, pgood.py): largest sampled E₁ = 0.699, smallest sampled P_good = 0.436 (both at r = 0.365, the
+     closed end covered by T4Rule; inside r < 0.365 the values are lower / higher respectively).
+   - Adversary searches aimed at P_good itself, from the contacts alone (pcfadvT.py, floating point, pairs at distance
+     ≥ 1 − 10⁻⁹; 8 configurations r = 5/16 … 0.365; 25 LNS rounds): best search P_good 0.539 (0.36), 0.566 (0.365), 0.65–0.99 elsewhere.
+   - Earlier: ub38's polar stars (saturated extremal family, just above the window) P_good 0.39–0.45; fansat: no subset of the
+     2,828- and 5,828-point adversarial pools blocks 300 fans even at distance 0.94 / 0.92 (finite statements).
+   A counterexample needs E₁ ≥ 1, about ×1.43 the largest SAMPLED value any of three agents' searches reached (not a certified sup).
+3. Proof — what blocks the available methods (statements about methods, not impossibility theorems unless marked):
+   a. First moment (E₁ < 1 ⇒ PCF) remains viable; sampled room ×1.43. The only rigorous estimates (ub's Lemma M / Lemma K) lose a
+      factor ≈ 600–800 to first order in δ = r − 3/10 (M1.md Remark 3: E ≲ 375–464δ proved vs ≈ 0.6δ observed) and stop at 0.302.
+   b. Witness-based certification (pick the rotation from finitely many points W ⊂ X, certify it on Ω ∩ ⋂_{w∈W} B̄(w, 1) without
+      looking at the rest of X): fails on R091's sets K = contacts ∪ S(0, 1 − √r). They are admissible and split by fans at
+      0.68–0.83, but every point of B̄(0, √r) is within 1 of S(0, 1 − √r) (triangle inequality), so their witness bodies are all of
+      Ω — and Ω had a cell containing a full Petersen pair for EVERY SAMPLED rotation (r = 0.31, efree2.py; sampled X-free counts
+      ≥ 3.1 at r ≥ 1/3). Sampling does not prove that every rotation fails on Ω.
+   c. Footprint certification (use which regions X meets and avoids): rounding to regions of size ε moves distances by at most 2ε;
+      2ε < η preserves a margin η, so with the sampled room η ≈ 0.04–0.08 one needs ε ≈ 0.02 — roughly 10⁶ regions and a SAT /
+      portfolio problem over compatible footprints (estimate, not a lower bound; for scale, the 2,204-point separation certificate
+      took hours of kissat).
+   d. Finite portfolio: on a COMPACT family such as G([0.301, 0.365]) (or the closure of the admissible sets), PCF ⟺ there is a
+      finite set F of rotations such that every member is split by some Q ∈ F (PROVED: {X : d_Q(X) < 1} is open by L14;
+      compactness). Certifying F means showing that no admissible set (contacts and radius variable too) holds |F| mutually
+      compatible captured unit pairs. The CEGAR-built families of ≤ 11 fans tested were blocked by explicit sets; that does not
+      rule out a different small portfolio.
+4. What would settle it: an analytic global capacity inequality for the unit-chord family of a diameter-1 set (ub's missing lemma;
+   e.g. E₁ < 1, or the second-order form P3 of §8, on the window), or a structural classification of maximal admissible sets.
+   Recommendation: stop crux3 compute on PCF (no run changes this decision); reopen on a candidate capacity inequality to test or a
+   candidate blocking construction with E₁ ≥ 1.
 
 ## 1. Rule and reduction (PROVED)
 Rule CF0₄: put the regular simplex fan at the circumcentre of X and choose its rotation Q for X. Let d_Q(X) be the largest distance
@@ -90,7 +130,8 @@ On the certified band-0.97 point set (2,200 exact points; no fixed rule has marg
 admissible subset is split by one of 300 explicit rational fans into parts of diameter < 0.96 (sepcert.py: exact integer geometry,
 closed cones; kissat UNSAT + drat-trim VERIFIED; independent sepcheck.py in Fractions: regenerated CNF sha256 match + drat-trim
 VERIFIED). Scope: admissible subsets of that finite point set only. At t = 95/100 (seed 101, 300 fans): kissat rc 20 and drat-trim
-s VERIFIED (CNF sha256 67b10768…); the independent sepcheck.py re-run is pending.
+s VERIFIED (CNF sha256 67b10768…), independent sepcheck.py VERIFIED (11:47 UTC) — CERTIFIED: margin > 5 % on every admissible subset
+of the pool that caps fixed rules below 3.001 %.
 REG.md has the crux4 details.
 
 ## 5. Not pursued further

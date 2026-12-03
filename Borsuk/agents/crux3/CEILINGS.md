@@ -33,7 +33,7 @@ Set-dependent rules at crux4 (REG.md; numerical): CF0₄ (central fan, rotation 
 adversary (certified 886-point obstruction: best fan 0.9205; any-rule ceiling there 9.94 %), versus < 3.001 % for every fixed rule —
 set-dependent rules are not bound by the band obstructions (those are families of two-point sets, not one admissible set).
 CERTIFIED separation (sepcert.py + independent sepcheck.py): every admissible subset of the band-0.97 point set is split by one of 300
-explicit rational fans into parts of diameter < 0.96 (finite statement about that pool; t = 0.95: sepcert VERIFIED, sepcheck pending).
+explicit rational fans into parts of diameter < 0.95 (finite statement about that pool; t = 0.96 and t = 0.95 both CERTIFIED by sepcert + independent sepcheck).
 All configurations (ROUTE.md §3, §7): exact split certificates at r = 3/10, 1/3 (regular, near-degenerate), 73/200 (short-edge) and
 on every union-bound adversary (margins 7.84–23.77 %); fan + local repair (RU / RUS) keeps ≈ 7 % margin on most rotations even on
 the certified obstructions (numerical).

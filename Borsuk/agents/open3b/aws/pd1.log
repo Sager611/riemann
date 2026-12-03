@@ -1,0 +1,3 @@
+start n 3, pool 30000, MODE ple, T 0.999
+STALL at n 3 (best score 0.62915)
+FINAL n 3: ple SAT; diameter 1.000000

@@ -53,7 +53,7 @@ margin ≥ 3.001 % on the six-point sets it spans) is not an obstacle for set-de
 fansat/sepcert find no admissible subset that defeats all of 300 random central fans at t = 0.95 (UNSAT): every admissible subset of
 the very point set that kills all fixed rules is split by one of 300 explicit fans with every part of diameter < 0.95 (margin > 5 %).
 Exact certificate (sepcert.py: integer geometry, rational fan directions, closed cones; kissat + drat-trim) and independent re-check
-(sepcheck.py: Fractions, regenerated CNF, sha256, drat-trim): t = 96/100 CERTIFIED (sha256 9dadcd31…, sepcheck VERIFIED 08:19 UTC); t = 95/100 sepcert VERIFIED (sha256 67b10768…), sepcheck pending. This is a finite statement about one point set
+(sepcheck.py: Fractions, regenerated CNF, sha256, drat-trim): t = 96/100 CERTIFIED (sha256 9dadcd31…, sepcheck VERIFIED 08:19 UTC); t = 95/100 CERTIFIED (sha256 67b10768…, sepcheck VERIFIED 11:47 UTC). This is a finite statement about one point set
 (the pool), not a uniform margin; it shows that the fixed-rule ceiling is not a ceiling for set-dependent rules.
 
 ## 3. Proof obligations and what is ruled out

@@ -1,0 +1,1 @@
+THICK=1/20 $PY Borsuk/agents/open3b/cert_u1p_row.py 0.25 998001/1000000 302/1000 303/1000 20000

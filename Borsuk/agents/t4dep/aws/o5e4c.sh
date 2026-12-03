@@ -1,0 +1,1 @@
+mkdir -p Borsuk/agents/t4dep/aws/o5e4c; E4_RMIN=0.93 $PY Borsuk/agents/t4dep/o5/e4_smt.py Borsuk/agents/t4dep/.scratch/blk/agents/open5/kkm/certx_pow_nearreg0333.json 97 100 400 2 3000 Borsuk/agents/t4dep/aws/o5e4c/nr0333_thin > Borsuk/agents/t4dep/aws/o5e4c/nr0333_thin.out 2>&1; echo ALLDONE

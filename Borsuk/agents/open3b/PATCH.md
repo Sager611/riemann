@@ -334,3 +334,72 @@ r ∈ [0.309, 1/3] CERTIFIED (outer 79 + 51 + 35 + 17 + 7 + 1 boxes); [0.301, 0.
 2R² + 2Rβ = 0.9553 — pole at u = 0 against a crown-type point; the "largest closed upper bound" printed by cert_u12 is not the maximum.)
 Single-configuration certificates U1P(0.28) also at eq r 0.31 / 0.33 and iso r 0.315 (125.9°/108.2°), 0.305 (129.7°/100.6°),
 0.3015 (131°/98°).
+
+### §10 Patch LIST extension PLE (review 1113 START 1, 2026-12-03 11:22 UTC)
+**Statement PLE(β, T).**  Admissible X at squared circumradius r ∈ [0.301, 1/3] (three contacts).  Exterior E = contacts ∪
+{non-contacts with |b| <= β}, frozen with the W-Voronoi colouring (contacts their own index; ties: smallest index).  Patch
+P = {non-contacts with |b| > β}.  List L(x) = {0, …, 4} minus every colour of an exterior z with |x − z| >= T (conservative: this
+also covers the convention "> T").  PLE: G_T[P] has a proper L-colouring.  (PLE ⇒ a proper 5-colouring of G_T(X), so PLE(β, 0.999)
+for all finite admissible X ⇒ Open3 on the row with T = 0.999.)
+**Exact tests (ple_exact.py, Q(√3) arithmetic, T² = 0.998001):**
+| set | β | exterior | patch | lists | result |
+|---|---|---|---|---|---|
+| C15* | 1/4 | 3 contacts (proper) | 3 poles + 9 crowns | all {0..4} | list-colourable |
+| C15* | 1/√12, 0.29, 0.35 | contacts + crowns (proper) | 3 poles | {3, 4} each | **NOT list-colourable** |
+| 435 set | 1/4, 1/5, 1/10 | all 435 points, Voronoi colouring proper | empty (max |b| = 0.0627) | — | extends (trivially) |
+| 435 set | 0 | contacts | 432 points | sizes 3–4 | list-colourable |
+C15* minimal obstruction (β >= 1/√12): the three poles, lists {3, 4}, pairwise distance 1 (a triangle); pole k loses 0, 1, 2 to the
+crowns (0,k), (1,k), (2,k) at distance exactly 1.  With C15*(T) (§1: crowns at height t* = (√3/2)(T² − 2/3) = 0.28694, admissible) the
+same obstruction holds for every β ∈ (t*, 1/√12].  **Label: FAMILY member PLE(β), β > t*, fails (exact obstruction).**
+**Certified list facts for β = 1/4, T = 0.999:**
+(L1) {3, 4} ⊆ L(x) — the exterior uses colours 0–2 only.
+(L2) vor(x) ∈ L(x) — U1P(0.25): no point of Ω₃(r) is 0.999-far from an exterior point of its own closed Voronoi part.  CERTIFIED for
+every r ∈ [0.301, 1/3] and every admissible contact triangle (cert_u1p_row.py, ten slices, directed endpoints; **directed-endpoint
+audit: reviewer SOUND**, 2026-12-03 11:22 UTC); at r = 1/3 also U1P(0.28).
+(L3) at r = 1/3, patch edges join b-angles more than 90° apart — U2(0.25), CERTIFIED (4,301,143 boxes).  Not certified on the row
+(numerically U2(0.25) fails for some r < 1/3 triangles).
+So |L(x)| >= 3 with L(x) ⊇ {vor(x), 3, 4}; V2 (§9) is PLE with the smaller lists {vor(x), 3, 4} (label: stronger CANDIDATE).
+**Status of PLE(1/4, 0.999): CANDIDATE, unproved.**  List-colourable on all 49 float test sets (lx_ext.py, β = 0.22–0.28) and on
+6 pe_adv adversary runs (no obstruction observed); margin on the hardest sets ≈ 0.90 (V2 margin = free margin, §9), far below 0.999.
+**Why no proof yet:** with only (L1)–(L3) the statement is false combinatorially — dense patches on the b-circle with all three
+parts present cannot be coloured from {vor, 3, 4} (3 and 4 each fit in a 90° arc, each part keeps < 120°).  Admissibility (diameter
+<= 1) must exclude such patches; no lemma doing so is proved.
+**Prediction P-PLE (2026-12-03 11:24 UTC, before the runs):** the pool-based CEGAR ple_dcegar.py (cex4 dcegar adapted: kill point = admissible z
+that is T-far from some point of every colour it may take; exterior z only its Voronoi colour) STALLS without an obstruction to
+PLE(1/4, 0.999) on 5 runs (starts: none, C15*, blk48, cwadv_s15, peadv_s6; up to 400 points), and in V2 mode at T = 0.91 / 0.92
+(above the free record 0.9036) it stalls too (V2 margin stays below 0.91 on the grown sets).  **Stop trigger:** PLE UNSAT at 0.999 →
+exact recheck (ple_exact-style), minimise, report as exact obstruction to the CANDIDATE PLE(1/4); V2 UNSAT at 0.91 → free 5-colouring
+check at 0.91 (if UNSAT too: new record for Open3 at 1/3 → exact certification at once).
+**P-PLE first round (2026-12-03 11:30 UTC):** PLE(1/4, 0.999) mode: from contacts only no kill point (score 0.63); from C15* stall at n 20 (best
+kill score 0.976), blk48 stall at n 102 (0.982), peadv_s6 stall at n 228 (0.994); from cwadv_s15 the run reached the 400-point cap
+with PLE still SAT (kill points kept existing, recolouring absorbed each) — to be continued.  V2 mode at T = 0.91 reported UNSAT at
+n 81 / 89 (from tstar_r333 / cb_r333_f): **stop trigger checked — artefact of Voronoi ties**: 8 / 13 added points lie within 1e-6
+of a cell boundary (SLSQP drives them there) and float argmin broke the ties badly; with closed-cell lists (a tie point may take
+either part's colour) V2 is SAT at 0.91 on both, and the free 5-colouring margins stay 0.90279 / 0.90357 (no record).
+Fix: candidates must be 1e-6 inside a cell; existing tie points get closed-cell lists in V2 mode.  Rerun below.
+**Local structure of the patch graph (2026-12-03 11:33 UTC; from U2(0.25), CERTIFIED at r = 1/3):** for every patch vertex x with b-angle φ,
+all its G_0.999[P]-neighbours lie in the open semicircle (φ + 90°, φ + 270°), which splits at φ + 180° into two arcs of width 90°,
+each independent (U2).  Hence **every neighbourhood in G_0.999[P] is bipartite** (no odd wheels; triangles only with all three
+b-angles pairwise > 90°).  Small consequence (PROVED): G_0.999 is K4-free in Ω₃ (four points pairwise >= s need radius >= s√(3/8) > R), every K4-free graph on
+<= 5 vertices is 3-choosable (the only one of minimum degree 3 is W4 = K1 + C4: colour the centre, the rim C4 is 2-choosable), so with
+|L| >= 3 an obstruction to PLE needs >= 6 patch points; the 6-vertex candidate W5 = K1 + C5 is excluded by local bipartiteness.
+**Data on lists (β = 1/4):** points with |L| = 3 (both other contact colours deleted) are rare (0–58 per set) and lie on the rim
+of the patch region (|u| 0.39–0.52, |b| 0.25–0.40); among them no same-part 0.999-edge occurs on any test set.
+**P-PLE second round (2026-12-03 11:37 UTC) — V2 mode, ties fixed (candidates 1e-6 inside a cell): V2 UNSAT at T = 0.91 / 0.91 / 0.905**
+(pv5/pv6/pv7, n 74 / 90 / 70, from tstar_r333 / cb_r333_f), while the free 5-colouring margins stay 0.90279 / 0.90357 / 0.90279
+(no record).  Mechanism: 5–9 added points sit exactly 1e-6 inside the "wrong" Voronoi cell; letting points within 2e-6 of a
+boundary use either neighbouring cell makes V2 SAT on all three (tolerances 2e-6, 1e-4, 1e-2).  So **the rigid Voronoi frame costs
+margin: candidate V2 at T = 0.91 is refuted (float; no exact certificate made — it is not the claimed T)**, and the failure mode is
+boundary points, not patch geometry.  Relevant fix for any frame-based extension: thickened cells (points within δ of a boundary
+may take either part's colour; U1P has room: its maximum at β = 1/4 is 0.9553 < 0.998).
+PLE at 0.999 (pd6/pd8) keeps finding kill points (scores 0.9994–1.0000) and stays SAT at n 720 / 580; pd7 stalled at n 63.
+**Thick cells (2026-12-03 11:46 UTC):** U1P(0.25) also holds when x lies in the δ-THICKENED cell (|u − p_k|² <= |u − p_j|² + δ, δ = 1/20) and z in
+the closed cell: CERTIFIED at r = 1/3 (cert_u12.py THICK=1/20, 4,483 boxes; also δ = 1/100) and r ∈ [1/3, 1/3] by cert_u1p_row.py
+(12,969 inner boxes); row slices running (ctk1–6).  So **(L2′) L(x) ⊇ {k : x in the 1/20-thickened cell k} ∪ {3, 4}**: patch points near
+a cell boundary keep both neighbouring contact colours — the boundary mechanism that refutes V2 at 0.91 cannot delete them in PLE.
+V2 adversary at T = 0.95 / 0.97 / 0.999 (pv9–pv12): stalls, V2 SAT (the boundary mechanism needs T <= ≈ 0.91 here).
+**pd6/pd8 outcome (2026-12-03 11:58 UTC):** both reached the 1,500-point cap with PLE SAT, but the growth was degenerate: 1,431 / 1,439 points have a
+partner within 1e-3 (exact duplicates present) — the SLSQP polish kept returning the same constrained optimum.  Read as: no
+obstruction observed, NOT as evidence of hardness.  Fix: candidates within 1e-3 of an existing point are rejected; rerun pe1–pe6
+(starts: cex4 row sets cb_r030eq, cb_r032iso, iso_r032 at r = 0.30–0.32, and cwadv_s15, cwadv_s1, cb_r333_f at 1/3).
+Row PLE runs before the fix: cb_r030iso stalled at n 50; others killed for the rerun.

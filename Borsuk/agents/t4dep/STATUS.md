@@ -1,5 +1,9 @@
 WORKING
-2026-12-03 10:56 UTC (date -u)
+2026-12-03 11:30 UTC (date -u)
+ORCHESTRATOR 1113 (START 2): NEW RULE for Open5 — partition a SEPARATOR of the near-diameter graph, then extend component
+colourings subject to boundary lists (list-colouring extension); demand a lemma using five-contact geometry that survives the Petersen
+and KKM blockers (R086, R091–R092) as admission tests; no aligned fans, no threshold tuning (T fixed: T = 1 − η, η = 0.01, and T = 1
+for exact unit-pair sets). Fan/landscape runs (E4b, E7, rechecks, A8 admission) killed 11:29 and parked with their last values.
 ORCHESTRATOR 0813 (START 2 + STOP 2): Open4 band banked (R092); contact-dependent CEGAR stopped (AWS jobs killed 08:31).
 NEW SCOPE: Open5 bulk (five contacts, 0.301 < r < r_B, outside SNAP strips): set-dependent colouring not tied to an aligned fan;
 exact blockers of R086/R091/R092 as admission tests. Work in Borsuk/agents/t4dep/o5/.

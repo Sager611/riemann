@@ -1,0 +1,4 @@
+start n 99, pool 30000, MODE v2, T 0.95
+n 100, pool 30000, last score 0.95092, 0s
+STALL at n 101 (best score 0.92965)
+FINAL n 101: v2 SAT; diameter 1.000000

@@ -52,3 +52,7 @@
 {"round": 51, "fam": 52, "witness_pts": 10, "new_pts": 0, "used": 86, "sec": 1605}
 {"round": 52, "fam": 53, "witness_pts": 10, "new_pts": 2, "used": 88, "sec": 1908}
 {"round": 53, "fam": 54, "witness_pts": 10, "new_pts": 1, "used": 89, "sec": 1912}
+{"round": 54, "fam": 55, "witness_pts": 10, "new_pts": 2, "used": 91, "sec": 2136}
+{"round": 55, "fam": 56, "witness_pts": 10, "new_pts": 1, "used": 92, "sec": 2138}
+{"round": 56, "fam": 57, "witness_pts": 10, "new_pts": 0, "used": 92, "sec": 2139}
+{"round": 57, "fam": 58, "witness_pts": 10, "new_pts": 0, "used": 92, "sec": 2140}

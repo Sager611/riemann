@@ -1,3 +1,6 @@
 {"conf": "certx_pow_fr031.json", "m": 9, "batch": 0, "tau_batch": 0.958227, "tau_best": 0.958227, "sec": 919}
 {"conf": "certx_pow_fr031.json", "m": 9, "batch": 1, "tau_batch": 0.962713, "tau_best": 0.962713, "sec": 1605}
 {"conf": "certx_pow_fr031.json", "m": 9, "batch": 2, "tau_batch": 0.959524, "tau_best": 0.962713, "sec": 2192}
+{"conf": "certx_pow_fr031.json", "m": 9, "batch": 3, "tau_batch": 0.959103, "tau_best": 0.962713, "sec": 3011}
+{"conf": "certx_pow_fr031.json", "m": 9, "batch": 4, "tau_batch": 0.957391, "tau_best": 0.962713, "sec": 3555}
+{"conf": "certx_pow_fr031.json", "m": 9, "batch": 5, "tau_batch": 0.962229, "tau_best": 0.962713, "sec": 4098}

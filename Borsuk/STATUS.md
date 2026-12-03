@@ -1,6 +1,6 @@
 WORKING
-UTC: 2026-12-03 11:15
-Node: n = 4 rows (LEDGER; Lean ⟺ Open3 ∧ Open4(0.365) ∧ Open5(3/8)): Open3 — open3b (patch-extension lemma); Open4 — crux3 alone (regular → general configurations); Open5 — t4dep (set-dependent colouring, blocker admission tests); n = 8 — crit8c (independent graph-first nominee).
+UTC: 2026-12-03 11:59
+Node: n = 4 rows (LEDGER; Lean ⟺ Open3 ∧ Open4(0.365) ∧ Open5(3/8)): Open3 — open3b (list-colouring patch extension); Open5 — t4dep (separator + list extension); all rows via PCF — cap2 (global capacity inequality); n = 8 — crit8c (realise H3a).
 Last round: R092 (Lean Borsuk4 ⟺ Open3 ∧ Open4(0.365) ∧ Open5(3/8); aligned fan refuted on R₅)
 Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, crux3, t4dep, crit8c. Orchestrator: integrate; review every 4 h via todo reminder (next 12:13 UTC); commits via .scratch/commit.sh; AWS box borsuk-n8 for agent jobs.
 
@@ -85,3 +85,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3
 - 2026-12-03 06:28 R092 integrated: t4dep's Lean T4Rule(0.365) and route borsuk4_iff_open_365; open5b refuted the aligned fan + per-K apex on [0.345, 0.3705].
 - 2026-12-03 08:16 Review reviews/2026-12-03_0813.md adopted: open3b keeps the patch-extension lemma (explicit T, row argument); t4dep moved to Open5 (set-dependent colouring, admission tests on exact blockers; its Open4 contact-dependent CEGAR stopped); crux3 alone on Open4 (route regular → general); new independent n = 8 scout crit8c (non-blow-up 10-critical nominee, realisation numerics first). open5b DONE (closed; aligned fan refuted, Theorems EQ+, ATLAS2). LEDGER owners fixed.
 - 2026-12-03 11:15 Review reviews/2026-12-03_1113.md adopted: open3b → list-colouring patch extension at T = 0.999 (exterior frozen; tests on C15* and the 435-point set; endpoint audit before row claims); crux3 → prove or falsify PCF (unblocked rotation) for general four-contact sets; t4dep → separator + list-extension rule for Open5, admission-tested on Petersen/KKM blockers; crit8c → realise H3a (α ≤ 3 certificate, K7 anchored, rank ≤ 8 Gram) or exact infeasible subsystem. No fifth agent. Rounds only when an obligation or decision changes.
+- 2026-12-03 11:59 crux3 DONE (closed): PCF reduction proved (L14, L14′; PCF ⟺ finite rotation portfolio; blocking sets need E₁ ≥ 1), PCF open on (0.302+ε, 0.365), no blocking set found (53 exact sets E₁ ≤ 0.699). Its slot → cap2 on the one missing lemma (global capacity inequality / P3), which must name the barrier hypothesis it changes (parked-trigger discipline).

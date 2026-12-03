@@ -9,3 +9,4 @@
 {"src": "certx_pow_nearreg0333.json", "target": "cert_al_m3b.json", "r": 0.32112, "m": 8, "tau": 0.988077, "tau_aligned_alone": 1.0, "sec": 627}
 {"src": "certx_pow_nearreg0333.json", "target": "cert_al_m3c.json", "r": 0.331913, "m": 8, "tau": 0.986899, "tau_aligned_alone": 0.999953, "sec": 602}
 {"src": "certx_pow_nearreg0333.json", "target": "cert_al_p1.json", "r": 0.30988, "m": 8, "tau": 0.960711, "tau_aligned_alone": 1.0, "sec": 602}
+{"src": "certx_pow_nearreg0333.json", "target": "cert_al_p2.json", "r": 0.312525, "m": 8, "tau": 0.973568, "tau_aligned_alone": 1.0, "sec": 735}
