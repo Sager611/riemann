@@ -1,5 +1,6 @@
 WORKING
-2026-12-03 11:58 UTC (date -u)
+2026-12-03 12:44 UTC (date -u)
+ONE-PAGE SUMMARY: Borsuk/agents/open3b/PLE.md.
 TASK NOW (review 2026-12-03_1113 START 1): patch EXTENSION at T = 0.999 — freeze the exterior colouring, delete from each patch list
 every colour of an exterior neighbour at distance > T, prove list-colourability or give an exact admissible obstruction; C15* and the
 435 set first; directed-endpoint audit before row claims; label what fails.  State (2026-12-03 11:33 UTC; PATCH.md §10):
@@ -21,9 +22,26 @@ every colour of an exterior neighbour at distance > T, prove list-colourability 
   free margins unchanged 0.9028/0.9036 — no record); V2 survives at 0.95/0.97/0.999.  (L2′) CERTIFIED at 1/3: lists also keep the colour
   of a 1/20-thickened neighbouring cell, so that boundary mechanism cannot act on PLE.  PLE(1/4, 0.999) pool CEGAR: stalls (20–228
   pts) or keeps finding kill points with PLE still SAT (pd6 n 1180, pd8 n 1130, cap 1500).
-- pd6/pd8 hit the 1,500-point cap with PLE SAT but grew by near-duplicates (artefact; fixed: candidates >= 1e-3 from S).
-Running: AWS pe1–pe6 (PLE CEGAR at 0.999, dedup fix; 3 row starts r 0.30–0.32, 3 at 1/3), ctk1/3/4/6 (thick-cell U1P on the row;
-ctk2, ctk5 CERTIFIED).  Prediction P-PLE stands: all stall or cap with PLE SAT.
+- PLE pool CEGAR (dedup-fixed, pe1–pe6, row and 1/3 starts): all STALL with PLE SAT (P-PLE holds; no obstruction observed).
+- Goal review 12:07: INCOMPLETE (gap 1: proof of the extension; gap 2: exact obstruction).  Candidate admissibility lemmas R3, R4 for
+  a proof: both REFUTED (float configurations).  Abstract angle-only obstructions exist (15 points) but are unrealisable by a wide
+  margin (best slack −0.072): the angle facts are far too weak; real geometry has large room.
+- Constructive extension (PATCH §10b): plain greedy by decreasing |b| (RULE G) succeeds on all 17 test sets with no repair, but its
+  10-point failure witness is realisable and RULE G fails on 48 of 80 witness sets (refuted, float); Kempe-greedy (one Kempe swap
+  per stuck point) succeeds on all 80 and on 8 adversary runs (P-KG predicted a failure — it did not happen).
+- (L2′) thick-cell lists CERTIFIED on the whole row (U1P(0.25) with δ = 1/20 for the patch point; reviewer SOUND).
+- Kempe-greedy also succeeds on all big sets (densestar 5 swaps, stars3 up to 6, others 0–2): constructive CANDIDATE, never failed.
+- One-pass greedy variants all have realisable bounded failure witnesses (G, G′ refuted, float) — no local-witness proof along this
+  line.  Candidate KS (a stuck point always has a working swap among (own,3), (own,4), (3,4)): adversary reached ONE working swap
+  ((own,3), chain 8) and could not block it; targeted linking moves infeasible on that set.  No failure observed.
+Suggested NOGO lines (2026-12-03 12:31 UTC): "Frozen W-Voronoi exterior + patch {|b| > β} at r = 1/3: the list extension fails for every β > t* =
+(√3/2)(T² − 2/3) (exact: C15*, C15*(T)) — open3b/PATCH.md §10"; "One-pass greedy patch extension (decreasing |b|, own > 3 > 4):
+its failure witness is realisable (10 points; fails on 48 of 80 witness sets, float) — open3b/PATCH.md §10b".
+Suggested LEDGER line: "open3b: list extension PLE(1/4, 0.999) at the crux — lists ⊇ {own Voronoi colour (1/20-thick cells), 3, 4}
+CERTIFIED on the whole row (directed endpoints, reviewer SOUND); exact tests C15*/435; candidate, no obstruction observed; Kempe-greedy
+never failed; trust: interval certificates + reviewer; reopening trigger: a separating-Kempe-pair lemma or a global capacity
+inequality (cap2)".
+Running: nothing.
 NEXT: (1) adversary outcomes; (2) a covering lemma for the rotation choice is the missing proof step — no candidate lemma yet.
 singular-set reduction (SR/FS, normal4 NM/NFR, FPN*/FF*); decision of review 0012: can compatible normal cones forbid every β of NC(β)?
   ANSWER (one page: NC_BARRIER.md): YES (PROVED, CAP60; and CERTIFIED by a transversal forbidden-arc certificate covering every anchored frame, every cap

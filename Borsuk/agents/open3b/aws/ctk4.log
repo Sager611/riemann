@@ -1,1 +1,5 @@
 outer 100, stack 5, inner boxes 1733429
+outer 150, stack 7, inner boxes 2510758
+outer 250, stack 5, inner boxes 3617317
+outer 300, stack 5, inner boxes 4130284
+U1P row (THICK 1/20, beta 0.25, T^2 998001/1000000, r in [305/1000, 313/1000]): outer boxes 395 (invalid skipped 31), inner boxes 5490444; CERTIFIED

@@ -12,7 +12,11 @@ from pysat.solvers import Cadical153
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import blockers
 NAME, T, NP, ROUNDS, seed, OUT = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
-B = next(b for b in blockers.load_all() if b['name'] == NAME); P = B['Xf'][:5]; r = B['rf']; R = np.sqrt(r); rng = np.random.default_rng(seed)
+if NAME.endswith('.json'):
+    J = json.load(open(NAME)); P = np.array(J['P'], float); r = float(J['r'])
+else:
+    B = next(b for b in blockers.load_all() if b['name'] == NAME); P = B['Xf'][:5]; r = B['rf']
+R = np.sqrt(r); rng = np.random.default_rng(seed)
 TOL = 1e-9
 
 
@@ -46,7 +50,19 @@ for F in TY:
     pts += typed(F, max(2, int(NP * (1 - FRAC) / len(TY))))
 U = np.vstack([P, np.array(pts)]); n = len(U)
 D = np.sqrt(((U[:, None] - U[None]) ** 2).sum(2)); far = D >= T - TOL; np.fill_diagonal(far, False); inc = D > 1 + TOL
-L = [[u] if u < 5 else [a for a in range(5) if not far[u, a]] for u in range(n)]
+KNEAR = int(os.environ.get('SC_KNEAR', '5'))     # SEP-k: lists restricted to the k nearest contacts (k = 2: a 2-SAT rule)
+MERGE = float(os.environ.get('SC_MERGE', '0'))   # SEP-1c: contacts closer than MERGE share one anchored colour; unused colours are free
+NEARO = np.argsort(D[:, :5], 1)
+cl = list(range(5))
+for a in range(5):
+    for b in range(a):
+        if D[a, b] < MERGE: cl[a] = cl[b]; break
+clusters = sorted(set(cl)); colof = {c: i for i, c in enumerate(clusters)}; FREE = list(range(len(clusters), 5))
+if MERGE > 0:
+    L = [[colof[cl[u]]] if u < 5 else FREE + [colof[c] for c in clusters if not any(far[u, a] for a in range(5) if cl[a] == c)] for u in range(n)]
+    print('SEP-1c clusters', [[a for a in range(5) if cl[a] == c] for c in clusters], 'free colours', FREE, flush=True)
+else:
+    L = [[u] if u < 5 else [a for a in range(5) if not far[u, a] and a in NEARO[u, :KNEAR].tolist()] for u in range(n)]
 FP = [(int(a), int(b)) for a, b in zip(*np.nonzero(np.triu(far, 1)))]
 print('pool', n, 'far pairs', len(FP), 'incompatible pairs', int(inc.sum() // 2), 'list sizes', np.bincount([len(L[u]) for u in range(5, n)], minlength=6).tolist(), flush=True)
 xv = lambda u: u + 1; yid = {p: n + 1 + i for i, p in enumerate(FP)}
@@ -93,7 +109,15 @@ for rd in range(ROUNDS):
     m = set(v for v in M.get_model() if v > 0); X = [u for u in range(n) if xv(u) in m]
     col = slave(X)
     if col is None:
-        rec = {'round': rd, 'stored': nst, 'n_X': len(X), 'note': 'COUNTEREXAMPLE: SEP-1 cannot colour X', 'sec': round(time.time() - t0)}
+        # is X 5-colourable at all (unrestricted, no contact precolouring)?
+        s2 = Cadical153(); Xs = set(X); vv = lambda u, c: 5 * u + c + 1
+        for u in X: s2.add_clause([vv(u, c) for c in range(5)])
+        for a, b in FP:
+            if a in Xs and b in Xs:
+                for c in range(5): s2.add_clause([-vv(a, c), -vv(b, c)])
+        colok = s2.solve(); s2.delete()
+        rec = {'round': rd, 'stored': nst, 'n_X': len(X), 'note': 'COUNTEREXAMPLE: SEP-%d cannot colour X' % KNEAR, 'X_5colourable_unrestricted': colok,
+               'sec': round(time.time() - t0)}
         print(json.dumps(rec), flush=True); log.write(json.dumps(rec) + '\n'); np.save(OUT + '_cex.npy', U[X]); break
     c = extend(col); mono = [yid[p] for p in FP if c[p[0]] == c[p[1]]]
     M.add_clause(mono); nst += 1

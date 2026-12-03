@@ -1,0 +1,23 @@
+SEP-1c clusters [[0], [1], [2], [3], [4]] free colours []
+pool 1246 far pairs 167948 incompatible pairs 80069 list sizes [0, 0, 243, 577, 312, 109]
+{"round": 0, "stored": 1, "n_X": 5, "mono_pairs": 188, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 519, "mono_pairs": 179, "sec": 2}
+{"round": 40, "stored": 41, "n_X": 270, "mono_pairs": 243, "sec": 4}
+{"round": 60, "stored": 61, "n_X": 203, "mono_pairs": 250, "sec": 6}
+{"round": 80, "stored": 81, "n_X": 211, "mono_pairs": 163, "sec": 8}
+{"round": 100, "stored": 101, "n_X": 152, "mono_pairs": 235, "sec": 9}
+{"round": 120, "stored": 121, "n_X": 159, "mono_pairs": 414, "sec": 11}
+{"round": 140, "stored": 141, "n_X": 145, "mono_pairs": 474, "sec": 13}
+{"round": 160, "stored": 161, "n_X": 155, "mono_pairs": 288, "sec": 15}
+{"round": 180, "stored": 181, "n_X": 146, "mono_pairs": 820, "sec": 17}
+{"round": 200, "stored": 201, "n_X": 161, "mono_pairs": 679, "sec": 19}
+{"round": 220, "stored": 221, "n_X": 131, "mono_pairs": 288, "sec": 21}
+{"round": 240, "stored": 241, "n_X": 151, "mono_pairs": 227, "sec": 23}
+{"round": 260, "stored": 261, "n_X": 112, "mono_pairs": 950, "sec": 25}
+{"round": 280, "stored": 281, "n_X": 109, "mono_pairs": 73, "sec": 27}
+{"round": 300, "stored": 301, "n_X": 107, "mono_pairs": 153, "sec": 29}
+{"round": 320, "stored": 321, "n_X": 128, "mono_pairs": 163, "sec": 31}
+{"round": 340, "stored": 341, "n_X": 64, "mono_pairs": 1955, "sec": 33}
+{"round": 360, "stored": 361, "n_X": 63, "mono_pairs": 873, "sec": 35}
+{"round": 380, "stored": 381, "n_X": 69, "mono_pairs": 211, "sec": 37}
+{"round": 400, "stored": 401, "n_X": 67, "mono_pairs": 364, "sec": 40}

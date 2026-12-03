@@ -1,0 +1,31 @@
+start n 13: fail False, swaps 1, tight 1
+it 0: n 14, fail False, swaps 1, tight 1, 0s
+it 5: n 19, fail False, swaps 1, tight 2, 2s
+it 10: n 24, fail False, swaps 1, tight 3, 4s
+it 15: n 29, fail False, swaps 1, tight 4, 5s
+it 20: n 34, fail False, swaps 1, tight 5, 7s
+it 25: n 39, fail False, swaps 1, tight 6, 9s
+it 30: n 44, fail False, swaps 1, tight 8, 10s
+it 35: n 49, fail False, swaps 1, tight 9, 12s
+it 40: n 54, fail False, swaps 1, tight 10, 13s
+it 45: n 59, fail False, swaps 1, tight 12, 15s
+it 50: n 64, fail False, swaps 1, tight 13, 17s
+it 55: n 69, fail False, swaps 1, tight 13, 18s
+it 60: n 74, fail False, swaps 1, tight 16, 20s
+it 65: n 79, fail False, swaps 1, tight 16, 21s
+it 70: n 84, fail False, swaps 1, tight 20, 23s
+it 75: n 89, fail False, swaps 1, tight 22, 25s
+it 80: n 94, fail False, swaps 1, tight 22, 26s
+it 85: n 99, fail False, swaps 1, tight 23, 28s
+it 90: n 104, fail False, swaps 1, tight 25, 30s
+it 95: n 109, fail False, swaps 1, tight 26, 32s
+it 100: n 114, fail False, swaps 1, tight 26, 34s
+it 105: n 119, fail False, swaps 1, tight 28, 36s
+it 110: n 124, fail False, swaps 1, tight 29, 38s
+it 115: n 129, fail False, swaps 1, tight 30, 40s
+it 120: n 134, fail False, swaps 1, tight 31, 42s
+it 125: n 139, fail False, swaps 1, tight 31, 43s
+it 130: n 144, fail False, swaps 1, tight 32, 46s
+it 135: n 149, fail False, swaps 1, tight 32, 48s
+empty pool
+FINAL n 150: Kempe-greedy succeeds; diameter 1.000000

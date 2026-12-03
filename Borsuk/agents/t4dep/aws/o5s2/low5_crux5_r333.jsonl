@@ -1,0 +1,3 @@
+{"round": 0, "stored": 1, "n_X": 5, "mono_pairs": 2967, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 693, "mono_pairs": 3398, "sec": 4}
+{"round": 26, "stored": 26, "n_X": 560, "note": "COUNTEREXAMPLE: SEP-2 cannot colour X", "X_5colourable_unrestricted": true, "sec": 5}

@@ -113,5 +113,46 @@ sum_Q max(min_pairs (1 - s), 0)^2. 60 random + 60 simplex starts: all best = c3 
 section 4. Controls: 27 points in R^8 and 28 points in R^9: 0 (tripled simplex); d = 2, 3, 4, 5 at n = 3d + 4: c3.
 Evidence (numerical) for Yi's conjecture f4(E^8) = 27, i.e. no alpha = 3 counting counterexample in R^8.
 
-## 7. Compact bridge
+### AWS class-wide runs (code/fk2.py, 2 h each, 12 processes; predictions P5, P6 written before launch: both CONFIRMED)
+| run | starts | best | reading |
+|---|---|---|---|
+| 28 points, alpha <= 3, separation 0.15 (2 processes) | 41,143 | 0.7347939747 = c3 + 18 * 0.15^4 | the decagon collapse persists, repulsion paid |
+| 37 points, alpha <= 4 (every 5 with a unit pair), random (5) / simplex (3) starts | 1,723 | 0.83238 | no start below 0.80; quadrupled-simplex collapses (42 coincident pairs) |
+| 37 points, alpha <= 4, separation 0.15 (2) | 421 | 0.84923 | |
+No counterexample; the alpha = 4 counting class in R^8 also ends in collapsed basins.
+
+## 8. Realising H3a (orchestrator review 1113, START 3)
+Request: certify alpha <= 3 exactly; anchor a K7 as a unit regular simplex; seek a rank <= 8 PSD Gram realisation with unit
+edges and all distances <= 1 (no cosphericity), or an exact infeasible subsystem.
+- alpha(H3a) = 3: certified twice (section 3); 28 > 9 * 3 excludes nine colours.
+- K7-anchored search (code/anchored.py): K7 = {0,1,2,3,5,6,26} and K7 = {4,7,15,17,18,23,25} fixed at e_i/sqrt2 in R^8,
+  500 starts each: best 0.725681474733575 (= c3) both; medians 0.785, 0.787.
+- Rank-8 Gram search (code/ccp_rank.py): G >= 0 centred, D_uv = 1 on edges, <= 1 elsewhere, no sphere; convex-concave
+  minimisation of the tail tau(G) = sum_{i > 8} lambda_i(G) (SDP per step, Clarabel). 3 random + 4 optimum-started runs:
+  tau -> 1/2 every time; the limit is the R^9 collapse (nine triples and one singleton on a unit regular 9-simplex:
+  eigenvalues 3/2 x 8, 1/2). No rank-8 point found.
+- Edges only (no diameter bound, code/udg.py, udg_anal.py): H3a IS a unit-distance graph in R^8 (16 % of starts; none in
+  R^7: 0.373), but every solution found has 11-18 coincident pairs, 293-336 unit pairs, edge-Jacobian rank 187-188 (isolated)
+  and squared diameter 2.00-2.39: nowhere near diameter 1.
+- Virtual edge (code/maxdist.py, forced.py): for e = 01, 47, 1011, every realisation of H3a - e found (100 cold starts
+  each at target |x_u - x_w|^2 >= 0.01; continuation T = 0.05..1) has x_u = x_w exactly (best penalty = T^2, never below);
+  rigid_probe.py: all 76 exact realisations of H3a - 01 (200 starts) are 9-point unit simplices with class sizes 3^8 4;
+  with separation 0.1 none exists.
+- Rigid core (code/core_rigid.py): for v = 27, 0, 13, 4, 20 every exact realisation of H3a - v (47, 91, 95, 87, 94 found)
+  is a colouring collapse (tripled unit 8-simplex); deleting any second vertex (all 27 tried for v = 27) immediately admits
+  non-collapse realisations. In R^9, H3a itself has many non-collapse realisations (11-13 distinct points; code/colrigid.py,
+  img_r9.py); their images have alpha 2 or 3, and alpha <= 2 images are impossible in R^8 by Theorem A.
+Exact statements (fresh reviewer: Q SOUND; P SOUND after restricting the parenthetical to cliques of F):
+- Prop P. Every proper subgraph F of H3a is realisable in R^8 (map a 9-colouring onto a unit regular 8-simplex); if Q is a
+  clique of F, Q can be put on any prescribed unit regular 6-simplex. So no infeasible subsystem exists among subgraphs:
+  an exclusion of H3a must use all 202 edges (as Theorem C did for C7[K4]).
+- Prop Q. If for some v every realisation of H3a - v in R^8 is a colouring collapse, H3a has no realisation in R^8
+  (criticality puts all nine colours on N(v); the only point equidistant from the nine simplex vertices is the centre, at
+  distance 2/3).
+Open obligation (precise): rigidity R(v) "every diameter-1 realisation of H3a - v in R^8 is a colouring collapse" for one v.
+It is the extremal-uniqueness case of Yi's conjecture f4(E^d) = 3d + 3 (27 = 3 * 9 points, alpha <= 3) for one graph;
+numerically true for five v. Proving uniqueness of the tripled simplex for 4-diametral 3(d+1)-point configurations would
+close the whole alpha = 3 counting route in R^4..R^8 (any 3d + 4 configuration restricts to it).
+
+## 9. Compact bridge
 Not applicable: all claims are non-existence or screen statements for finite configurations (no splitting claim).

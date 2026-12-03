@@ -1,0 +1,3 @@
+{"round": 0, "stored": 1, "n_X": 5, "mono_pairs": 59, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 28, "mono_pairs": 36, "sec": 1}
+{"round": 31, "stored": 31, "note": "MASTER UNSAT: SEP-1 works on every admissible subset of the pool", "sec": 2}

@@ -1,0 +1,3 @@
+pool 2366 far pairs 663314 incompatible pairs 475998 list sizes [0, 807, 613, 389, 176, 376]
+{"round": 0, "stored": 1, "n_X": 5, "mono_pairs": 3914, "sec": 0}
+{"round": 13, "stored": 13, "n_X": 548, "note": "COUNTEREXAMPLE: SEP-5 cannot colour X", "X_5colourable_unrestricted": true, "sec": 5}

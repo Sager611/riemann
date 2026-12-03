@@ -1,5 +1,5 @@
 WORKING
-2026-12-03 11:30 UTC (date -u)
+2026-12-03 12:38 UTC (date -u)
 ORCHESTRATOR 1113 (START 2): NEW RULE for Open5 — partition a SEPARATOR of the near-diameter graph, then extend component
 colourings subject to boundary lists (list-colouring extension); demand a lemma using five-contact geometry that survives the Petersen
 and KKM blockers (R086, R091–R092) as admission tests; no aligned fans, no threshold tuning (T fixed: T = 1 − η, η = 0.01, and T = 1
@@ -7,6 +7,29 @@ for exact unit-pair sets). Fan/landscape runs (E4b, E7, rechecks, A8 admission) 
 ORCHESTRATOR 0813 (START 2 + STOP 2): Open4 band banked (R092); contact-dependent CEGAR stopped (AWS jobs killed 08:31).
 NEW SCOPE: Open5 bulk (five contacts, 0.301 < r < r_B, outside SNAP strips): set-dependent colouring not tied to an aligned fan;
 exact blockers of R086/R091/R092 as admission tests. Work in Borsuk/agents/t4dep/o5/.
+
+## Open5 — review 1113 rule: SEPARATOR + BOUNDARY-LIST EXTENSION (full account o5/SEP.md; reviewer 13:05: fixes applied)
+RULE SEP-1c: separator = the 5 contacts, PARTITIONED by proximity (contacts < 1/2 apart form one cluster); each cluster gets one anchored
+colour, leftover colours are free; every other point x gets the list {free colours} ∪ {anchored colours of clusters with no contact at
+distance >= T from x}; extend by list-colouring G_T(K) − contacts (set-dependent).  SEP-1 = five singleton clusters (p_a gets colour a):
+"K splits into five parts of near-diameter < T, part a containing p_a".  T = 0.99 fixed (0.97, 0.95 robustness checks only).
+Not a fan, no power-diagram/landscape representation required.  LEMMA SEP (conjecture, the proof target): SEP-1c colours every admissible
+K of R5 at T = 0.99.
+Prediction (named before running: a pool adversary finds an SEP-1 counterexample within 1 h) — held only for near-coincident contacts.
+RESULTS (numerical; SAT is exact on the float near-diameter graphs):
+ - Admission: SEP-1 and SEP-1c colour all 95 exact blockers at T = 0.99, 0.97, 0.95 and the Petersen set; SEP-1's value = unrestricted
+   COL on crux5_r333 0.902784, b0333_610 0.871968, ub_nr0333 0.812218 (lossless on the hardest known sets).
+ - Exists-forall pool CEGARs (SAT master over ALL admissible subsets of pools of 700–3500 points incl. points near-diametral to 2–4
+   contacts): SEP-1 colours every subset at 16 configurations at T = 0.99, 11 of 12 at T = 0.97, 8 of 9 at T = 0.95 (incl. random
+   non-light bulk configurations). Its two failures have NEAR-COINCIDENT contacts: light crux5 configuration (contacts 0.044 apart; T 0.97,
+   548 points, COL 0.735) and E6 (0.093 apart; T 0.95, 149 points, COL 0.563). SEP-1c colours both, all 95 blockers, and every pool subset
+   at the 9 close-contact configurations at T = 0.95 tested so far (E3–E6, AL-R5, ATLAS2, PowK drq); 10 random configurations RUNNING.
+ - Falsified simplifications: SEP-2 (2 nearest contacts: 2-SAT) and greedy GN (outer first, nearest free contact) fail on explicit float
+   sets; radius-1 patch repair (recolour only N(x)) failed once in 5,300 trials, radius 2 fixed it.
+ - Proved (o5/SEP.md): S0 lists never empty; S1 singleton-list points independent under an explicit inequality; S2 no near-diametral
+   K4 below r = 3T²/8 = 0.3675375; S3 minimal counterexample structure (Gallai forest); S4 finite witnesses only with a 2ε loss.
+ - DECISION: SEP-1c is the Open5 candidate of the separator/list route; Lemma SEP is the proof target. No computational certification
+   route (S4: ~1e8-point nets); a proof must handle global/radius-2 repairs or be topological.
 
 ## Open5 experiments (prediction / stop / decision named BEFORE running; details o5/OPEN5.md, reviewed 09:35: fixes applied)
 SHORT ANSWER SO FAR (methodological judgement, not a theorem): among tested rules with finite failure witnesses, single landscapes look

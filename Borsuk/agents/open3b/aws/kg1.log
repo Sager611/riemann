@@ -1,0 +1,5 @@
+start n 13: fail False, swaps 1, tight 1
+it 0: n 14, fail False, swaps 1, tight 1, 0s
+it 5: n 19, fail False, swaps 1, tight 2, 2s
+empty pool
+FINAL n 20: Kempe-greedy succeeds; diameter 1.000000

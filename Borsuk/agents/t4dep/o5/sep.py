@@ -38,7 +38,16 @@ def analyse(name, X, T):
     n = len(X); D = np.sqrt(np.maximum(((X[:, None] - X[None]) ** 2).sum(2), 0)); tol = 1e-9
     far = D >= T - tol; np.fill_diagonal(far, False)
     Fc = [sorted(int(a) for a in np.nonzero(far[x, :5])[0]) for x in range(n)]
-    L = [list(range(5)) if x < 5 else [a for a in range(5) if a not in Fc[x]] for x in range(n)]
+    MERGE = float(os.environ.get('SC_MERGE', '0'))
+    if MERGE > 0:      # SEP-1c: clusters of contacts closer than MERGE share an anchored colour; unused colours are free
+        cl = list(range(5))
+        for a in range(5):
+            for b in range(a):
+                if D[a, b] < MERGE: cl[a] = cl[b]; break
+        clusters = sorted(set(cl)); colof = {c: i for i, c in enumerate(clusters)}; FREE = list(range(len(clusters), 5))
+        L = [list(range(5)) if x < 5 else FREE + [colof[c] for c in clusters if not any(a in Fc[x] for a in range(5) if cl[a] == c)] for x in range(n)]
+    else:
+        L = [list(range(5)) if x < 5 else [a for a in range(5) if a not in Fc[x]] for x in range(n)]
     cc_far = [(a, b) for a in range(5) for b in range(a + 1, 5) if far[a, b]]
     E = [(int(a), int(b)) for a, b in zip(*np.nonzero(np.triu(far, 1))) if a >= 5 and b >= 5]
     comps = [c for c in components(n, E) if c[0] >= 5 or len(c) > 1]

@@ -1,0 +1,5 @@
+open3_starplus_r0333.json            patch  1644 order bdesc: SUCCESS Kempe swaps 0; monochromatic edges 0 | blocked-of-{own,3,4} hist {0: 1490, 1: 137, 2: 17}, max earlier patch nbrs 9, min free colours 1, own colour kept 1587/1644
+open3_star0_r0333.json               patch  1305 order bdesc: SUCCESS Kempe swaps 0; monochromatic edges 0 | blocked-of-{own,3,4} hist {0: 1259, 1: 43, 2: 3}, max earlier patch nbrs 8, min free colours 1, own colour kept 1286/1305
+open3_adv740_r0333.json              patch   602 order bdesc: SUCCESS Kempe swaps 0; monochromatic edges 0 | blocked-of-{own,3,4} hist {0: 485, 1: 99, 2: 18}, max earlier patch nbrs 36, min free colours 1, own colour kept 560/602
+open3_adv1281_r0333_T99999.json      patch  1049 order bdesc: SUCCESS Kempe swaps 0; monochromatic edges 0 | blocked-of-{own,3,4} hist {0: 843, 1: 180, 2: 26}, max earlier patch nbrs 61, min free colours 1, own colour kept 969/1049
+ubincr_r0.3333_T0.999_s206_ad2.npy   patch   759 order bdesc: SUCCESS Kempe swaps 0; monochromatic edges 0 | blocked-of-{own,3,4} hist {0: 436, 1: 253, 2: 70}, max earlier patch nbrs 74, min free colours 1, own colour kept 620/759

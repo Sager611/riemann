@@ -1,0 +1,15 @@
+{"round": 0, "stored": 1, "n_X": 5, "mono_pairs": 234, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 11, "mono_pairs": 104, "sec": 3}
+{"round": 40, "stored": 41, "n_X": 13, "mono_pairs": 155, "sec": 5}
+{"round": 60, "stored": 61, "n_X": 14, "mono_pairs": 112, "sec": 8}
+{"round": 80, "stored": 81, "n_X": 15, "mono_pairs": 137, "sec": 11}
+{"round": 100, "stored": 101, "n_X": 303, "mono_pairs": 3843, "sec": 14}
+{"round": 120, "stored": 121, "n_X": 239, "mono_pairs": 2776, "sec": 17}
+{"round": 140, "stored": 141, "n_X": 233, "mono_pairs": 2193, "sec": 21}
+{"round": 160, "stored": 161, "n_X": 230, "mono_pairs": 2867, "sec": 24}
+{"round": 180, "stored": 181, "n_X": 232, "mono_pairs": 570, "sec": 28}
+{"round": 200, "stored": 201, "n_X": 217, "mono_pairs": 2255, "sec": 31}
+{"round": 220, "stored": 221, "n_X": 159, "mono_pairs": 288, "sec": 35}
+{"round": 240, "stored": 241, "n_X": 147, "mono_pairs": 629, "sec": 38}
+{"round": 260, "stored": 261, "n_X": 157, "mono_pairs": 2149, "sec": 41}
+{"round": 280, "stored": 281, "n_X": 142, "mono_pairs": 2779, "sec": 45}

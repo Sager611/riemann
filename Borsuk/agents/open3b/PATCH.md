@@ -403,3 +403,64 @@ partner within 1e-3 (exact duplicates present) — the SLSQP polish kept returni
 obstruction observed, NOT as evidence of hardness.  Fix: candidates within 1e-3 of an existing point are rejected; rerun pe1–pe6
 (starts: cex4 row sets cb_r030eq, cb_r032iso, iso_r032 at r = 0.30–0.32, and cwadv_s15, cwadv_s1, cb_r333_f at 1/3).
 Row PLE runs before the fix: cb_r030iso stalled at n 50; others killed for the rerun.
+**Outcome P-PLE (2026-12-03 12:05 UTC): HOLDS.**  Dedup-fixed pool CEGAR at T = 0.999 (pe1–pe6): every run STALLS with PLE(1/4) SAT — row
+starts cb_r030eq (r 0.30) n 46, cb_r032iso (r 0.32) n 45, iso_r032 n 602; r = 1/3 starts cwadv_s15 n 73, cwadv_s1 n 62, cb_r333_f n 49
+(no admissible kill point reaches 0.999; best scores 0.976–0.994).  No obstruction observed; PLE(1/4, 0.999) remains a CANDIDATE.
+**Thick-cell U1P(0.25), δ = 1/20, on the row:** slices [0.301, 0.302], [0.302, 0.303], [0.303, 0.305], [0.313, 0.321], [0.321, 1/3]
+CERTIFIED (same directed code as the audited version, plus the THICK test on x); [0.305, 0.313] running.
+
+**Goal review (2026-12-03 12:08 UTC): INCOMPLETE** — gaps: (1) a proof that every patch extends at β = 1/4, T = 0.999 (needs a lemma that uses
+admissibility to exclude bad list configurations); (2) an exact admissible X with non-5-colourable near-diameter graph.  List-extension
+task: tests, audit, labels done; proof/obstruction not done.
+**Gap 1 step — candidate admissibility lemmas (r34_geom.py, SLSQP, 2026-12-03 12:08 UTC): both REFUTED (float configurations).**
+- R4 ("deletions only on the rim |u| >= 0.38") FALSE: an admissible pair x (|u| = 0.042, |b| = 0.576) and exterior z (cell 2, |b| 0.25)
+  at distance in [0.999, 1] — a near-pole patch point can lose a contact colour.
+- R3 ("two same-cell patch points that both lost both other colours are never 0.999-far") FALSE: x = (0.015, 0.417 | 0.397, −0.031),
+  y = (0.018, 0.134 | −0.559, 0.044), four exterior deleters, all pairwise <= 1, slack 0.001.  (Harmless by itself: x, y take two of
+  {0, 3, 4}.)  The "rim" pattern in the test sets was a property of the sets, not of Ω₃.  Label: CANDIDATE lemmas R3, R4 — refuted.
+**Gap 2 (no-mechanism status):** OBSTRUCTION.md (reviewed) stands; the PLE/V2 searches here found no obstruction at 0.999 and the only
+failures (V2 at 0.905–0.91) come from the rigid frame (points 1e-6 inside the wrong cell) with the free 5-colouring margin unchanged
+(0.9028/0.9036), i.e. no new forcing mechanism for Open3.  No sweep started.
+**Where the proof gap sits:** every canonical extension tested is a one-parameter rotation rule (W, S3, U″, quarter-list) whose
+failure set is a union of arcs over bad pairs; existence of a good rotation needs a global covering/capacity inequality of the same kind
+cap2 now owns for crux3's PCF.  PLE itself is not rotation-based; no admissibility lemma that would make it provable is known.
+
+#### §10b Constructive extension: greedy and Kempe (2026-12-03 12:18 UTC)
+**Rule G (greedy-|b|, kempe_ext.py):** exterior frozen; patch points in decreasing |b| take the first free colour of
+[own cell, 3, 4, other list colours].  On all 17 tested sets (C15*, cex4 sets, X96′, blk36/48, rucegar, peadv, cwadv, pe CEGAR
+outputs, row sets iso_r032/isoB_r033) Rule G succeeds with NO Kempe swap (also in b-angle order); at most 2 of {own, 3, 4} are ever
+blocked; 52–100 % of patch points keep their own cell colour.
+**Necessary witness for the first failure of Rule G (gw_geom.py):** x stuck ⇒ earlier (larger |b|) points y1 (same cell, far),
+y2 coloured 3 (own colour blocked by a same-cell z2), y3 coloured 4 (blocked by same-cell z3 and a colour-3 w3, itself blocked by
+same-cell v3), and x's two other contact colours deleted (exterior) or used (earlier).  This 10-point witness is REALISABLE in every
+cell/branch case (SLSQP slack 0.001 = the maximum possible), so no local-witness proof of Rule G exists.  Running Rule G on the 80
+witness sets: **Rule G gets stuck on 48 of 80 (RULE refuted, float)**; one Kempe swap fixes all 48 (**Kempe-greedy: 80/80**), and
+PLE (SAT) holds on all 80.
+**Candidate next:** Kempe-greedy as the constructive extension (critical-graph colour extension, review 0413) — falsify first.
+**Prediction P-KG (2026-12-03 12:19 UTC, before the runs):** the Kempe-greedy adversary kg_adv.py (hill climbing on (failure, #Kempe swaps,
+#tight points) over pool + SLSQP candidates) makes Kempe-greedy fail on >= 1 of 8 runs within 300 iterations (it is a single-pass
+rule with one swap per point); PLE (SAT) stays satisfiable on every failure set.  **Stop trigger:** PLE UNSAT on a failure set →
+exact recheck (rationalise, ple_exact-style), minimise → exact obstruction to the CANDIDATE PLE(1/4).
+**Outcome P-KG (2026-12-03 12:25 UTC): FAILED as a prediction — Kempe-greedy survived all 8 runs** (starts: 6 witness sets, tstar_r333,
+cwadv_s15; final n 19–171; at most ONE Kempe swap ever needed; every run ended when no admissible point 0.999-far from two others
+remained ("empty pool") — a saturation stop, which excludes nothing beyond the sets reached).  Label: RULE Kempe-greedy — not refuted.
+**Thick-cell U1P(0.25), δ = 1/20 — CERTIFIED on the whole row** (ctk1–ctk6: [0.301, 0.302], [0.302, 0.303], [0.303, 0.305],
+[0.305, 0.313], [0.313, 0.321], [0.321, 1/3]; same directed-endpoint code as the audited version plus the thickening test).
+So **(L2′) holds row-wide: L(x) ⊇ {k : x in the 1/20-thickened cell k} ∪ {3, 4}.**
+**Kempe-greedy on the big sets (kgb1–4, 2026-12-03 12:30 UTC):** proper colourings of G_0.999 (0 monochromatic edges, exterior frozen) on densestar
+(5,245 patch points, 5 Kempe swaps), star_exact_4000 (0), starplus, star0, adv740, adv1281, ubincr (0 each), stars3 s1–s4 (6/6/6/2),
+rqadv_s4, lxadv_s2, row sets eq_r031, isoA_r0325, cb_r030eq/iso, cb_r032iso (0), pe/kg adversary outputs (0–1).  Plain greedy would
+be stuck on the dense stars (3 of {own, 3, 4} blocked at 35–151 points each).  (L2′) row-wide: reviewer SOUND (2026-12-03 12:30 UTC).
+**State of the list extension (2026-12-03 12:30 UTC):** PLE(1/4, 0.999) — CANDIDATE, list-colourable on every set; a constructive extension
+(Kempe-greedy: decreasing |b|, preference own cell > 3 > 4, one Kempe swap per stuck point) never failed (≈ 45 sets, 80 witness sets,
+
+
+
+
+[Showing lines 1-458 of 467 (50.0KB limit). Use offset=459 to continue.]**KS falsification (2026-12-03 12:44 UTC):** kg_adv.py with objective (failure, fewest working swaps): runs kh1–kh6 reached stuck points with
+6, 9, 12, 5, 12 and **1** working swaps; kh6 hit a stuck point with a single working swap — (own, 3), chain of 8 — at n 39 and kept
+it for 250 more iterations without blocking it (final n 280, Kempe-greedy succeeds).  Targeted move (kg_target.py: add a cell-own
+point with |b| >= |b_x| at distance >= T from a chain member and from a colour-3 neighbour of x, admissible) found NO feasible point
+on that set.  Observation (PROVED from L2′): an (own, c) swap can never be blocked by the exterior when the chain members that turn
+own-coloured lie in the 1/20-thick own cell, since no exterior own-colour point is 0.999-far from them; only chain growth into x's
+c-neighbours can block it.  KS: no failure observed.

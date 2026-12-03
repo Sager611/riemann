@@ -1,54 +1,70 @@
-WORKING
-UTC: 2026-12-03 10:20
-Agent crit8c (n = 8, independent graph-first nominee; brief BRIEF.md). Started 08:16 UTC.
+DONE
+UTC: 2026-12-03 12:45
+Agent crit8c (n = 8, independent graph-first nominee; BRIEF.md; review 1113 START 3: realise H3a). Write-up: notes.md.
 
-## Current claim
-Nominee H3a (out/H3a.jsonl): 28 vertices, 202 edges, alpha = 3 (so chi >= 10), omega = 7 (K8-free: KP and Lemma K vacuous),
-twin-free (no G[K_m] blow-up), degrees 13-17 (not vertex-transitive: no circulant/Cayley), 10-critical (SAT: chi = 10,
-every H3a - v and every H3a - e 9-colourable; numerical SAT, certificate pending). Passes Lemma RV_8 numerically with margin
-(max edge cosine -0.1265 < -1/8). Class: far-graph of an RV-extremal spherical configuration (new construction, below).
-Screens (theta, Lambda, Lambda', iota, SW) and realisation numerics: running.
+## Summary
+Nominee H3a (out/H3a.jsonl): 28 vertices, 202 edges, alpha = 3 (chi >= 10 by 28 > 27), omega = 7, 10-critical, twin-free,
+|Aut| = 1 (no blow-up, no Cayley/circulant). Built as the far graph of an RV-extremal configuration (28 unit vectors in R^8,
+every 4 with cosine <= -0.1265 somewhere), so it passes Lemma RV_8 by construction. Passes every exact screen. No realisation
+in R^8: all six realisation methods end in collapsed basins; mechanism found: every realisation of H3a - v is a colouring
+collapse (numerically, five v), which by Prop Q excludes H3a. Exact exclusion = one rigidity statement (open obligation).
+Stop trigger (penalty >= 0.3) met; parked.
 
-## Measured so far (numerical unless stated)
-1. Cayley route (planned nominee class) fails Lemma RV_8: all alpha = 3, omega <= 7, twin-free Cayley graphs on the
-   non-cyclic groups of order 28 (Dic7: 161 graphs, Z2xZ2xZ7: 495, D14 deg <= 16: 110 spectral classes) have RV_8 penalty
-   >= 1.5e-3 (best max edge cosine -0.114); F39 = Z13 x| Z3 (alpha = 4, deg 16, one class): 0.178. So vertex-transitive
-   non-blow-up counting graphs are not RV_8-feasible here; nominee switched to an RV-designed graph.
-2. RV-extremal configurations (code/gk.py): unit vectors in R^d whose near graph (cosine > -t) is K_{k+1}-free.
-   k = 3, n = 3(d+1)+1: infeasible at t = 1/d for d = 2, 3, 4, 5 (penalties 0.36, 0.19, 0.058, 0.051), FEASIBLE for d = 8
-   (n = 28) up to t = 0.127 > 1/8. So "RV_d and alpha <= 3 => n <= 3(d+1)" is false in R^8 (numerically).
-3. Class-wide realisation search (code/fk.py; = graph agent's k-diametral search, now d = 8): 28 points in R^8, every 4 with
-   a unit pair (alpha <= 3, chi >= 10): 120 starts (random + simplex) all end at 0.725681474733575 = the planar regular-
-   decagon defect (6 tripled simplex vertices joined to a regular decagon, x = 4 rho^2 = 41.18/34.93). Same value for
-   d = 2, 3, 4, 5, 8 (graph-independent, dimension-independent floor). alpha = 4 planar floor (13-gon): 0.83082.
+## Claims with status
+1. H3a: alpha = 3, omega = 7, chi = 10, 10-critical, |Aut| = 1 — CERTIFIED (out/H3a_comb_cert.json; crit8b comb_verify.py
+   VERIFIED, own exhaustive alpha). Reviewer: SOUND.
+2. Screens — CERTIFIED: RV_8 (integer vectors, max edge cosine -0.12649; out/H3a_rv8_cert.json, rv_verify.py);
+   theta(H3a-bar) <= 15/2 (exact LDL, out/H3a_theta_cert.json); Lambda, Lambda' no violation; iota = 8; KP vacuous (no K8);
+   SW w^4 != 0. Reviewer: SOUND.
+3. Remark R — PROVED (reviewer SOUND): RV_d implies ind Hom(K2, H) <= d - 1 (explicit Z2-map), so RV subsumes Lemma T;
+   H3a is not index-type.
+4. Prop P — PROVED (reviewer SOUND after a fix): every proper subgraph of H3a is realisable in R^8 (9-colouring onto a unit
+   8-simplex); no infeasible subsystem exists among subgraphs.
+5. Prop Q — PROVED (reviewer SOUND): if every realisation of H3a - v is a colouring collapse for one v, H3a is not realisable.
+6. Realisation of H3a in R^8 — NUMERICAL, negative: 2,000 random + 200 homotopy + 200 RV-structured starts, K7-anchored
+   (2 x 500), separation 0.1-0.5: best 0.725681474733575; rank-8 Gram CCP: tail -> 1/2 (R^9 collapse); edges alone:
+   unit-distance realisations exist but are rigid with squared diameter >= 2.0; H3a - e: x_u = x_w forced (3 edges);
+   H3a - v: all 47-95 exact realisations per v are tripled simplices (5 v); any 26-vertex induced subgraph is flexible.
+7. Universal floor — formula PROVED, optimality NUMERICAL: c3 = (1635 - 640 sqrt5)/281 = 0.725681474733575 (regular-decagon
+   defect) is the best penalty for H3a, C7[K4]/R^8, Gamma19/R^5, C22_2, C22_4/R^6 and the class-wide alpha = 3 search;
+   realisation penalties of alpha = 3 counting candidates are graph-blind. Reviewer: algebra SOUND.
+8. Class-wide counting searches in R^8 — NUMERICAL: 28 points with every 4 containing a unit pair (alpha <= 3): 120 local +
+   41,143 AWS starts (separation 0.15), all at c3 (+ repulsion); 37 points, alpha <= 4: 2,144 AWS starts, best 0.8324.
+9. RV-extremal data — NUMERICAL (certified at d = 8 by claim 2): alpha = 3 graphs with 3(d+1)+1 vertices pass strict RV_d
+   only from d = 8 on (d = 2..6 infeasible, d = 7 boundary only); g_3(8) = 28 (n = 29, 30 infeasible).
+10. Cayley route — NUMERICAL: vertex-transitive non-blow-up counting graphs (Dic7, Z2xZ2xZ7, D14 alpha = 3; F39 alpha = 4)
+   fail RV_8.
+Predictions: P1 falsified (Cayley route); P2, P3, P4, P5, P6 confirmed.
 
-## Predictions (written 08:35 UTC, before any run)
-- P1 (Cayley nominee passing RV_8): FALSIFIED (item 1); replaced by the RV-designed nominee.
-- P2 (main): the nominee's realisation penalty in R^8 stays >= 0.5 over >= 2,000 random starts, >= 200 homotopy starts and
-  separation-constrained runs. Stop trigger: best >= 0.3 => record, DONE; < 1e-6 => exact reconstruction + DRAT + reviewer.
-- P3 (written 09:40, before running): H3a passes Lambda, Lambda', iota, theta(H3a-bar) < 9 and has SW height < 8.
-- P4 (09:40): H3a's realisation penalty sits at an alpha = 3 defect floor (0.6-0.9), like C22_2 (0.7257) and C7[K4].
+## Open obligation (exact exclusion of H3a)
+R(v): every diameter-1 realisation of H3a - v in R^8 is a colouring collapse (true numerically for v = 0, 4, 13, 20, 27).
+It is a one-graph case of the extremal uniqueness in Yi's conjecture f4(E^d) = 3d + 3; uniqueness of the tripled simplex
+for 4-diametral 3(d+1)-point configurations would close the alpha = 3 counting route in R^4..R^8. Level-2 SOS cannot help
+(theta(H3a-bar) = 7.10 < 8, the graph agent's theta-law).
 
-## Results 10:20 UTC (details notes.md)
-- H3a exact screens: alpha = 3, omega = 7, 10-critical, |Aut| = 1 (comb_verify VERIFIED); RV_8 exact (integer vectors, max
-  edge cosine -0.12649); theta(H3a-bar) <= 15/2 (exact LDL); Lambda, Lambda' pass; iota = 8; KP vacuous; ind <= 7 by RV
-  (Remark R, notes.md section 3); SW w^4 != 0. P3 CONFIRMED.
-- H3a realisation in R^8: 2,000 random starts 0.7256814747335749; 200 homotopy starts 0.7256814747335751; SEP 0.1/0.2/0.3 =
-  floor + 18 SEP^4 (collapse persists); SEP 0.5: 1.75. P2, P4 CONFIRMED; stop trigger met (>= 0.3): record.
-- Universal floor c3 = (1635 - 640 sqrt5)/281 = 0.725681474733575 (regular-decagon defect): also C7[K4]/R^8, Gamma19/R^5,
-  C22_2, C22_4/R^6 and the class-wide 28-point search in R^8. Penalties of alpha = 3 counting candidates are graph-blind.
+## Compact bridge
+Not applicable: non-existence and screen statements for finite configurations only.
 
-## AWS expansion (prediction written 10:20 UTC, before launch)
-Runs (code/fk2.py, 2 h each, 12 processes): 37 points in R^8 with every 5 containing a unit pair (alpha <= 4, chi >= 10):
-5 random + 3 simplex-start processes, 2 with separation 0.15; 2 processes 28 points (alpha <= 3) with separation 0.15.
-Decision: a start below 0.5 refutes the universal-floor picture (then: that configuration becomes the lead; < 1e-8 =>
-counterexample protocol: exact coordinates, DRAT, reviewer). Otherwise the alpha = 4 counting class in R^8 is recorded as
-collapsing onto its planar floor, and n = 8 graph-first stays parked.
-- P5: (37, 8, 4) best >= 0.80 in every mode (planar alpha = 4 floor 0.8308 in this functional); no start below 0.5.
-- P6: (28, 8, 3), SEP 0.15: best >= c3 + 18 * 0.15^4 = 0.7348 (collapse persists, repulsion paid).
+## Files (Borsuk/agents/crit8c/)
+notes.md (sections 0-9); out/: H3a.jsonl, H3a_edges.json, H3a_comb_cert.json, H3a_rv8_cert.json, H3a_theta_cert.json,
+H3a_link.jsonl, H3a_comatch.jsonl, realisation logs (*.out), Cayley screens (s1_*, s2_*; funnel outputs regenerate with
+code/funnel.py), *.npy configurations (gitignored); aws/: fk2 runs (json, logs); code/: funnel.py, screen1.py, screen2.py,
+famstat.py, rvone.py, gk.py, gk_anal.py, gk_struct.py, fk.py, fk2.py, fk_anal.py, fk_eval.py, mk_nominee.py,
+rv_from_vecs.py, real_from.py, anchored.py, ccp_rank.py, udg.py, udg_anal.py, mindiam.py, maxdist.py, forced.py,
+rigid_probe.py, core_rigid.py, colrigid.py, img_r9.py, h3a_struct.py (screens reuse crit8b/code and graph/code).
 
-## Files
-code/funnel.py, screen1.py, screen2.py, rvone.py (Cayley route); code/gk.py, gk_anal.py (RV-extremal); code/fk.py,
-fk_anal.py (class-wide search); code/mk_nominee.py (nominee); out/H3a.jsonl, out/gk28_m0015.npy (its vectors).
-
+## Suggested TREE / NOGO lines
+- TREE D7 (n = 8 graph-first), crit8c: RV-designed nominee H3a (28 v, alpha 3, omega 7, 10-critical, asymmetric) passes
+  every exact screen incl. strict RV_8; no realisation in R^8 by six methods; H3a - v is colouring-rigid (numerical);
+  exclusion reduces to rigidity R(v) (Prop Q) — parked.
+- NOGO (numerical, methodological): realisation penalties of alpha = 3 counting candidates equal the graph- and
+  dimension-independent decagon floor c3 = (1635 - 640 sqrt5)/281 (H3a, C7[K4], Gamma19, C22_2, C22_4, class-wide search);
+  such penalties do not discriminate candidates. Trigger: a configuration below c3, or a non-collapse realisation of a
+  tight (3(d+1)-point) alpha = 3 configuration.
+- NOGO (numerical): counting route in R^8 — 4-diametral 28-point and 5-diametral 37-point configurations: none (43,000+
+  starts, all collapsed) — agents/crit8c/aws.
+- Tool / lemma: Remark R (RV_d implies the index ceiling); RV-extremal far graphs (code/gk.py + mk_nominee.py) produce
+  screen-passing counting candidates in any (d, alpha); strict RV_d is necessary for counterexamples (Jung + Theorem B).
+- TREE (theory target): extremal uniqueness for f4 (tripled simplex) would kill all alpha = 3 counting candidates in
+  R^4..R^8; H3a gives the concrete test case R(v).
 

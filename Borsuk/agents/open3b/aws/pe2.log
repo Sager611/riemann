@@ -1,0 +1,5 @@
+r = 0.32 contacts [[-0.0, 0.5657], [-0.5261, -0.2079], [0.4678, -0.3181]]
+start n 39, pool 30000, MODE ple, T 0.999
+n 40, pool 30000, last score 1.00000, 0s
+STALL at n 45 (best score 0.99587)
+FINAL n 45: ple SAT; diameter 1.000000

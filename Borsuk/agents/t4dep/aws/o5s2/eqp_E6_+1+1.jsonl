@@ -1,0 +1,13 @@
+{"round": 0, "stored": 1, "n_X": 5, "mono_pairs": 4181, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 523, "mono_pairs": 3913, "sec": 14}
+{"round": 40, "stored": 41, "n_X": 379, "mono_pairs": 4377, "sec": 25}
+{"round": 60, "stored": 61, "n_X": 378, "mono_pairs": 4418, "sec": 34}
+{"round": 80, "stored": 81, "n_X": 556, "mono_pairs": 9390, "sec": 46}
+{"round": 100, "stored": 101, "n_X": 56, "mono_pairs": 6392, "sec": 53}
+{"round": 120, "stored": 121, "n_X": 348, "mono_pairs": 4149, "sec": 62}
+{"round": 140, "stored": 141, "n_X": 253, "mono_pairs": 6704, "sec": 72}
+{"round": 160, "stored": 161, "n_X": 33, "mono_pairs": 4347, "sec": 78}
+{"round": 180, "stored": 181, "n_X": 33, "mono_pairs": 5038, "sec": 83}
+{"round": 200, "stored": 201, "n_X": 164, "mono_pairs": 3637, "sec": 89}
+{"round": 220, "stored": 221, "n_X": 140, "mono_pairs": 3610, "sec": 94}
+{"round": 235, "stored": 235, "n_X": 153, "note": "COUNTEREXAMPLE: SEP-2 cannot colour X", "X_5colourable_unrestricted": true, "sec": 97}

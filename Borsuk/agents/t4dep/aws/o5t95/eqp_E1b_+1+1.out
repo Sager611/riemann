@@ -1,0 +1,8 @@
+pool 1811 far pairs 575308 incompatible pairs 299775 list sizes [0, 374, 787, 344, 245, 56]
+{"round": 0, "stored": 1, "n_X": 5, "mono_pairs": 12, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 426, "mono_pairs": 545, "sec": 7}
+{"round": 40, "stored": 41, "n_X": 74, "mono_pairs": 1217, "sec": 13}
+{"round": 60, "stored": 61, "n_X": 83, "mono_pairs": 20, "sec": 19}
+{"round": 80, "stored": 81, "n_X": 48, "mono_pairs": 2808, "sec": 26}
+{"round": 100, "stored": 101, "n_X": 33, "mono_pairs": 296, "sec": 33}
+{"round": 109, "stored": 109, "note": "MASTER UNSAT: SEP-1 works on every admissible subset of the pool", "sec": 36}

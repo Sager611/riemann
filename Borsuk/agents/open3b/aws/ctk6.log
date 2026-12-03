@@ -1,2 +1,3 @@
 outer 50, stack 7, inner boxes 964850
 outer 100, stack 5, inner boxes 1630710
+U1P row (THICK 1/20, beta 0.25, T^2 998001/1000000, r in [321/1000, 1/3]): outer boxes 175 (invalid skipped 36), inner boxes 3116606; CERTIFIED

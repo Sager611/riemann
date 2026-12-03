@@ -1,0 +1,12 @@
+SEP-1c clusters [[0], [1], [2], [3], [4]] free colours []
+pool 1759 far pairs 538751 incompatible pairs 249381 list sizes [0, 126, 1019, 403, 167, 39]
+{"round": 0, "stored": 1, "n_X": 5, "mono_pairs": 165, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 432, "mono_pairs": 718, "sec": 5}
+{"round": 40, "stored": 41, "n_X": 380, "mono_pairs": 1583, "sec": 12}
+{"round": 60, "stored": 61, "n_X": 393, "mono_pairs": 2081, "sec": 18}
+{"round": 80, "stored": 81, "n_X": 339, "mono_pairs": 1544, "sec": 24}
+{"round": 100, "stored": 101, "n_X": 212, "mono_pairs": 1276, "sec": 30}
+{"round": 120, "stored": 121, "n_X": 227, "mono_pairs": 1371, "sec": 37}
+{"round": 140, "stored": 141, "n_X": 35, "mono_pairs": 101, "sec": 43}
+{"round": 160, "stored": 161, "n_X": 44, "mono_pairs": 853, "sec": 49}
+{"round": 180, "stored": 181, "n_X": 56, "mono_pairs": 772, "sec": 54}
