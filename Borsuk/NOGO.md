@@ -60,6 +60,7 @@ One line per item: id — claim — evidence (round).
 - Finite-witness certification of fully set-dependent fans — no witness bound N exists (Theorem NW: a 3-sphere blocks every fan at R√(10/3), no finite subset does; admissible versions in every row, NWC); fans themselves not refuted (margin ≥ 8.7 % on these examples) — agents/fanwit/NW.md, R091.
 - Contact-aligned frame selection for five contacts (FS_al: Procrustes-aligned regular fan, apex per K) — refuted on R₅ at nine D5-symmetric configurations r = 0.3035–0.3409 (exact 15-point blockers, KKM) — agents/open5/KKM_ALIGNED.md, R091.
 - Aligned fan with per-K apex for five contacts on [0.345, 0.3705] — refuted (exact KKM witnesses inside R₅ at eight radii; two verifiers) — agents/open5b/, R092.
+- Canonical (equivariant) regular-fan selections and per-K choice between aligned fan and contact power diagram, five contacts — fail at R ≈ 0.3485–0.3700 (Theorem EQ+, 20 exact witnesses) and R ≈ 0.3577–0.3673 (Theorem ATLAS2, 25-point witnesses); certified, two verifiers, reviewed — agents/open5b/, R092.
 
 ## Computational exclusion (exact integer arithmetic; branch-and-bound logs, not independently certified)
 - Q4 (part) — single Weyl orbits: every threshold in ℝ⁵ (94), ℝ⁶ (40) and ℝ⁷ (16), and 26 of 29 in ℝ⁸, has no subset needing n + 2 parts. Open in ℝ⁸: the E8 second shell at 120°, 104.48°, 90° — R055, R061.
