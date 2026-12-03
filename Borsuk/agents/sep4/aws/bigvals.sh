@@ -1,0 +1,1 @@
+$PY Borsuk/agents/sep4/bigvals.py Borsuk/agents/sep4/aws/bigvals.jsonl 0.86 cert/um_neardeg_0909 cert/um_short0365_088 cert/um_reg03_088

@@ -1,7 +1,8 @@
 """sep_cert.py (agent t4dep): CERTIFIED admission of SEP-1c on the exact blockers: a SEP-1c colouring is found by SAT on the float graph, then
 checked in EXACT arithmetic (Fractions): contacts get their cluster colours (clusters = components of {|p_i - p_j|^2 < 1/4}, each
 cluster without a pair at squared distance >= T^2), every other point's colour is free or an anchored colour none of whose contacts is at
-squared distance >= T^2 from it, and no two points of one colour are at squared distance >= T^2.  T = TN/TD exactly.
+squared distance >= T^2 from it, and no two points of one colour are at squared distance >= T^2 (every monochromatic pair checked
+in exact arithmetic).  T = TN/TD exactly.
 Usage: sep_cert.py TN TD"""
 import sys, os
 import numpy as np
@@ -47,10 +48,8 @@ for B in blockers.load_all():
         ok &= all(d2(u, a) < T2 for a in cont)
     byc = {}
     for i in range(n): byc.setdefault(col[i], []).append(i)
-    for c, vs in byc.items():
-        Xc = X[vs]; Dc = np.sqrt(((Xc[:, None] - Xc[None]) ** 2).sum(2)); ii, jj = np.nonzero(np.triu(Dc >= Tf - 1e-6, 1))
-        ok &= all(d2(vs[a], vs[b]) < T2 for a, b in zip(ii, jj))
-        # pairs with float distance < Tf - 1e-6 are certainly < T exactly (float error << 1e-6)
+    for c, vs in byc.items():                      # EVERY monochromatic pair checked exactly (no float filter)
+        ok &= all(d2(vs[a], vs[b]) < T2 for a in range(len(vs)) for b in range(a + 1, len(vs)))
     ok_all += ok
     if not ok: print('EXACT CHECK FAILED', B['name'])
 print('SEP-1c CERTIFIED on %d of %d exact blockers at T = %s' % (ok_all, tot, T))

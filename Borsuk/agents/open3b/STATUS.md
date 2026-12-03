@@ -1,5 +1,5 @@
 WORKING
-2026-12-03 13:15 UTC (date -u)
+2026-12-03 15:02 UTC (date -u)
 ONE-PAGE SUMMARY: Borsuk/agents/open3b/PLE.md (reviewed; fixes applied).  Details: PATCH.md §8–§10b.
 TASK NOW (review 2026-12-03_1113 START 1): patch EXTENSION at T = 0.999 — freeze the exterior colouring, delete from each patch list
 every colour of an exterior neighbour at distance > T, prove list-colourability or give an exact admissible obstruction; C15* and the

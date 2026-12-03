@@ -49,3 +49,4 @@
 {"round": 960, "stored": 961, "n_X": 185, "mono_pairs": 2575, "sec": 286}
 {"round": 980, "stored": 981, "n_X": 108, "mono_pairs": 2675, "sec": 326}
 {"round": 1000, "stored": 1001, "n_X": 245, "mono_pairs": 416, "sec": 345}
+{"round": 1015, "stored": 1015, "note": "MASTER UNSAT: SEP-1 works on every admissible subset of the pool", "sec": 1331}

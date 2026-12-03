@@ -1,0 +1,14 @@
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 57, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 257, "mono_pairs": 1072, "sec": 5}
+{"round": 40, "stored": 41, "n_X": 229, "mono_pairs": 448, "sec": 10}
+{"round": 60, "stored": 61, "n_X": 87, "mono_pairs": 375, "sec": 14}
+{"round": 80, "stored": 81, "n_X": 71, "mono_pairs": 329, "sec": 19}
+{"round": 100, "stored": 101, "n_X": 37, "mono_pairs": 678, "sec": 25}
+{"round": 120, "stored": 121, "n_X": 48, "mono_pairs": 134, "sec": 30}
+{"round": 140, "stored": 141, "n_X": 50, "mono_pairs": 365, "sec": 35}
+{"round": 160, "stored": 161, "n_X": 59, "mono_pairs": 1148, "sec": 40}
+{"round": 180, "stored": 181, "n_X": 67, "mono_pairs": 588, "sec": 45}
+{"round": 200, "stored": 201, "n_X": 73, "mono_pairs": 1790, "sec": 50}
+{"round": 220, "stored": 221, "n_X": 50, "mono_pairs": 1033, "sec": 56}
+{"round": 240, "stored": 241, "n_X": 65, "mono_pairs": 885, "sec": 60}
+{"round": 259, "stored": 259, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 69}

@@ -1,0 +1,99 @@
+{"T": 0.95, "round": 1, "n": 400, "fail": 189, "sec": 0}
+{"T": 0.95, "round": 2, "n": 589, "fail": 127, "sec": 0}
+{"T": 0.95, "round": 3, "n": 716, "fail": 52, "sec": 0}
+{"T": 0.95, "round": 4, "n": 768, "fail": 62, "sec": 1}
+{"T": 0.95, "round": 5, "n": 830, "fail": 46, "sec": 1}
+{"T": 0.95, "round": 6, "n": 876, "fail": 21, "sec": 1}
+{"T": 0.95, "round": 7, "n": 897, "fail": 27, "sec": 1}
+{"conf": "Borsuk/agents/sep4/conf/rhi_04.json", "T_band": 0.95, "samples": 2558, "result": "UNSAT", "pool": 924, "sec": 5}
+conf Borsuk/agents/sep4/conf/rhi_04.json r 0.33257728297433153 weights [0.2495, 0.1478, 0.3154, 0.2873] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 1588 typed {'0': 34, '1': 34, '2': 34, '3': 34, '01': 34, '02': 34, '03': 34, '12': 34, '13': 34, '23': 34, '012': 0, '013': 0, '023': 0, '123': 0, 'extra': 924} far pairs 204373 incompatible pairs 182651 list sizes [0, 0, 0, 277, 407, 900]
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 1, "sec": 0}
+{"round": 1, "stored": 1, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 0}
+{"T": 0.95, "round": 1, "n": 400, "fail": 168, "sec": 0}
+{"T": 0.95, "round": 2, "n": 568, "fail": 104, "sec": 0}
+{"T": 0.95, "round": 3, "n": 672, "fail": 63, "sec": 0}
+{"T": 0.95, "round": 4, "n": 735, "fail": 44, "sec": 1}
+{"T": 0.95, "round": 5, "n": 779, "fail": 47, "sec": 1}
+{"T": 0.95, "round": 6, "n": 826, "fail": 35, "sec": 1}
+{"T": 0.95, "round": 7, "n": 861, "fail": 38, "sec": 1}
+{"conf": "Borsuk/agents/sep4/conf/rhi_05.json", "T_band": 0.95, "samples": 2611, "result": "UNSAT", "pool": 899, "sec": 8}
+conf Borsuk/agents/sep4/conf/rhi_05.json r 0.33043151882372046 weights [0.159, 0.2879, 0.2455, 0.3076] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 1562 typed {'0': 34, '1': 34, '2': 34, '3': 34, '01': 34, '02': 34, '03': 34, '12': 34, '13': 34, '23': 34, '012': 0, '013': 0, '023': 0, '123': 0, 'extra': 898} far pairs 189395 incompatible pairs 168214 list sizes [0, 0, 0, 283, 374, 901]
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 7, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 184, "mono_pairs": 716, "sec": 3}
+{"round": 40, "stored": 41, "n_X": 156, "mono_pairs": 202, "sec": 5}
+{"round": 60, "stored": 61, "n_X": 151, "mono_pairs": 1071, "sec": 7}
+{"round": 80, "stored": 81, "n_X": 156, "mono_pairs": 358, "sec": 10}
+{"round": 100, "stored": 101, "n_X": 155, "mono_pairs": 663, "sec": 12}
+{"round": 120, "stored": 121, "n_X": 142, "mono_pairs": 588, "sec": 14}
+{"round": 140, "stored": 141, "n_X": 148, "mono_pairs": 556, "sec": 17}
+{"round": 160, "stored": 161, "n_X": 132, "mono_pairs": 112, "sec": 19}
+{"round": 180, "stored": 181, "n_X": 117, "mono_pairs": 547, "sec": 22}
+{"round": 200, "stored": 201, "n_X": 121, "mono_pairs": 118, "sec": 24}
+{"round": 220, "stored": 221, "n_X": 120, "mono_pairs": 204, "sec": 27}
+{"round": 240, "stored": 241, "n_X": 126, "mono_pairs": 303, "sec": 29}
+{"round": 260, "stored": 261, "n_X": 125, "mono_pairs": 198, "sec": 32}
+{"round": 280, "stored": 281, "n_X": 120, "mono_pairs": 127, "sec": 34}
+{"round": 300, "stored": 301, "n_X": 125, "mono_pairs": 88, "sec": 36}
+{"round": 320, "stored": 321, "n_X": 127, "mono_pairs": 361, "sec": 39}
+{"round": 340, "stored": 341, "n_X": 112, "mono_pairs": 176, "sec": 41}
+{"round": 360, "stored": 361, "n_X": 124, "mono_pairs": 259, "sec": 43}
+{"round": 380, "stored": 381, "n_X": 114, "mono_pairs": 264, "sec": 46}
+{"round": 400, "stored": 401, "n_X": 109, "mono_pairs": 88, "sec": 48}
+{"round": 420, "stored": 421, "n_X": 133, "mono_pairs": 157, "sec": 51}
+{"round": 440, "stored": 441, "n_X": 119, "mono_pairs": 350, "sec": 53}
+{"round": 460, "stored": 461, "n_X": 137, "mono_pairs": 279, "sec": 56}
+{"round": 480, "stored": 481, "n_X": 148, "mono_pairs": 127, "sec": 58}
+{"round": 500, "stored": 501, "n_X": 141, "mono_pairs": 92, "sec": 61}
+{"round": 520, "stored": 521, "n_X": 118, "mono_pairs": 237, "sec": 63}
+{"round": 530, "stored": 530, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 64}
+{"T": 0.95, "round": 1, "n": 400, "fail": 318, "sec": 0}
+{"T": 0.95, "round": 2, "n": 600, "fail": 90, "sec": 0}
+{"T": 0.95, "round": 3, "n": 690, "fail": 89, "sec": 0}
+{"T": 0.95, "round": 4, "n": 779, "fail": 48, "sec": 1}
+{"T": 0.95, "round": 5, "n": 827, "fail": 34, "sec": 1}
+{"T": 0.95, "round": 6, "n": 861, "fail": 28, "sec": 1}
+{"T": 0.95, "round": 7, "n": 889, "fail": 26, "sec": 1}
+{"conf": "Borsuk/agents/sep4/conf/rhi_06.json", "T_band": 0.95, "samples": 2444, "result": "UNSAT", "pool": 915, "sec": 7}
+conf Borsuk/agents/sep4/conf/rhi_06.json r 0.3353612717059305 weights [0.2666, 0.2876, 0.1753, 0.2705] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 1578 typed {'0': 34, '1': 34, '2': 34, '3': 34, '01': 34, '02': 34, '03': 34, '12': 34, '13': 34, '23': 34, '012': 0, '013': 0, '023': 0, '123': 0, 'extra': 914} far pairs 197358 incompatible pairs 175940 list sizes [0, 0, 0, 286, 393, 895]
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 1, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 184, "mono_pairs": 1069, "sec": 2}
+{"round": 40, "stored": 41, "n_X": 172, "mono_pairs": 915, "sec": 4}
+{"round": 60, "stored": 61, "n_X": 177, "mono_pairs": 753, "sec": 6}
+{"round": 80, "stored": 81, "n_X": 171, "mono_pairs": 541, "sec": 8}
+{"round": 100, "stored": 101, "n_X": 179, "mono_pairs": 642, "sec": 10}
+{"round": 120, "stored": 121, "n_X": 180, "mono_pairs": 430, "sec": 13}
+{"round": 140, "stored": 141, "n_X": 179, "mono_pairs": 1076, "sec": 15}
+{"round": 160, "stored": 161, "n_X": 179, "mono_pairs": 923, "sec": 17}
+{"round": 180, "stored": 181, "n_X": 181, "mono_pairs": 856, "sec": 19}
+{"round": 200, "stored": 201, "n_X": 189, "mono_pairs": 991, "sec": 21}
+{"round": 220, "stored": 221, "n_X": 189, "mono_pairs": 847, "sec": 23}
+{"round": 240, "stored": 241, "n_X": 170, "mono_pairs": 1235, "sec": 25}
+{"round": 260, "stored": 261, "n_X": 167, "mono_pairs": 587, "sec": 27}
+{"round": 280, "stored": 281, "n_X": 171, "mono_pairs": 798, "sec": 30}
+{"round": 300, "stored": 301, "n_X": 174, "mono_pairs": 727, "sec": 32}
+{"round": 320, "stored": 321, "n_X": 167, "mono_pairs": 556, "sec": 34}
+{"round": 340, "stored": 341, "n_X": 160, "mono_pairs": 1270, "sec": 36}
+{"round": 360, "stored": 361, "n_X": 162, "mono_pairs": 710, "sec": 38}
+{"round": 380, "stored": 381, "n_X": 153, "mono_pairs": 297, "sec": 40}
+{"round": 400, "stored": 401, "n_X": 153, "mono_pairs": 1128, "sec": 42}
+{"round": 420, "stored": 421, "n_X": 146, "mono_pairs": 482, "sec": 45}
+{"round": 440, "stored": 441, "n_X": 141, "mono_pairs": 483, "sec": 46}
+{"round": 455, "stored": 455, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 48}
+{"T": 0.95, "round": 1, "n": 400, "fail": 100, "sec": 0}
+{"T": 0.95, "round": 2, "n": 500, "fail": 51, "sec": 0}
+{"T": 0.95, "round": 3, "n": 551, "fail": 62, "sec": 0}
+{"T": 0.95, "round": 4, "n": 613, "fail": 60, "sec": 0}
+{"T": 0.95, "round": 5, "n": 673, "fail": 17, "sec": 1}
+{"T": 0.95, "round": 6, "n": 690, "fail": 26, "sec": 1}
+{"T": 0.95, "round": 7, "n": 716, "fail": 29, "sec": 1}
+{"conf": "Borsuk/agents/sep4/conf/rhi_07.json", "T_band": 0.95, "samples": 2293, "result": "UNSAT", "pool": 745, "sec": 5}
+conf Borsuk/agents/sep4/conf/rhi_07.json r 0.3423647364897645 weights [0.2887, 0.2361, 0.2563, 0.2189] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 1408 typed {'0': 34, '1': 34, '2': 34, '3': 34, '01': 34, '02': 34, '03': 34, '12': 34, '13': 34, '23': 34, '012': 0, '013': 0, '023': 0, '123': 0, 'extra': 744} far pairs 178219 incompatible pairs 161679 list sizes [0, 0, 0, 306, 360, 738]
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 27, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 220, "mono_pairs": 1020, "sec": 2}
+{"round": 40, "stored": 41, "n_X": 219, "mono_pairs": 806, "sec": 4}
+{"round": 60, "stored": 61, "n_X": 175, "mono_pairs": 954, "sec": 7}
+{"round": 76, "stored": 76, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 8}

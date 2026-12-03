@@ -1,0 +1,3 @@
+{"N": 50, "farE": 208, "g": 0.8971, "pool": 16437, "sec": 0.6}
+{"event": "stall", "N": 67, "best_g": 0.85975, "pool": 16122}
+{"conf": "powk/pow_adv036", "anchor": false, "clusters": [[0], [1], [2], [3], [4]], "t": 0.88, "result": "STALL", "N": 67, "farE": 443, "maxdist": 0.9999999999995903, "sec": 13.5}

@@ -1,0 +1,17 @@
+SEP-1c clusters [[0, 1], [2], [3], [4]] free colours [4]
+pool 1980 far pairs 589343 incompatible pairs 388758 list sizes [0, 0, 495, 945, 311, 224]
+{"round": 0, "stored": 1, "n_X": 5, "mono_pairs": 9, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 116, "mono_pairs": 10082, "sec": 18}
+{"round": 40, "stored": 41, "n_X": 110, "mono_pairs": 9392, "sec": 25}
+{"round": 60, "stored": 61, "n_X": 94, "mono_pairs": 1245, "sec": 31}
+{"round": 80, "stored": 81, "n_X": 40, "mono_pairs": 1101, "sec": 37}
+{"round": 100, "stored": 101, "n_X": 58, "mono_pairs": 1727, "sec": 44}
+{"round": 120, "stored": 121, "n_X": 68, "mono_pairs": 2070, "sec": 50}
+{"round": 140, "stored": 141, "n_X": 60, "mono_pairs": 13460, "sec": 56}
+{"round": 160, "stored": 161, "n_X": 69, "mono_pairs": 2202, "sec": 63}
+{"round": 180, "stored": 181, "n_X": 61, "mono_pairs": 2218, "sec": 69}
+{"round": 200, "stored": 201, "n_X": 81, "mono_pairs": 2676, "sec": 75}
+{"round": 220, "stored": 221, "n_X": 62, "mono_pairs": 3545, "sec": 82}
+{"round": 240, "stored": 241, "n_X": 82, "mono_pairs": 3382, "sec": 88}
+{"round": 260, "stored": 261, "n_X": 58, "mono_pairs": 1322, "sec": 95}
+{"round": 271, "stored": 271, "note": "MASTER UNSAT: SEP-1 works on every admissible subset of the pool", "sec": 98}

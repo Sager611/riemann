@@ -2,3 +2,15 @@ PLE4 slab 0.23879 frozen points 844 patch points 896
 conf Borsuk/agents/sep4/conf/reg_0.3020.json r 0.302 weights [0.25, 0.25, 0.25, 0.25] clusters [0, 1, 2, 3] T 0.99 delta 0.5
 pool 1744 typed {'0': 25, '1': 25, '2': 25, '3': 25, '01': 0, '02': 0, '03': 0, '12': 0, '13': 0, '23': 0, '012': 0, '013': 0, '023': 0, '123': 0, 'ple': 1400} far pairs 201848 incompatible pairs 176155 list sizes [0, 844, 0, 0, 90, 806]
 {"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 11, "sec": 0}
+{"round": 19, "stored": 19, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 2}
+PLE4 slab 0.27392 frozen points 996 patch points 894
+conf Borsuk/agents/sep4/conf/reg_0.3200.json r 0.32 weights [0.25, 0.25, 0.25, 0.25] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 1894 typed {'0': 25, '1': 25, '2': 25, '3': 25, '01': 25, '02': 25, '03': 25, '12': 25, '13': 25, '23': 25, '012': 0, '013': 0, '023': 0, '123': 0, 'ple': 1400} far pairs 342653 incompatible pairs 309711 list sizes [0, 996, 0, 0, 141, 753]
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 41, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 23, "mono_pairs": 237, "sec": 4}
+{"round": 37, "stored": 37, "n_X": 19, "note": "COUNTEREXAMPLE: SEP4 cannot colour X", "X_5colourable_unrestricted": true, "sec": 7}
+PLE4 slab 0.29727 frozen points 937 patch points 953
+conf Borsuk/agents/sep4/conf/reg_0.3333.json r 0.3333333333333333 weights [0.25, 0.25, 0.25, 0.25] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 1894 typed {'0': 25, '1': 25, '2': 25, '3': 25, '01': 25, '02': 25, '03': 25, '12': 25, '13': 25, '23': 25, '012': 0, '013': 0, '023': 0, '123': 0, 'ple': 1400} far pairs 451370 incompatible pairs 416474 list sizes [0, 937, 0, 45, 119, 789]
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 182, "sec": 0}
+{"round": 8, "stored": 8, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 4}

@@ -1,0 +1,9 @@
+SEP-1c clusters [[0], [1, 3], [2], [4]] free colours [4]
+pool 1885 far pairs 873437 incompatible pairs 695892 list sizes [0, 0, 1427, 389, 64, 0]
+{"round": 0, "stored": 1, "n_X": 5, "mono_pairs": 2757, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 166, "mono_pairs": 11887, "sec": 9}
+{"round": 40, "stored": 41, "n_X": 16, "mono_pairs": 7507, "sec": 27}
+{"round": 60, "stored": 61, "n_X": 395, "mono_pairs": 3636, "sec": 47}
+{"round": 80, "stored": 81, "n_X": 308, "mono_pairs": 3803, "sec": 72}
+{"round": 100, "stored": 101, "n_X": 372, "mono_pairs": 4035, "sec": 151}
+{"round": 106, "stored": 106, "note": "MASTER UNSAT: SEP-1 works on every admissible subset of the pool", "sec": 604}

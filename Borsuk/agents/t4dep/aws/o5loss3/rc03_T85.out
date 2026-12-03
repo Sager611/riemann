@@ -1,0 +1,5 @@
+{"N": 50, "farE": 214, "g": 0.9218, "pool": 24335, "sec": 0.7}
+{"N": 100, "farE": 1257, "g": 0.8937, "pool": 21873, "sec": 4.1}
+{"N": 150, "farE": 2903, "g": 0.885, "pool": 21568, "sec": 7.5}
+{"N": 200, "farE": 5171, "g": 0.8943, "pool": 21478, "sec": 11.0}
+{"conf": "Borsuk/agents/t4dep/o5/rconf2/rc03.json", "anchor": false, "clusters": [[0], [1], [2], [3], [4]], "t": 0.85, "result": "UNSAT", "N": 211, "farE": 5677, "maxdist": 0.9999999999995971, "sec": 11.8}

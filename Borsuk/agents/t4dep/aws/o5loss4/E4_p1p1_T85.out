@@ -1,0 +1,3 @@
+{"N": 50, "farE": 172, "g": 0.858, "pool": 14643, "sec": 0.6}
+{"event": "stall", "N": 87, "best_g": 0.8486, "pool": 14065}
+{"conf": "eqp/E4_+1+1", "anchor": false, "clusters": [[0], [1, 3], [2], [4]], "t": 0.85, "result": "STALL", "N": 87, "farE": 817, "maxdist": 0.9999999999996408, "sec": 16.6}

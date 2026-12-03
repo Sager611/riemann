@@ -1,55 +1,66 @@
-WORKING
-2026-12-03 13:30 UTC (date -u). Agent sep4 (n = 4, Open4: separator + boundary-list extension for four contacts). Brief: BRIEF.md.
+DONE
+2026-12-03 15:45 UTC (date -u). Agent sep4 (n = 4, Open4: separator + boundary-list extension for four contacts). Brief: BRIEF.md.
 
-## Rule SEP4 (definition; full account SEP4.md when written)
-Admissible X: finite, diam <= 1, inside Omega4 = B(0, sqrt r) ∩ ⋂ B(p_a, 1), four contacts p_0..p_3 in X on S(0, sqrt r), 0 = Σ λ_a p_a
-(λ > 0), no 3-contact representation, 3/10 <= r < 0.365.  T = 0.99 FIXED (0.97, 0.95 robustness only, no tuning).
-SEP4c(δ = 1/2): contacts closer than δ (transitively) form a cluster; each cluster gets one anchored colour, leftover colours (>= 1) are
-FREE; non-contact x gets L(x) = FREE ∪ {anchored colours of clusters with no contact at distance >= T from x}; extend by list-colouring
-G_T(X) − contacts.  SEP4-1 = singleton clusters: "5-colouring of G_T(X) with the four contacts in four distinct colours".
+## Answer (one decision)
+The separator idea transfers as a numerically valid but not simplifying rule: SEP4c(1/2) (contact clusters anchored — four singletons
+leave one free colour, a merged close pair leaves two — list extension of G_T − contacts, T = 0.99) passed every admission test and
+every conclusive pool CEGAR, with no value loss on the 84 tested exact inputs; but its anchors constrain only the far caps of the
+contacts, greedy list-degeneracy stalls on dense cores with mostly full lists, and on every tested set Lemma SEP4 was no easier than
+5-colourability with margin (the only proved relation: Lemma SEP4 ⇒ Open4Fin ⇒ Open4).  The natural PLE transfer (PLE4: frozen
+contact-cell slab + list-extended polar caps) has a proved reduction theorem and CERTIFIED counterexamples at the crux r = 1/3 and at
+r = 8/25 (the "polar pair").  Lemma SEP4: OPEN (parked).  PLE4 as specified: rejected.
 
-## Plan, predictions, stop triggers (written BEFORE running)
-E1 admission (exact Open4 sets: crux3 cert/um_* (Θ6/Θ7 etc.), k6_exact, ub_exact/* incl. hybrid_rest; NWC samples).
-   Prediction: SEP4-1 and SEP4c colour every set at T = 0.99, 0.97, 0.95; SEP4 value = COL value on the hardest sets (≈ 0.88–0.92).
-   Decision: a failure at 0.99 on an exact admissible set => exact refutation of SEP4 (after exact recheck) => NOGO + variant;
-   all pass => rule admitted, go to E2.  Stop: measured runtime > 20 min => split by set size.
-E2 pool CEGAR (exists-forall over admissible subsets; pools = B95/band-0.97 points + typed points far from 1–3 contacts + shell).
-   Configurations: regular 1/3, 0.3, 0.32, 0.34, 0.36, short-edge 0.345–0.3649, near three-contact degeneration (light contact),
-   near-coincident contacts.  Prediction: master UNSAT (SEP4 colours every pool subset) at every non-degenerate configuration; the
-   risk sits at the three-contact degeneration (r <= 1/3, a light contact anchors a colour few points can use).
-   Stop per configuration: master UNSAT, a counterexample, or 30 min measured.  Decision: float counterexample => exactify
-   (exact coordinates + DRAT) => refutation of the rule at that configuration; all UNSAT => numerical support, effort to E3.
-E3 LEMMA SEP4 structure (proof target): S0 lists >= 2; 2-lists only for heavy contacts (λ_a >= 1 − 2r/T²); same-2-list points
-   independent (S1-type inequality); K4-free (r < 3T²/8); Gallai structure of minimal counterexamples; then a full proof or an exact
-   admissible counterexample.
+## Claims and status
+1. ADMISSION — numerical (float graphs of exact sets; SAT exact on them): SEP4-1 and SEP4c colour all 84 exact Open4-regime sets
+   (crux3 cert/um_* incl. Θ6/Θ7, um_crux4_*, um_neardeg_*, k6_exact, 40 ub_exact + 36 hybrid_rest; r 0.30–0.369) at T = 0.99/0.97/
+   0.95; val_SEP4c = val_COL on all 84 (max 0.90949, um_neardeg_0909): no value loss on the tested inputs.  SEP4-1 has a value
+   loss only where a light contact sits 10⁻⁴ from another (3 sets); clustering recovers it.  NWC sets: proved (S8′).
+2. POOL CEGAR T = 0.99 (and 0.97 on the lite family and at 1/3) — numerical: 123 runs at 66 configurations, NO counterexample:
+   103 conclusive (86 MASTER UNSAT = SEP4 colours every admissible subset of the pool, 17 one colouring of the whole pool), 20 stopped
+   at the time limit without verdict (each proposed admissible subset was SEP4-coloured).  Configurations: regular 0.302–0.3649,
+   short-edge 0.345–0.365, 12 random r 0.30–0.32 and 8 random r 0.33–0.365, light contacts incl. near three-contact degenerations
+   with the light contact 0.52/0.60/0.75 from a heavy one, contact pairs on both sides of the clustering threshold; hard pools: the polar-structure adversary that
+   kills PLE4 (deep caps + slab rims; r = 0.32, 1/3, 0.35, 0.3649), B95 / band-0.97 (UNSAT after 877 / 1,065 stored
+   colourings), B95 also at T = 0.97 / 0.95 / 0.93 (UNSAT after 1,653 / 2,352 / 4,110).
+   LOSSINESS search (sep4_loss.py: X 5-colourable but not SEP4-colourable) at T = 0.93: none on the clustering-boundary pair pool and
+   the lite pool (MASTER UNSAT: every 5-colourable admissible subset is SEP4-colourable); crux4 pool (um_crux4_0900 + B95): no
+   verdict at T = 0.93 (7,754 rounds) and T = 0.91 (7,371 rounds) — time limit; every proposed 5-colourable subset was
+   SEP4-colourable.
+3. STRUCTURE LEMMAS S0′–S9′ — proved (SEP4.md; fresh reviewer 13:27 UTC, four items fixed): lists ≥ 2; SEP4-1 points with the
+   same 2-list {4, a} lie within 0.2386 of p_a, only when λ_a ∈ [1 − 2r/T², 1 − 2r], and are independent; K4-free on the row, triangle-free below T²/3; Gallai structure;
+   nets; polar slab full lists; triangles see every contact; NWC; clusters = singletons or one close pair.  Bridge closed: Lemma SEP4
+   ⇒ Open4Fin(0.365, 1/100) ⇒ Open4(0.365) via open4_of_fin (Lean, standard axioms).
+4. Greedy list-degeneracy deletion STALLS — numerical (core4.py, float graphs): at T = 0.99 the core of um_crux4_0900 keeps 881/886
+   vertices (min core degree 5, 684/881 lists full), um_neardeg_0909 1,200/1,206; empty on 13/84 sets only.  Supports parking the
+   structure route; does not rule out every Gallai-type argument.
+5. PLE4 — reduction PROVED (PLE4.md; fresh reviewer 14:22 UTC, one trivial gap fixed): with β > √(r − T²/4) both polar caps are
+   independent (proved) and C0 ∧ C1 ∧ C2 ∧ D⁺ ⇒ SEP4 colouring.  CERTIFIED counterexamples (exact scripts): crux r = 1/3, contacts
+   (±1,±1,±1,0)/3, 14 points, every β ∈ (β₀, 9/20) (ple4_cex_crux4_exact.json, exact_ple4obs.py; fresh reviewer 14:31 UTC: NO GAPS)
+   and r = 8/25, 19 points, every β ∈ (β₀, 47/100) (ple4_cex_r032_exact.json, exact_ple4cex.py); numerical polar-pair witnesses at
+   the sampled regular radii 0.31–0.3649.  Mechanism: two
+   near-polar points of opposite caps at distance ≥ T, each at distance ≥ T from slab points of all four cells.  Both sets are
+   SEP4-1-coloured (certified).  Also numerical: C1 itself fails on the tested off-regular configurations (perturbations σ = 0.08,
+   0.15 at 1/3; σ = 0.03 at 0.35 in 6 of 12; short-edge vertex even with the power cells tried).
+6. Method lesson (numerical): SLSQP depth minimisation (D⁺ ≈ 0.527 at 1/3) and random adversarial pools missed the polar pair that a
+   witness-seeded targeted search (ple4obs.py) found at once.
 
-## Results
-E1 ADMISSION — DONE (numerical; float graphs of exact sets, SAT exact on them; sep4_admit.py, out/admit.jsonl).
-   84 exact Open4-regime sets (crux3 cert/um_* incl. Θ6 um_reg03_088 (3,977 pts) and Θ7 um_short0365_088 (2,763), um_crux4_*,
-   um_neardeg_* (1,206 pts), k6_exact, all 40 ub_exact UB adversaries + 36 hybrid_rest sets; r 0.30–0.369):
-   SEP4-1 and SEP4c(1/2) colour ALL 84 at T = 0.99, 0.97, 0.95.  Values (least t at which the rule colours the set; 81 sets
-   with n <= 900): val_SEP4c = val_COL on all 81 (max 0.90303, um_neardeg_0903) — lossless on every exact adversary.
-   val_SEP4-1 > val_COL only on near-degenerate sets whose light contact is 1e-4 from another (um_neardeg_085 0.876 vs 0.852,
-   _086 0.895 vs 0.860, _fam_0886 0.88711 vs 0.88703): coincident contacts waste a colour -> clustering needed (as in Open5).
-   NWC sets (fanwit, contacts ∪ S(0, 1 − √r)): PROVED trivially SEP4-colourable at T = 0.99 (sphere diameter 2(1 − √r) <= 0.905 < T,
-   so G_T has only contact–sphere edges; colour 4 on the whole sphere).  Prediction held.
-E2 POOL CEGAR — pilot (local): reg r = 1/3, pool 1,650 (B95 band points moved strictly inside + typed far-from-1/2-contact points
-   + shell), T = 0.99: MASTER UNSAT after 47 stored colourings (25 s) — SEP4c colours every admissible subset of this pool.
-   (A first pilot with greedy extension did not converge in 240 rounds; min-conflict local-search extension fixed it.)
-   RUNNING on AWS (cg1_j00–j11, started 13:10 UTC): 42 configurations × T = 0.99 (regular 0.302–0.3649, short-edge 0.345–0.365,
-   neardeg, pyramid light contact, pole light contacts 0.31–0.3332, pair configurations with two contacts 0.30/0.51/0.60/0.75 apart
-   (clustering boundary δ = 1/2), 12 random) + reg 1/3 with B95 (N 2,500) and band-0.97 pools, and B95 at T = 0.97.
-   Stop per configuration: master UNSAT, counterexample, or 30 min (40 min for the band pools).
-   Batch 1 DONE (generic pools: shell + typed far-from-1/2-contact points, N 2,500): MASTER UNSAT or one pool colouring at all 40
-   configurations; B95 pool + 2,500 generic: UNSAT after 877 colourings; band-0.97 pool + 2,000: UNSAT after 1,065.
-   Loss test (B95 + 800, T = 0.95): MASTER UNSAT after 2,352 colourings — every admissible subset of B95 (no fixed rule at 0.95)
-   is SEP4-coloured at 0.95.  Batch 2 RUNNING (bandpool.py: crux3 band-CEGAR samples of ∂Ω₄ per configuration as pools).
-E3 STRUCTURE LEMMAS — PROVED (SEP4.md; fresh reviewer 13:27 UTC: (W), S0′, S2′–S6′ CORRECT; S1′ typo, S7′ domain, S8′ wording,
-   cluster-anchoring gap — all fixed; S9′ added from the reviewer's argument).  Key facts on the row at T = 0.99:
-   S1′ points with list {4, a} lie within 0.2386 of p_a (2-lists only in the window λ_a ∈ [1 − 2r/T², 1 − 2r]; independent);
-   S2′ G_T K4-free (r < 3T²/8), triangle-free below T²/3; S3′ Gallai structure; S5′ polar slab full lists; S7′ triangles see every
-   contact; S9′ clusters = singletons or ONE close pair (so SEP4c = SEP4-1 or one merged pair with two free colours).
-E3 CLEAN NEGATIVE for structure-only proofs (numerical; core4.py, out/core4_099.log): the list-degeneracy core of G_T − contacts
-   (repeatedly delete v with deg < |L(v)|) is nearly the whole set on the hardest exact adversaries at T = 0.99: um_crux4_0900 881/886
-   (min core degree 5, lists 3/4/5 = 7/190/684), um_neardeg_0909 1,200/1,206, um_neardeg_0903 375/385; empty on only 13 of 84
-   sets (1 of 84 at T = 0.95).  So S0′–S9′ + Gallai counting cannot prove Lemma SEP4; a proof needs a global argument.
+## Files (Borsuk/agents/sep4/)
+SEP4.md, PLE4.md, ple4_cex_crux4_exact.json, ple4_cex_r032_exact.json; code: sep4lib.py, sep4_admit.py, sep4_cegar.py (PLE4 mode
+SC_SLAB, adversarial points SC_PLEPOOL), sep4_loss.py, bandpool.py, bigvals.py, core4.py, struct4.py, mkconf.py, mkconf2.py, mkreg.py,
+mkpool_um.py, ple4.py, ple4b.py, ple4c1.py, ple4c1w.py, ple4d.py, ple4dp.py, ple4obs.py, ple4_admit.py, c1map.py, c1wit.py, slabc1.py,
+anacex.py, cexslack.py, exact_ple4cex.py, exact_ple4obs.py; conf/*.json (configurations); out/ (local logs); aws/ (CEGAR logs).
+
+## Suggested lines
+TREE (Open4): "SEP4c (contact clusters anchored, free colour(s), list extension of G_T − contacts; sep4): admitted numerically —
+  SEP4-1 and SEP4c pass all 84 tested exact inputs at T = 0.99/0.97/0.95 (some beyond the row, r ≤ 0.369), SEP4c matches the
+  unrestricted value on all 84 (clustering recovers the value loss of SEP4-1 on three coincident-contact sets); 123 pool CEGARs at
+  66 configurations: 103 conclusive without counterexample, 20 timed out; lemmas S0′–S9′ proved.  Parked pending a global
+  lemma using the anchored lists."
+NOGO (certified): "PLE4 at T = 0.99 (nearest-contact frozen slab |t| ≤ β, polar caps list-extended): polar-pair counterexamples at
+  r = 1/3 (14 points, β₀ < β < 9/20) and r = 8/25 (19 points, β₀ < β < 47/100); reduction PLE4-R proved; rejects this freezing
+  rule, not separator/list extension — agents/sep4/PLE4.md."
+NOGO (parked, numerical): "Greedy list-degeneracy for SEP4 stalls at T = 0.99: on the float graph of um_crux4_0900, 881/886 vertices
+  remain, minimum core degree 5, 684/881 lists full. Reopen: a global argument."
+LEDGER (m = 4 row): "SEP4c admitted numerically; no value loss on 84 tested inputs. Fixed-slab PLE4 has certified polar-pair
+  counterexamples."
+ADMISSION SET for future frozen-region rules: agents/sep4/ple4_cex_crux4_exact.json (14 exact points, crux4).

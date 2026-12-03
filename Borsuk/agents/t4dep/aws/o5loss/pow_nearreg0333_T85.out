@@ -1,0 +1,3 @@
+{"N": 50, "farE": 255, "g": 0.873, "pool": 21145, "sec": 0.6}
+{"N": 100, "farE": 1339, "g": 0.8879, "pool": 19434, "sec": 3.7}
+{"conf": "powk/pow_nearreg0333", "anchor": false, "clusters": [[0], [1], [2], [3], [4]], "t": 0.85, "result": "UNSAT", "N": 141, "farE": 2757, "maxdist": 0.999999999999586, "sec": 6.3}

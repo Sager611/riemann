@@ -1,0 +1,5 @@
+{"N": 50, "farE": 186, "g": 0.9175, "pool": 21993, "sec": 0.6}
+{"N": 100, "farE": 1142, "g": 0.912, "pool": 19810, "sec": 3.7}
+{"N": 150, "farE": 2675, "g": 0.8921, "pool": 19587, "sec": 7.0}
+{"event": "stall", "N": 172, "best_g": 0.87875, "pool": 19527}
+{"conf": "powk/pow_nearreg0333", "anchor": false, "clusters": [[0], [1], [2], [3], [4]], "t": 0.88, "result": "STALL", "N": 172, "farE": 3499, "maxdist": 0.9999999999995977, "sec": 18.0}

@@ -1,0 +1,3 @@
+conf Borsuk/agents/sep4/conf/reg_0.3500.json r 0.35 weights [0.25, 0.25, 0.25, 0.25] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 2644 typed {'0': 12, '1': 12, '2': 12, '3': 12, '01': 12, '02': 12, '03': 12, '12': 12, '13': 12, '23': 12, '012': 0, '013': 0, '023': 0, '123': 0, 'ple': 2400} far pairs 1147533 incompatible pairs 1084963 list sizes [0, 0, 0, 162, 623, 1855]
+{"round": 0, "stored": 0, "note": "POOL COLOURING: one SEP4 colouring of the whole pool (all subsets coloured)", "sec": 0}

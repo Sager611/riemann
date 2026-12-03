@@ -1,5 +1,5 @@
 WORKING
-2026-12-03 13:49 UTC (date -u)
+2026-12-03 16:12 UTC (date -u)
 ORCHESTRATOR 1113 (START 2): NEW RULE for Open5 — partition a SEPARATOR of the near-diameter graph, then extend component
 colourings subject to boundary lists (list-colouring extension); demand a lemma using five-contact geometry that survives the Petersen
 and KKM blockers (R086, R091–R092) as admission tests; no aligned fans, no threshold tuning (T fixed: T = 1 − η, η = 0.01, and T = 1
@@ -8,85 +8,79 @@ ORCHESTRATOR 0813 (START 2 + STOP 2): Open4 band banked (R092); contact-dependen
 NEW SCOPE: Open5 bulk (five contacts, 0.301 < r < r_B, outside SNAP strips): set-dependent colouring not tied to an aligned fan;
 exact blockers of R086/R091/R092 as admission tests. Work in Borsuk/agents/t4dep/o5/.
 
-## Open5 — review 1113 rule: SEPARATOR + BOUNDARY-LIST EXTENSION (full account o5/SEP.md; reviewers 13:05, 13:35, 13:55: fixes applied)
-RULE SEP-1c: separator = the 5 contacts, PARTITIONED by proximity (contacts < 1/2 apart form one cluster); each cluster gets one anchored
-colour, leftover colours are free; every other point x gets the list {free colours} ∪ {anchored colours of clusters with no contact at
-distance >= T from x}; extend by list-colouring G_T(K) − contacts (set-dependent).  SEP-1 = five singleton clusters (p_a gets colour a):
-"K splits into five parts of near-diameter < T, part a containing p_a".  T = 0.99 fixed (0.97, 0.95 robustness checks only).
-Not a fan, no power-diagram/landscape representation required.  LEMMA SEP (conjecture, the proof target): SEP-1c colours every admissible
-K of R5 at T = 0.99.
-Prediction (named before running: a pool adversary finds an SEP-1 counterexample within 1 h) — held only for near-coincident contacts.
-RESULTS (numerical; SAT is exact on the float near-diameter graphs):
- - Admission CERTIFIED (exact arithmetic): SEP-1c colours all 95 exact blockers at T = 99/100 and 19/20 (sep_cert.py, 95/95 both);
-   the explicit Petersen list assignment is an exact SEP-1 colouring of the Petersen set at 4 radii r 0.30013–0.31752, both T
-   (petersen_cert.py). Numerical: SEP-1's value = unrestricted COL on crux5_r333 0.902784, b0333_610 0.871968, ub_nr0333 0.812218.
- - Exists-forall pool CEGARs (SAT master over ALL admissible subsets of pools of 700–6000 points incl. points near-diametral to 2–4
-   contacts): plain SEP-1 colours every subset at 16 configurations at T = 0.99, 11 of 12 at T = 0.97, 8 of 9 at T = 0.95. Its two
-   failures have NEAR-COINCIDENT contacts: crux5 configuration (0.044 apart; T 0.97, 548 points, COL 0.735) and E6 (0.093 apart; T 0.95,
-   149 points, COL 0.563). SEP-1c (NUMERICAL, no counterexample found anywhere): every pool subset coloured at T = 0.95 at 10 close-contact
-   + 8 random + 5 more configurations, at T = 0.97 with 6000-point pools at E1b, nearreg0333, adv036, and at T = 0.93 at E1b, E6, adv036,
-   drq03705, nearreg0333. RUNNING: rc00, rc07, al_h1 (0.95), BREADTH97 (9 new random configurations, 0.97).
- - PROVED barrier (exact arithmetic, gadget.py, o5/gadgets/): plain SEP-1 FAILS at T = 197/200 at the crux5 configuration (odd near-
-   diametral 9-cycles and parity paths of 2-list points, 13–26-point admissible sets) and at T = 19/20 at E6 (5-point parity paths);
-   minimal float cores (sepmin.py) are exactly such 2-list parity structures; 17 gadgets re-checked independently (gadget_check.py,
-   incl. exact positive weights). At T = 0.99 no such gadget was found (open). SEP-1c colours every certified gadget set (numerical).
- - PROVED Lemmas W′, W2′ (o5/SEP.md; five-contact geometry, q_F = Σ_{b∈F} λ_b p_b): a point near-diametral to all of F needs
-   Λ_F (T² − 2r) ≤ 2√r|q_F|; a near-diametral pair of such points needs Λ_F (T² − 2r) ≤ 2√(r − T²/4)|q_F|. EXACT consequences at
-   nearreg0333, fr031, al_h7 (wexact.py): every SEP-1 list has ≥ 3 colours and points with the same 3-list are pairwise non-adjacent.
-   Numerical (wcheck.py, 600 type regions): no violation; W2′ proves 186/194 nonempty |F| ≥ 2 regions far-pair-free away from
-   near-coincident contacts; four-contact regions exist exactly where a weight ≥ 1 − 2r/T² (crux5, drq03705, E6).
- - Falsified simplifications: SEP-2 (2 nearest contacts: 2-SAT) and greedy GN (outer first, nearest free contact) fail on explicit float
-   sets. Patch repairs (patch.py, 7,700 insertions): a blocked new point (135 cases) was repaired by recolouring its near-diametral
-   neighbours N(x) in 125 cases, by radius 2 in the other 10; single Kempe swaps repaired none.
- - Petersen set (petersen_adm.py): coloured in all 32 cases; at r 0.3125, T 0.99 it becomes the Petersen list problem (lists {0..4}∖{j,k})
-   with an explicit solution.
- - Proved (o5/SEP.md): S0 lists never empty; S1 singleton-list points independent under an explicit inequality; S2 no near-diametral
-   K4 below r = 3T²/8 = 0.3675375; S3 minimal counterexample structure (Gallai forest); S4 finite witnesses only with a 2ε loss.
- - EXPERIMENT SEPDEV (named 13:10 before the full run): distance of SEP-1 colourings from the contacts' Voronoi colouring (sepdev.py:
-   fewest points not coloured by their nearest contact). Prediction: few deviators (< 10 %), lying near Voronoi walls (median wall gap
-   < 1/3 of the set's). Decision: yes ⇒ proof plan = "Voronoi + local wall repair" perturbation lemma; no ⇒ drop Voronoi-based proofs.
-   RESULT: mixed — the large low5 sets need no deviation (the Voronoi colouring is already proper at T = 0.99), the 15-point KKM witness
-   sets need 2–3 of 10 (20–30 %, all at walls, as every point of those sets is). Neither branch applies cleanly; superseded by TYPE3/W2′.
- - EXPERIMENT TYPE3 (named 13:20 before running): numerical diameter of the type regions Ω_F (points near-diametral to the contacts in F,
-   |F| = 3) at T = 0.99 over 20 configurations (typediam.py). Prediction: diam Ω_F < T whenever the contacts of F are ≥ 1/2 apart.
-   Decision: holds ⇒ Lemma TYPE3 (same-type 2-list points are independent; kills the parity gadgets that are the minimal SEP-1 failures)
-   becomes the proof step to certify; fails ⇒ the SEP-1c proof must handle 2-list parity paths inside one type region directly.
-   RESULT: held at 20/20 configurations (the only |F| = 3 regions with diameter ≥ T contain a contact pair 0.044, 0.093 or 0.2005 apart).
-   Decision executed: Lemmas W′/W2′ PROVED; they certify TYPE3 exactly at nearreg0333, fr031, al_h7 and 186/194 regions numerically.
- - EXPERIMENT GADGET99 (named 13:30 before running): the minimal plain-SEP-1 failures (sepmin.py) are 2-list PARITY PATHS inside one
-   type region Ω_F (|F| = 3, F containing the near-coincident contact pair): E6/T 0.95: 5 points; crux5/T 0.97: 8 points. gadget.py
-   builds such paths at T = 99/100 at crux5 and E6 and certifies them exactly. Prediction: realisable at both (Ω_F diameters 0.9968,
-   0.9988 > T). Decision: certified ⇒ PROVED barrier "plain SEP-1 fails at the target margin; the separator must be partitioned"
-   (clustering necessary, not a patch); not realised ⇒ plain SEP-1 failures need T ≤ 0.97 (record only).
-   RESULT: not found at T = 0.99 (best squared slack −0.0035 crux5, −0.032 E6), but CERTIFIED up to T = 197/200 (crux5) and 19/20 (E6):
-   record — plain SEP-1 is refuted at margin 1.5 %, not at the target 1 %.
- - EXPERIMENT BREADTH97 (named 13:42 before running): SEP-1c pool CEGAR at T = 0.97 (robustness level), pools 2500, on 9 NEW random
-   non-light configurations (o5/rconf2, weights ≥ 0.03, r 0.302–0.3744). Prediction: MASTER UNSAT at all 9. Stop: counterexample or
-   all 9 finished / 3 h. Decision: a counterexample ⇒ Lemma SEP fails at the robustness level there (minimise with sepmin.py, certify
-   with gadget-type exact check, report); all UNSAT ⇒ breadth evidence recorded, Lemma SEP stays the target.
- - EXPERIMENT HIGHR99 (named 14:02 before running): SEP-1c pool CEGAR at the TARGET T = 0.99, pools 2500, on 6 new random near-regular
-   configurations at high r (o5/rconf4: r 0.364–0.365; o5/rconf5: r 0.367–0.369), where W/W2′ are weakest. Prediction: MASTER UNSAT
-   at all 6. Stop: counterexample, or all finished / 3 h. Decision: counterexample ⇒ Lemma SEP false at the target (minimise, certify
-   exactly, report as barrier); all UNSAT ⇒ high-r evidence recorded.
-   RESULT: MASTER UNSAT at all 6 in round 1 — the greedy extension already colours each WHOLE 2130-point pool (no monochromatic far pair):
-   near-regular high-r configurations admit a fixed colouring of the sampled region (as Band B suggests). Uninformative: the hard
-   high-r configurations are the irregular blocker ones (E6, drq03705, adv036, E1b), where SEP-1c held at T = 0.95 and 0.93.
- - EXPERIMENT DELTA (named 14:10 before running): SEP-1c pool CEGAR at T = 0.97 on configurations with ONE close contact pair just
-   below / above the clustering radius δ = 1/2 (o5/pconf, pairconf.py: d = 0.45, 0.55 at r 0.35; d = 0.40, 0.55 at r 0.37). Prediction:
-   MASTER UNSAT at all 4. Decision: failure just above δ (pB, pE: pair not merged) ⇒ δ too small, rule change needed; failure just
-   below δ (pA, pD: merged) ⇒ merging too aggressive; none ⇒ δ = 1/2 is not a sensitive choice at these configurations.
- - EXPERIMENT CFGADV (named 14:15 before running): configuration adversary for TYPE3 without clustering (cfgadv.py): over ALL
-   configurations with contacts pairwise ≥ 1/2 apart (r 0.301–0.3745, weights ≥ 0.02), maximise the pair distance inside a 3-far type
-   region Ω_F. Prediction: max < 0.99. Decision: ≥ 0.99 ⇒ build/certify SEP-1c parity gadgets there (gadget.py) — a certified gadget
-   refutes Lemma SEP; < 0.99 ⇒ conjecture TYPE3(δ): "contacts pairwise ≥ 1/2 apart ⇒ no near-diametral pair inside any 3-far type
-   region" becomes the next proof target (it excludes all 2-list parity gadgets of SEP-1c).
- - DECISION: SEP-1c is the Open5 candidate of the separator/list route; Lemma SEP is the proof target. No computational certification
-   route (S4: ~1e8-point nets). Proved so far: lists and type structure (S0–S2, W′, W2′); missing: the colouring step for lists of size
-   ≥ 3 on the far graph (far pairs exist inside one-contact type regions), i.e. a global/radius-2 repair or a topological argument.
+## Open5 — review 1113 rule: SEPARATOR + BOUNDARY-LIST EXTENSION (full account o5/SEP.md; reviewers 13:05, 13:35, 13:55, 14:40: fixes applied)
+SHORT ANSWER (16:05):
+ 1. Rule SEP-1c (separator = the five contacts, partitioned by proximity < 1/2; one anchored colour per cluster + free colours;
+    list-colouring extension of G_T(K) − contacts; set-dependent, no fan) passes every admission test — CERTIFIED in exact arithmetic on
+    all 95 exact blockers of R086/R091/R092 (T = 99/100 and 19/20) and on the Petersen set — and every adversary run (NUMERICAL: no
+    counterexample at T = 0.88–0.99 over ~50 configurations).
+ 2. Near-lossless (NUMERICAL): SEP-1c value = unrestricted COL on the hardest known sets and on 29 of 30 sets built by low5's dcegar
+    adversary at 19 configurations (+0.0016, i.e. 0.18 %, on the 30th); plain SEP-1 loses up to 0.13 where contacts nearly coincide —
+    numerically Lemma SEP is as plausible as the finite-margin statement itself (hardest known sets ≈ 0.90).
+ 3. PROVED: S0–S4, W′, W2′, BIP₀, monotonicity in T, "K-dependent separator partition = unrestricted colouring"; W′, W2′, S0, BIP₀ also
+    PROVED IN LEAN (lean/SepW.lean, lean/SepBIP.lean; any real inner product space; axioms propext, Classical.choice, Quot.sound).
+    BARRIER (exact): plain SEP-1 (unpartitioned separator) fails — 17 certified gadgets, crux5 configuration up to T = 197/200, E6 at
+    19/20; T = 99/100 open — so the partition is needed for margins ≥ 1.5 %.
+ 4. Proof target: LEMMA SEP — SEP-1c colours every finite admissible set of R5 (containing the five contacts) at T = 0.99; it gives the
+    1/100 margin on R5 only (Open5Fin also needs the other five-contact pieces). Local structure is understood numerically (type region
+    with |F| far contacts: lists of size 5 − |F| = expected chromatic number; BIP, conjectural beyond BIP₀, for 2-lists); open core:
+    consistency ACROSS type regions. No computational certification route (S4: ε-nets ≈ 10⁸ points).
+RULE SEP-1c: clusters = components of {contact distance < 1/2} (each must have no far pair); cluster → anchored colour, the 5 − #clusters
+others free; x gets the free colours + the anchored colours of clusters with no contact at distance ≥ T. SEP-1 = five singleton clusters.
+T = 0.99 fixed (0.97–0.88 are robustness levels; by monotonicity a colouring at T′ < T works at T).
+CERTIFIED / PROVED (files under o5/, logs o5/logs/):
+ - Admission: sep_cert.py (SAT colouring, every list and monochromatic pair checked in Fractions) 95/95 at 99/100 and 19/20;
+   petersen_cert.py: explicit Petersen list assignment exact at 4 radii (r 0.30013–0.31752), both T.
+ - Barrier: gadget.py + independent gadget_check.py (Fractions; contacts on the sphere, exact positive weights, affine rank 4, points
+   strictly inside, all pairs ≤ 1, exhaustive list colouring): 17 gadgets — crux5 configuration up to T = 197/200 (odd 5–21-cycles,
+   parity paths), E6 at 19/20; minimal float cores (sepmin.py) are such 2-list parity structures.
+ - Lemmas (o5/SEP.md): S0 lists non-empty; S1 points with the same singleton list independent (under S1's inequality); S2 no near-diametral K₄ below
+   r = 3T²/8; S3 minimal counterexamples (Gallai forest); S4 ε-net reduction with 2ε loss; W′/W2′ (a point / a far pair near-diametral
+   to all of F needs Λ_F (T² − 2r) ≤ 2√r|q_F| / ≤ √(4r − T²)|q_F|); exact consequences at nearreg0333, fr031, al_h7 (wexact.py): every
+   list has ≥ 3 colours, same-type 3-list points independent; BIP₀ (pairwise non-acute F: same-side points of Ω_F ≤ √(2r) apart).
+NUMERICAL EVIDENCE:
+ - Pool CEGAR (∃∀ SAT over all admissible subsets of 700–6000-point pools): plain SEP-1 survives 16 configurations at 0.99, 11/12 at
+   0.97, 8/9 at 0.95 (failures only with contacts 0.044 / 0.093 apart); SEP-1c: no failure anywhere — 0.97 (rconf2 8/9 UNSAT, rc03
+   undecided; δ-test 4/4; 6000-point pools at E1b, nearreg0333, adv036), 0.95 (24 configurations), 0.93 (5), 0.91 (4), 0.88 (10: al_h7,
+   E4, E6, drq03705, fr031, rconf/rc00, E1b, nearreg0333, adv036, rconf2/rc03; E5, bulk0333, rh02 undecided).
+ - Structured adversaries at T = 0.99: 2-list parity gadgets (paths, odd cycles; joint configuration + gadget optimisation) and 3-list
+   odd wheels: not found (best slacks −0.0035 … −0.10; positive controls found at T ≤ 0.985 resp. 0.85).
+ - Calibration: pool CEGAR finds known obstructions at gap 4.8 % (b0333 0.83) but not 1.2–1.4 % or crux5 even at 5.8 %; low5's dcegar
+   (unanchored) at 1.4–3.3 %; anchored dcegar too weak. Heuristic reading only: pool silence at T suggests "threshold ≲ T + 0.05",
+   configuration-dependent (crux5: > 5.8 %).
+ - Near-lossless: see 2. (dcegar builds non-5-colourable admissible sets at T = 0.85 at 16 of 17 configurations tried (E4: stall) —
+   so β₅ ≥ 0.85 there, float; at T = 0.88, 0.90 it stalls at E1b, E6, adv036, nearreg0333).
+ - Falsified simplifications: SEP-2 (2 nearest contacts), greedy GN; radius-1 patch repair fails in 10/135 blocked insertions (radius 2
+   repairs all), single Kempe swaps never.
+EXPERIMENTS (each named before running; prediction → result → decision executed):
+ - SEPDEV 13:10: few deviators from the Voronoi colouring, near walls → mixed (0 on large sets, 20–30 % on 15-point KKM sets) → superseded.
+ - TYPE3 13:20: 3-far regions have no far pair when their contacts are ≥ 1/2 apart → held at 20/20 → W′/W2′ proved (exact at 3 configs).
+ - GADGET99 13:30: plain-SEP-1 parity gadgets realisable at 0.99 → not found; certified up to 197/200 → record (plain SEP-1 refuted at
+   margin 1.5 %, not at 1 %).
+ - BREADTH97 13:42 (stop 3 h): SEP-1c survives 9 new random configurations at 0.97 → 8/9 UNSAT, rc03 undecided → evidence recorded.
+ - HIGHR99 14:02: survives 6 near-regular high-r configurations at 0.99 → UNSAT in round 1 (whole pools coloured) → uninformative.
+ - DELTA 14:10: δ = 1/2 insensitive (pairs 0.40/0.45 merged, 0.55 not) at 0.97 → no failure → δ kept.
+ - CFGADV 14:15: 3-far far pairs impossible when contacts ≥ 1/2 apart → false (pair distance 1.0) → executed gadget branch: no SEP-1c
+   gadget at 0.99 (parity paths/cycles); next target PARITY99.
+ - BIP 14:45: same-side pairs in 3-far regions < 0.99 → held for δ-separated F (≤ 0.56; adversary max 0.543), fails only for
+   near-coincident contacts → BIP recorded as structural conjecture; BIP₀ proved (also Lean).
+ - WHEEL 14:45: no odd 3-list wheel at 0.99 → not found (−0.10; control at 0.85 found) → supports the dimension count.
+ - LOWT 14:52 / LOWT2 15:25: failures at 0.88, cross-type → none (10 configurations UNSAT at 0.88, 4 at 0.91) → prediction failed;
+   calibration needed.
+ - CALIB 14:47 / DCEGAR 15:00: adversaries find known obstructions → pool at 4.8 % gap (not 1.2–1.4 %), unanchored dcegar at 1.4–3.3 %,
+   anchored dcegar too weak → pool evidence labelled heuristic; switched to value comparisons (LOSSLESS).
+ - LOSSLESS3 16:10: the same at 7 more configurations (E3, E4, E5, drq03705, al_h7, fr031, bulk0333; dcegar T = 0.85, then values).
+   Prediction: SEP-1c − COL ≤ 0.5 % on every set. Decision: as LOSSLESS (a gap > 1 % ⇒ analyse and refine the rule). RESULT: equal on
+   all 7 (UNSAT sets at 0.85 except E4: STALL set, COL 0.778); plain SEP-1 loses 0.013–0.13 at E3, E4, E5, drq03705. Prediction held.
+ - LOSSLESS 15:52 / LOSSLESS2 16:02: SEP-1c − COL ≤ 0.5 % on dcegar's sets → equal on all 18 new sets (22/23 with the 5 earlier ones,
+   12 configurations) → prediction held.
+DECISION: SEP-1c is the Open5 candidate of the separator/list route; Lemma SEP is the proof target. Next proof steps: BIP for
+δ-separated F (numerical margin 0.43), then the cross-type consistency lemma; a topological route (dimension count) is the candidate.
 
 ## Open5 experiments (prediction / stop / decision named BEFORE running; details o5/OPEN5.md, reviewed 09:35: fixes applied)
-SHORT ANSWER SO FAR (methodological judgement, not a theorem): among tested rules with finite failure witnesses, single landscapes look
-dead in the bulk (E3); finite fan atlases have room (E2, E5): CANDIDATE RULE A8 = 8 fixed rotations of the Procrustes-aligned frame,
+SHORT ANSWER (fan/landscape track, superseded by the separator/list track above at 11:29; methodological judgement, not a theorem):
+single landscapes are parked in the bulk (E3; reopen on a landscape class surviving E3's adversary); finite fan atlases have room
+(E2, E5): CANDIDATE RULE A8 = 8 fixed rotations of the Procrustes-aligned frame,
 frame and apex chosen per K: best blockers found 0.954–0.986 at 35 R5 configurations (aligned frame alone blocked at 26); passes every
 exact blocker. But no exact method known to this project excludes an atlas's ≥ 44m-dimensional witnesses, and free rotations have no
 finite witness (NW) => the bulk needs an analytic argument or a new exact method for high-dimensional joint-blocking infeasibility.
@@ -101,11 +95,12 @@ E3 SHIFTED LANDSCAPES — DONE. Lemma KKM′ (PROVED, reviewer checked): continu
    (23–40 rounds). Prediction (dead) held. Decision: parked in the bulk.
 E4 EXACT REFUTATION OF ALL LANDSCAPES (e4_smt.py: pool of exact points, witness family, z3 learner over arbitrary g + shifts; UNSAT =>
    every 'argmax g_k(x) + beta_k(K)' rule has a monochromatic pair >= T = 0.97 on one witness set; e4_verify.py = exact geometry +
-   cvc5 re-check). RUNNING at nearreg0333, fr031, bulk0333: 47–51 witness sets on 69–80 points, still SAT (incremental z3).
-   Stop: 13:00 UTC or z3 > 30 min per round. Decision: UNSAT => exact NOGO for the whole single-landscape class at that configuration
-   (margin < 3 %); still SAT => E3 stays numerical.
+   cvc5 re-check). Stop: 13:00 UTC or z3 > 30 min per round. Decision: UNSAT => exact NOGO for the whole single-landscape class at that
+   configuration (margin < 3 %); still SAT => E3 stays numerical. RESULT: killed 11:29 for review 1113 while still SAT (nearreg0333 53,
+   fr031 54 witness sets; z3 rounds up to 738 s) => E3 stays numerical; PARKED (reopen: an exact method for the z3 learner at > 60 sets).
 E5 TRANSFER — DONE: A8 (from E1b) <= .986 at 35 configurations (mean .967); the nearreg0333 atlas <= .996. Named decision: neither
-   'uniform at .98' nor 'local at .99' => E7 (multi-configuration CEGAR, atlas_multi.py, 12 configurations, m 8 -> 14) RUNNING.
+   'uniform at .98' nor 'local at .99' => E7 (multi-configuration CEGAR, atlas_multi.py, 12 configurations, m 8 -> 14). E7 killed 11:29
+   for review 1113 at max tau 0.98572 (worst E6) => neither branch decided; atlases PARKED (reopen: an exact method for atlas witnesses).
 E6 CONTACT-FREE ATLAS near r = 0.3 — DONE: tau_2 = 1 at r .302/.305/.31; tau_6 .983/.986/.990. PARKED as named (margin < 2 %).
 
 ## Open4 (banked as R092; history)
@@ -158,17 +153,26 @@ Reviews: review/R1_band0365.md, R2_band0365.md, R3_lean365.md. Earlier map/tools
 
 SUGGESTED LINES (Open5, this scope; Open4 lines below are already banked in R092)
 - TREE (Open5 bulk, separator/list route, review 1113): "Rule SEP-1c — separator = the five contacts partitioned by proximity (< 1/2),
-  one anchored colour per cluster + free colours, boundary lists, list-colouring extension of G_T − contacts (set-dependent). Passes all
-  95 exact blockers and the Petersen set; colours every admissible subset of 700–5000-point pools at ~30 configurations (T = 0.99, 0.97,
-  0.95); equals unrestricted colourings on the hardest known sets (NUMERICAL). Proof target: Lemma SEP — agents/t4dep/o5/SEP.md".
+  one anchored colour per cluster + free colours, list-colouring extension of G_T − contacts (set-dependent). CERTIFIED admission: all 95
+  exact blockers (T = 99/100, 19/20) and the Petersen set; NUMERICAL: no counterexample at T = 0.88–0.99 (~50 configurations; pool
+  CEGAR and gadget adversaries), value = unrestricted COL on the hardest known sets and on 29 of 30 dcegar-built sets. Proof target
+  Lemma SEP (T = 0.99, finite admissible R5 sets ⇒ the 1/100 margin on R5) — agents/t4dep/o5/SEP.md".
+- LEDGER tool (PROVED): "Lemmas W′/W2′: a point (pair) near-diametral to all contacts of F needs Λ_F (T² − 2r) ≤ 2√r |q_F|
+  (≤ 2√(r − T²/4) |q_F|), q_F = Σ_F λ_b p_b; BIP₀: for pairwise non-acute F, same-side points of the 3-far type region are ≤ √(2r) apart
+  — agents/t4dep/o5/SEP.md".
+- NOGO (PROVED, exact): "plain SEP-1 (unpartitioned contact separator) fails at T = 197/200 at the crux5 configuration and at T = 19/20 at
+  E6: 17 certified 10–26-point parity gadgets (gadget_check.py) — agents/t4dep/o5/gadgets/".
 - LEDGER tool (PROVED, reviewed): "Lemma KKM′: a rule colouring x by argmax_k g_k(x) + β_k(K) (continuous contact-determined g, shift chosen
   per K, closed classes) fails on K iff one shift puts a far pair in each class: ≤ 10-point witnesses — agents/t4dep/o5/OPEN5.md".
 - NOGO (NUMERICAL): "single shifted landscapes in the Open5 bulk (fans/power/curved diagrams with apex or weights per K): witnesses ≈ 1 against
   every tested landscape at fr031, nearreg0333, E1b; 2-frame fan atlases blocked at ≥ 0.993 — agents/t4dep/o5/OPEN5.md".
 - NOGO (NUMERICAL): "list-colouring shortcuts of SEP-1: two nearest contacts per point (2-SAT) and greedy nearest-anchor colouring fail on
-  explicit float sets; plain SEP-1 fails when two contacts are near-coincident (0.044 / 0.093 apart) — agents/t4dep/o5/SEP.md".
+  explicit float sets — agents/t4dep/o5/SEP.md".
 - TREE (NUMERICAL, record only): "finite fan atlas A8 (8 rotations of the aligned frame, apex per K): best blockers ≤ 0.986 at 35 R5
   configurations; no exact method for its 44m-dimensional witnesses — agents/t4dep/o5/OPEN5.md".
+- METHOD note: "adversary calibration — pool CEGAR finds known obstructions ≈ 5 % below a certified floor (b0333: at 0.83, not 0.86);
+  low5's dcegar ≈ 1.4–3.3 %; read 'no counterexample at T' as 'threshold ≲ T + 0.05' — agents/t4dep/STATUS.md (CALIB, DCEGAR)".
+
 SUGGESTED LINES (Open4)
 TREE (Open4): "Top of Open4 lowered 0.369 → 0.365 in Lean: T4P.T4Rule_365 (t4dep; contact-frame 5-site power diagrams on 30 Kuhn
   cone-simplices, 496,480 certificate leaves, 30 native_decide). Route: Settle4.borsuk4_iff_open_365 : Borsuk4 ↔ Open3 ∧

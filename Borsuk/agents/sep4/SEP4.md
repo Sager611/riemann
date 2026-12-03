@@ -5,7 +5,7 @@ Labels: **proved** (proof here; reviewer verdict in STATUS.md), **certified** (e
 
 ## Setting
 Admissible X (Open4 row): finite, diam X ≤ 1, X ⊂ Ω₄ = B̄(0, √r) ∩ ⋂_a B̄(p_a, 1), contacts p_0..p_3 ∈ X on S(0, √r), affinely
-independent, 0 = Σ λ_a p_a (λ_a > 0, Σ λ_a = 1), no 3-contact representation, 3/10 ≤ r < 0.365 (Lean Open4(365/1000) below T4P).
+independent, 0 = Σ λ_a p_a (λ_a > 0, Σ λ_a = 1), no 3-contact representation, 3/10 ≤ r < 0.365 (r ≥ 0.365 is Lean-proved: T4P.T4Rule_365).
 The contacts span a 3-space V; N is the unit normal of V (the fourth direction is free).  G_T(X): pairs at distance ≥ T.
 **T = 0.99 fixed** (0.97, 0.95 robustness checks only; no tuning).  κ₀ := (T² − 2r)/2 > 0 on the row (≥ 0.1250).
 
@@ -82,16 +82,40 @@ core would certify SEP4 for X greedily, and S3′ says a minimal counterexample 
 almost the whole set at T = 0.99: um_crux4_0900 881 of 886 points (core degrees 5–100; lists of size 3/4/5: 7/190/684),
 um_neardeg_0909 1,200/1,206, um_neardeg_0903 375/385, um_reg03_086 552/788; the core is empty on only 13 of the 84 exact sets (1 of 84
 at T = 0.95).  At T = 0.99 the anchors constrain little: 77.6 % (um_crux4_0900) to 87.7 % (um_neardeg_0909) of the core points have
-FULL lists (they are within T of all four contacts), so on the hard sets SEP4 is essentially unrestricted 5-colouring.  Consequence:
-the structure lemmas S0′–S9′ plus Gallai counting cannot prove Lemma SEP4; any proof must be a global argument for dense cores of
-minimum degree ≥ 5 with mostly full lists — i.e. it must already prove Open4Fin(1/100) on those sets.
+FULL lists (they are within T of all four contacts), so on these hard sets SEP4 behaves like unrestricted 5-colouring (numerical observation).  Consequence
+(scope: greedy list-degeneracy deletion on the tested float graphs): the elimination argument behind S3′ stalls on the hard sets, so
+S0′–S9′ plus degeneracy counting do not prove Lemma SEP4; this supports parking the route, it does not rule out every Gallai-type or
+structure-only argument.  A proof has to handle dense cores of minimum degree ≥ 5 with mostly full lists.
 
-## Remark: open3b's frozen-exterior (PLE) does not transfer directly (proved, elementary)
-PLE freezes the slab near the contact plane with the contact-Voronoi colouring.  The four-contact analogue would freeze points near V
-(|t| ≤ β) by their nearest contact.  For REGULAR contacts the Voronoi cell of p_a on the circle sphere S_V(0, ρ) is the spherical
-triangle with corners −p̂_b (b ≠ a); its angular diameter is 125.26° (corner −p̂_b to the midpoint of the opposite side:
-⟨p̂_b, p̂_c + p̂_d⟩/|p̂_c + p̂_d| = −(2/3)/√(4/3) = −1/√3).  So points of one cell at radius ρ ≤ √r with t = 0 reach every distance
-up to 2ρ sin 62.63° = 1.7766ρ; as soon as 1.7766√r > T (r > 0.3105 at T = 0.99) one cell contains admissible pairs at every distance in
-[T, min(1, 1.7766√r)] (the pair and the contacts form an admissible set; scale ρ slightly below √r for strict interiority).  Hence any
-frozen contact-Voronoi slab is improper at T = 0.99 for regular configurations with 0.3105 < r < 0.365 — the frozen part must be
-smaller than a slab (e.g. contact neighbourhoods, which reproduces SEP4 with fattened contacts).
+## Frozen-region (PLE) variant
+See PLE4.md: freezing the slab near V by nearest contact with independent polar caps (the four-contact PLE) has a proved reduction
+theorem but certified polar-pair counterexamples (r = 1/3, 14 points; r = 8/25, 19 points).  (An earlier remark here claiming that a
+regular Voronoi slab is improper was WRONG — its witness pair lay outside Ω₄ — and has been withdrawn; numerically the slab colouring
+is proper near the regular configuration, PLE4.md.)
+
+## Evidence (numerical; float geometry, SAT exact on the float graphs)
+| test | result |
+|---|---|
+| admission: 84 exact Open4 sets (crux3 cert/um_*, k6_exact, ub_exact incl. hybrid_rest; r 0.30–0.369) | SEP4-1 and SEP4c colour all at T = 0.99, 0.97, 0.95 (sep4_admit.py, out/admit.jsonl) |
+| values on 81 sets (n ≤ 900) | val_SEP4c = val_COL on all 81 (max 0.90303); SEP4-1 worse only when a light contact is 10⁻⁴ from another |
+| pool CEGAR T = 0.99, generic pools (shell + far-from-1/2/3-contact points, 2,500) at 40 configurations | MASTER UNSAT or one pool colouring at all 40 |
+| pool CEGAR T = 0.99, B95 + 2,500 / band-0.97 + 2,000 (regular 1/3) | UNSAT after 877 / 1,065 colourings |
+| pool CEGAR on B95 at T = 0.97 / 0.95 / 0.93 | UNSAT after 1,653 / 2,352 / 4,110 colourings |
+| pool CEGAR T = 0.99 on crux3-style boundary samples of ∂Ω₄ (bandpool.py, 2,000–6,600 points) at 23 configurations | 12 UNSAT / pool colouring, 11 no verdict in 30 min (each proposed admissible subset, ~1,500 points, was SEP4-coloured) |
+| near three-contact degenerations with a light contact 0.52 / 0.6 / 0.75 from a heavy one (lite_*, r 0.31, 0.33), T = 0.99 and 0.97 | UNSAT / pool colouring at all 16 configurations (both T) |
+| 8 random configurations r 0.33–0.365 (rhi_*) with crux3-style band pools | UNSAT / pool colouring at all 8 |
+| polar-structure adversary (deep polar caps + slab rims, the structure that kills PLE4; + B95 at 1/3) at r = 0.32, 1/3 (T = 0.99, 0.97), 0.35, 0.3649 | UNSAT (243 colourings at 1/3) or one colouring for the whole pool |
+| list-degeneracy cores (core4.py) | nearly the whole hard sets (see above) |
+| values on the 3 big sets (bigvals.py, AWS) | um_neardeg_0909 0.90949, um_reg03_088 0.88003, um_short0365_088 0.88003: val_SEP4c = val_SEP4-1 = val_COL (so no value loss on any of the 84 tested exact inputs) |
+| LOSSINESS search T = 0.93 (sep4_loss.py: master carries an unrestricted 5-colouring; finds X 5-colourable but not SEP4-colourable) | pair configuration (contacts 0.51 apart, clustering boundary) + band pool: MASTER UNSAT (877); lite (light contact 0.52 from a heavy one) + band pool: MASTER UNSAT (1,734) — no loss on these pools; crux4 with um_crux4_0900 + B95: no verdict (time limit, 7,754 rounds) |
+Prediction (written before running): SEP4 colours every exact set and every pool subset at non-degenerate configurations — held;
+the predicted risk at the three-contact degeneration did not materialise (light contacts are handled; coincident ones by clustering).
+
+## Decision
+SEP4c(1/2) is ADMITTED numerically: no failure on any tested set or pool, no value loss on the 84 tested exact inputs (some with
+r up to 0.369, beyond the row).  It is not a simplification of Open4 on the tested sets: at T = 0.99 the anchors restrict only the
+points in the far caps of the contacts and the hard sets are dense cores with mostly full lists, so Lemma SEP4 was no easier than
+5-colourability with margin on every tested set (Lemma SEP4 ⇒ Open4Fin(0.365, 1/100) is the only proved relation).  A proof needs a global argument (topological / capacity) — PARKED with
+reopen trigger: a global lemma that uses the anchored lists, or a frozen region with a certified fixed colouring whose patch is
+provably list-colourable and which survives the polar pair (PLE4.md: the natural slab version has certified counterexamples at
+r = 1/3 and 8/25).
