@@ -55,10 +55,25 @@ cfg/short_q{0.04,0.1,0.25}.txt (mkcfg.py). After 10–16 rounds (500–830 point
 colourings keep appearing; stopped 06:25 UTC. Non-convex (coloured) rules from sampled colourings (richpd.py): no improvement at
 regular 0.355 (1.00144 for K = 5…12).
 
+## Literal T4 family (cap depth C + power shifts w): PROVED failure map along the regular ray (08:00–08:30 UTC)
+- t4bb2.py (exact witnesses; S4-symmetry reduction w_0 = max = 0 >= w_1 >= w_2 >= w_3; boxes in (a, C, w); a witness = exact rational
+  x, y ∈ Omega(a) for all a of the box, |x − y|² >= 1, strictly inside one part for every parameter of the box ⇒ by convexity a pair at
+  distance exactly 1 inside the part ⇒ K = pair + contacts defeats the rule; T4's frame convention, both base orientations by the
+  reflection x4 → −x4): **every literal T4-family rule fails at every regular configuration with r = 3a², a ∈ [float(1/3), float(0.3442)],
+  i.e. r ∈ [1/3, 0.355420]** — 134 boxes, 75 witness leaves; independent exact checker t4bb2_check.py: OK. Single-r runs (t4bb.py +
+  t4bb_check.py): r = 1/3, 0.3401, 0.3450, 0.3500, 0.3519, 0.3540, 0.3550, 0.3554: OK (50–91 leaves each).
+- t4pd.c (cells mode, interval certificate): the literal T4 rule C = −0.221, w = 0 works at every regular configuration with
+  r ∈ [5865/16384, 24183/65536] ≈ [0.357971, 0.369003] (t4ray/reg_0358_0369.in/.out, ALL OK, 16,344 leaves).
+- Numerical threshold of the family on the regular ray: r* ≈ 0.35602 (optimal symmetric C*; t4fam.py). Short-edge shapes: the literal
+  family's optimum is 1.045–1.076 for r ∈ [0.334, 0.355] (power shifts included) — far above the power-diagram plateau 1.0000.
+So for the brief's family r₁ ≤ 1/3 is PROVABLY impossible (regular configuration at r = 1/3), and along the regular ray the transition is
+pinned to (0.35542, 0.35797).
+
 ## Reopen triggers
 - a configuration with r ∈ [1/3, 0.365) whose best convex rule is ≥ 1.05 (barrier then plausible with ≈ 10³ points);
 - a rule family with curved walls (not tested) that beats 1.0014 at the regular r = 0.355 configuration;
 - a structural proof of the short-edge plateau (optimum exactly 1 for 1/3 < r ≤ 0.355).
+
 
 
 

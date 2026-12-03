@@ -1,0 +1,1 @@
+MAXF=300 $PY Borsuk/agents/open3b/v2_adv.py 0.95 600 24 Borsuk/agents/open3b/aws/peadv_T0.999_b0.25_s6.npy; cp Borsuk/agents/open3b/out/v2adv_T0.95_s24.npy Borsuk/agents/open3b/aws/

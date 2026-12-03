@@ -1,0 +1,2 @@
+{"name": "low5/ub_drq0372", "src": "R086", "r": 0.37199997901916504, "n": 1323, "floor": 0.8, "npairs": 481203, "col": 0.8, "col_exact2": "0", "col_exact_float": 0.0, "t_col": 2.7, "fan": 0.8, "pd": 0.8, "t": 85.0}
+{"name": "low5/ub_fa032", "src": "R086", "r": 0.3199999928474426, "n": 420, "floor": 0.8, "npairs": 49675, "col": 0.8, "col_exact2": "0", "col_exact_float": 0.0, "t_col": 0.2, "fan": 0.8, "pd": 0.8, "t": 10.5}

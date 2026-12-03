@@ -6,7 +6,11 @@ every two points in the same cone are at squared distance ≤ (1 − η)².  Pri
 the certified margin 1 − that distance.  Usage: splitcert.py SET.json V.npy"""
 import sys, json, math, numpy as np
 from fractions import Fraction as Fr
-J = json.load(open(sys.argv[1])); P = [[Fr(c) for c in p] for p in (J['points'] if 'points' in J else [])]
+J = json.load(open(sys.argv[1]))
+if 'SCALE' in J:   # low5 format: exact rational contacts + integer points over SCALE
+    S = Fr(J['SCALE']); P = [[Fr(c) for c in p] for p in J.get('contacts', [])] + [[Fr(c) / S for c in p] for p in J['points']]
+elif 'points_float' in J: P = [[Fr(c) for c in p] for p in J['points_float']]   # floats: exact as binary rationals (certificate for that float set)
+else: P = [[Fr(c) for c in p] for p in (J['points'] if 'points' in J else [])]
 V = np.load(sys.argv[2]); D = 10 ** 9; VR = [[Fr(int(round(c * D)), D) for c in v] for v in V]
 cone = []
 for p in P:

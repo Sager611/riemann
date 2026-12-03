@@ -1,0 +1,20 @@
+r 0.350072 optimum C -0.225658 value 1.008389 parts [1.008389, 1.008389, 1.008389, 1.008389, 1.008389]
+critical endpoints 10
+orbit points 10 with jitter 10
+exact points 14 far pairs 15
+far clique 2
+outer 0 points 269 far 11983 radon 0 cell max diam 1.18334 gap pts 0 added 255 sizes [7, 3, 0, 2, 2] 0.5 s
+outer 1 points 452 far 23081 radon 58 cell max diam 1.05919 gap pts 0 added 183 sizes [135, 44, 89, 1, 0] 1.8 s
+outer 2 points 591 far 38394 radon 88 cell max diam 1.15085 gap pts 1464 added 139 sizes [131, 108, 77, 89, 47] 3.0 s
+outer 3 points 899 far 88904 radon 2003 cell max diam 1.11261 gap pts 1039 added 308 sizes [254, 59, 131, 60, 87] 13.8 s
+outer 4 points 990 far 106924 radon 3915 cell max diam 1.07138 gap pts 2272 added 91 sizes [163, 123, 189, 281, 143] 28.6 s
+outer 5 points 1127 far 139108 radon 8105 cell max diam 1.15555 gap pts 1810 added 137 sizes [217, 168, 143, 321, 141] 55.1 s
+outer 6 points 1221 far 164595 radon 13055 cell max diam 1.11615 gap pts 862 added 94 sizes [185, 227, 220, 181, 314] 86.9 s
+outer 7 points 1295 far 187205 radon 64896 cell max diam 1.10033 gap pts 964 added 74 sizes [383, 199, 234, 238, 167] 450.1 s
+outer 8 points 1452 far 236585 radon 110683 cell max diam 1.07151 gap pts 636 added 157 sizes [321, 396, 248, 186, 144] 790.7 s
+outer 9 points 1554 far 268091 radon 122383 cell max diam 1.10557 gap pts 636 added 102 sizes [113, 241, 496, 337, 265] 880.9 s
+outer 10 points 1630 far 289647 radon 135861 cell max diam 1.08012 gap pts 361 added 76 sizes [158, 345, 476, 287, 288] 988.9 s
+outer 11 points 1709 far 308333 radon 164238 cell max diam 1.07454 gap pts 664 added 79 sizes [274, 342, 251, 431, 332] 1220.6 s
+outer 12 points 1865 far 361735 radon 279732 cell max diam 1.10513 gap pts 366 added 156 sizes [268, 408, 241, 198, 594] 2250.8 s
+outer 13 points 1926 far 384492 radon 284500 cell max diam 1.06766 gap pts 605 added 61 sizes [362, 205, 366, 561, 371] 2304.9 s
+outer 14 points 1976 far 399542 radon 337962 cell max diam 1.04398 gap pts 492 added 50 sizes [381, 248, 291, 499, 507] 2830.3 s

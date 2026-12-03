@@ -1,0 +1,1 @@
+BFIX=0.28 $PY Borsuk/agents/open3b/v2_test.py 0.999 Borsuk/agents/open3b/exact/open3_densestar_r0333.json Borsuk/agents/open3b/exact/open3_star_exact_4000.json

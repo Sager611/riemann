@@ -1,0 +1,5 @@
+{"name": "low5/polish_reg03727", "src": "R086", "r": 0.3726999759674072, "n": 339, "floor": 0.8, "npairs": 26616, "col": 0.8, "col_exact2": "0", "col_exact_float": 0.0, "t_col": 0.2, "fan": 0.8, "pd": 0.8, "t": 6.4}
+{"name": "low5/star2_adv036", "src": "R086", "r": 0.36000001430511475, "n": 345, "floor": 0.8, "npairs": 18251, "col": 0.8, "col_exact2": "0", "col_exact_float": 0.0, "t_col": 0.1, "fan": 0.8, "pd": 0.8, "t": 4.9}
+{"name": "low5/star2_fa0345", "src": "R086", "r": 0.3450000286102295, "n": 307, "floor": 0.8, "npairs": 14198, "col": 0.8, "col_exact2": "0", "col_exact_float": 0.0, "t_col": 0.1, "fan": 0.823786, "pd": 0.823786, "t": 4.1}
+{"name": "low5/star_drq0372", "src": "R086", "r": 0.37199997901916504, "n": 313, "floor": 0.8, "npairs": 20715, "col": 0.8, "col_exact2": "0", "col_exact_float": 0.0, "t_col": 0.1, "fan": 0.8, "pd": 0.8, "t": 5.4}
+{"name": "low5/tree2_reg03727", "src": "R086", "r": 0.3726999759674072, "n": 322, "floor": 0.8, "npairs": 23858, "col": 0.8, "col_exact2": "0", "col_exact_float": 0.0, "t_col": 0.1, "fan": 0.8, "pd": 0.8, "t": 5.8}

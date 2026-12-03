@@ -1,0 +1,8 @@
+frame 0 pool 24 best 1.0 3 s
+frame 1 pool 24 best 1.0 5 s
+frame 2 pool 24 best 1.0 6 s
+frame 3 pool 24 best 1.0 7 s
+frame 4 pool 24 best 1.0 9 s
+frame 5 pool 23 best 1.0 12 s
+incompatible pairs 8460
+{"conf": "certx_pow_nearreg0333.json", "m": 6, "NP": 24, "slack": 0.05, "cliques": 0, "tau": -1.0, "sec": 12}

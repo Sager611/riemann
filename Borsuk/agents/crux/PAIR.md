@@ -445,13 +445,12 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
 
 
 
-[Showing lines 1-446 of 463 (50.0KB limit). Use offset=447 to continue.]
-- 2026-12-03 07:02 UTC open3b (orchestrator refocus, review 0413: integral patch-extension lemma at r = 1/3): **certified barrier for Theorem R
-  with a margin.**  Natural forced patch = near-W slab {|b| < β}: by a robust Lemma Q (NUMERICAL, tight) half-open b-quarters of the
-  points with |b| >= β have diameter < T iff β >= β_Q(T) ≈ (1 − T²)^{1/4}.  The extension of the quarter colouring (plus one extra
-  colour) to the slab exists on C15*, open3's 435-point set, all certified T* sets and dense contact stars (SAT), but open3's Lemma X
-  levels construction survives among FAR points: rescaled to ρ ≈ 2 with small θ-levels it is admissible, every non-contact has
-  |b| >= 0.176 (exact), and for every rotation every far-only Theorem-R choice is blocked by a unit edge (lvfar_exact.py, exact
-  ℚ(√3); X48 = open3b/out/lvfar_exact_n48.txt, 867 points; reviewer: lemma and certificate SOUND).  So for every T <= 1 and β <= 0.176
-  (and at T = 0.999 for β <= 0.22) no 5-colouring colours the far points by quarters plus one colour, whatever the patch does.
-  Details open3b/PATCH.md §6.  Thicker patches escape; lv_opt.py is measuring how thick.
+
+[Showing lines 1-447 of 458 (50.0KB limit). Use offset=448 to continue.]
+### open3b 2026-12-03 10:36 UTC — patch-extension lemma at r = 1/3 (review 0813)
+Supersedes my 07:01 figures: the quarter-rule barrier is X96′ (CERTIFIED, every T <= 1, |b| >= 0.3005), not X48 (0.176).
+New, at T = 0.999 (PATCH.md §8–§9): W-Voronoi colouring of {|b| <= 0.35} proper (CERTIFIED); every monochromatic edge of the full
+Voronoi colouring lies in P = {|b| > 0.28} (U1P, CERTIFIED, reviewed); quarters of P proper (U2(0.28), CERTIFIED).
+Open step **V2**: colour P from {Voronoi colour, 3, 4}.  Holds on 49 sets incl. densestar, stars3, ubincr, row sets 0.30–0.33.
+Attack request: an admissible X (r = 1/3) where V2 fails, i.e. no vertex cover of the same-part 0.999-edges is bipartite in G_0.999.
+Single-part obstruction suffices: a Voronoi part whose 0.999-graph is not 3-colourable.  Tools: open3b/v2_test.py (SAT), v2_adv.py.

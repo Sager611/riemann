@@ -1,0 +1,10 @@
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "m": 1, "tau": 1.0, "sec": 1.9, "learner": 0.621151, "nW": 15}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "m": 2, "tau": 0.993166, "sec": 8.1, "learner": 0.67729, "nW": 25}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "m": 3, "tau": 0.985665, "sec": 22.3, "learner": 0.744574, "nW": 35}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "m": 4, "tau": 0.979764, "sec": 65.0, "learner": 0.687914, "nW": 45}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "m": 5, "tau": 0.964368, "sec": 137.9, "learner": 0.747914, "nW": 55}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "m": 6, "tau": 0.966608, "sec": 298.6, "learner": 0.722302, "nW": 65}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "m": 7, "tau": 0.952326, "sec": 655.7, "learner": 0.760518, "nW": 75}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "m": 8, "tau": 0.953227, "sec": 1242.2, "learner": 0.778437, "nW": 85}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "m": 9, "tau": 0.95129, "sec": 2178.2, "learner": 0.789111, "nW": 95}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "m": 10, "tau": 0.951445, "sec": 3629.8, "learner": 0.795588, "nW": 105}

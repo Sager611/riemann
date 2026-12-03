@@ -1,0 +1,2 @@
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 1, "tau": 1.0, "pool": 0, "sec": 2, "margin": 1.0}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 2, "tau": -1.0, "pool": 1, "sec": 2, "note": "adversary infeasible"}

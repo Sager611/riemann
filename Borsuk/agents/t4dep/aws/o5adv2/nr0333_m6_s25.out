@@ -1,0 +1,28 @@
+frame 0 pool 22 best 1.0 4 s
+frame 1 pool 24 best 1.0 6 s
+frame 2 pool 24 best 1.0 8 s
+frame 3 pool 24 best 1.0 9 s
+frame 4 pool 24 best 1.0 10 s
+frame 5 pool 24 best 1.0 12 s
+incompatible pairs 0
+clique 1 tau 0.95726 57 s
+clique 2 tau -1.0 102 s
+clique 3 tau 0.962656 126 s
+clique 4 tau 0.959221 137 s
+clique 5 tau -1.0 161 s
+clique 6 tau 0.957584 192 s
+clique 7 tau -1.0 227 s
+clique 8 tau 0.959221 237 s
+clique 9 tau 0.960173 256 s
+clique 10 tau 0.963231 279 s
+clique 11 tau 0.955814 288 s
+clique 12 tau 0.959221 300 s
+clique 13 tau 0.962043 342 s
+clique 14 tau 0.958897 361 s
+clique 15 tau -1.0 394 s
+clique 16 tau -1.0 436 s
+clique 17 tau 0.96184 466 s
+clique 18 tau 0.961703 498 s
+clique 19 tau 0.95827 506 s
+clique 20 tau 0.960771 540 s
+{"conf": "certx_pow_nearreg0333.json", "m": 6, "NP": 24, "slack": 0.25, "cliques": 20, "tau": 0.963231, "sec": 540}

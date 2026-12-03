@@ -1,0 +1,18 @@
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 1, "tau": 1.0, "pool": 0, "sec": 5, "margin": 1.0}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 2, "tau": 1.0, "pool": 1, "sec": 5, "margin": 0.354757}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 3, "tau": 1.0, "pool": 2, "sec": 6, "margin": 0.209436}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 4, "tau": 1.0, "pool": 3, "sec": 6, "margin": 0.087522}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 5, "tau": 1.0, "pool": 4, "sec": 6, "margin": 0.062612}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 6, "tau": 1.0, "pool": 5, "sec": 7, "margin": 0.05618}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 7, "tau": 1.0, "pool": 6, "sec": 7, "margin": 0.039921}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 8, "tau": 1.0, "pool": 7, "sec": 7, "margin": 0.014483}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 9, "tau": 1.0, "pool": 8, "sec": 8, "margin": 0.008597}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 10, "tau": 1.0, "pool": 9, "sec": 8, "margin": 0.00374}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 11, "tau": 1.0, "pool": 10, "sec": 9, "margin": 0.002924}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 12, "tau": 1.0, "pool": 11, "sec": 9, "margin": 0.000606}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 13, "tau": 1.0, "pool": 12, "sec": 9, "margin": 0.000528}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 14, "tau": 1.0, "pool": 13, "sec": 11, "margin": 0.000528}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 15, "tau": 1.0, "pool": 14, "sec": 12, "margin": 0.000173}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 16, "tau": 1.0, "pool": 15, "sec": 13, "margin": 3.7e-05}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 17, "tau": 1.0, "pool": 16, "sec": 13, "margin": 0.0}
+{"round": 17, "note": "learner infeasible (no landscape of this class splits the pool)"}

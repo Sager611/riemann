@@ -1,0 +1,4 @@
+stars3_s1.npy                            r 0.3333 n  4455 T 0.999 BP 0.35: patch 3480; Rule U' valid 814/1296 (best bad 0); failures by step {'R1': 376, 'R2': 106, 'R3': 0, 'final': 0}; examples R1: pt 3510 |b| 0.362 vor 0 farc [0, 1, 0], R2: pt 1029 |b| 0.345 vor 2 farc [0, 1, 0]
+stars3_s2.npy                            r 0.3333 n  6001 T 0.999 BP 0.35: patch 4280; Rule U' valid 572/1296 (best bad 0); failures by step {'R1': 576, 'R2': 148, 'R3': 0, 'final': 0}; examples R1: pt 4847 |b| 0.362 vor 1 farc [1, 0, 0], R2: pt 1701 |b| 0.340 vor 2 farc [1, 0, 0]
+Borsuk/agents/open3b/exact/free_r031.json: no contacts
+Borsuk/agents/open3b/exact/free_r032.json: no contacts

@@ -1,0 +1,1 @@
+{"set": "um_reg03_088.json", "n": 3977, "max_same_cone_dist": 0.909907, "certified_margin": 0.090093, "cone_sizes": [835, 803, 817, 721, 801], "exact": true}

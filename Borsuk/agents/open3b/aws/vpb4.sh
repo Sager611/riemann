@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/vp_patch.py 0.99 Borsuk/agents/open3b/exact/open3_densestar_r0333.json Borsuk/agents/open3b/exact/open3_starplus_r0333.json Borsuk/agents/open3b/exact/open3_adv740_r0333.json Borsuk/agents/open3b/aws/ubincr_r0.3333_T0.999_s206_ad2.npy

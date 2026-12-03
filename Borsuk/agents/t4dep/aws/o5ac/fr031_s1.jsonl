@@ -1,0 +1,10 @@
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 1, "tau": 1.0, "sec": 3.0, "learner": 0.696541, "nW": 15}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 2, "tau": 0.998491, "sec": 15.2, "learner": 0.67202, "nW": 25}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 3, "tau": 0.976159, "sec": 40.7, "learner": 0.728809, "nW": 35}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 4, "tau": 0.981295, "sec": 103.8, "learner": 0.700787, "nW": 45}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 5, "tau": 0.980847, "sec": 221.7, "learner": 0.784616, "nW": 55}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 6, "tau": 0.970819, "sec": 427.7, "learner": 0.783443, "nW": 65}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 7, "tau": 0.973305, "sec": 823.1, "learner": 0.780534, "nW": 75}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 8, "tau": 0.961461, "sec": 1492.5, "learner": 0.77964, "nW": 85}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 9, "tau": 0.96764, "sec": 2464.3, "learner": 0.790721, "nW": 95}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 10, "tau": 0.958205, "sec": 4111.7, "learner": 0.812155, "nW": 105}

@@ -1,0 +1,6 @@
+ubincr_r0.3333_T0.999_s206_ad2.npy       r 0.3333 n   825 T 0.999 BP 0.4: patch 581; Rule U' valid 1220/1296 (best bad 0); failures by step {'R1': 64, 'R2': 12, 'R3': 0, 'final': 0}; examples R1: pt 8 |b| 0.409 vor 1 farc [1, 0, 0], R2: pt 29 |b| 0.340 vor 1 farc [0, 0, 0]
+ubincr_r0.3333_T0.99999_s51.npy          r 0.3333 n  1281 T 0.999 BP 0.4: patch 641; Rule U' valid 1248/1296 (best bad 0); failures by step {'R1': 40, 'R2': 8, 'R3': 0, 'final': 0}; examples R2: pt 236 |b| 0.249 vor 2 farc [0, 1, 0], R1: pt 34 |b| 0.476 vor 1 farc [0, 0, 1]
+rqadv_T0.999_b0.25_s4.npy                r 0.3333 n  3046 T 0.999 BP 0.4: patch 80; Rule U' valid 1296/1296 (best bad 0); failures by step {'R1': 0, 'R2': 0, 'R3': 0, 'final': 0}; examples 
+rqadv_T0.999_b0.25_s5.npy                r 0.3333 n  3048 T 0.999 BP 0.4: patch 47; Rule U' valid 1296/1296 (best bad 0); failures by step {'R1': 0, 'R2': 0, 'R3': 0, 'final': 0}; examples 
+lxadv_T0.999_b0.22_s1.npy                r 0.3333 n   107 T 0.999 BP 0.4: patch 28; Rule U' valid 1240/1296 (best bad 0); failures by step {'R1': 56, 'R2': 0, 'R3': 0, 'final': 0}; examples R1: pt 3 |b| 0.477 vor 0 farc [0, 1, 0]
+lxadv_T0.999_b0.22_s2.npy                r 0.3333 n   203 T 0.999 BP 0.4: patch 28; Rule U' valid 1296/1296 (best bad 0); failures by step {'R1': 0, 'R2': 0, 'R3': 0, 'final': 0}; examples 

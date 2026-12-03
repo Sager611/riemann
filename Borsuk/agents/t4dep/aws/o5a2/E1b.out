@@ -1,0 +1,6 @@
+{"conf": "E1b_cert_+1+1.json", "recheck": true, "tau2_first": 0.988045, "tau2_recheck": 1.0, "sec": 293}
+{"conf": "E1b_cert_+1+1.json", "recheck": true, "tau2_first": 0.991105, "tau2_recheck": 0.992556, "sec": 313}
+{"conf": "E1b_cert_+1+1.json", "recheck": true, "tau2_first": 0.991459, "tau2_recheck": 0.997762, "sec": 338}
+{"conf": "E1b_cert_+1+1.json", "recheck": true, "tau2_first": 0.991597, "tau2_recheck": 0.99682, "sec": 359}
+{"conf": "E1b_cert_+1+1.json", "recheck": true, "tau2_first": 0.995037, "tau2_recheck": 1.0, "sec": 385}
+{"conf": "E1b_cert_+1+1.json", "recheck": true, "tau2_first": 0.995655, "tau2_recheck": 0.999935, "sec": 411}

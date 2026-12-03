@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/lx_ext.py 0.999 0.25 Borsuk/agents/open3b/exact/open3_starplus_r0333.json Borsuk/agents/open3b/exact/open3_star0_r0333.json Borsuk/agents/open3b/exact/open3_adv740_r0333.json Borsuk/agents/open3b/exact/open3_adv1281_r0333_T99999.json

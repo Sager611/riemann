@@ -1,0 +1,4 @@
+stars3_s4.npy                            n  2103 T 0.999 BP 0.4: patch 1180; Rule U' valid 1078/1296 (best bad 0)
+stars3_s1.npy                            n  4455 T 0.999 BP 0.4: patch 2973; Rule U' valid 664/1296 (best bad 0)
+stars3_s2.npy                            n  6001 T 0.999 BP 0.4: patch 3590; Rule U' valid 396/1296 (best bad 0)
+lvfar_exact_n96_m300.txt                 n  1731 T 0.999 BP 0.4: patch 288; Rule U' valid 1296/1296 (best bad 0)

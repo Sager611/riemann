@@ -1,0 +1,22 @@
+start n 15: valid 180/360, bad pairs 6
+it 0: n 15, valid 180/360, bad pairs 6, fails 1, 0s
+it 10: n 15, valid 180/360, bad pairs 6, fails 11, 1s
+it 20: n 15, valid 180/360, bad pairs 6, fails 21, 2s
+it 30: n 15, valid 180/360, bad pairs 6, fails 31, 2s
+it 40: n 15, valid 180/360, bad pairs 6, fails 41, 3s
+it 50: n 15, valid 180/360, bad pairs 6, fails 51, 4s
+it 60: n 15, valid 180/360, bad pairs 6, fails 61, 5s
+it 70: n 15, valid 180/360, bad pairs 6, fails 71, 6s
+it 80: n 15, valid 180/360, bad pairs 6, fails 81, 6s
+it 90: n 15, valid 180/360, bad pairs 6, fails 91, 7s
+it 100: n 15, valid 180/360, bad pairs 6, fails 101, 8s
+it 110: n 15, valid 180/360, bad pairs 6, fails 111, 9s
+it 120: n 15, valid 180/360, bad pairs 6, fails 121, 10s
+it 130: n 15, valid 180/360, bad pairs 6, fails 131, 10s
+it 140: n 15, valid 180/360, bad pairs 6, fails 141, 11s
+it 150: n 15, valid 180/360, bad pairs 6, fails 151, 12s
+it 160: n 15, valid 180/360, bad pairs 6, fails 161, 13s
+it 170: n 15, valid 180/360, bad pairs 6, fails 171, 14s
+it 180: n 15, valid 180/360, bad pairs 6, fails 181, 14s
+it 190: n 15, valid 180/360, bad pairs 6, fails 191, 15s
+FINAL n 15: valid 180/360, bad pairs 6; diameter 1.000000

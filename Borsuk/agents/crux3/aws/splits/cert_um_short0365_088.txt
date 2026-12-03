@@ -1,0 +1,1 @@
+{"set": "um_short0365_088.json", "n": 2763, "max_same_cone_dist": 0.89542, "certified_margin": 0.10458, "cone_sizes": [527, 458, 481, 498, 799], "exact": true}

@@ -1,0 +1,23 @@
+start n 99: valid 181/360, bad pairs 375
+it 0: n 99, valid 181/360, bad pairs 375, fails 1, 0s
+it 10: n 101, valid 177/360, bad pairs 376, fails 10, 1s
+it 20: n 101, valid 177/360, bad pairs 376, fails 20, 2s
+it 30: n 101, valid 177/360, bad pairs 376, fails 30, 3s
+it 40: n 102, valid 173/360, bad pairs 381, fails 39, 4s
+it 50: n 102, valid 173/360, bad pairs 381, fails 49, 5s
+it 60: n 102, valid 173/360, bad pairs 381, fails 59, 6s
+it 70: n 102, valid 173/360, bad pairs 381, fails 69, 7s
+it 80: n 104, valid 168/360, bad pairs 388, fails 78, 9s
+it 90: n 104, valid 168/360, bad pairs 388, fails 88, 10s
+it 100: n 104, valid 168/360, bad pairs 388, fails 98, 11s
+it 110: n 105, valid 166/360, bad pairs 395, fails 107, 13s
+it 120: n 105, valid 166/360, bad pairs 395, fails 117, 14s
+it 130: n 107, valid 164/360, bad pairs 397, fails 126, 16s
+it 140: n 107, valid 164/360, bad pairs 397, fails 136, 18s
+it 150: n 107, valid 164/360, bad pairs 397, fails 146, 19s
+it 160: n 107, valid 164/360, bad pairs 397, fails 156, 20s
+it 170: n 107, valid 164/360, bad pairs 397, fails 166, 21s
+it 180: n 107, valid 164/360, bad pairs 397, fails 176, 22s
+it 190: n 107, valid 164/360, bad pairs 397, fails 186, 23s
+it 200: n 107, valid 164/360, bad pairs 397, fails 196, 24s
+FINAL n 107: valid 164/360, bad pairs 397; diameter 1.000000

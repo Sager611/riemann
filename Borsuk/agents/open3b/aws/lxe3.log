@@ -1,0 +1,5 @@
+ubincr_r0.3333_T0.999_s206_ad2.npy       n   825 T 0.999 BP 0.25: near conflicts 0; patch 759; |L| hist {4: 246, 5: 513}; patch edges 7896 (min b-angle 94.0); EXTENDS True
+rqadv_T0.999_b0.25_s4.npy                n  3046 T 0.999 BP 0.25: near conflicts 0; patch 435; |L| hist {3: 6, 4: 416, 5: 13}; patch edges 94 (min b-angle 109.9); EXTENDS True
+rqadv_T0.999_b0.25_s5.npy                n  3048 T 0.999 BP 0.25: near conflicts 0; patch 188; |L| hist {3: 8, 4: 161, 5: 19}; patch edges 89 (min b-angle 103.9); EXTENDS True
+stars3_s4.npy                            n  2103 T 0.999 BP 0.25: near conflicts 0; patch 1736; |L| hist {3: 4, 4: 1732}; patch edges 5437 (min b-angle 98.9); EXTENDS True
+lxadv_T0.999_b0.22_s2.npy                n   203 T 0.999 BP 0.25: near conflicts 0; patch 98; |L| hist {3: 2, 4: 96}; patch edges 155 (min b-angle 112.8); EXTENDS True

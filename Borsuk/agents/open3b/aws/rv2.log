@@ -1,0 +1,1 @@
+open3_star_exact_4000.json               r 0.3333 n  8003 T 0.999 BP 0.4: patch 2244; Rule U' valid 866/1296 (best bad 0); failures by step {'R1': 400, 'R2': 30, 'R3': 0, 'final': 0}; examples R1: pt 1224 |b| 0.412 vor 1 farc [1, 0, 0], R2: pt 7718 |b| 0.393 vor 2 farc [1, 0, 0]

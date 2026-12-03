@@ -1,0 +1,4 @@
+open3_densestar_r0333.json               n  6061 T 0.99: conflict pairs 22267, patch 817 (|b| 0.495-0.500), G_T[patch] bipartite False; Voronoi outside the patch extends False
+open3_starplus_r0333.json                n  1912 T 0.99: conflict pairs 2170, patch 237 (|b| 0.495-0.502), G_T[patch] bipartite False; Voronoi outside the patch extends False
+open3_adv740_r0333.json                  n   740 T 0.99: conflict pairs 777, patch 62 (|b| 0.503-0.569), G_T[patch] bipartite True; Voronoi outside the patch extends True
+ubincr_r0.3333_T0.999_s206_ad2.npy       n   825 T 0.99: conflict pairs 4566, patch 184 (|b| 0.468-0.558), G_T[patch] bipartite False; Voronoi outside the patch extends True

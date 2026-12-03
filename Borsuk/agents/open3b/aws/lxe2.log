@@ -1,0 +1,4 @@
+open3_starplus_r0333.json                n  1912 T 0.999 BP 0.25: near conflicts 0; patch 1644; |L| hist {3: 58, 4: 1504, 5: 82}; patch edges 3631 (min b-angle 165.8); EXTENDS True
+open3_star0_r0333.json                   n  1503 T 0.999 BP 0.25: near conflicts 0; patch 1305; |L| hist {3: 31, 4: 1274}; patch edges 1866 (min b-angle 170.4); EXTENDS True
+open3_adv740_r0333.json                  n   740 T 0.999 BP 0.25: near conflicts 0; patch 602; |L| hist {3: 9, 4: 340, 5: 253}; patch edges 2446 (min b-angle 97.0); EXTENDS True
+open3_adv1281_r0333_T99999.json          n  1281 T 0.999 BP 0.25: near conflicts 0; patch 1049; |L| hist {3: 15, 4: 556, 5: 478}; patch edges 5769 (min b-angle 96.2); EXTENDS True

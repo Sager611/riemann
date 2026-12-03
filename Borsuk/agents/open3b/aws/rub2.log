@@ -1,0 +1,3 @@
+open3_star_exact_4000.json               n  8003 T 0.999 BP 0.45 m 3: patch 1532; valid 144/216 (best bad 0)
+open3_adv740_r0333.json                  n   740 T 0.999 BP 0.45 m 3: patch 267; valid 88/216 (best bad 0)
+open3_adv1281_r0333_T99999.json          n  1281 T 0.999 BP 0.45 m 3: patch 440; valid 80/216 (best bad 0)

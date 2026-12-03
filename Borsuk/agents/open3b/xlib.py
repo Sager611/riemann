@@ -11,6 +11,14 @@ def load(f):
     if f.endswith('.txt'):
         import c3b; return np.asarray(c3b.load_q3(f), float)[:, :4]
     return np.load(f)[:, :4]
+def contacts_row(X, tol=1e-6):
+    """row version: the first three points, if they lie on the max-norm sphere and the centre is in their convex hull (else None)."""
+    if len(X) < 3: return None
+    rr = np.linalg.norm(X[:, :4], axis=1); R0 = rr.max()
+    if np.any(np.abs(rr[:3] - R0) > 1e-4): return None
+    A = np.vstack([X[:3, :4].T, np.ones(3)]); lam = np.linalg.lstsq(A, np.r_[np.zeros(4), 1.0], rcond=None)[0]
+    if np.linalg.norm(A @ lam - np.r_[np.zeros(4), 1.0]) > 1e-6 or lam.min() < -1e-9: return None
+    return [0, 1, 2]
 def contacts(X, tol=1e-4):
     def ok(a, b, c):
         return all(abs(np.linalg.norm(X[i] - X[j]) - 1) < tol for i, j in ((a, b), (a, c), (b, c))) and np.linalg.norm(X[a] + X[b] + X[c]) < tol

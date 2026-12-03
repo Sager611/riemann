@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/ru2_test.py 0.999 0.4 10 Borsuk/agents/open3b/out/stars3_s4.npy Borsuk/agents/open3b/out/stars3_s1.npy Borsuk/agents/open3b/out/stars3_s2.npy Borsuk/agents/open3b/aws/lvfar_exact_n96_m300.txt

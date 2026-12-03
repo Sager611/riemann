@@ -1,5 +1,20 @@
 WORKING
-2026-12-03 07:45 UTC (date -u)
+2026-12-03 11:06 UTC (date -u)
+TASK NOW (review 2026-12-03_0813 START 1): patch-extension lemma at r = 1/3 (forced patch + extension, explicit T < 1), tested on C15*
+and the 435 set, then an argument covering the row 0.301 < r <= 1/3.  State (2026-12-03 11:06 UTC; PATCH.md §8–§9, summary table at the end of §9):
+- T = 0.999.  Canonical colouring: W-Voronoi parts of the contact triangle.  Forced patch P = {|b| > 0.25}: every monochromatic
+  0.999-edge of the Voronoi colouring has both ends in P — CERTIFIED at r = 1/3 (U1P(0.28), reviewed SOUND) and over the WHOLE ROW
+  (cert_u1p_row.py, U1P(0.25), all r in [0.301, 1/3], all contact triangles; slices [0.305, 1/3] certified with the first version, rerun
+  with directed endpoints after review (GAPS fixed) running: crw1–10).  P cannot shrink below |b| ≈ 0.287 at 1/3 (C15*(T), PROVED).
+- Extension **V2**: colour P from {Voronoi colour, 3, 4}.  OPEN.  Holds on all 49 test sets incl. C15* (C = two poles + one crown),
+  the 435 set (pure Voronoi, margin 0.6876), cex4's certified T* sets, dense stars, all adversary outputs, row sets r 0.30–0.33.
+  **V2 margin = free 5-colouring margin** on the hardest sets (tstar_r333 0.90279, cb_r333_f 0.90357, C15* 0.81650, cex4 row sets
+  0.87801 / 0.87073 / 0.89037): the optimal colourings there are of V2 type.  V2 ⇒ Open3 at 1/3 with T = 0.999 (reviewed).
+- Canonical one-rotation extensions (Rule W semicircle, Rule S3 three 120° sectors) are test rules: W pushed to 9 % valid rotations by
+  its adversary; S3 >= 41 % on natural sets.  No proof of any extension step; the proof gap is a covering lemma over rotations.
+Running: AWS crw1–crw10 (row certificate rerun).  Prediction: all slices CERTIFIED (stop trigger: a FAILED outer box → locate, report).
+NEXT: (1) row certificate → PATCH.md; (2) goal review; (3) stronger V2 adversary (margin-raising dcegar on V2) — a V2 failure at
+T <= 0.999 would be a clean negative for the lemma; (4) per-part 3-colourability P3 (single Voronoi part) as a provable sub-lemma.
 TASK (orchestrator, review 2013 START 1; review 0012 START 1): an X-dependent colouring that need not be a central fan, from the
 singular-set reduction (SR/FS, normal4 NM/NFR, FPN*/FF*); decision of review 0012: can compatible normal cones forbid every β of NC(β)?
   ANSWER (one page: NC_BARRIER.md): YES (PROVED, CAP60; and CERTIFIED by a transversal forbidden-arc certificate covering every anchored frame, every cap
@@ -36,6 +51,15 @@ PREDICTION P-ADAPT (written 2026-12-03 00:36 UTC, before the AWS runs; decision:
 Node: type-3 crux Open3 (m = 3 contacts), row 0.3 <= r <= 1/3, crux point r = 1/3 (equilateral).  Goal (BRIEF): X-dependent 5-colouring
 rule with a uniform margin T* < 1 for all finite admissible sets, or an exact obstruction.
 
+NEW CANDIDATE (2026-12-03 08:45 UTC; review 0813 'keep going'; PATCH.md §8): Rule U″ = W-Voronoi colouring (3 contact colours) off a forced pole
+patch {|b| >= 0.4}, the patch coloured by b-quarters with two free and two borrowed contact colours plus deterministic repairs; T = 0.999.
+It properly colours EVERY set we have (C15*, the 435 set, all certified T* sets, X96′ — the exact barrier for quarter rules —, dense
+contact stars, adversarial sets, row sets r = 0.30–0.33), with 30–100 % of choices valid.  The Voronoi part has margin up to |b| = 0.4
+(U1, NUMERICAL) and absorbs the whole Lemma X mechanism.  Next: adversary against U″ (falsify first), then proofs of U1/U2 and the
+choice-existence step U3, row thresholds.
+UPDATE (2026-12-03 09:45 UTC): U1 and U2 CERTIFIED at r = 1/3 (cert_u12.py: Voronoi classes with |b| <= 0.35 have diameter < 0.949; patch
+quarters with |b| >= 0.35 < 0.995).  CEGAR adversaries (R1/R2 gadgets) stall at 47–77 % valid choices.  Row: margins hold with a
+configuration-dependent β_P (windows ≈ 0.03 wide, NUMERICAL).  Open: U3 (a valid choice always exists) — evidence only.
 BARRIER (2026-12-03 07:20 UTC; PATCH.md §6; CERTIFIED exact ℚ(√3); reviewer: lemma SOUND, certificate algorithm SOUND, scope wording fixed):
 **Theorem R with a margin cannot give the integral patch lemma.**  The Lemma X mechanism survives among FAR points: open3's levels
 construction with small θ-levels (levels.py), rescaled from ρ ≈ 10 to ρ ≈ 1.0 with re-optimised offsets (lv_opt.py), is admissible
@@ -144,4 +168,4 @@ PREDICTION P-FREE38L (2026-12-02 19:56 UTC, before runs): 120,000-step contact-f
   set, two from scratch) end at fresh E_0.99999 <= 0.9.  STOP TRIGGER: >= 1 => exact set + note for ub at once.
 OUTCOME P-DSTAR (2026-12-02 20:12 UTC): HOLDS — from the dense antipode-closed star the adversary adds ~60 points and ends at fresh E_0.999 0.43
   (both seeds); exact file open3_densestar_r0333.json: E_est 0.729 / 0.436 / 0.380 at T 0.99 / 0.999 / 0.99999 (largest finite values).
-Running: AWS fa1–fa4 (f23_adv.py: exact-witness CEGAR adversary against the parked F23 while awaiting the orchestrator; prediction P-F23ADV in F23.md) (2026-12-03 07:45 UTC)
+Running: AWS cu2a (U2(0.25) cert) (2026-12-03 10:36 UTC)

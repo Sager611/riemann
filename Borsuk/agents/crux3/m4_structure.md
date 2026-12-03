@@ -285,6 +285,13 @@ stars (diam X ≤ 1) is what keeps E₁ ≈ 0.72.
 Reading: UB₄(1) holds on every adversary found, with room ×4.8 inside the regime for r ≤ 1/3 (×2.5 counting its closure, where
 Open3's X₀ sits) shrinking to ×1.4 at the upper endpoint; for r > 1/3 no contact weight can tend to 0, so the row's degenerations are in [0.3, 1/3]. Exact adversaries for ub:
 ub_exact/ (README.md).
+CORRECTION (2026-12-03 ≈08:50 UTC, efree2.py): efree.py's boundary sampling (4,000 points, ≈10° spacing) UNDERESTIMATES cell diameters
+badly near r = 0.3. Local maximisation of |x − y| over C_k ∩ Ω from the three Petersen pairs of each cell (SLSQP, exact constraints)
+gives, in every one of 40 Haar rotations at r = 0.31, a cell of diameter 1.0165 = R√(10/3) (the full-ball value: some Petersen pair of
+some cell lies entirely in Ω), for the regular four-contact body and for the three-contact equilateral body (no cut). So the X-free
+(configuration-fixed fan) union bound fails already at r = 0.31 (efree.py's 0.17–0.35 there and ≈ 0.95 at 0.32 were sampling
+artefacts). Every fixed central fan at those bodies is then blocked by an admissible six-point set (contacts + a unit pair on the
+segment between the two Petersen points, which lies in C_k ∩ Ω by convexity) — numerical for the sampled rotations.
 
 ## K. Set-dependent rules after review 0012 (hybrid "pole fans first, union bound on the rest"; anchors) — numerical
 - Pole fans P_± (ub38: v₀ = ±n, other axes the Procrustes-aligned tetrahedron tilted by ∓n/4). Exact witness quadruples defeating both

@@ -1,0 +1,6 @@
+stars3_s1.npy                        n  4455 T 0.999 BFIX 0.28: bad pairs 669; Claim V2 HOLDS (recoloured 206, |b| (0.498, 0.5))
+stars3_s2.npy                        n  6001 T 0.999 BFIX 0.28: bad pairs 764; Claim V2 HOLDS (recoloured 1573, |b| (0.28, 0.5))
+stars3_s3.npy                        n  5454 T 0.999 BFIX 0.28: bad pairs 750; Claim V2 HOLDS (recoloured 1584, |b| (0.28, 0.5))
+stars3_s4.npy                        n  2103 T 0.999 BFIX 0.28: bad pairs 179; Claim V2 HOLDS (recoloured 59, |b| (0.459, 0.5))
+lxadv_T0.999_b0.22_s2.npy            n   203 T 0.999 BFIX 0.28: bad pairs 1; Claim V2 HOLDS (recoloured 1, |b| (0.427, 0.427))
+lvfar_X48p.npy                       n   867 T 0.999 BFIX 0.28: bad pairs 0; Claim V2 HOLDS (recoloured 0, |b| None)

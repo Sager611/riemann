@@ -1,0 +1,12 @@
+{"src": "E1b_cert_+1+1.json", "target": "al_front_d0.03.json", "r": 0.369273, "m": 8, "tau": 0.970025, "tau_aligned_alone": 1.0, "sec": 419}
+{"src": "E1b_cert_+1+1.json", "target": "al_front_d0.04.json", "r": 0.36596, "m": 8, "tau": 0.970471, "tau_aligned_alone": 1.0, "sec": 432}
+{"src": "E1b_cert_+1+1.json", "target": "al_front_d0.14.json", "r": 0.349765, "m": 8, "tau": 0.964439, "tau_aligned_alone": 1.0, "sec": 304}
+{"src": "E1b_cert_+1+1.json", "target": "cert_al_h1.json", "r": 0.329651, "m": 8, "tau": 0.967201, "tau_aligned_alone": 1.0, "sec": 431}
+{"src": "E1b_cert_+1+1.json", "target": "cert_al_h3.json", "r": 0.34092, "m": 8, "tau": 0.962095, "tau_aligned_alone": 1.0, "sec": 386}
+{"src": "E1b_cert_+1+1.json", "target": "cert_al_h7.json", "r": 0.327499, "m": 8, "tau": 0.973587, "tau_aligned_alone": 1.0, "sec": 476}
+{"src": "E1b_cert_+1+1.json", "target": "cert_al_h8.json", "r": 0.339091, "m": 8, "tau": 0.970773, "tau_aligned_alone": 1.0, "sec": 392}
+{"src": "E1b_cert_+1+1.json", "target": "cert_al_m2.json", "r": 0.30348, "m": 8, "tau": 0.962314, "tau_aligned_alone": 1.0, "sec": 473}
+{"src": "E1b_cert_+1+1.json", "target": "cert_al_m3b.json", "r": 0.32112, "m": 8, "tau": 0.955141, "tau_aligned_alone": 1.0, "sec": 499}
+{"src": "E1b_cert_+1+1.json", "target": "cert_al_m3c.json", "r": 0.331913, "m": 8, "tau": 0.962834, "tau_aligned_alone": 0.99996, "sec": 511}
+{"src": "E1b_cert_+1+1.json", "target": "cert_al_p1.json", "r": 0.30988, "m": 8, "tau": 0.957283, "tau_aligned_alone": 1.0, "sec": 504}
+{"src": "E1b_cert_+1+1.json", "target": "cert_al_p2.json", "r": 0.312525, "m": 8, "tau": 0.961084, "tau_aligned_alone": 1.0, "sec": 466}

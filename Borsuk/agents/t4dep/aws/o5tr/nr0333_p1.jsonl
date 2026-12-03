@@ -1,0 +1,12 @@
+{"src": "certx_pow_nearreg0333.json", "target": "E1b_cert_+1+1.json", "r": 0.3485, "m": 8, "tau": 0.984776, "tau_aligned_alone": 1.0, "sec": 419}
+{"src": "certx_pow_nearreg0333.json", "target": "E2_cert_+1+1.json", "r": 0.3565, "m": 8, "tau": 0.983607, "tau_aligned_alone": 1.0, "sec": 368}
+{"src": "certx_pow_nearreg0333.json", "target": "E3_cert_+1+1.json", "r": 0.3625, "m": 8, "tau": 0.989481, "tau_aligned_alone": 1.0, "sec": 544}
+{"src": "certx_pow_nearreg0333.json", "target": "E4_cert_+1+1.json", "r": 0.37445, "m": 8, "tau": 0.991225, "tau_aligned_alone": 0.993175, "sec": 461}
+{"src": "certx_pow_nearreg0333.json", "target": "E5_cert_+1+1.json", "r": 0.368601, "m": 8, "tau": 0.983888, "tau_aligned_alone": 1.0, "sec": 408}
+{"src": "certx_pow_nearreg0333.json", "target": "E6_cert_+1+1.json", "r": 0.37, "m": 8, "tau": 0.993575, "tau_aligned_alone": 0.994328, "sec": 473}
+{"src": "certx_pow_nearreg0333.json", "target": "al_cont_d0.020.json", "r": 0.370663, "m": 8, "tau": 0.986978, "tau_aligned_alone": 0.987691, "sec": 339}
+{"src": "certx_pow_nearreg0333.json", "target": "al_cont_d0.040.json", "r": 0.364296, "m": 8, "tau": 0.981356, "tau_aligned_alone": 1.0, "sec": 369}
+{"src": "certx_pow_nearreg0333.json", "target": "al_cont_d0.060.json", "r": 0.359482, "m": 8, "tau": 0.97929, "tau_aligned_alone": 1.0, "sec": 483}
+{"src": "certx_pow_nearreg0333.json", "target": "al_cont_d0.100.json", "r": 0.357786, "m": 8, "tau": 0.965481, "tau_aligned_alone": 0.999965, "sec": 364}
+{"src": "certx_pow_nearreg0333.json", "target": "al_cont_d0.140.json", "r": 0.348475, "m": 8, "tau": 0.991511, "tau_aligned_alone": 1.0, "sec": 326}
+{"src": "certx_pow_nearreg0333.json", "target": "al_drq_03705.json", "r": 0.3705, "m": 8, "tau": 0.982256, "tau_aligned_alone": 1.0, "sec": 393}

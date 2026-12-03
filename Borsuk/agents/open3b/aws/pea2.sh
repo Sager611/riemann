@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/pe_adv.py 0.999 0.25 400 2 Borsuk/agents/cex4/sets/tstar_r333.npy; cp Borsuk/agents/open3b/out/peadv_T0.999_b0.25_s2.npy Borsuk/agents/open3b/aws/

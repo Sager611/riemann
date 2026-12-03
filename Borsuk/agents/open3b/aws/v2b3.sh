@@ -1,0 +1,1 @@
+BFIX=0.28 $PY Borsuk/agents/open3b/v2_test.py 0.999 Borsuk/agents/open3b/out/stars3_s1.npy Borsuk/agents/open3b/out/stars3_s2.npy Borsuk/agents/open3b/out/stars3_s3.npy Borsuk/agents/open3b/out/stars3_s4.npy Borsuk/agents/open3b/aws/lxadv_T0.999_b0.22_s2.npy Borsuk/agents/open3b/out/lvfar_X48p.npy

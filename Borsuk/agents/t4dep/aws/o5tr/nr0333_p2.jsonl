@@ -1,0 +1,11 @@
+{"src": "certx_pow_nearreg0333.json", "target": "al_front_d0.03.json", "r": 0.369273, "m": 8, "tau": 0.976563, "tau_aligned_alone": 1.0, "sec": 421}
+{"src": "certx_pow_nearreg0333.json", "target": "al_front_d0.04.json", "r": 0.36596, "m": 8, "tau": 0.974129, "tau_aligned_alone": 1.0, "sec": 321}
+{"src": "certx_pow_nearreg0333.json", "target": "al_front_d0.14.json", "r": 0.349765, "m": 8, "tau": 0.990316, "tau_aligned_alone": 1.0, "sec": 475}
+{"src": "certx_pow_nearreg0333.json", "target": "cert_al_h1.json", "r": 0.329651, "m": 8, "tau": 0.992732, "tau_aligned_alone": 1.0, "sec": 513}
+{"src": "certx_pow_nearreg0333.json", "target": "cert_al_h3.json", "r": 0.34092, "m": 8, "tau": 0.991409, "tau_aligned_alone": 1.0, "sec": 458}
+{"src": "certx_pow_nearreg0333.json", "target": "cert_al_h7.json", "r": 0.327499, "m": 8, "tau": 0.99626, "tau_aligned_alone": 1.0, "sec": 544}
+{"src": "certx_pow_nearreg0333.json", "target": "cert_al_h8.json", "r": 0.339091, "m": 8, "tau": 0.991399, "tau_aligned_alone": 1.0, "sec": 555}
+{"src": "certx_pow_nearreg0333.json", "target": "cert_al_m2.json", "r": 0.30348, "m": 8, "tau": 0.977045, "tau_aligned_alone": 1.0, "sec": 559}
+{"src": "certx_pow_nearreg0333.json", "target": "cert_al_m3b.json", "r": 0.32112, "m": 8, "tau": 0.988077, "tau_aligned_alone": 1.0, "sec": 627}
+{"src": "certx_pow_nearreg0333.json", "target": "cert_al_m3c.json", "r": 0.331913, "m": 8, "tau": 0.986899, "tau_aligned_alone": 0.999953, "sec": 602}
+{"src": "certx_pow_nearreg0333.json", "target": "cert_al_p1.json", "r": 0.30988, "m": 8, "tau": 0.960711, "tau_aligned_alone": 1.0, "sec": 602}

@@ -1,0 +1,12 @@
+{"src": "E1b_cert_+1+1.json", "target": "E1b_cert_+1+1.json", "r": 0.3485, "m": 8, "tau": 0.964953, "tau_aligned_alone": 1.0, "sec": 397}
+{"src": "E1b_cert_+1+1.json", "target": "E2_cert_+1+1.json", "r": 0.3565, "m": 8, "tau": 0.953565, "tau_aligned_alone": 1.0, "sec": 462}
+{"src": "E1b_cert_+1+1.json", "target": "E3_cert_+1+1.json", "r": 0.3625, "m": 8, "tau": 0.98072, "tau_aligned_alone": 1.0, "sec": 472}
+{"src": "E1b_cert_+1+1.json", "target": "E4_cert_+1+1.json", "r": 0.37445, "m": 8, "tau": 0.983896, "tau_aligned_alone": 0.993175, "sec": 569}
+{"src": "E1b_cert_+1+1.json", "target": "E5_cert_+1+1.json", "r": 0.368601, "m": 8, "tau": 0.981676, "tau_aligned_alone": 1.0, "sec": 538}
+{"src": "E1b_cert_+1+1.json", "target": "E6_cert_+1+1.json", "r": 0.37, "m": 8, "tau": 0.986121, "tau_aligned_alone": 0.994328, "sec": 543}
+{"src": "E1b_cert_+1+1.json", "target": "al_cont_d0.020.json", "r": 0.370663, "m": 8, "tau": 0.973535, "tau_aligned_alone": 0.987691, "sec": 617}
+{"src": "E1b_cert_+1+1.json", "target": "al_cont_d0.040.json", "r": 0.364296, "m": 8, "tau": 0.978161, "tau_aligned_alone": 1.0, "sec": 490}
+{"src": "E1b_cert_+1+1.json", "target": "al_cont_d0.060.json", "r": 0.359482, "m": 8, "tau": 0.96523, "tau_aligned_alone": 0.999963, "sec": 475}
+{"src": "E1b_cert_+1+1.json", "target": "al_cont_d0.100.json", "r": 0.357786, "m": 8, "tau": 0.960024, "tau_aligned_alone": 0.999965, "sec": 496}
+{"src": "E1b_cert_+1+1.json", "target": "al_cont_d0.140.json", "r": 0.348475, "m": 8, "tau": 0.960841, "tau_aligned_alone": 1.0, "sec": 397}
+{"src": "E1b_cert_+1+1.json", "target": "al_drq_03705.json", "r": 0.3705, "m": 8, "tau": 0.969572, "tau_aligned_alone": 1.0, "sec": 348}

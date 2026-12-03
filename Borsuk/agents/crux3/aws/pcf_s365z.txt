@@ -1,0 +1,27 @@
+{"round": 0, "n": 117, "P_good": 0.4987}
+{"round": 1, "n": 163, "P_good": 0.4883, "best": 0.4883}
+{"round": 2, "n": 178, "P_good": 0.4767, "best": 0.4767}
+{"round": 3, "n": 190, "P_good": 0.467, "best": 0.467}
+{"round": 4, "n": 194, "P_good": 0.4603, "best": 0.4603}
+{"round": 5, "n": 186, "P_good": 0.4673, "best": 0.4603}
+{"round": 6, "n": 191, "P_good": 0.4547, "best": 0.4547}
+{"round": 7, "n": 173, "P_good": 0.476, "best": 0.4547}
+{"round": 8, "n": 196, "P_good": 0.4647, "best": 0.4547}
+{"round": 9, "n": 211, "P_good": 0.4587, "best": 0.4547}
+{"round": 10, "n": 176, "P_good": 0.469, "best": 0.4547}
+{"round": 11, "n": 191, "P_good": 0.4543, "best": 0.4543}
+{"round": 12, "n": 203, "P_good": 0.448, "best": 0.448}
+{"round": 13, "n": 208, "P_good": 0.446, "best": 0.446}
+{"round": 14, "n": 195, "P_good": 0.4557, "best": 0.446}
+{"round": 15, "n": 187, "P_good": 0.4457, "best": 0.4457}
+{"round": 16, "n": 186, "P_good": 0.5087, "best": 0.4457}
+{"round": 17, "n": 175, "P_good": 0.464, "best": 0.4457}
+{"round": 18, "n": 186, "P_good": 0.473, "best": 0.4457}
+{"round": 19, "n": 174, "P_good": 0.469, "best": 0.4457}
+{"round": 20, "n": 201, "P_good": 0.4403, "best": 0.4403}
+{"round": 21, "n": 203, "P_good": 0.4423, "best": 0.4403}
+{"round": 22, "n": 191, "P_good": 0.466, "best": 0.4403}
+{"round": 23, "n": 202, "P_good": 0.439, "best": 0.439}
+{"round": 24, "n": 205, "P_good": 0.4513, "best": 0.439}
+{"round": 25, "n": 193, "P_good": 0.454, "best": 0.439}
+{"final_best_P_good_search": 0.439, "n": 202}

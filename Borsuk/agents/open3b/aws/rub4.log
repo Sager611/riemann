@@ -1,0 +1,4 @@
+open3_densestar_r0333.json               n  6061 T 0.99 BP 0.45 m 4: patch 2632; valid 64/1296 (best bad 0)
+open3_starplus_r0333.json                n  1912 T 0.99 BP 0.45 m 4: patch 827; valid 46/1296 (best bad 0)
+open3_adv740_r0333.json                  n   740 T 0.99 BP 0.45 m 4: patch 267; valid 258/1296 (best bad 0)
+ubincr_r0.3333_T0.999_s206_ad2.npy       n   825 T 0.99 BP 0.45 m 4: patch 436; valid 184/1296 (best bad 0)

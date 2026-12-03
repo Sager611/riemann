@@ -1,0 +1,2 @@
+open3_densestar_r0333.json               n  6061 T 0.999 BP 0.25: near conflicts 0; patch 5245; |L| hist {3: 242, 4: 5003}; patch edges 33633 (min b-angle 170.5); EXTENDS True
+open3_star_exact_4000.json               n  8003 T 0.999 BP 0.25: near conflicts 0; patch 4136; |L| hist {3: 366, 4: 3770}; patch edges 27002 (min b-angle 169.8); EXTENDS True

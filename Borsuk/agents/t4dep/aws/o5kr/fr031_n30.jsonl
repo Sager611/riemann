@@ -1,0 +1,6 @@
+{"conf": "certx_pow_fr031.json", "r": 0.31, "round": 1, "tau": 1.0, "pool": 0, "sec": 2, "margin": 0.794267}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "round": 2, "tau": 1.0, "pool": 1, "sec": 2, "margin": 0.353347}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "round": 3, "tau": 1.0, "pool": 2, "sec": 3, "margin": 0.168285}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "round": 4, "tau": 1.0, "pool": 3, "sec": 3, "margin": 0.120281}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "round": 5, "tau": 1.0, "pool": 4, "sec": 3, "margin": 0.0957}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "round": 6, "tau": -1.0, "pool": 5, "sec": 4, "note": "adversary infeasible"}

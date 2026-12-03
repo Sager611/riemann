@@ -21,3 +21,12 @@ it 90: n 43, blocked per circle [5, 8, 7]/30, fails 81, 1492s
 it 95: n 43, blocked per circle [5, 8, 7]/30, fails 86, 1575s
 it 100: n 47, blocked per circle [5, 9, 7]/30, fails 90, 1651s
 it 105: n 47, blocked per circle [5, 9, 7]/30, fails 95, 1740s
+it 110: n 47, blocked per circle [5, 9, 7]/30, fails 100, 1825s
+it 115: n 47, blocked per circle [5, 9, 7]/30, fails 105, 1903s
+it 120: n 47, blocked per circle [5, 9, 7]/30, fails 110, 1982s
+it 125: n 47, blocked per circle [5, 9, 7]/30, fails 115, 2061s
+it 130: n 47, blocked per circle [5, 9, 7]/30, fails 120, 2141s
+it 135: n 47, blocked per circle [5, 9, 7]/30, fails 125, 2227s
+it 140: n 47, blocked per circle [5, 9, 7]/30, fails 130, 2326s
+it 145: n 47, blocked per circle [5, 9, 7]/30, fails 135, 2421s
+FINAL n 47: blocked per circle [5, 9, 7]/30

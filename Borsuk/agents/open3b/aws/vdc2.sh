@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/v2_dcegar.py 0.005 2000 2 Borsuk/agents/cex4/aws/cb_r333_f_best.npy; cp Borsuk/agents/open3b/out/v2dc_d0.005_s2.npy Borsuk/agents/open3b/aws/

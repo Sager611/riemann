@@ -1,0 +1,25 @@
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 1, "tau": 1.0, "pool": 0, "sec": 6, "margin": 1.0}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 2, "tau": 1.0, "pool": 1, "sec": 8, "margin": 0.634909}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 3, "tau": 1.0, "pool": 2, "sec": 9, "margin": 0.321724}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 4, "tau": 1.0, "pool": 3, "sec": 10, "margin": 0.243367}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 5, "tau": 1.0, "pool": 4, "sec": 10, "margin": 0.175127}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 6, "tau": 1.0, "pool": 5, "sec": 11, "margin": 0.154606}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 7, "tau": 1.0, "pool": 6, "sec": 12, "margin": 0.143983}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 8, "tau": 1.0, "pool": 7, "sec": 13, "margin": 0.099085}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 9, "tau": 1.0, "pool": 8, "sec": 15, "margin": 0.05585}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 10, "tau": 1.0, "pool": 9, "sec": 17, "margin": 0.040474}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 11, "tau": 1.0, "pool": 10, "sec": 18, "margin": 0.036504}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 12, "tau": 1.0, "pool": 11, "sec": 18, "margin": 0.020476}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 13, "tau": 1.0, "pool": 12, "sec": 19, "margin": 0.014856}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 14, "tau": 1.0, "pool": 13, "sec": 20, "margin": 0.009311}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 15, "tau": 1.0, "pool": 14, "sec": 21, "margin": 0.002888}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 16, "tau": 1.0, "pool": 15, "sec": 22, "margin": 0.002888}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 17, "tau": 1.0, "pool": 16, "sec": 24, "margin": 0.00013}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 18, "tau": 1.0, "pool": 17, "sec": 27, "margin": 2.2e-05}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 19, "tau": 1.0, "pool": 18, "sec": 31, "margin": 2.2e-05}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 20, "tau": 1.0, "pool": 19, "sec": 34, "margin": 2.2e-05}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 21, "tau": 1.0, "pool": 20, "sec": 37, "margin": 2.1e-05}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 22, "tau": 1.0, "pool": 21, "sec": 40, "margin": 2.1e-05}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 23, "tau": 1.0, "pool": 22, "sec": 43, "margin": 1.8e-05}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 24, "tau": 1.0, "pool": 23, "sec": 47, "margin": 0.0}
+{"round": 24, "note": "learner infeasible (no landscape of this class splits the pool)"}

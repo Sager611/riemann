@@ -1,0 +1,1 @@
+{"set": "um_neardeg_0909.json", "n": 1206, "max_same_cone_dist": 0.921629, "certified_margin": 0.078371, "cone_sizes": [168, 310, 289, 267, 172], "exact": true}

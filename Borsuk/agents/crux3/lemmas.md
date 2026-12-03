@@ -245,3 +245,31 @@ semicontinuous function attains its maximum on a compact set, so g ≤ 1 − η�
 Use. For Open4 at the top (configurations of r ∈ [r₁, 0.369], no degenerations by L12), F_1, F_2 = the pole fans P₊, P₋ (wherever their
 alignment is continuous; otherwise add all limit alignments as further fixed fans): Open4 with a uniform margin follows from E_1 < 1 on
 the two-sided REST alone (numerically ≤ 0.60, m4_structure §K) instead of on all sets (≤ 0.79).
+
+## L14 Pointwise splitting by central fans ⇒ uniform margin (PROVED; generic; the route for general configurations; reviewer ≈08:30 UTC
+## 2026-12-03: CORRECT WITH MINOR FIXES, applied — G is closed in the compact hyperspace of B̄(0,√r₂) (circumradius 1-Lipschitz, the
+## minimising centre unique); non-closed inputs: take closures first; "strictly weaker" replaced by "implied by")
+Setting: 𝒦 a Hausdorff-compact family of compact sets X ⊂ ℝ⁴, apex c(X) depending continuously on X (for the Open rows: the circumcentre,
+normalised to 0 — the family G([r₁, r₂]) = {X compact : diam X ≤ 1, smallest ball B̄(0, √r), r₁ ≤ r ≤ r₂} is Hausdorff-compact since
+circumcentre and circumradius are continuous). For Q ∈ O(4) let d(X, Q) = max{|x − y| : x, y ∈ X in one closed cell c(X) + Q·C_k of the
+rotated central regular simplex fan}, and t(X) = inf_Q d(X, Q).
+Claim. (i) t is upper semicontinuous on 𝒦. (ii) If t(X) < 1 for every X ∈ 𝒦 (every set is split by SOME rotated fan into parts of
+diameter < 1), then there is η > 0 such that every X ∈ 𝒦 is split by some rotated fan into five parts of diameter ≤ 1 − η.
+Proof. (i) d is jointly upper semicontinuous on 𝒦 × O(4): if (X_n, Q_n) → (X, Q) and x_n, y_n lie in one closed cell k_n of the fan of
+(X_n, Q_n) with |x_n − y_n| ≥ s, pass to a subsequence with k_n = k constant and x_n → x, y_n → y (x, y ∈ X by Hausdorff convergence);
+the cell inequalities ⟨x_n − c(X_n), Q_n v_k⟩ ≥ ⟨x_n − c(X_n), Q_n v_j⟩ pass to the limit, so x, y lie in one closed cell of (X, Q) and
+|x − y| ≥ s. Hence each X ↦ d(X, Q) is u.s.c., and t = inf_Q d(·, Q) is u.s.c.: {t < a} = ∪_Q {d(·, Q) < a} is open.
+(ii) An u.s.c. function on a compact set attains its maximum t* = max_𝒦 t < 1. Put η = (1 − t*)/2. For X ∈ 𝒦, t(X) ≤ t* < 1 − η, so
+some Q has d(X, Q) < 1 − η; colour each point by one closed cell containing it: every part has diameter ≤ d(X, Q). ∎
+Use (route for GENERAL four-contact configurations, contact-free). With 𝒦 = G([0.301, 0.365]) — it contains every Open3/Open4/Open5
+set with r in that range after translation, and all their Hausdorff limits (degenerations included) — the pointwise statement
+PCF: "every compact X ∈ G([0.301, 0.365]) is split by some rotated central fan at its circumcentre into parts of diameter < 1"
+gives one uniform margin η > 0 there, hence Open4Fin on [0.301, 0.365) with that η (lean/FiniteMargin.lean ⇒ Open4 there). Together
+with ub's M1-T (r ≤ 0.301) and t4dep's T4Rule (r ≥ 0.365) this would close Open4. PCF is implied by the union bound UB(1)
+(E₁(X) < 1 ⇒ P_good(X) ≥ 1 − E₁ > 0 ⇒ t(X) < 1, the closed-cell maximum being attained) and needs no measure estimate: one good
+rotation per set suffices.
+
+Remark L14′ (PROVED; any rule): τ(X) = inf over partitions of X into five parts of the largest part diameter is 2-Lipschitz in the
+Hausdorff metric (colour each x′ ∈ X′ like a point of X within ε: parts grow by ≤ 2ε). Hence on any Hausdorff-compact family (e.g.
+G([0.301, 0.365])), "every set splits into five parts of diameter < 1" (by ANY set-dependent rule) already gives one uniform margin
+η = 1 − max τ > 0. L14 adds only that, for fans, the margin is realised by a fan.

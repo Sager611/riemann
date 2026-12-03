@@ -1,0 +1,8 @@
+frame 0 pool 22 best 1.0 6 s
+frame 1 pool 24 best 1.0 9 s
+frame 2 pool 23 best 1.0 15 s
+frame 3 pool 23 best 1.0 19 s
+frame 4 pool 24 best 1.0 23 s
+frame 5 pool 23 best 1.0 27 s
+incompatible pairs 7921
+{"conf": "certx_pow_fr031.json", "m": 6, "NP": 24, "slack": 0.05, "cliques": 0, "tau": -1.0, "sec": 27}

@@ -1,0 +1,1 @@
+MAXF=600 $PY Borsuk/agents/open3b/cw_adv.py 0.999 1500 14; cp Borsuk/agents/open3b/out/cwadv_T0.999_s14.npy Borsuk/agents/open3b/aws/

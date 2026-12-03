@@ -1,0 +1,7 @@
+open3_starplus_r0333.json            n  1912 T 0.999 BFIX 0.28: bad pairs 97; Claim V2 HOLDS (recoloured 43, |b| (0.499, 0.502))
+open3_star0_r0333.json               n  1503 T 0.999 BFIX 0.28: bad pairs 29; Claim V2 HOLDS (recoloured 1244, |b| (0.28, 0.5))
+open3_adv740_r0333.json              n   740 T 0.999 BFIX 0.28: bad pairs 199; Claim V2 HOLDS (recoloured 31, |b| (0.481, 0.569))
+open3_adv1281_r0333_T99999.json      n  1281 T 0.999 BFIX 0.28: bad pairs 456; Claim V2 HOLDS (recoloured 51, |b| (0.479, 0.569))
+ubincr_r0.3333_T0.999_s206_ad2.npy   n   825 T 0.999 BFIX 0.28: bad pairs 1260; Claim V2 HOLDS (recoloured 115, |b| (0.429, 0.558))
+rqadv_T0.999_b0.25_s4.npy            n  3046 T 0.999 BFIX 0.28: bad pairs 8; Claim V2 HOLDS (recoloured 4, |b| (0.411, 0.57))
+rqadv_T0.999_b0.25_s5.npy            n  3048 T 0.999 BFIX 0.28: bad pairs 8; Claim V2 HOLDS (recoloured 5, |b| (0.404, 0.551))

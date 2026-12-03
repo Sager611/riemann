@@ -9,13 +9,18 @@ from scipy.optimize import minimize
 from scipy.linalg import expm
 Ts = [float(t) for t in sys.argv[1].split(',')]
 s5 = np.sqrt(5); V5 = np.vstack([s5 / 2 * np.eye(4) + (1 - s5) / 8, -0.5 * np.ones((1, 4))]); V5 /= np.linalg.norm(V5, axis=1, keepdims=True)
-rng = np.random.default_rng(12345); NH = 20000
+import os
+rng = np.random.default_rng(12345); NH = int(os.environ.get('NHAAR', '20000')); FLOOR0 = float(os.environ.get('FLOOR', '0.8'))
 M = rng.normal(size=(NH, 4, 4)); Qs, Rs = np.linalg.qr(M); H = Qs * np.sign(np.diagonal(Rs, axis1=1, axis2=2))[:, None, :]
 DIRS = np.einsum('kd,ned->nke', V5, H).astype(np.float32)
 Tt = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], float) / np.sqrt(3)
 for fn in sys.argv[2:]:
     if fn.endswith('.npy'): X = np.load(fn)[:, :4]
-    else: X = np.array([[float(Fr(c)) for c in p] for p in json.load(open(fn))['points']])
+    else:
+        J = json.load(open(fn))
+        if 'points_float' in J: X = np.array(J['points_float'])
+        elif 'SCALE' in J: S = Fr(J['SCALE']); X = np.array([[float(Fr(c)) for c in p] for p in J.get('contacts', [])] + [[float(Fr(c) / S) for c in p] for p in J['points']])
+        else: X = np.array([[float(Fr(c)) for c in p] for p in J['points']])
     P = X[:4]; n_ = len(X); D2 = ((X[:, None] - X[None]) ** 2).sum(-1)
     # contact hyperplane normal and pole fans (frame: n, and the contacts' 3-space)
     u, s, vt = np.linalg.svd(P); n = vt[-1]; n = n if n[3] >= 0 else -n
@@ -28,10 +33,13 @@ for fn in sys.argv[2:]:
         cl = np.argmax(X @ V.T, 1); same = cl[:, None] == cl[None]; return float(np.sqrt((D2 * same).max()))
     CL = np.argmax(np.einsum('pd,nkd->pnk', X.astype(np.float32), DIRS), 2)
     out = {'file': fn.split('/')[-1], 'n': n_, 'pole_plus': round(val(pole(1)), 4), 'pole_minus': round(val(pole(-1)), 4)}
-    # best central fan
-    vals = np.empty(NH)
-    for i in range(NH):
-        cl = CL[:, i]; same = cl[:, None] == cl[None]; vals[i] = (D2 * same).max()
+    # best central fan (only pairs above FLOOR matter when the answer exceeds FLOOR)
+    for FLOOR in (FLOOR0, 0.0):              # pairs below FLOOR cannot matter if the answer is above FLOOR; else recompute exactly
+        PI, PJ = np.nonzero(np.triu(D2 >= FLOOR * FLOOR, 1)); PD = D2[PI, PJ]; vals = np.zeros(NH)
+        for s0 in range(0, NH, 100):
+            same = CL[PI, s0:s0 + 100] == CL[PJ, s0:s0 + 100]
+            vals[s0:s0 + 100] = np.where(same, PD[:, None], 0).max(0) if len(PI) else 0
+        if np.sqrt(vals.min()) >= FLOOR: break
     vals = np.sqrt(vals); iu = np.triu_indices(4, 1); bestv = vals.min(); bestV = V5 @ H[int(np.argmin(vals))].T
     for i0 in np.argsort(vals)[:5]:
         def f(w, h0=H[i0]):

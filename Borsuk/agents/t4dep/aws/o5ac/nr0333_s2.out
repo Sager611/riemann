@@ -1,0 +1,7 @@
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "m": 1, "tau": 1.0, "sec": 4.0, "learner": 0.663947, "nW": 15}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "m": 2, "tau": 0.999987, "sec": 15.8, "learner": 0.686483, "nW": 25}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "m": 3, "tau": 0.999558, "sec": 35.6, "learner": 0.689777, "nW": 35}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "m": 4, "tau": 0.992751, "sec": 83.9, "learner": 0.699919, "nW": 45}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "m": 5, "tau": 0.98747, "sec": 193.1, "learner": 0.765922, "nW": 55}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "m": 6, "tau": 0.984461, "sec": 398.0, "learner": 0.75541, "nW": 65}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "m": 7, "tau": 0.980625, "sec": 733.4, "learner": 0.778644, "nW": 75}

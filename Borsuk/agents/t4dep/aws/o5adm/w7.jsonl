@@ -1,0 +1,4 @@
+{"name": "low5/polish_adv036", "src": "R086", "r": 0.36000001430511475, "n": 463, "floor": 0.8, "npairs": 36002, "col": 0.8, "col_exact2": "0", "col_exact_float": 0.0, "t_col": 0.2, "fan": 0.8, "pd": 0.8, "t": 8.2}
+{"name": "low5/star2_drq0372", "src": "R086", "r": 0.37199997901916504, "n": 359, "floor": 0.8, "npairs": 22958, "col": 0.8, "col_exact2": "0", "col_exact_float": 0.0, "t_col": 0.1, "fan": 0.8, "pd": 0.8, "t": 5.7}
+{"name": "low5/tree2_adv036", "src": "R086", "r": 0.36000001430511475, "n": 457, "floor": 0.8, "npairs": 33954, "col": 0.8, "col_exact2": "0", "col_exact_float": 0.0, "t_col": 0.2, "fan": 0.807083, "pd": 0.8, "t": 7.9}
+{"name": "low5/ub_nr0333", "src": "R086", "r": 0.3333333134651184, "n": 425, "floor": 0.8, "npairs": 46511, "col": 0.812218, "col_exact2": "11884067247722407/18014398509481984", "col_exact_float": 0.8122181075491709, "t_col": 1.9, "fan": 0.818786, "pd": 0.818786, "t": 11.6}

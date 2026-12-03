@@ -1,0 +1,27 @@
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 1, "tau": 1.0, "pool": 0, "sec": 4, "margin": 1.0}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 2, "tau": 1.0, "pool": 1, "sec": 7, "margin": 1.0}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 3, "tau": 1.0, "pool": 2, "sec": 8, "margin": 0.846817}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 4, "tau": 1.0, "pool": 3, "sec": 8, "margin": 0.608092}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 5, "tau": 1.0, "pool": 4, "sec": 9, "margin": 0.205324}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 6, "tau": 1.0, "pool": 5, "sec": 10, "margin": 0.182342}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 7, "tau": 1.0, "pool": 6, "sec": 11, "margin": 0.12555}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 8, "tau": 1.0, "pool": 7, "sec": 11, "margin": 0.094777}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 9, "tau": 1.0, "pool": 8, "sec": 12, "margin": 0.089004}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 10, "tau": 1.0, "pool": 9, "sec": 13, "margin": 0.054786}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 11, "tau": 1.0, "pool": 10, "sec": 16, "margin": 0.027688}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 12, "tau": 1.0, "pool": 11, "sec": 16, "margin": 0.017929}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 13, "tau": 1.0, "pool": 12, "sec": 17, "margin": 0.010416}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 14, "tau": 1.0, "pool": 13, "sec": 18, "margin": 0.008285}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 15, "tau": 1.0, "pool": 14, "sec": 18, "margin": 0.005411}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 16, "tau": 1.0, "pool": 15, "sec": 21, "margin": 0.00442}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 17, "tau": 1.0, "pool": 16, "sec": 22, "margin": 0.002758}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 18, "tau": 1.0, "pool": 17, "sec": 25, "margin": 0.001932}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 19, "tau": 1.0, "pool": 18, "sec": 26, "margin": 0.00123}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 20, "tau": 1.0, "pool": 19, "sec": 27, "margin": 2.1e-05}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 21, "tau": 1.0, "pool": 20, "sec": 27, "margin": 2.1e-05}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 22, "tau": 1.0, "pool": 21, "sec": 31, "margin": 2.1e-05}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 23, "tau": 1.0, "pool": 22, "sec": 35, "margin": 0.000132}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 24, "tau": 1.0, "pool": 23, "sec": 47, "margin": 0.000132}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 25, "tau": 1.0, "pool": 24, "sec": 52, "margin": 0.000132}
+{"conf": "certx_pow_nearreg0333.json", "r": 0.333333, "round": 26, "tau": 1.0, "pool": 25, "sec": 55, "margin": 0.0}
+{"round": 26, "note": "learner infeasible (no landscape of this class splits the pool)"}

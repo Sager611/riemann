@@ -1,0 +1,4 @@
+ubincr_r0.3333_T0.999_s206_ad2.npy       n   825 T 0.999 BP 0.4: patch 581; Rule U' valid 834/1296 (best bad 0)
+ubincr_r0.3333_T0.99999_s51.npy          n  1281 T 0.999 BP 0.4: patch 641; Rule U' valid 850/1296 (best bad 0)
+rqadv_T0.999_b0.25_s4.npy                n  3046 T 0.999 BP 0.4: patch 80; Rule U' valid 1192/1296 (best bad 0)
+rqadv_T0.999_b0.25_s5.npy                n  3048 T 0.999 BP 0.4: patch 47; Rule U' valid 1212/1296 (best bad 0)

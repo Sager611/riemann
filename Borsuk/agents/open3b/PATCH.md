@@ -178,3 +178,159 @@ deepest level (θ ≈ 12°: <= 0.31 at ρ = 1).
 X48, X48′ (float) and X96′: central simplex fans (eval_central.py / rot_measure.py, 4000 Haar rotations) have P_good(0.999) =
 0.97–0.99, E_0.999 = 5·P(C₀ bad) = 0.016–0.029; F23 (f23_X.py on the exact witnessed cells: unit-partner directions, plus ŷ on the
 sphere) fits every φ for every k0 with slack 14.9° (X48) and 17.7° (X48′).  The barrier is specific to quarter (Theorem R) rules.
+
+## 8. Voronoi + pole patch (review 0813: keep going; no new frames) (2026-12-03 08:45 UTC; NUMERICAL)
+**Canonical part (W-Voronoi):** every point gets the colour of its nearest contact in the contact plane W (= largest barycentric
+coordinate μ_k), contacts their own index.  Same-part T-far pairs need ⟨b_x, b_y⟩ <= (η − 1/9)/2 (PROVED: Φ = ⟨μ̃_x, μ̃_y⟩ − 3δ_xδ_y
+>= (1/3 + δ_x)(1/3 + δ_y) − 3δ_xδ_y >= 1/9), so only large opposite b's conflict.  (U1, vor_geom.py, SLSQP, NUMERICAL): the largest
+same-part distance with |b| <= β is 0.886 / 0.937 / 0.9925 / 1.016 at β = 0.30 / 0.35 / 0.40 / 0.42 (extremal pairs: bulge points on
+the two Voronoi boundaries of a part).  So at T = 0.999 the Voronoi colouring of {|b| < 0.4} is proper.
+- It handles the Lemma X mechanism completely: the 435 set, X48, X48′, X96′ are properly Voronoi-coloured (ve_test.py).
+- C15* forces the patch: Voronoi on |b| < β fails for β > 0.287 (Barrier C15*(T)); the conflict patch (larger-|b| endpoints of
+  same-part T-far pairs, vp_patch.py) is the three poles, an odd cycle.  Dense single stars give another odd patch: the star's
+  equator (|b| = 1/2) on a Voronoi tie line is a near-antipodal 'Borsuk circle' (χ = 3).
+**Rule U″ (ru2_test.py), T = 0.999, β_P = 0.4.** Patch P = {non-contacts with |b| >= 0.4}.  Choice: rotation α of the half-open
+b-quarters and an injective map quarters → {3, 4, k1, k2} (two free colours, two borrowed contact colours; k3 = the third contact).
+Initial colouring: Voronoi off the patch, quarter colour on the patch.  Repairs in order: R1 patch points of colour k ∈ {k1, k2}
+T-far from the contact p_k → k3, else 3, else 4; R2 Voronoi points of a borrowed colour T-far from a patch point of that colour →
+3, 4 or k3, else the conflicting patch points → k3/3/4; R3 remaining patch conflicts → k3/3/4.  Valid iff no monochromatic T-far pair.
+Robust Lemma Q keeps each patch quarter proper (|b| >= 0.4 ⇒ distance <= 0.980).
+| set | valid choices (α step 10°, 36 maps) |
+|---|---|
+| C15*, the 435 set, X96′ (quarter barrier, exact), X48′, cb_r333_f | 1296/1296 |
+| tstar_r333, f23adv, isoB_r033, eq_r033 | 1296, 1296, 1266, 1248 /1296 |
+| (older R2: dense stars 390–692, star0 1246, adv740/1281 908/850, ubincr 834–850, rqadv 1192–1212, row eq/iso r 0.30–0.33 744–1296) | all > 0 |
+**Claim U″(T = 0.999):** every finite admissible X at r = 1/3 (and on the row 0.301 < r <= 1/3, with W = span of the three
+contacts) has a choice for which Rule U″ is a proper 5-colouring of G_T(X).  Proof plan: (U1) Voronoi margin; (U2) robust Lemma Q
+on the patch; (U3) a valid choice exists — the only failures seen are R2 failures (a Voronoi point with |b| ≈ 0.32–0.36 T-far from
+patch points in three quarters).
+**Prediction P-U (2026-12-03 08:46 UTC, before the runs):** the greedy adversary ru_adv.py (R2 gadgets + random admissible points, α step 15°,
+864 choices) ends with >= 10 % of the choices valid on all six runs (200 steps).  **Stop trigger:** a run reaches 0 valid choices →
+re-check on the 5° grid and with SAT; if Rule U″ is blocked, isolate the mechanism and certify it exactly.
+**Outcome P-U (2026-12-03 08:51 UTC):** holds trivially — the greedy ru_adv runs (6 × <= 200 steps) never invalidated a single choice (864/864):
+too weak.  **Prediction P-UC (2026-12-03 08:51 UTC, before the runs):** the CEGAR adversary ru_cegar.py (R1 gadget = shadow point of a borrowed
+contact in its quarter + two patch points in the free quarters and one Voronoi-k3 point, all T-far from it; SLSQP) stalls with >= 5 %
+of the choices valid on all runs (β_P = 0.35 and 0.4; 300 iterations).  **Stop trigger:** 0 valid → 5° grid + SAT + mechanism.
+**Outcome P-UC part 1 (2026-12-03 09:00 UTC): HOLDS.**  R1-gadget CEGAR (ru_cegar.py, 300 iterations, stop after 150 failed gadget solves):
+final valid choices 444, 492 (β_P 0.35), 432 (β_P 0.4), 666 (from tstar_r333) of 864; from C15* no gadget fits (864).  Big sets at
+β_P = 0.35 (rw1–rw5): densestar 684, star_exact_4000 858, starplus 1146, star0 1248, adv740 1282, adv1281 1274, ubincr 1126,
+rqadv 1296/1292, stars3 572–1132 of 1296.  Part 2 running: CEGAR with R1 and R2 gadgets (8-point R2 gadget: a Voronoi point of a
+borrowed colour T-far from patch points in its own and both free quarters and from a k3 point, plus the fallback blockers).
+**Row safety:** the Voronoi margin U1 degrades as r decreases (β = 0.4: 0.9925 at 1/3, 1.005 at 0.32, 1.022 at 0.302 — fails); with
+β = 0.35 it is <= 0.9694 on the whole row (eq r = 0.302–1/3, iso r 0.30, 0.32) — so **β_P = 0.35** is the row parameter.
+**Reduction for certification:** with u, v the W-projections and s = |b|, s_max(u) := min(β, √(r − |u|²), min_k √(1 − |u − p_k|²)):
+(U1) max_{x,y same part, |b| <= β} |x − y|² = max_{u,v ∈ Vor_k} |u − v|² + (s_max(u) + s_max(v))² (opposite b's are extremal);
+(U2) max_{|b| >= β, ⟨b,b′⟩ >= 0} |x − y|² <= max_{u,v} |u − v|² + s̄(u)² + s̄(v)² with s̄ the unclipped bound (orthogonal b's
+extremal).  Both are 4-variable problems for a fixed contact triangle: interval branch-and-bound next.
+**Outcome P-UC part 2 (2026-12-03 09:45 UTC): HOLDS.**  CEGAR with R1 and R2 gadgets (5 runs, 400 iterations, 3 restarted from stalled sets):
+final valid 592, 488, 426, 488, 406 of 864 (47–69 %); restarts add almost nothing (444 → 426, 492 → 488, 432 → 406).
+**CERTIFIED margins at r = 1/3 (cert_u12.py, outward mpmath intervals, 4-variable reduction above):**
+| claim | statement | boxes | verdict |
+|---|---|---|---|
+| U1(0.35), T² = 0.9 | same Voronoi part, |b| <= 0.35 ⇒ |x − y| < 0.9487 | 3,083 | CERTIFIED |
+| U2(0.35), T² = 0.99 | |b| >= 0.35, b-angle <= 90° ⇒ |x − y| < 0.995 | 299,155 | CERTIFIED |
+| U2(0.4), T² = 0.998001 | |b| >= 0.4, b-angle <= 90° ⇒ |x − y| < 0.999 | 54,947 | CERTIFIED |
+Reviewer (2026-12-03 09:48 UTC): U1 and U2 SOUND (reductions, enclosures, pruning, termination); an independent outward fixed-point B&B
+reproduced all three (3,307 / 293,483 / 50,823 boxes).
+So at r = 1/3 with β_P = 0.35 the canonical Voronoi classes and the patch quarter classes are proper with margin 0.995.
+**Row windows (row_scan.py, W-grid 70², NUMERICAL):** β must satisfy U2(β) < T² <= ... i.e. β ∈ [β2, β1]; per contact triangle the
+window is non-empty (narrowest found ≈ 0.029: r 0.315, central angles 126°/108°/126°: [0.357, 0.386]; r 0.305: [0.331, 0.362];
+r 0.3015: [0.309, 0.348]; r = 1/3: [≈0.30, 0.40]) but no single β fits the whole row: **β_P must depend on (r, contact triangle)**
+(e.g. the window midpoint).  Scan stopped at r = 0.325 by the time cap (r 0.325–1/3 equilateral-like: windows wider).
+
+### §9 Strict patch extension PE(β) (2026-12-03 10:07 UTC)
+**PE(β, T):** near points (|b| < β) keep their W-Voronoi colour (contacts their index); the patch P = {non-contacts, |b| >= β} is
+list-coloured with L(x) = {3, 4} ∪ {k : x not T-far from any near point of colour k}.  Deletion of P leaves a canonical colouring that
+is proper with margin (U1); PE asks whether it extends.
+- **C15* kills PE(β) for β > (√3/2)(T² − 2/3)** (= 0.2869 at T = 0.999; PROVED, 3 lines: the poles (u = 0, |b| = R) are at distance
+  >= T from the crowns of all three colours iff the crowns have |b| >= that bound, then the three poles have L = {3, 4} and form a triangle).
+  lx_ext.py confirms: β = 0.35 → C15* fails (pole triangle, L = {3, 4}).
+- **Lemma TF (NUMERICAL, tf_geom.py, SLSQP 60 starts):** a patch point can be forbidden for all three contact colours only if
+  β >= 0.28694 (T = 0.999), 0.27144 (T = 0.99); the minimiser is the C15* pole/crown configuration.  So for β < 0.2869 every
+  patch point keeps >= 1 contact colour (|L| >= 3).
+- **Tests (lx_ext.py, T = 0.999, β = 0.22 / 0.25 / 0.28):** PE holds on C15*, the 435 set (empty patch), tstar_r333, tstar15,
+  cb_r333_d/e/f, X96′, rucegar s11–s15, blk36, blk48, f23adv_s2, d3adv, lxadv_s1.
+- Window at r = 1/3, T = 0.999: PE needs β < 0.2869 (C15*), and U2 (patch quarters proper) needs β >= ≈ 0.215 → β_PE = 0.25.
+**Prediction P-PE (before the runs):** the CEGAR adversary pe_adv.py (moves: near point T-far from a patch point of its colour; patch
+point blocking 1–5 colour classes) stalls with PE SAT on all runs (β = 0.25, T = 0.999; 400 iterations, 6 seeds, starts: none,
+tstar_r333, cb_r333_f, C15*, rucegar s13, blk48).  **Stop trigger:** PE UNSAT → minimise, exact check, record as barrier to PE.
+**Outcome P-PE (2026-12-03 10:17 UTC): HOLDS.**  pe_adv.py, 6 runs (400 iterations or 300 failed moves): final n 57–326, PE SAT on all.  Big sets
+(lx_ext.py, β = 0.25, AWS lxe1–4): PE holds on densestar, star_exact_4000, starplus, star0, adv740, adv1281, ubincr, rqadv s4/s5,
+stars3 s1–s4, lxadv_s2.  Row sets (β = 0.25 / 0.30 / 0.35): PE holds on eq r 0.31 / 0.325 / 0.33, iso r 0.32, isoA 0.325, isoB 0.33,
+cb_r030eq, cb_r030iso, cb_r032iso (near conflicts 0 everywhere).
+**CERTIFIED (cert_u12.py mode U1P, 2026-12-03 10:17 UTC):** at r = 1/3, any point x ∈ Ω₃ and any point z with |b_z| <= β in the same closed
+W-Voronoi part satisfy |x − z| < 0.999 for β = 0.25 (2,983 boxes, max 0.99766) and β = 0.28 (6,843 boxes, max 0.99798); fails at 0.30.
+**Consequence (PROVED from U1(0.35), U1P(0.28)):** in the pure W-Voronoi colouring of an admissible X at r = 1/3, every
+monochromatic pair at distance >= 0.999 ("bad pair") has both |b| > 0.28.  So PE reduces to repairing bad pairs.
+**Rule W (β = 0.28):** Voronoi colours everywhere, except points with |b| >= 0.28 and b-angle in the half-open semicircle
+[α, α + 180) get 3 / 4 by quarters.  Proper iff (U2(0.28): quarters proper — certification running) and
+**Claim H:** some α has no bad pair with both b-angles in [α + 180, α + 360).  Claim H ⇒ Open3 at r = 1/3 with T = 0.999.
+Rule W valid rotations (1° grid): >= 176/360 on all 25 test sets (C15* 179, blk36 176, blk48 181, 435 set 360).
+**Prediction P-CW (2026-12-03 10:17 UTC, before the runs):** the Claim-H adversary cw_adv.py (moves: a new point T-far from an existing point of its
+part, or a new bad pair, inside a still-valid semicircle) stalls with >= 5 % valid rotations on 6 runs × 400 iterations.
+**Stop trigger:** 0/360 → recheck on the exact arc union, minimise, certify exactly (barrier to Rule W, not to PE).
+**Outcome P-CW (2026-12-03 10:30 UTC): HOLDS as stated, but the trend is down.**  cw_adv runs: 52, 121, 180 (from C15*), 164, 131, 165 /360;
+fresh longer runs 45 and 32 /360 (8.9 %); restarts from stalled sets add nothing (SLSQP finds no feasible move).  Same-part points
+can carry b-angles all round the circle (cwadv_s15: part 1 points at b-angles 26°–314°, |b| 0.32–0.57, |u| <= 0.37), so the
+"pole triple" picture (valid >= 50 %) is not the mechanism.  Claim H is doubtful; Rule W is a test rule, not the lemma.
+**U2(0.28) CERTIFIED** (cert_u12.py, T² = 0.998001, 1,364,091 boxes): patch quarters at |b| >= 0.28 are proper at T = 0.999.
+**Row (grid 60², NUMERICAL):** Rule W's window [U2 lower end, U1P threshold] is non-empty for equilateral triangles on the whole row
+but EMPTY for some isosceles ones (r 0.315, central angles 126/108/126: [0.333, 0.324]; r 0.305, 130/100/130: [0.327, 0.305]).
+**Claim V2 (the clean patch-extension statement):** G_T(X) has a proper colouring c(x) ∈ {vor(x), 3, 4} (Voronoi colour or one of two
+extra colours).  Equivalently: the bad-pair graph has a vertex cover C with G_T[C] bipartite (C = the patch, X  C keeps the canonical
+Voronoi colouring, proper by U1/U1P).  **Tests (v2_test.py, T = 0.999): HOLDS on all 41 sets** — C15* (C = two poles + one crown),
+the 435 set (no bad pairs), cex4 sets, X96′, all adversary outputs (rucegar, peadv, cwadv incl. s14/s15 with 68/95 bad pairs),
+blk36/48 (158/375 bad pairs, |C| 30/46) and the row sets r = 0.30–0.33 (eq, iso, isoA, isoB, cb_r030/r032).
+**Prediction P-V2 (2026-12-03 10:30 UTC, before the runs):** the V2 adversary v2_adv.py (new point blocking all three options: T-far from a kept
+point of its part, a colour-3 point and a colour-4 point) stalls with V2 SAT on 6 runs × 600 iterations (starts C15*, blk48,
+cwadv_s15, tstar_r333, peadv_s6, cb_r333_f).  **Stop trigger:** V2 UNSAT → check PE (full lists) on it, minimise, exact check.
+**Outcome P-V2 (2026-12-03 10:35 UTC): HOLDS** (v2_adv.py, 6 runs; final n 17–230, V2 SAT on all; the move "block all three options" is rarely
+feasible, so this adversary is weak).  **V2 with the patch fixed to P = {|b| > 0.28}** (BFIX = 0.28, points with |b| <= 0.28 keep
+Voronoi): HOLDS on every set — all 28 small/adversarial sets at r = 1/3 and the big ones (densestar 765 bad pairs, star_exact_4000,
+starplus, star0, adv740, adv1281, ubincr 1260 bad pairs, rqadv s4/s5, stars3 s1–s4, lxadv_s2, X48′).
+**Rule S3 (three 120° b-sectors, rotation γ):** points with |b| > 0.28 in [γ, γ+120) keep Voronoi, [γ+120, γ+240) → 3,
+[γ+240, γ+360) → 4.  Fails only on (i) cross-part T-far pairs with b-angle in (90°, 120°) inside one 3/4 sector, (ii) same-part
+pairs with b-angle in [119.8°, 120°).  Valid rotations: >= 149/360 on all tested sets, 360/360 on the Rule-W adversary outputs
+(cwadv s1, s14, s15) — W and S3 fail on complementary edge types (W: same-part, b-angle >= 119.8°; S3: mostly cross-part, < 120°).
+SAT solutions of V2 use colour classes spanning 120°–180° of b-angle (W-structure exploited), so no b-angle-only rule is the
+extension in general.
+
+#### §9 summary (2026-12-03 10:35 UTC) — the patch-extension lemma at r = 1/3, T = 0.999
+| Item | Statement | Status |
+|---|---|---|
+| canonical part | W-Voronoi colouring of {|b| <= 0.35} is proper in G_0.999 (same-part pairs < 0.9487) | CERTIFIED, reviewed |
+| forced patch | every monochromatic edge of the full W-Voronoi colouring of X has both ends in P = {|b| > 0.28} | CERTIFIED (U1P), reviewer pending |
+| patch quarters | points with |b| >= 0.28 at b-angle <= 90° are < 0.999 apart | CERTIFIED (U2(0.28)) |
+| patch cannot shrink | fixed-Voronoi extension fails for patch {|b| >= β}: on C15* if β > 1/√12 = 0.2887 (crowns near); on C15*(T) (§1: spherical crowns at height t* = (√3/2)(T² − 2/3) = 0.28694, admissible) if β > t* — the poles are T-far from crowns of all 3 colours, so lists {3, 4} on a triangle | PROVED (C15*(T) admissibility from §1, unreviewed) |
+| extension V2 | P can be coloured from {Voronoi colour, 3, 4} | NUMERICAL: 49 sets + 4 adversaries; OPEN |
+| canonical extension | Rule W / Rule S3 (one rotation) | NUMERICAL; W pushed to 9 % by its adversary |
+| row | V2 holds on the row sets r 0.30–0.33; ingredients certified only at 1/3 | NUMERICAL |
+Reviewer (2026-12-03 10:36 UTC): U1P SOUND, forced-patch corollary SOUND (ties harmless: same colour ⇒ same closed cell), reduction SOUND as
+an implication (universal V2 OPEN); "patch cannot shrink" wording fixed as above.
+Reduction (PROVED): V2 for every finite admissible X at r = 1/3 ⇒ Open3 at r = 1/3 with uniform T = 0.999 ⇒ compact Open3 at 1/3
+(compactness principle).  V2 is Open3 restricted to colourings of the form "Voronoi + two free colours" — a strengthening, not a proof.
+
+**V2 margin = free margin on the hard sets (v2_margin.py, 2026-12-03 10:39 UTC, exact binary search over distances + SAT):**
+| set | t_V2 (Voronoi + {3, 4}) | t* (free 5-colouring, contacts fixed) |
+|---|---|---|
+| C15* | 0.81650 | 0.81650 |
+| tstar_r333 (cex4 certified record set) | 0.90279 | 0.90279 |
+| cb_r333_f | 0.90357 | 0.90357 |
+| blk48 | 0.79688 | 0.79688 |
+| 435 set | 0.68760 (pure Voronoi, no recolouring) | 0.68760 |
+| cwadv_s15 / peadv_s6 / rucegar_s13 / f23adv_s2 | 0.7635 / 0.8379 / 0.8170 / 0.7576 | 0.7432 / 0.7973 / 0.7653 / 0.7509 |
+On cex4's hardest sets the optimal colouring IS of V2 type (3 and 10–12 recoloured points at T ≈ 0.903).
+**Prediction P-V2T (2026-12-03 10:39 UTC, before the runs):** v2_adv.py at T = 0.95 stalls with V2 SAT on 4 runs; at T = 0.92 it may reach
+V2 UNSAT — every such set is checked for free 5-colourability at 0.92 (expected SAT: cex4's record is 0.9028).
+**Stop trigger:** free 5-colouring UNSAT at T >= 0.92 → new record for Open3 at 1/3: certify exactly (DRAT) at once.
+
+**Row (2026-12-03 10:57 UTC).**  (1) V2 margins on the row sets equal the free 5-colouring margins on 7 of 9 (v2_margin.py):
+eq r 0.31 0.81026, eq 0.325 0.71533, eq 0.33 0.83523, isoB 0.33 0.76727, cex4 row sets cb_r030eq 0.87801, cb_r030iso 0.87073,
+cb_r032iso 0.89037 (= free); iso r 0.32 0.74723 (free 0.74210), isoA 0.325 0.83329 (free 0.80488).
+(2) **Forced patch on the whole row — cert_u1p_row.py** (nested interval B&B: outer boxes in (r, A, B) = squared circumradius and two
+central angles of the contact triangle, all three angles <= 2 asin(1/(2√r)); inner boxes (u, v) for each of the three closed W-Voronoi
+cells): U1P(0.25) at T² = 0.998001, i.e. a point of Ω₃(r) is never 0.999-far from a same-part point with |b| <= 0.25.  Slices
+r ∈ [0.309, 1/3] CERTIFIED (outer 79 + 51 + 35 + 17 + 7 + 1 boxes); [0.301, 0.309] running.  (True maximum at r = 1/3 is
+2R² + 2Rβ = 0.9553 — pole at u = 0 against a crown-type point; the "largest closed upper bound" printed by cert_u12 is not the maximum.)
+Single-configuration certificates U1P(0.28) also at eq r 0.31 / 0.33 and iso r 0.315 (125.9°/108.2°), 0.305 (129.7°/100.6°),
+0.3015 (131°/98°).

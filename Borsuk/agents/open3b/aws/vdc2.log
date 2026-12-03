@@ -1,0 +1,13 @@
+start n 48: t_V2 0.90357, t* 0.90357
+it 0: n 48, t_V2 0.90357, fails 1, 0s
+it 10: n 54, t_V2 0.90357, fails 5, 0s
+it 20: n 57, t_V2 0.90357, fails 12, 0s
+it 30: n 57, t_V2 0.90357, fails 22, 0s
+it 40: n 57, t_V2 0.90357, fails 32, 1s
+it 50: n 57, t_V2 0.90357, fails 42, 1s
+it 60: n 57, t_V2 0.90357, fails 52, 1s
+it 70: n 57, t_V2 0.90357, fails 62, 1s
+it 80: n 57, t_V2 0.90357, fails 72, 1s
+it 90: n 57, t_V2 0.90357, fails 82, 1s
+it 100: n 57, t_V2 0.90357, fails 92, 1s
+FINAL n 57: t_V2 0.90357, t* (free) 0.90357

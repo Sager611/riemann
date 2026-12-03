@@ -1,9 +1,36 @@
 WORKING
-2026-12-03 07:22 UTC (date -u)
-Goal reviewer (07:25): INCOMPLETE again. New attempt at gap 2: seed the exact convex-partition barrier with the CRITICAL SET of the
-optimal (T4-shaped) rule at the regular configuration (r ≈ 0.35, optimum 1.0084) and its S₄ images instead of random points.
-PREDICTION: UNSAT at T = 1 with ≤ 200 points (critical corners force a far pair). STOP: SAT after 2 h of CEGAR from the seed →
-fallback = literal T4 family B&B (cap depth + power shifts) with exact witnesses.
+2026-12-03 10:56 UTC (date -u)
+ORCHESTRATOR 0813 (START 2 + STOP 2): Open4 band banked (R092); contact-dependent CEGAR stopped (AWS jobs killed 08:31).
+NEW SCOPE: Open5 bulk (five contacts, 0.301 < r < r_B, outside SNAP strips): set-dependent colouring not tied to an aligned fan;
+exact blockers of R086/R091/R092 as admission tests. Work in Borsuk/agents/t4dep/o5/.
+
+## Open5 experiments (prediction / stop / decision named BEFORE running; details o5/OPEN5.md, reviewed 09:35: fixes applied)
+SHORT ANSWER SO FAR (methodological judgement, not a theorem): among tested rules with finite failure witnesses, single landscapes look
+dead in the bulk (E3); finite fan atlases have room (E2, E5): CANDIDATE RULE A8 = 8 fixed rotations of the Procrustes-aligned frame,
+frame and apex chosen per K: best blockers found 0.954–0.986 at 35 R5 configurations (aligned frame alone blocked at 26); passes every
+exact blocker. But no exact method known to this project excludes an atlas's ≥ 44m-dimensional witnesses, and free rotations have no
+finite witness (NW) => the bulk needs an analytic argument or a new exact method for high-dimensional joint-blocking infeasibility.
+E1 ADMISSION — DONE (numerical; COL colourings re-checked exactly = exact upper bounds). FAN/PD/COL split all 95 exact blockers (worst
+   FAN ≈ 0.905, b0333_610). Prediction (FAN < 0.95) held. Decision: FAN admitted; the blockers only constrain restricted selections.
+E2 FINITE-ATLAS CEGAR — DONE: tau_m (best joint blocker found) m=1..10: 1, .993, .986, .980, .964, .967, .952, .953, .951, .951 (E1b);
+   .968 (fr031 m 9); .969 (nearreg0333 m 10); 32-start rechecks (first batches) no stronger. 2-frame atlases: best of 40 relative
+   rotations .993–1.000 after recheck (atlas2opt.py) => >= 3 frames needed. Prediction (tau >= .99 at m = 10) not supported. Named
+   decision (tau <= .97 => fund certification) triggered, but no exact method is known (OPEN5.md short answer 5).
+E3 SHIFTED LANDSCAPES — DONE. Lemma KKM′ (PROVED, reviewer checked): continuous contact-determined landscape + shift per K fails with
+   closed classes iff a <= 10-point witness exists. CEGAR (frame + 30/80 RBF): candidate witnesses ≈ 1 against every tested landscape
+   (23–40 rounds). Prediction (dead) held. Decision: parked in the bulk.
+E4 EXACT REFUTATION OF ALL LANDSCAPES (e4_smt.py: pool of exact points, witness family, z3 learner over arbitrary g + shifts; UNSAT =>
+   every 'argmax g_k(x) + beta_k(K)' rule has a monochromatic pair >= T = 0.97 on one witness set; e4_verify.py = exact geometry +
+   cvc5 re-check). RUNNING at nearreg0333, fr031, bulk0333: 47–51 witness sets on 69–80 points, still SAT (incremental z3).
+   Stop: 13:00 UTC or z3 > 30 min per round. Decision: UNSAT => exact NOGO for the whole single-landscape class at that configuration
+   (margin < 3 %); still SAT => E3 stays numerical.
+E5 TRANSFER — DONE: A8 (from E1b) <= .986 at 35 configurations (mean .967); the nearreg0333 atlas <= .996. Named decision: neither
+   'uniform at .98' nor 'local at .99' => E7 (multi-configuration CEGAR, atlas_multi.py, 12 configurations, m 8 -> 14) RUNNING.
+E6 CONTACT-FREE ATLAS near r = 0.3 — DONE: tau_2 = 1 at r .302/.305/.31; tau_6 .983/.986/.990. PARKED as named (margin < 2 %).
+
+## Open4 (banked as R092; history)
+Last Open4 result before the stop (GAPS.md): literal T4 family PROVED to fail at every regular configuration with r ∈ [1/3, 0.35542]
+(t4bb2.py + independent t4bb2_check.py: OK); certified to work there for r ∈ [0.35797, 0.369] (t4pd cells mode, C = −0.221).
 Goal reviewer (07:00, again): INCOMPLETE. Tested whether NON-CONVEX contact-dependent rules beat the polyhedral optimum
 (rulecegar.py, surgery.py, surgopt.py; GAPS.md): no — every search returns to it (regular 0.355: 1.00144; regular 1/3: 1.0071 with
 ≤ 80 pieces); at the regular 0.355 optimum every critical endpoint is ≥ 1.00144 from every other part. Stop trigger reached early.

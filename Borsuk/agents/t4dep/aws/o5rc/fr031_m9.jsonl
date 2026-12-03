@@ -1,0 +1,3 @@
+{"conf": "certx_pow_fr031.json", "m": 9, "batch": 0, "tau_batch": 0.958227, "tau_best": 0.958227, "sec": 919}
+{"conf": "certx_pow_fr031.json", "m": 9, "batch": 1, "tau_batch": 0.962713, "tau_best": 0.962713, "sec": 1605}
+{"conf": "certx_pow_fr031.json", "m": 9, "batch": 2, "tau_batch": 0.959524, "tau_best": 0.962713, "sec": 2192}

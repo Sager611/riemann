@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/cert_u12.py U1 0.4 98/100 20000000

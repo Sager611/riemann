@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/ru2_test.py 0.999 0.4 10 Borsuk/agents/open3b/exact/open3_densestar_r0333.json

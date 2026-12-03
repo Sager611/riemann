@@ -1,0 +1,7 @@
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 1, "tau": 1.0, "sec": 3.5, "learner": 0.698058, "nW": 15}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 2, "tau": 0.993083, "sec": 14.7, "learner": 0.678007, "nW": 25}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 3, "tau": 0.991693, "sec": 40.5, "learner": 0.709661, "nW": 35}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 4, "tau": 0.985311, "sec": 88.6, "learner": 0.675109, "nW": 45}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 5, "tau": 0.978002, "sec": 202.6, "learner": 0.760741, "nW": 55}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 6, "tau": 0.971839, "sec": 407.9, "learner": 0.734936, "nW": 65}
+{"conf": "certx_pow_fr031.json", "r": 0.31, "m": 7, "tau": 0.974134, "sec": 790.7, "learner": 0.792447, "nW": 75}

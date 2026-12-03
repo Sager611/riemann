@@ -1,0 +1,5 @@
+ubincr_r0.3333_T0.999_s206_ad2.npy       n   825 T 0.999 BP 0.45 m 3: patch 436; valid 66/216 (best bad 0)
+rqadv_T0.999_b0.25_s4.npy                n  3046 T 0.999 BP 0.45 m 3: patch 48; valid 176/216 (best bad 0)
+lxadv_T0.999_b0.22_s2.npy                n   203 T 0.999 BP 0.45 m 3: patch 6; valid 0/216 (best bad 1)
+stars3_s4.npy                            n  2103 T 0.999 BP 0.45 m 3: patch 861; valid 72/216 (best bad 0)
+stars3_s1.npy                            n  4455 T 0.999 BP 0.45 m 3: patch 2235; valid 144/216 (best bad 0)

@@ -1,0 +1,1 @@
+open3_densestar_r0333.json               r 0.3333 n  6061 T 0.999 BP 0.35: patch 4322; Rule U' valid 684/1296 (best bad 0); failures by step {'R1': 576, 'R2': 36, 'R3': 0, 'final': 0}; examples R1: pt 1465 |b| 0.354 vor 1 farc [1, 0, 0], R2: pt 4554 |b| 0.343 vor 2 farc [1, 0, 0]

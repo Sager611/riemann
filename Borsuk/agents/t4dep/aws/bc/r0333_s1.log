@@ -1,0 +1,17 @@
+r 0.333333 optimum C -0.236548 value 1.032121 parts [1.032121, 1.032121, 1.032121, 1.032121, 1.032121]
+critical endpoints 10
+orbit points 10 with jitter 10
+exact points 14 far pairs 15
+far clique 2
+outer 0 points 345 far 14311 radon 0 cell max diam 1.1547 gap pts 0 added 331 sizes [7, 3, 0, 2, 2] 0.8 s
+outer 1 points 435 far 18019 radon 685 cell max diam 1.15218 gap pts 3164 added 90 sizes [41, 163, 57, 80, 4] 5.6 s
+outer 2 points 509 far 23891 radon 3942 cell max diam 1.1272 gap pts 2549 added 74 sizes [84, 89, 63, 177, 22] 20.2 s
+outer 3 points 647 far 35199 radon 7475 cell max diam 1.11336 gap pts 1390 added 138 sizes [87, 45, 187, 161, 29] 35.7 s
+outer 4 points 788 far 54512 radon 11630 cell max diam 1.06959 gap pts 1286 added 141 sizes [92, 114, 137, 144, 160] 56.0 s
+outer 5 points 909 far 74475 radon 41617 cell max diam 1.11484 gap pts 888 added 121 sizes [195, 93, 228, 91, 181] 215.7 s
+outer 6 points 923 far 75400 radon 116565 cell max diam 1.08854 gap pts 476 added 14 sizes [216, 192, 97, 250, 154] 686.3 s
+outer 7 points 933 far 75920 radon 142662 cell max diam 0.0 gap pts 121 added 10 sizes [122, 173, 277, 106, 245] 857.6 s
+outer 8 points 1018 far 88536 radon 161249 cell max diam 1.07803 gap pts 688 added 85 sizes [289, 85, 179, 238, 142] 1002.4 s
+outer 9 points 1095 far 101280 radon 363136 cell max diam 1.10488 gap pts 462 added 77 sizes [283, 114, 277, 233, 111] 2759.5 s
+outer 10 points 1150 far 109993 radon 373399 cell max diam 1.05583 gap pts 1113 added 55 sizes [185, 239, 250, 331, 90] 2861.9 s
+outer 11 points 1240 far 128069 radon 431775 cell max diam 1.04295 gap pts 821 added 90 sizes [222, 331, 247, 134, 216] 3553.9 s

@@ -1,0 +1,11 @@
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 1, "tau": 1.0, "pool": 0, "sec": 7, "margin": 1.0}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 2, "tau": 1.0, "pool": 1, "sec": 7, "margin": 0.257186}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 3, "tau": 1.0, "pool": 2, "sec": 7, "margin": 0.221822}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 4, "tau": 1.0, "pool": 3, "sec": 8, "margin": 0.177898}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 5, "tau": 1.0, "pool": 4, "sec": 8, "margin": 0.104537}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 6, "tau": 1.0, "pool": 5, "sec": 8, "margin": 0.085804}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 7, "tau": 1.0, "pool": 6, "sec": 9, "margin": 0.057529}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 8, "tau": 1.0, "pool": 7, "sec": 9, "margin": 0.033892}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 9, "tau": 1.0, "pool": 8, "sec": 10, "margin": 0.01934}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 10, "tau": 1.0, "pool": 9, "sec": 10, "margin": 0.015369}
+{"conf": "E1b_cert_+1+1.json", "r": 0.3485, "round": 11, "tau": -1.0, "pool": 10, "sec": 10, "note": "adversary infeasible"}
