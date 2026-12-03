@@ -1,0 +1,13 @@
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 1534, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 168, "mono_pairs": 4204, "sec": 9}
+{"round": 40, "stored": 41, "n_X": 172, "mono_pairs": 1113, "sec": 18}
+{"round": 60, "stored": 61, "n_X": 181, "mono_pairs": 4041, "sec": 27}
+{"round": 80, "stored": 81, "n_X": 191, "mono_pairs": 1633, "sec": 37}
+{"round": 100, "stored": 101, "n_X": 161, "mono_pairs": 1553, "sec": 47}
+{"round": 120, "stored": 121, "n_X": 159, "mono_pairs": 3687, "sec": 56}
+{"round": 140, "stored": 141, "n_X": 169, "mono_pairs": 3574, "sec": 66}
+{"round": 160, "stored": 161, "n_X": 173, "mono_pairs": 969, "sec": 75}
+{"round": 180, "stored": 181, "n_X": 173, "mono_pairs": 4671, "sec": 84}
+{"round": 200, "stored": 201, "n_X": 171, "mono_pairs": 4710, "sec": 95}
+{"round": 220, "stored": 221, "n_X": 166, "mono_pairs": 5858, "sec": 107}
+{"round": 240, "stored": 241, "n_X": 162, "mono_pairs": 2096, "sec": 117}

@@ -1,0 +1,4 @@
+PLE4 slab 0.23879 frozen points 844 patch points 896
+conf Borsuk/agents/sep4/conf/reg_0.3020.json r 0.302 weights [0.25, 0.25, 0.25, 0.25] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 1744 typed {'0': 25, '1': 25, '2': 25, '3': 25, '01': 0, '02': 0, '03': 0, '12': 0, '13': 0, '23': 0, '012': 0, '013': 0, '023': 0, '123': 0, 'ple': 1400} far pairs 201848 incompatible pairs 176155 list sizes [0, 844, 0, 0, 90, 806]
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 11, "sec": 0}

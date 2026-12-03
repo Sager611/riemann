@@ -1,0 +1,15 @@
+{"round": 0, "stored": 1, "n_X": 5, "mono_pairs": 534, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 200, "mono_pairs": 389, "sec": 1}
+{"round": 40, "stored": 41, "n_X": 149, "mono_pairs": 375, "sec": 2}
+{"round": 60, "stored": 61, "n_X": 74, "mono_pairs": 305, "sec": 3}
+{"round": 80, "stored": 81, "n_X": 59, "mono_pairs": 111, "sec": 4}
+{"round": 100, "stored": 101, "n_X": 79, "mono_pairs": 708, "sec": 5}
+{"round": 120, "stored": 121, "n_X": 79, "mono_pairs": 847, "sec": 6}
+{"round": 140, "stored": 141, "n_X": 64, "mono_pairs": 67, "sec": 7}
+{"round": 160, "stored": 161, "n_X": 53, "mono_pairs": 181, "sec": 9}
+{"round": 180, "stored": 181, "n_X": 80, "mono_pairs": 92, "sec": 10}
+{"round": 200, "stored": 201, "n_X": 64, "mono_pairs": 288, "sec": 11}
+{"round": 220, "stored": 221, "n_X": 166, "mono_pairs": 901, "sec": 14}
+{"round": 240, "stored": 241, "n_X": 165, "mono_pairs": 1273, "sec": 34}
+{"round": 260, "stored": 261, "n_X": 77, "mono_pairs": 863, "sec": 44}
+{"round": 264, "stored": 264, "note": "MASTER UNSAT: SEP-1 works on every admissible subset of the pool", "sec": 51}

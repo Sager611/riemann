@@ -1,0 +1,27 @@
+start n 15: fail False, swaps 0, tight 1, min working swaps 99
+it 0: n 16, fail False, swaps 0, tight 2, min working swaps 99, 0s
+it 5: n 21, fail False, swaps 0, tight 2, min working swaps 99, 2s
+it 10: n 26, fail False, swaps 0, tight 2, min working swaps 99, 4s
+it 15: n 31, fail False, swaps 0, tight 2, min working swaps 99, 5s
+it 20: n 36, fail False, swaps 0, tight 0, min working swaps 99, 7s
+it 25: n 41, fail False, swaps 0, tight 2, min working swaps 99, 8s
+it 30: n 46, fail False, swaps 0, tight 2, min working swaps 99, 10s
+it 35: n 51, fail False, swaps 0, tight 2, min working swaps 99, 11s
+it 40: n 56, fail False, swaps 0, tight 2, min working swaps 99, 13s
+it 45: n 61, fail False, swaps 0, tight 0, min working swaps 99, 14s
+it 50: n 66, fail False, swaps 0, tight 0, min working swaps 99, 16s
+it 55: n 70, fail False, swaps 0, tight 1, min working swaps 99, 17s
+it 60: n 75, fail False, swaps 0, tight 2, min working swaps 99, 19s
+it 65: n 80, fail False, swaps 0, tight 0, min working swaps 99, 20s
+it 70: n 85, fail False, swaps 0, tight 1, min working swaps 99, 22s
+it 75: n 90, fail False, swaps 0, tight 2, min working swaps 99, 23s
+it 80: n 95, fail False, swaps 0, tight 2, min working swaps 99, 25s
+it 85: n 99, fail False, swaps 0, tight 2, min working swaps 99, 26s
+it 90: n 104, fail False, swaps 0, tight 2, min working swaps 99, 28s
+it 95: n 109, fail False, swaps 0, tight 2, min working swaps 99, 30s
+it 100: n 114, fail False, swaps 0, tight 1, min working swaps 99, 31s
+it 105: n 119, fail False, swaps 0, tight 2, min working swaps 99, 33s
+it 115: n 128, fail False, swaps 0, tight 2, min working swaps 99, 37s
+it 120: n 132, fail False, swaps 0, tight 2, min working swaps 99, 38s
+empty pool x5
+FINAL n 132: Kempe-greedy succeeds; diameter 1.000000

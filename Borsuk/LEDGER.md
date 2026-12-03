@@ -1,6 +1,6 @@
 # Borsuk n = 4 — dependency ledger
 
-The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-03 12:44 UTC.
+The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-03 14:09 UTC.
 
 **Trust levels:** Lean (standard axioms) > Lean with native_decide (one compiler-trusted certificate run; certificates also checked exactly in Python) > certified (exact or interval computation, script, reviewer) > proved on paper (fresh reviewer) > numerical.
 
@@ -30,7 +30,7 @@ The single source for what a proof of n = 4 still needs (review 2026-12-02_0420,
 | m = 5, r ∈ [0.3, 0.3795), dist(o, ∂Δ) < δ₀(𝒯) | homothety onto 3-/4-contact sets (Lemma SNAP) | proved, reviewed; conditional on a uniform margin 𝒯 for Open3/Open4 (δ₀ = 0.1359 / 0.0684 / 0.0412 for 𝒯 ≤ 0.90 / 0.95 / 0.97); complete reduction dead (needs 𝒯 ≤ 0.887, but certified T* ≥ 0.902793) | agents/low5/SNAP.md | — | — |
 | m = 5, r_B ≈ 0.374494 ≤ r ≤ 3/8 | dr5 band-B power diagrams + Lemmas R′, P | certified + proved (open5 re-run, ref_check; reviewer NO GAPS) | agents/open5/BANDB.md | — | — |
 | m = 5, r ∈ (0.301, r_B), all other cases | set-dependent rotations only (numerical) | **OPEN** (power diagrams dead to 0.3705, PowK; canonical fan selections dead, Theorem EQ; aligned fan + per-K apex refuted on [0.345, 0.3705], R092; margin ceiling 9.723 % near 1/3) | agents/open5/NOTE.md, agents/open5b/ | — | t4dep (rule SEP-1c: separator + list extension; numerically colours all 95 exact blockers; LEMMA SEP open) |
-| m = 4, r ∈ [0.3, 0.365) | — | **OPEN** (contact-dependent power diagrams fail numerically below ≈ 0.355–0.36) | — | — | sep4 (separator + list extension); cap2 (global capacity ⇒ PCF); PCF open on (0.302+ε, 0.365) (crux3, ROUTE.md) |
+| m = 4, r ∈ [0.3, 0.365) | — | **OPEN** (contact-dependent power diagrams fail numerically below ≈ 0.355–0.36) | — | — | sep4 (separator + list extension); PCF open on (0.302+ε, 0.365) (crux3, ROUTE.md); UB δ² conjecture Q2 (cap2, R094) |
 | m = 3, r = 1/3, finite K satisfying TRI2 (or bulge-free, or shallow bulges) | Theorem R / S120 / D3E | proved, reviewed; TRI2 does not always hold (Lemma X false, exact 435-point set) | agents/crux/S120_note.md, agents/open3/LEMMA_X_FALSE.md | — | — |
 | m = 3, r ∈ [0.3, 1/3] | — | **OPEN: the crux.** Needs a uniform margin T < 1 for finite sets (compactness principle); χ_f ≤ 5 at r = 1/3 | agents/open3/CRUX_AFTER_X.md | — | open3b (PLE(1/4, 0.999): frozen exterior + patch list extension; pieces C1, L1–L3, K4 certified/proved; conjecture open) |
 

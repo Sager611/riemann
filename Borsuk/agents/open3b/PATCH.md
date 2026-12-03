@@ -457,10 +457,10 @@ be stuck on the dense stars (3 of {own, 3, 4} blocked at 35–151 points each). 
 
 
 
-[Showing lines 1-458 of 467 (50.0KB limit). Use offset=459 to continue.]**KS falsification (2026-12-03 12:44 UTC):** kg_adv.py with objective (failure, fewest working swaps): runs kh1–kh6 reached stuck points with
-6, 9, 12, 5, 12 and **1** working swaps; kh6 hit a stuck point with a single working swap — (own, 3), chain of 8 — at n 39 and kept
-it for 250 more iterations without blocking it (final n 280, Kempe-greedy succeeds).  Targeted move (kg_target.py: add a cell-own
-point with |b| >= |b_x| at distance >= T from a chain member and from a colour-3 neighbour of x, admissible) found NO feasible point
-on that set.  Observation (PROVED from L2′): an (own, c) swap can never be blocked by the exterior when the chain members that turn
-own-coloured lie in the 1/20-thick own cell, since no exterior own-colour point is 0.999-far from them; only chain growth into x's
-c-neighbours can block it.  KS: no failure observed.
+
+
+
+
+[Showing lines 1-462 of 469 (50.0KB limit). Use offset=463 to continue.]**Random saturated sets on the row (rand_row.py, 2026-12-03 13:15 UTC):** 8 contact configurations (r = 1/3, 0.33, 0.325, 0.32, 0.315, 0.31, 0.305,
+0.3015; equilateral and isosceles up to the side-1 limit), 200 random saturated admissible sets (<= 300 points) each: exterior colouring
+proper, PLE(1/4) SAT and Kempe-greedy successful on all 1,600 (no swap ever needed).  Typical sets are far from the hard ones.

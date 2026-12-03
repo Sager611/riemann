@@ -1,0 +1,37 @@
+conf Borsuk/agents/sep4/conf/reg_0.3200.json r 0.32 weights [0.25, 0.25, 0.25, 0.25] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 2074 typed {'0': 107, '1': 107, '2': 107, '3': 107, '01': 107, '02': 107, '03': 107, '12': 107, '13': 107, '23': 107, '012': 0, '013': 0, '023': 0, '123': 0} far pairs 330135 incompatible pairs 297418 list sizes [0, 0, 0, 724, 505, 841]
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 19, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 88, "mono_pairs": 72, "sec": 4}
+{"round": 40, "stored": 41, "n_X": 68, "mono_pairs": 416, "sec": 8}
+{"round": 60, "stored": 61, "n_X": 34, "mono_pairs": 818, "sec": 12}
+{"round": 80, "stored": 81, "n_X": 31, "mono_pairs": 1003, "sec": 16}
+{"round": 99, "stored": 99, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 20}
+conf Borsuk/agents/sep4/conf/neardeg.json r 0.3333333333333333 weights [0.3234, 0.3333, 0.3333, 0.0099] clusters [0, 1, 2, 0] T 0.99 delta 0.5
+pool 2288 typed {'0': 107, '1': 107, '2': 107, '3': 107, '01': 107, '02': 107, '03': 107, '12': 107, '13': 107, '23': 107, '012': 0, '013': 107, '023': 107, '123': 0} far pairs 473913 incompatible pairs 411392 list sizes [0, 0, 0, 780, 612, 892]
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 2, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 141, "mono_pairs": 1043, "sec": 5}
+{"round": 40, "stored": 41, "n_X": 154, "mono_pairs": 1129, "sec": 10}
+{"round": 60, "stored": 61, "n_X": 30, "mono_pairs": 554, "sec": 16}
+{"round": 67, "stored": 67, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 21}
+conf Borsuk/agents/sep4/conf/pair_0.31_0.75.json r 0.31 weights [0.2353, 0.2353, 0.2647, 0.2647] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 1646 typed {'0': 107, '1': 107, '2': 107, '3': 107, '01': 107, '02': 0, '03': 0, '12': 0, '13': 0, '23': 107, '012': 0, '013': 0, '023': 0, '123': 0} far pairs 182658 incompatible pairs 160056 list sizes [0, 0, 0, 264, 494, 884]
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 56, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 380, "mono_pairs": 419, "sec": 3}
+{"round": 40, "stored": 41, "n_X": 70, "mono_pairs": 590, "sec": 5}
+{"round": 60, "stored": 61, "n_X": 61, "mono_pairs": 496, "sec": 8}
+{"round": 80, "stored": 81, "n_X": 67, "mono_pairs": 84, "sec": 10}
+{"round": 100, "stored": 101, "n_X": 42, "mono_pairs": 212, "sec": 14}
+{"round": 120, "stored": 121, "n_X": 43, "mono_pairs": 406, "sec": 18}
+{"round": 126, "stored": 126, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 19}
+conf Borsuk/agents/sep4/conf/rnd_05.json r 0.3166678715139322 weights [0.197, 0.2578, 0.2299, 0.3153] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 1860 typed {'0': 107, '1': 107, '2': 107, '3': 107, '01': 107, '02': 107, '03': 0, '12': 107, '13': 107, '23': 0, '012': 0, '013': 0, '023': 0, '123': 0} far pairs 250457 incompatible pairs 219841 list sizes [0, 0, 0, 501, 497, 858]
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 15, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 112, "mono_pairs": 460, "sec": 3}
+{"round": 40, "stored": 41, "n_X": 112, "mono_pairs": 423, "sec": 7}
+{"round": 60, "stored": 61, "n_X": 37, "mono_pairs": 159, "sec": 10}
+{"round": 80, "stored": 81, "n_X": 46, "mono_pairs": 478, "sec": 13}
+{"round": 100, "stored": 101, "n_X": 50, "mono_pairs": 348, "sec": 16}
+{"round": 120, "stored": 121, "n_X": 40, "mono_pairs": 324, "sec": 20}
+{"round": 140, "stored": 141, "n_X": 44, "mono_pairs": 315, "sec": 23}
+{"round": 160, "stored": 161, "n_X": 46, "mono_pairs": 461, "sec": 27}
+{"round": 177, "stored": 177, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 32}

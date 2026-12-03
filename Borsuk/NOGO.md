@@ -61,6 +61,7 @@ One line per item: id — claim — evidence (round).
 - Contact-aligned frame selection for five contacts (FS_al: Procrustes-aligned regular fan, apex per K) — refuted on R₅ at nine D5-symmetric configurations r = 0.3035–0.3409 (exact 15-point blockers, KKM) — agents/open5/KKM_ALIGNED.md, R091.
 - Aligned fan with per-K apex for five contacts on [0.345, 0.3705] — refuted (exact KKM witnesses inside R₅ at eight radii; two verifiers) — agents/open5b/, R092.
 - Canonical (equivariant) regular-fan selections and per-K choice between aligned fan and contact power diagram, five contacts — fail at R ≈ 0.3485–0.3700 (Theorem EQ+, 20 exact witnesses) and R ≈ 0.3577–0.3673 (Theorem ATLAS2, 25-point witnesses); certified, two verifiers, reviewed — agents/open5b/, R092.
+- First-moment union bounds from single-chord constraints + Lemma M in both orientations (ub's M1 method) — cannot pass r ≈ 0.317 and provably not 1/3: a cap of the Hopf chord field is in the method's class with E₁ ≥ 1.0592 at r = 1/3 (certified, reviewed; corrects the earlier Hopf line, which did not cover M1's method) — agents/cap2/BARRIER2.md, R094.
 
 ## Computational exclusion (exact integer arithmetic; branch-and-bound logs, not independently certified)
 - Q4 (part) — single Weyl orbits: every threshold in ℝ⁵ (94), ℝ⁶ (40) and ℝ⁷ (16), and 26 of 29 in ℝ⁸, has no subset needing n + 2 parts. Open in ℝ⁸: the E8 second shell at 120°, 104.48°, 90° — R055, R061.

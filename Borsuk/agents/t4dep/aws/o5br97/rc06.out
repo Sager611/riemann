@@ -1,0 +1,30 @@
+SEP-1c clusters [[0], [1], [2], [3], [4]] free colours []
+pool 1175 far pairs 101109 incompatible pairs 65109 list sizes [0, 0, 135, 428, 245, 362]
+{"round": 0, "stored": 1, "n_X": 5, "mono_pairs": 72, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 134, "mono_pairs": 951, "sec": 1}
+{"round": 40, "stored": 41, "n_X": 120, "mono_pairs": 833, "sec": 2}
+{"round": 60, "stored": 61, "n_X": 120, "mono_pairs": 1230, "sec": 4}
+{"round": 80, "stored": 81, "n_X": 103, "mono_pairs": 585, "sec": 5}
+{"round": 100, "stored": 101, "n_X": 72, "mono_pairs": 612, "sec": 6}
+{"round": 120, "stored": 121, "n_X": 80, "mono_pairs": 1072, "sec": 7}
+{"round": 140, "stored": 141, "n_X": 76, "mono_pairs": 1000, "sec": 9}
+{"round": 160, "stored": 161, "n_X": 77, "mono_pairs": 602, "sec": 10}
+{"round": 180, "stored": 181, "n_X": 69, "mono_pairs": 545, "sec": 11}
+{"round": 200, "stored": 201, "n_X": 75, "mono_pairs": 122, "sec": 12}
+{"round": 220, "stored": 221, "n_X": 59, "mono_pairs": 454, "sec": 14}
+{"round": 240, "stored": 241, "n_X": 63, "mono_pairs": 644, "sec": 15}
+{"round": 260, "stored": 261, "n_X": 58, "mono_pairs": 1444, "sec": 16}
+{"round": 280, "stored": 281, "n_X": 65, "mono_pairs": 312, "sec": 17}
+{"round": 300, "stored": 301, "n_X": 60, "mono_pairs": 348, "sec": 19}
+{"round": 320, "stored": 321, "n_X": 67, "mono_pairs": 707, "sec": 20}
+{"round": 340, "stored": 341, "n_X": 63, "mono_pairs": 261, "sec": 23}
+{"round": 360, "stored": 361, "n_X": 143, "mono_pairs": 1005, "sec": 25}
+{"round": 380, "stored": 381, "n_X": 135, "mono_pairs": 1283, "sec": 28}
+{"round": 400, "stored": 401, "n_X": 133, "mono_pairs": 1098, "sec": 31}
+{"round": 420, "stored": 421, "n_X": 73, "mono_pairs": 698, "sec": 35}
+{"round": 440, "stored": 441, "n_X": 116, "mono_pairs": 758, "sec": 40}
+{"round": 460, "stored": 461, "n_X": 107, "mono_pairs": 611, "sec": 45}
+{"round": 480, "stored": 481, "n_X": 78, "mono_pairs": 1413, "sec": 53}
+{"round": 500, "stored": 501, "n_X": 149, "mono_pairs": 579, "sec": 57}
+{"round": 520, "stored": 521, "n_X": 160, "mono_pairs": 225, "sec": 63}
+{"round": 527, "stored": 527, "note": "MASTER UNSAT: SEP-1 works on every admissible subset of the pool", "sec": 76}

@@ -1,0 +1,4 @@
+r = 63/200 (0.315000); chord angle th_r = 125.965754 deg; mode block
+BLOCK: certified area 12.566371 of 4 pi = 12.566371; uncovered leaves 0 (area 0.000e+00); LPs 34380; 155 s
+CERTIFIED: every central fan has a cell holding a Hopf chord
+memcap: peak 75 MB, rc 0, 158 s

@@ -1,0 +1,1 @@
+$PY Borsuk/agents/open3b/kg_adv.py 1000 3000 21 Borsuk/agents/open3b/out/C15star.npy; cp Borsuk/agents/open3b/out/kgadv_s21.npy Borsuk/agents/open3b/aws/

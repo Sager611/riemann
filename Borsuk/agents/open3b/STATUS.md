@@ -1,48 +1,38 @@
 WORKING
-2026-12-03 12:44 UTC (date -u)
-ONE-PAGE SUMMARY: Borsuk/agents/open3b/PLE.md.
+2026-12-03 13:15 UTC (date -u)
+ONE-PAGE SUMMARY: Borsuk/agents/open3b/PLE.md (reviewed; fixes applied).  Details: PATCH.md §8–§10b.
 TASK NOW (review 2026-12-03_1113 START 1): patch EXTENSION at T = 0.999 — freeze the exterior colouring, delete from each patch list
 every colour of an exterior neighbour at distance > T, prove list-colourability or give an exact admissible obstruction; C15* and the
-435 set first; directed-endpoint audit before row claims; label what fails.  State (2026-12-03 11:33 UTC; PATCH.md §10):
-- PLE(β, 0.999): exterior = contacts + {|b| <= β} frozen with the W-Voronoi colouring; patch {|b| > β}; lists = {0..4} minus colours
-  of exterior neighbours at distance >= T (covers "> T").
-- Exact (ple_exact.py, Q(√3)): C15* at β = 1/4 extends (lists all {0..4}); **C15* at β >= 1/√12 does NOT extend** (three poles, lists
-  {3, 4}, triangle) and C15*(T) extends this to β > t* = 0.28694 — FAMILY members PLE(β > t*) fail (exact obstruction).  435 set: max
-  |b| 0.0627, patch empty for β >= 0.0628, exterior Voronoi colouring proper (exact); with patch = all non-contacts also list-colourable.
-- Certified list facts at β = 1/4: (L1) {3, 4} ⊆ L(x); (L2) own Voronoi colour ∈ L(x) — U1P(0.25) for EVERY r in [0.301, 1/3] and every
-  admissible contact triangle (cert_u1p_row.py; **directed-endpoint audit: reviewer SOUND**); (L3) at r = 1/3 patch edges have
-  b-angle > 90° (U2(0.25)), so every patch neighbourhood is bipartite.  Not certified on the row: (L3).
-- PLE(1/4, 0.999): CANDIDATE, unproved.  List-colourable on all 49 float sets + pe_adv; pool CEGAR (cex4 dcegar adapted) stalls
-  (C15*: 20 pts, blk48: 102, peadv_s6: 228; one run hit its 400-point cap still SAT — continued as pd6).  Margins on hard sets ≈ 0.90.
-  Proof gap: (L1)–(L3) alone do not imply PLE (dense b-circles with all three parts are not colourable from {vor, 3, 4});
-  admissibility must enter through a covering/capacity lemma — same type as the parked UB route.
-- Labels: Rule W, Rule S3, Rule U″ = RULES (not refuted; W pushed to 9 % valid rotations); V2 = CANDIDATE (sub-lists of PLE);
-  PLE(β > t*) = FAMILY members, exactly refuted; quarter/Theorem-R with margin = FAMILY, refuted (X96′); NC(β) = FAMILY, refuted.
-- Adversaries (PATCH §10): candidate V2 is refuted at T = 0.91 (float sets pv5–pv7: points 1e-6 inside the wrong Voronoi cell;
-  free margins unchanged 0.9028/0.9036 — no record); V2 survives at 0.95/0.97/0.999.  (L2′) CERTIFIED at 1/3: lists also keep the colour
-  of a 1/20-thickened neighbouring cell, so that boundary mechanism cannot act on PLE.  PLE(1/4, 0.999) pool CEGAR: stalls (20–228
-  pts) or keeps finding kill points with PLE still SAT (pd6 n 1180, pd8 n 1130, cap 1500).
-- PLE pool CEGAR (dedup-fixed, pe1–pe6, row and 1/3 starts): all STALL with PLE SAT (P-PLE holds; no obstruction observed).
-- Goal review 12:07: INCOMPLETE (gap 1: proof of the extension; gap 2: exact obstruction).  Candidate admissibility lemmas R3, R4 for
-  a proof: both REFUTED (float configurations).  Abstract angle-only obstructions exist (15 points) but are unrealisable by a wide
-  margin (best slack −0.072): the angle facts are far too weak; real geometry has large room.
-- Constructive extension (PATCH §10b): plain greedy by decreasing |b| (RULE G) succeeds on all 17 test sets with no repair, but its
-  10-point failure witness is realisable and RULE G fails on 48 of 80 witness sets (refuted, float); Kempe-greedy (one Kempe swap
-  per stuck point) succeeds on all 80 and on 8 adversary runs (P-KG predicted a failure — it did not happen).
-- (L2′) thick-cell lists CERTIFIED on the whole row (U1P(0.25) with δ = 1/20 for the patch point; reviewer SOUND).
-- Kempe-greedy also succeeds on all big sets (densestar 5 swaps, stars3 up to 6, others 0–2): constructive CANDIDATE, never failed.
-- One-pass greedy variants all have realisable bounded failure witnesses (G, G′ refuted, float) — no local-witness proof along this
-  line.  Candidate KS (a stuck point always has a working swap among (own,3), (own,4), (3,4)): adversary reached ONE working swap
-  ((own,3), chain 8) and could not block it; targeted linking moves infeasible on that set.  No failure observed.
-Suggested NOGO lines (2026-12-03 12:31 UTC): "Frozen W-Voronoi exterior + patch {|b| > β} at r = 1/3: the list extension fails for every β > t* =
-(√3/2)(T² − 2/3) (exact: C15*, C15*(T)) — open3b/PATCH.md §10"; "One-pass greedy patch extension (decreasing |b|, own > 3 > 4):
-its failure witness is realisable (10 points; fails on 48 of 80 witness sets, float) — open3b/PATCH.md §10b".
-Suggested LEDGER line: "open3b: list extension PLE(1/4, 0.999) at the crux — lists ⊇ {own Voronoi colour (1/20-thick cells), 3, 4}
-CERTIFIED on the whole row (directed endpoints, reviewer SOUND); exact tests C15*/435; candidate, no obstruction observed; Kempe-greedy
-never failed; trust: interval certificates + reviewer; reopening trigger: a separating-Kempe-pair lemma or a global capacity
-inequality (cap2)".
+435 set first; directed-endpoint audit before row claims; label what fails.
+STATE (2026-12-03 13:04 UTC):
+- Statement PLE(β, 0.999): exterior = contacts + {|b| <= β}, frozen W-Voronoi colouring; patch {|b| > β}; lists {0..4} minus colours of
+  exterior neighbours at distance >= T.  PLE(1/4) for all finite admissible X ⇒ Open3 on the row with uniform T = 0.999.
+- DONE as asked: C15* and the 435 set first (EXACT, Q(√3)): both extend at β = 1/4.  Directed-endpoint audit: SOUND (twice: U1P(0.25)
+  and its 1/20-thick-cell version), so the row claims below are certified.  Failures labelled (PLE.md "What fails").
+- CERTIFIED on the whole row r ∈ [0.301, 1/3]: the frozen exterior colouring is proper; every patch list contains 3, 4 and the colour of
+  every cell whose 1/20-thickening contains the point.  At r = 1/3 only: patch edges span > 90° of b-angle (neighbourhoods bipartite).
+- EXACT obstruction FAMILY: PLE(β) fails for every β ∈ (t*, R), t* = (√3/2)(T² − 2/3) ≈ 0.28694 (C15*, C15*(T); PROVED + exact at
+  β = 0.2875, 0.288).  So the patch cannot be thinner than |b| > t*; β = 1/4 is below that.
+- PLE(1/4): CANDIDATE — no obstruction observed (≈ 50 float sets, 6 pool-CEGAR runs, all stall at SAT; 1,600 random saturated
+  sets at 8 row configurations).  Constructive Kempe-greedy
+  (decreasing |b|, own > 3 > 4, one Kempe swap when stuck) never failed (≈ 45 sets, 89 witness sets, 22 adversary runs up to n 1,098);
+  every one-pass greedy tried has a realisable bounded failure witness (RULES G, G′ refuted, float); the static Kempe lemma (any
+  proper partial colouring) is refuted too (float, 12 points) — a proof must use the greedy dynamics or a global argument.
+- Not delivered: a proof (missing: a separating-Kempe-pair lemma KS, or a global covering/capacity inequality) or an exact obstruction
+  to PLE(1/4).  Same frontier as t4dep's Lemma SEP for Open5 (S4 there: no finite-witness route).
+Suggested NOGO lines: "Frozen W-Voronoi exterior + patch {|b| > β} at the crux: the list extension fails for every β > t* =
+(√3/2)(T² − 2/3) (exact: C15*, C15*(T)) — open3b/PLE.md"; "One-pass greedy patch extensions (own > 3 > 4 or 3 > own > 4, by
+decreasing |b|): realisable bounded failure witnesses (float) — open3b/PATCH.md §10b".
+Suggested LEDGER line: "open3b: list extension PLE(1/4, 0.999) at the crux — lists ⊇ {thick-cell Voronoi colours, 3, 4} CERTIFIED on the
+whole row (directed endpoints, reviewer SOUND); exact tests C15*/435; candidate, no obstruction observed; Kempe-greedy never failed;
+trust: interval certificates + reviewer; reopening trigger: a separating-Kempe-pair lemma or a global capacity inequality".
 Running: nothing.
-NEXT: (1) adversary outcomes; (2) a covering lemma for the rotation choice is the missing proof step — no candidate lemma yet.
+NEXT (options for the orchestrator): (a) park the list extension with the lines above; (b) Kempe route: prove KS — blocking paths seen
+so far are 5-cycles through the stuck point (BFS depth 3); try a lemma excluding simultaneous blocking of (own,3), (own,4), (3,4);
+(c) hand the rotation-portfolio form (Rule U″/W with lists) to the capacity-inequality owner (cap2).
+
+HISTORY (older tasks):
+TASK (orchestrator, review 2013 START 1; review 0012 START 1): an X-dependent colouring that need not be a central fan, from the
 singular-set reduction (SR/FS, normal4 NM/NFR, FPN*/FF*); decision of review 0012: can compatible normal cones forbid every β of NC(β)?
   ANSWER (one page: NC_BARRIER.md): YES (PROVED, CAP60; and CERTIFIED by a transversal forbidden-arc certificate covering every anchored frame, every cap
   radius and every β — c15_arcs.py, NORMAL.md N10).  Candidate rule NC(β) (normal4 Prop. NC, colour normal cones by contact-anchored simplex sets) is DEAD at

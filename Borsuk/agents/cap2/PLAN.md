@@ -25,3 +25,15 @@ measured stop trigger.
 Target: UB(1) on F(r) (X ⊂ B̄(0,√r), apex 0) for r ≤ r₁ with r₁ > r_H = 0.307 (crossing the local barrier = the decision
 threshold named in advance). Stop trigger: if the certified bound at r = 0.308 is ≥ 1 after the TL ingredient and an exact
 (not Lemma-C-enclosed) capture analysis, record the measured loss factor and stop the attempt.
+
+## Outcome (14:10 UTC)
+- E-H, E-B: done (above). Certificates: ordered Hopf E₁ ≥ 1.1065 at 0.31, blocking at 0.315 (HOPF.md); reviewer found M1 uses
+  Lemma M in both orientations → Hopf field on a cap (reversal-closed) E₁ ≥ 1.0592 at 1/3 (BARRIER2.md); sampled crossing 0.3167.
+- Positive attempt, pilot (formula evaluation, 14:15 UTC): the simplest rigorous-shaped δ²-route, E₁ ≤ 15·N_ε·p_patch with
+  N_ε ≲ A/ε² + A·(9δ)/ε³ (A ≈ 50: layer area from the TL exclusion shell, itself NOT yet proved — reviewer: TL gives no second
+  sheet), p_patch ≤ (W + 2ε)²(h + 2ε)³/vol(M₅) (W = 4.08√δ along-edge half-range, h ≈ 10δ off-face from M1's μ̄ ≈ 4δ/p_min,
+  vol M₅ ≈ 12.4), ε = h: at r = 0.308 (δ = 0.008) N_ε ≈ 1.5·10⁴, p_patch ≈ 3·10⁻⁴, so E₁ ≲ 70 — ×70 above 1 and ≈ ×4,000 above the
+  observed sup (≈ 0.016) at the threshold r_H. Stop trigger met (measured on this route): a proof needs a sharp kinematic (not
+  covering) bound plus an unproved global area lemma; not pursued further.
+- Q2 falsification: all exact project sets with unit pairs ≤ 340δ² (star ≈ 364.5δ²); Σ-sphere 230–252δ² down to δ = 0.0025;
+  two compatible partial Σ's < one full Σ. Q2 not falsified.

@@ -1,0 +1,6 @@
+r = 0.31400 c = 0.25298 cap radius rho = 63.162 deg: E_1 = 0.7285  P(some bad) = 0.6345  (2000 rotations)
+r = 0.31600 c = 0.25690 cap radius rho = 62.805 deg: E_1 = 0.9335  P(some bad) = 0.7790  (2000 rotations)
+r = 0.31800 c = 0.26077 cap radius rho = 62.456 deg: E_1 = 1.1415  P(some bad) = 0.8745  (2000 rotations)
+r = 0.32000 c = 0.26458 cap radius rho = 62.114 deg: E_1 = 1.3025  P(some bad) = 0.9250  (2000 rotations)
+r = 0.33333 c = 0.28868 cap radius rho = 60.000 deg: E_1 = 1.8155  P(some bad) = 0.9995  (2000 rotations)
+memcap: peak 69 MB, rc 0, 183 s

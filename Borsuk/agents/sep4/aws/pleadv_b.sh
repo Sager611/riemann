@@ -1,0 +1,1 @@
+SC_PLEPOOL=700 SC_SLAB=0.32410 SC_SECONDS=1200 $PY Borsuk/agents/sep4/sep4_cegar.py Borsuk/agents/sep4/conf/reg_0.3500.json 0.99 0.5 600 200000 71 Borsuk/agents/sep4/aws/pleadv_reg_0.3500 ; SC_PLEPOOL=700 SC_SLAB=0.34633 SC_SECONDS=1200 $PY Borsuk/agents/sep4/sep4_cegar.py Borsuk/agents/sep4/conf/reg_0.3649.json 0.99 0.5 600 200000 71 Borsuk/agents/sep4/aws/pleadv_reg_0.3649

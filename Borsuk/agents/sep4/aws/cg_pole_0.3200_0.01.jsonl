@@ -1,0 +1,3 @@
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 3, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 39, "mono_pairs": 238, "sec": 3}
+{"round": 22, "stored": 22, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 3}

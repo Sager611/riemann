@@ -1,0 +1,36 @@
+conf Borsuk/agents/sep4/conf/reg_0.3333.json r 0.3333333333333333 weights [0.25, 0.25, 0.25, 0.25] clusters [0, 1, 2, 3] T 0.93 delta 0.5
+pool 1116 typed {'0': 12, '1': 12, '2': 12, '3': 12, '01': 12, '02': 12, '03': 12, '12': 12, '13': 12, '23': 12, '012': 12, '013': 12, '023': 12, '123': 12, 'extra': 824} far pairs 155844 incompatible pairs 78380 list sizes [0, 0, 65, 428, 464, 155]
+master colouring clauses 786825
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 113, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 47, "mono_pairs": 230, "sec": 6}
+{"round": 40, "stored": 41, "n_X": 57, "mono_pairs": 1037, "sec": 13}
+{"round": 60, "stored": 61, "n_X": 74, "mono_pairs": 1239, "sec": 19}
+{"round": 80, "stored": 81, "n_X": 75, "mono_pairs": 1151, "sec": 25}
+{"round": 100, "stored": 101, "n_X": 87, "mono_pairs": 784, "sec": 31}
+{"round": 120, "stored": 121, "n_X": 102, "mono_pairs": 2158, "sec": 38}
+{"round": 140, "stored": 141, "n_X": 79, "mono_pairs": 285, "sec": 44}
+{"round": 160, "stored": 161, "n_X": 84, "mono_pairs": 223, "sec": 51}
+{"round": 180, "stored": 181, "n_X": 87, "mono_pairs": 252, "sec": 57}
+{"round": 200, "stored": 201, "n_X": 93, "mono_pairs": 235, "sec": 64}
+{"round": 220, "stored": 221, "n_X": 108, "mono_pairs": 454, "sec": 70}
+{"round": 240, "stored": 241, "n_X": 91, "mono_pairs": 409, "sec": 77}
+{"round": 260, "stored": 261, "n_X": 106, "mono_pairs": 641, "sec": 83}
+{"round": 280, "stored": 281, "n_X": 107, "mono_pairs": 234, "sec": 90}
+{"round": 300, "stored": 301, "n_X": 97, "mono_pairs": 319, "sec": 96}
+{"round": 320, "stored": 321, "n_X": 103, "mono_pairs": 528, "sec": 102}
+{"round": 340, "stored": 341, "n_X": 117, "mono_pairs": 792, "sec": 109}
+{"round": 360, "stored": 361, "n_X": 108, "mono_pairs": 1254, "sec": 115}
+{"round": 380, "stored": 381, "n_X": 110, "mono_pairs": 606, "sec": 122}
+{"round": 400, "stored": 401, "n_X": 130, "mono_pairs": 696, "sec": 128}
+{"round": 420, "stored": 421, "n_X": 131, "mono_pairs": 430, "sec": 135}
+{"round": 440, "stored": 441, "n_X": 116, "mono_pairs": 564, "sec": 141}
+{"round": 460, "stored": 461, "n_X": 113, "mono_pairs": 143, "sec": 148}
+{"round": 480, "stored": 481, "n_X": 97, "mono_pairs": 806, "sec": 155}
+{"round": 500, "stored": 501, "n_X": 107, "mono_pairs": 342, "sec": 162}
+{"round": 520, "stored": 521, "n_X": 100, "mono_pairs": 562, "sec": 168}
+{"round": 540, "stored": 541, "n_X": 101, "mono_pairs": 976, "sec": 175}
+{"round": 560, "stored": 561, "n_X": 104, "mono_pairs": 549, "sec": 182}
+{"round": 580, "stored": 581, "n_X": 106, "mono_pairs": 713, "sec": 189}
+{"round": 600, "stored": 601, "n_X": 104, "mono_pairs": 418, "sec": 196}
+{"round": 620, "stored": 621, "n_X": 95, "mono_pairs": 513, "sec": 203}
+memcap: killed at 311 MB > 290 MB (peak 311 MB)

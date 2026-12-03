@@ -50,4 +50,5 @@ cb_r333_f 0.90357).
 ## Missing lemma
 No proof of PLE(1/4).  Admissibility must enter beyond (L1)–(L3).  Two candidate routes, both open: (a) a separating Kempe pair for
 every stuck point of Kempe-greedy (candidate KS: one of (own, 3), (own, 4), (3, 4) always works — observed stuck points have
-1–18 working swaps; the adversary reached a single working (own, 3) swap and could not block it in 250 iterations); (b) a global covering/capacity inequality for a rotation portfolio (the lemma type cap2 owns).
+1–18 working swaps; the adversary reached a single working (own, 3) swap and could not block it in 250 iterations; the static
+version for arbitrary proper partial colourings is refuted (float, 12-point witness), so a proof must use the greedy dynamics); (b) a global covering/capacity inequality for a rotation portfolio (the lemma type cap2 owns).

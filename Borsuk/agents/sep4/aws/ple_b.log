@@ -1,0 +1,15 @@
+PLE4 slab 0.29727 frozen points 1130 patch points 1057
+conf Borsuk/agents/sep4/conf/reg_0.3333.json r 0.3333333333333333 weights [0.25, 0.25, 0.25, 0.25] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 2191 typed {'0': 34, '1': 34, '2': 34, '3': 34, '01': 34, '02': 34, '03': 34, '12': 34, '13': 34, '23': 34, '012': 0, '013': 0, '023': 0, '123': 0, 'extra': 1527} far pairs 283050 incompatible pairs 235571 list sizes [0, 1130, 0, 59, 200, 798]
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 35, "sec": 0}
+{"round": 7, "stored": 7, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 1}
+{"T": 0.95, "round": 1, "n": 400, "fail": 189, "sec": 0}
+{"T": 0.95, "round": 2, "n": 589, "fail": 73, "sec": 0}
+{"T": 0.95, "round": 3, "n": 662, "fail": 55, "sec": 0}
+{"T": 0.95, "round": 4, "n": 717, "fail": 28, "sec": 1}
+{"conf": "Borsuk/agents/sep4/conf/reg_0.3400.json", "T_band": 0.95, "samples": 2321, "result": "UNSAT", "pool": 745, "sec": 2}
+PLE4 slab 0.30828 frozen points 658 patch points 747
+conf Borsuk/agents/sep4/conf/reg_0.3400.json r 0.34 weights [0.25, 0.25, 0.25, 0.25] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 1409 typed {'0': 34, '1': 34, '2': 34, '3': 34, '01': 34, '02': 34, '03': 34, '12': 34, '13': 34, '23': 34, '012': 0, '013': 0, '023': 0, '123': 0, 'extra': 745} far pairs 173629 incompatible pairs 157107 list sizes [0, 658, 0, 116, 167, 464]
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 24, "sec": 0}
+{"round": 13, "stored": 13, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 2}

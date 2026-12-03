@@ -1,0 +1,18 @@
+conf Borsuk/agents/sep4/conf/reg_0.3500.json r 0.35 weights [0.25, 0.25, 0.25, 0.25] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 2074 typed {'0': 107, '1': 107, '2': 107, '3': 107, '01': 107, '02': 107, '03': 107, '12': 107, '13': 107, '23': 107, '012': 0, '013': 0, '023': 0, '123': 0} far pairs 605266 incompatible pairs 564981 list sizes [0, 0, 0, 914, 353, 803]
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 62, "sec": 0}
+{"round": 9, "stored": 9, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 3}
+conf Borsuk/agents/sep4/conf/pole_0.3100_0.05.json r 0.31 weights [0.3276, 0.3276, 0.3276, 0.0172] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 1753 typed {'0': 107, '1': 107, '2': 107, '3': 107, '01': 0, '02': 0, '03': 107, '12': 0, '13': 107, '23': 107, '012': 0, '013': 0, '023': 0, '123': 0} far pairs 206719 incompatible pairs 182112 list sizes [0, 0, 0, 413, 443, 893]
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 1, "sec": 0}
+{"round": 1, "stored": 1, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 0}
+conf Borsuk/agents/sep4/conf/pair_0.33_0.60.json r 0.33 weights [0.1959, 0.1959, 0.3041, 0.3041] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 2074 typed {'0': 107, '1': 107, '2': 107, '3': 107, '01': 107, '02': 107, '03': 107, '12': 107, '13': 107, '23': 107, '012': 0, '013': 0, '023': 0, '123': 0} far pairs 397287 incompatible pairs 350655 list sizes [0, 0, 0, 767, 449, 854]
+{"round": 0, "stored": 0, "note": "POOL COLOURING: one SEP4 colouring of the whole pool (all subsets coloured)", "sec": 0}
+conf Borsuk/agents/sep4/conf/rnd_08.json r 0.3061517032004042 weights [0.2533, 0.315, 0.1562, 0.2755] clusters [0, 1, 2, 3] T 0.99 delta 0.5
+pool 1753 typed {'0': 107, '1': 107, '2': 107, '3': 107, '01': 0, '02': 107, '03': 0, '12': 107, '13': 0, '23': 107, '012': 0, '013': 0, '023': 0, '123': 0} far pairs 188365 incompatible pairs 164205 list sizes [0, 0, 0, 350, 508, 891]
+{"round": 0, "stored": 1, "n_X": 4, "mono_pairs": 18, "sec": 0}
+{"round": 20, "stored": 21, "n_X": 60, "mono_pairs": 22, "sec": 4}
+{"round": 40, "stored": 41, "n_X": 30, "mono_pairs": 332, "sec": 6}
+{"round": 60, "stored": 61, "n_X": 36, "mono_pairs": 176, "sec": 9}
+{"round": 65, "stored": 65, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 10}

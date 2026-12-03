@@ -1,0 +1,6 @@
+{"T": 0.95, "round": 1, "n": 400, "fail": 209, "sec": 0}
+{"T": 0.95, "round": 2, "n": 600, "fail": 97, "sec": 1}
+{"T": 0.95, "round": 3, "n": 697, "fail": 47, "sec": 2}
+{"T": 0.95, "round": 4, "n": 744, "fail": 80, "sec": 3}
+{"conf": "Borsuk/agents/sep4/conf/reg_0.3333.json", "T_band": 0.95, "samples": 2526, "result": "UNSAT", "pool": 824, "sec": 7}
+memcap: peak 129 MB, rc 0, 10 s

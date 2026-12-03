@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-03 12:44
-Node: n = 4 rows (LEDGER; Lean ⟺ Open3 ∧ Open4(0.365) ∧ Open5(3/8)): list-extension rules — open3b (PLE, Open3), sep4 (SEP4, Open4), t4dep (SEP-1c, Open5); cap2 (global capacity ⇒ PCF, all rows). n = 5–8 parked.
-Last round: R093 (list-extension rules in every row; PCF open; H3a parked)
-Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, sep4, t4dep, cap2. Orchestrator: integrate; review every 4 h via todo reminder (next 16:13 UTC); commits via .scratch/commit.sh; AWS box borsuk-n8 for agent jobs; wrap-up 21:30–22:00 UTC.
+UTC: 2026-12-03 14:09
+Node: n = 4 rows (LEDGER; Lean ⟺ Open3 ∧ Open4(0.365) ∧ Open5(3/8)): list-extension rules — open3b (PLE, Open3), sep4 (SEP4, Open4), t4dep (SEP-1c, Open5). n = 5–8 parked.
+Last round: R094 (union-bound barrier sharpened; Lemma TL; conjecture Q2)
+Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3b, sep4, t4dep. Orchestrator: integrate; review every 4 h via todo reminder (next 16:13 UTC); commits via .scratch/commit.sh; AWS box borsuk-n8 for agent jobs; wrap-up 21:30–22:00 UTC.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -87,3 +87,4 @@ Next: agents until 2026-12-03 22:00 UTC (watchdog code/agent_watchdog.py): open3
 - 2026-12-03 11:15 Review reviews/2026-12-03_1113.md adopted: open3b → list-colouring patch extension at T = 0.999 (exterior frozen; tests on C15* and the 435-point set; endpoint audit before row claims); crux3 → prove or falsify PCF (unblocked rotation) for general four-contact sets; t4dep → separator + list-extension rule for Open5, admission-tested on Petersen/KKM blockers; crit8c → realise H3a (α ≤ 3 certificate, K7 anchored, rank ≤ 8 Gram) or exact infeasible subsystem. No fifth agent. Rounds only when an obligation or decision changes.
 - 2026-12-03 11:59 crux3 DONE (closed): PCF reduction proved (L14, L14′; PCF ⟺ finite rotation portfolio; blocking sets need E₁ ≥ 1), PCF open on (0.302+ε, 0.365), no blocking set found (53 exact sets E₁ ≤ 0.699). Its slot → cap2 on the one missing lemma (global capacity inequality / P3), which must name the barrier hypothesis it changes (parked-trigger discipline).
 - 2026-12-03 12:44 crit8c DONE (closed; H3a parked). New agent sep4 transfers t4dep's SEP-1c separator + list-extension rule to Open4 (Open4 had no owner after crux3). R093 integrated.
+- 2026-12-03 14:09 cap2 DONE (closed): local barrier corrected/certified (M1 method stops ≈ 0.317), Lemma TL proved, δ² conjecture Q2 stated. R094 integrated. Slots: 3 active; the 16:13 review decides on more.
