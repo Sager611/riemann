@@ -1,0 +1,1 @@
+ADAPT=2 $PY Borsuk/agents/open3b/ubinc_ad.py 0.999 3000 4 60000 204 Borsuk/agents/open3b/out/C15star.npy Borsuk/agents/open3b/out/cx/ub_best740.npy 0 && cp Borsuk/agents/open3b/out/ubincr_r0.3333_T0.999_s204_ad2.npy Borsuk/agents/open3b/aws/

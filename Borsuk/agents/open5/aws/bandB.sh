@@ -1,0 +1,1 @@
+bash Borsuk/agents/open5/bandB/runB.sh

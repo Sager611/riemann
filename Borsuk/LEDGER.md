@@ -1,6 +1,6 @@
 # Borsuk n = 4 — dependency ledger
 
-The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-03 00:17 UTC.
+The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-03 01:00 UTC.
 
 **Trust levels:** Lean (standard axioms) > Lean with native_decide (one compiler-trusted certificate run; certificates also checked exactly in Python) > certified (exact or interval computation, script, reviewer) > proved on paper (fresh reviewer) > numerical.
 
@@ -30,9 +30,11 @@ The single source for what a proof of n = 4 still needs (review 2026-12-02_0420,
 | m = 5, r ∈ [0.3, 3/8), all other cases | union bound (numerically E(0.999) ≤ 0.894) or set-dependent rules | **OPEN** (residual R₅ in (0.301, 3/8); margin ceiling 9.723 % near r = 1/3, DRAT) | agents/low5/NOTE.md | — | open5 |
 | m = 4, r ∈ [0.3, 0.369) | — | **OPEN** | — | — | crux3 (set-dependent rules); t4dep (contact-dependent T4 family, certified) |
 | m = 3, r = 1/3, finite K satisfying TRI2 (or bulge-free, or shallow bulges) | Theorem R / S120 / D3E | proved, reviewed; TRI2 does not always hold (Lemma X false, exact 435-point set) | agents/crux/S120_note.md, agents/open3/LEMMA_X_FALSE.md | — | — |
-| m = 3, r ∈ [0.3, 1/3] | — | **OPEN: the crux.** Needs a uniform margin T < 1 for finite sets (compactness principle); χ_f ≤ 5 at r = 1/3 | agents/open3/CRUX_AFTER_X.md | — | open3b + cex4 (decision: do compatible normal cones forbid every β in NC(β)?); UB route parked (R088) |
+| m = 3, r ∈ [0.3, 1/3] | — | **OPEN: the crux.** Needs a uniform margin T < 1 for finite sets (compactness principle); χ_f ≤ 5 at r = 1/3 | agents/open3/CRUX_AFTER_X.md | — | open3b + cex4 (NC(β) dead, R089; testing contact-adapted fans as a UB reopening trigger) |
 
 **Bridges.** Each open row needs either a Lean proof or a certificate with a Lean checker. Done (lean7, R087): `Settle4.borsuk4_iff_open_38_final : Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 (3/8)`, no hypotheses; trust = standard axioms + 103 native_decide certificate evaluations (agents/lean7/AUDIT.md). Earlier: lean6's version with Open5 (759/2000).
+
+**Kernel-only checking** (agents/kern/KERNEL_PILOT.md, measured): feasible for 12 of the 103 native_decide evaluations (≈ 28 CPU-h, 0.33 s/leaf on AWS); DR trees need a finished bridge; DR covers need a structured checker. Paused until required.
 
 **Compactness principle** (proved, agents/open3/CRUX_AFTER_X.md §4): each Open row ⟺ there is T < 1 such that every finite set in the row has a 5-colouring with all monochromatic pairs ≤ T apart. Exact finite colourability never suffices alone. The sufficient direction is in Lean with standard axioms: `open3_of_fin`, `open4_of_fin`, `open5_of_fin` (agents/crux3/lean/FiniteMargin.lean).
 

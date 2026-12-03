@@ -158,3 +158,17 @@ On [0.3, 1/3] the Open4 adversaries (E1 0 / 0.015 / 0.05 / ≈ 0.21–0.24 at r 
 (0.028 / 0.14 / 0.40 at 0.31 / 0.32 / 1/3): M2's binding case is Open3, not Open4. The Open4-specific maximum is at the top of the row
 (≈ 0.730 found by long LNS runs, r → 0.369), which matters for M3 only (with the regular simplex configuration 0.709 at r = 0.373 and
 low5's Open5 0.894 at 0.372).
+
+## Hybrid rest sets (hybrid_rest/; review 0012: set-dependent rules)
+Rule H (ub38's lead): pole fan P₊ if it splits X, else P₋, else a Haar central fan (union bound needed only on the REST: sets with a
+unit pair in one cell of P₊ AND one in a cell of P₋). Exact rest sets: exact witness quadruples (hybrid4b.py; first 8 points =
+contacts + witnesses, kept by KEEPFIRST=8) grown by ub4x (LNS=10). Fresh E1 (20,000 rotations), max of 6 per configuration:
+| configuration | R2 | rest max E1 | plain max E1 (polar stars, ub38 / crux3) |
+|---|---|---|---|
+| short-edge | 73/200 | 0.528 | ≈ 0.75 |
+| short-edge | 46/125 | 0.601 | 0.766–0.77 |
+| short-edge | 3689/10⁴ | 0.601 | 0.79 |
+| regular | 9/25 | 0.589 | 0.694 |
+| regular | 7/20 | 0.444 | ≈ 0.48–0.52 |
+| random shape | 367/1000 | 0.581 | — |
+So on the rest the needed union bound has room ≥ ×1.66 at the top (×1.27 without the pole fans).

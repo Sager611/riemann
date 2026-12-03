@@ -11,6 +11,8 @@ here on which the rule's partition has a part with a pair ≥ T (exact distance)
 | out/hexblock_points.txt | 27 | ℚ(√3) | blocks labelling (p, q) at every rotation for uniform half-open conventions (hexblock_exact.py) | uniform-convention quarter rules |
 | aws/bandcert_095.json (crux convention, rotate x1x2 by 90°) | 391 | rationals inside Ω₃^fr | band graph [0.95, 1] not 5-colourable (DRAT) | fixed contacts+frame partitions with margin ≥ 0.05 (crux: ≥ 0.0201) |
 | open3b/exact/open3_star_exact_{200,4000}.json | 403 / 8,003 | rationals, EXACT unit pairs | exact contact-star samples | claims about diametral-pair structure (Lemma M equality, star chords) |
+| sets/C15star.npy (C15*, = open3b's p3c) | 15 | Q(√3) (c15_exact_check.py) | exact blocker of every cover with contact caps > 60° (CAP60, reviewed); NC(β) depth +2.14° for all β | contact-anchored normal covers |
 | X_0 = {p} ∪ Σ_p (continuum) | — | algebraic | E_1(X_0) ≈ 0.40; rigorous lower bound in progress (cert_star2.py) | UB claims sup E_1 < bound at r = 1/3 |
 
+Normal-space harness: nc_scan.py CONF.npy r (forced cells, NC(β) depth per β); normal_conflict.py (forced-cell conflict graph, χ).
 Harness: give the rule as a function X ↦ labels; check every same-label pair with exact arithmetic (Fractions / a + b√3 as in x_check.py).

@@ -1,22 +1,26 @@
 WORKING
-2026-12-02 23:57 UTC (date -u)
-NEW TASK (orchestrator, review 2026-12-02_2013 START 1, received ~20:38 UTC): move OFF the UB expectation estimate (ub owns it);
-use the singular-set reduction (crux SR/FS, normal4 NM/NFR, FPN*/FF*) to construct an X-dependent colouring that need not be a central
-fan; test first on the 435-point Lemma X set and cex4's certified T* sets; name the decision each experiment changes.  Work file: NORMAL.md.
-  CANDIDATE RULE NC(β) (normal space, contact-anchored; NORMAL.md): colour a point by an open antipodal-free set O_k(β) of normal4's
-  Prop. NC containing its normal cone (pessimistic cell for finite sets).  Experiments N1–N5 (NORMAL.md): K_E1 (body form of the contact
-  star) fits every β; lemmaX435 fits all 72 β (margin bound 48°); T* sets 64–70/72 β (23–33°); saturated sets fit; my strongest UB
-  adversaries fit every β (33–41°); only the sparse 7-point K7 (pessimistic cells, not saturated) misfits all β; three adversaries
-  (lens stars, small witnesses, Π-pole triples) block at most 35 % / 9.7 % / 0 % of β; Π-invariant bodies (N6): no maximal cell
-  misfits at any angle (candidate Theorem INV, numerical; certificate cert_inv.py running on AWS: depth 4 leaves 1.7 % of the
-  domain volume uncertified); row sets r = 0.30–0.33 incl. non-equilateral triangles fit NC (N7, margins 28–34°).  Proof target: Conjecture NC (per body; ⇒ Open3
-  at r = 1/3 by normal4's Theorem NM — no expectation estimate).
+2026-12-03 00:36 UTC (date -u)
+TASK (orchestrator, review 2013 START 1; review 0012 START 1): an X-dependent colouring that need not be a central fan, from the
+singular-set reduction (SR/FS, normal4 NM/NFR, FPN*/FF*); decision of review 0012: can compatible normal cones forbid every β of NC(β)?
+  ANSWER: YES (PROVED, CAP60).  Candidate rule NC(β) (normal4 Prop. NC, colour normal cones by contact-anchored simplex sets) is DEAD at
+  r = 1/3: C15* blocks every β and every anchored frame.  My N2–N7 'fits every hard set' figures were sampling artefacts (withdrawn).
+  Kept facts (NORMAL.md): F-shell, F-depth, F-full, F-inv, Lemma LI (to review); Theorem INV (Π-invariant bodies fit NC; certificate
+  cert_inv4.py on AWS, γ in [40°, 180°] certified, [0°, 40°] at 99.9 % of the volume) — now a side fact.
+PREDICTION P-ADAPT (written 2026-12-03 00:36 UTC, before the AWS runs; decision: is there a reopening trigger for the parked UB(1) route at r = 1/3?):
+  restricting central fans to CONTACT-ADAPTED frames (the three contact directions in three distinct cells, each cell staying < 118° from
+  its contact, 36.9 % of Haar) never captures a pair involving a contact (PROVED: such pairs make >= 120° at the centre) and cuts the
+  known sets' E_0.999 from 0.31–0.39 to 0.06–0.18 (ub_adapt.py, 3,000 frames: star0 0.361 → 0.075, adv1281 0.334 → 0.182).  Prediction:
+  the cell-targeting adversary RE-OPTIMISED against adapted frames (ubinc_ad.py, ADAPT=2, 60,000 steps, 4 seeds, 2 from scratch, from
+  star0, from adv740) reaches fresh adapted E_0.999 <= 0.25.  Stop trigger: >= 0.35 on any seed (adaptation then gains < ×1.15 over
+  Haar's 0.40: no trigger; report and stop).
 Node: type-3 crux Open3 (m = 3 contacts), row 0.3 <= r <= 1/3, crux point r = 1/3 (equilateral).  Goal (BRIEF): X-dependent 5-colouring
 rule with a uniform margin T* < 1 for all finite admissible sets, or an exact obstruction.
 
-HEADLINE (2026-12-02 23:57 UTC): no proof, no counterexample of Open3.  My first normal-space attack is REFUTED: C15* blocks normal4's
-contact-anchored simplex cover NC(β) for EVERY β (NORMAL.md N9, depth 2.04°, NUMERICAL); my earlier 'NC fits every hard set' was a
-sampling artefact.  Next: covers with more freedom (see Next).  The union bound below is now agent ub's.  Earlier headline:  Open3 is reduced (PROVED) to ONE statement UB(1) — for every compact admissible X at every
+HEADLINE (2026-12-03 00:25 UTC): no proof, no counterexample of Open3.  DECISION (review 0012): compatible normal cones forbid EVERY β of
+normal4's contact-anchored cover NC(β) at the crux — PROVED exactly (Lemma CAP60 on C15*, NORMAL.md N9; reviewer: sound after wording
+fixes); NC is closed as a route to Open3 (the crux point belongs to the row).  Row: no triangle-pigeonhole below 1/3 (PROVED); pole
+blockers cover 83–93 % of β at r = 0.32–0.33 (NUMERICAL).  My earlier 'NC fits every hard set' was a sampling artefact (withdrawn).
+The union bound below is agent ub's.  Earlier headline:  Open3 is reduced (PROVED) to ONE statement UB(1) — for every compact admissible X at every
 (r, triangle) of the row, a Haar-random central simplex fan has on average < 1 closed cell containing a diametral pair of X — and UB(1)
 is PROVED at r = 0.3 (Theorem E, giving the uniform split on 0.3 <= r <= 0.3 + δ, δ not explicit).  NUMERICALLY UB(1) holds with
 room ×2.5: the strongest set is the continuum contact star (E_1 ≈ 0.40, E_0.999 ≈ 0.46); E rises monotonically with r and peaks at the

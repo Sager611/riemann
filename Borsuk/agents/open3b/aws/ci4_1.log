@@ -77,3 +77,55 @@
   certified 16225 boxes (0.99573 of the volume), failed 0, stack 24775, depth 12, 4976s
   certified 16341 boxes (0.99576 of the volume), failed 0, stack 25031, depth 12, 5041s
   certified 16457 boxes (0.99580 of the volume), failed 0, stack 25287, depth 12, 5101s
+  certified 16581 boxes (0.99583 of the volume), failed 0, stack 25461, depth 12, 5169s
+  certified 16664 boxes (0.99585 of the volume), failed 0, stack 25611, depth 12, 5229s
+  certified 16733 boxes (0.99587 of the volume), failed 0, stack 25814, depth 12, 5290s
+  certified 16789 boxes (0.99589 of the volume), failed 0, stack 26037, depth 12, 5353s
+  certified 16872 boxes (0.99591 of the volume), failed 0, stack 26187, depth 12, 5413s
+  certified 16942 boxes (0.99593 of the volume), failed 0, stack 26388, depth 12, 5474s
+  certified 17080 boxes (0.99597 of the volume), failed 0, stack 26490, depth 12, 5534s
+  certified 17262 boxes (0.99602 of the volume), failed 0, stack 26518, depth 12, 5594s
+  certified 17503 boxes (0.99609 of the volume), failed 0, stack 26508, depth 12, 5659s
+  certified 17757 boxes (0.99616 of the volume), failed 0, stack 26480, depth 12, 5719s
+  certified 18044 boxes (0.99624 of the volume), failed 0, stack 26412, depth 12, 5779s
+  certified 18352 boxes (0.99632 of the volume), failed 0, stack 26352, depth 12, 5841s
+  certified 18670 boxes (0.99638 of the volume), failed 0, stack 26201, depth 13, 5902s
+  certified 19019 boxes (0.99643 of the volume), failed 0, stack 26062, depth 13, 5962s
+  certified 19343 boxes (0.99648 of the volume), failed 0, stack 25968, depth 13, 6022s
+  certified 19848 boxes (0.99655 of the volume), failed 0, stack 25693, depth 13, 6082s
+  boxes certified 20000, failed 0, stack 25670, 6105s
+  boxes certified 20000, failed 0, stack 25671, 6105s
+  boxes certified 20000, failed 0, stack 25672, 6105s
+  boxes certified 20000, failed 0, stack 25673, 6105s
+  certified 20220 boxes (0.99660 of the volume), failed 0, stack 25693, depth 13, 6142s
+  certified 20593 boxes (0.99665 of the volume), failed 0, stack 25692, depth 13, 6202s
+  certified 20922 boxes (0.99670 of the volume), failed 0, stack 25669, depth 13, 6269s
+  certified 21121 boxes (0.99672 of the volume), failed 0, stack 25791, depth 13, 6329s
+  certified 21372 boxes (0.99676 of the volume), failed 0, stack 25853, depth 13, 6394s
+  certified 21634 boxes (0.99679 of the volume), failed 0, stack 25849, depth 13, 6454s
+  certified 21908 boxes (0.99683 of the volume), failed 0, stack 25907, depth 13, 6517s
+  certified 22155 boxes (0.99687 of the volume), failed 0, stack 25910, depth 13, 6577s
+  certified 22358 boxes (0.99689 of the volume), failed 0, stack 26049, depth 13, 6637s
+  certified 22634 boxes (0.99693 of the volume), failed 0, stack 26085, depth 13, 6706s
+  certified 22833 boxes (0.99696 of the volume), failed 0, stack 26207, depth 13, 6766s
+  certified 23084 boxes (0.99700 of the volume), failed 0, stack 26269, depth 13, 6831s
+  certified 23346 boxes (0.99703 of the volume), failed 0, stack 26265, depth 13, 6891s
+  certified 23620 boxes (0.99707 of the volume), failed 0, stack 26323, depth 13, 6954s
+  certified 23875 boxes (0.99710 of the volume), failed 0, stack 26323, depth 13, 7014s
+  certified 24074 boxes (0.99713 of the volume), failed 0, stack 26499, depth 13, 7077s
+  certified 24342 boxes (0.99717 of the volume), failed 0, stack 26472, depth 13, 7137s
+  certified 24663 boxes (0.99721 of the volume), failed 0, stack 26355, depth 13, 7197s
+  certified 24960 boxes (0.99726 of the volume), failed 0, stack 26277, depth 13, 7257s
+  boxes certified 25000, failed 0, stack 26274, 7267s
+  certified 25265 boxes (0.99730 of the volume), failed 0, stack 26148, depth 13, 7317s
+  certified 25574 boxes (0.99734 of the volume), failed 0, stack 25952, depth 13, 7378s
+  certified 25870 boxes (0.99738 of the volume), failed 0, stack 25785, depth 13, 7438s
+  certified 26155 boxes (0.99742 of the volume), failed 0, stack 25679, depth 13, 7499s
+  certified 26315 boxes (0.99744 of the volume), failed 0, stack 25789, depth 13, 7559s
+  certified 26528 boxes (0.99747 of the volume), failed 0, stack 25825, depth 13, 7619s
+  certified 26814 boxes (0.99751 of the volume), failed 0, stack 25705, depth 13, 7680s
+  certified 26927 boxes (0.99753 of the volume), failed 0, stack 25909, depth 13, 7741s
+  certified 27212 boxes (0.99757 of the volume), failed 0, stack 25805, depth 13, 7802s
+  certified 27372 boxes (0.99759 of the volume), failed 0, stack 25909, depth 13, 7862s
+  certified 27579 boxes (0.99762 of the volume), failed 0, stack 25947, depth 13, 7922s
+  certified 27867 boxes (0.99766 of the volume), failed 0, stack 25825, depth 13, 7982s

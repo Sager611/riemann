@@ -1,6 +1,7 @@
 WORKING
-2026-12-02 22:45 UTC (date -u) — state: Θ6 and Θ7 CERTIFIED (ceiling ≈ 12 % at both ends of the row); E1 profile over (1/3, 0.369) and L12
-(contact weights) posted for ub38 (ub_exact/README.md, top section); running: grow-and-lift at r = 3/10 (gl03a/b).
+2026-12-03 00:21 UTC (date -u) — FOCUS (orchestrator review 0012): set-dependent, symmetry-breaking Open4 rules with a uniform margin; no further
+endpoint ceilings (grow-and-lift at r = 3/10 stopped). Coordination: t4dep owns configuration-dependent T4-family rules (fixed per
+configuration); ub38 (DONE) left the HYBRID lead "pole fans first, Haar union bound on the rest" to crux3 — now under test.
 Node: Open4 (m = 4, 0.3 ≤ r < 0.369). Scope (reviews 0820, 1218, 1617 + orchestrator notes): set-dependent, symmetry-breaking rules
 tested against exact admissible adversaries over the whole row incl. degenerations; quantitative margins valid over the FULL parameter
 space; shared target with low5 (SHAPES.md); exact UB adversaries for agents ub and ub38 (ub_exact/). Margin η: monochromatic distances
@@ -48,6 +49,17 @@ profile, anatomy and E1 split (stars vs non-star pairs), the per-contact star bo
 FOR AGENT ub: the same files (all re-checked by ubx_check.py, R2 ∈ [3/10, 369/1000)); certified obstruction sets cert/um_*.json.
 
 RUNNING (AWS) + PREDICTIONS
+- DONE 2026-12-03 00:52 UTC: HYBRID RULE TEST — prediction HELD: sets defeating both pole fans (36 exact sets grown from exact witness quadruples,
+  6 configurations) have fresh E1 ≤ 0.601 (short-edge 0.365: 0.528; 0.368: 0.601; 0.3689: 0.601; regular 0.36: 0.589; regular 0.35:
+  0.444; random shape 0.367: 0.581) vs plain maxima ≈ 0.69–0.79 (polar stars): the hybrid needs UB only with room ≥ ×1.66.
+- (2026-12-03 00:52 UTC) FINITE-FAMILY CEGAR (famblock.py; set-dependent rule = first fan of a finite family F that splits X; F starts with the two
+  pole fans; continuous SLSQP adversary seeks one unit pair per fan in one cell, all mutually ≤ 1; each blocking set is answered by
+  its best central fan). Local pilot at short-edge 0.365, 60 tries/round: blocked at |F| = 2, 3, 4, 5; at |F| = 6 no blocking set
+  (best attempt needs cross distance² 1.0013 — marginal). AWS: 400 tries/round, up to 25 rounds, configurations short-edge 0.365
+  (2 seeds), 0.3689, regular 0.36, crux4 (r = 1/3), near-degenerate. PREDICTION: every chain stops (no blocking set in 400 tries)
+  at |F| ≤ 12. Decision: if yes, "finite family + selection" is a concrete certifiable set-dependent rule (per-configuration
+  certificates à la dr5/t4dep; margin version next); if the adversary still blocks |F| = 20, the route is dead at this resolution
+  (as open3b found for Open3). STOP: chains end.
 - (2026-12-03 00:08 UTC) DEEP WARM-STARTED SEARCH at the top (ub4x START = the 0.762 set, 40,000-rotation search sample, LNS=40, 4 seeds,
   R² = 46/125). PREDICTION: best fresh E1 ≤ 0.80. Decision: if > 0.85, the top of Open4 is near-critical for UB(1) (tell ub38).
   STOP: runs end.
@@ -59,8 +71,8 @@ RUNNING (AWS) + PREDICTIONS
   0.715 → 0.730 → 0.737 for LNS 10 → 30 → 80.
 - DONE 2026-12-02 23:22 UTC: LONG TOP SEARCH (ub4x LNS=30, 8 runs at R² = 46/125 and 3689/10⁴) — prediction ≤ 0.76 HELD: fresh E1 0.61–0.730
   (best 0.730 at both radii, exact sets in ub_exact/*_long.json); E(0.99) up to 0.914. ub38's bound must beat ≈ 0.73–0.75.
-- Grow-and-lift at r = 3/10 (gl03a/b, growlift2 from the certified 0.86 sets): lifts 0.8676 / 0.8663 → UNSAT at 0.8756 / 0.8693 →
-  lift 0.8734 (gl03b round 1). PREDICTION: reaches ≥ 0.90 at r = 3/10 as at r = 1/3. STOP: measured stall.
+- STOPPED (orchestrator 0012: no further endpoint ceilings): grow-and-lift at r = 3/10 (reached UNSAT at 0.8764, not certified).
+- STOPPED: deep warm-started UB search (40k rotations; search E1 0.776 ≈ ub38's polar stars 0.766 at short-edge 0.368).
 
 DONE SINCE 18:40 UTC (predictions): Θ1 [held]; Θ6 [held after "STALL at 0.86" FAILED]; Θ7 [held]; band/sphere 0.97 independent checks;
 ub4x LNS [held]; shape scan [held]; top of the row and 0.373 [held]; E1 profile 0.34–0.355 [all five held]; sphere-only pools > 0.8

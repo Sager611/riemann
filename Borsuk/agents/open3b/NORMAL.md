@@ -93,22 +93,25 @@ margin is the least angle ∠(u, −w) over same-coloured cells.  Not a position
   y_i − y_j (j ≠ i)} (|y_i − x| = 1 ⇒ y_i − x ∈ N(y_i)).  Misfit depth dep_i(β) = min_k max_{u∈W_i} (−slack_k(u, β)); C15* blocks β
   iff max_i dep_i(β) > 0.  c15_depth.py (sym_fan frame, explicit cone projection) and c15_check.py (closed-form frame, scipy NNLS):
   min_β max_i dep_i = 2.0439° on a 0.1° grid; dep is 1-Lipschitz in β (a Π-rotation by Δ moves every direction by <= Δ), so EVERY β is
-  blocked.  Structure: pole i blocks |β − φ_i| <= 58.2° (crowns leave T_1, T_2, T_3 by 30° at β = φ_i: exact, d(u_ik, T_k) = 30° since
-  ŷ_i ∈ T_1 ∩ T_2 ∩ T_3 and T_k ⊂ {u_W in the 60°-wedge around p̂_k}) and |β − φ_i − 180°| <= 6.0°; C15* is invariant under the Π-rotation by 120°, and the
-  shifted copies cover S¹ because 58.2° + 6.0° > 60°.  Status: NUMERICAL (robust: margin 2.04° vs float error ~1e-12); it does not use the contact caps (the binding witnesses are 90°–120°
-  from the contacts), so it holds for every cap radius.
+  blocked.  Structure (reviewer-corrected half-widths): pole i blocks |β − φ_i| <= 58.0° (crowns leave T_1, T_2, T_3 by 30° at β = φ_i: exact, d(u_ik, T_k) = 30° since
+  ŷ_i ∈ T_1 ∩ T_2 ∩ T_3 and T_k ⊂ {u_W in the 60°-wedge around p̂_k}) and |β − φ_i − 180°| <= 5.8°; C15* is invariant under the Π-rotation by 120°, and the
+  shifted copies cover S¹ because 58.0° + 5.8° > 60°.  For open O_k the exact misfit criterion is max_i dep_i >= 0.  Status: NUMERICAL (robust: margin 2.04° vs float error ~1e-12; reviewer reproduced 2.04391354° at β = 56.1°).  The binding
+  witnesses are 90°–120° from the contacts, so smaller (antipodal-free) caps keep the obstruction; the same holds for every anchored
+  frame sym_fan.frame(α, β), |α| <= 30° (c15_depth2.py, caps 30°: min depth 2.14° for α = 0, ±5, ±10, ±20, ±30).
 - **Lemma CAP60 (PROVED, 2026-12-03 00:10 UTC; exact, no numerics).** Let O_1, O_2, O_3 be open antipodal-free sets with O_k ⊇ cap°(p̂_k, ρ), ρ > 60°
-  (any O_4, O_5).  Then no crux body K ⊇ C15* has every cell fitting some O_k.  Proof: −u_ik = (½ p̂_k, −(√3/2) b̂_i) makes angle 60° with
+  (O_4, O_5 any open ANTIPODAL-FREE sets).  Then no crux body K ⊇ C15* has every cell fitting some O_k.  Proof: −u_ik = (½ p̂_k, −(√3/2) b̂_i) makes angle 60° with
   p̂_k, so −u_ik ∈ O_k and u_ik ∉ O_k; u_ik ∈ N(y_i), hence N(y_i) fits none of O_1, O_2, O_3, for each pole i.  The three poles must use
   O_4, O_5, so two of them, y_i, y_j, fit the same O_m; but y_i − y_j ∈ N(y_i) and y_j − y_i ∈ N(y_j) (|y_i − y_j| = 1): O_m contains an
-  antipodal pair.  ∎  Normal4's Prop. NC has ρ = 65.9°, so NC(β) fails for every β.  This is BARRIERS.md (B) (every split separates a
-  contact from one of its own crowns) in normal-space form: a rule must leave some 60°-direction of each pole's crown fan outside the
-  contact's colour.
+  antipodal pair.  ∎  Normal4's Prop. NC has ρ = 65.9°, so NC(β) fails for every β (and every anchored frame).  Crux bodies
+  containing C15* exist (reviewer): C15* ∪ B̄(0, 1 − R) has diameter 1, and any constant-width-1 completion lies in
+  ⋂_{z ∈ B̄(0,1−R)} B̄(z, 1) = B̄(0, R) (Euclidean completion theorem; no relative completion needed).  This is BARRIERS.md (B) (every split separates a
+  contact from one of its own crowns) in normal-space form: in any successful cover, for SOME pair (i, k) the direction −u_ik lies
+  outside the colour of contact k.
   Decision: Conjecture NC and the whole contact-anchored one-parameter family are dead; Theorem INV (below) survives only as a statement
   about Π-invariant bodies; the next attack needs covers with more freedom than Prop. NC's anchoring (see STATUS).
-- Fact (PROVED, 2026-12-02 23:56 UTC): the regular simplices with Prop. NC's anchoring (D_k = max ∠(p̂_k, T_k) <= 90°, needed for the contact caps) are
-  exactly NC(β): ⟨p̂_k, V_j⟩ <= 0 for j = 4, 5 and all k forces the W-parts of V_4, V_5 to vanish (Σ p̂_k = 0); then Σ V = 0 gives equal
-  W-weights a, and ⟨V_k, V_4⟩ = ⟨V_k, V_5⟩ = −1/4 fixes the common Π-part c (V_4, V_5 span Π), a² = 5/6, |c|² = 1/6.
+- Fact (corrected after review, 2026-12-03 00:21 UTC): Prop. NC's anchoring (⟨p̂_k, V_j⟩ <= 0 for j != k, so D_k <= 90°) forces V_4, V_5 ∈ Π (Σ p̂_k = 0)
+  but NOT W-parts along p̂_k: rotating the three W-parts by α (|α| <= 30°) keeps it (reviewer).  The anchored family is the
+  2-parameter sym_fan.frame(α, β); CAP60 kills all of it at once, the numerical depth was checked at |α| <= 30°.
 
 ## Proved facts used (elementary; fresh reviewer 2026-12-02 21:37 UTC: R, F-full, F-inv valid; F-depth, F-shell repaired as below)
 - F-cap (Prop. NC, normal4): cells of circumradius < ε* fit (the T_j of the circumcentre); cells inside cap(p̂_k, 65.9°) fit.

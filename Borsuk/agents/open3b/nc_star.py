@@ -37,15 +37,18 @@ cells = [cap] + arcs; allp = np.vstack(cells); ix = np.repeat(np.arange(len(cell
 V0 = frame(0.0, 0.0)
 def haar():
     A = rng.normal(size=(4, 4)); Qm, Rm = np.linalg.qr(A); return Qm * np.sign(np.diag(Rm))
-good_n = 0; good_cap = 0; good_arcs = 0; good_pos = 0
+good_n = 0; good_cap = 0; good_arcs = 0; good_pos = 0; n_ad = 0; good_arcs_ad = 0; good_pos_ad = 0
 Xpos = np.vstack([P, Y]); Dp = np.sqrt(c3b.dist2(Xpos)); I, J = np.nonzero(np.triu(Dp >= 1 - 1e-9, 1))
 for q in range(NQ):
     Q = haar(); V = V0 @ Q.T; pn = make_pn(V)
     sl = np.stack([EPS - np.degrees(np.arccos(np.clip(pn(allp, k), 0, 1))) for k in range(5)], 1)
     cs = np.full((len(cells), 5), np.inf); np.minimum.at(cs, ix, sl); fit = cs.max(1) > 0
     good_n += fit.all(); good_cap += fit[0]; good_arcs += fit[1:].all()
+    if fit[0]: n_ad += 1; good_arcs_ad += fit[1:].all()
     # position central fan: closed cells (ties within 1e-9) holding a diametral pair
     G = Xpos / np.linalg.norm(Xpos, axis=1, keepdims=True) @ V.T; M = G.max(1, keepdims=True); inc = G >= M - 1e-9
     bad = np.any(inc[I] & inc[J]); good_pos += (not bad)
+    if fit[0]: good_pos_ad += (not bad)
+print(f'  conditioned on the contact cap fitting (contact-adapted frames, {n_ad}): arcs fit {good_arcs_ad / max(n_ad,1):.3f}; position fan good {good_pos_ad / max(n_ad,1):.3f}', flush=True)
 print(f'contact star ({NY} star points, {NQ} Haar frames): NORMAL cover NS(Q) all cells fit: {good_n / NQ:.3f} (p_0 cap fits {good_cap / NQ:.3f}, '
       f'all 60° arcs fit {good_arcs / NQ:.3f});  POSITION central fan no captured diametral pair: {good_pos / NQ:.3f}', flush=True)

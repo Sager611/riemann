@@ -1,3 +1,5 @@
+-- WIP (agent kern, paused 2026-12-03 by review 0012): does not compile yet (errors in certVal_toRat,
+-- certVal1_toRat); see ../KERNEL_PILOT.md section 6.
 import KQBridge
 import KDRCore
 import L7DRChk

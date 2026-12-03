@@ -56,6 +56,7 @@ One line per item: id — claim — evidence (round).
 - Catlin-type blow-ups for n = 8 — C7[K4] (10-critical, non-topological, K₉-free, α = 3) admits no homomorphism into a diameter graph of ℝ⁸ (Theorem C, Lemma K); C_{2k+1}[K_m] not in ℝ^{2m} for k ≤ 8; Paley(61) ∉ ℝ⁸ (certified) — agents/crit8/, R088.
 - Margins at both ends of Open4 — Open4Fin false for η > 0.1201 at r = 3/10 and r = 73/200 (Θ6, Θ7; DRAT) — agents/crux3/, R088.
 - Capacity-only routes to UB(1) on the spherical crux — no bound E ≤ λ·tube (B-SMALL, proved); star counting is not a capacity (B-FOCAL, numerical) — agents/cap/SPHERICAL.md, R088. Trigger: a first-order union bound for 120°-arc families over C^{1,1} surfaces, or an off-sphere capacity.
+- Normal-cone covers anchored at the contacts (NC(β), normal4 Prop. NC) at the three-contact crux — dead: on C15* compatible normal cones forbid every β and every anchored frame, and every cover whose contact colours contain open caps > 60° (Lemma CAP60, proved, reviewed; cex4 verified) — agents/open3b/NORMAL.md, R089.
 
 ## Computational exclusion (exact integer arithmetic; branch-and-bound logs, not independently certified)
 - Q4 (part) — single Weyl orbits: every threshold in ℝ⁵ (94), ℝ⁶ (40) and ℝ⁷ (16), and 26 of 29 in ℝ⁸, has no subset needing n + 2 parts. Open in ℝ⁸: the E8 second shell at 120°, 104.48°, 90° — R055, R061.

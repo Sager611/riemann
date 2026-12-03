@@ -1,0 +1,16 @@
+total 3632
+drwxr-xr-x.  7 ec2-user ec2-user  16384 Dec  2 20:20 .
+drwxrwxr-x. 17 ec2-user ec2-user  16384 Dec  3 00:43 ..
+-rw-r--r--.  1 ec2-user ec2-user    427 Dec  2 20:20 .gitignore
+-rw-r--r--.  1 ec2-user ec2-user   1786 Dec  2 09:44 BRIEF.md
+celldiam
+celldiam_linux
+134
+28
+73
+1
+ 00:43:38 up 1 day,  5:35,  0 users,  load average: 4.45, 6.73, 12.56
+6
+/dev/nvme0n1p1   60G   21G   40G  35% /
+               total        used        free      shared  buff/cache   available
+Mem:             123           1         105           1          16         118

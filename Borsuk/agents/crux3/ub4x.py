@@ -16,6 +16,9 @@ Q, R2 = g['Q'], g['R2']; rng = np.random.default_rng(seed)
 s5 = np.sqrt(5); V5 = np.vstack([s5 / 2 * np.eye(4) + (1 - s5) / 8, -0.5 * np.ones((1, 4))]); V5 /= np.linalg.norm(V5, axis=1, keepdims=True)
 M = rng.normal(size=(NROT, 4, 4)); Qs, Rs = np.linalg.qr(M); H = Qs * np.sign(np.diagonal(Rs, axis1=1, axis2=2))[:, None, :]
 DIRS = np.einsum('kd,ned->nke', V5, H)                                   # (NROT, 5, 4)
+import os as _os
+if _os.environ.get('FAMILY'):          # a FINITE FAMILY of fans (direction sets, shape (N, 5, 4)) instead of a Haar sample:
+    DIRS = np.load(_os.environ['FAMILY']).astype(float); NROT = len(DIRS)   # the adversary then tries to block every member
 def cell(y): return np.argmax(np.einsum('d,nkd->nk', y, DIRS), 1)        # (NROT,)
 def rat_unit(v, D=10 ** 6):                                             # exact rational unit vector near v (stereographic from -e4/+e4)
     v = np.asarray(v, float) / np.linalg.norm(v); sg = 1.0 if v[3] < 0.5 else -1.0; w = v.copy(); w[3] *= sg

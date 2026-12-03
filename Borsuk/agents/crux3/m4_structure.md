@@ -286,6 +286,16 @@ Reading: UB₄(1) holds on every adversary found, with room ×4.8 inside the reg
 Open3's X₀ sits) shrinking to ×1.4 at the upper endpoint; for r > 1/3 no contact weight can tend to 0, so the row's degenerations are in [0.3, 1/3]. Exact adversaries for ub:
 ub_exact/ (README.md).
 
+## K. Set-dependent rules after review 0012 (hybrid "pole fans first, union bound on the rest"; anchors) — numerical
+- Pole fans P_± (ub38: v₀ = ±n, other axes the Procrustes-aligned tetrahedron tilted by ∓n/4). Exact witness quadruples defeating both
+  (hybrid4b.py: SLSQP + exact unit pairs; a above a contact at x4 ≈ 0.3–0.36 with b near the south pole x4 ≈ −0.49 in one P₊ cell;
+  mirror for P₋; cross distances² ≤ 0.94–0.97) are found in seconds at the short-edge vertex r = 0.365.
+- Two anchors are not enough X-free (anchor2.py, SLSQP-polished cell diameters; sample-only estimates are badly low, 0.95 vs 1.0007):
+  for a two-sided set with highest point p₊ (x4 ≈ 0.49) and lowest p₋ (x4 ≈ −0.49), every point lies in
+  L = Ω ∩ B(p₊,1) ∩ B(p₋,1) ∩ {x4(p₋) ≤ x4 ≤ x4(p₊)}; on L the pole fans reach 1.0007 and the best of 300 random central fans 0.9999–1.005
+  (two witness seeds): a fixed fan chosen from the two extreme points alone is at best marginal, so the two-sided case needs averaging
+  (the union bound) or more anchors.
+
 ## Reading
 - "Reduce m = 4 to other types": true at the level of rule shape, not as a black-box reduction. Good m = 4 partitions are face
   (type-3) partitions; the short-edge family is the h-deformation of the type-3 crux. Recommendation: formulate the type-3 rules

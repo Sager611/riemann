@@ -1,0 +1,13 @@
+points 400 misfitting 398
+|b| in [0.00,0.35): n 6  max blocked frac 0.050  max contiguous width 18.0 deg
+|b| in [0.35,0.45): n 58  max blocked frac 0.097  max contiguous width 19.0 deg
+|b| in [0.45,0.55): n 230  max blocked frac 0.114  max contiguous width 16.0 deg
+|b| in [0.55,0.60): n 104  max blocked frac 0.381  max contiguous width 127.0 deg
+|b| 0.559  blocked 0.381  widest run 127.0  rel-angle range (np.float64(-179.8), np.float64(179.2))
+|b| 0.561  blocked 0.381  widest run 126.0  rel-angle range (np.float64(-179.5), np.float64(179.5))
+|b| 0.574  blocked 0.375  widest run 124.0  rel-angle range (np.float64(-179.9), np.float64(179.1))
+|b| 0.571  blocked 0.375  widest run 124.0  rel-angle range (np.float64(-179.7), np.float64(179.3))
+|b| 0.569  blocked 0.375  widest run 125.0  rel-angle range (np.float64(-180.0), np.float64(179.0))
+|b| 0.570  blocked 0.372  widest run 124.0  rel-angle range (np.float64(-179.0), np.float64(180.0))
+|b| 0.574  blocked 0.369  widest run 123.0  rel-angle range (np.float64(-179.2), np.float64(179.8))
+|b| 0.575  blocked 0.367  widest run 121.0  rel-angle range (np.float64(-179.8), np.float64(179.2))
