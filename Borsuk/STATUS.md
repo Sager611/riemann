@@ -1,5 +1,5 @@
 WORKING
-UTC: 2026-12-04 04:15
+UTC: 2026-12-04 08:14
 Node: n = 4 (LEDGER; Lean ⟺ Open3 ∧ Open4(0.365) ∧ Open5(3/8); paper floor 0.3042): candidates PLE (three contacts) and a coupled balanced capture estimate (union bound, all rows). n = 5–8 parked.
 Last round: R097 (end of the 48 h agent window; final agent results)
 Next: no Orca agents (window closed 2026-12-03 22:00; restart only with Adrian's approval). Agent-ready deliverables if capacity is renewed (review 2026-12-04_0013): (1) Open3 — prove PLE(¼, 0.999) across 0.3042 < r ≤ 1/3 (extension lemma beyond the r = 1/3 tools); (2) all rows — the joint balanced + vertex–facet chord inequality near r ≈ 0.31 (one set saturating both estimates?); (3) Open5 — geometric realisability (rank-4 Gram) of minimal inconsistent list-colour constraint sets, starting from the Petersen and aligned-fan blockers. Orchestrator: 4-hourly review (todo reminder #2), solo checks with scouts.
@@ -96,3 +96,4 @@ Next: no Orca agents (window closed 2026-12-03 22:00; restart only with Adrian's
 - 2026-12-03 22:09 Agent window ended: open3b, capture2, crit5 DONE; all tabs closed; watchdog exited 21:39. AWS outputs archived to S3 (final/agents_aws_final.tgz, 2.9 GB); i-0ce1ce800b7df71fd terminated; ASG at 0. R097 integrated. The 20:13 review slot was served early at 19:13 (reviews/2026-12-03_1913.md).
 - 2026-12-04 00:14 Review reviews/2026-12-04_0013.md (first after the agent window): settlement 0/5; same priorities; no agents restarted without Adrian; its three START items recorded as agent-ready deliverables in the Next line.
 - 2026-12-04 04:15 Review reviews/2026-12-04_0414.md: no new decision (nothing changed since R097); Orca stays closed pending Adrian.
+- 2026-12-04 08:14 Review reviews/2026-12-04_0813.md: Borsuk: No new decision since the 04:14 review. R097 leaves Open3, Open4 and Open5 unresolved; keep Orca agents stopped pending Adrian’s go-ahead.
