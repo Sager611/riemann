@@ -1,0 +1,2 @@
+{"in": "/dev/null", "n": 6, "graphs": 0, "excluded_exactly": 0}
+{"stage": "base", "d": 6, "N": 22, "vars": 162947, "clauses": 469312, "s3_sets": 1540, "sec": 1.8}

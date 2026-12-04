@@ -1,0 +1,9 @@
+{"in": "/dev/null", "n": 6, "graphs": 0, "excluded_exactly": 0}
+{"stage": "base", "d": 6, "N": 22, "vars": 162947, "clauses": 469303, "s3_sets": 1540, "sec": 1.6}
+{"iter": 200, "survivors": 0, "types": {"KP": 198, "D:two_disjoint_odd_cycles": 2}, "sec": 14.8}
+{"iter": 400, "survivors": 0, "types": {"KP": 398, "D:two_disjoint_odd_cycles": 2}, "sec": 28.5}
+{"iter": 600, "survivors": 0, "types": {"KP": 581, "D:two_disjoint_odd_cycles": 12, "A": 6, "D:dense": 1}, "sec": 41.9}
+{"iter": 800, "survivors": 0, "types": {"KP": 776, "D:two_disjoint_odd_cycles": 16, "A": 7, "D:dense": 1}, "sec": 56.9}
+{"iter": 1000, "survivors": 0, "types": {"KP": 945, "D:two_disjoint_odd_cycles": 28, "A": 24, "D:dense": 1, "C": 1, "B": 1}, "sec": 70.0}
+{"iter": 1200, "survivors": 0, "types": {"KP": 1126, "D:two_disjoint_odd_cycles": 35, "A": 34, "D:dense": 2, "C": 1, "B": 2}, "sec": 84.2}
+{"iter": 1400, "survivors": 0, "types": {"KP": 1262, "D:two_disjoint_odd_cycles": 80, "A": 45, "D:dense": 5, "C": 2, "B": 6}, "sec": 97.3}

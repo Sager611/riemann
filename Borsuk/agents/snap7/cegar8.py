@@ -6,7 +6,7 @@ Loop at target t: SAT K-colouring c of F_t(X); kill point p in B(0, sqrt r) cap 
 g(p) = min_k max_{x in class k} |p - x|; add p if g(p) >= t; when F_t(X) is UNSAT raise t by DT.
 Seeds (contacts first, canonical position in the first coordinates, fixed): simpM = regular (M-1)-simplex of M contacts,
 side sqrt(2 r M/(M-1)) (= 1 at r = (M-1)/(2M), the top of row M); 'tri' = simp3, 'tet' = simp4.
-Numerical only. Usage: cegar8.py r SEED t0 DT MAXPTS RNGSEED OUT [NWARM] [D] [K]"""
+Numerical only. Usage: cegar8.py r SEED t0 DT MAXPTS RNGSEED OUT [NWARM] [D] [K] [WARM.npy]"""
 import sys, json, time, numpy as np
 from scipy.optimize import minimize
 from pysat.solvers import Cadical153
@@ -14,6 +14,7 @@ r, seedtype, t, DT, MAXPTS, seed, out = float(sys.argv[1]), sys.argv[2], float(s
 NWARM = int(sys.argv[8]) if len(sys.argv) > 8 else 60
 D = int(sys.argv[9]) if len(sys.argv) > 9 else 7
 K = int(sys.argv[10]) if len(sys.argv) > 10 else 8
+WARM = sys.argv[11] if len(sys.argv) > 11 else None        # optional warm start: npy file (contacts first, same seed type)
 rng = np.random.default_rng(seed); R = np.sqrt(r)
 
 def simplex_dirs(m):
@@ -90,6 +91,9 @@ def kill_point(X, col, t, M=6000):
     return best
 
 X = seed_pts(); NC = len(X); t0 = time.time()
+if WARM:
+    XW = np.load(WARM); assert np.allclose(XW[:NC], X, atol=1e-9) or NC == 0, 'warm set contacts differ'
+    X = XW.copy()
 while len(X) < K:
     p = rng.normal(size=D); p *= R * rng.uniform(0.6, 1) / np.linalg.norm(p)
     if len(X) == 0 or np.sqrt(((X - p) ** 2).sum(1)).max() <= 1: X = np.vstack([X, p]) if len(X) else p[None]

@@ -1,32 +1,57 @@
-WORKING
-2026-12-04 12:35 UTC (date -u)
+DONE
+2026-12-04 15:33 UTC (date -u)
 
-## Results
-- **R8 (PROVED; reviewer 12:23 UTC: MINOR, no gap in R8; 4 wording fixes applied)** — `R8.md`.
-  ∃ δ₀ > 0: every bounded K ⊂ ℝ⁸, diam 1, containing 9 points within δ₀ of a unit regular simplex splits into 9 parts.
-  R8′: ∃ ε₀ > 0: squared circumradius r ≥ 4/9 − ε₀ ⇒ split. Corollary U: uniform margin η₈ > 0 of Theorem B; δ₀ < η₈/4 works.
-  Decision: the near-Jung neighbourhood is NOT a disproof region (non-explicit δ₀). Explicit δ₀ dropped (redirect 12:12).
-- Side (certified, 4 ≤ n ≤ 7): Theorem A(n) cells have |x−y|² ≤ 1 − 1/(4N) (`cert_phi_m.py n 1 2`, 0 failures) ⇒ explicit
-  near-Jung bands δ₀(4..7) > 0.0095, 0.0076, 0.0063, 0.0054; radius form r ≥ n/(2N) − ε (ε ≈ 3·10⁻⁵ … 4·10⁻⁶). For rows58.
+## Summary (jung8: near-Jung row → redirect 12:12 → K₈-straddling node, ℝ⁸)
+Near Jung there is no disproof region (R8, proved). K₈-containing counterexamples must be deep on both sides of the
+clique hyperplane (Theorems H/H′, proved + certified). Exact rigid two-sided pools are 9-colourable (certified). The
+two-sided deep K₈ case stays open (parked; trigger below).
 
-## Current node (redirect 12:12): K₈-straddling, ℝ⁸
-X ⊃ V (regular 7-simplex, edge 1, hyperplane H, apexes a± at height ±3/4), diam X = 1, points strictly on both sides.
-Facts so far (derivations → `straddle.md`):
-- Any two points adjacent to the same 7 vertices of V are non-adjacent (else K₉ ⇒ Theorem B). Same-arc unit pairs barred.
-- Points adjacent to 6 vertices lie on 2-spheres Σ_kl (radius √(7/12)), lists {0,k,l}, triangle-free inside.
-- Natural families F± (critical points of V ∪ {a±}) at heights ±1/4, ∓1/8: V ∪ F₊ ∪ F₋ minus 70 far pairs is easily 9-colourable.
+## Claims and status
+1. **R8 — PROVED** (fresh reviewer 12:23: MINOR, no gap in R8; fixes applied). `R8.md`.
+   ∃ δ₀ > 0: bounded K ⊂ ℝ⁸, diam 1, containing 9 points within δ₀ of a unit regular simplex ⇒ 9 parts (compactness +
+   Theorem B + Hausdorff transfer). R8′: squared circumradius ≥ 4/9 − ε₀ ⇒ 9 parts (Jung stability Lemmas J, G).
+   Corollary U: Theorem B has a uniform margin η₈ > 0; any δ₀ < η₈/4 works (explicit δ₀ ⟸ explicit η₈; dropped, 12:12).
+2. **Explicit near-Jung bands n = 4..7 — certified** (`R8.md` side remark, `cert_phi_m.py n 1 2`): Theorem A(n) cells have
+   |x−y|² < 1 − 1/(4N); δ₀(4..7) > 0.0095 / 0.0076 / 0.0063 / 0.0054; radius form r ≥ n/(2N) − ε, ε ≈ 3·10⁻⁵ … 4·10⁻⁶.
+3. **Theorem H — PROVED + certified** (math review MINOR, fixes applied; code review CORRECT). `H.md`, `cert_H3.py`
+   (exact rational B&B, 100,807 boxes, 0 failures). X ⊃ unit regular 7-simplex V, diam 1, all points at height ≥ −σ₀
+   over aff V, σ₀ = 87/800 ≈ 0.109 ⇒ 9 parts. Method limit 1/8 (Theorem A(8) pair at heights 1/4, −1/8).
+4. **Theorem H′ — PROVED** (review MINOR, fixes applied): enough that the points farther than 1 from the apex a+ have height
+   ≥ −σ₀. Corollary: a K₈-containing counterexample has, for EACH apex a±, a point farther than 1 from it at depth > σ₀·diam
+   beyond aff V. (Corollary D of simplex8: only "points on both sides".)
+5. **Corollary H* — PROVED** (review NO GAPS): any X, diam 1, unit regular 8-simplex Δ, vertex a: X ⊂ ⋂_{Δ∖a} B̄(·,1) and the
+   points beyond B̄(a,1) within σ₀ of the facet opposite a ⇒ 9 parts (Corollary C with one-vertex slack).
+6. **K₈ falsification — certified negatives** (`sat/`, exact ℚ(√6,√21), whole unit graph 9-colourable with V precoloured,
+   so no subset is a counterexample): P2LF = V + all two-level points of Δ± (1,010 points, 5,738 unit pairs); P3 = P2LF +
+   two-level points of 8 symmetric rotated simplices D_k ⊃ V∖{v_k} with vertices at heights ±1/2 (4,052 points, 20,544
+   unit pairs). Prediction P5 held.
+7. **Barriers (fixed rules only, not to Borsuk)** (`straddle.md`, `sat/excess.py`): fold/two-cap rule exact excess pair
+   |x−y|² = 5/6 + √6/12 ≈ 1.0375; deep region diameter² ≥ 58/25 − 12√6/25; single-apex Voronoi family > 1 for t < 3/4
+   (numerical); region-level colour test fails for deep points (numerical).
+8. **Numerical** (`num/`): no unit triangle inside one prism cell among compatible points (0.9688); H* arc completions
+   cover 22/30 random minimal two-sided deep sets, 8/30 with 4 extra points; two-vertex slack and 2-vertex-replacement
+   completions add nothing (0/11).
 
-## Plan (decision per step)
-1. Exact toolkit `straddle.py` (barycentric μ ∈ ℚ⁸, height s; |x−y|² = |μ−μ'|²/2 + (s−s')²). Decides nothing alone.
-2. Rigid pools on both sides: Σ_kl / F± / unit-sphere closures with exact coordinates; CEGAR (SAT colourings ↔ diameter-1
-   subsets). Decision: an UNSAT subset (DRAT) = disproof of Borsuk(8); else the family's colouring rule → margin/barrier.
-3. Proof side: X-dependent rule (Δ₊-cells above, Δ₋-cells below, colour 0 shared) with exact cross-pair analysis.
+## Reproduce
+`bash Borsuk/agents/jung8/run_checks.sh` (fail-closed, ~17 min, last run 15:20 UTC: ALL CHECKS PASSED).
 
-## Predictions / stop triggers
-- P5: no non-9-colourable straddling set in the rigid pools (0.95). Stop: 3 pool families × CEGAR to fixpoint without UNSAT
-  (measured), or 10 h on step 2.
-- P6: a proof of the straddling case is out of reach this window (0.7); deliverable then = exact barrier/negative for the
-  pool families + reopen trigger.
+## Suggested TREE / NOGO / LEDGER lines
+- LEDGER n = 8 top row: "near-Jung: no disproof region — R8 (proved, jung8/R8.md): ∃δ₀ > 0 (r ≥ 4/9 − ε₀) ⇒ split; explicit
+  δ₀ ⟸ explicit uniform margin η₈ of Theorem B (Corollary U)."
+- LEDGER n = 4..7 top rows: "explicit near-Jung bands δ₀(n) > 0.0095/0.0076/0.0063/0.0054 (certified, jung8/R8.md)" (rows58).
+- TREE n = 8, K₈ node: "Theorem H/H′ (proved + certified): K₈-counterexamples need, for each apex a±, a point beyond that
+  apex's unit sphere at depth > 87/800 on the far side; Corollary H* = one-vertex-slack Corollary C (any X). Residual:
+  two-sided deep K₈ sets — parked."
+- NOGO (proved): "Near-Jung n = 8: sets with 9 points within δ₀ of a unit regular simplex split (R8, δ₀ non-explicit)."
+- NOGO (proved): "Shallow K₈-straddling n = 8: points beyond one apex's sphere within 0.10875 of aff V ⇒ split (Theorem H′)."
+- NOGO (certified, searched none found): "Rigid two-level pools of Δ± and 8 symmetric rotated simplices (P2LF 1,010, P3 4,052
+  exact points): all subsets 9-colourable."
+- NOGO (barrier to fixed rules only): "Fold/two-cap and single-apex fixed partitions for K₈-straddling sets fail
+  (excess 5/6 + √6/12)."
+- Parked trigger: a two-sided rule (or a multi-vertex-slack Lemma H that covers the uncovered sets of num/hstar.py), or an
+  exact rigid pool whose whole unit graph is not 9-colourable (then CEGAR: sat/cegar9.py).
 
-## Files
-STATUS.md, R8.md, cert_phi_m.py
+## Files (Borsuk/agents/jung8/)
+STATUS.md, BRIEF.md, R8.md, H.md, straddle.md, run_checks.sh, cert_phi_m.py, cert_H3.py (cert_H.py, cert_H2.py superseded),
+sat/ (q6.py, qk.py, pool.py, poolF.py, pool3.py, fullcol.py, prune.py, cegar9.py, excess.py, closure.py, slim.py, *.json),
+num/ (deep, band, prism, apext, cap, halfprism, bandext, scanH, scanH2, incell, dd, deepcol, hstar, hstar2, hstar3 .py).

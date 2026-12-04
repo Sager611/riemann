@@ -8,8 +8,9 @@ import LNBasic
   (what a certified rule proves).
 * borsukN_iff_rows_of_low: given a low regime LowRegime n r₀ with r₀ > 1/4, Borsuk(n) ⟺ the rows m = 3..n+1 on
   [r₀, (m-1)/(2m)]; borsukN_iff_rowsB_of_low: with Theorem B (RegSplit n) the top row loses the Jung point.
-* Bridges: finite uniform margin ⇒ row (rowOn_of_fin); a finite set splits ⟺ its unit-distance graph is
-  (n+1)-colourable (splits_finset_iff); disproof form (not_borsukN_of_finset, not_borsukN_of_no_partition).
+* Bridges: finite uniform margin ⇒ row (rowOn_of_fin, sufficient direction only); a finite set splits ⟺ its graph of
+  pairs at distance ≥ 1 is (n+1)-colourable (splits_finset_iff; = the diameter graph when diam F = 1); disproof forms
+  (not_borsukN_of_finset, not_borsukN_of_no_partition).
 * Plug-in rules: contact cells for m = n + 1 (rule_of_contactCell), deep cap + n contact cylinders for m = n
   (rule_of_capCyl), the n-dimensional forms of the n = 4 rules P7Cell and T4Cell. -/
 
@@ -308,7 +309,8 @@ theorem ruleOn_of_fin (m : ℕ) (S : Set ℝ) (η : ℝ) (hη : 0 < η) (h : Rul
 
 /-! ## 4. Finite sets: splitting ⟺ colouring the unit-distance graph; disproof form -/
 
-/-- **A finite set splits iff it has an (n+1)-colouring whose monochromatic pairs are at distance < 1.** -/
+/-- **A finite set splits iff it has an (n+1)-colouring whose monochromatic pairs are at distance < 1**, i.e. iff the
+graph of pairs at distance ≥ 1 is (n+1)-colourable (for diam F = 1 this is the diameter graph). -/
 theorem splits_finset_iff (F : Finset (E n)) :
     Splits n ↑F ↔ ∃ col : E n → Fin (n + 1), ∀ x ∈ F, ∀ y ∈ F, col x = col y → dist x y < 1 := by
   classical
@@ -370,11 +372,14 @@ theorem not_borsukN_of_no_partition (S : Set (E n)) (hb : Bornology.IsBounded S)
 def contactCell (p : Fin (n + 1) → E n) (o : E n) (r : ℝ) (i : Fin (n + 1)) : Set (E n) :=
   {x | dist x o ^ 2 ≤ r ∧ ∀ j, dist x (p i) ≤ dist x (p j) ∧ dist x (p j) ≤ 1}
 
-/-- **Contact cells of dimension n at threshold r₀** (the n-dimensional P7Cell): for n + 1 points at pairwise
-distance ≤ 1 on a sphere S(o, √r), r ≥ r₀, whose centre o has positive barycentric weights, every contact cell has
-diameter < 1. -/
+/-- **Contact cells of dimension n at threshold r₀** (the n-dimensional P7Cell): for n + 1 affinely independent
+points at pairwise distance ≤ 1 on a sphere S(o, √r), r ≥ r₀, whose centre o has positive barycentric weights, every
+contact cell has diameter < 1. Interface only, no instance is claimed. Affine independence excludes repeated contacts
+(reviewer R1); near-degenerate configurations (contacts clustering on ≤ n points, e.g. a unit triangle with one vertex
+split into a tiny simplex, r = 1/3) still refute it for r₀ ≤ 1/3 (reviewer R1b), and such clusters reach r up to
+(n-1)/(2n), so certificates should target r₀ > (n-1)/(2n) = rowTop n (as for n = 4: P7Cell (0.38302) > 3/8). -/
 def ContactCellN (n : ℕ) (r₀ : ℝ) : Prop := ∀ (p : Fin (n + 1) → E n) (w : Fin (n + 1) → ℝ) (o : E n) (r : ℝ),
-  (∀ a, dist (p a) o ^ 2 = r) → (∀ a b, dist (p a) (p b) ≤ 1) → (∀ a, 0 < w a) → ∑ a, w a = 1 →
+  AffineIndependent ℝ p → (∀ a, dist (p a) o ^ 2 = r) → (∀ a b, dist (p a) (p b) ≤ 1) → (∀ a, 0 < w a) → ∑ a, w a = 1 →
   ∑ a, w a • p a = o → r₀ ≤ r → ∀ i, Metric.diam (contactCell p o r i) < 1
 
 theorem contactCell_bounded (p : Fin (n + 1) → E n) (o : E n) (r : ℝ) (i : Fin (n + 1)) :
@@ -383,10 +388,10 @@ theorem contactCell_bounded (p : Fin (n + 1) → E n) (o : E n) (r : ℝ) (i : F
 
 /-- **Rule from contact cells**: the top row m = n + 1 on r ≥ r₀. -/
 theorem rule_of_contactCell (r₀ : ℝ) (hP : ContactCellN n r₀) : RuleOn n (n + 1) (Set.Ici r₀) := by
-  rintro K hK hd c R hmin hR ⟨p, w, -, hpK, hpR, hw, hw1, hpc⟩
+  rintro K hK hd c R hmin hR ⟨p, w, hai, hpK, hpR, hw, hw1, hpc⟩
   have hpd : ∀ x ∈ K, ∀ j, dist x (p j) ≤ 1 := fun x hx j =>
     (Metric.dist_le_diam_of_mem hK.isBounded hx (hpK j)).trans hd.le
-  have hcell := hP p w c (R ^ 2) (fun a => by rw [hpR a]) (fun a b => hpd _ (hpK a) b) hw hw1 hpc hR
+  have hcell := hP p w c (R ^ 2) hai (fun a => by rw [hpR a]) (fun a b => hpd _ (hpK a) b) hw hw1 hpc hR
   have hxK : ∀ x ∈ K, dist x c ^ 2 ≤ R ^ 2 := fun x hx =>
     pow_le_pow_left₀ dist_nonneg (Metric.mem_closedBall.mp (hmin.1 hx)) 2
   refine ⟨fun i => {x | ∀ j, dist x (p i) ≤ dist x (p j)}, fun x _ => ?_, fun i => ?_⟩
@@ -405,9 +410,11 @@ def cylBody (p : Fin n → E n) (o ν : E n) (r C : ℝ) (i : Fin n) : Set (E n)
   {x | dist x o ^ 2 ≤ r ∧ (∀ a, dist x (p a) ≤ 1) ∧ C ≤ ⟪x - o, ν⟫_ℝ ∧ ⟪x - o, ν⟫_ℝ ≤ 1/2 ∧
     ∀ j, 0 ≤ ⟪x - o, p i - p j⟫_ℝ}
 
-/-- **Deep cap + n contact cylinders at threshold r₀, depth C** (the n-dimensional T4Cell). -/
+/-- **Deep cap + n contact cylinders at threshold r₀, depth C** (the n-dimensional T4Cell; n affinely independent
+contacts). Interface only, no instance is claimed; false for every C when r₀ ≤ 1/3 (near-degenerate contacts, reviewer
+R1b); certificates should target r₀ > (n-2)/(2(n-1)) = rowTop (n-1) (as for n = 4: T4Cell (0.369) > 1/3). -/
 def CapCylN (n : ℕ) (r₀ C : ℝ) : Prop := ∀ (p : Fin n → E n) (w : Fin n → ℝ) (o ν : E n) (r : ℝ),
-  (∀ a, dist (p a) o ^ 2 = r) → (∀ a b, dist (p a) (p b) ≤ 1) → (∀ a, 0 < w a) → ∑ a, w a = 1 →
+  AffineIndependent ℝ p → (∀ a, dist (p a) o ^ 2 = r) → (∀ a b, dist (p a) (p b) ≤ 1) → (∀ a, 0 < w a) → ∑ a, w a = 1 →
   ∑ a, w a • p a = o → r₀ ≤ r → ‖ν‖ = 1 → (∀ a, ⟪p a - o, ν⟫_ℝ = 0) →
   Metric.diam (capBody p o ν r C) < 1 ∧ ∀ i, Metric.diam (cylBody p o ν r C i) < 1
 
@@ -470,7 +477,7 @@ theorem rule_of_capCyl (r₀ C : ℝ) (hT : CapCylN n r₀ C) : RuleOn n n (Set.
   rintro K hK hd c R hmin hR hrep
   have hn := hrep.pos
   haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
-  obtain ⟨p, w, -, hpK, hpR, hw, hw1, hpc⟩ := hrep
+  obtain ⟨p, w, hai, hpK, hpR, hw, hw1, hpc⟩ := hrep
   have hsum : ∑ a, w a • (p a - c) = 0 := by
     simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, hw1, one_smul, hpc, sub_self]
   obtain ⟨ν₀, hν₀, hν₀p⟩ := exists_unit_normal (fun a => p a - c) w ⟨0, hn⟩ (hw _).ne' hsum
@@ -478,7 +485,7 @@ theorem rule_of_capCyl (r₀ C : ℝ) (hT : CapCylN n r₀ C) : RuleOn n n (Set.
   have hpν : ∀ a, ⟪p a - c, ν⟫_ℝ = 0 := fun a => hνp _ (hν₀p a)
   have hpd : ∀ x ∈ K, ∀ a, dist x (p a) ≤ 1 := fun x hx a =>
     (Metric.dist_le_diam_of_mem hK.isBounded hx (hpK a)).trans hd.le
-  have hcell := hT p w c ν (R ^ 2) (fun a => by rw [hpR a]) (fun a b => hpd _ (hpK a) b) hw hw1 hpc hR hν hpν
+  have hcell := hT p w c ν (R ^ 2) hai (fun a => by rw [hpR a]) (fun a b => hpd _ (hpK a) b) hw hw1 hpc hR hν hpν
   have hxK : ∀ x ∈ K, dist x c ^ 2 ≤ R ^ 2 := fun x hx =>
     pow_le_pow_left₀ dist_nonneg (Metric.mem_closedBall.mp (hmin.1 hx)) 2
   refine ⟨Fin.cons {x | ⟪x - c, ν⟫_ℝ ≤ C} (fun i => {x | C ≤ ⟪x - c, ν⟫_ℝ ∧ ∀ j, 0 ≤ ⟪x - c, p i - p j⟫_ℝ}),

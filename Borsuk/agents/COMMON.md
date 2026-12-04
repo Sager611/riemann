@@ -2,7 +2,7 @@
 
 You are an Orca agent (pi, anthropic/claude-opus-5-5, thinking max) working in /Users/adriansager/playground/riemann. It is a public GitHub repo, so never write secrets, keys or IP addresses.
 
-Current agent window: until **2026-12-06 10:00 UTC**.
+Agents run **one at a time until Wed 2026-12-09** (Adrian: Claude usage). Keep turns short and write to files.
 
 **Goal.** For each n ∈ {4, 5, 6, 7, 8}, prove or disprove Borsuk's conjecture in ℝⁿ: every bounded set of positive diameter splits into n + 1 parts of smaller diameter. A dimension counts as settled only when Lean-checked.
 - All five dimensions are the objective, and DONE needs all of them.

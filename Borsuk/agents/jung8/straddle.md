@@ -23,7 +23,8 @@ S4. K₉-freeness ⟺ clique-Hall for L′: for a clique C ⊂ X ∖ V, C ∪ �
    are never adjacent, and points with |L′| = 2 (2-spheres Σ_kl, radius √(7/12)) induce triangle-free graphs.
 S5. Corollary D (simplex8) + wedge family: X splits if for some k all (h₆ μ_k(x), s(x)) lie in one closed wedge of angle
    arccos(1/8) (h₆ = √(4/7)); [projection of x to the plane P_k of the arc A_k is (h₆μ_k, s) w.r.t. g_k].
-   The axis set V ∪ {g ± σe} (σ > 0.0834) violates all eight wedges: Corollary C/D alone cannot settle the family.
+   The axis set V ∪ {g ± σe} violates all eight wedges for σ > 0.0834 and lies in neither B̄(a±,1) for σ > 1/4; for
+   1/4 < σ ≤ 1/2 it has diameter 1: Corollaries C/D alone cannot settle the family (it is trivially 9-colourable).
 
 ## Exact barriers for fixed partitions (exact in ℚ(√6); `sat/excess.py`)
 - Two-cap rule (colour 0 = Δ+-apex cell ∪ Δ−-apex cell = {|s| ≥ (2/3)max μ}; colour j = rest of P_j) fails:
@@ -43,6 +44,20 @@ Pool P2L: V + all two-level boundary points of Δ+ and Δ− with k ∈ {2,4,5,6
   checked edge by edge; `pool_col.json`). Hence every subset of P2L is 9-colourable: P2L contains no counterexample
   (certified; trivial certificate = one colouring). CEGAR on the alive part: UNSAT after 2 iterations (same conclusion).
 Prediction P5 held. Label: certified (exact pool, exact distances, explicit colouring).
+
+## Larger exact pools (certified negatives)
+- P2LF (`sat/poolF.py`): V + ALL two-level points of Δ± (k = 2..8), 1,010 points in ℚ(√6, √21) (exact zero test +
+  rigorous rational enclosure for signs, `sat/qk.py`), 5,738 unit pairs: whole unit graph 9-colourable (V precoloured).
+- P3 (`sat/pool3.py`): V + two-level points (k = 1..8) of Δ± and of the 8 symmetric rotated simplices
+  D_k = (V∖{v_k}) ∪ {(μ = 𝟙/28 + (5/7)e_k, s = ±1/2)} (rational vertices, on the arc A_k at cos φ = 3/4), kept iff in W:
+  4,052 points, 20,544 exact unit pairs: whole unit graph 9-colourable (`pool3_col.json`). So no subset of P3 (two-sided
+  rigid structures of 10 different unit regular 8-simplices through 7 or 8 vertices of V) is a counterexample.
+- In-cell structure (numerical, `num/incell.py`): inside one prism cell no unit triangle among compatible points
+  (max-min distance 0.9688), no 4-clique even without compatibility (0.925).
+
+## Proved structure (H.md)
+Theorem H/H′: a K₈-containing counterexample has, for each apex a±, a point farther than 1 from it at depth > σ₀ = 87/800
+beyond aff V. Corollary H*: one-vertex-slack version of Corollary C for arbitrary X.
 
 ## Assessment (2026-12-04 12:55 UTC)
 - Every exact rigid structure tried has large colouring slack: the free colour 0 + clique-Hall (S4).

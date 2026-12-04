@@ -1,0 +1,3 @@
+exact admissibility: True [] unit pairs: 3
+N = 218, far edges 8821, T2 = 146210325864963114985079/200000000000000000000000 ~ 0.731051629, T ~ 0.855015573
+8-core: 217 vertices

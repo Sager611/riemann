@@ -1,0 +1,3 @@
+core set admissible (diam 1, smallest ball B(0, sqrt r), M contacts): True [] unit pairs 3
+T2 = 146210325864963114985079/200000000000000000000000 (T ~ 0.855015573), core 217 vertices, 8820 far edges, cnf identical to build: True
+kissat UNSAT, drat-trim VERIFIED = True  (229.8s + 255.4s)

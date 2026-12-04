@@ -1,0 +1,8 @@
+$PY Borsuk/agents/rows58/cegar5b.py 0.82 0.005 1500 31 Borsuk/agents/rows58/aws/far_D6 6 7 tri 2000 30 > Borsuk/agents/rows58/aws/far_D6.log 2>&1
+$PY Borsuk/agents/rows58/cegar5b.py 0.82 0.005 1500 32 Borsuk/agents/rows58/aws/far_D7 7 8 tri 2000 30 > Borsuk/agents/rows58/aws/far_D7.log 2>&1
+$PY Borsuk/agents/rows58/cegar5b.py 0.82 0.005 1500 33 Borsuk/agents/rows58/aws/far_D8 8 9 tri 2000 30 > Borsuk/agents/rows58/aws/far_D8.log 2>&1
+$PY Borsuk/agents/rows58/cegar5b.py 0.82 0.005 1500 34 Borsuk/agents/rows58/aws/far_D4 4 5 tri 2000 30 > Borsuk/agents/rows58/aws/far_D4.log 2>&1
+R_SQ=33/100 $PY Borsuk/agents/rows58/cegar5b.py 0.8 0.005 1500 41 Borsuk/agents/rows58/aws/far_r33_100 5 6 tri 2000 30 > Borsuk/agents/rows58/aws/far_r33_100.log 2>&1
+R_SQ=13/40 $PY Borsuk/agents/rows58/cegar5b.py 0.8 0.005 1500 41 Borsuk/agents/rows58/aws/far_r13_40 5 6 tri 2000 30 > Borsuk/agents/rows58/aws/far_r13_40.log 2>&1
+R_SQ=8/25 $PY Borsuk/agents/rows58/cegar5b.py 0.8 0.005 1500 41 Borsuk/agents/rows58/aws/far_r8_25 5 6 tri 2000 30 > Borsuk/agents/rows58/aws/far_r8_25.log 2>&1
+R_SQ=31/100 $PY Borsuk/agents/rows58/cegar5b.py 0.8 0.005 1500 41 Borsuk/agents/rows58/aws/far_r31_100 5 6 tri 2000 30 > Borsuk/agents/rows58/aws/far_r31_100.log 2>&1

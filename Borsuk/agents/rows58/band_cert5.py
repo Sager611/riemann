@@ -59,29 +59,32 @@ for c in cand.tolist():
     (U, du), (V, dv) = PI[i - 3], PI[j - 3]; num = sum((x * dv - y * du) ** 2 for x, y in zip(U, V)); den = (du * dv) ** 2
     if num * T2.denominator >= T2.numerator * den and num <= den: E.append((i, j))
 print(json.dumps({'N': N, 'D': D, 'K': K, 'frame': FRAME, 'band_candidates': len(cand), 'exact_band_edges': len(E)}), flush=True)
-v = lambda i, c: i * K + c + 1; sel = lambda i: N * K + i + 1
-s = Cadical153()
-for i in range(N): s.add_clause([-sel(i)] + [v(i, c) for c in range(K)])
-for a, b in E:
-    for c in range(K): s.add_clause([-v(a, c), -v(b, c)])
-assm = [sel(i) for i in range(N)]
-core = list(range(N))
-for it in range(3):
-    if s.solve(assumptions=assm): print('SAT: band graph K-colourable at T2', T2); sys.exit(1)
-    core = sorted(set(abs(l) - N * K - 1 for l in s.get_core())); assm = [sel(i) for i in core]; print('core size', len(core), flush=True)
-s.delete(); idx = {o: n for n, o in enumerate(core)}; fk = [(idx[a], idx[b]) for a, b in E if a in idx and b in idx]
+v = lambda i, c: i * K + c + 1
+core = list(range(N)); idx = {o: n for n, o in enumerate(core)}; fk = [(idx[a], idx[b]) for a, b in E]
+# symmetry breaking: a clique containing the contacts (greedy), its vertices get colours 0, 1, 2, ... (valid: colour permutation)
+adj = [set() for _ in range(N)]
+for a, b in fk: adj[a].add(b); adj[b].add(a)
+clique = [0, 1, 2]
+assert all(b in adj[a] for a in clique for b in clique if a != b), 'contacts not a band triangle'
+cands = sorted(set(range(N)) - set(clique), key=lambda u: -len(adj[u]))
+for u in cands:
+    if len(clique) >= K: break
+    if all(u in adj[w] for w in clique): clique.append(u)
+print(json.dumps({'symmetry_clique': clique}), flush=True)
 cnf = out + '.cnf'
 with open(cnf, 'w') as f:
-    f.write('p cnf %d %d\n' % (len(core) * K, len(core) + len(fk) * K))
-    for i in range(len(core)): f.write(' '.join(str(v(i, c)) for c in range(K)) + ' 0\n')
+    f.write('p cnf %d %d\n' % (N * K, N + len(fk) * K + len(clique)))
+    for i in range(N): f.write(' '.join(str(v(i, c)) for c in range(K)) + ' 0\n')
     for a, b in fk:
         for c in range(K): f.write('-%d -%d 0\n' % (v(a, c), v(b, c)))
+    for c, u in enumerate(clique): f.write('%d 0\n' % v(u, c))
 rk = subprocess.run([KIS, '-q', cnf, out + '.drat', '--no-binary'], capture_output=True, text=True).returncode
 dt = subprocess.run([DT, cnf, out + '.drat'], capture_output=True, text=True).stdout
 verdict = [l for l in dt.splitlines() if l.startswith('s ')]
 cs = lambda ab: '%s+%s*sqrt3' % (ab[0], ab[1])
+if rk == 10: print('SAT (kissat): band graph K-colourable'); sys.exit(1)
 res = {'instance': 'three-contact endpoint, R^2 = 1/3, contacts in Q(sqrt3)', 'D': D, 'K': K, 'frame': FRAME, 'T2': str(T2), 'T': float(T2) ** 0.5,
-       'band': '[sqrt(T2), 1]', 'N_all': N, 'N_core': len(core), 'band_edges_core': len(fk), 'kissat_rc': rk, 'drat_trim': verdict,
+       'band': '[sqrt(T2), 1]', 'N_all': N, 'N_core': len(core), 'band_edges_core': len(fk), 'symmetry_clique': clique, 'kissat_rc': rk, 'drat_trim': verdict,
        'contacts': [[cs(c) for c in p] for p in PC], 'core_contacts': [i for i in core if i < 3],
        'points': [[str(x) for x in pts[i - 3]] for i in core if i >= 3]}
 json.dump(res, open(out + '.json', 'w'))

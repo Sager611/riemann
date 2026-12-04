@@ -1,0 +1,1 @@
+bash Borsuk/agents/jointcap/aws_job4.sh

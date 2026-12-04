@@ -46,8 +46,14 @@ root = (Fr(0), Fr(1)) * 4
 stack = [(root, 0)]
 S = {'boxes': 0, 'cert': 0, 'empty': 0, 'fail': 0, 'maxdepth': 0}
 worst = None
+LOC = 'local' in sys.argv[2:]
+q4 = Fr(1, 4); rho = Fr(1, 32)
+def inloc(b):
+    return LOC and all(q4 - rho <= b[2*i] and b[2*i+1] <= q4 + rho for i in range(4))
+S['local'] = 0
 while stack:
     b, dep = stack.pop(); S['boxes'] += 1; S['maxdepth'] = max(S['maxdepth'], dep)
+    if inloc(b): S['local'] += 1; continue
     u = upper(b)
     if u is None: S['empty'] += 1; continue
     if u <= -eta:

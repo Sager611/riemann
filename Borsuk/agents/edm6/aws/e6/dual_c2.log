@@ -1,0 +1,17 @@
+{"m": 120, "r": 60, "nonedges": 60, "exact_C_sec": 0.0}
+/home/ec2-user/riemann/Borsuk/agents/edm6/code/sos_dual.py:86: FutureWarning: 
+    You didn't specify the order of the reshape expression. The default order
+    used in CVXPY is Fortran ('F') order. This default will change to match NumPy's
+    default order ('C') in a future version of CVXPY.
+    To suppress this warning, please specify the order explicitly.
+    
+  kvec = kvec + sp.csr_matrix((np.array([-float(c) for (p, c) in nz]), (np.array([p for (p, c) in nz]), np.zeros(len(nz), int))), shape=(m, 1)) @ cp.reshape(lam[t], (1,))
+/home/ec2-user/riemann/Borsuk/agents/edm6/code/sos_dual.py:93: FutureWarning: 
+    You didn't specify the order of the reshape expression. The default order
+    used in CVXPY is Fortran ('F') order. This default will change to match NumPy's
+    default order ('C') in a future version of CVXPY.
+    To suppress this warning, please specify the order explicitly.
+    
+  klin = Ct @ cp.reshape(kvec, (m, 1))            # (r+1) x 1
+{"built_sec": 0.2}
+{"status": "optimal", "kappa": 0.0028062308713821893, "sec": 306.3}

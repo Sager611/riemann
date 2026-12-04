@@ -1,0 +1,22 @@
+Installed 2 packages in 26ms
+{"in": "/dev/null", "n": 4, "graphs": 0, "excluded_exactly": 0}
+{"stage": "base", "d": 4, "N": 16, "vars": 1932, "clauses": 10124, "s3_sets": 16, "sec": 0.0}
+{"iter": 200, "survivors": 0, "types": {"KP": 200}, "sec": 0.1}
+{"iter": 400, "survivors": 0, "types": {"KP": 400}, "sec": 0.2}
+{"iter": 600, "survivors": 0, "types": {"KP": 600}, "sec": 0.3}
+{"iter": 800, "survivors": 0, "types": {"KP": 800}, "sec": 0.6}
+{"iter": 1000, "survivors": 0, "types": {"KP": 994, "D:dense": 4, "D:two_disjoint_odd_cycles": 2}, "sec": 1.5}
+{"iter": 1200, "survivors": 0, "types": {"KP": 1148, "D:dense": 23, "D:two_disjoint_odd_cycles": 16, "A": 13}, "sec": 5.5}
+{"iter": 1400, "survivors": 0, "types": {"KP": 1221, "D:dense": 75, "D:two_disjoint_odd_cycles": 71, "A": 33}, "sec": 12.1}
+{"iter": 1600, "survivors": 2, "types": {"KP": 1269, "D:dense": 109, "D:two_disjoint_odd_cycles": 156, "A": 64}, "sec": 23.5}
+{"iter": 1800, "survivors": 7, "types": {"KP": 1304, "D:dense": 137, "D:two_disjoint_odd_cycles": 237, "A": 115}, "sec": 40.0}
+{"iter": 2000, "survivors": 18, "types": {"KP": 1326, "D:dense": 161, "D:two_disjoint_odd_cycles": 340, "A": 155}, "sec": 56.8}
+{"iter": 2400, "survivors": 52, "types": {"KP": 1333, "D:dense": 194, "D:two_disjoint_odd_cycles": 552, "A": 269}, "sec": 94.4}
+{"iter": 2600, "survivors": 79, "types": {"KP": 1339, "D:dense": 213, "D:two_disjoint_odd_cycles": 638, "A": 329, "C": 2}, "sec": 114.3}
+{"iter": 2800, "survivors": 108, "types": {"KP": 1343, "D:dense": 231, "D:two_disjoint_odd_cycles": 726, "A": 390, "C": 2}, "sec": 145.0}
+{"iter": 3000, "survivors": 140, "types": {"KP": 1346, "D:dense": 241, "D:two_disjoint_odd_cycles": 816, "A": 455, "C": 2}, "sec": 183.9}
+{"iter": 3200, "survivors": 189, "types": {"KP": 1350, "D:dense": 253, "D:two_disjoint_odd_cycles": 909, "A": 497, "C": 2}, "sec": 216.0}
+{"iter": 3400, "survivors": 208, "types": {"KP": 1352, "D:dense": 265, "D:two_disjoint_odd_cycles": 1017, "A": 556, "C": 2}, "sec": 263.1}
+{"iter": 3600, "survivors": 244, "types": {"KP": 1354, "D:dense": 267, "D:two_disjoint_odd_cycles": 1132, "A": 601, "C": 2}, "sec": 313.6}
+{"iter": 3800, "survivors": 280, "types": {"KP": 1354, "D:dense": 273, "D:two_disjoint_odd_cycles": 1229, "A": 662, "C": 2}, "sec": 376.5}
+{"status": "UNSAT", "iter": 3825, "survivors": 283, "types": {"KP": 1354, "D:dense": 273, "D:two_disjoint_odd_cycles": 1240, "A": 673, "C": 2}, "sec": 386.2}

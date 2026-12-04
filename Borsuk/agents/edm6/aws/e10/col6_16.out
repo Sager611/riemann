@@ -1,0 +1,449 @@
+{"in": "/dev/null", "n": 6, "graphs": 0, "excluded_exactly": 0}
+{"stage": "base", "d": 6, "N": 16, "vars": 1226, "clauses": 16281, "sec": 0.1}
+{"iter": 500, "survivors": 0, "types": {"colouring": 500}, "sec": 0.6}
+{"iter": 1000, "survivors": 0, "types": {"colouring": 998, "KP": 2}, "sec": 1.8}
+{"iter": 1500, "survivors": 0, "types": {"colouring": 1498, "KP": 2}, "sec": 2.4}
+{"iter": 2000, "survivors": 0, "types": {"colouring": 1997, "KP": 3}, "sec": 3.3}
+{"iter": 2500, "survivors": 0, "types": {"colouring": 2495, "KP": 5}, "sec": 4.3}
+{"iter": 3000, "survivors": 0, "types": {"colouring": 2992, "KP": 8}, "sec": 5.8}
+{"iter": 3500, "survivors": 0, "types": {"colouring": 3492, "KP": 8}, "sec": 6.3}
+{"iter": 4000, "survivors": 0, "types": {"colouring": 3988, "KP": 12}, "sec": 8.5}
+{"iter": 4500, "survivors": 0, "types": {"colouring": 4487, "KP": 13}, "sec": 9.5}
+{"iter": 5000, "survivors": 0, "types": {"colouring": 4987, "KP": 13}, "sec": 9.9}
+{"iter": 5500, "survivors": 0, "types": {"colouring": 5482, "KP": 18}, "sec": 12.1}
+{"iter": 6000, "survivors": 0, "types": {"colouring": 5982, "KP": 18}, "sec": 12.6}
+{"iter": 6500, "survivors": 0, "types": {"colouring": 6481, "KP": 19}, "sec": 13.5}
+{"iter": 7000, "survivors": 0, "types": {"colouring": 6981, "KP": 19}, "sec": 14.0}
+{"iter": 7500, "survivors": 0, "types": {"colouring": 7479, "KP": 21}, "sec": 15.3}
+{"iter": 8000, "survivors": 0, "types": {"colouring": 7978, "KP": 22}, "sec": 16.2}
+{"iter": 8500, "survivors": 0, "types": {"colouring": 8476, "KP": 24}, "sec": 17.2}
+{"iter": 9000, "survivors": 0, "types": {"colouring": 8975, "KP": 25}, "sec": 18.0}
+{"iter": 9500, "survivors": 0, "types": {"colouring": 9475, "KP": 25}, "sec": 18.6}
+{"iter": 10000, "survivors": 0, "types": {"colouring": 9972, "KP": 28}, "sec": 20.4}
+{"iter": 10500, "survivors": 0, "types": {"colouring": 10467, "KP": 33}, "sec": 22.7}
+{"iter": 11000, "survivors": 0, "types": {"colouring": 10967, "KP": 33}, "sec": 23.3}
+{"iter": 11500, "survivors": 0, "types": {"colouring": 11466, "KP": 34}, "sec": 24.2}
+{"iter": 12000, "survivors": 0, "types": {"colouring": 11966, "KP": 34}, "sec": 24.7}
+{"iter": 12500, "survivors": 0, "types": {"colouring": 12466, "KP": 34}, "sec": 25.3}
+{"iter": 13000, "survivors": 0, "types": {"colouring": 12964, "KP": 36}, "sec": 26.4}
+{"iter": 13500, "survivors": 0, "types": {"colouring": 13463, "KP": 37}, "sec": 27.4}
+{"iter": 14000, "survivors": 0, "types": {"colouring": 13963, "KP": 37}, "sec": 28.0}
+{"iter": 14500, "survivors": 0, "types": {"colouring": 14463, "KP": 37}, "sec": 28.5}
+{"iter": 15000, "survivors": 0, "types": {"colouring": 14961, "KP": 39}, "sec": 30.0}
+{"iter": 15500, "survivors": 0, "types": {"colouring": 15458, "KP": 42}, "sec": 31.7}
+{"iter": 16000, "survivors": 0, "types": {"colouring": 15954, "KP": 46}, "sec": 33.6}
+{"iter": 16500, "survivors": 0, "types": {"colouring": 16453, "KP": 47}, "sec": 34.5}
+{"iter": 17000, "survivors": 0, "types": {"colouring": 16953, "KP": 47}, "sec": 35.1}
+{"iter": 17500, "survivors": 0, "types": {"colouring": 17450, "KP": 50}, "sec": 36.6}
+{"iter": 18000, "survivors": 0, "types": {"colouring": 17950, "KP": 50}, "sec": 37.2}
+{"iter": 18500, "survivors": 0, "types": {"colouring": 18450, "KP": 50}, "sec": 37.7}
+{"iter": 19000, "survivors": 0, "types": {"colouring": 18947, "KP": 53}, "sec": 39.4}
+{"iter": 19500, "survivors": 0, "types": {"colouring": 19444, "KP": 56}, "sec": 41.4}
+{"iter": 20000, "survivors": 0, "types": {"colouring": 19940, "KP": 60}, "sec": 43.4}
+{"iter": 20500, "survivors": 0, "types": {"colouring": 20440, "KP": 60}, "sec": 43.9}
+{"iter": 21000, "survivors": 0, "types": {"colouring": 20938, "KP": 62}, "sec": 45.6}
+{"iter": 21500, "survivors": 0, "types": {"colouring": 21436, "KP": 64}, "sec": 47.0}
+{"iter": 22000, "survivors": 0, "types": {"colouring": 21931, "KP": 69}, "sec": 51.4}
+{"iter": 22500, "survivors": 0, "types": {"colouring": 22428, "KP": 72}, "sec": 52.7}
+{"iter": 23000, "survivors": 0, "types": {"colouring": 22926, "KP": 74}, "sec": 53.9}
+{"iter": 23500, "survivors": 0, "types": {"colouring": 23426, "KP": 74}, "sec": 54.5}
+{"iter": 24000, "survivors": 0, "types": {"colouring": 23923, "KP": 77}, "sec": 56.4}
+{"iter": 24500, "survivors": 0, "types": {"colouring": 24423, "KP": 77}, "sec": 57.0}
+{"iter": 25000, "survivors": 0, "types": {"colouring": 24922, "KP": 78}, "sec": 57.9}
+{"iter": 25500, "survivors": 0, "types": {"colouring": 25421, "KP": 79}, "sec": 58.8}
+{"iter": 26000, "survivors": 0, "types": {"colouring": 25910, "KP": 90}, "sec": 64.4}
+{"iter": 26500, "survivors": 0, "types": {"colouring": 26407, "KP": 93}, "sec": 66.0}
+{"iter": 27000, "survivors": 0, "types": {"colouring": 26907, "KP": 93}, "sec": 66.6}
+{"iter": 27500, "survivors": 0, "types": {"colouring": 27407, "KP": 93}, "sec": 67.1}
+{"iter": 28000, "survivors": 0, "types": {"colouring": 27900, "KP": 100}, "sec": 69.7}
+{"iter": 28500, "survivors": 0, "types": {"colouring": 28399, "KP": 101}, "sec": 70.6}
+{"iter": 29000, "survivors": 0, "types": {"colouring": 28896, "KP": 104}, "sec": 72.2}
+{"iter": 29500, "survivors": 0, "types": {"colouring": 29396, "KP": 104}, "sec": 72.8}
+{"iter": 30000, "survivors": 0, "types": {"colouring": 29896, "KP": 104}, "sec": 73.4}
+{"iter": 30500, "survivors": 0, "types": {"colouring": 30395, "KP": 105}, "sec": 74.3}
+{"iter": 31000, "survivors": 0, "types": {"colouring": 30894, "KP": 106}, "sec": 75.2}
+{"iter": 31500, "survivors": 0, "types": {"colouring": 31393, "KP": 107}, "sec": 76.1}
+{"iter": 32000, "survivors": 0, "types": {"colouring": 31892, "KP": 108}, "sec": 77.0}
+{"iter": 32500, "survivors": 0, "types": {"colouring": 32390, "KP": 110}, "sec": 78.2}
+{"iter": 33000, "survivors": 0, "types": {"colouring": 32890, "KP": 110}, "sec": 78.8}
+{"iter": 33500, "survivors": 0, "types": {"colouring": 33389, "KP": 111}, "sec": 79.7}
+{"iter": 34000, "survivors": 0, "types": {"colouring": 33886, "KP": 114}, "sec": 80.9}
+{"iter": 34500, "survivors": 0, "types": {"colouring": 34386, "KP": 114}, "sec": 81.5}
+{"iter": 35000, "survivors": 0, "types": {"colouring": 34883, "KP": 117}, "sec": 83.2}
+{"iter": 35500, "survivors": 0, "types": {"colouring": 35383, "KP": 117}, "sec": 83.8}
+{"iter": 36000, "survivors": 0, "types": {"colouring": 35883, "KP": 117}, "sec": 84.4}
+{"iter": 36500, "survivors": 0, "types": {"colouring": 36383, "KP": 117}, "sec": 84.9}
+{"iter": 37000, "survivors": 0, "types": {"colouring": 36882, "KP": 118}, "sec": 85.8}
+{"iter": 37500, "survivors": 0, "types": {"colouring": 37382, "KP": 118}, "sec": 86.4}
+{"iter": 38000, "survivors": 0, "types": {"colouring": 37882, "KP": 118}, "sec": 87.0}
+{"iter": 38500, "survivors": 0, "types": {"colouring": 38382, "KP": 118}, "sec": 87.6}
+{"iter": 39000, "survivors": 0, "types": {"colouring": 38882, "KP": 118}, "sec": 88.2}
+{"iter": 39500, "survivors": 0, "types": {"colouring": 39380, "KP": 120}, "sec": 89.6}
+{"iter": 40000, "survivors": 0, "types": {"colouring": 39879, "KP": 121}, "sec": 90.7}
+{"iter": 40500, "survivors": 0, "types": {"colouring": 40379, "KP": 121}, "sec": 91.3}
+{"iter": 41000, "survivors": 0, "types": {"colouring": 40878, "KP": 122}, "sec": 92.2}
+{"iter": 41500, "survivors": 0, "types": {"colouring": 41377, "KP": 123}, "sec": 93.1}
+{"iter": 42000, "survivors": 0, "types": {"colouring": 41875, "KP": 125}, "sec": 94.3}
+{"iter": 42500, "survivors": 0, "types": {"colouring": 42373, "KP": 127}, "sec": 96.1}
+{"iter": 43000, "survivors": 0, "types": {"colouring": 42872, "KP": 128}, "sec": 96.9}
+{"iter": 43500, "survivors": 0, "types": {"colouring": 43372, "KP": 128}, "sec": 97.5}
+{"iter": 44000, "survivors": 0, "types": {"colouring": 43872, "KP": 128}, "sec": 98.1}
+{"iter": 44500, "survivors": 0, "types": {"colouring": 44372, "KP": 128}, "sec": 98.7}
+{"iter": 45000, "survivors": 0, "types": {"colouring": 44870, "KP": 130}, "sec": 99.8}
+{"iter": 45500, "survivors": 0, "types": {"colouring": 45364, "KP": 136}, "sec": 103.1}
+{"iter": 46000, "survivors": 0, "types": {"colouring": 45861, "KP": 139}, "sec": 104.6}
+{"iter": 46500, "survivors": 0, "types": {"colouring": 46361, "KP": 139}, "sec": 105.2}
+{"iter": 47000, "survivors": 0, "types": {"colouring": 46859, "KP": 141}, "sec": 106.2}
+{"iter": 47500, "survivors": 0, "types": {"colouring": 47356, "KP": 144}, "sec": 107.5}
+{"iter": 48000, "survivors": 0, "types": {"colouring": 47856, "KP": 144}, "sec": 108.1}
+{"iter": 48500, "survivors": 0, "types": {"colouring": 48354, "KP": 146}, "sec": 109.2}
+{"iter": 49000, "survivors": 0, "types": {"colouring": 48854, "KP": 146}, "sec": 109.9}
+{"iter": 49500, "survivors": 0, "types": {"colouring": 49351, "KP": 149}, "sec": 111.2}
+{"iter": 50000, "survivors": 0, "types": {"colouring": 49851, "KP": 149}, "sec": 111.8}
+{"iter": 50500, "survivors": 0, "types": {"colouring": 50343, "KP": 157}, "sec": 115.6}
+{"iter": 51000, "survivors": 0, "types": {"colouring": 50842, "KP": 158}, "sec": 116.6}
+{"iter": 51500, "survivors": 0, "types": {"colouring": 51335, "KP": 165}, "sec": 120.1}
+{"iter": 52000, "survivors": 0, "types": {"colouring": 51835, "KP": 165}, "sec": 120.7}
+{"iter": 52500, "survivors": 0, "types": {"colouring": 52335, "KP": 165}, "sec": 121.4}
+{"iter": 53000, "survivors": 0, "types": {"colouring": 52827, "KP": 173}, "sec": 124.1}
+{"iter": 53500, "survivors": 0, "types": {"colouring": 53324, "KP": 176}, "sec": 125.9}
+{"iter": 54000, "survivors": 0, "types": {"colouring": 53823, "KP": 177}, "sec": 127.3}
+{"iter": 54500, "survivors": 0, "types": {"colouring": 54322, "KP": 178}, "sec": 128.1}
+{"iter": 55000, "survivors": 0, "types": {"colouring": 54821, "KP": 179}, "sec": 129.0}
+{"iter": 55500, "survivors": 0, "types": {"colouring": 55321, "KP": 179}, "sec": 129.6}
+{"iter": 56000, "survivors": 0, "types": {"colouring": 55820, "KP": 180}, "sec": 130.5}
+{"iter": 56500, "survivors": 0, "types": {"colouring": 56317, "KP": 183}, "sec": 132.2}
+{"iter": 57000, "survivors": 0, "types": {"colouring": 56817, "KP": 183}, "sec": 132.9}
+{"iter": 57500, "survivors": 0, "types": {"colouring": 57316, "KP": 184}, "sec": 133.9}
+{"iter": 58000, "survivors": 0, "types": {"colouring": 57816, "KP": 184}, "sec": 134.5}
+{"iter": 58500, "survivors": 0, "types": {"colouring": 58314, "KP": 186}, "sec": 135.8}
+{"iter": 59000, "survivors": 0, "types": {"colouring": 58811, "KP": 189}, "sec": 137.6}
+{"iter": 59500, "survivors": 0, "types": {"colouring": 59311, "KP": 189}, "sec": 138.2}
+{"iter": 60000, "survivors": 0, "types": {"colouring": 59807, "KP": 193}, "sec": 140.2}
+{"iter": 60500, "survivors": 0, "types": {"colouring": 60304, "KP": 196}, "sec": 142.1}
+{"iter": 61000, "survivors": 0, "types": {"colouring": 60804, "KP": 196}, "sec": 142.7}
+{"iter": 61500, "survivors": 0, "types": {"colouring": 61304, "KP": 196}, "sec": 143.4}
+{"iter": 62000, "survivors": 0, "types": {"colouring": 61802, "KP": 198}, "sec": 144.8}
+{"iter": 62500, "survivors": 0, "types": {"colouring": 62297, "KP": 203}, "sec": 149.5}
+{"iter": 63000, "survivors": 0, "types": {"colouring": 62797, "KP": 203}, "sec": 150.1}
+{"iter": 63500, "survivors": 0, "types": {"colouring": 63295, "KP": 205}, "sec": 151.4}
+{"iter": 64000, "survivors": 0, "types": {"colouring": 63795, "KP": 205}, "sec": 152.0}
+{"iter": 64500, "survivors": 0, "types": {"colouring": 64288, "KP": 212}, "sec": 154.8}
+{"iter": 65000, "survivors": 0, "types": {"colouring": 64788, "KP": 212}, "sec": 155.5}
+{"iter": 65500, "survivors": 0, "types": {"colouring": 65286, "KP": 214}, "sec": 156.9}
+{"iter": 66000, "survivors": 0, "types": {"colouring": 65781, "KP": 219}, "sec": 159.0}
+{"iter": 66500, "survivors": 0, "types": {"colouring": 66281, "KP": 219}, "sec": 159.7}
+{"iter": 67000, "survivors": 0, "types": {"colouring": 66781, "KP": 219}, "sec": 160.4}
+{"iter": 67500, "survivors": 0, "types": {"colouring": 67280, "KP": 220}, "sec": 161.4}
+{"iter": 68000, "survivors": 0, "types": {"colouring": 67777, "KP": 223}, "sec": 163.2}
+{"iter": 68500, "survivors": 0, "types": {"colouring": 68277, "KP": 223}, "sec": 163.9}
+{"iter": 69000, "survivors": 0, "types": {"colouring": 68773, "KP": 227}, "sec": 165.8}
+{"iter": 69500, "survivors": 0, "types": {"colouring": 69271, "KP": 229}, "sec": 167.3}
+{"iter": 70000, "survivors": 0, "types": {"colouring": 69751, "KP": 249}, "sec": 175.9}
+{"iter": 70500, "survivors": 0, "types": {"colouring": 70244, "KP": 256}, "sec": 179.2}
+{"iter": 71000, "survivors": 0, "types": {"colouring": 70743, "KP": 257}, "sec": 180.1}
+{"iter": 71500, "survivors": 0, "types": {"colouring": 71232, "KP": 268}, "sec": 183.3}
+{"iter": 72000, "survivors": 0, "types": {"colouring": 71727, "KP": 273}, "sec": 185.4}
+{"iter": 72500, "survivors": 0, "types": {"colouring": 72224, "KP": 276}, "sec": 187.1}
+{"iter": 73000, "survivors": 0, "types": {"colouring": 72724, "KP": 276}, "sec": 187.8}
+{"iter": 73500, "survivors": 0, "types": {"colouring": 73220, "KP": 280}, "sec": 189.7}
+{"iter": 74000, "survivors": 0, "types": {"colouring": 73720, "KP": 280}, "sec": 190.3}
+{"iter": 74500, "survivors": 0, "types": {"colouring": 74208, "KP": 292}, "sec": 196.3}
+{"iter": 75000, "survivors": 0, "types": {"colouring": 74706, "KP": 294}, "sec": 197.6}
+{"iter": 75500, "survivors": 0, "types": {"colouring": 75203, "KP": 297}, "sec": 199.7}
+{"iter": 76000, "survivors": 0, "types": {"colouring": 75699, "KP": 301}, "sec": 202.4}
+{"iter": 76500, "survivors": 0, "types": {"colouring": 76199, "KP": 301}, "sec": 203.2}
+{"iter": 77000, "survivors": 0, "types": {"colouring": 76698, "KP": 302}, "sec": 204.1}
+{"iter": 77500, "survivors": 0, "types": {"colouring": 77197, "KP": 303}, "sec": 205.1}
+{"iter": 78000, "survivors": 0, "types": {"colouring": 77697, "KP": 303}, "sec": 205.8}
+{"iter": 78500, "survivors": 0, "types": {"colouring": 78194, "KP": 306}, "sec": 207.4}
+{"iter": 79000, "survivors": 0, "types": {"colouring": 78694, "KP": 306}, "sec": 208.1}
+{"iter": 79500, "survivors": 0, "types": {"colouring": 79191, "KP": 309}, "sec": 209.6}
+{"iter": 80000, "survivors": 0, "types": {"colouring": 79690, "KP": 310}, "sec": 211.0}
+{"iter": 80500, "survivors": 0, "types": {"colouring": 80175, "KP": 325}, "sec": 220.0}
+{"iter": 81000, "survivors": 0, "types": {"colouring": 80653, "KP": 347}, "sec": 231.5}
+{"iter": 81500, "survivors": 0, "types": {"colouring": 81152, "KP": 348}, "sec": 232.3}
+{"iter": 82000, "survivors": 0, "types": {"colouring": 81642, "KP": 358}, "sec": 235.5}
+{"iter": 82500, "survivors": 0, "types": {"colouring": 82141, "KP": 359}, "sec": 236.6}
+{"iter": 83000, "survivors": 0, "types": {"colouring": 82639, "KP": 361}, "sec": 237.9}
+{"iter": 83500, "survivors": 0, "types": {"colouring": 83137, "KP": 363}, "sec": 239.3}
+{"iter": 84000, "survivors": 0, "types": {"colouring": 83633, "KP": 367}, "sec": 241.3}
+{"iter": 84500, "survivors": 0, "types": {"colouring": 84131, "KP": 369}, "sec": 242.7}
+{"iter": 85000, "survivors": 0, "types": {"colouring": 84631, "KP": 369}, "sec": 243.3}
+{"iter": 85500, "survivors": 0, "types": {"colouring": 85126, "KP": 374}, "sec": 245.3}
+{"iter": 86000, "survivors": 0, "types": {"colouring": 85626, "KP": 374}, "sec": 245.9}
+{"iter": 86500, "survivors": 0, "types": {"colouring": 86126, "KP": 374}, "sec": 246.6}
+{"iter": 87000, "survivors": 0, "types": {"colouring": 86623, "KP": 377}, "sec": 248.2}
+{"iter": 87500, "survivors": 0, "types": {"colouring": 87122, "KP": 378}, "sec": 249.3}
+{"iter": 88000, "survivors": 0, "types": {"colouring": 87622, "KP": 378}, "sec": 250.1}
+{"iter": 88500, "survivors": 0, "types": {"colouring": 88122, "KP": 378}, "sec": 250.7}
+{"iter": 89000, "survivors": 0, "types": {"colouring": 88616, "KP": 384}, "sec": 253.1}
+{"iter": 89500, "survivors": 0, "types": {"colouring": 89106, "KP": 394}, "sec": 256.7}
+{"iter": 90000, "survivors": 0, "types": {"colouring": 89606, "KP": 394}, "sec": 257.5}
+{"iter": 90500, "survivors": 0, "types": {"colouring": 90106, "KP": 394}, "sec": 258.1}
+{"iter": 91000, "survivors": 0, "types": {"colouring": 90606, "KP": 394}, "sec": 258.8}
+{"iter": 91500, "survivors": 0, "types": {"colouring": 91106, "KP": 394}, "sec": 259.5}
+{"iter": 92000, "survivors": 0, "types": {"colouring": 91576, "KP": 424}, "sec": 277.1}
+{"iter": 92500, "survivors": 0, "types": {"colouring": 92074, "KP": 426}, "sec": 278.8}
+{"iter": 93000, "survivors": 0, "types": {"colouring": 92573, "KP": 427}, "sec": 279.8}
+{"iter": 93500, "survivors": 0, "types": {"colouring": 93073, "KP": 427}, "sec": 280.5}
+{"iter": 94000, "survivors": 0, "types": {"colouring": 93573, "KP": 427}, "sec": 281.2}
+{"iter": 94500, "survivors": 0, "types": {"colouring": 94073, "KP": 427}, "sec": 281.9}
+{"iter": 95000, "survivors": 0, "types": {"colouring": 94573, "KP": 427}, "sec": 282.6}
+{"iter": 95500, "survivors": 0, "types": {"colouring": 95073, "KP": 427}, "sec": 283.3}
+{"iter": 96000, "survivors": 0, "types": {"colouring": 95572, "KP": 428}, "sec": 284.4}
+{"iter": 96500, "survivors": 0, "types": {"colouring": 96072, "KP": 428}, "sec": 285.1}
+{"iter": 97000, "survivors": 0, "types": {"colouring": 96555, "KP": 445}, "sec": 315.5}
+{"iter": 97500, "survivors": 0, "types": {"colouring": 97055, "KP": 445}, "sec": 316.2}
+{"iter": 98000, "survivors": 0, "types": {"colouring": 97549, "KP": 451}, "sec": 318.6}
+{"iter": 98500, "survivors": 0, "types": {"colouring": 98049, "KP": 451}, "sec": 319.3}
+{"iter": 99000, "survivors": 0, "types": {"colouring": 98547, "KP": 453}, "sec": 321.5}
+{"iter": 99500, "survivors": 0, "types": {"colouring": 99045, "KP": 455}, "sec": 322.8}
+{"iter": 100000, "survivors": 0, "types": {"colouring": 99545, "KP": 455}, "sec": 323.4}
+{"iter": 100500, "survivors": 0, "types": {"colouring": 100045, "KP": 455}, "sec": 324.2}
+{"iter": 101000, "survivors": 0, "types": {"colouring": 100545, "KP": 455}, "sec": 324.9}
+{"iter": 101500, "survivors": 0, "types": {"colouring": 101039, "KP": 461}, "sec": 327.4}
+{"iter": 102000, "survivors": 0, "types": {"colouring": 101528, "KP": 472}, "sec": 331.3}
+{"iter": 102500, "survivors": 0, "types": {"colouring": 102028, "KP": 472}, "sec": 332.0}
+{"iter": 103000, "survivors": 0, "types": {"colouring": 102526, "KP": 474}, "sec": 333.2}
+{"iter": 103500, "survivors": 0, "types": {"colouring": 103018, "KP": 482}, "sec": 336.9}
+{"iter": 104000, "survivors": 0, "types": {"colouring": 103518, "KP": 482}, "sec": 337.6}
+{"iter": 104500, "survivors": 0, "types": {"colouring": 104014, "KP": 486}, "sec": 340.1}
+{"iter": 105000, "survivors": 0, "types": {"colouring": 104482, "KP": 514, "A": 4}, "sec": 383.6}
+{"iter": 105500, "survivors": 0, "types": {"colouring": 104982, "KP": 514, "A": 4}, "sec": 384.4}
+{"iter": 106000, "survivors": 0, "types": {"colouring": 105478, "KP": 518, "A": 4}, "sec": 387.4}
+{"iter": 106500, "survivors": 0, "types": {"colouring": 105972, "KP": 524, "A": 4}, "sec": 390.1}
+{"iter": 107000, "survivors": 0, "types": {"colouring": 106471, "KP": 525, "A": 4}, "sec": 391.7}
+{"iter": 107500, "survivors": 0, "types": {"colouring": 106970, "KP": 526, "A": 4}, "sec": 392.9}
+{"iter": 108000, "survivors": 0, "types": {"colouring": 107465, "KP": 531, "A": 4}, "sec": 394.9}
+{"iter": 108500, "survivors": 0, "types": {"colouring": 107958, "KP": 538, "A": 4}, "sec": 397.7}
+{"iter": 109000, "survivors": 0, "types": {"colouring": 108455, "KP": 541, "A": 4}, "sec": 399.3}
+{"iter": 109500, "survivors": 0, "types": {"colouring": 108955, "KP": 541, "A": 4}, "sec": 400.0}
+{"iter": 110000, "survivors": 0, "types": {"colouring": 109455, "KP": 541, "A": 4}, "sec": 400.7}
+{"iter": 110500, "survivors": 0, "types": {"colouring": 109955, "KP": 541, "A": 4}, "sec": 401.4}
+{"iter": 111000, "survivors": 0, "types": {"colouring": 110453, "KP": 543, "A": 4}, "sec": 402.6}
+{"iter": 111500, "survivors": 0, "types": {"colouring": 110953, "KP": 543, "A": 4}, "sec": 403.4}
+{"iter": 112000, "survivors": 0, "types": {"colouring": 111449, "KP": 547, "A": 4}, "sec": 405.8}
+{"iter": 112500, "survivors": 0, "types": {"colouring": 111940, "KP": 556, "A": 4}, "sec": 410.2}
+{"iter": 113000, "survivors": 0, "types": {"colouring": 112438, "KP": 558, "A": 4}, "sec": 411.8}
+{"iter": 113500, "survivors": 0, "types": {"colouring": 112938, "KP": 558, "A": 4}, "sec": 412.6}
+{"iter": 114000, "survivors": 0, "types": {"colouring": 113435, "KP": 561, "A": 4}, "sec": 414.6}
+{"iter": 114500, "survivors": 0, "types": {"colouring": 113933, "KP": 563, "A": 4}, "sec": 416.0}
+{"iter": 115000, "survivors": 0, "types": {"colouring": 114433, "KP": 563, "A": 4}, "sec": 416.8}
+{"iter": 115500, "survivors": 0, "types": {"colouring": 114929, "KP": 567, "A": 4}, "sec": 418.9}
+{"iter": 116000, "survivors": 0, "types": {"colouring": 115429, "KP": 567, "A": 4}, "sec": 419.6}
+{"iter": 116500, "survivors": 0, "types": {"colouring": 115921, "KP": 575, "A": 4}, "sec": 422.7}
+{"iter": 117000, "survivors": 0, "types": {"colouring": 116417, "KP": 579, "A": 4}, "sec": 424.4}
+{"iter": 117500, "survivors": 0, "types": {"colouring": 116912, "KP": 584, "A": 4}, "sec": 427.9}
+{"iter": 118000, "survivors": 0, "types": {"colouring": 117410, "KP": 586, "A": 4}, "sec": 429.1}
+{"iter": 118500, "survivors": 0, "types": {"colouring": 117905, "KP": 591, "A": 4}, "sec": 431.4}
+{"iter": 119000, "survivors": 0, "types": {"colouring": 118391, "KP": 605, "A": 4}, "sec": 442.3}
+{"iter": 119500, "survivors": 0, "types": {"colouring": 118891, "KP": 605, "A": 4}, "sec": 443.1}
+{"iter": 120000, "survivors": 0, "types": {"colouring": 119391, "KP": 605, "A": 4}, "sec": 443.8}
+{"iter": 120500, "survivors": 0, "types": {"colouring": 119891, "KP": 605, "A": 4}, "sec": 444.5}
+{"iter": 121000, "survivors": 0, "types": {"colouring": 120389, "KP": 607, "A": 4}, "sec": 446.1}
+{"iter": 121500, "survivors": 0, "types": {"colouring": 120887, "KP": 609, "A": 4}, "sec": 447.3}
+{"iter": 122000, "survivors": 0, "types": {"colouring": 121387, "KP": 609, "A": 4}, "sec": 448.0}
+{"iter": 122500, "survivors": 0, "types": {"colouring": 121885, "KP": 611, "A": 4}, "sec": 449.4}
+{"iter": 123000, "survivors": 0, "types": {"colouring": 122385, "KP": 611, "A": 4}, "sec": 450.1}
+{"iter": 123500, "survivors": 0, "types": {"colouring": 122885, "KP": 611, "A": 4}, "sec": 450.9}
+{"iter": 124000, "survivors": 0, "types": {"colouring": 123384, "KP": 612, "A": 4}, "sec": 452.1}
+{"iter": 124500, "survivors": 0, "types": {"colouring": 123884, "KP": 612, "A": 4}, "sec": 452.9}
+{"iter": 125000, "survivors": 0, "types": {"colouring": 124376, "KP": 620, "A": 4}, "sec": 455.6}
+{"iter": 125500, "survivors": 0, "types": {"colouring": 124875, "KP": 621, "A": 4}, "sec": 457.7}
+{"iter": 126000, "survivors": 0, "types": {"colouring": 125372, "KP": 624, "A": 4}, "sec": 461.8}
+{"iter": 126500, "survivors": 0, "types": {"colouring": 125860, "KP": 636, "A": 4}, "sec": 466.3}
+{"iter": 127000, "survivors": 0, "types": {"colouring": 126359, "KP": 637, "A": 4}, "sec": 467.6}
+{"iter": 127500, "survivors": 0, "types": {"colouring": 126848, "KP": 648, "A": 4}, "sec": 471.9}
+{"iter": 128000, "survivors": 0, "types": {"colouring": 127342, "KP": 654, "A": 4}, "sec": 474.3}
+{"iter": 128500, "survivors": 0, "types": {"colouring": 127841, "KP": 655, "A": 4}, "sec": 475.2}
+{"iter": 129000, "survivors": 0, "types": {"colouring": 128341, "KP": 655, "A": 4}, "sec": 476.0}
+{"iter": 129500, "survivors": 0, "types": {"colouring": 128830, "KP": 666, "A": 4}, "sec": 480.9}
+{"iter": 130000, "survivors": 0, "types": {"colouring": 129324, "KP": 672, "A": 4}, "sec": 483.2}
+{"iter": 130500, "survivors": 0, "types": {"colouring": 129822, "KP": 674, "A": 4}, "sec": 484.7}
+{"iter": 131000, "survivors": 0, "types": {"colouring": 130322, "KP": 674, "A": 4}, "sec": 485.4}
+{"iter": 131500, "survivors": 0, "types": {"colouring": 130821, "KP": 675, "A": 4}, "sec": 486.5}
+{"iter": 132000, "survivors": 0, "types": {"colouring": 131321, "KP": 675, "A": 4}, "sec": 487.3}
+{"iter": 132500, "survivors": 0, "types": {"colouring": 131819, "KP": 677, "A": 4}, "sec": 489.5}
+{"iter": 133000, "survivors": 0, "types": {"colouring": 132319, "KP": 677, "A": 4}, "sec": 490.3}
+{"iter": 133500, "survivors": 0, "types": {"colouring": 132814, "KP": 682, "A": 4}, "sec": 492.2}
+{"iter": 134000, "survivors": 0, "types": {"colouring": 133310, "KP": 686, "A": 4}, "sec": 495.6}
+{"iter": 134500, "survivors": 0, "types": {"colouring": 133804, "KP": 692, "A": 4}, "sec": 497.9}
+{"iter": 135000, "survivors": 0, "types": {"colouring": 134301, "KP": 695, "A": 4}, "sec": 499.4}
+{"iter": 135500, "survivors": 0, "types": {"colouring": 134801, "KP": 695, "A": 4}, "sec": 500.2}
+{"iter": 136000, "survivors": 0, "types": {"colouring": 135290, "KP": 706, "A": 4}, "sec": 505.0}
+{"iter": 136500, "survivors": 0, "types": {"colouring": 135788, "KP": 708, "A": 4}, "sec": 506.2}
+{"iter": 137000, "survivors": 0, "types": {"colouring": 136282, "KP": 714, "A": 4}, "sec": 509.3}
+{"iter": 137500, "survivors": 0, "types": {"colouring": 136770, "KP": 726, "A": 4}, "sec": 514.4}
+{"iter": 138000, "survivors": 0, "types": {"colouring": 137260, "KP": 736, "A": 4}, "sec": 521.7}
+{"iter": 138500, "survivors": 0, "types": {"colouring": 137759, "KP": 737, "A": 4}, "sec": 522.7}
+{"iter": 139000, "survivors": 0, "types": {"colouring": 138250, "KP": 746, "A": 4}, "sec": 526.3}
+{"iter": 139500, "survivors": 0, "types": {"colouring": 138749, "KP": 747, "A": 4}, "sec": 527.4}
+{"iter": 140000, "survivors": 0, "types": {"colouring": 139249, "KP": 747, "A": 4}, "sec": 528.3}
+{"iter": 140500, "survivors": 0, "types": {"colouring": 139748, "KP": 748, "A": 4}, "sec": 529.3}
+{"iter": 141000, "survivors": 0, "types": {"colouring": 140248, "KP": 748, "A": 4}, "sec": 530.1}
+{"iter": 141500, "survivors": 0, "types": {"colouring": 140745, "KP": 751, "A": 4}, "sec": 531.9}
+{"iter": 142000, "survivors": 0, "types": {"colouring": 141239, "KP": 757, "A": 4}, "sec": 534.7}
+{"iter": 142500, "survivors": 0, "types": {"colouring": 141731, "KP": 765, "A": 4}, "sec": 537.7}
+{"iter": 143000, "survivors": 0, "types": {"colouring": 142223, "KP": 773, "A": 4}, "sec": 542.2}
+{"iter": 143500, "survivors": 0, "types": {"colouring": 142720, "KP": 776, "A": 4}, "sec": 544.6}
+{"iter": 144000, "survivors": 0, "types": {"colouring": 143215, "KP": 781, "A": 4}, "sec": 546.9}
+{"iter": 144500, "survivors": 0, "types": {"colouring": 143711, "KP": 785, "A": 4}, "sec": 548.6}
+{"iter": 145000, "survivors": 0, "types": {"colouring": 144208, "KP": 788, "A": 4}, "sec": 550.3}
+{"iter": 145500, "survivors": 0, "types": {"colouring": 144708, "KP": 788, "A": 4}, "sec": 551.0}
+{"iter": 146000, "survivors": 0, "types": {"colouring": 145207, "KP": 789, "A": 4}, "sec": 552.1}
+{"iter": 146500, "survivors": 0, "types": {"colouring": 145701, "KP": 795, "A": 4}, "sec": 555.9}
+{"iter": 147000, "survivors": 0, "types": {"colouring": 146201, "KP": 795, "A": 4}, "sec": 556.7}
+{"iter": 147500, "survivors": 0, "types": {"colouring": 146700, "KP": 796, "A": 4}, "sec": 558.5}
+{"iter": 148000, "survivors": 0, "types": {"colouring": 147196, "KP": 800, "A": 4}, "sec": 562.4}
+{"iter": 148500, "survivors": 0, "types": {"colouring": 147686, "KP": 810, "A": 4}, "sec": 569.3}
+{"iter": 149000, "survivors": 0, "types": {"colouring": 148175, "KP": 821, "A": 4}, "sec": 578.4}
+{"iter": 149500, "survivors": 0, "types": {"colouring": 148674, "KP": 822, "A": 4}, "sec": 579.5}
+{"iter": 150000, "survivors": 0, "types": {"colouring": 149174, "KP": 822, "A": 4}, "sec": 580.3}
+{"iter": 150500, "survivors": 0, "types": {"colouring": 149659, "KP": 837, "A": 4}, "sec": 585.8}
+{"iter": 151000, "survivors": 0, "types": {"colouring": 150159, "KP": 837, "A": 4}, "sec": 586.6}
+{"iter": 151500, "survivors": 0, "types": {"colouring": 150648, "KP": 848, "A": 4}, "sec": 591.5}
+{"iter": 152000, "survivors": 0, "types": {"colouring": 151145, "KP": 851, "A": 4}, "sec": 593.2}
+{"iter": 152500, "survivors": 0, "types": {"colouring": 151645, "KP": 851, "A": 4}, "sec": 594.1}
+{"iter": 153000, "survivors": 0, "types": {"colouring": 152139, "KP": 857, "A": 4}, "sec": 598.0}
+{"iter": 153500, "survivors": 0, "types": {"colouring": 152639, "KP": 857, "A": 4}, "sec": 598.8}
+{"iter": 154000, "survivors": 0, "types": {"colouring": 153137, "KP": 859, "A": 4}, "sec": 600.2}
+{"iter": 154500, "survivors": 0, "types": {"colouring": 153635, "KP": 861, "A": 4}, "sec": 601.5}
+{"iter": 155000, "survivors": 0, "types": {"colouring": 154132, "KP": 864, "A": 4}, "sec": 603.2}
+{"iter": 155500, "survivors": 0, "types": {"colouring": 154619, "KP": 877, "A": 4}, "sec": 607.8}
+{"iter": 156000, "survivors": 0, "types": {"colouring": 155114, "KP": 882, "A": 4}, "sec": 610.4}
+{"iter": 156500, "survivors": 0, "types": {"colouring": 155611, "KP": 885, "A": 4}, "sec": 612.1}
+{"iter": 157000, "survivors": 0, "types": {"colouring": 156097, "KP": 899, "A": 4}, "sec": 622.0}
+{"iter": 157500, "survivors": 0, "types": {"colouring": 156594, "KP": 902, "A": 4}, "sec": 623.8}
+{"iter": 158000, "survivors": 0, "types": {"colouring": 157082, "KP": 914, "A": 4}, "sec": 629.9}
+{"iter": 158500, "survivors": 0, "types": {"colouring": 157571, "KP": 925, "A": 4}, "sec": 634.7}
+{"iter": 159000, "survivors": 0, "types": {"colouring": 158070, "KP": 926, "A": 4}, "sec": 635.9}
+{"iter": 159500, "survivors": 0, "types": {"colouring": 158567, "KP": 929, "A": 4}, "sec": 638.0}
+{"iter": 160000, "survivors": 0, "types": {"colouring": 159065, "KP": 931, "A": 4}, "sec": 639.5}
+{"iter": 160500, "survivors": 0, "types": {"colouring": 159562, "KP": 934, "A": 4}, "sec": 642.2}
+{"iter": 161000, "survivors": 0, "types": {"colouring": 160055, "KP": 941, "A": 4}, "sec": 645.2}
+{"iter": 161500, "survivors": 0, "types": {"colouring": 160554, "KP": 942, "A": 4}, "sec": 646.3}
+{"iter": 162000, "survivors": 0, "types": {"colouring": 161053, "KP": 943, "A": 4}, "sec": 647.6}
+{"iter": 162500, "survivors": 0, "types": {"colouring": 161551, "KP": 945, "A": 4}, "sec": 649.5}
+{"iter": 163000, "survivors": 0, "types": {"colouring": 162043, "KP": 953, "A": 4}, "sec": 653.2}
+{"iter": 163500, "survivors": 0, "types": {"colouring": 162542, "KP": 954, "A": 4}, "sec": 654.3}
+{"iter": 164000, "survivors": 0, "types": {"colouring": 163041, "KP": 955, "A": 4}, "sec": 655.9}
+{"iter": 164500, "survivors": 0, "types": {"colouring": 163534, "KP": 962, "A": 4}, "sec": 660.0}
+{"iter": 165000, "survivors": 0, "types": {"colouring": 164034, "KP": 962, "A": 4}, "sec": 660.9}
+{"iter": 165500, "survivors": 0, "types": {"colouring": 164531, "KP": 965, "A": 4}, "sec": 662.6}
+{"iter": 166000, "survivors": 0, "types": {"colouring": 165028, "KP": 968, "A": 4}, "sec": 664.5}
+{"iter": 166500, "survivors": 0, "types": {"colouring": 165525, "KP": 971, "A": 4}, "sec": 667.3}
+{"iter": 167000, "survivors": 0, "types": {"colouring": 166025, "KP": 971, "A": 4}, "sec": 668.2}
+{"iter": 167500, "survivors": 0, "types": {"colouring": 166525, "KP": 971, "A": 4}, "sec": 668.9}
+{"iter": 168000, "survivors": 0, "types": {"colouring": 167025, "KP": 971, "A": 4}, "sec": 669.6}
+{"iter": 168500, "survivors": 0, "types": {"colouring": 167524, "KP": 972, "A": 4}, "sec": 670.8}
+{"iter": 169000, "survivors": 0, "types": {"colouring": 168022, "KP": 974, "A": 4}, "sec": 672.3}
+{"iter": 169500, "survivors": 0, "types": {"colouring": 168515, "KP": 981, "A": 4}, "sec": 675.7}
+{"iter": 170000, "survivors": 0, "types": {"colouring": 169010, "KP": 986, "A": 4}, "sec": 677.8}
+{"iter": 170500, "survivors": 0, "types": {"colouring": 169507, "KP": 989, "A": 4}, "sec": 679.5}
+{"iter": 171000, "survivors": 0, "types": {"colouring": 170003, "KP": 993, "A": 4}, "sec": 681.9}
+{"iter": 171500, "survivors": 0, "types": {"colouring": 170502, "KP": 994, "A": 4}, "sec": 683.0}
+{"iter": 172000, "survivors": 0, "types": {"colouring": 170996, "KP": 1000, "A": 4}, "sec": 688.1}
+{"iter": 172500, "survivors": 0, "types": {"colouring": 171496, "KP": 1000, "A": 4}, "sec": 689.0}
+{"iter": 173000, "survivors": 0, "types": {"colouring": 171996, "KP": 1000, "A": 4}, "sec": 689.9}
+{"iter": 173500, "survivors": 0, "types": {"colouring": 172493, "KP": 1003, "A": 4}, "sec": 691.8}
+{"iter": 174000, "survivors": 0, "types": {"colouring": 172991, "KP": 1005, "A": 4}, "sec": 693.4}
+{"iter": 174500, "survivors": 0, "types": {"colouring": 173491, "KP": 1005, "A": 4}, "sec": 694.5}
+{"iter": 175000, "survivors": 0, "types": {"colouring": 173990, "KP": 1006, "A": 4}, "sec": 695.7}
+{"iter": 175500, "survivors": 0, "types": {"colouring": 174482, "KP": 1014, "A": 4}, "sec": 702.7}
+{"iter": 176000, "survivors": 0, "types": {"colouring": 174980, "KP": 1016, "A": 4}, "sec": 704.4}
+{"iter": 176500, "survivors": 0, "types": {"colouring": 175473, "KP": 1023, "A": 4}, "sec": 708.4}
+{"iter": 177000, "survivors": 0, "types": {"colouring": 175971, "KP": 1025, "A": 4}, "sec": 710.0}
+{"iter": 177500, "survivors": 0, "types": {"colouring": 176469, "KP": 1027, "A": 4}, "sec": 711.8}
+{"iter": 178000, "survivors": 0, "types": {"colouring": 176958, "KP": 1038, "A": 4}, "sec": 718.3}
+{"iter": 178500, "survivors": 0, "types": {"colouring": 177452, "KP": 1044, "A": 4}, "sec": 722.0}
+{"iter": 179000, "survivors": 0, "types": {"colouring": 177950, "KP": 1046, "A": 4}, "sec": 723.4}
+{"iter": 179500, "survivors": 0, "types": {"colouring": 178449, "KP": 1047, "A": 4}, "sec": 724.6}
+{"iter": 180000, "survivors": 0, "types": {"colouring": 178937, "KP": 1059, "A": 4}, "sec": 730.1}
+{"iter": 180500, "survivors": 0, "types": {"colouring": 179431, "KP": 1065, "A": 4}, "sec": 734.1}
+{"iter": 181000, "survivors": 0, "types": {"colouring": 179931, "KP": 1065, "A": 4}, "sec": 735.1}
+{"iter": 181500, "survivors": 0, "types": {"colouring": 180426, "KP": 1070, "A": 4}, "sec": 737.3}
+{"iter": 182000, "survivors": 0, "types": {"colouring": 180917, "KP": 1079, "A": 4}, "sec": 740.9}
+{"iter": 182500, "survivors": 0, "types": {"colouring": 181417, "KP": 1079, "A": 4}, "sec": 741.9}
+{"iter": 183000, "survivors": 0, "types": {"colouring": 181912, "KP": 1084, "A": 4}, "sec": 744.0}
+{"iter": 183500, "survivors": 0, "types": {"colouring": 182412, "KP": 1084, "A": 4}, "sec": 744.9}
+{"iter": 184000, "survivors": 0, "types": {"colouring": 182912, "KP": 1084, "A": 4}, "sec": 745.9}
+{"iter": 184500, "survivors": 0, "types": {"colouring": 183410, "KP": 1086, "A": 4}, "sec": 747.5}
+{"iter": 185000, "survivors": 0, "types": {"colouring": 183908, "KP": 1088, "A": 4}, "sec": 749.1}
+{"iter": 185500, "survivors": 0, "types": {"colouring": 184401, "KP": 1095, "A": 4}, "sec": 752.7}
+{"iter": 186000, "survivors": 0, "types": {"colouring": 184900, "KP": 1096, "A": 4}, "sec": 753.9}
+{"iter": 186500, "survivors": 0, "types": {"colouring": 185400, "KP": 1096, "A": 4}, "sec": 754.9}
+{"iter": 187000, "survivors": 0, "types": {"colouring": 185899, "KP": 1097, "A": 4}, "sec": 756.4}
+{"iter": 187500, "survivors": 0, "types": {"colouring": 186394, "KP": 1102, "A": 4}, "sec": 758.5}
+{"iter": 188000, "survivors": 0, "types": {"colouring": 186894, "KP": 1102, "A": 4}, "sec": 759.4}
+{"iter": 188500, "survivors": 0, "types": {"colouring": 187390, "KP": 1106, "A": 4}, "sec": 761.7}
+{"iter": 189000, "survivors": 0, "types": {"colouring": 187888, "KP": 1108, "A": 4}, "sec": 763.9}
+{"iter": 189500, "survivors": 0, "types": {"colouring": 188386, "KP": 1110, "A": 4}, "sec": 765.4}
+{"iter": 190000, "survivors": 0, "types": {"colouring": 188886, "KP": 1110, "A": 4}, "sec": 766.5}
+{"iter": 190500, "survivors": 0, "types": {"colouring": 189371, "KP": 1125, "A": 4}, "sec": 777.3}
+{"iter": 191000, "survivors": 0, "types": {"colouring": 189869, "KP": 1127, "A": 4}, "sec": 778.8}
+{"iter": 191500, "survivors": 0, "types": {"colouring": 190364, "KP": 1132, "A": 4}, "sec": 781.4}
+{"iter": 192000, "survivors": 0, "types": {"colouring": 190864, "KP": 1132, "A": 4}, "sec": 782.4}
+{"iter": 192500, "survivors": 0, "types": {"colouring": 191363, "KP": 1133, "A": 4}, "sec": 783.8}
+{"iter": 193000, "survivors": 0, "types": {"colouring": 191859, "KP": 1137, "A": 4}, "sec": 786.5}
+{"iter": 193500, "survivors": 0, "types": {"colouring": 192357, "KP": 1139, "A": 4}, "sec": 788.5}
+{"iter": 194000, "survivors": 0, "types": {"colouring": 192857, "KP": 1139, "A": 4}, "sec": 789.6}
+{"iter": 194500, "survivors": 0, "types": {"colouring": 193351, "KP": 1145, "A": 4}, "sec": 793.0}
+{"iter": 195000, "survivors": 0, "types": {"colouring": 193846, "KP": 1150, "A": 4}, "sec": 796.3}
+{"iter": 195500, "survivors": 0, "types": {"colouring": 194336, "KP": 1160, "A": 4}, "sec": 800.5}
+{"iter": 196000, "survivors": 0, "types": {"colouring": 194832, "KP": 1164, "A": 4}, "sec": 802.5}
+{"iter": 196500, "survivors": 0, "types": {"colouring": 195327, "KP": 1169, "A": 4}, "sec": 805.4}
+{"iter": 197000, "survivors": 0, "types": {"colouring": 195824, "KP": 1172, "A": 4}, "sec": 808.1}
+{"iter": 197500, "survivors": 0, "types": {"colouring": 196320, "KP": 1176, "A": 4}, "sec": 812.5}
+{"iter": 198000, "survivors": 0, "types": {"colouring": 196819, "KP": 1177, "A": 4}, "sec": 813.6}
+{"iter": 198500, "survivors": 0, "types": {"colouring": 197317, "KP": 1179, "A": 4}, "sec": 815.2}
+{"iter": 199000, "survivors": 0, "types": {"colouring": 197813, "KP": 1183, "A": 4}, "sec": 818.7}
+{"iter": 199500, "survivors": 0, "types": {"colouring": 198313, "KP": 1183, "A": 4}, "sec": 819.7}
+{"iter": 200000, "survivors": 0, "types": {"colouring": 198807, "KP": 1189, "A": 4}, "sec": 822.5}
+{"iter": 200500, "survivors": 0, "types": {"colouring": 199295, "KP": 1201, "A": 4}, "sec": 826.9}
+{"iter": 201000, "survivors": 0, "types": {"colouring": 199784, "KP": 1212, "A": 4}, "sec": 833.1}
+{"iter": 201500, "survivors": 0, "types": {"colouring": 200278, "KP": 1218, "A": 4}, "sec": 842.0}
+{"iter": 202000, "survivors": 0, "types": {"colouring": 200773, "KP": 1223, "A": 4}, "sec": 845.8}
+{"iter": 202500, "survivors": 0, "types": {"colouring": 201271, "KP": 1225, "A": 4}, "sec": 847.2}
+{"iter": 203000, "survivors": 0, "types": {"colouring": 201767, "KP": 1229, "A": 4}, "sec": 849.5}
+{"iter": 203500, "survivors": 0, "types": {"colouring": 202262, "KP": 1234, "A": 4}, "sec": 852.9}
+{"iter": 204000, "survivors": 0, "types": {"colouring": 202762, "KP": 1234, "A": 4}, "sec": 854.0}
+{"iter": 204500, "survivors": 0, "types": {"colouring": 203259, "KP": 1237, "A": 4}, "sec": 857.1}
+{"iter": 205000, "survivors": 0, "types": {"colouring": 203757, "KP": 1239, "A": 4}, "sec": 858.8}
+{"iter": 205500, "survivors": 0, "types": {"colouring": 204257, "KP": 1239, "A": 4}, "sec": 859.9}
+{"iter": 206000, "survivors": 0, "types": {"colouring": 204753, "KP": 1243, "A": 4}, "sec": 862.0}
+{"iter": 206500, "survivors": 0, "types": {"colouring": 205248, "KP": 1248, "A": 4}, "sec": 864.2}
+{"iter": 207000, "survivors": 0, "types": {"colouring": 205736, "KP": 1260, "A": 4}, "sec": 878.9}
+{"iter": 207500, "survivors": 0, "types": {"colouring": 206234, "KP": 1262, "A": 4}, "sec": 881.1}
+{"iter": 208000, "survivors": 0, "types": {"colouring": 206729, "KP": 1267, "A": 4}, "sec": 884.5}
+{"iter": 208500, "survivors": 0, "types": {"colouring": 207227, "KP": 1269, "A": 4}, "sec": 885.9}
+{"iter": 209000, "survivors": 0, "types": {"colouring": 207727, "KP": 1269, "A": 4}, "sec": 887.0}
+{"iter": 209500, "survivors": 0, "types": {"colouring": 208226, "KP": 1270, "A": 4}, "sec": 888.1}
+{"iter": 210000, "survivors": 0, "types": {"colouring": 208723, "KP": 1273, "A": 4}, "sec": 890.0}
+{"iter": 210500, "survivors": 0, "types": {"colouring": 209223, "KP": 1273, "A": 4}, "sec": 891.0}
+{"iter": 211000, "survivors": 0, "types": {"colouring": 209723, "KP": 1273, "A": 4}, "sec": 892.2}
+{"iter": 211500, "survivors": 0, "types": {"colouring": 210220, "KP": 1276, "A": 4}, "sec": 894.2}
+{"iter": 212000, "survivors": 0, "types": {"colouring": 210716, "KP": 1280, "A": 4}, "sec": 896.9}
+{"iter": 212500, "survivors": 0, "types": {"colouring": 211216, "KP": 1280, "A": 4}, "sec": 898.1}
+{"iter": 213000, "survivors": 0, "types": {"colouring": 211716, "KP": 1280, "A": 4}, "sec": 899.5}
+{"iter": 213500, "survivors": 0, "types": {"colouring": 212216, "KP": 1280, "A": 4}, "sec": 900.8}
+{"iter": 214000, "survivors": 0, "types": {"colouring": 212716, "KP": 1280, "A": 4}, "sec": 902.0}
+{"iter": 214500, "survivors": 0, "types": {"colouring": 213216, "KP": 1280, "A": 4}, "sec": 903.2}
+{"iter": 215000, "survivors": 0, "types": {"colouring": 213708, "KP": 1288, "A": 4}, "sec": 906.7}
+{"iter": 215500, "survivors": 0, "types": {"colouring": 214197, "KP": 1299, "A": 4}, "sec": 913.3}
+{"iter": 216000, "survivors": 0, "types": {"colouring": 214696, "KP": 1300, "A": 4}, "sec": 914.7}
+{"iter": 216500, "survivors": 0, "types": {"colouring": 215195, "KP": 1301, "A": 4}, "sec": 915.9}
+{"iter": 217000, "survivors": 0, "types": {"colouring": 215688, "KP": 1308, "A": 4}, "sec": 918.7}
+{"iter": 217500, "survivors": 0, "types": {"colouring": 216186, "KP": 1310, "A": 4}, "sec": 920.5}
+{"iter": 218000, "survivors": 0, "types": {"colouring": 216681, "KP": 1315, "A": 4}, "sec": 922.9}
+{"iter": 218500, "survivors": 0, "types": {"colouring": 217177, "KP": 1319, "A": 4}, "sec": 925.5}
+{"iter": 219000, "survivors": 0, "types": {"colouring": 217677, "KP": 1319, "A": 4}, "sec": 926.6}
+{"iter": 219500, "survivors": 0, "types": {"colouring": 218177, "KP": 1319, "A": 4}, "sec": 927.8}
+{"iter": 220000, "survivors": 0, "types": {"colouring": 218673, "KP": 1323, "A": 4}, "sec": 929.9}
+{"iter": 220500, "survivors": 0, "types": {"colouring": 219147, "KP": 1349, "A": 4}, "sec": 951.7}
+{"iter": 221000, "survivors": 0, "types": {"colouring": 219643, "KP": 1353, "A": 4}, "sec": 956.8}
+{"iter": 221500, "survivors": 0, "types": {"colouring": 220143, "KP": 1353, "A": 4}, "sec": 958.1}
+{"iter": 222000, "survivors": 0, "types": {"colouring": 220643, "KP": 1353, "A": 4}, "sec": 959.2}
+{"iter": 222500, "survivors": 0, "types": {"colouring": 221138, "KP": 1358, "A": 4}, "sec": 962.0}
+{"iter": 223000, "survivors": 0, "types": {"colouring": 221636, "KP": 1360, "A": 4}, "sec": 964.5}
+{"iter": 223500, "survivors": 0, "types": {"colouring": 222125, "KP": 1371, "A": 4}, "sec": 973.9}

@@ -117,8 +117,8 @@ One layer-cake LP with ONE tube budget per level bounds sup_K of the right side 
 | 0.308 | 0.66 | 0 (no VF chord, C0) | 0.66 | 0 |
 | 0.3101 | 1.21 | 0 | 1.21 | 0 |
 | 0.3121 | 2.193 | 0.037 | 2.193 | 0.264 |
-Reading: coupling the two families on one K removes the VF cost entirely at first order (ψ_vf lives at ℓ ≈ 0.21–0.29, |s| ≤ 0.006; the
-budget is spent where ψ_bal/g peaks, g ≈ 0.15, where ψ_vf = 0). The VF family is not the obstacle; the balanced first-order charge is.
+Reading (NUMERICAL, sampled LP): coupling the two families on one K absorbs the VF cost at first order (ψ_vf lives at ℓ ≈ 0.21–0.29,
+|s| ≤ 0.006; the budget is spent where ψ_bal/g peaks, g ≈ 0.15, where ψ_vf = 0). The VF family is not the obstacle; the balanced first-order charge is.
 Adversaries, both families at once (forced directions): X_★ 0.62 + 0 (|m_K| ≤ 3/16 < ℓ_min(ψ_vf) ≈ 0.21); Σ-sets ≤ 0.39 + 0.012.
 First-order ceiling: B_joint crosses 1 at r₁ ≈ 0.3095 (0.66 at 0.308, 1.21 at 0.3101): with the tube capacity, Theorem L*_joint would
 extend UB(1) from 0.3042 to ≈ 0.309 (not certified: needs a certified outer approximation of 𝓕), not to r_vf or 0.3121.
@@ -157,4 +157,69 @@ Saddle/flat = 0.029/0.015 ≈ 1.9, matching the θ-average identity (½)/(¼) = 
 So the best local field found captures ≤ 0.21 ψ: route (A) needs ≤ 0.45 ψ at 0.3121 (B_joint = 2.19). Not a proof: the sup over all
 (rough, global) K of P(capture | d*) is the open per-K lemma; at leading order the area formula with pointwise Jacobian ≤ 1 and
 θ-average ≤ ½ (§4) bounds every Lipschitz field by the saddle value.
+
+
+**Volume coupling (NUMERICAL, bound_joint_vol.py).** One LP over all levels with the extra coarea constraint ∫ds∫g⁻¹dμ_s(g) ≤ 2π² = vol S³:
+0.656 (0.308), 1.170 (0.3101), 1.888 (0.3121) (tube-only: 0.656 / 1.197 / 2.177 on the same grid). r₁ ≈ 0.3095 unchanged.
+
+
+## 12. Exact barrier for region rules: an E₁ = 0 ball piece charged > 1 at r = 0.316 (CERTIFIED)
+**Class 𝓡 (region rules).** A valid implication "QC₀ holds a σ-admissible unit pair of X ⇒ Q⁻¹m_K(d*) ∈ N_r(φ_K(d*), J_K(d*))", d* = Qd_σ,
+J = any finite jet of h_K at d*, integrated over d* (P(capture | Qd_σ = d*) ≤ orbit-sphere fraction of N), then bounded by any global
+input (tube, volume, LP). Theorem L (product event), capture2's Theorem V route, M1, Theorem L*, L*_joint and the LPs of §7/§10 are in 𝓡.
+**Ball-jet realisability (PROVED, review_2 fix).** Call (x,y) a strict witness for w if all four lens inequalities are strict. Then
+Y := {x, y} ∪ (B̄(w,½) ∩ U±), U± small closed neighbourhoods of w ± d_σ/2, has diam Y ≤ 1, and a completion K ⊇ Y (K1) has m_K(u) = w for u
+near d_σ (w ± u/2 ∈ Y at distance 1, K3): the ball jet. So every valid N contains every (w, ball jet) with a strict witness (rotate d_σ ↦ d,
+w ↦ c to compare with a body whose m_K ≡ c near d). On a certified cell, the points without a strict witness lie on finitely many
+sphere–sphere intersections with the orbit sphere: null. Hence if all completions of X have m_K ≡ c on an open set D, every 𝓡-bound for X
+is ≥ 15 × (certified cell fraction integrated over D). (For general w ∈ int 𝓕 a strict witness is not proved: int of a union ≠ union of ints.)
+**Theorem B (CERTIFIED).** r = 79/250, |c| = 3/25, X_c := B̄(c,½) ∩ B̄(0,R), b := r − ¼ − |c|² = 129/2500, D := {d : |⟨c,d⟩| < b}.
+(i) E₁(X_c) = 0: a unit pair of X_c is antipodal on ∂B(c,½), midpoint c, |c|² = 0.0144 < 1/20 (M1 Lemma C.2).
+(ii) On D, c ± d/2 ∈ X_c at distance 1, so every completion has m_K = c (K3).
+(iii) 15·(1/2π²)∫_D ψ_r(⟨c,d⟩,|c|) dd ≥ 1.0840 (4189/4189 cells); at r = 317/1000: ≥ 1.7517 (5662/5662).
+Hence every 𝓡-bound for the BALANCED events exceeds 1 on an admissible set with E₁ = 0: no region rule (with any global input) proves
+UB(1) at r ≥ 0.316 (same boxes and witnesses work for larger r). The same witness files pass at R² = 0.31599999 (cert_r31599999.txt:
+max endpoint |x|² < 0.31599993, rows end below b), so the ceiling is strict: r_𝓡 < 0.316. Scope (review_2): this excludes every method
+that upper-bounds the summed universal region fractions; it does not exclude per-body or correlated-event estimates.
+Verifier outputs (downward-rounded, exact comparison with 1): cert_r316.txt ≥ 1.084057, cert_r317.txt ≥ 1.751750.
+**Certificate.** cert_barrier.py (float search, untrusted; AWS, 20 s-rows × 24 × 16 cells of n = cos t v₀ + sin t(cos p e₁ + sin p e₂),
+2 bisection levels) writes one rational chord (A s_w, A t_w) per cell; cert_verify.py (trusted, independent: Fractions + mpmath intervals)
+checks exactly s_w, t_w ≥ 0, |x|², |y|² ≤ R², σ ⊙ (s_w − t_w) ≥ 0, |x − y| ≥ 1, and by intervals |w ± d_σ/2 − z|² ≤ 1 (z = x, y) on the whole
+cell, plus ranges and disjointness. Then w ∈ Lens(x, y′), y′ = x + (y − x)/|y − x| (convexity). Symmetries: coordinate swaps (12), (34)
+(quadrants of (e₁,e₂)), (13)(24) (s ↦ −s). Weight: ⟨ĉ,d⟩ has density (2/π)√(1 − x²), decreasing in |x|. Files aws/cert/cb_r31{6,7}_l12_row*.json.
+**Numerical context (ψ by SLSQP).** Region charge (forced) of E₁ = 0 sets:
+| r | 0.3101 | 0.3121 | 0.313 | 0.314 | 0.315 | 0.316 |
+|---|---|---|---|---|---|---|
+| X_★ (cubic body, §8) | 0.31 | 0.62 | 0.81 | 1.12 | 1.52 | 2.24 |
+| X_c (best |c|) | 0.25 | 0.39 | 0.45 | 0.60 | 0.81 | 1.25 (certified ≥ 1.084) |
+| tube-LP bound B_joint | 1.21 | 2.19 | | | | |
+Best odd-cubic + linear body (adv_cubic.py, 80 restarts): 0.66 at 0.3121. So the region route's exact ceiling r_𝓡 satisfies
+r₁ ≈ 0.3095 ≤ r_𝓡 ≤ 0.3136 (NUMERICAL: B_joint = 1, X_★ = 1; the lower end needs a certified outer 𝓕) and r_𝓡 < 0.316 (CERTIFIED).
+**Reading.** Coupling balanced and VF on one K costs nothing at first order, but every region rule dies by r = 0.316, far below the open
+range's end 0.365, and against a set with no capturable chord at all. Beyond: per-K conditional capture Ψ* (route A: one body's O(3)-capture
+fraction, not the union 𝓕 over all bodies) or arguments using more than one reference direction per body.
+
+
+
+## 13. Circumcentred barrier: X_★ (CERTIFIED at r = 0.315)
+**Caveat on Theorem B.** The programme centres the fan at X's circumcentre, r = circumradius². X_c's circumcentre lies on (0, c) and its
+circumradius² is < r, so Theorem B bars rules valid for all compact X ⊂ B̄(0,R), diam X ≤ 1 (the class in which Theorem L, L*, M1 are
+proved), not rules that also use circumcentredness. X_★ removes the caveat.
+**X_★ is admissible and circumcentred (PROVED).** K_★ (§8) is invariant under the rotations by 2π/3 in the (u₁,u₂)- and the (u₃,u₄)-plane
+(P(ρu) = P(u)); their only common fixed vector is 0, so the unique circumcentre of X_★ = K_★ ∩ B̄(0,R) is 0. x_★(e₁) = (9/16)e₁ ∈ K_★,
+81/256 = 0.31640625 > r, and 0 ∈ int K_★ (h ≥ 7/16), so X_★ meets ∂B(0,R): circumradius² = r for r < 81/256. diam ≤ 1; E₁(X_★) = 0 (§8).
+**Jet realisability (PROVED, §12 argument with K′ in place of the ball).** For a body K′, direction d′ and w with a strict witness on the
+orbit sphere of (φ_{K′}(d′), |m_{K′}(d′)|), rotate K′ so that d′ ↦ d_σ, m_{K′}(d′) ↦ w; Y := {x, y} ∪ (rotated ∂K′ near w ± d_σ/2) has
+diam Y ≤ 1, and its completion has K′'s chords, hence K′'s support function, near ±d_σ. On the open forced set
+D_★ := {d : |m_★(d)|² + |φ_★(d)| < r − ¼} every completion of X_★ has K_★'s chords (K3). So every 𝓡-bound for X_★ is
+≥ 15·(1/2π²)∫_{D_★} (strict-witness fraction)(φ_★, |m_★|), and the certified fraction differs from it by a null set (§12).
+**Theorem B★ (CERTIFIED).** At r = 63/200 every 𝓡-bound for X_★ is ≥ 1.2398 > 1. Hence no single-direction region rule proves UB(1)
+at r = 0.315, even restricted to circumcentred sets; for r ∈ [0.315, 81/256) the same holds (X_★(r) circumcentred, ψ_r and D_★ grow).
+**Certificate.** cert_kstar.py plan (S³ cells → (|φ|,|m|) boxes of size 1/400 × 1/200 hit by forced cells) → cert_box.py (untrusted
+search, AWS, 24 × 16 angular cells, 2 bisection levels per box) → cert_verify2.py (trusted, as cert_verify.py with |m| intervals:
+50151/50151 cells verified, 171 boxes with ψ_low > 0; aws/kstar/table_0.315_coarse.json) → cert_kstar.py cert (trusted: coordinates
+z₁ = cos η e^{iξ₁}, z₂ = sin η e^{iξ₂}; P = cos³η cos3ξ₁ + sin³η cos3ξ₂, φ = P/16, |m|² = (9(cos⁴η + sin⁴η) − 8P²)/256 (§8); reduced
+domain η ∈ [0,π/2], ξ₁, ξ₂ ∈ [0,π/3] (36 copies), cell weight (sin²η_hi − sin²η_lo)/N_ξ², 300 × 120 × 120 cells; endpoint cos/sin from
+mpmath intervals rounded outward, cell images by float interval arithmetic padded 1e−12; per cell min of ψ_low over all boxes its image
+meets, 0 if it leaves the certified grid; forced test on the upper bounds). Numerical value of the same charge: 1.52 (§12 table).
 

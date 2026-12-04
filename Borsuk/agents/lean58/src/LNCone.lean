@@ -6,8 +6,9 @@ A regular-simplex frame u₀, …, u_n ∈ ℝⁿ (unit vectors, ⟪u_i, u_j⟫ 
 C_i = {x : ⟪x - c, u_i⟫ = max_j ⟪x - c, u_j⟫}. For x, y ∈ C_i:
   n (|x - c|² + |y - c|²) + 2(n + 2) ⟪x - c, y - c⟫ ≥ 0,
 so |x - y|² ≤ (2n+2)/(n+2) · (|x - c|² + |y - c|²). Hence every set in a ball of radius² < (n+2)/(4(n+1)) splits
-(low_regime). Sharp for even n (the cone angle cos θ = -n/(n+2)); for odd n the sharp cone threshold is larger
-(cos θ = -√((n-1)/(n+3))), so (n+2)/(4(n+1)) is a valid but non-sharp low threshold there.
+(low_regime). Only sufficiency is formalised. Remark (not formalised): for even n this equals the central-cone threshold
+(cone angle cos θ = -n/(n+2)); for odd n the central-cone threshold is larger (cos θ = -√((n-1)/(n+3)), rows58's
+candidate, gated on its LOW.md review), so (n+2)/(4(n+1)) is valid but not the cone optimum there.
 Proof of the inequality: with ξ_j = ⟪x - c, u_j⟫, η_j = ⟪y - c, u_j⟫ (Σ ξ = Σ η = 0, tight frame
 Σ ξ_j η_j = (n+1)/n ⟪x - c, y - c⟫) and t = ξ_i + η_i:
   n(Σξ² + Ση²) + 2(n+2)Σξη = [n Σ(ξ+η)² - (n+1)t²] + (n+1)(ξ_i - η_i)² + 4 Σ_j (ξ_i - ξ_j)(η_i - η_j),

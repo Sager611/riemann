@@ -1,0 +1,4 @@
+{"N": 287, "band_edges": 5929, "T": 0.9199945652013386, "frame": "F2", "D": 5, "K": 6}
+{"kissat_rc": 20, "drat_trim": ["s VERIFIED"]}
+CERTIFIED: the band graph G[0.919994565, 1] of these 287 points of the endpoint body (frame F2, R^5) is not 6-colourable
+memcap: peak 212 MB, rc 0, 2546 s

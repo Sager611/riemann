@@ -1,0 +1,1 @@
+{"d": 4, "N": 12, "logged": 18320, "counts": {"colouring": 17969, "KP": 351}, "bad_justifications": 0, "cnf_clauses": 20964, "base_clauses": 2644, "cnf_tail_matches_log": true, "survivors": 0, "VERDICT": "OK"}

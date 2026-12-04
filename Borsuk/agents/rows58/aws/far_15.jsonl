@@ -1,0 +1,18 @@
+{"event": "level", "t": 0.82, "N": 39, "farE": 373, "sec": 0.6}
+{"event": "level", "t": 0.825, "N": 45, "farE": 492, "sec": 0.7}
+{"event": "level", "t": 0.83, "N": 45, "farE": 484, "sec": 0.7}
+{"event": "level", "t": 0.835, "N": 47, "farE": 514, "sec": 0.7}
+{"event": "level", "t": 0.84, "N": 51, "farE": 590, "sec": 0.8}
+{"event": "level", "t": 0.845, "N": 63, "farE": 881, "sec": 1.0}
+{"event": "level", "t": 0.85, "N": 91, "farE": 1803, "sec": 1.5}
+{"event": "level", "t": 0.855, "N": 100, "farE": 2135, "sec": 1.8}
+{"event": "level", "t": 0.86, "N": 108, "farE": 2423, "sec": 2.0}
+{"event": "level", "t": 0.865, "N": 135, "farE": 3616, "sec": 2.8}
+{"event": "level", "t": 0.87, "N": 148, "farE": 4171, "sec": 3.4}
+{"event": "level", "t": 0.875, "N": 172, "farE": 5302, "sec": 4.5}
+{"event": "level", "t": 0.88, "N": 205, "farE": 7129, "sec": 6.4}
+{"event": "level", "t": 0.885, "N": 253, "farE": 10156, "sec": 9.9}
+{"event": "level", "t": 0.89, "N": 410, "farE": 23897, "sec": 29.3}
+{"event": "level", "t": 0.895, "N": 680, "farE": 57868, "sec": 98.8}
+{"event": "level", "t": 0.9, "N": 1431, "farE": 215932, "sec": 664.0}
+{"event": "final", "N": 1500, "beta": 0.90001, "best_level": 0.9, "diam": 1.0, "rmax2": 0.333333333333, "sec": 754.8, "seedset": "tri+reu", "D": 5, "K": 6}

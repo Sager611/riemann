@@ -1,0 +1,3 @@
+R_SQ=3/10 $PY Borsuk/agents/rows58/cegar5b.py 0.8 0.005 1500 61 Borsuk/agents/rows58/aws/far_r3_10 5 6 tri 2000 30 > Borsuk/agents/rows58/aws/far_r3_10.log 2>&1
+R_SQ=59/200 $PY Borsuk/agents/rows58/cegar5b.py 0.8 0.005 1500 62 Borsuk/agents/rows58/aws/far_r59_200 5 6 tri 2000 30 > Borsuk/agents/rows58/aws/far_r59_200.log 2>&1
+BAND_D=5 $PY Borsuk/agents/rows58/band5.py 'EQ:1/3+F2' 0.93 3000 7 Borsuk/agents/rows58/aws/bandF2_0.93_7 20000 200 > Borsuk/agents/rows58/aws/bandF2_0.93_7.log 2>&1

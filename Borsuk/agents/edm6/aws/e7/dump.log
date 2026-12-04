@@ -1,0 +1,5 @@
+{"in": "/dev/null", "n": 4, "graphs": 0, "excluded_exactly": 0}
+{"stage": "kp", "kp_clauses": 1251250}
+{"stage": "defs", "vars": 175972, "clauses": 3161076, "sec": 7.6}
+{"stage": "all", "vars": 176168, "clauses": 15782846, "disjoint_cycle_clauses": 12620608, "sec": 52.4}
+{"dump": "aws/e7/kp16_final.cnf", "vars": 176168, "clauses": 15782846, "blocks": 283}

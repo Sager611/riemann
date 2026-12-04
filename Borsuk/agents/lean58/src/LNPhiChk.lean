@@ -33,9 +33,15 @@ def Aq (n : ℕ) (t : ℚ) : ℚ := ((n : ℚ) + 2 - 2 * t - n * t ^ 2) / ((n : 
 theorem Aq_cast (n : ℕ) (t : ℚ) : ((Aq n t : ℚ) : ℝ) = A n (t : ℝ) := by
   unfold Aq A; push_cast; ring
 
+/-- Integer square root by bits (structural recursion, kernel-reducible): the largest r < 2^k with r² ≤ m when
+started from r = 0. -/
+def isqrtAux (m : ℕ) : ℕ → ℕ → ℕ
+  | 0, r => r
+  | k + 1, r => if (r + 2 ^ k) * (r + 2 ^ k) ≤ m then isqrtAux m k (r + 2 ^ k) else isqrtAux m k r
+
 /-- An upper square root (correctness is checked at run time, not assumed). -/
 def sqrtUp (q : ℚ) : ℚ :=
-  if q ≤ 0 then 0 else ((Nat.sqrt (q.num.toNat * 4 ^ 30 / q.den) + 1 : ℕ) : ℚ) / 2 ^ 30
+  if q ≤ 0 then 0 else ((isqrtAux (q.num.toNat * 4 ^ 30 / q.den) 40 0 + 1 : ℕ) : ℚ) / 2 ^ 30
 
 /-- max over k = 1..m of min(k t1, (n - k) d1), and 0. -/
 def WIq (n : ℕ) (t1 d1 : ℚ) : ℕ → ℚ

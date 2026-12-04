@@ -1,0 +1,68 @@
+{"in": "/dev/null", "n": 5, "graphs": 0, "excluded_exactly": 0}
+{"stage": "base", "d": 5, "N": 19, "vars": 14995, "clauses": 57583, "s3_sets": 171, "sec": 0.1}
+{"iter": 200, "survivors": 0, "types": {"KP": 194, "A": 2, "D:two_disjoint_odd_cycles": 4}, "sec": 0.9}
+{"iter": 400, "survivors": 0, "types": {"KP": 392, "A": 2, "D:two_disjoint_odd_cycles": 6}, "sec": 1.4}
+{"iter": 600, "survivors": 0, "types": {"KP": 589, "A": 2, "D:two_disjoint_odd_cycles": 9}, "sec": 2.0}
+{"iter": 800, "survivors": 0, "types": {"KP": 779, "A": 5, "D:two_disjoint_odd_cycles": 15, "B": 1}, "sec": 3.0}
+{"iter": 1000, "survivors": 0, "types": {"KP": 979, "A": 5, "D:two_disjoint_odd_cycles": 15, "B": 1}, "sec": 3.5}
+{"iter": 1200, "survivors": 0, "types": {"KP": 1173, "A": 7, "D:two_disjoint_odd_cycles": 19, "B": 1}, "sec": 3.9}
+{"iter": 1400, "survivors": 0, "types": {"KP": 1365, "A": 11, "D:two_disjoint_odd_cycles": 23, "B": 1}, "sec": 4.9}
+{"iter": 1600, "survivors": 0, "types": {"KP": 1562, "A": 12, "D:two_disjoint_odd_cycles": 24, "B": 1, "C": 1}, "sec": 5.4}
+{"iter": 1800, "survivors": 0, "types": {"KP": 1754, "A": 15, "D:two_disjoint_odd_cycles": 27, "B": 1, "C": 1, "D:dense": 2}, "sec": 5.9}
+{"iter": 2000, "survivors": 0, "types": {"KP": 1951, "A": 18, "D:two_disjoint_odd_cycles": 27, "B": 1, "C": 1, "D:dense": 2}, "sec": 6.7}
+{"iter": 2200, "survivors": 0, "types": {"KP": 2136, "A": 24, "D:two_disjoint_odd_cycles": 35, "B": 1, "C": 1, "D:dense": 3}, "sec": 7.3}
+{"iter": 2400, "survivors": 0, "types": {"KP": 2336, "A": 24, "D:two_disjoint_odd_cycles": 35, "B": 1, "C": 1, "D:dense": 3}, "sec": 7.8}
+{"iter": 2600, "survivors": 0, "types": {"KP": 2534, "A": 24, "D:two_disjoint_odd_cycles": 35, "B": 1, "C": 1, "D:dense": 5}, "sec": 8.5}
+{"iter": 2800, "survivors": 0, "types": {"KP": 2720, "A": 28, "D:two_disjoint_odd_cycles": 44, "B": 1, "C": 1, "D:dense": 6}, "sec": 9.2}
+{"iter": 3000, "survivors": 0, "types": {"KP": 2914, "A": 32, "D:two_disjoint_odd_cycles": 45, "B": 1, "C": 1, "D:dense": 7}, "sec": 9.7}
+{"iter": 3200, "survivors": 0, "types": {"KP": 3101, "A": 32, "D:two_disjoint_odd_cycles": 56, "B": 1, "C": 1, "D:dense": 9}, "sec": 10.2}
+{"iter": 3400, "survivors": 0, "types": {"KP": 3280, "A": 41, "D:two_disjoint_odd_cycles": 65, "B": 1, "C": 1, "D:dense": 12}, "sec": 11.1}
+{"iter": 3600, "survivors": 0, "types": {"KP": 3438, "A": 59, "D:two_disjoint_odd_cycles": 85, "B": 1, "C": 2, "D:dense": 15}, "sec": 11.7}
+{"iter": 3800, "survivors": 0, "types": {"KP": 3620, "A": 62, "D:two_disjoint_odd_cycles": 100, "B": 1, "C": 2, "D:dense": 15}, "sec": 12.2}
+{"iter": 4000, "survivors": 29, "types": {"KP": 3770, "A": 68, "D:two_disjoint_odd_cycles": 115, "B": 1, "C": 2, "D:dense": 15}, "sec": 13.2}
+{"iter": 4200, "survivors": 68, "types": {"KP": 3858, "A": 78, "D:two_disjoint_odd_cycles": 172, "B": 6, "C": 2, "D:dense": 16}, "sec": 14.3}
+{"iter": 4400, "survivors": 110, "types": {"KP": 3951, "A": 90, "D:two_disjoint_odd_cycles": 220, "B": 7, "C": 2, "D:dense": 20}, "sec": 16.2}
+{"iter": 4600, "survivors": 136, "types": {"KP": 4076, "A": 103, "D:two_disjoint_odd_cycles": 254, "B": 8, "C": 2, "D:dense": 21}, "sec": 17.2}
+{"iter": 4800, "survivors": 220, "types": {"KP": 4176, "A": 104, "D:two_disjoint_odd_cycles": 267, "B": 10, "C": 2, "D:dense": 21}, "sec": 18.3}
+{"iter": 5000, "survivors": 220, "types": {"KP": 4347, "A": 114, "D:two_disjoint_odd_cycles": 284, "B": 12, "C": 2, "D:dense": 21}, "sec": 18.9}
+{"iter": 5600, "survivors": 549, "types": {"KP": 4519, "A": 137, "D:two_disjoint_odd_cycles": 356, "B": 14, "C": 2, "D:dense": 23}, "sec": 23.6}
+{"iter": 5800, "survivors": 665, "types": {"KP": 4569, "A": 142, "D:two_disjoint_odd_cycles": 382, "B": 15, "C": 2, "D:dense": 25}, "sec": 25.1}
+{"iter": 6800, "survivors": 1605, "types": {"KP": 4580, "A": 150, "D:two_disjoint_odd_cycles": 421, "B": 17, "C": 2, "D:dense": 25}, "sec": 35.2}
+{"iter": 7600, "survivors": 2315, "types": {"KP": 4636, "A": 154, "D:two_disjoint_odd_cycles": 448, "B": 20, "C": 2, "D:dense": 25}, "sec": 43.0}
+{"iter": 7800, "survivors": 2315, "types": {"KP": 4768, "A": 179, "D:two_disjoint_odd_cycles": 484, "B": 24, "C": 2, "D:dense": 28}, "sec": 43.7}
+{"iter": 8000, "survivors": 2411, "types": {"KP": 4820, "A": 190, "D:two_disjoint_odd_cycles": 523, "B": 25, "C": 2, "D:dense": 29}, "sec": 45.2}
+{"iter": 8200, "survivors": 2411, "types": {"KP": 4945, "A": 214, "D:two_disjoint_odd_cycles": 571, "B": 26, "C": 2, "D:dense": 31}, "sec": 45.8}
+{"iter": 8600, "survivors": 2559, "types": {"KP": 5078, "A": 232, "D:two_disjoint_odd_cycles": 656, "B": 30, "C": 2, "D:dense": 43}, "sec": 48.6}
+{"iter": 8800, "survivors": 2559, "types": {"KP": 5233, "A": 247, "D:two_disjoint_odd_cycles": 680, "B": 33, "C": 2, "D:dense": 46}, "sec": 49.2}
+{"iter": 9000, "survivors": 2664, "types": {"KP": 5289, "A": 252, "D:two_disjoint_odd_cycles": 709, "B": 36, "C": 2, "D:dense": 48}, "sec": 50.7}
+{"iter": 9400, "survivors": 2997, "types": {"KP": 5325, "A": 255, "D:two_disjoint_odd_cycles": 737, "B": 36, "C": 2, "D:dense": 48}, "sec": 54.5}
+{"iter": 9600, "survivors": 3015, "types": {"KP": 5422, "A": 276, "D:two_disjoint_odd_cycles": 794, "B": 37, "C": 2, "D:dense": 54}, "sec": 55.5}
+{"iter": 11600, "survivors": 4910, "types": {"KP": 5444, "A": 284, "D:two_disjoint_odd_cycles": 864, "B": 40, "C": 2, "D:dense": 56}, "sec": 76.5}
+{"iter": 17600, "survivors": 10705, "types": {"KP": 5518, "A": 311, "D:two_disjoint_odd_cycles": 962, "B": 46, "C": 2, "D:dense": 56}, "sec": 141.1}
+{"iter": 18000, "survivors": 10889, "types": {"KP": 5659, "A": 330, "D:two_disjoint_odd_cycles": 1012, "B": 46, "C": 2, "D:dense": 62}, "sec": 144.2}
+{"iter": 18200, "survivors": 10889, "types": {"KP": 5857, "A": 332, "D:two_disjoint_odd_cycles": 1012, "B": 46, "C": 2, "D:dense": 62}, "sec": 144.7}
+{"iter": 18400, "survivors": 10889, "types": {"KP": 6056, "A": 333, "D:two_disjoint_odd_cycles": 1012, "B": 46, "C": 2, "D:dense": 62}, "sec": 145.2}
+{"iter": 18600, "survivors": 10903, "types": {"KP": 6231, "A": 334, "D:two_disjoint_odd_cycles": 1021, "B": 47, "C": 2, "D:dense": 62}, "sec": 146.0}
+{"iter": 18800, "survivors": 10903, "types": {"KP": 6430, "A": 334, "D:two_disjoint_odd_cycles": 1022, "B": 47, "C": 2, "D:dense": 62}, "sec": 146.6}
+{"iter": 19000, "survivors": 10903, "types": {"KP": 6628, "A": 334, "D:two_disjoint_odd_cycles": 1024, "B": 47, "C": 2, "D:dense": 62}, "sec": 147.1}
+{"iter": 19200, "survivors": 10903, "types": {"KP": 6827, "A": 335, "D:two_disjoint_odd_cycles": 1024, "B": 47, "C": 2, "D:dense": 62}, "sec": 147.6}
+{"iter": 19400, "survivors": 10903, "types": {"KP": 7026, "A": 336, "D:two_disjoint_odd_cycles": 1024, "B": 47, "C": 2, "D:dense": 62}, "sec": 148.3}
+{"iter": 19600, "survivors": 10903, "types": {"KP": 7226, "A": 336, "D:two_disjoint_odd_cycles": 1024, "B": 47, "C": 2, "D:dense": 62}, "sec": 148.8}
+{"iter": 19800, "survivors": 10903, "types": {"KP": 7413, "A": 342, "D:two_disjoint_odd_cycles": 1028, "B": 47, "C": 2, "D:dense": 65}, "sec": 149.4}
+{"iter": 20000, "survivors": 10903, "types": {"KP": 7613, "A": 342, "D:two_disjoint_odd_cycles": 1028, "B": 47, "C": 2, "D:dense": 65}, "sec": 149.9}
+{"iter": 20200, "survivors": 10903, "types": {"KP": 7811, "A": 343, "D:two_disjoint_odd_cycles": 1029, "B": 47, "C": 2, "D:dense": 65}, "sec": 150.7}
+{"iter": 20400, "survivors": 10903, "types": {"KP": 7997, "A": 347, "D:two_disjoint_odd_cycles": 1039, "B": 47, "C": 2, "D:dense": 65}, "sec": 151.2}
+{"iter": 21400, "survivors": 11729, "types": {"KP": 8092, "A": 369, "D:two_disjoint_odd_cycles": 1090, "B": 49, "C": 3, "D:dense": 68}, "sec": 162.1}
+{"iter": 21600, "survivors": 11729, "types": {"KP": 8198, "A": 399, "D:two_disjoint_odd_cycles": 1141, "B": 52, "C": 3, "D:dense": 78}, "sec": 162.8}
+{"iter": 24400, "survivors": 14046, "types": {"KP": 8359, "A": 459, "D:two_disjoint_odd_cycles": 1372, "B": 71, "C": 3, "D:dense": 90}, "sec": 189.1}
+{"iter": 25600, "survivors": 15144, "types": {"KP": 8395, "A": 472, "D:two_disjoint_odd_cycles": 1422, "B": 73, "C": 3, "D:dense": 91}, "sec": 201.6}
+{"iter": 25800, "survivors": 15144, "types": {"KP": 8483, "A": 506, "D:two_disjoint_odd_cycles": 1480, "B": 76, "C": 3, "D:dense": 108}, "sec": 202.4}
+{"iter": 26000, "survivors": 15156, "types": {"KP": 8563, "A": 537, "D:two_disjoint_odd_cycles": 1552, "B": 77, "C": 4, "D:dense": 111}, "sec": 203.5}
+{"iter": 26200, "survivors": 15156, "types": {"KP": 8652, "A": 562, "D:two_disjoint_odd_cycles": 1625, "B": 86, "C": 4, "D:dense": 115}, "sec": 205.7}
+{"iter": 26400, "survivors": 15193, "types": {"KP": 8701, "A": 591, "D:two_disjoint_odd_cycles": 1693, "B": 97, "C": 4, "D:dense": 121}, "sec": 206.9}
+{"iter": 28200, "survivors": 16310, "types": {"KP": 8894, "A": 684, "D:two_disjoint_odd_cycles": 2042, "B": 113, "C": 4, "D:dense": 153}, "sec": 222.9}
+{"iter": 28400, "survivors": 16364, "types": {"KP": 8938, "A": 716, "D:two_disjoint_odd_cycles": 2107, "B": 115, "C": 4, "D:dense": 156}, "sec": 224.2}
+{"iter": 28600, "survivors": 16415, "types": {"KP": 8976, "A": 744, "D:two_disjoint_odd_cycles": 2183, "B": 118, "C": 5, "D:dense": 159}, "sec": 225.6}
+{"iter": 28800, "survivors": 16484, "types": {"KP": 9038, "A": 762, "D:two_disjoint_odd_cycles": 2231, "B": 119, "C": 5, "D:dense": 161}, "sec": 227.1}
+{"iter": 29600, "survivors": 17055, "types": {"KP": 9083, "A": 789, "D:two_disjoint_odd_cycles": 2371, "B": 126, "C": 5, "D:dense": 171}, "sec": 235.3}
+{"iter": 31800, "survivors": 18716, "types": {"KP": 9191, "A": 844, "D:two_disjoint_odd_cycles": 2710, "B": 151, "C": 7, "D:dense": 181}, "sec": 256.7}

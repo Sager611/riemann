@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-04 13:18
-Node: one owner per dimension (LEDGER § n = 4–8). n = 4: jointcap (coupled union bound; Open3 PLE parked after ple3, R101). n = 5: rows58 (Q10). n = 6: edm6 (Q11; Theorem U). n = 7: snap7 (Q12). n = 8: jung8 (Q9, K₈ straddling). Lean: lean58 (frame done, review pending; RegSplit next).
+UTC: 2026-12-04 15:38
+Node: one agent at a time until Wed 9 Dec (Adrian: Claude usage). Running: jointcap (n = 4 union bound; finishing the X★ certificate and review 3). LEDGER § n = 4–8 lists the owners to resume.
 Last round: R101 (ple3 DONE: Open3 PLE reduced, two exact barriers; Theorem U)
-Next: agents until 2026-12-06 10:00 UTC (watchdog code/agent_watchdog.py): jointcap, rows58, edm6, snap7, jung8, lean58 (ple3 and geo5 DONE, tabs closed; one slot free, kept empty because of machine load ≈ 19; the 16:13 review decides whether to refill it). AWS box borsuk-n8 (i-03164a5d4c8f11a42, computations only). Review every 4 h (todo reminder #2). Commits via .scratch/commit.sh.
+Next: after jointcap, resume ONE agent at a time from its session file: `pi --provider anthropic --model claude-opus-5-5 --thinking max --session <file>`. Queue: snap7 (SNAP(n) review, chain) → rows58 (n = 5 barrier certificates) → lean58 (fidelity reviews) → edm6 → jung8. One owner per dimension resumes after Wed 9 Dec. Watchdog DEADLINE 2026-12-09 10:00 UTC. AWS box borsuk-n8: keep while jobs run; fetch with aws_fetch.sh <agent>, then terminate. Review every 4 h (todo reminder #2).
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -105,3 +105,8 @@ Next: agents until 2026-12-06 10:00 UTC (watchdog code/agent_watchdog.py): joint
   - TREE: Q6 and Q4 parked.
 - 2026-12-04 12:35 geo5 DONE; tab closed. Its SEP barriers went to NOGO and LEDGER (R100). R100 integrates LOW.md (proved), R8 (proved; the "possible disproof region" near the regular 8-simplex is withdrawn) and lean58's frame (review pending).
 - 2026-12-04 13:18 ple3 DONE; tab closed. Integrated in R101: Lemma TF, Lemma U + R0, exact barriers B1 and DRAT, PLE parked with a trigger. Theorem U (edm6) added to NOGO and LEDGER. The slot stays empty for now (load ≈ 19); the 16:13 review decides.
+- 2026-12-04 15:38 Adrian: short on Claude usage until Wed 9 Dec, so stop all subagents and use one at a time.
+  - Interrupted (Escape) and closed rows58, edm6, snap7, jung8 and lean58. Killed their local orphan jobs: lean58's LNKPilot5 kernel pilot; rows58's far_check5/drat-trim on far090, to rerun.
+  - Their AWS jobs stay running for when they resume (rows58 cegar5b/band5, snap7 cegar8, edm6 RV₆).
+  - jointcap continues alone and finishes its current step.
+  - Session files (~/.pi/agent/sessions/--Users-adriansager-playground-riemann--/): snap7 2026-12-04T12-17-02-380Z_01a240fc-8bab-707c-a1b1-706522b81474.jsonl; rows58 2026-12-04T11-40-26-154Z_01a240db-08a9-76d6-85c1-44f432b63c57.jsonl; lean58 2026-12-04T11-40-29-374Z_01a240db-153e-73b3-ad13-b24d5dfc7f04.jsonl; edm6 2026-12-04T12-16-59-560Z_01a240fc-80a7-7154-a7af-e18f3b12fd33.jsonl; jung8 2026-12-04T11-40-25-200Z_01a240db-04ef-7031-bccb-7db7ccd8ac81.jsonl.

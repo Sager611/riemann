@@ -22,3 +22,4 @@ if ok:
     assert all(col[i] != col[j] for i, j in E) and all(col[v] == v for v in range(8))
     json.dump({str(k): v for k, v in sorted(col.items())}, open(sys.argv[1].replace('.json', '_col.json'), 'w'))
 print(json.dumps(out))
+sys.exit(0 if ok else 1)

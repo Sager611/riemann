@@ -1,0 +1,5 @@
+{"rounded_sec": 0.0, "ranks": [0, 56, 56]}
+{"exact_blocks_sec": 3.2}
+{"K_sec": 3.5, "K_nnz": 14400}
+{"R_sec": 3.8}
+{"kappa": "1/1000", "ZW_psd": true, "fail_at": null, "fail_val": "None", "sec": 6.1}

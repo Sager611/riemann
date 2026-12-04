@@ -1,0 +1,1 @@
+{"d": 4, "N": 16, "logged": 3825, "counts": {"KP": 1354, "D:dense": 273, "D:two_disjoint_odd_cycles": 1240, "A": 673, "survivor": 283, "C": 2}, "bad_justifications": 0, "cnf_clauses": 13949, "base_clauses": 10124, "cnf_tail_matches_log": true, "survivors": 283, "VERDICT": "OK"}

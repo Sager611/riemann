@@ -1,0 +1,27 @@
+2/2 succeeded
+
+=== Task 1: reviewer ===
+VERDICT: GAPS
+
+1. **Blocking — both certificate hypotheses are false at the stated thresholds.** In each \(n=5,\ldots,8\), take a unit equilateral triangle centered at \(o=0\), so \(r=1/3\ge r_0\). Repeat vertices to obtain the required \(n+1\) or \(n\) entries, dividing each vertex’s weight \(1/3\) positively among its copies. Choose orthogonal unit vectors \(v,\nu\) perpendicular to the triangle’s plane. The points \(x_\pm=\pm v/2\) satisfy \(\|x_\pm\|^2=1/4\le r\), and their squared distance to **every** contact is \(1/4+1/3=7/12\). Thus both belong to every `contactCell`, yet their distance is exactly 1. Both have height zero, so for \(C\ge0\) they also belong to `capBody`; for \(C<0\) they belong to every `cylBody`. This refutes `CapCylN` for **every** \(C\). The implications into `RuleOn` remain valid but unusable. **Fix:** restrict to actual `ContactRep` configurations, which exclude repetitions by affine independence, then retest; that change alone is not a proof. Empty cells, unbounded diameter junk, negative \(r\), and \(n=0\) are not the issue.
+
+2. **Minor — finite graph wording needs a diameter bound.** `splits_finset_iff` gives proper coloring of the graph with edges at distances **≥1**, not exactly 1. These graphs agree when `diam F ≤ 1`; without that bound, \(n+2\) collinear points spaced two units apart distinguish them. Qualify the summary. Both disproof forms are faithful.
+
+3. **Minor — finite uniform margin is sufficient, not claimed necessary.** `RowFinOn` requires one \(\eta>0\) across the row. `RowOn` asks only for a split of each individual compact set. Even `diam F = 1` suffices for the finite test: augment finite samples by a diametral pair of \(K\) and the witnessing contacts; no smaller representation can arise inside a subset of \(K\). Retain the one-way arrow.
+
+4. **Minor — distinguish cone sufficiency from sharpness.** All listed thresholds and row tops are correct. `low_regime` states sufficiency only; its conclusion names neither the cones nor an extremizer. Label the even sharpness and improved odd threshold as separate geometric facts unless accompanied by extremal cone statements.
+
+5. **Minor — no change needed to the core equivalences.** The cover parses as `(K ⊆ ⋃ i, A i) ∧ …`; traces are bounded subsets of \(K\). Assigning each point to its first covering index makes the cover disjoint without increasing diameters. The compact-unit reduction, contact normal form and Jung equality conclusion match their descriptions. Minimality excludes exactly smaller supports for the same ball. Every listed row is inhabited: the vertices of a unit regular \((m-1)\)-simplex embedded in \(\mathbb R^n\) attain `rowTop m`, and their center requires all \(m\) vertices by uniqueness of barycentric coordinates. Thus the core iff is not an empty-row artifact.
+
+=== Task 2: reviewer ===
+VERDICT: FAITHFUL
+
+1. **Minor — distinguish the cover from its construction.** `RegSplit` states Theorem B for compact sets in the form the frame requires. `Splits` and `BorsukN` measure the diameter of `A i ∩ K`; these intersections cover exactly `K`. `RegSplit` does not itself name Voronoi cells or assert disjointness. The nearest-vertex estimate is `cell_sq`, applied after relabeling. Assigning ties to the least nearest index gives a partition without increasing any diameter; each simplex vertex remains in its own part. The bounded version follows by applying the compact version to the closure, which retains the vertices and diameter, then restricting back to `K`.
+
+2. **Reduction — no gap.** `InP.ball` expresses all unit-ball constraints. The omitted circumball inequality `∑ λᵢ² ≤ 1` follows from `ball` at a negative coordinate, or from nonnegativity and `∑ λᵢ = 1`. `step0` gives margin 2 in the scaled inequality. In the negative-coordinate case, `exists_dec` supplies the same `Dom` used by `phi_bound`; retaining `W,W′` as variables bounds the actual transport term. With `η = 1/1000`, `two_point`, `thmA`, and `cell_sq` give `dist² ≤ 1 − 1/(2000(n+1))`. This uniform margin proves strict diameter, not merely strict distance for each pair.
+
+3. **Vacuity — none.** For each claimed dimension, `t = δ = W = 1/4` satisfies `Dom`: take `k = 1` in `WI`; `A(n,1/4) − 1/2 = (7n/16 + 1)/(n+1) > 7/16` suffices for `W1`. For `RegSplit`, the finite set of vertices `eᵢ/√2` in their affine hyperplane, isometric to `ℝⁿ`, is a compact diameter-one witness.
+
+4. **Checker and trust — correctly disclosed.** Every split covers its parent, including the midpoint; an unresolved depth-zero leaf fails. The lower-endpoint sign checks restrict acceptance, not domain coverage. `WIq` includes zero and every admissible `k`. An underestimated `sqrtUp` cannot tighten the bound: `Whq` checks the square and sign, otherwise falling back to `WIq`. `phi_bound` proves soundness under standard axioms. The logs show exactly one additional compiler-trusted `native_decide` result per dimension, three total—not three kernel-replayed computations.
+
+5. **Minor — frame review scope.** The displayed frame theorem consumes exactly `RegSplit n`. `RowsB` and `RowOn` are not defined inline, so their internal semantics remain an R1 dependency, not a gap in Theorem B. The instantiated results cover only `n = 5, 6, 7`; none claims a positive margin at `n = 8`.

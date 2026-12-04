@@ -15,3 +15,6 @@
 {"event": "level", "t": 0.885, "N": 559, "farE": 41041, "sec": 167.5}
 {"event": "level", "t": 0.8875, "N": 634, "farE": 50337, "sec": 222.2}
 {"event": "level", "t": 0.89, "N": 735, "farE": 63055, "sec": 319.2}
+{"event": "level", "t": 0.8925, "N": 964, "farE": 100390, "sec": 577.7}
+{"event": "level", "t": 0.895, "N": 1359, "farE": 179964, "sec": 1332.8}
+{"event": "final", "r": 0.375, "seed": "simp4", "N": 1500, "beta": 0.895083, "diam": 1.0, "rmax": 0.375, "sec": 2033.5}

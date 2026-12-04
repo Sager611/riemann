@@ -1,0 +1,16 @@
+{"event": "level", "t": 0.86, "N": 48, "farE": 668, "sec": 2.2}
+{"event": "level", "t": 0.8625, "N": 51, "farE": 722, "sec": 2.3}
+{"event": "level", "t": 0.865, "N": 55, "farE": 853, "sec": 2.5}
+{"event": "level", "t": 0.8675, "N": 55, "farE": 848, "sec": 2.5}
+{"event": "level", "t": 0.87, "N": 65, "farE": 1121, "sec": 3.0}
+{"event": "level", "t": 0.8725, "N": 79, "farE": 1605, "sec": 3.8}
+{"event": "level", "t": 0.875, "N": 136, "farE": 4077, "sec": 8.5}
+{"event": "level", "t": 0.8775, "N": 203, "farE": 8065, "sec": 16.9}
+{"event": "level", "t": 0.88, "N": 233, "farE": 10101, "sec": 22.0}
+{"event": "level", "t": 0.8825, "N": 311, "farE": 16768, "sec": 38.8}
+{"event": "level", "t": 0.885, "N": 501, "farE": 35838, "sec": 104.4}
+{"event": "level", "t": 0.8875, "N": 549, "farE": 41195, "sec": 127.6}
+{"event": "level", "t": 0.89, "N": 690, "farE": 58725, "sec": 211.6}
+{"event": "level", "t": 0.8925, "N": 940, "farE": 98198, "sec": 423.0}
+{"event": "level", "t": 0.895, "N": 1160, "farE": 137661, "sec": 734.8}
+{"event": "level", "t": 0.8975, "N": 1645, "farE": 247978, "sec": 1724.6}

@@ -1,0 +1,6 @@
+{"check1_param": "ok", "rankA": 61, "r": 59, "sec": 0.0}
+{"check2_signs": "ok", "nonedges": 59, "lam_pos": 0, "terms": {"ZY": 3, "ZS": 76, "ZA": 71}, "Zf_terms": 491}
+{"block": "S", "sec": 2.0}
+{"block": "A", "sec": 3.7}
+{"nonedges_sec": 4.6}
+{"check3_selftest_trace_formulas": true, "check4_minusM_minus_kappa_PSD": true, "fail_at": null, "kappa": "7/5000", "VERDICT": "CERTIFIED: no realisation", "sec": 6.9}

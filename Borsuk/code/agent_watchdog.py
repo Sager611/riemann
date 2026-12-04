@@ -15,7 +15,7 @@ import time
 
 ROOT = "/Users/adriansager/playground/riemann"
 L = ROOT + "/Borsuk/.scratch"
-DEADLINE = datetime.datetime(2026, 12, 6, 10, 0, tzinfo=datetime.timezone.utc)
+DEADLINE = datetime.datetime(2026, 12, 9, 10, 0, tzinfo=datetime.timezone.utc)
 SESS = "/Users/adriansager/.pi/agent/sessions/--Users-adriansager-playground-riemann--/"
 PI = ("cd /Users/adriansager/playground/riemann && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "
       "MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 taskpolicy -b nice -n 19 "
@@ -26,7 +26,7 @@ NUDGE = ("continue (orchestrator watchdog): resume your Borsuk node from your ST
 NUDGE_BLOCKED = ("orchestrator watchdog: your STATUS.md says BLOCKED. Change route if any route remains (falsify, "
                  "smaller sub-claim, other method); if only Adrian can decide, write the exact question under a line "
                  "'QUESTION FOR ADRIAN:' in STATUS.md and stop.")
-WRAP = ("orchestrator: the agent window ends in 30 min (2026-12-06 10:00 UTC). Wrap up: finish the current "
+WRAP = ("orchestrator: the agent window ends in 30 min (2026-12-09 10:00 UTC). Wrap up: finish the current "
         "step, write all results to files, and set the first line of STATUS.md to DONE with the final summary.")
 INTERVAL = 300
 AUTH = re.compile(r"invalid_grant|OAuth refresh failed|Refresh token expired")

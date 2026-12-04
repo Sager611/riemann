@@ -1,0 +1,1 @@
+bash Borsuk/agents/edm6/code/aws_e10.sh

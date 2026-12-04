@@ -1,0 +1,78 @@
+# #print axioms of the main lean58 theorems (Lean v4.35.0-rc2, Mathlib 065356127b), from Borsuk/.scratch/lean58/build/*.log
+# rebuild: bash Borsuk/agents/lean58/rebuild_all.sh (repo root); native_decide runs: bb5, bb6, bb7 (LNPhiCert), bbo8 (LNB8Phi)
+LNBasic.lean (errors: 0)
+  Borsuk58.borsukN_iff_unit: [propext, Classical.choice, Quot.sound]
+  Borsuk58.exists_minBall: [propext, Classical.choice, Quot.sound]
+  Borsuk58.centerInHull: [propext, Classical.choice, Quot.sound]
+  Borsuk58.contact_normal_form: [propext, Classical.choice, Quot.sound]
+  Borsuk58.jung: [propext, Classical.choice, Quot.sound]
+  Borsuk58.jung_eq: [propext, Classical.choice, Quot.sound]
+LNRows.lean (errors: 0)
+  Borsuk58.borsukN_iff_rows_of_low: [propext, Classical.choice, Quot.sound]
+  Borsuk58.borsukN_iff_rowsB_of_low: [propext, Classical.choice, Quot.sound]
+  Borsuk58.rowOn_of_fin: [propext, Classical.choice, Quot.sound]
+  Borsuk58.ruleOn_of_fin: [propext, Classical.choice, Quot.sound]
+  Borsuk58.splits_finset_iff: [propext, Classical.choice, Quot.sound]
+  Borsuk58.not_borsukN_of_finset: [propext, Classical.choice, Quot.sound]
+  Borsuk58.rule_of_contactCell: [propext, Classical.choice, Quot.sound]
+  Borsuk58.rule_of_capCyl: [propext, Classical.choice, Quot.sound]
+LNCone.lean (errors: 0)
+  Borsuk58.Cone.exists_frame: [propext, Classical.choice, Quot.sound]
+  Borsuk58.Cone.cone_ineq: [propext, Classical.choice, Quot.sound]
+  Borsuk58.Cone.low_regime: [propext, Classical.choice, Quot.sound]
+LNMain.lean (errors: 0)
+  Borsuk58.borsukN_iff_rows: [propext, Classical.choice, Quot.sound]
+  Borsuk58.borsukN_iff_rowsB: [propext, Classical.choice, Quot.sound]
+  Borsuk58.borsuk5_iff_rows: [propext, Classical.choice, Quot.sound]
+  Borsuk58.borsuk6_iff_rows: [propext, Classical.choice, Quot.sound]
+  Borsuk58.borsuk7_iff_rows: [propext, Classical.choice, Quot.sound]
+  Borsuk58.borsuk8_iff_rows: [propext, Classical.choice, Quot.sound]
+LNThmA.lean (errors: 0)
+  Borsuk58.ThmA.step0: [propext, Classical.choice, Quot.sound]
+  Borsuk58.ThmA.exists_dec: [propext, Classical.choice, Quot.sound]
+  Borsuk58.ThmA.two_point: [propext, Classical.choice, Quot.sound]
+  Borsuk58.ThmA.thmA: [propext, Classical.choice, Quot.sound]
+LNPhiChk.lean (errors: 0)
+  Borsuk58.ThmA.phi_bound: [propext, Classical.choice, Quot.sound]
+LNPhiCert.lean (errors: 0)
+  Borsuk58.ThmA.phi5: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bb5._native.native_decide.ax_1_1]
+  Borsuk58.ThmA.phi6: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bb6._native.native_decide.ax_1_1]
+  Borsuk58.ThmA.phi7: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bb7._native.native_decide.ax_1_1]
+LNThmB.lean (errors: 0)
+  Borsuk58.Reg.regSplit_of_phi: [propext, Classical.choice, Quot.sound]
+  Borsuk58.Reg.reg5: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bb5._native.native_decide.ax_1_1]
+  Borsuk58.Reg.reg6: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bb6._native.native_decide.ax_1_1]
+  Borsuk58.Reg.reg7: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bb7._native.native_decide.ax_1_1]
+  Borsuk58.borsuk5_iff_rowsB: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bb5._native.native_decide.ax_1_1]
+  Borsuk58.borsuk6_iff_rowsB: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bb6._native.native_decide.ax_1_1]
+  Borsuk58.borsuk7_iff_rowsB: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bb7._native.native_decide.ax_1_1]
+LNB8Phi.lean (errors: 0)
+  Borsuk58.ThmA.phi8_local: [propext, Classical.choice, Quot.sound]
+  Borsuk58.ThmA.phi8_nonpos: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bbo8._native.native_decide.ax_1_1]
+  Borsuk58.ThmA.phi8_star: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bbo8._native.native_decide.ax_1_1]
+LNB8A.lean (errors: 0)
+  Borsuk58.ThmA.thmA8: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bbo8._native.native_decide.ax_1_1]
+LNBary.lean (errors: 0)
+  Borsuk58.Bary.dist_pt: [propext, Classical.choice, Quot.sound]
+  Borsuk58.Bary.exists_pt: [propext, Classical.choice, Quot.sound]
+  Borsuk58.Bary.pt_inj: [propext, Classical.choice, Quot.sound]
+  Borsuk58.Bary.cell_coords: [propext, Classical.choice, Quot.sound]
+  Borsuk58.Bary.inP_swap: [propext, Classical.choice, Quot.sound]
+LNB8G1.lean (errors: 0)
+  Borsuk58.B8.thmA8_geo: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bbo8._native.native_decide.ax_1_1]
+  Borsuk58.B8.dist_X: [propext, Classical.choice, Quot.sound]
+  Borsuk58.B8.X_mem_cell: [propext, Classical.choice, Quot.sound]
+LNB8G2.lean (errors: 0)
+  Borsuk58.B8.local_coords: [propext, Classical.choice, Quot.sound]
+  Borsuk58.B8.lemmaB_unif: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bbo8._native.native_decide.ax_1_1]
+LNB8G3.lean (errors: 0)
+  Borsuk58.B8.reg8: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bbo8._native.native_decide.ax_1_1]
+  Borsuk58.borsuk8_iff_rowsB: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bbo8._native.native_decide.ax_1_1]
+LNLowOdd.lean (errors: 0)
+  Borsuk58.LowOdd.copos: [propext, Classical.choice, Quot.sound]
+LNLowSharp.lean (errors: 0)
+  Borsuk58.LowOdd.low_regime_c: [propext, Classical.choice, Quot.sound]
+  Borsuk58.LowOdd.low5_sharp: [propext, Classical.choice, Quot.sound]
+  Borsuk58.LowOdd.low7_sharp: [propext, Classical.choice, Quot.sound]
+  Borsuk58.borsuk5_iff_rowsB_sharp: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bb5._native.native_decide.ax_1_1]
+  Borsuk58.borsuk7_iff_rowsB_sharp: [propext, Classical.choice, Quot.sound, Borsuk58.ThmA.bb7._native.native_decide.ax_1_1]

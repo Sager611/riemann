@@ -1,0 +1,5 @@
+exact admissibility: True [] unit pairs: 21
+N = 546, far edges 38666, T2 = 5359380331285614119845173/7000000000000000000000000 ~ 0.765625762, T ~ 0.875000435
+8-core: 546 vertices
+kissat UNSAT (0.1s), drat-trim VERIFIED=True (1.4s), clauses 309874
+wrote Borsuk/agents/snap7/aws/cert_row7_08750_sb.json

@@ -1,0 +1,11 @@
+VERDICT: GAPS
+
+1. **Pass — `copos` is nonvacuous at the claimed constants.** The ratio \(kl/((k+1)(l+1))\) is nondecreasing in each variable. At fixed sum \(s\), it equals \(kl/(kl+s+1)\), so a balanced split maximizes it. Taking \(s=n\) gives \(c_n=n/(n+2)\) for even \(n\), and \(c_n=\sqrt{(n-1)/(n+3)}\) for odd \(n\). The maximizing splits \((2,3)\) and \((3,4)\) give \(c_5^2=1/2\) and \(c_7^2=3/5\), exactly as in `cond5` and `cond7`.
+
+2. **Pass — the cone coordinates preserve the angle.** For \(\xi_j=\langle x-c₀,u_j\rangle\), the frame Gram matrix gives \(\sum\xi_j=0\) and \(\sum\xi_j\eta_j=((n+1)/n)\langle x-c₀,y-c₀\rangle\). `i.succAbove` enumerates precisely the indices other than \(i\); all differences are nonnegative exactly on cone \(i\). `sum_mul_eq_Qf` thus introduces no sign or scale error. Applying `cone_ineq_c` to separately normalized nonzero displacements recovers LR’s product-of-norms inequality.
+
+3. **Pass — both squared-radius cutoffs improve.** Substitution gives \((2-\sqrt2)/2>7/24>1/4\) and \((5-\sqrt{15})/4>9/32>1/4\); the strict improvements follow from \(17^2>12^2\cdot2\) and \(31^2>8^2\cdot15\), respectively.
+
+4. **Pass — row endpoints and trust dependencies match.** Both lists start at their respective \(r₀\), inclusive. Every upper endpoint is \((m-1)/(2m)\), included except for \(5/12\) at \(n=5,m=6\) and \(7/16\) at \(n=7,m=8\). Only the row equivalences add the respective reviewed native certificate.
+
+5. **Scope gap only — no error in the low-regime reduction.** The brief discloses sufficiency; the Lean docstrings say “sharp” without distinguishing *using* the optimal constant from *proving* optimality. `LowRegime` states existence of a cover, not the explicit per-cone diameter margin (derivable from `cone_ineq_c`). No displayed theorem proves attainment, classifies equality, or exhibits failure of the fixed fan at \(r₀\). **Fix:** label these results “sufficiency at the sharp constant”; add extremizer and endpoint-witness theorems only if claiming full LR and fixed-fan sharpness.

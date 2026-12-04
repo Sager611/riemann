@@ -1,0 +1,1 @@
+cd ~/riemann && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; cat Borsuk/agents/rows58/aws_jobs/far3.txt | xargs -P 3 -I{} bash -c '{}'; echo ALLDONE
