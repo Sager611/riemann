@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-04 11:42
-Node: all five dimensions (LEDGER § n = 4–8). n = 4: ple3 (PLE across Open3), jointcap (coupled balanced union bound, all rows), geo5 (Open5 realisability of minimal inconsistent list-colour systems). n = 5–8: rows58 (proof frame and open windows, paper), lean58 (Lean frame BorsukN n ⟺ rows), jung8 (n = 8 near-Jung row: counterexample or margin).
-Last round: R098 (objective restated for all five dimensions; allocation 3 : 3)
-Next: agents until 2026-12-06 10:00 UTC (watchdog code/agent_watchdog.py): ple3, jointcap, geo5, jung8, rows58, lean58. AWS box borsuk-n8 (i-03164a5d4c8f11a42, on-demand c7a.16xlarge, computations only). Review every 4 h (todo reminder #2; PROMPT now asks for allocation across all five dimensions). Commits via .scratch/commit.sh.
+UTC: 2026-12-04 12:19
+Node: one owner per dimension (LEDGER § n = 4–8; R099). n = 4: ple3 (PLE on Open3), jointcap (coupled union bound). n = 5: rows58 (Q10, three-contact endpoint; LOW.md first). n = 6: edm6 (Q11, rank-6 realisation of 8-critical graphs). n = 7: snap7 (Q12, SNAP(7) chain). n = 8: jung8 (Q9, R8 review, then K₈ straddling). n = 5–8 Lean: lean58 (proved inputs only).
+Last round: R099 (one owner per dimension; review 2026-12-04_1212)
+Next: agents until 2026-12-06 10:00 UTC (watchdog code/agent_watchdog.py): ple3, jointcap, rows58, edm6, snap7, jung8, lean58 (geo5 wrapping up; close its tab when DONE). AWS box borsuk-n8 (i-03164a5d4c8f11a42, computations only). Review every 4 h (todo reminder #2). Commits via .scratch/commit.sh.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -99,3 +99,7 @@ Next: agents until 2026-12-06 10:00 UTC (watchdog code/agent_watchdog.py): ple3,
 - 2026-12-04 08:14 Review reviews/2026-12-04_0813.md: Borsuk: No new decision since the 04:14 review. R097 leaves Open3, Open4 and Open5 unresolved; keep Orca agents stopped pending Adrian’s go-ahead.
 - 2026-12-04 10:02 Adrian ("i don't see any agent running"): agents restarted on the three agent-ready deliverables of review 2026-12-04_0013 (ple3, jointcap, geo5); new window until 2026-12-06 10:00 UTC (watchdog DEADLINE updated); AWS compute box relaunched (tools only, no portfolio).
 - 2026-12-04 11:42 Adrian: not enough focus on all n. The instructions were rewritten so that n = 5–8 are full objectives (BRIEF, COMMON, PROMPT, TREE, LEDGER sections for each n, dims). This supersedes "n = 4 primary; n = 8 capped" (2 Dec) and "n = 5–8 hedges parked" (2 Dec 18:41). New nodes Q8 and Q9; agents jung8, rows58 and lean58 launched; allocation 3 (n = 4) : 3 (n = 5–8) (R098).
+- 2026-12-04 12:19 Review reviews/2026-12-04_1212.md adopted (R099).
+  - One owner per dimension: rows58 → n = 5 (Q10), edm6 → n = 6 (Q11, new; geo5 wraps up), snap7 → n = 7 (Q12, new), jung8 → R8 review then K₈ straddling (Q9). ple3 and jointcap stay on n = 4; lean58 is gated on proved inputs.
+  - COMMON: parking needs no proof; sampled colourings are not evidence. BRIEF: rank by the obligation removed; one distinct attack per dimension.
+  - TREE: Q6 and Q4 parked.

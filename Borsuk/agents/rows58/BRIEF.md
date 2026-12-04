@@ -29,3 +29,12 @@ For each n = 5, 6, 7, 8:
 - Get fresh reviewer verdicts; use exact or interval certificates.
 - AWS via Borsuk/.scratch/aws_run.sh (≤ 12 processes, computations only).
 - Window: until 2026-12-06 10:00 UTC.
+
+## Refocus (review 2026-12-04_1212): n = 5 owner
+1. Finish P-LOW (LOW.md, reviewer verdict); lean58 needs r₀(n).
+2. Drop P-TOP and P-UB. Near Jung every n splits qualitatively by compactness (agents/jung8/R8.md).
+3. **Node: n = 5, three-contact endpoint r = 1/3** (contacts a unit equilateral triangle).
+   - Use the equilateral contact plane to seek a 6-colouring rule with a uniform margin T < 1 for all such sets, proved or certified.
+   - Then test its stability off the endpoint (r < 1/3).
+   - Falsify first: adversarial exact sets that lower the margin. The n = 4 analogue is T* ≥ 0.9028 for 5 parts (agents/cex4).
+- **Decision:** a uniform margin at r = 1/3 that survives to r < 1/3 opens a proof route for n = 5's three-contact row; a certified margin ceiling ≥ the rule's threshold is an exact barrier.

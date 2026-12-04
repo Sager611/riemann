@@ -1,0 +1,1 @@
+bash Borsuk/agents/ple3/geo_scan.sh 0.05

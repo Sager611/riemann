@@ -1,0 +1,6 @@
+/Users/adriansager/playground/riemann/Borsuk/agents/geo5/sdp_bound.py:41: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=solver, verbose=verbose)
+r 0.3702 max sdp t 0.001973 lam [0.2204 0.1049 0.1555 0.2596 0.2596]
+r 0.3680 max sdp t 0.001505 lam [0.2092 0.1067 0.1561 0.264  0.264 ]
+r 0.3650 max sdp t 0.000853 lam [0.2005 0.105  0.1545 0.27   0.27  ]
+memcap: peak 88 MB, rc 143, 1506 s

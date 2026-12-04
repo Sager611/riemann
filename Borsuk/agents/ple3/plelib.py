@@ -31,7 +31,7 @@ class Setup:
         self.vor = np.argmin(d, 1); self.vor[:3] = [0, 1, 2]
         self.closed[:3] = np.eye(3, dtype=bool)
         self.patch = self.bn ** 2 > beta ** 2; self.patch[:3] = False
-        D2 = ((Z[:, None] - Z[None]) ** 2).sum(-1); self.D2 = D2
+        sq = (Z * Z).sum(1); D2 = sq[:, None] + sq[None, :] - 2.0 * (Z @ Z.T); np.maximum(D2, 0, out=D2); self.D2 = D2
         self.far = D2 >= T2 - 1e-12; np.fill_diagonal(self.far, False)
         self.diam2 = D2.max()
         ext = ~self.patch

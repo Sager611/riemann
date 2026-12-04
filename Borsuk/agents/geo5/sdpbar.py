@@ -40,19 +40,26 @@ def sdp(lam, r, mu, want_G=False):
     return float(t.value), G.value
 
 
-def f(p):
-    lam = np.abs(p[:5]); lam = lam / lam.sum(); r = 0.3 + 0.075 / (1 + np.exp(-p[5]))
-    return -sdp(lam, r, MU)[0]
-
-
-lam0 = np.array([0.199, 0.123, 0.157, 0.261, 0.26]); r0 = 0.3696
-best = minimize(f, np.r_[lam0, np.log((r0 - 0.3) / (0.375 - r0))], method='Nelder-Mead', options={'maxiter': 400, 'xatol': 1e-5, 'fatol': 1e-7})
-p = best.x; lam = np.abs(p[:5]); lam /= lam.sum(); r = 0.3 + 0.075 / (1 + np.exp(-p[5]))
+import os
+RFIX = float(os.environ['SB_R']) if 'SB_R' in os.environ else None
+lam0 = np.array([float(x) for x in os.environ.get('SB_LAM', '0.199,0.123,0.157,0.261,0.26').split(',')])
+if RFIX is None:
+    def f(p):
+        lam = np.abs(p[:5]); lam = lam / lam.sum(); r = 0.3 + 0.075 / (1 + np.exp(-p[5]))
+        return -sdp(lam, r, MU)[0]
+    r0 = 0.3696
+    best = minimize(f, np.r_[lam0, np.log((r0 - 0.3) / (0.375 - r0))], method='Nelder-Mead', options={'maxiter': 400, 'xatol': 1e-5, 'fatol': 1e-7})
+    p = best.x; lam = np.abs(p[:5]); lam /= lam.sum(); r = 0.3 + 0.075 / (1 + np.exp(-p[5]))
+else:
+    def f(p):
+        lam = np.exp(p); lam = lam / lam.sum(); return -sdp(lam, RFIX, MU)[0]
+    best = minimize(f, np.log(lam0), method='Nelder-Mead', options={'maxiter': 300, 'xatol': 1e-6, 'fatol': 1e-8})
+    lam = np.exp(best.x); lam /= lam.sum(); r = RFIX
 tbest, G = sdp(lam, r, MU)
 print('SDP max t (margins mu=%g): %.6f at lam %s r %.6f' % (MU, tbest, np.round(lam, 4), r), flush=True)
 assert tbest > 0, 'no SDP-feasible point'
 # embedding
-w, V = np.linalg.eigh(G); keep = w > 1e-9 * w.max(); X = V[:, keep] * np.sqrt(w[keep]); d = int(keep.sum())
+w, V = np.linalg.eigh(G); keep = w > 1e-5 * w.max(); X = V[:, keep] * np.sqrt(w[keep]); d = int(keep.sum())
 print('rank', d, 'eigenvalues', np.round(w[keep], 6))
 # rotate so that the contacts span the first 4 coordinates
 Qc, _ = np.linalg.qr(X[:5].T)          # d x 5, but contacts span 4 dims: use SVD instead
@@ -73,9 +80,9 @@ def rat_unit(v, den=2 ** 24):
     return [-x for x in u] if flip else u
 
 
-rho = Fr(int(round(np.sqrt(r) * 2 ** 24)), 2 ** 24)
+rho = Fr(int(round(np.sqrt(r) * 2 ** 30)), 2 ** 30)
 C = [[rho * x for x in rat_unit(Y[a, :4])] + [Fr(0)] * (d - 4) for a in range(5)]
-P = [[Fr(int(round(Y[i, j] * 2 ** 30)), 2 ** 30) for j in range(d)] for i in range(5, n)]
+P = [[Fr(int(round(Y[i, j] * 2 ** 40)), 2 ** 40) for j in range(d)] for i in range(5, n)]
 out = {'name': NAME, 'source': 'enum/real_m5_k5.jsonl idx %d' % IDX, 'T': '%d/%d' % (TN, TD), 'dim': d, 'r': str(rho * rho),
        'edges': rec['edges'], 'F': rec['F'], 'contacts': [[str(x) for x in c] for c in C], 'points': [[str(x) for x in p] for p in P]}
 json.dump(out, open('certs/sdpbar_%s.json' % NAME, 'w'), indent=0)

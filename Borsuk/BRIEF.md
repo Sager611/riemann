@@ -43,7 +43,9 @@ No other stop: never STOPPED. A dead node opens new nodes.
   See NOGO.md.
 
 ## Method
-- **TREE.md:** proof and disproof nodes for every dimension. **LEDGER.md:** one section per dimension (proved results, open obligations, owners). Rank nodes by chance × payoff, within and across dimensions.
+- **TREE.md:** proof and disproof nodes for every dimension. **LEDGER.md:** one section per dimension (proved results, open obligations, owners, trust levels).
+- **Ranking:** rank work by the obligation it could remove.
+- **One attack per dimension:** each dimension keeps a distinct attack of its own. Shared formalisation does not count as one (review 2026-12-04_1212).
 - **Falsify first.** A dead node is one line in NOGO.md, with its status class.
 - **Rounds:** Borsuk/rounds/R###.md, written only when an obligation, barrier or allocation changes.
 - **Literature:** arXiv (web_search with approach "arxiv", ≤ 4 at once), Zenodo, openai/math, gxl-evidence-api. Never contact researchers.

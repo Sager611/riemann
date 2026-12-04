@@ -1,0 +1,105 @@
+== r 0.305 cfg 120 120
+cells 0-1: min cross b-angle 101.224 deg
+cells 1-2: min cross b-angle 101.224 deg
+cells 0-2: min cross b-angle 101.224 deg
+same: min b-angle  129.501 deg (cos -0.63609)  ux=(+0.0004,+0.0044) |ux|=0.0045 cell [0] smax 0.5523 | uy=(-0.0000,+0.0000) |uy|=0.0000 cell [0, 1] smax 0.5523
+== r 0.305 cfg 129.73294015258293 100.53411969483415
+cells 0-1: min cross b-angle 102.379 deg
+cells 1-2: min cross b-angle 101.294 deg
+cells 0-2: min cross b-angle 102.379 deg
+same: min b-angle  129.499 deg (cos -0.63607)  ux=(+0.0022,+0.0011) |ux|=0.0025 cell [0] smax 0.5523 | uy=(-0.0022,+0.0010) |uy|=0.0025 cell [0, 1] smax 0.5523
+== r 0.305 cfg 115.13352992370854 115.13352992370854
+cells 0-1: min cross b-angle 101.306 deg
+cells 1-2: min cross b-angle 101.306 deg
+cells 0-2: min cross b-angle 102.373 deg
+same: min b-angle  129.499 deg (cos -0.63607)  ux=(+0.0020,+0.0009) |ux|=0.0022 cell [0] smax 0.5523 | uy=(-0.0019,+0.0012) |uy|=0.0023 cell [0, 1] smax 0.5523
+== r 0.31 cfg 120 120
+cells 0-1: min cross b-angle 96.039 deg
+cells 1-2: min cross b-angle 96.039 deg
+cells 0-2: min cross b-angle 96.039 deg
+same: min b-angle  127.566 deg (cos -0.60968)  ux=(+0.0000,-0.0019) |ux|=0.0019 cell [1, 2] smax 0.5568 | uy=(-0.0022,+0.0012) |uy|=0.0025 cell [0, 1] smax 0.5568
+== r 0.31 cfg 127.78972243542722 104.42055512914555
+cells 0-1: min cross b-angle 99.155 deg
+cells 1-2: min cross b-angle 94.274 deg
+cells 0-2: min cross b-angle 99.155 deg
+same: min b-angle  127.566 deg (cos -0.60968)  ux=(+0.0000,-0.0018) |ux|=0.0018 cell [1, 2] smax 0.5568 | uy=(-0.0021,+0.0010) |uy|=0.0023 cell [0, 1] smax 0.5568
+== r 0.31 cfg 116.10513878228639 116.10513878228639
+cells 0-1: min cross b-angle 95.038 deg
+cells 1-2: min cross b-angle 95.038 deg
+cells 0-2: min cross b-angle 99.151 deg
+same: min b-angle  127.567 deg (cos -0.60968)  ux=(-0.0002,-0.0021) |ux|=0.0021 cell [1, 2] smax 0.5568 | uy=(-0.0022,+0.0014) |uy|=0.0026 cell [0, 1] smax 0.5568
+== r 0.315 cfg 120 120
+cells 0-1: min cross b-angle 92.982 deg
+cells 1-2: min cross b-angle 92.982 deg
+cells 0-2: min cross b-angle 92.982 deg
+same: min b-angle  125.744 deg (cos -0.58416)  ux=(-0.0095,+0.0055) |ux|=0.0109 cell [0, 1] smax 0.5611 | uy=(+0.0089,+0.0052) |uy|=0.0103 cell [0, 2] smax 0.5612
+== r 0.315 cfg 125.9557535642995 108.088492871401
+cells 0-1: min cross b-angle 97.009 deg
+cells 1-2: min cross b-angle 87.789 deg
+cells 0-2: min cross b-angle 97.009 deg
+same: min b-angle  125.741 deg (cos -0.58413)  ux=(-0.0092,+0.0047) |ux|=0.0103 cell [0, 1] smax 0.5612 | uy=(+0.0092,+0.0047) |uy|=0.0103 cell [0] smax 0.5612
+== r 0.315 cfg 117.02212321785025 117.02212321785025
+cells 0-1: min cross b-angle 91.321 deg
+cells 1-2: min cross b-angle 91.321 deg
+cells 0-2: min cross b-angle 97.007 deg
+same: min b-angle  125.743 deg (cos -0.58415)  ux=(-0.0092,+0.0056) |ux|=0.0108 cell [0, 1] smax 0.5611 | uy=(+0.0094,+0.0048) |uy|=0.0105 cell [0, 2] smax 0.5611
+== r 0.32 cfg 120 120
+cells 0-1: min cross b-angle 91.423 deg
+cells 1-2: min cross b-angle 91.423 deg
+cells 0-2: min cross b-angle 91.423 deg
+same: min b-angle  124.016 deg (cos -0.55942)  ux=(+0.0011,+0.0073) |ux|=0.0074 cell [0] smax 0.5656 | uy=(-0.0000,+0.0000) |uy|=0.0000 cell [0, 1] smax 0.5657
+== r 0.32 cfg 124.21886632781259 111.56226734437482
+cells 0-1: min cross b-angle 95.467 deg
+cells 1-2: min cross b-angle 84.853 deg
+cells 0-2: min cross b-angle 95.467 deg
+same: min b-angle  124.017 deg (cos -0.55943)  ux=(+0.0020,+0.0078) |ux|=0.0081 cell [0] smax 0.5656 | uy=(-0.0000,-0.0000) |uy|=0.0000 cell [0, 1, 2] smax 0.5657
+== r 0.32 cfg 117.89056683609371 117.89056683609371
+cells 0-1: min cross b-angle 89.589 deg
+cells 1-2: min cross b-angle 89.589 deg
+cells 0-2: min cross b-angle 95.466 deg
+same: min b-angle  124.017 deg (cos -0.55943)  ux=(+0.0020,+0.0078) |ux|=0.0081 cell [0] smax 0.5656 | uy=(-0.0000,-0.0000) |uy|=0.0000 cell [0, 1, 2] smax 0.5657
+== r 0.325 cfg 120 120
+cells 0-1: min cross b-angle 91.084 deg
+cells 1-2: min cross b-angle 91.084 deg
+cells 0-2: min cross b-angle 91.084 deg
+same: min b-angle  122.370 deg (cos -0.53539)  ux=(+0.0000,-0.0001) |ux|=0.0001 cell [1, 2] smax 0.5701 | uy=(-0.0001,+0.0001) |uy|=0.0001 cell [1] smax 0.5701
+== r 0.325 cfg 122.56897039280413 114.86205921439173
+cells 0-1: min cross b-angle 94.304 deg
+cells 1-2: min cross b-angle 85.231 deg
+cells 0-2: min cross b-angle 94.304 deg
+same: min b-angle  122.370 deg (cos -0.53539)  ux=(+0.0000,-0.0000) |ux|=0.0000 cell [1, 2] smax 0.5701 | uy=(-0.0001,+0.0000) |uy|=0.0001 cell [0, 1] smax 0.5701
+== r 0.325 cfg 118.71551480359793 118.71551480359793
+cells 0-1: min cross b-angle 89.548 deg
+cells 1-2: min cross b-angle 89.548 deg
+cells 0-2: min cross b-angle 94.303 deg
+same: min b-angle  122.370 deg (cos -0.53539)  ux=(-0.0000,-0.0001) |ux|=0.0001 cell [1, 2] smax 0.5701 | uy=(-0.0001,+0.0001) |uy|=0.0001 cell [1] smax 0.5701
+== r 0.33 cfg 120 120
+cells 0-1: min cross b-angle 91.834 deg
+cells 1-2: min cross b-angle 91.834 deg
+cells 0-2: min cross b-angle 91.834 deg
+same: min b-angle  120.805 deg (cos -0.51212)  ux=(+0.0000,-0.0039) |ux|=0.0039 cell [1, 2] smax 0.5744 | uy=(-0.0030,+0.0018) |uy|=0.0035 cell [1] smax 0.5744
+== r 0.33 cfg 120.99758300686713 118.00483398626574
+cells 0-1: min cross b-angle 93.395 deg
+cells 1-2: min cross b-angle 88.804 deg
+cells 0-2: min cross b-angle 93.395 deg
+same: min b-angle  120.805 deg (cos -0.51213)  ux=(+0.0000,-0.0061) |ux|=0.0061 cell [1, 2] smax 0.5744 | uy=(-0.0055,+0.0031) |uy|=0.0063 cell [0, 1] smax 0.5744
+== r 0.33 cfg 119.50120849656643 119.50120849656643
+cells 0-1: min cross b-angle 91.065 deg
+cells 1-2: min cross b-angle 91.065 deg
+cells 0-2: min cross b-angle 93.395 deg
+same: min b-angle  120.805 deg (cos -0.51213)  ux=(-0.0001,-0.0063) |ux|=0.0063 cell [1, 2] smax 0.5744 | uy=(-0.0057,+0.0033) |uy|=0.0066 cell [1] smax 0.5744
+== r 0.333333333333 cfg 120 120
+cells 0-1: min cross b-angle 92.911 deg
+cells 1-2: min cross b-angle 92.911 deg
+cells 0-2: min cross b-angle 92.911 deg
+same: min b-angle  119.784 deg (cos -0.49672)  ux=(-0.1465,+0.0846) |ux|=0.1692 cell [0, 1] smax 0.5520 | uy=(+0.1496,+0.0864) |uy|=0.1727 cell [0, 2] smax 0.5509
+== r 0.333333333333 cfg 119.99000000009924 120.01999999980151
+cells 0-1: min cross b-angle 92.893 deg
+cells 1-2: min cross b-angle 92.947 deg
+cells 0-2: min cross b-angle 92.893 deg
+same: min b-angle  119.781 deg (cos -0.49669)  ux=(-0.1730,+0.0999) |ux|=0.1998 cell [0] smax 0.5417 | uy=(+0.1664,+0.0961) |uy|=0.1921 cell [0, 2] smax 0.5444
+== r 0.333333333333 cfg 120.00499999995037 120.00499999995037
+cells 0-1: min cross b-angle 92.920 deg
+cells 1-2: min cross b-angle 92.920 deg
+cells 0-2: min cross b-angle 92.893 deg
+same: min b-angle  119.784 deg (cos -0.49673)  ux=(-0.1440,+0.0831) |ux|=0.1662 cell [0, 1] smax 0.5529 | uy=(+0.1457,+0.0841) |uy|=0.1682 cell [0, 2] smax 0.5523

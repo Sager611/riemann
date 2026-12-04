@@ -1,0 +1,15 @@
+r=0.316 s=0.000 ell=0.0800: hits 78/150 psi=0.2149 maxang=63.1
+r=0.316 s=0.000 ell=0.1000: hits 89/150 psi=0.2452 maxang=64.1
+r=0.316 s=0.000 ell=0.1200: hits 97/150 psi=0.2672 maxang=64.9
+r=0.316 s=0.000 ell=0.1400: hits 99/150 psi=0.2727 maxang=65.6
+r=0.316 s=0.000 ell=0.1600: hits 100/150 psi=0.2755 maxang=65.6
+r=0.316 s=0.000 ell=0.1800: hits 101/150 psi=0.2782 maxang=65.0
+r=0.316 s=0.000 ell=0.2000: hits 97/150 psi=0.2672 maxang=66.1
+r=0.316 s=0.000 ell=0.2236: hits 91/150 psi=0.2507 maxang=66.1
+r=0.316 s=0.000 ell=0.2500: hits 88/150 psi=0.2424 maxang=60.5
+r=0.316 s=0.000 ell=0.2800: hits 85/150 psi=0.2341 maxang=60.5
+r=0.316 s=0.000 ell=0.3100: hits 73/150 psi=0.2011 maxang=60.5
+r=0.316 s=0.000 ell=0.3400: hits 57/150 psi=0.1570 maxang=54.4
+r=0.316 s=0.005 ell=0.0800: hits 86/150 psi=0.2369 maxang=66.8
+r=0.316 s=0.005 ell=0.1000: hits 91/150 psi=0.2507 maxang=66.8
+r=0.316 s=0.005 ell=0.1200: hits 95/150 psi=0.2617 maxang=68.3

@@ -23,11 +23,12 @@ Current agent window: until **2026-12-06 10:00 UTC**.
 - **Labels.** Every claim carries one: proved (proof or exact certificate), certified (exact or interval computation with a reproducible script) or numerical. Never call numerical evidence a proof.
 - **Uniform margins** (review 2026-12-02_1218). A rule counts only with a margin proved on its full parameter space, including contact degenerations (weights → 0, contacts merging) and interval endpoints. Certifying isolated configurations is not progress on a row unless it decides a threshold stated in advance.
 - **Records.** Improve lower bounds (such as T*) only when they can cross a decision threshold named in advance.
-- **Scope words.** numerical = heuristic success or failure; certified = exact for one finite set or box; proved = universal theorem. "Dead" only within the exact proved scope; otherwise "parked" with a reopen trigger.
+- **Scope words.** numerical = heuristic success or failure; certified = exact for one finite set or box; proved = universal theorem. "Dead" only within the exact proved scope; otherwise "parked" with a reopen trigger. Parking needs no proof: stop funding a family without one, and reopen it only on a named new mechanism or witness (review 2026-12-04_1212).
 - **Time estimates** (Adrian, 2 Dec 2026). Agents overestimate durations by about 100×. Never stop, defer or shrink work because of an estimated duration; run a short pilot and measure. Stop triggers count only on measured time or measured counts.
 - **Decision per experiment** (review 2026-12-02_2013). Before running anything, write which decision its result changes. "Not proved dead" means open, not funded.
 - **Compact bridge.** Every result proved only for finite sets must state its bridge to bounded/compact sets (uniform margin, or crux's Theorems SR/FS: agents/crux/SR_note.md, FS_note.md) as an explicit open or closed obligation.
 - **Compute expansions.** Before any expansion (bigger pool, more boxes, longer run), write a falsifiable prediction and a stopping trigger in STATUS.md. Report certified gap reduction and reusable lemmas, not CPU-hours.
+- **Evidence.** Sampled colourings, failed partition rules and smaller abstract cores are not settlement evidence (review 2026-12-04_1212).
 - **Files over context.** Put long derivations into files in your directory.
 
 ## Rules

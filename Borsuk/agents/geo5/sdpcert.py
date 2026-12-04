@@ -3,8 +3,9 @@ Branch and bound over boxes of contact weights (lam_a in [l_a, u_a], sum lam = 1
 rational Farkas multipliers for the Gram relaxation (all constraints are linear in the Gram matrix G of (p_0..p_4, x_1..x_k) and
 rho = r):
   (E_a) G_aa - rho = 0;  (P_v) G_vv - rho <= 0;  (R1) r1 - rho <= 0;  (R2) rho - r2 <= 0;
-  (B_j+-) +-sum_a c_a G_aj - eta <= 0 with c = box centre, eta = r2 * sum_a h_a (h = half widths): valid for every lam in the box,
-          since sum_a lam_a G_aj = 0 and |G_aj| <= sqrt(G_aa G_jj) <= r2;
+  (Z) sum_ab c_a c_b G_ab <= r2 (sum_a h_a)^2 with c = box centre, h = half widths: z = sum_a c_a p_a = sum_a (c_a - lam_a) p_a
+      for the true lam in the box, so |z| <= sum_a h_a |p_a| <= sqrt(r2) sum_a h_a (exact balance when h = 0; with PSD it implies
+      |<z, v>| <= |z| |v| for every vector of the configuration);
   (D_uw) |u - w|^2 <= 1 (all pairs);  (S_ab) |p_a - p_b|^2 >= 1/4 (contacts, five clusters);
   (F) |x_i - x_j|^2 >= T^2 (edges), |x_i - p_a|^2 >= T^2 (far relations).
 Certificate: mu >= 0 (inequalities), nu free (equalities) with M = sum mu_i A_i PSD, kappa = sum mu_i c_i = 0 and
@@ -26,13 +27,11 @@ def build(rec, l, u, r1, r2, T2):
     for a in range(5): out.append(('E%d' % a, {(a, a): Fr(1)}, Fr(-1), Fr(0), 'eq'))
     for v in range(5, n): out.append(('P%d' % v, {(v, v): Fr(1)}, Fr(-1), Fr(0), 'le'))
     out.append(('R1', {}, Fr(-1), -r1, 'le')); out.append(('R2', {}, Fr(1), r2, 'le'))
-    cen = [(l[a] + u[a]) / 2 for a in range(5)]; eta = r2 * sum((u[a] - l[a]) / 2 for a in range(5))
-    for j in range(n):
-        A = {}
-        for a in range(5):
-            key = (min(a, j), max(a, j)); A[key] = A.get(key, Fr(0)) + (cen[a] if a != j else cen[a])
-        # note: for a == j the entry is G_jj with coefficient cen[j] (diagonal), else off-diagonal G_aj (counted once, symmetric)
-        out.append(('B%d+' % j, A, Fr(0), eta, 'le')); out.append(('B%d-' % j, neg(A), Fr(0), eta, 'le'))
+    cen = [(l[a] + u[a]) / 2 for a in range(5)]; hs = sum((u[a] - l[a]) / 2 for a in range(5))
+    A = {}
+    for a in range(5):
+        for b in range(a, 5): A[(a, b)] = cen[a] * cen[a] if a == b else 2 * cen[a] * cen[b]
+    out.append(('Z', A, Fr(0), r2 * hs * hs, 'le'))
     for p in range(n):
         for q in range(p + 1, n): out.append(('D%d_%d' % (p, q), d2(p, q), Fr(0), Fr(1), 'le'))
     for a in range(5):
@@ -114,30 +113,30 @@ def certify_box(cons, n, den=2 ** 40):
 
 
 def run(rec, T2, R1, R2, maxbox, log=True):
+    """bisection tree; every leaf is recorded with its path [[dim, side], ...] (dim 0..4 weights, 5 = r; side 0 = lower half)"""
     k = rec['k']; n = 5 + k
     l0 = [Fr(0)] * 5; u0 = [Fr(2, 5)] * 5
-    stack = [(l0, u0, R1, R2, 0)]; leaves = []; nbox = 0; t0 = time.time(); worst = None
+    stack = [(l0, u0, R1, R2, [])]; leaves = []; nbox = 0; t0 = time.time()
     while stack:
-        l, u, r1, r2, depth = stack.pop()
-        if sum(l) > 1 or sum(u) < 1: continue
+        l, u, r1, r2, path = stack.pop()
+        if sum(l) > 1 or sum(u) < 1:
+            leaves.append({'path': path, 'type': 'empty'}); continue
         nbox += 1
         if nbox > maxbox: return None, nbox, 'MAXBOX'
         cons = build(rec, l, u, r1, r2, T2)
         q, val = certify_box(cons, n)
         if q is not None:
-            leaves.append({'l': [str(x) for x in l], 'u': [str(x) for x in u], 'r1': str(r1), 'r2': str(r2),
-                           'mult': {cons[i][0]: str(q[i]) for i in range(len(q)) if q[i] != 0}})
+            leaves.append({'path': path, 'type': 'cert', 'mult': {cons[i][0]: str(q[i]) for i in range(len(q)) if q[i] != 0}})
             continue
-        # split widest dimension (r width weighted x4)
         w = [u[a] - l[a] for a in range(5)] + [(r2 - r1) * 4]
         d = max(range(6), key=lambda i: w[i])
         if d < 5:
             mid = (l[d] + u[d]) / 2
-            stack.append((l, u[:d] + [mid] + u[d + 1:], r1, r2, depth + 1)); stack.append((l[:d] + [mid] + l[d + 1:], u, r1, r2, depth + 1))
+            stack.append((l, u[:d] + [mid] + u[d + 1:], r1, r2, path + [[d, 0]])); stack.append((l[:d] + [mid] + l[d + 1:], u, r1, r2, path + [[d, 1]]))
         else:
             mid = (r1 + r2) / 2
-            stack.append((l, u, r1, mid, depth + 1)); stack.append((l, u, mid, r2, depth + 1))
-        if log and nbox % 200 == 0: print('boxes', nbox, 'leaves', len(leaves), 'stack', len(stack), 'depth', depth, '%.0fs' % (time.time() - t0), flush=True)
+            stack.append((l, u, r1, mid, path + [[5, 0]])); stack.append((l, u, mid, r2, path + [[5, 1]]))
+        if log and nbox % 200 == 0: print('boxes', nbox, 'leaves', len(leaves), 'stack', len(stack), 'depth', len(path), '%.0fs' % (time.time() - t0), flush=True)
     return leaves, nbox, 'DONE'
 
 

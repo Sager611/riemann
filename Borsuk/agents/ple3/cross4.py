@@ -11,7 +11,9 @@ rng = np.random.default_rng(seed); R = math.sqrt(r)
 ang = np.radians([90, 90 + A, 90 + A + B]); P = np.c_[R * np.cos(ang), R * np.sin(ang)]
 P4 = np.c_[P, np.zeros((3, 2))]
 import os
-RIG = float(os.environ.get('RIGID', '0'))   # require |u-p_j|^2 - |u-p_k|^2 >= RIG (outside the RIG-thickening of the other cells)
+RIG = float(os.environ.get('RIGID', '0'))
+RHO = float(os.environ.get('RHO', '0'))     # partners x', y' (and x, y if RHOALL) must have |u| >= RHO
+RHOALL = int(os.environ.get('RHOALL', '0'))   # require |u-p_j|^2 - |u-p_k|^2 >= RIG (outside the RIG-thickening of the other cells)
 def cellcons(z, k):   # z (4,) in closed cell k: |u-p_k|^2 <= |u-p_j|^2 (- RIG)
     u = z[:2]; dk = ((u - P[k]) ** 2).sum()
     return np.array([((u - P[j]) ** 2).sum() - dk - RIG for j in range(3) if j != k])
@@ -34,6 +36,9 @@ def run(c, cp, z0):
         d = lambda a, b: ((a - b) ** 2).sum()
         out.append(np.array([d(x, y) - T2, d(x, xp) - T2, d(y, yp) - T2]))
         out.append(np.array([1 - d(x, y), 1 - d(x, xp), 1 - d(y, yp), 1 - d(x, yp), 1 - d(y, xp), 1 - d(xp, yp)]))
+        if RHO > 0:
+            out.append(np.array([xp[:2] @ xp[:2] - RHO ** 2, yp[:2] @ yp[:2] - RHO ** 2]))
+            if RHOALL: out.append(np.array([x[:2] @ x[:2] - RHO ** 2, y[:2] @ y[:2] - RHO ** 2]))
         return np.concatenate(out)
     o = minimize(obj, z0, constraints=[{'type': 'ineq', 'fun': cons}], method='SLSQP', options={'maxiter': 600, 'ftol': 1e-13})
     ok = cons(o.x).min() >= -1e-9

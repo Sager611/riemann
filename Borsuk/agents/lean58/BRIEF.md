@@ -22,3 +22,7 @@ Lean statements and proofs, dimension-generic where possible, otherwise for each
 - Get fresh reviewer verdicts; use exact or interval certificates.
 - AWS via Borsuk/.scratch/aws_run.sh (≤ 12 processes, computations only).
 - Window: until 2026-12-06 10:00 UTC.
+
+## Gate (review 2026-12-04_1212)
+- Formalise only proved inputs: the reductions, Theorem B with its certificates, FiniteMargin for general n.
+- Formalise r₀(n) only after rows58's LOW.md has a reviewer verdict. No speculative rows.

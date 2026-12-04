@@ -26,3 +26,10 @@ Does every compact K ⊂ ℝ⁸ of diameter 1 whose nine contacts lie within δ 
 - Get fresh reviewer verdicts; use exact or interval certificates.
 - AWS via Borsuk/.scratch/aws_run.sh (≤ 12 processes, computations only).
 - Window: until 2026-12-06 10:00 UTC.
+
+## Redirect (review 2026-12-04_1212)
+- First, get a fresh reviewer verdict on R8 (compactness).
+- If R8 holds, the near-Jung neighbourhood is not a disproof region. Work on an explicit δ₀ only if it decides a named adjoining row.
+- **New node: the K₈-straddling case in ℝ⁸** (Corollary D; k8hard.py): sets containing a regular 7-simplex V of edge 1, with points strictly on both sides of its hyperplane, outside the qualitative neighbourhood.
+  - Use rigidity constraints on both sides of the clique hyperplane, then exact colouring (kissat + DRAT).
+- **Decision:** a non-9-colourable exact set settles n = 8; otherwise a margin, or an exact barrier for the family.

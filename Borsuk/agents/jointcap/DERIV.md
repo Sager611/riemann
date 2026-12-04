@@ -47,3 +47,61 @@ Ceiling (pointwise tools only: A spectrum, two-sided balls): ∫_Z(¼ − det A)
 sphere π (×5.7). With the Σ-sphere coefficient ≈ 250δ² (cap2 TL.md, κ → 1) this suggests sup E_bal ≲ 1425δ² ≈ 0.21 at r = 0.3121
 (+ E_vf ≤ 0.264, Theorem V) — i.e. UB(1) holds at leading order through 0.3121 even for the worst pointwise sheet geometry.
 
+
+## 6. Theorem L* (exact first-order coupled event) — PROVED (reduction) + sharpness
+Let σ be BALANCED (|d_σ| = 1 needs Σσ = 0) and 𝓕(r) := ∪ {Lens(x,y) : (x,y) a unit chord of C₀ ∩ B̄(0,R) with σ or −σ admissible}, Lens(x,y) := {w ∈ ℝ⁴ : |⟨w − z, d_σ⟩| + |w − z|² ≤ ¾
+for z = x and z = y}, and ψ_r(s, ℓ) := σ₂-fraction of the 2-sphere {w : ⟨w,d_σ⟩ = s, |w| = ℓ} lying in 𝓕(r) (degenerate orbit ℓ = |s|: ψ_r(s,|s|) := 1_𝓕(s·d_σ)).
+**Theorem L*.** For compact X ⊂ B̄(0,R), diam X ≤ 1, and ANY constant-width-1 completion K of X:
+  P(QC₀ holds a unit pair of X with balanced admissible sign σ or −σ) ≤ (1/2π²)∫_{S³} ψ_r(φ_K(d), |m_K(d)|) dd,  hence
+  E_bal(X) ≤ 15·(1/2π²)∫_{S³} ψ_r(φ_K, |m_K|).
+*Proof.* Suppose QC₀ holds x′, y′ ∈ X, |x′ − y′| = 1, sign σ admissible (after swapping x′,y′ if needed). Put d* = Qd_σ, z = x_K(d*),
+z − d* = x_K(−d*) (K3, LAYER §2). x′, y′, z, z − d* ∈ K, diam K = 1, so |z − x′|, |z − y′|, |z − d* − x′|, |z − d* − y′| ≤ 1. In the cell frame
+(w := Q⁻¹m_K(d*) = Q⁻¹z − d_σ/2, x = Q⁻¹x′, y = Q⁻¹y′): |w ± d_σ/2 − x|² ≤ 1 ⟺ |w − x|² + ¼ ± ⟨w − x, d_σ⟩ ≤ 1, both signs ⟺
+|⟨w−x,d_σ⟩| + |w−x|² ≤ ¾; same for y. (x,y) is a balanced unit chord of C₀ ∩ B̄(0,R). So w ∈ 𝓕(r). Given d* = d, Q⁻¹ restricted to
+{Q : Qd_σ = d} is Haar on a coset of O(3) fixing d_σ, so w is uniform on {⟨w,d_σ⟩ = φ_K(d), |w| = |m_K(d)|} (⟨m_K(d),d⟩ = φ_K(d)).
+Integrate over d* uniform on S³; 15 events by the S₅-symmetry of (cell, pairing). ∎
+**Sharpness (pointwise).** For every w ∈ 𝓕(r) there is an admissible configuration realising it: the 4-point set {x, y, w ± d_σ/2}
+has diameter 1 (the lens conditions), so it lies in a constant-width-1 body K (K1), whose d_σ-chord is (w + d_σ/2, w − d_σ/2) by K3;
+X = {x, y} ⊂ B̄(0,R) is captured by C₀. Hence no estimate that conditions on d* and uses only K's first-order data at d*
+(φ_K(d*), m_K(d*)) — Theorem L, capture2's Theorem V route, M1 — can beat Theorem L*'s integrand pointwise.
+Relation to Theorem L: Lens ⊂ {|w − m| ≤ |u − d_σ|/2} (parallelogram, = Lemma M = D4) ∩ {⟨w − x, d⟩ ≥ |w−x|² − ¾ ...} (layer D1); Theorem L
+replaces the union over chords by sup ε × sup ρ (the decoupled product).
+
+## 7. Numbers (NUMERICAL; SLSQP membership in 𝓕, fset.py/psi.py; layer-cake LP with tube capacity, bound_star.py)
+Exact-chord constants (consts.py, SLSQP sups over balanced chords): ε_D1 = 0.0165/0.0263/0.0331/0.0361/0.0405 and ρ_D4 = 0.158/0.201/0.226/
+0.236/0.247 at r = 0.305/0.308/0.3101/0.311/0.3121; ρ_end = max(|x−x₀|,|y−y₀|) (hub-attainable) is within 1.5 % of ρ_D4.
+| r | Thm L, exact consts | product event N, Σ-sets (robust, max) | B = L* + tube LP | L* event on Σ (max |c|) | L* event, 5-zero zonal body | true E_Σ (κ=1) |
+|---|---|---|---|---|---|---|
+| 0.3101 | 17.9 | 0.59 | 1.21 | 0.25 | 0.27 | 0.024 (r = 0.31, ±0.001) |
+| 0.3121 | 39.3 | 0.86 | 2.20 | 0.39 | 0.53 | – |
+ψ_r: support |s| ≲ 0.03 (r_vf) / 0.035 (0.3121), ℓ ∈ [0.12, 0.34+], max 0.14 / 0.17 (vs product cap ≈ 0.25 at s = 0).
+The 5-zero zonal body: h = ½ + φ(θ), φ = −½ + C cos θ on [0, 18°] (vertex), then φ″ + φ = ±½ arcs with zeros at 18°, 54°, 90° (odd
+extension), slope g = tan 18°/2 = 0.1625; |φ″+φ| = ½, max|φ′cotθ + φ| = ½ (constant width, exact); |m_K| ≤ 0.17 < s₀ everywhere, so
+X = K ∩ B̄(0,R) has NO capturable chord (true E = 0) while its first-order event is 0.27 / 0.53.
+
+
+## 8. An E₁ = 0 body charged 0.62 at r = 0.3121 by every Theorem-L* bound (PROVED body; NUMERICAL charge)
+K_★: h(u) = ½ + φ(u), φ = P/16, P = Re z₁³ + Re z₂³ (z₁ = u₁ + iu₂, z₂ = u₃ + iu₄).
+- Constant width 1: P odd ⇒ h(−u) = 1 − h(u). Hess_S P + P·I_T = P_T D²P P_T − 2P·I_T (Euler, degree 3); D²P = blockdiag(D²Re z_j³), blocks
+  6[[x_j, −y_j],[−y_j, −x_j]] with eigenvalues ±6|z_j| ≤ 6; |P| ≤ |z₁|³ + |z₂|³ ≤ 1. So ‖Hess_S φ + φ‖ ≤ (6 + 2)/16 = ½ and
+  Hess_S h + h ∈ [0, 1]: h is the support function of a convex body of constant width 1.
+- No capturable chord: m_K = ∇_Sφ + φu, |∇_S P|² = |∇P|² − 9P², |∇P|² = 9(|z₁|⁴ + |z₂|⁴) ≤ 9, so |m_K|² ≤ (9 − 8P²)/256 ≤ 9/256, |m_K| ≤ 3/16 < √(1/20).
+  A unit chord inside a closed cell has |m| ≥ √(1/20) (M1 Lemma C.2). Hence for X_★ = K_★ ∩ B̄(0,R): E₁(X_★) = 0 for every r.
+- Theorem L*'s integrand on X_★, counting only directions whose K_★-chord lies in B̄(0,R) (so every completion of X_★ agrees there):
+  15·(1/2π²)∫ψ_r(φ, |m_K|) = 0.312 (r = 0.3101), 0.616 ± 0.002 (r = 0.3121) (adv_eval.py; ψ from SLSQP membership, so ψ is a lower
+  estimate of the true union). Other E₁ = 0 bodies: 5-zero zonal body 0.27/0.53; Σ-spheres with |c| < s₀: ≤ 0.25/0.39.
+
+## 9. Decision (brief: "can one admissible set saturate the layer and the cap estimate near 0.31?")
+- Decoupled (Theorem L's product layer × Lipschitz cap): NO. With exact-chord constants the bound is 17.9 at r_vf; the product event
+  itself on the best sets (Σ, robust) is 0.59 (r_vf) / 0.86 (0.3121). The method loses on its own estimates (tube area at the collapsing
+  gradient floor g₁ = 0.106, cap g(ρ/s₀) with ρ ≥ s₀), not on any admissible set.
+- Coupled first-order (exact joint event 𝓕 = the brief's "coupled balanced estimate"): NOT saturated, but nearly at 0.3121: X_★ (E₁ = 0)
+  is charged 0.62 while the VF budget leaves 1 − 0.264 = 0.736 (Theorem V). Provable version (tube capacity): 1.21 at r_vf, 2.20 at
+  0.3121 — fails already at r_vf. So no coupled first-order inequality reaching 0.3121 is available from known global tools, and any such
+  inequality would have to be sharp to within ×1.2 against an E₁ = 0 set.
+- Where the loss is (Σ at r_vf, per unit): truth 0.024 → per-K first-order event ≈ 0.22 (×9: Theorem L* takes the union of lenses over
+  ALL captured chords, a single K offers only its 3-dim chord family) → tube capacity ×4.8 → 1.21.
+- What a proof beyond 0.3121 needs (either suffices at leading order): (a) a per-K local capture bound Ψ*(s,ℓ) = sup_K P(capture | d*,
+  φ_K(d*) = s, |m_K(d*)| = ℓ) ≤ ψ_r/3; or (b) the second-order (area-formula) law of §5 at finite δ: density ∝ ¼ − det A_T ≤ ½, ceiling with
+  the tube capacity ≈ 1425δ² ≈ 0.21 at 0.3121. Both are LOCAL kinematic statements about one K's 3-dim chord family.
+
