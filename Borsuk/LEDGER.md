@@ -1,6 +1,6 @@
 # Borsuk n = 4–8 — dependency ledger
 
-The single source for what each dimension still needs. All five dimensions are the objective: DONE needs n = 4, 5, 6, 7 and 8 each settled and Lean-checked (BRIEF.md). Updated by the orchestrator; last update 2026-12-04 12:35 UTC.
+The single source for what each dimension still needs. All five dimensions are the objective: DONE needs n = 4, 5, 6, 7 and 8 each settled and Lean-checked (BRIEF.md). Updated by the orchestrator; last update 2026-12-04 13:18 UTC.
 
 **Trust levels:** Lean (standard axioms) > Lean with native_decide (one compiler-trusted certificate run; certificates also checked exactly in Python) > certified (exact or interval computation, script, reviewer) > proved on paper (fresh reviewer) > numerical.
 
@@ -11,7 +11,8 @@ The single source for what each dimension still needs. All five dimensions are t
   - index-type topological bounds ≤ d + 1 (Lemma T);
   - vector-chromatic and spectral bounds ≤ d + 1 (Lemma V);
   - α ≤ 2 ⇒ χ ≤ d + 1 (Theorem A_α);
-  - the equality-case route has no analogue for n = 5–8 (Q7-E).
+  - the equality-case route has no analogue for n = 5–8 (Q7-E);
+  - K_d-covered graphs (4 ≤ d ≤ 8): the union of all d-cliques is (d+1)-colourable (Theorem U, agents/edm6/theorem_U.md).
 
   So a counterexample in ℝⁿ (n ≤ 8) has ω ≤ n and χ > n + 1 with none of these certificates (NOGO).
 - **Near Jung (every n ≤ 8):** splitting is open in the Hausdorff metric, and Hausdorff limits of near-Jung sets contain a unit regular simplex (Theorem B). So some neighbourhood of Jung equality splits (qualitative δ₀(n); jung8 R8.md, proved, reviewer: no gap). Certified explicit bands for n = 4..7: δ₀ > 0.0095, 0.0076, 0.0063, 0.0054 (jung8, cert_phi_m.py). Explicit thresholds count only when they decide an adjoining row. For n = 4, P7Cell gives r ≥ 0.38305.
@@ -52,7 +53,7 @@ The single source for what each dimension still needs. All five dimensions are t
 | m = 5, r ∈ (0.301, r_B), all other cases | set-dependent rotations only (numerical) | **OPEN** (power diagrams dead to 0.3705, PowK; canonical fan selections dead, Theorem EQ; aligned fan + per-K apex refuted on [0.345, 0.3705], R092; margin ceiling 9.723 % near 1/3) | agents/open5/NOTE.md, agents/open5b/ | — (crit5 DONE: no forced reducible configuration, Theorem NR; R097) |
 | m = 4, r ∈ [0.3, 0.365) | — | **OPEN** (contact-dependent power diagrams fail numerically below ≈ 0.355–0.36) | — | — | — (capture2 DONE: VF chords harmless to 0.3121; missing coupled balanced estimate; R097) |
 | m = 3, r = 1/3, finite K satisfying TRI2 (or bulge-free, or shallow bulges) | Theorem R / S120 / D3E | proved, reviewed; TRI2 does not always hold (Lemma X false, exact 435-point set) | agents/crux/S120_note.md, agents/open3/LEMMA_X_FALSE.md | — | — |
-| m = 3, r ∈ [0.3, 1/3] | — | **OPEN: the crux.** Needs a uniform margin T < 1 for finite sets (compactness principle); χ_f ≤ 5 at r = 1/3 | agents/open3/CRUX_AFTER_X.md | — | — (open3b DONE: PLE(1/4, 0.999) candidate, C1 certified on the row, patch tools only at r = 1/3; R097) |
+| m = 3, r ∈ [0.3, 1/3] | — | **OPEN: the crux.** Needs a uniform margin T < 1 for finite sets (compactness principle); χ_f ≤ 5 at r = 1/3 | agents/open3/CRUX_AFTER_X.md | — | — (open3b DONE: PLE(1/4, 0.999) candidate, C1 certified on the row. ple3 DONE: PLE ⟸ V2_Q on conflicted points, exterior-free; L3 transfer and angle-only proofs dead (exact, DRAT); open core: short conflicted cross pairs; R101) |
 
 **Bridges.** Each open row needs either a Lean proof or a certificate with a Lean checker. Done (t4dep, R092): `Settle4.borsuk4_iff_open_365 : Borsuk4 ↔ Open3 ∧ Open4 (365/1000) ∧ Open5 (3/8)`, no hypotheses; trust = standard axioms + 133 native_decide certificate evaluations (lean7's 103 + t4dep's 30). Earlier: lean7's Open4 (369/1000) (R087), lean6's Open5 (759/2000) (R079).
 
@@ -96,7 +97,7 @@ Window r ∈ [r₀ ≈ 0.2929, 5/12]; rows m = 3..6 at r ≤ 1/3, 3/8, 2/5, 5/12
 | proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | — (lean58: RegSplit 5 next) | lean58 |
 | proof | top row (all 6 contacts near Jung) | qualitatively discharged near Jung (§ Shared, R8, proved); explicit r₁(5) only if it decides an adjoining row | agents/simplex8/ | — | — |
 | proof | middle rows | **OPEN** (no rule yet) | — | — | rows58 (Q10: three-contact endpoint r = 1/3) |
-| disproof | barred | Q7/Lemma V/A_α ceilings; K₆ (Theorem B); Q7-E; Paley(29); Γ19 (Theorem Γ); SG(9,2), SG(11,3) (Lemma T); ℝP² ⊂ ℝ⁵ splits into 6 | NOGO.md | — | — |
+| disproof | barred | Q7/Lemma V/A_α ceilings; K₆ (Theorem B); K₅-covered graphs (Theorem U); Q7-E; Paley(29); Γ19 (Theorem Γ); SG(9,2), SG(11,3) (Lemma T); ℝP² ⊂ ℝ⁵ splits into 6 | NOGO.md | — | — |
 | disproof | searched, none found | Weyl orbits (94 thresholds); two-orbit unions B5/D5 (2,625); ℤ⁵ s ≤ 17; D5 s ≤ 16; non-obtuse {0, ±1}⁵ and D5 (c(5) = 5) | NOGO.md, certs/ | — | — |
 | disproof | open or parked leads | gadget compositions (parked, Theorem G); 90° class Q6 (parked); non-Paley counting obstructions with α ≥ 3 (complementary lead, no owner) | NOGO.md Parked | — | — |
 
@@ -110,7 +111,7 @@ Window r ∈ [r₀ = 2/7, 3/7]; rows m = 3..7 at r ≤ 1/3, 3/8, 2/5, 5/12, 3/7.
 | proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | — (lean58: RegSplit 6 next) | lean58 |
 | proof | top row (all 7 contacts near Jung) | qualitatively discharged near Jung (§ Shared, R8, proved); explicit r₁(6) only if it decides an adjoining row | agents/simplex8/ | — | — |
 | proof | middle rows | **OPEN** (no rule yet) | — | — | — (complementary lead: middle-row proof bounds) |
-| disproof | barred | Q7/Lemma V/A_α ceilings; K₇ (Theorem B); Q7-E; Paley(37), Paley(41), six α ≤ 3 circulants; SG(10,2), SG(12,3) (Lemma T) | NOGO.md | — | — |
+| disproof | barred | Q7/Lemma V/A_α ceilings; K₇ (Theorem B); K₆-covered graphs incl. G[K3], C_n^r (r ≥ 5), vertex-transitive with ω ≥ 6 (Theorem U); Q7-E; Paley(37), Paley(41), six α ≤ 3 circulants; SG(10,2), SG(12,3) (Lemma T) | NOGO.md | — | — |
 | disproof | searched, none found | Weyl orbits (40); two-orbit unions B6/D6 (3,047); ℤ⁶ s ≤ 11; D6 s ≤ 10; non-obtuse {0, ±1}⁶ (χ ≤ 7); 300 self-dual cone sets | NOGO.md, certs/ | — | — |
 | disproof | open or parked leads | Q11: 8-critical graphs with a rank-≤ 6 realisation (active); gadget compositions (parked); Q6 (parked) | NOGO.md Parked | — | edm6 |
 
@@ -124,7 +125,7 @@ Window r ∈ [r₀ ≈ 0.2818, 7/16]; rows m = 3..8 at r ≤ 1/3, 3/8, 2/5, 5/12
 | proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | — (lean58: RegSplit 7 next) | lean58 |
 | proof | top row (all 8 contacts near Jung) | qualitatively discharged near Jung (§ Shared, R8, proved); explicit r₁(7) only if it decides an adjoining row | agents/simplex8/ | — | — |
 | proof | middle rows | **OPEN** (no rule yet) | — | — | snap7 (Q12: degenerations, SNAP(7) chain) |
-| disproof | barred | Q7/Lemma V/A_α ceilings; K₈ (Theorem B); Q7-E; Paley(53), Paley(61); SG(11,2) (Lemma T) | NOGO.md | — | — |
+| disproof | barred | Q7/Lemma V/A_α ceilings; K₈ (Theorem B); K₇-covered graphs (Theorem U); Q7-E; Paley(53), Paley(61); SG(11,2) (Lemma T) | NOGO.md | — | — |
 | disproof | searched, none found | Weyl orbits (16); two-orbit unions B7/D7 (3,247); ℤ⁷ s ≤ 7; non-obtuse {0, ±1}⁷ | NOGO.md, certs/ | — | — |
 | disproof | open or parked leads | nine-critical K₈-free realisations (complementary lead, no owner); gadget compositions (parked); Q6 (parked) | NOGO.md Parked | — | — |
 
@@ -138,7 +139,7 @@ Window r ∈ [r₀ = 5/18, 4/9]; rows m = 3..9 at r ≤ 1/3, 3/8, 2/5, 5/12, 3/7
 | proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | — (lean58: RegSplit 8 next) | lean58 |
 | proof | top row (all 9 contacts near Jung) | qualitatively discharged near Jung (§ Shared, R8, proved). Explicit margin open: the regular 8-simplex is exactly critical (Theorem A(8)); contact simplices 1 % from regular give contact cells of diameter 1.03–1.06 (numerical, nearjung.py); whether the lost K₉ forcing compensates is open | agents/simplex8/ | — | jung8 |
 | proof | middle rows | **OPEN** (no rule yet) | — | — | — |
-| disproof | barred | Q7/Lemma V/A_α ceilings; K₉ (Theorem B); Q7-E; ℂP² and its supersets/unions (R045, Lemma R); n = 8 continua (T2, Lemma S); Paley(61), Paley(73); C7[K4] and Catlin blow-ups (Theorem C); G13[K3] − 2 on spheres (P13); SG(12,2), KG(12,2) (Lemma T) | NOGO.md | — | — |
+| disproof | barred | Q7/Lemma V/A_α ceilings; K₉ (Theorem B); K₈-covered graphs incl. G[K4] (Theorem U); Q7-E; ℂP² and its supersets/unions (R045, Lemma R); n = 8 continua (T2, Lemma S); Paley(61), Paley(73); C7[K4] and Catlin blow-ups (Theorem C); G13[K3] − 2 on spheres (P13); SG(12,2), KG(12,2) (Lemma T) | NOGO.md | — | — |
 | disproof | searched, none found | Weyl orbits 26 of 29 (E8 second shell at 120°, 104.48°, 90° budget-exhausted); E8 lattice s ≤ 16; B8/D8 unions partial (R066) | NOGO.md, certs/ | — | — |
 | disproof | open or parked leads | K₈-straddling case (Q9, active); near-Jung neighbourhood excluded qualitatively (R8, review pending); H3a (28 vertices, rigidity statement; parked); D7 graph-first (parked) | NOGO.md Parked | — | jung8 |
 

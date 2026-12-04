@@ -1,0 +1,15 @@
+VF r=0.311 s=0.000 ell=0.1800: hits 0/150 psi=0.0000 maxang=0.0
+VF r=0.311 s=0.000 ell=0.2000: hits 0/150 psi=0.0000 maxang=0.0
+VF r=0.311 s=0.000 ell=0.2150: hits 0/150 psi=0.0000 maxang=0.0
+VF r=0.311 s=0.000 ell=0.2300: hits 2/150 psi=0.0033 maxang=5.5
+VF r=0.311 s=0.000 ell=0.2450: hits 3/150 psi=0.0050 maxang=6.3
+VF r=0.311 s=0.000 ell=0.2600: hits 3/150 psi=0.0050 maxang=6.3
+VF r=0.311 s=0.000 ell=0.2750: hits 0/150 psi=0.0000 maxang=0.0
+VF r=0.311 s=0.000 ell=0.2900: hits 0/150 psi=0.0000 maxang=0.0
+VF r=0.311 s=0.000 ell=0.3100: hits 0/150 psi=0.0000 maxang=0.0
+VF r=0.311 s=0.001 ell=0.1800: hits 0/150 psi=0.0000 maxang=0.0
+VF r=0.311 s=0.001 ell=0.2000: hits 0/150 psi=0.0000 maxang=0.0
+VF r=0.311 s=0.001 ell=0.2150: hits 0/150 psi=0.0000 maxang=0.0
+VF r=0.311 s=0.001 ell=0.2300: hits 5/150 psi=0.0083 maxang=10.0
+VF r=0.311 s=0.001 ell=0.2450: hits 5/150 psi=0.0083 maxang=10.0
+VF r=0.311 s=0.001 ell=0.2600: hits 5/150 psi=0.0083 maxang=10.0

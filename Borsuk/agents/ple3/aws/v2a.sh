@@ -1,0 +1,1 @@
+$PY Borsuk/agents/ple3/v2_cegar_row.py v2 0.999 600 11 Borsuk/agents/ple3/data/open3_iso_r032.npy 30000

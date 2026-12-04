@@ -14,7 +14,9 @@ no class is the kill point (single-point kills miss absorbing classes, e.g. a cl
 Incremental CaDiCaL (one vertex + its far edges per step). Contact pairs at distance 1 (up to float noise) count as far for t <= 1.
 BODY: EQ:r       equilateral triangle on the circle of radius sqrt r in the x1x2-plane (side sqrt(3r); r = 1/3: unit side)
       TRI:r:A:B  triangle at angles 0, A, A + B degrees on that circle
-      suffix +F  adds the one-sided frame x3 <= 1/2, x4 <= 1/2 (WLOG by the sign choice of e3, e4: width <= 1)
+      suffix +F  adds the one-sided frame x_j <= 1/2 on all Pi coordinates (WLOG by sign choices: width <= 1)
+      suffix +F2 two-sided |x_j| <= 1/2 on all Pi coordinates but the last, one-sided on the last (WLOG: a Pi-rotation
+                 chosen by the intermediate value theorem balances the support function in D - 3 orthogonal directions)
       suffix +S  restricts to the circumsphere part Omega cap S(0, sqrt r) (candidates and kill points on the sphere)
       JSON path  {"r": r, "P": [[...4], ...], "cuts": [[n1, n2, n3, n4, c], ...]}
 r may be a fraction (1/3).
@@ -26,7 +28,8 @@ from scipy.optimize import minimize
 from pysat.solvers import Cadical153
 
 def body(spec):
-    spec = spec.replace('+S', ''); frame = spec.endswith('+F'); spec = spec[:-2] if frame else spec
+    spec = spec.replace('+S', ''); frame2 = spec.endswith('+F2'); spec = spec[:-3] if frame2 else spec
+    frame = spec.endswith('+F'); spec = spec[:-2] if frame else spec
     if spec.startswith('EQ:') or spec.startswith('TRI:'):
         f = spec.split(':'); r = float(Fraction(f[1])); R = np.sqrt(r)
         ang = [0.0, 120.0, 240.0] if f[0] == 'EQ' else [0.0, float(f[2]), float(f[2]) + float(f[3])]
@@ -34,6 +37,9 @@ def body(spec):
     else:
         J = json.load(open(spec)); r = float(J['r']); P = np.array(J['P'], float); cuts = [list(map(float, c)) for c in J.get('cuts', [])]
     if frame: cuts += [[0.0] * (2 + j) + [1.0] + [0.0] * (D - 3 - j) + [0.5] for j in range(D - 2)]
+    if frame2:   # two-sided |x_j| <= 1/2 for all Pi coordinates but the last (IVT choice of the frame), last one-sided
+        cuts += [[0.0] * (2 + j) + [1.0] + [0.0] * (D - 3 - j) + [0.5] for j in range(D - 2)]
+        cuts += [[0.0] * (2 + j) + [-1.0] + [0.0] * (D - 3 - j) + [0.5] for j in range(D - 3)]
     return r, P, np.array(cuts, float).reshape(-1, D + 1)
 
 if __name__ == '__main__':

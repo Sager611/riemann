@@ -23,7 +23,7 @@ closed cell lies in the 1/20-thickened cell) or a patch point in closed cell c (
 **Reduction R0.** PLE(1/4, T) holds for X if (V2_Q) there are O subset of Q and colours c(x) in closed(x) (x in O) with no T-far pair
 x, y in O and c(x) = c(y), and G_T[Q \ O] bipartite.  Colouring: unconflicted points by Lemma U, O by c, Q \ O by 3/4 along the
 bipartition; lists hold by L1 and L2'; the exterior is proper by C1.  V2_Q involves the patch only (exterior and lists drop out) and is
-hereditary.  (This is open3b's Claim V2 — "the bad-pair graph has a vertex cover inducing a bipartite graph" — restricted to Q; credit
+hereditary.  Compact bridge (closed, as in open3b/PLE.md): V2_Q for every finite admissible X on a row with one T < 1 gives PLE for those X, hence a proper 5-colouring of G_T(X) with the exterior frozen, hence compact Open3 on that row by adjoining the contacts to finite subsets and graph-colouring compactness (classes of diameter <= T).  (This is open3b's Claim V2 — "the bad-pair graph has a vertex cover inducing a bipartite graph" — restricted to Q; credit
 open3b PATCH.md §9.)  Candidate rules (NUMERICAL only, not evidence for a proof): HALF (3/4 by a b-half-plane, O by 2-SAT) and
 ARC (fixed 120-degree b-arcs on Q).  ARC(alpha) fails only through T-far pairs of Q-points in different cells with b-angle < 120 deg
 ("short conflicted cross pairs") lying in one 3/4 arc (and, near r = 1/3, same-cell pairs at 119.78-120 deg).
@@ -55,6 +55,10 @@ part.  Equivalent targets: H* (some b-half-plane works, 2-SAT) or ARC* (some rot
 proof must control short conflicted cross pairs (B1) with genuinely 4D constraints (Section 4).  No reopen trigger short of a
 structural lemma of that kind (e.g. a capacity bound showing the rotation windows of short conflicted cross pairs cannot cover the
 circle) or a geometric realisation of an abstract V2 obstruction (falsifier route; open3b found none at r = 1/3).
+
+## Falsification attempt (NUMERICAL, context only)
+P-V2R: the pool kill-point CEGAR in V2 mode (v2_cegar_row.py, copy of open3b ple_dcegar) from six row starts stalled at once with V2
+SAT; no V2 or PLE failure was produced.  No exact falsifier.
 
 ## Files
 plelib.py (helpers), row_geom.py / row_q.py / cross4.py / geo_scan.sh (row geometry, NUMERICAL), b1_build.py / b1_set.json /

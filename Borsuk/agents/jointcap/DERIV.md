@@ -105,3 +105,56 @@ K_★: h(u) = ½ + φ(u), φ = P/16, P = Re z₁³ + Re z₂³ (z₁ = u₁ + iu
   φ_K(d*) = s, |m_K(d*)| = ℓ) ≤ ψ_r/3; or (b) the second-order (area-formula) law of §5 at finite δ: density ∝ ¼ − det A_T ≤ ½, ceiling with
   the tube capacity ≈ 1425δ² ≈ 0.21 at 0.3121. Both are LOCAL kinematic statements about one K's 3-dim chord family.
 
+
+## 10. One coupled inequality for balanced AND vertex–facet (orchestrator review 2026-12-04_1212)
+Theorem L* holds verbatim for the VF family (capture2 §1–3: for r < 0.3125 every unit chord of C₀ is balanced or a σ₁-type chord of one
+vertex; d_v = VF rigid direction, 𝓕_vf(r) = ∪ lenses of σ₁-admissible unit chords about d_v; 4 vertices per cell, 20 events). Since both
+integrands are functions of the SAME completion data (φ_K(d), |m_K(d)|) at a uniform d ∈ S³:
+**Theorem L*_joint (PROVED, same proof).** E₁(X) ≤ (1/2π²)∫_{S³} [15ψ_bal + 20ψ_vf](φ_K(d), |m_K(d)|) dd for every completion K, r < 0.3125.
+One layer-cake LP with ONE tube budget per level bounds sup_K of the right side (bound_joint.py; ψ_vf by psi_vf.py, SLSQP):
+| r | B_bal | B_vf (separately) | B_joint (one budget) | Theorem V's VF budget (decoupled) |
+|---|---|---|---|---|
+| 0.308 | 0.66 | 0 (no VF chord, C0) | 0.66 | 0 |
+| 0.3101 | 1.21 | 0 | 1.21 | 0 |
+| 0.3121 | 2.193 | 0.037 | 2.193 | 0.264 |
+Reading: coupling the two families on one K removes the VF cost entirely at first order (ψ_vf lives at ℓ ≈ 0.21–0.29, |s| ≤ 0.006; the
+budget is spent where ψ_bal/g peaks, g ≈ 0.15, where ψ_vf = 0). The VF family is not the obstacle; the balanced first-order charge is.
+Adversaries, both families at once (forced directions): X_★ 0.62 + 0 (|m_K| ≤ 3/16 < ℓ_min(ψ_vf) ≈ 0.21); Σ-sets ≤ 0.39 + 0.012.
+First-order ceiling: B_joint crosses 1 at r₁ ≈ 0.3095 (0.66 at 0.308, 1.21 at 0.3101): with the tube capacity, Theorem L*_joint would
+extend UB(1) from 0.3042 to ≈ 0.309 (not certified: needs a certified outer approximation of 𝓕), not to r_vf or 0.3121.
+
+## 11. The missing lemma, stated (per-K local capture)
+Ψ*_r(s,ℓ) := sup over admissible (X, K) and d* with φ_K(d*) = s, |m_K(d*)| = ℓ of P_Q(QC₀ holds a balanced unit pair of X | Qd_σ = d*).
+Then E₁ ≤ (1/2π²)∫(15Ψ*_bal + 20Ψ*_vf)(φ_K, |m_K|), and with the same tube LP: Ψ* ≤ ψ/2.2 (balanced) gives E₁ < 1 at r = 0.3121
+(B_joint = 2.193; VF absorbed). Known: Ψ* ≤ ψ (Theorem L*). ψ is a union over ALL captured chords (7-dim family); one K offers its own
+3-dim chord family. NUMERICAL (local_capture*.py): Σ-type field (κ = 0.6, s = 0, r_vf) has per-d* capture 0.015–0.03 vs ψ ≈ 0.135.
+
+
+**Pointwise optimality of Theorem L* (PROVED + NUMERICAL check).** Every w ∈ 𝓕 is realised by a genuine constant-width body containing
+both chords (realisability remark, review_1 PASS), and such a body satisfies every first-order and ODE condition (e.g. the 1-D Hermite
+condition |f″+f| ≤ ½ along the great circle through d* and u). Hence no further condition on K's data at d* can shrink 𝓕. Check:
+adding the Hermite reachable-set constraint (fset_h.py, 16 support directions) leaves ψ unchanged at r_vf (cmp_h.py:
+(s,ℓ) = (0,0.16), (0,0.2236), (0.01,0.2): ratio 1.000). Remaining levers: per-K union (§11) and the global area input.
+**Two routes beyond 0.3121 (open, either suffices with VF absorbed):**
+(A) per-K local lemma Ψ*_bal ≤ ψ_bal/2.2 (tube capacity kept);
+(B) global first-order inequality sup_K (1/2π²)∫(15ψ_bal + 20ψ_vf)(φ_K, |m_K|) < 1 at 0.3121 (tube LP gives 2.19; best known body X_★
+gives 0.62, an E₁ = 0 set), i.e. an area bound ≈ 2.2× below the two-sided-ball tube capacity on the ψ-relevant layer.
+
+
+**Per-K evidence (NUMERICAL, local_capture2.py on AWS, r = r_vf, N = 1000 frames each; exact Lemma-J capture test over the local
+K-chord family, grid + Nelder–Mead).** P(capture | d*) for local constant-width fields vs Theorem L*'s ψ at the same data:
+| field (κ = (|m|²−s₀²)/δ) | s = φ(d*) | |m(d*)| | P(capture | d*) | ψ_r(s,|m|) | ratio |
+|---|---|---|---|---|---|
+| Σ (flat, A = 0), κ = 0.6 | 0 | 0.2368 | 0.015 ± 0.004 | ≈ 0.135 | 0.11 |
+| Σ, κ = 0.6 | 0.01 | 0.2368 | 0.007 ± 0.003 | ≈ 0.127 | 0.06 |
+| Σ, κ = 1 | 0 | 0.2452 | 0.017 ± 0.004 | ≈ 0.130 | 0.13 |
+| saddle "Lenz" A = diag(½,−½), κ = 0.6 | 0 | 0.2368 | 0.029 ± 0.005 | ≈ 0.135 | 0.21 |
+| saddle A = diag(¼,−¼), κ = 0.6 | 0 | 0.2368 | 0.024 ± 0.005 | ≈ 0.135 | 0.18 |
+| saddle A = diag(½,−½), κ = 0.6 | 0.01 | 0.2368 | 0.012 ± 0.004 | ≈ 0.127 | 0.09 |
+| saddle A = diag(½,−½), κ = 1 | 0 | 0.2452 | 0.003 ± 0.002 | ≈ 0.130 | 0.02 |
+| hub (A = −½I) | 0 / 0.01 | 0.245 / 0.224 | 0.006 / 0 | ≈ 0.13 | 0.05 / 0 |
+Saddle/flat = 0.029/0.015 ≈ 1.9, matching the θ-average identity (½)/(¼) = 2 (§4–5) at finite δ (r_vf, √δ ≈ 0.1). Hubs ≈ 0 (density 0).
+So the best local field found captures ≤ 0.21 ψ: route (A) needs ≤ 0.45 ψ at 0.3121 (B_joint = 2.19). Not a proof: the sup over all
+(rough, global) K of P(capture | d*) is the open per-K lemma; at leading order the area formula with pointwise Jacobian ≤ 1 and
+θ-average ≤ ½ (§4) bounds every Lipschitz field by the saddle value.
+

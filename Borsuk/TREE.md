@@ -44,6 +44,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | P14' | support-value slab trees: convex case splits h_X(v) < t / ≥ t, one cert2-verified fan per leaf | open | 2×5 | R033–R034 |
 | P15 | contact-simplex normal form: H(u) ∩ B(P₄,1) [∩ B(P₅,1)] from the full ABPR descent; adaptive boxes over (u, P₄, P₅) | active | 4×5 | R034–R035 |
 | P16 | constant-width support-interval trees (h_X(v) intervals, diametral witnesses) | active | 3×5 | R035 |
+| P17* | PLE on the Open3 row: patch neighbourhoods independent for r < T²/3 (Lemma TF, proved); PLE ⟸ V2 on conflicted points (exterior-free, proved); L3 transfer dead (exact barrier B1); angle/cell-only proofs dead (DRAT). Open core: short conflicted cross pairs | parked (agents/ple3) | 2×5 | R101 |
 
 ## n = 5–8 (equal objectives; status pages Borsuk/dims/, LEDGER sections)
 | id | node | status | rank | rounds |

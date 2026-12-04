@@ -18,9 +18,14 @@ for it in range(8):
     if s.solve(assumptions=assm): print('SAT'); sys.exit(0)
     core = sorted(set(abs(l) - N * K - 1 for l in s.get_core())); assm = [sel(i) for i in core]
 cur = list(core)
-for i in list(cur):
-    trial = [j for j in cur if j != i]
-    if not s.solve(assumptions=[sel(j) for j in trial]): cur = trial
+import time
+t0 = time.time()
+if len(sys.argv) > 5:
+    for i in list(cur):
+        if time.time() - t0 > float(sys.argv[5]): break
+        trial = [j for j in cur if j != i]
+        s2 = Cadical153(bootstrap_with=[])
+        if not s.solve_limited(assumptions=[sel(j) for j in trial]) if False else not s.solve(assumptions=[sel(j) for j in trial]): cur = trial
 np.save(sys.argv[4], np.array(cur))
 C = S[cur]; w = C[:, :2]; b = C[:, 2:]
 P = S[:3]

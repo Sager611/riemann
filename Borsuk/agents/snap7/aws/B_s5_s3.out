@@ -1,0 +1,53 @@
+{"event": "stuck", "t": 0.86, "N": 60, "farE": 333, "best_g": 0.85717, "beta": null, "sec": 5.6}
+{"event": "stuck", "t": 0.8575, "N": 60, "farE": 334, "best_g": 0.85717, "beta": null, "sec": 5.7}
+{"event": "stuck", "t": 0.855, "N": 60, "farE": 526, "best_g": 0.83686, "beta": null, "sec": 5.9}
+{"event": "stuck", "t": 0.8525, "N": 60, "farE": 526, "best_g": 0.84318, "beta": null, "sec": 6.1}
+{"event": "stuck", "t": 0.85, "N": 60, "farE": 526, "best_g": 0.84318, "beta": null, "sec": 6.2}
+{"event": "stuck", "t": 0.8475, "N": 60, "farE": 526, "best_g": 0.84318, "beta": null, "sec": 6.4}
+{"event": "stuck", "t": 0.845, "N": 60, "farE": 526, "best_g": 0.84318, "beta": null, "sec": 6.6}
+{"event": "stuck", "t": 0.8425, "N": 61, "farE": 582, "best_g": 0.83356, "beta": null, "sec": 6.8}
+{"event": "stuck", "t": 0.84, "N": 61, "farE": 582, "best_g": 0.83356, "beta": null, "sec": 7.0}
+{"event": "stuck", "t": 0.8375, "N": 61, "farE": 582, "best_g": 0.83356, "beta": null, "sec": 7.2}
+{"event": "stuck", "t": 0.835, "N": 61, "farE": 582, "best_g": 0.83356, "beta": null, "sec": 7.4}
+{"event": "stuck", "t": 0.8325, "N": 62, "farE": 593, "best_g": 0.80927, "beta": null, "sec": 7.6}
+{"event": "stuck", "t": 0.83, "N": 62, "farE": 593, "best_g": 0.80927, "beta": null, "sec": 7.8}
+{"event": "stuck", "t": 0.8275, "N": 62, "farE": 593, "best_g": 0.80927, "beta": null, "sec": 7.9}
+{"event": "stuck", "t": 0.825, "N": 62, "farE": 593, "best_g": 0.80927, "beta": null, "sec": 8.1}
+{"event": "stuck", "t": 0.8225, "N": 62, "farE": 593, "best_g": 0.80927, "beta": null, "sec": 8.3}
+{"event": "stuck", "t": 0.82, "N": 62, "farE": 593, "best_g": 0.80927, "beta": null, "sec": 8.5}
+{"event": "stuck", "t": 0.8175, "N": 62, "farE": 594, "best_g": 0.80927, "beta": null, "sec": 8.6}
+{"event": "stuck", "t": 0.815, "N": 62, "farE": 594, "best_g": 0.80927, "beta": null, "sec": 8.8}
+{"event": "stuck", "t": 0.8125, "N": 62, "farE": 594, "best_g": 0.80927, "beta": null, "sec": 9.0}
+{"event": "stuck", "t": 0.81, "N": 62, "farE": 595, "best_g": 0.80927, "beta": null, "sec": 9.2}
+{"event": "level", "t": 0.8075, "N": 63, "farE": 603, "sec": 9.3}
+{"event": "level", "t": 0.81, "N": 67, "farE": 738, "sec": 9.5}
+{"event": "level", "t": 0.8125, "N": 67, "farE": 737, "sec": 9.5}
+{"event": "level", "t": 0.815, "N": 67, "farE": 737, "sec": 9.5}
+{"event": "level", "t": 0.8175, "N": 67, "farE": 737, "sec": 9.5}
+{"event": "level", "t": 0.82, "N": 67, "farE": 735, "sec": 9.5}
+{"event": "level", "t": 0.8225, "N": 67, "farE": 735, "sec": 9.5}
+{"event": "level", "t": 0.825, "N": 72, "farE": 1004, "sec": 9.8}
+{"event": "level", "t": 0.8275, "N": 72, "farE": 1001, "sec": 9.8}
+{"event": "level", "t": 0.83, "N": 72, "farE": 1001, "sec": 9.8}
+{"event": "level", "t": 0.8325, "N": 76, "farE": 1051, "sec": 10.0}
+{"event": "level", "t": 0.835, "N": 76, "farE": 1045, "sec": 10.0}
+{"event": "level", "t": 0.8375, "N": 76, "farE": 1044, "sec": 10.0}
+{"event": "level", "t": 0.84, "N": 76, "farE": 1041, "sec": 10.0}
+{"event": "level", "t": 0.8425, "N": 76, "farE": 1041, "sec": 10.1}
+{"event": "level", "t": 0.845, "N": 81, "farE": 1269, "sec": 10.4}
+{"event": "level", "t": 0.8475, "N": 81, "farE": 1267, "sec": 10.4}
+{"event": "level", "t": 0.85, "N": 82, "farE": 1328, "sec": 10.5}
+{"event": "level", "t": 0.8525, "N": 95, "farE": 2007, "sec": 11.4}
+{"event": "level", "t": 0.855, "N": 96, "farE": 2023, "sec": 11.5}
+{"event": "level", "t": 0.8575, "N": 96, "farE": 1826, "sec": 11.5}
+{"event": "level", "t": 0.86, "N": 97, "farE": 1897, "sec": 11.6}
+{"event": "level", "t": 0.8625, "N": 99, "farE": 1991, "sec": 11.7}
+{"event": "level", "t": 0.865, "N": 101, "farE": 2084, "sec": 11.9}
+{"event": "level", "t": 0.8675, "N": 127, "farE": 3797, "sec": 14.3}
+{"event": "level", "t": 0.87, "N": 128, "farE": 3871, "sec": 14.4}
+{"event": "level", "t": 0.8725, "N": 132, "farE": 4138, "sec": 14.9}
+{"event": "level", "t": 0.875, "N": 141, "farE": 4708, "sec": 15.9}
+{"event": "level", "t": 0.8775, "N": 155, "farE": 5499, "sec": 17.6}
+{"event": "level", "t": 0.88, "N": 192, "farE": 7555, "sec": 23.1}
+{"event": "level", "t": 0.8825, "N": 554, "farE": 43970, "sec": 141.5}
+{"event": "level", "t": 0.885, "N": 865, "farE": 89028, "sec": 358.7}

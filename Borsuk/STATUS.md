@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-04 12:35
-Node: one owner per dimension (LEDGER § n = 4–8; R099). n = 4: ple3 (PLE on Open3), jointcap (coupled union bound). n = 5: rows58 (Q10, three-contact endpoint; LOW.md first). n = 6: edm6 (Q11, rank-6 realisation of 8-critical graphs). n = 7: snap7 (Q12, SNAP(7) chain). n = 8: jung8 (Q9, R8 review, then K₈ straddling). n = 5–8 Lean: lean58 (proved inputs only).
-Last round: R100 (n = 5–8 frame proved and in Lean; near Jung splits; n = 4 SEP barriers)
-Next: agents until 2026-12-06 10:00 UTC (watchdog code/agent_watchdog.py): ple3, jointcap, rows58, edm6, snap7, jung8, lean58 (geo5 DONE and closed). AWS box borsuk-n8 (i-03164a5d4c8f11a42, computations only). Review every 4 h (todo reminder #2). Commits via .scratch/commit.sh.
+UTC: 2026-12-04 13:18
+Node: one owner per dimension (LEDGER § n = 4–8). n = 4: jointcap (coupled union bound; Open3 PLE parked after ple3, R101). n = 5: rows58 (Q10). n = 6: edm6 (Q11; Theorem U). n = 7: snap7 (Q12). n = 8: jung8 (Q9, K₈ straddling). Lean: lean58 (frame done, review pending; RegSplit next).
+Last round: R101 (ple3 DONE: Open3 PLE reduced, two exact barriers; Theorem U)
+Next: agents until 2026-12-06 10:00 UTC (watchdog code/agent_watchdog.py): jointcap, rows58, edm6, snap7, jung8, lean58 (ple3 and geo5 DONE, tabs closed; one slot free, kept empty because of machine load ≈ 19; the 16:13 review decides whether to refill it). AWS box borsuk-n8 (i-03164a5d4c8f11a42, computations only). Review every 4 h (todo reminder #2). Commits via .scratch/commit.sh.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -104,3 +104,4 @@ Next: agents until 2026-12-06 10:00 UTC (watchdog code/agent_watchdog.py): ple3,
   - COMMON: parking needs no proof; sampled colourings are not evidence. BRIEF: rank by the obligation removed; one distinct attack per dimension.
   - TREE: Q6 and Q4 parked.
 - 2026-12-04 12:35 geo5 DONE; tab closed. Its SEP barriers went to NOGO and LEDGER (R100). R100 integrates LOW.md (proved), R8 (proved; the "possible disproof region" near the regular 8-simplex is withdrawn) and lean58's frame (review pending).
+- 2026-12-04 13:18 ple3 DONE; tab closed. Integrated in R101: Lemma TF, Lemma U + R0, exact barriers B1 and DRAT, PLE parked with a trigger. Theorem U (edm6) added to NOGO and LEDGER. The slot stays empty for now (load ≈ 19); the 16:13 review decides.

@@ -1,16 +1,32 @@
-WORKING
-2026-12-04 12:27 UTC (date -u)
-Agent ple3 (Orca). Node: Open3 row, PLE(beta, T) across 0.3042 < r <= 1/3 (BRIEF.md).
-Current claim: none proved beyond the items below; PLE on the row still a CANDIDATE. Details: NOTES.md (being written).
-Results so far:
-- PROVED (2 lines): r < T^2/3 (= 0.332667 at T = 0.999) => G_T(X) triangle-free (3T^2 <= |x-y|^2+|y-z|^2+|z-x|^2 <= 9r); every patch neighbourhood is independent on that part of the row.
-- PROVED (reduction, uses certified C1 + L2'): PLE(1/4, T) holds for X whenever the conflicted patch points Q (T-far patch partner in a common closed cell) admit, for some alpha, a set O (own colours, no same-cell Q-edge inside) covering every Q-edge whose ends lie in one b-half-plane of alpha (2-SAT, rule HALF). Exterior and lists drop out.
-- NUMERICAL: HALF valid for 360/360 alpha on every set tested (open3b adversaries at 1/3, row sets, 10 new rule adversaries on the row, |Q| up to 377). ARC (fixed 120-deg arcs on Q) >= 290/360.
-- NUMERICAL (barrier to transferring L3 to the row): cross-cell T-far pairs of CONFLICTED patch points reach b-angle 76.1 deg at r = 0.32 (126/108/126), 82.7 with rigid partners; 92.2 at r = 1/3. FLIP (depth-1 repair of ARC) fails numerically.
-- ABSTRACT (exact SAT, b-angle/cell model only): HALF and even V2 fail on abstract configurations (pentagonal clusters, cross threshold < 72 deg; dense labels, cross threshold <= 100 deg) => no proof can use b-angles and cells alone; 4D geometry must enter.
-Prediction P-ARC (10:20 UTC): >= 25 % valid alpha on all runs -> HELD (ARC >= 322/360, HALF 360/360 on all 10 runs). Decision: ARC/HALF kept as candidates; proof needs geometric (non-angular) input.
-Review 2026-12-04_1212 (orchestrator): target = uniform patch-extension proof or exact falsifier; colourings/rotations on examples do not count. ACTION: no more example statistics; rule tests stopped. Work now: (1) exact barrier B1 (done, below); (2) uniform reduction lemmas; (3) proof attempt / falsifier search for the remaining short-conflicted-pair structure.
-- CORRECTION: earlier "r = 0.32, 126/108/126" numbers used an INADMISSIBLE triangle (sides 1.008 > 1; thmax(0.32) = 124.2 deg). Admissible scan (geo_scan.sh, AWS gs0b/gs1b): conflicted cross pairs reach 79.4 deg (r 0.32, 124.2/111.6/124.2), 84.9 with rigid partners; same-cell T-far patch pairs >= 119.78 (r 1/3) .. 129.5 (r 0.305).
-- EXACT BARRIER B1 (b1_set.json, b1_check.py, Fractions): at r = 8/25 with rational contacts (central angles 124.0/112.0/124.0, sides <= 0.999) a 7-point admissible set: x (cell 1) and y (cell 2) T-far (|x-y|^2 = 0.998003 >= 998001/10^6) with <b_x, b_y> > 0 (b-angle 85.14 deg), each with a T-far same-cell patch partner strictly outside the 1/20-thickening of the other cells.  So U2 / BSEP's 91-degree cross bound fails on the row even for conflicted points: the r = 1/3 residual-configuration framework (edges only above 90 deg) cannot be transferred to the row.
-Next: NOTES.md; exact certificate of the conflicted cross pair < 90 deg on the row; then proof attempt for HALF using 4D structure.
-Files: plelib.py, row_geom.py, row_q.py, cross4.py, spread2.py, flip.py, half2sat.py, qstats.py, rule_adv.py, implic.py, abs_*.py, thick_l2.py, inspect_short.py, qzones.py
+DONE
+2026-12-04 12:51 UTC (date -u)
+Agent ple3 (Orca), node: Open3 row, PLE(beta, T) across 0.3042 < r <= 1/3.  Details: NOTES.md (one page).
+SHORT ANSWER: goal NOT achieved — no uniform proof and no exact falsifier of PLE(1/4, 0.999) on the row.  The brief's suggested route
+(replace U2 on the row) is closed in its useful form by an exact barrier; what remains open is stated precisely below.
+CLAIMS (all with a fresh reviewer verdict NO GAPS, 2026-12-04):
+- PROVED, Lemma TF: for r < T^2/3 (0.332667 at T = 0.999) G_T(X) is triangle-free, so every patch neighbourhood is independent
+  (the row replacement of L3's "bipartite neighbourhoods"; for each r < 1/3 some T(r) in (sqrt(3r), 1) gives it; r = 1/3 keeps L3).
+- PROVED, Lemma U + Reduction R0 (uses certified C1, L1, L2'): PLE(1/4, T) holds for X if the conflicted patch points Q (T-far patch
+  partner in a common closed cell) split into O (own closed-cell colours, no equal-colour T-far pair) and a bipartite rest.  Exterior
+  and lists drop out (exterior-free, hereditary statement V2_Q; open3b's Claim V2 restricted to Q).
+- EXACT barrier B1 (b1_check.py, b1_set.json): at r = 8/25 (contacts 124/112/124 deg) a 7-point admissible set with a T-far pair of
+  conflicted patch points in different cells at b-angle 85.1 deg (< 90), each with a rigid same-cell T-far partner.  U2 / BSEP's
+  cross bound fails on the row even for conflicted points: the r = 1/3 residual-configuration framework cannot be transferred.
+- EXACT barrier (abs_barrier_cnf.py, kissat + drat-trim VERIFIED; abs_barrier.py exhaustive): 24 labelled points on the b-circle with
+  ALL edges "same label > 120 deg / cross label > 100 deg" admit no V2 colouring (also TC 90/85/77/70 variants).  No argument using
+  only b-angle and cell separations can prove V2/PLE on the row; 4D positions must enter.
+NUMERICAL context only (not evidence, per review 2026-12-04_1212): row geometry tables (NOTES §3); candidate rules HALF / ARC; the
+V2 kill-point CEGAR from six row starts (P-V2R) stalled with V2 SAT — no falsifier.
+OPEN CORE: V2_Q on the row, i.e. control of short conflicted cross pairs (b-angle down to ~79 deg) by genuinely 4D constraints.
+Reopen trigger: a lemma bounding how short conflicted cross pairs can block rotations (capacity), or a geometric realisation of an
+abstract V2 obstruction (falsifier route).
+SUGGESTED TREE line: "PLE on the Open3 row: patch neighbourhoods independent for r < T^2/3 (proved); PLE <= V2 on conflicted points
+(exterior-free, proved); L3 transfer dead (exact barrier B1); angle/cell-only proofs dead (DRAT); open core: short conflicted cross
+pairs (agents/ple3)."
+SUGGESTED NOGO lines:
+- "Transfer of L3/U2 (patch edges join b-angles > 90 deg) to the Open3 row, even restricted to conflicted patch points — dead in this
+  scope: exact 7-point set at r = 8/25, b-angle 85.1 deg — agents/ple3/b1_check.py."
+- "Proofs of V2/PLE on the row from b-angle and cell separations only — dead: DRAT-certified abstract obstruction (24 points, same
+  cell > 120 deg, cross > 100 deg) — agents/ple3/abs_barrier_cnf.py.  Trigger: a lemma using W-positions/depth."
+FILES: NOTES.md, b1_build.py, b1_set.json, b1_check.py, abs_barrier.py, abs_barrier_cnf.py, cnf/ (DRAT regenerated by kissat),
+plelib.py, row_geom.py, row_q.py, cross4.py, geo_scan.sh, v2_cegar_row.py (+ exploration scripts listed in NOTES).

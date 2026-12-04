@@ -1,0 +1,8 @@
+**GAPS — Theorem U is proved. Corollary U′ needs two scope fixes.**
+
+1. **U′, “Let … H a graph.”** Theorem U requires finite \(X\), but \(x(V(H))\) need not be finite. Add “finite” to \(H\), as the scope remark intends. Alternatively, by graph-colouring compactness take a finite subgraph of chromatic number at least \(d+2\); enlarge it by one covering \(K_d\) per vertex. The enlarged finite graph is still \(K_d\)-covered and still requires at least \(d+2\) colours.
+2. **U′, “is the diameter subgraph of a Borsuk counterexample.”** The conclusion excludes these graphs **as witnesses requiring \(d+2\) colours**, not as arbitrary subgraphs of a counterexample. For \(G[K_{d/2}]\) with arbitrary \(G\), isolated base vertices give uncovered \(K_{d/2}\) components. Delete those components: if the blow-up requires \(d+2\) colours, the remainder still does and is \(K_d\)-covered. For the \(K_6\)-coverage example \(C_n^r\), specify \(n\ge6\).
+
+**Proof checks passed.** (S) and (Tet) have the stated dimensions and radii; write \(1\le k\le d\) in (S). Lemma 0 applies at \(d=4\): the singleton core gives a unit \(3\)-sphere in \(\mathbb R^4\). KP makes Cases 1–2 exhaustive. F1’s equality forces all four outside vertices into \(C\); F2–F6 then cover every clique. The partition \(I,P,W\) is disjoint, and each \(w\) has a unique missed \(z\). All F7 forbidden edges produce the claimed \(K_{d+1}\) or contradict that missed adjacency. Every same-colour pair is nonadjacent.
+
+Optional simplification: in 2c, \(P\) is bipartite with independent sides \(\{a_1\}\cup N_b\) and \(\{b_1\}\cup N_a\) by F7. Thus that subcase uses only \(d\) colours.

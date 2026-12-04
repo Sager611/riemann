@@ -1,0 +1,4 @@
+r = 0.32999936931864987 contacts [[-0.0, 0.5745], [-0.4924, -0.2959], [0.5, -0.2828]]
+start n 520, pool 30000, MODE v2, T 0.999
+STALL at n 521 (best score 0.99649)
+FINAL n 521: v2 SAT; diameter 1.000000

@@ -108,7 +108,8 @@ while len(X) < MAXPTS:
         b = betaK(X, t - 0.1)
         rec = {'event': 'stuck', 't': round(t, 5), 'N': len(X), 'farE': ne, 'best_g': round(float(gbest), 5), 'beta': None if b is None else round(float(b), 5), 'sec': round(time.time() - t0, 1)}
         log.write(json.dumps(rec) + '\n'); log.flush(); print(json.dumps(rec)); sys.stdout.flush()
-        if b is not None and b + DT / 4 < t: t = b + DT / 4
+        if b is None: t -= DT                      # target too high for the current set (or SAT budget hit): lower it
+        elif b + DT / 4 < t: t = b + DT / 4
         else: X = np.vstack([X, p])
     if len(X) % 25 == 0: np.save(out + '_cur.npy', X)
 b = betaK(X, 0.75)

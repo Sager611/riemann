@@ -1,0 +1,1 @@
+$PY Borsuk/agents/ple3/v2_cegar_row.py v2 0.999 600 16 Borsuk/agents/ple3/aws/ruleadv_r0.32_112_124_s1.npy 30000
