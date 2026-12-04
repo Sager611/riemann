@@ -1,6 +1,6 @@
 # Borsuk n = 4–8 — dependency ledger
 
-The single source for what each dimension still needs. All five dimensions are the objective: DONE needs n = 4, 5, 6, 7 and 8 each settled and Lean-checked (BRIEF.md). Updated by the orchestrator; last update 2026-12-04 13:18 UTC.
+The single source for what each dimension still needs. All five dimensions are the objective: DONE needs n = 4, 5, 6, 7 and 8 each settled and Lean-checked (BRIEF.md). Updated by the orchestrator; last update 2026-12-04 16:21 UTC.
 
 **Trust levels:** Lean (standard axioms) > Lean with native_decide (one compiler-trusted certificate run; certificates also checked exactly in Python) > certified (exact or interval computation, script, reviewer) > proved on paper (fresh reviewer) > numerical.
 
@@ -20,7 +20,7 @@ The single source for what each dimension still needs. All five dimensions are t
   - Jung: r ≤ n/(2(n+1)).
   - Contact normal form: m affinely independent contacts with 2r ≤ 1 − 1/m, so row m lives at r ≤ (m − 1)/(2m), m = 3..n+1.
   - Low regime (proved, two reviewers; agents/rows58/LOW.md, Theorem LR): central simplex cones split every set with r < r₀(n) = 1/(2(1 + c_n)), where c_n² = max_k k(n−k)/((k+1)(n−k+1)). Values: 3/10, (2−√2)/2 ≈ 0.2929, 2/7, (5−√15)/4 ≈ 0.2818, 5/18 for n = 4..8. Sharp, with uniform margin: parts have diam² ≤ r/r₀.
-  - Lean frame for n ≥ 1 (agents/lean58/src/; standard axioms; statement-fidelity review pending): BorsukN n, reductions, the FiniteMargin bridge, and Cone.low_regime at (n+2)/(4(n+1)) (sharp for even n; 7/24 and 9/32 for n = 5, 7). It proves borsuk5/6/7/8_iff_rows: BorsukN n ⟺ ∧_m RowOn n m [r₀, (m−1)/(2m)].
+  - **Lean frame n = 5–8** (agents/lean58/src/, 16 modules; reviews R1–R5, R5 FAITHFUL): BorsukN n ⟺ RowsB n. The rows m = 3..n are closed on [r₀, (m−1)/(2m)]; row n+1 is [r₀, n/(2(n+1))), with the Jung point removed by Theorem B in Lean (Reg.reg5/6/7, B8.reg8). Sharp r₀ for n = 5, 7 (borsuk5/7_iff_rowsB_sharp); 7/24 and 9/32 in the unsharp variants. Trust: standard axioms + one native_decide certificate run per n (bb5, bb6, bb7, bbo8).
 
 ## n = 4 (5 parts)
 
@@ -76,6 +76,7 @@ The single source for what each dimension still needs. All five dimensions are t
 - Balanced (near-rigid) capture, used by every union bound so far, fails for r ≥ (4 − √6)/5 ≈ 0.3101 (Proposition VF: unbalanced vertex–facet chords; ≈ 30 % of bad cells on Open4 adversaries) — a two-family capture analysis is needed (agents/chords4/LAYER.md).
 - Open4 margins ≤ 12 % at both ends of the row (Θ6, Θ7, DRAT; agents/crux3/). Spherical crux: tube capacity ∫_H (a₀ + a₂κ₁κ₂) ≤ 2π² (equality at the star) proved, but no capacity-only bound gives UB(1) (B-SMALL; agents/cap/SPHERICAL.md).
 - Local union bounds for central fans (Lemma-M conditioning, Lemma-K coverings, Fubini/Markov) cannot prove UB(1) at r = 1/3; a global capacity inequality is needed (agents/ub/MACHINERY.md §3, §7; agent cap).
+- **Union-bound region rules are capped at 0.3145** (jointcap, R102). Theorem L*_joint (the coupled balanced + vertex–facet first-order event) is proved. Theorem B★ is certified: X★ (circumcentred, E₁ = 0) is charged ≥ 1.0169 by every single-direction region rule at r = 0.3145. Beyond about 0.3121 a union bound needs per-body capture (Ψ*) or multi-direction estimates (agents/jointcap/DERIV.md).
 - Four-contact crux (r = 1/3, regular contacts): no fixed rule has margin ≥ 5.001 % (B95, 1,200 exact points, DRAT); colourings of fixed sign classes fail (K6, SQ/SQ′ false) (agents/crux3/).
 - Any Open3 rule has margin ≥ 0.902793 at r = 1/3 (certified, 46 exact points, DRAT; agents/cex4). C15* (15 exact points): fat-contact barrier 0.2989 and quarter rules with slack < 2.26 % (agents/open3b/BARRIERS.md). Fixed normal-space families are dominated by fixed position rules (agents/normal4/FIXED_FAMILY.md).
 - Counting route in ℝ⁴: sets with α ≤ 3 and ω ≤ 3 have ≤ 15 points (Corollary K4F, computer-assisted), so counting-type counterexamples contain a unit regular tetrahedron; Γ19 is not a diameter graph in ℝ⁵ (Theorem Γ).
@@ -92,9 +93,9 @@ Window r ∈ [r₀ ≈ 0.2929, 5/12]; rows m = 3..6 at r ≤ 1/3, 3/8, 2/5, 5/12
 
 | side | item | status | evidence | Lean | owner |
 |---|---|---|---|---|---|
-| proof | reduction to contact rows | proved | § Shared | **Lean** (LNMain.borsuk5_iff_rows; review pending) | lean58 |
-| proof | low regime r < r₀(5) (central simplex cones) | proved (Theorem LR) | agents/rows58/LOW.md | **Lean** (LNCone.low_regime, at 7/24 < r₀) | — |
-| proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | — (lean58: RegSplit 5 next) | lean58 |
+| proof | reduction to contact rows | proved | § Shared | **Lean** (borsuk5_iff_rowsB_sharp; R5 FAITHFUL) | lean58 |
+| proof | low regime r < r₀(5) (central simplex cones) | proved (Theorem LR) | agents/rows58/LOW.md | **Lean** (LNLowSharp, sharp) | — |
+| proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | **Lean** (Reg.reg5; native_decide bb5) | — |
 | proof | top row (all 6 contacts near Jung) | qualitatively discharged near Jung (§ Shared, R8, proved); explicit r₁(5) only if it decides an adjoining row | agents/simplex8/ | — | — |
 | proof | middle rows | **OPEN** (no rule yet) | — | — | rows58 (Q10: three-contact endpoint r = 1/3) |
 | disproof | barred | Q7/Lemma V/A_α ceilings; K₆ (Theorem B); K₅-covered graphs (Theorem U); Q7-E; Paley(29); Γ19 (Theorem Γ); SG(9,2), SG(11,3) (Lemma T); ℝP² ⊂ ℝ⁵ splits into 6 | NOGO.md | — | — |
@@ -106,9 +107,9 @@ Window r ∈ [r₀ = 2/7, 3/7]; rows m = 3..7 at r ≤ 1/3, 3/8, 2/5, 5/12, 3/7.
 
 | side | item | status | evidence | Lean | owner |
 |---|---|---|---|---|---|
-| proof | reduction to contact rows | proved | § Shared | **Lean** (LNMain.borsuk6_iff_rows; review pending) | lean58 |
+| proof | reduction to contact rows | proved | § Shared | **Lean** (borsuk6_iff_rowsB; R5 FAITHFUL) | lean58 |
 | proof | low regime r < r₀(6) (central simplex cones) | proved (Theorem LR) | agents/rows58/LOW.md | **Lean** (LNCone.low_regime) | — |
-| proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | — (lean58: RegSplit 6 next) | lean58 |
+| proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | **Lean** (Reg.reg6; native_decide bb6) | — |
 | proof | top row (all 7 contacts near Jung) | qualitatively discharged near Jung (§ Shared, R8, proved); explicit r₁(6) only if it decides an adjoining row | agents/simplex8/ | — | — |
 | proof | middle rows | **OPEN** (no rule yet) | — | — | — (complementary lead: middle-row proof bounds) |
 | disproof | barred | Q7/Lemma V/A_α ceilings; K₇ (Theorem B); K₆-covered graphs incl. G[K3], C_n^r (r ≥ 5), vertex-transitive with ω ≥ 6 (Theorem U); Q7-E; Paley(37), Paley(41), six α ≤ 3 circulants; SG(10,2), SG(12,3) (Lemma T) | NOGO.md | — | — |
@@ -120,9 +121,9 @@ Window r ∈ [r₀ ≈ 0.2818, 7/16]; rows m = 3..8 at r ≤ 1/3, 3/8, 2/5, 5/12
 
 | side | item | status | evidence | Lean | owner |
 |---|---|---|---|---|---|
-| proof | reduction to contact rows | proved | § Shared | **Lean** (LNMain.borsuk7_iff_rows; review pending) | lean58 |
-| proof | low regime r < r₀(7) (central simplex cones) | proved (Theorem LR) | agents/rows58/LOW.md | **Lean** (LNCone.low_regime, at 9/32 < r₀) | — |
-| proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | — (lean58: RegSplit 7 next) | lean58 |
+| proof | reduction to contact rows | proved | § Shared | **Lean** (borsuk7_iff_rowsB_sharp; R5 FAITHFUL) | lean58 |
+| proof | low regime r < r₀(7) (central simplex cones) | proved (Theorem LR) | agents/rows58/LOW.md | **Lean** (LNLowSharp, sharp) | — |
+| proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | **Lean** (Reg.reg7; native_decide bb7) | — |
 | proof | top row (all 8 contacts near Jung) | qualitatively discharged near Jung (§ Shared, R8, proved); explicit r₁(7) only if it decides an adjoining row | agents/simplex8/ | — | — |
 | proof | middle rows | **OPEN** (no rule yet) | — | — | snap7 (Q12: degenerations, SNAP(7) chain) |
 | disproof | barred | Q7/Lemma V/A_α ceilings; K₈ (Theorem B); K₇-covered graphs (Theorem U); Q7-E; Paley(53), Paley(61); SG(11,2) (Lemma T) | NOGO.md | — | — |
@@ -134,9 +135,9 @@ Window r ∈ [r₀ = 5/18, 4/9]; rows m = 3..9 at r ≤ 1/3, 3/8, 2/5, 5/12, 3/7
 
 | side | item | status | evidence | Lean | owner |
 |---|---|---|---|---|---|
-| proof | reduction to contact rows | proved | § Shared | **Lean** (LNMain.borsuk8_iff_rows; review pending) | lean58 |
+| proof | reduction to contact rows | proved | § Shared | **Lean** (borsuk8_iff_rowsB; R5 FAITHFUL) | lean58 |
 | proof | low regime r < r₀(8) (central simplex cones) | proved (Theorem LR) | agents/rows58/LOW.md | **Lean** (LNCone.low_regime) | — |
-| proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | — (lean58: RegSplit 8 next) | lean58 |
+| proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | **Lean** (B8.reg8; native_decide bbo8) | — |
 | proof | top row (all 9 contacts near Jung) | qualitatively discharged near Jung (§ Shared, R8, proved). Explicit margin open: the regular 8-simplex is exactly critical (Theorem A(8)); contact simplices 1 % from regular give contact cells of diameter 1.03–1.06 (numerical, nearjung.py); whether the lost K₉ forcing compensates is open | agents/simplex8/ | — | jung8 |
 | proof | middle rows | **OPEN** (no rule yet) | — | — | — |
 | disproof | barred | Q7/Lemma V/A_α ceilings; K₉ (Theorem B); K₈-covered graphs incl. G[K4] (Theorem U); Q7-E; ℂP² and its supersets/unions (R045, Lemma R); n = 8 continua (T2, Lemma S); Paley(61), Paley(73); C7[K4] and Catlin blow-ups (Theorem C); G13[K3] − 2 on spheres (P13); SG(12,2), KG(12,2) (Lemma T) | NOGO.md | — | — |

@@ -6,8 +6,8 @@ sin(eta) cos(eta) d eta d xi1 d xi2 / (2 pi^2); the data depend on (eta, cos 3xi
 xi1, xi2 ∈ [0, pi/3] carries weight (sin^2 eta_hi - sin^2 eta_lo) / N_xi^2 per cell (36 symmetric copies).
 Forced (both ends of the d-chord in B̄(0,R)): |m|^2 + |phi| <= r - 1/4.  Charge >= 15 sum_cells weight * min_{boxes hit} psi_low(box).
 Trusted arithmetic: endpoint cos/sin and weights from mpmath intervals, rounded outward to floats; cell images by float interval
-arithmetic (monotone endpoints; products by 4-corner min/max), all bounds padded outward by 1e-12 (>> accumulated double error of
-the ~20 operations on O(1) numbers); sums of nonnegative float products scaled by (1 - 1e-9).
+arithmetic (monotone endpoints; products by 4-corner min/max; only IEEE +, -, *, / and sqrt, each correctly rounded), all bounds padded
+outward by 1e-12 (>> accumulated double error of the ~30 operations on numbers of size <= 10); sums of nonnegative float products scaled by (1 - 1e-9).
 Usage: python cert_kstar.py r_num r_den N_eta N_xi plan            -> plan_<r>.json (boxes hit by forced cells, with mass)
        python cert_kstar.py r_num r_den N_eta N_xi cert table.json -> certified charge"""
 import sys
@@ -72,15 +72,15 @@ def chunk(e):
     """interval images of the cells eta-cell e x all (xi1, xi2) cells."""
     E = np.full(X1g.shape, e)
     X1, X2 = X1g, X2g
-    c3_lo, c3_hi = c_lo[E] ** 3, c_hi[E] ** 3
-    s3_lo, s3_hi = s_lo[E] ** 3, s_hi[E] ** 3
+    c3_lo, c3_hi = c_lo[E] * c_lo[E] * c_lo[E], c_hi[E] * c_hi[E] * c_hi[E]
+    s3_lo, s3_hi = s_lo[E] * s_lo[E] * s_lo[E], s_hi[E] * s_hi[E] * s_hi[E]
     a_lo, a_hi = imul(c3_lo, c3_hi, C_lo[X1], C_hi[X1])
     b_lo, b_hi = imul(s3_lo, s3_hi, C_lo[X2], C_hi[X2])
     P_lo, P_hi = a_lo + b_lo - PAD, a_hi + b_hi + PAD
-    q_lo = c_lo[E] ** 4 + s_lo[E] ** 4 - PAD
-    q_hi = c_hi[E] ** 4 + s_hi[E] ** 4 + PAD
-    P2_lo = np.where((P_lo <= 0) & (P_hi >= 0), 0.0, np.minimum(P_lo ** 2, P_hi ** 2)) - PAD
-    P2_hi = np.maximum(P_lo ** 2, P_hi ** 2) + PAD
+    q_lo = (c_lo[E] * c_lo[E]) * (c_lo[E] * c_lo[E]) + (s_lo[E] * s_lo[E]) * (s_lo[E] * s_lo[E]) - PAD
+    q_hi = (c_hi[E] * c_hi[E]) * (c_hi[E] * c_hi[E]) + (s_hi[E] * s_hi[E]) * (s_hi[E] * s_hi[E]) + PAD
+    P2_lo = np.where((P_lo <= 0) & (P_hi >= 0), 0.0, np.minimum(P_lo * P_lo, P_hi * P_hi)) - PAD
+    P2_hi = np.maximum(P_lo * P_lo, P_hi * P_hi) + PAD
     l2_lo = (9 * q_lo - 8 * P2_hi) / 256 - PAD
     l2_hi = (9 * q_hi - 8 * P2_lo) / 256 + PAD
     A_lo = np.where((P_lo <= 0) & (P_hi >= 0), 0.0, np.minimum(np.abs(P_lo), np.abs(P_hi))) / 16 - PAD
@@ -138,5 +138,5 @@ for e in range(NE):
     pc = np.array([PSI[k_lo[i]:k_hi[i] + 1, j_lo[i]:j_hi[i] + 1].min() for i in idxs])
     terms.extend((wt[idxs] * pc).tolist())
 charge = 15 * math.fsum(terms) * (1 - 1e-9)
-print(f"r = {R2}: N_eta = {NE}, N_xi = {NX}: CERTIFIED charge(X_star) >= {charge:.6f}  (> 1: {charge > 1})", flush=True)
+print(f"r = {R2}: N_eta = {NE}, N_xi = {NX}: CERTIFIED charge(X_star) >= {math.floor(charge * 1e6) / 1e6:.6f} (rounded down)  (> 1: {charge > 1})", flush=True)
 

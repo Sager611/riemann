@@ -1,0 +1,1 @@
+r = 63/200: N_eta = 300, N_xi = 120: CERTIFIED charge(X_star) >= 1.239810 (rounded down)  (> 1: True)

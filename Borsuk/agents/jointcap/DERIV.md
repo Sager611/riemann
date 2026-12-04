@@ -201,7 +201,7 @@ fraction, not the union 𝓕 over all bodies) or arguments using more than one r
 
 
 
-## 13. Circumcentred barrier: X_★ (CERTIFIED at r = 0.315)
+## 13. Circumcentred barrier: X_★ (CERTIFIED at r = 0.3145)
 **Caveat on Theorem B.** The programme centres the fan at X's circumcentre, r = circumradius². X_c's circumcentre lies on (0, c) and its
 circumradius² is < r, so Theorem B bars rules valid for all compact X ⊂ B̄(0,R), diam X ≤ 1 (the class in which Theorem L, L*, M1 are
 proved), not rules that also use circumcentredness. X_★ removes the caveat.
@@ -211,15 +211,21 @@ proved), not rules that also use circumcentredness. X_★ removes the caveat.
 **Jet realisability (PROVED, §12 argument with K′ in place of the ball).** For a body K′, direction d′ and w with a strict witness on the
 orbit sphere of (φ_{K′}(d′), |m_{K′}(d′)|), rotate K′ so that d′ ↦ d_σ, m_{K′}(d′) ↦ w; Y := {x, y} ∪ (rotated ∂K′ near w ± d_σ/2) has
 diam Y ≤ 1, and its completion has K′'s chords, hence K′'s support function, near ±d_σ. On the open forced set
-D_★ := {d : |m_★(d)|² + |φ_★(d)| < r − ¼} every completion of X_★ has K_★'s chords (K3). So every 𝓡-bound for X_★ is
-≥ 15·(1/2π²)∫_{D_★} (strict-witness fraction)(φ_★, |m_★|), and the certified fraction differs from it by a null set (§12).
-**Theorem B★ (CERTIFIED).** At r = 63/200 every 𝓡-bound for X_★ is ≥ 1.2398 > 1. Hence no single-direction region rule proves UB(1)
-at r = 0.315, even restricted to circumcentred sets; for r ∈ [0.315, 81/256) the same holds (X_★(r) circumcentred, ψ_r and D_★ grow).
+D_★ := {d : |m_★(d)|² + |φ_★(d)| < r − ¼} every completion of X_★ has K_★'s chords (K3). Circumcentred realisation (review_3 D2 fix): add to Y a centred equilateral triangle of circumradius √r in a
+plane ⊥ both chords (side √(3r) < 1; squared distance to chord endpoints ≤ 2r + 2√(r(r − ¼)) < 1; patches shrunk inside B̄(0,R)), so the
+realising set has circumcentre 0 and circumradius √r. So every 𝓡-bound (even one valid only for circumcentred sets) for X_★ is
+≥ 15·(1/2π²)∫_{D_★} (strict-witness fraction)(φ_★, |m_★|) ≥ the certified value: certified points without a strict witness are null.
+**Theorem B★ (CERTIFIED).** Every 𝓡-bound for X_★ is ≥ 1.0168 at r = 629/2000 and ≥ 1.2398 at r = 63/200 (> 1). Hence no single-direction
+region rule proves UB(1) at r = 0.3145, even restricted to circumcentred sets; for r ∈ [0.3145, 81/256) the same holds (X_★(r) circumcentred,
+ψ_r and D_★ grow). Numerical crossing ≈ 0.3136 (§12). Review 3 (review_3.md): D1, D4 PASS; D2, D3 PASS WITH FIXES (applied:
+triangle; explicit multiplications instead of NumPy powers); D5 FAIL as stated (up-rounded print, strict ceiling) → fixed: outputs
+rounded down (cert_kstar_0.315.txt ≥ 1.239810, cert_kstar_0.3145.txt ≥ 1.016899), ceiling stated as ≤ 0.3145.
 **Certificate.** cert_kstar.py plan (S³ cells → (|φ|,|m|) boxes of size 1/400 × 1/200 hit by forced cells) → cert_box.py (untrusted
 search, AWS, 24 × 16 angular cells, 2 bisection levels per box) → cert_verify2.py (trusted, as cert_verify.py with |m| intervals:
-50151/50151 cells verified, 171 boxes with ψ_low > 0; aws/kstar/table_0.315_coarse.json) → cert_kstar.py cert (trusted: coordinates
+r = 0.315: 50151/50151 cells, 171 boxes with ψ_low > 0; r = 0.3145: cert_verify2_0.3145.txt, 159 boxes; aws/kstar/table_*.json) → cert_kstar.py cert (trusted: coordinates
 z₁ = cos η e^{iξ₁}, z₂ = sin η e^{iξ₂}; P = cos³η cos3ξ₁ + sin³η cos3ξ₂, φ = P/16, |m|² = (9(cos⁴η + sin⁴η) − 8P²)/256 (§8); reduced
 domain η ∈ [0,π/2], ξ₁, ξ₂ ∈ [0,π/3] (36 copies), cell weight (sin²η_hi − sin²η_lo)/N_ξ², 300 × 120 × 120 cells; endpoint cos/sin from
 mpmath intervals rounded outward, cell images by float interval arithmetic padded 1e−12; per cell min of ψ_low over all boxes its image
-meets, 0 if it leaves the certified grid; forced test on the upper bounds). Numerical value of the same charge: 1.52 (§12 table).
+meets, 0 if it leaves the certified grid; forced test on the upper bounds; outputs cert_kstar_0.3145.txt, cert_kstar_0.315.txt).
+Numerical value of the same charge: 1.52 at 0.315 (§12 table). Region route ceiling: r₁ ≈ 0.3095 (NUMERICAL) ≤ r_𝓡 ≤ 0.3145 (circumcentred, CERTIFIED).
 
