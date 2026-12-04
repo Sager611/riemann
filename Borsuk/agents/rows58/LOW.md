@@ -1,7 +1,8 @@
 # LOW — reduction to contact rows and the exact low regime, n = 4..8 (agent rows58)
 
 Labels: **proved** (paper proof below; fresh reviewer 2026-12-04 12:05 UTC: Theorem LR, LOW and all constants correct, three
-wording gaps, fixed: review_LOW_1.md), **numerical** (script output). Notation: K ⊂ ℝⁿ compact, diam K = 1, B(o, √r) its
+wording gaps, fixed: review_LOW_1.md; second fresh reviewer 12:40 UTC: one scaling slip in the sharpness example, fixed,
+no other gap: review_LOW_2.md), **numerical** (script output). Notation: K ⊂ ℝⁿ compact, diam K = 1, B(o, √r) its
 smallest enclosing ball (r = squared circumradius), N = n + 1.
 
 ## 1. Reduction (proved; Lean for n = 4 in agents/lean4/Borsuk4Obligations.lean, dimension-free arguments)
@@ -66,8 +67,9 @@ For any regular simplex centred at o, the N closed cones o + C_k cover ℝⁿ, a
 *Proof.* x, y ∈ C_k ∩ B̄(0, √r): |x − y|² = |x|² + |y|² − 2⟨x, y⟩ ≤ |x|² + |y|² + 2c_n|x||y| ≤ 2r(1 + c_n). ∎
 The bound is attained (x, y extremal in Theorem LR, |x| = |y| = √r), also in the smallest-ball setting (review 1): for
 extremal unit a, b ∈ C and d := −(a + b)/|a + b|, K := √r₀ conv{a, b, d} has diam K = 1 (⟨a, d⟩ = ⟨b, d⟩ =
-−√((1 − c_n)/2) ≥ −c_n), smallest ball B(0, √r₀) (0 ∈ conv{a, b, d} with positive weights), and the open edge (a, b) lies in
-the interior of the cone, so the part containing it has diameter 1 whatever ties are broken: r₀(n) is the exact threshold
+−√((1 − c_n)/2) ≥ −c_n), smallest ball B(0, √r₀) (0 ∈ conv{a, b, d} with positive weights), and the open edge
+(√r₀ a, √r₀ b) lies in the interior of the cone (all cone coordinates p_j > 0, the endpoint supports being complementary),
+so every tie-breaking puts the whole open edge in one part, of diameter 1: r₀(n) is the exact threshold
 of the rule 'central fan of one given rotation'. (Set-dependent rotations go further: §6 of TOP/UB notes.)
 No finite-set bridge is needed: the statement is for every bounded K (apply it to the closure).
 

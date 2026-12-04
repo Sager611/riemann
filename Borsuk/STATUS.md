@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-04 12:19
+UTC: 2026-12-04 12:35
 Node: one owner per dimension (LEDGER § n = 4–8; R099). n = 4: ple3 (PLE on Open3), jointcap (coupled union bound). n = 5: rows58 (Q10, three-contact endpoint; LOW.md first). n = 6: edm6 (Q11, rank-6 realisation of 8-critical graphs). n = 7: snap7 (Q12, SNAP(7) chain). n = 8: jung8 (Q9, R8 review, then K₈ straddling). n = 5–8 Lean: lean58 (proved inputs only).
-Last round: R099 (one owner per dimension; review 2026-12-04_1212)
-Next: agents until 2026-12-06 10:00 UTC (watchdog code/agent_watchdog.py): ple3, jointcap, rows58, edm6, snap7, jung8, lean58 (geo5 wrapping up; close its tab when DONE). AWS box borsuk-n8 (i-03164a5d4c8f11a42, computations only). Review every 4 h (todo reminder #2). Commits via .scratch/commit.sh.
+Last round: R100 (n = 5–8 frame proved and in Lean; near Jung splits; n = 4 SEP barriers)
+Next: agents until 2026-12-06 10:00 UTC (watchdog code/agent_watchdog.py): ple3, jointcap, rows58, edm6, snap7, jung8, lean58 (geo5 DONE and closed). AWS box borsuk-n8 (i-03164a5d4c8f11a42, computations only). Review every 4 h (todo reminder #2). Commits via .scratch/commit.sh.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -103,3 +103,4 @@ Next: agents until 2026-12-06 10:00 UTC (watchdog code/agent_watchdog.py): ple3,
   - One owner per dimension: rows58 → n = 5 (Q10), edm6 → n = 6 (Q11, new; geo5 wraps up), snap7 → n = 7 (Q12, new), jung8 → R8 review then K₈ straddling (Q9). ple3 and jointcap stay on n = 4; lean58 is gated on proved inputs.
   - COMMON: parking needs no proof; sampled colourings are not evidence. BRIEF: rank by the obligation removed; one distinct attack per dimension.
   - TREE: Q6 and Q4 parked.
+- 2026-12-04 12:35 geo5 DONE; tab closed. Its SEP barriers went to NOGO and LEDGER (R100). R100 integrates LOW.md (proved), R8 (proved; the "possible disproof region" near the regular 8-simplex is withdrawn) and lean58's frame (review pending).

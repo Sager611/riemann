@@ -1,47 +1,63 @@
-# ple3 notes — PLE on the Open3 row (0.3042 < r <= 1/3)
+# ple3 — PLE on the Open3 row (0.3042 < r <= 1/3): results (agent ple3, 2026-12-04)
 
-Labels: PROVED (argument here), CERTIFIED (exact / interval with script), NUMERICAL (float search; a failed search excludes nothing),
-ABSTRACT (exact finite combinatorics in the b-angle/cell model).  Setting and notation as in open3b/PLE.md: X admissible at squared
-circumradius r, contacts p_0..p_2 in W, x = (u, b), patch P = {non-contacts, |b| > beta}, exterior frozen W-Voronoi, T^2 = 0.998001.
+**Verdict: no uniform proof and no exact falsifier of PLE(1/4, 0.999) on the row.**  What is established: the patch-neighbourhood lemma
+off the crux (triangle-freeness), an exterior-free reduction of PLE to the conflicted patch points (V2_Q), and two exact barriers that
+close the routes "transfer L3/U2 to the row" and "prove V2 from b-angle and cell separations".  Labels: PROVED, EXACT (rational
+arithmetic / exhaustive / DRAT), NUMERICAL (float; context only).  Setting, notation and certified inputs (C1, L1, L2') as in
+open3b/PLE.md: admissible X at squared circumradius r, contacts p_0..p_2 in W, x = (u, b), patch P = {non-contacts, |b| > 1/4},
+exterior frozen W-Voronoi, T^2 = 0.998001.
 
-## 1. Triangle-freeness off the crux (PROVED)
-If x, y, z lie in B(0, sqrt r) and are pairwise >= T apart then 3T^2 <= |x-y|^2 + |y-z|^2 + |z-x|^2 = 3(|x|^2+|y|^2+|z|^2) - |x+y+z|^2 <= 9r.
-So for r < T^2/3 (= 0.332667 at T = 0.999; -> 1/3 as T -> 1) G_T(X) is triangle-free: every neighbourhood (in particular every patch
-neighbourhood) is an independent set.  This is the row replacement of L3's consequence "patch neighbourhoods are bipartite" (stronger),
-valid on (0.3042, T^2/3); in particular odd wheels W_5 cannot occur and K4 cannot occur.  Near the crux, U2 itself is not robust:
-row_geom.py gives a cross-cell patch pair at b-angle 89.2 deg at r = 0.332667 for the triangle (120.2, 119.6, 120.2) (NUMERICAL).
+## 1. Patch neighbourhoods off the crux (PROVED)
+**Lemma TF.** If x, y, z lie in B(0, sqrt r) and are pairwise >= T apart, then 3T^2 <= |x-y|^2 + |y-z|^2 + |z-x|^2
+= 3(|x|^2+|y|^2+|z|^2) - |x+y+z|^2 <= 9r.  Hence for r < T^2/3 (= 0.332667 at T = 0.999) G_T(X) is triangle-free: every
+neighbourhood, in particular every patch neighbourhood, is an independent set (stronger than L3's "bipartite neighbourhoods"; K4 and
+odd wheels are excluded).  For a fixed r < 1/3 any T with 3r < T^2 < 1 gives this (T may be chosen per configuration in the compactness
+argument; the Lean bridge Open3Fin uses one eta for the whole row, see crux3/lean/FiniteMargin.lean).
+NUMERICAL context: near the crux U2 is not robust (cross patch pair at b-angle 89.2 deg for r = 0.332667, triangle 120.2/119.6/120.2).
 
-## 2. Row geometry of patch pairs (NUMERICAL; row_geom.py, row_q.py, cross4.py, geo_scan.sh)
-| r, central angles | min b-angle, same closed cell | min b-angle, cross cells (all patch) | cross, both ends conflicted (partners exist, all pairwise <= 1) |
-|---|---|---|---|
-| 1/3, 120/120/120 | 119.80 (poles) | 91.14 (U2 / BSEP) | 92.16 (partners poles); 92.91 rigid partners |
-| 0.325, 124/112/124 | 121.74 | 61.26 | 83.1 (grid) |
-| 0.32, 126/108/126 | 123.11 | 50.35 | 76.08 (partners poles); 82.71 rigid (outside 1/20-thickening) |
-| 0.31, 128/104/128 | 127.31 | 41.38 | 91.0 (grid) |
-| 0.3042, 130/100/130 | 129.82 | 53.75 | 98.7 (grid) |
-Cross pairs at small b-angle are "rim pairs": u near two contacts, |u| ~ 0.45-0.52, |b| ~ 0.25-0.35, W-distance ~ 0.92-0.98.
-Consequence: U2 (L3) fails on the row even when restricted to conflicted points (both ends having same-cell T-far patch partners).
+## 2. Exterior-free reduction (PROVED; uses the certified C1, L1, L2')
+Q := patch points having a T-far patch point in a common closed W-Voronoi cell ("conflicted").
+**Lemma U.** In any colouring in which every patch point gets one of its closed cells or 3 or 4, an unconflicted patch point may take any
+of its closed cells: a T-far point of the same colour c would be an exterior point of Voronoi colour c (impossible by L2', since the
+closed cell lies in the 1/20-thickened cell) or a patch point in closed cell c (then x would be conflicted).
+**Reduction R0.** PLE(1/4, T) holds for X if (V2_Q) there are O subset of Q and colours c(x) in closed(x) (x in O) with no T-far pair
+x, y in O and c(x) = c(y), and G_T[Q \ O] bipartite.  Colouring: unconflicted points by Lemma U, O by c, Q \ O by 3/4 along the
+bipartition; lists hold by L1 and L2'; the exterior is proper by C1.  V2_Q involves the patch only (exterior and lists drop out) and is
+hereditary.  (This is open3b's Claim V2 — "the bad-pair graph has a vertex cover inducing a bipartite graph" — restricted to Q; credit
+open3b PATCH.md §9.)  Candidate rules (NUMERICAL only, not evidence for a proof): HALF (3/4 by a b-half-plane, O by 2-SAT) and
+ARC (fixed 120-degree b-arcs on Q).  ARC(alpha) fails only through T-far pairs of Q-points in different cells with b-angle < 120 deg
+("short conflicted cross pairs") lying in one 3/4 arc (and, near r = 1/3, same-cell pairs at 119.78-120 deg).
 
-## 3. Conflict-only rules (new candidates)
-Q := patch points with a T-far patch partner sharing a closed W-Voronoi cell ("conflicted").
-**Lemma U (PROVED).** Colouring every unconflicted patch point with (any) one of its closed cells is safe: if x is unconflicted and
-coloured c, every other point of colour c is an exterior point of closed cell c (not T-far: L2', certified row-wide) or a patch point
-in closed cell c (not T-far: x unconflicted).
-**Rule HALF(alpha).** Q = O + R; O coloured by own closed cells, R coloured 3 / 4 by the b-half-plane [alpha, alpha+180) / rest.
-Valid iff (2-SAT on Q): every Q-edge with both ends in one half-plane has an end in O; no Q-edge inside O shares a closed cell.
-**Reduction (PROVED).** If for some alpha the 2-SAT is satisfiable then PLE(1/4, T) holds for X (Lemma U, L1, L2', C1; the exterior
-and the lists never enter).  The statement H*: "for every finite admissible X some alpha works" is exterior-free and hereditary.
-**Rule ARC(alpha)** = HALF with the canonical O = Q-points with b-angle in [alpha-60, alpha+60): fails only through Q-edges with
-b-angle < 120 inside [alpha+60, alpha+180) or [alpha+180, alpha+300) (or same-cell Q-edges < 120 inside the O-arc, only near r = 1/3).
-- NUMERICAL: HALF valid for 360/360 alpha on every set tested (36 open3b sets at 1/3 incl. C15*, cwadv, peadv, kgadv, pledc, f23adv;
-  6 row sets; 10 new rule adversaries rule_adv.py on the row and at 1/3 with |Q| up to 377); ARC >= 290/360 (min 314/360 on f23adv_s2).
-- NUMERICAL: the HALF 2-SAT implication graphs have strongly connected components of up to 318 literals (no local structure).
-- NUMERICAL: Lemma FLIP (one end of every bad short Q-edge of ARC can move to O) FAILS (flip.py: slack 5-11 deg, also with rigid partners).
+## 3. EXACT barrier B1: short conflicted cross pairs exist on the row (b1_set.json, b1_check.py)
+At r = 8/25, contacts rational on |p|^2 = 8/25 with central angles 124.0/112.0/124.0 deg (sides <= 0.99898, centre strictly inside),
+seven points: contacts, x (closed cell 1), y (closed cell 2, x not in cell 2, y not in cell 1), x' (cell 1), y' (cell 2), all in
+Omega_3(r) with |b|^2 > 1/16, all 21 squared distances <= 1, |x-y|^2, |x-x'|^2, |y-y'|^2 >= 998001/10^6, x' and y' strictly
+outside the 1/20-thickening of the other cells, and <b_x, b_y> > 0 (b-angle 85.14 deg).  b1_check.py verifies everything in
+fractions: ALL EXACT CHECKS PASSED.  Consequence: on the row U2 (and BSEP's cross-cell 91-degree bound) fails even for conflicted
+patch points with rigid same-cell partners, so the r = 1/3 residual-configuration framework (edges only between b-angles > 90 deg)
+cannot be transferred to the row by discarding unconflicted points.
+NUMERICAL context (geo_scan.sh, admissible triangles): conflicted cross pairs reach 79.4 deg (r 0.32, 124.2/111.6/124.2), 84.9 with
+rigid partners, 92.2 at r = 1/3; same-cell T-far patch pairs stay >= 119.78 deg (r = 1/3) .. 129.5 (r = 0.305).
 
-## 4. Abstract barriers (ABSTRACT, exact SAT; abs_*.py)
-Model: points on the b-circle with labels (cells); edges any subset of {same label: angle > TS} cup {cross label: angle > TC}.
-- TS = 120, TC = 70: 12-point pentagonal configurations (clusters at 72-degree spacing) where HALF fails for every alpha and even
-  V2 ("O label-independent, rest bipartite") fails (abs_poly.py).  Threshold ~72 = 360/5.
-- TS = 120, TC = 77, 90, 100: evenly spaced points with cycling labels (N = 18-36) defeat V2 (abs_dense.py).
-So no proof of PLE/V2/HALF can use only b-angles and cells (consistent with open3b PLE.md "dense patches"); the 4D geometry
-(W-positions, depth, the diameter bound among all points) must enter.
+## 4. EXACT barrier: b-angles and cells alone cannot prove V2 (abs_barrier.py, abs_barrier_cnf.py, cnf/)
+Abstract model: labelled points on the b-circle; edges = ALL pairs at angular distance > TS (same label) or > TC (different labels).
+- 24 points at 15-degree spacing (offset 1/3 deg), labels cycling 0,1,2, TS = 120, TC = 100: no V2 colouring (no O without same-label
+  edges with the rest bipartite); kissat UNSAT, drat-trim VERIFIED (300 clauses).  Also TC = 90 (N 24) and TC = 85 (N 21): VERIFIED.
+- Exhaustive (no SAT): 18 points at 20-degree spacing, TS 120, TC 77; and 12 points in five clusters at 72-degree spacing, TS 120,
+  TC 70 — no V2 colouring.  Every vertex has a same-label edge (all conflicted).
+Consequence: an argument using only "same-cell T-far patch pairs have b-angle > 120 deg" and "cross-cell T-far conflicted pairs have
+b-angle > 100 deg" (both stronger than what holds on the row) cannot prove V2 or PLE-via-V2; a proof must use the 4D positions
+(u, depth, the diameter bound across all pairs).  (Quantifies open3b's remark "dense patches" in PLE.md.)
+
+## 5. Open core (what a uniform proof needs)
+V2_Q for every finite admissible X on the row: the conflicted points split into a part without same-cell T-far pairs and a bipartite
+part.  Equivalent targets: H* (some b-half-plane works, 2-SAT) or ARC* (some rotation avoids every short conflicted cross pair).  A
+proof must control short conflicted cross pairs (B1) with genuinely 4D constraints (Section 4).  No reopen trigger short of a
+structural lemma of that kind (e.g. a capacity bound showing the rotation windows of short conflicted cross pairs cannot cover the
+circle) or a geometric realisation of an abstract V2 obstruction (falsifier route; open3b found none at r = 1/3).
+
+## Files
+plelib.py (helpers), row_geom.py / row_q.py / cross4.py / geo_scan.sh (row geometry, NUMERICAL), b1_build.py / b1_set.json /
+b1_check.py (barrier B1, EXACT), abs_barrier.py / abs_barrier_cnf.py / cnf/*.cnf (abstract barrier, EXACT; DRAT files regenerated by
+kissat), half2sat.py / qstats.py / rule_adv.py / implic.py / walks.py / flip.py / fodd.py / arctop.py / canon_alpha.py / ostar.py
+(rule exploration, NUMERICAL, superseded by review 2026-12-04_1212).

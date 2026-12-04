@@ -1,0 +1,11 @@
+{"event": "start", "r": 0.3333333333333333, "seed": "tri", "t0": 0.8, "DT": 0.005, "D": 7, "K": 8, "rng": 1}
+{"event": "start", "r": 0.3333333333333333, "seed": "tri", "t0": 0.8, "DT": 0.005, "D": 7, "K": 8, "rng": 1}
+{"event": "start", "r": 0.3333333333333333, "seed": "tri", "t0": 0.8, "DT": 0.005, "D": 7, "K": 8, "rng": 1}
+{"event": "level", "t": 0.8, "N": 44, "farE": 562, "sec": 5.3}
+{"event": "level", "t": 0.805, "N": 57, "farE": 887, "sec": 7.8}
+{"event": "level", "t": 0.81, "N": 61, "farE": 980, "sec": 9.5}
+{"event": "level", "t": 0.815, "N": 66, "farE": 1132, "sec": 10.9}
+{"event": "level", "t": 0.82, "N": 91, "farE": 2070, "sec": 24.1}
+{"event": "level", "t": 0.825, "N": 102, "farE": 2556, "sec": 36.6}
+{"event": "level", "t": 0.83, "N": 106, "farE": 2687, "sec": 50.2}
+{"event": "level", "t": 0.835, "N": 116, "farE": 3107, "sec": 80.5}
