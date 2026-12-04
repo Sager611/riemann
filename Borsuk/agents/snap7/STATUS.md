@@ -1,34 +1,38 @@
-WORKING
-2026-12-04 15:26 UTC (date -u)
+DONE
+2026-12-04 17:18 UTC (date -u)
 
-## Claim under work
-SNAP(7) and the chain of contact rows in ℝ⁷ (brief START 1): degenerate parts, margins the chain needs, certified T* tests.
+## Summary (details, proofs, tables: SNAP7.md)
+Node: SNAP(7) — degenerations of the contact rows of ℝ⁷ and the margins the chain needs (brief START 1); P4 per review 2026-12-04_1613.
 
-## Results (details and proofs: SNAP7.md)
-- PROVED (reviewers: §1 NO GAPS; §2–§5 gaps fixed): Lemma SNAP(n) (any face, dimension-free, image exactly in row |F|);
-  Theorem SNAP(7): d(Δ) < δ₀(𝒯), d² < r − ρ ⇒ t(K) ≤ 𝒯(s₇ + d)/(s₇ − d²) < 1, δ₀(𝒯) = (√(𝒯² + 5.512(1 − 𝒯)) − 𝒯)/2
-  (0.1334/0.0677/0.0409/0.0137 at 𝒯 = 0.90/0.95/0.97/0.99); weight form λ_j < δ₀/(0.6615 + δ₀); row 3 has no degenerate part (d > 0.178).
-- CERTIFIED floors T*(k, top(k)), ℝ⁷, 8 colours (exact sets, kissat DRAT + drat-trim, cert8.py check re-run): rows 3–7:
-  0.870001, 0.887512, 0.897502, 0.877500, 0.875000 (+ K₉: √(2/3)).
-- CERTIFIED barrier (scope: low5's SNAP homothety, uniform window test): complete reduction of row 4 fails on r ∈ [0.282609, 3/8],
-  of row 5 at its top (X₄ < 0.868115 < 0.870001; X_{5→4} < 0.887299 < 0.887512; X_{5→3} < 0.816476 < √(2/3)).
-- NEW, CERTIFIED (rig_top.py, exact dual certificates): SNAP⁺ = best homothety. At the tops of rows 4/5/6/7 a homothety onto the next row
-  retains 0.925/0.935/0.944/0.951 (SNAP: 0.854/0.887/0.908/0.923) — above every certified floor ⇒ the chain is NOT barred by any
-  certified set; SNAP's barrier is an artefact of its centre. Numerical λ⁺ ≈ 0.926–0.95 (regular), screening upper bounds ≥ 0.927 (row 4).
-- ℝ⁴ transfer (reopen trigger): low5's "complete reduction unreachable" (needs ≤ 0.887 vs T* ≥ 0.9028) is the same artefact; best
-  homothety at regular row-4 configurations retains ≈ 0.926 > 0.9028.
-- Reviewer verdicts: SNAP(n) §1 NO GAPS; §3 and §4–§5 GAPS fixed (strictness, wording); cert8 pipeline GAPS fixed (validation in check,
-  full-set admissibility, contact simplex check, explicit rejects); §6 SNAP⁺ GAPS fixed (span hypothesis, outward rounding);
-  §7–§8 labels GAPS fixed.
+**Proved (paper; fresh reviewers, all GAPS fixed):**
+- Lemma SNAP(n) (§1, reviewer NO GAPS): any face F (k ≥ 3 contacts, o_F ∈ relint) of the contact simplex; dimension-free; image exactly in row k.
+- Theorem SNAP(7) (§3): row m = 4..8, d(Δ) < δ₀(𝒯), d² < r − ρ, row m − 1 margin 𝒯 above ρ ⇒ parts ≤ 𝒯(s₇ + d)/(s₇ − d²) < 1;
+  δ₀(𝒯) = (√(𝒯² + 5.512(1 − 𝒯)) − 𝒯)/2 (0.1334/0.0677/0.0409/0.0137 at 𝒯 = .90/.95/.97/.99); weight form λ_j < δ₀/(0.6615 + δ₀).
+  No compact bridge needed (closed); finite-set margins transfer (Lemma FB). Row 3 has no degenerate part (d > 0.178).
+- §4 chains may be replaced by one step onto a lower face; §5 closed forms X_{m→k} at the row tops (interval-checked, snap7cert.py).
+- Lemma SNAP⁺ (§6, best homothety, any centre) and its exact convex (SOCP) form (§12).
+**Certified (exact sets + kissat/DRAT + drat-trim, cert8.py; rig_top.py exact duals):**
+- Margin floors in ℝ⁷ (8 parts) at the row tops: rows 3–7: 0.870001, 0.887512, 0.897502, 0.877500, 0.875000 (+ K₉ √(2/3)).
+- Barrier (scope: low5's fixed SNAP centre, uniform window test): complete reduction dead for row 4 on r ∈ [0.282609, 3/8] and at the
+  top of row 5. SNAP⁺ at the tops of rows 4/5/6/7: λ = 0.925/0.935/0.944/0.951 > all floors ⇒ that barrier is not intrinsic.
+**Numerical:** CEGAR floors T*₇ (row 3 0.875, row 4 0.8995, row 5 0.910, row 6 0.8925, row 7 0.8825); SNAP⁺ λ⁺ landscape; ℝ⁵/ℝ⁸ probes.
+**P4 decision (§12):** min λ⁺ over row 4 = 0.9246 (5,228 configurations + descent; worst = equal-weight disphenoids), row 5 < 0.937.
+  Conditional reduction (proved given inputs): (A) nearest facet gives λ ≥ 0.92 on the band + (C) Open3 margin < 0.92 on [ρ, 1/3] ⇒
+  Open4 ∩ [0.3375, 0.365) (ℝ⁴), row 4 ∩ [0.3170, 3/8] (ℝ⁷). First unproved link: (A) (proved only at the top). Practical bottleneck: (C).
+  **Not worth funding now**; reopen per dimension when an Open3 rule's numerical diameter bound on the certified adversaries is ≤ 0.92.
+**Reviewer verdicts:** §1 NO GAPS; §3, §4–§5, cert8 pipeline, §6, §7–§8, §12 (twice): GAPS, all fixed in text/code (outward rounding,
+  strictness, scope words, full-set validation in cert8 check, nearest-facet band, dual N = 0 case, row-5 bound < 0.937).
 
-## Predictions and stop triggers
-- P1 met (SNAP(7) proved). P2 met (T*(3) ≥ 0.8536 certified: 0.870001). P3 (T*(5) ≥ 0.908248): numerical 0.9080, moot after SNAP⁺.
-- P4 (new): best homothety over ALL row-4 configurations (r ∈ [0.29, 3/8]) stays ≥ 0.92 numerically (0.7). Decision: whether a uniform
-  SNAP⁺ theorem (Open4 ⇐ Open3 margin < 0.92, in ℝ⁴ and ℝ⁷) is worth funding. Stop: 300 random configurations with feasible-homothety
-  lower bounds, or 6 h.
+## Suggested lines (orchestrator)
+- TREE n = 7 proof: "SNAP(7) proved (agents/snap7/SNAP7.md): degenerate parts of rows 4–8 reduce to row m − 1, δ₀(𝒯) explicit; row 3 has none.
+  SNAP⁺ (best homothety) certified at the tops of rows 4–7 (0.925/0.935/0.944/0.951)."
+- NOGO (scope: low5's SNAP centre only): "complete reduction dead: ℝ⁷ row 4 on [0.2826, 3/8], row 5 at its top (T*₇(3) ≥ 0.870001,
+  T*₇(4) ≥ 0.887512 certified). Not a barrier for other homotheties."
+- LEDGER § n = 4, SNAP row: "complete reduction dead" → "dead for SNAP's centre only; SNAP⁺ ≥ 0.9246 numerically > T* 0.9028; Open4 ∩
+  [0.3375, 0.365) ⇐ (A) + Open3 margin < 0.92; parked (§12 trigger)". LEDGER § n = 7: margin floors rows 3–7 (certified).
+- RECORDS (ℝ⁷, 8 parts, certified): 0.870001 / 0.887512 / 0.897502 / 0.877500 / 0.875000 at the tops of rows 3–7.
 
 ## Files
-SNAP7.md; snap7num.py, xtop.py, snap7cert.py, k9.py; cegar8.py, cert8.py, certs/; snapplus3.py, rig_top.py, plus_rand.py; jobs_*.sh; aws/.
-
-## Next
-Feasible-homothety lower bounds λ⁺ on random row-4/row-5 configurations (non-symmetric centre); then final reviewer pass and DONE summary.
+SNAP7.md; snap7num.py, xtop.py, snap7cert.py, k9.py; cegar8.py, cert8.py, certs/*.json (+ .cnf; DRAT regenerated by `cert8.py check`);
+snapplus3.py, rig_top.py, plus_rand.py, plus_socp.py, plus_adv.py, p4/ (P4 runs), p4_drv.sh; jobs_*.sh, aws/ (logs; *.npy ignored).
+No processes left running (local or AWS).

@@ -62,7 +62,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 
 | Q10 | n = 5 three-contact endpoint r = 1/3 (unit equilateral contacts): a 6-colouring rule with a uniform margin T < 1 via the equilateral contact plane, then stability for r < 1/3; falsify with adversarial exact sets | active (rows58) | 3×4 | R099 |
 | Q11 | n = 6 disproof: an 8-critical graph (K₇-free, α ≥ 3, beyond the index, spectral and ϑ ceilings) with a rank-≤ 6 Euclidean realisation (unit edges, all distances ≤ 1); exact coordinates + DRAT | active (edm6) | 2×5 | R099 |
-| Q12 | n = 7 degenerations: SNAP(7) (a vanishing contact weight reduces row m to row m − 1 given a uniform margin 𝒯), and the margin the chain requires on the lowest rows against certified T* | active (snap7) | 3×4 | R099 |
+| Q12 | n = 7 degenerations: SNAP(7) proved (degenerate parts of rows 4–8 reduce to row m − 1, δ₀(𝒯) explicit; row 3 has none); certified floors at the row tops; SNAP⁺ (best homothety) certified at the row tops (0.925–0.951); the conditional row-4 reduction needs (A) + a row-3 margin < 0.92 | done (snap7); SNAP⁺ parked | 3×4 | R099, R103 |
 
 ## Rounds
 | round | node | verdict |

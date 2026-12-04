@@ -1,0 +1,1 @@
+pkill -f plus_lb2.py; echo stopped

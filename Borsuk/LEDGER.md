@@ -1,6 +1,6 @@
 # Borsuk n = 4–8 — dependency ledger
 
-The single source for what each dimension still needs. All five dimensions are the objective: DONE needs n = 4, 5, 6, 7 and 8 each settled and Lean-checked (BRIEF.md). Updated by the orchestrator; last update 2026-12-04 16:21 UTC.
+The single source for what each dimension still needs. All five dimensions are the objective: DONE needs n = 4, 5, 6, 7 and 8 each settled and Lean-checked (BRIEF.md). Updated by the orchestrator; last update 2026-12-04 17:53 UTC.
 
 **Trust levels:** Lean (standard axioms) > Lean with native_decide (one compiler-trusted certificate run; certificates also checked exactly in Python) > certified (exact or interval computation, script, reviewer) > proved on paper (fresh reviewer) > numerical.
 
@@ -48,7 +48,7 @@ The single source for what each dimension still needs. All five dimensions are t
 | m = 5, r ∈ (3/8, 0.3795), outside the deep rest DR(r) | T4h / T4h′ via Lemma P (Corollary M5) | proved, reviewed, exact certificates | agents/p7cert/R5_reduction.md | — | — |
 | m = 5, r ∈ (3/8, 0.3795), DR(r) outside DR* | direct T4h′ cover (four certified height instances) | proved, reviewed | agents/p7cert/DR_note.md | — | — |
 | m = 5, r ∈ [3/8, 0.3795), deep rest DR(r) | configuration-dependent power diagrams (ExPowDR): Lemma Δ (Σs ≤ 205/277) + dr5 certificates (Σs ≥ D″) | **certified + proved** (two exact checkers; reviewer) | agents/dr5/COVERAGE.md, CERT_SUMMARY.md | **Lean** (native_decide certificate runs): Settle4.band5 (agents/lean7/src/L7DRFinal.lean) | — |
-| m = 5, r ∈ [0.3, 0.3795), dist(o, ∂Δ) < δ₀(𝒯) | homothety onto 3-/4-contact sets (Lemma SNAP) | proved, reviewed; conditional on a uniform margin 𝒯 for Open3/Open4 (δ₀ = 0.1359 / 0.0684 / 0.0412 for 𝒯 ≤ 0.90 / 0.95 / 0.97); complete reduction dead (needs 𝒯 ≤ 0.887, but certified T* ≥ 0.902793) | agents/low5/SNAP.md | — | — |
+| m = 5, r ∈ [0.3, 0.3795), dist(o, ∂Δ) < δ₀(𝒯) | homothety onto 3-/4-contact sets (Lemma SNAP) | proved, reviewed; conditional on a uniform margin 𝒯 for Open3/Open4 (δ₀ = 0.1359 / 0.0684 / 0.0412 for 𝒯 ≤ 0.90 / 0.95 / 0.97); complete reduction dead for SNAP's fixed centre only. The best homothety (SNAP⁺, snap7) retains ≈ 0.9246 > T* 0.9028, so Open4 ∩ [0.3375, 0.365) ⇐ (A) nearest-facet λ ≥ 0.92 + an Open3 margin < 0.92 (conditional, parked, R103) | agents/low5/SNAP.md | — | — |
 | m = 5, r_B ≈ 0.374494 ≤ r ≤ 3/8 | dr5 band-B power diagrams + Lemmas R′, P | certified + proved (open5 re-run, ref_check; reviewer NO GAPS) | agents/open5/BANDB.md | — | — |
 | m = 5, r ∈ (0.301, r_B), all other cases | set-dependent rotations only (numerical) | **OPEN** (power diagrams dead to 0.3705, PowK; canonical fan selections dead, Theorem EQ; aligned fan + per-K apex refuted on [0.345, 0.3705], R092; margin ceiling 9.723 % near 1/3) | agents/open5/NOTE.md, agents/open5b/ | — (crit5 DONE: no forced reducible configuration, Theorem NR; R097) |
 | m = 4, r ∈ [0.3, 0.365) | — | **OPEN** (contact-dependent power diagrams fail numerically below ≈ 0.355–0.36) | — | — | — (capture2 DONE: VF chords harmless to 0.3121; missing coupled balanced estimate; R097) |
@@ -125,7 +125,8 @@ Window r ∈ [r₀ ≈ 0.2818, 7/16]; rows m = 3..8 at r ≤ 1/3, 3/8, 2/5, 5/12
 | proof | low regime r < r₀(7) (central simplex cones) | proved (Theorem LR) | agents/rows58/LOW.md | **Lean** (LNLowSharp, sharp) | — |
 | proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | **Lean** (Reg.reg7; native_decide bb7) | — |
 | proof | top row (all 8 contacts near Jung) | qualitatively discharged near Jung (§ Shared, R8, proved); explicit r₁(7) only if it decides an adjoining row | agents/simplex8/ | — | — |
-| proof | middle rows | **OPEN** (no rule yet) | — | — | snap7 (Q12: degenerations, SNAP(7) chain) |
+| proof | degenerate parts of rows 4–8 (a contact weight → 0) | proved: SNAP(7), reduce to row m − 1 given a uniform margin 𝒯, δ₀(𝒯) explicit; row 3 has none. Certified margin floors at the row tops: 0.870 / 0.8875 / 0.8975 / 0.8775 / 0.875 (rows 3–7) | agents/snap7/SNAP7.md | — | — |
+| proof | middle rows | **OPEN**. Conditional: row 4 ∩ [0.3170, 3/8] ⇐ (A) + a row-3 margin < 0.92 (SNAP⁺, parked) | agents/snap7/SNAP7.md §12 | — | — |
 | disproof | barred | Q7/Lemma V/A_α ceilings; K₈ (Theorem B); K₇-covered graphs (Theorem U); Q7-E; Paley(53), Paley(61); SG(11,2) (Lemma T) | NOGO.md | — | — |
 | disproof | searched, none found | Weyl orbits (16); two-orbit unions B7/D7 (3,247); ℤ⁷ s ≤ 7; non-obtuse {0, ±1}⁷ | NOGO.md, certs/ | — | — |
 | disproof | open or parked leads | nine-critical K₈-free realisations (complementary lead, no owner); gadget compositions (parked); Q6 (parked) | NOGO.md Parked | — | — |

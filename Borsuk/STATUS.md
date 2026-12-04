@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-04 16:21
-Node: one agent at a time until Wed 9 Dec (Adrian: Claude usage). Running: snap7 (n = 7; SNAP⁺ decision, also for n = 4 rows; final review). LEDGER § n = 4–8 lists the owners.
-Last round: R102 (single-agent mode; jointcap DONE: region rules capped at 0.3145; Lean frame n = 5–8 FAITHFUL)
-Next: after snap7 DONE, resume rows58 from its session (`pi --provider anthropic --model claude-opus-5-5 --thinking max --session <file>`; file in the 15:3x decision) to finish the n = 5 endpoint barriers. edm6 and jung8 do not resume before Wed 9 Dec (review 1613). One owner per dimension resumes after Wed 9 Dec. Watchdog DEADLINE 2026-12-09 10:00 UTC. AWS box borsuk-n8: snap7/rows58/edm6 jobs running; fetch, then terminate when idle. Review every 4 h (todo reminder #2).
+UTC: 2026-12-04 17:53
+Node: one agent at a time until Wed 9 Dec (Adrian: Claude usage). Running: rows58 (n = 5 endpoint barriers; final review). LEDGER § n = 4–8 lists the owners.
+Last round: R103 (snap7 DONE: SNAP(7), SNAP⁺ conditional reductions; rows58 resumed)
+Next: after rows58 DONE, no agent until the 20:13 review names a targeted single item (edm6 and jung8 not before Wed 9 Dec, review 1613). One owner per dimension resumes after Wed 9 Dec. Watchdog DEADLINE 2026-12-09 10:00 UTC. AWS box borsuk-n8: fetch the remaining jobs (rows58, edm6), then terminate. Review every 4 h (todo reminder #2).
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -111,3 +111,4 @@ Next: after snap7 DONE, resume rows58 from its session (`pi --provider anthropic
   - jointcap continues alone and finishes its current step.
   - Session files (~/.pi/agent/sessions/--Users-adriansager-playground-riemann--/): snap7 2026-12-04T12-17-02-380Z_01a240fc-8bab-707c-a1b1-706522b81474.jsonl; rows58 2026-12-04T11-40-26-154Z_01a240db-08a9-76d6-85c1-44f432b63c57.jsonl; lean58 2026-12-04T11-40-29-374Z_01a240db-153e-73b3-ad13-b24d5dfc7f04.jsonl; edm6 2026-12-04T12-16-59-560Z_01a240fc-80a7-7154-a7af-e18f3b12fd33.jsonl; jung8 2026-12-04T11-40-25-200Z_01a240db-04ef-7031-bccb-7db7ccd8ac81.jsonl.
 - 2026-12-04 16:21 Review 2026-12-04_1613 adopted (R102). jointcap DONE and closed. lean58's frame and Theorem B re-reviewed by a fresh reviewer (R5 FAITHFUL), so lean58 is not resumed. snap7 resumed (single agent) for its SNAP⁺ decision. Queue: rows58; edm6 and jung8 not before Wednesday.
+- 2026-12-04 17:53 snap7 DONE and closed (R103: SNAP(7) proved; SNAP⁺ certified at the row tops; conditional row-4 reductions, parked). rows58 resumed as the single agent.

@@ -1,0 +1,31 @@
+/Users/adriansager/playground/riemann/Borsuk/agents/snap7/plus_socp.py:46: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL)
+{"m": 4, "r": 0.37, "it": 0, "lam_min_weight": 0.2451, "min_edge": 0.9871, "facets": [[0.19744, 0.85811, 0.92664, true], [0.20238, 0.85456, 0.92569, true]], "lam_plus": 0.92664, "sec": 0.4}
+{"m": 4, "r": 0.37, "it": 1, "lam_min_weight": 0.2439, "min_edge": 0.9753, "facets": [[0.19608, 0.85909, 0.92684, true], [0.19899, 0.857, 0.92627, true]], "lam_plus": 0.92684, "sec": 21.2}
+{"m": 4, "r": 0.37, "it": 2, "lam_min_weight": 0.2467, "min_edge": 0.984, "facets": [[0.19921, 0.85684, 0.92629, true], [0.20113, 0.85546, 0.92592, true]], "lam_plus": 0.92629, "sec": 28.9}
+{"m": 4, "r": 0.37, "it": 3, "lam_min_weight": 0.2457, "min_edge": 0.9854, "facets": [[0.19806, 0.85767, 0.92651, true], [0.20299, 0.85412, 0.92558, true]], "lam_plus": 0.92651, "sec": 60.9}
+{"m": 4, "r": 0.37, "it": 4, "lam_min_weight": 0.2443, "min_edge": 0.9869, "facets": [[0.19663, 0.8587, 0.9268, true], [0.20202, 0.85482, 0.92576, true]], "lam_plus": 0.9268, "sec": 79.9}
+{"m": 4, "r": 0.37, "it": 5, "lam_min_weight": 0.2446, "min_edge": 0.9862, "facets": [[0.19696, 0.85845, 0.92673, true], [0.20106, 0.85551, 0.92594, true]], "lam_plus": 0.92673, "sec": 95.6}
+{"m": 4, "r": 0.37, "it": 6, "lam_min_weight": 0.2478, "min_edge": 0.9878, "facets": [[0.20039, 0.85599, 0.92608, true], [0.20057, 0.85586, 0.92603, true]], "lam_plus": 0.92608, "sec": 99.4}
+{"m": 4, "r": 0.37, "it": 7, "lam_min_weight": 0.2478, "min_edge": 0.9895, "facets": [[0.20039, 0.85599, 0.92608, true], [0.20098, 0.85556, 0.92597, true]], "lam_plus": 0.92608, "sec": 125.2}
+{"m": 4, "r": 0.37, "it": 8, "lam_min_weight": 0.2457, "min_edge": 0.9837, "facets": [[0.19807, 0.85765, 0.9265, true], [0.20122, 0.85539, 0.9259, true]], "lam_plus": 0.9265, "sec": 126.7}
+{"m": 4, "r": 0.37, "it": 9, "lam_min_weight": 0.2439, "min_edge": 0.9842, "facets": [[0.19619, 0.85901, 0.92688, true], [0.20425, 0.85321, 0.92536, true]], "lam_plus": 0.92688, "sec": 130.8}
+{"m": 4, "r": 0.37, "it": 10, "lam_min_weight": 0.2455, "min_edge": 0.9779, "facets": [[0.19783, 0.85783, 0.92652, true], [0.19962, 0.85654, 0.92617, true]], "lam_plus": 0.92652, "sec": 136.0}
+{"m": 4, "r": 0.37, "it": 11, "lam_min_weight": 0.2475, "min_edge": 0.9876, "facets": [[0.20005, 0.85623, 0.92613, true], [0.2036, 0.85369, 0.92549, true]], "lam_plus": 0.92613, "sec": 138.0}
+{"m": 4, "r": 0.37, "it": 12, "lam_min_weight": 0.2463, "min_edge": 0.984, "facets": [[0.19873, 0.85718, 0.92637, true], [0.19982, 0.8564, 0.92616, true]], "lam_plus": 0.92637, "sec": 196.9}
+{"m": 4, "r": 0.37, "it": 13, "lam_min_weight": 0.2442, "min_edge": 0.9797, "facets": [[0.19644, 0.85883, 0.92681, true], [0.20023, 0.85611, 0.92606, true]], "lam_plus": 0.92681, "sec": 219.6}
+{"m": 4, "r": 0.37, "it": 14, "lam_min_weight": 0.2411, "min_edge": 0.9807, "facets": [[0.19314, 0.8612, 0.92744, true], [0.2029, 0.85418, 0.92556, true]], "lam_plus": 0.92744, "sec": 225.4}
+{"m": 4, "r": 0.37, "it": 15, "lam_min_weight": 0.2456, "min_edge": 0.9867, "facets": [[0.19798, 0.85772, 0.92653, true], [0.2021, 0.85476, 0.92575, true]], "lam_plus": 0.92653, "sec": 232.9}
+{"m": 4, "r": 0.37, "it": 16, "lam_min_weight": 0.2435, "min_edge": 0.9853, "facets": [[0.19575, 0.85933, 0.92697, true], [0.20215, 0.85473, 0.92573, true]], "lam_plus": 0.92697, "sec": 236.3}
+{"m": 4, "r": 0.37, "it": 17, "lam_min_weight": 0.2409, "min_edge": 0.984, "facets": [[0.19302, 0.86129, 0.92752, true], [0.20396, 0.85342, 0.92539, true]], "lam_plus": 0.92752, "sec": 272.4}
+{"m": 4, "r": 0.37, "it": 18, "lam_min_weight": 0.2473, "min_edge": 0.9854, "facets": [[0.19986, 0.85637, 0.92617, true], [0.20025, 0.85609, 0.92609, true]], "lam_plus": 0.92617, "sec": 273.1}
+{"m": 4, "r": 0.37, "it": 19, "lam_min_weight": 0.2483, "min_edge": 0.9882, "facets": [[0.20086, 0.85566, 0.92598, true], [0.20157, 0.85514, 0.92585, true]], "lam_plus": 0.92598, "sec": 277.5}
+{"m": 4, "r": 0.37, "it": 20, "lam_min_weight": 0.2476, "min_edge": 0.9875, "facets": [[0.20016, 0.85616, 0.92611, true], [0.20097, 0.85557, 0.92596, true]], "lam_plus": 0.92611, "sec": 292.2}
+{"m": 4, "r": 0.37, "it": 21, "lam_min_weight": 0.243, "min_edge": 0.9836, "facets": [[0.19528, 0.85967, 0.92706, true], [0.20238, 0.85456, 0.92568, true]], "lam_plus": 0.92706, "sec": 310.5}
+{"m": 4, "r": 0.37, "it": 22, "lam_min_weight": 0.2469, "min_edge": 0.9878, "facets": [[0.19943, 0.85668, 0.92627, true], [0.20154, 0.85517, 0.92584, true]], "lam_plus": 0.92627, "sec": 314.6}
+{"m": 4, "r": 0.37, "it": 23, "lam_min_weight": 0.2494, "min_edge": 0.9853, "facets": [[0.2021, 0.85476, 0.92575, true], [0.20247, 0.8545, 0.92568, true]], "lam_plus": 0.92575, "sec": 332.0}
+{"m": 4, "r": 0.37, "it": 24, "lam_min_weight": 0.2437, "min_edge": 0.9767, "facets": [[0.19589, 0.85923, 0.92689, true], [0.19831, 0.85749, 0.92641, true]], "lam_plus": 0.92689, "sec": 352.0}
+{"m": 4, "r": 0.37, "it": 25, "lam_min_weight": 0.2478, "min_edge": 0.9907, "facets": [[0.20043, 0.85596, 0.92608, true], [0.2016, 0.85512, 0.92586, true]], "lam_plus": 0.92608, "sec": 365.5}
+{"m": 4, "r": 0.37, "it": 26, "lam_min_weight": 0.2461, "min_edge": 0.9897, "facets": [[0.19859, 0.85728, 0.92643, true], [0.20281, 0.85425, 0.92563, true]], "lam_plus": 0.92643, "sec": 367.3}
+{"m": 4, "r": 0.37, "it": 27, "lam_min_weight": 0.245, "min_edge": 0.9848, "facets": [[0.19734, 0.85818, 0.92666, true], [0.20402, 0.85338, 0.92541, true]], "lam_plus": 0.92666, "sec": 372.1}
+Terminated: 15             bash ../../../.scratch/memcap.sh 290 3000 uv run --no-project --with numpy --with cvxpy --with clarabel python plus_socp.py "$@"

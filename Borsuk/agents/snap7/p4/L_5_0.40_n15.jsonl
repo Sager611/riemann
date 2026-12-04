@@ -1,0 +1,1 @@
+Terminated: 15             bash ../../../.scratch/memcap.sh 290 3000 uv run --no-project --with numpy --with cvxpy --with clarabel python plus_socp.py "$@"
