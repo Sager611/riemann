@@ -2,15 +2,18 @@
 
 You are an Orca agent (pi, anthropic/claude-opus-5-5, thinking max) working in /Users/adriansager/playground/riemann. It is a public GitHub repo, so never write secrets, keys or IP addresses.
 
-Adrian approved parallel agents for 48 h, until **2026-12-03 22:00 UTC**.
+Current agent window: until **2026-12-06 10:00 UTC**.
 
 **Goal.** For each n ∈ {4, 5, 6, 7, 8}, prove or disprove Borsuk's conjecture in ℝⁿ: every bounded set of positive diameter splits into n + 1 parts of smaller diameter. A dimension counts as settled only when Lean-checked.
+- All five dimensions are the objective, and DONE needs all of them.
+- n = 5–8 are not hedges. Work on them with the same standard as n = 4, and transfer tools across dimensions whenever they apply.
 
 **Read first:**
 - Borsuk/BRIEF.md
 - Borsuk/TREE.md (approach tree and round index)
 - Borsuk/NOGO.md (barriers, with status classes)
 - the top of Borsuk/STATUS.md
+- Borsuk/LEDGER.md (your dimension's section) and Borsuk/dims/n<N>.md
 - the methodology review reviews/2026-12-01_2009.md (lesson: discriminating mathematics over enumeration)
 - your own BRIEF.md
 

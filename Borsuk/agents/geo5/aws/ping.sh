@@ -1,0 +1,1 @@
+echo hello; nproc; $PY -c "import numpy, scipy, cvxpy; print(numpy.__version__, scipy.__version__, cvxpy.__version__)"

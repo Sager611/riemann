@@ -1,0 +1,1 @@
+cd Borsuk/agents/geo5 && for i in 0 1 2 3 4 5; do a=$((i*18)); b=$((a+18)); $PY enum_obs2.py enum/graphs_k6.json 5 aws/e6m5_$i.jsonl $a $b > aws/e6m5_$i.log 2>&1 & done; for i in 0 1 2 3 4 5; do a=$((i*18)); b=$((a+18)); $PY enum_obs2.py enum/graphs_k6.json 4 aws/e6m4_$i.jsonl $a $b > aws/e6m4_$i.log 2>&1 & done; wait; echo ALLDONE

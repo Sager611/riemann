@@ -1,0 +1,8 @@
+0
+/Users/adriansager/playground/riemann/Borsuk/agents/geo5/sdp_bound.py:41: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=solver, verbose=verbose)
+100
+200
+300
+400
+500

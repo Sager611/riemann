@@ -1,36 +1,56 @@
-# Brief: Borsuk's conjecture in ℝ⁴
+# Brief: Borsuk's conjecture in ℝ⁴, ℝ⁵, ℝ⁶, ℝ⁷ and ℝ⁸
 
-Orca agent (pi, anthropic/claude-opus-5-5, thinking max) in /Users/adriansager/playground/riemann (PUBLIC GitHub repo: no secrets). Adrian ordered this task on 27 Nov 2026; the "Goal: ended" line of AGENTS.md does not apply to it. Read AGENTS.md (rules), then this brief. Adrian is unavailable: never ask questions or permission; decide yourself and record each decision in Borsuk/STATUS.md.
+Agents (pi, anthropic/claude-opus-5-5, thinking max) in /Users/adriansager/playground/riemann (PUBLIC GitHub repo: no secrets).
+- Adrian ordered the task on 27 Nov 2026 and extended it to n = 4–8 on 29 Nov. The "Goal: ended" line of AGENTS.md does not apply.
+- Never ask questions or permission: decide, and record each decision in Borsuk/STATUS.md.
 
 ## Goal
-Prove or disprove: every bounded X ⊂ ℝ⁴ with diam X > 0 splits into 5 parts, each of diameter < diam X.
-Only a complete, checkable final answer counts. Incremental results (bounds, special cases, records, papers, DISCOVERIES entries) do not matter: do not write them up.
+For EACH n ∈ {4, 5, 6, 7, 8}, prove or disprove: every bounded X ⊂ ℝⁿ with diam X > 0 splits into n + 1 parts of diameter < diam X.
+- **All five dimensions are the objective.** DONE needs all five settled.
+- **No dimension is a hedge or an afterthought.** Each has its own LEDGER section, its own TREE nodes and live work at all times.
+- **Allocation** follows each dimension's chance of settlement, but never drops to zero.
+- **Only complete, checkable answers count.** Bounds, records, papers and DISCOVERIES entries do not.
 
-## Done
-- Disproof: an explicit finite X ⊂ ℝ⁴ with exact coordinates (rationals, or a stated number field such as ℚ(√5)) whose diameter graph (pairs at distance exactly diam X) is not 5-colourable; certified by exact-arithmetic distances plus a DRAT proof checked by drat-trim (or an exhaustive-search certificate); one script reproduces every check.
-- Proof: a complete rigorous proof; every computer step exact (integer, rational or interval arithmetic) with a reproducible script.
-- Then: Borsuk/RESULT.md (statement, proof or certificate, how to check it), one fresh `reviewer` subagent on it (only then), first line of Borsuk/STATUS.md `DONE`, commit, push, notify the orchestrator (below), stop.
-- No other stop (Adrian, 28 Nov): never write STOPPED. A dead node means: open new nodes (new ideas, stronger tools, larger searches) and go down the best one. "Beyond reach" is a task, not a reason: build the faster solver or the larger certified computation.
-- Notify the orchestrator if and only if you reach DONE: `orca terminal send --terminal term_15386c8f-8812-4c8f-9018-7f009c48d9e9 --text 'Borsuk agent DONE: <one-line result>, see Borsuk/RESULT.md' --json`, then `orca terminal send --terminal term_15386c8f-8812-4c8f-9018-7f009c48d9e9 --enter --json`. No other notifications or progress reports.
+## Settled (per dimension, Lean-checked)
+- **Disproof:** an explicit finite X ⊂ ℝⁿ with exact coordinates whose diameter graph is not (n+1)-colourable. Exact distances plus DRAT checked by drat-trim (or an exhaustive certificate), and one script that reproduces every check.
+- **Proof:** complete and rigorous, every computer step exact, reproducible.
+- **When a dimension is settled:** its PROGRESS row links the proof or disproof, and the orchestrator notifies Adrian.
 
-## Persistence (Adrian, 28 Nov)
-- Use the todo tool: `set-goal` = "Final proof or certified disproof of Borsuk in R^4 (Borsuk/BRIEF.md)"; keep a todo list of concrete next tasks (each < 1 h, one in_progress at a time); add the next tasks before completing the last one, so the list is never empty; keep auto-continue on; `clear-goal` only after DONE.
-- Open leads from R001-R006 (STATUS of 28 Nov 04:03): (1) a 4-5-contact normal form with a much faster certified 5-part search (C, exact or interval arithmetic, branch and bound); (2) the 56 unresolved 600-cell-symmetry cases, the 7 unfinished polytopes and the next A4 lattice case, with a stronger solver (CaDiCaL/kissat, symmetry breaking, cube-and-conquer); (3) a counterexample from a non-topological, non-counting obstruction; (4) any new route a scout swarm finds.
+## Done (all five settled)
+1. Write Borsuk/RESULT.md: per dimension, the statement, the proof or certificate, and how to check it.
+2. Run one fresh reviewer on it.
+3. Set STATUS line 1 to DONE, then commit and push.
+4. Notify: `orca terminal send --terminal term_15386c8f-8812-4c8f-9018-7f009c48d9e9 --text 'Borsuk agent DONE: <one-line result>, see Borsuk/RESULT.md' --json`, then `--enter --json`.
+
+No other stop: never STOPPED. A dead node opens new nodes.
 
 ## Known (verify before use)
-- True for n ≤ 3 (n = 2: Borsuk 1933; n = 3: Perkal 1947, Eggleston 1955; simpler proofs Grünbaum 1957, Heppes 1957). False for n ≥ 64 (Jenrich–Brouwer 2014; before: Kahn–Kalai 1993 n = 1325, Hinrichs 2002 n > 322) and for n ≥ 9 by an unrefereed OpenAI preprint (github.com/openai/math, item 156, Cor. 7.1). Open for 4 ≤ n ≤ 8.
-- Every set of diameter D lies in a body of constant width D, so a proof may restrict to constant-width bodies, or cut a universal cover of diameter-1 sets into 5 parts of diameter < 1 (the route of the n = 3 proofs).
-- Finite X splits into k parts of smaller diameter iff its diameter graph is k-colourable; a finite counterexample suffices for a disproof.
-- Find first: the best known number of parts for ℝ⁴; classes where Borsuk is proved in every dimension (e.g. smooth or centrally symmetric bodies); known results on diameter graphs in ℝ⁴ and their chromatic number.
-- Tools to reuse: exact integer distances, colouring searches, SAT + DRAT (Riemann/Deep/Gale7/verify.py, drat-trim), Lean 4 (Riemann/Deep/LeanGale/). Our Gale sets reach β_{n+1}/diam ≈ 0.89–0.95; a Borsuk counterexample needs 1.
+- **Status:** true for n ≤ 3. False for n ≥ 64 (Jenrich–Brouwer 2014), and for n ≥ 9 by the unrefereed OpenAI #156 (ℝP³ ⊂ ℝ⁹). Open for 4 ≤ n ≤ 8. n + 1 ≤ b(n) ≤ Tolmachev's bounds (dims/nN.md).
+- **Basic facts:** every set of diameter D lies in a body of constant width D. A finite X splits into k parts iff its diameter graph is k-colourable.
+- **Proof machinery that transfers across n:**
+  - Jung's bound (squared circumradius r ≤ n/(2(n+1)) at diameter 1) and the contact normal form (rows by contact number m, 2r ≤ 1 − 1/m);
+  - central simplex cones at low radius, pushed further by the union bound (agents/ub, agents/chords4);
+  - nearest-vertex and contact cells near Jung's radius (agents/simplex8: sets containing a unit regular n-simplex split for n ≤ 8);
+  - the finite uniform-margin bridge (agents/crux3/lean/FiniteMargin.lean);
+  - the Lean route by contact type (for n = 4: agents/lean6, lean7, t4dep).
+- **Barriers that exclude whole disproof mechanisms for n ≤ 8:**
+  - index, spectral and ϑ ceilings (Q7);
+  - the equality-case route (Q7-E);
+  - K_{n+1} gadgets (Theorem B);
+  - Paley counting (Theorem Q);
+  - Catlin blow-ups C_{2k+1}[K_m] (Theorem C; ℝ⁸ and ℝ^{2m}).
+
+  See NOGO.md.
 
 ## Method
-- Borsuk/TREE.md: root = Borsuk in ℝ⁴. Disproof branches: finite diameter graphs (subsets of the 24-cell, 600-cell and other root-system shells, two-distance sets, spherical codes, strongly regular graph embeddings, OpenAI's projector construction pushed down to d = 4, SAT-guided search). Proof branches: a universal cover of diameter-1 sets in ℝ⁴ cut into 5 parts of diameter < 1; constant-width structure; reduction to finitely many configurations plus exact computation. Rank nodes by chance × payoff; go down the best node until it gives the answer or dies.
-- Falsify first: for each node find the smallest reason it cannot work; a dead node is one line in Borsuk/NOGO.md.
-- Rounds: Borsuk/rounds/R###.md (node, claim, evidence, verdict). Each round is a swarm of parallel `scout` subagents (≤ 8 per call, each task < 2 min, complete self-contained brief naming the tools to use); write and run the code yourself. Do not launch Orca agents.
-- Literature: arXiv via web_search({approach: "arxiv"}) in try/catch, ≤ 4 at once; Zenodo; openai/math; the gxl-evidence-api skill for claims. Never contact researchers.
+- **TREE.md:** proof and disproof nodes for every dimension. **LEDGER.md:** one section per dimension (proved results, open obligations, owners). Rank nodes by chance × payoff, within and across dimensions.
+- **Falsify first.** A dead node is one line in NOGO.md, with its status class.
+- **Rounds:** Borsuk/rounds/R###.md, written only when an obligation, barrier or allocation changes.
+- **Literature:** arXiv (web_search with approach "arxiv", ≤ 4 at once), Zenodo, openai/math, gxl-evidence-api. Never contact researchers.
 
 ## Rules
-- Write only under Borsuk/ (scratch: Borsuk/.scratch/, gitignored). Commit only Borsuk/ paths and push every commit: `git add Borsuk && git commit -m 'Borsuk: <what>' -- Borsuk && git push origin main`. Never `git add -A` or `.`, stash, pull, rebase or reset; never add .DS_Store; never edit AGENTS.md, DISCOVERIES.md or other agents' files.
-- Every process < 300 MB, single-threaded, with a hard time limit: `bash .scratch/memcap.sh 300 <seconds> <cmd>`; check with `top -l 1 -pid <pid> -stats mem`. Python: `uv run --no-project --with <pkg> python …`. `rg`, never grep. No Docker. Kill your orphans; keep only active files on disk.
-- Borsuk/STATUS.md stays current: first line WORKING or DONE; UTC time; current node; last round; next step.
+- **Where to write:** only under Borsuk/ (scratch: Borsuk/.scratch/, gitignored).
+- **Committing:** the orchestrator commits with `bash Borsuk/.scratch/commit.sh '<msg>'`, which stages Borsuk and unstages files > 5 MB except .lean. Never `git add -A`, stash, pull, rebase or reset; never edit AGENTS.md, DISCOVERIES.md or other agents' files.
+- **Processes:** every process < 300 MB, single-threaded, with a hard time limit: `bash .scratch/memcap.sh 300 <seconds> <cmd>`. Python via `uv run --no-project --with <pkg>`. Use `rg`, never grep. No Docker.
+- **Agents:** only the orchestrator launches Orca agents. AWS runs computations only.
+- **Borsuk/STATUS.md** stays current: first line WORKING or DONE; UTC time; nodes per dimension; last round; next step.

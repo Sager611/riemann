@@ -1,0 +1,1 @@
+$PY Borsuk/agents/ple3/rule_adv.py 0.325 122.579 122.579 200 1 Borsuk/agents/ple3/aws Borsuk/agents/ple3/data/open3_isoA_r0325.npy 8

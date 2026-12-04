@@ -75,7 +75,7 @@ for a in sorted(glob.glob(B + 'agents/*/BRIEF.md')):
         if l.strip(): P('    ' + l[:260])
 if _closed: P('- Closed agents (tabs closed, not active capacity; results integrated in rounds): ' + ', '.join(_closed))
 P('')
-P('## Dependency ledger for n = 4 (Borsuk/LEDGER.md, verbatim)')
+P('## Dependency ledger, all dimensions n = 4–8 (Borsuk/LEDGER.md, verbatim)')
 out.append(open(B + 'LEDGER.md').read())
 P('')
 P('## Exploration tree (Borsuk/TREE.md node rows; round index omitted)')

@@ -1,0 +1,4 @@
+r=0.305: omega=0.15961 rho_d4=0.15841 rho_end=0.15753 eps_d1=0.01651 mlow=0.15472 mdotd=0.01033
+r=0.308: omega=0.22021 rho_d4=0.20061 rho_end=0.19882 eps_d1=0.02627 mlow=0.13073 mdotd=0.01645
+r=0.3101: omega=0.26804 rho_d4=0.22559 rho_end=0.22306 eps_d1=0.03305 mlow=0.11114 mdotd=0.02070
+memcap: peak 68 MB, rc 0, 126 s

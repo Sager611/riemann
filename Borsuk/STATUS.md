@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-04 10:02
-Node: n = 4 rows (LEDGER; Lean ⟺ Open3 ∧ Open4(0.365) ∧ Open5(3/8); paper floor 0.3042): ple3 (PLE across the Open3 row), jointcap (coupled balanced estimate for the union bound, all rows), geo5 (Open5: realisability of minimal inconsistent list-colour systems).
-Last round: R097 (end of the 48 h agent window; final agent results)
-Next: agents until 2026-12-06 10:00 UTC (watchdog code/agent_watchdog.py): ple3, jointcap, geo5. AWS box borsuk-n8 relaunched (i-03164a5d4c8f11a42, on-demand c7a.16xlarge, boot .scratch/aws_boot_agents.sh, computations only). Review every 4 h (todo reminder #2). Commits via .scratch/commit.sh.
+UTC: 2026-12-04 11:42
+Node: all five dimensions (LEDGER § n = 4–8). n = 4: ple3 (PLE across Open3), jointcap (coupled balanced union bound, all rows), geo5 (Open5 realisability of minimal inconsistent list-colour systems). n = 5–8: rows58 (proof frame and open windows, paper), lean58 (Lean frame BorsukN n ⟺ rows), jung8 (n = 8 near-Jung row: counterexample or margin).
+Last round: R098 (objective restated for all five dimensions; allocation 3 : 3)
+Next: agents until 2026-12-06 10:00 UTC (watchdog code/agent_watchdog.py): ple3, jointcap, geo5, jung8, rows58, lean58. AWS box borsuk-n8 (i-03164a5d4c8f11a42, on-demand c7a.16xlarge, computations only). Review every 4 h (todo reminder #2; PROMPT now asks for allocation across all five dimensions). Commits via .scratch/commit.sh.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -98,3 +98,4 @@ Next: agents until 2026-12-06 10:00 UTC (watchdog code/agent_watchdog.py): ple3,
 - 2026-12-04 04:15 Review reviews/2026-12-04_0414.md: no new decision (nothing changed since R097); Orca stays closed pending Adrian.
 - 2026-12-04 08:14 Review reviews/2026-12-04_0813.md: Borsuk: No new decision since the 04:14 review. R097 leaves Open3, Open4 and Open5 unresolved; keep Orca agents stopped pending Adrian’s go-ahead.
 - 2026-12-04 10:02 Adrian ("i don't see any agent running"): agents restarted on the three agent-ready deliverables of review 2026-12-04_0013 (ple3, jointcap, geo5); new window until 2026-12-06 10:00 UTC (watchdog DEADLINE updated); AWS compute box relaunched (tools only, no portfolio).
+- 2026-12-04 11:42 Adrian: not enough focus on all n. The instructions were rewritten so that n = 5–8 are full objectives (BRIEF, COMMON, PROMPT, TREE, LEDGER sections for each n, dims). This supersedes "n = 4 primary; n = 8 capped" (2 Dec) and "n = 5–8 hedges parked" (2 Dec 18:41). New nodes Q8 and Q9; agents jung8, rows58 and lean58 launched; allocation 3 (n = 4) : 3 (n = 5–8) (R098).

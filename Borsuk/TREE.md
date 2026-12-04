@@ -1,6 +1,6 @@
-# Borsuk in ℝ⁴: approach tree
+# Borsuk in ℝ⁴–ℝ⁸: approach tree
 
-Root B: every bounded X ⊂ ℝ⁴ with diam X > 0 splits into 5 parts of diameter < diam X. Known: 5 ≤ b(4) ≤ 6 (arXiv:2611.17375, 2611.16775; R001).
+Roots B_n (n = 4–8, equal objectives): every bounded X ⊂ ℝⁿ with diam X > 0 splits into n + 1 parts of diameter < diam X. n = 4 nodes below; n = 5–8 nodes in their section and LEDGER. Known: 5 ≤ b(4) ≤ 6 (arXiv:2611.17375, 2611.16775; R001).
 Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verdicts stay open, Adrian 29 Nov). Rank = chance × payoff (1–5 each).
 
 ## Disproof: finite X whose diameter graph G(X) is not 5-colourable (≥ 11 points: R001 L4)
@@ -45,7 +45,7 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | P15 | contact-simplex normal form: H(u) ∩ B(P₄,1) [∩ B(P₅,1)] from the full ABPR descent; adaptive boxes over (u, P₄, P₅) | active | 4×5 | R034–R035 |
 | P16 | constant-width support-interval trees (h_X(v) intervals, diametral witnesses) | active | 3×5 | R035 |
 
-## n = 5–8 (goal extended 29 Nov; status pages Borsuk/dims/)
+## n = 5–8 (equal objectives; status pages Borsuk/dims/, LEDGER sections)
 | id | node | status | rank | rounds |
 |---|---|---|---|---|
 | Q1 | n = 8 disproof: ℂP² projector continuum in trace-one Herm₃ ≅ ℝ⁸ has no admissible map ℂP² → Δ⁸ (complex OpenAI argument) | dead (proven: certified 9-partition) | – | R044, R045 |
@@ -55,6 +55,9 @@ Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verd
 | Q6 | n = 5–8: 90° class — finite non-obtuse sets with orthogonality χ ≥ n + 2 (exact, SAT/Lean-checkable); c(4) = 4 proven (Lemma N′) | active | 2×5 | R046 |
 | Q7 | all n: index ceiling — index-type topological (box-complex/Lovász/OpenAI-index) lower bounds (not all topological arguments) of a compact set in ℝ^d are ≤ d + 1 (Lemma T); vector-chromatic and spectral bounds ≤ d + 1 (Lemma V); α ≤ 2 sub-configurations are (d+1)-colourable | proved: index bounds ≤ d + 1 (Lemma T); ϑ(Ḡ) and all signed Hoffman bounds ≤ 1/(1 − 2r) ≤ d + 1 (Lemma V+); α ≤ 2 ⇒ χ ≤ d + 1 (A_α). The equality-case (GSS) route has no analogue in ℝ⁵–ℝ⁸ (Barrier Q7-E, agent eqtop, R082). Beyond them a disproof needs non-index input (an equality obstruction at index d as in ℝ⁹, counting, gadgets, or a direct finite certificate); a list of what is excluded, not a classification (audit) | 1×5 | R070 |
 | Q4 | n = 5–8: Weyl-orbit subsets (A_n, B_n, D_n, E6, E7, E8) and unions of two B_n/D_n orbits (un_bnb.py, 712 combinations) by lenses and branch and bound | active: single orbits NONE except the E8 second shell at 120°, 104.48°, 90° (R055, R061); unions dead for n = 5, 6, 7 (all 178 combinations each, R067, R068), n = 8 stopped (review) | 1×5 | R055, R061, R066, R067 |
+
+| Q8 | n = 5–8 proof frame: rows by contact number on r ∈ [r₀(n), n/(2(n+1))] (low regime central cones; top rows near Jung by contact cells; LEDGER § n = 5–8); Lean frame BorsukN n ⟺ rows | active (rows58, lean58) | 4×4 | R098 |
+| Q9 | n = 8 near-Jung row: regular 8-simplex exactly critical (Theorem A(8)); 1 % perturbations give contact cells 1.03–1.06 (numerical); a finite near-Jung set needing 10 parts disproves n = 8, else a uniform margin δ | active (jung8) | 3×5 | R070, R098 |
 
 ## Rounds
 | round | node | verdict |

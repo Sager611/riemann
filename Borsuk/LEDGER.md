@@ -1,8 +1,25 @@
-# Borsuk n = 4 — dependency ledger
+# Borsuk n = 4–8 — dependency ledger
 
-The single source for what a proof of n = 4 still needs (review 2026-12-02_0420, CHANGE 4). Updated by the orchestrator; last update 2026-12-03 22:09 UTC.
+The single source for what each dimension still needs. All five dimensions are the objective: DONE needs n = 4, 5, 6, 7 and 8 each settled and Lean-checked (BRIEF.md). Updated by the orchestrator; last update 2026-12-04 11:39 UTC.
 
 **Trust levels:** Lean (standard axioms) > Lean with native_decide (one compiler-trusted certificate run; certificates also checked exactly in Python) > certified (exact or interval computation, script, reviewer) > proved on paper (fresh reviewer) > numerical.
+
+## Shared machinery (every n ≤ 8)
+- **Compact bridge:** Theorem SR (any n): a constant-width body splits iff the closure of its singular set does. Theorem FS: finite singular sets reduce to colouring their diameter graph (agents/crux/SR_note.md, FS_note.md). Compactness principle: each row ⟺ a uniform finite margin. FiniteMargin is in Lean for n = 4 only.
+- **Regular simplex:** Theorem B (n = 3..8): K ⊇ a unit regular n-simplex ⇒ K splits. Cells < 1 for n ≤ 7; ℝ⁸ is exactly critical (cyclic run-end tie-break). Corollary C: diameter-1 subsets of ⋂ B(v_j, 1) split. Corollary D: counterexamples straddle the hyperplane of every K_n they contain (agents/simplex8/proof.md).
+- **Ceilings on disproof certificates:**
+  - index-type topological bounds ≤ d + 1 (Lemma T);
+  - vector-chromatic and spectral bounds ≤ d + 1 (Lemma V);
+  - α ≤ 2 ⇒ χ ≤ d + 1 (Theorem A_α);
+  - the equality-case route has no analogue for n = 5–8 (Q7-E).
+
+  So a counterexample in ℝⁿ (n ≤ 8) has ω ≤ n and χ > n + 1 with none of these certificates (NOGO).
+- **Proof template per n** (paper; Lean only for n = 4). Notation: diam 1, r = squared circumradius.
+  - Jung: r ≤ n/(2(n+1)).
+  - Contact normal form: m affinely independent contacts with 2r ≤ 1 − 1/m, so row m lives at r ≤ (m − 1)/(2m), m = 3..n+1.
+  - Low regime: central simplex cones for r < r₀(n). Candidate, unverified for n ≥ 5: r₀ = 1/(2(1 − cos θ_n)), with cos θ_n = −n/(n+2) for n even and −√((n−1)/(n+3)) for n odd. Values: 3/10 (Lean), 0.2929, 2/7, 0.2818, 5/18 for n = 4..8.
+
+## n = 4 (5 parts)
 
 **Discharged** (obligations removed, not rounds): all contact types r ≤ 0.3042 (Theorem L, R096); four contacts 0.365 ≤ r < 0.369 (Lean, R092); P7Cell r ≥ 0.38302 (Lean, R076); T4 r ≥ 0.369 (Lean, R077); P7Pow r ≥ 0.3795 (Lean, R078); Lean route Borsuk4 ⟺ Open3 ∧ Open4 ∧ Open5 with no other hypotheses (R079); finite uniform-margin bridge (Lean, R081); five contacts 3/8 ≤ r < 0.3795 (certificates R084, Lean R087); all contact types r ≤ 0.301 (paper + interval certificate, R085).
 
@@ -65,3 +82,60 @@ The single source for what a proof of n = 4 still needs (review 2026-12-02_0420,
 - β₅(Ω₅(P″)) ≥ 0.96999 at a rational R5 configuration (DRAT).
 - Outer bodies: β₅(H(u)) ≥ 0.985 and ≥ 0.990 (DRAT, R006, R040).
 - No contact-cell rule works when a contact weight can vanish (r ≤ 3/8).
+
+## n = 5 (6 parts)
+Window r ∈ [r₀ ≈ 0.2929, 5/12]; rows m = 3..6 at r ≤ 1/3, 3/8, 2/5, 5/12.
+
+| side | item | status | evidence | Lean | owner |
+|---|---|---|---|---|---|
+| proof | reduction to contact rows | template from n = 4 (paper) | § Shared, § n = 4 Reductions | — | rows58 (paper), lean58 (Lean) |
+| proof | low regime r < r₀(5) (central simplex cones) | candidate, unverified | § Shared | — | rows58, lean58 |
+| proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | — | lean58 |
+| proof | top row (all 6 contacts near Jung) | open: Theorem A(5) has a strict margin at the regular simplex, so contact cells give some r₁(5) < 5/12 (not computed) | agents/simplex8/ | — | rows58 |
+| proof | middle rows | **OPEN** (no rule yet) | — | — | rows58 (windows) |
+| disproof | barred | Q7/Lemma V/A_α ceilings; K₆ (Theorem B); Q7-E; Paley(29); Γ19 (Theorem Γ); SG(9,2), SG(11,3) (Lemma T); ℝP² ⊂ ℝ⁵ splits into 6 | NOGO.md | — | — |
+| disproof | searched, none found | Weyl orbits (94 thresholds); two-orbit unions B5/D5 (2,625); ℤ⁵ s ≤ 17; D5 s ≤ 16; non-obtuse {0, ±1}⁵ and D5 (c(5) = 5) | NOGO.md, certs/ | — | — |
+| disproof | open or parked leads | gadget compositions (parked, Theorem G); 90° class Q6 (parked); counting with α ≥ 3 beyond Γ19/Paley | NOGO.md Parked | — | — |
+
+## n = 6 (7 parts)
+Window r ∈ [r₀ = 2/7, 3/7]; rows m = 3..7 at r ≤ 1/3, 3/8, 2/5, 5/12, 3/7.
+
+| side | item | status | evidence | Lean | owner |
+|---|---|---|---|---|---|
+| proof | reduction to contact rows | template from n = 4 (paper) | § Shared, § n = 4 Reductions | — | rows58 (paper), lean58 (Lean) |
+| proof | low regime r < r₀(6) (central simplex cones) | candidate, unverified | § Shared | — | rows58, lean58 |
+| proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | — | lean58 |
+| proof | top row (all 7 contacts near Jung) | open: Theorem A(6) strict margin; r₁(6) not computed | agents/simplex8/ | — | rows58 |
+| proof | middle rows | **OPEN** (no rule yet) | — | — | rows58 (windows) |
+| disproof | barred | Q7/Lemma V/A_α ceilings; K₇ (Theorem B); Q7-E; Paley(37), Paley(41), six α ≤ 3 circulants; SG(10,2), SG(12,3) (Lemma T) | NOGO.md | — | — |
+| disproof | searched, none found | Weyl orbits (40); two-orbit unions B6/D6 (3,047); ℤ⁶ s ≤ 11; D6 s ≤ 10; non-obtuse {0, ±1}⁶ (χ ≤ 7); 300 self-dual cone sets | NOGO.md, certs/ | — | — |
+| disproof | open or parked leads | gadget compositions (parked); Q6 (parked) | NOGO.md Parked | — | — |
+
+## n = 7 (8 parts)
+Window r ∈ [r₀ ≈ 0.2818, 7/16]; rows m = 3..8 at r ≤ 1/3, 3/8, 2/5, 5/12, 3/7, 7/16.
+
+| side | item | status | evidence | Lean | owner |
+|---|---|---|---|---|---|
+| proof | reduction to contact rows | template from n = 4 (paper) | § Shared, § n = 4 Reductions | — | rows58 (paper), lean58 (Lean) |
+| proof | low regime r < r₀(7) (central simplex cones) | candidate, unverified | § Shared | — | rows58, lean58 |
+| proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | — | lean58 |
+| proof | top row (all 8 contacts near Jung) | open: Theorem A(7) strict margin; r₁(7) not computed | agents/simplex8/ | — | rows58 |
+| proof | middle rows | **OPEN** (no rule yet) | — | — | rows58 (windows) |
+| disproof | barred | Q7/Lemma V/A_α ceilings; K₈ (Theorem B); Q7-E; Paley(53), Paley(61); SG(11,2) (Lemma T) | NOGO.md | — | — |
+| disproof | searched, none found | Weyl orbits (16); two-orbit unions B7/D7 (3,247); ℤ⁷ s ≤ 7; non-obtuse {0, ±1}⁷ | NOGO.md, certs/ | — | — |
+| disproof | open or parked leads | gadget compositions (parked); Q6 (parked) | NOGO.md Parked | — | — |
+
+## n = 8 (9 parts)
+Window r ∈ [r₀ = 5/18, 4/9]; rows m = 3..9 at r ≤ 1/3, 3/8, 2/5, 5/12, 3/7, 7/16, 4/9.
+
+| side | item | status | evidence | Lean | owner |
+|---|---|---|---|---|---|
+| proof | reduction to contact rows | template from n = 4 (paper) | § Shared, § n = 4 Reductions | — | rows58 (paper), lean58 (Lean) |
+| proof | low regime r < r₀(8) (central simplex cones) | candidate, unverified | § Shared | — | rows58, lean58 |
+| proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | — | lean58 |
+| proof | top row (all 9 contacts near Jung) | **OPEN, possible disproof region**: the regular 8-simplex is exactly critical (Theorem A(8)); contact simplices 1 % from regular give contact cells of diameter 1.03–1.06 (numerical, nearjung.py); whether the lost K₉ forcing compensates is open | agents/simplex8/ | — | jung8 |
+| proof | middle rows | **OPEN** (no rule yet) | — | — | rows58 (windows) |
+| disproof | barred | Q7/Lemma V/A_α ceilings; K₉ (Theorem B); Q7-E; ℂP² and its supersets/unions (R045, Lemma R); n = 8 continua (T2, Lemma S); Paley(61), Paley(73); C7[K4] and Catlin blow-ups (Theorem C); G13[K3] − 2 on spheres (P13); SG(12,2), KG(12,2) (Lemma T) | NOGO.md | — | — |
+| disproof | searched, none found | Weyl orbits 26 of 29 (E8 second shell at 120°, 104.48°, 90° budget-exhausted); E8 lattice s ≤ 16; B8/D8 unions partial (R066) | NOGO.md, certs/ | — | — |
+| disproof | open or parked leads | near-Jung row (active, jung8); K₈ straddling case (k8hard.py); H3a (28 vertices, rigidity statement; parked); D7 graph-first (parked) | NOGO.md Parked | — | jung8 |
+
