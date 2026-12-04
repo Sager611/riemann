@@ -13,9 +13,10 @@ def q3(s):
     a, b = s.split('+'); return F(a), F(b.replace('*sqrt3', ''))
 PC = [[q3(c) for c in p] for p in J['contacts']]
 Z = (F(0), F(0))
-assert PC == [[Z, (F(0), F(1, 3))] + [Z] * (D - 2), [(F(-1, 2), F(0)), (F(0), F(-1, 6))] + [Z] * (D - 2),
-              [(F(1, 2), F(0)), (F(0), F(-1, 6))] + [Z] * (D - 2)], 'contacts'
-assert T2 <= 1
+if PC != [[Z, (F(0), F(1, 3))] + [Z] * (D - 2), [(F(-1, 2), F(0)), (F(0), F(-1, 6))] + [Z] * (D - 2),
+              [(F(1, 2), F(0)), (F(0), F(-1, 6))] + [Z] * (D - 2)]:
+    print('FAIL contacts'); sys.exit(2)
+if not (0 < T2 <= 1): print('FAIL T2'); sys.exit(2)
 def sgn(a, b):
     if b == 0: return (a > 0) - (a < 0)
     if a >= 0 and b >= 0: return 1
@@ -23,7 +24,7 @@ def sgn(a, b):
     t = a * a - 3 * b * b
     return (1 if a > 0 else -1) * ((t > 0) - (t < 0))
 X = [[F(v) for v in p] for p in J['points']]
-assert all(len(x) == D for x in X)
+if not all(len(x) == D for x in X): print('FAIL dimension'); sys.exit(2)
 R2 = F(1, 3); bad = 0
 for x in X:
     if sum(v * v for v in x) > R2: bad += 1

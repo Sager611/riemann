@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-04 17:53
-Node: one agent at a time until Wed 9 Dec (Adrian: Claude usage). Running: rows58 (n = 5 endpoint barriers; final review). LEDGER § n = 4–8 lists the owners.
+UTC: 2026-12-04 18:43
+Node: paused until Wed 9 Dec (Adrian: Claude usage). No agents, no AWS box. LEDGER § n = 4–8 lists the owners to resume.
 Last round: R103 (snap7 DONE: SNAP(7), SNAP⁺ conditional reductions; rows58 resumed)
-Next: after rows58 DONE, no agent until the 20:13 review names a targeted single item (edm6 and jung8 not before Wed 9 Dec, review 1613). One owner per dimension resumes after Wed 9 Dec. Watchdog DEADLINE 2026-12-09 10:00 UTC. AWS box borsuk-n8: fetch the remaining jobs (rows58, edm6), then terminate. Review every 4 h (todo reminder #2).
+Next (Wed 9 Dec, todo reminder at 10:00 local): turn auto-continue back on and restart the 4-hourly review reminder. Resume rows58 from its session (file in the 15:3x decision of 4 Dec): finish the n = 5 endpoint barriers and rerun far090. Then one owner per dimension. Agent AWS outputs: s3://borsuk-compute-283972468285/final/agents_aws_20261204.tgz; borsuk-n8 terminated; relaunch only if needed (template borsuk-compute-lt, boot .scratch/aws_boot_agents.sh).
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -112,3 +112,4 @@ Next: after rows58 DONE, no agent until the 20:13 review names a targeted single
   - Session files (~/.pi/agent/sessions/--Users-adriansager-playground-riemann--/): snap7 2026-12-04T12-17-02-380Z_01a240fc-8bab-707c-a1b1-706522b81474.jsonl; rows58 2026-12-04T11-40-26-154Z_01a240db-08a9-76d6-85c1-44f432b63c57.jsonl; lean58 2026-12-04T11-40-29-374Z_01a240db-153e-73b3-ad13-b24d5dfc7f04.jsonl; edm6 2026-12-04T12-16-59-560Z_01a240fc-80a7-7154-a7af-e18f3b12fd33.jsonl; jung8 2026-12-04T11-40-25-200Z_01a240db-04ef-7031-bccb-7db7ccd8ac81.jsonl.
 - 2026-12-04 16:21 Review 2026-12-04_1613 adopted (R102). jointcap DONE and closed. lean58's frame and Theorem B re-reviewed by a fresh reviewer (R5 FAITHFUL), so lean58 is not resumed. snap7 resumed (single agent) for its SNAP⁺ decision. Queue: rows58; edm6 and jung8 not before Wednesday.
 - 2026-12-04 17:53 snap7 DONE and closed (R103: SNAP(7) proved; SNAP⁺ certified at the row tops; conditional row-4 reductions, parked). rows58 resumed as the single agent.
+- 2026-12-04 18:43 Adrian: out of Claude usage, so all work stops until Wed 9 Dec. rows58 interrupted and closed; the watchdog stopped; local agent jobs killed. The AWS agent outputs (895 MB) were archived to S3 and borsuk-n8 (i-03164a5d4c8f11a42) terminated (ASG 0). The 4-hourly review reminder was cancelled, todo auto-continue turned off, and a resume reminder set for Wed 9 Dec 10:00 local.

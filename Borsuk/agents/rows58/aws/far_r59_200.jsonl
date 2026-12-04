@@ -14,3 +14,4 @@
 {"event": "level", "t": 0.865, "N": 448, "farE": 24764, "sec": 42.5}
 {"event": "level", "t": 0.87, "N": 694, "farE": 53356, "sec": 162.5}
 {"event": "level", "t": 0.875, "N": 1071, "farE": 115676, "sec": 538.3}
+{"event": "final", "N": 1500, "beta": 0.876641, "best_level": 0.8750000000000001, "diam": 1.0, "rmax2": 0.295, "sec": 1729.3, "seedset": "tri", "D": 5, "K": 6}

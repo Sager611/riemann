@@ -1,6 +1,6 @@
 WORKING
-2026-12-04 14:45 UTC — node (review 2026-12-04_1212, n = 5 owner): n = 5, three-contact endpoint r = 1/3. Exact barriers + clean negative
-reached; independent certificate re-checks running (far_check5.py, band_check5.py), then DONE.
+2026-12-04 17:56 UTC — resumed (orchestrator, review 2026-12-04_1613): finishing pending exact n = 5 endpoint barriers only. far090 independent
+re-check CERTIFIED (far_check5.py, python -O); running: band_cert5.py at 0.93 (332 pts, F2), then band_check5.py. AWS jobs stopped.
 
 ## Results (N5END.md; proofs N5END_proofs.md — fresh reviewers: round 1 GAPS fixed, round 2 GAPS fixed, round 3 NO GAPS)
 - **CERTIFIED, all rules: T*₅ ≥ 0.8999994.** Admissible 858-point exact set (contacts in ℚ(√3), rationals; diameter 1, smallest
