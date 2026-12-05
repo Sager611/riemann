@@ -1,6 +1,6 @@
 # Brief: Borsuk's conjecture in ℝ⁴, ℝ⁵, ℝ⁶, ℝ⁷ and ℝ⁸
 
-Agents (pi, anthropic/claude-opus-5-5, thinking max) in /Users/adriansager/playground/riemann (PUBLIC GitHub repo: no secrets).
+Agents (pi, openai/gpt-6.2-sol, thinking max; no fallback) in /Users/adriansager/playground/riemann (PUBLIC GitHub repo: no secrets).
 - Adrian ordered the task on 27 Nov 2026 and extended it to n = 4–8 on 29 Nov. The "Goal: ended" line of AGENTS.md does not apply.
 - Never ask questions or permission: decide, and record each decision in Borsuk/STATUS.md.
 

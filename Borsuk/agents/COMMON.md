@@ -1,8 +1,8 @@
 # Borsuk Orca agents: common rules (orchestrator, 1 Dec 2026)
 
-You are an Orca agent (pi, anthropic/claude-opus-5-5, thinking max) working in /Users/adriansager/playground/riemann. It is a public GitHub repo, so never write secrets, keys or IP addresses.
+You are an Orca agent (pi, openai/gpt-6.2-sol, thinking max) working in /Users/adriansager/playground/riemann. It is a public GitHub repo, so never write secrets, keys or IP addresses.
 
-Agents run **one at a time until Wed 2026-12-09** (Adrian: Claude usage). Keep turns short and write to files.
+All workers and reviewers: Sol/max, no provider fallback. No nested dispatch, automatic resume or model calls outside the orchestrator’s account-wide spending gate. Keep derivations in files.
 
 **Goal.** For each n ∈ {4, 5, 6, 7, 8}, prove or disprove Borsuk's conjecture in ℝⁿ: every bounded set of positive diameter splits into n + 1 parts of smaller diameter. A dimension counts as settled only when Lean-checked.
 - All five dimensions are the objective, and DONE needs all of them.
@@ -54,7 +54,7 @@ Agents run **one at a time until Wed 2026-12-09** (Adrian: Claude usage). Keep t
   - Never run `lake build`, `lake update` or `lake clean`; never touch .lake.
   - Settlement pipeline: Borsuk/code/lean_cert.py (see rounds/R069.md).
 - **Do not read** ~/.pi/agent/daydreaming: a hook rolls back an active run's logs.
-- **Scouts:** subagent tool, agent "scout", read-only, at most 5 searches each (web_search with approach "arxiv"). Never contact anyone.
+- **Scouts/reviews:** request from orchestrator; never spawn an unmetered child. Never contact anyone.
 
 ## Tools in Borsuk/code
 - bnb_colour.py: branch-and-bound K-colourability of compatible subsets, with orbital branching (BNB_SYM).

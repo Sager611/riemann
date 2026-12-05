@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-04 18:43
-Node: paused until Wed 9 Dec (Adrian: Claude usage). No agents, no AWS box. LEDGER § n = 4–8 lists the owners to resume.
-Last round: R103 (snap7 DONE: SNAP(7), SNAP⁺ conditional reductions; rows58 resumed)
-Next (Wed 9 Dec, todo reminder at 10:00 local): turn auto-continue back on and restart the 4-hourly review reminder. Resume rows58 from its session (file in the 15:3x decision of 4 Dec): finish the n = 5 endpoint barriers and rerun far090. Then one owner per dimension. Agent AWS outputs: s3://borsuk-compute-283972468285/final/agents_aws_20261204.tgz; borsuk-n8 terminated; relaunch only if needed (template borsuk-compute-lt, boot .scratch/aws_boot_agents.sh).
+UTC: 2026-12-05 18:44
+Node: Q10 (n = 5). OpenAI-only restart; no live workers. All five dimensions remain open.
+Last round: R104 (two distinct n = 5 endpoint barriers; exact graphs regenerated).
+Next: once the account-wide spending gate is verified, dispatch Sol/max. Q10 needs a set-dependent six-part rule with a uniform diameter bound < 1 at r = 1/3, not another far090 replay. Resume the other dimensions at the obligations in LEDGER.md. No automatic model calls or AWS restart.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -113,3 +113,4 @@ Next (Wed 9 Dec, todo reminder at 10:00 local): turn auto-continue back on and r
 - 2026-12-04 16:21 Review 2026-12-04_1613 adopted (R102). jointcap DONE and closed. lean58's frame and Theorem B re-reviewed by a fresh reviewer (R5 FAITHFUL), so lean58 is not resumed. snap7 resumed (single agent) for its SNAP⁺ decision. Queue: rows58; edm6 and jung8 not before Wednesday.
 - 2026-12-04 17:53 snap7 DONE and closed (R103: SNAP(7) proved; SNAP⁺ certified at the row tops; conditional row-4 reductions, parked). rows58 resumed as the single agent.
 - 2026-12-04 18:43 Adrian: out of Claude usage, so all work stops until Wed 9 Dec. rows58 interrupted and closed; the watchdog stopped; local agent jobs killed. The AWS agent outputs (895 MB) were archived to S3 and borsuk-n8 (i-03164a5d4c8f11a42) terminated (ASG 0). The 4-hourly review reminder was cancelled, todo auto-continue turned off, and a resume reminder set for Wed 9 Dec 10:00 local.
+- 2026-12-05 18:44 OpenAI-only work authorized (Astra orchestrator, Sol/max children). Wednesday wake-up cancelled. Recovered the completed far090 replay; no need to repeat it. Paid workers and scheduled reviews await an enforceable account-wide spending gate; local session totals are not one.

@@ -10,6 +10,7 @@ Rule (Adrian, 29 Nov 2026): no approach is dead without a proof. Status classes 
 One line per item: id — claim — evidence (round).
 
 ## Proved (proof or exact certificate)
+- Q10 (ℝ⁵, r = 1/3): T < √(809999/1000000) barred for all six-colouring rules; T < √(84639/100000) barred for fixed partitions of the F2 slab. Neither bars set-dependent margins near 1 — [R104](rounds/R104.md).
 - D4a — finite sets on S³_r with r > D/√2 have χ(G) ≤ 4 (Kupavskii arXiv:1306.3910 Thm 1) — R001.
 - D8 — every complete join A ∨ B in an ℝ⁴ diameter graph has χ ≤ 5 (lemma L1: A, B on orthogonal concentric spheres, R_A² + R_B² = D²) — R001.
 - D3 — two-distance sets in ℝ⁴ have ≤ 10 points (g(4) = 10, Szöllősi–Östergård arXiv:1804.06040), and every 6-critical ℝ⁴ diameter graph has ≥ 11 vertices (L4: Gallai + L1–L3) — R001, R002.

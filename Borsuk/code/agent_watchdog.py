@@ -19,7 +19,7 @@ DEADLINE = datetime.datetime(2026, 12, 9, 10, 0, tzinfo=datetime.timezone.utc)
 SESS = "/Users/adriansager/.pi/agent/sessions/--Users-adriansager-playground-riemann--/"
 PI = ("cd /Users/adriansager/playground/riemann && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "
       "MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 taskpolicy -b nice -n 19 "
-      "pi --provider anthropic --model claude-opus-5-5 --thinking max --session ")
+      "pi --provider openai --model gpt-6.2-sol --thinking max --session ")
 NUDGE = ("continue (orchestrator watchdog): resume your Borsuk node from your STATUS.md and BRIEF.md, follow "
          "Borsuk/agents/COMMON.md, write long derivations to files, update STATUS.md. If you are done, make sure "
          "the first line of your STATUS.md is DONE with the summary.")
@@ -197,4 +197,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit("Watchdog disabled: automatic nudges and relaunches have no account-wide spend gate.")
