@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-06 04:16
-Node: Q10 (n = 5). OpenAI-only restart; no live workers. All five dimensions remain open.
-Last round: R104 (two distinct n = 5 endpoint barriers; exact graphs regenerated).
-Next: recheck organization spend at 08:15 UTC (6 Dec). Compare the day total and the change since 04:15. If the pace leaves room, start one bounded Sol/max Q10 task: a set-dependent six-colouring rule at r = 1/3. No far090 replay or AWS restart.
+UTC: 2026-12-06 08:34
+Node: Q10 (n = 5); no live workers. All five dimensions remain open.
+Last round: R105 (exact φ=0 aligned-fan obstruction, specified contacts).
+Next: test varying the in-plane phase on the R105 body before any larger search. Recheck whole-account spend before another bounded Sol/max dispatch; no automatic relaunch.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -118,3 +118,4 @@ Next: recheck organization spend at 08:15 UTC (6 Dec). Compare the day total and
 - 2026-12-06 00:19 Verified the research organization, all projects and sources. The UTC day reset; the early spend rate, not the total, keeps workers on hold. One later check scheduled; no change to billing or the five open dimensions.
 - 2026-12-06 01:16 All-project spend rose faster over the last 57 minutes than the remaining daily allowance permits. Hold Sol dispatch; next check 04:15 UTC. No research or account changes.
 - 2026-12-06 04:16 Both the day-to-date rate and the three-hour rate exceed the remaining allowance. No Q10 dispatch; next budget check 08:15 UTC.
+- 2026-12-06 08:34 Account pace allowed one bounded Sol/max Q10 pilot. One response, worker exited, result checked (R105). Organization view restored and spend rechecked; no second worker, AWS or billing changes.

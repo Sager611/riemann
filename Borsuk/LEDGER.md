@@ -97,7 +97,7 @@ Window r ∈ [r₀ ≈ 0.2929, 5/12]; rows m = 3..6 at r ≤ 1/3, 3/8, 2/5, 5/12
 | proof | low regime r < r₀(5) (central simplex cones) | proved (Theorem LR) | agents/rows58/LOW.md | **Lean** (LNLowSharp, sharp) | — |
 | proof | K contains a unit regular simplex | proved (Theorem B) | agents/simplex8/proof.md | **Lean** (Reg.reg5; native_decide bb5) | — |
 | proof | top row (all 6 contacts near Jung) | qualitatively discharged near Jung (§ Shared, R8, proved); explicit r₁(5) only if it decides an adjoining row | agents/simplex8/ | — | — |
-| proof | three-contact endpoint r = 1/3 | **OPEN**. Any six-colouring: T ≥ √(809999/1000000). Fixed F2 partition only: T ≥ √(84639/100000). Neither forces T = 1 | [R104](rounds/R104.md) (certified) | — | rows58 (Q10) |
+| proof | three-contact endpoint r = 1/3 | **OPEN**. Any six-colouring: T ≥ √(809999/1000000). Fixed F2 partition only: T ≥ √(84639/100000). The φ=0 fan with specified contacts has diameter 1 on a two-orbit hull for every transverse rotation (not all six-colourings) | [R104](rounds/R104.md), [R105](rounds/R105.md) (exact arithmetic + proof) | — | rows58, q10sol (Q10) |
 | proof | remaining middle rows | **OPEN** | — | — | — |
 | disproof | barred | Q7/Lemma V/A_α ceilings; K₆ (Theorem B); K₅-covered graphs (Theorem U); Q7-E; Paley(29); Γ19 (Theorem Γ); SG(9,2), SG(11,3) (Lemma T); ℝP² ⊂ ℝ⁵ splits into 6 | NOGO.md | — | — |
 | disproof | searched, none found | Weyl orbits (94 thresholds); two-orbit unions B5/D5 (2,625); ℤ⁵ s ≤ 17; D5 s ≤ 16; non-obtuse {0, ±1}⁵ and D5 (c(5) = 5) | NOGO.md, certs/ | — | — |
