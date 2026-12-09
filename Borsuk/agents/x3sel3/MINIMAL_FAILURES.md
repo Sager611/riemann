@@ -1,0 +1,9 @@
+# Minimal failures — x3sel3
+
+No new admissible failed extension. The proposed five-patch universal-neighbour gadget is impossible, not a list failure; [RR §1](REVIEW_REQUEST.md#1-lower-band-two-aligned-far-pairs-are-impossible) needs only two far matches. The inherited single-centre control is `../x3sel/onenear.py:sample`: its exact star forces contact at sole centre, has no actual deletions, and admits pure `(0,2,3,4)` on the patch. This is not a universal pair.
+
+## Abstract competing reserves (not geometric)
+
+A has rays \((1,0),(-1/2,\sqrt3/2),(-1/2,-\sqrt3/2)\); B has the same rays turned by \(\arccos(51/100)\); C has only turned rays 1,2. One patch vertex per indicated ray. Far edges: \(A_2B_j\) for all three B rays, and \(A_iC_j\) for \(i=0,1;\ j=1,2\). No others. This bipartite graph has only one ≤60° far match per owner pair and satisfies the aligned-chord exclusion. Assume full lists. A₂ must take contact because B occupies both reserves; C must send one leaf to reserve and both possible mates in A are far. All allowed sector/order choices therefore fail.
+
+Deleting any A₂–B edge lets A₂ use that B vertex's reserve, with a C leaf in the same reserve. Deleting any A–C edge lets its C leaf use the corresponding A reserve. Vertex-deletion repairs: without A₂, use opposite reserves for one surviving A and one C; without a non-pole A use A₂ in contact and the survivor and C in opposite reserves; without a B ray use B's one reserve opposite to A₂/C; without a C ray use only contact on C. Thus deletion-minimal in the abstract model. Adding isolated C₀ gives a three-hard lift, not vertex-minimal. No certified W coordinates, actual colour deletions or geometric obstruction. A geometric proof needs to rule out this forced-mate pattern or otherwise manage the competing reserves.

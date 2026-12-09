@@ -1,6 +1,7 @@
-WORKING
-UTC: 2026-12-09 20:43 UTC
-- [x] @self Lower gadget exclusion awaiting review: in each owner the W chords of two ≤60° aligned far pairs are too short for four-point cancellation; only two far edges needed. Exact arithmetic replay passed.
-- [x] @self Multi-anchor candidate theorem: align both first fans' slots; near-boundary conflicts exclude a preceding third-support boundary in a thick fibre. Two occupied conflict boundaries nominate the same contact slot; one boundary is shifted past. Upper (and lower r≥.329 after sharpening >66° transport) offers a nonzero pure window.
-- [ ] @self Three-hard sparse gate: test triangle-free 3×3×3 abstract graphs with ≤1 far edge on each nearest cyclic matching (coherent or shifted). Prediction: these conditions may not force two disjoint independent transversals. Stop at one smallest exact abstract obstruction or full confirmation; no geometry census.
-- [ ] @self Record counterexamples, review packet, compact scope, and final status; report once.
+DONE
+UTC: 2026-12-09 20:52:53
+- [x] @self Lower universal-pair exclusion (review pending): at r≤.329, two matched ≤60° far edges between wide same-owner pairs violate the four-point dot identity. This removes the five-patch gadget; closes the one-hard/two ≤2 soft case, some size-three soft cases, and two hard with no competing reserve. It does not close all ≤3 cases.
+- [x] @self Aligned multi-anchor completion (review pending): on [.329,1/3], free contact phase and signed exclusion of a neighbouring boundary give pure shifts with a thick third fibre, no anchor count cap. Upper alternative: score spread ≤1/50 gives the reserve window without a fibre, pure if local bad starts cost <3.9°.
+- [x] @self Exact `-O` replays, targeted mutants rejected, strict Ruff passed. `chords.py`, `windows.py`, `REVIEW_REQUEST.md`, `MINIMAL_FAILURES.md`; the eight-ray competing-reserve failure is abstract only, minimal under edge and vertex deletions. The inherited F10 single-centre control still repairs.
+- Open: geometry for competing hard/soft reserves below .329; unrestricted alignment, large score drops and actual non-fibre loan domains/pins above cutoff. No admissible selector blocker or unrestricted row closure.
+- REQUEST: fresh review `REVIEW_REQUEST.md` §§1–4. Suggested TREE: lower two-aligned-pair exclusion; signed multi-anchor thick-fibre completion and upper score test. No new geometric NOGO.
