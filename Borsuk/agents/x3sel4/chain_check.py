@@ -127,15 +127,16 @@ def _cap_upper(r: I, d: I, h: I, b: I, f: I, cos_long: I, upper: int) -> int:  #
     return min(upper, best)
 
 
-def _discard(box: tuple[I, ...], threshold: I) -> bool:
+def _discard(box: tuple[I, ...], threshold: I, *, require_near: bool = True) -> bool:
     r, cb, b, d, f, h = box
     if d.lo > h.hi:  # outer vertices can be interchanged
         return True
     c = (r-L.sq()).sqrt()
     cg, sg, ce, se, _ = _angles(r.lo)
-    qn = (threshold-TWO*r+TWO*L.sq()*cb)/(TWO*c.sq())
-    if qn.lo > ce.hi:
-        return True
+    if require_near:
+        qn = (threshold-TWO*r+TWO*L.sq()*cb)/(TWO*c.sq())
+        if qn.lo > ce.hi:
+            return True
     plus = SQRT3HALF*_sin(cb)
     cm = (plus-HALF*cb).clip(Z, HALF)
     cl = Z-plus-HALF*cb
@@ -184,17 +185,14 @@ def _star() -> None:
             raise ValueError(msg)
 
 
-def _run(threshold: I, limit: int) -> None:
+def _sweep(threshold: I, limit: int, angle_cap: I, *, require_near: bool) -> int:
     cg, _, _, _, cp = _angles(R0.lo)
     if not (R0.hi < R1.lo and cp.lo > cg.hi):
         msg = "g_min > 2 psi at lower radius not verified"
         raise ValueError(msg)
-    _small_angles(R0, R1, Q(4, 5))
-    _small_angles(R1, R2, Q(1, 4))
-    _star()
     b = I(L.lo, Q(483, 1000).hi)
     d = I(0, Q(171, 1000).hi)
-    start = (I(R0.lo, R1.hi), I(HALF.lo, SQRT3HALF.hi), b, d, b, d)
+    start = (I(R0.lo, R1.hi), I(HALF.lo, angle_cap.hi), b, d, b, d)
     stack = [start]
     boxes = 0
     # Angle sensitivity is greatest in radius; depth and radial slack dominate phase.
@@ -205,7 +203,7 @@ def _run(threshold: I, limit: int) -> None:
         if boxes > limit:
             msg = f"box budget exhausted at {tuple((a.lo/S, a.hi/S) for a in box)}"
             raise ValueError(msg)
-        if _discard(box, threshold):
+        if _discard(box, threshold, require_near=require_near):
             continue
         k = max(range(6), key=lambda i: weights[i]*(box[i].hi-box[i].lo))
         lo, hi = box[k].lo, box[k].hi
@@ -217,6 +215,14 @@ def _run(threshold: I, limit: int) -> None:
             (*box[:k], I(mid, hi), *box[k+1:]),
             (*box[:k], I(lo, mid), *box[k+1:]),
         ))
+    return boxes
+
+
+def _run(threshold: I, limit: int) -> None:
+    _small_angles(R0, R1, Q(4, 5))
+    _small_angles(R1, R2, Q(1, 4))
+    _star()
+    boxes = _sweep(threshold, limit, SQRT3HALF, require_near=True)
     stdout.write(f"Chain: all {boxes} exact dyadic boxes excluded.\n")
 
 
