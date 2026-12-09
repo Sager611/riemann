@@ -16,6 +16,13 @@ SCALE = 1 << 40
 LIMIT = 100_000
 
 
+class UnverifiedCut(ValueError):
+    def __init__(self, masks: tuple[int, ...], indices: tuple[int, ...], count: int) -> None:
+        super().__init__(f"not certified at branch {count}: forbidden masks {masks}")
+        self.masks = masks
+        self.indices = indices
+
+
 def dot(a: Ray, b: Ray) -> int:
     return sum(x * y for x, y in zip(a, b, strict=True))
 
@@ -72,12 +79,16 @@ def outside_ball(g: list[list[Q]], face: tuple[int, ...]) -> bool:
     return True
 
 
-def check_caps(data: list[tuple[Ray, int]]) -> None:
+def outward_gram(rays: list[Ray]) -> list[list[Q]]:
+    lower = [Q(isqrt(dot(r, r) * SCALE**2), SCALE) for r in rays]
+    return [[dot(r, s) / (d * e) for s, e in zip(rays, lower, strict=True)] for r, d in zip(rays, lower, strict=True)]
+
+
+def check_caps(data: list[tuple[Ray, int]], max_size: int = N) -> None:
     # i-th cap forbids exactly the labels in omit[i].
     rays = [r for r, _ in data]
     omit = [m for _, m in data]
-    lower = [Q(isqrt(dot(r, r) * SCALE**2), SCALE) for r in rays]
-    g = [[dot(r, s) / (d * e) for s, e in zip(rays, lower, strict=True)] for r, d in zip(rays, lower, strict=True)]
+    g = outward_gram(rays)
     neigh: list[set[int]] = [set() for _ in rays]
     for i, j in combinations(range(len(rays)), 2):
         if not le_dot(rays[i], rays[j], -GAMMA):
@@ -112,11 +123,13 @@ def check_caps(data: list[tuple[Ray, int]]) -> None:
                     finals += merged == ALL
                     continue
                 if merged == ALL:
-                    raise ValueError(f"not certified at branch {count}: forbidden masks {[omit[i] for i in nxt]}")
-                dfs(nxt, merged, future & neigh[j])
+                    raise UnverifiedCut(tuple(omit[i] for i in nxt), nxt, count)
+                if len(nxt) < max_size:
+                    dfs(nxt, merged, future & neigh[j])
 
     dfs((), 0, set(range(len(data))))
-    print(f"All cuts pass on {len(data)} caps; {count} tested branches, {finals} hull-pruned full unions.")
+    scope = "All cuts" if max_size == N else f"All cuts through size {max_size}"
+    print(f"{scope} pass on {len(data)} caps; {count} tested branches, {finals} hull-pruned full unions.")
 
 
 def ray(row: list[int]) -> Ray:
@@ -127,9 +140,13 @@ def ray(row: list[int]) -> Ray:
     return tuple(row)
 
 
-def load(path: Path, sizes: set[int], centres: set[int]) -> list[tuple[Ray, int]]:
+def load(
+    path: Path, sizes: set[int], centres: set[int], triple_masks: set[int] | None = None,
+) -> list[tuple[Ray, int]]:
     if not sizes <= {2, 3, 4, 5, 6} or not centres <= {2, 3}:
         raise ValueError("unsupported mask sizes")
+    if triple_masks is not None and (3 not in centres or any(not 0 < m < ALL or m.bit_count() != 3 for m in triple_masks)):
+        raise ValueError("invalid three-label mask list")
     if path.stat().st_size > 70_000:
         raise ValueError("input too long")
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -137,7 +154,8 @@ def load(path: Path, sizes: set[int], centres: set[int]) -> list[tuple[Ray, int]
         raise ValueError("invalid table or wrong number of axes")
     v = [ray(row) for row in data["axes"]]
     mandatory = [(v[i], 1 << i) for i in range(N)] + [(neg(v[i]), ALL ^ (1 << i)) for i in range(N)]
-    zs = {str(m) for m in range(1, ALL) if m.bit_count() in centres}
+    zs = {str(m) for m in range(1, ALL) if m.bit_count() in centres
+          and (m.bit_count() != 3 or triple_masks is None or m in triple_masks)}
     ws = {str(m) for m in range(1, ALL) if m.bit_count() in sizes}
     if set(data["z"]) != zs or set(data["w"]) != ws:
         raise ValueError("incorrect centre or face mask set")
@@ -156,17 +174,64 @@ def load(path: Path, sizes: set[int], centres: set[int]) -> list[tuple[Ray, int]
     return mandatory
 
 
+def mixed_orbit_masks() -> list[tuple[int, int, int]]:
+    cuts = []
+    for p in range(1,ALL):
+        if p.bit_count() != 2:
+            continue
+        out = [1<<i for i in range(N) if not p&(1<<i)]
+        for s in out:
+            h, *t = [i for i in out if i != s]
+            for j in t:
+                pair = h | j
+                cuts.append((p | s, p | pair, ALL ^ (s | pair)))
+    if len(cuts) != 315:
+        raise ValueError("wrong mixed orbit count")
+    return cuts
+
+
+def check_skeleton(data: list[tuple[Ray, int]], with_orbit: bool = False) -> None:
+    # The cap rays are negatives of mandatory rays; flipping all signs keeps distances.
+    for (r, a), (s, b) in combinations(data, 2):
+        if a | b == ALL and not le_dot(r, s, -GAMMA):
+            raise ValueError(f"disjoint palettes overlap: {a}, {b}")
+    boolean = {m:r for r,m in data[:126]}
+    radial = {m:r for r,m in data[126:]}
+    cuts = [[radial[a | (1<<j)] for j in range(N) if not a&(1<<j)]
+            for a in range(1,ALL) if a.bit_count() in (2,3,4)]
+    cuts += [[boolean[ALL ^ (a ^ (1<<j))] for j in range(N) if a&(1<<j)]
+             for a in range(1,ALL) if a.bit_count() == 4]
+    if with_orbit:
+        cuts += [[boolean[m] for m in masks] for masks in mixed_orbit_masks()]
+    for i, cut in enumerate(cuts):
+        if outside_ball(outward_gram(cut), tuple(range(len(cut)))):
+            raise ValueError(f"skeleton hull unresolved at cut {i}")
+    print(f"All pair constraints and {len(cuts)} skeleton multiway cuts pass on {len(data)} caps.")
+
+
 def main() -> None:
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("path", type=Path)
     cli.add_argument("--faces", default="3")
     cli.add_argument("--centres", default="")
+    cli.add_argument("--masks", nargs="+", type=int)
+    cli.add_argument("--skeleton", action="store_true")
+    cli.add_argument("--orbit", action="store_true")
+    cli.add_argument("--max-size", type=int, choices=range(2,N+1))
     args = cli.parse_args()
-    mandatory = load(args.path, {int(i) for i in args.faces}, {int(i) for i in args.centres})
+    faces, centres = {int(i) for i in args.faces}, {int(i) for i in args.centres}
+    if args.orbit and not args.skeleton:
+        raise ValueError("--orbit requires --skeleton")
+    if args.skeleton and (faces != {2,3,4,5} or centres != {2,3} or args.masks is not None):
+        raise ValueError("skeleton requires the full variable set")
+    mandatory = load(args.path, faces, centres, None if args.masks is None else set(args.masks))
     for (r, a), (s, b) in combinations(mandatory, 2):
         if a & b and not shared_ok(r, s):
             raise ValueError(f"pair fails: mandatory masks {a}, {b}")
-    check_caps([(neg(r), a) for r, a in mandatory])
+    if args.skeleton:
+        check_skeleton(mandatory, args.orbit)
+    if not args.skeleton or args.max_size is not None:
+        check_caps([(neg(r), a) for r, a in mandatory], args.max_size or N)
 
 
 if __name__ == "__main__":

@@ -75,7 +75,7 @@ double closest(const double* gram, int n, const Cut& face, int k,
 }
 
 struct Oracle {
-    int n, limit, keep;
+    int n, limit, keep, max_size;
     const int* omit;
     const double* gram;
     double c;
@@ -85,8 +85,8 @@ struct Oracle {
     Cut face{};
     std::vector<std::vector<int>> future;
 
-    Oracle(int n_, int limit_, int keep_, const int* omit_, const double* gram_, double c_)
-        : n(n_), limit(limit_), keep(keep_), omit(omit_), gram(gram_), c(c_), future(width + 1) {
+    Oracle(int n_, int limit_, int keep_, int max_size_, const int* omit_, const double* gram_, double c_)
+        : n(n_), limit(limit_), keep(keep_), max_size(max_size_), omit(omit_), gram(gram_), c(c_), future(width + 1) {
         for (auto& v : future) v.reserve(n);
         for (int j = 0; j < n; ++j) future[0].push_back(j);
     }
@@ -120,7 +120,7 @@ struct Oracle {
                     continue;
                 }
             }
-            if (k + 1 == width) continue;
+            if (k + 1 >= max_size) continue;
             auto& next = future[k + 1];
             next.clear();
             for (std::size_t j = pos + 1; j < future[k].size(); ++j) {
@@ -134,8 +134,8 @@ struct Oracle {
 }  // namespace
 
 extern "C" int scan(int n, const double* gram, const int* omit, double c,
-                    int limit, int keep, int* counts, int* cuts, double* d) {
-    Oracle oracle(n, limit, keep, omit, gram, c);
+                    int limit, int keep, int max_size, int* counts, int* cuts, double* d) {
+    Oracle oracle(n, limit, keep, std::clamp(max_size, 2, width), omit, gram, c);
     oracle.dfs(0, 0);
     counts[0] = oracle.tested;
     counts[1] = oracle.failures;

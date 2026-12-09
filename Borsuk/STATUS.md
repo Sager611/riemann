@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-09 11:10
-Node: wave 2 — Sol/max workers: xcross, xbulge, xmid4, xmid5, fantopo (n=4); q10phase (n=5); uni3, n6row4 (n=6); n7snap (n=7); q9strad, n8row4 (n=8); symm (n=5,6,8). All five dimensions open.
-Last round: R107 (wave 2: Open3 PLE core → amalgamation; Q10 → bottom-cell frame; barriers; one worker = one implication).
-Next: review wave-2 REVIEW_REQUEST2.md files as they land; keep spend metered (tranche 1 $150 to 13:30 UTC); methodology review 15:20 UTC.
+UTC: 2026-12-09 16:40
+Node: wave 5, Orca-supervised Dispatches (worker_done wakes the orchestrator): x3sel (n=4 Open3 selector), q10deep (n=5 Q10 deep residual), n6cov (n=6 row-4 cover), q9swap (n=8 Q9 batch swaps); n7M (n=7, (M) undecided) stopped. All five dimensions open.
+Last round: R107; waves 3–5 reviewed or under review (rev8); R108 pending.
+Next: rev8 verdicts → save, replay, integrate R108; account check ~17:30 UTC; tranche $100 13:20–18:00 UTC.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -122,3 +122,4 @@ Next: review wave-2 REVIEW_REQUEST2.md files as they land; keep spend metered (t
 - 2026-12-09 10:27 Adrian: orchestrator is now Claude opus-5-5; up to 20 parallel Sol/max Orca workers; periodic methodology reviews by the reviewer subagent. Account spend $80.26 at 10:10 UTC. Wave 1: 14 workers (briefs Borsuk/agents/<name>/BRIEF.md; COMMON.md revised: no AWS, ≤1 local job per worker, no nested dispatch, reviews via REVIEW_REQUEST.md). Plain-JSON tool allowlist (no subagent). Per-worker spend from session logs (sol_spend.py); stop workers before the account reaches the cap.
 - 2026-12-09 11:10 Wave 1 done in ~35 min ($28): 16 REVIEW_REQUESTs, 16 fresh reviews (14 no gaps or minor fixable gaps; q10mix, n5count had one false auxiliary claim each, corrected), all checkers replayed. R106 integrated (LEDGER, NOGO, TREE, PROGRESS, dims). Wave 2: 11 workers continue with review-informed next tasks; symm added; xband3, n7crit closed; q10mix, n5count, q11stress finishing fixes.
 - 2026-12-09 14:20 14:20 methodology-review slot skipped: review 2026-12-09_1330 ran 50 min earlier and its allocation is in force (no new evidence yet). Next review 18:20 UTC. Lean: Open3 endpoint-to-band transfer checked (leantr, replay green, fidelity no gaps).
+- 2026-12-09 16:40 Workers run as Orca-supervised Dispatches (`.scratch/dispatch_sol.sh`; `launch_sol.sh` wraps it): each ends with one worker_done and Orca wakes the orchestrator; COMMON.md requires it; 30-min reminders are only a safety net. Wave 5 (15:45) finished 16:01–16:05 and sat idle unnoticed until 16:27 (Adrian). Continuations dispatched to x3sel, q10deep, n6cov, q9swap; rev8 reviews all five REVIEW_REQUESTs (n7M both).

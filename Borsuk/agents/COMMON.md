@@ -65,4 +65,4 @@ All workers: Sol/max, no provider fallback. No nested dispatch (no subagent/scou
 - kissat and drat-trim in Borsuk/.scratch/tools/.
 
 ## Done
-Write DONE as the first line of your STATUS.md, with a summary: claims with status, files, and suggested TREE/NOGO lines. Then stop.
+Write DONE (or BLOCKED) as the first line of your STATUS.md, with a summary: claims with status, files, and suggested TREE/NOGO lines. Then report to the orchestrator with exactly one Orca `worker_done` (command in your Orca preamble; body ≤ 10 lines: claim, files, open, requests) and end your turn. Blocked on the orchestrator mid-task: Orca `ask` or `escalation`, not just a STATUS line. Never end a turn without reporting.
