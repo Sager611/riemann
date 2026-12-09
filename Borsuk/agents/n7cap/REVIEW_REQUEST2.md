@@ -10,16 +10,16 @@ Call the two indices weighted 38 the high pair. There are 35 triples and 21 poss
 
 | Counts i,j | Integer probe q (grouped in this order) |
 |---|---|
-| 0,0 | `(5,5 | | | −2,−2,−2,−2,−2)` |
-| 1,0 | `(88,88 | 4 | | −45,−45,−45,−45)` |
-| 2,0 | `(81,81 | −3,−3 | | −52,−52,−52)` |
-| 1,1 | `(81,81 | −3 | −3 | −52,−52,−52)` |
-| 3,0 | `(666,814 | −114,−114,−114 | | −569,−569)` |
-| 2,1 | `(12654,15466 | −2334,−2334 | −1298 | −11077,−11077)` |
+| 0,0 | `(5,5; ; ; −2,−2,−2,−2,−2)` |
+| 1,0 | `(88,88; 4; ; −45,−45,−45,−45)` |
+| 2,0 | `(81,81; −3,−3; ; −52,−52,−52)` |
+| 1,1 | `(81,81; −3; −3; −52,−52,−52)` |
+| 3,0 | `(666,814; −114,−114,−114; ; −569,−569)` |
+| 2,1 | `(12654,15466; −2334,−2334; −1298; −11077,−11077)` |
 
 In each case `sum q=0`. For every one of the five relevant rays `r`, `q·r>0` and `625²(q·r)²−433²(q·q)(r·r)>0`. The minimum slacks in table order are `800798046720`, `160585518853984`, `63668545734192`, `63668545734192`, `1187844016309552`, `42066169611524016`. Thus `−q/‖q‖` lies in every open cap centred at `−w_{P∪{k}}`. Those caps allow only the complements of `P∪{k}`. Their intersection of palettes is empty, since the five triples cover all seven labels; every proper subfamily has a common allowable label. This is a five-way obstruction, not a failed pair inequality.
 
-**Pairwise control.** `face_candidate.json` is a radius-normalized ray table within this template. Raw weights are uniform at masks of sizes 1, 2, 6; at sizes 3, 4, 5 they are `38/24`, `31/19`, `26/16` (two high indices). `face_sat.py --check` verifies exact face membership, singleton inequalities `v_i·w_A≥γ` for `i∈A` and `v_i·w_A≤c` for `i∈A, |A|≥2`, every shared-label pair `w_A·w_B≥−c`, and every coface cap pair `w_A·w_B≤−γ` if `A∪B=[7]`. These are all pair tests on the subsystem of `−w_A` caps and positive singleton caps (the negative singletons already arise as `−w_{\{i\}}`). No SAT trust for positive table replay. The table is not an assignment of all antipodal centres.
+**Pairwise control.** `face_candidate.json` is an integer ray table within this template (normalize each ray). Raw weights are uniform at masks of sizes 1, 2, 6; at sizes 3, 4, 5 they are `38/24`, `31/19`, `26/16` (two high indices). `face_sat.py --check` verifies exact face membership, singleton inequalities `v_i·w_A≥γ` for `i∈A` and `v_i·w_A≤c` for `i∈A, |A|≥2`, every shared-label pair `w_A·w_B≥−c`, and every coface cap pair `w_A·w_B≤−γ` if `A∪B=[7]`. These are all pair tests on the subsystem of `−w_A` caps and positive singleton caps (the negative singletons already arise as `−w_{\{i\}}`). No SAT trust for positive table replay. The table is not an assignment of all antipodal centres.
 
 ## Exact propagation cut for the repeated unsymmetric failure pattern
 
@@ -28,6 +28,17 @@ Take a proper common core `I` disjoint from indices `i,j` and put `a=z_{I∪{i}}
 `h ≤ c² − √((α−c²)(B−c²))`.
 
 Indeed `s⊥d`; use the sign of the pair making `s·u=h` and project its triangle perpendicular to `d`. For a projected segment point `t s + (1−t) proj u`, squared norm minus `c²` equals `t²(α−c²)+(1−t)²(B−c²)+2t(1−t)(h−c²)`. A strict violation of the inequality makes this positive throughout `[0,1]` by completing a square. Projection cannot increase norm. The inequality can be checked by sign and squaring; it is necessary, not a global contradiction.
+
+## Exact encoding without a convex-weight variable per cut
+
+Given actual unit coordinates, let `G_K` be the Gram matrix of a nonempty subset `K` of a cut `S`. The cut passes iff some `K⊆S` meets either polynomial test:
+
+- `det G_K>0`, `r=adj(G_K)1≥0`, and `c²(1ᵀr)≥det G_K`.
+- `det G_K=0` and every entry of `adj(G_K)` is positive.
+
+For the first test, normalize `r` to sum one; its squared norm as a convex combination is `det G_K/(1ᵀr)`. For the second, a column of the adjugate is a positive null vector. Conversely choose an affinely independent active support of the closest convex-hull point `b`. If `b≠0`, first-order optimality on that support gives `G_K λ=‖b‖²1`; `G_K` is invertible because affine independence rules out a zero-sum dependence and any other dependence would put 0 in the affine span, contradicting this nonzero projection. If `b=0`, a minimal support has rank `|K|−1` with positive null vector, so its Gram adjugate is a positive scalar times that vector's outer product. These tests keep equality and degenerate faces; take Gram entries from rank-six coordinates, not a rank-free SDP.
+
+Write face rays as `w_A=∑_{i∈A} β_i v_i` with `‖w_A‖=1`. The singleton pair cuts give `γ≤v_i·w_A` and `v_i·v_j≤−γ` for distinct singleton axes. Consequently `1≤S=∑β_i≤1/γ` (triangle inequality and `1=∑β_i v_i·w_A`) and `β_i≥γ(1+S)/(1+γ)≥2γ/(1+γ)` (dot with `v_i`). This gives an exact bounded box for the face variables. No general solver verdict from this encoding.
 
 ## Numerical pilots (pair/triple only)
 

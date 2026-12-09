@@ -2,12 +2,22 @@
 
 # ruff: noqa: INP001
 from fractions import Fraction as Q
-from itertools import product
+from itertools import combinations, permutations, product
 from math import floor
 from sys import stdout
 
-from fans import SCALE, Point, geometry, graph, require
-from loans import Fan, common, loan_signs, neighbours, search, sectors
+from fans import SCALE, Direction, Edge, Pattern, Point, geometry, graph, require
+from loans import (
+    Fan,
+    _fans,
+    common_axis,
+    loan_signs,
+    neighbours,
+    search,
+    sectors,
+)
+
+TWO_LEGS = 2
 
 
 def _turn(p: Point) -> Point:
@@ -32,8 +42,16 @@ def tube(steps: int, legs: int) -> tuple[Point, ...]:
     return tuple(sorted(result))
 
 
+def split(pts: tuple[Point, ...]) -> tuple[tuple[Point, ...], tuple[Point, ...]]:
+    """Split at the exact patch threshold."""
+    patch = tuple(
+        p for p in pts if 16*(p[2]**2-p[2]*p[3]+p[3]**2) > 3*SCALE**2
+    )
+    return patch, tuple(p for p in pts if p not in patch)
+
+
 def rings(steps: int) -> tuple[Point, ...]:
-    """Opposite same-owner clashes on the radius-flat patch circle."""
+    """Radius-flat patch circle in each owner, with only cross-owner edges."""
     ds: set[tuple[Q, Q]] = set()
     for j in range(steps):
         t = Q(j, steps)
@@ -45,7 +63,8 @@ def rings(steps: int) -> tuple[Point, ...]:
         a, b, _, _ = ((SCALE//3, 0, 0, 0), (0, SCALE//3, 0, 0),
                       (-SCALE//3, -SCALE//3, 0, 0))[k]
         for x, y in ds:
-            result.add((a, b, round(Q(8162, 10000)*SCALE*x), round(Q(8162, 10000)*SCALE*y)))
+            q = Q(8162, 10000) * SCALE
+            result.add((a, b, round(q*x), round(q*y)))
     return tuple(sorted(result))
 
 
@@ -64,37 +83,103 @@ def _fixed_test() -> None:
     require(all(li == frozenset(range(5)) for li in actual), "full actual lists")
     require(edges == {(0, 1), (0, 2), (0, 3), (1, 2), (1, 3)}, "two triangles")
     adj = neighbours(edges, len(FOUR))
-    points = (Fan(0, 0, 4, 1), Fan(0, 0, 8, 2), Fan(0, 0, 0, 0))
-    require(loan_signs(points, own, adj, actual) is None, "opposing nonempty domains")
-    flipped = (Fan(0, 0, 1, 4), Fan(0, 0, 2, 8), points[2])
-    require(loan_signs(flipped, own, adj, actual) is not None, "opposite halves repair")
-    stdout.write("7 points: fixed fans admit a one-step contradiction with nonempty domains\n")
+    bad = (Fan(0, 0, 4, 1), Fan(0, 0, 8, 2), Fan(0, 0, 0, 0))
+    flipped = (Fan(0, 0, 1, 4), Fan(0, 0, 2, 8), bad[2])
+    require(bad[0] in _fans(FOUR, (0, 2), adj), "owner 0 realized")
+    require(bad[1] in _fans(FOUR, (1, 3), adj), "owner 1 realized")
+    domains = tuple(
+        {c for c in actual[i] & {0, 1, 2}
+         if all(own[j] != c or (i, j) not in edges for j in (2, 3))}
+        for i in (0, 1)
+    )
+    require(domains == ({2}, {2}), "both active domains equal {2}")
+    require(loan_signs(bad, own, adj, actual) is None, "forced-sign path")
+    without = neighbours(edges - {(0, 1)}, len(FOUR))
+    require(loan_signs(bad, own, without, actual) is not None, "one-edge mutation")
+    require(loan_signs(flipped, own, adj, actual) is not None, "flip both halves")
+    stdout.write("7 points: nonempty domains, one-step contradiction, halves repair\n")
+
+
+def _event_test() -> None:
+    rays = ((1, 0), (3, 1), (0, 1), (-1, -1))
+    pts = tuple((0, 0, a, b) for a, b in rays)
+    got = tuple(sectors(pts, (0, 1, 2, 3)))
+    require(got == ((3, 0, 4, 0, 8, 0), (2, 4, 0, 8, 0, 1)), "simultaneous ties")
+
+
+def _between(x: Direction, lo: Direction, hi: Direction) -> bool:
+    return lo[0]*x[1] - lo[1]*x[0] >= 0 > hi[0]*x[1] - hi[1]*x[0]
+
+
+def _direct_axis(pts: tuple[Point, ...], own: Pattern, edges: set[Edge]) -> bool:
+    # Independent replay: evaluate each event itself, not the 60° state sweep.
+    rays = tuple((p[2], p[3]) for p in pts)
+    perms = tuple(permutations((0, 3, 4)))  # 0 means not in either reserve.
+    for a, b in set(rays):
+        cuts = ((a, b), (-b, a-b), (b-a, -a))
+        sec = tuple(next(k for k in range(3) if _between(x, cuts[k], cuts[(k+1)%3]))
+                    for x in rays)
+        keyed_edges = {(own[i], sec[i], own[j], sec[j]) for i, j in edges}
+        for lab in product(perms, repeat=3):
+            if all(not lab[a][b] or lab[a][b] != lab[c][d]
+                   for a, b, c, d in keyed_edges):
+                return True
+    return False
+
+
+def _reduce_common(pts: tuple[Point, ...], owners: Pattern, edges: set[Edge]) -> None:
+    def has_axis(subset: list[int]) -> bool:
+        subedges = {(i, j) for i, j in combinations(range(len(subset)), 2)
+                    if (subset[i], subset[j]) in edges}
+        subpts = tuple(pts[i] for i in subset)
+        own = tuple(owners[i] for i in subset)
+        return common_axis(subpts, own, neighbours(subedges, len(subpts)))
+
+    subset = list(range(len(pts)))
+    require(not has_axis(subset), "common obstruction")
+    for i in range(len(pts)):
+        trial = [j for j in subset if j != i]
+        if not has_axis(trial):
+            subset = trial
+    require(not has_axis(subset), "reduced common obstruction")
+    for i in subset:
+        require(has_axis([j for j in subset if j != i]), "minimal")
+    reduced = tuple(pts[i] for i in subset)
+    own, lists = geometry(reduced)
+    red_edges = graph(reduced)
+    require(not _direct_axis(reduced, own, red_edges), "independent event audit")
+    control = reduced[1:]
+    require(_direct_axis(control, own[1:], graph(control)), "independent mutation")
+    sol, _, _ = search(reduced, own, red_edges, lists)
+    require(sol is not None, "independent rotations rescue the reduced witness")
+    stdout.write(f"shared axis, deletion-minimal: {len(subset)} patch points\n")
 
 
 def _main() -> None:
+    _event_test()
     _fixed_test()
-    for legs in (2, 3):
+    for legs in (TWO_LEGS, 3):
         pts = tube(20, legs)
-        patch = tuple(p for p in pts if 16*(p[2]**2-p[2]*p[3]+p[3]**2) > 3*SCALE**2)
-        extra = tuple(p for p in pts if p not in patch)
+        patch, extra = split(pts)
         owners, lists = geometry(patch, extra)
         edges = graph(patch)
-        ok = common(patch, neighbours(edges, len(patch)))
-        sol, counts, compatible = search(patch, owners, edges, lists)
-        stdout.write(f"tube-{legs}: n={len(pts)}, edges={len(edges)}, common={ok}; "
-                     f"options={counts}, checked={compatible}, loan SAT={sol is not None}\n")
-        if sol is not None:
-            phase = next(sectors(patch, tuple(range(len(patch)))))
-            for i in range(3):
-                stdout.write(str([[sum(1 for j,c in enumerate(sol)
-                                       if c==k and owners[j]==i and phase[h]>>j&1)
-                                   for k in range(5)] for h in range(6)]) + "\n")
+        adj = neighbours(edges, len(patch))
+        axis = common_axis(patch, owners, adj)
+        sol, counts, checked = search(patch, owners, edges, lists)
+        stdout.write(f"tube-{legs}: n={len(pts)}, edges={len(edges)}, "
+                     f"common-axis reserves={axis}, loan SAT={sol is not None}; "
+                     f"options={counts}, checked={checked}\n")
+        require(not axis and sol is not None, "tube outcomes")
+        if legs == TWO_LEGS:
+            _reduce_common(patch, owners, edges)
     pts = rings(15)
     own, lists = geometry(pts)
     edges = graph(pts)
-    sol, counts, compatible = search(pts, own, edges, lists)
-    stdout.write(f"rings: n={len(pts)}, edges={len(edges)}; "
-                 f"options={counts}, checked={compatible}, loan SAT={sol is not None}\n")
+    require(all(own[i] != own[j] for i, j in edges), "flat ring has only cross edges")
+    sol, counts, checked = search(pts, own, edges, lists)
+    stdout.write(f"rings: n={len(pts)}, edges={len(edges)}; options={counts}, "
+                 f"checked={checked}, loan SAT={sol is not None}\n")
+    require(sol is not None, "ring control")
 
 
 if __name__ == "__main__":

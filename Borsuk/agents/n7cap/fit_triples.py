@@ -8,7 +8,7 @@ from sys import argv, stdout
 
 import numpy as np
 from numpy.typing import NDArray
-from scipy.optimize import minimize
+from scipy.optimize import minimize  # type: ignore[import-untyped]
 
 Vec = NDArray[np.float64]
 Ints = NDArray[np.int64]
@@ -108,13 +108,10 @@ class Fit:
                 triples.append(key)
         self.a, self.b, self.d = np.asarray(triples, dtype=np.int64).T
         self.base = incidence(self.z + self.w)
-        self.loops = 0
-        self.best = float("inf")
+        self.loops, self.best = 0, float("inf")
         self.stats = (0.0, 0.0)
         self.worst: tuple[int, int, int, int, int] = (0, 0, 0, 0, 0)
-        stdout.write(
-            f"{len(keys)} centres, {len(triples)} minimal triples, orbit {self.order}\n",
-        )
+        stdout.write(f"{len(keys)} caps, {len(triples)} triples, orbit {self.order}\n")
         stdout.flush()
 
     def loss(self, flat: Vec) -> tuple[float, Vec]:
@@ -185,10 +182,10 @@ class Fit:
         if max(err) < self.best:
             self.best = max(err)
             self.stats = err
-            i, j = np.unravel_index(np.argmax(np.abs(pair)), pair.shape)
+            ii, jj = np.unravel_index(np.argmax(np.abs(pair)), pair.shape)
             k = int(np.argmax(gap)) if gap.size else 0
             triple = (int(a[k]), int(b[k]), int(d[k])) if gap.size else (0, 0, 0)
-            self.worst = (int(i), int(j), *triple)
+            self.worst = (int(ii), int(jj), *triple)
         if self.loops % 100 == 0:
             stdout.write(f"call {self.loops}: {err}, best {self.stats}\n")
             stdout.flush()

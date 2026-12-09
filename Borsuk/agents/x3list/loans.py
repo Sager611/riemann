@@ -4,7 +4,7 @@
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from functools import cmp_to_key
-from itertools import combinations, product
+from itertools import product
 
 from fans import Direction, Edge, Pattern, Point, require
 
@@ -78,19 +78,23 @@ class Fan:
     active: int
 
 
-def _fans(points: Sequence[Point], inds: tuple[int, ...], adj: Pattern) -> tuple[Fan, ...]:
-    choices: set[Fan] = set()
-    for p in sectors(points, inds):
-        for k in range(NUM_SECTORS):
-            a, b, c, d, e, f = (p[(k + t) % NUM_SECTORS] for t in range(NUM_SECTORS))
-            if _touches(c | d, c | d, adj) or _touches(e | f, e | f, adj):
-                continue
-            ra = sum(1 << i for i in bits(a) if adj[i] & b)
-            rb = sum(1 << i for i in bits(b) if adj[i] & a)
-            require(not _touches(a, a, adj) and not _touches(b, b, adj), "contact half")
-            for active, r3 in product((ra, rb), (c | d, e | f)):
-                choices.add(Fan(r3, (c | d | e | f) ^ r3, (a | b) ^ active, active))
-    return tuple(sorted(choices))
+def _choices(p: Pattern, starts: range, adj: Pattern) -> Iterator[Fan]:
+    for k in starts:
+        a, b, c, d, e, f = (p[(k + t) % NUM_SECTORS] for t in range(NUM_SECTORS))
+        if _touches(c | d, c | d, adj) or _touches(e | f, e | f, adj):
+            continue
+        ra = sum(1 << i for i in bits(a) if adj[i] & b)
+        rb = sum(1 << i for i in bits(b) if adj[i] & a)
+        require(not (_touches(a, a, adj) or _touches(b, b, adj)), "contact half")
+        for active, r3 in product((ra, rb), (c | d, e | f)):
+            yield Fan(r3, (c | d | e | f) ^ r3, (a | b) ^ active, active)
+
+
+def _fans(
+    points: Sequence[Point], inds: tuple[int, ...], adj: Pattern,
+) -> tuple[Fan, ...]:
+    return tuple(sorted({x for p in sectors(points, inds)
+                         for x in _choices(p, range(NUM_SECTORS), adj)}))
 
 
 def _compatible(x: Fan, y: Fan, adj: Pattern) -> bool:
@@ -128,54 +132,63 @@ def loan_signs(
     return plus
 
 
-def search(
-    points: Sequence[Point], owners: Pattern, edges: set[Edge],
-    lists: Sequence[frozenset[int]], *, reserves_only: bool = False,
-) -> tuple[Pattern | None, tuple[int, ...], int]:
-    """Find an exact solution or exhaust all compatible reserve patterns."""
-    n = len(points)
-    require(len(owners) == len(lists) == n and all(o in OWNERS for o in owners), "scope")
-    adj = neighbours(edges, n)
-    options = tuple(_fans(points, tuple(i for i in range(n) if owners[i] == k), adj)
-                    for k in OWNERS)
-    choices = tuple(len(f) for f in options)
-    n_compatible = 0
+def _colour(fans: tuple[Fan, Fan, Fan], owners: Pattern, plus: int) -> Pattern:
+    color = list(owners)
+    for g in fans:
+        for i in bits(g.r3):
+            color[i] = 3
+        for i in bits(g.r4):
+            color[i] = 4
+        for i in bits(g.active):
+            color[i] = (owners[i] + (1 if plus & (1 << i) else -1)) % 3
+    return tuple(color)
+
+
+def _triples(
+    options: tuple[tuple[Fan, ...], ...], adj: Pattern,
+) -> Iterator[tuple[Fan, Fan, Fan]]:
     cp12 = tuple(sum(1 << k for k, z in enumerate(options[2]) if _compatible(y, z, adj))
                  for y in options[1])
     for x in options[0]:
         cp02 = sum(1 << k for k, z in enumerate(options[2]) if _compatible(x, z, adj))
         for j, y in enumerate(options[1]):
             both = cp02 & cp12[j]
-            if both == 0 or not _compatible(x, y, adj):
-                continue
-            for k in bits(both):
-                f = x, y, options[2][k]
-                n_compatible += 1
-                plus = 0 if reserves_only else loan_signs(f, owners, adj, lists)
-                if plus is None:
-                    continue
-                color = list(owners)
-                for g in f:
-                    for i in bits(g.r3):
-                        color[i] = 3
-                    for i in bits(g.r4):
-                        color[i] = 4
-                    for i in bits(g.active):
-                        color[i] = (owners[i] + (1 if plus & (1 << i) else -1)) % 3
-                if not reserves_only:
-                    require(all(color[i] in lists[i] for i in range(n)), "actual list")
-                    require(all(color[i] != color[j] for i, j in edges), "patch colouring")
-                return tuple(color), choices, n_compatible
+            if both and _compatible(x, y, adj):
+                for k in bits(both):
+                    yield x, y, options[2][k]
+
+
+def search(
+    points: Sequence[Point], owners: Pattern, edges: set[Edge],
+    lists: Sequence[frozenset[int]],
+) -> tuple[Pattern | None, tuple[int, ...], int]:
+    """Find an exact solution or exhaust all compatible reserve patterns."""
+    n = len(points)
+    require(len(owners) == len(lists) == n and set(owners) <= set(OWNERS), "scope")
+    adj = neighbours(edges, n)
+    options = tuple(_fans(points, tuple(i for i in range(n) if owners[i] == k), adj)
+                    for k in OWNERS)
+    choices = tuple(len(f) for f in options)
+    n_compatible = 0
+    for f in _triples(options, adj):
+        n_compatible += 1
+        plus = loan_signs(f, owners, adj, lists)
+        if plus is not None:
+            color = _colour(f, owners, plus)
+            require(all(c in li for c, li in zip(color, lists, strict=True)), "list")
+            require(all(color[i] != color[j] for i, j in edges), "proper")
+            return color, choices, n_compatible
     return None, choices, n_compatible
 
 
-def common(points: Sequence[Point], adj: Pattern) -> bool:
-    """Check whether one labelled fan common to all owners has both reserves free."""
+def common_axis(points: Sequence[Point], owners: Pattern, adj: Pattern) -> bool:
+    """Test reserves on one common half-open axis with independent labellings."""
+    mask = tuple(sum(1 << i for i, o in enumerate(owners) if o == k) for k in OWNERS)
     for p in sectors(points, tuple(range(len(points)))):
+        local = tuple(tuple(s & m for s in p) for m in mask)
         for offs in (0, 1):
-            masks = tuple(p[(offs + k) % NUM_SECTORS] | p[(offs + k + 1) % NUM_SECTORS]
-                          for k in (0, 2, 4))
-            if any(not (_touches(x, x, adj) or _touches(y, y, adj))
-                   for x, y in combinations(masks, 2)):
+            starts = range(offs, NUM_SECTORS, 2)
+            choices = tuple(tuple(_choices(q, starts, adj)) for q in local)
+            if next(_triples(choices, adj), None) is not None:
                 return True
     return False

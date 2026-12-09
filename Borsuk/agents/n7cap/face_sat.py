@@ -123,12 +123,12 @@ def main() -> None:
             raise ValueError(msg)
         replay(out)
         return
-    out = solve()
-    if out is None:
+    solved = solve()
+    if solved is None:
         stdout.write("Solver UNSAT (weight template only; no proof trace)\n")
     else:
-        replay(out)
-        path.write_text(dumps(out) + "\n", encoding="ascii")
+        replay(solved)
+        path.write_text(dumps(solved) + "\n", encoding="ascii")
 
 
 if __name__ == "__main__":
