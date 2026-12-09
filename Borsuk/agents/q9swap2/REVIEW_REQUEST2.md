@@ -1,6 +1,6 @@
 # Q9: the P3 certificate survives additions beyond the pool height cap
 
-**Fresh review requested; exact replay.** Let \(Z\) be the 4,050 pole-free prototypes of the reviewed [P3 certificate](../q9swap/REVIEW_REQUEST2.md), with its same-label \(r=10^{-8}\) neighbourhood. Keep \(T^2=9999999/10^7\). Any diameter-one \(X\supseteq V\) covered by that neighbourhood **plus either full compatible pole band** \(748/1000\le \sigma s\le749/1000\), \(\sigma\in\{-1,1\}\), admits the frozen patch with no exterior swaps. If the additions instead lie in the \(r\)-tube of the corresponding axial segment, the *original* \(\{1,5\}\) table is unchanged: the new points have no far neighbours. Both claims hold directly for infinite sets. This does not address arbitrary additions or the entire pole region.
+**Fresh review requested; exact replay.** Let \(Z\) be the 4,050 pole-free prototypes of the reviewed [P3 certificate](../q9swap/REVIEW_REQUEST2.md), with its same-label \(r=10^{-8}\) neighbourhood. Keep \(T^2=9999999/10^7\). If a diameter-one \(X\supseteq V\) has a decomposition into old neighbourhood points and a **nonempty** set of band additions \(748/1000\le \sigma s\le749/1000\), \(\sigma\in\{-1,1\}\), it admits the frozen patch with no exterior swaps. With no additions use the inherited \(\{1,5\}\) batch; a frozen-only claim is not made for that case (R1x item 9). If the additions instead lie in the \(r\)-tube of the corresponding axial segment, the *original* \(\{1,5\}\) table is unchanged: the new points have no far neighbours. Both claims hold directly for infinite sets. This does not address arbitrary additions or the entire pole region.
 
 ## Exact bounds for a band point
 
@@ -20,7 +20,7 @@ For the lower bound use \(q\ge0\), \(M_j\ge1/8\), \(\ell\le g\le3\delta/2\); for
 
 ## Certificate and rule
 
-For the occupied orientation \(\sigma\), **admit** a prototype if its coarse lower bound minus \(5r\) is ≤1. Every actual old-point representative is admitted. For admitted \(z\) of initial label \(i\), **mark** it if either:
+Fix an actual band addition \(y\in X\) and its orientation \(\sigma\). **Admit** a prototype if its coarse lower bound minus \(5r\) is ≤1. For every old point \(x\in X\), that bound at its representative \(z\) is ≤\(d(x,y)^2\le1\), so \(z\) is admitted. For admitted \(z\) of initial label \(i\), **mark** it if either:
 
 1. \(\sigma t<0\), and the refined interval for \(j=i\), enlarged by \(5r\), can meet \((T^2,1]\) (danger); or
 2. \(3\sigma t/2>\mu_i\) (strict pole cell of the completed simplex).

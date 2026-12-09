@@ -1,5 +1,5 @@
 WORKING
-UTC: 2026-12-09 17:23
+UTC: 2026-12-09 17:35
 Node: Open3, T=999/1000, r∈[1521/5000,1/3]. Adaptive selector and PLE remain open.
 - [x] @x3sel Exact 98-point patch test: all 9,488 reserve-compatible mask triples pack and pass; none has active loans.
 - [x] @x3sel Exact 7-point packed pin edge: both domains {2}; flipping both halves or deleting any one patch point repairs.
@@ -26,7 +26,9 @@ Dispatch 3:
 - [x] @x3sel Numerical K₂,₃ screen: 12 starts, best feasible squared far edge ≈.9263, not an exclusion.
 - [x] @x3sel Tied-ray quotient K₂,₃ screen: best feasible squared edge again ≈.9263, no exact exclusion.
 - [x] @x3sel Abstract three-wide blocker found: two vertices in owner A are respectively universal to B and C (disjoint 3-leaf stars); both must take C_A. No far triangle or cross K₂,₃.
-- [ ] @x3sel Last geometry falsifier: realize those two stars with distinct wide equilateral-bearing leaves, allowing asymmetric contact gaps and x-centre b-span ≥120°. Prediction: one universal star is realizable but both opposite-owner targets cannot fit the same centre owner. Run the same 12-start budget; only round if strict feasible.
+- [x] @x3sel Two-wide-star screen: best feasible d²≈.99246, below .998001; no exact exclusion.
+- [ ] @x3sel Exact QA for the hard upper case: three poles at equilateral bearings, each with one near-equilateral safe pair of leaves. Prediction: every single-reserve-per-owner fan triple fails even after arbitrary contact choices; independent split of one safe pair repairs. Test all nine patch deletions and all masks.
+- [ ] @x3sel Exact lower control: one wide-star with asymmetric contacts may force a foreign centre to contact; certify one rational template, not a parameter sweep.
 - [ ] @x3sel Prove upper-band >83° bound by near-equilateral transport, then use phase packing for hard owners and a forced-triangle test for soft triples.
 - [ ] @x3sel Prove or falsify the three-per-owner extension; fork-family lemma: shared leaf reserve works except exact centre/leaf coincidences, which can be repaired via reserve-order changes.
 - [ ] @x3sel Review packet, mutation replay, final Orca report.

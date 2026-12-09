@@ -1,6 +1,6 @@
 # Minimal failed extensions — Open3
 
-All at \(T=999/1000\), with contacts as the only exterior. For F1–F4 and F8, \(r=1/3\) and coordinates are in the orthogonal equilateral frames of [REVIEW_REQUEST.md](REVIEW_REQUEST.md). For F5–F7, use both equilateral basis pairs of unit vectors and normalize by the verified full diameter. Exterior colours never move; indices are zero-based.
+All at \(T=999/1000\), with contacts as the only exterior. For F1–F4 and F8–F9, \(r=1/3\) and coordinates are in the orthogonal equilateral frames of [REVIEW_REQUEST.md](REVIEW_REQUEST.md). For F5–F7, use both equilateral basis pairs of unit vectors and normalize by the verified full diameter. F10 uses the asymmetric coordinates and raw unit diameter cap of `onenear.py`. Exterior colours never move; indices are zero-based.
 
 ## F1 — one packed opposing-pin edge (7 total points)
 
@@ -47,3 +47,13 @@ Freeze the two centres in reserves 3,4. Both leaves must use their own sector, b
 ## F8 — three fixed reserve picks form a triangle (9 total points)
 
 **Exact coordinates:** `sparse.py:sample()`, two 120°-orbits of `(1000,0,99950000,0)` and `(85000000,0,-50000000,0)`, divided by 10⁸. **Actual deletions:** none. The three poles need distinct colours if all are selected as reserve vertices; they have only 3,4 under that rule. With either pole choice freed, select its counterpart in reserve and keep the pole in contact. Deleting a pole leaves at most two selected reserve poles. Deleting a counterpart permits its singleton owner to put the pole in contact, when reserves are required only for two-point owners. No adaptive obstruction.
+
+## F9 — one reserve per owner fails (12 total points)
+
+**Coordinates:** `tripleqa.py:sample()` in the Gram-1/3 frame. Indices 0–2 are poles; a safe leaf pair in each owner has angular separation just below 120° and lies just over 120° from its pole. **Actual deletions:** none. Every fan has no active loans. With one reserve per owner, each owner must put either its pole or its whole safe pair in reserve. Every choice gives pairwise far joins of all three reserve groups, so two reserve colours cannot work.
+
+**Repairs:** each single patch deletion restores the restricted selector (`--mutate`). Free both reserves in just one owner: e.g. colours `(0,3,4,3,1,2,4,1,2)`. All 24 adaptive compatible masks are pure. Not an adaptive obstruction.
+
+## F10 — a wide star forces contact below cutoff (7 total points)
+
+**Coordinates:** `onenear.py:sample()`, raw squared radius 121682961/400000000. A centre in owner 0 has exactly three far leaves in owner 2 at equilateral b bearings. **Actual deletions:** none. The leaves use one sector each, so the centre cannot use either reserve. No loan is active. Removing any leaf makes the centre's reserve choice possible again; removing the centre removes the demand. `--mutate` verifies leaf deletions. Unrestricted repair is `(0,2,3,4)` (6 pure masks). Not a full selector failure.

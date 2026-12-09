@@ -9,3 +9,9 @@
 ## F2: failed aligned fusion, not a colour failure
 
 The inherited [14-point fixture](../q9swap/MINIMAL_FAILURES.md) has lower sites 03,12,45 with squared edge 1/2 and height −1/2. Their squared circumradius is 1/6, so any point within unit distance of all three has height at most \(\sqrt{5/6}-1/2\). The inherited and new two-wing gate cores both exceed that positive height in every relabelling/reflection preserving the given anchor simplex. The fusion has no admissible colours or exterior to test. This rules out that alignment only; no assertion about other geometries.
+
+## F3: literal pole attachments are incompatible; compressed attachments repair
+
+An original gate opposite the band is incompatible by height gap \(b+748/1000>1\). An original demand two-site opposite the band has gap \(1/2+748/1000>1\). For the other orientation an original majority four-site has height gap ≥998/1000 and planar gap ≥482/1000 to a band point, the squares summing to >1. Each specified bad pair is minimal for that distance violation. **Actual deletions:** none; there is no admissible union of the intact blocks at those heights.
+
+[REVIEW_REQUEST3.md](REVIEW_REQUEST3.md) gives admissible partial centroid fusions with actual contacts. On the 35-site occupied-band fixture, the axial point (least label 0) is unit to both majority four-sites. Only the majority site of label 0 and the axial point are active. The other majority site is frozen in 1 and deletes 1 at the axial point; the active majority site loses nothing. Reserving the axial point repairs. The increased-contraction mutant fails a unit-distance compatibility check, not a colouring test.
