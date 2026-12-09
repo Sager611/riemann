@@ -1,8 +1,10 @@
 WORKING
 UTC: 2026-12-09 16:38
 Batch dispatch: one simultaneous exterior swap, then actual-list extension, anchors pinned. Q9 and n=8 not settled.
-- [ ] @q9swap First falsification: test opposing gates with one pair {0,4} on the 16+56m family and arcs; predict their two demand families are disjoint singleton sets at high eligible T.
-- [ ] @q9swap Seek a uniform batch lemma or a finite, all-eligible-threshold impossibility. Target exterior pins and demand collisions, not a cap on the number of components.
+- [x] @q9swap First test certified (`batch_replay.py`): groups 56 (4→0) and 49 (0→4) release both opposing gates within pair {0,4} for every eligible T²≥.960805083, including compact arcs. At high T each demand comes from its own singleton, and reciprocal borrowers cannot demand opposite states.
+- [x] @q9swap P2L pilot SAT (770 points, 4,714 stored unit edges; 1 s, 52 MB): one universal table for least nearest labels. Certify all distances independently and test a stronger open-neighbourhood theorem.
+- [x] @q9swap Tie-robust global P2L table UNSAT: one core has 51 prototypes, one incompatible pair and 13 wrongly frozen slots. Not a failed batch on any admissible set.
+- [ ] @q9swap One rotated-simplex expansion (P3, least nearest, poles omitted): rotation adds strict-label and anchored contact patterns absent from P2L. Predict either a universal table, closing this finite search route, or a core with few incompatible pairs to repair before testing actual batches. Stop the expansion at one universal solve plus one actual-core test if applicable.
 - [ ] @q9swap Exact checks and scope/compact bridge; update review request and report via Orca.
 
 Inherited singleton result:
