@@ -1,5 +1,8 @@
-BLOCKED
-2026-12-09 13:20 UTC — wave 3. R2 ALL NO GAPS. Open4 unchanged.
+WORKING
+2026-12-09 ~13:35 UTC — wave 3 continuation, one implication: exclude FREECAP contradiction on the stated fat band. R2 ALL NO GAPS.
+
+- [ ] @xmid4 Reviewer test: a single opposite-side far bridge between two independently forced-in tips creates both paths. Use two copies of E's triangle + tail, with side-label pairs (1,4) / (3,2) and opposite tip heights. Test one fixed E frame with one fixed arm at r=(147/250)², then at most two simultaneous fits of the same motif in c26, all on the same four contacts. Target lengths strictly >T₀ (mid-squared between T₀² and 1), nonbridge cross pairs <T₀. Predict fixed-frame infeasible; continue only to the two stated joint fits (≤35 s). Strict candidate ⇒ exactize; otherwise no further motif sweeps.
+- [ ] @xmid4 Prove a bridge-to-geometry reduction, then try a global exclusion implication. Update REVIEW_REQUEST3.md; any partial must leave the full band open.
 
 Target fixed before computation: `T₀=9999/10000`, squared `r∈[17/50,71/200]`, four minimal contacts, weights `≥1/5`, facet distances `≥7/50`. Fixed least-index side ties.
 
