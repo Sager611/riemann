@@ -1,12 +1,15 @@
 """Exact verifier for the two-partition gate hull and its strict-label rays."""
 
+# ruff: noqa: INP001, T201
+
 from fractions import Fraction as Q
 from itertools import combinations, product
 from sys import argv
-from typing import NamedTuple, TypeAlias
+from typing import Literal, NamedTuple, TypeAlias
 
-BASE = range(8)
 RESERVE = 8
+BASE = range(RESERVE)
+SITE_COUNT, RAY_COUNT = 28, 56
 NEUTRAL = frozenset(range(4, 8))
 PARTITIONS = (
     (frozenset({4, 5}), frozenset({6, 7})),
@@ -46,13 +49,13 @@ class Site(NamedTuple):
     """Point with exact prototype role; wing is the layer wing of its group."""
 
     x: Point
-    kind: str
+    kind: Literal["anchor", "gate", "layer"]
     wing: int
     group: frozenset[int]
     neutral: frozenset[int]
 
 
-def require(condition: bool, message: str) -> None:
+def require(condition: bool, message: str) -> None:  # noqa: FBT001
     """Check under both regular and optimized Python."""
     if not condition:
         raise ValueError(message)
@@ -95,7 +98,9 @@ def sites(*, mutate: bool = False) -> tuple[Site, ...]:
     for wing, groups in ((1, G0), (-1, G1)):
         for low in groups:
             gate_mu = tuple(Q(1, 8) + C * (Q(1, 4) - int(i in low)) for i in BASE)
-            height = -wing * B + (Q(1, 1000) if mutate and len(out) == 8 else Q(0))
+            height = -wing * B
+            if mutate and len(out) == RESERVE:
+                height += Q(1, 1000)
             out.append(Site(Point(gate_mu, (height, Q(0))), "gate", wing, low, NEUTRAL))
             for c in (c for partition in PARTITIONS for c in partition):
                 mu = tuple(Q(3 if j in low | c else -1, 8) for j in BASE)
@@ -123,15 +128,16 @@ def ray(x: Point, j: int, t: Q) -> Point:
     )
 
 
-def proper(order: tuple[int, ...], edges: set[Pair], colours: dict[int, int]) -> bool:
-    """Test all edges of the specified induced graph."""
-    return all(
-        colours[i] != colours[j] for i, j in combinations(order, 2) if (i, j) in edges
-    )
+def proper(edges: set[Pair], colours: dict[int, int]) -> bool:
+    """Test all edges of the coloured induced graph."""
+    for i, j in edges:
+        if i in colours and j in colours and colours[i] == colours[j]:
+            return False
+    return True
 
 
 def own_or_reserve(
-    points: tuple[Point, ...], edges: set[Pair], subset: tuple[int, ...]
+    points: tuple[Point, ...], edges: set[Pair], subset: tuple[int, ...],
 ) -> bool:
     """Exact exhaustive check for the unpaired case, recomputing activity."""
     old = {i: points[i].label for i in subset}
@@ -141,13 +147,13 @@ def own_or_reserve(
             for i, j in combinations(subset, 2)
             if (i, j) in edges and old[i] == old[j]
             for v in (i, j)
-        }
+        },
     )
     for row in product((False, True), repeat=len(active)):
         col = old | {
             i: RESERVE for i, reserve in zip(active, row, strict=True) if reserve
         }
-        if proper(subset, edges, col):
+        if proper(edges, col):
             return True
     return False
 
@@ -155,17 +161,21 @@ def own_or_reserve(
 def check_geometry(data: tuple[Site, ...]) -> None:
     """Exact diameter-one body, gap, anchor sites and residual."""
     require(
-        RAD > 0 and sign(-B, Q(1)) > 0 and sign(-B - Q(1, 4), Q(1)) < 0,
+        RAD > 0 and sign(-B - Q(1, 5), Q(1)) > 0 and sign(-B - Q(49, 200), Q(1)) < 0,
         "invalid layer height",
     )
-    require(0 < B < Q(1, 2) and 4 * B**2 + C**2 == 1, "invalid gate ellipse")
-    require(len(data) == 28 and len(set(data)) == 28, "bad prototype count")
-    require(all(sum(p.x.mu) == 1 and len(p.x.mu) == 8 for p in data), "bad projections")
+    require(Q(47, 100) < B < Q(1, 2) and 4 * B**2 + C**2 == 1, "invalid gate ellipse")
+    require(len(data) == len(set(data)) == SITE_COUNT, "bad prototype count")
+    require(
+        all(sum(p.x.mu) == 1 and len(p.x.mu) == RESERVE for p in data),
+        "bad projections",
+    )
     for a, b in combinations(data, 2):
         require(dist_cmp(a.x, b.x, MIN_D2) >= 0, "separation too small")
         if unit(a, b):
             require(
-                dist_cmp(a.x, b.x, Q(1)) == 0, f"missing contact: {a.kind}/{b.kind}"
+                dist_cmp(a.x, b.x, Q(1)) == 0,
+                f"missing contact: {a.kind}/{b.kind}",
             )
         else:
             require(
@@ -188,7 +198,7 @@ def check_rays(data: tuple[Site, ...]) -> None:
     origin: list[int] = list(BASE)
     points: list[Point] = [data[i].x for i in BASE]
     slots: dict[tuple[int, int, frozenset[int], frozenset[int]], int] = {}
-    for i, p in enumerate(data[8:], start=8):
+    for i, p in enumerate(data[RESERVE:], start=RESERVE):
         for j in sorted(p.neutral):
             slots[
                 (p.wing, j, p.group, frozenset() if p.kind == "gate" else p.neutral)
@@ -197,7 +207,7 @@ def check_rays(data: tuple[Site, ...]) -> None:
             origin.append(i)
             require(points[-1].high == {j}, "not a strict label")
     pts = tuple(points)
-    require(len(pts) == 56 and len(set(pts)) == 56, "bad ray count")
+    require(len(pts) == len(set(pts)) == RAY_COUNT, "bad ray count")
     edges: set[Pair] = set()
     for i, j in combinations(range(len(pts)), 2):
         edge = origin[i] != origin[j] and unit(data[origin[i]], data[origin[j]])
@@ -206,7 +216,7 @@ def check_rays(data: tuple[Site, ...]) -> None:
         if edge:
             edges.add((i, j))
     active = {v for i, j in edges if pts[i].label == pts[j].label for v in (i, j)}
-    require(active == set(range(8, len(pts))), "wrong active set")
+    require(active == set(range(RESERVE, len(pts))), "wrong active set")
     repaired = {i: i for i in BASE}
     for i in active:
         p = data[origin[i]]
@@ -215,31 +225,33 @@ def check_rays(data: tuple[Site, ...]) -> None:
             if p.kind == "layer"
             else (RESERVE if p.wing == -1 else pts[i].label)
         )
-    require(proper(tuple(range(len(pts))), edges, repaired), "no frozen repair")
+    require(proper(edges, repaired), "no frozen repair")
     for a, b in combinations(BASE, 2):
         pair = {a, b}
-        part = next((part for part in PARTITIONS if pair not in part), None)
-        require(part is not None, "no surviving partition")
-        if part is None:
-            raise ValueError("no partition")
+        part = next(part for part in PARTITIONS if pair not in part)
         selected = list(BASE)
         for wing, groups in ((1, G0), (-1, G1)):
             for low, c in zip(groups, part, strict=True):
                 j = min(c - pair)
                 selected.extend(
-                    (slots[(wing, j, low, c)], slots[(wing, j, low, frozenset())])
+                    (slots[(wing, j, low, c)], slots[(wing, j, low, frozenset())]),
                 )
         sub = tuple(sorted(selected))
+        require(
+            all(pts[i].label not in pair for i in sub[RESERVE:]),
+            "paired core label",
+        )
         require(not own_or_reserve(pts, edges, sub), "reserve found on obstruction")
         require(
             all(
                 own_or_reserve(pts, edges, tuple(i for i in sub if i != r))
-                for r in sub[8:]
+                for r in sub[RESERVE:]
             ),
             "fixed-pair core not minimal",
         )
     print(
-        f"{len(pts)} strict-ray points, {len(edges)} far edges, 28 deletion-minimal fixed-pair cores; frozen repair passes"
+        f"{len(pts)} strict-ray points, {len(edges)} far edges; "
+        "28 deletion-minimal fixed-pair cores; frozen repair passes",
     )
 
 

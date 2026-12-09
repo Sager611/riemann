@@ -1,7 +1,9 @@
 """Exact certificate for P3 augmented by either pole band, using R2's pool."""
 
-from functools import cmp_to_key
+# ruff: noqa: INP001, T201
+
 from fractions import Fraction as Q
+from functools import cmp_to_key
 from pathlib import Path
 from sys import argv, path
 from typing import TypeAlias
@@ -9,10 +11,11 @@ from typing import TypeAlias
 from gate_hull import require
 
 path.insert(0, str(Path(__file__).resolve().parent.parent / "q9swap"))
-from pool_batch import Alg, Coord, load, sign  # noqa: E402
-from pool_verify import exact_pair, integer_points  # noqa: E402
+from pool_batch import Alg, Coord, load, sign
+from pool_verify import exact_pair, integer_points
 
 BASE = range(8)
+POOL_COUNT = 4050
 T2 = Q(9999999, 10000000)
 R = Q(1, 10**8)
 DLO, DHI = Q(1, 1000), Q(2, 1000)
@@ -44,8 +47,8 @@ def compare(x: Alg, y: Alg) -> int:
 
 
 def axis(h: Q) -> Coord:
-    """The axial site at the specified height."""
-    return (q(Q(1, 8)),) * 8, q(h)
+    """Construct the axial site at height h."""
+    return (q(Q(1, len(BASE))),) * len(BASE), q(h)
 
 
 def exact_data() -> tuple[list[Coord], list[int], set[Edge]]:
@@ -54,7 +57,10 @@ def exact_data() -> tuple[list[Coord], list[int], set[Edge]]:
     poles = {axis(Q(3, 4)), axis(-Q(3, 4))}
     kept = [i for i, p in enumerate(raw) if p not in poles]
     idx = {v: i for i, v in enumerate(kept)}
-    require(len(kept) == 4050 and kept[:8] == list(BASE), "unexpected pool")
+    require(
+        len(kept) == POOL_COUNT and kept[: len(BASE)] == list(BASE),
+        "unexpected pool",
+    )
     points = [raw[i] for i in kept]
     for i in BASE:
         require(points[i] == (tuple(q(Q(i == j)) for j in BASE), ZERO), "bad anchor")
@@ -81,7 +87,7 @@ def averages(mu: tuple[Alg, ...], j: int) -> tuple[Alg, Alg]:
 
 
 def compatible(dp: Alg, height: Alg, high: Alg) -> bool:
-    """Coarse lower bound: could a band point be compatible?"""
+    """Check for potential compatibility using the lower bound."""
     slope = add(mul(height, Q(2)), high, -Q(12))
     lower = add(dp, slope, DLO if sign(slope) >= 0 else DHI)
     return sign(add(lower, q(-5 * R - 1))) <= 0
@@ -101,11 +107,13 @@ def scale_distance(x: tuple[int, int, int, int], den: int) -> Alg:
 
 
 def screen(
-    points: list[Coord], old: list[int], orientation: int
+    points: list[Coord],
+    old: list[int],
+    orientation: int,
 ) -> tuple[set[int], set[int], set[int]]:
     """Check axial isolation; obtain admitted, danger, and strict pole cell sets."""
     scaled, den = integer_points(
-        [*points, *(axis(orientation * h) for h in (Q(3, 4), BOTTOM, TOP))]
+        [*points, *(axis(orientation * h) for h in (Q(3, 4), BOTTOM, TOP))],
     )
     pole, bottom, top = scaled[-3:]
     admitted, danger, strict = set[int](), set[int](), set[int]()
@@ -148,7 +156,8 @@ def main() -> None:
                     require(i in reserve or j in reserve, "uncovered mono edge")
         print(
             f"Wing {orientation:+}: {len(keep)} admitted, {len(danger)} danger, "
-            f"{len(strict)} strict pole cell, {len(reserve)} marked; axial tube isolated"
+            f"{len(strict)} strict pole cell, {len(reserve)} marked; "
+            "axial tube isolated",
         )
 
 
