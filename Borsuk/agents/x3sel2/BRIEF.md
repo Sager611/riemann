@@ -11,3 +11,5 @@ Wave 7, 9 Dec 2026 (methodology review reviews/2026-12-09_1745.md, rank 1; hando
 **First falsification test (reviewer).** Start just outside the proved theorems: one owner with a fourth patch vertex on the upper band, or three exactly equilateral bearings below the cutoff, admissibly. Use the exact third-fan gap test over every first-pair sector, order and half on the same input; a blocker must defeat all choices. If one choice survives, identify the switch that saves it and turn it into the general selector; do not log another fixed-pair failure.
 
 **Deliver.** Proof (REVIEW_REQUEST.md) or exact obstruction with scope; MINIMAL_FAILURES.md; STATUS.md per COMMON.md; one worker_done.
+
+**Update (orchestrator, 17:55 UTC).** agents/x3sel/REVIEW_REQUEST3.md is now reviewed: claims 1–3 ALL NO GAPS (review/R3), §4 repaired (minimum-span safe pair) and re-reviewed NO GAPS (review/R4). You may use it as a premise.
