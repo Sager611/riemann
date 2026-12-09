@@ -7,4 +7,4 @@ WORKING
 - [ ] @xbulge SAT → extract and falsify a general repair; UNSAT → scope barrier and test one replacement.
 - [ ] @xbulge State finite-to-compact obligation, record handoff, stop.
 
-Decision: exact SAT permits local repair on the witness; checked UNSAT kills that frozen rule on the witness, not Open3. No broader sweep before this result.
+Decision A: exact SAT permits repair on this witness; checked UNSAT kills the tested frozen rule there. Deep = D3E excess E≥√2 for non-contact unit neighbours (include b=0 limit). Prediction: all 432 noncontacts are deep; if so one SAT run covers all frames by colour relabelling, not a substantive fixed-exterior test. Core = inclusion-minimal vertex subset retaining TRI2 failure for all phases/pairs; stop at the first exact greedy core.

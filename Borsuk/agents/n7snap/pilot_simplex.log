@@ -1,0 +1,3 @@
+simplex: 1386 rays, 38633 far edges
+SAT; model checked
+memcap: peak 37 MB, rc 0, 4 s

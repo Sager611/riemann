@@ -1,10 +1,2 @@
-WORKING
-
-UTC 2026-12-09 10:23. Claim under audit: does OpenAI #156 contradict Q7 Lemma T?
-
-- [ ] @n8topo: read Q5/Q7 and original #156; decide compatibility from exact hypotheses.
-- [ ] @n8topo: distinguish box index from clique/frame and other obstructions; falsify first on the named ℝ⁸ orbits with exact geometry.
-- [ ] @n8topo: write AUDIT.md and REVIEW_REQUEST.md; request orchestrator review.
-- [ ] @n8topo: only for a surviving >9 obstruction, test finite bridge and exact realization; then Lean gate.
-
-No results yet. No numerical expansion planned.
+DONE (stopped by orchestrator 2026-12-09 10:30 UTC, no results)
+Reason: methodology review 2026-12-09: a repeat Q7 audit needs a specific discrepancy; R070/R082 already separate index from equality obstructions. Resume only with a surviving invariant and a candidate set. n = 8 proof side moved to agent n8row4.

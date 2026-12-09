@@ -1,0 +1,4 @@
+admissible n=6 N=1139 K=7 T²=12516/15625 edges=144587
+kissat exit -15; proof bytes 19922944
+no UNSAT proof
+memcap: peak 38 MB, rc 1, 92 s
