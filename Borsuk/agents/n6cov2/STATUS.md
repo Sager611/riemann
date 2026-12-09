@@ -1,9 +1,9 @@
 WORKING
-2026-12-09 17:13 UTC — Continuation: ℝ⁶ row-4 endpoint, first test rank-2/3 F4 mixing, then eight-frame actual borrowers. Unrestricted claim open; no Lean claim.
+2026-12-09 17:18 UTC — Continuation: ℝ⁶ row-4 endpoint, first test rank-2/3 F4 mixing, then eight-frame actual borrowers. Unrestricted claim open; no Lean claim.
 
-- [ ] @n6cov2 Exact mixed-placement screen: split rank 2 by the doubly stochastic components (2+2 or 3+1); start with 2+2 on both sides, where unequal singular values imply disjoint edge rotations. Prediction: equal singular values also fail the omitted-anchor cone test. Stop that screen when the finite component cases are decided or an admissible mixed candidate is certified.
-- [ ] @n6cov2 Try a higher-rank structural reduction (not a repeat of the 16-start pilot); if needed isolate the exact residual rather than claiming numerical exclusion.
-- [ ] @n6cov2 Test the eight-frame borrower lemma with exact rotated copies of the 11-point minimal loans, or a structural argument; record scope and repair.
+- [x] @n6cov2 Exact rank-two screen: 2+2 on both sides excluded, including equal singular values; also excluded both orders of 2+2 versus 3+1 (24 necessary polygon cases). This leaves 3+1 on both sides and rank three.
+- [ ] @n6cov2 Higher-rank structural tests: use the 3/4 cross-block cap on pair-of-face mixing; test equal cosines with identity polar factors algebraically, no new numerical optimization. Stop at a sharp residual if the generic case does not reduce.
+- [ ] @n6cov2 Eight-frame lemma: exact pin-pair pilot with transverse weights 5/9 and 9/20 on the two opposite-face seams, δ=0. Prediction: simultaneous rigid permutations cannot hit all eight or an exact small union does. Exhaust the 576 relative placements and take a single exact compatibility CSP (one hit per frame); if negative, stop the rigid search and bank the centred star mechanism.
 - [ ] @n6cov2 Update `MINIMAL_FAILURES.md`, `REVIEW_REQUEST2.md` and status, replay checks/mutants, settle dispatch.
 
 - [x] @n6cov2 F4 union: exact 1,152 placements permuting the anchors; 4 preserve blocks and 4 swap blocks compatibly with the base. All four distinct compatible placements coexist (24 points). One common roll `(20,1,1,1)` gives squared margin <24/25 for all such unions by a compact two-profile-class argument (paper, pending review).
