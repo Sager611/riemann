@@ -1,13 +1,13 @@
-DONE
-2026-12-09 11:27 UTC — wave 2 assignment only; Open4 remains open.
+BLOCKED
+2026-12-09 13:20 UTC — wave 3. R2 ALL NO GAPS. Open4 unchanged.
 
-- [x] @xmid4 C narrowed: isolated baseline-rejected cube on the historical failed cap face, not the historical first leaf. Same cube passes averaged multipliers; exact residual `<−1/1024`.
-- [x] @xmid4 D certified: arbitrary cap membership in the canonical negative halfspace repairs all A/B fixtures at `T=9999/10000`. Take one negative endpoint from each edge of the far matching, independent of side scores.
-- [x] @xmid4 E certified: nine-point `c26` witness for every squared radius `[.345,.346]`, weights `>.21`, facets `>.14`. Same-side unit edge `BC` excludes `A` from cap; same-side unit `AD` forces the tip into cap at `z(D)>.375`. This bars every cap contained in `z≤.375`, even adaptive pointwise side-score changes `≤.002` in c26 units. No ties, no direction/shape grid.
-- [x] @xmid4 QA: `polar_check.py`, `patch_check.py`, `probe_patch.sh` exact/replay pass; strict mypy and Ruff clean for the new checker. Separately replayed 36 distances and all 8 polar cap candidates at `r=21609/62500`; reversed beacon and wrong unit graph rejected.
+Target fixed before computation: `T₀=9999/10000`, squared `r∈[17/50,71/200]`, four minimal contacts, weights `≥1/5`, facet distances `≥7/50`. Fixed least-index side ties.
 
-REQUEST: fresh orchestrator review of D–E in `REVIEW_REQUEST2.md`; confirm narrowed C scope. A/B review recorded NO GAPS. Files: `REVIEW_REQUEST.md`, `REVIEW_REQUEST2.md`, `polar_check.py`.
+- [x] @xmid4 Exact reductions: contract bipartite same-side components to one bit; classify all ≤5 active vertices and all three-rung matchings in K₄-free G. Checker reproduced 49,848 and 2,827 cases; cross-edge deletion controls pass, mypy strict and Ruff clean.
+- [x] @xmid4 Geometric restriction: common far-neighbour diameter `<.8` throughout, `<.48` at `.34`; separate exact constraint on differently labelled monochromatic chord midpoints. A uniform `T₀` on `[.305,T₀²/3]` follows for the stated small graph subclasses only.
+- [x] @xmid4 Falsification: fan, prism, same-side odd cycles, diamond-ear, shared guard and the analytic seam-odd-prism release no exact witness. Best new diamond-ear continuation c29 slack −.00295 (numerical). Widened C5 best −.00339. No point-pool or grid refinement.
+- [ ] @xmid4 Missing: geometry that excludes arbitrary contradictory implication components, or one exact admissible obstruction. Fixed threshold and starting band undecided; no Lean claim.
 
-NOGO suggestion: Canonical POLAR-FREECAP + continued `c26` sides fails on a fat `[.345,.346]` interval: a unit triangle plus a same-side unit tail forces positive cap membership beyond `3/8`. Not a barrier to unrestricted FREECAP, optional reversed halfspace or arbitrary side changes.
+REQUEST: review F/G and the seam construction in `REVIEW_REQUEST3.md` (small-core and geometric claims only); exact replay `cycle_core_check.py`.
 
-TREE suggestion: Polar non-threshold membership repairs A/B but fails E. Unrestricted FREECAP and either-sign HEMICAP parked (no certified result); the tested C5/C7, shared triangles and two-tail contradiction pilots gave negative slack. Reopen on a new contradictory implication motif or a geometric exclusion lemma. No change to the Open4 band or `FiniteMargin` obligation.
+TREE suggestion: FREECAP exact component quotient and four three-rung cores (separate/shared guards, diamond-ear, prism). Use common-neighbour cap and side-specific chord constraints before growing core size. No NOGO entry for unrestricted FREECAP; stop numerical expansion until a new mechanism.

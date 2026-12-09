@@ -1,28 +1,51 @@
 """Wave 2: adversarial tests of adaptive near-max labels."""
 
 from dataclasses import replace
-from fractions import Fraction as F
-from itertools import product
+from fractions import Fraction
+from itertools import combinations, product
 
-from check import ONE, V, ZERO, Case, Point, Q5, graph, q, require, rigid, verify_colouring
+from check import (
+    ONE,
+    Q5,
+    ZERO,
+    Case,
+    Point,
+    V,
+    check_rejection,
+    d2,
+    graph,
+    q,
+    require,
+    rigid,
+    verify_colouring,
+)
 
 DELTA = q(1, 16)
 EXTRA = 8
+INDEX = frozenset(range(8))
+TOP = frozenset((0, 1, 2, 3))
+BOTTOM = frozenset((0, 1, 4, 5))
+
+
+def layer(support: frozenset[int], sign: int) -> Point:
+    return Point(tuple(q(3 if j in support else -1, 8) for j in range(8)), q(sign, 4))
 
 
 def robust() -> Case:
-    a, b, gap = F(12, 25), F(29, 64), F(1, 14)
-    scale = 1 / (F(1, 4) + a * a + F(3, 2) * a * b + F(15, 16) * b * b)
-    h = F(1, 2) - scale / 4
+    f = Fraction
+    a, b, gap = f(12, 25), f(29, 64), f(1, 14)
+    scale = 1 / (f(1, 4) + a * a + f(3, 2) * a * b + f(15, 16) * b * b)
+    h = f(1, 2) - scale / 4
 
-    def point(support: frozenset[int], contrast: F, height: F) -> Point:
-        mu = tuple(Q5(F(1, 8) + contrast * (int(i in support) - F(len(support), 8))
-                      + gap * (int(i == 0) - F(1, 8))) for i in range(8))
+    def point(support: frozenset[int], contrast: Fraction, height: Fraction) -> Point:
+        mu = tuple(Q5(f(1, 8) + contrast * (int(i in support) - f(len(support), 8))
+                      + gap * (int(i == 0) - f(1, 8))) for i in range(8))
         return Point(mu, Q5(height))
 
     x = point(frozenset((0, 1, 2, 3)), scale * a, h)
     y = point(frozenset((0, 4, 5, 6, 7)), scale * b, -h)
-    return replace(rigid(), name="robust", points=(*V, x, y, *rigid().points[10:]))
+    base = rigid()
+    return replace(base, name="robust", points=(*V, x, y, *base.points[10:]))
 
 
 def labels(p: Point, delta: Q5 = DELTA) -> tuple[int, ...]:
@@ -62,14 +85,68 @@ def test_robust(case: Case, edges: list[tuple[int, int]]) -> None:
     print("robust: both lists singleton; adjusted labels + arbitrary ninth SAT")
 
 
+def gates() -> Case:
+    def gate(j: int, partition: frozenset[int], sign: int) -> Point:
+        support = partition if j in partition else INDEX - partition
+        return Point(tuple(q(103, 335) if k == j else q(-6, 67) if k in support else q(161, 670)
+                           for k in range(8)), q(26 * sign, 67))
+
+    top = (layer(TOP, 1), layer(INDEX - TOP, 1))
+    bottom = (layer(BOTTOM, -1), layer(INDEX - BOTTOM, -1))
+    negative = tuple(gate(j, TOP, -1) for j in range(8))
+    positive = tuple(gate(j, BOTTOM, 1) for j in range(8))
+    return Case("gates", (*V, *top, *bottom, *negative, *positive), ONE, False)
+
+
+def test_gates() -> None:
+    case = gates()
+    edges = set(graph(case))
+    require({(8, 9), (10, 11)} <= edges, "layer unit pair missing")
+    for layer_start, gate_start, support in ((8, 12, TOP), (10, 20, BOTTOM)):
+        require(labels(case.points[layer_start]) == tuple(sorted(support)), "bad layer lists")
+        require(labels(case.points[layer_start + 1]) == tuple(sorted(INDEX - support)), "bad complement lists")
+        for j in range(8):
+            row = layer_start + int(j not in support)
+            require((row, gate_start + j) in edges and labels(case.points[gate_start + j]) == (j,), "bad gate")
+    require(all(p.u == q(-26, 67) for p in case.points[12:20])
+            and all(p.u == q(26, 67) for p in case.points[20:]), "wrong gate levels")
+    require(min(case.points[12].mu) == min(case.points[20].mu) == q(-6, 67), "wrong outward minimum")
+    worst = max(d2(case, p, z) for p, z in combinations(case.points[12:], 2))
+    require(worst == q(438838, 448900), "wrong gate distance bound")
+    free = (*range(8), 0, 4, 0, 2, *((EXTRA,) * 16))
+    verify_colouring(case, free, 9)
+    bad = replace(case.points[12], u=q(-2, 5))
+    malformed = replace(case, points=(*case.points[:12], bad, *case.points[13:]))
+    check_rejection(malformed, None, "bad distance² (8, 12)")
+    print(f"gates: {len(case.points)} points, {len(edges)} unit pairs; ninth must span ≥52/67; unrestricted SAT")
+
+
+def test_repair() -> None:
+    tail = (layer(TOP, 1), layer(INDEX - TOP, 1))
+    y = Point(tuple(q(1, 2) if j in (0, 4) else ZERO for j in range(8)), q(-1, 2))
+    z = Point(tuple(q(9999, 10000) * a + q(1, 10000) * v for a, v in zip(y.mu, V[0].mu, strict=True)),
+              y.u * q(9999, 10000))
+    case = Case("repair", (*V, *tail, y, z), ONE, False)
+    edges = set(graph(case))
+    require({(8, 9), (8, 10), (9, 10)} <= edges, "no repair triangle")
+    require(z.mu[0] > max(z.mu[1:]) and d2(case, y, z) < q(1, 1000**2), "no strictly non-nearest patch point")
+    verify_colouring(case, (*range(8), 0, 8, 4, 4), 9)
+    print("repair: outward complementary tail and lower endpoint triangle; non-nearest patch works")
+
+
 def main() -> None:
     for case in (rigid(), robust()):
         edges = graph(case)
         result = tail_colouring(case, edges)
-        print(f"{case.name}: {len(case.points)} points, {len(edges)} unit pairs; tail + near-max {'SAT' if result else 'UNSAT'}")
+        verdict = "SAT" if result is not None else "UNSAT"
+        print(f"{case.name}: {len(case.points)} points, {len(edges)} unit pairs; tail + near-max {verdict}")
         if case.name == "robust":
             require(result is None, "tail obstruction failed")
             test_robust(case, edges)
+        else:
+            require(result is not None, "old rigid example should admit the repair")
+    test_gates()
+    test_repair()
 
 
 if __name__ == "__main__":

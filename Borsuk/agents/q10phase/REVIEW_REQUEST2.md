@@ -40,6 +40,20 @@ The projection supports at ±c both equal √3/2. Norms are ≤1, all contacts a
 
 Take the convex hull for the strict-margin obstruction: all balls and diameter bounds persist by convexity. For each T<1, strict pairs above T√3 persist on open neighborhoods in the compact family of both signed axes and all azimuths/phases; finitely many suffice. Include contacts. This finite witness is only for the restricted axis family. Tilt the axis to u at phase zero: p₊p₋ have opposite nonzero lateral projections; projections of p₋ and y₊ (respectively p₊ and y₋) differ by more than 120°, since the extra lateral component has size ≤r sin 60°<s, so the angle is at least 135°. No common bottom cell, §1 handles top cells, and contacts uniquely win their A labels. No additional unit pairs arise in the finite convex hull: equality in the strictly convex squared norm of a convex combination of differences of generators forces all positively weighted differences equal, hence each endpoint is a generator.
 
-## 4. Uniform bridge for the remaining problem
+## 4. Exact good frame for the non-invariant Veronese body
+
+Use normalized points `x(v)=√(3/2)(vvᵀ−I/3)` in trace-free symmetric 3×3 matrices, |v|=1. Norms are 1 and squared distances `3(1−(v·v′)²)`; the coordinate axes give the specified contacts. W is diagonal, Π off-diagonal in orthonormal coordinates `b_i=√3 v_j v_k` for {i,j,k}={1,2,3}; `L(w)=(3 max v_i²−1)/2`. Choose `c=(1,1,1)/√3` and `f_i=(2e_i−e_j−e_k)/√6` in Π. Bottom label i maximizes the pair product `v_j v_k`. Its remaining inequality is
+
+`L(w)+(1−√2)v_j v_k+(1+1/√2)v_i(v_j+v_k)≤2/5`.
+
+Suppose an orthogonal pair shares closed B_i. Its two products `v_jv_k`, `v'_jv'_k` are maximal, hence nonnegative, so choose projective representatives with both j,k coordinates nonnegative. If their i-coordinate product vanishes, the j,k supports are disjoint. The endpoint with i-coordinate zero must then be a contact unless both j,k coordinates are nonzero, in which case the other is a contact. Contacts strictly win top labels. Otherwise i-coordinates have opposite signs. Write the positive-i endpoint as `(a,b,d)` in the (i,j,k) order with b≥d by symmetry. Its max-product condition implies `b≥d≥a>0`; write `p=a/d≤1`, `q=b/d≥1`. After dividing the bottom inequality by d² it reads
+
+`(3/5)q²−(9/10)p²−9/10+(1−√2)q+(1+1/√2)p(q+1)≤0`.
+
+The left side is increasing separately on `q≥1,0≤p≤1` (differentiate; use `√2<3/2`). At `q=1,p=1/4` it is `183/160−3√2/4>0`. So `p<1/4`.
+
+Write the second endpoint `(-α,β,γ)`. Orthogonality gives `aα=bβ+dγ`, so `β+γ≤pα<α/4`, `βγ≤α²/64`, and `α²≥16/17`. Its bottom left side is ≥ `(3α²−1)/2−(√2−1)α²/64−(1+1/√2)α²/4 > (135/128)α²−1/2 ≥ 67/136>2/5`, using `√2−1<1/2` and `1+1/√2<7/4`. Contradiction. Hence B is safe and §1 handles A. Compactness gives a strict margin for the surface and its convex hull (no new unit pairs by the strict-convexity argument in §3, with finite convex combinations). This rules out this natural non-invariant body as an all-frame witness; it is not a general selection argument.
+
+## 5. Uniform bridge for the remaining problem
 
 For general compact X, it now suffices to choose a frame with max Q_j<0. If one such frame exists for every admissible compact X, the strict margin is uniform: the nonempty compact subsets of the closed ball containing the contacts and respecting the diameter bound form a compact Hausdorff family. For each X and its good frame pick T_X<1 above the maximum class diameter in original units (including the top bound). In a Hausdorff neighborhood the same frame has class diameters <T_X, by compactness of pairs and closedness of the cell tests. A finite subcover gives one strict T=max T_X. Conversely, a universal obstruction with strict witnesses at each frame/phase transfers to finite sets per T by the same finite-subcover argument as §3. Neither premise is established here.

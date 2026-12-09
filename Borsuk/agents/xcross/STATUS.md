@@ -1,11 +1,12 @@
 DONE
-2026-12-09 11:20 UTC — Open3 / PLE(1/4,0.999), wave 2. Strengthened split refuted; ordinary V2, PLE and Open3 remain open.
+2026-12-09 13:19 UTC — wave 3, actual frozen-exterior lists. No full PLE proof or actual-list falsifier.
 
-- [x] @xcross Exact 21-point set at r=1/3. In each of three phases, a same-owner/short alternating wire forbids both shallow roots taking own colours. All roots in distinct phases are far; one shared root per phase leaves a shallow triangle. No own-colour short cover hits even all originally shallow odd cycles.
-- [x] @xcross Actual frozen lists rescue full short coverage. Ordinary V2 also succeeds if short coverage is dropped. Both explicit colourings checked on all 57 far patch pairs.
-- [x] @xcross `wire.py` exact under `-O` (peak 36 MB), Ruff ALL green; owner-tie, uncovered-edge and forbidden-colour mutations rejected. No child, commit or push.
+- [x] @xcross Uniform single owner: all far pairs below 120° fall into three geometric types; each has at most three start clusters. Their rotation windows total ≤118.8° per period 120°, giving a 3-colouring of any owner cell at T=.999 on the whole row. Exact constant checks, analytic proof submitted.
+- [x] @xcross One-edge repair from actual lists then covers every ordinary 4-critical patch graph. A genuine actual-list obstruction is not a bare 4-critical graph; successful local repairs may fail to amalgamate. |u|≤1/25 guarantees full lists.
+- [x] @xcross Exact 18-point set at r=1/3: five same-owner patch points have actual list {0,3,4} and induce C₅. Three colours necessary, sufficient; rigidity alone does not give bipartiteness.
+- [x] @xcross `owner.py` passed exact replay under `-O`, peak 37 MB; Ruff ALL green; lost exterior deletion / false cross-angle mutations rejected. No children, commit or push.
 
-REQUEST: Fresh review of `Borsuk/agents/xcross/REVIEW_REQUEST2.md`, certified coordinates and both repairs. Wave 1 reviewed ALL NO GAPS in `review/R1_2026-12-09.md`; compact margin ≤T.
+REQUEST: Fresh review of `Borsuk/agents/xcross/REVIEW_REQUEST3.md`. Earlier scope in R1/R2 (both ALL NO GAPS); compact margin ≤T.
 
-NOGO: Own-colour coverage of every short edge + odd-cycle hitting — false at T=.999, r=1/3 (21 exact points). Does not bar V2 or short coverage with actual contact lists.
-TREE: P17* — avoid blanket short coverage under owner-only lists. Actual extra colours or shared opposite colours on some shorts may rescue; uniform extension open.
+TREE: P17* — uniform owner-cell fan + one-edge repair covers ordinary 4-critical graphs at fixed T; multicore compatibility remains open.
+NOGO: Actual same-owner three-list graph need not be bipartite (18 exact points, induced pentagon); not a PLE failure.

@@ -1,0 +1,5 @@
+# Wave 3 working notes
+
+Falsification targets: actual singleton-owner patch graph bipartite (regular-pentagon gadget), and a bare 4-critical actual-list obstruction (repair any edge permitting distinct contact colours). No pool or rotation samples.
+
+Uniform candidate for one owner: every bad b-edge (<120°) nearly saturates the W-cell/ball bound. All bad endpoints lie in s≥.3284, |u|<.32; W lengths within .064. Partition bad edges into low (one |u|<.098; both <.162) and two high types (order by W angle agrees/disagrees with the oriented b-edge). In each type, any start/end cross b-angle <131° by diameter: low by radial depths; high by opposite W sides and a separately concave two-radius bound. Starts in each type therefore split into ≤3 clusters of width ≤12.1°; each cluster blocks ≤13.2° of the 120° rotation period. Total ≤118.8°. Exact replay passed. This gives 3-colouring of every owner cell, independent of point count; with one-edge repair it kills all bare ordinary 4-critical actual-list obstructions, not multi-core ones. Derivation: REVIEW_REQUEST3.md.

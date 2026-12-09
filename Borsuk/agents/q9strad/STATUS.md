@@ -1,11 +1,14 @@
-WORKING
-2026-12-09 11:22 UTC — Wave 2, residual Q9. Wave 1 review: all seven items NO GAPS (`review/R1_2026-12-09.md`).
+DONE
+2026-12-09 13:22 UTC — R2 item 6 scope corrected; unrestricted Q9 open.
 
-- [x] @q9strad define adaptive 1/16-near-max lists: vertex labels with μⱼ≥max μ−1/16; arbitrary choices within each list. Test both horizontal-tail and unrestricted ninth classes.
-- [x] @q9strad exact pilot: original rigid SAT with lists; strengthened rational example blocks all oriented horizontal tails even gap 1/14 (tested Δ=1/16). Arbitrary ninth still SAT (`check2.py`).
-- [x] @q9strad P3 singleton promotion pilot (no expansion): 1,136 screened vertices, 120 unit edges, 8 forced pairs; no contradictory implication paths. Not an exact proof for the full lists; pivot away from P3.
-- [ ] @q9strad targeted C₅ motif pilot: seek five unit-cycle edges with one common singleton prism label (1/16 gap) and all ten distances ≤1. Such an exact cycle would block an arbitrary ninth class. One six-start run ≤45 s; stop without a strict-feasible proposal. No extrapolation from a numerical negative.
-- [ ] @q9strad submit `REVIEW_REQUEST2.md`; distinguish family obstruction from general non-colourability.
+- **Reviewed (R2):** arbitrary outward tails at s≥1/4 now allowed if below-cut ℓ≥−1/32 and (1/4−s)²+5(−ℓ)₊≤9/16. Tail unit pairs are exactly complementary four-support points; moving one near each pair and giving its lower conflicts non-nearest vertex labels gives a uniform compact nine-cover. The exact 12-point repair example escapes wave 1 in both orientations.
+- **Certified blocker:** rational 28-point residual set (62 unit pairs). With arbitrary adaptive labels of barycentric deficit Δ<9/134, the ninth class must span ≥52/67: neither one side nor any slab of width 3/4 works. Span 52/67 is attained; at Δ=9/134 the witness needs only eight colours. Separate 16-point rational witness blocks all horizontal cuts even with Δ=1/16, unlike the original rigid set.
+- `REVIEW_REQUEST2.md`: statements, proofs, scope. `check2.py`: exact replay, mutation rejected, strict mypy/Ruff pass. P3 singleton and six-start C₅ pilots had no proposal; neither excludes the unrestricted lists.
+
+R2: items 1–5 no gaps; item 6 corrected to Δ<9/134. No Lean settlement claim.
+
+- TREE: Q9 — no tail restriction under the new tapered base allowance; common-radius non-nearest repair, full straddling still open.
+- NOGO: any Δ<9/134 near-max rule with one-sided ninth or ninth height span ≤3/4 fails; reopen with free colour on both sides or larger departures from the nearest label.
 
 ## Wave 1
 
@@ -16,8 +19,8 @@ WORKING
 - TREE: Q9 — expanded-prism two-sided class discharged (reviewed); squared part diameters ≤1783/1792; residual has an outward point in every eligible orientation.
 - NOGO: fold and horizontal-height-cut + eight frozen prisms fail on an admissible 16-point rational K₈ set; not a counterexample to nine-colouring. Reopen with set-dependent non-nearest labels, not a different global cut height.
 
-Replay from repo root:
+Replay wave 2 from repo root:
 ```sh
 env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1 \
-  bash .scratch/memcap.sh 290 30 uv run --no-project --with numpy python -B -O Borsuk/agents/q9strad/check.py
+  bash .scratch/memcap.sh 290 30 uv run --no-project --with numpy python -B -O Borsuk/agents/q9strad/check2.py
 ```

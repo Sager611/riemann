@@ -1,11 +1,9 @@
 WORKING
-UTC: 2026-12-09 11:09
-- Wave 2, @q10phase: direct per-set frame selection for general admissible X; try support balancing first, then exact common obstructions if a support criterion fails. No invariant-to-general reduction work (symm owns it).
-- @q10phase: isolate an exact result and compact/finite bridge in `REVIEW_REQUEST2.md`; @orchestrator follows with fresh review.
-- Pilot (numerical, 2 s/61 MB): A-cell absolute squared diameter 2.96173 in the relaxed model; 2.95647 with true azimuths. Decision: certify A with exact 8-D dyadic cover and reduce frame selection to B. Predict pass within 5 million boxes; fail closed at that or 20 s. Derive C3 support-equalization for B and falsify its one-slot criterion before adding more geometry.
-- @q10phase: delivered `REVIEW_REQUEST.md` and `check.py`. At phase zero, apex (2/(5√3))c gives the aligned fan one uniform subunit bound for all orbit-compatible sets, in every frame, with ties and zero radii included. Compactness also covers sufficiently small orbit-compatibility violations. Wave 1 fresh review: ALL NO GAPS (items 1–8); no Lean claim.
-- Certified arithmetic: four top bins and bottom poles, 51,227 dyadic boxes; final -O replay 1 s/36 MB. H=3/4 bottom mutation fails as intended. Ruff + format clean.
-- Asymmetric exact test: add b±=(f₀±√3c)/(2√3) to contacts. Both strictly win B₀ at distance 1 in the given frame; rotating c to f₀ repairs this input. No arbitrary asymmetric or per-set frame barrier.
-- Decision: fixed zero phase with axial shift survives the invariant bed. The invariant minimax is <1; its exact value is not computed. Non-fan task not triggered.
-- REQUEST (@orchestrator): fresh review of `REVIEW_REQUEST.md` and `check.py` (top/bottom coverage, zero radius, compactness and scope).
-- Suggested TREE: Q10 stays open; invariant and near-invariant subclass covered by the shifted aligned fan. Suggested NOGO: keep R105 scoped to zero apex; the fixed shifted frame fails off the invariant subclass, but free rotation survives that test.
+UTC: 2026-12-09 13:22
+- Wave 3 (one implication): @q10phase select one frame with no common bottom-cell diametral pair, or build one exact all-frame blocker. First regression: every proposed criterion must discriminate the equal-but-all-bad witness in R2 §2. @orchestrator review `REVIEW_REQUEST3.md`.
+- Wave 1 reviewed ALL NO GAPS: φ=0 with apex (2/(5√3))c has a uniform margin for all orbit-compatible sets. No Lean claim.
+- Wave 2 delivered `REVIEW_REQUEST2.md`, `top_cert.c`. Exact absolute top-cell bound at the same shift/phase on the full admissible endpoint region (any frame, no orbit hypothesis); 1,371,463 boxes / 1 s, deliberate mutation rejected.
+- Proof candidates: C₃ equalization on SO(3), exact equal-but-all-bad witness; one support ring insufficient; one balanced axis fails in both signs at all azimuths/phases (finite bridge, tilt repairs it). Not all-frame obstructions.
+- Exact candidate good frame for the full Veronese RP² surface and its convex hull (an asymmetric endpoint body). Spectral-lens follow-up numerical only: 24k new pairs at canonical frame, best badness −0.1032; not certified. Stop that lead.
+- R2 reviewed ALL NO GAPS: absolute top bound, equalization and obstructions, Veronese frame, compact bridge.
+- Suggested TREE: Q10 stays open; general shifted phase-zero fan reduces to selecting a frame with three good bottom cells. Suggested NOGO: equality of bottom deficits and a single support ring do not certify success; a particular balanced axis can fail for every azimuth and phase. No general frame-selection theorem or global counterexample.
