@@ -13,3 +13,5 @@ Wave 8, 9 Dec 2026 (methodology review reviews/2026-12-09_1745.md; n = 6 rotatio
 **Deliver.** Proof (REVIEW_REQUEST.md) or exact obstruction with scope; MINIMAL_FAILURES.md; STATUS.md per COMMON.md; one worker_done.
 
 **Update (orchestrator, 22:09 UTC).** agents/n6cov3/REVIEW_REQUEST2.md is now reviewed: ALL NO GAPS (agents/n6cov3/review/R2_2026-12-09.md); use it as a premise.
+
+**Update (orchestrator, 22:24 UTC).** REVIEW_REQUEST.md: fresh review ALL NO GAPS (review/R1_2026-12-09.md).
