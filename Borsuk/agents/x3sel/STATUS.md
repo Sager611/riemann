@@ -25,6 +25,8 @@ Dispatch 3:
 - [x] @x3sel Ten F6/F7 unions tested: five pass exact admissibility with all 12 intended edges, 18–310 valid masks; one kills all pure common axes but not the adaptive selector.
 - [x] @x3sel Numerical K₂,₃ screen: 12 starts, best feasible squared far edge ≈.9263, not an exclusion.
 - [x] @x3sel Tied-ray quotient K₂,₃ screen: best feasible squared edge again ≈.9263, no exact exclusion.
-- [ ] @x3sel Isolate the all-equilateral-bearing triple case: try to refute the abstract two-transversal lemma for three parts of size 3 and no far triangle or K₂,₃. Prediction: there is a small abstract blocker; if SAT, extract its critical cross edges; if UNSAT, prove/exhaust only this finite lemma. No search expansion.
+- [x] @x3sel Abstract three-wide blocker found: two vertices in owner A are respectively universal to B and C (disjoint 3-leaf stars); both must take C_A. No far triangle or cross K₂,₃.
+- [ ] @x3sel Last geometry falsifier: realize those two stars with distinct wide equilateral-bearing leaves, allowing asymmetric contact gaps and x-centre b-span ≥120°. Prediction: one universal star is realizable but both opposite-owner targets cannot fit the same centre owner. Run the same 12-start budget; only round if strict feasible.
+- [ ] @x3sel Prove upper-band >83° bound by near-equilateral transport, then use phase packing for hard owners and a forced-triangle test for soft triples.
 - [ ] @x3sel Prove or falsify the three-per-owner extension; fork-family lemma: shared leaf reserve works except exact centre/leaf coincidences, which can be repaired via reserve-order changes.
 - [ ] @x3sel Review packet, mutation replay, final Orca report.

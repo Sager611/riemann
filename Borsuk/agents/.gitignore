@@ -12,3 +12,4 @@ __pycache__/
 aws/bandB/
 aws/certB/
 aws/treesB2/
+*.bin
