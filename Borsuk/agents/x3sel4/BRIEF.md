@@ -11,3 +11,5 @@ Wave 8, 9 Dec 2026 (methodology review reviews/2026-12-09_1745.md, rank 1). Orca
 **First falsification test.** Realize (a) geometrically by an exact admissible lower-band input, or prove it cannot be realized. If realized, test every adaptive choice on that same input (a blocker must defeat all choices; otherwise name the saving switch). If excluded, combine with the reviewed results to state and prove the full ≤ 3-per-owner selector on the whole row, then (b).
 
 **Deliver.** Proof (REVIEW_REQUEST.md) or exact obstruction with scope; MINIMAL_FAILURES.md; STATUS.md per COMMON.md; one worker_done.
+
+**Update (orchestrator, 22:16 UTC).** REVIEW_REQUEST.md and REVIEW_REQUEST2.md: fresh review ALL NO GAPS (review/R1_2026-12-09.md).
