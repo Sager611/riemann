@@ -23,20 +23,26 @@ def _obj(v: F) -> float:
     return -float(v[-1])
 
 
-def _run(*, split: bool) -> None:
+def _run(*, split: bool, stars: bool) -> None:
     m = 3 if split else 2
-    n = m + 3
+    owner_ids = (0, 0, 1, 1, 1, 2, 2, 2) if stars else (0,)*m + (1,)*3
+    n = len(owner_ids)
     ij = tuple(np.array(v, dtype=int) for v in zip(*combinations(range(n+3), 2), strict=True))
-    own = np.array((0,)*m + (1,)*3)
-    oth = np.array(((1, 2),)*m + ((0, 2),)*3)
-    joins = ((0,m), (0,m+1), (0,m+2), (1,m), (2,m+1), (2,m+2)) if split else (
-        (0,m), (0,m+1), (0,m+2), (1,m), (1,m+1), (1,m+2),
-    )
+    own = np.array(owner_ids)
+    oth = np.array(tuple(tuple(j for j in range(3) if j != k) for k in owner_ids))
+    if stars:
+        joins = ((0,2), (0,3), (0,4), (1,5), (1,6), (1,7))
+    elif split:
+        joins = ((0,m), (0,m+1), (0,m+2), (1,m), (2,m+1), (2,m+2))
+    else:
+        joins = ((0,m), (0,m+1), (0,m+2), (1,m), (1,m+1), (1,m+2))
     ex, ey = zip(*joins, strict=True)
 
     def con(v: F) -> F:
         a, sep, r, g, h, bound = v[-6:]
         bearings = (a-sep,) + (a+sep,)*(m-1) + (0, D0, 2*D0)
+        if stars:
+            bearings += (v[3*n], v[3*n]+D0, v[3*n]+2*D0)
         w = v[:2*n].reshape((n, 2))
         b = v[2*n:3*n, None] * _circle(np.array(bearings))
         c = np.sqrt(r) * _circle(np.array((0, g, h)))
@@ -54,10 +60,13 @@ def _run(*, split: bool) -> None:
     limits = ((-0.58, 0.58),)*(2*n) + ((0.250001, 0.575),)*n + (
         (-pi, pi), (pi/3, pi/2), (0.3042, 1/3), (1.5, 2.6), (3.7, 4.75), (0, 1),
     )
+    if stars:
+        limits = (*limits[:-6], (-pi, pi), *limits[-6:])
     best = 0.0
     for i in range(STARTS):
-        w = _circle(np.array((0,)*m + (D0,)*3) + rand.normal(0, .4, n))
-        v = np.concatenate(((.40*w).flatten(), rand.uniform(.27, .36, n),
+        w = _circle(D0*np.array(owner_ids) + rand.normal(0, .4, n))
+        extra = (rand.uniform(-pi, pi),) if stars else ()
+        v = np.concatenate(((.40*w).flatten(), rand.uniform(.27, .36, n), extra,
                             (2*pi*i/STARTS-pi, pi/3, .31, D0, 2*D0, .8)))
         res = minimize(_obj, v, constraints=({"type": "ineq", "fun": con},),
                        bounds=limits, method="SLSQP", options={"maxiter": 180, "ftol": 1e-9})
@@ -66,10 +75,13 @@ def _run(*, split: bool) -> None:
         if best > .99801:
             stdout.write(f"Numerical candidate: {tuple(float(x) for x in res.x)}\n")
             break
-    stdout.write(f"{split=}: best feasible screened d²={best:.10f}; target 0.998001\n")
+    stdout.write(f"{split=}, {stars=}: screened d²={best:.10f}; target 0.998001\n")
 
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--split", action="store_true", help="test one tied ray")
-    _run(split=parser.parse_args().split)
+    cases = parser.add_mutually_exclusive_group()
+    cases.add_argument("--split", action="store_true", help="test one tied ray")
+    cases.add_argument("--stars", action="store_true", help="test opposite-owner stars")
+    args = parser.parse_args()
+    _run(split=args.split, stars=args.stars)
