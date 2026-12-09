@@ -1,5 +1,6 @@
-WORKING
-UTC: 2026-12-09 17:49:35
-- [ ] @self Falsify first: exact fourth-vertex upper control at the C15* pole/crown geometry; exact lower equilateral F10 boundary if needed. A full miss must exhaust all independent fans/orders/halves on the same admissible set. Stop this pilot at the first adaptive repair or full failure.
-- [ ] @self Extract a geometric selector switch or one precise missing lemma; review packet + failure log.
-- [ ] @self Update STATUS and report via worker_done.
+DONE
+UTC: 2026-12-09 17:59:01
+- [x] @self Exact first test: (4,3,3) upper endpoint; all 72 reserve-compatible masks repair without loans. Switch: contact one pole of the far triangle. Full lists, all-pattern replay and failing restricted mutation in `crown.py`; `MINIMAL_FAILURES.md`.
+- [x] @self Theorem, pending fresh review (`REVIEW_REQUEST.md`): a direction-dense thick transverse fibre in the third owner has arbitrary multiplicity. Actual diameter witnesses give narrow forbidden bearing arcs, so the exact gap test gives a pure third fan. Full row with two ≤2 first owners; upper band with two ≤3 first owners under denser coverage; also applicable to arbitrary first multiplicities with narrow compatible reserve spans. Compact bridge explicit; exact arithmetic, `-O` replay, strict Ruff passed.
+- [x] @self Report. REQUEST: fresh review of fibre-angle proof, upper corollary and compact bridge. Suggested TREE: a quantitative pure completion for the thick-fibre case, not a whole-row closure; no NOGO change.
+- Open: outside the fibre, select a compatible first pair with a legal third reserve window surviving the true loan tests; lower exact-equilateral owners outside this case remain open.

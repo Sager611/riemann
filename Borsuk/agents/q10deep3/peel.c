@@ -73,6 +73,13 @@ int main(int argc, char **argv) {
     require(slack >= 1, "all nontips eligible before peeling");
     printf("Residual: %d; list sizes 3,4,5,6: %d,%d,%d,%d; nontip minimum list-degree=%d\n",
            live, hist[3], hist[4], hist[5], hist[6], slack);
+    for (int k = 0; k < 3; ++k) {
+        printf("Fixed A%d:", k);
+        for (int i = 0; i < SZ; ++i) if (F[i] == k) printf(" %d", i);
+        printf("; deletes A%d at:", k);
+        for (int i = 0; i < SZ; ++i) if (active[i] && !(allowed[i] & (1u << k))) printf(" %d", i);
+        putchar('\n');
+    }
     for (int i = 0; i < SZ; ++i) if (active[i] && i != 4) order[count++] = i;
     order[count++] = 4;
     require(count == live, "order covers residual");
