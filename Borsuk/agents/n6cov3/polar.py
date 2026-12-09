@@ -84,15 +84,21 @@ def generate() -> None:
 
     from scipy.optimize import OptimizeWarning, linprog  # type: ignore[import-untyped]
 
-    filterwarnings("ignore", message="Unrecognized options detected", category=OptimizeWarning)
+    filterwarnings(
+        "ignore", message="Unrecognized options detected", category=OptimizeWarning
+    )
     rows, norm, targets = forms(False)
     lines: list[str] = []
     for k, target in enumerate(targets):
         res: LPResult = linprog(
             mul(-1, target),
             A_ub=[[-a / D for a in r] for r in rows],
-            b_ub=[0] * len(rows), A_eq=[norm], b_eq=[1],
-            bounds=[(None, None)] * N, method="highs", options={"threads": 1},
+            b_ub=[0] * len(rows),
+            A_eq=[norm],
+            b_eq=[1],
+            bounds=[(None, None)] * N,
+            method="highs",
+            options={"threads": 1},
         )
         require(res.success, f"LP failed at {k}")
         beta = round(-K * float(res.eqlin.marginals[0]))
@@ -108,13 +114,21 @@ def replay(mutate: bool) -> None:
     require(len(targets) == 56 and len(rows) == 60, "LP coverage")
     for k, target in enumerate(targets):
         index, beta, *y = map(int, next(lines).split())
-        require(index == k and valid(rows, norm, target, beta, tuple(y)), f"invalid polar witness {k}")
+        require(
+            index == k and valid(rows, norm, target, beta, tuple(y)),
+            f"invalid polar witness {k}",
+        )
     require(next(lines, None) is None, "trailing certificate data")
-    print("exact: 56 signed row bounds; polar cross L1 <= 73/24 times total diagonal loss")
+    print(
+        "exact: 56 signed row bounds; polar cross L1 <= 73/24 times total diagonal loss"
+    )
 
 
 def main() -> None:
-    require(argv[1:] in ([], ["--generate"], ["--mutate"]), "usage: polar.py [--generate|--mutate]")
+    require(
+        argv[1:] in ([], ["--generate"], ["--mutate"]),
+        "usage: polar.py [--generate|--mutate]",
+    )
     if argv[1:] == ["--generate"]:
         generate()
     replay(argv[1:] == ["--mutate"])
