@@ -6,7 +6,7 @@ from itertools import combinations, permutations, product
 from math import factorial
 from sys import stdout
 
-from chain_check import L, O, Q, T2, TWO, I
+from chain_check import T2, TWO, I, L, O, Q
 
 type Edge = tuple[int, int]
 BEARINGS = ((0, 120, 240), (58, 178, 298), (5, 135, 202))

@@ -213,7 +213,10 @@ def _run(threshold: I, limit: int) -> None:
         if mid in (lo, hi):
             msg = f"undecided singleton: {tuple((a.lo/S, a.hi/S) for a in box)}"
             raise ValueError(msg)
-        stack.extend(((*box[:k], I(mid, hi), *box[k+1:]), (*box[:k], I(lo, mid), *box[k+1:])))
+        stack.extend((
+            (*box[:k], I(mid, hi), *box[k+1:]),
+            (*box[:k], I(lo, mid), *box[k+1:]),
+        ))
     stdout.write(f"Chain: all {boxes} exact dyadic boxes excluded.\n")
 
 

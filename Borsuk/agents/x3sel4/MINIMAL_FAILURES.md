@@ -1,0 +1,18 @@
+# Minimal failures — x3sel4
+
+No admissible failed extension found. The inherited two-\(K_{2,2}\) core has no coordinates: [chain exclusion](REVIEW_REQUEST.md#2-three-edge-chain-exclusion) contradicts its A–B cap before lists are formed. There is no actual deletion/recolouring to record for that core.
+
+## Mixed abstract core (not geometry)
+
+Index rays 0–2 in A, 3–5 in B, 6–8 in C. Exact transverse directions are \((\cos(\pi d/180),\sin(\pi d/180))\) for degree rows `(0,120,240);(58,178,298);(5,135,202)`. Exact required edges: `08 18 27 36 37 38 46 56 57 58`. W coordinates, depths and actual exterior deletions are **not** provided; use full hypothetical lists. 6 must use contact (far to all three B rays); 7 and 8 cannot share its 120° sector. They can only go to B₁'s reserve, but every A ray is far to at least one of them. This blocks all 432 half-open fan tuples, not unrestricted five-colouring.
+
+The obstruction is edge- and vertex-minimal in this graph/fan model. `mixed_check.py` gives a permitted recolouring after **each** edge deletion, with fixed ray indices; e.g. delete `36` → `(0,3,4,3,1,4,3,2,2)`, or delete `27` → `(0,3,4,1,4,3,2,4,4)`. Every vertex meets an edge, so its deletion inherits that edge's repair. The sole ≤60° far edge is `36` at 53°; it obeys the aligned-pair and chain bans. No triangle or ≤arccos(−1/11) cross-owner star. The saturated pair-angle tests alone allow squared radius 31/100 and contact gaps 127.5°, 109.5°, 123° (A–B, B–C, C–A); the exact checker verifies both nonvacuous comparisons. Those scalar allowances are not a lift.
+
+## Earlier abstract controls, excluded
+
+Same numbering, no W coordinates/depths/deletions. For two C rays use 6,7. Both edge-minimal abstract pilot graphs failed even with full lists; the new star bound already excludes them geometrically.
+
+| Degree rows | Far edges | Impossible star | Example permitted edge-deletion fan |
+|---|---|---|---|
+| `(0,120,240); (50,170,290); (100,316)` | `04 05 17 27 36 37 46 56` | 7 to 2 and 3 (76°,94°) | delete `36` → `(0,3,4,3,1,4,3,2)` |
+| `(0,120,240); (42,162,282); (118,309,330)` | `05 17 27 36 37 46 47 56` | 7 to 2 and 3 (69°,93°) | delete `36` → `(0,3,4,3,1,4,3,2,2)` |
