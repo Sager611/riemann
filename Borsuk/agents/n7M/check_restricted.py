@@ -64,9 +64,11 @@ def outside_ball(g: list[list[Q]], face: tuple[int, ...]) -> bool:
             a = [[g[y][z] - g[y][x] - g[x][z] + g[x][x] for z in rest] for y in rest]
             b = [g[x][x] - g[x][y] for y in rest]
             s = solve(a, b.copy())
-            if s is not None and sum(s) <= 1 and all(t >= 0 for t in s):
-                if g[x][x] - sum(t * r for t, r in zip(b, s, strict=True)) <= C * C:
-                    return False
+            if (
+                s is not None and sum(s) <= 1 and all(t >= 0 for t in s)
+                and g[x][x] - sum(t * r for t, r in zip(b, s, strict=True)) <= C * C
+            ):
+                return False
     return True
 
 
@@ -76,7 +78,7 @@ def check_caps(data: list[tuple[Ray, int]]) -> None:
     omit = [m for _, m in data]
     lower = [Q(isqrt(dot(r, r) * SCALE**2), SCALE) for r in rays]
     g = [[dot(r, s) / (d * e) for s, e in zip(rays, lower, strict=True)] for r, d in zip(rays, lower, strict=True)]
-    neigh = [set() for _ in rays]
+    neigh: list[set[int]] = [set() for _ in rays]
     for i, j in combinations(range(len(rays)), 2):
         if not le_dot(rays[i], rays[j], -GAMMA):
             neigh[i].add(j)
