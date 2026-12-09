@@ -1,7 +1,10 @@
-WORKING
-UTC: 2026-12-09 20:28:50
-Node: Q10 actual-list frame selector, r=1/3. R1 all no gaps: 249 peel, strict angular gap, odd kernels in every frame without list obstruction.
-TODO @q10deep3: (1) falsify by checking admissible odd-core fusions with line/ring gadgets; (2) classify exact actual lists and window allowance on surviving fusions; (3) prove a selector or identify a sharper remaining lemma; (4) replay exact data, update failure/review notes and report.
-Fusion milestone (exact proofs, review pending): intact W=0 odd carrier incompatible with either old tip family; three tangent polygons on the orthogonal line union have mixed far edges and extend in every frame. Compatible W=0 low clouds extend throughout the line family.
-Structural milestone (exact proofs, review pending): three virtual near-orthogonal tip pairs with high clusters of radius 1/2000 and arbitrary low additions; sign-maximized axis gives actual A/B protection. Every compatible union of ring copies with arbitrary low additions also extends, by compressing all A deletions at a B₀ pin's low neighbours to its owner. No general high geometry assumed solved.
-Decision before next test: try to falsify global one-reserve high selection (A plus B₀) or actual lists in a fixed frame via non-tip high geometry. An admissible many-direction high example needing two reserves in every frame would bar that universal sufficiency, even if unrestricted palettes still pass.
+DONE
+UTC: 2026-12-09 20:59:27
+Q10 endpoint remains OPEN. R1 all no gaps.
+@q10deep3: exact fusion test, structural selectors, single-reserve falsification, replay and notes complete.
+Proofs pending review: intact odd carrier cannot fuse with either gadget; three tangent fusions do and extend. Selector at D for three near-orthogonal virtual tip pairs (high-cluster radius 1/2000) + arbitrary lows, and for compatible transverse ring unions + arbitrary lows.
+Exact obstruction pending review: high 2-sphere wheel needs ≥5 colours at every strict threshold (finite nets per threshold), so one common high reserve fails in every frame. Actual lists extend at D even with arbitrary compatible low additions; their low graph is forced bipartite.
+Certified replay pending review: genuine simultaneous A₀/A₁/A₂/B₀ loss on shifted polygon fusion, mask 48; hidden A₂ witness gives 52 and exit 1. No binary left.
+Files: REVIEW_REQUEST2.md; MINIMAL_FAILURES.md (F3–F5); joint.c. REQUEST: fresh review, especially §§3–7.
+Precise remainder: simultaneous high colouring and frame controlling joint deletions on odd low components, plus disjoint updated palettes on bipartite components exposed to multiple high reserves. No full-list obstruction or Lean settlement.
+Suggested TREE/NOGO: certified-family selectors with the same D; universal global one-high-reserve false, neither actual extension nor local one-reserve on odd low components ruled out.

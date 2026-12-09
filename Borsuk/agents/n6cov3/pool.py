@@ -18,7 +18,7 @@ type Key = tuple[int, Point]
 
 N = 4
 P = tuple(permutations(range(N)))
-I = P[0]
+ID = P[0]
 SCORE = (
     (1209, -403, -403, -403),
     (-403, 1193, -555, -235),
@@ -72,8 +72,8 @@ def dot(x: Profile, y: Profile, side: int) -> F:
 
 
 def make() -> tuple[Point, ...]:
-    l, r = root(F(61, 242))
-    a = weight(4 * l - F(224, 121))[0], weight(4 * r - F(224, 121))[1]
+    tlo, thi = root(F(61, 242))
+    a = weight(4 * tlo - F(224, 121))[0], weight(4 * thi - F(224, 121))[1]
     w = weight(F(178, 363))
     e, u = F(1, 64), F(4, 9)
     c = (exact(e), exact(u), exact(1 - e - u), exact(0))
@@ -97,13 +97,15 @@ def make() -> tuple[Point, ...]:
         return lo, hi
 
     # f increases with h and decreases with z on the root box.
-    require(F(7, 10) < y(F(1, 24), w[1]) < y(F(1, 22), w[0]) < F(3, 4), "y axial weight")
+    require(
+        F(7, 10) < y(F(1, 24), w[1]) < y(F(1, 22), w[0]) < F(3, 4), "y axial weight"
+    )
     h = y_root(w[0])[0], y_root(w[1])[1]
     ah = y(h[0], w[1]), y(h[1], w[0])
     zero, cap = exact(0), exact(F(1, 22))
     return (
-        (edge(a), edge((l, r)), cap),
-        (edge((l, r)), edge(a), cap),
+        (edge(a), edge((tlo, thi)), cap),
+        (edge((tlo, thi)), edge(a), cap),
         (edge(weight(F(31, 64))), edge(exact(F(9, 16))), zero),
         (edge(ah), c, h),
         ((exact(F(1, 3)),) * 3 + (zero,), edge(w), cap),
@@ -171,11 +173,7 @@ def main() -> None:
         p = next(p for p in P if tuple(a[k] for k in p) == x[0])
         q = next(p for p in P if tuple(c[k] for k in p) == x[1])
         inv_maps.append((invert(p), invert(q)))
-    rel = {
-        (i, t, x): relation(y, x)
-        for i, y in enumerate(prototypes)
-        for t, x in keys
-    }
+    rel = {(i, t, x): relation(y, x) for i, y in enumerate(prototypes) for t, x in keys}
     compat: list[int] = [0] * len(keys)
     unit: list[int] = [0] * len(keys)
     for i, ((t, _), (p, q)) in enumerate(zip(keys, inv_maps, strict=True)):
@@ -199,8 +197,20 @@ def main() -> None:
         for i in range(len(keys))
     )
     require(len(keys) == 1056, "pool count")
-    print("candidate unit types", Counter((NAMES[i], NAMES[j]) for (i, j, _), s in rel.items() if s == 0 and i <= j))
-    print("candidate recycled loans", Counter((NAMES[keys[i][0]], NAMES[keys[j][0]]) for i, js in enumerate(lenders) for j in js))
+    print(
+        "candidate unit types",
+        Counter(
+            (NAMES[i], NAMES[j]) for (i, j, _), s in rel.items() if s == 0 and i <= j
+        ),
+    )
+    print(
+        "candidate recycled loans",
+        Counter(
+            (NAMES[keys[i][0]], NAMES[keys[j][0]])
+            for i, js in enumerate(lenders)
+            for j in js
+        ),
+    )
     cores: set[tuple[int, ...]] = set()
     for i, (t, (_, c, _)) in enumerate(keys):
         for k in cones[i]:
@@ -219,13 +229,16 @@ def main() -> None:
                 if all(compat[b] & (1 << a) for b, a in product(ids, ids) if b != a):
                     cores.add(ids)
     core_types = Counter(tuple(sorted(keys[i][0] for i in c)) for c in cores)
-    print("base-frame cores", {tuple(NAMES[i] for i in types): n for types, n in sorted(core_types.items())})
+    print(
+        "base-frame cores",
+        {tuple(NAMES[i] for i in types): n for types, n in sorted(core_types.items())},
+    )
     require(core_types == {(2, 3, 4): 72, (5, 6): 72}, "unexpected core types/counts")
     trans: list[list[tuple[int, ...]]] = []
-    axial = [tuple(lookup[(t, move(x, p, I))] for t, x in keys) for p in P]
+    axial = [tuple(lookup[(t, move(x, p, ID))] for t, x in keys) for p in P]
     for k, e in product(range(N), range(2)):
         q = next(p for p in P if p.index(0) == k and parity(p) == e)
-        perm = tuple(lookup[(t, move(x, I, q))] for t, x in keys)
+        perm = tuple(lookup[(t, move(x, ID, q))] for t, x in keys)
         trans.append(sorted(tuple(sorted(perm[x] for x in c)) for c in cores))
 
     def minimum(c: tuple[int, ...]) -> tuple[int, ...]:
@@ -235,9 +248,13 @@ def main() -> None:
     require(mutated or not argv[1:], "usage: pool.py [--mutate]")
 
     def join(a: tuple[int, ...], b: tuple[int, ...]) -> bool:
-        return mutated or all(x == y or (compat[x] & (1 << y)) != 0 for x, y in product(a, b))
+        return mutated or all(
+            x == y or (compat[x] & (1 << y)) != 0 for x, y in product(a, b)
+        )
 
-    def search(domains: list[list[tuple[int, ...]]]) -> tuple[tuple[int, ...], ...] | None:
+    def search(
+        domains: list[list[tuple[int, ...]]],
+    ) -> tuple[tuple[int, ...], ...] | None:
         if not domains:
             return ()
         i = min(range(len(domains)), key=lambda k: len(domains[k]))
@@ -250,10 +267,10 @@ def main() -> None:
 
     representatives = sorted({minimum(c) for c in cores})
     print("base representatives", len(representatives))
-    for c in representatives:
-        ds = [[b for b in d if join(c, b)] for d in trans[1:]]
+    for core in representatives:
+        ds = [[b for b in d if join(core, b)] for d in trans[1:]]
         ans = search(ds)
-        require(ans is None, f"eight-frame candidate: {c}, {ans}")
+        require(ans is None, f"eight-frame candidate: {core}, {ans}")
     print("no eight-frame obstruction in the outward pool")
 
 
