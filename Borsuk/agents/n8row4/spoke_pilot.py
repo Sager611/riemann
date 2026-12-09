@@ -1,6 +1,7 @@
 """Numerical only: two opposite poles against a symmetric direction-restricted lock."""
 
 from math import sqrt
+from sys import argv
 
 import numpy as np
 from numpy.typing import NDArray
@@ -8,8 +9,11 @@ from scipy.optimize import minimize
 
 Vec = NDArray[np.float64]
 R = sqrt(3 / 8)
-H = 1 / sqrt(3)
-K = 0.882  # support in ±high directions plus a meridian orthogonal to tilt
+EQUATOR = "--equator" in argv
+RADIAL = "--radial" in argv
+JOIN = RADIAL or EQUATOR or "--join" in argv
+H = 0.61236 if JOIN else 1 / sqrt(3)
+K = 0.578 if JOIN else 0.882  # bound on the polar pole dot with low directions
 M = 1e-5
 C = 0.20001
 CONTACTS = np.array(((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))) / sqrt(8)
@@ -25,16 +29,28 @@ def value(s: Vec) -> float:
 
 def slack(s: Vec) -> Vec:
     h, g = map(float, s[:2])
-    x = M + sqrt(3 / 4 - H * H - 2 * h * H)
+    x = M + sqrt(3 / 4 - H * H - (h if EQUATOR else 2 * h * H))
     y = sqrt(1 / 8 - h * h / 2)
     allowed = [g - h - 1e-5, 1 / sqrt(8) - x, x - y]
     a, b = np.array((x, y, y)), np.array((x, -y, -y))
     p, q = s[2:5], s[5:8]
-    for w, k in ((p, K), (q, 1.0)):
+    t = float(s[8]) if RADIAL else h
+    z = sqrt(1 / 8 - t * t / 2)
+    if RADIAL:
+        allowed.extend((h - t, x - z - 1e-4))
+    for is_pole, w in ((True, p), (False, q)):
+        k = (0 if is_pole else 0.980) if EQUATOR else K if is_pole else 0.918 if RADIAL else 1.0
         allowed.append(3 / 8 - g * g - squared(w))
         allowed.extend(1 - g * g - squared(w - c) for c in CONTACTS)
         allowed.extend(1 - h * h - g * g - 2 * k * h * g - squared(w - v) for v in (a, b))
-        allowed.append(1 - (g + H) ** 2 - squared(w - np.array((M, 0, 0))))
+        if RADIAL:
+            ka = k if is_pole else 1.0
+            allowed.extend(1 - t * t - g * g - 2 * ka * t * g - squared(w - v)
+                           for v in ((x, z, z), (x, -z, -z)))
+            # Ensures the worst on all radial segments occurs at the top height.
+            allowed.append(2 * k * g - abs(float(w[1] + w[2])) * h / y)
+        khi = (0.578 if is_pole else 0.918) if EQUATOR else 1.0
+        allowed.append(1 - g*g - H*H - 2*khi*g*H - squared(w - np.array((M, 0, 0))))
     for w in (p, q):
         for v in (p, q):
             allowed.append(1 - 4 * g * g - squared(w - v[[0, 2, 1]]))
@@ -43,11 +59,17 @@ def slack(s: Vec) -> Vec:
 
 def main() -> None:
     rng = np.random.default_rng(24)
-    bounds = [(0.249, 0.264), (0.249, 0.265)] + [(-R, R)] * 6
+    floor = 0.249 if EQUATOR else 0.204 if JOIN else 0.249
+    h_start = 0.254 if EQUATOR else 0.215 if RADIAL else 0.205 if JOIN else 0.254
+    bounds = [(floor, 0.264), (floor, 0.265)] + [(-R, R)] * 6
+    if RADIAL:
+        bounds.append((0.001, 0.264))
     count, best = 0, -1.0
     for i in range(24):
-        start = np.array((0.254, 0.255, 0.0, 0.42, -0.02, 0.0, -0.42, 0.02))
+        start = np.array((h_start, h_start + 0.001, 0.0, 0.42, -0.02, 0.0, -0.42, 0.02))
         start[2:] += rng.uniform(-0.12, 0.12, 6)
+        if RADIAL:
+            start = np.r_[start, 0.17]
         result = minimize(
             lambda s: -value(s), start, method="SLSQP", bounds=bounds,
             constraints=({"type": "ineq", "fun": slack},),

@@ -1,8 +1,9 @@
 WORKING
 2026-12-09 14:03 UTC
 Wave 3b: decide existence of three labelled 120° fans and contact halves giving independent reserves and satisfiable loan clauses at T=.999 on [1521/5000,1/3].
-- [ ] @x3list Derive contradiction structures for the loan implication graph and geometry needed to rule them out.
-- [ ] @x3list Falsify the adaptive rule: pilot a symmetric exact angular template where shared reserves force cyclic compatibility; decide by exhaustive angle events and SAT, not sampled rotations. Stop if verified obstruction; no pool expansion absent a structural trigger.
+- [x] @x3list Loan signs modulo 3 give pure implications: contradictions are empty domains or a forced-plus→forced-minus path; plus steps run through decreasing owners. With halves chosen near a common ≤120° arc, active edges miss an owner pair, so paths have length ≤2 before units (proof being checked).
+- [x] @x3list Two-leg complex triangle tube: 132 exact points block every common angular fan with uniform reserve labels; independent fans succeed. Full pilot 1 s; no denser grid.
+- [ ] @x3list Structural expansion: add the third relative-phase quarter-arc (same triangle Gram bound). It projects onto six central rays and also generates actual exterior deletions. Prediction: new reserve collisions remove the two-leg solution. One ≤30 s run, no larger pool. Decide true independent rotations, not common-only.
 - [ ] @x3list Record theorem, obstruction or precise residual in `REVIEW_REQUEST2.md`.
 Wave 3: `review/R1_2026-12-09.md` ALL NO GAPS §§1–5.
 - [x] @x3list First falsifier excluded by inherited L1/L2′: every actual list contains 3,4 and an owner. No two-list patch vertex.
