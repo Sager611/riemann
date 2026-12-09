@@ -8,6 +8,17 @@ Index rays 0–2 in A, 3–5 in B, 6–8 in C. Exact transverse directions are \
 
 The obstruction is edge- and vertex-minimal in this graph/fan model. `mixed_check.py` gives a permitted recolouring after **each** edge deletion, with fixed ray indices; e.g. delete `36` → `(0,3,4,3,1,4,3,2,2)`, or delete `27` → `(0,3,4,1,4,3,2,4,4)`. Every vertex meets an edge, so its deletion inherits that edge's repair. The sole ≤60° far edge is `36` at 53°; it obeys the aligned-pair and chain bans. No triangle or ≤arccos(−1/11) cross-owner star. The saturated pair-angle tests alone allow squared radius 31/100 and contact gaps 127.5°, 109.5°, 123° (A–B, B–C, C–A); the exact checker verifies both nonvacuous comparisons. Those scalar allowances are not a lift.
 
+**Now excluded geometrically.** The three-edge subsystem `56 58 18` alone is impossible: the 67° `56` caps vertex 5's depth, making `58` at 96° force vertex 8 away from B; `18` at 82° forces it away from A. See [RR3 §1](REVIEW_REQUEST3.md#1-depth-limited-directional-turns). No actual list/deletion witness exists for this core.
+
+## Further abstract controls, excluded
+
+Full hypothetical lists, no W coordinates, depths or exterior deletions. `mixed_check.py --controls` verifies both obstructions and prints a permitted fan after each abstract edge deletion. Every vertex meets an edge, so each vertex deletion also repairs the abstract obstruction.
+
+| Degree rows | Far edges | Exact exclusion | Example edge-deletion fan |
+|---|---|---|---|
+| `(0,120,240); (43,163,283); (187,311)` | `05 06 16 17 26 27 37 47` | `27 37` at 71°,92° violate the reviewed >95° star bound. | delete `37` → `(3,0,4,3,1,4,2,3)` |
+| `(0,120,240); (56,176,296); (131,256,344)` | `07 18 28 36 37 38 46 47 48 56` | `46 38` at 45°,72° are same-signed in the frame B₁→B₀, with sum 117°; [RR3 §4](REVIEW_REQUEST3.md#4-same-signed-near-to-middle-matches-at-a-hard-gap). | delete `36` → `(0,3,4,3,1,4,3,2,2)` |
+
 ## Earlier abstract controls, excluded
 
 Same numbering, no W coordinates/depths/deletions. For two C rays use 6,7. Both edge-minimal abstract pilot graphs failed even with full lists; the new star bound already excludes them geometrically.

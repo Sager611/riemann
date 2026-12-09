@@ -9,9 +9,16 @@ from sys import stdout
 from chain_check import T2, TWO, I, L, O, Q
 
 type Edge = tuple[int, int]
+type Rows = tuple[tuple[int, ...], ...]
 BEARINGS = ((0, 120, 240), (58, 178, 298), (5, 135, 202))
 EDGES = frozenset((
     (0, 8), (1, 8), (2, 7), (3, 6), (3, 7), (3, 8), (4, 6), (5, 6), (5, 7), (5, 8),
+))
+STAR_ROWS = ((0, 120, 240), (43, 163, 283), (187, 311))
+STAR_EDGES = frozenset(((0, 5), (0, 6), (1, 6), (1, 7), (2, 6), (2, 7), (3, 7), (4, 7)))
+CHORD_ROWS = ((0, 120, 240), (56, 176, 296), (131, 256, 344))
+CHORD_EDGES = frozenset((
+    (0, 7), (1, 8), (2, 8), (3, 6), (3, 7), (3, 8), (4, 6), (4, 7), (4, 8), (5, 6),
 ))
 PI = I(Q(333, 106).lo, Q(22, 7).hi)
 TURN, NEAR, FIRST, PAST_MODERATE = 360, 60, 53, 96
@@ -53,14 +60,14 @@ def _gap_witness() -> None:
         _require(row.hi < envelope.lo, "paired scalar envelope")
 
 
-def _patterns() -> tuple[tuple[int, ...], ...]:
+def _patterns(bearings: Rows) -> tuple[tuple[int, ...], ...]:
     local = tuple(
         sorted({
             tuple(p[(a-s) % TURN // 120] for a in group)
             for s in group
             for p in permutations((i, 3, 4))
         })
-        for i, group in enumerate(BEARINGS)
+        for i, group in enumerate(bearings)
     )
     return tuple(a+b+c for a, b, c in product(*local))
 
@@ -87,8 +94,13 @@ def _run(*, mutate: bool) -> None:
     for x, y, z in combinations(range(9), 3):
         _require(not {(x, y), (x, z), (y, z)} <= edges, "triangle-free")
     _gap_witness()
-    patterns = _patterns()
+    _core(BEARINGS, edges)
+
+
+def _core(bearings: Rows, edges: frozenset[Edge]) -> None:
+    patterns = _patterns(bearings)
     _require(_extends(patterns, edges) is None, "core unexpectedly extends")
+    _require(len({v for e in edges for v in e}) == len(patterns[0]), "isolated vertex")
     stdout.write(f"Abstract core blocks all {len(patterns)} owner fan tuples.\n")
     for e in sorted(edges):
         repair = _extends(patterns, edges-{e})
@@ -98,5 +110,12 @@ def _run(*, mutate: bool) -> None:
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--mutate", action="store_true")
-    _run(mutate=parser.parse_args().mutate)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--mutate", action="store_true")
+    mode.add_argument("--controls", action="store_true")
+    args = parser.parse_args()
+    if args.controls:
+        _core(STAR_ROWS, STAR_EDGES)
+        _core(CHORD_ROWS, CHORD_EDGES)
+    else:
+        _run(mutate=args.mutate)

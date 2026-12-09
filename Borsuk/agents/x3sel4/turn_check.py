@@ -5,18 +5,32 @@ from argparse import ArgumentParser
 from itertools import pairwise, product
 from sys import stdout
 
-from chain_check import HALF, R0, R1, S, SQRT3HALF, T2, TWO, I, L, O, Q, Z, _angles, _sin, _slices
+from chain_check import (
+    HALF,
+    R0,
+    R1,
+    SQRT3HALF,
+    T2,
+    TWO,
+    I,
+    L,
+    O,
+    Q,
+    S,
+    Z,
+    _angles,
+    _sin,
+    _slices,
+)
 from mixed_check import _cos
 
 
-def _upper(r: I, incoming_cos: I, outgoing_loss: I) -> I:
+def _upper(r: I, outgoing_loss: I) -> I:
     c2 = r-L.sq()
     cap = (c2/r).sqrt()
     m = O/(TWO*r)-O
     wrap = (O+TWO*m)*(HALF*(O-m)).sqrt()
-    k = HALF*(T2-TWO*r)
-    u = c2+(L*incoming_cos).sq()
-    depth = ((c2*(r*u-k.sq())).sqrt()-k*L*incoming_cos)/u
+    depth = (r-(HALF*(T2-TWO*r)).sq()/c2).sqrt()
     w = cap/wrap
     if w.hi >= O.lo:
         msg = "cannot saturate target norm in this radius interval"
@@ -43,6 +57,9 @@ def _chord_cos(r: I, h0: I, h1: I) -> int | None:
         q = q.clip(Z, O)
         astar = (T2-TWO*L.sq()+h).sqrt()-c
         p = c/root_r-(h-(O-T2))/(TWO*root_r*astar)
+        if p.lo < Z.lo or p.hi > S:
+            msg = "invalid arcsine bound"
+            raise ValueError(msg)
         return (q, _sin(q)), (_sin(p), p)
 
     e0, e1 = endpoints(h0), endpoints(h1)
@@ -76,14 +93,15 @@ def _run(*, mutate: bool) -> None:
     if _cos(192).lo <= Q(-2, 15).hi:
         msg = "96 degrees not in directional range"
         raise ValueError(msg)
-    if _cos(168).lo <= Q(1, 10).hi or _cos(72).lo <= Q(4, 5).hi or _cos(48).lo <= Q(9, 10).hi:
+    trig_checks = ((168, Q(1, 10)), (72, Q(4, 5)), (48, Q(9, 10)))
+    if any(_cos(a).lo <= q.hi for a, q in trig_checks):
         msg = "trigonometric chord constants not separated"
         raise ValueError(msg)
     parts = 32
     lo, hi = HALF.lo, Q(4, 5).hi
     cuts = tuple(lo+(hi-lo)*j//parts for j in range(parts+1))
     for r in _slices(R0, R1):
-        if _upper(r, Z, loss).hi >= T2.lo:
+        if _upper(r, loss).hi >= T2.lo:
             msg = "wrong-side bound not separated"
             raise ValueError(msg)
         spread = _chord_cos(r, Q(1, 16), Q(1, 80))
@@ -96,7 +114,7 @@ def _run(*, mutate: bool) -> None:
     if (Q(27, 160)-w2).lo <= (O-T2).hi:
         msg = "chord dot-product gap not separated"
         raise ValueError(msg)
-    stdout.write("256 radius slabs, 32 cosine cells: turns and both wide chords verified.\n")
+    stdout.write("Turns and both wide chords verified: 256 radius / 32 cosine cells.\n")
 
 
 if __name__ == "__main__":

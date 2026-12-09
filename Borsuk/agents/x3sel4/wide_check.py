@@ -1,11 +1,26 @@
-"""Test the wide-candidate A–B middle-edges obstruction without a near edge."""
+"""Test wide-candidate middle edges without a near edge."""
 
 # ruff: noqa: INP001
 from argparse import ArgumentParser
 from itertools import pairwise
 from sys import stdout
 
-from chain_check import HALF, R0, R1, SQRT3HALF, T2, TWO, I, L, O, Q, Z, _sin, _slices, _sweep
+from chain_check import (
+    HALF,
+    R0,
+    R1,
+    SQRT3HALF,
+    T2,
+    TWO,
+    I,
+    L,
+    O,
+    Q,
+    Z,
+    _sin,
+    _slices,
+    _sweep,
+)
 from mixed_check import _cos
 from turn_check import _add
 
@@ -40,8 +55,8 @@ def _gaps(*, mutate: bool) -> None:
                 raise ValueError(msg)
             bound = six
             for q in qs:
-                q = q.clip(Z, O)
-                bound = _add(bound, (q, _sin(q)))
+                cos_deficit = q.clip(Z, O)
+                bound = _add(bound, (cos_deficit, _sin(cos_deficit)))
             if bound[1].hi >= 0:
                 msg = "three upper contact gaps do not sum to <360 degrees"
                 raise ValueError(msg)
