@@ -1,7 +1,7 @@
 WORKING
 UTC: 2026-12-09 16:40
 Node: wave 5, Orca-supervised Dispatches (worker_done wakes the orchestrator): x3sel (n=4 Open3 selector), q10deep (n=5 Q10 deep residual), n6cov (n=6 row-4 cover), q9swap (n=8 Q9 batch swaps); n7M (n=7, (M) undecided) stopped. All five dimensions open.
-Last round: R108 (waves 3–5: Open3 Lean transfer; Q10 fixed-fan frame selection false → trimmed-kernel lemma; n = 6 closed-branch-cover equivalence; (M) undecided, n = 7 parked; Q9 batch swaps).
+Last round: R109 (waves 6–7: Open3 selector proved for sparse, upper-band ≤ 3 and dense-fibre owners; Q10 on actual lists; n = 6 frame covers; Q9 batch criterion).
 Next: wait for worker_done mail (Orca wakes the orchestrator); review + replay each claim; account check ~17:30 UTC; tranche $100 13:20–18:00 UTC; n = 7 successor at the next methodology review.
 
 ## Decisions
@@ -164,4 +164,5 @@ Next: wait for worker_done mail (Orca wakes the orchestrator); review + replay e
 - 2026-12-09 18:10 q9swap2 worker_done: REVIEW_REQUEST4 (34-point two-sided extension of the 28-site hull with two frozen deletions repairs without swaps for all 28 base pairs; uniform cutoff for every retained-hull extension by a one-wing cluster plus one opposite point). wing_check.py replayed; rev26 reviewing. q9swap2 now held (budget hold); next exact test named: same-wing five-edge configuration.
 - 2026-12-09 18:13 rev26 q9swap2 REVIEW_REQUEST4: ALL NO GAPS (review/R3_2026-12-09.md): far-edge transfer, same-wing gate exclusion, frozen repair (five-edge fork necessary for failure of this route), exact 34-point two-sided fixture.
 - 2026-12-09 18:20 18:20 methodology-review slot skipped: review 2026-12-09_1745 ran 35 min earlier and its allocation stands; the only new fact is the budget hold. Next slot 22:20 UTC.
+- 2026-12-09 18:32 Account $335.70 at 18:30: +$11.48 in 30 min; Borsuk $2.07, others $9.41 (≈ $19/h, down from ≈ $36/h). At $19/h others reach ≈ $440 by midnight, leaving ≈ $35 for Borsuk after a $25 reserve: hold kept; re-measure 19:00; resume only x3sel2 (rank 1) if others ≤ $10/h. R109 written and integrated during the hold (orchestrator work is not billed to this account).
 - 2026-12-09 17:33 rev19 q10deep2 REVIEW_REQUEST2: ALL NO GAPS (review/R2_2026-12-09.md): one line per contact tag; sharp three-line union; every compatible contact-preserving union of the 249-point gadgets has a common Hall frame, full lists extend in every frame.
