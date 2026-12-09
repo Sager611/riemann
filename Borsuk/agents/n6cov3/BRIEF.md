@@ -11,3 +11,5 @@ Wave 8, 9 Dec 2026 (methodology review reviews/2026-12-09_1745.md, START 1). Orc
 **First falsification test (reviewer).** Combine cross-copy nonpin loans (11-point type, placed on different copies) with generic rank-2 mixing of the positive-deficit witnesses in one admissible input, and test exactly for a common surviving roll among the eight frames (or any frame). A union with no surviving frame, certified exactly at every T < 1 (checker + --mutate), refutes this route; if a roll always survives, extract why and attempt the cover proof.
 
 **Deliver.** Proof (REVIEW_REQUEST.md) or exact obstruction with scope; MINIMAL_FAILURES.md; STATUS.md per COMMON.md; one worker_done.
+
+**Update (orchestrator, 21:04 UTC).** REVIEW_REQUEST.md: fresh review ALL NO GAPS (review/R1_2026-12-09.md).
