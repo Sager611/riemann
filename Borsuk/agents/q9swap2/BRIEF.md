@@ -11,3 +11,5 @@ Wave 6, 9 Dec 2026 (handoff: q9swap reached 88% context). Orca agent (pi, openai
 **First falsification test.** Combine admissibly the 14-point demand-conflict fixture with copies forcing each candidate base pair (so that every P meets opposite demands), and add pole-region points (|s| > 748/1000, outside pool3) to the {1,5} certificate. Decide exactly whether some P and independent R survive. If always, extract the mechanism and attempt the uniform lemma; if a union defeats every P and every batch, certify it exactly (checker + --mutate) at every eligible T.
 
 **Deliver.** Proof (REVIEW_REQUEST.md) or exact obstruction with scope; MINIMAL_FAILURES.md; STATUS.md per COMMON.md; one worker_done.
+
+**Update (orchestrator, 17:04 UTC).** agents/q9swap/REVIEW_REQUEST2.md: fresh review ALL NO GAPS (agents/q9swap/review/R2_2026-12-09.md); treat it as reviewed.
