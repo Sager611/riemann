@@ -25,9 +25,11 @@ These exhaust the pairs. Nonunit squared distances are ≤999/1000; distinct sit
 
 ## Obstruction: strict labels, every pair, every threshold
 
-For a prototype \(z\) and a tied maximum \(j\), the ray \(z_j(t)=(1-t)z+t v_j\) lies in \(K\) and has **unique** nearest label \(j\) at \(t>0\). It moves by ≤t. Fix \(T<1\) and choose \(0<t<\min((1-T)/3,1/8)\). Every unit prototype edge remains a \(d>T\) edge between all such ray samples.
+For a prototype \(z\) and a tied maximum \(j\), the ray \(z_j(t)=(1-t)z+t v_j\) lies in \(K\) and has **unique** nearest label \(j\) at \(t>0\). It moves by ≤t. Fix \(T<1\) and choose \(0<t<\min((1-T)/3,1/100)\). Every unit prototype edge remains a \(d>T\) edge between all such ray samples.
 
 Fix any common pair \(P\). One displayed partition \((C_0,C_1)\) has neither block equal to \(P\). In each wing, use block \(C_i\) with the \(i\)-th low group and select \(j_i\in C_i\setminus P\). Take the rays labelled \(j_i\) at both its layer and its matching gate. Each match activates its two endpoints and is initially monochromatic **outside** \(P\). To remove it with own-or-reserve lists, use reserve on at least one endpoint. The two layers in each wing are adjacent, so at least one of that wing's gates must use reserve. The chosen gates across wings are adjacent, contradiction. Extra edges and exterior changes cannot help this active-only contradiction. This refutes the independent \(R\) lemma before any paired-odd-cycle checks. The same 56-point sample (all neutral-max rays in \(B\), plus anchors) works for all \(P\) at the chosen \(T\), and its two lower-layer witnesses still have minimum <−1/32. The sample may depend on \(T\); the compact hull does not. No claim that one finite sample fails up to \(T=1\).
+
+**No bounded exception budget.** At a fixed \(T\), take every ray with all \(t\) in the stated open interval, or with \(m\) distinct sufficiently small rational values of \(t\). These complete joins are independent of the chosen parameters; every point on the eight selected rays is active through its match. If each selected ray has even one point still labelled own or reserve, choosing one from each gives the same contradiction. Therefore some full ray must use non-own base labels: at least \(m\) departures outside the own-or-reserve policy on \(8+48m\) points, or uncountably many on the compact hull. The exterior may be recoloured arbitrarily in this lower bound. This controls active exceptions, not the count of exterior swaps.
 
 ## Repair: allow unpaired active labels to change
 

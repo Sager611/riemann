@@ -19,7 +19,7 @@ G0 = (frozenset({0, 1}), frozenset({2, 3}))
 G1 = (frozenset({0, 2}), frozenset({1, 3}))
 C = Q(12, 37)
 B = Q(35, 74)
-RAD = Q(3, 4) * (1 - C**2) - C / 2
+RAD = Q(3, 4) * (1 - C * C) - C / 2
 MIN_D2 = Q(1, 100)
 MAX_NONUNIT = Q(999, 1000)
 T2 = Q(9999999, 10000000)
@@ -73,7 +73,8 @@ def sign(a: Q, b: Q = Q(0)) -> int:
 def distance(x: Point, y: Point) -> Field:
     """Squared distance in the original dimension-eight geometry."""
     a, b = x.height[0] - y.height[0], x.height[1] - y.height[1]
-    planar = sum((p - q) ** 2 for p, q in zip(x.mu, y.mu, strict=True)) / 2
+    differences = (p - q for p, q in zip(x.mu, y.mu, strict=True))
+    planar = sum((d * d for d in differences), Q(0)) / 2
     return planar + a * a + RAD * b * b, 2 * a * b
 
 
@@ -137,7 +138,9 @@ def proper(edges: set[Pair], colours: dict[int, int]) -> bool:
 
 
 def own_or_reserve(
-    points: tuple[Point, ...], edges: set[Pair], subset: tuple[int, ...],
+    points: tuple[Point, ...],
+    edges: set[Pair],
+    subset: tuple[int, ...],
 ) -> bool:
     """Exact exhaustive check for the unpaired case, recomputing activity."""
     old = {i: points[i].label for i in subset}
@@ -164,7 +167,7 @@ def check_geometry(data: tuple[Site, ...]) -> None:
         RAD > 0 and sign(-B - Q(1, 5), Q(1)) > 0 and sign(-B - Q(49, 200), Q(1)) < 0,
         "invalid layer height",
     )
-    require(Q(47, 100) < B < Q(1, 2) and 4 * B**2 + C**2 == 1, "invalid gate ellipse")
+    require(Q(47, 100) < B < Q(1, 2) and 4 * B * B + C * C == 1, "invalid gate ellipse")
     require(len(data) == len(set(data)) == SITE_COUNT, "bad prototype count")
     require(
         all(sum(p.x.mu) == 1 and len(p.x.mu) == RESERVE for p in data),

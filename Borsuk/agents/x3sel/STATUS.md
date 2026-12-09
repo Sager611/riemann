@@ -1,5 +1,5 @@
 WORKING
-UTC: 2026-12-09 17:20
+UTC: 2026-12-09 17:23
 Node: Open3, T=999/1000, r∈[1521/5000,1/3]. Adaptive selector and PLE remain open.
 - [x] @x3sel Exact 98-point patch test: all 9,488 reserve-compatible mask triples pack and pass; none has active loans.
 - [x] @x3sel Exact 7-point packed pin edge: both domains {2}; flipping both halves or deleting any one patch point repairs.
@@ -22,6 +22,8 @@ NOGO: Fixed pairs can fail already below cutoff with full lists and at exact ang
 REQUEST: Fresh review of `REVIEW_REQUEST2.md` §§1–3 and F5–F8.
 
 Dispatch 3:
-- [ ] @x3sel Falsify adaptive selection first: combine rotated F6/F7 forks with different owners and 0/20/40/60/120-degree phase steps. Prediction: some strict admissible unions retain all forks yet kill many first choices; test exact all-mask UNSAT, stop after the ten named unions.
-- [ ] @x3sel Prove or falsify the three-per-owner extension, including equal bearings and all radius endpoints; isolate what is needed for upper-band loan survival.
+- [x] @x3sel Ten F6/F7 unions tested: five pass exact admissibility with all 12 intended edges, 18–310 valid masks; one kills all pure common axes but not the adaptive selector.
+- [x] @x3sel Numerical K₂,₃ screen: 12 starts, best feasible squared far edge ≈.9263, not an exclusion.
+- [ ] @x3sel Weaken to the tied-bearing quotient K₂,₃: split one b-ray into two same-owner vertices that collectively touch the other equilateral triad; the opposite x-ray stays universal. Prediction: two distinct W displacements could evade the lens, but a shared centre–triad fan constraint remains. Screen 12 starts only, then exact certification if feasible.
+- [ ] @x3sel Prove or falsify the three-per-owner extension; fork-family lemma: shared leaf reserve works except exact centre/leaf coincidences, which can be repaired via reserve-order changes.
 - [ ] @x3sel Review packet, mutation replay, final Orca report.
