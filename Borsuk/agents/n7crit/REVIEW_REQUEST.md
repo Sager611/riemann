@@ -1,0 +1,29 @@
+# Circular complete graphs with triangle blocks: exact rank-7 exclusion
+
+**Fresh review requested.** Check coincidence handling, the two forbidden shifts, and equality. No general Borsuk claim.
+
+Write \(C(p,q)\) for the graph on \(\mathbb Z/p\) with edges of forward difference in \([q,p-q]\), where \(p\ge2q>0\) are integers. Write \(C(p,q)[K_m]\) for the graph replacing each vertex by a clique of size \(m\) and each edge by all cross edges. A unit-edge map puts its edges at distance 1 and all pairs at distance ≤1; nonadjacent vertices may coincide and extra unit edges are allowed.
+
+**Claim.** \(C(p,q)[K_3]\) has a unit-edge map into \(\mathbb R^7\) iff \(p/q\le8/3\). At equality every such image contains a unit \(K_8\).
+
+**Inputs.** (KP) Kupavskii–Polyanskii, *Proof of Schur's conjecture in \(\mathbb R^d\)*, arXiv:1402.3694, simplex intersection theorem: two distinct unit \(K_d\)'s in a diameter-1 set in \(\mathbb R^d\) share at least \(d-2\) points. Use \(d=3,7\) for the claim, and \(d=m,2m+1\) for the transfer below. (B) `../simplex8/proof.md`: a bounded diameter-1 set in \(\mathbb R^7\) containing a unit \(K_8\) splits into eight parts of smaller diameter. No topological, spectral, generic rigidity or numerical input.
+
+## Chromatic number
+
+For a nonempty independent set \(I\) of the base, \(I+[q,p-q]\) is disjoint from \(I\). Adding an interval of \(L\) residues increases a nonempty set's size by ≥\(L-1\) unless the sumset fills the circle: each step \(A\mapsto A\cup(A+1)\) strictly grows any proper nonempty set. Thus \(|I+[q,p-q]|\ge|I|+p-2q\), so \(|I|\le q\). Consecutive \(q\) residues achieve equality. The blow-up also has independence number \(q\). Hence \(\chi\ge\lceil mp/q\rceil\). For the reverse inequality list the \(mp\) vertices in \(m\) passes through the residues, one vertex per block per pass; split the list into consecutive chunks of length at most \(q\). Each chunk is independent. Therefore \(\chi=\lceil mp/q\rceil\).
+
+## Geometric forcing
+
+For \(m\ge3\), \(8/3\le p/q<3\), every unit-edge map of \(C(p,q)[K_m]\) into \(\mathbb R^{2m+1}\) has a unit \(K_{2m+2}\) in its image. Suppose not. Let \(P_i\) be the point set of block \(i\) (\(m\) distinct points), and put \(t=3q-p\), so \(t\ge1\), \(q\ge3t\). A base edge has differences in \([q,2q-t]\). Indices below are modulo \(p\); it suffices to check the displayed differences at start 0.
+
+1. **Overlap ≤1 at gaps \(t\le s<q\).** The two blocks at \(q,2q\) form a unit \(K_{2m}\); the first is joined to block 0, the second to block \(s\) (difference \(2q-s\)). Two common points in \(P_0\cap P_s\) would extend this clique to a unit \(K_{2m+2}\). Common points are distinct from all wing points by the respective joins.
+2. **Disjoint at gaps \(2t\le s<q\).** If \(z\in P_0\cap P_s\), the sets \(P_q\cup P_{2q}\cup\{z\}\) and \(P_{q+t}\cup P_{2q+t}\cup\{z\}\) are unit \(K_{2m+1}\)'s. In the second, the wing differences from 0 and \(s\) are \(q+t\) and \(2q+t-s\), both in \([q,2q-t]\). Among the four wing intersections, the two same-side gaps are \(t\), one cross gap is \(q-t\in[t,q-1]\), and the other is the edge gap \(q+t\). By step 1 the intersection has size ≤\(1+1+1+1=4\), counting \(z\); since \(2m+1>4\), the two cliques are distinct. KP requires ≥\(2m-1\ge5\), a contradiction.
+3. **Overlap starts cover at least half the circle.** Put \(S=\{i:P_i\cap P_{i+t}\ne\varnothing\}\). All pairs between the two shores \(\{P_i,P_{i+t}\}\) and \(\{P_{i+q+t},P_{i+q+2t}\}\) are joined: cross differences are \(q,q+t,q+t,q+2t\), with \(q+2t\le2q-t\). In any complete unit join, the direction spaces of the two affine spans are orthogonal, by subtracting the four cross squared distances. Each shore comprising two disjoint unit \(K_m\)'s has affine dimension ≥\(m+1\) by KP in \(\mathbb R^m\) (isometrically embed its affine hull there if its dimension is ≤\(m\)). Both shores cannot be disjoint pairs in \(\mathbb R^{2m+1}\). Thus \(S\cup(S-(q+t))=\mathbb Z/p\) and \(|S|\ge p/2\).
+4. **Forbidden shifts.** For \(i\in S\), a shared point \(z_i\) gives a unit \(K_{2m+1}\), \(Q_i=P_{i+q}\cup P_{i+2q}\cup\{z_i\}\). If also \(i+h\in S\) for \(t\le h\le q-2t\), the wing intersections of \(Q_i,Q_{i+h}\) have sizes ≤1, ≤1, 0, 0: same-side gaps are \(h\), one cross gap \(q+h\) is an edge, and the other gap \(q-h\in[2t,q-1]\) is disjoint by step 2. The two extra points add at most two, so KP forbids the pair as in step 2. In particular \(S+t\) is disjoint from \(S\). Since \(|S|\ge p/2\), each forbidden translate must equal \(S^c\).
+5. **Contradiction.** If \(q\ge3t+1\), shifts \(t,t+1\) are both forbidden, so \(S+t=S+(t+1)\) forces \(S=S+1\), impossible for a nonempty proper set. If \(q=3t\), \(S+t=S^c\) gives \(S+2t=S\), so \(S-(q+t)=S-4t=S\), contradicting step 3.
+
+## Deduction in dimension 7
+
+For \(p/q\ge3\), base vertices \(0,q,2q\) form a triangle, so the blow-up contains \(K_9\), too large even for a unit-edge map into \(\mathbb R^7\). For \(8/3<p/q<3\), the geometric forcing gives \(K_8\) in the actual image; (B) then gives an 8-colouring of its diameter graph and hence of the blow-up, contradicting its chromatic number. For \(p/q\le8/3\), the colouring gives a map into the vertices of a unit regular 7-simplex. Explicit exact coordinates for colour \(c\in\{0,1\}^3\) are \(x_c=((-1)^{c\cdot v}/4)_{v\in\{0,1\}^3\setminus\{0\}}\), where the dot product is mod 2: two different rows differ in four signs, giving squared distance 1. At equality geometric forcing still applies. This proves the stated equivalence, subject to review.
+
+**Scope.** No exclusion of arbitrary edge-deleted blow-ups or other 9-critical graphs. A finite non-8-colourable image would directly falsify the bounded-set statement; excluding this family does not provide a uniform finite margin or a compact-set proof.

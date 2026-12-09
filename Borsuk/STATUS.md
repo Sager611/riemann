@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-09 10:27
-Node: wave 1 — 14 Sol/max Orca workers, one named obligation each (n=4: xcross, xbulge, xband3, xmid4, xmid5; n=5: q10phase, q10mix; n=6: q11stress; n=6–8: uni3; n=7: n7snap, n7crit; n=8: q9strad, n8topo; all n: fantopo). All five dimensions open.
-Last round: R105 (exact φ=0 aligned-fan obstruction, specified contacts).
-Next: meter spend (Borsuk/.scratch/sol_spend.py + account dashboard; $500/UTC day account-wide); integrate worker results and REVIEW_REQUESTs; methodology review running (reviewer, async).
+UTC: 2026-12-09 11:10
+Node: wave 2 — Sol/max workers: xcross, xbulge, xmid4, xmid5, fantopo (n=4); q10phase (n=5); uni3, n6row4 (n=6); n7snap (n=7); q9strad, n8row4 (n=8); symm (n=5,6,8). All five dimensions open.
+Last round: R106 (wave 1: 16 reviewed results; n=4 floor 0.3043 all rows; Open3 ⇐ endpoint + residual boxes; n=5/6/8 endpoints on invariant inputs; n=7 row 4 ⇐ row-3 cap < 23/25).
+Next: review wave-2 REVIEW_REQUEST2.md files as they land; keep spend metered (tranche 1 $150 to 13:30 UTC); methodology review 15:20 UTC.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -120,3 +120,4 @@ Next: meter spend (Borsuk/.scratch/sol_spend.py + account dashboard; $500/UTC da
 - 2026-12-06 04:16 Both the day-to-date rate and the three-hour rate exceed the remaining allowance. No Q10 dispatch; next budget check 08:15 UTC.
 - 2026-12-06 08:34 Account pace allowed one bounded Sol/max Q10 pilot. One response, worker exited, result checked (R105). Organization view restored and spend rechecked; no second worker, AWS or billing changes.
 - 2026-12-09 10:27 Adrian: orchestrator is now Claude opus-5-5; up to 20 parallel Sol/max Orca workers; periodic methodology reviews by the reviewer subagent. Account spend $80.26 at 10:10 UTC. Wave 1: 14 workers (briefs Borsuk/agents/<name>/BRIEF.md; COMMON.md revised: no AWS, ≤1 local job per worker, no nested dispatch, reviews via REVIEW_REQUEST.md). Plain-JSON tool allowlist (no subagent). Per-worker spend from session logs (sol_spend.py); stop workers before the account reaches the cap.
+- 2026-12-09 11:10 Wave 1 done in ~35 min ($28): 16 REVIEW_REQUESTs, 16 fresh reviews (14 no gaps or minor fixable gaps; q10mix, n5count had one false auxiliary claim each, corrected), all checkers replayed. R106 integrated (LEDGER, NOGO, TREE, PROGRESS, dims). Wave 2: 11 workers continue with review-informed next tasks; symm added; xband3, n7crit closed; q10mix, n5count, q11stress finishing fixes.

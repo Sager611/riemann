@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from functools import cmp_to_key
 from itertools import combinations
-from math import lcm
+from math import lcm, sqrt
 from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
@@ -251,7 +251,11 @@ def literal(i: int, k: int) -> int:
     return 5*i+k+1
 
 
-def sat(n: int, far: list[Edge], frozen: dict[int, int]) -> list[int] | None:
+def sat(n: int, far: list[Edge], frozen: dict[int, int], palettes: dict[int, set[int]] | None = None) -> list[int] | None:
+    allowed = palettes if palettes is not None else {}
+    require(all(0 <= i < j < n for i, j in far), 'bad edge index')
+    require(all(0 <= i < n and 0 <= c < 5 for i, c in frozen.items()), 'bad fixed colour')
+    require(all(0 <= i < n and all(0 <= c < 5 for c in cs) for i, cs in allowed.items()), 'bad colour list')
     clauses: list[tuple[int, ...]] = []
     for i in range(n):
         vs = tuple(literal(i, k) for k in range(5))
@@ -259,6 +263,7 @@ def sat(n: int, far: list[Edge], frozen: dict[int, int]) -> list[int] | None:
         clauses.extend((-v, -w) for v, w in combinations(vs, 2))
     clauses.extend((-literal(i, k), -literal(j, k)) for i, j in far for k in range(5))
     clauses.extend((literal(i, k),) for i, k in sorted(frozen.items()))
+    clauses.extend(tuple(literal(i, k) for k in sorted(cs)) for i, cs in sorted(allowed.items()))
     with TemporaryDirectory(dir=HERE) as work:
         cnf, drat = Path(work) / 'g.cnf', Path(work) / 'g.drat'
         cnf.write_text(f'p cnf {5*n} {len(clauses)}\n' + ''.join(' '.join(map(str, c)) + ' 0\n' for c in clauses))
@@ -276,7 +281,31 @@ def sat(n: int, far: list[Edge], frozen: dict[int, int]) -> list[int] | None:
             require(len(cs) == 1, 'not exactly one colour')
             col.extend(cs)
         check_colouring(col, far, frozen)
+        require(all(col[i] in cs for i, cs in allowed.items()), 'violated colour list')
         return col
+
+
+def model_summary(pts: list[Point], col: list[int], far: list[Edge]) -> None:
+    far_set = set(far)
+    contact_hits = [sum((j, i) in far_set for j in range(3)) for i in range(3, len(pts))]
+    hit_counts = [contact_hits.count(k) for k in range(4)]
+    pair: Edge = (0, 0)
+    peak, dp = ZERO, 1
+    for i, j in combinations(range(len(pts)), 2):
+        if col[i] != col[j]:
+            continue
+        q, d = sqdist(pts[i], pts[j])
+        if sign(sub(scale(q, dp), scale(peak, d))) > 0:
+            pair, peak, dp = (i, j), q, d
+    print(f'Far contacts per noncontact (0/1/2/3): {hit_counts}; longest model pair {pair}, ~{sqrt(peak[0]/dp + sqrt(3)*peak[1]/dp):.8f}')
+
+
+def patterned_model() -> list[int]:
+    # Order of witness rows: contact pair, level, phase index, then T/A.
+    return [0, 1, 4] + [
+        c for k in range(3) for level in range(3) for _ in range(24)
+        for c in ((3, 4, 2)[k], 4 if k == 0 or (k == 2 and level > 0) else 3)
+    ]
 
 
 def main() -> None:
@@ -290,6 +319,7 @@ def main() -> None:
     cases = [('X = core' if len(core) == len(pts) else 'X', list(range(len(pts))))]
     if len(core) != len(pts):
         cases.append(('core', core))
+    pattern_all = patterned_model()
     for name, indices in cases:
         idx = {i: j for j, i in enumerate(indices)}
         fixed = {idx[i]: c for i, c in frozen.items() if i in idx}
@@ -299,7 +329,9 @@ def main() -> None:
             print(f'{name}: UNSAT, verified DRAT; {len(fixed)} frozen')
         else:
             print(f'{name}: SAT, model checked; {len(fixed)} frozen; class sizes {[col.count(k) for k in range(5)]}')
-            (HERE / ('core.col' if name == 'core' else 'witness.col')).write_text(''.join(map(str, col))+'\n')
+            pattern = [pattern_all[i] for i in indices]
+            check_colouring(pattern, far, fixed)
+            model_summary([pts[i] for i in indices], pattern, far)
 
 
 if __name__ == '__main__':
