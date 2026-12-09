@@ -1,8 +1,8 @@
 WORKING
 UTC: 2026-12-09 18:33
-Node: wave 7, Orca-supervised Dispatches; BUDGET HOLD since 18:00 (others' spend): x3sel2 (n = 4 Open3 selector), q10deep3 (n = 5 Q10 actual lists), q9swap2 (n = 8 Q9 unrestricted batch) idle at their gates; n = 6 queued (next slot); n = 7 parked. All five dimensions open.
+Node: wave 8, Orca-supervised Dispatches; budget $14/h for Borsuk (Adrian, 20:25): x3sel3 (n = 4 lower equilateral owners), q10deep3 (n = 5 joint A/B deletion selector), q9swap2 (n = 8 five-edge fork) live; n = 6 queued (next slot); n = 7 parked. All five dimensions open.
 Last round: R109 (waves 6–7: Open3 selector proved for sparse, upper-band ≤ 3 and dense-fibre owners; Q10 on actual lists; n = 6 frame covers; Q9 batch criterion).
-Next: account re-measure 19:00 UTC; resume x3sel2 first if others ≤ $10/h, then q10deep3, q9swap2/n = 6 by rank; methodology review 22:20 UTC.
+Next: hourly meter (reminder #12, :05 local) keeps Borsuk ≤ $14/h; review positives on arrival; methodology review 22:20 UTC (reminder #13).
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -171,4 +171,5 @@ Next: account re-measure 19:00 UTC; resume x3sel2 first if others ≤ $10/h, the
 - 2026-12-09 19:31 FULL HOLD. Account $377.88 at 19:30: +$37.04 in 30 min; Borsuk $2.70, others $34.34 (≈ $69/h; requests 13,677 → 14,447). At that pace others alone pass $500 ≈ 21:15 UTC. No Borsuk launches, continuations or reviews; all agents idle at gates (q10deep3 n = 5, q9swap2 n = 8; n = 4 needs a fresh agent; n = 6 queued; n = 7 parked). Re-measure 20:00 UTC; resume only if others ≤ $10/h and the projected day total < $475. Adrian alerted.
 - 2026-12-09 20:01 Account $387.19 at 20:00: +$9.31 in 30 min, all others (≈ $18.6/h); others averaged ≈ $29/h over 18:00–20:00, which alone projects ≈ $500 by midnight. Hold continues for the rest of the UTC day; 22:20 methodology slot skipped (it would spend on this account). Re-measure 22:00 UTC; plan after the 00:00 UTC reset (reminders set).
 - 2026-12-09 20:15 Credit grants (Latent Engineering, billing/credit-grants, read-only; org view restored to Personal): $6,229.60 left of $30,005.00 ($23,775.40 used): $6,224.60 / $30,000.00 (expires 2027-03-01) + $5.00 / $5.00 (expires 2027-04-01). Auto-reload off: requests stop at $0. At ≤ $500/day ≈ 12 days left.
+- 2026-12-09 20:28 BUDGET RULE (Adrian): Borsuk may spend up to $14/h, every hour, every day, regardless of other users. Replaces the account-wide $500/day gating for Borsuk. Meter: sol_spend.py rolling 1 h (workers + reviewers); ≈ 3 workers + reviews of positive results. Hold lifted; resume by rank: x3sel3 (n = 4, fresh), q10deep3 (n = 5), q9swap2 (n = 8 five-edge fork); n = 6 next; n = 7 parked.
 - 2026-12-09 17:33 rev19 q10deep2 REVIEW_REQUEST2: ALL NO GAPS (review/R2_2026-12-09.md): one line per contact tag; sharp three-line union; every compatible contact-preserving union of the 249-point gadgets has a common Hall frame, full lists extend in every frame.
