@@ -5,7 +5,7 @@
 # dependencies = ["numpy", "scipy"]
 # ///
 from fractions import Fraction as F
-from itertools import permutations, product
+from itertools import combinations, product
 from sys import argv
 from typing import Protocol
 
@@ -13,7 +13,7 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy.optimize import minimize  # type: ignore[import-untyped]
 
-from pool import Point, exact, make, orders, relation, require
+from pool import Point, dot, exact, make, orders, relation, require
 
 type Vec = NDArray[np.float64]
 
@@ -48,8 +48,21 @@ def corners() -> None:
     inside = [x for x in candidates if all(relation(x, y) >= 0 for y in lifts())]
     clear = [x for x in inside if all(relation(x, y) > 0 for y in lifts())]
     print("equal ownership corners, possible / strictly admissible:", len(inside), len(clear))
-    for x in clear[:4]:
+    for x in clear[:1]:
         print("corner", tuple(tuple(z[0] for z in v) for v in x[:2]))
+    uniform = (exact(F(1, 4)),) * 4
+    vertices = orders((exact(1), exact(0), exact(0), exact(0)))
+    anchors = tuple((v, uniform, exact(0)) for v in vertices) + tuple((uniform, v, exact(0)) for v in vertices)
+    n = 0
+    for tet in combinations(anchors + tuple(clear), 4):
+        if not all(dot(a, c, 0) + dot(b, d, 0) == F(1, 4) for (a, b, _), (c, d, _) in combinations(tet, 2)):
+            continue
+        n += 1
+        if n > 2:
+            print("nonanchor unit tetrahedron", [tuple(tuple(z[0] for z in v) for v in p[:2]) for p in tet])
+            break
+    else:
+        print("only", n, "unit tetrahedra from these corners and anchors")
 
 
 def propose(full: bool) -> None:
