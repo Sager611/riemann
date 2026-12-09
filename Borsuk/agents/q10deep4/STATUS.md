@@ -1,9 +1,8 @@
-WORKING
-UTC: 2026-12-09 21:40
-Continuation TODO (@q10deep4): derive cross-geometry constraints for two tangent odd components; build and replay an exact loan-contention fixture; extract an exchange rule or name its first missing lemma; bank with review request.
-Prediction/decision: orthogonal same-tag wheels lose admissibility at an explicit apex–rim pair or low contact bound. Try a shared-apex pair with thinned rims and a real A₂ deletion instead. Check one exact fusion at D and diameter; stop at a selector or a precise remaining exchange obstruction, not a frame census.
-Review pending: in the apex frame every wheel tube (radius 10⁻⁶ around rim/apex) with arbitrary admissible low additions extends at D. Repair only lows denied their sector B; nonisolated conflicts have both A₁/A₂ and opposite β signs across edges.
-Barrier (review pending): an exact wheel still needing five high colours has a 1/20-dense rim even after thinning, so every compatible low edge crosses W signs. Its five-colour forcing cannot touch an odd low core.
-Certified replay: exact tangent 65-cycle at D and diameter sees two reserves (masks 47,55); one high A₂ loan gives 59,55. Strict same-sector failure also repairs. Normal passed strict UBSan; --mutate 63,55 failed; binary removed.
-Open: choose one frame and proper high colouring with surviving disjoint A palettes on the actual conflict graph for arbitrary high geometry. No all-frame obstruction or endpoint/Lean result.
-Files: REVIEW_REQUEST.md, MINIMAL_FAILURES.md, wheel.c. REQUEST: fresh review (full proof in REVIEW_REQUEST.md). Suggested TREE/NOGO: wheel-tube actual lists extend; five-colour wheel forcing and odd low core cannot coexist (not a Q10 barrier).
+DONE
+UTC: 2026-12-09 22:05
+Reviewed R1 (ALL NO GAPS): wheel-tube actual lists extend; an exact five-colour wheel excludes odd low graphs.
+R2 certified at D and diameter: two disjoint 65-cycles, distinct high pairs, shared A₂ pins. In a base axis cap each pair must take two reserves; actual lists extend in every frame, and one tilt freezes a tip from each pair. 151/10580 unit/short pairs.
+R2 certified overlap: a high path with no A labels forces adjacent lows onto the same third B with any two-B high colouring; three-B pullback or one low A loan repairs it. 457/53171 unit/short pairs. Normal replays passed; three mutations failed as intended; binary removed.
+R2 proofs awaiting review: shared-line centred odd cycles necessarily have a far cross edge; two separated pressure groups extend cactus low cores; separated fixed outsiders preserve the wheel-tube selector on arbitrary compatible lows.
+Open: one frame/proper high colouring controlling pressure intersections and surviving A palettes on general non-cactus conflict cores. No unavoidable all-frame contender, endpoint or Lean settlement.
+Files: REVIEW_REQUEST2.md, MINIMAL_FAILURES.md, fuse.c. REQUEST: fresh R2 review. Suggested TREE/NOGO: pinned-wheel and cactus repairs; synchronizing pressure fibres and minimizing high reserves without A repair fail at a fixed axis only.

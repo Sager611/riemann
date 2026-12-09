@@ -1,6 +1,6 @@
 WORKING
-UTC: 2026-12-09 21:40:53
-- [ ] @self Test geometric feasibility of the inherited eight-patch two-K₂,₂ core at r ≤ .329; target an exact coupled gap inequality before searching other patterns.
-- [ ] @self If excluded, check whether the residual classes really reduce to that core (including size-three soft poles); if realized, exhaust adaptive fans on the same input.
-- [ ] @self Record exact proof/control, compactness scope, review request and worker_done.
-Decision: test whether the near A–B edge forces a small enough contact gap to make both moderate C spokes impossible; stop that test if the coupled bounds overlap even after saturating patch radii and transverse depth.
+UTC: 2026-12-09 22:04:00
+- [x] @self Exclude inherited two-K₂,₂ core by A–B chain. Exact replay: 83,963 boxes in 22 s, 36 MB; weakening the threshold fails the control as expected.
+- [x] @self Close three hard owners over the whole row; ≤3 of any type for r≥.329 via >75° transport-free envelope. Sharpen directional star to >95°. Proof in `REVIEW_REQUEST.md`, fresh review pending.
+- [ ] @self Isolate a genuinely new lower mixed obstruction or matching lemma. Pilot decision: test whether the three per-owner-pair saturations plus the new star already eliminate mixed abstract residuals; stop after 1,000 candidate configurations or the first surviving minimal core. Do not infer geometric admissibility from a sampled scalar pass.
+- [ ] @self Finish exact packet/checks and report.

@@ -13,3 +13,11 @@ Exact tangent 65-cycle and rim menu in [§4](REVIEW_REQUEST.md#4-exact-positive-
 ## F3 — five-colour forcing and odd low graph cannot fuse
 
 [§3](REVIEW_REQUEST.md#3-why-the-five-colour-wheel-cannot-retain-its-obstruction-and-gain-an-odd-low-core): exact wheel coordinates, any thinned rim. A high graph still requiring five colours forces the rim to be a chord `1/20`-net. Every admissible low edge then crosses W signs with `|γ|>.33` on both ends, so no compatible odd low core exists even before list deletions. This is geometric incompatibility of the proposed forcing mechanisms, not a failed list instance.
+
+## F4 — shared pin blocks both high loans
+
+Exact coordinates: [R2 §1](REVIEW_REQUEST2.md#1-two-distinct-odd-components-two-high-pairs-shared-a₂-pins). At every roll in the stated axis cap, the four tip lists are `56,56;56,56`. Each A deletion has a sole fixed witness; one shared A₂ pin is the sole A₂ witness at both positive tips. Drop it and both positive tips may borrow A₂ (`60,56;60,56`), removing all two-reserve exposure while keeping the fixed classes. With all pins kept, only the prescription of one reserve per odd component fails; actual lists extend by B colours, and a common tilt freezes both positive tips. The flattening mutation only shows a cross edge merges the cycles, not that every flattened set is inadmissible.
+
+## F5 — minimum high reserves block a low reserve-only extension
+
+Exact coordinates: [R2 §4](REVIEW_REQUEST2.md#4-exact-failure-of-two-reserve-minimization-and-monochromatic-pressure-fibres). At axis c the high path has actual mask 56 at every vertex. With two B colours its sign colouring is forced. The far pair `x_0,x_32` each loses B₀ and B₁, from `Y_0,Y_64` and `Y_31,Y_32` respectively (masks 39); four source edges are necessary for this local forced pair. Their high-neighbour ties also propagate around the whole ring, identifying a high far pair if forced monochromatic. The low A lists are untouched; one A loan at `x_0` lets the remaining path colour greedily starting at `x_32`. Alternatively the checked three-B pullback extends both high and low without any loans. Neither prescription failure is an all-frame or actual-list obstruction.
