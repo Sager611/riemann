@@ -9,3 +9,5 @@ Wave 6, 9 Dec 2026 (handoff: q10deep reached 79% context after three dispatches)
 **First falsification test.** Place admissibly in one input a ring that defeats axis c and one that defeats −c (or a rotated copy defeating every signed axis of a family), respecting the inadmissibility found in RR3 (clone–southern squared distance > 3.3 for star-leaf replacement). Decide exactly whether any frame satisfies the system. If some frame always survives, extract the mechanism (for example the 30° cap criterion) and attempt the existence proof; if a union defeats every frame, certify it exactly (checker + --mutate) at D_* and at exact diameter.
 
 **Deliver.** Proof (REVIEW_REQUEST.md) or exact obstruction with scope; MINIMAL_FAILURES.md; STATUS.md per COMMON.md; one worker_done.
+
+**Update (orchestrator, 17:02 UTC).** agents/q10deep/REVIEW_REQUEST3.md: fresh review ALL NO GAPS (agents/q10deep/review/R3_2026-12-09.md); treat it as reviewed.
