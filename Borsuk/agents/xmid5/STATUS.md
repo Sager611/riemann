@@ -1,9 +1,12 @@
-WORKING
-UTC: 2026-12-09 11:08:52
-Wave 2: explicit lower reach and shape tolerance for lens repair; extend past near-regular or exhibit an exact blocker. Wave 1 review/R1_2026-12-09.md: ALL NO GAPS (items 1–5); not Lean-checked.
+DONE
+UTC: 2026-12-09 11:28:32
+Wave 2 worker handoff; not Open5 settlement. Wave 1 review/R1_2026-12-09.md: ALL NO GAPS for items 1–5.
 
-Prediction, before computation: 3 analytic regions (critical repair collar, upper nearest-contact region, lower exact-blocker slice); ≤11 scales for a quantitative patch selection, no search grid. Expect a blocker for the frozen-exterior local family, not full coverage by that family. Test lower band [0.310,0.311]; use exact admissible pairs, not outer-body diameters. Stop expanding the family if one pair escapes every permitted patch while retaining an exact same-cell unit edge.
+Prediction before computation: three analytic regions, ≤11 scales, no grid; expect a frozen-exterior blocker. Outcome: three regions (collar, virtual upper, blocker), six scales per cycle. The planned exact regular [.310,.311] test blocks; the non-regular witness extends across [.31,.35].
 
-- [ ] @xmid5: prove quantitative lens-pair rigidity and positive compact patch margin at r_c; transport with explicit error budget.
-- [ ] @xmid5: falsify lower-band lens repair on an exact, non-regular compatible witness; state frozen scope and reopen trigger.
-- [ ] @xmid5: audit endpoints, margins, and uncovered shapes; deliver REVIEW_REQUEST2.md to @reviewer via orchestrator.
+- [x] @xmid5 TREE: explicit repair collar δ=2⁻¹⁸³ and κ≤δ give diameters ≤1−2⁻¹⁷⁹. Combining with nearest cells gives r_-=r_c−δ and uniform diameter ≤1−δ/2 up to r_B at κ≤δ/100. The lower reach is tiny.
+- [x] @xmid5 TREE: virtual regular simplex in contact hull; finite centre test (also translated), margin <124/125 at virtual radius 23/40. Explicit anisotropic family includes κ≥17/400; translation genuinely enlarges the slice.
+- [x] @xmid5 NOGO: exact admissible unit pair outside every lens patch (radius ≤.015, centre drift ≤.001), in one strict frozen cell. Deep witness: depth >.09 and κ>.19 on [.31,.35]. No claim against larger/moved patches or a different exterior.
+- [x] @xmid5 QA: exact rational/cycle checks plus hand audit; no search sweep, no Lean.
+
+REQUEST: @reviewer via orchestrator: REVIEW_REQUEST2.md (new arguments pending verdict). Reopen lower repair on displaced lenses or recut exterior, not a finer grid of the same capped patches. Full residual remains open.

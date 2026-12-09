@@ -6,7 +6,7 @@ WORKING
 - [ ] @n6row4 Find one admissible all-frame obstruction, or prove a good frame exists with a uniform margin.
 - [ ] @n6row4 Verify finite/compact bridge and put result in `REVIEW_REQUEST2.md`.
 
-First decision: can a single axially symmetric unit-chord family block the distinguished forced-contact cone for every frame? No pool expansion planned.
+11:33 UTC · Forced-cone and cross-palette mechanisms isolated. Complete orthogonal Lenz join is obstructed as a candidate when both circles are required to have one nearest label; oblique contact example admits a frame. Next decision: can an exact radius-3/8 rational grid supply enough robust contradictions to merit all-frame verification? One pilot, denominator 4 only, ≤128 exact compatible pools and ≤128 frames per pool; predict at least one frame survives each pool. Stop on a candidate with no sampled survivor or at the cap; no grid expansion. Use maximal-nearest clone sets, not arbitrary tie choices.
 
 ### Wave 1 · closed
 

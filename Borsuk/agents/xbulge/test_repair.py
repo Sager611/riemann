@@ -2,7 +2,17 @@
 import unittest
 from fractions import Fraction
 
-from repair import Point, arc_mask, check_colouring, deep_bulge, ge, quarter, sqdist
+from borrow import covers
+from repair import (
+    Point,
+    arc_mask,
+    check_colouring,
+    deep_bulge,
+    ge,
+    quarter,
+    rot,
+    sqdist,
+)
 
 
 class Boundary(unittest.TestCase):
@@ -18,6 +28,13 @@ class Boundary(unittest.TestCase):
         self.assertEqual(arc_mask(3, 1, 4), 0b0011)
         self.assertEqual(quarter(((0, 0), (1, 0))), 1)
         self.assertEqual(quarter(((1, 0), (0, 0))), 0)
+
+    def test_open_pair_arcs_must_cover_event_points_separately(self) -> None:
+        axes = [rot(((1, 0), (0, 0)), k) for k in range(4)]
+        diagonal = [rot(((1, 0), (1, 0)), k) for k in range(4)]
+        with self.assertRaisesRegex(ValueError, 'boundary escaped'):
+            covers([(d, d) for d in axes])
+        self.assertEqual(covers([(d, d) for d in axes + diagonal]), 8)
 
     def test_deep_cutoff(self) -> None:
         self.assertFalse(deep_bulge(((1, 0), 1), ((1, 0), 1), ((1, 0), 1)))

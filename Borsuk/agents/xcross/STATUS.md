@@ -1,21 +1,11 @@
-WORKING
-2026-12-09 11:06 UTC — Open3 / PLE(1/4,0.999), wave 2. R1: ALL NO GAPS; compact class diameter ≤T.
+DONE
+2026-12-09 11:20 UTC — Open3 / PLE(1/4,0.999), wave 2. Strengthened split refuted; ordinary V2, PLE and Open3 remain open.
 
-- [ ] @xcross Falsify arbitrary short-edge covers + odd-cycle clauses. Start with the smallest forced-out wire: z–a (same owner), a–b (short), b–c (same owner), c–d (short), d–z (same owner). Try to attach it to a shallow odd cycle. Decision: an exact obstruction, or geometry barring this wire.
-- [ ] @xcross If a split fails, test actual frozen-exterior lists on the exact set. Otherwise derive a uniform clause/rounding theorem or isolate the first unsupported geometric lemma.
-- [ ] @xcross Exact replay, compact scope, REVIEW_REQUEST2.md.
+- [x] @xcross Exact 21-point set at r=1/3. In each of three phases, a same-owner/short alternating wire forbids both shallow roots taking own colours. All roots in distinct phases are far; one shared root per phase leaves a shallow triangle. No own-colour short cover hits even all originally shallow odd cycles.
+- [x] @xcross Actual frozen lists rescue full short coverage. Ordinary V2 also succeeds if short coverage is dropped. Both explicit colourings checked on all 57 far patch pairs.
+- [x] @xcross `wire.py` exact under `-O` (peak 36 MB), Ruff ALL green; owner-tie, uncovered-edge and forbidden-colour mutations rejected. No child, commit or push.
 
-Pilot (before run): try two finite templates at r=1/3, not a pool/rotation search. (W) three turns of a 5-vertex forced-out wire; its three roots form a shallow triangle. (P) two differently owned copies per triangle phase; one short pair forbids selecting both copies in that phase. Predicted bottleneck: same-phase alignment plus contact caps. At most 24 converged/failed starts per template, ≤2 min; any strictly feasible result goes straight to exact rounding, otherwise use the failed constraint to seek a local lemma.
+REQUEST: Fresh review of `Borsuk/agents/xcross/REVIEW_REQUEST2.md`, certified coordinates and both repairs. Wave 1 reviewed ALL NO GAPS in `review/R1_2026-12-09.md`; compact margin ≤T.
 
-Wave 1:
-
-- [x] @xcross Outcome B: exact 24-vertex obstruction excluded even with free b-angles/owners. Three shared-edge triangle steps force its required edge below T. One step excludes the literal b-angles by patch depth.
-- [x] @xcross Whole-row capacity: deep points (|u|² ≥ 179/300−7r/5) of one owner fit in a ball of radius <T/2. Every far edge with cos(b-angle) ≥ −7/40 has a deep endpoint. 36 rational endpoint checks; analytic reduction submitted for review. PLE follows on instances with bipartite shallow graph.
-- [x] @xcross Exact 12-point set: every deep-only cover of short edges fails the V2 extension; allowing a shallow endpoint works. C15* separately refutes freezing all deep points even with actual lists. Neither refutes PLE(1/4,0.999).
-- [x] @xcross Actual-list filter: rigidity at a common owner excludes far triangles uniformly (analytic, submitted). Compact bridge scoped in review packet.
-- [x] @xcross Replay `check.py`, `selective.py` under `-O`: pass (peak 37 MB). Ruff ALL green. Bad triangle edge / owner tie mutations rejected.
-
-Reviewed in `review/R1_2026-12-09.md`.
-
-TREE: P17* — 24-angle obstruction has no realization; W/depth cap forces ≥1 deep endpoint on every short edge. Remainder: choose shallow own colours adaptively (or use extra actual list colours) to hit odd cycles.
-NOGO: Requiring a deep endpoint kept in its own colour on every short edge is too strong for V2_Q at T=0.999 (12 exact points, r=1/3). It does not bar arbitrary short-edge covers, V2_Q or PLE. Files: `Borsuk/agents/xcross/{REVIEW_REQUEST.md,check.py,selective.py}`.
+NOGO: Own-colour coverage of every short edge + odd-cycle hitting — false at T=.999, r=1/3 (21 exact points). Does not bar V2 or short coverage with actual contact lists.
+TREE: P17* — avoid blanket short coverage under owner-only lists. Actual extra colours or shared opposite colours on some shorts may rescue; uniform extension open.

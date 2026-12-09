@@ -69,7 +69,7 @@ From repo root, with the COMMON thread/environment caps:
 D=Borsuk/agents/xmid4
 bash .scratch/memcap.sh 290 20 uv run --no-project --with numpy python -O "$D/interval_check.py"
 bash .scratch/memcap.sh 290 20 uv run --no-project --with numpy python -O "$D/patch_check.py"
-bash "$D/probe_patch.sh"  # same leaf: baseline fails, averaging passes
+bash "$D/probe_patch.sh"  # same isolated cube: baseline fails, averaging passes
 ```
 
 Review the rule scope and sign, interval/threshold strictness, and patch-local (not global) classification. No Lean claim.

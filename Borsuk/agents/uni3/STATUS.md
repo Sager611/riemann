@@ -1,7 +1,11 @@
-WORKING
-2026-12-09 11:06Z — wave 2, n=6 row 3: regular seven-fan with adaptive W-phase, transverse frame and axial apex shift.
+DONE
+2026-12-09 11:31Z — wave 2, n=6 row 3; exact invariant upper and asymmetric fixed-line blocker; fully adaptive axes open.
 
-- [x] @uni3: Wave 1 blockers A/B and finite bridges reviewed ALL NO GAPS (`review/R1_2026-12-09.md`). Read q10phase's ℝ⁵ shifted-apex argument (no local review file yet).
-- [x] @uni3: Dyadic cover passes for phase zero, H=2/5 (unit circumradius): top and bottom exclude unit pairs on orbit-compatible inputs. Proof writeup/review pending.
-- [ ] @uni3: Asymmetric top-cell pilot: 32 optimizer starts at each of H=2/5 and 3/10, stop after 30 s. Prediction: top cell alone still has a subunit diameter at H=2/5; if not, extract its two-point blocker. A positive exact top result would leave only four bottom labels to control, not settle adaptive frames.
-- [ ] @uni3: Exact claims and finite/compact bridge in `REVIEW_REQUEST2.md`; request review.
+- [x] @uni3: Wave 1 reviewed ALL NO GAPS (`review/R1_2026-12-09.md`); read q10phase's reviewed ℝ⁵ analogue.
+- [x] @uni3: C, `REVIEW_REQUEST2.md`: phase zero, apex shift 2/(5√3), one subunit bound for all admissible orbit completions (and a neighbourhood). `check_axial.py` exact cover: 56,993 boxes, 2 s/36 MB under `-O`. Zero-shift top and unit-shift bottom mutations both fail closed.
+- [x] @uni3: D, same file: one band hull defeats both signs of a prescribed line, nearby axes, every phase, signed shift and tetrahedron; finite per T<1. In particular neither sign of the maximal transverse-norm line works. A favourable perpendicular axis repairs this same hull.
+- [x] @uni3: Apex elimination gives exact Lₜ<Uᵦ test for adaptive closed fans. No solution yet on arbitrary asymmetric inputs; no Lean claim.
+
+REQUEST: Fresh review of C/D, especially dyadic inequalities, the band diameter-pair list, continuity and finite bridges. Proof labels pending.
+
+Suggested TREE: axial shift clears orbit-compatible inputs; arbitrary-axis asymmetric family remains open. Suggested NOGO: using either sign of the maximal transverse-norm line fails even with adaptive shift, phase and residual frame.

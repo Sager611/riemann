@@ -1,8 +1,10 @@
-WORKING
-UTC: 2026-12-09 11:09
-Wave 2: four-contact endpoint in ℝ⁸ beyond full-orbit closure. Wave 1 A/B/sharp limit/C/extremal screen reviewed ALL NO GAPS; B heading fixed to “250-point”.
+DONE
+UTC: 2026-12-09 11:32
+Wave 2: exact barrier to the entire central regular Fₐ family; general four-contact endpoint remains open. Wave 1 reviewed ALL NO GAPS; B heading now “250-point”.
 
-- [x] @n8row4 Read `symm/STATUS.md`; leave invariant-to-general reductions to symm.
-- [ ] @n8row4 Coupled-latitude discriminator for the middle cutoff: exact worst cases or a surviving frame. Decision: can two-sided latitude constraints force a unit pair in a dedicated cone or a shared contact label at a=21/128? No enlarged orbit pool.
-- [ ] @n8row4 Derive a new rule or exact obstacle beyond D²=65/64, with scope and compact bridge.
-- [ ] @n8row4 Check exact evidence; submit `REVIEW_REQUEST2.md` to orchestrator.
+- [x] @n8row4 Pole–latitude unit chords force a dedicated-label conflict below √(5/72), arbitrary frames/ties. D²=77/72 suffices at a=21/128.
+- [x] @n8row4 Combine at h=.257 with aligned full low/high orbits: one admissible finite witness defeats every cutoff (including adaptive cutoff), rotation and tie-break at distance 1. D²=1.15983858. Finite bridge by open frame cover; exact ragged-orbit slacks recomputed with integer arithmetic. All-frame proof pending review.
+- [x] @n8row4 Explicit nine-colouring of the witness uses a nonnearest contact for the low orbit. Second contacts are individually uniformly safe on same-nearest unit pairs; mixed conflict list extension is the next rule, not invariant transfer (`symm` owns that).
+
+REQUEST: Fresh review of `Borsuk/agents/n8row4/REVIEW_REQUEST2.md` (especially incident-cone lemma, combined slack table, simultaneous finite bridge).
+NOGO candidate: single diameter-1 finite set blocks the central regular six-cone fan with one nearest-contact recycler and any global radial cutoff. Not an unrestricted colouring obstruction.

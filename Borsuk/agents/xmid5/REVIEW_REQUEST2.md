@@ -1,0 +1,70 @@
+# Wave 2: effective lens repair, virtual contacts, and a deep obstruction
+
+Exact proofs below; fresh verdict requested. Use Wave 1 `REVIEW_REQUEST.md` and `review/R1_2026-12-09.md` (ALL NO GAPS). Not Lean-checked. Normalize diameter to 1 and circumcentre to 0. `r` is squared radius, `r_c=(37−3√65)/40`, `r_B=3256431/8695552`. `κ=max_{i<j}|‖p_i−p_j‖²−5r/2|` for the five-contact tuple. Assume positive barycentric weights and affine independence. All covers below are compact for compact K, hence also apply by closure and restriction to bounded K.
+
+| Region | Rule / outcome |
+|---|---|
+| `|r−r_c|≤δ`, `κ≤δ`, `δ=2⁻¹⁸³` | six-scale lens repair after a small homothety; maximum part diameter `≤1−2⁻¹⁷⁹` |
+| `r∈[r_c−δ,r_B)`, `κ≤δ/100` | repair collar + Wave 1 nearest-contact bound above; maximum `≤1−δ/2` |
+| `r<r_B`, contact hull contains a regular simplex of radius `√r_c−δ` | virtual lens repair, uniform (for a translated template require its centre at distance ≤`√(3/8)−√r` from 0). At radius `23/40`, a simpler nearest-virtual-contact rule gives `<124/125`; explicit non-near-regular family below |
+| `31/100≤r≤7/20`, explicit deep shape tube below | exact compatible unit pair defeats any frozen nearest exterior with patches of radius `≤3/200` around the ten model lens centres (even with centre motion `≤1/1000`) |
+
+The collar's quantitative reach below `r_c` is tiny. The virtual slice and blocker address shapes outside the collar; the full residual remains open. Three analytic regions predicted before computation: critical repair, upper cover, lower blocker (the blocker also reaches above `r_c`).
+
+## A. Quantitative collar
+
+Use `H=𝟙^⊥⊂ℝ⁵`, `Π` the projection onto H, and `c=𝟙/5`. Let `a=√(5r_c/4)`, `p_i^*=a(e_i−c)`, and use the enlarged model `Ω=B̄(0,√(3/8))∩⋂B̄(p_i^*,1)`, `C_i={x:x_i=max x_j}`. For a low pair `A`, write `w_A=𝟙/5−𝟙_A/2`. Partner in label `i∉A` is the unique low pair `B` disjoint from `A` with complement of `A∪B` equal to `{i}`.
+
+**A1 — stability of near-unit pairs in one closed cell.** For `x,y∈Ω∩C_i`, write `u=(‖x‖²+‖y‖²)/2`. The Wave 1 cone/cap bounds still hold: the cap constants use `ρ=r_c` (contact radius squared), and `u≤3/8` (ball radius squared); the balancing bracket stays nonpositive by the algebra in B below. At `u=3/10` both bounds equal 1, the cone bound increases, and the cap function decreases with derivative ≤`−3/2` (`(1−ρ−u)/ρ≥7/8`, so even its first two terms have derivative ≤`−8/5`). Thus `ξ=1−‖x−y‖²≥0`, and `u≤3/10+2ξ/3`. For `ξ≤1/10000` we claim there are partners `w_A,w_B` within `5√ξ` of x,y respectively. Write `x=−Πp,y=−Πq` with nonnegative deficits `p_i=q_i=0`, `s=p+q,t=p−q`. Use sums and norms on the four coordinates outside `i`, and `m=Σs/4`. The cone slack is
+
+`G=5‖Πs‖²−‖Πt‖²=20u−6(1−ξ)≤20ξ`
+` = 4‖s−m𝟙‖² + (‖s‖²−‖t‖²) + (Σt)²/5`.
+
+Every term is nonnegative. Hence `1−ξ≤‖s‖²≤1+20ξ`, `1−6ξ≤4m²≤1+20ξ`, and `|m−1/2|≤5ξ`. Thus `‖s−𝟙/2‖≤√(5ξ)+10ξ` and `‖|t|−s‖≤√(20ξ)` since `s_j≥|t_j|`. For signs `e_j∈{±1}` of `t_j` (either sign at zero), `‖t−e/2‖≤(√5+√20)√ξ+10ξ`. Also `|Σt|≤10√ξ`, so `|Σe|/2≤24√ξ+20ξ<1`. There are two of each sign. The deficits `(s±t)/2` are therefore within `2√(5ξ)+10ξ≤5√ξ` of half the indicator vectors of complementary pairs. Projecting gives the claim.
+
+**A2 — partner gap, quantitative.** WLOG `i=0`, `A={3,4}`, `B={1,2}`; set `d=w_B−w_A` and `v=z−w_B` for `z∈Ω∩C_0`. Active outward normals are `n_1=w_B−p^*_1,n_2=w_B−p^*_2,n_3=e_3−e_0,n_4=e_4−e_0`. Wave 1 gives `d=μ(n_1+n_2)+(n_3+n_4)/6` with `μ=5/[6(1+a)]`. Each normal pairs nonpositively with `v`, and the first two pair ≤`−‖v‖²/2`. Also `Σ_j|⟨n_j,v⟩|≥(2/5)‖v‖`: writing `S=|n_1·v|+|n_2·v|`, the two low coordinates solve the matrix `−(aI+𝟙𝟙ᵀ/2)`, hence their `ℓ¹` norm is ≤`S/a` (inverse absolute column sum `1/a`), and their sum is bounded in absolute value by `S/(1+a)`. The high coordinates have the opposite sum and differences to coordinate 0 given by `n_3·v,n_4·v`, so their `ℓ¹` norm is ≤`S/(1+a)+(4/3)(|n_3·v|+|n_4·v|)`. Use `3/5<a<16/25`, so `1/a+1/(1+a)<5/2`.
+
+Thus `d·v≤−‖v‖/15` and `d·v≤−μ‖v‖²`. Since `2μ−1>1/64`, expand `‖z−w_A‖²=1+2d·v+‖v‖²` to get the two bounds:
+
+- for `‖v‖≤1/15`: `‖z−w_A‖²≤1−‖v‖/15`;
+- for `‖v‖≥1/15`: `‖z−w_A‖²≤1−1/14400`.
+
+**A3 — choose six scales per five-cycle.** Run the rule for any nonempty compact `X⊂Ω` with diameter ≤1, no contacts required. Partition low pairs into the five sides `A={j,j+1}` and five diagonals `A={j,j+2}` mod 5. Within each group order by the directed cycle `j→j+2` for sides and `j→j+1` for diagonals; successive low pairs are disjoint. Assign `f(A)` to be the unique label left out by `A` and its successor. Two disjoint pairs cannot both be assigned their shared top label: if `f(A)` is that label then B is A's successor in its group, and A is not B's successor.
+
+For each group choose one `h∈{2⁻¹⁵⁻¹⁴ʲ: j=0,…,5}` such that none of the five distances `dist(w_A,X)` falls in `(h/240,60h)`. These six intervals are disjoint (`60/2¹⁴<1/240`), so one is empty. Activate A when its distance is `≤h/240`; the other distances are `≥60h`. For each activated A, remove `B°(w_A,h)∩X` from the closed model cells with labels `i∉A` other than `f(A)`, and add the closed ball trace to `f(A)`. This is a closed cover. Set `h_*=2⁻⁸⁵` (smallest scale), `η=2⁻¹⁷⁷=h_*²/128`.
+
+- **Retained–retained.** If squared distance `≥1−η` in cell i, A1 puts both within `5√η<h_*/2` of partner lens centres. Both are active (inactive distance ≥`60h_*`); at least one endpoint was removed.
+- **Added–added.** Same destination means identical centres or non-disjoint low pairs, so distance `≤1/√2+2·2⁻¹⁵<3/4`.
+- **Mixed.** Let y be added about A with radius h, `i=f(A)`, z retained in cell i, B the partner of A for i. B is in the same group and uses h. If B is active then `‖z−w_B‖≥h` since `f(B)≠i`, and `‖y−w_B‖≤1+h/240` by a closest point of X to B. With `u=y−w_A,v=z−w_B`, use `‖y−z‖²=‖y−w_B‖²+‖z−w_A‖²−1−2u·v`. If `‖v‖≤1/15`, the loss is ≥`(1/15−2h)h−h/80≥h/20`; if `‖v‖≥1/15`, it is ≥`1/14400−2h−h/80≥h/20` (use `‖v‖≤1` since z and B lie in the same model cell). If B is inactive, `‖v‖≥60h`; A2 and the triangle inequality give `‖y−z‖≤h+√(1−4h)≤1−h` in the local case, and `≤1+h−1/28800≤1−h/10` otherwise.
+
+Hence maximum squared diameter is ≤`1−η` (the mixed losses dominate η).
+
+**A4 — perturbed contacts and exact endpoints.** Set `δ=η/64`. For `|r−r_c|,κ≤δ` align by the polar map of Wave 1. The model contacts at `r_c` differ by at most `e=4κ+|r−r_c|` from actual contacts (`|√r−√r_c|≤|r−r_c|`). Take `α=(1+3e)⁻¹`. Then `αK⊂Ω`: its radius is ≤`√(3/8)`, and `‖α x−p_i^*‖≤α(1+e)+(1−α)√r_c≤1` (use `√r_c<3/5`). Its diameter is ≤1. Apply A3 and scale back: maximum diameter `≤(1+3e)√(1−η)≤(1+15δ)(1−η/2)≤1−η/4=1−2⁻¹⁷⁹`.
+
+For `r≥r_c+δ`, the Wave 1 active cap root obeys `u_c(r)>1/5` through `r≤3/8` (substitute `1/5` in `u+√(3ru/2)`). Thus implicit differentiation gives `u_c'(r)≤−1/2`, since `√(3r/(2u_c))<2`. Hence `D(r)≤1−(5/6)(r−r_c)`. For `κ≤δ/100` the factor `1+22κ` gives diameter `≤1−δ/2` on `[r_c+δ,r_B)`; A4 fills `[r_c−δ,r_c+δ]`. No invocation of hyperspace compactness or unstated effective constants.
+
+## B. Virtual regular simplex: an explicit broad upper slice
+
+If the actual contact hull contains a regular tuple `v_i=z+b(e_i−c)`, in a common frame, then `K⊂⋂ B̄(v_i,1)` by convexity of each `B̄(x,1)` containing the actual contacts. Require `√r+‖z‖≤√(3/8)` and move z to 0; then the squared ball bound is ≤`3/8`. If the virtual radius is `√r_c−δ`, the reference contact error is exactly δ, so the homothety of A4 with `e=δ` maps the translated K into the enlarged model. A3 gives diameter `≤1−2⁻¹⁷⁹` after scaling back. This is a finite barycentric test at any prescribed alignment and centre. For the simpler stronger-margin rule below, use nearest *virtual* contact, with squared radius `ρ=4b²/5≤3/8`. The Wave 1 cone/cap proof uses `C=1/(5ρ)`, `B=(1−ρ−u)/(2b)`, `u≤3/8`. Its balancing bracket is ≤0 since `100CB²≥4(1−ρ−3/8)²/ρ²≥1`; the cap function `L(u)=(6/5)u+8B²−2u²/(25B²)` decreases since `1−ρ−u≥1/4`, `ρ≤3/8`. At `u_c(ρ)` it meets the cone bound. The squared diameter bound is at most `(10/3)u_c(ρ)` if `u_c(ρ)≤3/8`, and at most `(10/3)(3/8)` otherwise. Fix `ρ=529/1600` (radius `23/40`), so `u_c(ρ)<3/10`; use `r_c<641/2000` and A4's derivative argument: all parts have diameter `<124/125`.
+
+**Finite translation test.** Fix the virtual directions by polar alignment. For the virtual displacements `q_j=b(e_j−c)`, let `λ_i` be the barycentric affine functions of the actual contact tuple and put `β_i=max_j(λ_i(0)−λ_i(q_j))`. Then all vertices `z+q_j` lie in the hull iff `λ_i(z)≥β_i` for all i. (The β are nonnegative by `Σq_j=0`.) Put `S=Σβ_i`. If `S≤1`, the possible centres are exactly `Σ_i β_i p_i+(1−S)conv(P)`; otherwise there are none. Check whether its distance to 0 is ≤`√(3/8)−√r` (at most 31 nonempty face projections, or a singleton if `S=1`). For a centred template test `λ_i(0)≥β_i` directly. Other rotations may help; none are needed in this criterion.
+
+**Exact non-near-regular subfamily.** In H take the orthonormal basis `e=(e_0−c)/√(4/5)`, `d=(0,1,1,−1,−1)/2`, `s=(0,1,−1,0,0)/√2`, `w=(0,0,0,1,−1)/√2`. With `R=√r`, define
+
+`p_0=R e`, `p_1,p_2=−A e+B d±C s`, `p_3,p_4=−A e−B d±C w`, `C²=r−A²−B²`.
+
+Here A,B,C are positive. The affine map `A_P:z↦Σ z_i p_i` on H is diagonal positive in this basis with entries `√(4/5)(R+A),2B,√2C,√2C`, so polar alignment is the identity. Weights are `A/(R+A)` at 0 and `R/[4(R+A)]` elsewhere. Pairwise squared distances are `2r+2RA`, `4C²` and `4B²+2C²`.
+
+For `37/100≤r<r_B`, `A=3/20`, `13/40≤B≤17/50`, all three distances are <1 by these formulas, and `C>12/25`. The virtual vertex 0 lies strictly between 0 and `p_0`, so all its weights are positive. A bottom virtual vertex has coordinates `(-V/4,V√5/4,V√10/4,0)`, `V=23/40`; symmetry handles the other three. Its weight at 0 is `λ_0=(A−V/4)/(R+A)≤1/120`, nonnegative; the two group sums are `(1−λ_0±V√5/(4B))/2`. The minus sum is positive since `V√5/4<161/500`, `B≥13/40`, and `322/325<119/120`. The plus sum exceeds `(119/120+16/17)/2 > (91/200)/(12/25) > V√10/(4C)` (use `V√5/4>8/25` and `V√10/4<91/200`). These are exactly the conditions for both weights of the plus pair to be nonnegative, and the minus-pair weights are equal. Thus all virtual contacts are inside the hull. At `B=13/40`, a same-group squared edge exceeds `5r/2` by `≥17/400` throughout the slab, well outside the Wave 1 `κ≤1/2000` example. The strict barycentric inequalities persist for nearby admissible shapes. Translation strictly extends this test: for `37/100≤r≤371/1000`, `A=57/400`, `B=33/100`, the centred template fails (`−V/4<−A`), but `z=e/500` works. The bottom weight at 0 becomes `(A+1/500−V/4)/(R+A)∈(0,1/120)`; the other inequalities hold by the same `B` and `C` bounds. The apex is strictly on `[0,p_0]`, the contact distances are <1 by their formulas, and `√r+1/500 < .612 < √(3/8)`.
+
+## C. Exact blocker to bounded-radius frozen-exterior lens repair
+
+Use the symmetric family of B with `31/100≤r≤7/20`, `99/400≤A≤1/4`, `1/5≤B≤41/200`. All contact distances are <1: `2r+2RA<.7+.3=1`, `4C²≤4(.35−(99/400)²−.04)<1`, and `4B²+2C²=2r+2B²−2A²<1`. Each weight exceeds `1/6`. The depth is >`.095`: the facet opposite 0 is at distance A; a normal to the plane of the facet opposite 1 scaled to plane level 1 has coordinates `(1/R,−(1+A/R)/B,−2(1+A/R)/C,0)`, with squared norm `<4+(9/4)(25+20)<1/(.095)²`. Other facets are symmetric. The cross-group edge differs from `5r/2` by `r/2+2A²−2B²>.193`.
+
+Take `x=(27/100)(e_0−c)+d/2`, `y=(27/100)(e_0−c)−d/2`. Their distance is 1 and squared norms `.30832<.31`. Write `α=(27/100)√(4/5)∈(.24,.25)`. Worst squared contact distance is ≤`r+.30832+2Aα+B<.35+.30832+.125+.205<1` (the contact 0 bound is even smaller). In the actual nearest-contact fan both uniquely prefer 0 because `(R+A)α>B/2`; in the polar regular fan they do too because `27/100>1/4`. They are translations of two lens centres by `(1/50)(e_0−c)`, length `√(4/5)/50> .016`; every other lens centre is at distance ≥`1/√2−√(4/5)/50>.016` from each (distinct centres are separated by at least `1/√2`). The seven-point set is admissible; it has exactly the prescribed contacts, the unit pair gives diameter 1, and the positive-weight identity gives the unique smallest ball and minimal contact support five.
+
+Hence any repair keeping its exterior in the actual or polar-regular nearest cells and making edits only inside the ten lens balls of radii ≤`.015`, with centres within `.001` of their model locations, fails. This includes any choice of radii, labels, selected templates and interior assignment, even after seeing the set. The hull with the two points also fails. The witness persists for any admissible contact tuple within aligned vertex error `1/10000` of this family at the same r (coordinates taken after its own polar alignment): the strict cross-distance slack is >`.01`, score gaps stay positive, and the pair and patches stay fixed. Depth remains >`.09` by the support-function estimate; squared-edge deviation remains >`.19` by at most `4ε+4ε²` edge perturbation. For the literal presence-only patch rule on the seven-point witness no template is present, so no permitted radius helps. The same pair also blocks the local rule for regular contacts on `[.310,.311]` (worst squared cross distance ≤`.311+.30832+.608·(5/8)<1`). These are not blockers to a new exterior, substantially moved/larger patches, or Open5 itself.
+
+## Review gates
+
+A: check cone loss and the per-cycle annulus (each mixed partner stays in its own scale group), endpoint constants and uniform compact margins. B: check cap proof with distinct `ρ,r` and the explicit barycentric tube. C: check admissibility, depth, polar alignment and the exterior scope. Uncovered: low and general shapes beyond these rules and existing certificates. No full Open5 claim.

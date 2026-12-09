@@ -3,6 +3,7 @@
 # ruff: noqa: INP001
 import argparse
 from fractions import Fraction as Q
+from sys import exit as cli_exit
 
 Interval = tuple[int, int]
 Orbit = tuple[Interval, Interval, Interval]
@@ -40,21 +41,21 @@ def geometry(orbit: Orbit) -> bool:
 def top_cut(x: Orbit, y: Orbit, bin_index: int, shift: Q) -> bool:
     """Check necessary top-score inequalities at opposite directions."""
     s, h, k = x
-    t, i, l = y
-    if s[1] < h[0] or t[1] < i[0]:
+    t, j, r = y
+    if s[1] < h[0] or t[1] < j[0]:
         return True
     a, b = shift.as_integer_ratio()
     scale = b * DEN * BINS
     u = b*(P_HI*BINS*s[1] + R_HI*(bin_index + 1)*k[1]) - a*S*DEN*BINS
-    v = b*(P_HI*BINS*t[1] - R_LO*bin_index*l[0]) - a*S*DEN*BINS
+    v = b*(P_HI*BINS*t[1] - R_LO*bin_index*r[0]) - a*S*DEN*BINS
     if min(u, v) < 0:
         return True
     # u/scale, v/scale enclose S times the available scores U,V.
     # Multiply through by 7*BINS^2. Product uses the joint tetrahedron variance.
     tr = (BINS**2 - (bin_index + 1)**2) * scale**2
     return (7*BINS**2*u*u < 3*k[0]**2*tr
-            or 7*BINS**2*v*v < 3*l[0]**2*tr
-            or 7*BINS**2*u*v < 9*k[0]*l[0]*tr)
+            or 7*BINS**2*v*v < 3*r[0]**2*tr
+            or 7*BINS**2*u*v < 9*k[0]*r[0]*tr)
 
 
 def bottom_cut(x: Orbit, y: Orbit, shift: Q) -> bool:
@@ -89,7 +90,7 @@ def cover(shift: Q, bin_index: int) -> tuple[int, int]:
         box = stack.pop()
         visits += 1
         if visits > BUDGET:
-            raise SystemExit(f"box budget: {bin_index}")
+            cli_exit(f"box budget: {bin_index}")
         x, y = (box[0], box[1], box[2]), (box[3], box[4], box[5])
         dh = x[1][1] + y[1][1] if top else diff(x[1], y[1])
         d2 = diff(x[0], y[0])**2 + 3*(dh**2 + (x[2][1] + y[2][1])**2)
@@ -103,7 +104,7 @@ def cover(shift: Q, bin_index: int) -> tuple[int, int]:
         a, b = box[idx]
         m = (a + b) // 2
         if not a < m < b:
-            raise SystemExit(f"unresolved at shift {shift}, bin {bin_index}: {box}")
+            cli_exit(f"unresolved at shift {shift}, bin {bin_index}: {box}")
         stack.extend(split(box, idx, v) for v in ((a, m), (m, b)))
     return visits, bound
 
@@ -115,7 +116,7 @@ def main() -> None:
     parser.add_argument("--case", choices=("top", "bottom", "both"), default="both")
     args = parser.parse_args()
     if not (7*P_LO**2 < 8*DEN**2 < 7*P_HI**2 and R_LO**2 < 3*DEN**2 < R_HI**2):
-        raise SystemExit("invalid radical brackets")
+        cli_exit("invalid radical brackets")
     for j in range(-1, BINS):
         if (args.case == "top" and j < 0) or (args.case == "bottom" and j >= 0):
             continue
