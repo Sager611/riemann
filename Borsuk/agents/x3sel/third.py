@@ -146,7 +146,8 @@ def _unfrozen_control(ins: Instance) -> None:
     _check_colouring(ins, (f0, f1, f2), 0)
 
 
-def _parity_control() -> None:
+def parity_points() -> tuple[Point, ...]:
+    """Rebuild the stronger fixed-sector witness."""
     r0, r1 = (H, 0, -Q - 2*H, -Q + 2*H), (0, H, -Q - H, -Q + H)
 
     def edge_point(t: int) -> Point:
@@ -160,8 +161,11 @@ def _parity_control() -> None:
             hi = mid
         else:
             lo = mid
-    e = edge_point(hi)
-    points = (*PATCH[:3], r0, PATCH[4], r1, e)
+    return (*PATCH[:3], r0, PATCH[4], r1, edge_point(hi))
+
+
+def _parity_control() -> None:
+    points = parity_points()
     ins = Instance.from_points(points)
     require(ins.owners == (2, 2, 0, 0, 1, 1, 0), "parity owners")
     require(all(li == set(range(5)) for li in ins.lists), "parity actual lists")
@@ -176,7 +180,7 @@ def _parity_control() -> None:
         trial = Instance.from_points(points[:i] + points[i + 1:])
         require(any(_profile(trial, p)[1] for p in _orders(trial)), "parity deletion")
     _unfrozen_control(ins)
-    stdout.write(f"10 points: E={e}, its neighbours={list(bits(ins.adj[6]))}; "
+    stdout.write(f"10 points: E={points[-1]}, neighbours={list(bits(ins.adj[6]))}; "
                  "both orders fail, every patch deletion repairs\n")
 
 
