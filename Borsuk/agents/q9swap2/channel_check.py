@@ -8,7 +8,20 @@ from sys import argv
 from typing import NamedTuple, TypeAlias
 
 from fork_check import Sample, fixture, graph
-from gate_hull import BASE, NEUTRAL, RAY, RESERVE, T2, B, C, Pair, dist_cmp, proper, require
+from gate_hull import (
+    BASE,
+    NEUTRAL,
+    RAY,
+    RESERVE,
+    T2,
+    B,
+    C,
+    Pair,
+    dist_cmp,
+    proper,
+    require,
+    sign,
+)
 
 Palette: TypeAlias = frozenset[int]
 Signature: TypeAlias = tuple[Palette, Palette]
@@ -20,6 +33,11 @@ T_LO, T_HI = Q(39, 100), Q(2, 5)
 V_HIGH = Q(14, 100)
 H_LO, H_HI = Q(24, 100), Q(241, 1000)
 GAP = Q(999, 1000)
+BR_LO, BR_HI = -Q(57, 1000), -Q(56, 1000)
+BT_LO, BT_HI = Q(458, 1000), Q(46, 100)
+BV_LO, BV_HI = Q(13, 100), Q(15, 100)
+TILT = Q(1, 1000)
+MASK_COUNT = 64
 
 
 class Core(NamedTuple):
@@ -35,15 +53,22 @@ class Core(NamedTuple):
 
 
 class Packet(NamedTuple):
-    """One sign and a high diagonal, largest coordinate first."""
+    """Side and high diagonal, with six locks or a four-lock bridge."""
 
     side: int
     high: tuple[int, int]
+    bridge: bool = False
 
     @property
     def palette(self) -> Palette:
-        """Colours surviving the six pinned anchor neighbours."""
-        return frozenset((*self.high, RESERVE))
+        """Colours surviving the pinned anchor neighbours."""
+        return COLORS if self.bridge else frozenset((*self.high, RESERVE))
+
+    def relation(self, other: "Packet") -> int:
+        """Return −1 for incompatibility, 1 for a unit edge, 0 for a short pair."""
+        if self.side == other.side or self.high == other.high:
+            return 0
+        return 1 if self.bridge and other.bridge else -1
 
 
 def height(ell: Q) -> Q:
@@ -64,7 +89,12 @@ def amplitude2(ell: Q) -> Q:
 
 def check_constants() -> None:
     """Replay rational bounds for all packet parameters, not just the sample."""
-    require(T_LO < height(HI) <= height(LO) < T_HI, "bad packet heights")
+    require(
+        sign(-B - H_LO, Q(1)) > 0
+        and sign(-B - H_HI, Q(1)) < 0
+        and T_LO < height(HI) <= height(LO) < T_HI,
+        "bad layer or packet heights",
+    )
     require(
         amplitude2(LO) > 0 and Q(1, 2) + HI - T_LO**2 - mean(HI) ** 2 < V_HIGH**2,
         "bad diagonal coordinate envelope",
@@ -85,6 +115,39 @@ def check_constants() -> None:
         max(old_layer, 1 + HI - mean(HI) + V_HIGH, 1 - 4 * B * T_LO) < GAP
         and GAP + 5 * RAY < T2 < (1 - RAY) ** 2,
         "packet–core lifting bound fails",
+    )
+    bridge_bounds()
+
+
+def bridge_bounds() -> None:
+    """Enclose the bridge surds and every mixed-kind cross pair exactly."""
+    require(
+        (2 - 8 * BR_HI) ** 2 < 6 - 16 * TILT**2 < (2 - 8 * BR_LO) ** 2
+        and BT_LO < height(BR_HI) <= height(BR_LO) < BT_HI,
+        "bridge height envelope fails",
+    )
+    mb_lo, mb_hi = Q(1, 4) - BR_HI, Q(1, 4) - BR_LO
+    vmin = Q(1, 2) + BR_LO - BT_HI**2 - 2 * BR_LO**2 - 2 * mb_hi**2 - TILT**2
+    vmax = Q(1, 2) + BR_HI - BT_LO**2 - 2 * BR_HI**2 - 2 * mb_lo**2 - TILT**2
+    require(2 * BV_LO**2 < vmin <= vmax < 2 * BV_HI**2, "bridge planar envelope fails")
+    high_lo, high_hi = mb_lo + BV_LO, mb_hi + BV_HI
+    low_lo, low_hi = mb_lo - BV_HI, mb_hi - BV_LO
+    shift = (V_HIGH + TILT) ** 2 + TILT**2 + 2 * (HI - BR_LO) ** 2
+    require(
+        (mean(HI) - low_hi) ** 2 + (high_lo - HI) ** 2 + (BT_LO + T_LO) ** 2 > 1
+        and (mean(LO) - low_lo) ** 2 + (high_hi - LO) ** 2 + shift + (BT_HI - T_LO) ** 2 < GAP
+        and (mean(LO) - high_lo) ** 2 + (low_hi - LO) ** 2 + shift + (BT_HI + T_HI) ** 2 < GAP
+        and max(4 * BT_HI**2, 8 * BV_HI**2) < GAP,
+        "mixed packet comparisons fail",
+    )
+    require(
+        min(low_lo - TILT, BV_LO) > 0
+        and max(
+            1 + BR_HI - (low_lo - TILT),
+            Q(1, 2) + BR_HI + Q(7, 16) + H_HI**2 + 2 * H_HI * BT_HI - (Q(1, 2) - TILT) / 2,
+            1 - 4 * B * BT_LO,
+        ) < GAP,
+        "bridge–core gap fails",
     )
 
 
@@ -120,15 +183,14 @@ def core_graph() -> Core:
 def packet_ports(core: Core, p: Packet) -> set[int]:
     """Derive far contacts from exact equations and the gap estimates."""
     wing = 2 * p.side - 1
-    for s in core.data:
-        if s.parent.kind == "layer" and s.parent.wing == -wing:
-            if not s.parent.x.high.intersection(p.high):
+    if not p.bridge:
+        for s in core.data:
+            if s.parent.kind == "layer" and s.parent.wing == -wing and not s.parent.x.high.intersection(p.high):
                 ell = -Q(1, 50)
                 lower = Q(1, 2) + ell + Q(7, 16) + H_LO**2 - 2 * ell + 2 * H_LO * height(ell)
                 require(lower <= 1, "anchor-locked packet incompatible with a retained layer")
-            else:
-                require(s.parent.x.high.intersection(p.high), "missing neutral diagonal")
-    exposed = set(core.ports[1 - p.side]) | (set(BASE) - set(p.high))
+    require(p.high in DIAGONALS, "no certificate for this high pair")
+    exposed = set(core.ports[1 - p.side]) | (set(BASE) - p.palette)
     matching = {i for i in exposed if core.old[i] == p.high[0]}
     require(matching and matching <= core.active, "packet changes core activity")
     return exposed
@@ -191,9 +253,9 @@ def check_profiles(core: Core, packets: tuple[Packet, ...]) -> None:
     )
     masks = tuple(
         ss for n in range(len(packets) + 1) for ss in combinations(packets, n)
-        if all(p.side == q.side or p.high == q.high for p, q in combinations(ss, 2))
+        if all(p.relation(q) >= 0 for p, q in combinations(ss, 2))
     )
-    require(len(masks) == len(COLORS) + 4, "wrong admissible packet count")
+    require(len(masks) == MASK_COUNT, "wrong admissible packet count")
     attachments = {p: packet_ports(core, p) for p in packets}
     mode: tuple[Palette | None, ...] = (frozenset(), *(frozenset(p) for p in combinations(range(RESERVE + 1), 2)), None)
     plain = {i: i for i in BASE}
@@ -206,8 +268,13 @@ def check_profiles(core: Core, packets: tuple[Packet, ...]) -> None:
         colours = plain.copy()
         far = core.far.copy()
         for i, p in enumerate(subset, start=len(core.data)):
-            colours[i] = min(set(p.high) - {plain[j] for j in attachments[p]})
+            colours[i] = (5 if p.side == 0 else 7) if p.bridge else min(set(p.high) - {plain[j] for j in attachments[p]})
             far.update((j, i) for j in attachments[p])
+        far.update(
+            (i, j)
+            for (i, p), (j, q) in combinations(enumerate(subset, start=len(core.data)), 2)
+            if p.relation(q) == 1
+        )
         require(proper(far, colours), "unrestricted eight-colouring fails")
     for pair in mode:
         counts = dict.fromkeys(masks, 0)
@@ -215,6 +282,8 @@ def check_profiles(core: Core, packets: tuple[Packet, ...]) -> None:
             row = possible(core, sig, pair)
             if row is not None:
                 check_row(core, sig, pair, row)
+                left, right = (COLORS - s for s in sig)
+                require(any(a != b for a, b in product(left, right)), "no global bridge colours")
                 for ss in masks:
                     if all(p.palette - sig[1 - p.side] for p in ss):
                         counts[ss] += 1
@@ -231,7 +300,7 @@ def main() -> None:
     require(argv[1:] in ([], ["--mutate"]), "unknown argument")
     check_constants()
     core = core_graph()
-    packets = tuple(Packet(side, high) for side, high in product(range(2), DIAGONALS))
+    packets = tuple(Packet(side, high, bridge) for side, high, bridge in product(range(2), DIAGONALS, (False, True)))
     if argv[1:]:
         packet_ports(core, Packet(0, (4, 5)))
     check_profiles(core, packets)

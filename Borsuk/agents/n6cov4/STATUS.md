@@ -1,10 +1,10 @@
-WORKING
-2026-12-09 22:06 UTC — ℝ⁶ row-4 endpoint, generic F4 placement.
+DONE
+2026-12-09 22:21 UTC — F4 placement gate closed by an exact certificate; fresh review pending. Unrestricted ℝ⁶ row-4 endpoint remains open.
 
-- [ ] @n6cov4 Decide joint placement exactly; first use all eight saturated image anchors, not single-tetrahedron relaxations.
-- [ ] @n6cov4 Feasible placement only: evaluate actual grey lists and common/eight-roll failure; certify any obstruction, including threshold/tie scope.
-- [ ] @n6cov4 Record scope, minimal failures, QA and review request; hand off remaining closed-path obligation.
+- [x] @n6cov4 Eight saturated image anchors force distinct owners ≥21/25; neither 3+1 nor 2+2 splitting of ownership is possible. The single matched chart covers all placements, including block swaps and boundary cases.
+- [x] @n6cov4 Integer dual replay gives \(\|C\|_F^2\le8-\operatorname{tr}W<1/225^2\) (bound ≈4.10×10⁻⁷). The reviewed anchor-only gap forces zero mixing; every compatible placement fixes the anchor set. No generic moved grey lifts exist. Every admissible union of full copies has the inherited M/V cover on all eight rolls, squared part diameters <24/25.
+- [x] @n6cov4 QA: optimized replay exit 0 (30 MB); deleting lift rows rejects with `dual fails loss gate`, exit 1 (36 MB); generator 9 s/142 MB; Ruff E/F/I/UP/ANN + format and strict mypy pass. No solver runs in verification.
 
-Placement milestone (paper, review pending): all eight saturated anchors have unique owners ≥21/25; 1+3 and 2+2 splits are impossible even without the six lifts. So one matched chart suffices for the anchor-only test.
-
-Placement pilot (numerical only): degree-2 LP with one-sided lifts, both Gram identities and products of nonnegative rows. IPM at coefficient grid 10⁻⁶ gives total loss ≤0.000153995 (18 s, 123 MB), only 7.8× above the reviewed threshold 1/225² because cross energy is ≤ total loss. No bigger LP. Prediction: tightening only outward rounding to 10⁻⁹ drops below 1/225²; one ≤45 s proposal, then verify its dual by exact integers. If it misses, retain the measured bound and sharpen the local geometric gate instead.
+Files: `REVIEW_REQUEST.md`, `placement.py`, `placement.txt`, `MINIMAL_FAILURES.md`. TREE/NOGO: exclude *all* mixed F4 placements already at their anchors; do not exclude unrelated grey lifts or claim an endpoint result.
+Next: clear enlarged actual borrower paths on arbitrary compact inputs outside the prototype neighbourhood; neither a second tetrahedron nor the cap on deficits is guaranteed.
+REQUEST: fresh review of ownership, sorted-chart certificate soundness, and exact normal/mutated replays in `REVIEW_REQUEST.md`.
