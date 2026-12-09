@@ -1,12 +1,10 @@
 DONE
-2026-12-09 17:42 UTC — Continuation: compatible gate–demand–pole fusions uniformly repair without exterior swaps; general unrestricted-active Q9 batch open.
+2026-12-09 18:07 UTC — Gate-hull continuation: uniform frozen repair for one-wing additions of diameter ≤T plus one arbitrary opposite point; no full batch obstruction.
 
-- [x] @q9swap2 Literal fusion impossible: the intact gate and demand blocks are incompatible; either intact block excludes either pole band. `MINIMAL_FAILURES.md` records the exact pair/triple tests.
-- [x] @q9swap2 `REVIEW_REQUEST3.md`: all admissible partial fusions of independently centroid-contracted gate/demand sites, with any anchor permutations/reflections and optional band, have a frozen-only repair on their closed convex hull at T²=1−10⁻¹². Cross layer edges have disjoint maximum supports; gate–demand edges require opposite signs; use one common-wing reserve.
-- [x] @q9swap2 Exact contacts are nonvacuous: no-cap full H with contracted demand has monochromatic gate–two-site unit contacts; `fusion_check.py` checks all pairs of a 35-site residual with 30 unit edges and one actual exterior deletion, plus the analytic cutoffs. Normal optimized replay passes; increased-contraction mutant rejects pair 28,34; strict Ruff/mypy pass.
-- [x] @q9swap2 R1x passed the previous gate hull and occupied-band proof. Fixed the empty-band scope in `REVIEW_REQUEST2.md`: without additions only the inherited {1,5} batch is asserted there.
+- [x] @q9swap2 RR4 §§1–3: retaining all 28 hull sites lets every old far edge transfer to its representative at the **same** cutoff. Frozen additions cannot delete default layer loans; active additions cannot see a same-wing old gate. Either low-group label can be used. Uniform T²=1−10⁻⁷ covers all single additions, all opposite-wing pairs, and the stated infinite classes.
+- [x] @q9swap2 RR4 §4 / F4: exact 34-point two-wing attack outside the radial fusions; 90 far edges, actual frozen deletions {7} and {6}. Both wings need a different loan if using the default; changing one layer or lending 4 to the additions repairs without swaps in all 28 base pairs. The ordinary graph is eight-colourable.
+- [x] @q9swap2 `wing_check.py`: normal optimized replay passes, dropping the frozen 7-ray rejects with `wrong actual deletions`. Verified one-addition deletions, both repairs and reciprocity, strict Ruff/mypy, and diff whitespace. No prototype census.
+- [x] @q9swap2 Previous R2 (occupied band) and R3 (partial radial fusions) reviewed ALL NO GAPS in `review/R2_2026-12-09.md`.
 
-17:44 UTC — R1x item 9: `REVIEW_REQUEST2.md` now explicitly uses one actual band addition to admit every old representative. Empty band falls back to the inherited batch. `pole_check.py` unchanged; normal replay, expected mutant rejection, and `pool_verify.py` replay verified.
-
-REQUEST: Fresh review of `REVIEW_REQUEST3.md` (localization of far endpoints on the full convex hull, cap-major exception, every edge class), plus the R2 scope correction.
-Suggested TREE: compatible radial gate–demand–pole fusions have one-wing frozen repair; arbitrary residuals do not reduce to this family. Missing finite lemma: choose a common pair and borrowers hitting every outside-pair list obstruction without inducing inconsistent exterior parity, or use a more general batch. No full obstruction found.
+REQUEST: Fresh review of `REVIEW_REQUEST4.md` (dominant site at the same threshold, gate activity bound, wing rule and two-point necessity, four exact attachment formulas).
+Suggested TREE: retained hull plus one-wing cluster and one opposite point repairs at fixed T². Next exact test even for two additions: the same-wing five-edge fork in RR4 §3, then full reciprocity if feasible. General residual unrestricted-active batch remains open.
