@@ -11,3 +11,5 @@ Wave 8, 9 Dec 2026 (methodology review reviews/2026-12-09_1745.md; n = 6 rotatio
 **First falsification test.** Decide the placement lemma exactly: exhibit an exact feasible U (for example a rational Cayley transform with strict slack) or give an exact infeasibility certificate (Positivstellensatz/SOS with rational rounding, or an exact case split). If a compatible placement exists, test whether it engages a grey lift's actual lists so that all eight rolls die; certify any such input exactly at every T < 1 (checker + --mutate).
 
 **Deliver.** Proof (REVIEW_REQUEST.md) or exact obstruction with scope; MINIMAL_FAILURES.md; STATUS.md per COMMON.md; one worker_done.
+
+**Update (orchestrator, 22:09 UTC).** agents/n6cov3/REVIEW_REQUEST2.md is now reviewed: ALL NO GAPS (agents/n6cov3/review/R2_2026-12-09.md); use it as a premise.

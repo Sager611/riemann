@@ -4,6 +4,7 @@
 from argparse import ArgumentParser
 from dataclasses import dataclass
 from functools import lru_cache
+from itertools import pairwise
 from math import isqrt
 from sys import stdout
 from typing import Self
@@ -12,27 +13,38 @@ S = 1 << 44
 
 
 @dataclass(frozen=True, slots=True)
-class I:
+class I:  # noqa: E742
     """Closed interval in units of 1/S; operations round outwards."""
 
     lo: int
     hi: int
 
+    def __post_init__(self) -> None:
+        """Fail closed on reversed endpoints."""
+        if self.lo > self.hi:
+            msg = "reversed interval"
+            raise ValueError(msg)
+
     @classmethod
     def rat(cls, n: int, d: int = 1) -> Self:
+        """Enclose n/d."""
         return cls(n*S//d, -((-n*S)//d))
 
     def __add__(self, b: Self) -> Self:
+        """Add intervals."""
         return type(self)(self.lo + b.lo, self.hi + b.hi)
 
     def __sub__(self, b: Self) -> Self:
+        """Subtract intervals."""
         return type(self)(self.lo - b.hi, self.hi - b.lo)
 
     def __mul__(self, b: Self) -> Self:
+        """Multiply with outward rounding."""
         k = (self.lo*b.lo, self.lo*b.hi, self.hi*b.lo, self.hi*b.hi)
         return type(self)(min(k)//S, -((-max(k))//S))
 
     def __truediv__(self, b: Self) -> Self:
+        """Divide by a positive interval."""
         if b.lo <= 0:
             msg = "nonpositive interval divisor"
             raise ValueError(msg)
@@ -40,11 +52,13 @@ class I:
         return type(self)(min(x//y for x,y in parts), max(-((-x)//y) for x,y in parts))
 
     def sq(self) -> Self:
+        """Square the interval."""
         low = 0 if self.lo <= 0 <= self.hi else min(self.lo**2, self.hi**2)
         high = max(self.lo**2, self.hi**2)
         return type(self)(low//S, -((-high)//S))
 
     def sqrt(self) -> Self:
+        """Enclose the square root on the nonnegative part."""
         if self.hi < 0:
             msg = "empty nonnegative interval"
             raise ValueError(msg)
@@ -54,11 +68,12 @@ class I:
         return type(self)(isqrt(max(0, self.lo)*S), upper + int(upper*upper != high))
 
     def clip(self, low: Self, high: Self) -> Self:
+        """Intersect with the outer endpoints of low and high."""
         return type(self)(max(self.lo, low.lo), min(self.hi, high.hi))
 
 
 Q = I.rat
-Z, O, TWO = Q(0), Q(1), Q(2)
+Z, O, TWO = Q(0), Q(1), Q(2)  # noqa: E741
 HALF, L = Q(1, 2), Q(1, 4)
 SQRT3HALF = Q(3, 4).sqrt()
 R0, R1, R2 = Q(1521, 5000), Q(329, 1000), Q(1, 3)
@@ -82,7 +97,9 @@ def _angles(endpoint: int) -> tuple[I, I, I, I, I]:
     return cg, sg, cg*cp+sg*sp, sg*cp-cg*sp, cp
 
 
-def _outer(b: I, d: I, r: I, c: I, cm: I, threshold: I) -> tuple[I, I, I, I] | None:
+def _outer(  # noqa: PLR0913
+    b: I, d: I, r: I, c: I, cm: I, threshold: I,
+) -> tuple[I, I, I, I] | None:
     s = r-d
     aa = s-b.sq()
     if aa.hi < AMIN.sq().lo:
@@ -95,7 +112,7 @@ def _outer(b: I, d: I, r: I, c: I, cm: I, threshold: I) -> tuple[I, I, I, I] | N
     return s, a, q.clip(Z, O), p.clip(Z, PMAX)
 
 
-def _cap_upper(r: I, d: I, h: I, b: I, f: I, cos_long: I, upper: int) -> int:
+def _cap_upper(r: I, d: I, h: I, b: I, f: I, cos_long: I, upper: int) -> int:  # noqa: PLR0913
     # If the corners below are all defined, they enclose max(0, q_long).
     s, t = I(r.lo-d.hi, r.lo-d.hi), I(r.lo-h.hi, r.lo-h.hi)
     if s.lo <= b.sq().hi or t.lo <= f.sq().hi:
@@ -145,7 +162,7 @@ def _discard(box: tuple[I, ...], threshold: I) -> bool:
 def _slices(left: I, right: I) -> tuple[I, ...]:
     parts = 256
     cuts = tuple(left.lo + (right.hi - left.lo)*i//parts for i in range(parts + 1))
-    return tuple(I(lo, hi) for lo, hi in zip(cuts[:-1], cuts[1:], strict=True))
+    return tuple(I(lo, hi) for lo, hi in pairwise(cuts))
 
 
 def _small_angles(left: I, right: I, ceiling: I) -> None:
@@ -191,18 +208,20 @@ def _run(threshold: I, limit: int) -> None:
         if _discard(box, threshold):
             continue
         k = max(range(6), key=lambda i: weights[i]*(box[i].hi-box[i].lo))
-        l, u = box[k].lo, box[k].hi
-        if u-l < 2:
+        lo, hi = box[k].lo, box[k].hi
+        mid = (lo+hi)//2
+        if mid in (lo, hi):
             msg = f"undecided singleton: {tuple((a.lo/S, a.hi/S) for a in box)}"
             raise ValueError(msg)
-        m = (l+u)//2
-        stack.extend(((*box[:k], I(m, u), *box[k+1:]), (*box[:k], I(l, m), *box[k+1:])))
+        stack.extend(((*box[:k], I(mid, hi), *box[k+1:]), (*box[:k], I(lo, mid), *box[k+1:])))
     stdout.write(f"Chain: all {boxes} exact dyadic boxes excluded.\n")
 
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--mutate", action="store_true", help="weaken the threshold on the near-optimal control box")
+    parser.add_argument(
+        "--mutate", action="store_true", help="weaken threshold on the control box",
+    )
     parser.add_argument("--limit", type=int, default=400_000)
     args = parser.parse_args()
     control = (Q(30626, 100000), Q(763, 1000), L, Z, L, Z)
