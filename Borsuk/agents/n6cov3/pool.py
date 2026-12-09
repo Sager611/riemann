@@ -26,6 +26,7 @@ SCORE = (
     (-403, -555, -235, 1193),
 )
 NAMES = ("M", "V", "x5", "y5", "z5", "x6", "y6")
+WEAK = frozenset((1, 4))
 
 
 def require(ok: bool, text: str) -> None:
@@ -96,6 +97,7 @@ def make() -> tuple[Point, ...]:
         return lo, hi
 
     # f increases with h and decreases with z on the root box.
+    require(F(7, 10) < y(F(1, 24), w[1]) < y(F(1, 22), w[0]) < F(3, 4), "y axial weight")
     h = y_root(w[0])[0], y_root(w[1])[1]
     ah = y(h[0], w[1]), y(h[1], w[0])
     zero, cap = exact(0), exact(F(1, 22))
@@ -196,8 +198,9 @@ def main() -> None:
         )
         for i in range(len(keys))
     )
-    print("pool", len(keys), "unit types", Counter((NAMES[i], NAMES[j]) for (i, j, _), s in rel.items() if s == 0 and i <= j))
-    print("actual recycled loans", Counter((NAMES[keys[i][0]], NAMES[keys[j][0]]) for i, js in enumerate(lenders) for j in js))
+    require(len(keys) == 1056, "pool count")
+    print("candidate unit types", Counter((NAMES[i], NAMES[j]) for (i, j, _), s in rel.items() if s == 0 and i <= j))
+    print("candidate recycled loans", Counter((NAMES[keys[i][0]], NAMES[keys[j][0]]) for i, js in enumerate(lenders) for j in js))
     cores: set[tuple[int, ...]] = set()
     for i, (t, (_, c, _)) in enumerate(keys):
         for k in cones[i]:
@@ -205,18 +208,19 @@ def main() -> None:
                 require(c[k][0] > 0, "anchor dedicated deletion")
         if not (set(cones[i]) - {0}):
             continue
-        pi: tuple[int, ...] = (-1,) if t == 4 or c[0] == exact(0) else lenders[i]
+        pi: tuple[int, ...] = (-1,) if t in WEAK or c[0] == exact(0) else lenders[i]
         for j in indices(unit[i]):
             if j >= i or not ((set(cones[i]) & set(cones[j])) - {0}):
                 continue
             s, (_, d, _) = keys[j]
-            pj: tuple[int, ...] = (-1,) if s == 4 or d[0] == exact(0) else lenders[j]
+            pj: tuple[int, ...] = (-1,) if s in WEAK or d[0] == exact(0) else lenders[j]
             for v, w in product(pi, pj):
                 ids = tuple(sorted({z for z in (i, j, v, w) if z >= 0}))
                 if all(compat[b] & (1 << a) for b, a in product(ids, ids) if b != a):
                     cores.add(ids)
-    print("exactly screened base-frame cores", Counter(map(len, cores)))
-    require(bool(cores), "regression: vacuous pool")
+    core_types = Counter(tuple(sorted(keys[i][0] for i in c)) for c in cores)
+    print("base-frame cores", {tuple(NAMES[i] for i in types): n for types, n in sorted(core_types.items())})
+    require(core_types == {(2, 3, 4): 72, (5, 6): 72}, "unexpected core types/counts")
     trans: list[list[tuple[int, ...]]] = []
     axial = [tuple(lookup[(t, move(x, p, I))] for t, x in keys) for p in P]
     for k, e in product(range(N), range(2)):
@@ -227,8 +231,11 @@ def main() -> None:
     def minimum(c: tuple[int, ...]) -> tuple[int, ...]:
         return min(tuple(sorted(p[x] for x in c)) for p in axial)
 
+    mutated = argv[1:] == ["--mutate"]
+    require(mutated or not argv[1:], "usage: pool.py [--mutate]")
+
     def join(a: tuple[int, ...], b: tuple[int, ...]) -> bool:
-        return all(x == y or (compat[x] & (1 << y)) != 0 for x, y in product(a, b))
+        return mutated or all(x == y or (compat[x] & (1 << y)) != 0 for x, y in product(a, b))
 
     def search(domains: list[list[tuple[int, ...]]]) -> tuple[tuple[int, ...], ...] | None:
         if not domains:
@@ -246,10 +253,7 @@ def main() -> None:
     for c in representatives:
         ds = [[b for b in d if join(c, b)] for d in trans[1:]]
         ans = search(ds)
-        if ans is not None:
-            print("candidate", c, ans)
-            print("profiles", [(i, keys[i][0], tuple(tuple(float(lo) for lo, _ in v) for v in keys[i][1][:2])) for i in sorted(set(c).union(*ans))])
-            return
+        require(ans is None, f"eight-frame candidate: {c}, {ans}")
     print("no eight-frame obstruction in the outward pool")
 
 

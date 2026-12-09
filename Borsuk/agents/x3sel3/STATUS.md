@@ -1,7 +1,6 @@
-DONE
-UTC: 2026-12-09 20:52:53
-- [x] @self Lower universal-pair exclusion (review pending): at r≤.329, two matched ≤60° far edges between wide same-owner pairs violate the four-point dot identity. This removes the five-patch gadget; closes the one-hard/two ≤2 soft case, some size-three soft cases, and two hard with no competing reserve. It does not close all ≤3 cases.
-- [x] @self Aligned multi-anchor completion (review pending): on [.329,1/3], free contact phase and signed exclusion of a neighbouring boundary give pure shifts with a thick third fibre, no anchor count cap. Upper alternative: score spread ≤1/50 gives the reserve window without a fibre, pure if local bad starts cost <3.9°.
-- [x] @self Exact `-O` replays, targeted mutants rejected, strict Ruff passed. `chords.py`, `windows.py`, `REVIEW_REQUEST.md`, `MINIMAL_FAILURES.md`; the eight-ray competing-reserve failure is abstract only, minimal under edge and vertex deletions. The inherited F10 single-centre control still repairs.
-- Open: geometry for competing hard/soft reserves below .329; unrestricted alignment, large score drops and actual non-fibre loan domains/pins above cutoff. No admissible selector blocker or unrestricted row closure.
-- REQUEST: fresh review `REVIEW_REQUEST.md` §§1–4. Suggested TREE: lower two-aligned-pair exclusion; signed multi-anchor thick-fibre completion and upper score test. No new geometric NOGO.
+WORKING
+UTC: 2026-12-09 20:55:10
+- [x] @self Read continuation and prior proofs. First target: eight-ray competing-reserve obstruction, not an unrestricted search.
+- [ ] @self Falsification gate: bound a ≤60° far pair between owners whose contact gap is ≥114°. Prediction: controlled by minimum transverse lengths and both endpoints at squared norm r; if maximum <T², at most one owner pair admits a ≤60° far edge and the eight-ray graph is impossible. If it fails, inspect surviving parameter region, not another unconditional census.
+- [ ] @self Test whether this one-risky-pair property plus aligned-chord exclusion and lower triangle-freeness gives all ≤3 sparse choices. Distinguish abstract failures from admissible ones.
+- [ ] @self Record checks, remaining lemma, fresh review and worker_done.

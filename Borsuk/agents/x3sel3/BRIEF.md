@@ -11,3 +11,5 @@ Wave 8, 9 Dec 2026 (methodology review reviews/2026-12-09_1745.md, rank 1). Orca
 **First falsification test.** Construct (a) exactly, admissibly, below r = 329/1000. If it is realizable, test every adaptive choice on that same input (a blocker must defeat all choices; otherwise name the switch that saves it). If it is not realizable, prove the exclusion: that closes ≤ 3 per owner on the whole lower band. Then (b).
 
 **Deliver.** Proof (REVIEW_REQUEST.md) or exact obstruction with scope; MINIMAL_FAILURES.md; STATUS.md per COMMON.md; one worker_done.
+
+**Update (orchestrator, 20:56 UTC).** REVIEW_REQUEST.md: fresh review ALL NO GAPS (review/R1_2026-12-09.md).
