@@ -14,12 +14,12 @@ from stars import PHI, R, X_B, X_U, Y_B, Y_U, spin
 from third import Instance
 
 
-def fork() -> tuple[Position, ...]:
+def fork(*, phi: Q = PHI, centre_u: Q = Y_U) -> tuple[Position, ...]:
     """Leaves at ±phi, opposed centres slightly to either side of the bisector."""
     contacts = tuple((a, b, ZERO, ZERO) for a, b in orbit((R, ZERO)))
-    u, v = (-Y_U, ZERO), (X_B, ZERO)
+    u, v = (-centre_u, ZERO), (X_B, ZERO)
     twins = tuple((*spin(u, t), Y_B, ZERO) for t in (Q(1, 1000), Q(-1, 1000)))
-    leaves = tuple((X_U, ZERO, *spin(v, t)) for t in (-PHI, PHI))
+    leaves = tuple((X_U, ZERO, *spin(v, t)) for t in (-phi, phi))
     return contacts + twins + leaves
 
 

@@ -13,7 +13,9 @@ Dispatch 2:
 - [x] @x3sel Anisotropic test: (3/5,7/25) produces 23 exact short far edges at r≈.323, but both swaps still have a common pure axis.
 - [x] @x3sel Pool stop: one common pure angle works on the entire 381-point pair-filtered union, so every compatible subset works. No SAT/independent cuts needed.
 - [x] @x3sel Exact 12-point lower-band barrier: r=11936615077/37284141073, three patch stars; no pure common b-partition, every patch deletion repairs. Fully adaptive and shared-axis relabellings survive.
-- [ ] @x3sel Sharp control at same radius: opposed centre twins across an owner bisector with both reserves prescribed. Prediction: two far leaves of the third owner must both go to C despite angular separation >120°. Test this reserve-only trap after freeing all axes and every one-point deletion; distinguish from a full adaptive obstruction.
+- [x] @x3sel Seven-point reserve-only fork: two twins prescribed reserves 3/4 force both leaves into 120°, impossible. All four single deletions repair; 18 adaptive reserve triples pass (all pure).
+- [x] @x3sel Gap test: ≤2 windows/order and ≤5 bearing tags to certify a failed order. Exact equality fork at span sum 240°; all 4,096 tied-ray tag inputs match direct determinant sweep.
+- [ ] @x3sel Full-row sparse selector: ≤2 patch points/owner, keep at most one reserve vertex per owner, swap one if first choices form a triangle. Prediction: near-unit triangle-twin bound forbids a second triangle after the swap. Replay on an exact three-owner triangle with all owners forced to split.
 - [ ] @x3sel Submit exact replays with mutation, scope and remaining obstruction.
 TREE: P17* — two-owner path projection; close ends make the remaining third-axis tests local. Missing: jointly choose the first pair so a reserve-legal third angle survives.
 NOGO: Packing does not remove opposing pins (7 points). Arbitrary fixed first contact sectors need not admit any third axis, even with free reserve orders and halves (10 points). Neither kills fully adaptive selection, PLE or Open3.
