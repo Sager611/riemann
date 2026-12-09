@@ -13,3 +13,5 @@ Wave 6, 9 Dec 2026 (handoff: q9swap reached 88% context). Orca agent (pi, openai
 **Deliver.** Proof (REVIEW_REQUEST.md) or exact obstruction with scope; MINIMAL_FAILURES.md; STATUS.md per COMMON.md; one worker_done.
 
 **Update (orchestrator, 17:04 UTC).** agents/q9swap/REVIEW_REQUEST2.md: fresh review ALL NO GAPS (agents/q9swap/review/R2_2026-12-09.md); treat it as reviewed.
+
+**Update (orchestrator, 17:47 UTC).** REVIEW_REQUEST3.md and rescoped claim 9: fresh review ALL NO GAPS (review/R2_2026-12-09.md).
