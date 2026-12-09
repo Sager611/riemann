@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-09 16:40
-Node: wave 5, Orca-supervised Dispatches (worker_done wakes the orchestrator): x3sel (n=4 Open3 selector), q10deep (n=5 Q10 deep residual), n6cov (n=6 row-4 cover), q9swap (n=8 Q9 batch swaps); n7M (n=7, (M) undecided) stopped. All five dimensions open.
+UTC: 2026-12-09 18:33
+Node: wave 7, Orca-supervised Dispatches; BUDGET HOLD since 18:00 (others' spend): x3sel2 (n = 4 Open3 selector), q10deep3 (n = 5 Q10 actual lists), q9swap2 (n = 8 Q9 unrestricted batch) idle at their gates; n = 6 queued (next slot); n = 7 parked. All five dimensions open.
 Last round: R109 (waves 6–7: Open3 selector proved for sparse, upper-band ≤ 3 and dense-fibre owners; Q10 on actual lists; n = 6 frame covers; Q9 batch criterion).
-Next: wait for worker_done mail (Orca wakes the orchestrator); review + replay each claim; account check ~17:30 UTC; tranche $100 13:20–18:00 UTC; n = 7 successor at the next methodology review.
+Next: account re-measure 19:00 UTC; resume x3sel2 first if others ≤ $10/h, then q10deep3, q9swap2/n = 6 by rank; methodology review 22:20 UTC.
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
