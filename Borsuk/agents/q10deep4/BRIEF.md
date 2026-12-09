@@ -9,3 +9,5 @@ Wave 8, 9 Dec 2026 (methodology review reviews/2026-12-09_1745.md, rank 2). Orca
 **First falsification test.** Fuse admissibly the high 2-sphere wheel (or a tangent variant) with an odd low core so that some odd low component sees several distinct high reserves in every frame; decide exactly whether some frame and high colouring still let the actual lists extend (exact checker + --mutate). If it always extends, extract the selection principle (for example choosing the high colouring to give each odd component a common surviving label) and prove it for arbitrary inputs; if one input fails in every frame, certify it at D_* and at exact diameter.
 
 **Deliver.** Proof (REVIEW_REQUEST.md) or exact obstruction with scope; MINIMAL_FAILURES.md; STATUS.md per COMMON.md; one worker_done. Do not leave compiled binaries in your directory.
+
+**Update (orchestrator, 21:43 UTC).** REVIEW_REQUEST.md: fresh review ALL NO GAPS (review/R1_2026-12-09.md).
