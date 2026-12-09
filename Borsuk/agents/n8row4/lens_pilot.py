@@ -4,7 +4,7 @@ from math import cos, pi, sin, sqrt
 
 import numpy as np
 from numpy.typing import NDArray
-from scipy.optimize import minimize
+from scipy.optimize import minimize  # type: ignore[import-untyped]
 
 Vec = NDArray[np.float64]
 R = sqrt(3 / 8)
@@ -47,13 +47,14 @@ def main() -> None:
             constraints=({"type": "ineq", "fun": slack},),
             options={"maxiter": 250, "ftol": 1e-11},
         )
-        if float(np.min(slack(result.x))) < -1e-8:
+        candidate: Vec = result.x
+        if float(np.min(slack(candidate))) < -1e-8:
             continue
         count += 1
-        val = value(result.x)
+        val = value(candidate)
         if val > best:
             best = val
-            print(i + 1, f"{best:.10f}", np.round(result.x, 8).tolist())
+            print(i + 1, f"{best:.10f}", np.round(candidate, 8).tolist())
         if best >= 1 - 1e-8:
             break
     print(f"Feasible candidates: {count}; best squared distance: {best:.10f}")

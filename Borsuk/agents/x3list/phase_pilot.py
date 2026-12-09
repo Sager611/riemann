@@ -32,6 +32,23 @@ def tube(steps: int, legs: int) -> tuple[Point, ...]:
     return tuple(sorted(result))
 
 
+def rings(steps: int) -> tuple[Point, ...]:
+    """Opposite same-owner clashes on the radius-flat patch circle."""
+    ds: set[tuple[Q, Q]] = set()
+    for j in range(steps):
+        t = Q(j, steps)
+        cs, sn = (1 - t*t)/(1 + t*t), 2*t/(1 + t*t)
+        a, b = cs + sn*Q(57735, 100000), 2*sn*Q(57735, 100000)
+        ds.update(((a, b), (-a, -b), (b-a, b), (a-b, -b)))
+    result: set[Point] = set()
+    for k in range(3):
+        a, b, _, _ = ((SCALE//3, 0, 0, 0), (0, SCALE//3, 0, 0),
+                      (-SCALE//3, -SCALE//3, 0, 0))[k]
+        for x, y in ds:
+            result.add((a, b, round(Q(8162, 10000)*SCALE*x), round(Q(8162, 10000)*SCALE*y)))
+    return tuple(sorted(result))
+
+
 FOUR = (
     (30000, -35000000, 93640000, 0),
     (-35000000, 30000, -60000, 93610000),
@@ -72,6 +89,12 @@ def _main() -> None:
                 stdout.write(str([[sum(1 for j,c in enumerate(sol)
                                        if c==k and owners[j]==i and phase[h]>>j&1)
                                    for k in range(5)] for h in range(6)]) + "\n")
+    pts = rings(15)
+    own, lists = geometry(pts)
+    edges = graph(pts)
+    sol, counts, compatible = search(pts, own, edges, lists)
+    stdout.write(f"rings: n={len(pts)}, edges={len(edges)}; "
+                 f"options={counts}, checked={compatible}, loan SAT={sol is not None}\n")
 
 
 if __name__ == "__main__":

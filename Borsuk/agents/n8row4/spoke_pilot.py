@@ -5,7 +5,7 @@ from sys import argv
 
 import numpy as np
 from numpy.typing import NDArray
-from scipy.optimize import minimize
+from scipy.optimize import minimize  # type: ignore[import-untyped]
 
 Vec = NDArray[np.float64]
 R = sqrt(3 / 8)
@@ -38,11 +38,14 @@ def slack(s: Vec) -> Vec:
     z = sqrt(1 / 8 - t * t / 2)
     if RADIAL:
         allowed.extend((h - t, x - z - 1e-4))
+    pole_dot = 0.0 if EQUATOR else K
+    lat_dot = 0.980 if EQUATOR else 0.918 if RADIAL else 1.0
     for is_pole, w in ((True, p), (False, q)):
-        k = (0 if is_pole else 0.980) if EQUATOR else K if is_pole else 0.918 if RADIAL else 1.0
+        k = pole_dot if is_pole else lat_dot
         allowed.append(3 / 8 - g * g - squared(w))
         allowed.extend(1 - g * g - squared(w - c) for c in CONTACTS)
-        allowed.extend(1 - h * h - g * g - 2 * k * h * g - squared(w - v) for v in (a, b))
+        low_cap = 1 - h * h - g * g - 2 * k * h * g
+        allowed.extend(low_cap - squared(w - v) for v in (a, b))
         if RADIAL:
             ka = k if is_pole else 1.0
             allowed.extend(1 - t * t - g * g - 2 * ka * t * g - squared(w - v)
@@ -75,13 +78,14 @@ def main() -> None:
             constraints=({"type": "ineq", "fun": slack},),
             options={"maxiter": 250, "ftol": 1e-11},
         )
-        if float(np.min(slack(result.x))) < -1e-8:
+        candidate: Vec = result.x
+        if float(np.min(slack(candidate))) < -1e-8:
             continue
         count += 1
-        val = value(result.x)
+        val = value(candidate)
         if val > best:
             best = val
-            print(i + 1, f"{best:.10f}", np.round(result.x, 8).tolist())
+            print(i + 1, f"{best:.10f}", np.round(candidate, 8).tolist())
         if best >= 1 - 1e-8:
             break
     print(f"Feasible candidates: {count}; best squared distance: {best:.10f}")
