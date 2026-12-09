@@ -23,7 +23,7 @@ Write \(\psi_* =\arcsin((1-2r)/(2RC))\) and \(E=G-2\psi_*\). The previous inequa
 \[
  \frac{T^2-2r+2\ell^2\cos\phi}{2C^2}\le\cos E\qquad(\phi\le90^\circ).
 \]
-Here \(0<E<180^\circ\): \(G\) increases and \(\psi_*\) decreases in \(r\); the initial positive sign is checked by comparing \(\cos G\) with \(\cos(2\psi_*)\). `chain_check.py` checks the resulting cosine ceiling \((2C^2\cos E-T^2+2r)/(2\ell^2)\) is **<4/5** on \([1521/5000,329/1000]\) and **<1/4** on \([329/1000,1/3]\). Consequently lower-band far angles exceed 30°, and all far angles on the latter interval exceed 75°.
+Here \(0<E<180^\circ\): \(G\) increases and \(\psi_*\) decreases in \(r\); the initial positive sign is checked by comparing \(\cos G\) with \(\cos(2\psi_*)\). `chain_check.py` checks the resulting cosine ceiling \((2C^2\cos E-T^2+2r)/(2\ell^2)\) is **<4/5** on \([1521/5000,329/1000]\) and **<1/4** on \([329/1000,1/3]\). Consequently lower-band far angles exceed 30°, and all far angles on the latter interval exceed 75° (same-owner far angles already exceed 118.9°).
 
 ## 2. Three-edge chain exclusion
 

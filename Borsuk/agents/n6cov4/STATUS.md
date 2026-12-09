@@ -5,4 +5,6 @@ WORKING
 - [ ] @n6cov4 Feasible placement only: evaluate actual grey lists and common/eight-roll failure; certify any obstruction, including threshold/tie scope.
 - [ ] @n6cov4 Record scope, minimal failures, QA and review request; hand off remaining closed-path obligation.
 
-Decision: exclude genuinely mixed placements by a joint owner-matching or exact necessary certificate, or produce a rational feasible placement. Isolated sampled rolls do not decide the endpoint.
+Placement milestone (paper, review pending): all eight saturated anchors have unique owners ≥21/25; 1+3 and 2+2 splits are impossible even without the six lifts. So one matched chart suffices for the anchor-only test.
+
+Decision: pilot a degree-2 LP with one-sided lift inequalities, both Gram identities and products of nonnegative rows. Prediction: row/column moment coupling may exclude the remaining energy beyond the reviewed 1/225 gap. Stop after one 20 s pilot; a numerical bound alone changes no verdict.
