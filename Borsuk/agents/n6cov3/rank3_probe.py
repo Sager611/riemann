@@ -11,23 +11,12 @@ from typing import Protocol
 
 import numpy as np
 from numpy.typing import NDArray
-from scipy.optimize import minimize  # type: ignore[import-untyped]
-
 from pool import Point, dot, exact, make, orders, relation, require
+from rank2 import LIFTS
 
 type Vec = NDArray[np.float64]
 
 H = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
-SUPPORTS = (
-    ((0, 1), (0, 1)),
-    ((2, 3), (0, 1)),
-    ((0, 1), (0, 2)),
-    ((2, 3), (0, 3)),
-    ((2, 1), (1, 2)),
-    ((0, 3), (1, 3)),
-)
-
-
 class Result(Protocol):
     x: Vec
 
@@ -38,34 +27,29 @@ def lifts() -> tuple[Point, ...]:
     return tuple(
         (tuple(p[a.index(i)] if i in a else zero for i in range(4)),
          tuple(q[b.index(i)] if i in b else zero for i in range(4)), h)
-        for a, b in SUPPORTS
+        for a, b in LIFTS
     )
 
 
-def corners() -> None:
+def corners(mutate: bool) -> None:
     u = (exact(F(3, 4)), exact(F(1, 4)), exact(0), exact(0))
     candidates = tuple((a, c, exact(0)) for a, c in product(orders(u), repeat=2))
-    inside = [x for x in candidates if all(relation(x, y) >= 0 for y in lifts())]
-    clear = [x for x in inside if all(relation(x, y) > 0 for y in lifts())]
-    print("equal ownership corners, possible / strictly admissible:", len(inside), len(clear))
-    for x in clear[:1]:
-        print("corner", tuple(tuple(z[0] for z in v) for v in x[:2]))
-    uniform = (exact(F(1, 4)),) * 4
-    vertices = orders((exact(1), exact(0), exact(0), exact(0)))
-    anchors = tuple((v, uniform, exact(0)) for v in vertices) + tuple((uniform, v, exact(0)) for v in vertices)
-    n = 0
-    for tet in combinations(anchors + tuple(clear), 4):
-        if not all(dot(a, c, 0) + dot(b, d, 0) == F(1, 4) for (a, b, _), (c, d, _) in combinations(tet, 2)):
-            continue
-        n += 1
-        if n > 2:
-            print("nonanchor unit tetrahedron", [tuple(tuple(z[0] for z in v) for v in p[:2]) for p in tet])
-            break
-    else:
-        print("only", n, "unit tetrahedra from these corners and anchors")
+    base = lifts()
+    inside = [x for x in candidates if all(relation(x, y) >= 0 for y in base)]
+    clear = [x for x in inside if all(relation(x, y) > 0 for y in base)]
+    require(len(inside) == len(clear) == 18, "outward corner count")
+    ps = ((1, 1, 1, 1), (1, 0, 0, 3), (1, 0, 3, 0), (1, 3, 0, 0))
+    qs = ((0, 0, 0, 4), (1, 0, 3, 0), (0, 3, 1, 0), (3, 0, 1, 0) if mutate else (3, 1, 0, 0))
+    tet: tuple[Point, ...] = tuple((tuple(exact(F(t, 4)) for t in p), tuple(exact(F(t, 4)) for t in q), exact(0)) for p, q in zip(ps, qs, strict=True))
+    require(all(sum(p) == sum(q) == 4 and sum(t*t for t in p+q) == 20 for p, q in zip(ps, qs, strict=True)), "saturated profile")
+    require(all(dot(a, c, 0) + dot(b, d, 0) == F(1, 4) for (a, b, _), (c, d, _) in combinations(tet, 2)), "lost unit tetrahedron")
+    require(all(x in clear for x in tet[1:]), "corner compatibility")
+    print("exact: 18 admissible double-owner corners; exhibited mixed unit tetrahedron")
 
 
 def propose(full: bool) -> None:
+    from scipy.optimize import minimize  # type: ignore[import-untyped]
+
     h = np.array(H, dtype=np.float64)
     points = np.vstack((np.hstack((h, np.zeros_like(h))),
                         np.hstack((np.zeros_like(h), h)),
@@ -142,9 +126,9 @@ def propose(full: bool) -> None:
 
 
 def main() -> None:
-    require(argv[1:] in ([], ["--full"], ["--corners"]), "usage: rank3_probe.py [--full|--corners]")
-    if argv[1:] == ["--corners"]:
-        corners()
+    require(argv[1:] in ([], ["--full"], ["--corners"], ["--mutate"]), "usage: rank3_probe.py [--full|--corners|--mutate]")
+    if argv[1:] in (["--corners"], ["--mutate"]):
+        corners(argv[1:] == ["--mutate"])
     else:
         propose(argv[1:] == ["--full"])
 

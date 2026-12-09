@@ -1,6 +1,7 @@
-WORKING
-UTC: 2026-12-09 21:18
-Claim: Q10 at the equilateral three-contact endpoint; one frame and high actual-list colouring controlling joint deletions.
-TODO (@q10deep4): read inherited proofs and failure ledgers; test exact tangent-wheel/odd-core compatibility and actual lists; prove a selector or isolate its first missing lemma; record exact replay/mutation and request review.
-Milestone (review pending): any subset of the spherical rim, its apex, and arbitrary compatible low cloud extend in the apex frame; colour only same-sector mixed conflicts with A loans. If the wheel high graph still needs five colours, its rim has no 1/20-hole and every compatible low edge splits by W sign, even after thinning.
-Exact replay decision: a 65-site regular odd low polygon tangent to opposite points of a rim great circle should give two real reserve deletions on the same odd component without ≥5 high colours. Check this and a strict same-sector loan at D and diameter; omission of a tangent deletion must fail. No frame or point census.
+DONE
+UTC: 2026-12-09 21:21
+Review pending: in the apex frame every wheel tube (radius 10⁻⁶ around rim/apex) with arbitrary admissible low additions extends at D. Repair only lows denied their sector B; nonisolated conflicts have both A₁/A₂ and opposite β signs across edges.
+Barrier (review pending): an exact wheel still needing five high colours has a 1/20-dense rim even after thinning, so every compatible low edge crosses W signs. Its five-colour forcing cannot touch an odd low core.
+Certified replay: exact tangent 65-cycle at D and diameter sees two reserves (masks 47,55); one high A₂ loan gives 59,55. Strict same-sector failure also repairs. Normal passed strict UBSan; --mutate 63,55 failed; binary removed.
+Open: choose one frame and proper high colouring with surviving disjoint A palettes on the actual conflict graph for arbitrary high geometry. No all-frame obstruction or endpoint/Lean result.
+Files: REVIEW_REQUEST.md, MINIMAL_FAILURES.md, wheel.c. REQUEST: fresh review (full proof in REVIEW_REQUEST.md). Suggested TREE/NOGO: wheel-tube actual lists extend; five-colour wheel forcing and odd low core cannot coexist (not a Q10 barrier).

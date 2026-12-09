@@ -53,13 +53,13 @@ static void tangent(Pt apex, const Pt *a, I rad, I far, bool mutate) {
     require(gt(times(three, sq(zeta)), far), "high rim has odd step cycle");
     Pt lows[LOW];
     int sectors[LOW];
-    unsigned at_d[LOW], at_diameter[LOW];
+    unsigned at_d[LOW], at_diameter[LOW], loan_d[LOW], loan_diameter[LOW];
     for (int i = 0; i < LOW; ++i) {
         const I along = times(rad_low, cos_pi(4 * i + 1, 2 * LOW));
         const I b0 = times(rad_low, sin_pi(4 * i + 1, 2 * LOW));
         const I w = times(nu, along), b1 = times(mu, along);
         lows[i] = (Pt){{r(0, 1), w, b0, b1, r(0, 1)}};
-        at_d[i] = at_diameter[i] = ALL;
+        at_d[i] = at_diameter[i] = loan_d[i] = loan_diameter[i] = ALL;
         const I support[3] = {plus(times(rad, b1), times(r(1, 2), b0)),
                               plus(neg(times(rad, b1)), times(r(1, 2), b0)), neg(b0)};
         int j = 0;
@@ -86,6 +86,10 @@ static void tangent(Pt apex, const Pt *a, I rad, I far, bool mutate) {
         const I t = endpoint ? r(0, 1) : cos_pi(2 * j, RIM);
         const I q = endpoint ? r(j == RIM ? 1 : -1, 1) : sin_pi(2 * j, RIM);
         const Pt y = rim(t, q, 3, rad);
+        if (lt(q, r(0, 1)) && !lt(dist(y, a[2]), far)) {
+            require(gt(y.v[0], r(0, 1)) && gt(plus(plus(y.v[0], y.v[4]), y.v[3]), r(2, 5)),
+                    "negative rim near A2 contact is top, not a borrower");
+        }
         for (int i = 0; i < LOW; ++i) {
             const bool exact = endpoint && i == (j == RIM ? 32 : 0);
             const I d = dist(lows[i], y);
@@ -100,8 +104,13 @@ static void tangent(Pt apex, const Pt *a, I rad, I far, bool mutate) {
             require(lt(t, r(1, 100)) && gt(t, r(-1, 100)), "near rim tangency");
             require(lt(y.v[0], r(26, 100)) && lt(y.v[4], r(0, 1)), "tangent high residual");
             require(label != (unsigned)(3 + sectors[i]), "actual low colour avoids B deletion");
+            const unsigned loan = label == 4u ? 2u : label;
             at_d[i] &= ~(1u << label);
-            if (exact && !(mutate && i == 0)) at_diameter[i] &= ~(1u << label);
+            loan_d[i] &= ~(1u << loan);
+            if (exact) {
+                if (!(mutate && i == 0)) at_diameter[i] &= ~(1u << label);
+                loan_diameter[i] &= ~(1u << loan);
+            }
             ++far_mixed;
         }
     }
@@ -111,7 +120,11 @@ static void tangent(Pt apex, const Pt *a, I rad, I far, bool mutate) {
     for (int i = 0; i < LOW; ++i) {
         const unsigned expected = i == 0 ? 47u : (i == 32 ? 55u : ALL);
         require(at_d[i] == expected && at_diameter[i] == expected, "updated actual masks");
+        const unsigned expected_loan = i == 0 ? 59u : expected;
+        require(loan_d[i] == expected_loan && loan_diameter[i] == expected_loan &&
+                (loan_d[i] & (1u << (unsigned)(3 + sectors[i]))) != 0u, "high A2 loan masks");
     }
+    printf("negative rim borrows A2; masks %u,%u at both thresholds\n", loan_d[0], loan_d[32]);
 }
 
 static void strict_loan(Pt apex, const Pt *a, I rad, I far) {
