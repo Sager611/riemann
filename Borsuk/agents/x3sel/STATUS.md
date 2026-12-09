@@ -1,5 +1,5 @@
-WORKING
-UTC: 2026-12-09 17:35
+DONE
+UTC: 2026-12-09 17:47
 Node: Open3, T=999/1000, r∈[1521/5000,1/3]. Adaptive selector and PLE remain open.
 - [x] @x3sel Exact 98-point patch test: all 9,488 reserve-compatible mask triples pack and pass; none has active loans.
 - [x] @x3sel Exact 7-point packed pin edge: both domains {2}; flipping both halves or deleting any one patch point repairs.
@@ -15,20 +15,16 @@ Dispatch 2:
 - [x] @x3sel Exact 12-point lower-band barrier: r=11936615077/37284141073, three patch stars; no pure common b-partition, every patch deletion repairs. Fully adaptive and shared-axis relabellings survive.
 - [x] @x3sel Seven-point reserve-only fork: two twins prescribed reserves 3/4 force both leaves into 120°, impossible. All four single deletions repair; 18 adaptive reserve triples pass (all pure).
 - [x] @x3sel Gap test: ≤2 windows/order and ≤5 bearing tags to certify a failed order. Exact equality fork at span sum 240°; all 4,096 tied-ray tag inputs match direct determinant sweep.
-- [x] @x3sel Full-row sparse selector (fresh review pending): ≤2 patch points/owner. One reserve candidate each; a triangle is broken by switching one candidate, by the triangle-twin bound. Exact pole triangle replay, six single-deletion repairs.
+- [x] @x3sel Full-row sparse selector (R2: all no gaps): ≤2 patch points/owner. One reserve candidate each; a triangle is broken by switching one candidate, by the triangle-twin bound. Exact pole triangle replay, six single-deletion repairs.
 - [x] @x3sel All final exact replays with mutation green, peak ≤38 MB; Ruff ALL and scoped diff check green. `REVIEW_REQUEST2.md` and `MINIMAL_FAILURES.md` give proofs, exact scopes, replays and the finite-to-compact bridge.
 TREE: Below cutoff, choose a compatible first pair such that one translated tagged-neighbour union has a gap strictly >120° (equivalently no 3–5-ray cover for one order). Above cutoff, also need the reviewed local loan and within-owner reserve tests. No proof of joint selection in general.
 NOGO: Fixed pairs can fail already below cutoff with full lists and at exact angular equality; pure common b-partitions also fail below cutoff. Packing alone still fails on opposing pins. None refutes fully adaptive selection, PLE or Open3.
-REQUEST: Fresh review of `REVIEW_REQUEST2.md` §§1–3 and F5–F8.
+R2: `REVIEW_REQUEST2.md` §§1–3 and F5–F8 reviewed, all no gaps.
 
 Dispatch 3:
-- [x] @x3sel Ten F6/F7 unions tested: five pass exact admissibility with all 12 intended edges, 18–310 valid masks; one kills all pure common axes but not the adaptive selector.
-- [x] @x3sel Numerical K₂,₃ screen: 12 starts, best feasible squared far edge ≈.9263, not an exclusion.
-- [x] @x3sel Tied-ray quotient K₂,₃ screen: best feasible squared edge again ≈.9263, no exact exclusion.
-- [x] @x3sel Abstract three-wide blocker found: two vertices in owner A are respectively universal to B and C (disjoint 3-leaf stars); both must take C_A. No far triangle or cross K₂,₃.
-- [x] @x3sel Two-wide-star screen: best feasible d²≈.99246, below .998001; no exact exclusion.
-- [ ] @x3sel Exact QA for the hard upper case: three poles at equilateral bearings, each with one near-equilateral safe pair of leaves. Prediction: every single-reserve-per-owner fan triple fails even after arbitrary contact choices; independent split of one safe pair repairs. Test all nine patch deletions and all masks.
-- [ ] @x3sel Exact lower control: one wide-star with asymmetric contacts may force a foreign centre to contact; certify one rational template, not a parameter sweep.
-- [ ] @x3sel Prove upper-band >83° bound by near-equilateral transport, then use phase packing for hard owners and a forced-triangle test for soft triples.
-- [ ] @x3sel Prove or falsify the three-per-owner extension; fork-family lemma: shared leaf reserve works except exact centre/leaf coincidences, which can be repaired via reserve-order changes.
-- [ ] @x3sel Review packet, mutation replay, final Orca report.
+- [x] @x3sel Falsify first: ten F6/F7 unions, five admissible with all 12 edges. All repair; exact tie branch and constructive repair verified. Common leaf reserve works except exact centre/leaf coincidences, repaired by one reserve-order change.
+- [x] @x3sel Bounded numerical screens: original K₂,₃, tied-ray quotient K₂,₃, opposite-owner wide stars; best feasible squared edge ≈.9263/.9263/.9925 versus .998001. No exclusions. One wide-star realized exactly with full lists (F10).
+- [x] @x3sel Upper band: pure selector for ≤3 patch vertices/owner, pending review. Crux polar transport gives far b-angle >83°; phase packing handles hard owners; anti-pole split escapes the unique soft reserve triangle (even for arbitrary independent antipodal groups under its hypotheses).
+- [x] @x3sel Lower band: ≤3 per owner when no exact equilateral-bearing owner; one such owner also works if chosen reserve vertices miss a vertex each. F10 refutes automatic nonuniversality.
+- [x] @x3sel F9 exact: every one-reserve-per-owner pattern fails, splitting one owner repairs; all nine patch deletions repair that restriction. F10: any leaf deletion removes the contact pin. Exact capped replays ≤36 MB, numerical screens ≤79 MB; Ruff ALL and diff check green.
+REQUEST: Review REVIEW_REQUEST3.md §§1–4 and F9–F10. Missing: lower-band joint matching with exact equilateral-bearing owners, and unrestricted upper-band joint reserve/loan survival. No claim of an adaptive obstruction or full Open3 proof.
