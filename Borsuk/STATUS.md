@@ -1,7 +1,7 @@
 WORKING
 UTC: 2026-12-09 11:10
 Node: wave 2 — Sol/max workers: xcross, xbulge, xmid4, xmid5, fantopo (n=4); q10phase (n=5); uni3, n6row4 (n=6); n7snap (n=7); q9strad, n8row4 (n=8); symm (n=5,6,8). All five dimensions open.
-Last round: R106 (wave 1: 16 reviewed results; n=4 floor 0.3043 all rows; Open3 ⇐ endpoint + residual boxes; n=5/6/8 endpoints on invariant inputs; n=7 row 4 ⇐ row-3 cap < 23/25).
+Last round: R107 (wave 2: Open3 PLE core → amalgamation; Q10 → bottom-cell frame; barriers; one worker = one implication).
 Next: review wave-2 REVIEW_REQUEST2.md files as they land; keep spend metered (tranche 1 $150 to 13:30 UTC); methodology review 15:20 UTC.
 
 ## Decisions

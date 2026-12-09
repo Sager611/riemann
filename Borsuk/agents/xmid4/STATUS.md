@@ -1,8 +1,9 @@
 WORKING
 2026-12-09 ~13:35 UTC — wave 3 continuation, one implication: exclude FREECAP contradiction on the stated fat band. R2 ALL NO GAPS.
 
-- [ ] @xmid4 Reviewer test: a single opposite-side far bridge between two independently forced-in tips creates both paths. Use two copies of E's triangle + tail, with side-label pairs (1,4) / (3,2) and opposite tip heights. Test one fixed E frame with one fixed arm at r=(147/250)², then at most two simultaneous fits of the same motif in c26, all on the same four contacts. Target lengths strictly >T₀ (mid-squared between T₀² and 1), nonbridge cross pairs <T₀. Predict fixed-frame infeasible; continue only to the two stated joint fits (≤35 s). Strict candidate ⇒ exactize; otherwise no further motif sweeps.
-- [ ] @xmid4 Prove a bridge-to-geometry reduction, then try a global exclusion implication. Update REVIEW_REQUEST3.md; any partial must leave the full band open.
+- [x] @xmid4 Reviewer test, same contacts: two E-style guard-tail paths joined only at an opposite-side tip pair, pairs (1,4)/(3,2), opposite tip heights. Fixed E at r=(147/250)²: slack −.10107. Two joint c26 fits returned no candidate passing relaxed residual tolerance (8 s). Numerical only; no new starts or motifs.
+- [ ] @xmid4 Exact location of this failure: fixed E group, can even one competing tip in side 3 and z≤0 be far from D? Use quadratic Lagrange dual (ball + affine cell), one convex multiplier solve ≤10 s, then rationalize if residual strictly negative. This is an exact fixed-fixture bridge exclusion, not full band.
+- [ ] @xmid4 Prove the general clause-deletion bridge criterion (forced-in endpoints after deleting the bridge, no independence assumption) and isolate the residual geometry. Update REVIEW_REQUEST3.md.
 
 Target fixed before computation: `T₀=9999/10000`, squared `r∈[17/50,71/200]`, four minimal contacts, weights `≥1/5`, facet distances `≥7/50`. Fixed least-index side ties.
 
