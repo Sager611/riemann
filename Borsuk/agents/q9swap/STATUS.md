@@ -5,7 +5,8 @@ Batch dispatch: one simultaneous exterior swap, then actual-list extension, anch
 - [x] @q9swap P2L pilot SAT (770 points, 4,714 stored unit edges; 1 s, 52 MB): one universal table for least nearest labels. Certify all distances independently and test a stronger open-neighbourhood theorem.
 - [x] @q9swap Tie-robust global P2L table UNSAT: one core has 51 prototypes, one incompatible pair and 13 wrongly frozen slots. Not a failed batch on any admissible set.
 - [x] @q9swap P3 pole-free expansion SAT (4,050 slots, 20,034 stored unit edges, 3 s/95 MB). Universal transfer identities allow reverting all exterior reserve moves, so no reserve swap is needed.
-- [ ] @q9swap Verify geometric pairs independently with outward fixed-point enclosures plus exact field tests. One same-size restriction test: at most one common base pair in the global table (predict UNSAT because several rotated cells require different pairs); failure is not failure of adaptive common-pair batches.
+- [x] @q9swap P3 exact verification: one common pair {1,5}, reserve only on patch after reverting exterior reserves. 8,199,225 pairs, 20,034 exact field checks, 8 s/65 MB. Uniform positive margin on P3 and its nearest-label-preserving neighbourhood.
+- [ ] @q9swap Exact coupled-demand fixture: two complementary height-1/4 layers and three height−1/2 two-site points. Predict one exterior singleton gives both flip/no-flip for two individually feasible borrower choices; not a full blocker. Final precise lemma: independent reserve set hitting unpaired monochromatic edges and odd cycles in one paired subgraph.
 - [ ] @q9swap Exact checks and scope/compact bridge; update review request and report via Orca.
 
 Inherited singleton result:

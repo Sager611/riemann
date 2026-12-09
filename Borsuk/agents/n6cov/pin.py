@@ -42,10 +42,10 @@ def fork() -> None:
     height_floor = (scale*scale/2-2*delta-4*delta*delta-F(1, 4))/2
     require(height_floor == F(121, 800) and height_floor > F(5, 32)**2, "high fork")
     require(F(1, 4)**2+F(49, 100)**2 > sq_t and F(3, 5)**2 > sq_t, "cross-pair bounds")
-    for (i, j, a, b), (k, l, c, d) in combinations(LIFTS, 2):
+    for (i, j, a, b), (k, other, c, d) in combinations(LIFTS, 2):
         if {a, b}.isdisjoint((c, d)):
             require(i == k, "disjoint axial supports lack a common favoured vertex")
-        elif {i, j}.isdisjoint((k, l)):
+        elif {i, j}.isdisjoint((k, other)):
             require(a == c, "opposite transverse edges have insufficient axial overlap")
     for k, (x, y) in enumerate(FORKS):
         i, j, a, b = LIFTS[x]

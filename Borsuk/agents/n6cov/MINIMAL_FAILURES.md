@@ -22,3 +22,16 @@ Here the transverse index \(j\) in the last two rows is an original tetrahedral 
 ## F3 — continuous hub ring, axial frame only
 
 **Coordinates:** [COORDS_RING.md](COORDS_RING.md). Recycle along \(n\). For any dedicated site \(j\), \(q_{+,-v_j}\) forces its two contact copies 0,1, deleting 0 at \(x_-\) and 1 at \(y_{v_j}\) on their common \(j\)-branch. The same three unit edges and four literal lists as F2 give a minimal fork. Recolouring is restricted to the guard's two lists. Tilting the axis relative to the fan to \((4,4,-1)/\sqrt{33}\) gives an exact default-guard cover for the entire compact ring model; the numerical fork screen is not used in that proof.
+
+## F4 — positive deficits, four simultaneous strict cone forks
+
+**Coordinates:** [REVIEW_REQUEST3.md §3](REVIEW_REQUEST3.md#3-positive-deficits-defeat-all-four-aligned-choices-on-open-neighbourhoods), six ordered lifts at deficit 1/40 plus the two tetrahedra. Unit branches:
+
+| Recycled vertex | Lift pair (one-based) | Deleted contacts, in pair order | Shared original cone index |
+|---|---|---|---|
+| 0 | 5,6 | 2,0 | 1 |
+| 1 | 3,4 | 0,2 | 0 |
+| 2 | 1,4 | 0,2 | 0 |
+| 3 | 2,3 | 2,0 | 0 |
+
+The hub is forced in both indicated contact branches. The borrowers' cone and nearest comparisons are strict and their unit edge prohibits the common dedicated colour. Dropping either hub copy or either borrower fixes that core. No admissible recolouring in its original frame; the larger roll `(10,1,1,1)` escapes on the whole input. The direct gap survives the alignment. This falsifies infinitesimal-roll clearance with positive deficits, not adaptive clearance.
