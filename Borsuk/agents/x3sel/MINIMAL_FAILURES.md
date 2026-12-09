@@ -1,6 +1,6 @@
 # Minimal failed extensions — Open3
 
-All at \(T=999/1000\), \(r=1/3\). Coordinates use \((p_0,p_1,f_0,f_1)/10^8\) in the orthogonal equilateral frames of [REVIEW_REQUEST.md](REVIEW_REQUEST.md); add the three unit-separated contacts as the only exterior. The exterior never changes colour. Point indices below are zero-based.
+All at \(T=999/1000\), with contacts as the only exterior. For F1–F4 and F8, \(r=1/3\) and coordinates are in the orthogonal equilateral frames of [REVIEW_REQUEST.md](REVIEW_REQUEST.md). For F5–F7, use both equilateral basis pairs of unit vectors and normalize by the verified full diameter. Exterior colours never move; indices are zero-based.
 
 ## F1 — one packed opposing-pin edge (7 total points)
 
@@ -27,3 +27,23 @@ All at \(T=999/1000\), \(r=1/3\). Coordinates use \((p_0,p_1,f_0,f_1)/10^8\) in 
 **Exact coordinates:** `packed.py:fixture()` regenerates the reviewed 98-point deletion-minimal patch in sorted order from `../x3list/phase_pilot.py:tube`. **Actual deletions:** colour 0 at 12–15; colour 1 at 38,39,42–45; colour 2 at 72,74–76. No other deletion.
 
 **Rule:** one shared half-open axis, even allowing each owner to permute its sector labels and borrow in its contact sector. Reserve incompatibility occurs before any loan. Inherited single-patch-deletion minimality concerns this reserve test. **Repair:** independent axes; exact enumeration finds 9,488 packed, reserve-compatible mask triples, all with no active loans. This witness supplies no pin test for these triples.
+
+## F5 — no pure common 120° b-partition (12 total points)
+
+**Exact coordinates:** `stars.py:stars()`, radius squared 11936615077/37284141073. Three centres (indices 0,3,6) each far from their own two leaves; no other patch edges. **Actual deletions:** centres lose 0,1,2 respectively, leaves lose nothing.
+
+**Rule:** each b-sector must be independent on the whole patch, ignoring owners. Every patch deletion admits such an axis (`stars.py --mutate`). Relabelling sectors by owner works even on a shared axis. One independent-mask repair in coordinate order is `(2,4,0,0,4,3,0,4,3)`. Not a labelled shared-axis obstruction.
+
+## F6 — no third reserve window below cutoff (7 total points)
+
+**Exact coordinates:** `fork.py:fork()`, radius squared 11936650886845231/37284180774899299. The two centres (owners 2,1) are far to both leaves (owner 0); no other patch edges. **Actual deletions:** only colour 0 at each centre.
+
+Freeze the two centres in reserves 3,4. Both leaves must use their own sector, but their smaller angular separation exceeds 120°. No third order or start works. Remove either centre and use the now-available reserve on one leaf; remove either leaf and put the other in contact. All four repairs verified with the new actual lists. Adaptive repair: `(2,1,4,0)`.
+
+## F7 — tight reserve fork (7 total points)
+
+**Exact coordinates:** `fork(phi=Q(1), centre_u=Q(268,1000))`, radius squared 32001745004947/99877837614063. Same far graph, owners and frozen reserve rule as F6. **Actual deletions:** none. Leaf separation is exactly 120°; the half-open contact sector still cannot contain both. `window.py --mutate` rechecks all four deletions. Freed fans admit `(2,1,4,3)`.
+
+## F8 — three fixed reserve picks form a triangle (9 total points)
+
+**Exact coordinates:** `sparse.py:sample()`, two 120°-orbits of `(1000,0,99950000,0)` and `(85000000,0,-50000000,0)`, divided by 10⁸. **Actual deletions:** none. The three poles need distinct colours if all are selected as reserve vertices; they have only 3,4 under that rule. With either pole choice freed, select its counterpart in reserve and keep the pole in contact. Deleting a pole leaves at most two selected reserve poles. Deleting a counterpart permits its singleton owner to put the pole in contact, when reserves are required only for two-point owners. No adaptive obstruction.
