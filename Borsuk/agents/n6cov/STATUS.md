@@ -1,7 +1,8 @@
 WORKING
-UTC: 2026-12-09 16:39
-Claim: unrestricted ℝ⁶ row-4 closed branch cover at r=3/8 remains open; continuation tests rotated 14-point witnesses.
-- [ ] @n6cov Eliminate branch choices for the 14-point unit graph to get an exact good-frame formula with closed ties; check alignment and rolled escape, mutate a loan clause.
-- [ ] @n6cov Classify admissible rotated unions, including contact permutations; test whether they can destroy the common roll.
-- [ ] @n6cov Attack surviving mechanism or state a narrower missing lemma with exact consequences; update review and report.
-Decision: solve the rotation test algebraically first. Prediction: maximal transverse tetrahedron locks the allowed transverse rotations, so any compatible union still permits a shared roll. Stop the rotation family on an exact proof or false instance, not on sampled frame counts.
+UTC: 2026-12-09 16:50
+Claim: unrestricted ℝ⁶ row-4 closed branch cover at r=3/8 remains open.
+- [x] @n6cov Exact good-frame formula (24 Boolean sign terms, ties included); replay matches independent branch constraints on 111 rational frames.
+- [x] @n6cov Every admissible union of contact-preserving copies has exactly the base good set. Ambient motions locally isolated; remote mixed motions not classified.
+- [x] @n6cov New analytic pin reduction: all triangle-supported pins have transverse majority; a small roll clears all zero-deficit pins on each compact input. Exact positive-deficit fork refutes extension to infinitesimal rolls about that site.
+- [ ] @n6cov Replay transport bound and fork, review scope, finish.
+Decision: retain pin lemma only if exact transport and positive-deficit identities pass; mutate the spectral bound. Remaining: a frame for general positive-deficit pins and loans involving nonpins, or a joint all-frame obstruction.

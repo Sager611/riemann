@@ -9,7 +9,8 @@ Node: Open3, T=999/1000, r∈[1521/5000,1/3]. Adaptive selector and PLE remain o
 Dispatch 2:
 - [x] @x3sel Exact adaptive census (`adaptive.py`, mutation re-freezes the first fans): 178/178/41/9,488 successful masks on 9/10/7/101 total points. Pure common bearing sectors separate all far edges on the three small fixtures, not the 98-point tube.
 - [x] @x3sel Exact skew-tube pilot below cutoff: two widths, both have a common pure angular partition; no enlargement.
-- [ ] @x3sel Independent lower-band mechanism: harmonic curve (A e^(−2it), B e^(it)), with tilted equilateral contacts. Its shortest b-image of a maximum chord is <120°, while owner bearings wind once and b twice. Prediction: dense rational sample forces a shared-axis obstruction without a far triangle. Check 2 named tilts once, with independent axes as decisive test; stop without a parameter sweep.
+- [x] @x3sel Isoclinic harmonic pilot: both exact tilts at r≈.323 have zero short b-edges; their geometry avoids the suspected angular obstruction.
+- [ ] @x3sel Anisotropic falsifier: tilt the x and y principal directions by different named rational angles, breaking the b-phase cancellation. Prediction: short b-edges appear in an admissible lower-band sample. Check the two coordinate swaps of (3/5,7/25), no other tilts. If absent or shared axis survives, stop harmonic expansion.
 - [ ] @x3sel Submit exact replays with mutation, scope and remaining obstruction.
 TREE: P17* — two-owner path projection; close ends make the remaining third-axis tests local. Missing: jointly choose the first pair so a reserve-legal third angle survives.
 NOGO: Packing does not remove opposing pins (7 points). Arbitrary fixed first contact sectors need not admit any third axis, even with free reserve orders and halves (10 points). Neither kills fully adaptive selection, PLE or Open3.

@@ -4,21 +4,28 @@ import json
 from fractions import Fraction as Q
 from pathlib import Path
 from sys import argv
-from typing import TypeAlias
-
-from pysat.solvers import Solver
+from typing import NotRequired, TypeAlias, TypedDict
 
 from replay import require
 
 Quad: TypeAlias = tuple[Q, Q]
+Alg: TypeAlias = tuple[Q, Q, Q, Q]
 Edge: TypeAlias = tuple[int, int]
-Coord: TypeAlias = tuple[tuple[Quad, ...], Quad]
-POOL = Path(__file__).resolve().parent.parent / "jung8" / "sat" / "pool.json"
+Coord: TypeAlias = tuple[tuple[Alg, ...], Alg]
+POOL_DIR = Path(__file__).resolve().parent.parent / "jung8" / "sat"
+
+
+class RawPool(TypedDict):
+    """Stored exact points and contact labels."""
+
+    points: list[tuple[list[list[str]], list[str]]]
+    unit: list[Edge]
+    far: NotRequired[list[Edge]]
 BASE = range(8)
 COLS = range(9)
 
 
-def sign(x: Quad) -> int:
+def sign2(x: Quad) -> int:
     """Sign in Q(sqrt(6))."""
     a, b = x
     if a >= 0 and b >= 0:
@@ -29,23 +36,35 @@ def sign(x: Quad) -> int:
     return ((v > 0) - (v < 0)) * ((a > 0) - (a < 0))
 
 
-def sub(x: Quad, y: Quad) -> Quad:
+def sign(x: Alg) -> int:
+    """Sign in Q(sqrt(6),sqrt(21)) by one squaring over Q(sqrt(6))."""
+    a, b, c, d = x
+    u, v = sign2((a, b)), sign2((c, d))
+    if u * v >= 0:
+        return u or v
+    return u * sign2((a * a + 6 * b * b - 21 * (c * c + 6 * d * d), 2 * (a * b - 21 * c * d)))
+
+
+def sub(x: Alg, y: Alg) -> Alg:
     """Subtract field elements."""
-    return (x[0] - y[0], x[1] - y[1])
+    return (x[0] - y[0], x[1] - y[1], x[2] - y[2], x[3] - y[3])
 
 
-def load() -> tuple[list[Coord], list[tuple[int, ...]], list[Edge], set[Edge]]:
+def load(filename: str = "pool.json") -> tuple[list[Coord], list[tuple[int, ...]], list[Edge], set[Edge]]:
     """Parse exact coordinates, nearest palettes and the stored graph."""
-    data = json.loads(POOL.read_text(encoding="utf-8"))
+    data: RawPool = json.loads((POOL_DIR / filename).read_text(encoding="utf-8"))
 
-    def q(v: tuple[str, str]) -> Quad:
-        return Q(v[0]), Q(v[1])
+    def q(v: list[str]) -> Alg:
+        require(len(v) in (2, 4), "bad field element")
+        if len(v) == 2:
+            return Q(v[0]), Q(v[1]), Q(0), Q(0)
+        return Q(v[0]), Q(v[1]), Q(v[2]), Q(v[3])
 
     points = [(tuple(q(c) for c in mu), q(s)) for mu, s in data["points"]]
     palettes = [tuple(j for j in BASE if all(sign(sub(mu[j], t)) >= 0 for t in mu))
                 for mu, _ in points]
     return points, palettes, [(i, j) for i, j in data["unit"]], {
-        (i, j) for i, j in data["far"]
+        (i, j) for i, j in data.get("far", [])
     }
 
 
@@ -56,14 +75,19 @@ def lit(v: int, c: int) -> int:
 
 def main() -> None:
     """Test the strongest universal table and diagnose a negative core."""
-    require(argv[1:] in ([], ["--robust"]), "unknown arguments")
-    robust = bool(argv[1:])
-    _, palettes, unit, far = load()
+    from pysat.solvers import Solver  # noqa: PLC0415
+
+    require(argv[1:] in ([], ["--robust"], ["--p3"], ["--p3-single"]), "unknown arguments")
+    robust = argv[1:] == ["--robust"]
+    rotated = argv[1:] in (["--p3"], ["--p3-single"])
+    single = argv[1:] == ["--p3-single"]
+    points, palettes, unit, far = load("pool3.json" if rotated else "pool.json")
     slots: list[list[int]] = []
     origin: list[tuple[int, int]] = []
     for v, pal in enumerate(palettes):
         first = len(origin)
-        origin.extend((v, c) for c in (pal if robust else pal[:1]))
+        if abs(points[v][1][0]) != Q(3, 4) or any(points[v][1][1:]):
+            origin.extend((v, c) for c in (pal if robust else pal[:1]))
         slots.append(list(range(first, len(origin))))
     labels = [c for _, c in origin]
     edges = [(i, j) for u, v in unit for i in slots[u] for j in slots[v]]
@@ -71,6 +95,17 @@ def main() -> None:
     chosen = [9 * n + i + 1 for i in range(n)]
     ex = [10 * n + i + 1 for i in range(n)]
     with Solver(name="cadical195") as solver:
+        if single:
+            pairs = [(a, b) for a in BASE for b in range(a + 1, len(BASE))]
+            gate_for = {ab: 11 * n + k + 1 for k, ab in enumerate(pairs)}
+            for k, ab in enumerate(pairs):
+                for cd in pairs[k + 1:]:
+                    solver.add_clause([-gate_for[ab], -gate_for[cd]])
+            for v, a in enumerate(labels):
+                for c in BASE:
+                    if c != a:
+                        ab = (min(c, a), max(c, a))
+                        solver.add_clause([-lit(v, c), gate_for[ab]])
         for v in range(n):
             solver.add_clause([lit(v, c) for c in COLS])
             for c in COLS:
@@ -97,6 +132,8 @@ def main() -> None:
                 if a != b:
                     require((out[i] == b) == (out[j] == a), "transfer mismatch")
             filename = "pool_robust_col.json" if robust else "pool_batch_col.json"
+            if rotated:
+                filename = "pool3_single_col.json" if single else "pool3_batch_col.json"
             Path(__file__).with_name(filename).write_text(json.dumps(out) + "\n", encoding="utf-8")
             print(f"Universal batch colouring: {n} slots, {len(edges)} unit edges")
             return
@@ -107,8 +144,13 @@ def main() -> None:
         nfar = sum(i in protos and j in protos for i, j in far)
         bad_frozen = {v for i, j in edges if i in used and j in used and labels[i] == labels[j]
                       for v in (i, j)} & frozen
+        payload = {"chosen": [origin[v] for v in sorted(used)],
+                   "frozen": [origin[v] for v in sorted(frozen)]}
+        core_name = "pool3_batch_core.json" if rotated else "pool_batch_core.json"
+        output = Path(__file__).with_name("pool3_single_core.json" if single else core_name)
+        output.write_text(json.dumps(payload) + "\n", encoding="utf-8")
         print(f"No universal table: {len(used)} slots ({len(protos)} protos), "
-              f"{nfar} incompatible pairs, {len(bad_frozen)} frozen mistaken as active")
+              f"{nfar} stored incompatible pairs, {len(bad_frozen)} frozen mistaken as active")
 
 
 if __name__ == "__main__":

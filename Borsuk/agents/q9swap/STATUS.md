@@ -4,7 +4,8 @@ Batch dispatch: one simultaneous exterior swap, then actual-list extension, anch
 - [x] @q9swap First test certified (`batch_replay.py`): groups 56 (4→0) and 49 (0→4) release both opposing gates within pair {0,4} for every eligible T²≥.960805083, including compact arcs. At high T each demand comes from its own singleton, and reciprocal borrowers cannot demand opposite states.
 - [x] @q9swap P2L pilot SAT (770 points, 4,714 stored unit edges; 1 s, 52 MB): one universal table for least nearest labels. Certify all distances independently and test a stronger open-neighbourhood theorem.
 - [x] @q9swap Tie-robust global P2L table UNSAT: one core has 51 prototypes, one incompatible pair and 13 wrongly frozen slots. Not a failed batch on any admissible set.
-- [ ] @q9swap One rotated-simplex expansion (P3, least nearest, poles omitted): rotation adds strict-label and anchored contact patterns absent from P2L. Predict either a universal table, closing this finite search route, or a core with few incompatible pairs to repair before testing actual batches. Stop the expansion at one universal solve plus one actual-core test if applicable.
+- [x] @q9swap P3 pole-free expansion SAT (4,050 slots, 20,034 stored unit edges, 3 s/95 MB). Universal transfer identities allow reverting all exterior reserve moves, so no reserve swap is needed.
+- [ ] @q9swap Verify geometric pairs independently with outward fixed-point enclosures plus exact field tests. One same-size restriction test: at most one common base pair in the global table (predict UNSAT because several rotated cells require different pairs); failure is not failure of adaptive common-pair batches.
 - [ ] @q9swap Exact checks and scope/compact bridge; update review request and report via Orca.
 
 Inherited singleton result:
