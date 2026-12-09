@@ -100,3 +100,19 @@ All added points lie on the prescribed sphere and satisfy contact constraints by
 The four cones in the listed order capture \((c_1,d),(c_1,a),(c_2,a),(c_3,b)\), respectively. Their directions have dot \(-1/2\), their types differ, and both nearest-maximizer sets contain 1. Cone inclusion follows from the three pair-sum tests, e.g. for \((+-- )\) they are \(x-y\ge0, x-z\ge0, -y-z\ge0\). Thus none of the recycled choices passes the **closed** test at unit distance in this orientation. By common contraction and thickening as in the reviewed §3a, for each \(T<1\) the four pairs can all be replaced by strict pairs of distance \(>T\) on one finite input for these four choices (take a copy of each endpoint per pair if choices differ). This does not impose any restriction beyond that orientation.
 
 Adaptive escape on the original input: place the recycled site at \(-e_1\). Each \(c_i\) has dot \(\le0\) with this site so is outside the recycled cone. Give them their dedicated labels and give \(a,b,d\) their branch contact labels. Within the \(c_i\) and within \(a,b,d\) all distances are strictly subunit, and contact-colour pairings with the contacts are subunit by the low estimate. This is a closed branch cover in the new frame. In particular, trying all four sites of one arbitrary frame cannot by itself certify escape, but this example is not all-frame.
+
+## 6. An absolute midpoint condition on single-edge blockers
+
+Let \(M_X\subset\Pi\) be the transverse midpoints of the same-nearest unit pairs of \(X\) that fit some common closed fan cone, retaining even the tied nearest cases. A compact all-frame direct blocker must satisfy \(\operatorname{conv} M_X\supseteq \overline B(0,1/6+\kappa)\) for some **absolute** \(\kappa>0\), independent of \(X\). This complements the normalized high-endpoint obstruction in prior §2c; it is necessary, not sufficient, and says nothing about longer implication paths.
+
+For a pair captured in one cone with site \(n\), write \(m=(b+c)/2\), \(d=(b-c)/2\). The cone comparisons give \(|a_k\cdot d|\le a_k\cdot m\) for its three normals, so the trace identity from §2 gives
+
+\[
+\tfrac43 (\|d\|^2-\|m\|^2)\le4[(n\cdot m)^2-(n\cdot d)^2].
+\]
+
+On a unit pair \(2(\|d\|^2-\|m\|^2)=F\ge1/6\); thus \(n\cdot m\ge1/6\) (the cone is on the positive side of its site). Equality would force \(F=1/6\) and \(n\cdot d=0\), hence both endpoint heights \(\le1/2\) by \(|b|\le3 n\cdot b\) on the cone. But equality \(F=1/6\) forces zero deficits by wave-1 (2), and forces the normalized barycentric vectors to be uniforms on size-two and size-three supports meeting only in the common maximizer: all nonzero terms of the prefix-mixture dot product must attain \(1/6\), which occurs only for sizes \(2,3\) in either order and intersection size one. One endpoint then has height \(1/\sqrt3>1/2\), contradiction. This proves strictness. The set of all such captured outer-body unit pairs together with their frames is compact (no ambiguity at ties); the continuous lower gap has a positive minimum \(\kappa\). The set is nonempty by the prescribed-cone example of wave 3. If every recycled cone is blocked, for each unit \(n\) there is such an \(m\in M_X\) with \(n\cdot m\ge1/6+\kappa\); support-function separation gives the asserted ball inclusion. In particular noncollinear, quantitatively spread chord midpoints, not just spread endpoints, are necessary.
+
+## Replay
+
+`bash .scratch/memcap.sh 290 20 python3 -O Borsuk/agents/n6row4/check3.py` checks the scalar slacks in §§2, 3, 5. `--mutate` changes the deformation's coefficient from 1/25 to 1/26 and must fail at `strict cone at p=1`. The compactness and geometry proofs are independent of that replay. Fresh review requested; no claim of unrestricted adaptive satisfiability.

@@ -1,9 +1,13 @@
 WORKING
 
-2026-12-09 14:34 UTC · Wave 4: flexible guard at cutoff 5/32. R2 ALL NO GAPS (`review/R2_2026-12-09.md`); §3a covers direct edges only. Adaptive satisfiability and the compact direct blocker are both open.
+2026-12-09 15:09 UTC · Wave 4: flexible guard at cutoff 5/32. Unrestricted adaptive satisfiability remains open. Results for fresh review in `REVIEW_REQUEST3.md`:
 
-- [ ] @n6row4 Attack the compact all-frame closed-edge test analytically; use folded sphere families or an escape bound. No grid expansion.
-- [ ] @n6row4 Keep the direct test separate from full satisfiability; record the new arguments in `REVIEW_REQUEST3.md`.
+- [x] @n6row4 Full-rule compact equivalence (§1): closed compact parts must cover **all** matching branches, including ties. Failure on one compact input in every frame yields finite strict witnesses per T by thickening. The reviewed §3a is only for direct edges.
+- [x] @n6row4 Full uniform adaptive bound if noncontacts fit one ball of radius 1/2, plus a qualitative enlargement (§4). Recycle opposite the transverse ball centre; reserve contact loans for collinear dedicated conflicts. Covers the closed branches, not merely direct edges.
+- [x] @n6row4 Topological tests (§§2–3): complete same-branch circles cannot block all frames; a deformed circle separates exact unit-clause satisfiability from closed-cover existence in one frame. This input still adapts.
+- [x] @n6row4 Direct tests (§§5–6): one ten-point witness defeats all four recycled choices of one orientation but adapts. An all-frame direct blocker needs the convex hull of its eligible transverse chord midpoints to contain a centred ball of radius strictly above 1/6, by an absolute amount.
+- [x] @n6row4 `check3.py -O` exact scalar checks pass; smaller deformation rejects at `strict cone at p=1`. Ruff ALL and mypy strict pass. No grid expansion or Lean claim.
+- [ ] @n6row4 Decide the unrestricted compact closed-branch target (neither proof nor all-frame blocker). Next discriminator: quotient candidate midpoint families by their ball centres; a single diameter-half ball cannot block the full rule.
 
 - [x] @n6row4 First falsification test, `REVIEW_REQUEST2.md` §§1–3: exact six-point blocker to each prescribed recycled cone, but this witness has an adaptive escape. At the working target, any direct conflict needs an endpoint of height >7/16. Any ≤4 directions hitting all candidate conflicts can be avoided. Sharp angle bound for same-nearest unit pairs.
 - [x] @n6row4 Closed unit-edge dichotomy with finite bridge: a closed-edge-free frame on every compact input yields uniform direct-edge slack; one compact all-frame closed blocker yields a finite strict obstruction per T. Ties on the raw compact model are allowed.
