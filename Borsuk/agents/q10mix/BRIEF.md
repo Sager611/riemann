@@ -1,0 +1,9 @@
+# q10mix — Q10 (n = 5): rules mixing W and Π through the ℝ⁴ subcase
+
+Wave 1, 9 Dec 2026. Orca agent (pi, openai/gpt-6.2-sol, thinking max). Rules: Borsuk/agents/COMMON.md (attached; obey it). Write only in Borsuk/agents/q10mix/. Paths below are relative to Borsuk/ unless they start with Borsuk/.
+
+**Obligation.** Q10 as stated in Borsuk/agents/q10phase/BRIEF.md (Obligation and Known paragraphs; read only). Your attack is distinct: reduce to ℝ⁴ structure.
+**Observation.** If the Π-parts of X lie in a 2-plane, X is an ℝ⁴ instance at r = 1/3, where Theorem R / S120 (agents/crux/S120_note.md) gives 5 colours when TRI2 holds; ℝ⁵ offers a 6th colour.
+**Task.** A projection rule: choose a set-dependent 2-plane P ⊂ Π (maximising an explicit functional of X), apply the Theorem R quarter rule to the projections onto W ⊕ P, and give the 6th colour to points whose component orthogonal to P is large (set-dependent threshold τ). Variants allowed (which class is split, how τ is chosen). Also test whether the spare colour can absorb Theorem R's deep bulges (TRI2 failures, agents/open3/LEMMA_X_FALSE.md).
+**First (falsify).** On R104's exact far090 set (agents/rows58/cert/far090.json: every 6-colouring has a monochromatic pair ≥ √0.809999) and on the R105 two-orbit hull, compute the best achievable max part diameter of the projection family (optimise P, τ; exact distances for the final check). An exact admissible set forcing ≥ 0.99 for the whole family ⇒ barrier (scope: this family), stop it. Otherwise target a proof via Lemma Q (agents/rows58/N5END_proofs.md P3: non-contact unit pairs have obtuse Π-parts, all n) plus a bound on the orthogonal components of unit pairs.
+**Start.** crux/S120_note.md, open3/LEMMA_X_FALSE.md, rows58/{N5END,N5END_proofs}.md, rounds/R104.md, R105.md. **Deliver.** Barrier with exact checker, or proof + REVIEW_REQUEST.md.

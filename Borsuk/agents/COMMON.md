@@ -1,8 +1,9 @@
-# Borsuk Orca agents: common rules (orchestrator, 1 Dec 2026)
+# Borsuk Orca agents: common rules (orchestrator, 1 Dec 2026; revised 9 Dec 2026)
 
 You are an Orca agent (pi, openai/gpt-6.2-sol, thinking max) working in /Users/adriansager/playground/riemann. It is a public GitHub repo, so never write secrets, keys or IP addresses.
 
-All workers and reviewers: Sol/max, no provider fallback. No nested dispatch, automatic resume or model calls outside the orchestrator’s account-wide spending gate. Keep derivations in files.
+All workers: Sol/max, no provider fallback. No nested dispatch (no subagent/scout/reviewer calls, no other model calls); the orchestrator meters spend and runs reviews. Keep derivations in files.
+**Cost.** Every turn is billed. Think, then run small exact checks; don't re-read large files, don't print big outputs (cap tool output at ~60 lines), keep chat short and derivations in files.
 
 **Goal.** For each n ∈ {4, 5, 6, 7, 8}, prove or disprove Borsuk's conjecture in ℝⁿ: every bounded set of positive diameter splits into n + 1 parts of smaller diameter. A dimension counts as settled only when Lean-checked.
 - All five dimensions are the objective, and DONE needs all of them.
@@ -37,15 +38,15 @@ All workers and reviewers: Sol/max, no provider fallback. No nested dispatch, au
 - **Your STATUS.md** (Borsuk/agents/<name>/STATUS.md):
   - First line exactly one of WORKING, DONE, BLOCKED.
   - Then: UTC time (from `date -u`); current claim; best results with their status; files; next step.
-  - Update it at every milestone, at least every 2 h.
+  - Update it at every milestone, at least every hour.
   - For a question only Adrian can answer, write a line `QUESTION FOR ADRIAN: ...`.
 - **Local processes.** Each stays under 300 MB, runs single-threaded and has a time limit:
   - `bash .scratch/memcap.sh 290 LIMIT_S cmd...` (repo-root .scratch);
   - env `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1`;
-  - at most 2 local jobs at once.
-- **Heavy compute** (> 1 CPU-hour) goes to AWS, computations only. Two scripts:
-  - `bash Borsuk/.scratch/aws_run.sh <name> <TAG> '<shell command>'` runs on a 64-vCPU box in ~/riemann, with `$PY` = python with numpy, scipy, python-sat, a 24 h limit, and at most 12 processes per agent. Outputs must go under Borsuk/agents/<name>/aws/.
-  - `bash Borsuk/.scratch/aws_fetch.sh <name>` brings the results back.
+  - at most 1 local job at a time per agent (~15 agents share 10 cores); LIMIT_S ≤ 1800 unless STATUS states a prediction and decision for a longer run (≤ 14400).
+- **No AWS** (off). A computation beyond that: write `COMPUTE REQUEST:` (exact command, prediction, decision it changes) in STATUS and continue with mathematics.
+- **Disk.** ~13 GB free for everyone: keep your directory < 300 MB; delete big intermediates (CNF/DRAT after checking).
+- **Proved.** A claim is proved only after a fresh reviewer verdict: put the exact statement and full proof in `REVIEW_REQUEST.md` and say so in STATUS; the orchestrator runs the reviewer and saves the verdict in your `review/`.
 - **Python:** only `uv run --no-project --with numpy [--with scipy] [--with python-sat] python script.py`. Use script files: no `python -c` with newlines, no heredocs containing '\n'.
 - **Shell:** `rg`, never grep. macOS has no `timeout`; use memcap's limit.
 - **Lean:**
@@ -54,7 +55,7 @@ All workers and reviewers: Sol/max, no provider fallback. No nested dispatch, au
   - Never run `lake build`, `lake update` or `lake clean`; never touch .lake.
   - Settlement pipeline: Borsuk/code/lean_cert.py (see rounds/R069.md).
 - **Do not read** ~/.pi/agent/daydreaming: a hook rolls back an active run's logs.
-- **Scouts/reviews:** request from orchestrator; never spawn an unmetered child. Never contact anyone.
+- **Scouts/reviews:** request from orchestrator (STATUS line `REQUEST: ...`); never spawn a child. Never contact anyone.
 
 ## Tools in Borsuk/code
 - bnb_colour.py: branch-and-bound K-colourability of compatible subsets, with orbital branching (BNB_SYM).

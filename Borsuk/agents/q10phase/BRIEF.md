@@ -1,0 +1,10 @@
+# q10phase — Q10 (n = 5): the aligned six-fan with a free in-plane phase
+
+Wave 1, 9 Dec 2026. Orca agent (pi, openai/gpt-6.2-sol, thinking max). Rules: Borsuk/agents/COMMON.md (attached; obey it). Write only in Borsuk/agents/q10phase/. Paths below are relative to Borsuk/ unless they start with Borsuk/.
+
+**Obligation (Q10).** One T < 1 such that every finite admissible X at r = 1/3 in ℝ⁵ = W² ⊕ Π³ (unit equilateral contacts pᵢ = aᵢ/√3; X in the ball of squared radius 1/3, diam X ≤ 1, X ∋ p₀, p₁, p₂) has a 6-colouring with all monochromatic distances < T. Top of row 3 in borsuk5_iff_rowsB_sharp.
+**Known (exact).** Any 6-colouring needs T ≥ √(809999/10⁶) (R104, 858 points); fixed F2-slab partitions need T ≥ √(84639/10⁵) (R104); the φ = 0 aligned fan (agents/rows58/aligned_fan.py) has a part of diameter 1 on a two-orbit SO(3)-invariant hull for every transverse rotation (rounds/R105.md, certs/q10_phi0/check.py). P4: direction-class rules need ≥ 7 classes. P5: T ≥ m₅ = 0.8707.
+**Key reduction.** On inputs invariant under rotations of Π (unions of orbits (w, ρS²) and their hulls) every transverse rotation gives the same part diameters, so the fan family on invariant inputs is a finite-dimensional exact problem in (w ∈ W, ρ ≥ 0).
+**Task 1.** Fan family with phase φ chosen per set (plus transverse frame, apex): decide the invariant subclass. For each φ ∈ [0°, 120°) find an invariant admissible hull forcing a part of diameter ≥ T(φ); determine inf over φ of the worst case. Prove either a uniform margin < 1 for some φ on all invariant inputs (then test asymmetric inputs), or that every φ is defeated (exact witnesses continuous in φ + compactness ⇒ the aligned-fan family is dead on invariant inputs; give a finite bridge as in R105).
+**Task 2 (if dead).** One non-fan rule tested on the same invariant bed (W-sector × Π-radius classes, set-dependent thresholds).
+**Start.** rounds/R104.md, R105.md, agents/q10sol/{BRIEF,PILOT}.md, certs/q10_phi0/check.py, agents/rows58/{N5END,N5END_proofs}.md, rows58/aligned_fan.py. **Deliver.** Task 1 is a theorem either way: REVIEW_REQUEST.md + exact checker.

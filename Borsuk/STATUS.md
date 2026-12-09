@@ -1,8 +1,8 @@
 WORKING
-UTC: 2026-12-06 08:34
-Node: Q10 (n = 5); no live workers. All five dimensions remain open.
+UTC: 2026-12-09 10:27
+Node: wave 1 — 14 Sol/max Orca workers, one named obligation each (n=4: xcross, xbulge, xband3, xmid4, xmid5; n=5: q10phase, q10mix; n=6: q11stress; n=6–8: uni3; n=7: n7snap, n7crit; n=8: q9strad, n8topo; all n: fantopo). All five dimensions open.
 Last round: R105 (exact φ=0 aligned-fan obstruction, specified contacts).
-Next: test varying the in-plane phase on the R105 body before any larger search. Recheck whole-account spend before another bounded Sol/max dispatch; no automatic relaunch.
+Next: meter spend (Borsuk/.scratch/sol_spend.py + account dashboard; $500/UTC day account-wide); integrate worker results and REVIEW_REQUESTs; methodology review running (reviewer, async).
 
 ## Decisions
 - 2026-11-28 00:00 Tree seeded with 8 disproof nodes (D1–D8) and 4 proof nodes (P1–P4); ranks set after R001.
@@ -119,3 +119,4 @@ Next: test varying the in-plane phase on the R105 body before any larger search.
 - 2026-12-06 01:16 All-project spend rose faster over the last 57 minutes than the remaining daily allowance permits. Hold Sol dispatch; next check 04:15 UTC. No research or account changes.
 - 2026-12-06 04:16 Both the day-to-date rate and the three-hour rate exceed the remaining allowance. No Q10 dispatch; next budget check 08:15 UTC.
 - 2026-12-06 08:34 Account pace allowed one bounded Sol/max Q10 pilot. One response, worker exited, result checked (R105). Organization view restored and spend rechecked; no second worker, AWS or billing changes.
+- 2026-12-09 10:27 Adrian: orchestrator is now Claude opus-5-5; up to 20 parallel Sol/max Orca workers; periodic methodology reviews by the reviewer subagent. Account spend $80.26 at 10:10 UTC. Wave 1: 14 workers (briefs Borsuk/agents/<name>/BRIEF.md; COMMON.md revised: no AWS, ≤1 local job per worker, no nested dispatch, reviews via REVIEW_REQUEST.md). Plain-JSON tool allowlist (no subagent). Per-worker spend from session logs (sol_spend.py); stop workers before the account reaches the cap.

@@ -1,0 +1,8 @@
+# xmid5 — Open5 (n = 4): five contacts on 0.3042 < r < 0.374494
+
+Wave 1, 9 Dec 2026. Orca agent (pi, openai/gpt-6.2-sol, thinking max). Rules: Borsuk/agents/COMMON.md (attached; obey it). Write only in Borsuk/agents/xmid5/. Paths below are relative to Borsuk/ unless they start with Borsuk/.
+
+**Obligation.** Open5 residual: m = 5 minimal contacts, r in (0.3042, r_B ≈ 0.374494), outside the certified pieces (LEDGER.md § n = 4; agents/open5/NOTE.md). Certified: band B [r_B, 3/8] (agents/open5/BANDB.md), band5 3/8 ≤ r < 0.3795 (Lean), r ≥ 0.38305 (P7Cell). Barriers: power diagrams dead to 0.3705 (PowK); canonical fan selections dead (Theorem EQ); aligned fan + per-K apex refuted on [0.345, 0.3705] (R092); margin ceiling 9.723 % near 1/3; crit5 Theorem NR, R1–R5 reducibility blocked for T ≤ 0.992008.
+**Task.** Split Open5 in the band into (a) the part reducible to Open3/Open4 by SNAP (agents/low5/SNAP.md: dist(o, ∂Δ) < δ₀(𝒯)) and (b) a non-degenerate residual. First prove or refute: below an explicit r_*, no 5-contact configuration has all barycentric weights ≥ w₀ and dist(o, ∂Δ) ≥ δ₀(0.95) (five points pairwise ≤ 1 on a sphere of squared radius r, centre deep inside their simplex). If r_* exists: Open5 ∩ (0.3042, r_*) ⇐ Open3 ∧ Open4 with margin 0.95 (exact conditional reduction). Then the residual [r_*, r_B) with one stated rule family at a time, each falsified on exact adversaries first.
+**Start.** open5/{NOTE,BANDB}.md, open5b/STATUS.md, crit5/NOTE.md, low5/SNAP.md, p7cert/{R5_reduction,DR_note}.md, dr5/COVERAGE.md.
+**Deliver.** The reduction theorem with exact r_* (REVIEW_REQUEST.md), and the residual's exact description; barriers with scope.
