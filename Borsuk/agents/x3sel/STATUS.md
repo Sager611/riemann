@@ -11,7 +11,8 @@ Dispatch 2:
 - [x] @x3sel Exact skew-tube pilot below cutoff: two widths, both have a common pure angular partition; no enlargement.
 - [x] @x3sel Isoclinic harmonic pilot: both exact tilts at r≈.323 have zero short b-edges; their geometry avoids the suspected angular obstruction.
 - [x] @x3sel Anisotropic test: (3/5,7/25) produces 23 exact short far edges at r≈.323, but both swaps still have a common pure axis.
-- [ ] @x3sel Subset falsification, not a tilt sweep: merge three b-rotated copies of the one 23-short-edge sample; impose exact pair compatibility and cover all common pure phases, then rule out independent axes by cutting the witnessed fan choices. Prediction: first a compatible common-phase blocker; if absent stop, else at most 32 independent-axis cuts. This tests whether the observed short windows combine without diameter blow-up.
+- [x] @x3sel Pool stop: one common pure angle works on the entire 381-point pair-filtered union, so every compatible subset works. No SAT/independent cuts needed.
+- [ ] @x3sel Explicit lower-band separator test: three W-opposed stars with b-centres ≈0°,40°,80° and two leaves at ≈±99°; tilt the deep W rays inward to protect cross-star diameter. Prediction: six exact short edges cover all pure common angles at r≈.320, but reassigning sectors by owner survives. Stop after exact geometry, adaptive replay and deletions; no angular sweep beyond event proof.
 - [ ] @x3sel Submit exact replays with mutation, scope and remaining obstruction.
 TREE: P17* — two-owner path projection; close ends make the remaining third-axis tests local. Missing: jointly choose the first pair so a reserve-legal third angle survives.
 NOGO: Packing does not remove opposing pins (7 points). Arbitrary fixed first contact sectors need not admit any third axis, even with free reserve orders and halves (10 points). Neither kills fully adaptive selection, PLE or Open3.
