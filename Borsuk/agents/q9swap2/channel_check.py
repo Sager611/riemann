@@ -228,7 +228,7 @@ def packet_ports(core: Core, p: Packet) -> set[int]:
     require(p.high in DIAGONALS, "no certificate for this high pair")
     exposed = set(core.ports[1 - p.side]) | (set(BASE) - p.palette)
     matching = {i for i in exposed if core.old[i] == p.high[0]}
-    require(matching and matching <= core.active, "packet changes core activity")
+    require(bool(matching) and matching <= core.active, "packet changes core activity")
     require(
         {core.old[i] for i in exposed if i not in core.active} == set(BASE) - p.palette,
         "wrong actual anchor-locked exterior deletions",
@@ -252,7 +252,8 @@ def possible(core: Core, sig: Signature, pair: Palette | None) -> dict[int, int]
             choices = [
                 j
                 for j in sorted(palette)
-                if (pair is None and j in NEUTRAL) or pair == {core.old[pin], j}
+                if (pair is None and j in NEUTRAL)
+                or pair == frozenset({core.old[pin], j})
             ]
             if not choices:
                 return None
@@ -265,7 +266,10 @@ def possible(core: Core, sig: Signature, pair: Palette | None) -> dict[int, int]
 
 
 def check_row(
-    core: Core, sig: Signature, pair: Palette | None, row: dict[int, int],
+    core: Core,
+    sig: Signature,
+    pair: Palette | None,
+    row: dict[int, int],
 ) -> None:
     """Check the anchored colouring and exact exterior reciprocity."""
     f = set(range(len(core.data))) - core.active
@@ -279,7 +283,7 @@ def check_row(
         and all(
             row[i] == core.old[i]
             or (pair is None and row[i] in BASE)
-            or (pair is not None and pair == {row[i], core.old[i]})
+            or (pair is not None and pair == frozenset({row[i], core.old[i]}))
             for i in f
         )
         and all(
@@ -292,7 +296,9 @@ def check_row(
 
 
 def check_common_table(
-    core: Core, attachments: dict[Packet, set[int]], masks: tuple[tuple[Packet, ...], ...],
+    core: Core,
+    attachments: dict[Packet, set[int]],
+    masks: tuple[tuple[Packet, ...], ...],
 ) -> None:
     """Verify one common eight-colour comparator, already with no swaps."""
     plain = dict(enumerate(core.old))
@@ -315,7 +321,8 @@ def check_common_table(
         far.update(
             (i, j)
             for (i, p), (j, q) in combinations(
-                enumerate(subset, start=len(core.data)), 2,
+                enumerate(subset, start=len(core.data)),
+                2,
             )
             if p.relation(q) == 1
         )
