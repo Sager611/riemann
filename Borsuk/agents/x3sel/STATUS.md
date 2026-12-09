@@ -24,6 +24,7 @@ REQUEST: Fresh review of `REVIEW_REQUEST2.md` §§1–3 and F5–F8.
 Dispatch 3:
 - [x] @x3sel Ten F6/F7 unions tested: five pass exact admissibility with all 12 intended edges, 18–310 valid masks; one kills all pure common axes but not the adaptive selector.
 - [x] @x3sel Numerical K₂,₃ screen: 12 starts, best feasible squared far edge ≈.9263, not an exclusion.
-- [ ] @x3sel Weaken to the tied-bearing quotient K₂,₃: split one b-ray into two same-owner vertices that collectively touch the other equilateral triad; the opposite x-ray stays universal. Prediction: two distinct W displacements could evade the lens, but a shared centre–triad fan constraint remains. Screen 12 starts only, then exact certification if feasible.
+- [x] @x3sel Tied-ray quotient K₂,₃ screen: best feasible squared edge again ≈.9263, no exact exclusion.
+- [ ] @x3sel Isolate the all-equilateral-bearing triple case: try to refute the abstract two-transversal lemma for three parts of size 3 and no far triangle or K₂,₃. Prediction: there is a small abstract blocker; if SAT, extract its critical cross edges; if UNSAT, prove/exhaust only this finite lemma. No search expansion.
 - [ ] @x3sel Prove or falsify the three-per-owner extension; fork-family lemma: shared leaf reserve works except exact centre/leaf coincidences, which can be repaired via reserve-order changes.
 - [ ] @x3sel Review packet, mutation replay, final Orca report.

@@ -16,6 +16,7 @@ type Placement = tuple[Perm, Perm]
 type Aff = tuple[F, F]
 type Frame = tuple[int, bool]
 PERMS = tuple(permutations(range(4)))
+PLACEMENTS: tuple[Placement, ...] = tuple((a, b) for a, b in product(PERMS, PERMS))
 IDENTITY = (0, 1, 2, 3)
 BASE: Placement = (IDENTITY, IDENTITY)
 C_EDGES: tuple[Edge, Edge] = ((1, 3), (1, 2))
@@ -59,9 +60,9 @@ def slack(x: int, y: int, pa: Perm, pc: Perm) -> int:
             c += (m if i == 0 else 1 - m) * (n if j == 0 else 1 - n)
     if c == d == 0:
         return 0
-    l, h = sorted((c + d * A_LO, c + d * A_HI))
-    require(l > 0 or h < 0, "unresolved exact slack")
-    return 1 if l > 0 else -1
+    lo, hi = sorted((c + d * A_LO, c + d * A_HI))
+    require(lo > 0 or hi < 0, "unresolved exact slack")
+    return 1 if lo > 0 else -1
 
 
 @cache
@@ -134,7 +135,7 @@ def main() -> None:
     require(F(3, 2) - 2 * (y * y + (1 - y) ** 2) == F(7, 10) ** 2, "second axial norm")
     geometry()
     require(slack(0, 1, *BASE) == 0, "base fork not unit")
-    eligible = tuple(p for p in product(PERMS, repeat=2) if compatible(BASE, p))
+    eligible = tuple(p for p in PLACEMENTS if compatible(BASE, p))
     buckets = tuple(
         (i, sign)
         for i, sign in product(range(4), (False, True))
@@ -148,9 +149,7 @@ def main() -> None:
         "placement census",
     )
     require(ans is None, f"eight-hit cover found: {ans}")
-    print(
-        f"exact: incident cones and all unit edges classified; 213/576; domains {counts}"
-    )
+    print(f"exact: cones and unit edges classified; 213/576; domains {counts}")
     print("exact: at least one good frame among eight for every admissible pool subset")
 
 

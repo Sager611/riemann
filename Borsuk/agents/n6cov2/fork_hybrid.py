@@ -10,7 +10,7 @@ from itertools import product
 from sys import argv
 
 from nonpin import g
-from pin_frames import BASE, PERMS, Frame, Placement, frame, relative
+from pin_frames import BASE, PLACEMENTS, Frame, Placement, frame, relative
 from unions import Perm, require, sqrt_bounds
 
 type Box = tuple[F, F]
@@ -132,7 +132,7 @@ def main() -> None:
         ds = tuple(
             tuple(
                 (j, p)
-                for j, p in product(range(2), product(PERMS, repeat=2))
+                for j, p in product(range(2), PLACEMENTS)
                 if frame(p) == f and compatible((i, BASE), (j, p))
             )
             for f in buckets
