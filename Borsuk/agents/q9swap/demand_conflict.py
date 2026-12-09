@@ -14,7 +14,11 @@ PATCH = (8, 9, 10, 11)
 def sample() -> dict[int, Coord]:
     """Two complementary four-sites and the three low two-sites."""
     points = {i: (tuple(Q(j == i) for j in ANCHORS), Q(0)) for i in ANCHORS}
-    for i, support, s in ((8, {0, 2, 4, 6}, 1), (9, {1, 3, 5, 7}, 1), (13, {0, 1, 4, 5}, -1)):
+    for i, support, s in (
+        (8, {0, 2, 4, 6}, 1),
+        (9, {1, 3, 5, 7}, 1),
+        (13, {0, 1, 4, 5}, -1),
+    ):
         points[i] = (tuple(Q(3 if j in support else -1, 8) for j in ANCHORS), Q(s, 4))
     for i, pair in ((10, {0, 3}), (11, {1, 2}), (LOAN, {4, 5})):
         points[i] = (tuple(Q(j in pair, 2) for j in ANCHORS), Q(-1, 2))
@@ -25,7 +29,7 @@ def d2(x: Coord, y: Coord) -> Q:
     """Squared Euclidean distance in simplex coordinates."""
     mu, s = x
     nu, t = y
-    return sum((a - b)**2 for a, b in zip(mu, nu, strict=True)) / 2 + (s - t)**2
+    return sum((a - b) ** 2 for a, b in zip(mu, nu, strict=True)) / 2 + (s - t) ** 2
 
 
 def main() -> None:
@@ -42,10 +46,14 @@ def main() -> None:
         if d == 1:
             edges.add((i, j))
     for sgn in (-1, 1):
-        require(all(sum(mu) == 1 and sgn * s >= Q(-1, 2) for mu, s in points.values()),
-                "invalid height or affine coordinates")
-        require(any(sgn * s < Q(1, 4) and min(mu) < Q(-1, 32) for mu, s in points.values()),
-                "not residual in one orientation")
+        require(
+            all(sum(mu) == 1 and sgn * s >= Q(-1, 2) for mu, s in points.values()),
+            "invalid height or affine coordinates",
+        )
+        require(
+            any(sgn * s < Q(1, 4) and min(mu) < Q(-1, 32) for mu, s in points.values()),
+            "not residual in one orientation",
+        )
     active = {v for i, j in edges if labels[i] == labels[j] for v in (i, j)}
     require(active == set(PATCH), "wrong active patch")
     frozen = {v: c for v, c in labels.items() if v not in active}
@@ -60,11 +68,13 @@ def main() -> None:
         if c == 4:
             require(swap(ext, edges, LOAN, 5) == {LOAN}, "not an unpinned singleton")
         col = ext | {LEFT: 0, RIGHT: 1, 10: 8, 11: 8, x: c}
-        require(all(col[i] != col[j] for i, j in edges), "single release does not extend")
+        require(
+            all(col[i] != col[j] for i, j in edges), "single release does not extend"
+        )
     col = {**frozen, LOAN: 8} | want
     require(all(col[i] != col[j] for i, j in edges), "alternate reserve repair fails")
-    print(f"{len(points)} points, {len(edges)} unit edges. Opposite demands on singleton 12.")
-    print("Both isolated choices extend; no obstruction to adaptive batch extension.")
+    print(f"{len(points)} points, {len(edges)} unit edges.", end=" ")
+    print("Opposite demands on singleton 12. Both isolated choices extend.")
 
 
 if __name__ == "__main__":

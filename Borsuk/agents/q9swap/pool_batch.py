@@ -1,6 +1,7 @@
 """Batch screen on jung8's exact unit graph; geometry certified separately."""
 
 import json
+from collections.abc import Iterator
 from fractions import Fraction as Q
 from pathlib import Path
 from sys import argv
@@ -21,6 +22,8 @@ class RawPool(TypedDict):
     points: list[tuple[list[list[str]], list[str]]]
     unit: list[Edge]
     far: NotRequired[list[Edge]]
+
+
 BASE = range(8)
 COLS = range(9)
 
@@ -42,7 +45,9 @@ def sign(x: Alg) -> int:
     u, v = sign2((a, b)), sign2((c, d))
     if u * v >= 0:
         return u or v
-    return u * sign2((a * a + 6 * b * b - 21 * (c * c + 6 * d * d), 2 * (a * b - 21 * c * d)))
+    return u * sign2(
+        (a * a + 6 * b * b - 21 * (c * c + 6 * d * d), 2 * (a * b - 21 * c * d))
+    )
 
 
 def sub(x: Alg, y: Alg) -> Alg:
@@ -50,7 +55,9 @@ def sub(x: Alg, y: Alg) -> Alg:
     return (x[0] - y[0], x[1] - y[1], x[2] - y[2], x[3] - y[3])
 
 
-def load(filename: str = "pool.json") -> tuple[list[Coord], list[tuple[int, ...]], list[Edge], set[Edge]]:
+def load(
+    filename: str = "pool.json",
+) -> tuple[list[Coord], list[tuple[int, ...]], list[Edge], set[Edge]]:
     """Parse exact coordinates, nearest palettes and the stored graph."""
     data: RawPool = json.loads((POOL_DIR / filename).read_text(encoding="utf-8"))
 
@@ -61,11 +68,16 @@ def load(filename: str = "pool.json") -> tuple[list[Coord], list[tuple[int, ...]
         return Q(v[0]), Q(v[1]), Q(v[2]), Q(v[3])
 
     points = [(tuple(q(c) for c in mu), q(s)) for mu, s in data["points"]]
-    palettes = [tuple(j for j in BASE if all(sign(sub(mu[j], t)) >= 0 for t in mu))
-                for mu, _ in points]
-    return points, palettes, [(i, j) for i, j in data["unit"]], {
-        (i, j) for i, j in data.get("far", [])
-    }
+    palettes = [
+        tuple(j for j in BASE if all(sign(sub(mu[j], t)) >= 0 for t in mu))
+        for mu, _ in points
+    ]
+    return (
+        points,
+        palettes,
+        [(i, j) for i, j in data["unit"]],
+        {(i, j) for i, j in data.get("far", [])},
+    )
 
 
 def lit(v: int, c: int) -> int:
@@ -73,11 +85,48 @@ def lit(v: int, c: int) -> int:
     return 1 + 9 * v + c
 
 
+def single_pair(labels: list[int]) -> Iterator[list[int]]:
+    """At most one pair can carry a base-to-base colour change."""
+    pairs = [(a, b) for a in BASE for b in range(a + 1, len(BASE))]
+    gate = {ab: 11 * len(labels) + k + 1 for k, ab in enumerate(pairs)}
+    for k, ab in enumerate(pairs):
+        for cd in pairs[k + 1 :]:
+            yield [-gate[ab], -gate[cd]]
+    for v, a in enumerate(labels):
+        for c in BASE:
+            if c != a:
+                yield [-lit(v, c), gate[min(c, a), max(c, a)]]
+
+
+def clauses(
+    labels: list[int], edges: list[Edge], chosen: list[int], ex: list[int]
+) -> Iterator[list[int]]:
+    """Proper colours and reciprocal exterior transfers."""
+    for v in range(len(labels)):
+        yield [lit(v, c) for c in COLS]
+        for c in COLS:
+            for d in range(c + 1, len(COLS)):
+                yield [-lit(v, c), -lit(v, d)]
+    for v in BASE:
+        yield [lit(v, v)]
+    for i, j in edges:
+        gate = [-chosen[i], -chosen[j]]
+        for c in COLS:
+            yield [*gate, -lit(i, c), -lit(j, c)]
+        a, b = labels[i], labels[j]
+        if a != b:
+            gate += [-ex[i], -ex[j]]
+            yield [*gate, -lit(i, b), lit(j, a)]
+            yield [*gate, -lit(j, a), lit(i, b)]
+
+
 def main() -> None:
     """Test the strongest universal table and diagnose a negative core."""
     from pysat.solvers import Solver  # noqa: PLC0415
 
-    require(argv[1:] in ([], ["--robust"], ["--p3"], ["--p3-single"]), "unknown arguments")
+    require(
+        argv[1:] in ([], ["--robust"], ["--p3"], ["--p3-single"]), "unknown arguments"
+    )
     robust = argv[1:] == ["--robust"]
     rotated = argv[1:] in (["--p3"], ["--p3-single"])
     single = argv[1:] == ["--p3-single"]
@@ -96,32 +145,8 @@ def main() -> None:
     ex = [10 * n + i + 1 for i in range(n)]
     with Solver(name="cadical195") as solver:
         if single:
-            pairs = [(a, b) for a in BASE for b in range(a + 1, len(BASE))]
-            gate_for = {ab: 11 * n + k + 1 for k, ab in enumerate(pairs)}
-            for k, ab in enumerate(pairs):
-                for cd in pairs[k + 1:]:
-                    solver.add_clause([-gate_for[ab], -gate_for[cd]])
-            for v, a in enumerate(labels):
-                for c in BASE:
-                    if c != a:
-                        ab = (min(c, a), max(c, a))
-                        solver.add_clause([-lit(v, c), gate_for[ab]])
-        for v in range(n):
-            solver.add_clause([lit(v, c) for c in COLS])
-            for c in COLS:
-                for d in range(c + 1, len(COLS)):
-                    solver.add_clause([-lit(v, c), -lit(v, d)])
-        for v in BASE:
-            solver.add_clause([lit(v, v)])
-        for i, j in edges:
-            gate = [-chosen[i], -chosen[j]]
-            for c in COLS:
-                solver.add_clause([*gate, -lit(i, c), -lit(j, c)])
-            a, b = labels[i], labels[j]
-            if a != b:
-                gate += [-ex[i], -ex[j]]
-                solver.add_clause([*gate, -lit(i, b), lit(j, a)])
-                solver.add_clause([*gate, -lit(j, a), lit(i, b)])
+            solver.append_formula(single_pair(labels))
+        solver.append_formula(clauses(labels, edges, chosen, ex))
         if solver.solve(assumptions=chosen + ex):
             model = set(solver.get_model())
             out = [next(c for c in COLS if lit(v, c) in model) for v in range(n)]
@@ -134,7 +159,9 @@ def main() -> None:
             filename = "pool_robust_col.json" if robust else "pool_batch_col.json"
             if rotated:
                 filename = "pool3_single_col.json" if single else "pool3_batch_col.json"
-            Path(__file__).with_name(filename).write_text(json.dumps(out) + "\n", encoding="utf-8")
+            Path(__file__).with_name(filename).write_text(
+                json.dumps(out) + "\n", encoding="utf-8"
+            )
             print(f"Universal batch colouring: {n} slots, {len(edges)} unit edges")
             return
         core = set(solver.get_core())
@@ -142,15 +169,23 @@ def main() -> None:
         frozen = {v for v in used if ex[v] in core}
         protos = {origin[v][0] for v in used}
         nfar = sum(i in protos and j in protos for i, j in far)
-        bad_frozen = {v for i, j in edges if i in used and j in used and labels[i] == labels[j]
-                      for v in (i, j)} & frozen
-        payload = {"chosen": [origin[v] for v in sorted(used)],
-                   "frozen": [origin[v] for v in sorted(frozen)]}
+        bad_frozen = {
+            v
+            for i, j in edges
+            if i in used and j in used and labels[i] == labels[j]
+            for v in (i, j)
+        } & frozen
+        payload = {
+            "chosen": [origin[v] for v in sorted(used)],
+            "frozen": [origin[v] for v in sorted(frozen)],
+        }
         core_name = "pool3_batch_core.json" if rotated else "pool_batch_core.json"
-        output = Path(__file__).with_name("pool3_single_core.json" if single else core_name)
+        output = Path(__file__).with_name(
+            "pool3_single_core.json" if single else core_name
+        )
         output.write_text(json.dumps(payload) + "\n", encoding="utf-8")
-        print(f"No universal table: {len(used)} slots ({len(protos)} protos), "
-              f"{nfar} stored incompatible pairs, {len(bad_frozen)} frozen mistaken as active")
+        print(f"No universal table: {len(used)} slots ({len(protos)} protos).")
+        print(f"{nfar} stored far pairs; {len(bad_frozen)} purported frozen active.")
 
 
 if __name__ == "__main__":

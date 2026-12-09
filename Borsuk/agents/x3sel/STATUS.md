@@ -12,7 +12,8 @@ Dispatch 2:
 - [x] @x3sel Isoclinic harmonic pilot: both exact tilts at r≈.323 have zero short b-edges; their geometry avoids the suspected angular obstruction.
 - [x] @x3sel Anisotropic test: (3/5,7/25) produces 23 exact short far edges at r≈.323, but both swaps still have a common pure axis.
 - [x] @x3sel Pool stop: one common pure angle works on the entire 381-point pair-filtered union, so every compatible subset works. No SAT/independent cuts needed.
-- [ ] @x3sel Explicit lower-band separator test: three W-opposed stars with b-centres ≈0°,40°,80° and two leaves at ≈±99°; tilt the deep W rays inward to protect cross-star diameter. Prediction: six exact short edges cover all pure common angles at r≈.320, but reassigning sectors by owner survives. Stop after exact geometry, adaptive replay and deletions; no angular sweep beyond event proof.
+- [x] @x3sel Exact 12-point lower-band barrier: r=11936615077/37284141073, three patch stars; no pure common b-partition, every patch deletion repairs. Fully adaptive and shared-axis relabellings survive.
+- [ ] @x3sel Sharp control at same radius: opposed centre twins across an owner bisector with both reserves prescribed. Prediction: two far leaves of the third owner must both go to C despite angular separation >120°. Test this reserve-only trap after freeing all axes and every one-point deletion; distinguish from a full adaptive obstruction.
 - [ ] @x3sel Submit exact replays with mutation, scope and remaining obstruction.
 TREE: P17* — two-owner path projection; close ends make the remaining third-axis tests local. Missing: jointly choose the first pair so a reserve-legal third angle survives.
 NOGO: Packing does not remove opposing pins (7 points). Arbitrary fixed first contact sectors need not admit any third axis, even with free reserve orders and halves (10 points). Neither kills fully adaptive selection, PLE or Open3.

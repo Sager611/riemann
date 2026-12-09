@@ -40,8 +40,9 @@ def main() -> None:
     ]
     bound = max(p._d2(points[i], points[j])[1] for i, j in relevant) + 5 * R
     require(bound < 1, "no shared strict threshold")
-    print(f"Swap groups {changed}, both in {{0,4}}; squared bound {ceil(10**9 * bound)}/10^9")
-    require(bound <= Q(99999, 100000), "high-threshold claim failed")
+    print(f"Swap groups {changed} in {{0,4}}.", end=" ")
+    print(f"Squared bound {ceil(10**9 * bound)}/10^9")
+    require(bound <= Q(960805083, 10**9), "advertised threshold failed")
 
 
 if __name__ == "__main__":

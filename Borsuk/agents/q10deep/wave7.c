@@ -90,7 +90,9 @@ static void ring_bounds(void) {
     need(co.l>rat(199,200).h && co.h<S && ring_f(lo,co).l>0 && ring_f(hi,co).h<0,"ring: strict bracket");
     I cos3=sub(mul(rat(4,1),mul(sq(co),co)),times(co,3));
     need(times(mul(rat(23,64),sub(co,cos3)),2).l>S/65536,"ring: no extra chords at D_*");
-    puts("Ring: root bracket and nearest-pair gap checked");
+    I incompatible=add(add(rat(7,4),lo),times(mul(mul(rat(79,100),sqrt_i(rat(23,64))),co),2));
+    need(incompatible.l>rat(33,10).h,"ring: replacing the mixed leaves is inadmissible");
+    puts("Ring: root, chord gap and clone incompatibility checked");
 }
 int main(int argc,char **argv) {
     const bool mutate=argc==2 && strcmp(argv[1],"--mutate")==0;

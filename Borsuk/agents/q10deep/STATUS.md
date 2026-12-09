@@ -1,9 +1,12 @@
-WORKING
-UTC: 2026-12-09 16:51
-Dispatch: high-colour/Hall sufficient lemma, arbitrary contact-plane test first.
-- @q10deep test a joint star + 14 + 27 placement moving the contact plane. Pilot only for a strictly short cross-gadget margin; certify proposed rotations before any frame claim. If cross edges reduce to inherited graphs, classify all frames analytically.
-- @q10deep falsify Hall itself by connecting the star leaves using one low alternating ring. Prediction: one even cycle at exact diameter, all northern rim neighbours of the pinned apex; Hall fails for every twist of the prescribed signed axis but full lists extend. Stop this construction after exact ring geometry and axis control; no large sweep.
-Prior dispatch: `REVIEW_REQUEST2.md` under review; Q10 general endpoint open.
+DONE
+UTC: 2026-12-09 16:58
+Q10 adaptive Hall and general endpoint remain open. `REVIEW_REQUEST3.md` proofs pending fresh review; no Lean claim.
+- Exact 49-point star + 14 + 27 mixture with two changed contact planes: all frames satisfy Hall, including small admissible perturbations of the rotations. Replacing its star leaves by the new rings is inadmissible (clone–southern point squared distance >3.3).
+- Exact 71-point alternating ring defeats Hall at exact diameter for every twist of c; −c works for every twist; actual lists still extend. Fixed-twist 30-point path is deletion-minimal. `MINIMAL_FAILURES.md` records deletions and repairs.
+- Positive 30° cap criterion for the high endpoints of mixed edges. General missing lemma now an exact high-only list system with forbidden conjunctions of arity ≤4; need one feasible frame for each input or an all-frame obstruction.
+- `wave7.c` strict UBSan replay passes; skip-rotation mutation fails. `mixpilot.c` proposed placement only.
+- REQUEST: @orchestrator fresh review of `REVIEW_REQUEST3.md`.
+Prior dispatch: `REVIEW_REQUEST2.md` reviewed NO GAPS.
 - Both fixtures extend in every frame at D_*. All compatible transverse 27-copy unions do too (low-shell theorem). Compatible transverse 14 copies share a rim and axis; clone twins extend in every frame. Mixed union with arbitrary admissible low extras: one explicit five-ray frame. A compatible varied-axis SO(5) family also extends; arbitrary contact-plane rotations not classified.
 - Global low-sector preassignment fails on an exact ten-point star at one frame; actual lists extend. `wave6.c`: strict UBSan replay 9 exact/36 short; omitted-pin mutation changes masks 7,56 to 6,56 and fails. Logged in `MINIMAL_FAILURES.md`.
 - Missing sufficient lemma: choose frame/high actual-list colouring with Hall-compatible sector permutations on each low component, or find a more flexible construction. No all-frame full-list obstruction found.
