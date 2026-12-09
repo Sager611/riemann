@@ -16,8 +16,10 @@ def _min_bernstein(p: tuple[Q, ...], a: Q, b: Q) -> Q:
         (b - a) ** j * sum(p[k] * comb(k, j) * a ** (k - j) for k in range(j, n + 1))
         for j in range(n + 1)
     )
-    return min(sum(power[j] * Q(comb(i, j), comb(n, j)) for j in range(i + 1))
-               for i in range(n + 1))
+    return min(
+        sum(power[j] * Q(comb(i, j), comb(n, j)) for j in range(i + 1))
+        for i in range(n + 1)
+    )
 
 
 def _poly_mul(a: tuple[Q, ...], b: tuple[Q, ...]) -> tuple[Q, ...]:
@@ -40,22 +42,47 @@ def _check(*, mutate: bool) -> None:
     cs = (Q(-407, 1000), Q(-406, 1000)) if not mutate else (c_lo, c_hi)
     sn = Q(457, 500) if not mutate else s_hi
     require(cs[0] <= c_lo <= c_hi <= cs[1] and s_hi <= sn, "trig enclosure")
-    require(Q(1, 2)/low - 1 < 1 - (48*pi_hi/180)**2/2, "M below 132 degrees")
-    require((1 - 2 * high)**2 > high * (high - h), "opposing cap tilt exceeds 30 degrees")
-    # A<144° since cos(36°)=(1+sqrt5)/4 > 157/200.
-    require((Q(157, 50)-1)**2 < Q(5), "opposing cap tilt below 54 degrees")
-    require(4 * low * (1-h) > 1, "positive radical")
-    k = Q(1), Q(-4), Q(4)
-    l = Q(-1), 4 * (1-h)
-    rad = _poly_mul(k, l) + (Q(0),)
-    cuts = tuple(low + i * (high-low)/8 for i in range(9))
-    for c in cs:
-        p = 4*c, 4*(ts+h) - 8*c*(2-h), 8*(c-1)
+    require(Q(1, 2) / low - 1 < 1 - (48 * pi_hi / 180) ** 2 / 2, "M below 132 degrees")
+    require(
+        (1 - 2 * high) ** 2 > high * (high - h),
+        "opposing cap tilt exceeds 30 degrees",
+    )
+    # Uniform polar caps for the 60° and 90° steps, respectively.
+    csq = high - h
+    u_r = Q(9001, 10000)
+    eps = 1 - ts
+    require(csq / high < u_r**2, "C/R upper")
+    require(4 * high * csq < Q(3, 5) ** 2, "2RC upper")
+    require(u_r - (h - eps) / Q(3, 5) < Q(4, 5), "60-degree cap cosine")
+    require((Q(11, 5)) ** 2 < Q(5), "cos36 > 4/5")
+    full = Q(1, 3)
+    full_ratio = Q(451, 500)
+    require((full - h) / full < full_ratio**2, "whole-row C/R upper")
+    require(full - h < Q(521, 1000) ** 2, "whole-row C upper")
+    require(low > Q(11, 20) ** 2, "R lower")
+    require(ts - 2 * full > 2 * Q(521, 1000) * Q(31, 100), "a lower for 90-degree edge")
+    bound_90 = full_ratio + eps / (2 * Q(11, 20) * Q(31, 100))
+    require(
+        bound_90 < 1 - Q(1, 2) * (24 * pi_hi / 180) ** 2,
+        "90-degree cap angle below 156",
+    )
+    require(
+        2 * full + (1 - 2 * full) * full_ratio < ts,
+        "zero-or-positive W lean cannot be far",
+    )
+    require(4 * low * (1 - h) > 1, "positive radical")
+    ksq = Q(1), Q(-4), Q(4)
+    lsq = Q(-1), 4 * (1 - h)
+    rad = (*_poly_mul(ksq, lsq), Q(0))
+    cuts = tuple(low + i * (high - low) / 8 for i in range(9))
+    floors = (0, 0) if mutate else (971, 935)
+    for c, floor in zip(cs, floors, strict=True):
+        p = 4 * c, 4 * (ts + h) - 8 * c * (2 - h), 8 * (c - 1)
         squared = _poly_mul(p, p)
         diff = tuple(a - 16 * sn**2 * b for a, b in zip(squared, rad, strict=True))
         require(_min_bernstein(p, low, high) > 0, "positive square operand")
         lower = min(_min_bernstein(diff, a, b) for a, b in pairwise(cuts))
-        require(lower > 0, "symmetric near-pair maximum below T squared")
+        require(lower > Q(floor, 10**6), "symmetric near-pair maximum below T squared")
         stdout.write(f"c={c}: scaled polynomial floor > {int(lower * 10**6)}/10^6\n")
 
 

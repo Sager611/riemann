@@ -1,6 +1,7 @@
-WORKING
-UTC: 2026-12-09 20:55:10
-- [x] @self Read continuation and prior proofs. First target: eight-ray competing-reserve obstruction, not an unrestricted search.
-- [x] @self First gate: cap derivative proof + exact polynomial replay exclude every ≤60° far edge over a contact gap ≥114°. Hence only one owner pair can have a ≤60° far edge, excluding the eight-ray family including arbitrary phase offsets with the same forced edges.
-- [ ] @self Remaining 3-hard decision: with incoherent nearest phase alignments, test the abstract triangle-free matching implication at 0 vs 1 far edge on the three near matchings. Prediction: all near-safe works; one near conflict may fail. Stop at one edge/vertex-minimal control or an exact matching theorem, no geometry search expansion.
-- [ ] @self Record checks, remaining lemma, fresh review and worker_done.
+DONE
+UTC: 2026-12-09 21:14:06
+- [x] @self Original eight-ray competing reserves excluded (review pending). Lower band: ≤60° far edges cannot cross contact gaps ≥114°, so can occur in at most one pair of owners. The forced edges demand two pairs, independently of relative phases.
+- [x] @self Whole-row directional lemma (review pending): a vertex cannot have ≤90° far neighbours in both other owners. Together with reviewed R1x, this closes three hard owners when phases are coherent or every nearest phase match is nonfar.
+- [x] @self `onegap.py` and `near_match.py` exact `-O` replay passed; 113° mutant rejected; strict Ruff passed. `MINIMAL_FAILURES.md` distinguishes two excluded abstract controls from one surviving two-K2,2 core (one nearest conflict, no geometric lift or actual deletions).
+- Open: geometric realization/exclusion of the surviving core or a different selector when the incoherent risky matching has one far edge; competing soft poles and unrestricted upper loans. No all-≤3 or unrestricted row closure.
+- REQUEST: fresh review `REVIEW_REQUEST2.md`. Suggested TREE: one-risky-pair exclusion, whole-row directional lemma, conditional three-hard selector. No new admissible blocker.
