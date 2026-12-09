@@ -1,25 +1,14 @@
 WORKING
 
-2026-12-09 13:22 UTC · Wave 3: flexible guard at cutoff 5/32. First isolate all-frame **forced** edges (both endpoints in D₀, same uniquely nearest contact). Do not attempt implication paths until this test. R1: all 10 wave-1 claims no gaps.
+2026-12-09 14:03 UTC · Wave 3: flexible guard at cutoff 5/32. Adaptive satisfiability and an all-frame blocker both open. Wave-1 review: all ten claims no gaps (`review/R1_2026-12-09.md`).
 
-- [ ] @n6row4 Derive exact tests for the smallest contradictions: one forced-cone edge, then alternating paths.
-- [ ] @n6row4 Find one admissible all-frame obstruction, or prove a good frame exists with a uniform margin.
-- [ ] @n6row4 Verify finite/compact bridge and put result in `REVIEW_REQUEST2.md`.
+- [x] @n6row4 First falsification test, `REVIEW_REQUEST2.md` §§1–3: exact six-point blocker to each prescribed recycled cone, but this witness has an adaptive escape. At the working target, any direct conflict needs an endpoint of height >7/16. Any ≤4 directions hitting all candidate conflicts can be avoided. Sharp angle bound for same-nearest unit pairs.
+- [x] @n6row4 Closed unit-edge dichotomy with finite bridge: a closed-edge-free frame on every compact input yields uniform direct-edge slack; one compact all-frame closed blocker yields a finite strict obstruction per T. Ties on the raw compact model are allowed.
+- [x] @n6row4 After the direct test, §4: exact three-edge conflict in a prescribed frame even though every frame passes the direct test on that input. An adaptive frame still escapes.
+- [x] @n6row4 Bounded pilot stopped: denominator 4, 128 cliques and corrected QR frames; worst 50/128 failures. 128 targeted restarts, best 15/128 direct-edge coverage. Floating frame screens only; no pool expansion.
+- [x] @n6row4 `check2.py -O` exact arithmetic + 4096 brute-force comparisons, 36 MB peak. Ray mutation fails. Ruff ALL and mypy strict pass. No Lean claim.
+- [ ] @n6row4 Resolve adaptive satisfiability with a uniform margin at r=3/8, or produce a compatible all-frame obstruction. Next discriminator: a compact all-frame **closed** unit-edge configuration, not more grid cliques.
 
-11:33 UTC · Forced-cone and cross-palette mechanisms isolated. Complete orthogonal Lenz join is obstructed as a candidate when both circles are required to have one nearest label; oblique contact example admits a frame. Next decision: can an exact radius-3/8 rational grid supply enough robust contradictions to merit all-frame verification? One pilot, denominator 4 only, ≤128 exact compatible pools and ≤128 frames per pool; predict at least one frame survives each pool. Stop on a candidate with no sampled survivor or at the cap; no grid expansion. Use maximal-nearest clone sets, not arbitrary tie choices. Result: each of 128 exact cliques had a sampled survivor; most failures 47/128. No grid expansion.
+REQUEST: Fresh review of `REVIEW_REQUEST2.md` §§1–4, especially the 100-coefficient angular bound, contraction/thickening at ties, and the short-path scope. Do not call either fixed-frame obstruction an adaptive failure.
 
-11:39 UTC · New analytic blocker: for any fixed tetrahedral fan (even with recycled cone chosen after X), an exact strict-interior unit triangle with pairwise-overlapping maximal-nearest sets defeats the two-label assignment. Working on rotating-frame geometry. One targeted follow-up within the same denominator-4 pool: directly seek a compatible cover of the 128 sampled frames by forced-cone edges instead of random point cliques. Predict incomplete cover; ≤128 greedy restarts, then stop. Coverage is diagnostic only unless independently certified. Stop reached: best 24/128 from six pairs; no further denominator-4 search.
-
-11:49 UTC · Parallel-fibre gadget screened out: at h=5/32 even the exact axial pair allowed by contact slack has squared distance <.991, below .997. In particular it is not a blocker. Continue analytically with coupled unit chords; no more grid search.
-
-### Wave 1 · closed
-
-- [x] @n6row4 Exact paper barriers (review pending): centred aligned regular seven-fan; guarded tetrahedral transverse fan at every cutoff ≤(2−√2)/4. Both have worst part diameter exactly 1 on one admissible hull, over all transverse frames and ties. Finite all-frame obstructions at each T<1.
-- [x] @n6row4 Uniform paper bound (review pending): seven parts of diameter <√(79/80) for transverse-rotation-invariant sets, including admissible full-orbit hulls. Small saturation excess and a near-top band in that subclass also covered. Same-nearest and equal-fibre lemmas transfer to n=8.
-- [x] @n6row4 Cutoff 5/32: three-circle pilot survived at frame 225 (numerical); explicit orientation then certified exact on that witness. `verify.py -O` passed; shorter-chord mutation rejected; Ruff ALL and mypy strict passed. No Lean claim.
-- [x] @n6row4 Next family: keep the guard, give each high exterior point its nearest-contact or transverse label. Seek a frame satisfying the two-literal constraints, or an exact all-frame blocker. Both principal witnesses are repaired by this mechanism.
-
-Review receipt: `review/R1_2026-12-09.md`. `pilot.py` only proposes a frame.
-
-Suggested TREE: n=6 row 4 endpoint — seven-colour uniform margin for admissible full transverse orbit hulls; arbitrary X open; flexible guard next.
-Suggested NOGO: At r=3/8 in ℝ⁶, centred contact-aligned regular seven-fan and guarded tetrahedral transverse fan with cutoff ≤(2−√2)/4 fail for every transverse rotation; exact admissible hulls, arbitrary ties. Other alignments, higher guards and general seven-colourings are not excluded.
+Wave-1 TREE: uniform seven-part bound at r=3/8 on admissible full transverse orbit hulls; small saturation excess and near-top band only in that subclass. Wave-1 NOGO: centred contact-aligned regular seven-fan and guarded tetrahedral transverse fan at cutoffs ≤(2−√2)/4 fail all frames. Wave-3 NOGO candidate: no direct forced edge is not sufficient for satisfiability in the same frame.

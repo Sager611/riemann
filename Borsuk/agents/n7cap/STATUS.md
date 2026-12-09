@@ -1,8 +1,10 @@
 WORKING
-UTC: 2026-12-09 13:23
-Current claim: finite unrestricted eight-colour cap T < 23/25 on r ∈ [317/1125, 1/3]; open. SNAP⁺ (A) reviewed; no Lean claim here.
+UTC: 2026-12-09 14:03
+Wave 3b: decide the joint centre/face system (M) at c=433/625. Row-3 cap open.
 
 - [x] @n7cap Read brief, routing, and inherited star/cap arguments.
-- [ ] @n7cap Test the existing exact rank-six Boolean centres for a minimal multiway palette conflict. Decision: discard this candidate (not the implication) on a witness; otherwise inspect the resulting joint constraints. Stop after one complete triple pass or first exact witness.
-- [ ] @n7cap Determine whether the star obstruction is forced for all centre choices; if not, isolate the missing geometric/rounding lemma for the unrestricted cap.
-- [ ] @n7cap Record proof or exact scoped obstruction, compact-to-finite bridge, and review request.
+- [x] @n7cap First exact multiway witness found and search stopped: masks 3, 17, 18 have a common cap point but no shared label. Excludes the inherited centre choice, not arbitrary star colourings.
+- [x] @n7cap `check_triple.py`: all 7,875 pairs and strict triple overlap replayed under `-O`; opposite probe rejected. Ruff/mypy passed; replay peak 36 MB.
+- [x] @n7cap `REVIEW_REQUEST.md`: joint constraints, fractional bound, compact bridge. R1 ALL NO GAPS.
+- [ ] @n7cap Seek an analytic necessary subfamily with exact infeasibility. In parallel in the same derivation, identify a low-cost feasibility pilot: predict a joint fit can evade the strongest triples; stop the pilot at one bounded solve or a fit. Neither numerical failure nor a relaxed fit decides (M).
+- [ ] @n7cap Replay any candidate against all minimal cuts exactly, or certify an analytic contradiction. Report in `REVIEW_REQUEST2.md`; start rounding only if full feasibility is certified.

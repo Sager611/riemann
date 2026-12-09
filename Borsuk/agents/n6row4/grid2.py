@@ -70,17 +70,22 @@ def _solve(count: int, a_edges: IntArray, edges: IntArray, labels: IntArray) -> 
     for x in np.flatnonzero(labels == 0).tolist():
         arc(x + count, x)
 
+    return _consistent(graph, rev)
+
+
+def _consistent(graph: list[list[int]], rev: list[list[int]]) -> bool:
     order: list[int] = []
-    visited = [False] * (2 * count)
+    visited = [False] * len(graph)
 
     def forward(x: int) -> None:
+        if visited[x]:
+            return
         visited[x] = True
         for y in graph[x]:
-            if not visited[y]:
-                forward(y)
+            forward(y)
         order.append(x)
 
-    component = [-1] * (2 * count)
+    component = [-1] * len(graph)
 
     def backward(x: int, root: int) -> None:
         component[x] = root
@@ -88,12 +93,12 @@ def _solve(count: int, a_edges: IntArray, edges: IntArray, labels: IntArray) -> 
             if component[y] == -1:
                 backward(y, root)
 
-    for k in range(2 * count):
-        if not visited[k]:
-            forward(k)
+    for k in range(len(graph)):
+        forward(k)
     for k in reversed(order):
         if component[k] == -1:
             backward(k, k)
+    count = len(graph) // 2
     return all(component[i] != component[i + count] for i in range(count))
 
 
@@ -115,8 +120,13 @@ def _main() -> None:
     compatible = gram >= 0
     rng = np.random.default_rng(4105)
     sites = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]])
-    frames = [np.linalg.qr(rng.normal(size=(3, 3)))[0] for _ in range(128)]
-    labels = np.array([np.argmax(pts[:, 4:] @ frame @ sites.T, axis=1) for frame in frames])
+    frames = []
+    for _ in range(128):
+        q, r = np.linalg.qr(rng.normal(size=(3, 3)))
+        frames.append(q * np.where(np.diag(r) < 0, -1, 1))
+    labels = np.array(
+        [np.argmax(pts[:, 4:] @ frame @ sites.T, axis=1) for frame in frames],
+    )
     if "--force-cover" in argv:
         _force_cover(ae, compatible, labels)
         return
@@ -138,7 +148,10 @@ def _main() -> None:
         wins = sum(_solve(len(chosen), ax, bx, frame[chosen]) for frame in labels)
         if 128 - wins > worst:
             worst = 128 - wins
-            stdout.write(f"pool {attempt}, size {len(chosen)}, clauses {len(ax)}/{len(bx)}, sampled failures {worst}/128\n")
+            stdout.write(
+                f"pool {attempt}, size {len(chosen)}, clauses {len(ax)}/{len(bx)}, "
+                f"sampled failures {worst}/128\n",
+            )
             stdout.flush()
         if not wins:
             stdout.write(f"candidate rows: {pts[chosen].tolist()}\n")

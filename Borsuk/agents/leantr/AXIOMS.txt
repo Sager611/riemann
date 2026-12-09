@@ -1,0 +1,7 @@
+'Open3Transfer.exists_aligned_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open3Transfer.endpoint_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open3Transfer.finite_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open3Transfer.compact_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open3Transfer.admissible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open3Transfer.no_smaller_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open3Transfer.open3_of_endpoint_and_residual' depends on axioms: [propext, Classical.choice, Quot.sound]

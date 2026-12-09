@@ -52,3 +52,25 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocL
 bash .scratch/memcap.sh 290 20 uv run --no-project --with numpy python -O "$D/cycle_core_check.py"
 ```
 Expected: 49,848 five-or-fewer graph/label cases (4,103 UNSAT); 2,827 K₄-free three-rung cases (678 UNSAT). Checker also verifies each displayed cross-edge template loses UNSAT on deleting any cross edge and checks the rational radius constants.
+
+## H. One-bridge continuation (13:35 brief)
+
+**Exact clause-deletion criterion, same X and frame.** Suppose `H` is bipartite. Keep all its XOR constraints and let `F(S)` retain only the different-side far clauses indexed by `S`. Then full FREECAP fails iff some satisfiable `F(S)` forces both endpoints `u,v` of an unused opposite-side far edge into cap. Necessity: choose an inclusion-minimal set of different-side clauses causing failure (nonempty because the H-only system is satisfiable); delete one clause `¬u∨¬v`. Every remaining model must violate it. Sufficiency: reinserting the clause excludes every remaining model. No disjoint-arm hypothesis. If the edge separates two independent pieces of the clause graph, this is precisely one forced endpoint in each piece (or one piece already fails).
+
+For satisfiable 2-SAT, a literal `u` is forced iff `¬u→u` in its implication graph. To see necessity, add the unit `¬u` (arc `u→¬u`); the resulting contradiction uses the new arc in a strongly connected component, so there is a return path `¬u→u` not using it (truncate at first `u`). Thus inserting the bridge gives both paths for `u`: `¬u→u`, and `u→¬v→v→¬u`. The exact residual is: for every admissible frame, prove H bipartite and prove the forced-in set of every satisfiable `F(S)` G-independent. Checking disconnected arms alone is insufficient.
+
+**Reviewer falsification pilot, unchanged band/threshold.** Prescribe two triangle-plus-tail arms on the same contact frame, with site pairs `(1,4)/(3,2)`, one opposite-side far bridge between their forced tips, opposite tip heights, and other cross pairs not far. Fixing E's contact frame and arm at `r=(147/250)²` returned slack `−.10107`; two simultaneous fits in c26 returned no candidate passing primal residual tolerance. Numerical only. Tip-distance quadratic dual and site-2 enclosing-ball dual did not certify exclusion. No further motif or grid runs.
+
+**Exact one-way bridge on the E frame, `r∈[.345,.346]`.** Add `v=(-377073,5470956,27343,-924575)/10⁷` to the nine points in `REVIEW_REQUEST2.md`. It is strictly interior, belongs to side 3, has negative height, and its only new far edge is to the forced positive-height tip D (side 1), with `T₀²<|D−v|²≤1` (approximately `.99989999` squared). Thus far bridges from forced-in points do exist on the same fat contacts. The existing literal path is `¬D→A→¬B→C→¬A→D`. The bridge gives `D→¬v`, but cannot supply the return: v has no same-side far mate even in a further extension preserving this frame/radius. The ten-point fixture has cap `{C,D}`.
+
+**Mate bound.** Write `ℓ₃−ℓⱼ=gⱼ·x+bⱼ` for `j=1,2`; use `μ=(12/25,41/100)` and `e=v−Σμⱼgⱼ`. Every site-3 point `w` in the circumball satisfies `v·w≥−Σμⱼbⱼ−√r|e|`, so
+
+`|w−v|² ≤ r+|v|²+2Σμⱼbⱼ+2√r|e| < 39/50 < T₀²`.
+
+`bridge_check.py` verifies the strict rational bound: the residual e is affine in `√r`, so its squared norm is bounded at the two bracket endpoints; bound `r,√r` by their upper bracket and compare squares after checking the sign. The same endpoints bound contact distances (convex) and strict site comparisons (affine). E already supplies the unique forced frame and unit diameter. The new literal `¬v` has no outgoing implication and `v` has no incoming one, so neither bridge arc lies on *any* directed cycle of a same-frame extension. This excludes a return only at this tip, not every location of the bridge.
+
+```sh
+bash .scratch/memcap.sh 290 15 uv run --no-project --with numpy python -O Borsuk/agents/xmid4/bridge_check.py
+```
+
+No certified two-way witness or band-wide margin. Review requested for the deletion equivalence and exact one-way bridge, not the numerical negatives.
