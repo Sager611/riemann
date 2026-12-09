@@ -125,6 +125,10 @@ def main() -> None:
         if abs(height[0]) == Q(3, 4) and not any(height[1:]):
             require(all(z == (Q(1, 8), Q(0), Q(0), Q(0)) for z in mu), "not a pole")
             continue
+        h, b, c, d = height
+        cap = Q(748, 1000)
+        require(sign((h - cap, b, c, d)) <= 0 and sign((h + cap, b, c, d)) >= 0,
+                "prototype too close to a pole")
         index[u] = len(points)
         points.append((mu, height))
         old.append(palettes[u][0])
