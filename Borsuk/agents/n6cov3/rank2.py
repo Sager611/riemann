@@ -20,6 +20,7 @@ type Row = tuple[Vec, int]
 type Rows = list[Row]
 type Witness = tuple[tuple[int, int], ...]
 
+
 class Ineqlin(Protocol):
     marginals: tuple[float, ...]
 
