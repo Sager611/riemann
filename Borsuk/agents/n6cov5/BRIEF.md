@@ -11,3 +11,5 @@ Wave 9, 9 Dec 2026 (methodology review reviews/2026-12-09_2210.md, rank 2). Orca
 **First falsification test.** Combine admissibly the anchor-free circle-and-lender module with a module whose escape needs a different frame (for example the 14-point loan witness or an F-type pin pool, oriented so that the opposite-axis frame is one of its bad rolls), and decide exactly whether any frame survives (distinguish one roll, all eight rolls, every admissible frame); certify any all-frame blocker exactly at every T < 1 (checker + --mutate). If a frame always survives, extract the selection mechanism and prove it.
 
 **Deliver.** Proof (REVIEW_REQUEST.md) or exact obstruction with scope; MINIMAL_FAILURES.md; STATUS.md per COMMON.md; one worker_done.
+
+**Update (orchestrator, 23:08 UTC).** agents/n6cov4/REVIEW_REQUEST2.md is now reviewed: ALL NO GAPS (agents/n6cov4/review/R2_2026-12-09.md); use it as a premise.
