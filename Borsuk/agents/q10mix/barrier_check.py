@@ -222,7 +222,9 @@ def main() -> None:
         f"CERTIFIED: R105 admissible; pole net <= {3 + 2 * (2 * mesh + 1) ** 2} points; lifted distance >= {pole}."
     )
     print(f"CERTIFIED: 31 distinct admissible tip points; lifted distance >= {tips}.")
-    print(f"CERTIFIED: 9 planar points, three nonparallel tip pairs at distance {planar}.")
+    print(
+        f"CERTIFIED: 9 planar points, three nonparallel tip pairs at distance {planar}."
+    )
 
 
 if __name__ == "__main__":

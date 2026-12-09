@@ -5,6 +5,8 @@ WORKING
 - [ ] @xcross If a split fails, test actual frozen-exterior lists on the exact set. Otherwise derive a uniform clause/rounding theorem or isolate the first unsupported geometric lemma.
 - [ ] @xcross Exact replay, compact scope, REVIEW_REQUEST2.md.
 
+Pilot (before run): try two finite templates at r=1/3, not a pool/rotation search. (W) three turns of a 5-vertex forced-out wire; its three roots form a shallow triangle. (P) two differently owned copies per triangle phase; one short pair forbids selecting both copies in that phase. Predicted bottleneck: same-phase alignment plus contact caps. At most 24 converged/failed starts per template, ≤2 min; any strictly feasible result goes straight to exact rounding, otherwise use the failed constraint to seek a local lemma.
+
 Wave 1:
 
 - [x] @xcross Outcome B: exact 24-vertex obstruction excluded even with free b-angles/owners. Three shared-edge triangle steps force its required edge below T. One step excludes the literal b-angles by patch depth.
