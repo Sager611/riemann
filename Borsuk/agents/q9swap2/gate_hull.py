@@ -8,7 +8,10 @@ from typing import NamedTuple, TypeAlias
 BASE = range(8)
 RESERVE = 8
 NEUTRAL = frozenset(range(4, 8))
-PARTITIONS = ((frozenset({4, 5}), frozenset({6, 7})), (frozenset({4, 6}), frozenset({5, 7})))
+PARTITIONS = (
+    (frozenset({4, 5}), frozenset({6, 7})),
+    (frozenset({4, 6}), frozenset({5, 7})),
+)
 G0 = (frozenset({0, 1}), frozenset({2, 3}))
 G1 = (frozenset({0, 2}), frozenset({1, 3}))
 C = Q(12, 37)
@@ -80,7 +83,13 @@ def dist_cmp(x: Point, y: Point, bound: Q) -> int:
 def sites(*, mutate: bool = False) -> tuple[Site, ...]:
     """Eight anchors, sixteen layers and four gates."""
     out = [
-        Site(Point(tuple(Q(i == j) for j in BASE), (Q(0), Q(0))), "anchor", 0, frozenset({i}), frozenset())
+        Site(
+            Point(tuple(Q(i == j) for j in BASE), (Q(0), Q(0))),
+            "anchor",
+            0,
+            frozenset({i}),
+            frozenset(),
+        )
         for i in BASE
     ]
     for wing, groups in ((1, G0), (-1, G1)):
@@ -108,20 +117,36 @@ def unit(x: Site, y: Site) -> bool:
 def ray(x: Point, j: int, t: Q) -> Point:
     """Move from a max-tied prototype toward v_j."""
     require(j in x.high and 0 < t < 1, "invalid ray")
-    return Point(tuple((1 - t) * c + t * int(k == j) for k, c in enumerate(x.mu)), ((1 - t) * x.height[0], (1 - t) * x.height[1]))
+    return Point(
+        tuple((1 - t) * c + t * int(k == j) for k, c in enumerate(x.mu)),
+        ((1 - t) * x.height[0], (1 - t) * x.height[1]),
+    )
 
 
 def proper(order: tuple[int, ...], edges: set[Pair], colours: dict[int, int]) -> bool:
     """Test all edges of the specified induced graph."""
-    return all(colours[i] != colours[j] for i, j in combinations(order, 2) if (i, j) in edges)
+    return all(
+        colours[i] != colours[j] for i, j in combinations(order, 2) if (i, j) in edges
+    )
 
 
-def own_or_reserve(points: tuple[Point, ...], edges: set[Pair], subset: tuple[int, ...]) -> bool:
+def own_or_reserve(
+    points: tuple[Point, ...], edges: set[Pair], subset: tuple[int, ...]
+) -> bool:
     """Exact exhaustive check for the unpaired case, recomputing activity."""
     old = {i: points[i].label for i in subset}
-    active = sorted({v for i, j in combinations(subset, 2) if (i, j) in edges and old[i] == old[j] for v in (i, j)})
+    active = sorted(
+        {
+            v
+            for i, j in combinations(subset, 2)
+            if (i, j) in edges and old[i] == old[j]
+            for v in (i, j)
+        }
+    )
     for row in product((False, True), repeat=len(active)):
-        col = old | {i: RESERVE for i, reserve in zip(active, row, strict=True) if reserve}
+        col = old | {
+            i: RESERVE for i, reserve in zip(active, row, strict=True) if reserve
+        }
         if proper(subset, edges, col):
             return True
     return False
@@ -129,14 +154,19 @@ def own_or_reserve(points: tuple[Point, ...], edges: set[Pair], subset: tuple[in
 
 def check_geometry(data: tuple[Site, ...]) -> None:
     """Exact diameter-one body, gap, anchor sites and residual."""
-    require(RAD > 0 and sign(-B, Q(1)) > 0 and sign(-B-Q(1, 4), Q(1)) < 0, "invalid layer height")
+    require(
+        RAD > 0 and sign(-B, Q(1)) > 0 and sign(-B - Q(1, 4), Q(1)) < 0,
+        "invalid layer height",
+    )
     require(0 < B < Q(1, 2) and 4 * B**2 + C**2 == 1, "invalid gate ellipse")
     require(len(data) == 28 and len(set(data)) == 28, "bad prototype count")
     require(all(sum(p.x.mu) == 1 and len(p.x.mu) == 8 for p in data), "bad projections")
     for a, b in combinations(data, 2):
         require(dist_cmp(a.x, b.x, MIN_D2) >= 0, "separation too small")
         if unit(a, b):
-            require(dist_cmp(a.x, b.x, Q(1)) == 0, f"missing contact: {a.kind}/{b.kind}")
+            require(
+                dist_cmp(a.x, b.x, Q(1)) == 0, f"missing contact: {a.kind}/{b.kind}"
+            )
         else:
             require(
                 dist_cmp(a.x, b.x, MAX_NONUNIT) <= 0,
@@ -145,7 +175,10 @@ def check_geometry(data: tuple[Site, ...]) -> None:
             )
     for wing in (-1, 1):
         require(
-            any(p.wing == wing and p.kind == "layer" and min(p.x.mu) == Q(-1, 8) for p in data),
+            any(
+                p.wing == wing and p.kind == "layer" and min(p.x.mu) == Q(-1, 8)
+                for p in data
+            ),
             "missing residual witness",
         )
 
@@ -157,7 +190,9 @@ def check_rays(data: tuple[Site, ...]) -> None:
     slots: dict[tuple[int, int, frozenset[int], frozenset[int]], int] = {}
     for i, p in enumerate(data[8:], start=8):
         for j in sorted(p.neutral):
-            slots[(p.wing, j, p.group, frozenset() if p.kind == "gate" else p.neutral)] = len(points)
+            slots[
+                (p.wing, j, p.group, frozenset() if p.kind == "gate" else p.neutral)
+            ] = len(points)
             points.append(ray(p.x, j, RAY))
             origin.append(i)
             require(points[-1].high == {j}, "not a strict label")
@@ -175,7 +210,11 @@ def check_rays(data: tuple[Site, ...]) -> None:
     repaired = {i: i for i in BASE}
     for i in active:
         p = data[origin[i]]
-        repaired[i] = min(p.group) if p.kind == "layer" else (RESERVE if p.wing == -1 else pts[i].label)
+        repaired[i] = (
+            min(p.group)
+            if p.kind == "layer"
+            else (RESERVE if p.wing == -1 else pts[i].label)
+        )
     require(proper(tuple(range(len(pts))), edges, repaired), "no frozen repair")
     for a, b in combinations(BASE, 2):
         pair = {a, b}
@@ -187,11 +226,21 @@ def check_rays(data: tuple[Site, ...]) -> None:
         for wing, groups in ((1, G0), (-1, G1)):
             for low, c in zip(groups, part, strict=True):
                 j = min(c - pair)
-                selected.extend((slots[(wing, j, low, c)], slots[(wing, j, low, frozenset())]))
+                selected.extend(
+                    (slots[(wing, j, low, c)], slots[(wing, j, low, frozenset())])
+                )
         sub = tuple(sorted(selected))
         require(not own_or_reserve(pts, edges, sub), "reserve found on obstruction")
-        require(all(own_or_reserve(pts, edges, tuple(i for i in sub if i != r)) for r in sub[8:]), "fixed-pair core not minimal")
-    print(f"{len(pts)} strict-ray points, {len(edges)} far edges, 28 deletion-minimal fixed-pair cores; frozen repair passes")
+        require(
+            all(
+                own_or_reserve(pts, edges, tuple(i for i in sub if i != r))
+                for r in sub[8:]
+            ),
+            "fixed-pair core not minimal",
+        )
+    print(
+        f"{len(pts)} strict-ray points, {len(edges)} far edges, 28 deletion-minimal fixed-pair cores; frozen repair passes"
+    )
 
 
 def main() -> None:

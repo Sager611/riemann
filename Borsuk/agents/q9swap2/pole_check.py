@@ -57,12 +57,12 @@ def exact_data() -> tuple[list[Coord], list[int], set[Edge]]:
     require(len(kept) == 4050 and kept[:8] == list(BASE), "unexpected pool")
     points = [raw[i] for i in kept]
     for i in BASE:
-        require(
-            points[i] == (tuple(q(Q(i == j)) for j in BASE), ZERO), "bad anchor"
-        )
-    return points, [palettes[i][0] for i in kept], {
-        (idx[i], idx[j]) for i, j in units if i in idx and j in idx
-    }
+        require(points[i] == (tuple(q(Q(i == j)) for j in BASE), ZERO), "bad anchor")
+    return (
+        points,
+        [palettes[i][0] for i in kept],
+        {(idx[i], idx[j]) for i, j in units if i in idx and j in idx},
+    )
 
 
 def averages(mu: tuple[Alg, ...], j: int) -> tuple[Alg, Alg]:

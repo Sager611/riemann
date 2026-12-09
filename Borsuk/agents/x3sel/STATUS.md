@@ -1,5 +1,5 @@
-DONE
-UTC: 2026-12-09 17:17
+WORKING
+UTC: 2026-12-09 17:20
 Node: Open3, T=999/1000, r∈[1521/5000,1/3]. Adaptive selector and PLE remain open.
 - [x] @x3sel Exact 98-point patch test: all 9,488 reserve-compatible mask triples pack and pass; none has active loans.
 - [x] @x3sel Exact 7-point packed pin edge: both domains {2}; flipping both halves or deleting any one patch point repairs.
@@ -20,3 +20,8 @@ Dispatch 2:
 TREE: Below cutoff, choose a compatible first pair such that one translated tagged-neighbour union has a gap strictly >120° (equivalently no 3–5-ray cover for one order). Above cutoff, also need the reviewed local loan and within-owner reserve tests. No proof of joint selection in general.
 NOGO: Fixed pairs can fail already below cutoff with full lists and at exact angular equality; pure common b-partitions also fail below cutoff. Packing alone still fails on opposing pins. None refutes fully adaptive selection, PLE or Open3.
 REQUEST: Fresh review of `REVIEW_REQUEST2.md` §§1–3 and F5–F8.
+
+Dispatch 3:
+- [ ] @x3sel Falsify adaptive selection first: combine rotated F6/F7 forks with different owners and 0/20/40/60/120-degree phase steps. Prediction: some strict admissible unions retain all forks yet kill many first choices; test exact all-mask UNSAT, stop after the ten named unions.
+- [ ] @x3sel Prove or falsify the three-per-owner extension, including equal bearings and all radius endpoints; isolate what is needed for upper-band loan survival.
+- [ ] @x3sel Review packet, mutation replay, final Orca report.

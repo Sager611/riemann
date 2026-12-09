@@ -86,29 +86,52 @@ def find(domains: tuple[tuple[Placement, ...], ...]) -> tuple[Placement, ...] | 
     return None
 
 
+def geometry() -> None:
+    scores = roll_scores(aligned=False)
+
+    def winner(i: int, j: int, a: F) -> int:
+        vals = [a*r+(1-a)*s for r, s in zip(scores[i], scores[j], strict=True)]
+        require(vals.count(max(vals)) == 1, 'pin cone tie')
+        t = vals.index(max(vals))
+        require(t in (i, j), 'nonincident cone')
+        return t
+
+    for i, j in permutations(range(4), 2):
+        for a in C_LARGE:
+            winner(i, j, a)
+    for q in PERMS:
+        pins = q[0] == 0
+        i = winner(q[1], q[3], C_LARGE[0])
+        j = winner(q[1], q[2], C_LARGE[1])
+        require((pins and i == j) == (pins and not parity(q)), 'wrong roll at fork')
+
+    for ra, rc, x, y in product(PERMS, PERMS, range(2), range(2)):
+        if slack(x, y, ra, rc) != 0:
+            continue
+        ax_y = {ra[i] for i in A_EDGES[y]}
+        c_y = tuple(rc[i] for i in C_EDGES[y])
+        require(x != y and set(A_EDGES[x]).isdisjoint(ax_y), 'unclassified axial unit edge')
+        require(set(C_EDGES[x]) & set(c_y) == {C_EDGES[x][0]} and c_y[0] == C_EDGES[x][0],
+                'unclassified transverse unit edge')
+
+
 def main() -> None:
     m = F(14, 25) if '--mutate' in argv else C_LARGE[0]
     require(m*C_LARGE[1] == F(1, 4), 'pin edge not unit')
     require((3*F(1, 2)-2*(m*m+(1-m)**2)) == RAD, 'first axial norm')
     y = C_LARGE[1]
     require(F(3, 2)-2*(y*y+(1-y)**2) == F(7, 10)**2, 'second axial norm')
-    scores = roll_scores(aligned=False)
-    for (i, j), a in zip(C_EDGES, C_LARGE, strict=True):
-        vals = [a*r+(1-a)*s for r, s in zip(scores[i], scores[j], strict=True)]
-        require(vals[1] > max(vals[0], vals[2], vals[3]), 'fork misses cone 1')
+    geometry()
     require(slack(0, 1, *BASE) == 0, 'base fork not unit')
     eligible = tuple(p for p in product(PERMS, repeat=2) if compatible(BASE, p))
     buckets = tuple((i, sign) for i, sign in product(range(4), (False, True)) if (i, sign) != frame(BASE))
     domains = tuple(tuple(p for p in eligible if frame(p) == k) for k in buckets)
     ans = find(domains)
-    print(f'exact: {len(eligible)}/576 compatible with base; domains {[len(d) for d in domains]}')
-    if ans is None:
-        print('exact: no eight-hit cover by individually blocking rigid pin forks')
-    else:
-        all_p = (BASE, *ans)
-        require(len({frame(p) for p in all_p}) == 8, 'missing frame')
-        require(all(compatible(p, q) for p, q in product(all_p, repeat=2)), 'invalid union')
-        print(f'exact: eight named rolls blocked by {all_p}')
+    counts = [len(d) for d in domains]
+    require(len(eligible) == 213 and counts == [45, 6, 6, 19, 22, 27, 32], 'placement census')
+    require(ans is None, f'eight-hit cover found: {ans}')
+    print(f'exact: incident cones and all unit edges classified; 213/576; domains {counts}')
+    print('exact: at least one good frame among eight for every admissible pool subset')
 
 
 if __name__ == '__main__':

@@ -40,9 +40,10 @@ def require(condition: bool, message: str) -> None:
 
 def d128(p: Point, q: Point) -> int:
     """128 times squared distance."""
-    return sum((a - b) ** 2 for a, b in zip(p.mu, q.mu, strict=True)) + 2 * (
-        p.height - q.height
-    ) ** 2
+    return (
+        sum((a - b) ** 2 for a, b in zip(p.mu, q.mu, strict=True))
+        + 2 * (p.height - q.height) ** 2
+    )
 
 
 def support(text: str) -> frozenset[int]:
@@ -83,7 +84,9 @@ CANDIDATES = tuple(
 def graph(points: tuple[Point, ...]) -> tuple[list[Pair], set[int]]:
     """Verify exact geometry and classify the active patch."""
     require(points[:8] == ANCHORS, "wrong anchors")
-    require(all(len(p.mu) == 8 and sum(p.mu) == 8 for p in points), "bad affine coordinates")
+    require(
+        all(len(p.mu) == 8 and sum(p.mu) == 8 for p in points), "bad affine coordinates"
+    )
     require(all(abs(p.height) <= 4 for p in points), "orientation ineligible")
     for direction in (-1, 1):
         require(
@@ -167,14 +170,20 @@ def main() -> None:
         if (1, 5) not in valid:
             one_fixed += 1
             if first_fixed:
-                print(f"First (1,5) strict failure k={k}; {len(valid)} other pairs survive")
+                print(
+                    f"First (1,5) strict failure k={k}; {len(valid)} other pairs survive"
+                )
                 first_fixed = False
         if not valid:
             print(f"Candidate k={k}, {len(p)} points: {p[8:]}")
-            print(f"Common exterior pair(s): {[ab for ab in COLOUR_PAIRS if solve(p, ab)]}")
+            print(
+                f"Common exterior pair(s): {[ab for ab in COLOUR_PAIRS if solve(p, ab)]}"
+            )
             print(f"Base-only disjoint batch exists: {solve(p, None) is not None}")
             break
-    print(f"{k + 1} trials, minimum strict survivors={survivors}, (1,5) strict failures={one_fixed}")
+    print(
+        f"{k + 1} trials, minimum strict survivors={survivors}, (1,5) strict failures={one_fixed}"
+    )
 
 
 if __name__ == "__main__":
