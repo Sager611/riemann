@@ -1,5 +1,15 @@
 # Literature — 2026-12-10
 
+## Separation follow-up (13:29 UTC)
+
+No prior or stronger decision found for mixed cap-cut separation or the S⁵ seven-part diameter 23/25 threshold.
+
+- [Evidence API](https://paperclip.gxl.ai/evidence-api): 265 neutral passages on the separation claim, none supporting/refuting. The six math.MG/math.CO listings linked below were rescreened; the December shadow-boundary result is in ℝ³. [Antipodal paths](https://arxiv.org/abs/2607.13964) applies when the sphere dimension is at least twice the number of sets minus two. [Six-ball obstruction](https://arxiv.org/abs/2611.08198) concerns radius-1/2 balls in ℝ⁵, not arbitrary diameter parts.
+- [Zenodo newest Borsuk records](https://zenodo.org/api/records?q=Borsuk&sort=mostrecent&size=25&page=1), [page 2](https://zenodo.org/api/records?q=Borsuk&sort=mostrecent&size=25&page=2): 50 titles screened; the uncredentialed endpoint caps size at 25. [Projected antipodal obstructions](https://zenodo.org/records/25038341) gives Gromov–Hausdorff bounds; [near-Jung partial coverings](https://zenodo.org/records/24766483) treats partial coverage; [disjoint critical sets](https://zenodo.org/records/24776542) works in ℝ⁴⁵⁵⁶. None decides the present cuts.
+- [ProofAtlas](https://www.proofatlas.ai/collaboration/borsuk-problem-r4/), [Yu](https://zenodo.org/records/25021397), and [Pullagurla](https://zenodo.org/records/24829824): four-dimensional routes. Targeted web searches for S⁵, seven colours, three contacts, exact cap intersections and minimal-cover orbits found no applicable decision.
+
+## Initial check
+
 No prior or stronger result found for the seven-dimensional three-contact eight-part cap below 23/25, or the star system (M).
 
 - [Evidence API](https://paperclip.gxl.ai/evidence-api), precise row-3 claim: 265 neutral passages, none supporting or refuting; surfaced Tolmachev.
