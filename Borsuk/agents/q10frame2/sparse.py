@@ -155,6 +155,7 @@ def general_screens() -> None:
     axis2, w2, norm2 = Q(".61") ** 2, Q(".35") ** 2, Q(".93") ** 2
     low_band2 = Q(".9") ** 2
     positive("open band of axes", axis2 - Q(1, 3))
+    positive("four-line band barrier", Q(3, 7) - axis2)
     positive("other reserve norm", low_band2 - max(LOW2, Q(".21")**2 + Q(".87")**2))
     gram = (1 + axis2) / 2
     positive("two intermediate highs", D2 - 2 * (norm2 + w2 + gram * (norm2 - w2)))
