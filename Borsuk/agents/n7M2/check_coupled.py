@@ -9,9 +9,9 @@ from itertools import combinations, permutations
 from math import factorial
 from typing import Final
 
-from cut_family import ALL, FOUR, N, Profile, in_five_fold, orbit_rows, translate
+from cut_family import ALL, FIVE, FOUR, N, Profile, in_five_fold, orbit_rows, translate
 from verify_family import CAPS, ROOT, Replay
-from verify_strong import folded  # noqa: E402
+from verify_strong import folded
 
 Cap = tuple[str, int]
 Cut = frozenset[Cap]
@@ -90,7 +90,7 @@ def coverage_sets(
 
 
 def overlap_bound(sets: list[int], size: int, total: int) -> int:
-    """How many possible largest sets survive the union bound off that set?"""
+    """Count candidate largest sets surviving the overlap bound."""
     candidates = sorted(set(sets), key=int.bit_count, reverse=True)
     survivors = 0
     for i, pivot in enumerate(candidates):
@@ -112,35 +112,43 @@ def local_bound(bad: set[Cut], good: tuple[tuple[int, ...], ...]) -> None:
     if not b or not set(b) <= orbit_sizes.keys() or good_count < 1:
         sys.exit("wrong mask family or empty base")
     total = factorial(N)
+    if any(total % orbit_sizes[g] or n > orbit_sizes[g] for g, n in b.items()):
+        sys.exit("bad orbit size")
     worst, key = max((n * total // orbit_sizes[g], g) for g, n in b.items())
     size = orbit_sizes[key]
-    if total % size or worst == 0:
-        sys.exit("bad orbit size")
     bound = (good_count - 1) // worst
-    sys.stdout.write(f"bad {len(bad)}; base {good_count}/{total}; worst {worst}/{total} "
-                     f"from {b[key]}/{size} at {key}; guarantee {bound} extra cuts\n")
+    sys.stdout.write(f"bad {len(bad)}; base {good_count}/{total}; "
+                     f"worst {worst}/{total} from {b[key]}/{size} at {key}; "
+                     f"guarantee {bound} extra cuts\n")
     threshold = good_count - bound * worst
     eligible = {g for g, n in b.items() if n * total >= threshold * orbit_sizes[g]}
     pool = {c for c in bad if (len(c), profile(c)) in eligible}
-    sets = [s for s in coverage_sets(pool, good).values() if s.bit_count() >= threshold]
+    covers = coverage_sets(pool, good)
+    sets = [s for s in covers.values() if s.bit_count() >= threshold]
     left = overlap_bound(sets, bound + 1, good_count)
-    sys.stdout.write(f"size {bound+1}: {len(eligible)} eligible orbits, {len(sets)} cuts, "
-                     f"{left} possible pivots\n")
+    sys.stdout.write(f"size {bound+1}: {len(eligible)} eligible orbits, "
+                     f"{len(sets)} cuts, {left} possible pivots\n")
+    if bound < FIVE or left:
+        sys.exit("six-cut extension not certified")
 
 
-def two_extra(bad: set[Cut], b: Counter[tuple[int, Profile]],
-              sizes: dict[tuple[int, Profile], int]) -> None:
+def two_extra(
+    bad: set[Cut], b: Counter[tuple[int, Profile]],
+    sizes: dict[tuple[int, Profile], int],
+) -> None:
     """Search for two charged cuts whose union can cover all labellings."""
     worst = max(Fraction(n, sizes[g]) for g, n in b.items())
     eligible = {g for g, n in b.items() if Fraction(n, sizes[g]) >= 1 - worst}
     pool = {c for c in bad if (len(c), profile(c)) in eligible}
     sets = coverage_sets(pool, PERMS)
     all_labels = (1 << len(PERMS)) - 1
-    pair = next(((sorted(a), sorted(d)) for (a, x), (d, y) in
-                 combinations(sorted(sets.items(), key=lambda z: sorted(z[0])), 2)
+    pairs = combinations(sorted(sets.items(), key=lambda z: sorted(z[0])), 2)
+    pair = next(((sorted(a), sorted(d)) for (a, x), (d, y) in pairs
                  if x | y == all_labels), None)
     sys.stdout.write(f"two extras: {len(eligible)} eligible orbits, {len(sets)} cuts; "
                      f"potential cover={pair}\n")
+    if pair is not None:
+        sys.exit("two-cut extension not certified")
 
 
 def full_gap() -> None:
@@ -149,7 +157,8 @@ def full_gap() -> None:
     b = Counter((len(c), profile(c)) for c in bad)
     sizes = {(k, pr): n for k in range(2, N+1) for pr, n in orbit_rows(k)}
     if not set(b) <= sizes.keys() or any(
-        in_five_fold(k, sum(a.bit_count() == 1 for a in pr[0])) for k, pr in b
+        k >= FIVE or in_five_fold(k, sum(a.bit_count() == 1 for a in pr[0]))
+        for k, pr in b
     ):
         sys.exit("target witness did not clear the claimed scope")
     for k in range(2, N + 1):
@@ -159,7 +168,7 @@ def full_gap() -> None:
         sys.stdout.write(f"size {k}: {sum(rows.values())} charged; "
                          f"{len(exhausted)} fully charged orbits; worst {weight}\n")
         if exhausted:
-            sys.stdout.write(f"examples: {exhausted[:2]}\n")
+            sys.exit(f"single-cut extension not certified: {exhausted[:2]}")
     two_extra(bad, b, sizes)
 
 

@@ -21,3 +21,7 @@ The three original overlaps persist for ray displacements ≤`1/1000`. See `REVI
 | Regular homogeneous order chambers, any label per strict order | Two cyclic 7-cliques; four chambers have at most three compatible chambers in the other clique. Diameter ≥`√((1+√(8/15))/2)`. | Rules splitting a chamber; sufficiently irregular frames. |
 
 Exact probes and replay: [REVIEW_REQUEST2.md](REVIEW_REQUEST2.md).
+
+## Target follow-up
+
+`target6.json` passes all pairs, 451 and five/folds at `0.692798`, but at `433/625` has strict full cuts `z124,z122,w89` (private `4,2,1`) and `z47,z31,w79` (private `32,16,64`). These exclude the table only: the enlarged scope plus any two extra cuts has a strict relabelled witness. See [REVIEW_REQUEST3.md](REVIEW_REQUEST3.md); second probe via `check_exchange.py`.

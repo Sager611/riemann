@@ -83,12 +83,15 @@ unsigned winner(const Fan& f,const Box& b) {
 bool make(Frame& r,const std::array<Box,6>& base,const Fit& g,bool all_dedicated) {
     const auto [a,x,y,z]=g;
     const Row v{x,y,z};
-    const I s=dot(v,v);
-    if (a*a+s==0) return false;
+    const I s=dot(v,v), den=a*a+s;
+    if (den==0) return false;
     for (unsigned i=0; i<4; ++i) {
         const Row cr=cross(v,H[i]);
         const I t=dot(v,H[i]);
         for (unsigned k=0; k<3; ++k) r.f[i][k]=(a*a-s)*H[i][k]+2*t*v[k]+2*a*cr[k];
+    }
+    for (unsigned i=0;i<4;++i) for (unsigned j=0;j<=i;++j) {
+        require(dot(r.f[i],r.f[j])==(i==j ? 3 : -1)*den*den,"bad frame Gram matrix");
     }
     std::array<unsigned,6> w{};
     for (unsigned i=0; i<6; ++i) {
@@ -185,6 +188,7 @@ int main(int argc,char** argv) {
         if(frames.size()<64*W) append(frames,base,q,true);
         if(mixed.size()<1536) append(mixed,base,q,false);
     }
+    require(bool(std::cin >> std::ws) && std::cin.eof(),"trailing certificate input");
     require(frames.size()==64*W && mixed.size()==1536,"not enough exact frames");
     if(mutate) mixed.clear();
     std::vector<Node> nodes;
@@ -212,7 +216,7 @@ int main(int argc,char** argv) {
     }
     const auto size=nodes.size();
     const auto nw=(size+63)/64;
-    require(size<34000,"node limit");
+    require(size<=600*21,"node limit");
     std::vector<U> edge(size*nw);
     U ne=0, nt=0;
     for (std::size_t i=0; i<size; ++i) for (std::size_t j=0; j<i; ++j) {

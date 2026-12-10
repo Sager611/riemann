@@ -2,15 +2,16 @@
 
 # ruff: noqa: D103, INP001, T201
 from check import CHAIN, H, best, make_chain, require, verify_extension
-from frame_replay import CONTACTS, EDGES
+from frame_replay import EDGES
 from pair_check import CAPS, FANS, S, ceiling, certify_cap, means
 
 
 def main() -> None:
     points = make_chain(CHAIN, shorten=False)
+    require(frozenset((i, i + 1) for i in range(5)) == EDGES, "chain edges changed")
     verify_extension(points, EDGES)
     require(
-        tuple(best(x[:3], H) for x in points) == tuple((i,) for i in CONTACTS),
+        tuple(best(x[:3], H) for x in points) == ((0,), (0,), (1,), (1,), (2,), (2,)),
         "chain contact labels changed",
     )
     for p in points:
