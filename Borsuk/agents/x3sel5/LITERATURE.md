@@ -1,0 +1,8 @@
+# Open3, arbitrary multiplicity — literature check
+
+2026-12-10. Evidence API first: 265 passages retrieved, none supporting or refuting the adaptive loan-free selector. Then checked arXiv math.MG ([new](https://arxiv.org/list/math.MG/new), [December](https://arxiv.org/list/math.MG/2026-12?show=2000), [November](https://arxiv.org/list/math.MG/2026-11?show=2000)) and math.CO ([new](https://arxiv.org/list/math.CO/new), [December](https://arxiv.org/list/math.CO/2026-12?show=2000), [November](https://arxiv.org/list/math.CO/2026-11?show=2000)), and searched for four-dimensional five-part partitions, triangular contacts, and the adaptive patch/reserve selector. No matching full-band selector or replacement found.
+
+- [Pullagurla, 6 Dec](https://zenodo.org/records/24829824): unreviewed computer-assisted five-part theorem for all contact types at squared radius ≤773/2500 = 0.3092, overlapping the bottom of the target band. Uses regular-simplex orientations, not the selector; does not cover the rest of the band in general. Result and certificate have not been independently audited here.
+- [Yu, 3 Dec](https://doi.org/10.5281/zenodo.24773424): five-ball result starts at squared radius 97/250, above the three-contact row.
+- [On the Borsuk number of shadow boundaries](https://arxiv.org/abs/2612.00866): constant-width shadow boundaries, no matching adaptive selector.
+- [Chalmers](https://arxiv.org/abs/2611.17375), [Tolmachev](https://arxiv.org/abs/2611.16775), [Arman–Bondarenko–Prymak–Radchenko](https://arxiv.org/abs/2610.39078): contact-based upper bounds, but not five parts on this band.

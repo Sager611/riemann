@@ -23,3 +23,34 @@ Rotate the sites `−H_j` by −60° around `H₀=(1,1,1)` using the right-hand 
 | b | `C₀,D₁,C₂` |
 
 Thus the core is deletion-minimal on additions, not claimed minimal in the ambient input. No change to inherited colours is required. At roll zero the borrowers instead have dedicated colours `D₃,D₁`, so `(C₀,D₃,D₁,C₂)` repairs the whole input. This is not a failure of the axis or an arbitrary selector. Exact checks: `check.py`.
+
+## Four consecutive forced deletions at roll zero; no contradiction
+
+Same inherited module. Use the following seeds divided by 10⁶ and iterate `p₀=s₀`, `pᵢ=pᵢ₋₁+S(sᵢ−sᵢ₋₁)`.
+
+| i | Axial seed | Transverse seed |
+|---|---|---|
+| 0 | (173343,145277,−121760) | (−281716,−275815,−204948) |
+| 1 | (26175,26175,404235) | (215324,227554,227554) |
+| 2 | (−6115,6115,−445779) | (−254691,7026,147021) |
+| 3 | (−139272,139272,127042) | (487512,1165,−145408) |
+| 4 | (328872,−322335,−297654) | (−120668,132898,−132898) |
+
+Only consecutive unit edges. In roll zero the strict lists are `{C₀}`, `{C₀,D₁}`, `{C₂,D₁}`, `{C₂,D₃}`, `{C₁,D₃}`. The forced choices successively delete `C₀,D₁,C₂,D₃` at sites 1–4, leaving the unique repair `(C₀,D₁,C₂,D₃,C₁)`. Thus terminating forced paths before their second dedicated edge is false even in this roll. This input is not a bad roll for the full rule.
+
+## Five-edge contradiction using three distinct contact labels
+
+Same module and iterative stereographic construction. Seeds divided by 10⁶:
+
+| i | Axial seed | Transverse seed |
+|---|---|---|
+| 0 | (152616,152616,−152540) | (−291440,−291440,−247846) |
+| 1 | (38,38,468106) | (157798,157798,157874) |
+| 2 | (13237,13161,−426827) | (−144823,−144865,282629) |
+| 3 | (90908,−270896,90832) | (263338,263414,−275959) |
+| 4 | (−43872,353553,−43872) | (−199076,321260,321184) |
+| 5 | (−194726,−194650,−194726) | (104353,−208849,−208792) |
+
+Only consecutive unit edges. At roll +60° the strict lists in order are `{C₀}`, `{C₀,D₁}`, `{C₁,D₁}`, `{C₁,D₃}`, `{C₂,D₃}`, `{C₂}`. From site 0 the choices `C₀,D₁,C₁,D₃,C₂` consecutively delete the matched colour at the next site, ending by deleting the only colour at site 5. Remove **any** one addition: the remaining sites in order permit `(C₀,D₁,C₁,D₃,C₂)` (left of the gap use forward forced choices, right use the backward ones). The module needs no change. No shorter contradictory subinput of this six-site chain exists at unit threshold.
+
+Roll zero allows site 1 both dedicated branches 1 and 2; give them their respective dedicated colours. The other sites 0,2,3,4,5 can use `C₀,C₁,D₃,D₁,C₂`, respectively. This repairs all copies in the same axis. Opposite-axis angles ±60° differ by a cyclic renaming of dedicated sites; these witnesses do not force failure at two different unlabelled rolls. No obstruction to a selector is claimed.

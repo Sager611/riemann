@@ -11,6 +11,7 @@ from sys import argv
 from typing import TypeAlias
 
 from chain_check import BASE, DEN, T2, Box, Pair, add, anchor, fixture, label, require, scale, support, I
+from port_geometry import additions, nearest
 
 CUBE = 10**12
 D2_DEN = 2 * CUBE**2
@@ -67,7 +68,7 @@ def bits(mask: int) -> tuple[int, ...]:
     return tuple(out)
 
 
-def pool() -> Pool:
+def pool(*, ports: bool = False) -> Pool:
     """Build the four images, contracted equally, plus optional short old guards."""
     pts, old_labels, unit, _ = fixture(mutate=False)
     out = [Vertex(grid(pts[i]), old_labels[i], i) for i in range(N_OLD)]
@@ -77,12 +78,13 @@ def pool() -> Pool:
             require(label(ray) == j, "strict ray label")
             out.append(Vertex(grid(ray), j, i))
     origin = (*(I.p(Q(1, 8)) for _ in BASE), I.p(0))
+    fresh = pts[N_OLD:] + (additions(pts) if ports else [])
     for low, neutral in product(PERMS, NEUTRAL):
         perm = (*low, *neutral, 8)
-        for pt in pts[N_OLD:]:
+        for pt in fresh:
             p = tuple(pt[k] for k in perm)
             y = add(scale(p, I.p(1 - Q(1, DEN))), scale(origin, I.p(Q(1, DEN))))
-            out.append(Vertex(grid(y), label(y), -1))
+            out.append(Vertex(grid(y), nearest(y), -1))
     compat = [1 << i for i in range(len(out))]
     far = [0] * len(out)
     mono = [0] * len(out)
@@ -153,12 +155,14 @@ def domain(pool_data: Pool, k: int, pair: tuple[int, ...]) -> tuple[int, ...]:
     return pair if initial in pair else (initial,)
 
 
-def solve(pool_data: Pool, adj: set[Pair], pair: tuple[int, ...]) -> list[int] | None:
+def solve(pool_data: Pool, adj: set[Pair], pair: tuple[int, ...], allowed: list[tuple[int, ...]] | None = None) -> list[int] | None:
     """Find a role table by finite search; checking it needs no external dependency."""
     from pysat.solvers import Solver
 
     n = 2 * len(pool_data.vertices)
-    allowed = [domain(pool_data, i, pair) for i in range(n)]
+    if allowed is None:
+        allowed = [domain(pool_data, i, pair) for i in range(n)]
+    require(len(allowed) == n, "wrong role domain count")
 
     def var(i: int, c: int) -> int:
         return 9 * i + c + 1
@@ -189,10 +193,12 @@ def valid(pool_data: Pool, adj: set[Pair], pair: tuple[int, ...], colours: list[
 
 def main() -> None:
     """Classify geometry before searching or verifying."""
-    data = pool()
+    args = [x for x in argv[1:] if x != "--ports"]
+    ports = "--ports" in argv[1:]
+    data = pool(ports=ports)
     adj = roles(data)
     print(f"{len(data.vertices)} points; {sum(m.bit_count() - 1 for m in data.compat) // 2} compatible pairs; {len(adj)} attainable role edges")
-    if argv[1:] == ["--discover"]:
+    if args == ["--discover"]:
         for p in ((), *combinations(COLOURS, 2)):
             table = solve(data, adj, p)
             if table is not None:
@@ -201,11 +207,13 @@ def main() -> None:
                 return
         print("No universal role table; not an adaptive obstruction")
         return
-    require(argv[1:] in ([], ["--mutate"]), "unknown arguments")
-    pair, text = loads(Path(__file__).with_name("orbit_table.json").read_text(encoding="utf-8"))
+    require(args in ([], ["--mutate"]), "unknown arguments")
+    file = "port_table.json" if ports else "orbit_table.json"
+    pair, text = loads(Path(__file__).with_name(file).read_text(encoding="utf-8"))
     colours = [int(c) for c in text]
-    if argv[1:]:
-        colours[0] = 1
+    if args:
+        i, j = next((i, j) for i, j in sorted(adj) if len(domain(data, i, tuple(pair))) > 1 and colours[j] in domain(data, i, tuple(pair)))
+        colours[i] = colours[j]
     valid(data, adj, tuple(pair), colours)
     print("All compatible subfamilies pass with a single common pair")
 
