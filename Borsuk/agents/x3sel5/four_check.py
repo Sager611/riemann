@@ -1,6 +1,6 @@
 """Exact four-blocker and split-turn controls, with direct half-open fan replay."""
 
-# ruff: noqa: INP001
+# ruff: noqa: D103, INP001
 from dataclasses import dataclass
 from fractions import Fraction as Q
 from itertools import combinations, permutations, product
@@ -21,19 +21,23 @@ def need(ok: bool, why: str) -> None:  # noqa: FBT001
         raise ValueError(why)
 
 
+def transverse(p: Point) -> Ray:
+    return p[2], p[3]
+
+
 def det(p: Ray, q: Ray) -> Q:
-    return p[0]*q[1] - p[1]*q[0]
+    return p[0] * q[1] - p[1] * q[0]
 
 
 def dot(p: Ray, q: Ray) -> Q:
     a, b = p
     c, d = q
-    return a*c + b*d - (a*d + b*c)/2
+    return a * c + b * d - (a * d + b * c) / 2
 
 
 def step(p: Ray) -> Ray:
     a, b = p
-    return -b, a-b
+    return -b, a - b
 
 
 def orbit(p: Ray) -> tuple[Ray, Ray, Ray]:
@@ -41,17 +45,17 @@ def orbit(p: Ray) -> tuple[Ray, Ray, Ray]:
 
 
 def mul(k: Q, p: Ray) -> Ray:
-    return k*p[0], k*p[1]
+    return k * p[0], k * p[1]
 
 
 def spin(p: Ray, t: Q) -> Ray:
     a, b = p
-    c, s = (1 - 3*t*t)/(1 + 3*t*t), 2*t/(1 + 3*t*t)
-    return c*a + s*(a-2*b), c*b + s*(2*a-b)
+    c, s = (1 - 3 * t * t) / (1 + 3 * t * t), 2 * t / (1 + 3 * t * t)
+    return c * a + s * (a - 2 * b), c * b + s * (2 * a - b)
 
 
 def dist(p: Point, q: Point) -> Q:
-    a, b, c, d = (x-y for x, y in zip(p, q, strict=True))
+    a, b, c, d = (x - y for x, y in zip(p, q, strict=True))
     return dot((a, b), (a, b)) + dot((c, d), (c, d))
 
 
@@ -81,15 +85,23 @@ def geometry(patch: tuple[Point, ...], *, top: Q | None = None) -> Instance:
         top = max(all_d)
     need(len(set(pts)) == len(pts) and top > 0, "positive scale and distinct points")
     need(max(all_d) == top <= 1, "exact diameter")
-    r = R*R/top
+    r = R * R / top
     need(LOW <= r <= CUT, "radius band")
-    need(all(dist(p, (*ZERO, *ZERO)) <= R*R for p in pts), "enclosing ball")
-    need(all(16*dot(p[2:], p[2:]) > top for p in patch), "strict patch depth")
+    need(all(dist(p, (*ZERO, *ZERO)) <= R * R for p in pts), "enclosing ball")
+    need(
+        all(16 * dot(transverse(p), transverse(p)) > top for p in patch),
+        "strict patch depth",
+    )
     owners = tuple(_owner(p, refs) for p in patch)
-    far = frozenset((i, j) for i, j in combinations(range(len(patch)), 2)
-                    if dist(patch[i], patch[j]) >= T2*top)
-    actual = tuple(COLOURS - {j for j, c in enumerate(refs) if dist(p, c) >= T2*top}
-                   for p in patch)
+    far = frozenset(
+        (i, j)
+        for i, j in combinations(range(len(patch)), 2)
+        if dist(patch[i], patch[j]) >= T2 * top
+    )
+    actual = tuple(
+        COLOURS - {j for j, c in enumerate(refs) if dist(p, c) >= T2 * top}
+        for p in patch
+    )
     need(all(o in a for o, a in zip(owners, actual, strict=True)), "actual own colour")
     return Instance(patch, owners, far, actual, r)
 
@@ -101,21 +113,32 @@ def _patterns(rays: tuple[Ray, ...], owner: int) -> tuple[tuple[int, ...], ...]:
     for s in rays:
         sectors = orbit(s)
         bins = tuple(
-            next(k for k in range(3) if det(sectors[k], ray) >= 0 > det(sectors[(k+1)%3], ray))
+            next(
+                k
+                for k in range(3)
+                if det(sectors[k], ray) >= 0 > det(sectors[(k + 1) % 3], ray)
+            )
             for ray in rays
         )
-        out.update(tuple(order[k] for k in bins) for order in permutations((owner, 3, 4)))
+        out.update(
+            tuple(order[k] for k in bins) for order in permutations((owner, 3, 4))
+        )
     return tuple(sorted(out))
 
 
 def _repair(g: Instance, frozen: dict[int, int]) -> tuple[int, ...] | None:
     parts = tuple(tuple(i for i, j in enumerate(g.owners) if j == k) for k in range(3))
-    rows = tuple(_patterns(tuple(g.pts[i][2:] for i in vs), k) for k, vs in enumerate(parts))
+    rows = tuple(
+        _patterns(tuple(transverse(g.pts[i]) for i in vs), k)
+        for k, vs in enumerate(parts)
+    )
     for menu in product(*rows):
         cs = dict(zip(sum(parts, ()), sum(menu, ()), strict=True))
         if any(cs[i] != c for i, c in frozen.items()):
             continue
-        if all(c in g.lists[i] for i, c in cs.items()) and all(cs[i] != cs[j] for i, j in g.far):
+        if all(c in g.lists[i] for i, c in cs.items()) and all(
+            cs[i] != cs[j] for i, j in g.far
+        ):
             return tuple(cs[i] for i in range(len(g.pts)))
     return None
 
@@ -127,8 +150,10 @@ def fork() -> tuple[Point, ...]:
     return (
         (*mul(Q(-67, 250), u0), Q(467, 1000), Q(0)),
         (*mul(Q(-67, 250), u1), Q(467, 1000), Q(0)),
-        (*mul(A, u0), *v), (*mul(A, u1), *v),
-        (*mul(A, u0), *w), (*mul(A, u1), *w),
+        (*mul(A, u0), *v),
+        (*mul(A, u1), *v),
+        (*mul(A, u0), *w),
+        (*mul(A, u1), *w),
     )
 
 
@@ -140,8 +165,8 @@ def split_turn() -> tuple[Point, ...]:
     return (
         (*mul(A, spin(e0, -tau)), B, Q(0)),
         (*mul(A, spin(e0, tau)), B, Q(0)),
-        (*mul(A, spin(e1, tau)), h/2, h),
-        (*mul(A, spin(e2, -tau)), -h/2, -h),
+        (*mul(A, spin(e1, tau)), h / 2, h),
+        (*mul(A, spin(e2, -tau)), -h / 2, -h),
     )
 
 
@@ -153,19 +178,27 @@ def main() -> None:
     need(ins.owners == (2, 1, 0, 0, 0, 0), "fork owners")
     need(ins.far == {(0, 2), (0, 4), (1, 3), (1, 5)}, "split four-edge fork")
     need(all(a == COLOURS for a in ins.lists), "full actual lists")
-    need(det(pts[2][2:], pts[3][2:]) == det(pts[4][2:], pts[5][2:]) == 0, "co-bearing")
-    need(step(pts[2][2:]) == pts[4][2:], "120-degree tie")
+    v, w = transverse(pts[2]), transverse(pts[4])
+    need(v == transverse(pts[3]) and w == transverse(pts[5]), "co-bearing")
+    need(step(v) == w, "120-degree tie")
     need(_repair(ins, frozen) is None, "frozen orders fail")
-    stdout.write(f"Fork r={ins.r}; unfrozen repair {_repair(ins, {})}; shared reserve {_repair(ins, {0:3, 1:3})}\n")
-    for i in range(2, len(pts)):
-        res = _repair(geometry(pts[:i] + pts[i+1:], top=R*R/ins.r), frozen)
-        need(res is not None, "every third-owner deletion repairs frozen test")
+    plain, shared = _repair(ins, {}), _repair(ins, {0: 3, 1: 3})
+    need(plain is not None and shared is not None, "adaptive repairs")
+    stdout.write(f"Fork r={ins.r}; unfrozen {plain}; shared reserve {shared}\n")
+    for i in range(len(pts)):
+        held = {j - int(j > i): c for j, c in frozen.items() if j != i}
+        res = _repair(geometry(pts[:i] + pts[i + 1 :], top=R * R / ins.r), held)
+        need(res is not None, "every patch deletion repairs frozen test")
         stdout.write(f"Drop {i}: {res}\n")
     g = geometry(split_turn())
     need(g.owners == (0, 0, 1, 2) and g.far == {(0, 2), (1, 3)}, "split-turn graph")
     need(all(a == COLOURS for a in g.lists), "split-turn actual lists")
-    need(g.pts[0][2:] == g.pts[1][2:] and all(dot(g.pts[0][2:], p[2:]) == 0 for p in g.pts[2:]),
-         "same bearing and two right angles")
+    v = transverse(g.pts[0])
+    need(
+        v == transverse(g.pts[1])
+        and all(dot(v, transverse(p)) == 0 for p in g.pts[2:]),
+        "same bearing and two right angles",
+    )
     p = _repair(g, {})
     need(p is not None, "split turn repairs")
     stdout.write(f"Split-turn r={g.r}; adaptive repair {p}\n")

@@ -1,7 +1,6 @@
 """Pessimistic list test for the full hull and arbitrary frozen additions."""
 
 from fractions import Fraction as Q
-from itertools import combinations
 from pathlib import Path
 from sys import argv
 
@@ -64,22 +63,21 @@ def verify_tubes(data: Pool) -> None:
     require(4 * RADIUS**2 < T2, "tube itself has far edges")
 
 
-def adaptive(data: Pool, domains: list[tuple[int, ...]]) -> None:
-    """Search compatible active selections if there is no common table."""
-    for k in range(len(data.vertices) - N_OLD + 1):
-        for new in combinations(range(N_OLD, len(data.vertices)), k):
-            selected = M | sum(1 << i for i in new)
-            if any(selected & ~data.compat[i] for i in new):
-                continue
-            edge_set = set()
-            for i in bits(selected):
-                a = bool(data.mono[i] & selected)
-                for j in bits(data.far[i] & selected & ~((1 << (i + 1)) - 1)):
-                    edge_set.add((2 * i + a, 2 * j + bool(data.mono[j] & selected)))
-            if solve(data, edge_set, (), domains) is None:
-                print("No pessimistic repair: borrower indices", new)
-                return
-    print("All compatible subsets have adaptive pessimistic repairs")
+def exhaustive(data: Pool) -> tuple[int, set[tuple[int, int]]]:
+    """Independently recompute the role graph by testing every scaffold subset."""
+    count = 0
+    edges: set[tuple[int, int]] = set()
+    for mask in range(1 << (len(data.vertices) - N_OLD)):
+        new = mask << N_OLD
+        selected = M | new
+        if any(selected & ~data.compat[i] for i in bits(new)):
+            continue
+        count += 1
+        for i in bits(selected):
+            a = bool(data.mono[i] & selected)
+            for j in bits(data.far[i] & selected & ~((1 << (i + 1)) - 1)):
+                edges.add((2 * i + a, 2 * j + bool(data.mono[j] & selected)))
+    return count, edges
 
 
 def main() -> None:
@@ -90,15 +88,16 @@ def main() -> None:
     print(f"{len(data.vertices)} active-scaffold candidates; {len(edges)} attainable role edges")
     if argv[1:] == ["--discover"]:
         table = solve(data, edges, (), allowed)
-        if table is not None:
-            print("".join(str(c) for c in table))
-        else:
-            adaptive(data, allowed)
+        print("".join(str(c) for c in table) if table is not None else "No common role table")
         return
-    require(argv[1:] in ([], ["--mutate"]), "unknown arguments")
+    require(argv[1:] in ([], ["--mutate"], ["--exhaust"]), "unknown arguments")
+    if argv[1:] == ["--exhaust"]:
+        count, direct = exhaustive(data)
+        require(direct == edges, "witness projection disagrees with exhaustive subsets")
+        print(f"All {count} admissible subsets recomputed")
     table = [int(c) for c in Path(__file__).with_name("hull_table.txt").read_text(encoding="utf-8").strip()]
     require(len(table) == len(allowed), "wrong table length")
-    if argv[1:]:
+    if argv[1:] == ["--mutate"]:
         i, j = next((i, j) for i, j in sorted(edges) if len(allowed[i]) > 1 and table[j] in allowed[i])
         table[i] = table[j]
     require(all(c in allowed[i] for i, c in enumerate(table)), "bad pessimistic palette")
