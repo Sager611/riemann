@@ -1,5 +1,13 @@
 # Literature — 2026-12-10
 
+## Coupled pairs and cuts (15:44 UTC)
+
+No applicable bound or exact assignment found for free antipodal centres with five/fold cuts at `433/625`.
+
+- [Evidence API](https://paperclip.gxl.ai/evidence-api), joint pair/multiway threshold claim: HTTP 200, 220 neutral, zero supporting/refuting. Rechecked the six arXiv listings linked below (21/115/234 math.MG, 96/606/1547 math.CO titles). [Tolmachev](https://arxiv.org/abs/2611.16775) gives global `b(7)≤45`; [six-ball obstruction](https://arxiv.org/abs/2611.08198) concerns equal balls in ℝ⁵. Neither addresses this threshold.
+- [Requested Zenodo query](https://zenodo.org/api/records?q=Borsuk&sort=newest&size=50) returned HTTP 400; [page 1](https://zenodo.org/api/records?q=Borsuk&sort=mostrecent&size=25&page=1) and [page 2](https://zenodo.org/api/records?q=Borsuk&sort=mostrecent&size=25&page=2) screened 50 titles. The two Dec 10 [projected-ball](https://zenodo.org/records/25038341) and [finite-homogeneous-space](https://zenodo.org/records/25030357) records study Gromov–Hausdorff distance, not cap-centre couplings. [ProofAtlas](https://www.proofatlas.ai/collaboration/borsuk-problem-r4/) concerns ℝ⁴.
+- Targeted web searches for spherical diameter bounds, antipodal Boolean centres, simplex face witnesses and Gram inequalities found [anti-self-polar polytopes](https://arxiv.org/abs/2301.13076) as related work, not a decision of this system.
+
 ## Separation follow-up (13:29 UTC)
 
 No prior or stronger decision found for mixed cap-cut separation or the S⁵ seven-part diameter 23/25 threshold.

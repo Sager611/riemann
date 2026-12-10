@@ -83,7 +83,8 @@ def _enumerate(n: int, *, mutate: bool) -> Fraction:
             )
         corner[a == n + 1][b == n] += (hi - lo) * (he - le) * count
         mass += (hi - lo) * (he - le) * count
-    stdout.write(f"n={n}: mass contributions {corner}\n")
+    u, v = case.width - (2 * n + 1), case.width - 2 * n
+    require(condition=corner == [[8 * n**2 + 16, (4 * n + 8) * v], [8 * u, 8 * u * v]])
     return Fraction(mass, 36 * case.width**2)
 
 
@@ -92,6 +93,9 @@ def main() -> None:
     for n in (1, 8, 32):
         volume = _enumerate(n, mutate="--mutate" in argv)
         stdout.write(f"m={2*n+1}: mu={volume} (~{float(volume):.12f})\n")
+    delta = Fraction(1, 240000)
+    limit = (4 - 7 * delta + 4 * delta**2) / 18
+    stdout.write(f"limit: mu={limit} (~{float(limit):.12f})\n")
 
 
 if __name__ == "__main__":
