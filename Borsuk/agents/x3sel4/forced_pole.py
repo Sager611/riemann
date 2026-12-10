@@ -10,6 +10,7 @@ from pysat.solvers import Glucose4
 
 from gap_caps import ALL, CAPS, FALLBACK, excludes, verify
 from mixed_check import Edge
+from strong_turn_check import verify as verify_turn
 
 type Bearing = tuple[int, int]  # real variable index and fixed degree shift
 type Bound = tuple[int, int, int]  # x_i - x_j <= k, integer degrees
@@ -195,23 +196,14 @@ def _build(*, mutate: bool) -> tuple[Problem, dict[Edge, int]]:
         if all(e in ids for e in tri):
             q.add(*(-ids[e] for e in tri))
     dirs = tuple(q.fresh() for _ in BEARINGS)
-    incident: list[list[tuple[int, int]]] = [[] for _ in BEARINGS]
     for e,lit in ids.items():
-        small = q.angle(e,90)
-        for k in e:
-            incident[k].append((lit,small))
-    for e,lit in ids.items():
-        i,j = e
-        u,v = _away(e, dirs)
-        if j//3 == 2:  # only the hard-hard pair may have a near edge
+        u,v = _away(e,dirs)
+        if e[1]//3 == 2:  # only the hard-hard pair may have a near edge
             q.add(-lit,-q.angle(e,60))
-        q.add(-lit,-q.angle(e,120),u,v)
-        q.add(-lit,-q.angle(e,95),u)
-        q.add(-lit,-q.angle(e,95),v)
+        q.add(-lit,-q.angle(e,122),u,v)
         turn = q.angle(e,97)
-        for target,sign in ((j,u),(i,v)):
-            for other,angle in incident[target]:
-                q.add(-lit,-turn,-other,-angle,sign)
+        q.add(-lit,-turn,u)
+        q.add(-lit,-turn,v)
     _gaps(q,ids)
     return q,ids
 
@@ -259,6 +251,7 @@ def _gap_cut(q: Problem, ids: dict[Edge,int], minima: tuple[int,...]) -> None:
 
 def _run(*, mutate: bool, cnf: Path | None) -> None:
     verify()
+    verify_turn()
     q,ids = _build(mutate=mutate)
     with Glucose4(bootstrap_with=q.cnf) as sat:
         for step in range(CUT_LIMIT):
