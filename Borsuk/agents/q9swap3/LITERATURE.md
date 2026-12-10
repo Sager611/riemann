@@ -27,3 +27,9 @@ No result found deciding the common-pair exterior swap and unrestricted retained
 
 - Evidence API first: 60 neutral, no support/refutation for the guarded anchored nine-colour extension. Both arXiv new/December/November scans repeated with the counts above; no relevant new claim. Targeted web search again found the general 86- and 89-part bounds only; ProofAtlas concerns ℝ⁴.
 - Zenodo newest API again returned 400. Indexed fallback found the ℝ⁴ and random spherical graph records above and a [Boolean 12-cube cover](https://zenodo.org/records/24871422), not Euclidean anchored lists. Newest-list coverage incomplete. No applicable advance found.
+
+## General retained hull — 2026-12-10 14:59 UTC
+
+- Evidence API first: 94 neutral, no support/refutation for the uniform anchored common-pair extension. Both arXiv new/December/November lists checked again; December math.MG returned 80 abstracts on this fetch, the other counts were unchanged. Shadow boundaries, contact-point partition bounds, and the Brass diameter-graph result do not decide it.
+- [Zenodo newest](https://zenodo.org/api/records?q=Borsuk&sort=newest&size=50) returned 400. Indexed fallback checked [disjoint critical sets in dimension 4556](https://zenodo.org/records/24776542) and [partial near-Jung covers](https://zenodo.org/records/24766483); neither concerns anchored full lists. Newest-list coverage incomplete.
+- [ProofAtlas](https://www.proofatlas.ai/collaboration/borsuk-problem-r4/) addresses ℝ⁴. Targeted search found no joint-choice lemma or matching obstruction; [86-part general upper bound](https://hexagonmath.org/2612.00805v1) remains distinct.

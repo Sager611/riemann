@@ -1,0 +1,10 @@
+# Minimal failed extensions
+
+| Rule | Placement / lists | Obstruction and repair |
+|---|---|---|
+| One complete order tile, A=(3,A,4), B=(3,4,B), C empty | [Exact coordinates](REVIEW_REQUEST.md#2-one-geometric-tile-needs-arbitrarily-many-points), diameter 1, any fixed r in [773/2500,226000/679999], 2m+2 patches + 3 contacts, all lists full. | Odd equality and even implication rungs join two guard edges. Every deletion repairs the same tile (delete rung j: both starts at t_j; delete guard: both starts 0 or >t_m). Aligning the two reserve permutations repairs **full** adaptive selection. |
+| Bound all-order cores using only a strict bearing floor and triangle-freeness | [Regular angular grid](REVIEW_REQUEST.md#3-all-order-obstruction-in-the-angular-relaxation), 48q points; no Euclidean realization or physical lists asserted. | All tiles fail, every subset of size ≤q passes. Any inclusion-minimal blocker exceeds q. No fixed bound in this relaxation. |
+
+**Exact replays.** From repo root, `python -B -O Borsuk/agents/x3sel9/ordered_phase.py --grid` tests 8, 36, 132 essential physical patch vertices, every deletion in the failing tile, 28/36 passing two-owner tiles at each size, plus 384 abstract vertices (0/6 order orbits). Small physical case cross-checked against direct phase events. `python -B -O Borsuk/agents/x3sel9/ladder_geometry.py` (requires `python-flint`) independently encloses every distance and checks owners, radius and full actual lists at both band endpoints and r=3249/10000; the unit contact equality follows analytically. Both scripts' `--mutate` cases reject (lost rung / wrong distance graph).
+
+**Cube lift decision (numerical only).** `cube_pilot.py` tries the two reviewed eight-point templates with a single least-squares start per shape in each of [0.3092,0.322], [0.322,0.329], [0.329,0.3323]. Min signed residuals respectively near (−.058, −.018, −.019) for (0,4,4), (−.054, −.041, −.053) for (2,2,4). No feasible output or exact exclusion. This pilot cannot certify the absence of an all-adaptive geometric failure and does not rule out any part of the remaining cube-lift band.
