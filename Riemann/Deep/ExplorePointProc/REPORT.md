@@ -1,6 +1,6 @@
 IDEA: point-process realizability (a hard-core set of density 1 must have many nearest- and next-nearest-neighbour pairs) augments Lamzouri's small-gap criterion past its certified 0.775 floor: certified D(λ) > 0 for every λ ≥ 0.768, unconditionally (was 0.7851) (node N8)
 
-# explore40: point-process statistics → N8 (Orca exploration, 12 Nov 2026, 09:54–11:23 UTC)
+# analysis: point-process statistics → N8
 
 Derivation: [DERIVATION.md](DERIVATION.md). Code: [code/](code/). Certificates: [certs/](certs/). Logs: [logs/](logs/).
 
@@ -8,7 +8,7 @@ Derivation: [DERIVATION.md](DERIVATION.md). Code: [code/](code/). Certificates: 
 | bridge | tool | measurement | verdict |
 |---|---|---|---|
 | N8: ∫_1^b F, multiplicities (RH) | Yamada Var N_L ≥ θ(1−θ) | the [−1, 1] part of F alone gives Var ≥ A(L) = Cin(2πL)/π² > θ(1−θ) for every L > 1 | vacuous (§3a) |
-| N8: small gaps, unconditional (Lamzouri Thm Main2, record 0.7851, certified floor 0.775) | realizability of the pair measure of a hard-core set (triangle/hypermetric, exact 1D local realizability, consecutive-gap ground state) | explore34's dual pseudo-lattices violate μ(2λ) ≥ 2μ(λ) − 1 by 0.15 | chosen |
+| N8: small gaps, unconditional (Lamzouri Thm Main2, record 0.7851, certified floor 0.775) | realizability of the pair measure of a hard-core set (triangle/hypermetric, exact 1D local realizability, consecutive-gap ground state) | analysis's dual pseudo-lattices violate μ(2λ) ≥ 2μ(λ) − 1 by 0.15 | chosen |
 | N1 (Weil as structure-factor positivity), N13 | – | Weil positivity is a test-function statement on f^·conj(f^), no point set to realize | not chosen |
 Tool: in physics, a candidate pair correlation is realizable only if it is the pair statistic of an actual point process
 (Yamada; Costin–Lebowitz; Kuna–Lebowitz–Speer); for a 1D hard-core gas the pair statistic is built from consecutive gaps (Tonks).
@@ -22,14 +22,14 @@ density 1. His step (iii) bounds its off-diagonal pair sum by 0 (f^ ≤ 0 beyond
   gap pairs of Z_0 (pairs three or more apart are ≥ 3λ ≥ U apart, where f^ ≤ 0; A telescopes; the β-term is the mean-gap-1 constraint).
 - Corollary (§5). D(λ) > 0 for every λ ≥ 0.768, unconditionally: certificate with f = degree-42 polynomial × Gaussian (22 rational
   Hermite coefficients), U = 3λ, A on 78 nodes; margin J − f^(0) − 2c = +0.0014626 (λ = 0.768), +0.0051 (0.77), +0.0137 (0.775).
-- Barrier crossed: explore34 proved Thm Main2 cannot give any λ ≤ 0.775; Theorem 1 gives 0.775 with margin 0.0137 and 0.768.
+- Barrier crossed: analysis proved Thm Main2 cannot give any λ ≤ 0.775; Theorem 1 gives 0.775 with margin 0.0137 and 0.768.
 - Proposition Y (§1). Under RH, every single-window Yamada inequality is implied by Montgomery's theorem (A(L) > θ(1−θ) for L > 1).
-- Proposition R (§2). explore34's certified duals (λ = 0.76–0.775, θ = 4/7) are not pair measures of any simple point process.
+- Proposition R (§2). analysis's certified duals (λ = 0.76–0.775, θ = 4/7) are not pair measures of any simple point process.
 
 ## 3. Tests
 a) Smallest case, Yamada (logs/yamada_margins.log): θ(1−θ) − A(L) = −0.247, −0.067, −0.031, −0.035, −0.098, −0.316 at L = 1, 1.25,
    1.4, 1.5, 1.7, 2; closest approach L ≈ 1.4. GUE Var(1.5) = 0.388 vs 0.25: zeros are far from integer-rigid at the pair level.
-b) Smallest realizability case, the triangle μ(2λ) ≥ 2μ(λ) − 1 on explore34's duals (logs/triangle_explore34_duals.log):
+b) Smallest realizability case, the triangle μ(2λ) ≥ 2μ(λ) − 1 on analysis's duals (logs/triangle_explore34_duals.log):
    λ = 0.775: μ(λ) = 0.757, μ(2λ) = 0.367, violation +0.147; 0.77: +0.156; 0.76: +0.165; the θ = 1 (RH) duals satisfy it (−0.20, −0.22).
 c) Float dual floors with realizability rows (dual_real.py, dual_pattern.py; θ = 4/7, crossings of t* = 0):
 | support X | plain | + triangle, packing | exact range-R realizability, R = 20 (range 2.14) | R = 30 (range 3.2) |
@@ -40,21 +40,21 @@ c) Float dual floors with realizability rows (dual_real.py, dual_pattern.py; θ 
    The realizable optimum at λ = 0.75 is a run process: gaps λ (70.7%), 2λ, 1.61, 1.71; two consecutive λ-gaps 42.8%; long gaps isolated.
 d) Continuum primal (primal_2gap.py, float): Theorem 1's LP threshold ≈ 0.7678 (D = 20–40, converged; margins +0.0134 at 0.775,
    +0.030 at 0.7851), the same code's plain LP ≈ 0.786 (D = 20); with U < 2λ (nearest neighbours only) no gain. Under RH (θ = 1)
-   no gain either: 0.6042 vs plain 0.6046 (D = 20, logs/primal_theta1.log; β = 0), as explore34's θ = 1 duals are triangle-feasible.
+   no gain either: 0.6042 vs plain 0.6046 (D = 20, logs/primal_theta1.log; β = 0), as analysis's θ = 1 duals are triangle-feasible.
 e) Certificates (cert_aug.py, exact Sturm + Arb; xcheck_aug.py, mpmath quadrature + direct Fourier transform + 10⁶ random points):
    all PASS, table in DERIVATION §5. Rerun: `cd code && EPS=1/1000 uv run --no-project --with numpy --with python-flint python3
-   cert_aug.py ../certs/cert768.json 5` (6 s, 41 MB; c_cert = −0.3478616532); `EPS=1/1000 uv run --no-project --with numpy --with mpmath
-   python3 xcheck_aug.py ../certs/cert768.json -0.3478616532` (45 s, 23 MB).
+   cert_aug.py [local file] 5` (6 s, ; c_cert = −0.3478616532); `EPS=1/1000 uv run --no-project --with numpy --with mpmath
+   python3 xcheck_aug.py [local file] -0.3478616532` (45 s, ).
 f) At scale, real zeros (22,462 zeros, 100 < t < 2·10⁴, zeros_check.py): D(0.768) = 0.302; with the λ = 0.768 certificate's f the full
    pair sum (1/N)Σ f^ = 0.366 ≥ J = 0.307 (Montgomery-type input holds), above the hard-core ceiling f^(0) + 2c = 0.305: the zeros
    escape the contradiction exactly by having small gaps. Their Z_0 has density 0.439 (energy −0.242 per point vs c = −0.348).
 
 ## 4. Adversarial
 - Realizability holds for every simple point set; Theorem 1 is a statement about test functions plus Lamzouri's ζ-specific input
-  (Conrey's density). Its conclusion is true for the sine process (D(0.768) ≈ 0.32, explore34's HKPV table), Poisson (1 − e^{−0.768} =
-  0.536), ζ data (0.302) and Davenport–Heilbronn's on-line zeros (≈ 0.21; explore34: 0.199 at 0.76, 0.219 at 0.7851). It sees
+  (Conrey's density). Its conclusion is true for the sine process (D(0.768) ≈ 0.32, analysis's HKPV table), Poisson (1 − e^{−0.768} =
+  0.536), ζ data (0.302) and Davenport–Heilbronn's on-line zeros (≈ 0.21; analysis: 0.199 at 0.76, 0.219 at 0.7851). It sees
   ordinates only (an off-line pair keeps its ordinates). It does not separate ζ from DH, GUE or Poisson: no RH information.
-- What it does separate: the AH-like pseudo-lattices that cap pair-only LPs (explore34) from genuine point processes. Genuine processes
+- What it does separate: the AH-like pseudo-lattices that cap pair-only LPs (analysis) from genuine point processes. Genuine processes
   still cap it: the 7/11-discrete sine DPP has every pair input and no gap below 7/11, so no realizability argument goes below 0.636.
 
 ## 5. Novelty
@@ -88,16 +88,16 @@ its 6-decimal rounding, which read as below R1); the three certificates were rer
 - Float floors (§3c, d) are not barriers. The 3-gap version (U ≤ 4λ) was not run (memory); the lattice suggests ≈ 0.764.
 
 ## 8. Process
-One process at a time, single-threaded; LP self-abort at 285 MB (ru_maxrss) plus memcap 290. Peaks: lattice LPs 92–213 MB, continuum
-LPs 96–239 MB, checkers 21–47 MB. One LP (dg = 1/200) self-aborted at 285 MB; one (k0 = 20) hit the 900 s alarm. Downloads deleted.
+One process at a time, single-threaded; LP self-abort at [measurement omitted] () plus resource wrapper 290. Peaks: lattice LPs 92–, continuum
+LPs 96–, checkers 21–. One LP (dg = 1/200) self-aborted at [measurement omitted]; one (k0 = 20) hit the 900 s alarm. Downloads deleted.
 
 ## Suggested NOGO line
-- explore40 (Orca, exploration: point-process statistics — Yamada/realizability, hyperuniformity, Palm/hard-core → N8) IDEA: single-window Yamada is vacuous under Montgomery (A(L) = Cin(2πL)/π² > θ(1−θ) for all L > 1: nothing for ∫_1^b F or multiplicities), but explore34's small-gap duals are not point processes (μ(2λ) ≥ 2μ(λ) − 1 fails by 0.15); summing a consecutive-gap inequality over Z_0 (gaps > λ, density 1) augments Lamzouri's Thm Main2 past its certified 0.775 floor: certified D(λ) > 0 for λ ≥ 0.768 (was 0.7851; float floors 0.7678 two-gap, ≈ 0.764 lattice range 3.2; 7/11 the DPP limit; inert at θ = 1); RH-blind [ExplorePointProc](Riemann/Deep/ExplorePointProc/REPORT.md)
+- analysis IDEA: single-window Yamada is vacuous under Montgomery (A(L) = Cin(2πL)/π² > θ(1−θ) for all L > 1: nothing for ∫_1^b F or multiplicities), but analysis's small-gap duals are not point processes (μ(2λ) ≥ 2μ(λ) − 1 fails by 0.15); summing a consecutive-gap inequality over Z_0 (gaps > λ, density 1) augments Lamzouri's Thm Main2 past its certified 0.775 floor: certified D(λ) > 0 for λ ≥ 0.768 (was 0.7851; float floors 0.7678 two-gap, ≈ 0.764 lattice range 3.2; 7/11 the DPP limit; inert at θ = 1); RH-blind [ExplorePointProc](Riemann/Deep/ExplorePointProc/REPORT.md)
 
 RH relevance: N8 (unconditional small gaps: record λ ≥ 0.768 and a tool that crosses the pair-only LP floor); no RH information.
 
 ## Files
-code/: margins.py (Yamada vs A(L)), yam_dual34.py and tri_check.py (Yamada and triangle on explore34 duals), dual_real.py (triangle/packing
+code/: margins.py (Yamada vs A(L)), yam_dual34.py and tri_check.py (Yamada and triangle on analysis duals), dual_real.py (triangle/packing
 rows), dual_pattern.py (exact range-R realizability), pstruct.py (realizable optimum structure), primal_2gap.py and verify_2gap.py
 (continuum LP), lp_cert.py (LP with margins → rational certificate), cert_aug.py (checker), xcheck_aug.py (independent check), proots.py,
 zeros_check.py. certs/: cert768.json, cert770.json, cert775.json. logs/: cert_check_*.log, xcheck_768.log, yamada_margins.log,

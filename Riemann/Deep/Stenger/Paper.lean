@@ -9,7 +9,7 @@ Chain:
 * Lemma 2.6(i): `G`, `ζ` have the same zeros in `D` (correct; `(1-2^{1-z})Γ(z)` is zero-free there).
 * Lemma 2.9/2.10: with `κ(σ,x) = e^{σx}/(1+exp eˣ) > 0`,
   `∂_σ^{2m} G(σ) = ∫ x^{2m} κ > 0` on (0,1) and `∂_σ^{2m+1} G(σ) = -∫₀^∞ x^{2m+1} Δ < 0` on (0,1/2].
-  **Correct** (mpmath: `.scratch/stenger/num.py`). Only (i) is used in §4: `EvenPos`.
+  **Correct** (mpmath: `[local file]`). Only (i) is used in §4: `EvenPos`.
 * §4, Lemmas 4.2/4.3 (the step, `StepHalf`): if `G(σ ± iτ)` vanish with multiplicity `ν+1`, "then `G`
   vanishes on `ℓ[ξ, ξ̄]` with total multiplicity `2ν+2`. Equivalently, `G^{(2ν+2)}(σ)` vanishes with
   multiplicity one, which is not allowed by Lemma 2.10." This is a complex Rolle theorem; it is false

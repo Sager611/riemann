@@ -1,4 +1,4 @@
-# t5_prec.py (explore48): precision regression test after the radius checks (y = 40 at t = 176 must give |beta| tiny).
+# t5_prec.py (analysis): precision regression test after the radius checks (y = 40 at t = 176 must give |beta| tiny).
 import sys, math, time
 sys.path.insert(0, '.')
 from epstein_cs import F_line, Estar, Kscaled

@@ -1,5 +1,5 @@
-# ew_adv.py (explore67): adversarial check of odd-sector interlacing E1odd <= E2ev (and parity alternation) for the Weil-type forms of
-# zeta, L(s, chi_5) and Davenport-Heilbronn (explore19's wmat.py: gamma factor, conductor 5, atoms; DH and chi5 have no pole and signed
+# ew_adv.py (analysis): adversarial check of odd-sector interlacing E1odd <= E2ev (and parity alternation) for the Weil-type forms of
+# zeta, L(s, chi_5) and Davenport-Heilbronn (analysis's wmat.py: gamma factor, conductor 5, atoms; DH and chi5 have no pole and signed
 # prime weights, so no Markov part). Galerkin, floating point at working precision (orientation only). Usage: ew_adv.py N kind c1 c2 ...
 import sys, os, json, time
 from flint import arb, acb, arb_mat, acb_mat, ctx, fmpq

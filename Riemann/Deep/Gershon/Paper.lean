@@ -13,7 +13,7 @@ says, after Thm 1.1, that log-concavity does not imply Laguerre–Pólya, cf. `R
   `S = Σ_s C_s` computed at n = 30 and transferred to every n ≥ 100 by **Lemma 11.6**:
   `|C_s(n) - C_s^∞| ≤ K_s δⁿ`, `Σ K_s < 2`, `δ = 0.452`, where `C_s(n) = n² |log Θ_s(n)|`.
 
-Failing step: Lemma 11.6 is false. Arb (`.scratch/gershon/arb_c1.py`) encloses
+Failing step: Lemma 11.6 is false. Arb (`[local file]`) encloses
 `C_1(50) - C_1(30) = 0.0331832194541477343… ± 7e-23`, while Lemma 11.6 allows `≤ 2(δ³⁰+δ⁵⁰) ≈ 9e-11`
 (`lemma116_false`). Its proof is also void: it expands the Taylor coefficients of the ENTIRE
 `g(z) = Σ γ_k z^k` as `γ_m = R₁ρ₁^m + R₂ρ₂^m + O(δ₃^m ρ₁^m)` (that is the expansion of `1/g`);
@@ -80,7 +80,7 @@ noncomputable def C1 (γ : ℕ → ℝ) (n : ℕ) : ℝ := (n : ℝ) ^ 2 * |Real
 /-- Lemma 11.6 at `s = 1`: `|C_1(n) - C_1^∞| ≤ K_1 δⁿ` for all `n` (paper: `K_1 ≤ Σ K_s < 2`). -/
 def Lemma116 (γ : ℕ → ℝ) (Cinf K δ : ℝ) : Prop := ∀ n : ℕ, |C1 γ n - Cinf| ≤ K * δ ^ n
 
-/-- Arb certificate (`.scratch/gershon/arb_c1.py`, 400 bits, rigorous tails):
+/-- Arb certificate (`[local file]`, 400 bits, rigorous tails):
 `C_1(50) - C_1(30) ∈ 0.0331832194541477343 ± 7e-23`. Numerical fact; cited, not an axiom. -/
 def Witness : Prop := 3 / 100 < C1 gam 50 - C1 gam 30
 

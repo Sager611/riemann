@@ -2,7 +2,7 @@ total 3632
 drwxr-xr-x.  7 ec2-user ec2-user  16384 Dec  2 20:20 .
 drwxrwxr-x. 17 ec2-user ec2-user  16384 Dec  3 00:43 ..
 -rw-r--r--.  1 ec2-user ec2-user    427 Dec  2 20:20 .gitignore
--rw-r--r--.  1 ec2-user ec2-user   1786 Dec  2 09:44 BRIEF.md
+-rw-r--r--.  1 ec2-user ec2-user   1786 Dec  2 09:44 [local file]
 celldiam
 celldiam_linux
 134

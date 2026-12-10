@@ -1,4 +1,4 @@
-# Lemma X is false: an exact finite crux set on which TRI2 (Theorem R) fails (agent open3, 2026-12-02)
+# Lemma X is false: an exact finite crux set on which TRI2 (Theorem R) fails (agent a research track, 2026-12-02)
 
 Status: **CERTIFIED** (exact ℚ(√3) coordinates, exact checks: exact_cex.py, 84 s, log exact_cex.log); cross-checked by crux's
 own float test crux_geo.tri2_ok (also: fails) and by tri2_exact.py (interval margins ≥ 1.249°). Fresh reviewer (review_1.md):

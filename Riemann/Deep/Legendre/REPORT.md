@@ -11,7 +11,7 @@ Read from the v2 TeX e-print (27 Sep 2026). v1 (16 Sep) has the same skeleton, a
 5. *Lower.* |R| = a^{e−k}∏|H'(t_i)|/V_A. (1−x²)P_n'² + n(n+1)P_n² increases on [0,1), so |H'(t_i)| > 2^{v₂(n!)}γ_n with γ_n > √m. Chebyshev + Hadamard give V_A ≤ k^k/2^{2(k−1)²} for ANY k points of [0,1]: no spreading or interlacing is assumed. With step 1: log𝓡/k > m log 4 − log(4(m+1)²/√m).
 6. *Close.* 4 > 3 gives a contradiction for n ≥ 256. n ≤ 121: Cullinan–Hajir Thm 1.9(b). 122–255: their Cor 3.4(b), or the paper's 15-row table.
 
-**Exact checks (PARI/GP, peak 81 MB, all pass).**
+**Exact checks (PARI/GP, peak [measurement omitted], all pass).**
 - (3.4) and (3.6) as polynomial identities, n ≤ 40.
 - Lemma 3.3 per root, over every Q_p-irreducible factor, all odd p ≤ 2n−1, n ≤ 70: 6023 factors, 0 violations, 776 equalities (the cap is sharp). Lemma 3.6 for n ≤ 90, all p ∈ (m, 2n): 0 violations. Lemma 3.7 for n ∈ [64, 4000].
 - Lemma 2.1 and Wahab's polygon (vertices and hull), n ≤ 300. Q₂-factors: even, one per digit, v₂(f(1)) = deg f − 1, and v₂(R) ≤ e(2k−s₂(k)) for all 387 splits, n ≤ 110.
@@ -19,7 +19,7 @@ Read from the v2 TeX e-print (27 Sep 2026). v1 (16 Sep) has the same skeleton, a
 - (4.4) and D_n < 3^{m+q} for n ∈ [64, 5000]; (6.1) for m ∈ [128, 2·10⁵]; the set 𝒮 and all 15 table rows reproduced.
 - Hypothetical factor degrees: for every admissible k (digit subsets, k ≤ m/2) and 64 ≤ n ≤ 1200, the sharper bound (5.10) beats the exact log D_n (least margin 5.0, at n = 86, k = 8). The method alone covers n ≥ 64.
 - Citations say what is used (Cullinan–Hajir, Indag. Math. 25 (2014)). Independently, PARI's polisirreducible confirms P_n and P_n/x irreducible for n ≤ 255.
-- The scouts' "duplicate lemma header" is in neither v1 nor v2.
+- The review' "duplicate lemma header" is in neither v1 nor v2.
 
 **Premises taken as given:** Wahab's polygon for n > 300 (Duke 1952, re-derived by Cullinan–Hajir), Hanson's lcm(1..N) < 3^N, Cullinan–Hajir's Magma Galois computation (re-confirmed here for n ≤ 255).
 **Status:** not our result, so no DISCOVERIES or REFUTATIONS entry. Unrefereed (math.GM). A proof of an 1890 conjecture needs expert review; a Lean port is feasible but heavy (needs p-adic Newton polygons and Wahab).

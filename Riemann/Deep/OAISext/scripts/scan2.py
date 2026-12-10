@@ -1,7 +1,8 @@
 
+from pathlib import Path as _paths_Path
 import json,re,os
 from collections import Counter
-ROOT='/Users/adriansager/playground/riemann'
+ROOT=(str(_paths_Path(__file__).resolve().parents[4]))
 d=json.load(open(ROOT+'/.scratch/oaisext/closure.json'))
 down=sorted(d['down'])
 def p(m): return os.path.join(ROOT,*m.split('.'))+'.lean'

@@ -6,8 +6,8 @@ H a graph on {0, …, N−1}, d ≥ 1. A *realisation* is any map x : V → ℝ^
 equations are affine in G, so G = G(φ) = G₀ + Σ φ_t G_t (exact rref). For symmetric T, antisymmetric A, PSD Z_f, λ_f ≥ 0:
 σ_T = tr(TGTG) − tr(TG)²/d ≥ 0, α_A = −tr(AGAG) ≥ 0, (1 − D_f)(λ_f + ⟨Z_f, G⟩) ≥ 0 on realisations. A certificate is such
 data with Φ := Σ σ + Σ α + Σ_f (…) = φ̃ᵀMφ̃ and −M − κE₀₀ ⪰ 0, κ > 0 (exact LDLᵀ) — then no realisation exists.
-Pipeline: code/sos_dual.py (Clarabel, ≤ ~170 Gram entries) or code/sos_dual_scs.py (SCS, memory-lean: 0.27 GB for P₁₇
-instead of 7 GB) → code/sos_round.py (exact rounding, exact check) → code/sos_verify.py (independent exact verifier;
+Pipeline: code/sos_dual.py (Clarabel, ≤ ~170 Gram entries) or code/sos_dual_scs.py (SCS, memory-lean:  for P₁₇
+instead of ) → code/sos_round.py (exact rounding, exact check) → code/sos_verify.py (independent exact verifier;
 identical to the reviewed code/p17_verify.py except that the graph is read from the certificate's edge list).
 Graph specs: code/graphspec.py ('circ:N:S', 'g6:…', 'json:PATH:LINE').
 
@@ -21,7 +21,7 @@ Graph specs: code/graphspec.py ('circ:N:S', 'g6:…', 'json:PATH:LINE').
 Graphs: out/r44_16.jsonl (both (4,4,16)-graphs; source McKay's Ramsey data r44_16.g6). Relaxation feasible (no
 certificate possible) for: P₁₇ in ℝ⁵, K₅ in ℝ⁴, C₅/C₇ star polygons in ℝ², Cay(ℤ₇, ±{1,2}) in ℝ³, Cay(ℤ₉, ±{1,2,4}) in ℝ³.
 
-## Theorem Γ (PROVED, computer-assisted; fresh reviewer 8fee4aa6 COMPLETE ~08:05 UTC: re-ran all three verifiers, checked graph identities, d = 5 handling and the logic; novelty scout 7d741878: no published result located)
+## Theorem Γ (PROVED, computer-assisted; fresh reviewer 8fee4aa6 COMPLETE ~08:05 UTC: re-ran all three verifiers, checked graph identities, d = 5 handling and the logic; novelty review 7d741878: no published result located)
 Γ₁₉ is not a diameter subgraph in ℝ⁵ (no map ℤ₁₉ → ℝ⁵ with unit edges, non-edges ≤ 1). Γ₁₉ was the unique circulant
 counting candidate in ℝ⁵ inside the Theorem W window and the only graph of the review-0420 deliverable that survived every
 exact screen (notes/H_three_graphs.md). Hence: **no circulant Borsuk counterexample of counting type exists in ℝ⁴ or ℝ⁵**

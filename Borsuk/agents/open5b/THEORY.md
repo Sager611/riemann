@@ -1,4 +1,4 @@
-# Theory (agent open5b): aligned frame for general configurations; equivariant frames of S3×S2-symmetric configurations
+# Theory (agent a research track): aligned frame for general configurations; equivariant frames of S3×S2-symmetric configurations
 
 Labels: **proved** (proof below, fresh reviewer pending), **certified** (exact rational computation with two independent verifiers).
 Setting (as open5, KKM.md): H = {x ∈ ℝ⁵ : Σx = 0} ≅ ℝ⁴; U_t = e_t − 𝟙/5 (regular frame, |U_t|² = 4/5, ⟨U_s, U_t⟩ = −1/5); contacts

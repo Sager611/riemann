@@ -5,4 +5,4 @@ kappa(nu0, 44/5) = [0.0860332471243375914961125311456 +/- 5.48e-33] ; k*(theta_c
 Cor B' range alone at theta_c: kappa((3theta_c-1)/4) - k*(theta_c) = [-0.00124125816249968 +/- 2.03e-18] (<0: True ) -> theta_c is beyond B3Cert's moment edge
 theta_c < 371/750: True ; 371/750 - theta_c = 0.0006466666666666667
         1.24 real         0.68 user         0.11 sys
-memcap: peak 0 MB rc=0
+

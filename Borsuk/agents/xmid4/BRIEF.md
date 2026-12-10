@@ -1,9 +1,0 @@
-# xmid4 — Open4 (n = 4): four contacts on 0.3042 < r < 0.365
-
-Wave 1, 9 Dec 2026. Orca agent (pi, openai/gpt-6.2-sol, thinking max). Rules: Borsuk/agents/COMMON.md (attached; obey it). Write only in Borsuk/agents/xmid4/. Paths below are relative to Borsuk/ unless they start with Borsuk/.
-
-**Obligation.** Open4(365/1000) in Settle4.borsuk4_iff_open_365: m = 4 minimal contacts, r in (0.3042, 0.365); one T < 1 with 5-colourings of all finite admissible X. Proved/certified: r ≥ 0.365 (Theorem B(0.365), agents/t4dep/BAND.md, Lean), r ≥ 0.369 (T4), r ≤ 0.3042 (Theorem L). Degenerate parts (a weight → 0, centre near a facet) reduce to Open3 via SNAP given an Open3 margin 𝒯 (agents/low5/SNAP.md; δ₀ = 0.1359/0.0684/0.0412 for 𝒯 ≤ 0.90/0.95/0.97). SNAP⁺ is conditional and parked (agents/snap7/SNAP7.md §12). Contact-dependent power diagrams fail numerically below ≈ 0.355–0.36.
-**Task.** The non-degenerate part (all barycentric weights ≥ w₀, dist(o, ∂Δ) ≥ δ₀(𝒯)).
-**First (falsify; find the real obstacle).** For the Theorem B(0.365) power-diagram family and the T4 rule, find exact admissible 4-contact sets at r = 0.355 and r = 0.34 on which they fail (exact coordinates and distances), and describe the mechanism (which cells, which far pairs). Check whether all failures lie in the SNAP-reducible region: if so, that is a theorem to prove.
-**Then.** The smallest set-dependent modification fixing the identified failure; before any sweep write the prediction (lowest r reached) and stop trigger in STATUS; certify with existing exact machinery (code/cert4.c, t4dep checkers) only after the rule passes exact adversaries.
-**Deliver.** A certified sub-band adjoining 0.365 with a stated mechanism (Lean pipeline exists), or an exact barrier for a named family plus the residual configuration class. Start: t4dep/BAND.md, crux/T4_note.md, low5/SNAP.md, snap7/SNAP7.md, capture2/CAPTURE2.md, ub38/STATUS.md.

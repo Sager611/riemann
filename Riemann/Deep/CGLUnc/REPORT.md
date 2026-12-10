@@ -1,11 +1,11 @@
 OBSTRUCTION: Chirre–Gonçalves–de Laat's semidefinite gain cannot enter zeta23's unconditional frame: both its inputs hold without RH (F ≥ 0 and F ~ |α| on [−1,1] for complex γ, Baluyot–Goldston–Suriajaya–Turnage-Butterbaugh 2306.04799 Thm 1), but its diagonal step S(K) ≥ K(0)Σm² fails and cannot be repaired in the configuration-wise frame: any CGL-type kernel (band-limited, or CGL's polynomial × Gaussian) with K̂ < 0 beyond |α| = 1 gives an off-line pair at depth y the self-energy 2K(0) + 2K(2iy) → −∞ faster than every bandwidth-one cost, so even one deep pair (or N^θ shallower ones) makes CGL's inequality vacuous (for band-limited K̂ only a zero-density slope > 2 would stop this, known 8/7; for CGL's own Gaussian-type kernels no density slope does, only thin-box hypotheses). BARRIER: the arena's TEN class (every certificate that yields the arena's universal affine-defect estimate — any block size, weights, pressures, floors — on any window cos(√2 s) + Σ_{j≤J}c_j cos(2πjs), J ≤ 96, their mixtures or the best of several) is capped at 153/227 = 0.6740088 (Arb dual), the record's own window at 31/46 = 0.6739130 (float limits 0.67394 and 0.67384), against the record 0.6736393; every bandwidth-one certificate, CGL-type or not, stays ≤ 0.6818287 (Alpöge–Furman's Lean ceiling).
 
-# CGLUnc — report (cglunc, Orca, 12 Nov 2026, 14:12–15:50 UTC)
+# CGLUnc — report (cglunc, analysis, 12 Nov 2026, 14:12–15:50 UTC)
 
 Files: DERIVATION.md (steps D1–D7), PROOF.md (Props U, O, Lemma P, Prop D), code: tenwin.py, periodic.py, necklace.py,
 winopt.py (+winopt.log), dual_build.py, certify_dual.py (+certify_dual_TEN.log), cover.py, verify_cover.py
 (+verify_cover_J16.log, verify_cover_J48.log), coverJ.py, crosscheck*.py, marks.py (+marks_*.log), cover_marks.py; data: dual_TEN.json, cover_*.json, winopt_best.json.
-All runs single-threaded under memcap 290 MB (peaks ≤ 127 MB; cover_marks.py stopped by its 1200 s watchdog, result in D7).
+All runs single-threaded under resource wrapper  (peaks ≤ [measurement omitted]; cover_marks.py stopped by its 1200 s review, result in D7).
 
 ## Answer
 1. zeta23's 2/3 is one inequality: N0s ≥ rank P₁ ≥ 4 tr G̃ − 2N − ‖G̃‖²_F = (2 − R(ψ))N for a Gabor–Gram matrix of Weil's
@@ -80,7 +80,7 @@ K̂ supported in [−1,1]). The extremal configurations are near-integer pattern
 |---|---|---|---|
 | TEN class on the record's window | 31/46 = 0.6739130 (float hull 0.673840) | Arb, one configuration, slack 7.18e−5 | ≤ 2.7e−4 (2.0e−4) |
 | TEN class on the MT window | 0.673522 | float, necklaces S ≤ 12 | none (window change needed) |
-| TEN class (universal affine-defect estimate), windows cos(√2 s) + Σ_{j≤J}c_j cos(2πjs) with J ≤ 96, mixtures, best-of-several (complex coefficients only via Hermitian G, |k|²) | 153/227 = 0.6740088 (float optimum 0.67394–0.67397) | Arb LDLᵀ, 12 configurations, J = 16, 48 here (min pivot 3.85e−4), J = 96 orchestrator rerun (3.8468e−4); one common periodic configuration | ≤ 3.7e−4 (3.0e−4) |
+| TEN class (universal affine-defect estimate), windows cos(√2 s) + Σ_{j≤J}c_j cos(2πjs) with J ≤ 96, mixtures, best-of-several (complex coefficients only via Hermitian G, |k|²) | 153/227 = 0.6740088 (float optimum 0.67394–0.67397) | Arb LDLᵀ, 12 configurations, J = 16, 48 here (min pivot 3.85e−4), J = 96 review rerun (3.8468e−4); one common periodic configuration | ≤ 3.7e−4 (3.0e−4) |
 | (b) CGL-type class | = value of bandwidth-one data alone | Prop O | — |
 | any bandwidth-one certificate for N0s (TEN included) | 0.6818287 + 2.55e−6(|r′(1)| + ∫|r″|) | Alpöge–Furman, Lean PairCeiling (given EnclOK) | ≤ 8.2e−3 |
 | reference, under RH | simple ≥ 0.6792 (CGL) | | |
@@ -107,12 +107,12 @@ lower bound: the inputs were already unconditional in BGSTB.
 
 
 ## 6. Review
-Repairs (orchestrator referee, Prop D/D2: GAP repairable): (1) class = the arena's ActualDefectEstimate for every
+Repairs: (1) class = the arena's ActualDefectEstimate for every
 ZeroConfig (Solution.lean l.16111–16115, l.16204–16224; ZeroConfig fields zeta23 Defs.lean l.120–130), realised by an
 on-line simple ZeroConfig Z_X, O(1) = (n−1)c uniform, limits T → ∞ then δ → 0; (2) tr(MG) > 0 only for the augmented
 normalised Gram G ⪰ 0, G₀₀ = 1, with certified rational λ_i ≥ 0, Σλ_i = 1; (3) one common configuration X̄_B via
 ‖Q_{X̄_B} − Σλ_iQ_{X_i}‖_op ≤ (J+1)C_J log(227B)/(227B) and the PD margin; (4) complex coefficients only via Hermitian G
-and |k|² energies; (5) family narrowed to J ≤ 96 (J = 96 by the orchestrator), uncovered freedoms listed in PROOF.md.
+and |k|² energies; (5) family narrowed to J ≤ 96 (J = 96 by the review), uncovered freedoms listed in PROOF.md.
 - Round 1 (both claims): Claim B (TEN-class dual lemma, Poisson normalisation S⁻², S-procedure, Gram/complex
  coefficients) CORRECT for the stated class (J ≤ 48, admissible c < 1; not unrestricted harmonics). Claim A GAP:
  exponential moments needed for K(2iy); padding block needs ‖E‖²_F = o(N) plus Cauchy–Schwarz; scope.
@@ -123,7 +123,7 @@ and |k|² energies; (5) family narrowed to J ≤ 96 (J = 96 by the orchestrator)
 Not reviewed: AF's ceiling (theirs, Lean modulo EnclOK); the float numbers (window optimum 0.67394–0.67397, one-window
 caps 0.6765/0.6777, hull limit 0.67384) are evidence, not certificates.
 
-## 7. Notes for the orchestrator
+## 7. Notes for the review
 - TREE N8 says the arena bound "beats 0.6735382 for zeros on the line, not for simple zeros on the line": the accepted
  proof establishes (κ − ε)·N(T,2T) ≤ N0simple(T,2T) for ζ as a kernel-checked intermediate (`hs` in
  OpethN.ActualDefect.actual_dyadic, Solution.lean l.16231–16243, via defect_to_dyadic l.16116 with zetaZeroConfig and
@@ -134,6 +134,6 @@ caps 0.6765/0.6777, hull limit 0.67384) are evidence, not certificates.
  pair statistics (≤ 0.6818287). Not a DISCOVERIES candidate by itself (method ceiling); NOGO.
 
 ## Suggested NOGO line
-- cglunc (Orca, N8, 12 Nov 2026): Chirre–Gonçalves–de Laat's semidefinite pair-correlation gain cannot enter zeta23's unconditional frame — F ≥ 0 and F ~ |α| on [−1,1] hold without RH (BGSTB 2306.04799 Thm 1), but every CGL-type kernel (K̂ < 0 beyond |α| = 1, band-limited or polynomial × Gaussian) gives an off-line pair self-energy → −∞, so one deep pair (or N^θ shallower ones) voids the diagonal bound at o(N) bandwidth-one cost (band-limited: only a density slope > 2A would stop it; Gaussian: only exception-free thin boxes); the arena's TEN method (universal affine-defect estimates) is capped at 153/227 = 0.6740088 over all windows cos(√2 s) + Σ_{j≤96}c_j cos(2πjs), mixtures and best-of-several, at 31/46 on the record's window (Arb duals; record 0.6736393), one-window refinements on the record's window ≤ 0.6777 (float) [CGLUnc](Riemann/Deep/CGLUnc/REPORT.md)
+- cglunc: Chirre–Gonçalves–de Laat's semidefinite pair-correlation gain cannot enter zeta23's unconditional frame — F ≥ 0 and F ~ |α| on [−1,1] hold without RH (BGSTB 2306.04799 Thm 1), but every CGL-type kernel (K̂ < 0 beyond |α| = 1, band-limited or polynomial × Gaussian) gives an off-line pair self-energy → −∞, so one deep pair (or N^θ shallower ones) voids the diagonal bound at o(N) bandwidth-one cost (band-limited: only a density slope > 2A would stop it; Gaussian: only exception-free thin boxes); the arena's TEN method (universal affine-defect estimates) is capped at 153/227 = 0.6740088 over all windows cos(√2 s) + Σ_{j≤96}c_j cos(2πjs), mixtures and best-of-several, at 31/46 on the record's window (Arb duals; record 0.6736393), one-window refinements on the record's window ≤ 0.6777 (float) [CGLUnc](Riemann/Deep/CGLUnc/REPORT.md)
 
 RH relevance: N8

@@ -164,7 +164,7 @@ cap(c_P, ρ_P) ∩ cap(v, ρ_P) and cap(c_P′, ρ_P′) ∩ cap(−v, ρ_P′) 
 compactness argument splits K.
 Review (fresh reviewer 04:40): Steps 1, 3, 4, 5 and Corollaries (a), (b) NO GAPS; Step 2 parameter restrictions and KKT cap
 claim repaired as suggested; ρ ≤ 30° claim was false (fixed: ≤ 37.76°); Corollary (c) reworded (ridges).
-Novelty (scout): closest known results are Hadwiger 1945/46 (smooth bodies) and Dekster, "Borsuk's covering for blunt
+Novelty: closest known results are Hadwiger 1945/46 (smooth bodies) and Dekster, "Borsuk's covering for blunt
 bodies", Arch. Math. 1988 (doi 10.1007/BF01194159; statement not accessible) and "belt of regular points" (Geom. Dedicata
 1993). Theorem L is likely a variant of Dekster's blunt-body theorem: do not claim novelty without his text.
 

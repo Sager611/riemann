@@ -10,7 +10,7 @@ Agent mertens78, 2026-11-05 (16:56–18:52 UTC). Files in this folder:
 ## 1. Short answer
 
 1. **Theorem.** For every x ≥ 1, |M(x)| ≤ 1.84·10^6 x^0.9382. The simplest version, with a one-line certificate (Harnack's inequality, no linear programming): |M(x)| ≤ 7.91·10^5 x^0.9409.
-2. **Only input about zeros:** ζ(s) ≠ 0 for Re s > 7/8 (OpenAI 2026, Lean-checked in Riemann/Deep/QRH). Other inputs: Rademacher's explicit convexity bound for |ζ| (Math. Z. 1959), the Herglotz representation of positive harmonic functions on a half-plane, |1/ζ(s)| ≤ ζ(σ)/ζ(2σ) for σ > 1, and Arb.
+2. **Only input about zeros:** ζ(s) ≠ 0 for Re s > 7/8 (external 2026, Lean-checked in Riemann/Deep/QRH). Other inputs: Rademacher's explicit convexity bound for |ζ| (Math. Z. 1959), the Herglotz representation of positive harmonic functions on a half-plane, |1/ζ(s)| ≤ ζ(σ)/ζ(2σ) for σ > 1, and Arb.
 3. **Exponent versus constant.** Exponents from 0.9409 down to 0.8992 are certified; the constant grows from 10^6 to 10^382 (table §2). Harnack certificates alone cannot reach θ = 0.92 (the infimum, PROOF.md Remark after A4); the signed certificates found by linear programming go further.
 4. **Practical range.** Our bound is smaller than Ramaré's 0.013 x/log x only for x ≥ 10^174 (headline row). For all smaller x, Ramaré's bound is stronger. The true size of M(x) is about √x, so the result is a first explicit power saving, not a sharp estimate.
 5. **Novelty.** We found no explicit bound |M(x)| ≤ C x^θ with θ < 1 and explicit C, x₀ (arXiv math.NT listings for Oct and Nov 2026, arXiv keyword search, Zenodo, our own files; §5). The nearest result is Zenodo "Kernel-checked explicit Chebyshev bounds from a zero-free half-plane" (2026-10-19): |ψ(x) − x| ≤ 700 x^{61/64} for x ≥ 2^256. It covers ψ only. Bounding M needs bounds for 1/ζ, which are harder than bounds for ζ′/ζ.
@@ -86,6 +86,6 @@ Verdict: new as an explicit statement. Mathematically it is the explicit version
 - We cite two classical inputs and do not re-prove them. Rademacher's Theorem 4: we checked the transcription in the TeX of arXiv 2101.12263 and with a numerical grid. The Herglotz representation is textbook; it is needed only for signed certificates, and Harnack's case follows from the Poisson formula on discs.
 - We used B = 7/8. Bebel's Lean-checked 0.873382… would lower θ by less than 0.001; not done.
 - No Lean formalization (excluded by the brief).
-- One reviewer pass, run by this agent on the draft of PROOF.md §0–2, returned FLAWED for missing hypotheses only. They were 0 < a < 1 in Lemma B5 and Theorem B6, and σ₁ ≥ 0.89 for the contour shift in B2. All three are now stated; every certificate has 0.09 ≤ a ≤ 0.19 and σ₁ ≥ 0.89. The reviewer found the signed-weight inequalities and the monotonicity argument correct. A formal reviewer verdict for DISCOVERIES is still the orchestrator's step.
+- One reviewer pass, run by this agent on the draft of PROOF.md §0–2, returned FLAWED for missing hypotheses only. They were 0 < a < 1 in Lemma B5 and Theorem B6, and σ₁ ≥ 0.89 for the contour shift in B2. All three are now stated; every certificate has 0.09 ≤ a ≤ 0.19 and σ₁ ≥ 0.89. The reviewer found the signed-weight inequalities and the monotonicity argument correct. A formal reviewer verdict for DISCOVERIES is still the review's step.
 
 RH relevance: N10.

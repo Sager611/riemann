@@ -2,7 +2,7 @@ RECORD: first unconditional bounds polylogarithmic in the conductor for Serre's 
 
 # SerreNum: Serre's open image theorem with polylogarithmic numeric bounds and no GRH (node N11)
 
-Agent serrenum, 2026-11-06, 10:54–12:15 UTC (all compute single-threaded, < 120 MB). Brief: `.scratch/orca/serrenum-brief.md`. Full proof: `DERIVATION.md`.
+Agent serrenum, 2026-11-06, 10:54–12:15 UTC (all compute single-threaded, < [measurement omitted]). Brief: `[local file]`. Full proof: `DERIVATION.md`.
 
 ## Claim
 R := rad(2N_EN_E'), a_p(E) = p + 1 − #E(𝔽_p). Input: ζ_L(s) ≠ 0 for Re s > 31/32 for every number field L.
@@ -72,7 +72,7 @@ audit Riemann/Deep/Hexagon2): the same proof with exponent 1/(1 − B_2) = 7.897
 ```
 cd Riemann/Deep/SerreNum && uv run --no-project --with python-flint --with mpmath --with numpy python3 cert.py > logs/cert_output.txt
 ```
-- Ends with `ALL CERTIFIED (84 s)`; one core, peak RSS 49 MB (logs/cert_time.txt). Seven chains: U36, U48, U128, U192
+- Ends with `ALL CERTIFIED (84 s)`; one core,   (logs/cert_time.txt). Seven chains: U36, U48, U128, U192
   (unconditional) and L48, L128, L192 (Liu's B_2).
 - Imports the Arb kernel code of ../ChebExp/cert.py (unchanged). New code: `lhs_interval_R`, `lhs_tail_R`,
   `algebra_checks` (GL_2(𝔽_2), |GL_2(ℤ/2^k)|, the caps 192/128/48/36, C_ns^+(ℓ) facts by enumeration).

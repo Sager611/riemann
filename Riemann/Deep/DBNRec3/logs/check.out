@@ -10,4 +10,4 @@ row 15: mode retained jet False | M = sum w = AFFINE mass: True | (1-beta)M = re
 row 17: mode retained jet False | M = sum w = AFFINE mass: True | (1-beta)M = retained_main_mass: True | beta 1/512 | M c0 - main_lo = [9.2231440e-30 +/- 3.71e-38] OK
 row 18: mode retained jet False | M = sum w = AFFINE mass: True | (1-beta)M = retained_main_mass: True | beta 1/512 | M c0 - main_lo = [2.3627050e-30 +/- 2.40e-38] OK
 row 19: mode retained jet False | M = sum w = AFFINE mass: True | (1-beta)M = retained_main_mass: True | beta 1/512 | M c0 - main_lo = [3.1211124e-31 +/- 2.45e-39] OK
-memcap: peak 0 MB rc=0
+

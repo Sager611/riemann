@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Refined comparison system of the quasi-RH cubic-theta argument (numerical check).
 
-Sources: OpenAI 30 Sep 2026 (7/8); Liu arXiv 2610.12234; Xu-Sang arXiv 2610.15291 (eq. 27-28);
+Sources: external 30 Sep 2026 (7/8); Liu arXiv 2610.12234; Xu-Sang arXiv 2610.15291 (eq. 27-28);
 Liu arXiv 2610.26835 (Sec. 14, eq. 14.3-14.8; B_flat root of 133488B^4-376596B^3+384534B^2-167541B+26231).
 Exponents are in base Z; rows u have norm U=Z^d, zero class delta=2a-1, prime amplitude x=q/delta.
-Run: python3 refined_system.py   (numpy only, ~20 s, <100 MB)
+Run: python3 refined_system.py   (numpy only, ~20 s, <[measurement omitted])
 """
 import math
 import numpy as np

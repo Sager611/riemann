@@ -1,1 +1,0 @@
-timeout 30000 $PY Borsuk/agents/cex4/cert_check.py Borsuk/agents/cex4/aws/cert_f2s05_097.json 3/8 48/125 > Borsuk/agents/cex4/aws/certcheck_f2s05_097.out 2>&1; rm -f Borsuk/agents/cex4/aws/cert_f2s05_097_check.drat

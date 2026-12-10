@@ -1,4 +1,4 @@
-"""Numerical (exact rational) test of the lemmas of OpenAI's "The crossing number of complete graphs"
+"""Numerical (exact rational) test of the lemmas of external's "The crossing number of complete graphs"
 (Sep 23 2026) on actual drawings of K_n (n = 2s+1): straight-line drawings and 1-bend polyline drawings
 in general position without adjacent-edge crossings (the paper's "normalized" drawings).
  K1 Lemma 2.1 (cycle pairing): J vanishes on cycle space x cycle space

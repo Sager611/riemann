@@ -2,7 +2,7 @@ NO COUNTEREXAMPLE: Jerby's Gram-point repulsion μ > 4 (2406.06548, 2310.14415; 
 
 # ConjFals — falsification of stated conjectures on the RH tree
 
-Orca agent conjfals, 11 Nov 2026, 3 h. Every computation single-threaded, < 300 MB, one at a time.
+Study, 11 Nov 2026, 3 h. Every computation single-threaded, < [measurement omitted], one at a time.
 
 **Harvest** ([HARVEST.md](HARVEST.md)). 98 arXiv API queries → 441 papers 2023–2026; 105 e-prints scanned in TeX for conjecture/question/problem environments and conjecture phrases; Zenodo/HAL queries; one GXL evidence query for the Redheffer item. 12 rows of candidates ranked by chance × RH relevance: 8 finite, numerically testable statements tested below; the rest asymptotic, RH-conditional or with unspecified constants. Two conjectures found already settled by others (Barrett–Jarvis by Cardon 2008; Berndt–Straub's S_{2n} conjecture by 2610.18065).
 

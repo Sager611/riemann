@@ -6,7 +6,7 @@
 * Lean statement (submission 2026-10-31-positive-gap-contact-return, src/Candidate/Main.lean): for q with [NeZero q],
   chi a Dirichlet character mod q and not (chi = 1 and s = 1), 5458637291332547/6250000000000000 < s.re implies
   DirichletCharacter.LFunction chi s != 0 (5458637291332547/6250000000000000 = 0.87338196661320752; axiom list not
-  checked: the scout timed out). The tracker-state scout returned nothing.
+  checked: the review timed out). The tracker-state review returned nothing.
 * Computation (sensitivities of the contact system, reconstructed from Riemann/Deep/Hexagon2): B = (11/3 - l_2)/4, so the
   constant 11/3 is the most sensitive input (dB_2/dC = 0.25: Delta C = -0.001528 reaches B = 0.873, -0.026861 reaches
   13/15); the F_d multiplier -0.0482, the numerator gain -0.00053 and the 61 in delta* -0.000114 are far weaker. The

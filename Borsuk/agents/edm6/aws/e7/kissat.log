@@ -22,7 +22,7 @@ c
 c   aws/e7/kp16_final.cnf
 c
 c parsed 'p cnf 176168 15783129' header
-c closing input after reading 329311081 bytes (314 MB)
+c closing input after reading 329311081 bytes ()
 c finished parsing after 1.25 seconds
 c
 c ---- [ solving ] -----------------------------------------------------------
@@ -1357,14 +1357,14 @@ c stable glue 10  used  432263 clauses  1.83% accumulated 90.24% tier2
 c
 c ---- [ resources ] ---------------------------------------------------------
 c
-c maximum-resident-set-size:        591228928 bytes        564 MB
+c maximum-resident-set-size:        591228928 bytes
 c process-time:                        50m 20s            3020.45 seconds
 c
 c ---- [ shutting down ] -----------------------------------------------------
 c
 c exit 20
 Command exited with non-zero status 20
-	Command being timed: "/home/ec2-user/riemann/Borsuk/.scratch/tools/kissat/build/kissat --no-binary aws/e7/kp16_final.cnf aws/e7/kp16_final.drat"
+	Command being timed: "[local path] --no-binary aws/e7/kp16_final.cnf aws/e7/kp16_final.drat"
 	User time (seconds): 2995.95
 	System time (seconds): 24.50
 	Percent of CPU this job got: 99%
@@ -1373,7 +1373,7 @@ Command exited with non-zero status 20
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 577372
+
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
 	Minor (reclaiming a frame) page faults: 11213754

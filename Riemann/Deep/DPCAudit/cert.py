@@ -1,5 +1,6 @@
 
 # Rigorous Arb check of DPC large-gap margin (TeX 950-966) with OUR coefficients b (from top eigenvector).
+import os as _paths_os
 import sys, time, itertools, math
 import numpy as np
 from flint import arb, arb_mat, ctx
@@ -53,7 +54,7 @@ def chol(A):
             L[j,i]=s/L[i,i]
     return L
 Lv=chol(Av); Lt=chol(At); LviT=Lv.inv().transpose(); LtiT=Lt.inv().transpose()
-Js=np.load('/Users/adriansager/playground/riemann/.scratch/dpcaudit/Jsym_363846723_100000000.npy')
+Js=np.load((_paths_os.environ.get('RIEMANN_PATH_89A349B608', 'input-89a349b608.npy')))
 w,V=np.linalg.eigh(Js); y=V[:,-1]; print("float lam_max=%.15f"%w[-1], "t=%.1f"%(time.time()-t0))
 # b = (Lv^{-T} kron Lt^{-T}) y ; take exact midpoints
 Y=arb_mat(NV,NT)

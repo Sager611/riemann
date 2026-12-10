@@ -12,12 +12,12 @@ RECORD: V*(K₄) ≥ 1.8755015 (was 1.8558404)
 - Rounding (reviewer's gap, now closed): exact fractions for rotations, angles and the volume; outward-rounded
   intervals for geometry, start/end and connectivity; a written worst-case bound for the C core: total error
   ≤ 1.96e-14 against the 5e-10 margin (25,000× room), computed and enforced by verify.py itself.
-- Verified: all 195,220 prisms pass, 90 s, 168 MB, one thread. Controls: 1,497 of 1,500 pushed-out prisms
+- Verified: all 195,220 prisms pass, 90 s, , one thread. Controls: 1,497 of 1,500 pushed-out prisms
   rejected; a duplicated prism rejected; a too-small margin rejected; Monte Carlo of the true motion: 0 escapes.
 - Novelty: arXiv search (Oct 2026) finds nothing newer than 2610.14051 for this problem.
 - Side findings: the published paths are tuned to the pipeline's sampling lattice; their true volumes are
   w5_night2 1.8811, w6_night3 1.8815, w5_night1 1.8782. The record path w6_night3 has slivers on lattice planes.
 - Headroom: ~0.006 left for this path; optimizing a path against an unbiased objective should give more.
 - Assumes only IEEE-754 double arithmetic (numpy, C with -ffp-contract=off) and Python's correct float rounding.
-- Files (6.6 MB): NOTE.md, w5_night2_path.json, certificate_w5_night2.npz, verify.py, verify_core.c, build/.
+- Files (): NOTE.md, w5_night2_path.json, certificate_w5_night2.npz, verify.py, verify_core.c, build/.
 - Check: python3 verify.py w5_night2_path.json certificate_w5_night2.npz

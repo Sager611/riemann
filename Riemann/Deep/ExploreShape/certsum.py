@@ -1,4 +1,4 @@
-"""explore53: summarise a certJ output (ball midpoints -> standardized central moments; relative radii)."""
+"""analysis: summarise a certJ output (ball midpoints -> standardized central moments; relative radii)."""
 import sys, json
 from math import comb
 d = json.load(open(sys.argv[1]))

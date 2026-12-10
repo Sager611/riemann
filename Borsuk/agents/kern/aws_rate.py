@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Per-leaf kernel time on AWS from the partial t4build record (agent kern)."""
+"""Per-leaf kernel time on remote from the partial t4build record (agent kern)."""
+import os as _paths_os
 import os, re, subprocess, sys, statistics
 K = 'Borsuk/agents/kern'
-tmp = 'Borsuk/.scratch/kern/count'
+tmp = (_paths_os.environ.get('RIEMANN_PATH_28C47D6B4F', 'input-28c47d6b4f'))
 os.makedirs(tmp, exist_ok=True)
 L7 = 'Borsuk/agents/lean7/lk/mods'
 subprocess.run(['uv', 'run', '--no-project', 'python', K + '/gen_t4.py', 't4', 'T4', L7 + '/L7T4.lean', 'certData', tmp, '32', '640'], check=True, capture_output=True)

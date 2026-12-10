@@ -1,6 +1,9 @@
 # Cluster-consistent relaxed 5-colouring (as p6_relsat.py) with streamed CNF: colour c is single-cluster (no same-colour
 # pair >= 1-eps) or 'double' on one far region pair (A_j, B_j) (all cross distances > 1+eps; colour-c points inside A_j ∪ B_j,
 # only A_j x B_j pairs exempt).  Also runs the plain encoding on the same sample for comparison.
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import numpy as np, sys, json, subprocess, itertools, os
 sys.path.insert(0, 'Borsuk/code')
 from p6_pd import body, interior
@@ -34,7 +37,7 @@ mA = np.zeros(N, np.int64); mB = np.zeros(N, np.int64)
 for j, (A, B) in enumerate(regs): mA[A] |= 1 << j; mB[B] |= 1 << j
 def run(relaxed):
     k = 5; nv = N * k; vD = lambda c, j: nv + c * R + j + 1
-    fn = '/tmp/rel2_%d.cnf' % os.getpid()
+    fn = (_paths_os.path.join(_paths_tmp(), 'rel2_%d.cnf')) % os.getpid()
     js = ((mA[I] & mB[J]) | (mB[I] & mA[J])) if relaxed else np.zeros(len(I), np.int64)
     lines = 0
     with open(fn, 'w') as f:
@@ -60,7 +63,7 @@ def run(relaxed):
         head = f.readline(); rest = f.read()
     with open(fn, 'w') as f:
         f.write('p cnf %d %d\n' % (nv + k * R, lines)); f.write(rest)
-    r = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True, timeout=7200)
+    r = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True, text=True, timeout=7200)
     (os.path.exists(fn) and os.remove(fn))
     return {10: 'SAT', 20: 'UNSAT'}.get(r.returncode, r.returncode)
 out = {'N': N, 'eps': eps, 'pairs': int(len(I)), 'regions': R, 'exempt': int(((mA[I] & mB[J]) | (mB[I] & mA[J]) != 0).sum())}

@@ -4,4 +4,4 @@
 {"block": "A", "sec": 21.4}
 {"nonedges_sec": 30.5}
 {"check3_selftest_trace_formulas": true, "check4_minusM_minus_kappa_PSD": true, "fail_at": null, "kappa": "29/100000", "VERDICT": "CERTIFIED: no realisation", "sec": 70.1}
-memcap: peak 66 MB, rc 0, 71 s
+

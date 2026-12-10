@@ -1,6 +1,6 @@
 # Gale's conjecture in R⁶: a 99-point set with β₇/D = 0.9373384468…
 
-Orca record hunt, 2026-10-23 to 2026-11-02. The previous record is the 64-point set `best_known/6d_64p_093696` of arXiv 2610.28828 (Voronov, v1, Table 2) and its repository github.com/vsvor/Gale-conjecture. This note gives a 99-point set V₆ ⊂ R⁶ with exact rational coordinates and
+analysis record hunt, 2026-10-23 to 2026-11-02. The previous record is the 64-point set `best_known/6d_64p_093696` of arXiv 2610.28828 (Voronov, v1, Table 2) and its repository github.com/vsvor/Gale-conjecture. This note gives a 99-point set V₆ ⊂ R⁶ with exact rational coordinates and
 
   **β₇(V₆)/D(V₆) = √(8786033541902487/9999999889285618) = 0.937338446836…**  (old 0.936967247964, ball σ₆ = √(7/8) = 0.935414347)
 
@@ -29,7 +29,7 @@ For a finite V ⊂ R⁶ with diameter D, β₇(V) is the least possible largest 
   | multi-splits (1 round) | 99 | 0.9373384441 |
   | rounded to the grid 10⁻⁸ Z⁶, exact | 99 | 0.9373384468 |
 
-  About 3 CPU-hours in total, one single-threaded process at a time, on a loaded machine.
+  About  in total, one single-threaded process at a time, on a loaded machine.
 - **Dead ends** (all float values):
   - exact T_d × T_d symmetry (every point x·uᵢ ⊕ y·vⱼ for a few profile points (x, y), uᵢ and vⱼ the tetrahedron directions): best 0.9368472 with 56 points, and this optimum is rigid (free polish does not move it);
   - random symmetric structures with other splits and orbits (about 1100 short trials): ≤ 0.93685 for A ⊕ B = R³ ⊕ R³, 0.93234 for R² ⊕ R⁴, 0.91137 for R¹ ⊕ R⁵; adding orbits along the 2-fold axes did not help;

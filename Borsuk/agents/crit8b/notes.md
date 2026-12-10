@@ -1,4 +1,4 @@
-# crit8b notes — n = 8 graph-first candidate: K3-blow-ups of the (3,5)-Ramsey graph (agent crit8b, 2026-12-03)
+# a research track notes — n = 8 graph-first candidate: K3-blow-ups of the (3,5)-Ramsey graph (agent a research track, 2026-12-03)
 
 ## 0. Summary
 - Nominee H = G13[K3] − {one vertex of block 0, one vertex of block 2}: 37 vertices, 245 edges, alpha 4, omega 6, chi 10,
@@ -42,7 +42,7 @@ M = diag(x) Gram(u) diag(x) (x top eigenvector) gives -lambda_max/(t-1) = <B,M> 
 | H = G13[K3]−{0,2} (37) | 0.81992 (4,000 random starts + 200 homotopy starts from R^9 realisations squashed to R^8, all >= 0.8199) | — | 0 (t* in [0.13, 0.135)) |
 | G13[K3]−{0,1} (37) | 0.8200 | — | 0 |
 | Clebsch[K3] (48) | 3.652 | — | 0.539 |
-Level-2 SOS, Z39-symmetric (agents/graph pipeline, AWS 22 min, 20 GB): G13[K3]/R^8 FEASIBLE kappa = -0.00226 (theta-law:
+Level-2 SOS, Z39-symmetric (agents/graph pipeline, remote 22 min, ): G13[K3]/R^8 FEASIBLE kappa = -0.00226 (theta-law:
 theta-bar ~ 7.0 < 8). A feasible relaxation for G13[K3] restricts to H, so no degree-4 certificate exists for H either.
 
 ## 4. Spherical realisations: Theorem P13 (new)

@@ -1,4 +1,4 @@
-# count.py (explore19): near-null counts (eigenvalues < 1e-2 and < 1e-6) per parity vs the Landau excess c - 7/8.
+# count.py (analysis): near-null counts (eigenvalues < 1e-2 and < 1e-6) per parity vs the Landau excess c - 7/8.
 import sys, os, math, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from flint import ctx, fmpq

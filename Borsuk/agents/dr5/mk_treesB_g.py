@@ -1,5 +1,6 @@
+import os as _paths_os
 import sys
-lines = [l for l in open('Borsuk/agents/dr5/treesB_tasks.txt').read().splitlines() if l.strip()]
+lines = [l for l in open((_paths_os.environ.get('RIEMANN_PATH_F32C23AC29', 'input-f32c23ac29.txt'))).read().splitlines() if l.strip()]
 out = []
 for l in lines:
     pk = l.split(' t ')[1].split()[3]; log = l.split('> ')[1].split()[0]

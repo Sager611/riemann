@@ -1,6 +1,6 @@
 #!/bin/sh
 # half-width 1.55 grams (weilrec4): two full-parity parts with balanced explicit piece lists, niced, 4 h timeout each.
-cd /Users/adriansager/playground/riemann/.scratch/weilrec4
+cd ${RIEMANN_PATH_E8D297610B:-input-e8d297610b}
 TO="perl -e 'alarm shift; exec @ARGV' 14400"
 T="/usr/bin/time -l"
 GRAMS_PIECES=0,2,7,8,9,10,11 nice -n 10 perl -e 'alarm shift; exec @ARGV' 14400 $T ./grams_c L31o20 4200 448 0/2 g155_A.bin bound > g155_A.log 2>&1 &

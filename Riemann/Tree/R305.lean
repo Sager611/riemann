@@ -2,7 +2,7 @@
 # Round 305 — node N11 (Siegel zeros), third round: no new claims; the explicit gap is too small for Linnik's constant; effective Siegel-Walfisz logged as a routine corollary
 
 * Node: N11 GRH families and Siegel zeros (third round).
-* State of the art: no Nov 2026 paper strengthens or criticises Kerr 2610.21099 / OpenAI 2610.21511 (v2 adds
+* State of the art: no Nov 2026 paper strengthens or criticises Kerr 2610.21099 / the cited source 2610.21511 (v2 adds
   references only); 2610.31402 Thm 1 (effective Brauer-Siegel) unchanged.
 * Wild (Linnik's constant): Xylouris (0906.2749, Secs. 1, 15) needs lambda_1 >= 0.348 for L = 5.2 and an unspecified
   small-lambda_1 regime for L = 3 + eps; the explicit gap lambda_1 >= 5811*10^-7 is far too small: no gain (L = 5 stays).

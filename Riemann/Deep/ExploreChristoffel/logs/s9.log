@@ -12,4 +12,4 @@ chi4 N=  100 d2=2.606382e-02 d2L=0.12003 B+tail=2.260694e-02 ratio=0.8674 L^2(d2
 chi4 N=  200 d2=2.321915e-02 d2L=0.12302 B+tail=2.051921e-02 ratio=0.8837 L^2(d2-B)=+0.07579 eigmin=nan
 chi4 N=  400 d2=2.135904e-02 d2L=0.12797 B+tail=1.902759e-02 ratio=0.8908 L^2(d2-B)=+0.08369 eigmin=nan
 chi4 N=  600 d2=2.016802e-02 d2L=0.12901 B+tail=1.808526e-02 ratio=0.8967 L^2(d2-B)=+0.08523 eigmin=1.118
-sum_on 1/|rho|^2 (zeros < 900.0) = 0.152969; done 165.8s maxrss 120 MB
+sum_on 1/|rho|^2 (zeros < 900.0) = 0.152969; done 165.8s maxrss

@@ -1,5 +1,5 @@
 /-!
-# Round 113 — where could a genuinely new, non-routine result hide? (scouts, own knowledge)
+# Round 113 — where could a genuinely new, non-routine result hide? (review, own knowledge)
 
 | area | target | verdict |
 |------|--------|---------|
@@ -12,6 +12,6 @@
 | Weil positivity | analytic proof slightly beyond log 2 | long shot: prime-power term at the boundary (see R98) |
 | Hilbert–Pólya | operator with no spectrum right of 7/8 | long shot: no candidate |
 
-No promising area; main new-theorem attempt is Orca "qrhnew" (structurally new route below 0.874887).
+No promising area; main new-theorem attempt is analysis "qrhnew" (structurally new route below 0.874887).
 DISCOVERIES.md made strict (refutations → REFUTATIONS.md, routine corollaries → COROLLARIES.md).
 -/

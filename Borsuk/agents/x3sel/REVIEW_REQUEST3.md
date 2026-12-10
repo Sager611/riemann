@@ -52,6 +52,6 @@ A **safe pair** is nonfar and has b-angle <120°. If all points can go to contac
 
 ## Review/replay and remaining scope
 
-`PYTHONPATH=Borsuk/agents/x3list` and the cap/env in `../COMMON.md`; `uv run --no-project --with numpy python -B -O Borsuk/agents/x3sel/{mixfork,onenear,tripleqa}.py` (one script at a time; `--mutate` for the last two). For exploratory `lensfit.py` add `--with scipy`; modes default, `--split`, `--stars`. F9 and F10 exact coordinates and permitted repairs are in [MINIMAL_FAILURES.md](MINIMAL_FAILURES.md).
+`PYTHONPATH=Borsuk/agents/x3list` and the cap/env in `[local file]`; `uv run --no-project --with numpy python -B -O Borsuk/agents/x3sel/{mixfork,onenear,tripleqa}.py` (one script at a time; `--mutate` for the last two). For exploratory `lensfit.py` add `--with scipy`; modes default, `--split`, `--stars`. F9 and F10 exact coordinates and permitted repairs are in [MINIMAL_FAILURES.md](MINIMAL_FAILURES.md).
 
 With fixed owners and ties, the finite three-per-owner upper theorem and its lower no-hard case pass to compact sets with the same restrictions by adjoining contacts and taking colouring compactness at the same T. F9–F10 refute only fixed restrictions, not the adaptive selector. **Missing:** below cutoff even the three-per-owner case with exact equilateral bearing owners still needs a geometric joint matching lemma; above cutoff for arbitrary owner sizes, the reserve selection and the two local loan-domain tests of R1 still need a joint existence proof. The upper bound and §3 remove loans only in the stated cases.

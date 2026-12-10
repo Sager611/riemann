@@ -1,4 +1,4 @@
-You are a fresh, independent reviewer of the LITERATURE INPUTS of a Lean 4 + Mathlib formalization (repo /Users/adriansager/playground/riemann, directory Riemann/Deep/LeanNBRate). Do NOT run Lean, lake or any build. Everything you need is inline; you may read files in that directory, but keep tool use minimal. You may consult your own knowledge of the cited books/papers.
+You are a fresh, independent reviewer of the LITERATURE INPUTS of a Lean 4 + Mathlib formalization (repo [local path], directory Riemann/Deep/LeanNBRate). Do NOT run Lean, lake or any build. Everything you need is inline; you may read files in that directory, but keep tool use minimal. You may consult your own knowledge of the cited books/papers.
 
 Context: the main theorem (Main.lean) is
 ```lean

@@ -3,7 +3,7 @@ R b0=[0.873381966613207520000000000000000000000000000000000000000 +/- 3.98e-59] 
 N b0=1.00000000000000000000000000000000000000000000000000000000 box at 10^47.799393 (width 1.9e-06): RobinCH m -9.21e-07 (k=56); own fine grid (4 best k, lam x 0.5..2.0 in 31 steps): best m 0.00271 at k=55, lam=6.023e-11
 R b0=1.00000000000000000000000000000000000000000000000000000000 box at 10^46.810759 (width 1.9e-06): RobinCH m -3.18e-08 (k=56); own fine grid (4 best k, lam x 0.5..2.0 in 31 steps): best m 0.00089 at k=55, lam=6.023e-11
         7.24 real         2.49 user         0.23 sys
-            41402368  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -19,5 +19,5 @@ R b0=1.00000000000000000000000000000000000000000000000000000000 box at 10^46.810
                10062  involuntary context switches
            422773312  instructions retired
            202450467  cycles elapsed
-            15319568  peak memory footprint
-memcap: peak 0 MB rc=0
+
+

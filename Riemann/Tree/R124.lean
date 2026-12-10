@@ -1,5 +1,5 @@
 /-!
-# Round 124 — quick audits of 8 more new arXiv math.NT papers (scouts at concurrency 4; flaws re-checked in the TeX)
+# Round 124 — quick audits of 8 more new arXiv math.NT papers (review at concurrency 4; flaws re-checked in the TeX)
 
 * 2610.23280 Yang, largest prime factors of consecutive integers: STATEMENT ≠ PROOF.
   - Theorem 1.3 claims positive density for P⁺(n−1) < P⁺(n) < P⁺(n+1) > max_i P⁺(n+a_i).
@@ -10,11 +10,11 @@
   log z_r ≪ log x ⇒ exp(D·2^r) ≪ log x ⇒ 2^r ≪ log log x runs the wrong way. It only has an upper bound
   log z_r ≪ exp(D·2^r), and it then needs a LOWER bound on 2^r. Repair: take r maximal with
   exp(D·2^r) ≤ log x/(4L). Minor.
-* 2610.27591 small values of ζ near the critical line (RH; ChatGPT/Claude-assisted): the scout's "false
+* 2610.27591 small values of ζ near the critical line (RH; ChatGPT/analysis-assisted): the review "false
   equation" is REJECTED. x₀ = exp(α^{ν−1}), so log log x₀ = (1−ν) log(1/α) exactly.
 * 2610.24900 Grobner: totally real abelian fields with h = 1 are Euclidean. It is conditional on "Scholium I", a
   uniform zero-free strip for finite-order Hecke L over cyclotomic fields (quasi-RH type; cf. Liu 2610.26835,
-  under Orca audit). Unconditional only if that holds.
+  under analysis audit). Unconditional only if that holds.
 * 2610.19534 (partitions into distinct primes; GPT-assisted), 2610.28001 Diao (S⁺(X) average class numbers),
   2610.26705 (ζ at zeros of real-rooted trigonometric polynomials), 2610.22747 (Hua, prime squares):
   nothing found; small cases and constants rechecked.

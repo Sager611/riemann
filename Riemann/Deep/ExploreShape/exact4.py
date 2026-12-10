@@ -1,4 +1,4 @@
-"""explore53: EXACT per-gap validity for J = 4 even forms (Lemma 2 of REPORT.md), float evaluation.
+"""analysis: EXACT per-gap validity for J = 4 even forms (Lemma 2 of REPORT.md), float evaluation.
 Q(f) = a0|f|^2 + a1|f'|^2 + a2|f''|^2 + a3|f'''|^2 + a4|f''''|^2 + phi12 [f' f'']_0^g + phi32 [f''' f'']_0^g,
 f in H^4(0,g), f(0) = f(g) = 0.  With sine coefficients b_k (w_k = k pi/g) and A0 = f''(0), A1 = f''(g) free:
   Q = (g/2) sum_k [ p(w) b^2 + beta(w) b d_k + gam(w) d_k^2 ] + (a3 + phi32)(A1 - A0)^2/g,  d_k = (2/g)((-1)^k A1 - A0),

@@ -1,4 +1,4 @@
-/Users/adriansager/playground/riemann/.scratch/lst.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[local path]:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   now = datetime.datetime.utcnow()
 2611.02748  [math.NT 2026-11]  When GL(2) cusp forms meet CM points in GSp(4)
 2611.01905  [math.NT 2026-11]  Convergence in law of the maximum of the Riemann zeta function on expanding intervals near the critical line

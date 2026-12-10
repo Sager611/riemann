@@ -1,14 +1,14 @@
 IDEA: Integer dilations span Bagchi's piecewise space W1, so they are never a Marcinkiewicz–Zygmund set for the continuous Nyman–Beurling family, but the defect is free: the integer-dilation penalty splits exactly as roughness R + in-W1 discretization Q with d_N² ≤ (1 + Q/R)·D(1/N)², and Q obeys Burnol's zero formula Q·log N = Σ_ρ|𝓜[roughness](ρ)|² (1–3 %), so Q/R ≈ 1.5/log N and, under RH, BBLS's discrete limit d_N² log N → C reduces to Q = o(R) (node N5).
 
-# explore61 — sampling discretization → N5 integer-dilation penalty (Orca exploration, 20 Nov 2026, 11:44–13:00 UTC)
+# analysis — sampling discretization → N5 integer-dilation penalty
 
 Proofs: [DERIVATION.md](DERIVATION.md). Notes as found: [NOTES.md](NOTES.md). Scripts here, outputs in [logs/](logs/).
 Notation: H = L²(0,∞), ρ_θ = {θ/x}, χ = 1_(0,1), V_N = span{ρ_{1/k}: k ≤ N}, C_λ = closed span{ρ_θ: θ ∈ [λ,1]}, λ = 1/N, L = log N,
-d_N = dist(χ, V_N), D = D(1/N) = dist(χ, C_λ), P = d_N² − D² (explore38's integer-dilation penalty), C = 2 + γ − log 4π = .0461914.
+d_N = dist(χ, V_N), D = D(1/N) = dist(χ, C_λ), P = d_N² − D² (analysis's integer-dilation penalty), C = 2 + γ − log 4π = .0461914.
 
 ## 1. Transfer
 - Synonym check (rg Marcinkiewicz|Zygmund|Tchakaloff|sparsif|Batson|Spielman|Srivastava|Kadison|Weaver|discretiz|Temlyakov|Kashin over NOGO,
-  TREE, Deep/*/REPORT): no N5 use (explore46's "sparse domination" is N7; MSS appears only as Ihara-zeta background).
+  TREE, Deep/*/REPORT): no N5 use (analysis's "sparse domination" is N7; MSS appears only as Ihara-zeta background).
 - Tool: sampling discretization with **prescribed nodes** (Marcinkiewicz–Zygmund inequality ⇔ optimal quadrature with fixed nodes;
   Schaback's power-function bound). BSS/MSS/Weaver choose the nodes and so do not apply to the fixed set {1/k}; NOU frames likewise.
 - Exact dictionary: P = dist(h*, V_N)² is the squared worst-case error of the optimal quadrature with nodes u_k = log k for the
@@ -37,7 +37,7 @@ d_N = dist(χ, V_N), D = D(1/N) = dist(χ, C_λ), P = d_N² − D² (explore38's
   limsup L²(d_N² − D²) ≤ K·Z·C if Z_N ≤ Z. Not proved: S4 is numerical; the conjunction of the two estimates is BBLS-strength and neither
   is shown easier (referee).
 
-## 3. Tests (ζ; double precision unless certified; one process at a time, peaks ≤ 220 MB RSS, memcap ≤ 161 MB)
+## 3. Tests (ζ; double precision unless certified; one process at a time, peaks ≤ [measurement omitted] RSS, resource wrapper ≤ [measurement omitted])
 ### 3a. Smallest case: one non-integer dilation (s3_rate, s5_zero, s10_cmp; N ≤ 2000 from one Cholesky of the Vasyunin Gram)
 κ(θ) := L·(π_N² − ω²) = L·dist(P_W1 ρ_θ, V_N)²; zero sum = Σ_ρ|𝓜[P_W1^⊥ρ_θ](ρ)|² over 3000 zeros + tail (tail ≤ 2 %).
 
@@ -58,7 +58,7 @@ the W1 floor (π_N²/ω² − 1 = 3.4·10⁻³ at θ = 2/3, N = 2000), while the
 with κ(θ) = Burnol's zero sum of the roughness (κ is flat in N to ±3 %, like L·d_N² around C: .0469, .0474, .0453, .0465 at N = 40–2000).
 
 ### 3b. At scale: head-hybrid continuous optimizer (s1_split; all θ = Q/k ∈ (1/5, 1) added to the N integer dilations)
-P, R, Q for the hybrid span (a lower bound for the true penalty; explore31: 90 % of it sits in θ ∈ [1/5, 1]). S − Ω ⪰ 0 (W1 theory)
+P, R, Q for the hybrid span (a lower bound for the true penalty; analysis: 90 % of it sits in θ ∈ [1/5, 1]). S − Ω ⪰ 0 (W1 theory)
 holds in every run (λ_min ≥ −4·10⁻⁹ against λ_max ≈ .1). "L·Q/zero sum" = s6_optzero (300 zeros + tail).
 
 | N | grid Q | L²P | L²R | R/P | L³Q | c_e = LQ/R | cos | P/D² ≤ Q/R (Lemma B) | L·Q / zero sum | L·λmax(S−Ω, Ω) | Q_pw/Q | F/P | L‖e‖₁ |
@@ -100,19 +100,19 @@ full-space bound is ≍ L^{−3/2} (its L² value grows like √L): the MZ/quadr
 spectrum, discounted ≈ 18 % because |𝓜g| dips at the zeros (𝓜h*(ρ) = 0). An MZ upper inequality at the zeros for this class is the
 missing analytic step behind "Q ≤ (Z/L)·R".
 
-## 4. Adversarial: Davenport–Heilbronn (s8_dh; natural Gram by ceilaudit6's gram.c 'per' mode, cross entries by explore38's digamma
+## 4. Adversarial: Davenport–Heilbronn (s8_dh; natural Gram by ceilaudit6's gram.c 'per' mode, cross entries by analysis's digamma
 formula; 304 on-line zeros < 420 and 9 off-line, ExploreHelio)
 - The W1 structure holds verbatim (every A(1/(kx)) is constant on each I_m: V_N^DH ⊂ PC), so S1–S3 are not about ζ.
 - Zero formula for DH, L(π² − ω²) at N = 640/1000 against the on-line zero sum: 2/3 .201/.193 vs .215; 3/4 .219/.217 vs .250;
   2/5 .097/.101 vs .099; 3/7 .101/.105 vs .106; 3/8 .084/.086 vs .086; 2/7 .060/.060 vs .057; 2/9 .040/.041 vs .038 (ratios .87–1.09).
 - DH's off-line zeros add the H² evaluation floor (2β − 1)|𝓜g(ρ₀)|², slope 1·10⁻⁵–1.2·10⁻⁴ per unit L: ≤ .4 % at N = 1000 and 10 % only near
-  N ≈ e^{100}, so the mechanism cannot tell ζ from DH at any computable N. RH-blind, like explore38's kernel part. Its only RH-sensitive term is this
+  N ≈ e^{100}, so the mechanism cannot tell ζ from DH at any computable N. RH-blind, like analysis's kernel part. Its only RH-sensitive term is this
   floor (Beurling's), which (heuristically) keeps Q/R ↛ 0 for DH as L → ∞.
 
 ## 5. What it gives on N5 (TREE N5: under RH the remaining step to BBLS's discrete limit is P(N) = o(1/log N))
 - New exact inequality (unconditional): R·(d_N² − D²) ≤ D²·Q, i.e. d_N² ≤ (1 + Q/R)·D(1/N)² when R > 0, plus the split P = R + Q. Before: only d_N ≥ D(1/N).
 - New mechanism (numerical): the penalty is 75–85 % roughness; the rest, Q, is Burnol's zero sum of the roughness divided by
-  log N; hence P/D² ≈ cos²·Z/log N and the flat explore38/explore31 constant .06–.068 ≈ cos²·Z·C with Z ≈ 1.4–1.7, cos ≈ .90–.96.
+  log N; hence P/D² ≈ cos²·Z/log N and the flat analysis/analysis constant .06–.068 ≈ cos²·Z·C with Z ≈ 1.4–1.7, cos ≈ .90–.96.
   This replaces the unexplained "integer-dilation penalty" by two measured, N-flat constants of the continuous optimizer.
 - Reduction (conditional on RH): BBLS's discrete conjecture ⟸ Q(N) ≤ ε_N R(N), ε_N → 0 ⟸ [S4 as an upper bound, fixed K] +
   [Z_N = o(log N), an MZ inequality at the zeros for the roughness], both uniform along the moving targets P_W1 h*_N. Measured
@@ -132,7 +132,7 @@ formula; 304 on-line zeros < 420 and 9 off-line, ExploreHelio)
   Báez∧Duarte (12 hits), Nyman∧Beurling∧Mellin (4 hits; 2510.18132 abstract: Gram decay on a 2^j3^k ladder, unrelated).
 - Monthly listings Oct–Nov 2026 (math.NT, CA, CV, FA; Nyman|Beurling|Báez|Bagchi|Burnol|dilation|Marcinkiewicz|sampling discreti|
   sparsif): 17 title hits, none on NB (2611.10402 and 2610.07679 are sampling-discretization papers without ζ).
-- Zenodo ("Nyman-Beurling" OR "Báez-Duarte"): 74 records; abstracts of 24382036 and 24054105 read; our explore38/explore31 lists.
+- Zenodo ("Nyman-Beurling" OR "Báez-Duarte"): 74 records; abstracts of 24382036 and 24054105 read; our analysis/analysis lists.
 - GXL evidence API (2 claims: second-order discrete–continuous gap; piecewise a + b/x structure): 0 supports, 0 refutes.
 - New as far as found: S2 (Lemma B and the split), S3's W1 power function, S4 (zero formula for W1 targets and along the optimizer),
   and the decomposition of the penalty constant. S2/S3 are two-line Hilbert-space facts once W1 is in view (likely ROUTINE as math).
@@ -158,19 +158,19 @@ formula; 304 on-line zeros < 420 and 9 off-line, ExploreHelio)
 - RH-blind at every computable N (§4).
 
 ## Suggested NOGO line
-- explore61 (Orca, exploration: sampling discretization and sparsification — Marcinkiewicz–Zygmund / prescribed-node quadrature → N5 integer-dilation penalty; BSS/MSS/Weaver/NOU choose their nodes and do not apply to {1/k}) IDEA, not a proof: integer dilations span Bagchi's piecewise space W1 (a_m + b/x on (1/(m+1), 1/m), one b; math/0607733), so they are never an MZ set for the continuous family (dist(ρ_θ, V_N)² ≥ dist(ρ_θ, W1)² > 0 for every N; Arb: ≥ .13256 at θ = 2/3) and full-space power-function bounds are 12–40× the penalty; the defect is free: exactly P = d_N² − D(1/N)² = R + Q and R·P ≤ D²·Q (R = roughness of the continuous optimizer, 75–85 % of P; Q = its in-W1 discretization), and Q obeys Burnol's zero formula L·Q = Σ_ρ|𝓜[roughness](ρ)|² (±3 % along the optimizer, ±6 % for 14 single dilations), so Q/R ≈ 1.4–1.7/L and L²P → cos²·Z·C ≈ .06–.07 (Z the roughness's zero visibility); under RH, BBLS's discrete limit ⟸ Q ≤ ε_N R with ε_N → 0 (unproved; sufficient: a fixed-K zero-sum upper bound plus Z_N = o(L), uniformly along the moving targets P_W1 h*_N, a conjunction of BBLS strength); RH-blind (Davenport–Heilbronn alike, its off-line floor ≤ .4 % at N = 10³); reviewer: CORRECT after an R > 0 fix; referee: CORRECT, ROUTINE (elementary projections relocate the obstruction; Q = o(R) sufficient, not shown necessary or easier) [ExploreSparse](Riemann/Deep/ExploreSparse/REPORT.md)
+- analysis (analysis, exploration: sampling discretization and sparsification — Marcinkiewicz–Zygmund / prescribed-node quadrature → N5 integer-dilation penalty; BSS/MSS/Weaver/NOU choose their nodes and do not apply to {1/k}) IDEA, not a proof: integer dilations span Bagchi's piecewise space W1 (a_m + b/x on (1/(m+1), 1/m), one b; math/0607733), so they are never an MZ set for the continuous family (dist(ρ_θ, V_N)² ≥ dist(ρ_θ, W1)² > 0 for every N; Arb: ≥ .13256 at θ = 2/3) and full-space power-function bounds are 12–40× the penalty; the defect is free: exactly P = d_N² − D(1/N)² = R + Q and R·P ≤ D²·Q (R = roughness of the continuous optimizer, 75–85 % of P; Q = its in-W1 discretization), and Q obeys Burnol's zero formula L·Q = Σ_ρ|𝓜[roughness](ρ)|² (±3 % along the optimizer, ±6 % for 14 single dilations), so Q/R ≈ 1.4–1.7/L and L²P → cos²·Z·C ≈ .06–.07 (Z the roughness's zero visibility); under RH, BBLS's discrete limit ⟸ Q ≤ ε_N R with ε_N → 0 (unproved; sufficient: a fixed-K zero-sum upper bound plus Z_N = o(L), uniformly along the moving targets P_W1 h*_N, a conjunction of BBLS strength); RH-blind (Davenport–Heilbronn alike, its off-line floor ≤ .4 % at N = 10³); reviewer: CORRECT after an R > 0 fix; referee: CORRECT, ROUTINE (elementary projections relocate the obstruction; Q = o(R) sufficient, not shown necessary or easier) [ExploreSparse](Riemann/Deep/ExploreSparse/REPORT.md)
 
 RH relevance: N5 (rate of the Báez-Duarte/Nyman–Beurling distance: the integer-dilation penalty d_N² − D(1/N)², the last step from dbarnb's continuous THEOREM to BBLS's discrete limit under RH).
 
-## Files (run from this folder with `OMP_NUM_THREADS=1 … uv run --no-project --with numpy --with scipy python3 <script>`, under memcap)
+## Files (run from this folder with ` … uv run --no-project --with numpy --with scipy python3 <script>`, under resource wrapper)
 - gram.c — copy of ceilaudit6's Gram code. Regenerate the intermediates (deleted after the run):
-  `cc -O2 -o ../../../.scratch/explore61/gram gram.c -lm`; `…/gram zeta 2000 ../../../.scratch/explore61/Gz2000.bin` (3 s, 34 MB);
-  `…/gram per 5 1000 ../../../.scratch/explore61/Gdh1000.bin 0 1 1.28407904384041227 1 0` (8 s, 30 MB).
-- s1_split.py N Q K0 [M] — hybrid optimizer, P, R = e'Ωe, Q, S − Ω ⪰ 0 check; Vasyunin code copied from explore31's s3_hybrid.py (≤ 130 MB). run1.sh — driver.
-- s3_rate.py — π_N(θ)², ω(θ)² for every N ≤ 2000 (114 MB RSS). s10_cmp.py — κ(θ) vs zero sums.
+  `cc -O2 -o [local file] gram.c -lm`; `…/gram zeta 2000 [local file]` (3 s, );
+  `…/gram per 5 1000 [local file] 0 1 1.28407904384041227 1 0` (8 s, ).
+- s1_split.py N Q K0 [M] — hybrid optimizer, P, R = e'Ωe, Q, S − Ω ⪰ 0 check; Vasyunin code copied from analysis's s3_hybrid.py (≤ [measurement omitted]). run1.sh — driver.
+- s3_rate.py — π_N(θ)², ω(θ)² for every N ≤ 2000 ( RSS). s10_cmp.py — κ(θ) vs zero sums.
 - s4_pencil.py, s12_table.py, s11_thmC.py — derived constants, tables, Theorem C bounds (from logs/s1_*.npz).
-- s5_zero.py NZ M — zero sums for single θ (3000 zeros: 191 MB RSS, 206 s). s6_optzero.py — zero formula along the optimizer (≤ 112 MB).
-- s7_mz.py — zero sum vs MZ average (64 MB). s8_dh.py — Davenport–Heilbronn (98 MB). s9_cert.py — Arb certificate (python-flint, 35 MB).
-- s13_tail.py N Q K0 K1 — head + tail freedom (≤ 203 MB at N = 2000, 324 extra dilations).
-- logs/: every output (s1_scan.log with /usr/bin/time and memcap peaks; table_split.md; *.npz with S, Ω, e for each run).
+- s5_zero.py NZ M — zero sums for single θ (3000 zeros:  RSS, 206 s). s6_optzero.py — zero formula along the optimizer (≤ [measurement omitted]).
+- s7_mz.py — zero sum vs MZ average (). s8_dh.py — Davenport–Heilbronn (). s9_cert.py — Arb certificate (python-flint, ).
+- s13_tail.py N Q K0 K1 — head + tail freedom (≤ [measurement omitted] at N = 2000, 324 extra dilations).
+- logs/: every output (s1_scan.log with /usr/bin/time and resource wrapper peaks; table_split.md; *.npz with S, Ω, e for each run).
 - Zeros: Riemann/Deep/ExploreHelio/results/zeta_zeros.npy (22491 ordinates < 2·10⁴) and dh_zeros.json (read only).

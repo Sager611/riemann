@@ -1,7 +1,7 @@
-AUDIT PASSED: every load-bearing step holds (theorem and hypotheses, kernel, worst-case tail, zero count, code), an independent 28 MB recomputation and mpmath falsification reproduce both bounds, and the condition narrows to Weisz's 14,400 ordinates being right to 8·10⁻⁹⁶³⁹ (his c values match ours to 7·10⁻²⁵ for all zeros, enough to drop them from the condition).
+AUDIT PASSED: every load-bearing step holds (theorem and hypotheses, kernel, worst-case tail, zero count, code), an independent  recomputation and mpmath falsification reproduce both bounds, and the condition narrows to Weisz's 14,400 ordinates being right to 8·10⁻⁹⁶³⁹ (his c values match ours to 7·10⁻²⁵ for all zeros, enough to drop them from the condition).
 
 Audit of the conditional record mertens-limsup (discoveries/mertens-limsup.md, Riemann/Deep/MLimsup/), node N10.
-Agent mlimaudit (Orca), 2026-11-19/20 UTC. No Lean, no commits. Chain with source lines: FULLPROOF.md.
+Agent mlimaudit, 2026-11-19/20 UTC. No Lean, no commits. Chain with source lines: FULLPROOF.md.
 
 ## 1. Method, line by line (FULLPROOF S1–S3)
 | Item | Holds as written? | Evidence |
@@ -25,7 +25,7 @@ Agent mlimaudit (Orca), 2026-11-19/20 UTC. No Lean, no commits. Chain with sourc
   of exactly the two claimed inequalities. Extension: exact T₁ and N(T₁), |c| upper bounds in Arb. No bug found.
 - Cosmetic: certify.log's ± 4·10⁻⁴⁰ / ± 3.2·10⁻²⁴ are print rounding; true radii 9.9·10⁻⁶⁰ (known part) and
   2.5·10⁻³⁴ (final, 128 bits). Margins over the claimed constants: 5.98·10⁻¹¹ (lim sup), 1.09·10⁻¹¹ (lim inf).
-- 0.9 GB = numpy <U9860 gamma array (568 MB) + zip bytes; nothing else needs memory.
+-  = numpy <U9860 gamma array () + zip bytes; nothing else needs memory.
 
 ## 3. Recomputation under the cap (lean_certify.py, lean_certify.log)
 - Independently written: rows streamed from the npz (npzstream.py), θ/(2π) at 33,200 bits and cos_pi/sin_pi of the
@@ -35,7 +35,7 @@ Agent mlimaudit (Orca), 2026-11-19/20 UTC. No Lean, no commits. Chain with sourc
   h_K(y₊) ≥ 2.073900141759801350167752 > 2.0739001417 and h_K(y₋) ≤ −2.076417846610916522047037 < −2.0764178466.
   Matches certify.log to all printed digits.
 - Weisz's JP values: overlap with his certificates; |Δmid| = 3.6·10⁻⁶⁰ (plus), 4.6·10⁻⁵⁹ (minus), inside his radii.
-- Footprint: memcap peak 28 MB; /usr/bin/time -l: 19.6 MB peak footprint, 49.6 MB max RSS (cap 290 MB).
+- Footprint: resource wrapper peak [measurement omitted]; /usr/bin/time -l:  peak footprint,  max RSS (cap ).
 
 ## 4. Falsification (mpmath, independent of Arb; mp_falsify.json; FULLPROOF S5)
 - 50 extra zeros (n = 14401 + 120k, k < 49, and 20311): mpmath γ within 4.7·10⁻²¹ of Arb's; every Arb upper bound for
@@ -47,9 +47,9 @@ Agent mlimaudit (Orca), 2026-11-19/20 UTC. No Lean, no commits. Chain with sourc
   terms 2k Re(c e^{iθ}) agree to 3.4·10⁻³¹.
 - c = 1/(ρζ′(ρ)) at 75 digits from Weisz's γ, zeros 1, 2, 72, 14400: his c strings agree to 4.8·10⁻⁶² (convention confirmed).
 - Full sums in mpmath (mp_fullsum.py: θ/(2π) mod 1 at 33,300 bits for all 14,400 zeros, kernel from R, 80-digit sums;
-  25 MB): S₊, S₋ and both JP sums agree with Arb to ≤ 4.4·10⁻⁴⁵ (the print precision of the Arb values).
+  ): S₊, S₋ and both JP sums agree with Arb to ≤ 4.4·10⁻⁴⁵ (the print precision of the Arb values).
 - Fresh full-precision data check (fullprec_newton.py, own code, 33,100 bits, random zeros 7338, 8578, 9656, seed 20261120):
-  interval Newton N(B) ⊂ B on twice Weisz's box, Im N(B) in his γ ball, c in his c balls: 3/3 (memcap peak 189 MB).
+  interval Newton N(B) ⊂ B on twice Weisz's box, Im N(B) in his γ ball, c in his c balls: 3/3 (resource wrapper peak [measurement omitted]).
 - Weisz's own certified JP values: reproduced by both certify.py (to 10⁻⁴⁰, its test tolerance) and lean_certify.py
   (inside his radii, §3).
 
@@ -67,13 +67,13 @@ Agent mlimaudit (Orca), 2026-11-19/20 UTC. No Lean, no commits. Chain with sourc
 - Nothing downstream uses the constants; no dependent breaks.
 
 ## 7. The condition, narrowed (lowprec_all.py, lowprec_all.json; FULLPROOF S6)
-- All 14,400 Weisz zeros rechecked against Arb acb.zeta_zeros at 96 bits (326 s, 24 MB): every index n matches
+- All 14,400 Weisz zeros rechecked against Arb acb.zeta_zeros at 96 bits (326 s, ): every index n matches
   (|γ^W − γ^Arb| ≤ 5.2·10⁻²⁵), every c midpoint is within 6.8·10⁻²⁵ of our rigorous c, no ball disagrees.
 - So the c half of the condition is discharged: replacing Weisz's c by the true c moves h by ≤ 7.9·10⁻²³ (margins:
   5.98·10⁻¹¹ lim sup, 1.09·10⁻¹¹ lim inf).
 - What remains: the published ordinates must be right to ε < margin/(|y|·2Σ|k||c|): 1.7·10⁻⁹⁶³⁶ (y₊), 8.0·10⁻⁹⁶³⁹ (y₋),
   i.e. ≈ 9,643 significant digits of each γ₁ … γ₁₄₄₀₀ (Weisz states ≤ 8.6·10⁻⁹⁸⁴⁰). About 55 distinct zeros are checked at
-  full precision (spotcheck2.log 50, spotcheck.log 3, §4 3), all pass; a full check costs ~6 core-days. The record stays conditional.
+  full precision (spotcheck2.log 50, spotcheck.log 3, §4 3), all pass; a full check costs ~[measurement omitted]-days. The record stays conditional.
 
 ## 8. Corrections to the page (none affects the claim)
 - "32,819 bits" → 32,818 (certify.py's p_hi; Weisz's certificate also says 32818).
@@ -93,7 +93,7 @@ Agent mlimaudit (Orca), 2026-11-19/20 UTC. No Lean, no commits. Chain with sourc
 - lean_certify.py + npzstream.py (streamed recomputation; lean_certify.log, lean_dump.json, ext_zeros_128.txt);
   mp_falsify.py (mp_falsify.log, mp_falsify_cde.log, mp_falsify.json); mp_fullsum.py (mp_fullsum.log, .json);
   lowprec_all.py (lowprec_all.log, .json); fullprec_newton.py (fullprec_newton.log); FULLPROOF.md.
-- Rerun (data: Zenodo 23651459 zip, unzip the npz next to the extracted package in DATADIR; each < 290 MB, one core):
+- Rerun (data: Zenodo 23651459 zip, unzip the npz next to the extracted package in DATADIR; each < [measurement omitted], one core):
   `uv run --no-project --with numpy --with python-flint==0.9.0 python3 Riemann/Deep/MLimAudit/lean_certify.py DATADIR` (6 min);
   mp_falsify.py and mp_fullsum.py need `--with mpmath` (5 min, 3 min); lowprec_all.py (6 min); fullprec_newton.py n… (65 s/zero).
 

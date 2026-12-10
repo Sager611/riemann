@@ -2,7 +2,7 @@ NO RECORD: KNOWN — Jaswal (Zenodo 23251444, 9 Oct 2026; v5 23547020, Thm 5.2) 
 
 # Class groups of exponent 4 and 8 without a Siegel-zero hypothesis (node N11)
 
-Agent exp48, 2026-11-06, 07:41–08:40 CET. Brief: `.scratch/orca/exp48-brief.md`. Files at the end.
+Agent exp48, 2026-11-06, 07:41–08:40 CET. Brief: `[local file]`. Files at the end.
 
 ## Claim
 
@@ -28,14 +28,14 @@ Which published statements become unconditional, and why:
 | EKN Thm 2, 1st sentence | ERH: all fields of exponent ≤ 5 and 8 | E = 1, 2, 4, 8 unconditional; E = 3, 5 still ERH | odd exponents have no 2-rank bound; they need a small split prime (ERH via Bach–Sorenson) |
 | ARSX Thm exp-tables (2), (3) | E = 2, 4, 8 tables complete under no Siegel zeros; else one more fundamental D | unconditional | ARSX l.666–668: EKN's fundamental lists are their only conditional input |
 | ARSX Thm exp-tables (4)–(6) | E = 3, 5, 6, 7 under ERH | unchanged | as above |
-| ARSX Thm all-CMpts-on-bdry | table conditional on no Siegel zeros | unconditional | needs only the E | 2 tables (exponent 2: OpenAI's 5 Oct note / Weinberger) |
+| ARSX Thm all-CMpts-on-bdry | table conditional on no Siegel zeros | unconditional | needs only the E | 2 tables (exponent 2: the cited source's 5 Oct note / Weinberger) |
 
 ## Before
 
 - EKN (2018): complete under "no Siegel zeros", otherwise at most one missing field; Thm 1 (unconditional sieve) covers
   |D| ≤ 3.1·10^20 for every exponent ≤ 8.
 - ARSX (May 2026): the same two alternatives for all discriminants.
-- OpenAI, "The Quasi-Riemann Hypothesis", 5 Oct 2026 (§1): EKN Thm 2 plus the half-plane gives exponent ≤ 2, hence Euler's
+- external, "The Quasi-Riemann Hypothesis", 5 Oct 2026 (§1): EKN Thm 2 plus the half-plane gives exponent ≤ 2, hence Euler's
   65 idoneal numbers; exponents 4 and 8 not mentioned.
 - Jaswal, Zenodo 23251444 (v1, 9 Oct 2026) to 23547020 (v5, 21 Oct): Prop. 5.1, unconditional, exactly 1046 fundamental D
   with |D| < 2·10^9 and E(D) | 8; Thm 5.2 under (H): EKN's exponent-2, -4, -8 lists are complete. ARSX's all-discriminant
@@ -65,10 +65,10 @@ Which published statements become unconditional, and why:
 One command (python-flint arb, 256 bits, about 1 s): `cd Riemann/Deep/Exp48 && uv run --no-project --with python-flint --with mpmath python3 cert.py`
 → `logs/cert_output.txt`: ALL PASS — (1) Littlewood78 > Chen for d ≥ 35; (2) > EKN's Siegel bound for d ≥ e^{6.6}, and
 1/(4(1 − B)) = 1.9744; (3) K_2, K_4, K_8 = 10, 21, 53 (exact to k = 399, induction beyond); (4) EKN's N = 11, 24, 58 and
-d_N ≤ 2.01·10^11, 2.38·10^34, 3.17·10^110 recomputed; (5) (1) and (3) again with OpenAI's 7/8 fallback (constant 0.0334:
+d_N ≤ 2.01·10^11, 2.38·10^34, 3.17·10^110 recomputed; (5) (1) and (3) again with the cited source's 7/8 fallback (constant 0.0334:
 Chen exceeded for d ≥ 41, same K_c).
 Scan: `cc -O2 -o scan scan.c -lm; ./scan 10000000000 > list.txt` (or in pieces `./scan X Xlo`; 9.5 min single
-thread for 10^10, 2 MB), then `python3 conductor.py list.txt 10000000000` (5 s, 18 MB) and `python3 lemma_check.py`.
+thread for 10^10, ), then `python3 conductor.py list.txt 10000000000` (5 s, ) and `python3 lemma_check.py`.
 
 ## Checks
 
@@ -98,10 +98,10 @@ thread for 10^10, 2 MB), then `python3 conductor.py list.txt 10000000000` (5 s, 
 ## Novelty
 
 KNOWN: Jaswal's Zenodo preprint (concept 23251443), §5.1, in every version from v1 (9 Oct 2026). Searched: the TeX of
-2610.21099, 2610.30476, 2610.15483, 2610.31402, 2610.21511, 2610.18491, 2610.26835 (no mention); OpenAI QRH 30 Sep, 5 Oct
+2610.21099, 2610.30476, 2610.15483, 2610.31402, 2610.21511, 2610.18491, 2610.26835 (no mention); external QRH 30 Sep, 5 Oct
 (exponent 2 only) and Landau–Siegel 1 Oct; Zenodo 23607492 (E(D) → ∞ under a half-plane, no lists); arXiv listings
 math.NT and math.GM for 2026-10 and 2026-11 (titles: exponent, idoneal, imaginary quadratic, Siegel zero) and Zenodo
-'"class group" AND exponent' (`.scratch/lst.py`); arXiv API full archive (3 queries); HAL (no hit); our files (Jaswal
+'"class group" AND exponent' (`[local file]`); arXiv API full archive (3 queries); HAL (no hit); our files (Jaswal
 recorded only as a class-number source). Theorem B and the boundary-CM corollary were not found stated anywhere, but
 they are one line from Jaswal's Thm 5.2 and ARSX l.666–668. Details: NOVELTY.md.
 
@@ -113,7 +113,7 @@ they are one line from Jaswal's Thm 5.2 and ARSX l.666–668. Details: NOVELTY.m
   2·10^9); EKN's unconditional sieve (Thm 1) covers |D| ≤ 3.1·10^20.
 - Littlewood78 is a reviewed paper proof, not formalized; Theorem B uses Fan–Pollack's Prop. 2.3 through ARSX's lemma
   (tested above, not re-proved). No Lean. No reviewer verdict on this report yet.
-- Suggested bookkeeping (orchestrator): COROLLARIES.md row for Theorem B and the boundary-CM corollary, citing Jaswal Thm
+- Suggested bookkeeping: COROLLARIES.md row for Theorem B and the boundary-CM corollary, citing Jaswal Thm
   5.2 + ARSX l.666–668, verified by exp48's scan; Harvest3 candidate 1 → KNOWN (Jaswal).
 
 RH relevance: N11

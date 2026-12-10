@@ -1,9 +1,0 @@
-# n5count — n = 5 disproof by counting: |V| > 6α with α ≥ 3, rank-5 screen first
-
-Wave 1b, 9 Dec 2026 (added after methodology review reviews/2026-12-09_1024.md). Orca agent (pi, openai/gpt-6.2-sol, thinking max). Rules: Borsuk/agents/COMMON.md (attached; obey it). Write only in Borsuk/agents/n5count/. Paths are relative to Borsuk/ unless they start with Borsuk/.
-
-**Obligation.** An explicit finite X ⊂ ℝ⁵ (exact coordinates, diameter 1) whose diameter graph G satisfies |X| > 6·α(G), so χ(G) > 6 (exact check), then Lean via Borsuk/code/lean_cert.py.
-**Barriers (proved; respect scope).** Theorem Q (Paley/circulant counting excluded at the tightest dimensions n = 5–8, rounds/R080.md); A_α (α ≤ 2 ⇒ 6-colourable); Lemma V+ (ϑ(Ḡ) ≤ 1/(1 − 2r) ≤ 6 for diameter graphs in ℝ⁵: for vertex-transitive candidates you need α(G) < |V|/6 ≤ ϑ(G), a theta–alpha gap); Theorems B, U; Q4/D2 computational exclusions (Weyl orbits, lattices); Q6 (90° class).
-**Task.** Nominate non-Paley families with |V| > 6α, α ≥ 3 and a large ϑ–α gap (Cayley graphs on non-cyclic groups, polar spaces / generalised quadrangles, coset graphs of codes, restricted Kneser-type). Screen each by cheap exact necessary conditions for a rank-5 diameter realisation (ϑ(Ḡ) ≤ 6 and the radius it forces; neighbourhoods on unit spheres with diameter ≤ 1, recursively; Gram rank forced by the unit-distance equations) and run exact realisation tests only on survivors. Before each family state why it should contain a realisable member.
-**Start.** NOGO.md (Theorems Q, U, B; A_α; Lemma V+), rounds/R080.md, TREE.md rows D5, D7, Q6, agents/graph/STATUS.md (first 80 lines); agents/q11stress/ and agents/n7crit/ STATUS.md (read only; share screens, not nominees).
-**Deliver.** Exact realisation ⇒ disproof of n = 5; else a proved exclusion theorem for a named family.

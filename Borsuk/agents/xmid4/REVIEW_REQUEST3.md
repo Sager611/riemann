@@ -48,8 +48,8 @@ New analytic test (also negative numerically): place a half-unit disk parallel t
 
 ```sh
 D=Borsuk/agents/xmid4
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
-bash .scratch/memcap.sh 290 20 uv run --no-project --with numpy python -O "$D/cycle_core_check.py"
+export      PYTHONDONTWRITEBYTECODE=1
+python -O "$D/cycle_core_check.py"
 ```
 Expected: 49,848 five-or-fewer graph/label cases (4,103 UNSAT); 2,827 K₄-free three-rung cases (678 UNSAT). Checker also verifies each displayed cross-edge template loses UNSAT on deleting any cross edge and checks the rational radius constants.
 
@@ -70,7 +70,7 @@ For satisfiable 2-SAT, a literal `u` is forced iff `¬u→u` in its implication 
 `bridge_check.py` verifies the strict rational bound: the residual e is affine in `√r`, so its squared norm is bounded at the two bracket endpoints; bound `r,√r` by their upper bracket and compare squares after checking the sign. The same endpoints bound contact distances (convex) and strict site comparisons (affine). E already supplies the unique forced frame and unit diameter. The new literal `¬v` has no outgoing implication and `v` has no incoming one, so neither bridge arc lies on *any* directed cycle of a same-frame extension. This excludes a return only at this tip, not every location of the bridge.
 
 ```sh
-bash .scratch/memcap.sh 290 15 uv run --no-project --with numpy python -O Borsuk/agents/xmid4/bridge_check.py
+python -O Borsuk/agents/xmid4/bridge_check.py
 ```
 
 No certified two-way witness or band-wide margin. Review requested for the deletion equivalence and exact one-way bridge, not the numerical negatives.

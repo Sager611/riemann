@@ -1,8 +1,8 @@
 NO IDEA: on the critical line a function with a functional equation is a class-D system, so its only protected invariant is the window parity (Hardy/Selberg sign changes); the integer winding of a companion is the argument principle (its defect count equals the number of off-line zeros for every deformation parameter, and Levinson's method is its bulk estimate), integer protection needs a definite Krein metric, which is RH, and the one place the Euler product acts (a zero-free bulk symbol) is Gonek's finite-product theorem at finite cutoff and RH itself at infinite cutoff (nodes N8, N2, N7, N13, N1).
 
-# explore18: topological phases of matter (tenfold way, Kitaev/SSH zero modes, bulk-boundary index theorems) -> RH tree
+# analysis: topological phases of matter (tenfold way, Kitaev/SSH zero modes, bulk-boundary index theorems) -> RH tree
 
-Orca exploration, 6 Nov 2026. Derivations: [derivations.md](derivations.md) (D1-D8). Raw numbers: t1_*, t2_*, t3_* _out.txt.
+analysis exploration, 6 Nov 2026. Derivations: [derivations.md](derivations.md) (D1-D8). Raw numbers: t1_*, t2_*, t3_* _out.txt.
 
 Short answer. The dictionary works and is exact, but every entry is a known theorem: Kitaev's Z2 = Hardy's sign change,
 the Toeplitz/chiral winding = the argument principle with Levinson's companion, the Krein-definite (integer-protected)
@@ -19,7 +19,7 @@ and those are Bohr-Landau (1914), blind to o(T) sets of off-line zeros.
 - Hits, all peripheral: Sierra 1404.4252, 1601.01797 (Dirac fermion in Rindler space with prime-located potentials;
   spectrum = zeros only under RH-type conditions); Bender-Brody-Mueller 1608.03679, Bellissard's comment 1704.02644,
   2607.19067 (seen; PT symmetry needs a positive metric); 2108.07852, 2503.09644 (seen; Majorana equation in Rindler
-  space); 1607.06276 (a chiral 'Riemann lattice' after Dyson's quasicrystal; conduction only, explore5 territory);
+  space); 1607.06276 (a chiral 'Riemann lattice' after Dyson's quasicrystal; conduction only, analysis territory);
   1005.4299 (Chern-Simons zero-mode holonomy giving zeta values; interpretive); 2408.13292 ('topological proof of RH',
   saddle point, no content); 2609.27962 (Morse function on a phase torus for elliptic-curve zero statistics);
   2611.06705 (3-manifold decision problems made unconditional by quasi-RH: a consequence, not a tool); 1910.14368
@@ -34,7 +34,7 @@ and those are Bohr-Landau (1914), blind to o(T) sets of off-line zeros.
   Bombieri-Hejhal 1995; Lamzouri 2610.26841.
 - In the repo already, not repeated: spectral-flow counts (R308, R335), LeClair-Mussardo (R285), symmetric-rectangle
   windings (R077), Thouless/cocycles (R061, R297), K-theory regulators (R22, R330), KdV/Toda (R062), non-Fredholm
-  Toeplitz symbols (explore13 T3), Pontryagin index (R315, R325), Hermite-Biehler (R29, R34, R51), Levinson and Speiser
+  Toeplitz symbols (analysis T3), Pontryagin index (R315, R325), Hermite-Biehler (R29, R34, R51), Levinson and Speiser
   (R5, R14, R47, R72), Gram blocks (R59).
 
 ## Transfers, tests, verdicts
@@ -103,7 +103,7 @@ zero-freeness of B on Re s > 1/2, which for zeta (X = infinity) is RH, and a bou
 for zeta (S(t) is unbounded); (b) mv: its bulk symbol zeta*Q vanishes at 0.65 + 39.25i (kappa_B = 1), flagged trivially.
 Known? Yes: Gonek 0704.3448 (a related family built from finite Euler products satisfies RH up to finitely many
 exceptions), Davenport-Heilbronn 1936 and
-Bohr-Jessen (sums of Euler products have zeros right of the line), explore5 (off-line zeros of the DH model).
+Bohr-Jessen (sums of Euler products have zeros right of the line), analysis (off-line zeros of the DH model).
 
 ### Barrier notes (no numerics needed)
 - N13, symmetry class (D6): a Hilbert-Polya H for {+-gamma} needs a chiral or particle-hole symmetry; xp with complex
@@ -129,7 +129,7 @@ Bohr-Jessen (sums of Euler products have zeros right of the line), explore5 (off
 | density invariants | N7 | low (blind to o(T) sets) | 0 | none | Bohr-Landau |
 
 ## Suggested NOGO line
-- explore18 (Orca, exploration: topological phases of matter, tenfold way, Kitaev/SSH zero modes, bulk-boundary and Toeplitz indices, Krein signature, gap labels → N8, N2, N7, N13, N1) NO IDEA: Xi on the line is class D, so the protected invariant is window parity (Hardy/Selberg; Gram windows certify 0.8945 of zeta's and 0.9412 of DH's zeros alike); the chiral winding of a companion F + cF' has defects kappa(c) = number of off-line zeros for every c (xi 0, moved pair 1, DH 1 per pair, also Levinson's companion), i.e. it is the argument principle and Levinson's method is its bulk estimate; integer protection needs a definite Krein metric (de Branges, ≡ RH); single Euler products are a zero-free bulk (edge count 108 = N(250) for every cutoff X ≤ 101) while DH's sum of two Euler products has bulk zeros, but at infinite cutoff zero-freeness is RH [ExploreTopo](Riemann/Deep/ExploreTopo/REPORT.md)
+- analysis (analysis, exploration: topological phases of matter, tenfold way, Kitaev/SSH zero modes, bulk-boundary and Toeplitz indices, Krein signature, gap labels → N8, N2, N7, N13, N1) NO IDEA: Xi on the line is class D, so the protected invariant is window parity (Hardy/Selberg; Gram windows certify 0.8945 of zeta's and 0.9412 of DH's zeros alike); the chiral winding of a companion F + cF' has defects kappa(c) = number of off-line zeros for every c (xi 0, moved pair 1, DH 1 per pair, also Levinson's companion), i.e. it is the argument principle and Levinson's method is its bulk estimate; integer protection needs a definite Krein metric (de Branges, ≡ RH); single Euler products are a zero-free bulk (edge count 108 = N(250) for every cutoff X ≤ 101) while DH's sum of two Euler products has bulk zeros, but at infinite cutoff zero-freeness is RH [ExploreTopo](Riemann/Deep/ExploreTopo/REPORT.md)
 
 ## Files
 - [REPORT.md](REPORT.md), [derivations.md](derivations.md)

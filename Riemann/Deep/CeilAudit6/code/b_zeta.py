@@ -1,8 +1,10 @@
-# ceilaudit6 copy of explore38 s3_scan.py (zeros: WangAudit 1250 + ExploreHelio; theta via mpmath) + delta = L^2(d_N^2 - B) from a d2 file (argv[4]).
-# explore38 s3: memory-lean Burnol/Christoffel lower bound B_K(N) for many N; diagonal tail over zeros > K.
+# ceilaudit6 copy of analysis s3_scan.py (zeros: WangAudit 1250 + ExploreHelio; theta via mpmath) + delta = L^2(d_N^2 - B) from a d2 file (argv[4]).
+# analysis s3: memory-lean Burnol/Christoffel lower bound B_K(N) for many N; diagonal tail over zeros > K.
 # Same formulas as s2_burnol.py (verified: H positive definite for N >= 2). Row-block construction keeps temporaries small.
 # usage: uv run --no-project --with numpy --with scipy --with mpmath python3 s3_scan.py K Nspec OUTTAG
 #   Nspec: comma list, or 'all:NMAX' (every N in [2, NMAX]) or 'geo:a:b:m' (m log-spaced N in [a,b])
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import sys, math, time, resource
 import numpy as np
 import mpmath as mp
@@ -15,12 +17,12 @@ elif spec.startswith('geo:'):
     _, a, b, m = spec.split(':'); NS = sorted(set(int(round(x)) for x in np.geomspace(float(a), float(b), int(m))))
 else:
     NS = [int(x) for x in spec.split(',')]
-OUT = '/Users/adriansager/playground/riemann/.scratch/ceilaudit6/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_48D9786C5E', 'input-48d9786c5e') + '/')
 EG = 0.57721566490153286061
 C = 2 + EG - math.log(4 * math.pi)
 J = 24
-zf = np.load('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy').copy()
-z1250 = np.array([float(l.split()[1]) for l in open('/Users/adriansager/playground/riemann/Riemann/Deep/WangAudit/zeros1250.txt')])
+zf = np.load((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy')).copy()
+z1250 = np.array([float(l.split()[1]) for l in open((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/WangAudit/zeros1250.txt'))])
 zf[:1250] = z1250
 g = zf; th = np.array([float(mp.siegeltheta(t)) for t in g[:K]]); th1all = np.array([float(mp.siegeltheta(t, derivative=1)) for t in g[:K]])
 D2 = np.load(sys.argv[4]) if len(sys.argv) > 4 else None

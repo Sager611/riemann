@@ -82,4 +82,4 @@ def PrefixRev.phi : (n : ℕ) → ℕ → Fin n → ℕ :=
 fun n θ x => θ * (↑x + 1) % (n + 1)
 def PrefixRev.P : (n : ℕ) → ℕ → ℕ → Equiv.Perm (Fin n) :=
 fun n m k => PrefixRev.rev n k * PrefixRev.rev n n * PrefixRev.rev n m
-memcap: peak 222 MB rc=0
+

@@ -8,4 +8,4 @@ NOT-FORMALIZED: none
 Page: discoveries/prefix-reversals.md Claim's second sentence rewritten to what the Lean proves (Adrian, 22 Nov: "update the page so it fits what the Lean says"); the old wording omitted "for odd n and g = 1" and was false ((10,6,3), (11,8,2), (6,3,2)). Lean line rewritten.
 Last reviewer verdict: final Claim (fresh reviewer, audit/r3_final_out.md): "VERDICT: FULLY-PROVED-AND-FAITHFUL Remarks". Earlier: round 1 inputs and vacuity FULLY-PROVED-AND-FAITHFUL, statement GAPS (Claim wording only); round 2 statement FULLY-PROVED-AND-FAITHFUL on the amended Claim.
 Next step: none.
-Build: bash Riemann/Deep/LeanPrefix/tools/verify.sh (one lake env lean at a time via .scratch/lean4/leanrun.sh; final clean rebuild 2026-11-22: 32 modules rc 0, peak 1.9 GB, 6.5 min; audit/verify_final.log)
+Build: bash Riemann/Deep/LeanPrefix/tools/verify.sh (one lake env lean at a time via [local file]; final clean rebuild 2026-11-22: 32 modules rc 0, peak [measurement omitted], 6.5 min; audit/verify_final.log)

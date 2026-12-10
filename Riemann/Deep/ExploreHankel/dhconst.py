@@ -1,4 +1,4 @@
-# explore13: Davenport-Heilbronn constants for the Nyman-Beurling/Baez-Duarte comparison.
+# analysis: Davenport-Heilbronn constants for the Nyman-Beurling/Baez-Duarte comparison.
 #  f(s) = 5^{-s} sum_r a_r zeta(s, r/5), a = (1, k, -k, -1) for r = 1..4, k = (sqrt(10-2sqrt5)-2)/(sqrt5-1).
 #  xi_f(s) = (5/pi)^{(s+1)/2} Gamma((s+1)/2) f(s) = xi_f(1-s), real on the critical line.
 #  C_f = sum_rho 1/(rho(1-rho)) = 2 xi_f'/xi_f(1)   (zeta analogue: 2 + gamma - log 4 pi).

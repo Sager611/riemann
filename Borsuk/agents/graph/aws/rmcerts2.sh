@@ -1,1 +1,0 @@
-cd ~/riemann/Borsuk/agents/graph && rm -f aws/cert/symcert_d6_*.json

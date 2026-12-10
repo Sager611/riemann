@@ -9,4 +9,4 @@ sigma=0.60 [6,60]: max log|z|=1.202 max -log|z|=2.573 max(log|z|^±)/log(2+t)=0.
 sigma=0.75 [6,60]: max log|z|=1.069 max -log|z|=1.717 max(log|z|^±)/log(2+t)=0.618 | [60,600]: max log|z|=1.622 max -log|z|=1.710 max(log|z|^±)/log(2+t)=0.296 | [600,6000]: max log|z|=1.893 max -log|z|=1.934 max(log|z|^±)/log(2+t)=0.269
 sigma=0.90 [6,60]: max log|z|=0.947 max -log|z|=1.306 max(log|z|^±)/log(2+t)=0.470 | [60,600]: max log|z|=1.382 max -log|z|=1.335 max(log|z|^±)/log(2+t)=0.245 | [600,6000]: max log|z|=1.553 max -log|z|=1.373 max(log|z|^±)/log(2+t)=0.221
 total time 216.4
-memcap: peak 25 MB rc=0
+

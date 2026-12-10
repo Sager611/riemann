@@ -1,8 +1,8 @@
 # Density2: generalising the ring class zero-density theorem — proofs
 
-Date 2026-10-20. Brief: .scratch/orca/density2-brief.md. [C] = [Combos NOTE](../Combos/NOTE.md). Its Lemma 3 (coefficient
+Date 2026-10-20. Brief: [local file] [C] = [Combos NOTE](../Combos/NOTE.md). Its Lemma 3 (coefficient
 sums), Lemma 5 (zero detector), the proof of its Theorem 1 and the inputs (L), (Hu), (F1)–(F6) are reused; every change is
-listed. Numerical checks: .scratch/density2/qa1.py, qa2.py, qa3.py, cubic.gp (all pass; outputs in §9).
+listed. Numerical checks: [local file], qa2.py, qa3.py, cubic.gp (all pass; outputs in §9).
 
 ## Verdicts
 
@@ -338,9 +338,9 @@ Closest published bounds, compared with Theorems A–C:
   literature; Lemma 4 gives the optimal (weighted) one for bounded t, and Remark 9 shows the hybrid one is false. Coleman's
   hybrid sieve has constant M² + T² + N; Ricci's has MT + N·min(M,T).
 - Sources read: 2508.14888 (tex), 1903.04005, 2008.11325, 2105.11093, 1506.09170, 2008.09677 (tex, in
-  .scratch/density2/src/), Zaman's thesis (local text). Searches: arXiv API, 30 queries in two sweeps (.scratch/density2/ax/,
+  [local file]), Zaman's thesis (local text). Searches: arXiv API, 30 queries in two sweeps ([local file],
   ax2/; the API rate-limited part of the first sweep, rerun); OpenAlex, 10 searches; GXL evidence API, 4 claims
-  (.scratch/density2/gxl_a_*.json). The previous sweep for the ring class case ([C], NOVELTY.md, about 105 queries) covers
+  ([local file]). The previous sweep for the ring class case ([C], NOVELTY.md, about 105 queries) covers
   M = 0.
 - Verdict: Theorems A, B, C are new as stated; the method is that of [C]; the only new ingredients are Lemmas 1–3 (sharp
   primitive-vector counts in circular and hyperbolic sectors) and the coset reduction. Routine.

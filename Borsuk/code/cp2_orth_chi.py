@@ -2,6 +2,9 @@
 """Chromatic number of exact orthogonality graphs on lines of C^3 spanned by vectors with Z[omega] entries of small norm.
 A finite subset of CP^2 is a Borsuk counterexample in R^8 iff its orthogonality graph (its diameter graph, if it has an
 orthogonal pair) is not 9-colourable.  Usage: cp2_orth_chi.py MAXNORM KMIN KMAX TL"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import numpy as np, sys, os, subprocess, tempfile, json, time, itertools
 MAXN, KMIN, KMAX, TL = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
 # Z[w] element a + b w, w = exp(2 pi i/3); norm a^2 - ab + b^2
@@ -28,7 +31,7 @@ ii, jj = np.nonzero(np.triu(orth, 1)); deg = orth.sum(1)
 tri = int(np.trace(np.linalg.matrix_power(orth.astype(np.int64), 3)) // 6) if n <= 3000 else -1
 print(json.dumps({'maxnorm': MAXN, 'lines': n, 'edges': int(len(ii)), 'deg_min': int(deg.min()), 'deg_max': int(deg.max()), 'triangles': tri}), flush=True)
 def kcol(K):
-    fd, fn = tempfile.mkstemp(suffix='.cnf', dir='/tmp'); os.close(fd)
+    fd, fn = tempfile.mkstemp(suffix='.cnf', dir=(_paths_tmp())); os.close(fd)
     with open(fn, 'w') as f:
         f.write('p cnf %d %d\n' % (K * n, n + K * len(ii) + 1))
         base = (K * np.arange(n))[:, None] + np.arange(1, K + 1)[None, :]; np.savetxt(f, np.c_[base, np.zeros(n, np.int64)], fmt='%d')
@@ -36,7 +39,7 @@ def kcol(K):
         # symmetry breaking: first edge's endpoints get colours 1, 2
         f.write('%d 0\n' % (K * ii[0] + 1) if len(ii) else '1 0\n')
     t0 = time.time()
-    try: rc = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True, timeout=TL).returncode
+    try: rc = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True, text=True, timeout=TL).returncode
     except subprocess.TimeoutExpired: rc = -1
     (os.path.exists(fn) and os.remove(fn))
     return {10: 'SAT', 20: 'UNSAT', -1: 'TIME'}.get(rc, 'ERR%d' % rc), round(time.time() - t0, 1)

@@ -1,4 +1,4 @@
-# explore9 DH test: the Davenport-Heilbronn function f = ((1-ik)/2) L(s,psi) + ((1+ik)/2) L(s,psibar), psi mod 5, psi(2)=i,
+# analysis DH test: the Davenport-Heilbronn function f = ((1-ik)/2) L(s,psi) + ((1+ik)/2) L(s,psibar), psi mod 5, psi(2)=i,
 # has an off-line zero (0.808517182457 + 85.699348485378 i) but its mean square follows the CFKRS-type recipe:
 #   int_0^T |f(1/2+it)|^2 dt ~ ((1+k^2)/2)(4/5) T (log(5T/2pi) + 2 gamma - 1 + log5/2) + 2 Re(c1 conj(c2)(1+eps^2)) L(1,(./5)) T
 # Usage: python3 dh_test.py T h

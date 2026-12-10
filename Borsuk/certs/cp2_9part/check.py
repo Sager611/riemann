@@ -7,10 +7,11 @@ Check 1 (cp2_vor.c, interval arithmetic): cell(p) lies in B_FS(p, rho_p) with ta
 Check 2 (exact integers): T_p < 1, and every same-label pair has d(p,q) + rho_p + rho_q < pi/2.
 Hence z, w in one part have d_FS(z,w) < pi/2; parts are compact, so |P_z - P_w| < sqrt 2 uniformly on each part.
 Usage (repo root): python3 Borsuk/certs/cp2_9part/check.py   (needs numpy, clang)"""
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, subprocess, os, sys, json, time
 here = os.path.dirname(os.path.abspath(__file__)); t0 = time.time()
 D = np.load(os.path.join(here, 'cp2_9part.npz')); Z, R, nb, lab = D['Z'], D['R'], D['nb'], D['lab']; N, NB = nb.shape
-exe = os.path.join('/tmp', 'cp2_vor_check')
+exe = os.path.join((_paths_tmp()), 'cp2_vor_check')
 subprocess.run(['clang', '-O2', '-o', exe, os.path.join(here, '..', '..', 'code', 'cp2_vor.c'), '-lm'], check=True)
 zz = np.c_[Z.real[:, 0], Z.imag[:, 0], Z.real[:, 1], Z.imag[:, 1], Z.real[:, 2], Z.imag[:, 2]].astype(np.float64)
 buf = bytearray(np.array([N, NB], np.int32).tobytes())

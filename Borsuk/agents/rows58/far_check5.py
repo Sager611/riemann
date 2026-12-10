@@ -4,11 +4,13 @@
 distance <= 1 and every point in B(0, sqrt(1/3)) (so with the contacts the set has diameter 1 and smallest ball B(0, sqrt(1/3)));
 far edges = pairs with exact squared distance >= T2, recomputed; fresh CNF with the contact triangle fixed to colours 0, 1, 2
 (valid: contacts pairwise at distance 1 >= sqrt(T2)); kissat + drat-trim.  Usage: far_check5.py CERT.json"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, subprocess
 from fractions import Fraction as F
 from math import lcm
 J = json.load(open(sys.argv[1])); T2 = F(J['T2']); K = int(J['K']); D = int(J['D'])
-KIS = 'Borsuk/.scratch/tools/kissat/build/kissat'; DT = 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')); DT = (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 def q3(s):
     a, b = s.split('+'); return F(a), F(b.replace('*sqrt3', ''))
 PC = [[q3(c) for c in p] for p in J['contacts']]

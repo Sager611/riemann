@@ -1,6 +1,7 @@
+from pathlib import Path as _paths_Path
 import sys, json, os, re, time, urllib.request, urllib.parse, xml.etree.ElementTree as ET, subprocess
 # usage: python3 harvest.py queries.txt [max]   (one arXiv API query per line)
-R='/Users/adriansager/playground/riemann'; D=R+'/.scratch/conjfals'
+R=(str(_paths_Path(__file__).resolve().parents[4])); D=R+'/.scratch/conjfals'
 qf=sys.argv[1]; n=int(sys.argv[2]) if len(sys.argv)>2 else 40
 store=D+'/harvest.json'
 H=json.load(open(store)) if os.path.exists(store) else {}

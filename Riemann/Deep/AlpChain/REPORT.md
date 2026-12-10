@@ -2,7 +2,7 @@ CHAIN REPRODUCED: the windowed Landau theorem (L1), the orthogonality identity (
 
 # AlpChain: independent paper derivation of the core chain of L. Alpöge's claimed RH/GRH proof (alpchain, 20 Nov 2026, 20:02–20:39 UTC)
 
-Archive .scratch/alp/lean/src/ (READ-ONLY; file:line below relative to it). Full derivations, Lean quotes and tags: CHAIN.md. No Lean, no lake.
+Archive [local file] (READ-ONLY; file:line below relative to it). Full derivations, Lean quotes and tags: CHAIN.md. No Lean, no lake.
 
 ## Short answer
 - The chain is logically sound as a chain of real-number and finite-group implications: each step I could state precisely, I proved on paper, and the Lean's hypotheses and constants match my derivation (exponent margin 3ε/8 in ch_core, constant 50C₀+10 in ThmDiv, main term with γ, L'/L(1,χ_K) and the Chowla–Selberg log(π/v) cancelling exactly).
@@ -45,7 +45,7 @@ None. The windowed Landau theorem is classical in method (Landau 1905, Pringshei
 2. Trace how supplyChi excludes Siegel zeros of the auxiliary characters (ThinScales) and proves the SigA bound at x (I2).
 3. Re-derive ErrX5at's explicit constant and the log|W u0| bound (L4) to certify CErr = eDiv + eLoss + 3.
 
-## (I2) hosts, statement level (follow-up, 20:51–20:56 UTC; on-cone = BFS distance ≥ 0 from .scratch/o66_q.py)
+## (I2) hosts, statement level (follow-up, 20:51–20:56 UTC; on-cone = BFS distance ≥ 0 from [local file])
 Chain of producers (one level, statements only): zeroFreeAll_of_topG (CharacterBoxes/ZeroFreeAllOfTopG.lean:26, dist 7) ← supplyChi (CharacterBoxes/SupplyChi.lean:8, dist 7): VWinAt ψ 401 → HostExW (3/2) (GChi ψ).req, := supplyOfAdm (CharacterBoxes/HostOfField.lean:17, dist 8) with admissibleClassesTwistedChar (CoprimeRanks/AdmChi.lean:13, dist 8; ranks only); supplyOfAdm := supplyOfAdmOf hostOfField (ShortNorms/supplyOfAdmOf.lean:13, dist 9; CharacterBoxes/HostOfField.lean:8, dist 9), the pair (q, d) from winPairs (CharacterBoxes/WinPairs.lean:5, dist 10) and QH.pairEx (MeanSquareBounds/pairEx.lean:112, dist 10) ← pair_exists (MeanSquareBounds/PairExists.lean:9) ← QH.pair_share (MeanSquareBounds/PairShare.lean:26, dist 12); hostOfField := hostOfFieldOf shortNorm smallOne (ShortNorms/hostOfFieldOf.lean:159, dist 10; ShortNorms/Primes.lean:5-7, dist 10: normPrimesImagQuad_short_interval_lower_bound, smallOne_of primesInProgressions_relativeError). Paths under Development/AutomorphicArithmetic/.
 Quantifiers (x = the scale, ε ∈ (0, 1/52), Y ∈ [x^(1/J), x] the pair scale (PairWin, Development/AbelianVarietyTheory/Definitions/GlobalTwisting/PairRowIffQdRows.lean:66), X = Y^A):
 - HostExW la P (…/GlobalTwisting/ThinScalesIffHostBound.lean:120-123): ∀ε ∃ constants and windows S (ratio la = 3/2) ∀ scale s ∈ S, x ≥ x0: ∃ ranks R, host H, prime q0 with HostGood s … H q0 ∧ P. GChi ψ (CharacterBoxes/Supply.lean:42-43): P = EAtH (Level.cyc ψ) H.TT x ε 4 ∧ VVle H.E t √b.
@@ -58,11 +58,11 @@ Classification: ThinScales is (a) in kind: a prime number theorem with error e^(
 ## Files
 - Riemann/Deep/AlpChain/REPORT.md — this report.
 - Riemann/Deep/AlpChain/CHAIN.md — the chain L1–L7: Lean quotes (file:line), paper derivations, tags, agreement, numbers.
-- Riemann/Deep/AlpChain/code/landau_window_toy.py — windowed-bound contrapositive on toy Euler products (numpy). Its peak is ~400 MB, above the 300 MB cap (an orchestrator rerun under memcap 290 was killed at 398 MB; my memcap sampled 0–21 MB because the run is short); do not rerun it as is; its output in logs/landau_window_toy.log is as produced, reproduced up to the kill.
+- Riemann/Deep/AlpChain/code/landau_window_toy.py — windowed-bound contrapositive on toy Euler products (numpy). Its peak is ~[measurement omitted], above the  cap (an review rerun under resource wrapper 290 was killed at [measurement omitted]; my resource wrapper sampled 0– because the run is short); do not rerun it as is; its output in logs/landau_window_toy.log is as produced, reproduced up to the kill.
 - Riemann/Deep/AlpChain/code/landau_tails_check.py — Gamma-tail lemma behind landau_tails (mpmath).
 - Riemann/Deep/AlpChain/code/colour_balance_exact.py — exact check of ASK − MAIN = De (pure Python, Fractions).
 - Riemann/Deep/AlpChain/code/thick_translate_exact.py — exact check of ThickPartTranslateMean and its A0-form.
 - Riemann/Deep/AlpChain/code/bookkeeping.py — exponent bookkeeping, SizesTextAt numbers, m-optimisation (mpmath).
 - Riemann/Deep/AlpChain/code/bost_slope_check.py — HN.SlopeIneq on four lattice maps over Z and Z[i] (numpy).
-- Riemann/Deep/AlpChain/logs/*.log — outputs of the scripts above (memcap peaks ≤ 18 MB; 0 MB = finished before the first 2-s sample); logs/reviewer_chain.md — reviewer verdicts.
-- .scratch/alpchain/STATE.md, .scratch/alpchain/reviewer_task.md, reviewer_task2.md — working state and the two reviewer briefs.
+- Riemann/Deep/AlpChain/logs/*.log — outputs of the scripts above (resource wrapper peaks ≤ [measurement omitted];  = finished before the first 2-s sample); logs/reviewer_chain.md — reviewer verdicts.
+- [local file], [local file], reviewer_task2.md — working state and the two reviewer briefs.

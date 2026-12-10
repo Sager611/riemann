@@ -1,8 +1,9 @@
 # pyright: reportMissingImports=false
 """Desogus Thm 8.6 test: T_k >= g |e_k><e_k| (g >= 1.878) <=> Q(v) >= g |<e_k,v>|^2 for all odd v on (-a_{k+1},a_{k+1}).
 inf_v Q(v)/|<e,v>|^2 = 1/<e, A_{k+1}^{-1} e>. Galerkin (odd Legendre) gives an UPPER bound on that infimum."""
+import os as _paths_os
 import sys, time
-sys.path.insert(0, '/Users/adriansager/playground/riemann/.scratch/weil')
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_6151CC84F7', 'input-6151cc84f7')))
 import flint
 from flint import arb, arb_mat, ctx
 import weil

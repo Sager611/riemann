@@ -11,7 +11,7 @@
   the sequence does not enter a 4-cycle within 3·10⁶ steps: open lead.
 * No counterexample: 2610.31906 (Finsler systole on RP², round metrics only), 2610.38757 (eternally totally positive
   Toeplitz matrices of order 5, sampling), 2610.34912 (multivariate dynamical Chowla, Liouville sums to 1800²).
-  The math.AC scout timed out.
+  The math.AC review timed out.
 -/
 
 namespace Fayed.R197

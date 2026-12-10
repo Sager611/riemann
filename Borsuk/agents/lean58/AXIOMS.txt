@@ -1,4 +1,4 @@
-# #print axioms of the main lean58 theorems (Lean v4.35.0-rc2, Mathlib 065356127b), from Borsuk/.scratch/lean58/build/*.log
+# #print axioms of the main lean58 theorems (Lean v4.35.0-rc2, Mathlib 065356127b), from [local file]
 # rebuild: bash Borsuk/agents/lean58/rebuild_all.sh (repo root); native_decide runs: bb5, bb6, bb7 (LNPhiCert), bbo8 (LNB8Phi)
 LNBasic.lean (errors: 0)
   Borsuk58.borsukN_iff_unit: [propext, Classical.choice, Quot.sound]

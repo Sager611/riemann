@@ -3,7 +3,7 @@
 Layout (all paths derived from this file's location):
   REPO/Riemann/Deep/DBN/EVIDENCE/scripts/   these scripts
   REPO/Riemann/Deep/DBN/dbn4/               dbn4 catalogue, mixtures, histories, producer code
-  WORK = $DBN4V_WORK or REPO/.scratch/dbn4v  scratch (arXiv download + extraction, rebuilt inputs, new histories)
+  WORK = $DBN4V_WORK or [local file]  scratch (arXiv download + extraction, rebuilt inputs, new histories)
   PLANAT = WORK/arxiv/anc/certificate        Planat's certificate folder, extracted from the verified arXiv tarball
 """
 import hashlib, json, os, signal, sys

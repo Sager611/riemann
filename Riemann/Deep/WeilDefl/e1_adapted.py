@@ -1,8 +1,9 @@
 # e1.py (weildefl): feasibility of boundary-adapted ladders. NOT rigorous (float64 Galerkin, mpmath/arb jets).
 # usage: e1.py c sector kp p N
+from pathlib import Path as _paths_Path
 import sys, os, time, math, numpy as np
 from flint import arb, arb_poly, arb_mat, ctx, fmpq
-sys.path.insert(0, '/Users/adriansager/playground/riemann/Riemann/Deep/WeilSimple')
+sys.path.insert(0, (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/WeilSimple'))
 from weil_matrix import WeilMat
 t0 = time.time()
 cq = int(sys.argv[1]); sec = sys.argv[2]; kp = int(sys.argv[3]); p = int(sys.argv[4]); NN = int(sys.argv[5])

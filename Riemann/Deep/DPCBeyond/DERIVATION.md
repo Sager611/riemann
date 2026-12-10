@@ -85,7 +85,7 @@ CONCLUSION (candidate): Steps 5a, 6e, 7 hold for every θ < κ/2; with Conrey κ
 - N2 (n2_tails.py, logs/n2.log): T = 1e4, 1e6, θ = 0.45/0.55/0.65: E|R|²/S = 1.000, E|R|⁴/(E|R|²)² = 1.4–1.8, max |R|²/S ≤ 10.8,
   L²-tail mass beyond W = 8: ≤ 0.0008. No concentration at θ > ½ (numerically RH holds there, so this is the on-line regime of Lemma Z).
 - N3 (n3_identity.py, logs/n3.log): the j = 1, 2 multivariate explicit formula with 482 real zeta zeros near t = 1000:
-  |LHS − RHS| ≤ 4.5e−12 (j = 1), ≤ 9.8e−13 (j = 2). Signs, normalization and Fubini structure confirmed. Peak 22 MB.
+  |LHS − RHS| ≤ 4.5e−12 (j = 1), ≤ 9.8e−13 (j = 2). Signs, normalization and Fubini structure confirmed. Peak .
 
 ## D7 (15:35) Close
 - Review 3: 6e′ (all-zero moments) CORRECT; Theorem U Steps 0, 3, 7: no other θ < ½ use. Review 4: repaired Lemma Z CORRECT.

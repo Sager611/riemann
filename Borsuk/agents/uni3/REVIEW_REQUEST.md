@@ -1,6 +1,6 @@
 # n=6 row-3 endpoint: two exact barriers for the aligned seven-fan
 
-Exact constructions and proofs below; fresh review pending. No general seven-colour upper bound, Lean check, or Borsuk counterexample is claimed. Arithmetic replay: `UV_OFFLINE=1 uv run --no-project --with numpy python -O Borsuk/agents/uni3/check_fan.py`.
+Exact constructions and proofs below; fresh review pending. No general seven-colour upper bound, Lean check, or Borsuk counterexample is claimed. Arithmetic replay: ` uv run --no-project --with numpy python -O Borsuk/agents/uni3/check_fan.py`.
 
 ## Rule and claims
 

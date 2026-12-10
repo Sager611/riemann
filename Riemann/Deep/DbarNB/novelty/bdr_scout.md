@@ -1,4 +1,4 @@
-# Balazard–de Roton 0812.1689 intro scout
+# Balazard–de Roton 0812.1689 intro review
 
 - Source: `main.tex` from arXiv e-print; extracted document lines below are source-relative.
 - **Continuous D(lambda):** the introduction does not define or mention a continuous distance `D(lambda)`, dilations `[lambda,1]`, or any corresponding RH bound. Therefore no log-log exponent for `D` is stated in this paper's introduction.

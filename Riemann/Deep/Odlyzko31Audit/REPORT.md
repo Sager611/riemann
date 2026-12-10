@@ -33,7 +33,7 @@ Scope: discoveries/discriminant-bounds-strip.md, Riemann/Deep/Odlyzko31/ (DERIVA
 - Rounding: all arithmetic in Arb balls (outward by construction); arb(mid, rad) with arb arguments adds |rad| to mid's own radius (conservative). floor3 and THRESHOLD/CROSSOVER use certain Arb comparisons against exact rationals resp. Arb 4πe^γ, 4πe^{1+γ}.
 - Formula (l.86): v = (r1 log A + (n − r1) log B − E)/n = (T)/n with n − r1 = 2r2. Correct.
 - Limits (l.57-66): [0, δ] piece ≤ w²δ²/4 from 1 − sech y ≤ y²/2; tails in [0, −log tanh 50] etc. Correct.
-- Rerun on a copy (.scratch/odlaudit/rerun, python-flint, 15 MB peak): ALL CERTIFIED, certified.json byte-identical (logs/certify_rerun.log).
+- Rerun on a copy ([local file], python-flint,  peak): ALL CERTIFIED, certified.json byte-identical (logs/certify_rerun.log).
 - Independent recomputation (consts_mp.py, own mpmath code, tails integrated numerically, not by the closed forms): logs/consts_mp.log, logs/consts_mp_special.log.
 
 ## (3) Falsification
@@ -54,10 +54,10 @@ Scope: discoveries/discriminant-bounds-strip.md, Riemann/Deep/Odlyzko31/ (DERIVA
 - Novelty was not re-audited: Odlyzko's survey (§6, "Open Problem 6.3") discusses how partial knowledge of zeros helps but gives no strip-based constants, which is consistent with NOVELTY.md.
 
 ## Review
-One reviewer subagent, given Steps 1-5 inline (the Lean statement, the strip derivation via the identity theorem and the functional equation, Lemmas A and B, the positivity convolution including |a| = w, monotonicity, and the Bochner extremality with the limit): CORRECT. Its added notes: at |a| = w the transform 2πδ is a positive measure; take n → ∞ before b → ∞ (or a slow diagonal b(n)).
+One reviewer review, given Steps 1-5 inline (the Lean statement, the strip derivation via the identity theorem and the functional equation, Lemmas A and B, the positivity convolution including |a| = w, monotonicity, and the Bochner extremality with the limit): CORRECT. Its added notes: at |a| = w the transform 2πδ is a positive measure; take n → ∞ before b → ∞ (or a slow diagonal b(n)).
 
 ## Files
-consts_mp.py (mpmath constants, Lemma A/B, thresholds, random entries), identity.gp and identity2.gp (explicit formula identity), classno.gp + fields_test.py (falsification fields, table sanity), posit.py (sharpness control), FULLPROOF.md, logs/. grh_spot.py (GRH data-file spot check). Footprints (memcap peaks): consts_mp 174 MB, grh_spot 160 MB, fields_test 88 MB, posit 22 MB, gp scripts ≤ 115 MB stack, certify rerun 15 MB. classno.gp writes .scratch/odlaudit/quadh.csv (deleted after use; rerun classno.gp before fields_test.py).
+consts_mp.py (mpmath constants, Lemma A/B, thresholds, random entries), identity.gp and identity2.gp (explicit formula identity), classno.gp + fields_test.py (falsification fields, table sanity), posit.py (sharpness control), FULLPROOF.md, logs/. grh_spot.py (GRH data-file spot check). Footprints (resource wrapper peaks): consts_mp , grh_spot , fields_test , posit , gp scripts ≤ [measurement omitted] stack, certify rerun . classno.gp writes [local file] (deleted after use; rerun classno.gp before fields_test.py).
 
 RH relevance: N12
 

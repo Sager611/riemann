@@ -1,4 +1,6 @@
 # cegar_fixed.py -- CEGAR for the conflict graph of lenses (fixed normal-space family at the crux)
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, subprocess, sys, os, time
 import fixed_test as ft
 from pysat.solvers import Cadical153
@@ -14,7 +16,7 @@ def write_c(fn, C):
         f.write(f"{len(C)}\n")
         for x in C: f.write(' '.join(repr(float(t)) for t in x)+'\n')
 def kills_of(W, col, C):
-    fw=f'/tmp/n4_{TAG}_W.pts'; fc=f'/tmp/n4_{TAG}_C.pts'; fo=f'/tmp/n4_{TAG}_K.txt'; fcol=f'/tmp/n4_{TAG}_col.txt'
+    fw=f'{_paths_os.path.join(_paths_tmp(), "n4_")}{TAG}_W.pts'; fc=f'{_paths_os.path.join(_paths_tmp(), "n4_")}{TAG}_C.pts'; fo=f'{_paths_os.path.join(_paths_tmp(), "n4_")}{TAG}_K.txt'; fcol=f'{_paths_os.path.join(_paths_tmp(), "n4_")}{TAG}_col.txt'
     ft.write_pts(fw, W); write_c(fc, C)
     with open(fcol,'w') as f: f.write('\n'.join(str(int(c)) for c in col)+'\n')
     subprocess.run([BIN,'kill',fw,fcol,fc,fo], check=True, stderr=subprocess.DEVNULL)

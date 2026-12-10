@@ -1,1 +1,0 @@
-ADAPT=2 $PY Borsuk/agents/open3b/ubinc_ad.py 0.999 3000 4 60000 202 Borsuk/agents/open3b/out/C15star.npy none 0 && cp Borsuk/agents/open3b/out/ubincr_r0.3333_T0.999_s202_ad2.npy Borsuk/agents/open3b/aws/

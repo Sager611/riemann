@@ -1,6 +1,6 @@
-# explore31 s4 (adversarial): the same designs for the Davenport-Heilbronn function f (functional equation, no Euler product,
+# analysis s4 (adversarial): the same designs for the Davenport-Heilbronn function f (functional equation, no Euler product,
 # off-line zeros).  Features A(Q/(k t)), A(x) = sum_{n<=x} a_n, a = (1, kap, -kap, -1, 0) mod 5 (Mellin f(s)/s); exact digamma Gram
-# copied from Riemann/Deep/ExploreHankel/nbgram.py (explore13).  Gram Q G^f_{jk}; target <chi, A(theta/t)> = theta*beta (theta <= 1).
+# copied from Riemann/Deep/ExploreHankel/nbgram.py (analysis).  Gram Q G^f_{jk}; target <chi, A(theta/t)> = theta*beta (theta <= 1).
 # Compares natural (Q j), q-design {Q..QN} (-> continuous relaxation) and random+pinned designs with the LC formula.
 # usage: uv run --no-project --with numpy --with scipy python3 s4_dh.py
 import sys, math, time
@@ -11,7 +11,7 @@ sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(_
 from memcap import check, mem
 kap = (math.sqrt(10 - 2 * math.sqrt(5)) - 2) / (math.sqrt(5) - 1)
 S = np.array([0.0, 1.0, 1.0 + kap, 1.0, 0.0])
-CF = 0.19527  # Sum 1/(rho(1-rho)) over DH zeros (explore13 dhconst.py: 0.1952...)
+CF = 0.19527  # Sum 1/(rho(1-rho)) over DH zeros (analysis dhconst.py: 0.1952...)
 cache = {}
 def gdh(j, k):
     d = math.gcd(j, k); h, kk = j // d, k // d

@@ -1,4 +1,4 @@
-"""explore51: exact heat-flow zero dynamics for periodic configurations (beta = infinity Dyson model).
+"""analysis: exact heat-flow zero dynamics for periodic configurations (beta = infinity Dyson model).
 
 F(z) = prod_j 2 sin(pi (z - z_j)/P), N zeros per period P (N even), is a trigonometric polynomial
 F = sum_m c_m e^{2 pi i m z/P}, |m| <= N/2.  The de Bruijn-Newman flow d_t F = -F'' acts by

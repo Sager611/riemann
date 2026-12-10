@@ -12,7 +12,7 @@ def cert(case):
 def P_np(al, h, eta):
     k = np.arange(1, len(eta) + 1)
     return (1 - h) + 2 * h * (np.cos(2 * np.pi * np.outer(al, k * h)) @ eta)
-GX, GW = np.polynomial.legendre.leggauss(120)   # small rule (leggauss(4000) needs a 128 MB eigenproblem)
+GX, GW = np.polynomial.legendre.leggauss(120)   # small rule (leggauss(4000) needs a  eigenproblem)
 def gl(f, a, b, pieces=60):
     e = np.linspace(a, b, pieces + 1); tot = 0.0
     for lo, hi in zip(e[:-1], e[1:]):

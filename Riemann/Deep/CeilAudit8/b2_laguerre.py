@@ -1,4 +1,4 @@
-# ceilaudit8 B2: Laguerre orders vs off-line pairs (explore29 barrier). |f(x+iy)|^2 = sum_n L_n(f)(x) y^{2n}/(2n)!,
+# ceilaudit8 B2: Laguerre orders vs off-line pairs (analysis barrier). |f(x+iy)|^2 = sum_n L_n(f)(x) y^{2n}/(2n)!,
 # L_n/f(x)^2 = (2n)! [Y^n] prod_real(1+Y/(x-g)^2) * prod_pairs (1 + 2Y(w^2-d^2)/A^2 + Y^2/A^2), Y=y^2, w=x-g0, A=w^2+d^2.
 # Also L_1(f^(m)) (Turan-type: Fleischer applied to |f^(m)|) via log-derivative sums and Bell polynomials.
 import numpy as np, json, sys, math
@@ -51,7 +51,7 @@ def zeta_model(ia, ib, dg_list, tag):
         # check: sum_n c_n(g0) d^{2n} ~ 0 (f(g0+id)=0)
         i0 = np.argmin(np.abs(x-g0)); terms = np.array([c[n,i0]*d**(2*n) for n in range(NMAX+1)])
         ff = first_fail(c, x, gbar)
-        # L1 normalised like explore29: max (log|f|)'' gbar^2 = -min c1 gbar^2 on merged interval
+        # L1 normalised like analysis: max (log|f|)'' gbar^2 = -min c1 gbar^2 on merged interval
         lo = Z[ia-1]; hi = Z[ib+1]; mi = (x>lo)&(x<hi)
         l1 = -(c[1][mi]).min()*gbar**2
         # where does the first failure occur? |x-g0|/d

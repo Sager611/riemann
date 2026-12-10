@@ -4,6 +4,7 @@ all pairs at squared distance <= s, whose graph H_s[S] (pairs at exactly s) is n
 WLOG x0 ∈ S, so S ⊂ L_s = ball of radius sqrt(s) about x0.)  As cegar.py, but compatibility clauses are added lazily
 (only violated pairs) and far pairs are recomputed from exact integer keys on demand.  UNSAT = no counterexample in P at s.
 Usage: python d1_lean.py RESULTS.jsonl WORKER NWORKERS TL"""
+import os as _paths_os
 import sys, json, time, os
 import numpy as np
 from pysat.solvers import Solver
@@ -16,7 +17,7 @@ for line in open(src):
     r = json.loads(line)
     for b in r.get('bad', []): todo.append((r['set'], b['key'], b['s']))
 done = set()
-for fn in ['Borsuk/.scratch/d10_cegar.out'] + ([] if ONLY >= 0 else ['Borsuk/.scratch/d1_lean_%d.jsonl' % i for i in range(nw)]):
+for fn in [(_paths_os.environ.get('RIEMANN_PATH_A4DF059A85', 'input-a4df059a85.out'))] + ([] if ONLY >= 0 else [(_paths_os.environ.get('RIEMANN_PATH_BF7C2DF08F', 'input-bf7c2df08f-%d')) % i for i in range(nw)]):
     if os.path.exists(fn):
         for line in open(fn):
             try: r = json.loads(line)
@@ -25,7 +26,7 @@ for fn in ['Borsuk/.scratch/d10_cegar.out'] + ([] if ONLY >= 0 else ['Borsuk/.sc
 todo = [t for t in sorted(todo) if (t[0], round(t[2], 4)) not in done]
 if ONLY >= 0: todo = todo[ONLY:ONLY + 1]
 else: todo = [t for i, t in enumerate(todo) if i % nw == wk]
-out = open('Borsuk/.scratch/d1_lean_%d.jsonl' % wk, 'a')
+out = open((_paths_os.environ.get('RIEMANN_PATH_BF7C2DF08F', 'input-bf7c2df08f-%d')) % wk, 'a')
 cache = {}
 def orbit(name):
     if name in cache: return cache[name]

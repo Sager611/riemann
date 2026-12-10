@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """kimaudit T5: own implementation of the DERIVATION Sec. 8-9 majorants (from the text, not from certify.py);
 dense grid u in [12, 300] (+ larger u): monotone directions of Sec. 9 and FINAL > 0. Not a proof (floats at 40 digits).
-Run: bash .scratch/memcap.sh 290 600 uv run --no-project --with mpmath python3 mono.py [a]"""
+Run: python3 mono.py [a]"""
 import sys
 import mpmath as mp
 mp.mp.dps = 40

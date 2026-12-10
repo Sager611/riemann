@@ -1,1 +1,0 @@
-pkill -f "sbox1.jsonl"; pkill -f "t5cap_adv.py [0-9.]* 20 51 "; sleep 1; echo t5 $(pgrep -fc t5cap_adv.py) t4 $(pgrep -fc t4vert)

@@ -1,2 +1,2 @@
 {"n_vertices": 50, "n_edges": 278, "cells_by_dim": [556, 5868, 24382, 56648, 90756], "w^1_support": 724, "consistent_1": true, "w^2_support": 288, "consistent_2": true, "w^3_support": 49, "consistent_3": true, "w^4_support": 2, "consistent_4": true, "K": 4, "w^K_nonzero": false, "rank_delta": 18788, "sec": 9.7}
-memcap: peak 85 MB, rc 0, 10 s
+

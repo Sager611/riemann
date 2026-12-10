@@ -53,4 +53,4 @@ out bounded-witness certificates.  CF0 is PARKED (unrefuted, uncertified); reope
   configurations come first.
 - **Gap 2:** an exact obstruction.  None is known.  The hardest sets measured have best 5-colouring margins of about 0.90
   (cex4 certified record T* >= 0.902793; PATCH.md §9: tstar_r333 0.90279, cb_r333_f 0.90357).
-- Files: PLE.md (one page), PATCH.md §8–§11, STATUS.md (NOGO and LEDGER lines, options (a)–(c)), crux/PAIR.md (open list for cex4).
+- Files: PLE.md (one page), PATCH.md §8–§11, [local file] (NOGO and LEDGER lines, options (a)–(c)), crux/PAIR.md (open list for cex4).

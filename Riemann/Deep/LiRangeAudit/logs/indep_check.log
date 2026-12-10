@@ -16,7 +16,7 @@ II certify q=1000  a=1/2 64 random n in [1, N]: failures none; certified at N(1+
 II certify q=1000  a=3/8 60 random n in [1, N]: failures none; certified at N(1+e): [(1.000001, False), (1.0001, False), (1.01, False)]
 total 558 s
       557.96 real       399.48 user         8.50 sys
-            49725440  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -32,5 +32,5 @@ total 558 s
              1118902  involuntary context switches
            433128176  instructions retired
            186434065  cycles elapsed
-            22512120  peak memory footprint
-memcap: peak 32 MB rc=0
+
+

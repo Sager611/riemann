@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """sunaudit verify.py -- stdlib-only re-check of every counterexample in REPORT.md.
-Run: python3 verify.py   (about 2 s, single thread, < 50 MB). Each check prints PASS/FAIL."""
+Run: python3 verify.py   (about 2 s, single thread, < [measurement omitted]). Each check prints PASS/FAIL."""
 import itertools
 from decimal import Decimal as D, getcontext
 
@@ -115,7 +115,7 @@ C = [x for x in range(1, 4006) if isprime(2 * x - 3) and isprime(2 * x + 3)]
 Cs = set(C)
 check('1211.1588 C2.6 2C at 4006', not any((4006 - x) in Cs for x in C), '4006 is not a sum of two elements of C')
 
-# Leads (expected MISREAD): the scouts' claimed failures do not occur
+# Leads (expected MISREAD): the review' claimed failures do not occur
 def s_t(p):
     n = (p - 1) // 2
     sq = [k * k % p for k in range(1, n + 1)]

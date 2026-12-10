@@ -1,4 +1,4 @@
-# run8.py (explore17): T1 margins for Davenport-Heilbronn (odd gamma factor, conductor 5, coefficients b_n of -f'/f; no pole)
+# run8.py (analysis): T1 margins for Davenport-Heilbronn (odd gamma factor, conductor 5, coefficients b_n of -f'/f; no pole)
 import os, sys, math, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gw import *

@@ -1,7 +1,7 @@
 DISCOVERY: threshold A > (3+√69)/10 = 1.1307 (was 3/2): for every such A, all but O(X^{1−c}) negative fundamental discriminants D with |D| ≤ X have primes in every ring class in every interval (x, x + x|D|^{−κ}] with x ≥ |D|^A; so every positive definite primitive binary quadratic form of discriminant D represents a prime ≤ 2|D|^A, and for all but O(N^{1−c}) squarefree n ≤ N the least prime a² + nb² is ≤ 2(4n)^A (for density-one n, Baier–Zhao 2007 already give < 4n). GRH would give A = 1.
 
 # RCApps3 report (2026-10-21)
-Proofs: [NOTE.md](NOTE.md). Brief: `.scratch/orca/rcapps3-brief.md`. Paper proofs, not refereed, no Lean. Unconditional.
+Proofs: [NOTE.md](NOTE.md). Brief: `[local file]`. Paper proofs, not refereed, no Lean. Unconditional.
 Review: correct in substance; its five corrections are applied in the NOTE (header lists them). Novelty: [NOVELTY.md](./NOVELTY.md), NEW.
 
 ## Theorems (complete proofs in the NOTE)

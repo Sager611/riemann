@@ -1,7 +1,7 @@
 # RCApps5: the almost-all least-prime exponent reaches the GRH limit: every A > 1
 
-Date 2026-10-21. Brief: `.scratch/orca/rcapps5-brief.md`. Check scripts and their outputs: [checks/](checks/) (§8); the scratch
-directory `.scratch/rcapps5/` (arXiv listings, search pages) was deleted. References: [C] = [Combos NOTE](../Combos/NOTE.md), [D2] = [Density2 NOTE](../Density2/NOTE.md),
+Date 2026-10-21. Brief: `[local file]`. Check scripts and their outputs: [checks/](checks/) (§8); the scratch
+directory `[local file]` (arXiv listings, search pages) was deleted. References: [C] = [Combos NOTE](../Combos/NOTE.md), [D2] = [Density2 NOTE](../Density2/NOTE.md),
 [R] = [RCApps NOTE](../RCApps/NOTE.md), [R2] = [RCApps2 NOTE](../RCApps2/NOTE.md), [R3] = [RCApps3 NOTE](../RCApps3/NOTE.md),
 [R4] = [RCApps4 NOTE](../RCApps4/NOTE.md). Paper proofs, not refereed, no Lean. Unconditional: no 2026 half-plane, no Kerr.
 Notation of [R3] §0 throughout (𝒟, 𝔇(X), G_Δ, T_M, λ_χ, admissible n, Φ, a_V, δ, ‖b‖² := N^{1−2σ}).
@@ -241,7 +241,7 @@ and Σ x^{β−1} over them is ≍ h·x^{−1/2} unless the terms χ̄(C)x^{ρ_�
 GRH (i) is the whole error, and the explicit formula with absolute values gives exactly A = 1 for every D. Going below 1 needs
 cancellation among the zeros themselves (pair-correlation-type information over χ ∈ Ĝ(D)). NOGO for this method.
 
-## 8. Numerical checks ([checks/](checks/), every script under a hard alarm, all processes < 10 MB)
+## 8. Numerical checks ([checks/](checks/), every script under a hard alarm, all processes < [measurement omitted])
 
 - `lemmaP_check.py` (Lemma P, P⁺, P^∠). b random complex on the 27 odd squarefree n ≤ 255 built from 3, 5, 7, 11, 13, 17 (small primes,
   so that they divide many conductors; the algebra needs only n odd). For each Δ: Q′_Δ(b) from a direct count of (T, y), against the sum of
@@ -277,7 +277,7 @@ cancellation among the zeros themselves (pair-correlation-type information over 
 
   The pole-killed sums stay at the family size from N = X/16 to N = 1.5X (Theorem 1 proves N ≤ X^{1−4δ}); 𝒬′ exceeds 𝒬 by 0.8–1.6%;
   random signs behave alike; the pole-carrying sequence grows like N/√X (148.5 at X = N = 20000, 210.1 at X = N = 40000: ratio √2), the
-  term √X|Σb|² of Remark (3). Runtime: X = 40000, N = 60000 in about one minute, 2 MB.
+  term √X|Σb|² of Remark (3). Runtime: X = 40000, N = 60000 in about one minute, .
 
 ## 9. Novelty (2026-10-21)
 

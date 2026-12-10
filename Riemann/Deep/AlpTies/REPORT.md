@@ -2,7 +2,7 @@ INCOMPLETE: the theta-lattice ties are proved at good built points that carry ac
 
 # AlpTies: the theta-lattice ties of Alpöge's Lean archive (alpties, 20 Nov 2026, 21:26–22:05 UTC)
 
-Archive .scratch/alp/lean/src/ (READ-ONLY; read only, no Lean, no lake). Paths are relative to it. GI = Development/AbelianVarietyTheory/Proofs/GlobalInterpolation; TPS = Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries. Details: TIES.md §1–§11, PROBES.md A–E. dist = alpdep name-BFS cone distance (code/lk.py, logs/lk1-17.log).
+Archive [local file] (READ-ONLY; read only, no Lean, no lake). Paths are relative to it. GI = Development/AbelianVarietyTheory/Proofs/GlobalInterpolation; TPS = Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries. Details: TIES.md §1–§11, PROBES.md A–E. dist = alpdep name-BFS cone distance (code/lk.py, logs/lk1-17.log).
 
 ## Short answer
 - **The ties are proved, at points built from theta data.**

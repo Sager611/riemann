@@ -1,6 +1,6 @@
-# xform.py (explore39): Weil-type form on I = [-a, a] in x-space, parity-pure orthonormal Legendre basis.
+# xform.py (analysis): Weil-type form on I = [-a, a] in x-space, parity-pure orthonormal Legendre basis.
 #   Q(f) = Arch(f) + pole(f) - 2 sum_n w_n C_f(log n),  C_f(h) = int f(x) f(x-h) dx,
-#   Arch(f) = (D0 + 2K(2a))|f|^2 + int_0^{2a} kappa(z) (2|f|^2 - 2 C_f(z)) dz   (Levy-Khintchine, explore32 S0),
+#   Arch(f) = (D0 + 2K(2a))|f|^2 + int_0^{2a} kappa(z) (2|f|^2 - 2 C_f(z)) dz   (Levy-Khintchine, analysis S0),
 #   zeta: kappa(z) = e^{z/2}/(e^z - e^{-z}), D0 = psi(1/4) - ln pi, pole(f) = 2 <f,e^{-x/2}><f,e^{x/2}>;
 #   dh  : kappa(z) = e^{-z/2}/(e^z - e^{-z}), D0 = ln(5/pi) + psi(3/4), no pole, atoms b(n)/sqrt n (wmat.dh_coeffs).
 # Exploration code, float64 (not a certificate).

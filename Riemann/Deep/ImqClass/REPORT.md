@@ -24,7 +24,7 @@ bound (Littlewood78; paper proof, reviewed, not formalized). Then every K with h
 
 The rows N = 1000 and 2000 are identical (count, largest d and SHA-256) to the lists of 2610.21511 (lists/SHA256SUMS of
 github.com/iwaokimura/cln-imq-2k v1.4). Every h ≤ 5000 occurs. Per-h table (h, number of fields, largest d) for h ≤ 5000:
-perh_h5000.txt. The full list (102,746,940 lines, about 1.4 GB) is not stored; its SHA-256 is above, and rerunning mjx (rerun.md)
+perh_h5000.txt. The full list (102,746,940 lines, about [measurement omitted]) is not stored; its SHA-256 is above, and rerunning mjx (rerun.md)
 recomputes it.
 
 ## Proof (three ranges)
@@ -72,7 +72,7 @@ For N < 5000 the same three ranges work (h > 5000 implies h > N; the thresholds 
 1. Reproduction of 2610.21511: the lists for h ≤ 1000 and h ≤ 2000 extracted from our download are identical to theirs
    (SHA-256 of lists/SHA256SUMS); the 24 table files k ≤ 5 match their mj_data.sha256. Their theorem (h ≤ 2000) is thereby
    re-proved independently above the tables: different analytic input (Littlewood78 instead of their Lean zero gap) and a
-   different sieve, on [56·2^28, 1.9·10^11] instead of [6·2^28, 1.65·10^15] (their run: 3.8 h on 188 threads).
+   different sieve, on [56·2^28, 1.9·10^11] instead of [6·2^28, 1.65·10^15] (their run: 3.8 h on ).
 2. Tables (mjx.c, for every one of the 224 files): the d of each file are, one by one, exactly the fundamental
    discriminants of its residue class in [k·2^28, (k+1)·2^28) (squarefree sieve), 4,569,297,319 entries in total; the
    invariant factors multiply to h and form a divisibility chain; the gzip CRC holds. SHA-256 of every file: lmfdb_files.log.
@@ -97,13 +97,13 @@ For N < 5000 the same three ranges work (h > 5000 implies h > N; the thresholds 
 ## Rerun recipe
 
 See rerun.md (commands, times, disk). Summary: build mjx and isieve with cc -O2; dl.sh 0 56 streams the 224 LMFDB files
-(26.5 GB, one at a time, at most two slabs on disk, about 60 min at 10–17 MB/s) and leaves state.bin; mjx --report gives the
-counts and SHA-256; run5000.sh is the sieve (about 60 min, one Apple M4 core, < 300 MB); threshold.py (python-flint) gives the
+(, one at a time, at most two slabs on disk, about 60 min at 10–/s) and leaves state.bin; mjx --report gives the
+counts and SHA-256; run5000.sh is the sieve (about 60 min, one  core, < [measurement omitted]); threshold.py (python-flint) gives the
 thresholds; hk_compare.py and wincheck.py redo checks 3–4.
 
 ## Costs and limits
 
-- Download: 26.5 GB for d < 56·2^28. Sieve: 65 ns per candidate d at d ≈ 1.5–5·10^10, less above (per-chunk times above).
+- Download:  for d < 56·2^28. Sieve: 65 ns per candidate d at d ≈ 1.5–5·10^10, less above (per-chunk times above).
 - N = 6000 (threshold 2.723·10^11, largest field d ≈ 1.03·10^10) and N = 10^4 (7.627·10^11, largest d ≈ 3·10^10, the
   tables still have fields with h ≤ 10^4 at d ≈ 1.53·10^10) need 1.5–5 times more candidates and 2–4 times more work per
   candidate with this bound (measured 163 ns per candidate for N = 6000 at 3·10^10): about 3–8 h on one core. The bound
@@ -111,7 +111,7 @@ thresholds; hk_compare.py and wincheck.py redo checks 3–4.
 
 ## Novelty pass (2026-11-06)
 
-- arXiv math.NT listings 2026-10 and 2026-11 (titles 'class number|imaginary quadratic', .scratch/lst.py): 13 hits; the
+- arXiv math.NT listings 2026-10 and 2026-11 (titles 'class number|imaginary quadratic', [local file]): 13 hits; the
   only classification paper is 2610.21511 (h ≤ 2000). Zenodo ("class number" "imaginary quadratic", 341 records, newest
   15 read): nothing relevant. HAL (20 newest for "class number" imaginary quadratic): nothing beyond small h.
 - github.com/iwaokimura/cln-imq-2k: tags v1–v1.4, last commit 2026-10-23 (comparator note); no run beyond N = 2000.

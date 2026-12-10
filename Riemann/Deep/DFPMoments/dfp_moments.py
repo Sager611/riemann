@@ -233,7 +233,7 @@ def ivic(pair):
     a, b = ivic_line(pair)
     return a, b
 
-def explore2():
+def run_exploration():
     P = closure(primitive_pairs(), depth=4)
     print("pairs:", len(P))
     # float envelope of Ivic lines on s in [0.12, 13/84]
@@ -631,8 +631,8 @@ if __name__ == "__main__":
         part1(); print("ALL PASS" if OK else "SOME FAIL")
     if "--explore" in sys.argv:
         explore()
-    if "--explore2" in sys.argv:
-        explore2()
+    if "--run_exploration" in sys.argv:
+        run_exploration()
     if "--part4" in sys.argv:
         part4()
     if "--part5" in sys.argv:

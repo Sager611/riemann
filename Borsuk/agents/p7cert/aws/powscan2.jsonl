@@ -1,16 +1,16 @@
-/home/ec2-user/riemann/Borsuk/agents/p7cert/powvert.py:27: RuntimeWarning: divide by zero encountered in scalar divide
+Borsuk/agents/p7cert/powvert.py:27: RuntimeWarning: divide by zero encountered in scalar divide
   val = we/2 - nu @ V.c + Th + t00 + Q/(4*Tp)
-/home/ec2-user/riemann/Borsuk/agents/p7cert/powvert.py:28: RuntimeWarning: divide by zero encountered in divide
+Borsuk/agents/p7cert/powvert.py:28: RuntimeWarning: divide by zero encountered in divide
   gw = V.eps/2 + (Ew - tc*V.eps)/(2*Tp); dQ = Q/(4*Tp*Tp); g = np.empty(10)
-/home/ec2-user/riemann/Borsuk/agents/p7cert/powvert.py:28: RuntimeWarning: divide by zero encountered in scalar divide
+Borsuk/agents/p7cert/powvert.py:28: RuntimeWarning: divide by zero encountered in scalar divide
   gw = V.eps/2 + (Ew - tc*V.eps)/(2*Tp); dQ = Q/(4*Tp*Tp); g = np.empty(10)
-/home/ec2-user/riemann/Borsuk/agents/p7cert/powvert.py:27: RuntimeWarning: divide by zero encountered in scalar divide
+Borsuk/agents/p7cert/powvert.py:27: RuntimeWarning: divide by zero encountered in scalar divide
   val = we/2 - nu @ V.c + Th + t00 + Q/(4*Tp)
-/home/ec2-user/riemann/Borsuk/agents/p7cert/powvert.py:28: RuntimeWarning: divide by zero encountered in divide
+Borsuk/agents/p7cert/powvert.py:28: RuntimeWarning: divide by zero encountered in divide
   gw = V.eps/2 + (Ew - tc*V.eps)/(2*Tp); dQ = Q/(4*Tp*Tp); g = np.empty(10)
-/home/ec2-user/riemann/Borsuk/agents/p7cert/powvert.py:28: RuntimeWarning: divide by zero encountered in scalar divide
+Borsuk/agents/p7cert/powvert.py:28: RuntimeWarning: divide by zero encountered in scalar divide
   gw = V.eps/2 + (Ew - tc*V.eps)/(2*Tp); dQ = Q/(4*Tp*Tp); g = np.empty(10)
-/home/ec2-user/riemann/Borsuk/agents/p7cert/powvert.py:29: RuntimeWarning: invalid value encountered in subtract
+Borsuk/agents/p7cert/powvert.py:29: RuntimeWarning: invalid value encountered in subtract
   g[:4] = gw - V.c; g[4:8] = -2*gw + 1 - dQ; g[8] = 1 - dQ; g[9] = ((-2*we + 8*tc*V.r)/(4*Tp) - dQ) if V.circ else 0.0
 {"r0": 0.3795, "beta": 0.27, "circ": false, "dmax": 0.740072, "nsamp": 2500, "max_sampled_V": -0.006278, "refined": [{"V": -0.001827, "d": [0.77179, 0.77179, -0.56364, -0.56364], "per_vertex_true": [-0.17466, -0.04161, -0.04161, -0.15643, -0.15643, -0.4165, -0.16167, -0.16167, -0.16167, -0.16167, -0.25023]}, {"V": -0.001827, "d": [0.56364, 0.56364, -0.77179, -0.77179], "per_vertex_true": [-0.17466, -0.15643, -0.15643, -0.04161, -0.04161, -0.25023, -0.16167, -0.16167, -0.16167, -0.16167, -0.4165]}, {"V": -0.001827, "d": [0.56364, 0.56364, -0.77179, -0.77179], "per_vertex_true": [-0.17466, -0.15643, -0.15643, -0.04161, -0.04161, -0.25023, -0.16167, -0.16167, -0.16167, -0.16167, -0.4165]}]}
 {"r0": 0.3793, "beta": 0.27, "circ": false, "dmax": 0.750544, "nsamp": 2500, "max_sampled_V": -0.004181, "refined": [{"V": -2.1e-05, "d": [0.77218, 0.77218, -0.56035, -0.56035], "per_vertex_true": [-0.17645, -0.04124, -0.04124, -0.15858, -0.15858, -0.42276, -0.16506, -0.16506, -0.16506, -0.16506, -0.25162]}, {"V": -2.1e-05, "d": [0.56035, 0.56035, -0.77218, -0.77218], "per_vertex_true": [-0.17645, -0.15858, -0.15858, -0.04124, -0.04124, -0.25162, -0.16506, -0.16506, -0.16506, -0.16506, -0.42276]}, {"V": -2.1e-05, "d": [0.56035, 0.56035, -0.77218, -0.77218], "per_vertex_true": [-0.17645, -0.15858, -0.15858, -0.04124, -0.04124, -0.25162, -0.16506, -0.16506, -0.16506, -0.16506, -0.42276]}]}

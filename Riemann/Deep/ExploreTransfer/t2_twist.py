@@ -1,4 +1,4 @@
-# t2_twist.py -- explore3 transfer 2 (N7): Euclidean (Baladi-Vallee) Dirichlet series with arithmetic twists.
+# t2_twist.py -- analysis transfer 2 (N7): Euclidean (Baladi-Vallee) Dirichlet series with arithmetic twists.
 # Identities checked by direct summation over rationals u/v in (0,1], gcd(u,v)=1, v <= V:
 #  (A) sum v^{-2s}                     = zeta(2s-1)/zeta(2s)                   (poles: s=1; s=rho/2, Re<=1/2)
 #  (B) sum chi4(v) v^{-2s}             = L(2s-1,chi4)/L(2s,chi4)              (no pole at s=1)

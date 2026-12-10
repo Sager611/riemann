@@ -1,4 +1,4 @@
-# t3c_scale.py (explore32): the parts of Q at scale (double precision, CCM basis N = 80): archimedean and prime parts are O(1)-O(10),
+# t3c_scale.py (analysis): the parts of Q at scale (double precision, CCM basis N = 80): archimedean and prime parts are O(1)-O(10),
 # Q's minimum is ~e^{-4 pi c}: every bound that treats the parts separately loses.
 import numpy as np, json
 from flint import fmpq, ctx

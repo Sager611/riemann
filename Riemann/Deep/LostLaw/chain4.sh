@@ -1,6 +1,6 @@
 #!/bin/bash
-cd /Users/adriansager/playground/riemann/.scratch/lostlaw
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+cd ${RIEMANN_PATH_3B88DA9331:-input-3b88da9331}
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}" VECLIB_MAXIMUM_THREADS="${VECLIB_MAXIMUM_THREADS:-1}" NUMEXPR_NUM_THREADS=1
 # wait for the running cert_c16 (chain3 child) to finish: one compute process at a time
 while pgrep -f "certmulti.py 16 512" > /dev/null; do sleep 2; done
 echo "cert_c16 finished (seen by chain4)" >> logs/chain.status

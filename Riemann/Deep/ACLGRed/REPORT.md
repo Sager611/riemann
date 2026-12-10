@@ -137,7 +137,7 @@ FALSE STEP. The λ² = 2 computation (sec. 3) was done after the review.
 ## 9. Novelty and prior work
 arXiv listings math.NT and math.FA 2026-11 (fetched 12 Nov): only 2611.13129 itself; no comment or reply. Our files: ACLGFals, ACLGH2
 (hypotheses and sizes; ACLGH2 wrote "Prop. reduction's bookkeeping assumes polynomial dimensions", refined in sec. 4: only the per-vector
-route to (R2) does), R419/R432/Harvest6 list the hypotheses only. Candidates for the orchestrator: REFUTATIONS (gap in a claimed
+route to (R2) does), R419/R432/Harvest6 list the hypotheses only. Candidates for the review: REFUTATIONS (gap in a claimed
 conditional proof: F2 + G1) or NOGO (N13: "(R2) at scale λσ contradicts the minuscule count; the transition block is ≥ 2λ²(σ² − 1)").
 The Landau-type deficit bound of sec. 6 would turn F2 into a theorem.
 
@@ -184,9 +184,9 @@ obstacle, not an impossibility proof). Proofs: DERIVATION.md sec. 11.
   fixed-σ upper count but not sufficient; an actual spectral upper-count proof remains to be found.
 
 ## Process note
-One run broke the 300 MB cap: vlow.py's first version peaked at 1.36 GB for 12 s (/usr/bin/time; a 181 × 360 000 Legendre table built
-at once). It was rewritten row by row; every later run stayed ≤ 68 MB (spectra 49–68 MB, prolcount 43 MB, vlow ≤ 60 MB under a 0.5-s
-RSS poller with kill at 270 MB). One compute process at a time, single-threaded, nice 19 for the spectra loop.
+One run broke the  cap: vlow.py's first version peaked at [measurement omitted] for 12 s (/usr/bin/time; a 181 × 360 000 Legendre table built
+at once). It was rewritten row by row; every later run stayed ≤ [measurement omitted] (spectra 49–, prolcount , vlow ≤ [measurement omitted] under a 0.5-s
+RSS poller with kill at [measurement omitted]). One compute process at a time, single-threaded, nice 19 for the spectra loop.
 
 RH relevance: N13 (a conditional route to RH)
 
@@ -196,4 +196,4 @@ RH relevance: N13 (a conditional route to RH)
   ../ACLGFals/code/spec_small.py), mon.sh (RSS-capped runner).
 - logs/: vlow_*.json/.time, spec_all.jsonl, spec_c*.time, counts_table.md, prolcount*.jsonl/.time, reviewer_brief.md, reviewer_brief2.md.
 
-Orchestrator note (12 Nov 2026): an independent reviewer of §11 (DERIVATION.md): Prop. L and Corollary L CORRECT but ROUTINE (standard concentration plus finite rank; state 0 < δ < ℓ, 2ℓ_1T ≥ 1, integer k ≥ A + 3); (ii) correct; two wordings overclaim: 'E(T) ≍ N(T)' should read 'known bounds give E(T) ≤ (1/6 + o(1))N(T)' (no lower bound for E is known), and 'F2 cannot be closed from RH by counting' should read 'closing F2 by counting would prove an almost-all-simple theorem' (necessity, not impossibility). Recorded as COROLLARIES (Prop. L) and NOGO/TREE N13 (the (R2) count), not as a discovery. Orchestrator rerun of prolcount.py at t² = 8, 18, 20: 11, 30, 34, identical.
+review note (12 Nov 2026): an independent reviewer of §11 (DERIVATION.md): Prop. L and Corollary L CORRECT but ROUTINE (standard concentration plus finite rank; state 0 < δ < ℓ, 2ℓ_1T ≥ 1, integer k ≥ A + 3); (ii) correct; two wordings overclaim: 'E(T) ≍ N(T)' should read 'known bounds give E(T) ≤ (1/6 + o(1))N(T)' (no lower bound for E is known), and 'F2 cannot be closed from RH by counting' should read 'closing F2 by counting would prove an almost-all-simple theorem' (necessity, not impossibility). Recorded as COROLLARIES (Prop. L) and NOGO/TREE N13 (the (R2) count), not as a discovery. review rerun of prolcount.py at t² = 8, 18, 20: 11, 30, 34, identical.

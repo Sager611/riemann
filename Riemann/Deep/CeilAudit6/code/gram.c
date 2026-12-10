@@ -1,7 +1,7 @@
 // ceilaudit6: Nyman-Beurling Gram matrices in C (double). Modes:
 //  per q N out S0..S_{q-1}: periodic-coefficient Dirichlet series, A(y)=S[floor(y) mod q] (DH: q=5, chi_-4: q=4),
-//      same formula as explore38 s7/s9 gdh_coprime: g(h,k)=sum over merged breakpoints c*(psi(b/P)-psi(a/P))/P, P=q h k.
-//  zeta N out: Vasyunin V1 Gram (explore38 s1_dN.py formula).
+//      same formula as analysis s7/s9 gdh_coprime: g(h,k)=sum over merged breakpoints c*(psi(b/P)-psi(a/P))/P, P=q h k.
+//  zeta N out: Vasyunin V1 Gram (analysis s1_dN.py formula).
 // Writes full N x N row-major float64 to out. G[h][k] = g(h/d,k/d)/d.
 #include <stdio.h>
 #include <stdlib.h>

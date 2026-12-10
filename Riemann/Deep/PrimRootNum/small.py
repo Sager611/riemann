@@ -2,7 +2,7 @@
 """
 small.py -- exact least prime primitive roots g*(p) for all primes 3 <= p <= N (default 10^7), and adversarial large p.
 Checks g*(p) <= (c log p)^E for the constants given on the command line, records the record values of g*(p).
-Run: uv run --no-project --with numpy python3 small.py N c E      (one thread, ~0.2 GB for N = 10^7)
+Run: uv run --no-project --with numpy python3 small.py N c E      (one thread, ~[measurement omitted] for N = 10^7)
 """
 import sys, math, time
 import numpy as np

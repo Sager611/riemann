@@ -1,7 +1,7 @@
-DISCOVERY: first sorry-free Lean proofs of ψ(x) = x + O(x^{7/8+ε}) and M(x) = Σ_{n≤x} μ(n) = O(x^{7/8+ε}) (from OpenAI's zero-free half-plane Re s > 7/8); new as a formalization only, mathematically the classical consequence.
+DISCOVERY: first sorry-free Lean proofs of ψ(x) = x + O(x^{7/8+ε}) and M(x) = Σ_{n≤x} μ(n) = O(x^{7/8+ε}) (from the cited source's zero-free half-plane Re s > 7/8); new as a formalization only, mathematically the classical consequence.
 
 Status: all three rungs proved. No sorry/admit/native_decide/axiom in Riemann/Deep/PNTError/.
-#print axioms (check file .scratch/pnt/ax.lean): [propext, Classical.choice, Quot.sound] for every main theorem.
+#print axioms (check file [local file]): [propext, Classical.choice, Quot.sound] for every main theorem.
 Build: lake build Riemann.Deep.PNTError.Psi (green; Psi.lean ~2.5 min, other files 10 s – 3.5 min each).
 
 Main theorems (namespace Fayed.PNTError, file Psi.lean):
@@ -31,9 +31,9 @@ Imports / clash check: QRH Bridge clashes with Z23 FromPNTPlus.ZetaBounds (dupli
 instCoeForallRealForallComplex_riemann via Z23 Fourier.lean), so ZetaBounds/PerronZeta are NOT used. Checked
 co-import of QRH.Bridge + Inputs.PerronKernel + Z23 StrongPNTPrefix + Convexity.Partial: OK.
 
-External check (GitHub API trees + code search, 2026-10-20): openai/math (classical x·exp(−c√log x) PNT only, no
+External check (GitHub API trees + code search, 2026-10-20): external/math (classical x·exp(−c√log x) PNT only, no
 power saving), facebookresearch/atlas-lean (qualitative PNT, Perron kernel), anthropics/formal-math zeta23
 (MediumPNT), PNT+ and Mathlib: no ψ or M(x) power-saving theorem found. Code search is default-branch only.
 
 Gaps / caveats: constants are not explicit-optimal; exponent 7/8+ε (not better). Not imported by Riemann.lean
-(separate target, like QRH). Disk after build: 8.9 GB free.
+(separate target, like QRH). Disk after build:  free.

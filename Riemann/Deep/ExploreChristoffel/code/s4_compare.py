@@ -1,6 +1,7 @@
-# explore38 s4: compare Burnol/Christoffel lower bound B(N) (s3 scan, K = 400 pairs + diagonal tail) with d_N^2 (s1) for N <= 1280.
+# analysis s4: compare Burnol/Christoffel lower bound B(N) (s3 scan, K = 400 pairs + diagonal tail) with d_N^2 (s1) for N <= 1280.
+import os as _paths_os
 import numpy as np, math
-OUT = '/Users/adriansager/playground/riemann/.scratch/explore38/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_75C836D3B0', 'input-75c836d3b0') + '/')
 EG = 0.57721566490153286061; C = 2 + EG - math.log(4 * math.pi)
 S = np.load(OUT + 'scan_all400.npy'); d2 = np.load(OUT + 'dN1280.npz')['d2']
 N = S[:, 0].astype(int); L = S[:, 1]; B = S[:, 2] + S[:, 4]; BK = S[:, 2]

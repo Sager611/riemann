@@ -15,9 +15,9 @@ D(s) done t=55s
 2/9: om^2=0.015176 beta=-0.00706  K0 partial: n<=10 0.01014, 100 0.01468, 3000 0.01699, +tail 0.00031 -> 0.01729  |G(rho1)| 0.0301  t=200s
 3/10: om^2=0.029051 beta=-0.01331  K0 partial: n<=10 0.01408, 100 0.02131, 3000 0.02476, +tail 0.00047 -> 0.02523  |G(rho1)| 0.0396  t=206s
 done 206s mem (63.128056, 88.621056)
-memcap: peak 161 MB rc=0
+
       210.15 real       183.40 user       114.59 sys
-           191430656  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -33,4 +33,4 @@ memcap: peak 161 MB rc=0
               472337  involuntary context switches
            333293199  instructions retired
            388698418  cycles elapsed
-             2294096  peak memory footprint
+

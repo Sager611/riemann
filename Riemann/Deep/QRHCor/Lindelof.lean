@@ -4,7 +4,7 @@ import Riemann.Deep.PNTError.Psi
 # Lindelöf hypothesis to the right of 7/8 (rung 1)
 
 If ζ has no zero in Re s > σ₀ (1/2 ≤ σ₀ < 1), then for every δ, ε > 0 there is C with
-‖ζ(s)‖ ≤ C |t|^ε on Re s ≥ σ₀ + δ, |t| ≥ 2 (`zeta_lindelof`). With OpenAI's zero-free
+‖ζ(s)‖ ≤ C |t|^ε on Re s ≥ σ₀ + δ, |t| ≥ 2 (`zeta_lindelof`). With external's zero-free
 half-plane Re s > 7/8 (`Fayed.PNTError.zeroFree_seven_eighths`, from Riemann/Deep/QRH/) this is
 the Lindelöf bound μ(σ) = 0 for every σ > 7/8 (`lindelof_seven_eighths`).
 

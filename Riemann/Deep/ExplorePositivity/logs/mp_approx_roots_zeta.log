@@ -6,4 +6,4 @@ N= 30 deg= 60 real= 40 nonreal= 20  smallest real t>0: ['14.13473', '21.02223'] 
 N= 50 deg=100 real= 76 nonreal= 24  smallest real t>0: ['14.13473', '21.02204']  max real t: 186.90 first nonreal t=-18.3565+34.1386i min|Im t|=4.541e+00 at |Re t|=32.32 (resolution edge 4.51 sqrt N = 31.9)
 N= 75 deg=150 real=118 nonreal= 32  smallest real t>0: ['14.13473', '21.02204']  max real t: 284.31 first nonreal t=-20.4307+43.8919i min|Im t|=3.084e+00 at |Re t|=39.94 (resolution edge 4.51 sqrt N = 39.1)
 N=100 deg=200 real=160 nonreal= 40  smallest real t>0: ['14.13473', '21.02204']  max real t: 382.27 first nonreal t=-22.0460+52.2281i min|Im t|=1.057e+00 at |Re t|=46.81 (resolution edge 4.51 sqrt N = 45.1)
-memcap: peak 0 MB rc=0
+

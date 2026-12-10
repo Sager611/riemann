@@ -1,5 +1,5 @@
 
-# explore40 certificate checker for the realizability-augmented small-gap criterion (python-flint; exact Sturm + Arb).
+# analysis certificate checker for the realizability-augmented small-gap criterion (python-flint; exact Sturm + Arb).
 # Checks: (1) f>=0 on R  (p(w)>0 on [0,inf)), (2) fhat<=0 on [U,inf)  (q(w)<0 on [w0,inf), w0<2 pi s^2 U^2),
 # (3) J_theta(f) and fhat(0) in Arb, (4) c_cert >= sup_{x,y>=lam} fhat(x)+fhat(x+y)+A(x)-A(y)+beta(1-x)
 #     via lattice corners + bilinear-interpolation remainder 3 M2 delta^2/8, M2 >= sup_{[lam,2U]}|fhat''| (Arb balls),

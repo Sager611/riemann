@@ -1,5 +1,5 @@
 import sys, re, glob, os
-# usage (from .scratch/grhharv5): python3 hits.py <id> [maxlines] [width] [regex]: hits with file:line, truncated
+# usage (from [local file]): python3 hits.py <id> [maxlines] [width] [regex]: hits with file:line, truncated
 i=sys.argv[1]; mx=int(sys.argv[2]) if len(sys.argv)>2 else 12; w=int(sys.argv[3]) if len(sys.argv)>3 else 150
 pat=re.compile(sys.argv[4] if len(sys.argv)>4 else r'GRH|ERH\b|[Gg]enerali[sz]ed Riemann|[Ee]xtended Riemann|zero-free|zero free|quasi-?R|Linnik|Chebotarev')
 out=[]

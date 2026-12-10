@@ -1,6 +1,7 @@
 
+import os as _paths_os
 import numpy as np, sys
-base='/Users/adriansager/playground/riemann/.scratch/explore33/'
+base=(_paths_os.environ.get('RIEMANN_PATH_2555024001', 'input-2555024001') + '/')
 def load(f):
     d=np.loadtxt(base+f); return d[:,0], d[:,1]
 out=[]

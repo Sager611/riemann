@@ -1,4 +1,4 @@
-# TL.md — what Lemma G adds for the union bound: the thin-layer law and the δ² scaling (agent cap2, 3 Dec 2026)
+# TL.md — what Lemma G adds for the union bound: the thin-layer law and the δ² scaling (agent a research track, 3 Dec 2026)
 
 Labels: PROVED / NUMERICAL / HEURISTIC / CONJECTURE.  Review: fresh reviewer 2026-12-03 ≈14:00 UTC (review_tl_1.md): Lemma TL
 PASS; consequences PASS WITH FIXES; note as first written FAIL (unproved covering claim, overstated Hopf comparison) — all fixed

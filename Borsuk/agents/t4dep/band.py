@@ -1,12 +1,13 @@
 """band.py (agent t4dep): cover the canonical cone of one ordering (cones.py) at r1 by certified contact-frame PD rules; recursive
 bisection of the face simplex on failure.  Steps per (sub)cone: rule optimization over its vertices (ruleopt-style SLP, numerical),
 then t4pd certificate (interval arithmetic) with T4PD_R1 cone check.  Usage: band.py r1 CONE_INDEX OUTDIR [maxdepth] [T4PD binary]"""
+import os as _paths_os
 import sys, os, json, time, subprocess, numpy as np
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from pdcf import *
 from t4dlib import tet
 r1 = float(sys.argv[1]); ci = int(sys.argv[2]); OUTD = sys.argv[3]; MAXD = int(sys.argv[4]) if len(sys.argv) > 4 else 3
-T4PD = sys.argv[5] if len(sys.argv) > 5 else 'Borsuk/.scratch/t4pd'
+T4PD = sys.argv[5] if len(sys.argv) > 5 else (_paths_os.environ.get('RIEMANN_PATH_75243B8C56', 'input-75243b8c56'))
 os.makedirs(OUTD, exist_ok=True); rng = np.random.default_rng(1000 + ci)
 IDX = {'01': 0, '02': 1, '03': 2, '12': 3, '13': 4, '23': 5}
 def F4(s): return tet(1 - np.asarray(s))[1]

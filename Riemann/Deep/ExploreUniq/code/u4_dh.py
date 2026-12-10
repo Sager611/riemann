@@ -1,7 +1,8 @@
-# explore37 u4 (adversarial): Davenport-Heilbronn analogue of the triangular Baez-Duarte picture.
+# analysis u4 (adversarial): Davenport-Heilbronn analogue of the triangular Baez-Duarte picture.
 # L_DH(s) = sum a_n n^-s (a periodic mod 5: 1, k, -k, -1, 0), entire; Mellin^{-1}[L(s)/s] = A(floor(1/x)), A(n) = sum_{i<=n} a_i,
 # supported on (0,1]. BD-type problem: chi_(0,1] ~ sum_k c_k A(floor(1/(kx))); on I_j: A(floor(j/k)) (piecewise constant).
 # Moebius analogue: chi = sum_k b_k A(floor(1/(k.))) on (1/(M+1),1], b = Dirichlet inverse of a. Floors eta_M(S)^2 as for zeta.
+import os as _paths_os
 import math, sys, json, resource
 import numpy as np
 M = int(sys.argv[1]) if len(sys.argv) > 1 else 1000
@@ -52,5 +53,5 @@ for m in (1, 2, 3, 4, 6, 7, 8, 9, 11, 16, 101, 199):
     if m <= M:
         v = eta2([k for k in range(1, m + 1) if k != m], m)
         print(f'{m:4d} {abs(b[m]):.4f} {v:.5e} {m*m*v:.4f}')
-json.dump(out, open('/Users/adriansager/playground/riemann/.scratch/explore37/out/u4_dh_%d.json' % M, 'w'))
+json.dump(out, open((_paths_os.environ.get('RIEMANN_PATH_A9F5271FF5', 'input-a9f5271ff5-%d')) % M, 'w'))
 print(f'peak rss {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20:.0f} MB')

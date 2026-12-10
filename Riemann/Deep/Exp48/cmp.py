@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """exp48 cmp.py: compare the scan list with ARSX's data (2605.26020; github.com/erick-ross/research-data,
 class-groups-small-exp, Tables 1, 2, 4, 8) restricted to |D| <= X, and report EKN's counts for fundamental D.
-Run: python3 cmp.py SCANFILE X     (downloads the four tables to /tmp/exp48_ross if absent; prints their sha256)"""
+Run: python3 cmp.py SCANFILE X     (downloads the four tables to [local path] if absent; prints their sha256)"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, re, os, hashlib, urllib.request
 scan, X = sys.argv[1], int(sys.argv[2])
-cache = '/tmp/exp48_ross'; os.makedirs(cache, exist_ok=True)
+cache = (_paths_os.path.join(_paths_tmp(), 'exp48_ross')); os.makedirs(cache, exist_ok=True)
 URL = 'https://raw.githubusercontent.com/erick-ross/research-data/master/class-groups-small-exp/Table-%d.txt'
 ross = {}
 for E in (1, 2, 4, 8):

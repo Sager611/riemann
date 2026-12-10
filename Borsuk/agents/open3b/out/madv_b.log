@@ -40,4 +40,4 @@ step 370 n=287 gain 1 P_good=0.4190
 step 380 n=292 gain 1 P_good=0.4100
 step 390 n=296 no gain; P_good=0.4070
 final n 301 P_good(sample) 0.4035 admissible True
-memcap: peak 55 MB, rc 0, 38 s
+

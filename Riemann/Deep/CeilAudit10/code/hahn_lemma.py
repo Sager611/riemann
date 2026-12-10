@@ -1,4 +1,4 @@
-# hahn_lemma.py — ceilaudit10 T2b: is there a Polya–Turan–Romik lemma for the continuous Hahn basis g_n (explore63 hahn_d2n.py:
+# hahn_lemma.py — ceilaudit10 T2b: is there a Polya–Turan–Romik lemma for the continuous Hahn basis g_n (analysis hahn_d2n.py:
 # (2n+3) g_{n+1} = 8x g_n - (2n+1) g_{n-1}, g_0 = 1)?  Test T[z^k] = kappa_k g_k on random real-rooted p (degree 2..9), several kappa.
 import random, mpmath as mp
 mp.mp.dps = 40

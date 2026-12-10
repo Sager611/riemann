@@ -1,8 +1,9 @@
 # nbrate: diagonal pair constant D0 = sum_rho K(rho, 1-rho)/|zeta'(rho)|^2 for the first M zeros (BCF ramp second-order term)
+import os as _paths_os
 import mpmath as mp, numpy as np, math, sys, time
 t0 = time.time(); mp.mp.dps = 15
 M = int(sys.argv[1]) if len(sys.argv) > 1 else 40
-O = '/Users/adriansager/playground/riemann/.scratch/nbrate/'
+O = (_paths_os.environ.get('RIEMANN_PATH_0CAC66040D', 'input-0cac66040d') + '/')
 c = 0.25; T = 300.0; h = 0.01
 ts = np.arange(0.0, T + h / 2, h)
 z1 = np.array([complex(mp.zeta(mp.mpc(c, t))) for t in ts]); z2 = np.array([complex(mp.zeta(mp.mpc(1 - c, t))) for t in ts])

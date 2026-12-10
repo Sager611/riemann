@@ -1,4 +1,4 @@
-# check_entries.py (explore19): DH/chi5 closed-form entries vs x-space quadrature of the archimedean part (independent of the
+# check_entries.py (analysis): DH/chi5 closed-form entries vs x-space quadrature of the archimedean part (independent of the
 # digamma closed forms):  A(f1,f2) = (log(q/pi) - gamma) <f1,f2> + int_0^inf [2 e^{-x} <f1,f2> - 2 e^{(1-2 z0) x} C12(x)]/(e^x - e^{-x}) dx
 # (derivation: psi(z) = -gamma + int_0^inf (e^{-u} - e^{-zu})/(1 - e^{-u}) du, u = 2x), plus -2 sum wt(n) C12(log n) (direct).
 import sys, math

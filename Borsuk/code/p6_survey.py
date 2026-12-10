@@ -1,6 +1,9 @@
 # P6 margin survey: all-contact outer bodies Omega = B(0, sqrt rho) ∩ ∩ B(p_i, 1) ∩ frame cuts, for random admissible
 # minimal contact sets of type 3 (triangle through 0), 4 (tetrahedron through 0 in x4 = 0), 5 (4-simplex).
 # Estimate beta5 of a boundary sample by CEGAR (tabu colourings, greedy joint extension) at several thresholds.
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import numpy as np, sys, json, time
 sys.path.insert(0, 'Borsuk/code')
 from tabu import colour_tabu
@@ -42,7 +45,7 @@ def kissat_colour(N, U, V, k=5, tl=1800):
     import subprocess, os, tempfile
     U = np.asarray(U, np.int64); V = np.asarray(V, np.int64)
     ncl = N + k * len(U) + (2 if len(U) else 0)
-    fd, fn = tempfile.mkstemp(suffix='.cnf', dir='/tmp'); os.close(fd)
+    fd, fn = tempfile.mkstemp(suffix='.cnf', dir=(_paths_tmp())); os.close(fd)
     with open(fn, 'w') as f:
         f.write('p cnf %d %d\n' % (k * N, ncl))
         base = (k * np.arange(N))[:, None] + np.arange(1, k + 1)[None, :]
@@ -53,7 +56,7 @@ def kissat_colour(N, U, V, k=5, tl=1800):
                 np.savetxt(f, np.c_[-(k * u + c + 1), -(k * v + c + 1), np.zeros(len(u), np.int64)], fmt='%d')
         if len(U): f.write('%d 0\n%d 0\n' % (k * U[0] + 1, k * V[0] + 2))
     try:
-        r = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True, timeout=tl)
+        r = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True, text=True, timeout=tl)
     except subprocess.TimeoutExpired:
         (os.path.exists(fn) and os.remove(fn)); return 'TIME', None
     (os.path.exists(fn) and os.remove(fn))

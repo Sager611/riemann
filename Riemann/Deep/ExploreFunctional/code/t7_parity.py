@@ -1,7 +1,8 @@
-# t7_parity.py (explore39): reflection identity Q(Eg) - Q(Rg) = -4 int int_{[0,a]^2} j(x+y) g(x) g(y); with g the positive odd
+# t7_parity.py (analysis): reflection identity Q(Eg) - Q(Rg) = -4 int int_{[0,a]^2} j(x+y) g(x) g(y); with g the positive odd
 # ground state (odd sector Markov for c <= 2): lambda_ev <= lambda_odd - 2 I(c), I = int int J(x+y) g g / |g|^2_{[0,a]}.
+import os as _paths_os
 import sys, numpy as np, math, json
-sys.path.insert(0, '.scratch/explore39'); from xform import Form
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_FE3DD36D99', 'input-fe3dd36d99'))); from xform import Form
 rho = 1.324717957244746
 for c in [1.2, rho, 1.5, rho**2, 1.9, 2.0]:
     F = Form(c); n = 20; a = F.a

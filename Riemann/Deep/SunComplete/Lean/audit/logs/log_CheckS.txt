@@ -7,7 +7,7 @@
 'SunLean.sunHou_11_13' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SunLean.sunHou_of_ringEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
        35.03 real         3.01 user         8.21 sys
-          1192214528  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -23,5 +23,5 @@
               152072  involuntary context switches
          20566043531  instructions retired
          15444876252  cycles elapsed
-           262335680  peak memory footprint
-memcap: peak 213 MB rc=0
+
+

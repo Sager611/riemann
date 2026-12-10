@@ -1,7 +1,8 @@
 
+import os as _paths_os
 import numpy as np
 from flint import acb, ctx
-d=np.load('/Users/adriansager/playground/riemann/.scratch/chaudit/zp.npy'); g=d[0]
+d=np.load((_paths_os.environ.get('RIEMANN_PATH_353712CEF7', 'input-353712cef7.npy'))); g=d[0]
 n=np.arange(1,len(g)+1)
 F=(g/(2*np.pi))*np.log(g/(2*np.pi*np.e))+7/8
 Qp=n-F; Qm=n-1-F

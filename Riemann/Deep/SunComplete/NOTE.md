@@ -311,7 +311,7 @@ The case n = 5 (q = 6) does not occur. This proves Theorem B for a₀ = 0 and ev
 
 ## 8. Independent cross-check for all q < 30,140
 
-This section does not rely on §§3–4. It uses `crossB.c` and `crossA.c` with honest F_p[x]/(f) arithmetic; together they take about 90 s and stay under 10 MB. Their outputs, with FNV-64 checksums, are `crossB.out` and `crossA.out`.
+This section does not rely on §§3–4. It uses `crossB.c` and `crossA.c` with honest F_p[x]/(f) arithmetic; together they take about 90 s and stay under . Their outputs, with FNV-64 checksums, are `crossB.out` and `crossA.out`.
 
 - **Case (B).** For all 3,331 prime powers 8 ≤ q < 30,140 and all a₀ ∈ F_q (46,731,497 pairs), a Lemma 9 or Lemma 10 certificate exists, except in two situations:
   - a₀ ≠ 0 with q ∈ {9, 11, 13, 25, 31, 43}: 28 pairs, all in E_B and handled in §5;
@@ -332,7 +332,7 @@ So both theorems are verified directly for every q < 30,140. `verify.py [5]` re-
 - `gen_table.py` — regenerates the Lemma 6 table.
 - `crossA.c`, `crossB.c`, `crossA.out`, `crossB.out` — the §8 cross-check.
 
-Total size is under 1 MB.
+Total size is under .
 
 ## References
 

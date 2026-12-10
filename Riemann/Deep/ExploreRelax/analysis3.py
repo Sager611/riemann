@@ -1,4 +1,4 @@
-"""explore51 analysis 3: single-probe consistency along the whole trajectory, J_t(x,h) = -Im F_t'/F_t(x+ih)
+"""analysis analysis 3: single-probe consistency along the whole trajectory, J_t(x,h) = -Im F_t'/F_t(x+ih)
 computed from the evolved Fourier coefficients (exact), for the periodic row and rigidified CUE rows (cutoffs lc)."""
 import sys, math, json
 import numpy as np

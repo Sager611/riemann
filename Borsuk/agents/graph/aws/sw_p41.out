@@ -1,5 +1,5 @@
 {"n_vertices": 41, "n_edges": 410, "cells_by_dim": [820, 15580, 126690, 564570, 1624748, 3567820, 6623140], "w^1_support": 2958, "consistent_1": true, "w^2_support": 7011, "consistent_2": true, "w^3_support": 13183, "consistent_3": true, "w^4_support": 7708, "consistent_4": true, "w^5_support": 3198, "consistent_5": true, "w^6_support": 246, "consistent_6": true, "K": 6, "w^K_nonzero": false, "rank_delta": 1198512, "sec": 246.1}
-	Command being timed: "/home/ec2-user/venv/bin/python code/sw_index.py out/p41e.jsonl 0 6"
+	Command being timed: "[local path] code/sw_index.py out/p41e.jsonl 0 6"
 	User time (seconds): 247.30
 	System time (seconds): 2.85
 	Percent of CPU this job got: 99%
@@ -8,7 +8,7 @@
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 4962720
+
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
 	Minor (reclaiming a frame) page faults: 1494802

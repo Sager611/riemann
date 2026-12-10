@@ -1,4 +1,4 @@
-# t1_mellin.py (explore21): what hexagonal optimality can say about complex s. With D = theta_L - theta_H >= 0 (Montgomery 1988,
+# t1_mellin.py (analysis): what hexagonal optimality can say about complex s. With D = theta_L - theta_H >= 0 (Montgomery 1988,
 # covolume 1), M(s) = pi^-s Gamma(s) (Z_L(s) - Z_H(s)) = int_0^inf D(a) a^{s-1} da is entire and |M(s)| <= M(sigma).
 # At a zero of Z_L or Z_H this is the only constraint; print both sides (L = 2x^2+xy+2y^2, H = hexagonal).
 import mpmath as mp

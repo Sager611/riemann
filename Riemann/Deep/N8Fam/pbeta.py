@@ -1,7 +1,7 @@
 # p(beta;F_1) of Johns (Zenodo 23070760, eq. (pbeta)): 2 - inf Q_F(f), f>=0 even, supp f in [-beta/2,beta/2], int f=1,
 # Q_F(f) = int f^2 + iint f(x)f(y)F(|x-y|), F = F_1 = min(alpha,1).  Step-function QP (M cells on [0,beta/2]).
 # Also: the paper's (2610.08965) second window dilated to support lam <= beta, with the scaled certificate (x, lam*b).
-# Run: OMP_NUM_THREADS=1 uv run --no-project --with numpy --with scipy python3 pbeta.py
+# Run:  uv run --no-project --with numpy --with scipy python3 pbeta.py
 import numpy as np
 from scipy.optimize import minimize
 import sys

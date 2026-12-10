@@ -1,11 +1,11 @@
 BARRIER: Bernstein–Duffin–Schaeffer/Turán/Landau–Kolmogorov structure carries no small-gap information: mixtures of density-1, exponential-type-π, real-rooted functions whose zero gaps are all ≥ 9/10 reproduce Z's moments m_0..m_6, Gonek's Σ|ζ′(ρ)|² and his shifted means Σ|ζ(ρ+iα)|² at six shifts exactly (Arb-certified; the whole flat period-N spectrum at gaps ≥ 4/5), so no linear criterion on these untwisted inputs proves μ < 9/10 (node N8)
 
-# explore58 — Landau–Kolmogorov / Bernstein–Duffin–Schaeffer → N8 small gaps (Orca exploration, 20 Nov 2026)
+# analysis — Landau–Kolmogorov / Bernstein–Duffin–Schaeffer → N8 small gaps
 
 ## 0. Repo check
 - rg over NOGO.md and Riemann/Deep/*/REPORT.md: 0 hits for Landau–Kolmogorov, Kolmogorov/Stein/HLP inequality, Ljubič, Kupcov, Gabushin.
   Bernstein/Duffin–Schaeffer appear only in R458 (Ξ is not of finite exponential type) and R469 (Markov–Bernstein surrogate error).
-- Repeats avoided: explore53/gapjinf (per-gap large-gap class), explore57 (Prüfer/Sturm = Levinson), DPCAudit (small gaps stop at ½ = AH).
+- Repeats avoided: analysis/gapjinf (per-gap large-gap class), analysis (Prüfer/Sturm = Levinson), DPCAudit (small gaps stop at ½ = AH).
 - Large gaps and simple zeros were set aside first. Exponential type adds nothing to Wirtinger: the per-gap extremal sin(πx/c) has type π/c < π.
   For simple zeros, heuristically: the regime weights are free (§2), so energy-weighted inputs never force a positive proportion (§3.6).
 
@@ -47,7 +47,7 @@ BARRIER: Bernstein–Duffin–Schaeffer/Turán/Landau–Kolmogorov structure car
   real-rooted type-π functions with gaps ≥ δ is violated by ζ's inputs. This covers every per-gap or per-window summation and every
   Hall/BM/MO-type mean-value criterion built on these inputs. So no Bernstein/Turán/Landau–Kolmogorov argument with them and RH proves μ < δ.
 
-## 3. Tests (scripts in this directory, outputs in logs/; every run under memcap ≤ 290 MB, peak ≤ 104 MB, single-threaded)
+## 3. Tests (scripts in this directory, outputs in logs/; every run under resource wrapper ≤ [measurement omitted], peak ≤ [measurement omitted], single-threaded)
 
 ### 3.1 S1, smallest case (s1_check.py)
 - d/m_1 = 0.41221, 1.00000, 1.58779, 2.00000 at δ = 0.3, 0.5, 0.7, 1; m_1/m_0 = (π²/2)/(cos²(πδ/2) + ½) matches.
@@ -152,7 +152,7 @@ BARRIER: Bernstein–Duffin–Schaeffer/Turán/Landau–Kolmogorov structure car
 - Ceiling scope (lesson 191): covered is "any linear (or concave 1-homogeneous) criterion valid on real-rooted type-π functions with gaps ≥ δ, built from
   the listed inputs". Only the listed moment sets and α-grids of §3.4 are covered, not arbitrary ones. Dirichlet-polynomial twists are not covered.
 
-## Review (reviewer subagent, 20 Nov 2026, verdict-only on §§1–3.6, 6): GAP (major), now addressed
+## Review: GAP (major), now addressed
 - (1) inputs m_j, d, D(α) and (2) S1: CORRECT.
 - (3) The cone logic is CORRECT, and holds for concave 1-homogeneous criteria too. The scope was overstated: it said "any finite moment set"
   and "flat CUE spectrum".
@@ -162,7 +162,7 @@ BARRIER: Bernstein–Duffin–Schaeffer/Turán/Landau–Kolmogorov structure car
 - (5) Fixed: the claim "every improvement needs twists" was softened, and §1's real-rootedness of the truncated sum was marked a heuristic.
 
 ## Suggested NOGO line
-- explore58 (Orca, exploration: approximation theory: Landau–Kolmogorov inequalities — Bernstein/Duffin–Schaeffer/Turán structure of real-rooted type-π
+- analysis (analysis, exploration: approximation theory: Landau–Kolmogorov inequalities — Bernstein/Duffin–Schaeffer/Turán structure of real-rooted type-π
   functions → N8 small gaps): no gain. Hard-core CUE mixtures with every zero gap ≥ 9/10 match Z's moments m_0..m_10, Gonek's Σ|ζ′(ρ)|²
   and Gonek's shifted means Σ|ζ(ρ+iα)|² exactly (Arb; density-1 columns for m_0..m_6 + six shifts; the whole flat period-N spectrum at gaps ≥ 4/5).
   So no linear criterion on these untwisted inputs proves μ < 9/10. Heuristically, energy-weighted inputs decouple from zero counts (free amplitudes).

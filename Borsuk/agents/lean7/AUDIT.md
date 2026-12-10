@@ -50,20 +50,20 @@ DRC.treeFile_dirGood (L7DRSound), DRC.coverOK_sound (L7CovSound), DRC.drObl_of (
   DR5COVER (L7CovChk, §4; splits S are rejected — dr5's files contain none; header constants fixed by the checker).
 
 ## Data
-dr5's certificate files (aws/cert, 75 DR5TREE + 15 DR5COVER, 180 MB) and DR5Q.txt; sha256 in lk/DATA_SHA256.txt.
+dr5's certificate files (aws/cert, 75 DR5TREE + 15 DR5COVER, ) and DR5Q.txt; sha256 in lk/DATA_SHA256.txt.
 Generated modules: lk/gen_dr_mods.py; T4h′ modules: build_t4h_cert.py (certificates aws/*.cert.gz from t4h_run.sh).
 
 ## Builds
 - Base modules (L7Route, L7Pow, L7T4, L7M5, L7Delta, L7DRRed, L7T4hRed, L7T4hChk, L7T4hC_P10): local (build_mod.sh).
-- Everything else: AWS box (Lean 4.35.0-rc2 + Mathlib cache, ~/l7lean; lk/aws_build.sh, aws_all.sh, aws_final.sh);
+- Everything else: remote box (Lean 4.35.0-rc2 + Mathlib cache, [local path]; [local file], aws_all.sh, aws_final.sh);
   .olean files are portable: the AWS-built L7DRFinal loads locally and prints the same axioms (2026-12-02 22:04 UTC).
-- **Clean from-source rebuild** of all 118 modules on AWS (fresh directory, no shipped .olean files): lk/gen_clean.py +
-  lk/aws_clean.sh (make -j 11): make rc=0, 694 s wall (2026-12-02 22:22 UTC); L7Pow 361 s, L7T4 225 s, T4h′ pieces
+- **Clean from-source rebuild** of all 118 modules on remote (fresh directory, no shipped .olean files): lk/gen_clean.py +
+  [local file] (make -j 11): make rc=0, 694 s wall (2026-12-02 22:22 UTC); L7Pow 361 s, L7T4 225 s, T4h′ pieces
   120–446 s, trees 9–16 s, covers 4–33 s; aws/clean/L7DRFinal.log prints the same axioms (standard 3 + 103 native_decide),
   no sorryAx; aws/clean/errors.txt empty.
 
 ## Reproduce
 1. uv run --no-project python Borsuk/agents/lean7/mk_mods.py (base modules L7Route, L7Pow, L7T4 from lean6/lean4 files);
-   t4h_run.sh on AWS + build_t4h_cert.py (T4h′ modules); dr5's export_tree.py/export_cover.py (data) + lk/gen_dr_mods.py.
-2. uv run --no-project python Borsuk/agents/lean7/lk/gen_clean.py; bash Borsuk/.scratch/aws_run.sh lean7 TAG
-   'bash Borsuk/agents/lean7/lk/aws_clean.sh' (needs lk/aws_lean_setup.sh once: elan, Lean 4.35.0-rc2, Mathlib cache).
+   t4h_run.sh on remote + build_t4h_cert.py (T4h′ modules); dr5's export_tree.py/export_cover.py (data) + lk/gen_dr_mods.py.
+2. uv run --no-project python Borsuk/agents/lean7/lk/gen_clean.py; bash [local file] a research track TAG
+   'bash [local file]' (needs [local file] once: elan, Lean 4.35.0-rc2, Mathlib cache).

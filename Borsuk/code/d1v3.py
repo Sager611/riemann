@@ -6,6 +6,7 @@ d^2(p, q) = s and d^2(x0, p), d^2(x0, q) <= s.  Pairs are streamed in row blocks
 that fit in memory.  Exact integer keys; colourings (tabu) checked edge by edge; uncoloured thresholds are listed as
 'hard' (input for d1_cegar.py).  Usage: python d1v3.py NAME [NAME ...]   (names as in d1.sets_for, e.g. H4:0123)
 """
+import os as _paths_os
 import sys, json, time
 import numpy as np
 sys.path.insert(0, 'Borsuk/code'); sys.path.insert(0, 'Borsuk/code')
@@ -63,7 +64,7 @@ def run(name, field, pts, out):
 
 if __name__ == '__main__':
     want = set(sys.argv[1:])
-    with open('Borsuk/.scratch/d1v2_results.jsonl', 'a') as out:
+    with open((_paths_os.environ.get('RIEMANN_PATH_B73F000358', 'input-b73f000358.jsonl')), 'a') as out:
         for g in sorted({w.split(':')[0] for w in want}):
             for name, field, pts, vt in d1.sets_for(g):
                 if name in want: run(name, field, pts, out)

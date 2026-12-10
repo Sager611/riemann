@@ -1,4 +1,4 @@
-# oscz.py (explore60): vectorized Hardy-type Z-functions on the critical line via Euler-Maclaurin Hurwitz zeta.
+# oscz.py (analysis): vectorized Hardy-type Z-functions on the critical line via Euler-Maclaurin Hurwitz zeta.
 # Functions: 'zeta', 'dh' (Davenport-Heilbronn mod 5, odd, kappa as in ExplorePotential/dh_ft.py), 'chi8' (even, mod 8),
 # 'chim8' (odd, mod 8). Z(t) = Re(e^{i theta(t)} L(1/2+it)); the discarded imaginary part is returned for checking.
 import numpy as np
@@ -17,7 +17,7 @@ FUN = {
 }
 
 
-def hurwitz(s, a, M, CH=16):  # explore62: CH 256 -> 16 (RSS grew with 10 MB temporaries)
+def hurwitz(s, a, M, CH=16):  # analysis: CH 256 -> 16
     """zeta(s, a) for an array s, Euler-Maclaurin with M direct terms and 12 Bernoulli corrections."""
     kk = np.log(np.arange(M, dtype=float) + a)
     out = np.zeros(len(s), dtype=complex)

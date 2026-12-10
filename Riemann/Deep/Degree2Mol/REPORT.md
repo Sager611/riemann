@@ -51,7 +51,7 @@ by 0 beyond R_a covers [R_a, R_b] with one inequality; nodes R_a = 1.5491, 2.038
 
 ## Certificate
 `cd Riemann/Deep/Degree2Mol && uv run --no-project --with python-flint --with mpmath python3 cert.py && uv run --no-project --with python-flint --with mpmath python3 q5cert.py`
-(cert.py 52 s, 54 MB; q5cert.py 1 s; single-threaded). Output: logs/cert.log, logs/q5cert.log; exact R, λ, h_n printed (section C)
+(cert.py 52 s, ; q5cert.py 1 s; single-threaded). Output: logs/cert.log, logs/q5cert.log; exact R, λ, h_n printed (section C)
 and stored in params.json, q5nodes.json.
 
 ## Checks

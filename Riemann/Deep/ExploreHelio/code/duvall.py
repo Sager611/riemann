@@ -1,4 +1,4 @@
-# duvall.py (explore23, T1): Duvall/Abel "zeta star".
+# duvall.py (analysis, T1): Duvall/Abel "zeta star".
 # (a) 1-D acoustic-cutoff profile from the smooth count (Wu-Sprung in acoustic dress), closed form + forward check.
 # (b) Duvall law for the family of L-functions: pi(n+alpha)/omega = F(q*omega), F(w) = (1/2)log(w/2pi e); Abel inversion -> c(r) = 2 r ln(R/r).
 # (c) Duvall diagram from zeros of real primitive Dirichlet L-functions (q = 1,3,4,5,7,8,8',11,12,13) and DH (full vs on-line only).

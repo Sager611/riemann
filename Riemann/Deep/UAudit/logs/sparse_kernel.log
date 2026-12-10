@@ -71,4 +71,4 @@ a=5 frac=0.05 block  mixed q=4  ||K||^q=77.27  r1=0.0025  r_near=0.0738  maxN=4 
 a=5 frac=0.05 block  full  q=2  ||K||^q=66.23  r1=0.105  r_near=0.665  maxN=4  207s
 a=5 frac=0.05 block  full  q=4  ||K||^q=93.4  r1=0.00302  r_near=0.0892  maxN=4  207s
 time 207.4 s
-memcap: peak 50 MB rc=0
+

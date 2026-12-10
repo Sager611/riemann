@@ -1,1 +1,0 @@
-cd Borsuk/agents/low5 && bash run_jobs.sh jobs_fancert2.txt aws/fancert2.log 6 fancert5.py

@@ -1,4 +1,4 @@
-# explore30 qmc5: balanced adversary: threshold at T = 3e12 (S and S_1 constraints) and large heights.
+# analysis qmc5: balanced adversary: threshold at T = 3e12 (S and S_1 constraints) and large heights.
 # usage: uv run --no-project --with numpy python3 qmc5_thresh.py
 import numpy as np, math, sys, time
 sys.path.insert(0, '.')

@@ -17,7 +17,7 @@
 * Exploration: Riemann's Phi is not PF_infinity in the claimed Zenodo sense (23788542 already in REFUTATIONS, R214);
   a real-stable trivariate F(y, t, X) = e^t sum gamma(n+j) y^n (Xt)^j/j! would give all J^{d,n} at once (equivalent to
   PF_infinity of gamma: known, N6); uniform saddle expansions with explicit relative errors (2207.00717 Prop.
-  pr:partial) could make n_0(d) explicit (N6, idea for an Orca).
+  pr:partial) could make n_0(d) explicit (N6, idea for an analysis).
 -/
 
 namespace Fayed.R313

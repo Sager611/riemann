@@ -13,7 +13,7 @@ by `scan.c` (unconditional class-group scan), `conductor.py` or `spot.gp`; the c
   h(D) ≥ L78(d) := 0.0350·√d / max(3, log log d).
   It comes from |L(1, χ)| ≥ 0.11/max(3, log log q) for every primitive χ mod q ≥ 3 and h = √d·L(1, χ_D)/π (d > 4, w = 2);
   0.11/π = 0.035014 ≥ 0.0350 [cert (0a)]. Input: the Lean-checked half-plane L(s, χ) ≠ 0 for Re s > B = 0.87338196661320752
-  (TREE.md N7). No GRH. Fallback with OpenAI's 7/8: 0.105/π ≥ 0.0334 [cert (5a)].
+  (TREE.md N7). No GRH. Fallback with the cited source's 7/8: 0.105/π ≥ 0.0334 [cert (5a)].
 - EKN = Elsenhans, Klüners, Nicolae, arXiv 1803.02056 (only version, TeX `class4.tex` of 6 Mar 2018; Acta Arith. 193 (2020)
   217–233). Line numbers refer to `class4.tex`.
   - Thm 1 (l.149–175): exactly 9, 56, 17, 203, 27, 432, 33, 778 fields of exponent 1, …, 8 with |D| ≤ 3.1·10^20; largest |D|
@@ -69,7 +69,7 @@ Consequence: every fundamental D with |D| > 10^6 satisfies (b_ch); EKN's §6 sea
 **(R2) for the faster run and for Thm upp_bound's first half.** For d ≥ e^{6.6}: L78(d) > 0.655/(πe)·√d/log d
 [cert (2a)–(2c): 0.0350·6.6 = 0.231 > 3·0.0767003 = 0.230101; 0.0350·e^3/3 > 0.0767003]. So the conclusion of Lemma Siegel
 holds for every |D| > e^{11.2} with no hypothesis on zeros. (Its hypothesis also follows directly from the half-plane:
-1 − 1/(4 log|D|) > B once log|D| > 1/(4(1 − B)) = 1.974 [cert (2d)]; this is the route of OpenAI's 5 Oct note for exponent 2, but it
+1 − 1/(4 log|D|) > B once log|D| > 1/(4(1 − B)) = 1.974 [cert (2d)]; this is the route of the cited source's 5 Oct note for exponent 2, but it
 rests on EKN's reading of Tatuzawa's Lemma 9, which (R2) does not need.)
 
 **(R3) for S1.** Lemma A: if E(D) | 2^r (r ≥ 1) then h(D) ≤ 2^{r(ω(D)−1)} — lem6 with a_r ≥ 0 allowed: Cl(D) ≅
@@ -101,7 +101,7 @@ list, whose largest |D| is 430950520 < X1 (§4): a contradiction. Hence every su
 1046, which are EKN's. The exponent-4 statement is the case E(D) | 4 of the same search (or the
 c = 4 search with ω ≤ 20). □
 The exponent-2 statement (56 fields, largest 5460) follows in the same way; for D ≡ 0 mod 4 it is Euler's idoneal-number
-list, completed by OpenAI's 5 Oct note through EKN Thm 2 (paper2.pdf §1, pdftotext l.89–94). Not claimed here.
+list, completed by the cited source's 5 Oct note through EKN Thm 2 (paper2.pdf §1, pdftotext l.89–94). Not claimed here.
 
 ## 4. Independent unconditional scan of all discriminants with |D| ≤ X1 (scan.c)
 
@@ -138,7 +138,7 @@ by the exact test, `logs/conductor_output_X1_2e9.txt`). □
 (`conductor.py` self-test: its exclusion test never fires on the 3602 known pairs (D, E) with E(D) | E, and it detects an
 order-8 element in all 2329 exponent-8 discriminants.)
 Corollary. ARSX Thm all-CMpts-on-bdry (l.231–250) holds unconditionally: its proof (l.528–555) needs only the E | 2 tables.
-That part rests on the exponent-2 classification (OpenAI's 5 Oct note / EKN Thm 2 for E = 2) plus ARSX's conductor step; it is
+That part rests on the exponent-2 classification (the cited source's 5 Oct note / EKN Thm 2 for E = 2) plus ARSX's conductor step; it is
 a routine consequence and is listed here only for completeness.
 Class-number route (brief item 3): h(D_0 f^2) = h(D_0)·f·∏_{p|f}(1 − (D_0/p)/p)/[O_K^× : O^×] ≥ φ(f)/3 together with
 h(D) ≤ 8^{μ−1}, μ ≤ ω(D) + 1 (genus characters), also bounds f, but the bound (φ(f) ≤ 3·8^{ω(D_0)+ω(f)}) is far weaker than

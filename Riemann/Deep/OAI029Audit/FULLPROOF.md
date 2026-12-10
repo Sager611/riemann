@@ -1,5 +1,5 @@
 # FULLPROOF — zero-exclusion chain of 029 Theorem 1.2 (map, with TeX line numbers)
-Source: openai/math preprints/Primitive-roots-for-every-admissible-integer-base-October-4-2026/build/sections/*.tex (fetched 14 Nov 2026).
+Source: the cited source/math preprints/Primitive-roots-for-every-admissible-integer-base-October-4-2026/build/sections/*.tex (fetched 14 Nov 2026).
 PDF numbering (main.tex order, theorem counter per section): §3=02-arithmetic (L3.1–3.4), §4=02a-coefficient-family (P4.1),
 §5=03-theta (P5.1, C5.2, L5.3–5.5), §6=04-reflection (L6.1–6.4), §7=05-poisson (L7.1, P7.2, P7.3), §8=06-zero-free (L8.1, P8.2), App. A=10-whittaker-calculation.
 

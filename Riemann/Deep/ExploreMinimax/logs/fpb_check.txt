@@ -15,5 +15,5 @@ p=11 b=11.5: |b| > 2sqrt(p)=6.633; |w|=[0.3175, 3.1499]; Re(zeros of A) = [0.021
    support 1.5 log p: zero side +4.524175+4.3e-16i  prime side +4.524175
    two-bump window c = p e^0.05: Q_A/||f||^2 = -3.5186 log-units (negative iff |b| > 2 sqrt p)
         3.77 real         3.26 user         0.15 sys
-           127369216  maximum resident set size
-            18809336  peak memory footprint
+
+

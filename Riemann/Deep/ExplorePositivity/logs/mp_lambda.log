@@ -9,4 +9,4 @@ lam=3.0 lemma: max|Im| over 100 random p = 0 | c2^2/(c0c4) = 0.37633, Newton nee
 lam=5.0 lemma: max|Im| over 100 random p = 0 | c2^2/(c0c4) = 0.37, Newton needs >= 0.23636*2N/(N-1) (N->inf: 0.47273) | nonreal zeros of p_N, N=2..30: [4, 4, 8, 8, 12, 12, 16, 16, 20, 20, 24, 24, 28, 28, 32, 32, 36, 36, 40, 40, 44, 44, 48, 48, 52, 52, 56, 56, 60]
 lam=10.0 lemma: max|Im| over 100 random p = 0 | c2^2/(c0c4) = 0.35949, Newton needs >= 0.20079*2N/(N-1) (N->inf: 0.40159) | nonreal zeros of p_N, N=2..30: [4, 4, 8, 8, 12, 12, 16, 16, 20, 20, 24, 24, 28, 28, 32, 32, 36, 36, 40, 40, 44, 44, 48, 48, 52, 52, 56, 56, 60]
 lam=30.0 lemma: max|Im| over 100 random p = 0 | c2^2/(c0c4) = 0.34452, Newton needs >= 0.17787*2N/(N-1) (N->inf: 0.35574) | nonreal zeros of p_N, N=2..30: [4, 4, 8, 8, 12, 12, 16, 16, 20, 20, 24, 24, 28, 28, 32, 32, 36, 36, 40, 40, 44, 44, 48, 48, 52, 52, 56, 56, 60]
-memcap: peak 19 MB rc=0
+

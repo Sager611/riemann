@@ -17,4 +17,4 @@ Formalism.LFunctionChainParameters.characterSumData.MAIN [D] dist=13 Formalism/S
 Formalism.MainNotions.N.LocsCoverTw [D] dist=10 Formalism/SharpRestriction/LevelLetterCocycles/LocsCoverTw.lean:7-10
 Formalism.MainNotions.Wire.famGLmin_of_realPlaceSecondLayer [T] dist=9 Formalism/SharpRestriction/GlobalSchurBounds/TuSizeOfRealPlaceSecondLayer.lean:14-32
 GlobalTheory.hermRepUnram [T] dist=9 Development/AbelianVarietyTheory/Proofs/FlagMeasures/HermRepUnram.lean:7-8
-memcap: peak 0 MB rc=0
+

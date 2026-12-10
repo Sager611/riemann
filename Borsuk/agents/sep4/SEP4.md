@@ -1,7 +1,7 @@
-# SEP4 — separator + boundary-list extension for FOUR contacts (Open4; agent sep4)
+# a research track — separator + boundary-list extension for FOUR contacts (Open4; agent a research track)
 
-Labels: **proved** (proof here; reviewer verdict in STATUS.md), **certified** (exact/interval computation + script), **numerical**
-(float geometry; SAT exact on the float graphs).  Analogue of t4dep's SEP-1c for five contacts (agents/t4dep/o5/SEP.md).
+Labels: **proved** (proof here; reviewer verdict in [local file]), **certified** (exact/interval computation + script), **numerical**
+(float geometry; SAT exact on the float graphs).  Analogue of a research track's SEP-1c for five contacts (agents/t4dep/o5/SEP.md).
 
 ## Setting
 Admissible X (Open4 row): finite, diam X ≤ 1, X ⊂ Ω₄ = B̄(0, √r) ∩ ⋂_a B̄(p_a, 1), contacts p_0..p_3 ∈ X on S(0, √r), affinely
@@ -106,7 +106,7 @@ is proper near the regular configuration, PLE4.md.)
 | 8 random configurations r 0.33–0.365 (rhi_*) with crux3-style band pools | UNSAT / pool colouring at all 8 |
 | polar-structure adversary (deep polar caps + slab rims, the structure that kills PLE4; + B95 at 1/3) at r = 0.32, 1/3 (T = 0.99, 0.97), 0.35, 0.3649 | UNSAT (243 colourings at 1/3) or one colouring for the whole pool |
 | list-degeneracy cores (core4.py) | nearly the whole hard sets (see above) |
-| values on the 3 big sets (bigvals.py, AWS) | um_neardeg_0909 0.90949, um_reg03_088 0.88003, um_short0365_088 0.88003: val_SEP4c = val_SEP4-1 = val_COL (so no value loss on any of the 84 tested exact inputs) |
+| values on the 3 big sets (bigvals.py, remote) | um_neardeg_0909 0.90949, um_reg03_088 0.88003, um_short0365_088 0.88003: val_SEP4c = val_SEP4-1 = val_COL (so no value loss on any of the 84 tested exact inputs) |
 | LOSSINESS search T = 0.93 (sep4_loss.py: master carries an unrestricted 5-colouring; finds X 5-colourable but not SEP4-colourable) | pair configuration (contacts 0.51 apart, clustering boundary) + band pool: MASTER UNSAT (877); lite (light contact 0.52 from a heavy one) + band pool: MASTER UNSAT (1,734) — no loss on these pools; crux4 with um_crux4_0900 + B95: no verdict (time limit, 7,754 rounds) |
 Prediction (written before running): SEP4 colours every exact set and every pool subset at non-degenerate configurations — held;
 the predicted risk at the three-contact degeneration did not materialise (light contacts are handled; coincident ones by clustering).

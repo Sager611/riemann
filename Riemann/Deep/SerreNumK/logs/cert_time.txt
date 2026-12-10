@@ -1,6 +1,6 @@
-memcap: peak 0 MB rc=0
+
         9.67 real         1.04 user         4.74 sys
-            34947072  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -16,4 +16,4 @@ memcap: peak 0 MB rc=0
                12695  involuntary context switches
             64273544  instructions retired
             47695894  cycles elapsed
-             2228560  peak memory footprint
+

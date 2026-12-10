@@ -1,4 +1,4 @@
-# LOW — reduction to contact rows and the exact low regime, n = 4..8 (agent rows58)
+# LOW — reduction to contact rows and the exact low regime, n = 4..8 (agent a research track)
 
 Labels: **proved** (paper proof below; fresh reviewer 2026-12-04 12:05 UTC: Theorem LR, LOW and all constants correct, three
 wording gaps, fixed: review_LOW_1.md; second fresh reviewer 12:40 UTC: one scaling slip in the sharpness example, fixed,
@@ -81,7 +81,7 @@ No finite-set bridge is needed: the statement is for every bounded K (apply it t
 | 7 | √(3/5) | 140.768° | (5 − √15)/4 | 0.281754 | 9/32 = 0.281250 |
 | 8 | 4/5 | 143.130° | 5/18 | 0.277778 | 5/18 (= r₀) |
 
-The orchestrator's candidate (LEDGER § Shared) is confirmed: its 'centroid directions of the two halves' are the extremal
+The review's candidate (LEDGER § Shared) is confirmed: its 'centroid directions of the two halves' are the extremal
 pairs of Theorem LR.
 
 ## 4. Rational identity (Lean-friendly; sharp for even n) — proved

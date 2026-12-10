@@ -1,4 +1,4 @@
-# explore30 qmc7: balanced adversary at T = 3e12 for smaller delta (beta = 1/2 + delta) at the record windows.
+# analysis qmc7: balanced adversary at T = 3e12 for smaller delta (beta = 1/2 + delta) at the record windows.
 # usage: uv run --no-project --with numpy python3 qmc7_delta.py
 import numpy as np, math, sys, time
 sys.path.insert(0, '.')

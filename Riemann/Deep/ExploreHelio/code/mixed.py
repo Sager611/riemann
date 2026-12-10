@@ -1,4 +1,4 @@
-# mixed.py (explore23): DH on the critical line as the sum of two uncoupled 'cavities': Lambda_DH(1/2+it) = u (Z(t) + Z(-t)),
+# mixed.py (analysis): DH on the critical line as the sum of two uncoupled 'cavities': Lambda_DH(1/2+it) = u (Z(t) + Z(-t)),
 # Z(t) = eps^{1/2} Lambda(1/2+it, chibar) real (chi mod 5, chi(2) = i). Zeros of Z on t>0: L(s,chibar); on t<0 (mirrored): L(s,chi).
 # Test: do DH's off-line ordinates sit where the two zero sets fail to interlace (Hermite-Kakeya-Obreschkoff)?
 import sys, json, numpy as np, mpmath as mp

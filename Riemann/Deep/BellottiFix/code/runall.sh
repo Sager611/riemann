@@ -1,7 +1,7 @@
 #!/bin/bash
-# Sequential runs (one process at a time), each under the 290 MB / 900 s watchdog.
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-MC=../../../../.scratch/memcap.sh
+# Sequential runs (one process at a time), each under the  / 900 s review.
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}" VECLIB_MAXIMUM_THREADS="${VECLIB_MAXIMUM_THREADS:-1}" NUMEXPR_NUM_THREADS=1
+MC=${RIEMANN_PATH_2B43220A50:-input-2b43220a50.sh}
 UV="uv run --no-project --with mpmath --with numpy --with scipy --with sympy python3"
 for m in "$@"; do
   case $m in

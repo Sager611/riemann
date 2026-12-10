@@ -10,7 +10,7 @@
 * Harvest: 2611.03924 (TeX l.168-170) asks which alpha permit convergence of the Moebius series in H^2(C_alpha); l.552-556 ask the
   asymptotics of s_n(alpha) across the strip and whether the critical-line obstruction is intrinsic to the subspaces (numerical
   pattern open; candidate for a computation).
-* Half-plane rate in L^p (p < 1/B = 1.14497) and a number-field Nyman-Beurling criterion: scouts timed out (2510.18132 Thm 6.1 is
+* Half-plane rate in L^p (p < 1/B = 1.14497) and a number-field Nyman-Beurling criterion: review timed out (2510.18132 Thm 6.1 is
   about Gram off-diagonal decay, not a rate); open for a later round.
 * Exploration: Maurey/Barron greedy approximation (only the weak fact that bounded variation norm contradicts Burnol's bound;
   2006.02953 already isolates coefficient-tail control), Koopman/ResDMD (2111.14889 certifies pseudospectra under core assumptions,

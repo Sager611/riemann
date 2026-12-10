@@ -1,4 +1,4 @@
-/home/ec2-user/l7lean/t4p/T4PRed.lean:268:87: warning: This simp argument is unused:
+[local path]:268:87: warning: This simp argument is unused:
   mul_pow
 
 Hint: Omit it from the simp argument list.
@@ -6,7 +6,7 @@ Hint: Omit it from the simp argument list.
     hn, one_pow, mul_one]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-/home/ec2-user/l7lean/t4p/T4PRed.lean:269:36: warning: This simp argument is unused:
+[local path]:269:36: warning: This simp argument is unused:
   one_pow
 
 Hint: Omit it from the simp argument list.
@@ -14,11 +14,11 @@ Hint: Omit it from the simp argument list.
     sq_abs, hn, mul_one]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-/home/ec2-user/l7lean/t4p/T4PRed.lean:361:29: warning: `if_false` has been deprecated: Use `ite_false` instead
+[local path]:361:29: warning: `if_false` has been deprecated: Use `ite_false` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-	Command being timed: "lake env lean -o /home/ec2-user/l7lean/t4p/T4PRed.olean -i /home/ec2-user/l7lean/t4p/T4PRed.ilean /home/ec2-user/l7lean/t4p/T4PRed.lean"
+	Command being timed: "lake env lean -o [local path] -i [local path] [local path]"
 	User time (seconds): 9.51
 	System time (seconds): 1.15
 	Percent of CPU this job got: 157%
@@ -27,7 +27,7 @@ Hint: Replace the deprecated name:
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 3151680
+
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 2
 	Minor (reclaiming a frame) page faults: 102509

@@ -8,4 +8,4 @@
 [2.0000, 2.5000]  Lam*(10, right end) >= 2.0321;  #Galerkin eigenvalues of Q_left below it: 11  -> e_1 < Lam* on the interval: True
 [2.5000, 3.1623]  Lam*(10, right end) >= 1.6245;  #Galerkin eigenvalues of Q_left below it: 10  -> e_1 < Lam* on the interval: True
 ALL OK
-memcap: peak 0 MB rc=0
+

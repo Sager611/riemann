@@ -1,5 +1,6 @@
+import os as _paths_os
 import os
-BASE = os.path.abspath(os.environ.get('RAMAUDIT', '.scratch/ramaudit')) + '/'
+BASE = os.path.abspath(os.environ.get('RAMAUDIT', (_paths_os.environ.get('RIEMANN_PATH_4E7CCFCFAD', 'input-4e7ccfcfad')))) + '/'
 import sys, os, time, json, math, pickle, glob
 R=BASE + 'repo/ramanujans-inequality-HEAD'
 sys.path.insert(0, R+'/certify/arb'); sys.path.insert(0, R+'/certify')

@@ -45,4 +45,4 @@
 11 D ./Development/AbelianVarietyTheory/Proofs/DivisorProofs/GenModelEqGenericFibre.lean:73 GlobalTheory.UPel.HT.GenCmp.KerP
 11 D ./Development/AutomorphicArithmetic/AutomorphicVarieties/PatchingModules/AnnihilatorBaseChange/SpecializationMapCompUniversalSection.lean:156 UpperTheory.V.Pa.Core.Sees
 11 S ./Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ScalarCommutation/TypeSlice.lean:34 UpperTheory.Gal.Spc.Split
-memcap: peak 18 MB rc=0
+

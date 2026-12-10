@@ -84,5 +84,5 @@ Result: r₀ = 0.369, D = 1653/16384, C = −7/32: ALL OK, 23,440 patches (both 
 
 ## Reproduce
 `clang -O2 -o t4vert Borsuk/agents/crux/t4vert.c -lm; echo '0.369 0.10089111328125 -0.21875 0.5 0.00390625 2000000 0' | ./t4vert`
-(input: r₀ D C ZT minσ maxpatch verbose) → last line "ALL OK  total patches 23440" (≈ 3 min, single thread, < 10 MB).
+(input: r₀ D C ZT minσ maxpatch verbose) → last line "ALL OK  total patches 23440" (≈ 3 min, single thread, < [measurement omitted]).
 Outputs: Borsuk/agents/crux/cert/t4_0.369.out, t4_0.370.out, t4_0.372.out.

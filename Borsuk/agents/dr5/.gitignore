@@ -1,4 +1,4 @@
-# dr5: scratch outputs only (certificate data in aws/ stays visible to the orchestrator)
+# dr5: scratch outputs only (certificate data in aws/ stays visible to the review)
 out/*.jsonl
 out/*.log
 out/*.pkl
@@ -7,6 +7,6 @@ aws/treesD/*.pkl
 aws/treesD2/*.pkl
 aws/cert/*.txt
 aws/cert/*.raw
-# band B (parked by the orchestrator, review 2013): regenerable, large
+# band B (parked by the review, review 2013): regenerable, large
 aws/treesB2/*.pkl
 aws/certB/*.txt

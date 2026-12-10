@@ -19,12 +19,12 @@ A positive proportion of consecutive ordinates satisfy γ_{n+1} − γ_n ≤ 2π
 5. Inputs (brief item 2): θ < 4/7 comes only from Conrey's density slope 8/7 (l.221-239, l.381-389). A slope c > 8/7 would substitute verbatim (θ < min(c/2, 1)), but none is known. 2610.08965's proportion of simple critical zeros cannot replace it: the proof needs the weighted moment Σ_{β≥1/2} T^{θp(2β−1)}, not a count. Details: DERIVATION §2.
 
 ## Certificate
-`cd Riemann/Deep/SmallGap && uv run --no-project --with python-flint python3 cert.py cert.json` (8 s, 37 MB) → ALL CHECKS PASS (logs/cert.log):
+`cd Riemann/Deep/SmallGap && uv run --no-project --with python-flint python3 cert.py cert.json` (8 s, ) → ALL CHECKS PASS (logs/cert.log):
 - f > 0 on R: p(w) = P(√w) has no root in [0, ∞): exact Sturm count 0 and Arb root isolation (only real root ≈ −0.441).
 - f^ < 0 on |ξ| ≥ 0.7851: q has no root in [w0, ∞), w0 ∈ Q, w0 < 2πs²λ² (Arb); Sturm count 0; its only real root 4.6861382 < w0 ≈ 4.6861393.
 - J(f)/f^(0) = 1.0000219019375662111 ± 7·10^{−21} > 1, θ = 399993/700000 = 4/7 − 10^{−5} exactly.
 Independent cross-check: `uv run --no-project --with mpmath python3 xcheck.py cert.json` (10 min, logs/xcheck.log): f^ by direct quadrature equals the Hermite formula to 1.6·10^{−61}; J/f^(0) by quadrature agrees to 20 digits.
-Regenerate cert.json (bit-identical): `OMP_NUM_THREADS=1 uv run --no-project --with cvxpy --with numpy --with scipy python3 make_cert.py 61 11/10 0.7851 41 1e-6 0.02 cert.json` (16 s, 287 MB).
+Regenerate cert.json (bit-identical): ` uv run --no-project --with cvxpy --with numpy --with scipy python3 make_cert.py 61 11/10 0.7851 41 1e-6 0.02 cert.json` (16 s, ).
 
 ## Checks
 - Reviewer 1 (Lemma T and reduction): PASS on G ≥ 0 and C_c², R bounds, Diophantine step, cut-off tail, F meeting Thm Main2 as stated. Its item on the input chain needed lines 221-239 and 322-389; reviewer 3 read them: Conrey enters only via Lemma ZeroDensity in the Hölder step, a slope c gives θ < min(c/2, 1), and a proportion cannot replace it (PASS).
@@ -37,7 +37,7 @@ Not pre-empted as of 11 Nov 2026 (NOVELTY.md): arXiv math.NT listings Oct-Nov 20
 ## Caveat
 - The gain is small (0.7892 → 0.7851) and anticipated by Lamzouri's remark; a referee may call it routine optimisation.
 - Rests on 2611.14486v1 (unrefereed) and its inputs: Conrey's density estimate (announced; proof in Baluyot's thesis), BGST's unconditional Montgomery theorem, Fujii's moments.
-- Certified λ is 0.7851. Float thresholds keep falling with the degree (0.785901 at d = 21 to 0.785072 at d = 61, ≈ 0.7849 at d = 100), and we have no dual bound, so the method's floor is unknown; 0.7850 needs d ≳ 80 in better than double precision (beyond the 300 MB cap with cvxpy).
+- Certified λ is 0.7851. Float thresholds keep falling with the degree (0.785901 at d = 21 to 0.785072 at d = 61, ≈ 0.7849 at d = 100), and we have no dual bound, so the method's floor is unknown; 0.7850 needs d ≳ 80 in better than double precision (beyond the  cap with cvxpy).
 - Lemma T is ours (reviewed, not refereed). The sign checks trust python-flint (exact rationals; Arb root isolation), with Sturm as a second method.
 
 RH relevance: N8

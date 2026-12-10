@@ -1,4 +1,4 @@
-"""gapjinf: independent validity check of a saved form (logs/form_*.json) on explore53's polynomial basis (validate53.py,
+"""gapjinf: independent validity check of a saved form (logs/form_*.json) on analysis's polynomial basis (validate53.py,
 copied): min over 600 gaps g in (0, pi] of the smallest eigenvalue of the form relative to the H^J Gram matrix.
 Also h of the form on its moments.  usage: valform.py form.json [N]"""
 import sys, json

@@ -5,7 +5,7 @@ A ball `(m, ρ) : ℤ × ℤ` holds the reals `x` with `|x·2⁶² − m| ≤ ρ
 rounded up), integer scaling and division by positive integers are sound. On top: `cos`/`sin` by range
 reduction and Taylor loops (remainder from `Complex.exp_bound'`), harmonics by angle addition, and a lower
 bound for `2πμ` (digamma partial sum + telescoping tail, `two_pi_mu_ge_tel`). The kernel evaluates `ℤ`
-arithmetic about 20× faster than `ℚ` arithmetic (`.scratch/yoshida5/Bench3.lean`).
+arithmetic about 20× faster than `ℚ` arithmetic (`[local file]`).
 -/
 import Riemann.Deep.Yoshida.BeyondCore
 import Riemann.Deep.Yoshida.AReflect

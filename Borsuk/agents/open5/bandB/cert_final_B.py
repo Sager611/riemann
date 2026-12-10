@@ -38,7 +38,7 @@ for j, sl in enumerate(SL):
     rows.append('| %d | [%s, %s] | %s | %s |' % (j, sl.split()[0], sl.split()[1], ' / '.join(cells),
                 ('%s inside, %s empty, %s split' % m.groups()) if m else ('parts %d/%d done' % (sum(os.path.exists(p + '.done') for p in parts), NPART))))
 txt = '\n'.join(['# CERT_SUMMARY_B — band B, r_B = 3256431/8695552 ≤ r ≤ 3/8 (agent open5; cert_final_B.py)', '',
-                  "dr5's band-B pipeline (COVERAGE_B.md; dr5 code and inputs read-only) re-run by open5 on AWS; certificate text files (dr5 LEAN_IFACE.md §3–§5)",
+                  "dr5's band-B pipeline (COVERAGE_B.md; dr5 code and inputs read-only) re-run by open5 on remote; certificate text files (dr5 LEAN_IFACE.md §3–§5)",
                   'in Borsuk/agents/open5/aws/bandB/certB/ (gitignored, regenerate with bandB/mk_qB5.py + runB.sh), each verified by dr5 ref_check.py',
                   '(exact, reads only the files) against DR5Q_B.txt.', '',
                   '| j | slice s_01 | tree leaves, cells 0–4 (DR5TREE OK) | cover (DR5COVER OK) |', '|---|---|---|---|'] + rows +

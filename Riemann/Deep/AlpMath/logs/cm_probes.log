@@ -6,7 +6,7 @@ H3c known values (j(rho)=0, j(i)=1728, -3375, 8000, -640320^3, H_-23): PASS
 H4 split p: H_d splits completely mod p iff p = principal form: PASS 14 discriminants, 2957 (d,p) pairs p<3000, failures 0
 R1 RadfordShufflePolynomial graded dims (|A|=2,3, length<=10): PASS prod over Lyndon words (1-t^|w|)^-1 = 1/(1-|A|t)
        15.55 real        13.55 user         0.35 sys
-            63062016  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -22,5 +22,5 @@ R1 RadfordShufflePolynomial graded dims (|A|=2,3, length<=10): PASS prod over Ly
                22447  involuntary context switches
            417922721  instructions retired
            187000535  cycles elapsed
-            15073808  peak memory footprint
-memcap: peak 50 MB rc=0
+
+

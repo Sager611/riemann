@@ -4,6 +4,8 @@ pool (band points / Dn plus the four contacts (±1/3, ±1/3, ±1/3, 0); points k
 the incompatible pairs (|p_i − p_j|² > 1), the far pairs (t² ≤ |p_i − p_j|² ≤ 1), the closed-cone memberships for the saved rational
 fans, and the CNF text; compares its sha256 with the certificate's and re-runs drat-trim on the certificate's DRAT file.
 Usage: sepcheck.py BAND.json CERTPREFIX"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, hashlib, subprocess
 from fractions import Fraction as Fr
 J = json.load(open(sys.argv[1])); C = json.load(open(sys.argv[2] + '.json')); FJ = json.load(open(sys.argv[2] + '_fans.json'))
@@ -32,6 +34,6 @@ for V in fans:
 txt = 'p cnf %d %d\n' % (n + len(far), len(cl)) + ''.join(' '.join(map(str, c_)) + ' 0\n' for c_ in cl)
 h = hashlib.sha256(txt.encode()).hexdigest()
 open(sys.argv[2] + '_chk.cnf', 'w').write(txt)
-dt = subprocess.run(['Borsuk/.scratch/tools/drat-trim/drat-trim', sys.argv[2] + '_chk.cnf', sys.argv[2] + '.drat'], capture_output=True, text=True).stdout
+dt = subprocess.run([(_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim')), sys.argv[2] + '_chk.cnf', sys.argv[2] + '.drat'], capture_output=True, text=True).stdout
 print(json.dumps({'pool': n, 'far': len(far), 'inc': len(inc), 'sha256_match': h == C['cnf_sha256'], 'drat_trim_on_regenerated_cnf': 's VERIFIED' if 's VERIFIED' in dt else dt[-300:],
                   'CERTIFIED': h == C['cnf_sha256'] and 's VERIFIED' in dt}), flush=True)

@@ -1,6 +1,6 @@
 # Review log: gale.pdf
 
-Reader reviewers: fresh `reviewer` subagents, role "average STEM reader (BSc engineering/physics/CS), no discrete geometry", full text, captions and page images inline. Math reviewer: fresh `reviewer`, numbers and proofs.
+Reader reviewers: fresh `reviewer` review, role "average STEM reader (BSc engineering/physics/CS), no discrete geometry", full text, captions and page images inline. Math reviewer: fresh `reviewer`, numbers and proofs.
 
 ## Re-verification (before round 1)
 
@@ -32,7 +32,7 @@ Fixed in v2:
 - §6: θₙ source and search; Table 5 and Fig. 3 before Lemma 2; "and" in Table 5; Fig. 3 bands instead of lines, A₀₀/B₀₀/C₀₀ labelled, "colours mark types"; proof: colours per index, plan sentence, K = used colours, pairwise-to-line argument, meaning of g, h, |I₀| ≤ g + |I₁|, order of exclusions, distinctness reason, |K₁₂| = h, identification of the colour of B, explicit h = 1 symmetry; Theorem 3 wording; hand vs computer; 17 classes explained; gaps "about" 2.898·10⁻⁷ / 1.433·10⁻³; 0.29/n² an observation; n = 3, 4 with ≈ (R3.1–31, R5.29–43, M.1).
 - §7: exact ratios and certificates for X₃, X₄; Borsuk ⇒ Gale argued via "every partition has largest part diam S", no infimum step (R4.1–4, R5.44–45).
 - §8: Lean and Mathlib explained; σ-form vs ball form; hypotheses; sorry, axioms and kernel explained; Mathlib revision; separate table rows; Lemma 2 lower bound; data paragraph with pinned commit (R4.5–15, R5.46–49).
-- References: OpenAI preprint path, venue names expanded, LNCS 8561 (R4.16–18).
+- References: the cited source preprint path, venue names expanded, LNCS 8561 (R4.16–18).
 - Layout: 10 pt; 6 pages plus references.
 
 Not changed:
@@ -143,7 +143,7 @@ Fixed in v17: Fig. 2 "Grey arcs in (b), (c): radius 0.62 about 0"; Theorem 2's p
 
 ### v17: Adrian's wording (27 Nov), second sentence of §1
 
-Replaced verbatim: "The answer is no for large n: some sets in ℝⁿ cannot be split into n + 1 parts of smaller diameter [6]. This holds for every n > 322 [4], with a refereed counterexample in ℝ⁶⁴ [5]; an unrefereed OpenAI preprint gives counterexamples for every n ≥ 9 [8, Cor. 7.1]." Voronov [9] checked: all 8 citations are in Gale contexts (Fig. 1 disk, Gale's n = 3–6 counterexamples and Voronov's question in §1, σₙ bound and its optimality, Gale's conjecture, refined sets in §7, ball bound in §8); none in a Borsuk sentence, so none removed. \looseness=-1 on the last paragraph of §1 (avoids "(Theo-/rem 1)."). Pages 1, 3, 4, 6 re-rendered and checked.
+Replaced verbatim: "The answer is no for large n: some sets in ℝⁿ cannot be split into n + 1 parts of smaller diameter [6]. This holds for every n > 322 [4], with a refereed counterexample in ℝ⁶⁴ [5]; an unrefereed the cited source preprint gives counterexamples for every n ≥ 9 [8, Cor. 7.1]." Voronov [9] checked: all 8 citations are in Gale contexts (Fig. 1 disk, Gale's n = 3–6 counterexamples and Voronov's question in §1, σₙ bound and its optimality, Gale's conjecture, refined sets in §7, ball bound in §8); none in a Borsuk sentence, so none removed. \looseness=-1 on the last paragraph of §1 (avoids "(Theo-/rem 1)."). Pages 1, 3, 4, 6 re-rendered and checked.
 
 ### Round 17 (v17): six fresh reviewers
 
@@ -151,7 +151,7 @@ R4, R5: VERDICT: CLEAR. Math: VERDICT: CORRECT. R1: §1's last sentence nests qu
 
 ### v18: Adrian's own wording (27 Nov, supersedes v17's sentence) and round-17 fixes
 
-§1, after the Borsuk sentences, Adrian's wording verbatim with one factual fix: "Even for large n some sets cannot be split into n + 1 smaller diameter parts [6], in fact it was proven for all n > 322 [4], and then for a smaller n = 64 [5]. Recently, there has appeared a preprint from OpenAI for all n ≥ 9 [8, Cor. 7.1]." Factual fix: "there have appeared preprints" → "there has appeared a preprint": openai/math has one Borsuk preprint (item 156, cited as [8]; Riemann/Deep/Gale7/NOVELTY.md). Not reworded otherwise; reviewer flags on this paragraph are reported, not applied. Voronov [9]: all citations already in Gale contexts.
+§1, after the Borsuk sentences, Adrian's wording verbatim with one factual fix: "Even for large n some sets cannot be split into n + 1 smaller diameter parts [6], in fact it was proven for all n > 322 [4], and then for a smaller n = 64 [5]. Recently, there has appeared a preprint from the cited source for all n ≥ 9 [8, Cor. 7.1]." Factual fix: "there have appeared preprints" → "there has appeared a preprint": the cited source/math has one Borsuk preprint (item 156, cited as [8]; Riemann/Deep/Gale7/NOVELTY.md). Not reworded otherwise; reviewer flags on this paragraph are reported, not applied. Voronov [9]: all citations already in Gale contexts.
 
 Round-17 fixes: §1 "With our sets for n = 3, 4, the family for 5 ≤ n ≤ 1000 and Hinrichs's theorem [4] for n > 1000, the conjecture fails for every n ≥ 3 (Theorem 1)"; §5 Construction "…: the vertices of two regular simplices centred at 0; scaled by r_A and r_B (Table 2) they give the poles"; Lemma 2 "so they make up K₁₂". p-1, p-3, p-5 checked; no TeX warnings.
 
@@ -165,11 +165,11 @@ Banned words 0; empty adverbs 0; empty phrases 0; binary contrasts 0; puffery 0;
 
 ### v19: Adrian's Borsuk passage (27 Nov, final wording) and standing rule
 
-§1 first paragraph replaced by Adrian's text, verbatim (two messages; the second replaced its last sentence): "In 1933, Borsuk found out you cannot split a ball in ℝⁿ into n parts such that all parts have a smaller diameter than the ball [1]. This raised the question on whether the ball is the worst case, i.e. whether every set can be split into n + 1 such parts. In 1993, a set was found that cannot be split into n + 1 parts in such a way for n = 1325 [6], then for all n > 322 [4], n = 64 [5], and recently OpenAI showed it for all n ≥ 9 in an unrefereed preprint [8]." The relayed messages had lost every "$n" to shell expansion ("into $ parts", "+1$", " = 1325$"); restored as $n…$. Typesetting only: "i.e.\ " (normal space), tie "unrefereed~preprint". Our own text: tie "every~$n\ge 3$~(Theorem 1)" (no short last line).
+§1 first paragraph replaced by Adrian's text, verbatim (two messages; the second replaced its last sentence): "In 1933, Borsuk found out you cannot split a ball in ℝⁿ into n parts such that all parts have a smaller diameter than the ball [1]. This raised the question on whether the ball is the worst case, i.e. whether every set can be split into n + 1 such parts. In 1993, a set was found that cannot be split into n + 1 parts in such a way for n = 1325 [6], then for all n > 322 [4], n = 64 [5], and recently the cited source showed it for all n ≥ 9 in an unrefereed preprint [8]." The relayed messages had lost every "$n" to shell expansion ("into $ parts", "+1$", " = 1325$"); restored as $n…$. Typesetting only: "i.e.\ " (normal space), tie "unrefereed~preprint". Our own text: tie "every~$n\ge 3$~(Theorem 1)" (no short last line).
 
 Standing rule (BRIEF "Adrian's text"): Adrian's passages are final; reviewers only fact-check them; prompts quote them as "AUTHOR TEXT: fact-check only, do not suggest rewording"; a wrong fact is changed alone and listed under "For Adrian".
 
-Fact check of Adrian's paragraph: Borsuk 1933 (ball in ℝⁿ not splittable into n parts of smaller diameter), Kahn–Kalai 1993 (n = 1325), Hinrichs 2002 (n > 322), Jenrich–Brouwer 2014 (n = 64), OpenAI preprint (n ≥ 9, unrefereed): all correct.
+Fact check of Adrian's paragraph: Borsuk 1933 (ball in ℝⁿ not splittable into n parts of smaller diameter), Kahn–Kalai 1993 (n = 1325), Hinrichs 2002 (n > 322), Jenrich–Brouwer 2014 (n = 64), the cited source preprint (n ≥ 9, unrefereed): all correct.
 
 For Adrian: none.
 

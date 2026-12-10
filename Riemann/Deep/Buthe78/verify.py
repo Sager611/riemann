@@ -5,7 +5,7 @@ Buthe's partial-RH bounds (Buthe 2016, arXiv 1410.7015, Theorem 2; Johnston 2022
 
 Inputs (all cited in REPORT.md):
   * RH for 0 < Im rho <= T = 3e12 (Platt-Trudgian, arXiv 2004.09765);
-  * no zero with Re s > 7/8 (OpenAI, Oct 2026; Lean-checked in Riemann/Deep/QRH)   [modes M0, M2 only];
+  * no zero with Re s > 7/8 (external, Oct 2026; Lean-checked in Riemann/Deep/QRH)   [modes M0, M2 only];
   * Buthe 2016: explicit formula (Prop 1 + 0.024 bound => Theta(2)), Prop 3 (tail, (e:rem1),(e:rem2)),
     Lemma 3 (sums of 1/gamma), Prop 4 (|psi - psi_{c,eps}| for 0 <= alpha < 1);
   * psi(x)-theta(x) < x^{1/2}+x^{1/3}+(log x/log 2) x^{1/4}  (theta(t) < t for t <= 1.39e17, Platt-Trudgian 2016).

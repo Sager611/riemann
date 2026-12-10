@@ -70,9 +70,9 @@ h=0.0016 L= 12.0 m= 7681 D2=0.0112059783 L*D2=0.13447174 eig[nan,nan] |c|=9.351e
 h=0.0016 L= 14.0 m= 8961 D2=0.0100460606 L*D2=0.14064485 eig[nan,nan] |c|=9.619e-01
 h=0.0016 L= 16.0 m=10241 D2=0.0091810899 L*D2=0.14689744 eig[nan,nan] |c|=9.858e-01
 total 142.5s
-memcap: peak 39 MB rc=0
+
       147.18 real        81.98 user        58.82 sys
-            73056256  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -88,4 +88,4 @@ memcap: peak 39 MB rc=0
               282375  involuntary context switches
            178969768  instructions retired
            202892144  cycles elapsed
-             2310480  peak memory footprint
+

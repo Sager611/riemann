@@ -2,9 +2,9 @@
 # queue (ccmfmm), one compute process at a time: waits for run_ccm.py 21..25, then chain [20, 25]; adversarial test (c = 10, 21);
 # integer windows 26..30; chain [25, 30]; early-exit scans (../WeilZeta/scan_zeta.py + rscan2.c) and windows c = 35, 40.
 cd "$(dirname "$0")"
-S=../../../.scratch/ccmfmm; R=$S/runs
+S=${RIEMANN_PATH_0419E71A12:-input-0419e71a12}; R=$S/runs
 UVP="uv run --no-project --with mpmath --with numpy --with python-flint python3"
-export WZ_RSCAN=$PWD/$S/rscan WZ_SCAN=$PWD/$S/scan OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export WZ_RSCAN=$PWD/$S/rscan WZ_SCAN=$PWD/$S/scan OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}"
 while pgrep -f 'run_ccm.py logs/int.jsonl 21' > /dev/null; do sleep 5; done
 echo "chain20 start $(date -u +%H:%M:%S)"
 CCM_U0=1.65743315856e-96 CCM_O0=3.76226271626722e-92 $UVP chain_ccm.py logs/int.jsonl logs/chain.jsonl 20 25

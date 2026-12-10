@@ -1,7 +1,7 @@
 RECORD: Lambda <= 0.107559925318 (Raymond's chain with Re s > 0.87338196661320752)
 
 # Raymond's de Bruijn-Newman chain restarted from the Lean-checked half-plane Re s > 0.87338196661320752
-Orca agent dbnb2, 2026-11-05, 13:50-16:55 UTC (the Mac slept about 1 h 50 min in the middle). Evidence: evidence/ (small files only; the 25 MB flows are regenerated in 100 s each by evidence/make_flow_b2.py).
+Study, 2026-11-05, 13:50-16:55 UTC (the Mac slept about 1 h 50 min in the middle). Evidence: evidence/ (small files only; the  flows are regenerated in 100 s each by evidence/make_flow_b2.py).
 
 ## Short answer
 - **New bound: Lambda <= 2130443810762016970728680497723/19807040628566084398385987584000 = 0.10755992531713451... < 0.107559925318.** It improves Raymond's 0.107964910079 (Zenodo 23752103) by **4.0498e-4**.
@@ -84,9 +84,9 @@ Variant B (tube kept): arcs PASS with the author's complete check set (220,211 a
 
 ## 8. Replay
 ```sh
-EV=$PWD/Riemann/Deep/DBNB2/evidence; mkdir -p /tmp/dbnb2 && cd /tmp/dbnb2 && sh $EV/replay_dbnb2.sh
+EV=$PWD/Riemann/Deep/DBNB2/evidence; mkdir -p [local path] && cd [local path] && sh $EV/replay_dbnb2.sh
 ```
-It downloads Proof_and_Replay.zip (201 MB, sha256 bf5c7b3d...), runs the 7/8 reproduction, builds flows A and B, patches and runs the author's arc and compact-witness checkers on both, runs the float model, and then the author's full 15-stage driver with the new arc stage swapped in. One core, about an hour, peak about 0.7 GB.
+It downloads Proof_and_Replay.zip (, sha256 bf5c7b3d...), runs the 7/8 reproduction, builds flows A and B, patches and runs the author's arc and compact-witness checkers on both, runs the float model, and then the author's full 15-stage driver with the new arc stage swapped in. One core, about an hour, peak about [measurement omitted].
 
 ## Files
 - evidence/make_flow_b2.py: the producer (exact FLINT rationals, the author's outward 2^-96 rounding of the path).

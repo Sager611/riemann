@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Numerical checks for the angular (k-th derivative) theta transformation used in NOTE.md (k = 1 + m >= 1).
-Notation of OpenAI, 5 Oct 2026 (paper2), App. A.2: e(lw) = exp(2 pi i (l w + conj(l w))), lambda = sqrt(-3),
+Notation of the cited source, 5 Oct 2026 (paper2), App. A.2: e(lw) = exp(2 pi i (l w + conj(l w))), lambda = sqrt(-3),
 (A.9): g^{-1}(z + a/c, v) = (-d/c - zbar/(c^2 (v^2+|z|^2)), v/(|c|^2 (v^2+|z|^2))).
 1) Mellin-Bessel: int_0^inf v^(mu-1) K_{1/3}(a v) dv = 2^(mu-2) a^(-mu) G((mu+1/3)/2) G((mu-1/3)/2), mu = 2s+k.
 2) Lemma A (chain rule): d_zbar^k [Phi(g^{-1}(z+a/c,v))] at z=0 = (-1/(c^2 v^2))^k (d_w^k Phi)(-d/c, 1/(|c|^2 v)),
@@ -13,7 +13,7 @@ Notation of OpenAI, 5 Oct 2026 (paper2), App. A.2: e(lw) = exp(2 pi i (l w + con
 4) Functional equation of one translated mode (v -> 1/(|c|^2 u)):
    int_0^inf d_zbar^k[Phi(g^{-1}(z+a/c,v))]_{z=0} v^(2s+k-2) dv
    = (-1)^k (cbar/c)^k |c|^(2-4s) (i^k/4)(2pi)^(-2s') N(l)^-s' (l/|l|)^k e(-d l/c) G(s'+k/2+1/6) G(s'+k/2-1/6), s'=1-s.
-Run: python3 angular_check.py   (mpmath only; measured 16 s, 22 MB peak RSS)
+Run: python3 angular_check.py   (mpmath only; measured 16 s,  peak RSS)
 """
 import mpmath as mp
 

@@ -1,6 +1,6 @@
 """Assemble the P7Cell Lean proof (agent lean5): shared header once + lean5 body + lean4 body + final theorem.
 Usage: uv run --no-project python Borsuk/agents/lean5/assemble_p7.py LEAN4_FILE OUT_FILE [R0_LEAN D_LEAN COVER_NAME]
-Then: bash .scratch/lean4/leanrun.sh -- lake env lean OUT_FILE   (from the repo root)
+Then: bash [local file] -- lake env lean OUT_FILE   (from the repo root)
   LEAN4_FILE: lean4's checker file = imports, 'open scoped InnerProductSpace', 'namespace P7Red' + shared header +
               'end P7Red', then lean4's body (namespace P7Chk, providing Tmat, Tmat_surj and the cover theorem).
   Defaults: R0_LEAN = 1957/5000, D_LEAN = 215/871, COVER_NAME = cover_1957 (INTERFACE.md section 2).

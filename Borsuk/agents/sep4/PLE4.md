@@ -1,7 +1,7 @@
-# PLE4 — frozen slab + polar-cap list extension (four contacts; agent sep4)
+# PLE4 — frozen slab + polar-cap list extension (four contacts; agent a research track)
 
 Transfer of open3b's PLE (frozen exterior + list-extended patch) to Open4; every PLE4 colouring is a SEP4-1 colouring (SEP4.md).
-Labels: **proved** (argument here; reviewer verdict in STATUS.md), **numerical** (SLSQP multi-start / float pools; local optima only).
+Labels: **proved** (argument here; reviewer verdict in [local file]), **numerical** (SLSQP multi-start / float pools; local optima only).
 
 ## Rule PLE4(T, β, w)
 Configuration: contacts p_0..p_3 spanning the 3-space V, 0 = Σ λ_a p_a, |p_a|² = r; N = unit normal of V, t(x) = ⟨x, N⟩.

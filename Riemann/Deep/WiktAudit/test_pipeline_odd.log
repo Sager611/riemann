@@ -32,7 +32,7 @@ S_M(24,511): direct -4.26880028511885e-19  binary-reconstructed -4.2688002851188
 S_M(300,300): direct 3.97831467642539  binary-reconstructed 3.97831467642539  rel 0.00e+00
 assembled matrix vs dense: worst rel 3.36e+08 (binary64 storage); total 113.8s
       114.60 real        98.58 user         1.73 sys
-            62865408  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -48,4 +48,4 @@ assembled matrix vs dense: worst rel 3.36e+08 (binary64 storage); total 113.8s
               154665  involuntary context switches
            458522499  instructions retired
            210906666  cycles elapsed
-            27116024  peak memory footprint
+

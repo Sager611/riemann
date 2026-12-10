@@ -2,7 +2,7 @@ AUDIT PASSED: (a) and (b) hold as written on the four stated inputs — no false
 
 # Ingham3Audit — referee report on "a prime between consecutive seventh powers for every n; explicit thresholds for k = 3–6" (pbpaudit, 14 Nov 2026)
 
-Agent pbpaudit (Orca). Read-only web (arXiv e-prints via curl -o); nobody contacted; no Lean, no commits. Audited: discoveries/primes-between-powers.md (claims (a), (b)), Riemann/Deep/Ingham3/ (DERIVATION.md, cert.py, logs). Not re-audited: Bebel's half-plane (Riemann/Deep/HPAudit, AUDIT PASSED), KLN's proof beyond the statement level, Ramaré's b₁–b₄. FULLPROOF.md has the chain with TeX line numbers.
+Agent pbpaudit. Read-only web (arXiv e-prints via curl -o); nobody contacted; no Lean, no commits. Audited: discoveries/primes-between-powers.md (claims (a), (b)), Riemann/Deep/Ingham3/ (DERIVATION.md, cert.py, logs). Not re-audited: Bebel's half-plane (Riemann/Deep/HPAudit, AUDIT PASSED), KLN's proof beyond the statement level, Ramaré's b₁–b₄. FULLPROOF.md has the chain with TeX line numbers.
 
 ## Findings
 - F1 (certificate gap, k = 5, closed here). find_L0 returns the double nearest 288.73, which is 288.73000000000001819 > 288.73; the scan starts there. The claim "n ≥ e^{57.746}, i.e. log n⁵ ≥ 288.73" therefore had the sliver log x ∈ [288.73, 288.73 + 1.8·10⁻¹⁴) unchecked (≈ 4·10¹⁰ integers n). The other starts are below their decimals (217.449999…, 468.839999…, 1881.029999…). Closed by one extra cell (Recomputations). Same pattern in HP141's refresh at k = 4 (double 468.68 > 468.68 while the statement is n ≥ e^{117.17}, log x = 468.68): closed by the same one-cell check (section HP141 theta141 slivers).
@@ -23,7 +23,7 @@ Agent pbpaudit (Orca). Read-only web (arXiv e-prints via curl -o); nobody contac
 | "1/(1 − B) = 7.898 > 7" | HOLDS | 1/(1 − 0.8733820) = 7.8975 |
 
 ## Recomputations (logs/summary_cells.json; cells rebuilt exactly by mkcells.py, counts = cert_result.json)
-- cert.py on a copy: cert_result.json byte-identical (logs/rerun_cert_result.json), cert.log identical but timings; 369 s, memcap 186 MB.
+- cert.py on a copy: cert_result.json byte-identical (logs/rerun_cert_result.json), cert.log identical but timings; 369 s, resource wrapper .
 - 20 cells by cert.py's own code at 128 and 256 bits (cellcheck.py: module re-executed with ctx.prec changed): identical to 12 digits. Independent float quadrature (indep.py): certified ≥ direct in all 20; certified/direct = 1.011–1.022 for every cell with log x ≥ 200 (all four thresholds included), 1.04–1.42 for the k = 7 cells with log x ≤ 180, where R ≤ 0.0044.
 - Tails at 256 bits: 0.24370 (k = 7, L* = 240), 0.08765 (6, 300), 0.03683 (5, 400), 0.01695 (4, 640), 0.01171 (3, 2400) = cert.log.
 - KLN rows (rows.py, 256 bits): row 0.60 on [0.515, 0.6275] with s − s_min ≥ 8.77·10⁻⁴; … row 0.87 on [0.8675, B]; c₁ > 0, q₁ > 0, B_P(B) > 0 in all 20 rows, both δ runs.
@@ -41,14 +41,14 @@ Agent pbpaudit (Orca). Read-only web (arXiv e-prints via curl -o); nobody contac
 - KLN's internal inputs: b₃, b₄ (Ramaré, X ≥ 10⁹) not rechecked; a₂ holds by a margin of 6.6·10⁻⁷ (F2).
 
 ## Reviewer
-One reviewer subagent on the core chain (pairing and σ₀ split, S via N(t) ≤ t log t, F(σ) via KLN at every σ with Stieltjes integration from T₀, both case majorants, σ-cell freezing, criterion), formulas pasted inline: CORRECT (its notes: the σ₀ split, vanishing boundary terms, row validity per cell, exponents < 2, and the trivial-zero bound ∫w/(u³−u) ≤ M₀/(x³−x) all check).
+One reviewer review on the core chain (pairing and σ₀ split, S via N(t) ≤ t log t, F(σ) via KLN at every σ with Stieltjes integration from T₀, both case majorants, σ-cell freezing, criterion), formulas pasted inline: CORRECT (its notes: the σ₀ split, vanishing boundary terms, row validity per cell, exponents < 2, and the trivial-zero bound ∫w/(u³−u) ≤ M₀/(x³−x) all check).
 
 ## Files
 REPORT.md, FULLPROOF.md; checks1.py (Table 1 vs TeX, |ζ(1/2+it)| on [0,3] coarse, proven primes n ≤ 10⁴), checks2.py (KLN (3.5) on [0,3]), mkcells.py, cellcheck.py, indep.py, rows.py; logs/ (checks1.log, checks2.log, rerun_cert.log, rerun_cert_result.json, rerun_footprint.txt, cells*.json, cellcheck128/256.*, tail256.*, indep_part1.log, indep_part2.log, indep_rest.json, rows.log, summary_cells.json, footprints.txt).
 Fix to adopt in Ingham3 (not applied: read-only): run_k should start the scan at a double ≤ the stated decimal (e.g. math.nextafter(L0, 0)) or the statement should quote the double; add assert L_a(1 − B) > 1 in cell_bound; HP141's slivers are closed below.
 
 ## HP141 theta141 slivers (follow-up, 14 Nov 2026)
-HP141's θ₁₄₁ cert.py (B = 0.87334585610671858, C₃ = 9.4926), run as a byte-identical copy (.scratch/pbpaudit/hp141/cert.py) through cellcheck.py (4th argument = cert path), one zero-width cell [nextafter(L₀, 0), L₀] per k, L₀ = the first double of HP141's scan (mkcells_hp141.py, logs/cells_hp141.json). KLN Table 1 reproduced 20/20 in both runs.
+HP141's θ₁₄₁ cert.py (B = 0.87334585610671858, C₃ = 9.4926), run as a byte-identical copy ([local file]) through cellcheck.py (4th argument = cert path), one zero-width cell [nextafter(L₀, 0), L₀] per k, L₀ = the first double of HP141's scan (mkcells_hp141.py, logs/cells_hp141.json). KLN Table 1 reproduced 20/20 in both runs.
 
 | k | stated x₀ | first double of the scan | sliver | R, 128 bits | R, 256 bits |
 |---|---|---|---|---|---|
@@ -57,6 +57,6 @@ HP141's θ₁₄₁ cert.py (B = 0.87334585610671858, C₃ = 9.4926), run as a b
 | 4 | e^{468.68} | 468.68000000000000682 | 6.8·10⁻¹⁵ | 0.9903416409 | 0.9903416409 |
 | 3 | e^{1880.45} | 1880.4500000000000455 | 4.5·10⁻¹⁴ | 0.9706120671 | 0.9706120671 |
 
-All R < 1, so every sliver is closed: HP141's x₀ and its rounded-up statements n ≥ e^{626.82}, e^{117.17}, e^{57.73}, e^{36.23} hold from the stated decimals. Only k = 4's n-statement had a real sliver (4·117.17 = 468.68 = L₀); k = 3 and 6 round up by 0.01 in log x, and k = 5's double lies below its decimal. Peaks: 128 bits memcap 14 MB, max RSS 97.0 MB, 12.3 s; 256 bits memcap 83 MB, max RSS 120.4 MB, 17.1 s. Logs: logs/hp141_cellcheck{128,256}.{log,json}, logs/hp141_footprint{128,256}.txt.
+All R < 1, so every sliver is closed: HP141's x₀ and its rounded-up statements n ≥ e^{626.82}, e^{117.17}, e^{57.73}, e^{36.23} hold from the stated decimals. Only k = 4's n-statement had a real sliver (4·117.17 = 468.68 = L₀); k = 3 and 6 round up by 0.01 in log x, and k = 5's double lies below its decimal. Peaks: 128 bits resource wrapper , max RSS , 12.3 s; 256 bits resource wrapper , max RSS , 17.1 s. Logs: logs/hp141_cellcheck{128,256}.{log,json}, logs/hp141_footprint{128,256}.txt.
 
 RH relevance: N10

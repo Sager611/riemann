@@ -1,6 +1,6 @@
 # Least prime represented by a binary quadratic form: an explicit unconditional exponent? (2026-10-20)
 
-Brief: `.scratch/orca/lpqf-brief.md`. Notation, the inputs (F1)–(F6), Lemma 2 (weighted large sieve) and
+Brief: `[local file]`. Notation, the inputs (F1)–(F6), Lemma 2 (weighted large sieve) and
 Theorem 1 (ring class zero density) are those of [Combos NOTE](../Combos/NOTE.md). Here L := log|D|, a zero
 is written ρ = β + iγ = 1 − λ/L + iγ, and N(λ) is the number of characters χ of the ring class group whose
 L(s,χ*) has a zero with λ_ρ ≤ λ and |γ| ≤ 1. Nothing below uses the 2026 half-planes (L), (O), (Hu).
@@ -194,7 +194,7 @@ gives a representation of p by the forms Q with [𝔞_Q] = C^{−1} ((F1), (F2))
 
 ## 3. Novelty audit (2026-10-20)
 
-- arXiv API (`.scratch/lpqf/ax*`, plus the 105-query sweep of `.scratch/combosv/ax/all.json`):
+- arXiv API (`[local file]`, plus the 105-query sweep of `[local file]`):
   - abs:"binary quadratic form" AND abs:"least prime": Thorner–Zaman 1803.02823, 1604.01750; Ditchen 1312.1502.
   - abs:"fundamental discriminants" AND abs:"least prime": Ditchen only.
   - abs:"almost all" AND abs:"binary quadratic" AND abs:prime: Zaman 1710.08914 (upper bounds), Luca–Radziwiłł–Shparlinski.

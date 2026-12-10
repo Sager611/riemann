@@ -1,4 +1,4 @@
-# explore49 DERIVATION (determinant method -> N9 second spacing problem)
+# analysis DERIVATION (determinant method -> N9 second spacing problem)
 
 ## 1. Where lattice points near curves enter 13/84 (Bourgain 1408.5794 = JAMS 2017; brief's "1407.2567" is a wrong id: Witten index paper)
 S = Σ_{m~M} e(T F(m/M)), M ≤ √T. Short intervals I of length N; R = ⌈(2M³/(cNT))^{1/2}⌉ (arc J(I) = f''(I)/2 has length > 1/R²);
@@ -89,7 +89,7 @@ V-route (Huxley): tightening x2 by V = N/Q makes resonance-curve counting possib
 even perfect counting gives 7/46; beating 13/84 there needs s > 3/4 — a resonance-curve question, not decided here.
 
 
-## 7. Review (reviewer subagent, 19:33Z)
+## 7. Review
 Algebra correct: θ(σ) = (26+5σ)/(12(14+3σ)) for 0 ≤ σ ≤ 2; V-route θ_V(s) = (32+5s)/(12(17+3s)) (53/342 at s = 2/3, 13/84 at s = 3/4);
 conic identity and disc = −4βg; x1 = 2b·x2 (mod 1). Verdict on "BARRIER": too strong — the fibre argument obstructs only separate
 curve-by-curve bounds; regrouping across fibres, other coordinates, joint congruence/archimedean arguments stay open; higher-degree

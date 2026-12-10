@@ -23,4 +23,4 @@ p = 4q + 1 ~ 10^40 (q prime): omega = 2, g* = 2, logratio A 0.0126
 p = 2q + 1 ~ 10^60 (q prime): omega = 2, g* = 7, logratio A 0.0336
 p = 4q + 1 ~ 10^60 (q prime): omega = 2, g* = 2, logratio A 0.0119
 worst log g*/log (kappa_w log p)^(1/b) over all targeted primes: 0.0773 at ('1+4*P_9', 9, 149)
-memcap: peak 8 MB rc=0
+

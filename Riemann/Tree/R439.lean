@@ -1,15 +1,15 @@
 /-!
-# Round 439 — node N12 (function-field and Selberg-class analogues), round 14, audit of the Lean claims behind the Booker–Lee–Zubrilina record: theorem13 (their Thm 1.3, levels N ≤ 36 except 29, 31) and every release endpoint check out with only the standard axioms in the authors' verification records (the scout's 'draft, not certified' came from stale doc comments); one more spanning check (N = 5, Q = 6, rank 6) holds; Cossaboom's GL₂ density bound authenticated (+o(1), unitary cuspidal π); degree-2 conductors 2–4 still open; Bézier/Bernstein bases, ensemble data assimilation and Guttman/Rasch scaling transfer no tool
+# Round 439 — node N12 (function-field and Selberg-class analogues), round 14, audit of the Lean claims behind the Booker–Lee–Zubrilina record: theorem13 (their Thm 1.3, levels N ≤ 36 except 29, 31) and every release endpoint check out with only the standard axioms in the authors' verification records (the review 'draft, not certified' came from stale doc comments); one more spanning check (N = 5, Q = 6, rank 6) holds; Cossaboom's GL₂ density bound authenticated (+o(1), unitary cuspidal π); degree-2 conductors 2–4 still open; Bézier/Bernstein bases, ensemble data assimilation and Guttman/Rasch scaling transfer no tool
 
 * Node: N12 function-field and Selberg-class analogues (14th round; R435 before). Round type: audit the Lean and computational claims behind
-  a node record (AGENTS.md: Lean axioms and sorries, statement vs literature).
+  a node record ([local file]: Lean axioms and sorries, statement vs literature).
 * [audit] Booker–Lee–Zubrilina 2611.07921 v1 (Farmer–Koutsoliotas–Lemurell for holomorphic gamma factors, trivial character, N ≤ 36 except
-  29, 31): code at github.com/arbooker/twistless_converse (3,372 .lean files). The scout reported FLAW: lean/QuantitativeArithmeticSmall-
+  29, 31): code at github.com/arbooker/twistless_converse (3,372 .lean files). The review reported FLAW: lean/QuantitativeArithmeticSmall-
   LevelAllCasesV1.lean l. 10–11, 40–42 and SmallLevelTwentySixOriginalModularV1.lean l. 10–11 call theorem13 a draft, 'not certified until its
-  dependency closure passes'. Orchestrator check: ReleaseCheck.lean prints the axioms of theorem13 (l. 9); lean/verification/logs/Quantitative-
+  dependency closure passes'. review check: ReleaseCheck.lean prints the axioms of theorem13 (l. 9); lean/verification/logs/Quantitative-
   ArithmeticSmallLevelAllCasesV1.log: theorem13, modular, circ, exact_count depend on [propext, Classical.choice, Quot.sound]; level_twenty_six
   the same; V4_ALLCASES_CHAPTERS_CLUSTER_CHECKED_20261106.json lists theorem13 among required_declarations_verified (2,044 modules, 47,018
-  declarations, exit 0). So the comments are stale and the claim HOLDS on the authors' records (cluster runs, > 6 GiB; not rerun here;
+  declarations, exit 0). So the comments are stale and the claim HOLDS on the authors' records (cluster runs, > ; not rerun here;
   fidelity of the Lean statement to the TeX not checked).
 * [falsify] BLZ's spanning criterion (TeX l. 213–241): N = 5, Q = 6 has 6 legal rows and exact rank 6 (SymPy and mod 1,000,003): HOLDS;
   levels 29 and 31 are excluded only because the longer proofs of Thm 1.3 were not written (TeX l. 124–127), not by the criterion.

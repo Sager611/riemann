@@ -3,8 +3,8 @@
 
 * Node: N2 (12th round; R431 before). Round type: [check] of a new unrefereed certified claim next to the node
   (Zenodo 24155142, T. Missiaen, v15.2.0, 12 Nov 2026; TeX, verify script and README in the record's zip).
-* [check] Certificate (orchestrator): the full verification suite (python-flint, 320/384/512-bit balls) reran: ALL PASS in
-  100.6 s, peak 28 MB; z_240(t*) = 480.690231042507472707… − 9.535301365553739·10⁻⁷ i, N(B) ⊂ int B at radius 10⁻³²,
+* [check] Certificate: the full verification suite (python-flint, 320/384/512-bit balls) reran: ALL PASS in
+  100.6 s, peak [measurement omitted]; z_240(t*) = 480.690231042507472707… − 9.535301365553739·10⁻⁷ i, N(B) ⊂ int B at radius 10⁻³²,
   Im N(B) < 0, so H_{t*}^DH has a non-real zero at t* = 0.230607361896 and Λ_DH > t* (de Bruijn monotonicity).
 * [check] Code (script l.433-512, TeX Lemma l.574-592): E1 (n ≥ 34 truncation of Φ_DH), E2 (u ≥ 2.3 tail; the worst
   case k = 4, |y| = 10⁻⁶ is ≤ 6·10⁻¹³⁴⁷ of the bound), M4 and the Interval-Newton step are sound; acb.integral is rigorous
@@ -15,7 +15,7 @@
 * [check] σ* = 1.12036249818332506180… (script's 320-bit enclosure; an independent crude sieve enclosure
   [1.1124, 1.1335] contains it). No zero has Re ρ ≥ σ*: only the phase bound |arg((1 − ix)/(1 + ix))| = 2|Re arctan x|
   ≤ 2 arctan|x| for |x| < 1 is needed, x = p^{−s} for p ≡ 2, 3 (mod 5) (primes ≡ ±1 cancel in L(s, χ̄)/L(s, χ)), so a
-  scout's 'GAP' about torus points with non-unit moduli is no gap (re-derived); equality only at the aligned torus point,
+  review 'GAP' about torus points with non-unit moduli is no gap (re-derived); equality only at the aligned torus point,
   excluded for real γ (TeX l.377-380).
 * [check] Upper bound: de Bruijn 1950 Thms 12-13 apply with Δ = 2σ* − 1, so Λ_DH ≤ 0.769699258304; the strict '<'
   (Cor. l.548-560) localizes à la Ki–Kim–Lee with the finitely many low zeros handled existentially (not explicit).

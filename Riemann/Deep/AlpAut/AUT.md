@@ -1,6 +1,6 @@
 # AlpAut AUT.md: the definitions behind IsAut4 (SymplecticFourImageDense), count V and case Z
 
-Archive root .scratch/alp/lean/src/ (READ-ONLY). AV = Development/AutomorphicArithmetic/AutomorphicVarieties; DTC = AV/ModularityArgument/ThresholdArguments/DenseThresholdCases. Notation file:line. dist = alpdep cone distance from the roots (-1 = off the cone).
+Archive root [local file] (READ-ONLY). AV = Development/AutomorphicArithmetic/AutomorphicVarieties; DTC = AV/ModularityArgument/ThresholdArguments/DenseThresholdCases. Notation file:line. dist = alpdep cone distance from the roots (-1 = off the cone).
 
 ## 1. Host data (AV/HeightAndVanishing/DirichletPrimeToLPartMulLPowerPart.lean)
 - Coef l (:10-14): O a Z_l-subalgebra of Q̄_l, a DVR, finite over Z_l (= ring of integers of a finite extension of Q_l).

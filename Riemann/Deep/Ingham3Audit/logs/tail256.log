@@ -24,4 +24,4 @@ tail5      k=5 [400.000000, 400.000000] prec=256  R=0.03683389667  (6 p-points, 
 tail4      k=4 [640.000000, 640.000000] prec=256  R=0.01694656804  (6 p-points, dmax 1e-9, 0.2s)
 tail3      k=3 [2400.000000, 2400.000000] prec=256  R=0.01171179346  (6 p-points, dmax 1e-9, 0.2s)
 total 1.2s
-memcap: peak 0 MB rc=0
+

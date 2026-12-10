@@ -2,6 +2,7 @@
 # dbnrec check.py: exact/Arb checks of the lemma's numeric premises (I6, I7) for the given rows.
 # (I6) X_* = X - 4 > 4 pi N0^2 (so Delta = c - c0 >= log(x/X)/4 for x >= X); (I7) main_lo <= M c0 with M = sum_j w_j = AFFINE mass, s = retained_main_mass/4.
 # usage: check.py row ...
+import os as _paths_os
 import sys, json
 from flint import arb, fmpq, ctx
 ctx.prec = 200
@@ -9,9 +10,9 @@ def Q(v): return fmpq(*map(int, v.split('/'))) if '/' in v else fmpq(int(v))
 X = arb(6000000185827); N0 = 690988; c0 = arb(N0).log()/2
 r6 = (arb(X - 4) - 4*arb.pi()*N0**2)
 print('I6: X-4 - 4 pi N0^2 =', r6.str(10), 'OK' if r6 > 0 else 'FAIL')
-src = json.load(open('.scratch/dbnrec3/ws/lambda_round15/flow_main_v2/MAIN_CLOCK_SOURCE.json'))['records']
-plan = json.load(open('.scratch/dbnrec3/ws/lambda_round14/material/m8_late/M8_LATE_PLAN.json'))['rows']
-aff = {int(r['row']): r for r in json.load(open('.scratch/dbnrec3/dl/Proof_and_Replay__Lambda_Peer_Review__verification__referee__ALL_67_ORIGINAL_AFFINE_NATIVE.json'))['rows']}
+src = json.load(open((_paths_os.environ.get('RIEMANN_PATH_28C797A717', 'input-28c797a717.json'))))['records']
+plan = json.load(open((_paths_os.environ.get('RIEMANN_PATH_B0F5A2CEA7', 'input-b0f5a2cea7.json'))))['rows']
+aff = {int(r['row']): r for r in json.load(open((_paths_os.environ.get('RIEMANN_PATH_E74DCA769C', 'input-e74dca769c.json'))))['rows']}
 for i in map(int, sys.argv[1:]):
     s, p, a = src[i], plan[i], aff[i]
     M = sum((Q(n['weight']) for n in p['nodes']), fmpq(0))

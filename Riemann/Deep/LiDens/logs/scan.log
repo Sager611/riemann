@@ -22,4 +22,4 @@ rowsAll s*=0.855 J=122 mintot=0 logform=0: c = 109.6061
 rowsAll s*=0.855 J=122 mintot=1 logform=1: c = 109.8023
 rowsAll s*=0.860 J=89 mintot=0 logform=0: c = 109.0694
 rowsAll s*=0.860 J=89 mintot=1 logform=1: c = 109.1756
-memcap: peak 37 MB rc=0
+

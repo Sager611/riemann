@@ -1,4 +1,4 @@
-# explore31 s3: where does the continuous relaxation gain?  Designs (indices k <-> dilation Q/k):
+# analysis s3: where does the continuous relaxation gain?  Designs (indices k <-> dilation Q/k):
 #   natural  {Q j : j <= N}                       (= Baez-Duarte 1/j)
 #   head(K0) natural U {k : Q <= k <= Q K0}        (all theta = Q/k in [1/K0, 1] added)
 #   full     {k : Q <= k <= Q N}                   (q-design, -> continuous relaxation as Q -> inf)

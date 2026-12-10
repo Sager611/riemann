@@ -1,2 +1,2 @@
 {"r0": "0.3914", "dumped_patches": 957, "tested_points": 852, "patches_without_admissible_sample": 676, "max_phi_minus_bound": -0.11378834838631487, "violations": 0, "worst": {"box": 2, "b": -0.10489254862706192, "phi": -0.21868089701337678, "r": 0.392377185034808}, "sec": 575.7}
-memcap: peak 73 MB, rc 0, 579 s
+

@@ -1,4 +1,4 @@
-# t6_dist.py (explore48): where are the off-line zeros born? Exact off-line count N(T)-N0(T) at checkpoints every 0.05 T_s
+# t6_dist.py (analysis): where are the off-line zeros born? Exact off-line count N(T)-N0(T) at checkpoints every 0.05 T_s
 # (T_s = 2 pi y) up to R T_s, with local refinement of N0 when the count is odd/negative/decreasing. Births = jumps of the count.
 import math, sys, json, bisect, time
 sys.path.insert(0, '.')

@@ -1199,4 +1199,4 @@ step 11970: n=363 B=1 E[#bad cells](train)=0.3493 P_good=0.6990  527s
 step 11980: n=364 B=1 E[#bad cells](train)=0.3497 P_good=0.6987  528s
 step 11990: n=364 B=1 E[#bad cells](train)=0.3497 P_good=0.6987  529s
 final n=364 E[#bad cells] train 0.3497 fresh 0.2786; P_good fresh 0.7570; admissible True
-memcap: peak 158 MB, rc 0, 535 s
+

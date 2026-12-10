@@ -1,1 +1,0 @@
-timeout 11000 $PY Borsuk/agents/cex4/pirot_csp.py 0.999 36 8000 2000 30 3 Borsuk/agents/cex4/aws/pirot2_0999 > Borsuk/agents/cex4/aws/pirot2_0999.out 2>&1 & timeout 11000 $PY Borsuk/agents/cex4/pirot_csp.py 0.99999 36 8000 2000 30 4 Borsuk/agents/cex4/aws/pirot2_099999 > Borsuk/agents/cex4/aws/pirot2_099999.out 2>&1 & wait

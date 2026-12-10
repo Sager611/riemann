@@ -26,4 +26,4 @@ primes 664579 0.3
  sigma 0.90  L_re^2 0.90364  L_arg^2 1.88949  Var log|zeta_lift| 0.29740  ratio L^2/var 3.038  tail(p>1e7) 0.00000
  sigma 1.00  L_re^2 0.68073  L_arg^2 1.37506  Var log|zeta_lift| 0.23575  ratio L^2/var 2.888  tail(p>1e7) 0.00000
 done 1.0
-memcap: peak 0 MB rc=0
+

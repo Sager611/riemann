@@ -36,9 +36,9 @@ Uniformity: q, χ_j, c_j, N, θ, ϰ, A fixed; every o(1) is T → ∞; O_q- and 
 - Counting toy: m ≥ meas(G)/H always; pairing up to 1.8× worse (counting.log). Special-function constants (mpmath) lie below the certified ones.
 
 ## Certificate
-Rerun on a copy in /tmp (memcap 290 MB, one thread): identical cert.log up to timings, identical result.json; 262 s, peak 95 MB (logs/cert_rerun.log). Part 2 read against DERIVATION §4–§11:
+Rerun on a copy in [local path] (resource wrapper , one thread): identical cert.log up to timings, identical result.json; 262 s, peak [measurement omitted] (logs/cert_rerun.log). Part 2 read against DERIVATION §4–§11:
 formulas match, sups over boxes, upward rounding, κ_F = lower end of the Arb ball. Only non-rigour: float midpoints decide the peak test and Gsin's branch (wrong only within ~1e−30 of
-(n+½)π or nπ; effect O(radius²)). Peaks of the audit scripts: deltasums 189 MB, sigma1 156 MB, exactsums 92 MB, counting 33 MB, ibpcheck < 100 MB (all < 290 MB).
+(n+½)π or nπ; effect O(radius²)). Peaks of the audit scripts: deltasums , sigma1 , exactsums , counting , ibpcheck < [measurement omitted] (all < [measurement omitted]).
 
 ## Not covered (as on the page)
 Dousselin's analytic inputs (dominance sets and the Tsang-type CLT, Bauer's twisted moment, eqIntfacile, Lemma 12/eqintero, Gabriel step); odd characters ("similarly", l.640). R416 authenticated

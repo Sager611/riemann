@@ -6,7 +6,7 @@
   function (from 7/8; Harnack and LP-certified Poisson-kernel bounds for 1/zeta; Arb checker rerun on a copy; reviewer: correct,
   significant). DISCOVERIES (N10).
 * [check] novelty recheck: no explicit C x^theta (theta < 1) Mertens bound since October (2610.27591 is RH-conditional and
-  non-explicit; scout timed out after the arXiv and Zenodo passes). The best previous explicit bound (2208.06141, TeX l.135-161)
+  non-explicit; review timed out after the arXiv and Zenodo passes). The best previous explicit bound (2208.06141, TeX l.135-161)
   is of Korobov-Vinogradov shape, 25.85 x log x exp(-A (log x)^{3/5} (log log x)^{-1/5}) for x >= e^{e^{10.01}}; its l.168-173 say
   power-saving forms were unavailable: settled.
 * Adversarial: Zenodo's 'Kernel-checked explicit Chebyshev bounds' deposit (19 Oct, 700 x^{61/64}) not found by the API; at

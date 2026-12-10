@@ -1,12 +1,13 @@
-# explore31 s3b: head-only refinement theta in [1/5,1] at larger N (natural block from G2880, cross block on the fly).
-# usage: uv run --no-project --with numpy --with scipy python3 s3b_big.py N Q   (N <= 2880; peak footprint ~200 MB at N = 2880)
+# analysis s3b: head-only refinement theta in [1/5,1] at larger N (natural block from G2880, cross block on the fly).
+# usage: uv run --no-project --with numpy --with scipy python3 s3b_big.py N Q   (N <= 2880; peak footprint ~[measurement omitted] at N = 2880)
+import os as _paths_os
 import sys, math, time
 import numpy as np
 from scipy.linalg import lapack
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from memcap import check, mem
 from s3_hybrid import vas
-OUT = '/Users/adriansager/playground/riemann/.scratch/explore31/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_7662F3A402', 'input-7662f3a402') + '/')
 __import__('os').makedirs(OUT, exist_ok=True)
 EG = 0.57721566490153286061
 C = 2 + EG - math.log(4 * math.pi)

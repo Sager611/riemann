@@ -14,4 +14,4 @@ SUM D-235              x=-0.50 y=  7.6649 Ts=  48.160 T1/Ts=0.9826  Toff=0.55277
 SUM D-267              x=-0.50 y=  8.1701 Ts=  51.334 T1/Ts=1.0108  Toff=0.632560+52.807585i  Toff/Ts=1.0287  max|beta|<Toff=1.351  scanned 3.20 Ts  [7s]
 SUM D-403              x=-0.50 y= 10.0374 Ts=  63.067 T1/Ts=1.0270  Toff=bracket 63.44-65.24  Toff/Ts=1.0345  max|beta|<Toff=1.118  scanned 3.16 Ts  [10s]
 SUM D-427              x=-0.50 y= 10.3320 Ts=  64.918 T1/Ts=1.0273  Toff=0.522284+67.092899i  Toff/Ts=1.0335  max|beta|<Toff=1.133  scanned 3.15 Ts  [8s]
-memcap: peak 15 MB rc=0
+

@@ -1,4 +1,4 @@
-// spacing3.c (ceilaudit8) = spacing2.c (explore49) + parity classes. Arg 10 cls: 0 odd q (= spacing2), 1 q=2 mod 4, 2 q=0 mod 4, 3 mixed (odd vs even pairs only, h-basis).
+// spacing3.c (ceilaudit8) = spacing2.c (analysis) + parity classes. Arg 10 cls: 0 odd q (= spacing2), 1 q=2 mod 4, 2 q=0 mod 4, 3 mixed (odd vs even pairs only, h-basis).
 // Even q: Gauss sum G(a,k;q) vanishes on one parity of k (q=2 mod 4: k even; q=0 mod 4: k odd); in h'=h/2 basis, H'=H/2:
 //  q=0 mod 4: x2=-abar/q, x1=b*x2 (b nearest EVEN integer to sqrt(KP)); conic coords (A,mod)=(a,q): B_delta(a,q)=P'-P
 //  q=2 mod 4: x2=-(2a)bar/(q/2), x1=b*x2 (b nearest ODD integer); conic coords (2a,q/2): B_delta=P'-P
@@ -72,7 +72,7 @@ int main(int argc,char**argv){
       if(cls<3){ Rec x={a,q,A,md,1,qc, x1p, x2p, pow(2,1.5)*(2.0/3)/D, sqrt(2.0)*eta/D, eta, D}; r[n++]=x; }
       else { Rec x={a,q,A,md,1,qc, x1p/2, x2p/4, (2.0/3)/D, eta/D, eta, D}; r[n++]=x; Rec y=x; y.x1=fr(x1p/2+0.5); r[n++]=y; } } }
   qsort(r,n,sizeof(Rec),cmp3);
-  double c[8]; int64_t nk=0,bad=0; int64_t*keys=malloc(sizeof(int64_t)*5*KEYMAX); // conic keys, bounded (KEYMAX*40 bytes = 40 MB)
+  double c[8]; int64_t nk=0,bad=0; int64_t*keys=malloc(sizeof(int64_t)*5*KEYMAX); // conic keys, bounded (KEYMAX*40 bytes = )
   count(r,n,c,1,&keys,&nk,&bad);
   double c3=0,c23=0,c234=0,c1234=0,c34=0,c123=0; for(int m=0;m<8;m++){ c3+=c[m]; if(m&2)c23+=c[m]; if((m&6)==6)c234+=c[m]; if(m==7)c1234+=c[m]; if(m&4)c34+=c[m]; if((m&3)==3)c123+=c[m]; }
   // conic multiplicities among (x2,x3)-pairs

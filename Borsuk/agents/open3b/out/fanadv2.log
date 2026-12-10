@@ -82,4 +82,4 @@ round 400 n=403 best fan 0.9217 good fans 1/600
 round 405 n=408 best fan 0.9217 good fans 1/600
 BLOCKED (numerical) at round 409, n=412, best fan 0.9304
 final n 412 best fan 0.9304288619789841 admissible True
-memcap: peak 125 MB, rc 0, 316 s
+

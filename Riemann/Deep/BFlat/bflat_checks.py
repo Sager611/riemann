@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Part 3: side constraints at B_flat, prime supply over the rectangle, and three improvement attempts.
-Run: python3 bflat_checks.py  (numpy+mpmath; ~20 s, <150 MB)"""
+Run: python3 bflat_checks.py  (numpy+mpmath; ~20 s, <[measurement omitted])"""
 import numpy as np, mpmath as mm
 mm.mp.dps = 30
 kf = mm.mpf('0.7497732940799282618892280'); Bf = (1 + kf)/2
@@ -32,7 +32,7 @@ rows = [
  ("supply: z_S=(1-2m*)/(6k) <= ell/h", (1 - 2*m)/(6*kf), L, L - (1 - 2*m)/(6*kf)),
  ("selected plain length z_S <= c/12=1/(18k)", (1 - 2*m)/(6*kf), 1/(18*kf), 1/(18*kf) - (1 - 2*m)/(6*kf)),
  ("Xu-Sang 1/(18k) <= 1/13 (k>=13/18)", 1/(18*kf), mm.mpf(1)/13, mm.mpf(1)/13 - 1/(18*kf)),
- ("OpenAI plain capacity 1/(18k) <= 2/27 (k>=3/4)", 1/(18*kf), mm.mpf(2)/27, mm.mpf(2)/27 - 1/(18*kf)),
+ ('external plain capacity 1/(18k) <= 2/27 (k>=3/4)', 1/(18*kf), mm.mpf(2)/27, mm.mpf(2)/27 - 1/(18*kf)),
  ("numerator gate R <= (6k-2g) ell/h", R, (6*kf - 2*g)*L, (6*kf - 2*g)*L - R),
  ("theta=g/(6k) <= min(a-1/2,1/10)", g/(6*kf), min(dc/2, mm.mpf(1)/10), min(dc/2, mm.mpf(1)/10) - g/(6*kf)),
  ("M2 centred range used: 2m*+z_S > 5/6", 2*m + (1 - 2*m)/(6*kf), mm.mpf(5)/6, 2*m + (1 - 2*m)/(6*kf) - mm.mpf(5)/6),
@@ -119,10 +119,10 @@ exact = {
  "-(13h/75-ly/2+1/50)-1/20": -(13*qh/75 - qly/2 + F(1, 50)) - F(1, 20),
  "t-1": qt - 1, "3/2-t": F(3, 2) - qt, "r-(t-1/2)": qr - (qt - F(1, 2)), "1-r": 1 - qr, "1/2-m": F(1, 2) - qm,
  "3-2r-8zM": 3 - 2*qr - 4*(1 - qr), "L-zM": qL - (1 - qr)/2, "L-zS": qL - (1 - 2*qm)/(6*qk),
- "1/(18k)-zS": 1/(18*qk) - (1 - 2*qm)/(6*qk), "1/13-1/(18k)": F(1, 13) - 1/(18*qk), "2/27-1/(18k) (OpenAI, unused)": F(2, 27) - 1/(18*qk),
+ "1/(18k)-zS": 1/(18*qk) - (1 - 2*qm)/(6*qk), "1/13-1/(18k)": F(1, 13) - 1/(18*qk), '2/27-1/(18k) (external, unused)': F(2, 27) - 1/(18*qk),
  "gate (6k-2g)L-R": (6*qk - 2*qg)*qL - qR, "2m+zS-5/6 (centred M2 range)": 2*qm + (1 - 2*qm)/(6*qk) - F(5, 6),
  "k-13/18": qk - F(13, 18), "k-11/15": qk - F(11, 15),
 }
 neg = [kk_ for kk_, v in exact.items() if v <= 0]
-print("\n== exact rational slacks at the rational point (all > 0 except the unused OpenAI 2/27 bound) ==")
+print('\n== exact rational slacks at the rational point (all > 0 except the unused external 2/27 bound) ==')
 print("  min slack:", min((float(v), kk_) for kk_, v in exact.items() if v > 0), "  nonpositive:", neg)

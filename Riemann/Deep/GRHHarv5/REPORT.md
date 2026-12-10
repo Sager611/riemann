@@ -1,8 +1,8 @@
 RESULTS: 2 confirmed of 4 A-items (27 ids triaged; 2 A-items give no gain)
 
-# GRHHarv5 — GRH-conditional arXiv papers of 1 Jul – 31 Dec 2025 (grhharv5, Orca, 20 Nov 2026, from 10:57 UTC)
+# GRHHarv5 — GRH-conditional arXiv papers of 1 Jul – 31 Dec 2025 (grhharv5, analysis, 20 Nov 2026, from 10:57 UTC)
 
-Harvest: `.scratch/axq.py` with the brief's query (abs: GRH / generalized / generalised / extended Riemann hypothesis, submittedDate
+Harvest: `[local file]` with the brief's query (abs: GRH / generalized / generalised / extended Riemann hypothesis, submittedDate
 [202507010000 TO 202512312359]) returned 40 ids (< 100, no split; `harvest.txt`). Skipped as SEEN: R504's ids (2509.00635, 2507.06913,
 2510.14306, 2507.06609, 2508.17701, 2512.01779, 2512.00337, 2511.16452, 2509.21518, 2512.19761) and 2511.23381, 2509.24119, 2508.15715,
 2508.14888, 2508.11125. Triaged: R504's four A-candidates, the 21 NEW ids, and two GRH papers of the period the query missed, found in the
@@ -10,7 +10,7 @@ references of 2509.20192 (2509.07651: abstract misspells "Riemnn"; 2508.16967: a
 through a power-saving prime/Chebotarev/character-sum count or a least-prime bound; B = needs the critical line, GRH for L-functions outside
 our half-planes, or a GRH-conditional machine computation; C = applies a half-plane itself (none); 0 = no GRH-conditional result of its own.
 Inputs: L(s, χ) ≠ 0 for Re s > θ₁₄₁ = 0.87334585610671857680… (every Dirichlet χ), ζ_K(s) ≠ 0 for Re s > 31/32 (every K), both Lean-checked;
-(H) = Frei–Sofos–Widmer 2610.18491 Thm generaldelta. Working notes: `NOTES.md`; reviewer replies: one 'reviewer' subagent per item.
+(H) = Frei–Sofos–Widmer 2610.18491 Thm generaldelta. Working notes: `NOTES.md`; reviewer replies: one 'reviewer' review per item.
 
 | id | title (short) | class | GRH step (TeX line) |
 |---|---|---|---|
@@ -66,7 +66,7 @@ Inputs: L(s, χ) ≠ 0 for Re s > θ₁₄₁ = 0.87334585610671857680… (every
   for D_K > e^8 (smaller fields of bounded degree go into the constants). The half-plane holds for K, k and every subfield.
 - R504's worry ('power saving only from x ≥ D_K^c') was wrong: (H) saves x^{−1/32} log D_K, a power saving from x ≥ (C log D_K)^{32} on.
 - Conclusion (given the Lean-checked 31/32): Prop grh-bound holds unconditionally, with constants depending on [k:Q], |G|, χ(1).
-- Reviewer (subagent, round 1): CORRECT, ROUTINE ("controls Euler-product tails; does not give relative Chebotarev asymptotics at that
+- Reviewer (review, round 1): CORRECT, ROUTINE ("controls Euler-product tails; does not give relative Chebotarev asymptotics at that
   cutoff"; no further GRH use; the discard is valid for moduli both ways; small discriminants/conductors absorbed into constants).
 
 
@@ -169,9 +169,9 @@ Inputs: L(s, χ) ≠ 0 for Re s > θ₁₄₁ = 0.87334585610671857680… (every
   GRH papers (2509.07651, 2510.09005, 2512.24147, 2608.15773); math.NT 2026-10/11 listings: 2611.11389 (under RH), 2610.24958 (GRH);
   Zenodo "quadratic character sums": nothing. [GRHHarv5](Riemann/Deep/GRHHarv5/REPORT.md)
 
-Files: `harvest.txt` (API output with abstracts), `dl.sh` (e-print download and hit extraction into .scratch/grhharv5), `hits.py`, `abs.py`
-(hit and abstract filters), `prachar.py` (the 2510.14167 constants, mpmath), `NOTES.md` (working notes). TeX sources were in .scratch/grhharv5/
-and are deleted; reviewer replies were in .scratch/grhharv5/review1.txt, review2.txt (quoted above).
+Files: `harvest.txt` (API output with abstracts), `dl.sh` (e-print download and hit extraction into [local file]), `hits.py`, `abs.py`
+(hit and abstract filters), `prachar.py` (the 2510.14167 constants, mpmath), `NOTES.md` (working notes). TeX sources were in [local file]
+and are deleted; reviewer replies were in [local file], review2.txt (quoted above).
 
 Scope: removes GRH from an Artin/Brauer–Siegel statement and from three long-range quadratic character-sum Omega results with the
 Lean-checked half-planes; no new zero-free input.

@@ -11,7 +11,7 @@ band: mu=e3 N=3000 Omega=1216.0 gamma=5.150000 prec=384 bprec=2336 panels=26 nod
     nodes 3600/3856 313s
     nodes 3856/3856 381s
       567.60 real       443.79 user        31.26 sys
-          1075281920  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -27,4 +27,4 @@ band: mu=e3 N=3000 Omega=1216.0 gamma=5.150000 prec=384 bprec=2336 panels=26 nod
              2416006  involuntary context switches
        4050553201093  instructions retired
        1085835519113  cycles elapsed
-          1795753784  peak memory footprint
+

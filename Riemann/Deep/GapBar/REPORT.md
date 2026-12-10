@@ -26,7 +26,7 @@ NO BARRIER: GapCeil's 3.30279 is a real-amplifier artefact; BM's mollifier moved
   - r = 2 at κ ∈ {3.335, 3.34, 3.35, 3.36, 3.38, 3.42, 3.45, 3.5, 4, 5};
   - r = 3 at κ ∈ {3.335, 3.35, 3.5, 4, 5};
   - r = 4, 5 at κ = 3.335: not certified. The high-mode bound broke at N = 40, and larger N does not fit under the
-    300 MB cap.
+     cap.
 
   So at κ ∈ {3.335, 3.35, 3.5, 4, 5} the criterion fails for every amplifier with r ≤ 3, and the r = 2 method lies
   between 3.324 (certified success) and 3.335 (certified failure).
@@ -70,14 +70,14 @@ NO BARRIER: GapCeil's 3.30279 is a real-amplifier artefact; BM's mollifier moved
 
 | amplifier | r | deg P | ϑ | κ | v | h1 (Arb) | time, peak |
 |---|---|---|---|---|---|---|---|
-| midpoint, real P | 2 | 80 | 2499/10000 | 831/250 = **3.324** | 1.367258 | **1.00056020750 ± 4.5·10⁻¹⁵** | 59 s, 216 MB |
-| midpoint, real P | 2 | 64 | 2499/10000 | 3323/1000 | 1.366889 | 1.00071833023 ± 1.1·10⁻¹² | 59 s, 196 MB |
-| complex P | 2 | 64 | 2499/10000 | 1661/500 | 1.366893 | 1.00153083832 ± 4.8·10⁻¹² | 31 s, 168 MB |
-| complex P | 2 | 32 | 2499/10000 | 663/200 | 1.364289 | 1.00261659841 ± 3.7·10⁻¹² | 24 s, 172 MB |
+| midpoint, real P | 2 | 80 | 2499/10000 | 831/250 = **3.324** | 1.367258 | **1.00056020750 ± 4.5·10⁻¹⁵** | 59 s,  |
+| midpoint, real P | 2 | 64 | 2499/10000 | 3323/1000 | 1.366889 | 1.00071833023 ± 1.1·10⁻¹² | 59 s,  |
+| complex P | 2 | 64 | 2499/10000 | 1661/500 | 1.366893 | 1.00153083832 ± 4.8·10⁻¹² | 31 s,  |
+| complex P | 2 | 32 | 2499/10000 | 663/200 | 1.364289 | 1.00261659841 ± 3.7·10⁻¹² | 24 s,  |
 
 - Exact coefficients: `logs/certmid_r2_d80_k3.324.txt` and `_d64_k3.323.txt` (A_n, shifted Legendre basis), and
   `logs/certc_*.txt` (A_n + iB_n).
-- Peak memory is maximum resident set size from /usr/bin/time; the scripts' own "peak" lines print MiB.
+- Peak memory is  /usr/bin/time; the scripts' own "peak" lines print MiB.
 - For complex P the orientation (which side is conjugated) does not matter: the other orientation is conj P.
 - Checks at degree 32: Re P alone gives h1 = 0.9595, conj P gives 0.9277.
 
@@ -110,7 +110,7 @@ NO BARRIER: GapCeil's 3.30279 is a real-amplifier artefact; BM's mollifier moved
 | 3 | 4 | 0.6127076 | 48 | 76 | 377 | 11 (4) | 0.59 | yes | 162 | 139 |
 | 3 | 5 | 0.3876087 | 40 | 84 | 422 | 9 (3) | 0.57 | yes | 208 | 136 |
 | 4 | 3.335 | 0.8644294 | 40 | 80 | 366 | 13 (5) | 1.28 | **no** (δ_W < 0 in 4 operators) | 227 | 134 |
-| 5 | 3.335 | 0.8174263 | 40 | 88 | 387 | 13 (5) | 1.77 | **no** (7 operators); **316 MB, above the cap** | 302 | 232 |
+| 5 | 3.335 | 0.8174263 | 40 | 88 | 387 | 13 (5) | 1.77 | **no** (7 operators); **, above the cap** | 302 | 232 |
 
 Columns: N φ-modes, Taylor depth D, Arb precision in bits; logs in `logs/certTW_r<r>_<κ>.txt|json`, table from `summarize.py`
 (`logs/summaryTW.md`). The shrink-0.7 runs at r = 2, κ = 3.335 and r = 3, κ = 3.35 each failed one cell (Cholesky).
@@ -157,19 +157,19 @@ They are kept as `*_shrink0.7_fail.*`; narrower cells passed.
    - Certified at grid points for r ≤ 3 (common grid {3.335, 3.35, 3.5, 4, 5}).
    - The r = 4 and r = 5 certificates at κ = 3.335 failed. With N = 40 φ-modes the high-mode constant C exceeds δ_D
      in 4 (r = 4) and 7 (r = 5) operators: C/δ_D reaches 1.3, because the r-weights inflate Γ.
-     N ≈ 60 would need about 280 MB or more.
-   - The r = 5 run peaked at 316 MB (302 MiB), above the 300 MB cap: the 2 s watchdog missed the spike.
+     N ≈ 60 would need about [measurement omitted] or more.
+   - The r = 5 run peaked at [measurement omitted] (), above the  cap: the 2 s review missed the spike.
      No further heavy r ≥ 4 runs were made.
    - No bound uniform in r.
 
 ## Novelty
-- `python3 .scratch/lst.py 'large gap|gaps between (consecutive )?zeros|Wirtinger|mollif|zero spacing|consecutive zeros|twisted fourth moment' --zenodo '"large gaps" zeta'`
+- `python3 [local file] 'large gap|gaps between (consecutive )?zeros|Wirtinger|mollif|zero spacing|consecutive zeros|twisted fourth moment' --zenodo '"large gaps" zeta'`
   (2026-10/11, 7 math categories; Zenodo) finds the same hits as GapCeil:
   - 2611.14486 and 2610.26038 (small/half-sized gaps);
   - 2610.22927 and 2610.31744 (moderate gaps, biases);
   - 2610.28527 (Dirichlet L, DPC);
   - unrelated Zenodo records.
-- **TeX checked** (`.scratch/gapbar/lit/`):
+- **TeX checked** (`[local file]`):
   - BM 1410.3635: M(s) unshifted, P real in all examples (l.333, l.341). No ceiling is stated.
   - Bredberg 1101.3197: M(½+it) unshifted (l.61-71), real coefficients.
   - BHSJ 2511.14415 (l.492-500) proposes a different change, Z(t)Z(t+2πκ/log T)·A(½+it)·A(½+it+2πiκ/log T): two
@@ -222,7 +222,7 @@ RH relevance: N8 (zero spacing, Λ = ∞ direction).
 - **Twisted kernel (core):**
   - `gtw.py`: twisted Arb Γ arrays plus IMCHECK;
   - `runcerttw.py`: barrier driver, e.g. `uv run --no-project --with python-flint --with numpy --with scipy python3 runcerttw.py 3.335 72 2 0.8 1.7 0.4`;
-  - `batchTW.sh`, `batchTW2.sh`, `batchTW3.sh`: run the grids with an RSS watchdog (290 MB, then 280 MB at 1 s);
+  - `batchTW.sh`, `batchTW2.sh`, `batchTW3.sh`: run the grids with an RSS review (, then  at 1 s);
   - `scan_deg.sh` (the degree scans);
   - logs: `logs/certTW_r<r>_<κ>.txt|json`, `logs/batchTW.log`, `summarize.py` (writes the table).
 - **Records:**

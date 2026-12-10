@@ -1,4 +1,4 @@
-# prep_slt.py (explore28): node sets, weights and Cauchy sources of Chekmachev's minorant (exactly as WeilZeta/cert_zeta.py),
+# prep_slt.py (analysis): node sets, weights and Cauchy sources of Chekmachev's minorant (exactly as WeilZeta/cert_zeta.py),
 # written as particle data for slt.c (structured LDL^T of the Cauchy-like matrix J'' = G + diag(delta)).
 #   index a: point y_a, charges (u_a, w_a), diagonal; G_ab = (u_a w_b - w_a u_b)/(y_a - y_b) (a != b) = <c_a, P0^{-1} c_b>.
 #   node k: y = k^2, u = beta_k, w = beta_k F(k^2), diag = (L/2)/deff + beta_k^2 F2(k^2), delta = 1/w_k
@@ -42,7 +42,7 @@ def main():
         json.dump(dict(ks=ks, kse=kse, selo=selo, sele=sele, flagged=[len(fo), len(fe)], scan=sinfo), open(cache, 'w'))
     tscan = time.time() - t0
     dmu = None
-    if adv:   # explore27's moved pair: gamma_1, gamma_2 -> (gamma_1 + gamma_2)/2 +- i delta, delta = 0.3 (balls via acb)
+    if adv:   # analysis's moved pair: gamma_1, gamma_2 -> (gamma_1 + gamma_2)/2 +- i delta, delta = 0.3 (balls via acb)
         import mpmath
         mpmath.mp.prec = ctx.prec + 20
         g1 = arb(str(mpmath.zetazero(1).imag)); g2 = arb(str(mpmath.zetazero(2).imag)); gm = (g1 + g2)/2; dd = arb('0.3')

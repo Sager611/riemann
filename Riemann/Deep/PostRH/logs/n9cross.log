@@ -7,4 +7,4 @@ fodge crossover log t = 116.98532  log10 t = 50.8061
 51 rh-fodge -0.027374 rh-0.4821 -0.41086
 60 rh-fodge -1.3289 rh-0.4821 -1.7218
 100 rh-fodge -7.6862 rh-0.4821 -8.1007
-memcap: peak 0 MB rc=0
+

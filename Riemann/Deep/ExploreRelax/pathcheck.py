@@ -1,4 +1,4 @@
-"""explore51: the rigidified rows that pass Raymond's actual sources (raycheck.py) against his certified
+"""analysis: the rigidified rows that pass Raymond's actual sources (raycheck.py) against his certified
 comparison path (DBNB2 damping.txt, b0 = 0.87338196661320752): q_config(t) <= q_chain(t) must hold."""
 import sys, math
 import numpy as np

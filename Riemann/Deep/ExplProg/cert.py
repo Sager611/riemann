@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 cert.py -- Arb certificate for explicit prime number theorems in progressions from the zero-free half-plane.
-Run (one command, one thread, < 100 MB):
+Run (one command, one thread, < [measurement omitted]):
     uv run --no-project --with python-flint --with mpmath python3 cert.py all
 Sections: core | linnik (Thms 2, 2') | nonres (Thm 3) | pnt (Thm 1) | lprime (Thm 4) | all.
 Every inequality used as a proof step is a certified sign of an arb ball;

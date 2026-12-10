@@ -17,4 +17,4 @@ B5. Thm 2: S2(N) = sum_{N<n<=2N} R^2 / (N^1.5 sqrt(log N)) [and / loglog N]: N=1
 B6. Cor 4: lambda_bar - t - 3/4 + 1/(24n) at n=10,1e5: 8.39e-05 1.62e-11; first n>=2 with |lt|>2log n: 5083 (lt=17.158913, 2log n=17.067314); count n in [2,1e5]: 7584; max_{30<=n} |lt|/log n = 4.1814 at n=79302
   a=3 first fails at n=46992
   a=4 first fails at n=79286
-memcap: peak 0 MB rc=0
+

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""a_pascal.py -- explore15, transfer A (N6): the Weitz-type 'tree recursion' of Jensen polynomials.
+"""a_pascal.py -- analysis, transfer A (N6): the Weitz-type 'tree recursion' of Jensen polynomials.
 
 J^{d,n}(X) = sum_j C(d,j) g(n+j) X^j satisfies the Pascal recursion J^{d+1,n} = J^{d,n} + X J^{d,n+1}
 (two 'children' n, n+1, like Weitz's recursion R_v = lam * prod 1/(1+R_c)).  A hard-core-style proof would

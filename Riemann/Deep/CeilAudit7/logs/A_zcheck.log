@@ -15,4 +15,4 @@ D(+0.25,-0.25) zeta=-0.2461 CUE-limit=-0.1739 ratio=1.415
 D(+0.50,-0.50) zeta=-0.4918 CUE-limit=-0.4053 ratio=1.214
 D(+0.90,-0.90) zeta=+0.0417 CUE-limit=-0.1159 ratio=-0.360
 D(+1.20,-1.20) zeta=+0.0790 CUE-limit=+0.1018 ratio=0.776
-memcap: peak 22 MB rc=0
+

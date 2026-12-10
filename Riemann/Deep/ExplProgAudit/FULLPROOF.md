@@ -64,7 +64,7 @@ Status marks: OK = rechecked by the auditor; GAP = missing/false step; NOTE = ha
 - A5 Dusart (arXiv 1002.0442 TeX, l.~699, theorem Rosser:th:lnPInvP): for x ≥ 2974, Σ_{p≤x} ln p/p − ln x − E ≤ 0.2/ln x + 0.2/ln²x, E = −γ − Σ_{n≥2}Σ_p ln p/p^n. Matches D:242-245. OK.
 
 ## Code audit cert.py (C:<line>)
-- C:46-57 core: B > B₂ + 1e-17 certified; R(5/7;9) > 0, 5/7 > 2π/9, ℓ(5/7;9) > 0 certified. OK.
+- C:46-: B > B₂ + 1e-17 certified; R(5/7;9) > 0, 5/7 > 2π/9, ℓ(5/7;9) > 0 certified. OK.
 - C:64-157 zsum_coeffs: init za = a(5/7)n₀, zb = b(5/7)n₀, ze = 0 (= N⁺(5/7)G(0)); pieces integrated from max(lo,5/7), ze from max(u,2π−2); antiderivatives Pa, Pb, Pe = Lemma Z (iv), D:91-94 (rechecked by differentiation, A4). Unbounded piece only for m = 2 (else abort); envelope 3 vs 2 pieces decided on balls, undecided → abort. OK. NOTE: when lo > 5/7 is undecided the code integrates from 5/7: error O(radius²) ≈ 1e-110, immaterial.
 - C:161-190 zsum_zeta: N⁺_ζ(14)G(14) + ∫_{14}^∞ ρ_ζ G; the 0.886/(t^{m+1} log t) parts bounded with log t ≥ log u (D:103-104). The last piece is always m = 2, so the unbounded branch is safe. OK.
 - C:192-194 SUM_INV_G2 = 2(1+B²/196)(1+γ/2−½log4π). OK.
@@ -102,7 +102,7 @@ Status marks: OK = rechecked by the auditor; GAP = missing/false step; NOTE = ha
 - Non-residues q = 3..400: tightest log-margin 0.0496 at q = 3 (n = 2 ≤ 2.10).
 - Exact ψ(x;q,a), q ≤ 10, all a, x at every integer and n+1⁻ up to 10⁶: max R 1.4848 (q = 1), 0.5681 (q = 2, x = 2), 0.1190 (q = 3), 0.0775 (q = 4); x ≥ 64: ≤ 0.00935; x ≥ e¹⁰: ≤ 0.000161.
 - |L'/L(1,χ)| for primitive χ mod 3, 4, 5, 7, 8: 0.368, 0.2456 (= γ + 2log2 + 3logπ − 4logΓ(1/4)), 0.181, 0.016, 0.632 ≪ 11.3–16.3.
-- sanity.py at reduced size (copy in .scratch made with sed: N = 10**8 → 10**7, q-ranges 10**4 → 1500, prime powers from p ≤ 4000; footprint 19 MB; printed labels '1e8', '1e4' are hard-coded strings): failures 0; 0.4259 (q = 2), 0.3130 (q = 3), 1.4848 (q = 1, x = 2), max n_χ = 37 (q = 1364).
+- sanity.py at reduced size (copy in .scratch made with sed: N = 10**8 → 10**7, q-ranges 10**4 → 1500, prime powers from p ≤ 4000; footprint ; printed labels '1e8', '1e4' are hard-coded strings): failures 0; 0.4259 (q = 2), 0.3130 (q = 3), 1.4848 (q = 1, x = 2), max n_χ = 37 (q = 1364).
 - Real characters: nothing in the chain treats them separately; H (β ≤ B for every χ, incl. real) is the only thing excluding a Siegel zero. A single real zero β > B would break Lemma P (weight x^β > x^B). H itself: HPAudit PASSED (statement covers every modulus and χ, ζ as q = 1).
 - HP141 θ₁₄₁ rows: HP141/ExplProg/cert.py differs from ExplProg/cert.py only in B (l.42) and the core check/print (l.47, 49); its log has no CERT FAIL; margins 0.2121, 0.007355, 0.001213, 10.525. OK.
 

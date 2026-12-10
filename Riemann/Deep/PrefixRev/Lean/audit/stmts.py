@@ -1,3 +1,4 @@
+import os as _paths_os
 import re, glob, os
 want = ["revFun","rev","G","P","phi","IsBlockOf","IsPrimitive","OffLineLZZW","Prop5Primitive","JonesLemma7","StarD","Prop5Core","nfix","JonesK0","Lemma7","Conjecture4Literal","cls",
  "P_val","P_firstReturn","phi_P","phi_rn","phi_rk","P_cycle","P_isCycle","P_support","G_eq_top_of_swap","sign_rev","G_le_alt_iff","eq_top_of_alt",
@@ -32,5 +33,5 @@ for f in sorted(glob.glob(d + "/*.lean")):
                     cur = lines[k]; block.append(cur); k += 1
             out.append("-- " + os.path.basename(f) + "\n" + "\n".join(block))
         i += 1
-open(".scratch/prefixlean/statements.txt", "w").write("\n\n".join(out) + "\n")
+open((_paths_os.environ.get('RIEMANN_PATH_3E46F33BCE', 'input-3e46f33bce.txt')), "w").write("\n\n".join(out) + "\n")
 print(len(out), sum(len(o) for o in out))

@@ -1,6 +1,6 @@
 NEW: nothing found states or implies Theorems 2–3 (every primitive form of discriminant D represents a prime ≤ 2|D|^A, any A > 1.6536, for all but O(X^{1−c}) fundamental D ≤ X; also in short intervals and sectors). The almost-all record is still Ditchen 2013 (|D|^{20/3+ε}, density-zero exceptions). Exception: Corollary 4's least-prime clause is already known in a stronger form (Baier–Zhao 2007: a prime m² + n < 4n for density-one squarefree n).
 
-# Adversarial novelty check of RCApps (2026-10-21; raw data in `.scratch/rcnov/`)
+# Adversarial novelty check of RCApps (2026-10-21; raw data in `[local file]`)
 
 | Source (statement read) | What it proves | Compared with RCApps |
 |---|---|---|
@@ -17,7 +17,7 @@ NEW: nothing found states or implies Theorems 2–3 (every primitive form of dis
 Searches (2026-10-21):
 - GXL evidence API, 6 claims (`gxl/`). Hits: only Ditchen, Zaman 2018 (upper bounds only), Gaudet (quotes Ditchen), Sardari and the Gaussian-sector papers.
 - arXiv API: 65 new queries, id lists and the 300 newest math.NT papers (10–20 Oct 2026) (`ax/`). 22 TeX sources searched with rg (`src/`).
-- Hexagon API: all 323 works, 2609.00001–2610.00419 (none new since 20 Oct); TeX of the 102 math.NT works. Zenodo API: 32 queries, 15 Aug–31 Oct 2026. openai/math: 749 preprints (none new) and 7 code searches. zbMATH API. Semantic Scholar and OpenAlex citations of Ditchen (4) and of Baier–Zhao (38). Nothing relevant in any of these.
+- Hexagon API: all 323 works, 2609.00001–2610.00419 (none new since 20 Oct); TeX of the 102 math.NT works. Zenodo API: 32 queries, 15 Aug–31 Oct 2026. the cited source/math: 749 preprints (none new) and 7 code searches. zbMATH API. Semantic Scholar and OpenAlex citations of Ditchen (4) and of Baier–Zhao (38). Nothing relevant in any of these.
 - Residual risk: Ditchen's ETH thesis PDF was not opened (HTTP 429), but Gaudet 2023 cites it for 20/3. Journals outside arXiv, Zenodo and Hexagon were searched only through OpenAlex and zbMATH metadata.
 
 Verdict: Theorems 2–3 and the short-interval statement are new. The exponent beats Ditchen's 20/3, and even his Lindelöf-conditional 2. The power-saving exceptional set is also new: before, the best bound with power-saving exceptions was the every-D bound |D|^{455}. The REPORT/NOTE comparison for Corollary 4 must cite Baier–Zhao.

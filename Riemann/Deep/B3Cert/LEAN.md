@@ -1,6 +1,6 @@
 FORMALIZED: Theorem E1′ — for every θ ∈ (371/750, 1), liminf S/N ≥ h(θ; κ₂) ≥ h(371/750; κ₂) > 3.35·10⁻⁵ — as a sorry-free Lean theorem (`E1PLean.theoremE1P`) from the named inputs H1′ (E1-M′ moment, θ ∈ (1/3, 1)), H2′ (SL Thm 1.3 on θ ∈ (0, 1)), H3′ (SL Thm 5.1 on θ ∈ (0, 1)) and H4′ (Arb certificate for c(P₁, Q₁, 44/5, 121/1000)); H1′ is itself derived from the Gaussian-form moment plus SL's compact-window step (`H1P_of_gauss`, `theoremE1P_gauss`), H3′ from SL Thm 5.1's inputs (`H3P_of_inputs`, `theoremE1P_parity`, `theoremE1P_fine`); the edge algebra, all E1′ constants (two-sided enclosures) and the detector threshold θ_det ∈ (0.4946365, 0.4946366) are proved from Mathlib's elementary-function theorems (E1Lean's `Fns` fields).
 
-# E1′ Lean formalization (b3lean, Orca, 20 Nov 2026)
+# E1′ Lean formalization (b3lean, analysis, 20 Nov 2026)
 
 Files: `Riemann/Deep/B3Cert/Lean/` — Trig, Exp, Num, Arch, Window, Parity, DetTrig, Det, Check (all compiled; 9 files, 757 lines). Namespace `E1PLean`; imports E1Lean (`Riemann/Deep/SantiAudit/Lean/`, read-only, unchanged) and reuses its definitions verbatim: `Fns`, `cot`, `cW`, `hc`, `h`, `kstar`, `kappa`, `LiminfGe`, `ratio`, `IsPoly`, `Inputs`, `Adm`, `MomentRange`, `P₁`, `Q₁`, `SL51Inputs`, and its lemmas (`detector_admissible`, `h_mono_theta`, `h_pos_iff`, `hc_mono_k/c`, `cW_lt`, `cW_lt_one`, `cot_sub_gt`, `exponent_iff`, `sqrt2_bounds`, `dbl`, `exp_nat`, `le_log_of_exp_le`, `sl51`). Intended instance of `Fns`: E1Lean's Inst.lean (`Fns.real`, uncompiled; no new field). Standard axioms only; no sorry, admit, axiom, decide, native_decide, skipKernelTC.
 
@@ -150,36 +150,36 @@ What changed from E1Lean: θ-ranges H1 (1/2, 1) → H1′ (1/3, 1); H2, H3, SL51
 - Decimals labelled Arb are b3c_arb.log values, not Lean claims.
 
 ## Build
-Mathlib: `rm .lake && bash .scratch/memcap.sh 290 1500 lake exe cache get` (20 Nov 05:42 UTC; 52 s, peak 246 MB, rc = 0). LEAN_PATH = `lake env printenv LEAN_PATH` (Riemann/Deep/B3Cert/Lean/audit/leanpath.txt). Imports: E1Lean's modules only (Numeric, Bounds2, Parity) plus our own; no new Mathlib import. Each module separately, one at a time, lean directly (no lake build), oleans to .scratch/b3lean/olean (deleted at the end):
+Mathlib: `rm .lake && lake exe cache get` (20 Nov 05:42 UTC; 52 s, peak [measurement omitted], rc = 0). LEAN_PATH = `lake env printenv LEAN_PATH` ([local file]). Imports: E1Lean's modules only (Numeric, Bounds2, Parity) plus our own; no new Mathlib import. Each module separately, one at a time, lean directly (no lake build), oleans to [local file] (deleted at the end):
 
-    LEAN_PATH=.scratch/b3lean/olean:$(cat Riemann/Deep/B3Cert/Lean/audit/leanpath.txt) OMP_NUM_THREADS=1 bash .scratch/memcap.sh 290 1800 \
-      /usr/bin/time -l ~/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean -j1 \
-      -o .scratch/b3lean/olean/$d/$m.olean $d/$m.lean
+    LEAN_PATH=[local file]:$(cat [local file])  \
+      /usr/bin/time -l [local path] -j1 \
+      -o [local file] $d/$m.lean
 
 Scripts: Riemann/Deep/B3Cert/Lean/audit/mk.sh <dir> <Module> (one module), verify.sh (clean rebuild into a fresh olean dir, E1Lean's 9 modules then ours, order Trig, Exp, Num, Arch, Window, Parity, DetTrig, Det, Check). Final clean rebuild (20 Nov 06:05–06:15 UTC, system load ≈ 10 from other agents, background QoS), every module rc = 0:
 
-| module | wall | footprint (time -l) | memcap peak (top MEM) |
+| module | wall | footprint (time -l) | resource wrapper peak (top MEM) |
 |---|---|---|---|
-| E1Lean Defs | 15 s | 243 MiB | 170 MB |
-| E1Lean Detector | 15 s | 252 MiB | 204 MB |
-| E1Lean AlgebraH | 19 s | 252 MiB | 233 MB |
-| E1Lean AlgebraC | 41 s | 278 MiB | 264 MB |
-| E1Lean Numeric | 16 s | 265 MiB | 248 MB |
-| E1Lean Kappa | 20 s | 248 MiB | 188 MB |
-| E1Lean Arch | 23 s | 249 MiB | 214 MB |
-| E1Lean Parity | 49 s | 286 MiB | 274 MB |
-| E1Lean Bounds2 | 38 s | 273 MiB | 251 MB |
-| Trig | 17 s | 258 MiB | 189 MB |
-| Exp | 74 s | 254 MiB | 240 MB |
-| Num | 126 s | 273 MiB | 248 MB |
-| Arch | 45 s | 255 MiB | 233 MB |
-| Window | 27 s | 247 MiB | 207 MB |
-| Parity | 9 s | 239 MiB | 0 MB (exited between samples) |
-| DetTrig | 9 s | 255 MiB | 235 MB |
-| Det | 30 s | 267 MiB | 249 MB |
-| Check | 18 s | 238 MiB | 144 MB |
+| E1Lean Defs | 15 s |  |  |
+| E1Lean Detector | 15 s |  |  |
+| E1Lean AlgebraH | 19 s |  |  |
+| E1Lean AlgebraC | 41 s |  |  |
+| E1Lean Numeric | 16 s |  |  |
+| E1Lean Kappa | 20 s |  |  |
+| E1Lean Arch | 23 s |  |  |
+| E1Lean Parity | 49 s |  |  |
+| E1Lean Bounds2 | 38 s |  |  |
+| Trig | 17 s |  |  |
+| Exp | 74 s |  |  |
+| Num | 126 s |  |  |
+| Arch | 45 s |  |  |
+| Window | 27 s |  |  |
+| Parity | 9 s |  |  (exited between samples) |
+| DetTrig | 9 s |  |  |
+| Det | 30 s |  |  |
+| Check | 18 s |  |  |
 
-All compiles of the session (38 runs, peaks.log + verify.log): footprint ≤ 286 MiB, top MEM ≤ 274 MB (both E1Lean's Parity); E1PLean files alone: footprint ≤ 273 MiB, top MEM ≤ 262 MB; one failed compile (Num, a reduced-literal mismatch with Exp's c_hi, 125 s, 262 MB; fixed by writing c_hi unreduced). Scripts (Python, exact Fractions, single-threaded) each ended before memcap's first sample (peak 0 MB). Every run under memcap 290 MB; all below the 300 MB cap.
+All compiles of the session (38 runs, peaks.log + verify.log): footprint ≤ [measurement omitted], top MEM ≤ [measurement omitted] (both E1Lean's Parity); E1PLean files alone: footprint ≤ [measurement omitted], top MEM ≤ [measurement omitted]; one failed compile (Num, a reduced-literal mismatch with Exp's c_hi, 125 s, ; fixed by writing c_hi unreduced). Scripts (Python, exact Fractions, single-threaded) each ended before resource wrapper's first sample. Every run under resource wrapper ; all below the  cap.
 
 ## Static scan
 `rg -n -w 'sorry|admit|native_decide|skipKernelTC|decide' Riemann/Deep/B3Cert/Lean/*.lean` and `rg -n '^\s*axiom\s' Riemann/Deep/B3Cert/Lean/*.lean`: no match (rc = 1). No errors or warnings in any compile log.
@@ -189,12 +189,12 @@ All compiles of the session (38 runs, peaks.log + verify.log): footprint ≤ 286
     'E1PLean.theoremE1P' depends on axioms: [propext, Classical.choice, Quot.sound]
     (same line for theoremE1P_gauss, theoremE1P_parity, theoremE1P_fine, kappa2_gt_kstar, e1p_enclosures, detector_threshold, inputs_consistentP, gauss_consistent, H1P_of_gauss, H3P_of_inputs, eta_edge, eta_step, nu_edge_iff, nu_edge_eq, exponent_edge, cW_edge_ge, cW_edge_le, kappa2_bounds, kappa2_upper, h_edge_gt, h_edge_le, kstar_edge_bounds, exp_Lhi2, exp_Llo2, sq_lo, sq_up, base_sin, cos_two, trig_xlo2, trig_xhi2, trig_det_lo, trig_det_hi, cW_detp_ge, cW_detm_le, kstar_anti, kstar_det_bounds)
 
-## Review (statement fidelity, verdict-only reviewer subagents; prompts and answers in Riemann/Deep/B3Cert/Lean/audit/review_prompt.txt, review1_out.md, review2_out.md, copied below in substance)
-- Pass 1 (REPORT l. 1–17, 36–39, FP l. 105–117, 179–181, b3c_arb.log l. 3, E1Lean's definitions, all new definitions with docstrings, main statements, disclosed choices (a)–(e)): **ISSUES** — one item: REPORT's displayed decimals (κ = 0.08503876039176576024, h(371/750; κ) = 3.3546·10⁻⁵) are roundings of the Arb balls, stated as equalities; "Lean correctly retains the exact symbolic κ₂ and h … Do not strengthen Lean"; otherwise faithful (ranges, H2P's disclosed extension, H3P on (0, 1), H4P ⊇ ball, HCW, η arithmetic, conclusion). Repair: fidelity row above (REPORT.md is outside this task's edit scope: orchestrator to write ≈ there).
+## Review (statement fidelity, verdict-only reviewer review; prompts and answers in Riemann/Deep/B3Cert/Lean/audit/review_prompt.txt, review1_out.md, review2_out.md, copied below in substance)
+- Pass 1 (REPORT l. 1–17, 36–39, FP l. 105–117, 179–181, b3c_arb.log l. 3, E1Lean's definitions, all new definitions with docstrings, main statements, disclosed choices (a)–(e)): **ISSUES** — one item: REPORT's displayed decimals (κ = 0.08503876039176576024, h(371/750; κ) = 3.3546·10⁻⁵) are roundings of the Arb balls, stated as equalities; "Lean correctly retains the exact symbolic κ₂ and h … Do not strengthen Lean"; otherwise faithful (ranges, H2P's disclosed extension, H3P on (0, 1), H4P ⊇ ball, HCW, η arithmetic, conclusion). Repair: fidelity row above (REPORT.md is outside this task's edit scope: review to write ≈ there).
 - Pass 2 (same paste + pass 1 + reply): **FAITHFUL** — "No Lean statement correction required under the stated disclosures."
 
 ## Disk and .lake
-.lake was the placeholder file; deleted and filled by `bash .scratch/memcap.sh 290 1500 lake exe cache get` (20 Nov 05:42 UTC: cloned the packages, decompressed Mathlib's cache; 52 s, memcap peak 246 MB, rc = 0). Left as it is: a real directory with Mathlib and its dependencies (~6.5 GB); the orchestrator restores the placeholder. No `lake build` was run. Build output .scratch/b3lean/olean, olean_v deleted at the end; generators, logs and review files kept in Riemann/Deep/B3Cert/Lean/audit/.
+.lake was the placeholder file; deleted and filled by `lake exe cache get` (20 Nov 05:42 UTC: cloned the packages, decompressed Mathlib's cache; 52 s, resource wrapper peak [measurement omitted], rc = 0). Left as it is: a real directory with Mathlib and its dependencies (~[measurement omitted]); the review restores the placeholder. No `lake build` was run. Build output [local file], olean_v deleted at the end; generators, logs and review files kept in Riemann/Deep/B3Cert/Lean/audit/.
 
 ## FORMALIZATIONS.md entry
 - Theorem E1′ (simple critical zeros in every window (T, T + T^θ], θ > 371/750, below √T; N8) formalized as an architecture: `E1PLean.theoremE1P` — liminf S/N ≥ h(θ; κ₂) ≥ h(371/750; κ₂) > 3.35·10⁻⁵ for every θ ∈ (371/750, 1) — from named inputs H1′ (E1-M′, θ ∈ (1/3, 1); also split into the Gaussian moment + SL's compact windows), H2′ (SL Thm 1.3), H3′ (SL Thm 5.1, also from its inputs), H4′ (Arb certificate); edge algebra, all FULLPROOF §8 constants (two-sided, ~10⁻⁹) and the detector threshold θ_det ∈ (0.4946365, 0.4946366) proved; sorry-free, standard axioms, E1Lean's `Fns`; reviewer FAITHFUL (pass 2). [LEAN.md](Riemann/Deep/B3Cert/LEAN.md)

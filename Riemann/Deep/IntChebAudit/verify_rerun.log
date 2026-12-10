@@ -9,4 +9,4 @@
 [upper] upcert: OK intervals=5752 maxleaf=-1.7222575479659532 failed=0
 [upper] PROVED t_Z([0,1]) <= 0.422684697504807
 exit=0
-memcap peak 21 MB (tree); /usr/bin/time -l: 105 s real, max RSS 59.8 MB (uv parent)
+resource wrapper peak [measurement omitted] (tree); /usr/bin/time -l: 105 s real, max RSS  (uv parent)

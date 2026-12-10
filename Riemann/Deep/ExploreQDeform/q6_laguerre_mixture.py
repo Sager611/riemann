@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""q6_laguerre_mixture.py -- explore16: numeric check of the side identity
+"""q6_laguerre_mixture.py -- analysis: numeric check of the side identity
 J^{d,n}(X) = 8 d!/(4^n (1/2)_n (n+1/2)_d) * int_R Phi(u) u^{2n} L_d^{(n-1/2)}(-u^2 X/4) du,
 Phi normalised by xi(1/2 + z) = int_R Phi(u) cosh(z u) du, i.e. Phi(u) = 2 sum_n (2 pi^2 n^4 e^{9u/2} - 3 pi n^2 e^{5u/2}) exp(-pi n^2 e^{2u}).
 Run: uv run --no-project --with mpmath python3 -u q6_laguerre_mixture.py

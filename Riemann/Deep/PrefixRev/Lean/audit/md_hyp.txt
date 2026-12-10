@@ -22,7 +22,7 @@ def Prop5Core : Prop :=
 
 ### JonesK0
 
-Source: G. A. Jones, Primitive permutation groups containing a cycle, Bull. Aust. Math. Soc. 89 (2014) 159-165, Theorem 1.2, case k = 0 (arXiv 1209.5169, TeX l. 54-72; rests on Jones, J. Group Theory 5 (2002) and CFSG). Stated with weakenings that Jones implies: (a) C_p <= G <= AGL_1(p) replaced by its consequence nfix <= 1 for nonidentity elements; (b) through the abstract predicate Coll q d H, intended meaning PGL_d(q) <= H <= PΓL_d(q) on the points of PG(d-1,q) (Mathlib: Projectivization; not instantiated: too heavy for the 290 MB cap); (c) G = L_2(11), M_11, M_23 replaced by the fixed-point bounds 3 (degree 11, M_11 sharply 4-transitive) and 7 (M_23 on 23 points).
+Source: G. A. Jones, Primitive permutation groups containing a cycle, Bull. Aust. Math. Soc. 89 (2014) 159-165, Theorem 1.2, case k = 0 (arXiv 1209.5169, TeX l. 54-72; rests on Jones, J. Group Theory 5 (2002) and CFSG). Stated with weakenings that Jones implies: (a) C_p <= G <= AGL_1(p) replaced by its consequence nfix <= 1 for nonidentity elements; (b) through the abstract predicate Coll q d H, intended meaning PGL_d(q) <= H <= PΓL_d(q) on the points of PG(d-1,q) (Mathlib: Projectivization; not instantiated: too heavy for the  cap); (c) G = L_2(11), M_11, M_23 replaced by the fixed-point bounds 3 (degree 11, M_11 sharply 4-transitive) and 7 (M_23 on 23 points).
 
 ~~~lean
 /-- Named hypothesis: Jones 2014, Theorem 1.2, case k = 0 (see the module doc). -/

@@ -3,7 +3,7 @@
 Regime R5: five contacts, r ∈ (3/8, 0.384]. Deliverable (PAIR.md): an exact obstruction — β₅(Ω₅(P)) ≥ 1 for some P in R5
 (Ω₅(P) = B(0, √r) ∩ ⋂ B(p_i, 1), contacts-only outer body), or a non-5-colourable diameter-1 set.
 
-## Prediction and trigger (written before compute expansion; STATUS.md)
+## Prediction and trigger (written before compute expansion; [local file])
 P-R5: no contacts-only obstruction in R5 (sampled β₅ < 0.99 on every tested P). P-lim: the limit body (r → 3/8) has β₅ < 0.99.
 
 ## Results (numerical unless stated; code r5lib.py, r5_scan.py, r5_cegar.py)
@@ -16,7 +16,7 @@ P-R5: no contacts-only obstruction in R5 (sampled β₅ < 0.99 on every tested P
 | F2 | 0.3752, 0.3751, 0.37505 | [0.945, 0.95) |
 | 16 random near-extremal | 0.375–0.384 | 0.84–0.945 (max = F2-like split apex) |
 | crux adv5 worst (pow, mcap) | 0.38 | 0.86 |
-| limit (F2 with s = 0.0005, r = 0.375000004) | 0.375 | 12.8k samples UNSAT at 0.96; CEGAR (optimised kill points, AWS) UNSAT at 0.97 (1,564 / 1,602 pts) and 0.975 (2,602 pts); 0.98, 0.99 still growing at 3,400–3,550 pts (stopped) |
+| limit (F2 with s = 0.0005, r = 0.375000004) | 0.375 | 12.8k samples UNSAT at 0.96; CEGAR (optimised kill points, remote) UNSAT at 0.97 (1,564 / 1,602 pts) and 0.975 (2,602 pts); 0.98, 0.99 still growing at 3,400–3,550 pts (stopped) |
 | limit, upper side | 0.375 | cap rule {x4 ≤ −0.18} + 4 contact cylinders: cap ≤ 0.98838 (cert4), cylinders ≈ 0.986 (SLSQP) ⇒ β₅ ≲ 0.988 |
 | F2(0.05) | 0.37504 | CEGAR UNSAT at 0.97 (1,914 pts) → **CERTIFIED** β₅ ≥ 0.96999 (rational P″, r″ = 0.3750390, 1,550 exact points, DRAT verified); STALL at 0.99 (802 pts) and 1.0 (507 pts) |
 Structure of the near-optimal sampled colouring at the limit: deep cap + four cylinders (classes = nearest heavy contact above

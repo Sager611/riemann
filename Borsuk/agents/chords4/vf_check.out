@@ -8,4 +8,4 @@
   r = 0.3200: E_edge = 5.290e-02  E_vertex = 2.250e-03  E_vertex/(r - r_vf)^1.5 = 2.285
   r = 0.3250: E_edge = 9.590e-02  E_vertex = 8.150e-03  E_vertex/(r - r_vf)^1.5 = 4.482
   r = 0.3333: E_edge = 1.716e-01  E_vertex = 3.071e-02  E_vertex/(r - r_vf)^1.5 = 8.674
-memcap: peak 159 MB, rc 0, 40 s
+

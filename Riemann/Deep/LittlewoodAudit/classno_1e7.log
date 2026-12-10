@@ -8,7 +8,7 @@ min L(1,chi_-d)*max(3,loglog d) = 0.59644 at d = 991027; claim 0.11: OK
   d in (1000000,10000000]: min L(1) = 0.1994 at d = 2383747, min h = 76, max d with h <= 100: 2383747
 largest d <= N with h(-d) <= 100: 2383747  (Watkins: 2383747) t=216.5s
       217.15 real       120.61 user         2.25 sys
-           384647168  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -24,5 +24,5 @@ largest d <= N with h(-d) <= 100: 2383747  (Watkins: 2383747) t=216.5s
               266846  involuntary context switches
            505439791  instructions retired
            279413331  cycles elapsed
-            18874872  peak memory footprint
-memcap: peak 55 MB rc=0
+
+

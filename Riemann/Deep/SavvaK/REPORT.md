@@ -88,7 +88,7 @@ witnesses (cells_main.csv: 1000 cells, max Cfin 18.7514, max radius budget 0.972
 
 ## Review
 
-Reviewer subagent, round 1 on the argument pasted inline: ERROR, six points. (1) self-contained constant misread as using
+Reviewer review, round 1 on the argument pasted inline: ERROR, six points. (1) self-contained constant misread as using
 L* = 80 (our brief's ambiguity; the L* = 24 run is separate); (2) the all-n range gives hyperbolicity, not distinct zeros:
 accepted, statement 1 weakened accordingly; (3) Krawczyk on an approximate map: the argument is now Brouwer existence with a
 uniform error bound (|rho| <= 5kL/n on the box, box conditions now checked); (4), (6) Cfin and the radius budget are per-cell
@@ -98,16 +98,16 @@ resolved; remaining: (4) the per-cell Cfin witnesses were not in the pasted text
 cell containing eps = 0 and the continuity of the exact matching map (both now in DERIVATION.md Sec. 3; the code checks
 a > 0 and a eps < 1). No mathematical error found in either round.
 
-Orchestrator's verdict-only reviewer (6 Nov 2026, on the chain pasted inline plus DERIVATION.md): CORRECT, conditional on the cited
+review's verdict-only reviewer (6 Nov 2026, on the chain pasted inline plus DERIVATION.md): CORRECT, conditional on the cited
 analytic input and the reproduced Arb enclosures; Sec. 3's uniform perturbation bound plus Brouwer gives exact matching (uniqueness
 not needed); Sec. 8 proves simplicity through critical-point signs; the assembly closes (K_res < 23.04 < 24, K_N < 5.65; 2.76e25
 exceeds both thresholds); one typo fixed (lambda^5 (lambda - 1) = 1.37332, not 1.37263; theta_E = 0.86329 was computed from the
 correct value). SIGNIFICANT: an explicit two-thirds region, beyond the previous explicit bound; exponent and architecture are
-Savva's. The orchestrator reran both certificates on a copy: logs and cells_main.csv identical.
+Savva's. The review reran both certificates on a copy: logs and cells_main.csv identical.
 
 ## Novelty
 
-* arXiv listings 2026-10/11, math.NT, math.CA, math.CV (.scratch/lst.py 'Jensen|hyperbolic|Tur[aá]n|Laguerre'): no explicit
+* arXiv listings 2026-10/11, math.NT, math.CA, math.CV ([local file] 'Jensen|hyperbolic|Tur[aá]n|Laguerre'): no explicit
   Jensen region (2610.38870 is a GRH criterion; 2610.35783 is about Stirling-type polynomials).
 * Zenodo '"Jensen polynomials"': Savva 22293642 (the audited paper; no number in the text; Lean cutoff e^(10^15)); Chung
   23987495 and Chen 22951677 are RH claims; Schieber 22936342 is conditional; Dumas 22897068 transfers published bounds;

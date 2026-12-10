@@ -1,4 +1,4 @@
-# explore18 test T1: the class-D (Kitaev / Pfaffian-parity) Z2 invariant on windows = Hardy's sign-change count.
+# analysis test T1: the class-D (Kitaev / Pfaffian-parity) Z2 invariant on windows = Hardy's sign-change count.
 #   nu(I) = sign A(a) * sign A(b) = (-1)^{#zeros of A in I}, A = F(1/2+it) real.
 #   Windows chosen without knowing the zeros: Gram intervals (Gamma-factor phase theta alone) and equal windows of
 #   width w * (local mean spacing). Certified zeros = number of odd windows. Bulk count N(T): argument principle

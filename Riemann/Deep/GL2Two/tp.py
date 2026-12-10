@@ -11,7 +11,7 @@ import numpy as np, resource, sys
 from numpy.polynomial import chebyshev as C, legendre as Lg
 
 def memguard(cap_mb=280):
-    """self-abort above the 300 MB process cap (ru_maxrss is in bytes on macOS)."""
+    """self-abort above the  process cap ()."""
     m = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 20
     if m > cap_mb:
         print(f"MEMGUARD: peak RSS {m:.0f} MB > {cap_mb} MB, abort", flush=True); sys.exit(3)

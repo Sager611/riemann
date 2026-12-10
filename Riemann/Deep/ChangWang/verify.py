@@ -10,7 +10,7 @@ PASS on a range claim is a proof up to the correctness of mpmath.iv.
 Line numbers "CW l.N" refer to main.tex of the arXiv e-print 2611.00924v1;
 "[H]" is Liu, Hexagon 2610.00655v1 (number_field_new_v1.tex).
 
-Run:  python3 verify.py         (single-threaded, ~6 min, ~30 MB)
+Run:  python3 verify.py         (single-threaded, ~6 min, ~[measurement omitted])
 """
 import random
 import sys

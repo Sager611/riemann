@@ -1,4 +1,4 @@
-"""explore53: Arb certificate of per-gap validity (Lemma 3, exact5.py) for a J = 5 form; writes logs/cert5_<tag>.json.
+"""analysis: Arb certificate of per-gap validity (Lemma 3, exact5.py) for a J = 5 form; writes logs/cert5_<tag>.json.
 Form = SDP form (logs/scanJ5_r2_d64_k3.355.json) rationalised (1e-12) and repaired: a0 += D0 (monotone: raises every
 min_b), phi12 += E12, phi32 += E32, phi14 -= E32 (telescoping coefficients: no global effect).
 Checks (128 bits): (1) p > 0 on [1, inf); (2) C = [[a3+phi32, phi34/2],[phi34/2, a5]] > 0 (exact rationals);

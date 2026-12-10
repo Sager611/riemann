@@ -2,7 +2,7 @@ AUDIT INCOMPLETE: no false identity, inequality, constant or step found in the P
 
 # Liu, arXiv 2610.26835v2, Part II: audit of the inputs of the human Hecke B_2 (liuaudit, 11 Nov 2026)
 
-Brief: .scratch/orca/liuaudit-brief.md. Source: arXiv e-print number_fields_v4.tex (13,294 lines). "l." = its line, "hx l." = line of Hexagon 2611.00082v1 number_field_new_v2-1.tex. Part II = l.1562–11748 (§§3–16). Numbering parsed from the TeX (amsart, theorem counter per section).
+Brief: [local file] Source: arXiv e-print number_fields_v4.tex (13,294 lines). "l." = its line, "hx l." = line of Hexagon 2611.00082v1 number_field_new_v2-1.tex. Part II = l.1562–11748 (§§3–16). Numbering parsed from the TeX (amsart, theorem counter per section).
 
 ## Short answer
 - Nothing false. All 27 Part II items that 2611.00082 imports exist with the hypotheses it uses (§1).
@@ -13,7 +13,7 @@ Brief: .scratch/orca/liuaudit-brief.md. Source: arXiv e-print number_fields_v4.t
   - the per-row raw-volume bounds, i.e. the analytic core of M1 and M2;
   - the theta coefficients and mean squares (Prop 4.1, Lemma 4.2, Prop 5.2, Lemma 13.3) and the detector Sobolev bound (Lemma 13.9).
   
-  For M2 the paper itself lists the first three as "described in the text" (Remark 12.15, l.7540–7573) and re-derives the recurrence compactly in App. C.4 (l.12741–13100); we checked every exponent there, not the constructions. The Q(√−3) models of all four items are in OpenAI's sorry-free Lean proof (Riemann/Deep/QRH: 2,924 files). The number-field versions exist only in prose.
+  For M2 the paper itself lists the first three as "described in the text" (Remark 12.15, l.7540–7573) and re-derives the recurrence compactly in App. C.4 (l.12741–13100); we checked every exponent there, not the constructions. The Q(√−3) models of all four items are in the cited source's sorry-free Lean proof (Riemann/Deep/QRH: 2,924 files). The number-field versions exist only in prose.
 - B_2 and B♭ for Hecke L over number fields therefore remain unrefereed human proofs with no flaw found. They are not established.
 
 ## 1. Map (part 1)
@@ -72,7 +72,7 @@ Findings:
   - The σ_j bounds hold with equality at a = 1/2 for every j.
   - Lemma 13.10 holds with equality from the monomial ηTY_0.
   - The principal box worst monomial is (q−1)TY_0V, of exponent −907/500.
-- **Cost.** One process at a time, single-threaded, at most 210 MB. gauss_q12 took 6 min, ctk_table 5 min; the others take seconds.
+- **Cost.** One process at a time, single-threaded, at most . gauss_q12 took 6 min, ctk_table 5 min; the others take seconds.
 
 ## 3. Referee notes (part 3)
 Verdict per step: correct, gap, or error. No step was found to be an error.
@@ -111,7 +111,7 @@ Verdict per step: correct, gap, or error. No step was found to be an error.
 
     These are written as compact prose, not checked here. They are fixable in principle: the Q(√−3) model is Lean-checked.
   - Exceptional rows (l.7140–7192): correct. A row induces in the S-supported group iff its exterior valuations meet a prescribed class mod 6 (tame Kummer ramification), forced to v_p(h′) ≥ 4 at the new nonunit primes. The count Z^{(m′−2f)/6} is the sixth-power count.
-- **G3, M1** (§§10–11, l.3661–5736): not refereed. It is modelled on OpenAI §17, which is Lean-checked over Q(√−3).
+- **G3, M1** (§§10–11, l.3661–5736): not refereed. It is modelled on external §17, which is Lean-checked over Q(√−3).
 - **G4, theta and local correlations.** Prop 4.1, Lemma 4.2, Prop 5.2 and Lemma 13.3 were not refereed (l.2050–2989, 8238–8502). The local values C_{t,k}(J) (l.8578–8590) and their summation to the six J_j are now verified (ctk_table, local_factors); what stays open is that the theta coefficients are γ_2(c)ϑ(cn³)/(√q_c q_n) (l.8005, from Prop 4.1 and Lemma 4.2). ../LiuHecke found every field-dependent input in the literature for F ⊇ μ12.
 - **Comparison (§13).**
   - Correct: local factors, principal box, Lemma 13.10, Lemma 13.1.
@@ -130,7 +130,7 @@ Verdict per step: correct, gap, or error. No step was found to be an error.
   - C_1 = 56 holds: the measured ratio |H_p − 1|q^{1+10e} is at most 1.09.
 - **Strongest single input.** The z = 0 clause of M2 contains a Lindelöf-on-average fourth moment for the sextic family over F (Remark 12.18, l.7836–7848: Σ_{q_k ≤ U} |S_k(U^{1/2})|⁴ ≪ U^{1+ε}).
   - The paper says this does not follow from the published cubic large sieve; the cubic analogue is open.
-  - Its Q(√−3) model, OpenAI's Lemma 18.1 for κ ≥ 3/4, is machine-checked in OpenAI's Lean proof (the width induction in Energy/, ../Kappa/REPORT.md). For F ⊇ μ12 nobody has checked it.
+  - Its Q(√−3) model, the cited source's Lemma 18.1 for κ ≥ 3/4, is machine-checked in the cited source's Lean proof (the width induction in Energy/, ../Kappa/REPORT.md). For F ⊇ μ12 nobody has checked it.
 
 ## 4. Literature (part 4)
 - **Versions.**

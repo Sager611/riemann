@@ -1,4 +1,4 @@
-# explore59 dbar_riesz.py : Riesz constants of the normalised zero evaluators k_γ/||k_γ|| in V_L (evidence for Lemma R)
+# analysis dbar_riesz.py : Riesz constants of the normalised zero evaluators k_γ/||k_γ|| in V_L (evidence for Lemma R)
 import numpy as np, time
 from dbar_U import Kblock, zz
 t0 = time.time()

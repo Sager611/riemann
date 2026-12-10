@@ -1,4 +1,6 @@
 
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, math, sys, time
 t0=time.time()
 x=6e12; L=math.log(x/(4*math.pi)); pr=L/4; us=L/2
@@ -23,4 +25,4 @@ o=np.argsort(u); u=u[o]; mu=mu[o]; del n,lm,o
 print("prime powers", len(u), "sum mu", mu.sum(), "time", round(time.time()-t0,1))
 # check: sum_{n<=N} Lambda(n) n^{-1/2} ~ 2 sqrt(N)
 print("check 2sqrt(N)=", 2*math.sqrt(NEX))
-np.savez("/tmp/ceil3_lambda.npz", u=u, mu=mu)
+np.savez((_paths_os.path.join(_paths_tmp(), 'ceil3_lambda.npz')), u=u, mu=mu)

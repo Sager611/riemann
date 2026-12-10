@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""g_screen.py -- explore15: the screening law behind the excess over Chasse's bound (node N6).
+"""g_screen.py -- analysis: the screening law behind the excess over Chasse's bound (node N6).
 
 Heuristic.  To first order in 1/d, J^{d,0}(X/d) = sum_k t_k X^k prod_{i<k}(1 - i/d) ~ Theta(X) - (1/(2d)) X^2 Theta''(X).
 With X = z^2 and z = i x near a zero at height gamma this is the de Bruijn-Newman flow d_t H = -H_xx run for the

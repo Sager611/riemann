@@ -59,7 +59,7 @@ def rect(sa, sb, t1, t2, dt_line, dt_right=0.02, ds=0.002):
     lf = sa + 1j*np.arange(t2, t1, -dt_line)
     return np.concatenate([b, r, tp, lf, [sa + 1j*t1]])
 def line_eval(f, sigma, t0, n, dt, Bk=100):
-    """F, F' at sigma + i(t0 + dt*k), k < n, via block phase rotation (explore45's scheme)."""
+    """F, F' at sigma + i(t0 + dt*k), k < n, via block phase rotation (analysis's scheme)."""
     lm = f.logm; W = f.coef*np.exp(-sigma*lm); Wp = -f.coef*lm*np.exp(-sigma*lm)
     Om = np.exp(-1j*dt*np.outer(lm, np.arange(Bk))); F = np.empty(n, complex); Fp = np.empty(n, complex)
     for j0 in range(0, n, Bk):

@@ -39,7 +39,7 @@ i.e. N(σ, T) ≪ T^{0.21250+ε} as σ → B−.
   m(s) = m1(B − s1)/(B − s) yields LV_ζ ≤ τ − m(s)(σ − s), always weaker than at s1 when σ < B. Example of (C3) itself:
   m(0.78) ≥ 18.85 vs Ivić's 17.17 (newer: de Faveri–Pandey 2610.01035 improve moments at σ = 1/2 for 4 < k ≤ 12;
   irrelevant here).
-- The scout's A(0.86) ≤ 1.72134: not reproduced; the full numerical optimization gives 1.7349 (= Theorem 2 up to grid
+- The review A(0.86) ≤ 1.72134: not reproduced; the full numerical optimization gives 1.7349 (= Theorem 2 up to grid
   error).
 
 ## Cross-checks
@@ -123,7 +123,7 @@ classical chain (functional equation + Halász–Montgomery + Huxley-type zero d
 2026 half-plane. Range and gain are small (≤ 2.3% of A, only within 0.0173 below B), and every zero above B is already
 excluded, so it does not change the density-hypothesis range or the sup of A that drives primes in short intervals.
 For any half-plane Re s > θ (3/4 < θ < 1) the same proof gives A(σ) ≤ 3(θ − 1/2)/((5/2 − θ)σ − (5/2 − 2θ)) on
-[(5 − 4θ)/(7 − 6θ), θ); for OpenAI's θ = 7/8 the range is [6/7, 7/8). Recommendation: DISCOVERIES.md only if the
+[(5 − 4θ)/(7 − 6θ), θ); for the cited source's θ = 7/8 the range is [6/7, 7/8). Recommendation: DISCOVERIES.md only if the
 reviewer accepts a record by routine method; otherwise COROLLARIES.md. Correct R299/R304 in the tree either way.
 
 ## Leads

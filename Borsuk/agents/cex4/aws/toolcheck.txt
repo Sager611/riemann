@@ -1,7 +1,7 @@
--rwxr-xr-x. 1 ec2-user ec2-user  52120 Dec  1 19:08 Borsuk/.scratch/tools/drat-trim/drat-trim
--rwxr-xr-x. 1 ec2-user ec2-user 534912 Dec  1 19:08 Borsuk/.scratch/tools/kissat/build/kissat
+-rwxr-xr-x. 1 ec2-user ec2-user  52120 Dec  1 19:08 [local file]
+-rwxr-xr-x. 1 ec2-user ec2-user 534912 Dec  1 19:08 [local file]
 
-Borsuk/.scratch/tools/:
+[local file]:
 total 48
 drwxr-xr-x. 4 ec2-user ec2-user    37 Dec  1 19:08 .
 drwxr-xr-x. 3 ec2-user ec2-user 16384 Dec  1 23:07 ..

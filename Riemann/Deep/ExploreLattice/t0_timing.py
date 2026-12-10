@@ -1,4 +1,4 @@
-# t0_timing.py (explore48): python-flint API check + timing of Dirichlet L at height t for conductors 20..5460.
+# t0_timing.py (analysis): python-flint API check + timing of Dirichlet L at height t for conductors 20..5460.
 import time, math
 from flint import acb, arb, dirichlet_char, dirichlet_group, ctx
 def kron(d, a):

@@ -1,12 +1,12 @@
-# LEAN_CERT — P7Cell and P7Pow as finite exact checks (agent p7cert, for agent lean4)
+# LEAN_CERT — P7Cell and P7Pow as finite exact checks (agent a research track, for agent a research track)
 
 **Certificates (unified format P7POW, rules B/Q/M, `SYM 1`; exact checker powlean_check.py, Fractions only; generator powlean.py, untrusted):**
 
 | file | statement | r₀ | β | leaves | size | exact check |
 |---|---|---|---|---|---|---|
 | cell_cert_0.3914.txt | P7Cell r₀ | 1957/5000 | 0 | 249 | 103 KB | OK |
-| cell_cert_0.38302.txt | P7Cell r₀ | 19151/50000 | 0 | 5,849 | 1.25 MB | OK |
-| pow_cert_0.3795.txt | P7Pow(r₀, β) | 759/2000 | 1/4 | 5,436 | 2.17 MB | OK |
+| cell_cert_0.38302.txt | P7Cell r₀ | 19151/50000 | 0 | 5,849 |  | OK |
+| pow_cert_0.3795.txt | P7Pow(r₀, β) | 759/2000 | 1/4 | 5,436 |  | OK |
 
 Legacy: lean_cert_0.3914.txt (format P7CERT 1, rules B/Q/V, 8 facets, 2,444 leaves, checker p7lean_check.py: OK). Exact checks: aws/pmcheck_*.out (K = −1 structure, K = 0, 2, 4, 6 facets).
 
@@ -50,7 +50,7 @@ rule := B | Q zm n1 n2 n3 n4 t1 t2 t3 t4 t00 | M (n1 n2 n3 n4 t1 t2 t3 t4 t00)×
 ```
 Children of (centre c, half-width h): a = 0..7, centre c + Σ_{q=0..2}(bit q of a ? +h/2 : −h/2)e_{f_q}, half-width h/2; f_0 < f_1 < f_2 the free coordinates. Corner c of a leaf: bit q of c chooses ±h along f_q.
 Legacy P7CERT 1: no BETA (β = 0), no SYM (8 facets), rules B | Q zm n1..n4 t1..t4 (θ₀₀ = 0) | V sm zm g1..g4.
-**Checks.** H1: 3/8 < r0 < 2/5, D ≥ (2 − 5r0)/(3r0 − 1). H2: E(s_v) ≻ 0, 11 vertices (exact LDLᵀ). H3: det T ≠ 0. Per leaf, corner c, vertex v: x = Tu_c, d₀ = Tv₀, both rules valid, L = G⁺_v(x) + G⁻_v(−x), n = d₀ᵀE_v d₀, m = d₀ᵀE_v x; require m > 0 and (L ≤ 0 or L²n < m²). Cost: leaves × 88 corner checks (pow_cert_0.3795: 4.8·10⁵ checks, ≈ 1 CPU-hour in Python Fractions).
+**Checks.** H1: 3/8 < r0 < 2/5, D ≥ (2 − 5r0)/(3r0 − 1). H2: E(s_v) ≻ 0, 11 vertices (exact LDLᵀ). H3: det T ≠ 0. Per leaf, corner c, vertex v: x = Tu_c, d₀ = Tv₀, both rules valid, L = G⁺_v(x) + G⁻_v(−x), n = d₀ᵀE_v d₀, m = d₀ᵀE_v x; require m > 0 and (L ≤ 0 or L²n < m²). Cost: leaves × 88 corner checks (pow_cert_0.3795: 4.8·10⁵ checks, ≈  in Python Fractions).
 
 ## 4. Numerics behind the certificates
 Vertex method for power cells (powvert.py; shared multipliers over the 11 vertices, worst direction after 2,500 samples + 25 refinements), β = ¼: r₀ = 0.3795 → −0.0044, 0.3793 → −0.0016, 0.3791 → +0.0014 (fails); β = 0.27: 0.3793 → −0.00002. The circumball is not needed (identical values with and without). Direct primal check at the F2 vertex (r₀ = 0.3795, β = ¼): cell diameters 0.953/0.979 (crux's adversary: 0.979).
@@ -66,7 +66,7 @@ Notation: five contacts p_a, o = Σλ_a p_a, |p_a − o|² = r, q_ab = |p_a − 
   T4h′(D, [−H₀, H₀]) is certified, K splits. Contains Lemma R (ii).
 - T4h′(D, [h₀, h₁], C) = T4h without "o′ ∈ conv T" and "r ≥ 3/8": s_T ≥ 0, Σ s_T ≤ D, h ∈ [h₀, h₁] ⇒ the cap
   {⟨x − o, n⟩ ≤ C(h)} and the four Voronoi cylinders over H_m have diameter < 1 (n: unit normal with max_K⟨x − o, n⟩ ≤ ½).
-**Certificates (crux's t4vert.c, gcc on AWS; inputs binary64-exact: D, h-endpoints, C; ZT = 1/2, minsig 1/256).**
+**Certificates (crux's t4vert.c, gcc on remote; inputs binary64-exact: D, h-endpoints, C; ZT = 1/2, minsig 1/256).**
 
 | D | h-piece | C | patches | file |
 |---|---|---|---|---|

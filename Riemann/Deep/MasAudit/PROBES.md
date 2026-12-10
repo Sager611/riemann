@@ -1,6 +1,6 @@
 # PROBES — falsification probes on Masullo, *The Music of the Primes*
 
-Code: `code/`; logs: `logs/`. All runs: `bash .scratch/memcap.sh 290 <s> uv run --no-project --with cypari2 python3 …` (PARI 2.17.2), single process, peak memory in each log (≤ 30 MB).
+Code: `code/`; logs: `logs/`. All runs: `python3 …` (PARI 2.17.2), single process, peak memory in each log (≤ [measurement omitted]).
 
 ## P1–P5. Theorem 12.5.1.1 with a wide strip = Weil's explicit formula in Connes' form (constants check)
 `code/p1_explicit.py`, `logs/p1_explicit.log`. Trivial character, φ(g) = f(log|g|), f a C^∞ bump on (0.3, 2.3) (so φ(C_F^1) = 0, support |g| ∈ (1.35, 9.97)). Left side of (12.5.1.1)–(12.5.1.2) with the manuscript's constants ½ (real), 1/2π (complex), log q_v/μ_v(O_v^×) (finite); right side (12.5.1.3) with vol(C_F^1) = 1, dt/t on R_{>0}, all zeros with 0 < γ < 260 (zeros taken from the factors ζ·L(χ_D), resp. ζ·(ζ_F/ζ); PARI's `lfunzeros` on the Dedekind zeta itself misses close pairs: 278 vs 284 for Q(i), 264 vs 272 for Q(√−3)).
@@ -50,6 +50,6 @@ For α = 0 the interior of the strip is empty, so (12.5.1.1) would read local te
 Hardy Z of L(ρ₃) (root number +1, feq to 2⁻⁹⁸): +0.4030 at t = 1.80, −0.4060 at t = 1.83 → a zero on Re s = ½ (certified by sign change); in ζ_{K₁₂} = ζ_{k₃}L(ρ₃)³ it has multiplicity ≥ 3. At α = 0 the spectral side (10.3.2.3) (p. 454) counts it min{N,2} = 2 times at s = 4 and 3 times at s = 6 (both admissible); the asserted geometric side (p. 520: Thm 11.3.2.1 + Thm 12.4.1.1 + pole terms) is the same for both. **Reviewer (independent, 2nd round): D1 CORRECT** — the parameter-uniform gluing (★)+(★★) is false for some admissible s; D3: verdict GAP correct; D2 corrected to "implies GRH" (not "equivalent"). Same contradiction via Weil at s = 4 alone (no on-line zero needed). S₃ analogue (K₆, double zeros; Hardy Z of L(ρ₂): +0.133 at 5.10, −0.121 at 5.13) needs s = 2 vs 4, excluded by Def. 10.4.3.7 (s ≥ 3): hence A₄.
 
 
-## P15. Hidden GRH input through 1/L? (scout + own spot check, music.txt l. 16464–17119, 22417–22746, 38792–39547)
+## P15. Hidden GRH input through 1/L?
 Strong Co-primality (Thm 7.5.0.1, p. 374–378): γ_c^{(k)}(ϕ) = ∂_s^k(Z_S(F_S(ϕ₀), χ|·|^s_{F,S}) L_S(χ, s))|_{s=1−s_c} (l. 22611–22613), s_c a pole of a local factor (Re s_c = 0 for unitary χ), so L_S is evaluated on Re s = 1; non-vanishing "a consequence of the non-vanishing of the Hecke L-function L(χ, s) on the 1-line" (l. 22665). B.7: reciprocal partial Euler products only on Re s = 1; the one contour shift (for −ζ′_F/ζ_F·x^w/w) stays "contained in the classical zero-free region" (l. 39074–39080). §6.1: only local L_v. **No contour crossing unknown zeros; no hidden GRH input found in these ranges** (negative result). Ch. 11.2 not checked.
 

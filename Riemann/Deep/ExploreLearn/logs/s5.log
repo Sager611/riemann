@@ -33,7 +33,7 @@ theta^2 mass by eigenvalue decade:
   (1e-07,1e-06]:    74 modes, theta^2 mass 0.000004
 footprint/resident MB (109.887992, 125.698048)
         2.73 real         1.61 user         0.28 sys
-           125730816  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -49,4 +49,4 @@ footprint/resident MB (109.887992, 125.698048)
                 8573  involuntary context switches
            482357866  instructions retired
            222275975  cycles elapsed
-            29671952  peak memory footprint
+

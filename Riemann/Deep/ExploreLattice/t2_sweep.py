@@ -1,4 +1,4 @@
-# t2_sweep.py (explore48): for lattices L_z scan the critical line from just below the smoothing height 2 pi y;
+# t2_sweep.py (analysis): for lattices L_z scan the critical line from just below the smoothing height 2 pi y;
 # report T1 = first t with |beta| >= 1, and the first off-line zero (deficit of sign changes of F vs zeros of the constant term,
 # then complex Newton on E*). Usage: python3 t2_sweep.py <batch> ; output lines 'RES ...' (also JSON at end).
 import sys, math, time, json

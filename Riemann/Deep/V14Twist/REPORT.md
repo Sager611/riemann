@@ -2,7 +2,7 @@ COUNTEREXAMPLE: Liu's V14 twist loses at every stage of PR 137/141's marked-anch
 
 # V14Twist: import Liu's V14 unit twist into PR 137/141's marked-anchor chain (node N7)
 
-(v14twist, Orca, 20 Nov 2026, 04:13–04:50 UTC.) Sources: Hexagon 2610.00655v3 TeX (curl https://hexagonmath.org/src/2610.00655v3, zip;
+(v14twist, analysis, 20 Nov 2026, 04:13–04:50 UTC.) Sources: Hexagon 2610.00655v3 TeX (curl https://hexagonmath.org/src/2610.00655v3, zip;
 number_field_new_v1-4.tex, 11726 lines, "V l."). Tracker GTimG/QuasiRiemannTracker main, PR 137 = submissions/2026-11-12-marked-anchor-induction
 (145 files of MarkedAnchor/{Inverse,Interface,Anchor,Driver}, High/Algebra.lean, *Twist.lean, read via raw.githubusercontent.com).
 
@@ -51,11 +51,11 @@ Finite zero-pad chain (step 1/4000, k = thr, wb = R; code/v14_checks.py): z(0.75
 z(0.7335) = 3.1302e−3, 3.1016e−3, 3.0461e−3. Break-even family saving γ* = (1 − 2k)/3 ∈ [0, 0.0916]; 0.0494 at the contact crossing (k = 0.425831).
 No certified chain: the twist does not hold at any stage (Statement 3), so item (3) of the brief does not apply. The tracker-submission draft is moot.
 
-## Evidence (logs; all single-threaded under bash .scratch/memcap.sh 290, footprints from /usr/bin/time -l)
-- logs/v14_import.log: the table above, 8 runs (memcap peak 36 MB, max RSS 50 MB, 23 s). logs/v14_gamma.log: γ rows (20 MB, 47 MB, 15 s).
-- logs/v14_checks.log: thr range [0.362614, 0.500000], max_r z_∞ − (7/6 − 3r/2) = −1.5e−9 (at r → 7/9), finite chains, γ* (44 MB, 15 s).
+## Evidence (logs; all single-threaded under bash [local file] 290, footprints from /usr/bin/time -l)
+- logs/v14_import.log: the table above, 8 runs (resource wrapper peak [measurement omitted], max RSS , 23 s). logs/v14_gamma.log: γ rows (, , 15 s).
+- logs/v14_checks.log: thr range [0.362614, 0.500000], max_r z_∞ − (7/6 − 3r/2) = −1.5e−9 (at r → 7/9), finite chains, γ* (, 15 s).
 - logs/v14_exact.log (sympy): the closed form z_∞ = (33r−14)/48 − (35/144)(9r/7)^{4/5}(9r−6)^{1/5} solves r z′ = z − T exactly (residual 0), z(7/9) = 0, and the
-  sign of the margin matches [3(3r−2) < 9r/7] on (0.6671, 0.7780) (60 MB, 8 s).
+  sign of the margin matches [3(3r−2) < 9r/7] on (0.6671, 0.7780) (, 8 s).
 
 ## Checks
 - The pipeline reproduces θ_∞ (untwisted −5e−15; PR 143's root) and CeilAudit2's 0.8733349830 to every printed digit (ca2 mode, same code).
@@ -66,7 +66,7 @@ No certified chain: the twist does not hold at any stage (Statement 3), so item 
   High/Marked/Twist.lean and Restore/Twist.lean (fixed-modulus ray-class twists only).
 
 ## Review
-Reviewer subagent (logs/reviewer.txt; brief with every formula inline: logs/reviewer_brief.txt). A CORRECT for PR 137's existing Cauchy/fibre/per-twist-max
+Reviewer review (logs/reviewer.txt; brief with every formula inline: logs/reviewer_brief.txt). A CORRECT for PR 137's existing Cauchy/fibre/per-twist-max
 argument: "the residual Z^τ gives xHc′ + τ ≤ u′; it also multiplies the diagonal, whose exponent becomes K′ + τ, improving by 3τ". B CORRECT: "strict negativity
 requires τ > 0 and 0 < k < 1/2". C CORRECT "within the stated comparison domain (R > 2/3, T ≥ 0, e ≥ 0, 0 < H ≤ 1)". Overall: CORRECT as a conditional,
 method-specific reduction. "Unavoidable" concerns the existing argument, not a hypothetical joint-twist estimate (our Statement 5). The reviewer did not certify
@@ -92,8 +92,8 @@ the numerical margin; we then proved it exactly (v14_exact).
 5. Correction to CeilAudit2 B1 "Lead": "Gauss cost 4 − ρ with the payment unchanged" counts V14's net origin saving 3s as a radius saving. In PR 137 the
    saved 4τ goes to the radius (worth 2τ) and the count τ comes out of the excess (worth τ/k > 2τ).
 
-## For the orchestrator (suggested NOGO line; not written by us)
-- v14twist (Orca, 20 Nov 2026): V14's unit twist χ_n(a)², put into PR 137/141's selection, loses at every stage. The payment N′+V does not depend on K′,
+## For the review (suggested NOGO line; not written by us)
+- v14twist: V14's unit twist χ_n(a)², put into PR 137/141's selection, loses at every stage. The payment N′+V does not depend on K′,
   so the saved extension 4τ only enlarges the radius (worth 2τ), while the Cauchy count Z^τ over free twisted tuples comes out of the child excess
   (worth τ/k > 2τ, k = thr < 1/2). So Δz = −(τ/3)(1/k − 2) and θ ≥ θ_∞ for every twisted chain. CeilAudit2's 0.8733350 left out the count.
   Exit: a twisted-family bound saving Z^{γτ}, any γ > 0 (float: γ = 0.03 gives 0.8733327).
@@ -104,7 +104,7 @@ saving over the twisted-tuple count.
 ## Files
 Riemann/Deep/V14Twist/: REPORT.md; code/v14_import.py (all modes, ODE + window + return), code/v14_checks.py, code/v14_exact.py, copied code/ca2_b1_twist.py
 (CeilAudit2), code/system.py and code/infimum.py (B2Below); logs/v14_{import,gamma,checks,exact}.{log,err}, logs/reviewer.txt, logs/reviewer_brief.txt.
-Scratch: .scratch/v14twist/STATE.md (downloads deleted).
+Scratch: [local file] (downloads deleted).
 
 ## Notes (written as I go)
 - V14 setup (V l.8907–8980): p = 6κ ∈ [112/25, 9/2], ϱ = 1 − 1/p, α_max = (4p−6)/(p(p+24)), ρ_max = 6(p−6)(2p−3)/(p²−193p+198) ∈ [24/289, 5662/67351].

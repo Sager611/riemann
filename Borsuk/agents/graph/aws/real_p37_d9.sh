@@ -1,1 +1,0 @@
-cd Borsuk/agents/graph && $PY code/p17_real.py 37 1,3,4,7,9,10,11,12,16 9 1800 23 aws/real_p37_d9.json 2> aws/real_p37_d9.err

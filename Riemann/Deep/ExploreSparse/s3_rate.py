@@ -1,8 +1,9 @@
-# explore61 s3: sampling defect of the integer dilations at single non-integer dilations theta = a/b, for every N <= NMAX.
+# analysis s3: sampling defect of the integer dilations at single non-integer dilations theta = a/b, for every N <= NMAX.
 #   pi_N(theta)^2 = dist(rho_theta, V_N)^2 (prefix sums of one Cholesky of G_NMAX: Cholesky is nested in N)
 #   om(theta)^2   = dist(rho_theta, W1)^2  (N-independent floor, closed form; s1_split.w1_perp_gram)
 #   pi_N^2 - om^2 = dist(P_W1 rho_theta, V_N)^2  (in-W1 part; -> 0 under RH since V_inf = W1 <=> RH)
 # usage: uv run --no-project --with numpy --with scipy python3 s3_rate.py NMAX
+from pathlib import Path as _paths_Path
 import sys, os, math, time
 import numpy as np
 from scipy.linalg import cholesky, solve_triangular
@@ -34,7 +35,7 @@ for a, b in TH:
     ex = pi2 / om2 - 1
     out[f'{a}/{b}'] = dict(pi2=pi2, om2=om2, nrm=nrm)
     print(f'{a}/{b}  {om2:.6f} (|rho|^2 {nrm:.4f})  ' + ' '.join(f'{ex[n-1]:.2e}' for n in Ns) + '   [' + ' '.join(f'{ex[n-1]*math.log(n):.3f}' for n in Ns) + ']', flush=True)
-np.savez('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreSparse/logs/s3_rate.npz', d2=d2, **{k.replace('/', '_'): v['pi2'] for k, v in out.items()},
+np.savez((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreSparse/logs/s3_rate.npz'), d2=d2, **{k.replace('/', '_'): v['pi2'] for k, v in out.items()},
          om2=np.array([v['om2'] for v in out.values()]), th=np.array([a / b for a, b in TH]))
 print(f'chi: d_N^2 log N at N =', Ns, ' '.join(f'{d2[n-1]*math.log(n):.4f}' for n in Ns))
 print(f'done {time.time()-t0:.0f}s mem {mem()}')

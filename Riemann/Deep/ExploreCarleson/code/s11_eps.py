@@ -1,4 +1,4 @@
-# explore42: eps_N = ||(1-Q_lam) V chi_1||^2 = int_0^lam |V chi_1|^2, V chi_1 = sum_j b_j (2 pi t)^{2j} (explore38 DERIVATION s2)
+# analysis: eps_N = ||(1-Q_lam) V chi_1||^2 = int_0^lam |V chi_1|^2, V chi_1 = sum_j b_j (2 pi t)^{2j} (analysis DERIVATION s2)
 import math, sys
 import mpmath as mp
 mp.mp.dps = 40

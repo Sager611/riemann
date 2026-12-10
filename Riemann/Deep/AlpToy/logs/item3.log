@@ -14,4 +14,4 @@ Gram PSD tests (normalised, Weyl-certified lambda_min > ||E||_F): 220 matrices (
   k=8 X=1e+06 lmin=2.0155e-02 lmax=9.4961e-02 err=2.2e-10
 X=1e+08: sieve Gz=-109.729763 ; zeros log2pi - r + H_Z = -109.730131 ; diff 0.0004 (tail bound 0.4413)
 X=1e+09: sieve Gz=-403.472697 ; zeros log2pi - r + H_Z = -403.472989 ; diff 0.0003 (tail bound 1.3955)
-memcap: peak 184 MB rc=0
+

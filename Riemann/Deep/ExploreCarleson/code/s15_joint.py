@@ -1,8 +1,9 @@
-# explore42 s15: joint lower bound for the continuous NB distance D(1/N)^2:
-#   D^2 >= || P_{R + span{y_rho}} chi_1 ||^2,  R = P_(0,1) V^{-1} L^2(0,lam) (so W_lam^perp = L^2(1,inf) + R), y_rho = P_(0,1) Y_rho (Burnol/explore38 zero vectors).
-# Pieces: Burnol Gram H, c (explore38 s3 formulas); P_(1,inf) Y_rho = J P_(0,1) C h_rho, h_rho = (1-M')^3 [1_(0,lam) V psi_rho] (exact log-polynomial algebra,
+# analysis s15: joint lower bound for the continuous NB distance D(1/N)^2:
+#   D^2 >= || P_{R + span{y_rho}} chi_1 ||^2,  R = P_(0,1) V^{-1} L^2(0,lam) (so W_lam^perp = L^2(1,inf) + R), y_rho = P_(0,1) Y_rho (Burnol/analysis zero vectors).
+# Pieces: Burnol Gram H, c (analysis s3 formulas); P_(1,inf) Y_rho = J P_(0,1) C h_rho, h_rho = (1-M')^3 [1_(0,lam) V psi_rho] (exact log-polynomial algebra,
 # cosine transform by even moments); R via prolate h-basis on H3 (s14). If completeness holds (W ⊖ C = span of W's kernels at zeros) this equals D^2.
 # usage: uv run --no-project --with numpy --with scipy --with mpmath python3 s15_joint.py K N1,N2,...
+import os as _paths_os
 import sys, math, time, resource
 import numpy as np
 import mpmath as mp
@@ -10,7 +11,7 @@ from scipy.special import sici
 mp.mp.dps = 25
 t0 = time.time()
 K = int(sys.argv[1]); NS = [int(x) for x in sys.argv[2].split(',')]
-OUT = '/Users/adriansager/playground/riemann/.scratch/explore42/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_E1D5BB9236', 'input-e1d5bb9236') + '/')
 EG = 0.57721566490153286061
 C = 2 + EG - math.log(4 * math.pi)
 J = 24
@@ -32,7 +33,7 @@ def tail_diag(L):
     u = np.linspace(0, 60, 60001); t = Ttop * np.exp(u); lg = np.log(t / (2 * np.pi))
     s += float(np.trapezoid(2 * (lg / (2 * np.pi)) / (t * t * (L + lg)) * t, u))
     return s
-def burnol(N):   # explore38 s3_scan.burnol (H_ij = (Y_j, Y_i), c_i = (chi_1, Y_i))
+def burnol(N):   # analysis s3_scan.burnol (H_ij = (Y_j, Y_i), c_i = (chi_1, Y_i))
     lam = 1.0 / N; L = math.log(N)
     S = jj[:, None] + jj[None, :]
     Wjk = (2 * math.pi) ** (2 * S) * lam ** (2 * S + 1) / (2 * S + 1)

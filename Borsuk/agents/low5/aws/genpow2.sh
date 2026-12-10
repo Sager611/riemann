@@ -1,1 +1,0 @@
-cd Borsuk/agents/low5 && bash run_jobs.sh jobs_genpow2.txt aws/genpow2.jsonl 6 genpow2.py

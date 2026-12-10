@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monte Carlo sanity check of the Diaconis-Shahshahani moments used as constraints (explore50).
+"""Monte Carlo sanity check of the Diaconis-Shahshahani moments used as constraints (analysis).
 Haar U(N) by QR of complex Ginibre (phase-corrected); E p_lam conj(p_mu) vs delta_{lam,mu} z_lam for |lam|=|mu| <= N+1."""
 import sys, math, numpy as np
 def parts(n, mx=None):

@@ -1,4 +1,4 @@
-# orchestrator 49: independent numeric test of explore53's per-gap inequality (V) on polynomial bases (exact rationals, then mpmath)
+# review 49: independent numeric test of analysis's per-gap inequality (V) on polynomial bases (exact rationals, then mpmath)
 import json, sys
 from fractions import Fraction as Fr
 import mpmath as mp

@@ -9,13 +9,15 @@ Edges: pairs (incl. contacts) at exact squared distance in [T2, 1]. Not K-colour
 a class containing a pair at distance in [sqrt(T2), 1]: no contacts-only rule (on this body) has margin < sqrt(T2).
 Points: non-contacts rounded to the grid 1e-12 and shrunk toward 0 until exactly inside (exact rational checks).
 Usage: band_cert5.py S.npy T2 OUT FRAME K [KISSAT DRATTRIM]"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, subprocess, numpy as np
 from fractions import Fraction as Fr
 from math import lcm
 from pysat.solvers import Cadical153
 S = np.load(sys.argv[1]); T2 = Fr(sys.argv[2]); out = sys.argv[3]; FRAME = sys.argv[4]; K = int(sys.argv[5])
-KIS = sys.argv[6] if len(sys.argv) > 6 else 'Borsuk/.scratch/tools/kissat/build/kissat'
-DT = sys.argv[7] if len(sys.argv) > 7 else 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = sys.argv[6] if len(sys.argv) > 6 else (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat'))
+DT = sys.argv[7] if len(sys.argv) > 7 else (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 D = S.shape[1]
 def sgn(a, b):
     if b == 0: return (a > 0) - (a < 0)

@@ -19,10 +19,10 @@
 | MinArg.lean | logDeriv conj, FTC per piece, TopOK/LeftOK, right edge, `winding` |
 | MinCount.lean | four-zero count ⇒ `unique_of_cert`, `no_zero_below_of_cert` |
 | MinLib.lean | packaged numeric lemmas (nps_ball, zeta_node, arg_up/lo, leftOK_seg, topOK_seg) |
-| MinCert0–5.lean | generated: 31 nodes, 30 pieces (.scratch/minimality/{genlib,plan,gen,drive}.py) |
+| MinCert0–5.lean | generated: 31 nodes, 30 pieces ([local file]{genlib,plan,gen,drive}.py) |
 | Min.lean | chains + final theorems |
 
 ## Notes
-- Not imported from Riemann.lean (outside edit scope). Orchestrator: add `import Riemann.Deep.FirstZero.Min`.
+- Not imported from Riemann.lean (outside edit scope). review: add `import Riemann.Deep.FirstZero.Min`.
 - Slack: bound 3.37 vs limit 3π ≈ 9.42. Full build of the Min* files ≈ 6 min.
 - Cheap follow-ups: the same count shows the first zero is simple (Σ ord < 4), and T can be pushed past 21 to cover the second zero.

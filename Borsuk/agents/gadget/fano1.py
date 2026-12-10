@@ -7,6 +7,8 @@ Variables: angles of p_i on C_F, all coordinates of E' and C' (free in R^d).
 Pattern: 'E:01/C:02' per p_i (indices into E' (0..d-3) and C' (0..4)).
 Usage: fano1.py d starts seed MARG pat1 pat2 pat3
 """
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, math, itertools
 import numpy as np
 from scipy.optimize import minimize
@@ -100,5 +102,5 @@ else:
     sub = [list(s) for r in range(1, K) for s in itertools.combinations(range(K), r) if set().union(*[set(T[i]) for i in s]) == set(range(NZ))]
     out.update({'feasible': True, 'max |p_i p_j|': round(best[0], 6), 'angles (deg)': [round(math.degrees(a), 3) for a in z[:K]],
                 'contacts': T, 'covering subfamilies': sub, 'max dist': round(float(D.max()), 9)})
-    np.save('/tmp/fano1_best.npy', z)
+    np.save((_paths_os.path.join(_paths_tmp(), 'fano1_best.npy')), z)
 print(json.dumps(out))

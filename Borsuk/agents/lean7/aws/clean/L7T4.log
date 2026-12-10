@@ -1,32 +1,32 @@
-/home/ec2-user/l7lean/clean/mods/L7T4.lean:266:69: warning: This simp argument is unused:
+[local path]:266:69: warning: This simp argument is unused:
   ss0
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [haco, Fin.sum_univ_three, Fin.sum_univ_five, wv, th', ss1, ss2, s30, s31, s32, t41, t42, t43]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-/home/ec2-user/l7lean/clean/mods/L7T4.lean:266:74: warning: This simp argument is unused:
+[local path]:266:74: warning: This simp argument is unused:
   ss1
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [haco, Fin.sum_univ_three, Fin.sum_univ_five, wv, th', ss0, ss2, s30, s31, s32, t41, t42, t43]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-/home/ec2-user/l7lean/clean/mods/L7T4.lean:266:79: warning: This simp argument is unused:
+[local path]:266:79: warning: This simp argument is unused:
   ss2
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [haco, Fin.sum_univ_three, Fin.sum_univ_five, wv, th', ss0, ss1, s30, s31, s32, t41, t42, t43]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-/home/ec2-user/l7lean/clean/mods/L7T4.lean:747:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+[local path]:747:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
 open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-/home/ec2-user/l7lean/clean/mods/L7T4.lean:777:87: warning: This simp argument is unused:
+[local path]:777:87: warning: This simp argument is unused:
   mul_pow
 
 Hint: Omit it from the simp argument list.
@@ -34,7 +34,7 @@ Hint: Omit it from the simp argument list.
     hn, one_pow, mul_one]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-/home/ec2-user/l7lean/clean/mods/L7T4.lean:778:36: warning: This simp argument is unused:
+[local path]:778:36: warning: This simp argument is unused:
   one_pow
 
 Hint: Omit it from the simp argument list.
@@ -42,34 +42,34 @@ Hint: Omit it from the simp argument list.
     sq_abs, hn, mul_one]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-/home/ec2-user/l7lean/clean/mods/L7T4.lean:850:22: warning: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead
+[local path]:850:22: warning: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead
 
 Hint: Replace the deprecated name:
   S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵a̵n̵d̵S̲e̲t̲.̲o̲f̲P̲r̲e̲d̲_̲a̲n̲d̲
-/home/ec2-user/l7lean/clean/mods/L7T4.lean:850:37: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
+[local path]:850:37: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
 
 Hint: Replace the deprecated name:
   S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵f̵o̵r̵a̵l̵l̵S̲e̲t̲.̲o̲f̲P̲r̲e̲d̲_̲f̲o̲r̲a̲l̲l̲
-/home/ec2-user/l7lean/clean/mods/L7T4.lean:858:22: warning: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead
+[local path]:858:22: warning: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead
 
 Hint: Replace the deprecated name:
   S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵a̵n̵d̵S̲e̲t̲.̲o̲f̲P̲r̲e̲d̲_̲a̲n̲d̲
-/home/ec2-user/l7lean/clean/mods/L7T4.lean:858:37: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
+[local path]:858:37: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
 
 Hint: Replace the deprecated name:
   S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵f̵o̵r̵a̵l̵l̵S̲e̲t̲.̲o̲f̲P̲r̲e̲d̲_̲f̲o̲r̲a̲l̲l̲
 'T4Red.T4Cell_of_dirGood' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T4Red.dirGood4_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T4Red.T4Cell_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
-/home/ec2-user/l7lean/clean/mods/L7T4.lean:1321:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+[local path]:1321:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-/home/ec2-user/l7lean/clean/mods/L7T4.lean:1321:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+[local path]:1321:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-/home/ec2-user/l7lean/clean/mods/L7T4.lean:1450:79: warning: This simp argument is unused:
+[local path]:1450:79: warning: This simp argument is unused:
   ← Finset.sum_mul
 
 Hint: Omit it from the simp argument list.
@@ -78,10 +78,10 @@ Hint: Omit it from the simp argument list.
 Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-/home/ec2-user/l7lean/clean/mods/L7T4.lean:1609:86: warning: Unused tactic linter: `ring` does nothing
+[local path]:1609:86: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-/home/ec2-user/l7lean/clean/mods/L7T4.lean:1609:86: warning: this tactic is never executed
+[local path]:1609:86: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
 'T4Chk.cert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

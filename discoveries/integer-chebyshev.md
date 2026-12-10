@@ -14,7 +14,7 @@
 
 **Novelty.** Nothing at or above 0.42223549 found (arXiv 2610.00386 is at v3 with the old bracket), checked 2 Nov 2026.
 
-**Audit.** AUDIT PASSED (intchebaudit, 19 Nov 2026, [IntChebAudit](../Riemann/Deep/IntChebAudit/REPORT.md)): every item holds as written; Theorem thm:cert of arXiv 2610.00386 (v3, still the newest) re-proved by hand (its middle term matters only for B = 1), the certificate rerun, and independent code finds the true min A = V + 1.7·10⁻⁹ and all 206 G_i within 10⁻¹⁶ of the resultant bounds; the certified value is exp(V/M) = 0.42223549904…, so the dependents' '0.4222355' (RECORDS, TREE) was rounded up and now reads 0.4222354990; orchestrator rerun of verify.py identical (PROVED ≥ 0.42223549904149, 20,328 nodes, peak 53 MB).
+**Audit.** AUDIT PASSED (intchebaudit, 19 Nov 2026, [IntChebAudit](../Riemann/Deep/IntChebAudit/REPORT.md)): every item holds as written; Theorem thm:cert of arXiv 2610.00386 (v3, still the newest) re-proved by hand (its middle term matters only for B = 1), the certificate rerun, and independent code finds the true min A = V + 1.7·10⁻⁹ and all 206 G_i within 10⁻¹⁶ of the resultant bounds; the certified value is exp(V/M) = 0.42223549904…, so the dependents' '0.4222355' (RECORDS, TREE) was rounded up and now reads 0.4222354990; review rerun of verify.py identical (PROVED ≥ 0.42223549904149, 20,328 nodes, peak [measurement omitted]).
 
 **RH relevance:** N10 (barrier record): t_Z([0, 1]) > 1/e already shows that integer Chebyshev polynomials cannot prove the prime number theorem (Pritsker's 0.4213 suffices); the record moves the constant, not the barrier.
 

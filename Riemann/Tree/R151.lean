@@ -15,7 +15,7 @@
   sets; "finite additive"); two sweeps timed out. Sun's 1402.6641 and 1211.1588: no failure (tested ranges in NOGO).
 * Reviews: STLemP re-review CORRECT (repair covers every AFE block; thresholds unchanged). AllDisc: GAP in
   Proposition 1° (NOTE l. 104–127: the T-dependence is not linear for σ < 7/8; restrict to σ ≥ 7/8, which is all the
-  theorem uses) and REPORT line 1 must say "positive definite or indefinite". → Orca fix.
+  theorem uses) and REPORT line 1 must say "positive definite or indefinite". → analysis fix.
 -/
 
 namespace Fayed.R151

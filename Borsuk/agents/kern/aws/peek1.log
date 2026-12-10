@@ -25,4 +25,4 @@ KC_P04_13.log
 KC_P04_14.log
 KC_P04_15.log
 KC_P04_16.log
-head: cannot open '/home/ec2-user/l7lean/kern/logs/KC_T4_0.log' for reading: No such file or directory
+head: cannot open '[local path]' for reading: No such file or directory

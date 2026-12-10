@@ -1,13 +1,14 @@
 # nb2fals f0: memory-lean double Vasyunin Gram G_N (V1, same formulas as NB2nd t0) for N <= NMAX, in-place Cholesky,
 # per-N C2(N) = L^2 d_N^2 - C L, kappa(N) = S_N - Sigma_N, J - Sigma_N, R(N) = L^2 I_N - C L - J  (NB2nd derivation.md eqs (1), (5)).
-# usage: uv run --no-project --with numpy --with scipy --with mpmath python3 f0_perN.py NMAX  -> .scratch/nb2fals/perN{NMAX}.npz
+# usage: uv run --no-project --with numpy --with scipy --with mpmath python3 f0_perN.py NMAX  -> [local file]{NMAX}.npz
+import os as _paths_os
 import sys, math, time, resource
 import numpy as np, mpmath as mp
 from scipy.linalg import lapack, solve_triangular
 t0 = time.time()
 NMAX = int(sys.argv[1])
 EG = 0.57721566490153286061; C = 2 + EG - math.log(4 * math.pi); J = 3.5626634565363677
-OUT = '/Users/adriansager/playground/riemann/.scratch/nb2fals/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_BCD22A87FC', 'input-bcd22a87fc') + '/')
 def rss(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20
 # Vasyunin sums V(a,k) (a coprime to k): stored for a <= k//2 only; V(k-a,k) = -V(a,k) exactly (term-by-term sign flip)
 off = np.zeros(NMAX + 2, dtype=np.int64)
@@ -16,7 +17,7 @@ Vf = np.zeros(int(off[NMAX + 1])); BI = np.empty(256 * (NMAX // 2 + 1), dtype=np
 for k in range(3, NMAX + 1):
     h = (k - 1) // 2; m = np.arange(1, h + 1); ct = 1.0 / np.tan(np.pi * m / k)
     a = m[np.gcd(m, k) == 1]
-    for i in range(0, len(a), 256):   # fixed work buffers: macOS malloc caches freed large blocks (rss 230 MB at N = 2560 otherwise)
+    for i in range(0, len(a), 256):   # fixed work buffers:  malloc caches freed large blocks
         aa = a[i:i + 256]; P = BI[:len(aa) * h].reshape(len(aa), h); np.multiply.outer(aa, m, out=P); np.remainder(P, k, out=P)
         Pf = BF[:len(aa) * h].reshape(len(aa), h); np.multiply(P, 2, out=Pf, casting='unsafe'); Pf -= k
         Vf[off[k] + aa] = (Pf @ ct) / k

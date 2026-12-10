@@ -1,5 +1,5 @@
 # Every n > 24 is a prime plus a non-squarefree integer (COROLLARIES; arXiv 2605.02426 Thm main3 without GRH).
-# Run: python3 check.py (numpy only; about 11 s, < 200 MB). Output kept in check_output.txt.
+# Run: python3 check.py (numpy only; about 11 s, < [measurement omitted]). Output kept in check_output.txt.
 import numpy as np, math, time
 t0=time.time()
 N=10**7

@@ -1,6 +1,6 @@
 # DPC 2610.28527 — re-derivations (audit, 12 Nov 2026)
 
-TeX lines refer to v2 `Gaps_for_Dirichlet.tex`. Scripts in this folder: `opcheck.py` (operator calculus), `largegap.py` (large-gap quadratic forms), `cert.py` (Arb certificate; reads the `Jsym` file that `largegap.py 1000 12 5` writes to `.scratch/dpcaudit/`), `models.py` (model tests). Run with `uv run --no-project --with numpy --with scipy --with python-flint --with mpmath python3 <script>`.
+TeX lines refer to v2 `Gaps_for_Dirichlet.tex`. Scripts in this folder: `opcheck.py` (operator calculus), `largegap.py` (large-gap quadratic forms), `cert.py` (Arb certificate; reads the `Jsym` file that `largegap.py 1000 12 5` writes to `[local file]`), `models.py` (model tests). Run with `uv run --no-project --with numpy --with scipy --with python-flint --with mpmath python3 <script>`.
 
 ## D1. Reduction of A (L57, L580–583)
 
@@ -47,7 +47,7 @@ spec S = {2/((2k+1)π): k ∈ ℤ}, eigenvectors e^{i(2k+1)πx}. Hence φ ≤ ½
 - Prop 3: numerator move m/n → mp/n and denominator move m/(np) → m/n contribute equally by m ↔ n symmetry; c_{m/n}c_{mp/n}·p^{−½} = (ℓ^{2Ω(mn)}/mn)·ℓ/p·H(m)H(mp)H(n)²; Mertens; log Y/log T → ½ gives sin(πφu/2). Sum/‖c‖² → −4iℓJ/I, so E[N] → φ − (4ℓ/π)J/I. Correct.
 - Lemma 7: (log p/log n)_p under ℓ^{2Ω(n)}/n is Poisson–Dirichlet(ℓ²); Ewens moment formula E[Σ_distinct ∏x^{a_U}] = θ^{|P|}Γ(θ)∏Γ(a_U)/Γ(θ+Σa) gives L813–820. Implemented via the exponential formula; sanity e = 1 ⇒ all moments 1 (error 1e−300).
 - J_K (L922–931): v = xy, u = x(1−y), Jacobian x; x-integral 1/(ℓ²+r+s+2k+1); y-integral = Beta(ℓ²+r+e·l, 2k+1+e·(k−l)). Re-derived; remainder L934 re-derived.
-- Reproduction (largegap.py, prec 1000 bits, I = A_v ⊗ A_t whitened by Cholesky, J̃ = (L_v⁻¹⊗L_tᵀ)𝕎(L_v⁻ᵀ⊗L_t⁻ᵀ), float64 eigvalsh; 225 s, max RSS 267 MB): max J/I and margin 1−φ+(4ℓ/π)J/I at φ = 3.63846723, ℓ = 39327/20000:
+- Reproduction (largegap.py, prec 1000 bits, I = A_v ⊗ A_t whitened by Cholesky, J̃ = (L_v⁻¹⊗L_tᵀ)𝕎(L_v⁻ᵀ⊗L_t⁻ᵀ), float64 eigvalsh; 225 s, max RSS ): max J/I and margin 1−φ+(4ℓ/π)J/I at φ = 3.63846723, ℓ = 39327/20000:
 
 | r ≤ | \|j\| ≤ | dim | max J/I | margin |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ spec S = {2/((2k+1)π): k ∈ ℤ}, eigenvectors e^{i(2k+1)πx}. Hence φ ≤ ½
 | 12 | 5 | 1638 | 1.053854765588851 | **+2.150864e−9** |
 
   Paper (L953): +2.15088826449e−9. The margin needs the full degree-5 prime-sum space: degree ≤ 4 fails.
-- Certificate (cert.py, Arb, prec 1000, 95 s, max RSS 174 MB): b = top eigenvector mapped back to monomials, rounded to exact dyadics; I(b), J₄₀(b) evaluated from the defining formulas in ball arithmetic; Taylor remainder (L934 with K = 40) rem/I = 5.1e−28. Result: J₄₀/I = 1.0538547655888622856 ± 4e−20, rigorous margin **2.15089187038150e−9 ± 6e−25 > 0**. Σ|b|/√I = 7.4617e17 (paper: Σ|b| < 7.46135 at I ≈ 1e−34): same optimizer, extreme cancellation in the monomial basis.
+- Certificate (cert.py, Arb, prec 1000, 95 s, max RSS ): b = top eigenvector mapped back to monomials, rounded to exact dyadics; I(b), J₄₀(b) evaluated from the defining formulas in ball arithmetic; Taylor remainder (L934 with K = 40) rem/I = 5.1e−28. Result: J₄₀/I = 1.0538547655888622856 ± 4e−20, rigorous margin **2.15089187038150e−9 ± 6e−25 > 0**. Σ|b|/√I = 7.4617e17 (paper: Σ|b| < 7.46135 at I ≈ 1e−34): same optimizer, extreme cancellation in the monomial basis.
 
 ## D10. Model tests
 

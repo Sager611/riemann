@@ -1,6 +1,6 @@
 #!/bin/bash
-# census of Theorem E on the 490 numerical ssd sets in R^4 (agent cex4); run on AWS from ~/riemann
-cd ~/riemann
+# census of Theorem E on the 490 numerical ssd sets in R^4 (agent cex4); run on remote from [local path]
+cd $(git rev-parse --show-toplevel)
 ls Borsuk/agents/cex4/ssd4/*.npy > Borsuk/agents/cex4/aws/ssd_list.txt
 split -n l/10 -d Borsuk/agents/cex4/aws/ssd_list.txt Borsuk/agents/cex4/aws/ssd_chunk_
 for f in Borsuk/agents/cex4/aws/ssd_chunk_*; do

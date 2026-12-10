@@ -1,9 +1,10 @@
 
 # Falsification of both bounds against exact S(T), N(T) - M(T) on [1, 74920] from Odlyzko's first 1e5 zeros.
+import os as _paths_os
 import math, json
 import numpy as np
 import mpmath as mp
-g = np.loadtxt('.scratch/stcaudit/zeros1')
+g = np.loadtxt((_paths_os.environ.get('RIEMANN_PATH_E8556A6F0F', 'input-e8556a6f0f')))
 n = np.arange(1, len(g)+1, dtype=float)
 def theta_as(t):
     return t/2*np.log(t/(2*np.pi)) - t/2 - np.pi/8 + 1/(48*t) + 7/(5760*t**3) + 31/(80640*t**5)

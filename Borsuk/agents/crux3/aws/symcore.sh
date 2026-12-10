@@ -1,1 +1,0 @@
-ls -la Borsuk/.scratch/tools/kissat/build/kissat Borsuk/.scratch/tools/drat-trim/drat-trim > Borsuk/agents/crux3/aws/tools_check.txt 2>&1; GROUP=full $PY Borsuk/agents/crux3/beta5sym.py Borsuk/agents/crux3/out/inst4_reg_third.json 6000 1000 31 1.0,1.01,1.02 14 Borsuk/agents/crux3/aws/symcore_third > Borsuk/agents/crux3/aws/symcore_third.txt 2>&1

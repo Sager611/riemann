@@ -3,12 +3,12 @@ import Riemann.Deep.PNTError.MertensMain
 import Riemann.Deep.QRH.Bridge
 
 /-!
-# ψ(x) = x + O(x^{7/8+ε}) from OpenAI's zero-free half-plane Re s > 7/8
+# ψ(x) = x + O(x^{7/8+ε}) from external's zero-free half-plane Re s > 7/8
 
 Main module of Riemann/Deep/PNTError/. The analytic work is zero-free-region-agnostic
 (Basic.lean: Perron + contour shift; LogDeriv.lean: ζ'/ζ ≪ log t via Borel–Carathéodory;
 General.lean: assembly). This file only feeds in
-`Fayed.QRH.zeta_ne_zero_of_seven_eighths_lt_re` (the ported OpenAI proof, Riemann/Deep/QRH/).
+`Fayed.QRH.zeta_ne_zero_of_seven_eighths_lt_re` (the ported the cited source proof, Riemann/Deep/QRH/).
 -/
 
 open Complex Filter Asymptotics
@@ -16,7 +16,7 @@ open scoped Real
 
 namespace Fayed.PNTError
 
-/-- OpenAI's theorem in this directory's vocabulary: ζ has no zero with Re s > 7/8. -/
+/-- the cited source's theorem in this directory's vocabulary: ζ has no zero with Re s > 7/8.-/
 theorem zeroFree_seven_eighths : ZeroFree (7 / 8) :=
   fun s hs => Fayed.QRH.zeta_ne_zero_of_seven_eighths_lt_re s hs
 

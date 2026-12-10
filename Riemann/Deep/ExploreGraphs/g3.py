@@ -1,4 +1,4 @@
-# explore12 g3: explicit window realisation F_X of zeta's prime side by a directed flower (momentum operator)
+# analysis g3: explicit window realisation F_X of zeta's prime side by a directed flower (momentum operator)
 import numpy as np, math, time, sys, json
 from scipy.special import digamma
 from g1 import primes_upto, vonmangoldt, spectrum, make_test

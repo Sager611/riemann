@@ -1,4 +1,4 @@
-# HOPF.md — the local barrier for ORDERED Lemma-M families, certified (agent cap2, 3 Dec 2026)
+# HOPF.md — the local barrier for ORDERED Lemma-M families, certified (agent a research track, 3 Dec 2026)
 
 Labels: PROVED (paper proof below), CERTIFIED (interval arithmetic, script named), NUMERICAL.
 Review: fresh reviewer 2026-12-03 ≈13:10 UTC (review_hopf_1.md): A–C PASS; D PASS WITH FIXES (printed bounds are decimal

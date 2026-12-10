@@ -1,6 +1,6 @@
 IDEA: under RH, replacing the complex Cauchy–Schwarz step of Conrey–Ghosh–Gonek by the sharp real (2D) second-moment small-ball bound doubles the effective mollifier length, κ* ≥ 1 − (1+2θ)⁻³ → 7/8 instead of 1 − (1+θ)⁻³ → 19/27, provided the holomorphic mean value Σ_γ ζ′(ρ)²M(ρ)² has its ratios-recipe main term (Conjecture H) (node N8)
 
-# explore55 — anti-concentration through moments → N8 (simple zeros, RH branch)
+# analysis — anti-concentration through moments → N8 (simple zeros, RH branch)
 
 ## Transfer
 - Tool (small-ball theory, "anti-concentration through moments"): for a random vector W ∈ ℝ^d with m = EW,
@@ -51,7 +51,7 @@ IDEA: under RH, replacing the complex Cauchy–Schwarz step of Conrey–Ghosh–
   points t₀ = 2π√(n/h) with n/h a square; the errors need cancellation in Σ Λ-weighted sums with phase e(2√(n/h)), h ≤ y²,
   i.e. Bui–Heath-Brown-type generalised Vaughan work. The Landau–Gonek extension with χ (arXiv 2601.18025) is the nearest tool.
 
-## Tests (single-threaded, under memcap 290 MB; incidents in [logs/MEMORY_NOTE.txt](logs/MEMORY_NOTE.txt): one uncapped 436 MB peak (fixed), four runs killed at the cap, one at 297 MiB)
+## Tests (single-threaded, under resource wrapper ; incidents in [logs/MEMORY_NOTE.txt](logs/MEMORY_NOTE.txt): one uncapped  peak (fixed), four runs killed at the cap, one at [measurement omitted])
 Z′(γ) by Riemann–Siegel ([rs.py](rs.py)), validated against mpmath at 8 zeros (rel. err. 2.2·10⁻³ at γ₁, ≤ 1.2·10⁻⁵ beyond zero 1000,
 [logs/rs_validate.log](logs/rs_validate.log)); at 10¹² phases reduced mod 2π in mpmath, |Z(γ)| ≤ 7.5·10⁻⁷ at all 10⁴ zeros ([moll_hi.py](moll_hi.py)).
 Odlyzko's tables (zeros1, zeros6 tail, zeros3 near 10¹²). P = x unless stated; u, A, B in units L² (B rotated so EY > 0; |Im B| ≤ 0.006 where recorded).
@@ -91,7 +91,7 @@ adding the conjugate features moves the captured fraction of J₋₁ only 0.5719
 pseudo-moment (ζ′(ρ)·mollifier), as the recipe predicts.
 
 ## Adversarial test (Davenport–Heilbronn, [dh_test.py](dh_test.py), [logs/dh_test.log](logs/dh_test.log))
-DH (κ = 0.2840…, explore23's dhlib), 501 on-line zeros in [5, 640] (|Z_DH(γ)| ≤ 1.1·10⁻¹²), f′(ρ) = −i e^{−iϑ}Z′_DH, mollifier = truncated
+DH (κ = 0.2840…, analysis's dhlib), 501 on-line zeros in [5, 640] (|Z_DH(γ)| ≤ 1.1·10⁻¹²), f′(ρ) = −i e^{−iϑ}Z′_DH, mollifier = truncated
 Dirichlet inverse of DH's coefficients; ζ at the same height (370 zeros, L = 4.62):
 - θ = ¼: DH CGG 0.7216 → 2D 0.8688, B − u² = −0.0720; ζ 0.7117 → 0.8960, −0.0719. θ = ½: DH 0.8424 → 0.9392, −0.0612; ζ 0.8687 → 0.9641, −0.0505.
 - With ζ's Möbius mollifier DH degrades (θ = ½: 0.4161 → 0.5935, Var 1.13 vs 0.10).
@@ -121,7 +121,7 @@ B − u² = −0.069 / −0.049 (already negative, far from −1/12 at this L). 
   7/8 = 0.875 conditional on RH + H, and > 19/27 from H at any θ_H > ¼. It is a reduction (new tool + one open mean value), not a theorem.
 
 ## Novelty (adversarial)
-- arXiv API ([.scratch/axq.py]): "simple zeros"+mollifier / +"19/27" / +"real part" / +"Riemann hypothesis"; "discrete mean value";
+- arXiv API ([[local file]]): "simple zeros"+mollifier / +"19/27" / +"real part" / +"Riemann hypothesis"; "discrete mean value";
   "Conrey, Ghosh and Gonek"; "negative moment"+derivative; "proportion of simple zeros"; pseudo-variance+zeta. Hits read: BHB 1302.5018
   (TeX: complex Cauchy only, no real part), Milinovich–Ng 1106.1160 (TeX), 0706.1763, 2311.13554 (Σζ(ρ+α)X(ρ)Y(1−ρ), one ζ),
   2106.03005 and 2305.14253 (Σζ^{(n)}(ρ), Shanks), 2509.07788/07792 (unmollified holomorphic products at zeros, conjectural),
@@ -137,16 +137,16 @@ B − u² = −0.069 / −0.049 (already negative, far from −1/12 at this L). 
 - The gain is generic to real Z-functions (DH, CUE), so it is an N8 tool with no RH content of its own.
 - Scope: every CGG-type simple-zero argument for an L-function with a functional equation inherits the gain under GRH, since
   L′(ρ)² = −ε χ_L(ρ)|L′(ρ)|² at critical zeros (Dirichlet, Dedekind (2310.07360), GL(2) families): same Lemma, same holomorphic input.
-- Next brief (Orca, worker): prove H for θ < θ_H inside Bui–Heath-Brown's framework (contour, Gonek-type lemma for χ², generalised
+- Next brief: prove H for θ < θ_H inside Bui–Heath-Brown's framework (contour, Gonek-type lemma for χ², generalised
   Vaughan), first rigorously for small θ, then push θ_H past ¼; falsify on the way at the 10¹² window (θ ∈ (¼, ½), P(1) ≠ 1, two-polynomial cross terms B₁₂ = u₁u₂ − 1/12).
 
 ## Suggested NOGO line
-- explore55 (Orca, exploration: anti-concentration through moments — the sharp real second-moment small-ball bound P(W ≠ 0) ≥ mᵀ(EWWᵀ)⁻¹m, i.e. widely-linear Paley–Zygmund → N8) IDEA: Conrey–Ghosh–Gonek / Bui–Heath-Brown's complex Cauchy–Schwarz ignores that Y = ζ′(ρ)B(ρ) is improper (ζ′(ρ)² = −χ(ρ)|ζ′(ρ)|² under RH); the real test doubles the effective mollifier length, κ* ≥ 1 − (1+2θ)⁻³ → 7/8 instead of 1 − (1+θ)⁻³ → 19/27, under RH plus Conjecture H: Σ_γ ζ′(ρ)²B(ρ)² ~ (TL³/2π)(u² − 1/12) (ratios recipe; CUE model 0.8751 vs 7/8; ζ zeros: pseudo-variance −0.0839/−0.0831 at 10¹² vs −1/12); exact ceiling over real-part tests of the family (with Im parts it also needs Im Σ_γ Y_P·conj(Y_Q) = o(TL³): unproved, data ≤ 1.2·10⁻⁴); H at any θ > ¼ beats 19/27; generic to real Z-functions (DH −0.072), so no RH content; Milinovich–Ng's J₋₁ gains ≤ 0.007; H unproved [ExploreAnti](Riemann/Deep/ExploreAnti/REPORT.md)
+- analysis (analysis, exploration: anti-concentration through moments — the sharp real second-moment small-ball bound P(W ≠ 0) ≥ mᵀ(EWWᵀ)⁻¹m, i.e. widely-linear Paley–Zygmund → N8) IDEA: Conrey–Ghosh–Gonek / Bui–Heath-Brown's complex Cauchy–Schwarz ignores that Y = ζ′(ρ)B(ρ) is improper (ζ′(ρ)² = −χ(ρ)|ζ′(ρ)|² under RH); the real test doubles the effective mollifier length, κ* ≥ 1 − (1+2θ)⁻³ → 7/8 instead of 1 − (1+θ)⁻³ → 19/27, under RH plus Conjecture H: Σ_γ ζ′(ρ)²B(ρ)² ~ (TL³/2π)(u² − 1/12) (ratios recipe; CUE model 0.8751 vs 7/8; ζ zeros: pseudo-variance −0.0839/−0.0831 at 10¹² vs −1/12); exact ceiling over real-part tests of the family (with Im parts it also needs Im Σ_γ Y_P·conj(Y_Q) = o(TL³): unproved, data ≤ 1.2·10⁻⁴); H at any θ > ¼ beats 19/27; generic to real Z-functions (DH −0.072), so no RH content; Milinovich–Ng's J₋₁ gains ≤ 0.007; H unproved [ExploreAnti](Riemann/Deep/ExploreAnti/REPORT.md)
 
 ## Files
 [rs.py](rs.py) (Riemann–Siegel Z′), [moll.py](moll.py), [moll_hi.py](moll_hi.py) (10¹² window), [fit.py](fit.py), [unmoll.py](unmoll.py),
 [falsH.py](falsH.py), [cue.py](cue.py), [mncontrol.py](mncontrol.py), [dh_test.py](dh_test.py) (uses ExploreConcentration/code/dhlib.py),
-[exact.py](exact.py) (sympy), [NOTES.md](NOTES.md) (working notes), [logs/](logs/) (all outputs, memcap peaks, [MEMORY_NOTE.txt](logs/MEMORY_NOTE.txt)).
+[exact.py](exact.py) (sympy), [NOTES.md](NOTES.md) (working notes), [logs/](logs/) (all outputs, resource wrapper peaks, [MEMORY_NOTE.txt](logs/MEMORY_NOTE.txt)).
 Data: Odlyzko's zeros1, zeros6 (tail), zeros3 (deleted from .scratch after the runs; re-download from www-users.cse.umn.edu/~odlyzko/zeta_tables).
 
 RH relevance: N8 (RH-conditional proportion of simple zeros); the mechanism holds for DH and CUE, so it does not bear on RH itself.

@@ -1,1 +1,0 @@
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; cat Borsuk/agents/dr5/tchk_tasks_rev.txt | sed "s#\$PY#$PY#g" | xargs -P 8 -I{} bash -c "{}"; echo ALLDONE

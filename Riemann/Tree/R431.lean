@@ -1,7 +1,7 @@
 /-!
 # Round 431 — node N2 (de Bruijn–Newman), round 11, falsification of claims: Polson–Sokolov's 'Computing the Riemann Hypothesis' (Zenodo 24086101/2, v2.2.0, 10 Nov 2026) restates RH as GGC (Thorin-measure) positivity of 1/G, Prop. 2.1.1 with both directions proved: the known Laguerre–Pólya/Bondesson criterion of arXiv 1804.10043; its computations claim no record (Λ ≤ 0.2 and 0.22 repeated, fits heuristic); a moved zero pair gives complex Thorin atoms; Zenodo 24053448 reproves Λ ≥ 0; Polymath15 states its method's limit; records stand; impedance tomography, state estimation and weaving transfer no tool
 
-* Node: N2 de Bruijn–Newman (eleventh round; R398 before). Round type: falsify new claims (AGENTS.md, 11 Nov).
+* Node: N2 de Bruijn–Newman (eleventh round; R398 before). Round type: falsify new claims ([local file], 11 Nov).
 * Polson–Sokolov, Computing the Riemann Hypothesis I (Zenodo 24086101, v2.2.0, 10 Nov 2026): Proposition 2.1.1 (printed p.18):
   1/G is a generalized gamma convolution (positive Thorin measure) iff RH, both directions proved (pole/Stieltjes argument and a
   gamma-product converse): KNOWN, the Laguerre–Pólya/Bondesson GGC criterion already in arXiv 1804.10043 (Thm 1, Thm 4.2).

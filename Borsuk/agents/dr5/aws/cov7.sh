@@ -1,1 +1,0 @@
-mkdir -p Borsuk/agents/dr5/aws/cov7 && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1; cat Borsuk/agents/dr5/cov7_tasks.txt | sed "s#\$PY#$PY#" | xargs -P 20 -I{} bash -c "{}"; echo ALLDONE

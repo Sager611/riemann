@@ -1,10 +1,10 @@
-# explore47: Bérard–Ehrenfest (CCM 1503.00955) bound for S(t) tested on Odlyzko's zeros.
+# analysis: Bérard–Ehrenfest (CCM 1503.00955) bound for S(t) tested on Odlyzko's zeros.
 # Usage: python3 bt.py validate | window <name>
 import sys, os, math, time
 import numpy as np
 import mpmath as mp
 D = os.path.dirname(os.path.abspath(__file__))
-Z = os.path.join(D, 'zeros')  # Odlyzko files live in .scratch/explore47 (symlinked as zeros/)
+Z = os.path.join(D, 'zeros')  # Odlyzko files live in [local file] (symlinked as zeros/)
 
 def sieve(N):
     s = np.ones(N + 1, dtype=bool); s[:2] = False

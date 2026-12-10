@@ -1,5 +1,5 @@
-# lam_gap.py — ceilaudit10 T1: R(lam) = m1^2/(m0 m2) vs 2nu(lam) for zeta on dense grids in the gaps of explore63's C1.
-# m_n(lam) = int_0^inf omega(e^{2u}) e^{u/2} cosh(u)^(-2lam) tanh(u)^(2n) du  (explore63 mp_lambda.py convention; Newton k=1 needs R >= 2nu N/(N-1)).
+# lam_gap.py — ceilaudit10 T1: R(lam) = m1^2/(m0 m2) vs 2nu(lam) for zeta on dense grids in the gaps of analysis's C1.
+# m_n(lam) = int_0^inf omega(e^{2u}) e^{u/2} cosh(u)^(-2lam) tanh(u)^(2n) du  (analysis mp_lambda.py convention; Newton k=1 needs R >= 2nu N/(N-1)).
 import sys, mpmath as mp
 sys.path.insert(0, 'Riemann/Deep/ExplorePositivity')
 from mp_core import omega

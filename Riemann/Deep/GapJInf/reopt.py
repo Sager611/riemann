@@ -1,6 +1,6 @@
 """gapjinf: amplifier step of the joint loop: for a saved form (logs/form_*.json, a normalised a1 = 1), the best amplifier is the
 top eigenvector of (C0, sum_{j>=1} a_j C_2j(v)) (h = -a0 * lambda_max), v optimised by a 1-D search; writes an amp.json in
-explore53's convention (A = R^{-1} y * norm, A_0 = 1) so that ampmom.load can read it.
+analysis's convention (A = R^{-1} y * norm, A_0 = 1) so that ampmom.load can read it.
 usage: reopt.py forms.npz form.json out_amp.json"""
 import sys, json
 from math import comb

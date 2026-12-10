@@ -1,4 +1,4 @@
-// slt.c (explore28): Chekmachev's Woodbury/Cholesky step as an N-body problem.
+// slt.c (analysis): Chekmachev's Woodbury/Cholesky step as an N-body problem.
 // J''(nu) = G + diag(delta(nu)), G_ab = (u_a w_b - w_a u_b)/(y_a - y_b) for a != b: the P0^{-1}-Gram of all columns is a
 // Cauchy-like ("particle") matrix with points y_a and two charges (u_a, w_a); it is never stored.
 // Inertia(J'') = (nU, nB)  <=>  Id - W - nu Id > 0  (Haynsworth; delta_B scaled by 1 - nu).

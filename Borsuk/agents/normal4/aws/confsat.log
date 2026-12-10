@@ -1,4 +1,4 @@
-kissat=/home/ec2-user/riemann/Borsuk/.scratch/tools/kissat/build/kissat
+kissat=[local path]
 Borsuk_n4_a21_W.npy
 Borsuk_n4_a22_W.npy
 Borsuk_n4_a23_W.npy

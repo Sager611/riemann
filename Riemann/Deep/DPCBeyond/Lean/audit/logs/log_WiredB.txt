@@ -3,7 +3,7 @@
 'DPCBLean.theoremUB_wired' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DPCBLean.D_pos_seven_elevenths_wired' depends on axioms: [propext, Classical.choice, Quot.sound]
        42.07 real         4.03 user         6.90 sys
-          1462059008  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -19,5 +19,5 @@
               134338  involuntary context switches
          20894268881  instructions retired
          19310001997  cycles elapsed
-           275227608  peak memory footprint
-memcap: peak 240 MB rc=0
+
+

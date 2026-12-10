@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""explore36 / lecam_multi: Assouad-type test.  In a block of B consecutive zeta ordinates, merge K disjoint consecutive
+"""analysis / lecam_multi: Assouad-type test.  In a block of B consecutive zeta ordinates, merge K disjoint consecutive
 pairs (every m-th pair) into off-line pairs 1/2 +- delta + i gbar_j and move all other ordinates of the block (real moves,
 |move| <= CAP_SP mean spacings) to minimise the Hilbert-Schmidt Le Cam distance on [-L, L]; report the relative
 operator-norm distance of the Weil-window forms.  usage: lecam_multi.py <set> <B> <K-list> <fracs> [delta|rel]"""

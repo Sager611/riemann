@@ -1,4 +1,4 @@
-cert source: .scratch/pbpaudit/hp141/cert.py  B = B = arb('0.87334585610671858')  # hp141: PR 141 theta141 rou
+cert source: [local file]  B = B = arb('0.87334585610671858')  # hp141: PR 141 theta141 rou
 KLN row 0.60: admissible=True  A_mine=2.17604 (table 2.1770)  B_mine=5.66258 (table 5.663)  reproduces=True
 KLN row 0.65: admissible=True  A_mine=2.96258 (table 2.9630)  B_mine=5.24835 (table 5.249)  reproduces=True
 KLN row 0.70: admissible=True  A_mine=3.98228 (table 3.9830)  B_mine=4.82384 (table 4.824)  reproduces=True

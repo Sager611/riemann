@@ -40,7 +40,7 @@ for A in [5, 64, 80, 81, 96]:
 print()
 print("== Varju-Xu Cor 1.3 range f(d) >= 2^{a pi(d)}: a = 1/(1-T) for a half-plane Re s > T for Dirichlet L-functions")
 for name, T in [("RH (VX's range, a = 2)", 0.5), ("Cureton-Thorner 31/32 (via quadratic fields)", 31 / 32),
-                ("7/8 (OpenAI zeta; Hu Hecke, unrefereed)", 7 / 8), ("Bebel Lean T* = B_2 + 2.2e-254", 0.87338196661320752)]:
+                ('7/8 (external zeta; Hu Hecke, unrefereed)', 7 / 8), ("Bebel Lean T* = B_2 + 2.2e-254", 0.87338196661320752)]:
     print("%-48s T = %.17f  a = %.6f" % (name, T, 1 / (1 - T)))
 print()
 print("== BGS 2502.17218 exponential step: x = e^{c'n}; need eps < c' delta / 2 (delta = strip width)")

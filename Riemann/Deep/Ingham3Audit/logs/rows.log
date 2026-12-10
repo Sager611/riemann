@@ -57,4 +57,4 @@ delta = 1 : 144 sigma-cells; last cell ends at B: True
   row 0.86 on [0.860000, 0.87000000]: s_min = 0.5138747414, min (s - s_min) = 0.3461, d = 0.3350, c1 > 0: True, q1 > 0: True, B_P(B) = 3.4012
   row 0.87 on [0.870000, 0.87338197]: s_min = 0.5138747414, min (s - s_min) = 0.3561, d = 0.3350, c1 > 0: True, q1 > 0: True, B_P(B) = 3.4012
 all rows: q1 > 0 and B_P(B) > 0 (so B_P > 0 and decreasing on [0.515, B])
-memcap: peak 0 MB rc=0
+

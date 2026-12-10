@@ -1,10 +1,10 @@
-# t2_chowla_fft.py — explore6 T2: where in the shift range h does the size of M(X) live?
+# t2_chowla_fft.py — analysis T2: where in the shift range h does the size of M(X) live?
 # mu(n), n <= X = 2^22; C(h) = sum_{n<=X-h} mu(n) mu(n+h) by FFT; identities
 #   M(X)^2 = C(0) + 2 sum_{h>=1} C(h)        and   sum_{x<=X} M(x)^2 = D(0) + 2 sum_{h>=1} D(h),
 #   D(h) = sum_n mu(n) mu(n+h) (X+1-n-h);  short-interval variance V(H) vs Good-Churchhouse 6H/pi^2;
 #   log-average of M(x)^2/x vs 6/pi^2 and vs Ng's constant 2 sum_rho 1/|rho zeta'(rho)|^2 (300 zeros, mpmath).
 # Same statistics for a random-sign control on the squarefrees.
-# Run: OMP_NUM_THREADS=1 perl -e 'alarm 1800; exec @ARGV' uv run --no-project --with numpy --with mpmath python3 t2_chowla_fft.py
+# Run:  perl -e 'alarm 1800; exec @ARGV' uv run --no-project --with numpy --with mpmath python3 t2_chowla_fft.py
 import numpy as np, math, time, sys
 t0 = time.time()
 LOGX = int(sys.argv[1]) if len(sys.argv) > 1 else 22

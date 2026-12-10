@@ -3,6 +3,7 @@
 L ∩ B(0, sqrt s) (tabu, checked); (2) on failure, lens CEGAR for each point-group representative y of the origin's
 s-neighbours (nonobtuse_cegar latlens pool, 0 and y forced).  Groups used (all fix 0 and preserve L): signed
 permutations (Z^n, D^n), coordinate permutations and -1 (A4 in Z^5, E8 scaled by 2).  Usage: d2_auto.py LAT SMIN SMAX OUT"""
+import os as _paths_os
 import sys, json, itertools, subprocess, numpy as np
 sys.path.insert(0, 'Borsuk/code')
 from tabu import colour_tabu
@@ -43,7 +44,7 @@ for s in range(SMIN, SMAX + 1):
     res_all = []
     for y in reps:
         pool = 'latlens:%s:%d:%s' % (lat, s, ','.join(map(str, y)))
-        r = subprocess.run(['bash', '.scratch/memcap.sh', '260', '20000', 'uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python', 'Borsuk/code/nonobtuse_cegar.py', pool, str(K), '4000', '1', '0'], capture_output=True, text=True, timeout=40000)
+        r = subprocess.run(['bash', (_paths_os.environ.get('RIEMANN_PATH_800FC4CD4A', 'input-800fc4cd4a.sh')), '260', '20000', 'uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python', 'Borsuk/code/nonobtuse_cegar.py', pool, str(K), '4000', '1', '0'], capture_output=True, text=True, timeout=40000)
         lines = [json.loads(l) for l in r.stdout.split('\n') if l.startswith('{')]
         res = next((l for l in lines if 'result' in l), {'result': 'ERR', 'err': r.stderr[-200:]}); res_all.append(res['result'])
         if res['result'] == 'FOUND': log({'lat': lat, 'thr': s, 'y': list(y), 'FOUND': True}); break

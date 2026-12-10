@@ -8,7 +8,7 @@
 [    8.8s] V2 n=640: d^2 in [0.007023264380134277 +/- 3.28e-19] (width 6.1e-25); d^2 log n = [0.04538059929 +/- 3.65e-12]; minus C = [-0.00081082 +/- 1.36e-9]; double 0.007023264380; sum|c| 142
 [    8.8s] done
        10.62 real         7.42 user         0.43 sys
-           105660416  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -24,5 +24,5 @@
                15885  involuntary context switches
            452796368  instructions retired
            224512534  cycles elapsed
-            26903080  peak memory footprint
-memcap: peak 25 MB rc=0
+
+

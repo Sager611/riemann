@@ -1,7 +1,7 @@
 DISCOVERY: Over every field 𝕜 of characteristic 0, for every finite connected graph G (≥ 2 vertices), A(G) ≅ A_RW(G) iff G is regular, or G is bipartite biregular with part degrees d₁, d₂ such that d₁/d₂ is a cube in 𝕜. So the open problem of arXiv 2610.22248 holds over R and C (in characteristic 0 exactly over the fields with cube roots of all primes) and fails over Q (P₃, K_{1,3}, K_{2,3}, …). The 2021 CRR conjecture holds over R; over C its isomorphism part holds but its "moreover" clause fails for every singular G that is neither regular nor biregular (e.g. the diamond). Novelty: adversarial check found nothing (NOVELTY.md).
 
 # EvoAlg report (2026-10-22)
-Proofs: [NOTE.md](NOTE.md). Checks: [verify.py](verify.py) (25 s; `--full` 6–8 min; all pass, < 150 MB). Brief: `.scratch/orca/evoalg-brief.md`. Paper proofs, not refereed, no Lean.
+Proofs: [NOTE.md](NOTE.md). Checks: [verify.py](verify.py) (25 s; `--full` 6–8 min; all pass, < [measurement omitted]). Brief: `[local file]`. Paper proofs, not refereed, no Lean.
 
 ## Results (complete proofs in NOTE §2–7)
 - **Theorem N (task 1).** In a non-degenerate evolution algebra over any field, the natural bases are exactly the unions of b_T-orthogonal bases of the blocks E_T (classes of proportional squares, which are the twin classes for A(G) and A_RW(G)). Key input: BCS22 Theorem 2.4(i) "⇒" (Publ. Mat. 2022, arXiv 2006.14460), quoted exactly and reproved in one line.
@@ -36,5 +36,5 @@ Proofs: [NOTE.md](NOTE.md). Checks: [verify.py](verify.py) (25 s; `--full` 6–8
 > `verify.py`: exit 0; all checks passed.
 > Significance: establishes the stated characteristic-zero classification, including singular graphs; independent novelty remains unverified.
 > `REPORT.md:1`: over C, only the isomorphism part of CRR’s conjecture holds—not its “moreover” clause; “DISCOVERY” asserts unverified priority.
-> TODO @scout: authenticate the BCS22 quotation against the original; the permitted NOTE/REPORT-only review cannot establish quotation fidelity.
+> TODO @review: authenticate the BCS22 quotation against the original; the permitted NOTE/REPORT-only review cannot establish quotation fidelity.
 - Fixed: line 1 (CRR's "moreover" clause over C; priority pending the novelty check). The BCS22 quotation is checked separately; Theorem N's own argument proves the implication used.

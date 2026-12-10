@@ -1,6 +1,6 @@
 # MoriRate — derivation of the lost-sample law (heuristic, first-order LP sensitivity of Mori's Theorem 4)
 
-Setting (Mori 24116425 v4, Lemma 2.1; explore19 wmat.py has the same normalisation). Window [λ⁻¹, λ], a = log λ, μ = λ², s = log μ.
+Setting (Mori 24116425 v4, Lemma 2.1; analysis wmat.py has the same normalisation). Window [λ⁻¹, λ], a = log λ, μ = λ², s = log μ.
 Under RH, for real u ∈ C_c^∞(−a, a): W(u) = Σ_ρ m_ρ |û(γ_ρ)|², û of exponential type a. So λ_min is the lower sampling
 constant (times s) of the zero ordinates (both signs, with multiplicity) for PW_a, normalised by ‖u‖₂².
 
@@ -96,7 +96,7 @@ half: needs u with Q′(u) ≤ e^{−4g₂ + o(1)}λ_min(Z)‖u‖² for all lar
 sits at y ≈ 2.5–3, so deleting a central zero changes its Rayleigh quotient by a negligible amount), and no zero-adaptive test vector
 with controlled Rayleigh quotient is known. Sufficient (not equivalent) target for the upper half via Lemma A(b), (d): the scale-free extremal value 1 − θ(γ₀) ≥ e^{−4g₂ − o(1)}.
 
-Review of (ii′) (reviewer subagent, argument pasted inline): Lemma A GAP, fixed above ((c): λ′ = λ when the secular equation has no root
+Review of (ii′): Lemma A GAP, fixed above ((c): λ′ = λ when the secular equation has no root
 below λ). Lemma B: lower bound and no-constant balayage identity CORRECT; repairable gaps fixed above (zero-mass tip correction, slack
 0.55 for b = log 2, location-dependent constants, O(g₂/s) from 2R_ϑ). Proposition C: CORRECT as a technique (implementation details:
 Arb balls throughout, zero ball radius 10⁻⁵⁶ (μ = 5), 10⁻¹⁰⁴ (μ = 10), ChekAudit's Lemma 5.5 Cholesky check). Significance: ROUTINE as

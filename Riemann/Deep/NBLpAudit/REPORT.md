@@ -1,6 +1,6 @@
 AUDIT PASSED — every step of PROOF.md §3–§7 (Lemmas T, M, PW, Γ, H, A, P, Theorem B, Theorem A (i)⟹(ii)) has a complete proof in FULLPROOF.md and none fails; the endpoint criterion is true, but it is new only at the single exponent p = 1/Θ.
 
-Object: discovery `nyman-beurling-lp` (Riemann/Deep/NBLp/PROOF.md). Referee: Orca agent `nblpaudit`, 12 Nov 2026,
+Object: discovery `nyman-beurling-lp` (Riemann/Deep/NBLp/PROOF.md). Referee: Study`, 12 Nov 2026,
 3 h budget. No Lean. Line-by-line proofs: [FULLPROOF.md](FULLPROOF.md) (§A–§F proofs, §G findings, §H numerics,
 §I sources, §J significance).
 
@@ -37,7 +37,7 @@ Ch. 12; B–C and three circles: as used ✓. One citation slip: Binet's formula
 `Γ(ν/μ)/(μz^{ν/μ}) = ∫exp(−zt^μ)t^{ν−1}dt`); the formula is correct (DLMF §5.9(ii), Whittaker–Watson §12.31).
 [C9] and the 0.87338… half-plane: Lean-checked elsewhere (QRH port, hpaudit 11 Nov; TREE.md N7).
 
-## (3) Numerical falsification (FULLPROOF §H; peaks ≤ 25 MB, one process at a time)
+## (3) Numerical falsification (FULLPROOF §H; peaks ≤ [measurement omitted], one process at a time)
 
 * A4 identity `J = 2π[R(2σ')/(2σ') − 1/((2σ'−1)ζ(1+ε))]`: quadrature vs formula agree to `2.6e−9, 2.1e−9, 9.2e−10`
   at `(p,ε) = (1.3,0.2), (1.1,0.1), (8/7,0.05)`. A coarse first run showed `1.3e−6`; it was the pole `s = 1` at

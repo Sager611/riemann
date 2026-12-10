@@ -1,5 +1,6 @@
+from pathlib import Path as _paths_Path
 import json,re,os,difflib
-ROOT='/Users/adriansager/playground/riemann'
+ROOT=(str(_paths_Path(__file__).resolve().parents[4]))
 man=json.load(open(ROOT+'/.scratch/oaisext/fork_manifest.json'))
 def p(m): return os.path.join(ROOT,*m.split('.'))+'.lean'
 bad=[]; changed_lines=0; files_changed=0; out=[]

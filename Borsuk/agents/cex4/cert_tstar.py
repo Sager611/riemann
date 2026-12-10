@@ -7,6 +7,8 @@ Exact checks (integers; a + b sqrt3 signs): |x|^2 <= 1/3 for all points, |x - y|
 graph G_T of pairs with |x - y|^2 >= T2 (T2 = rational just below the float critical value) is NOT 5-colourable, by an
 exhaustive backtracking search (independent of SAT) and, if kissat/drat-trim exist, by a DRAT proof.
 Usage: cert_tstar.py X.npy OUT.json [T2]"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, subprocess, os, numpy as np
 from fractions import Fraction as F
 X = np.load(sys.argv[1]); OUT = sys.argv[2]; n = len(X)
@@ -75,7 +77,7 @@ for (i, j), (a, b) in D2.items():
 nc = (not colourable(A)) if n <= 22 else 'skipped (N > 22)'
 res = {'N': n, 'admissible_exact': bool(ok), 'T2': str(T2), 'T': float(T2) ** 0.5, 'edges': len(E), 'not_5_colourable_backtrack': nc}
 # DRAT
-KS = 'Borsuk/.scratch/tools/kissat/build/kissat'; DT = 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KS = (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')); DT = (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 if os.path.exists(KS) and os.path.exists(DT):
     var = lambda v, c: v * 5 + c + 1; cl = [[var(v, c) for c in range(5)] for v in range(n)]
     cl += [[-var(u, c), -var(v, c)] for (u, v) in E for c in range(5)]

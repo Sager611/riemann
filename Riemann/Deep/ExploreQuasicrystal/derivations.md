@@ -1,4 +1,4 @@
-# explore5 derivations (Fourier quasicrystals / Lee–Yang → RH tree)
+# analysis derivations (Fourier quasicrystals / Lee–Yang → RH tree)
 
 Notation: LY polynomial = P ∈ C[z_1..z_n], P ≠ 0 on D^n and on (C∖D̄)^n. ℓ ∈ R^n_{>0}, Q-independent. f(x) = P(e^{iℓ_1x}, …, e^{iℓ_nx}). μ_P = Σ_{f(x)=0} δ_x (real-rooted by LY: Im x > 0 ⇒ z ∈ D^n, Im x < 0 ⇒ z ∈ (C∖D̄)^n).
 

@@ -299,4 +299,4 @@ step 1485: n=302 B=1 P_good(train)=0.4780  169s
 step 1490: n=302 B=1 P_good(train)=0.4780  170s
 step 1495: n=304 B=1 P_good(train)=0.4770  171s
 final n=305 P_good train 0.4765 fresh 0.5718; admissible True
-memcap: peak 193 MB, rc 0, 177 s
+

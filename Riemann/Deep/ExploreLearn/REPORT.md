@@ -1,8 +1,8 @@
 NO IDEA: a learning-curve formula is a function of the feature pool and the size n only, but Báez-Duarte's integers and random subsets of the same size and density differ 5–15× (d² ≈ 0.1, stalled); the formula fails at N = 2 (2.2×), and its continuum limit, Burnol's D(1/N), misses an N-independent second-order head constant ≈ 0.06 (node N5).
 
-# explore31: learning theory (kernel-regression learning curves, omniscient risk, spectral bias) → N5
+# analysis: learning theory (kernel-regression learning curves, omniscient risk, spectral bias) → N5
 
-Orca exploration, 11 Nov 2026. Derivations: [derivations.md](derivations.md). Logs: [logs/](logs/).
+analysis exploration, 11 Nov 2026. Derivations: [derivations.md](derivations.md). Logs: [logs/](logs/).
 
 ## Answer (pyramid)
 1. **No new bound.** The transferred claim is false at every N tested, N = 2 to 2880. The claim: a learning curve built from the pool's Gram spectrum and the target's coefficients predicts d_N, its constant C and its second-order term.
@@ -16,8 +16,8 @@ Orca exploration, 11 Nov 2026. Derivations: [derivations.md](derivations.md). Lo
      - random designs, θ = 1 pinned: d² ≈ 0.09–0.11 from N = 10 to 640, no decrease;
      - the continuum θ ∈ [1/N, 1]: d² = D(1/N)², Burnol/BBLS's quantity, with second-order coefficient −0.06 against ≈ 0 for d_N.
 3. **The second-order gap is a head constant.** c_head = C₂(natural) − C₂(continuum) ≈ 0.06–0.067 is N-independent (N = 10–160; its θ ∈ [1/5, 1] part, 0.055–0.061, stays flat to N = 2880). About 90% of it sits in θ ∈ [1/5, 1], mostly [1/3, 1/2]. nb2nd's fixed-head functional, evaluated at real dilations, reproduces 70% (N = 40) to 80% (N = 2880) of it, and that share rises slowly. In the continuum the head overshoots J: Σ ≥ 3.597 > J = 3.5627. So nb2nd's near-cancellation J − Σ_∞ ≈ 0.036 is specific to the integers.
-4. **No RH information.** Davenport–Heilbronn shows the same picture: c_head 0.03–0.06, and the formula's misfit has the same size. The formula's only zero-sensitive content is already known: Burnol's per-zero cost (the leading term C) and Beurling's off-line floor (L → ∞). For DH that floor shows only near N ≈ 10^334 (explore13).
-5. **N1 is rejected on paper.** Eigenvalue decay of windowed Weil forms is set by the gamma factor and the conductor (explore19, Mori). Any lower bound is a positivity certificate, i.e. finite zero verification.
+4. **No RH information.** Davenport–Heilbronn shows the same picture: c_head 0.03–0.06, and the formula's misfit has the same size. The formula's only zero-sensitive content is already known: Burnol's per-zero cost (the leading term C) and Beurling's off-line floor (L → ∞). For DH that floor shows only near N ≈ 10^334 (analysis).
+5. **N1 is rejected on paper.** Eigenvalue decay of windowed Weil forms is set by the gamma factor and the conductor (analysis, Mori). Any lower bound is a positivity certificate, i.e. finite zero verification.
 6. **Side correction (known, not learning theory).** liminf d_N² log N ≥ C holds exactly and unconditionally (D6).
    - Burnol states this himself: "If the Riemann Hypothesis fails this result is true but trivial" (math/0103058, TeX l. 196–204).
    - His B_λ is span{ρ(θ/t) : λ ≤ θ ≤ 1} in L²(0,∞), so d_N ≥ D(1/N) transfers the bound to d_N.
@@ -117,7 +117,7 @@ N = 10 and N = 40 give the same profile.
 - Source/capacity rate theorems describe a fixed RKHS; here the span grows with N and the target lies outside every finite span. The rate 1/log N is a logarithmic source condition, and its constant is Burnol's boundary-zero cost, not a spectral quantity.
 
 ## Adversarial: Davenport–Heilbronn
-Setup: exact digamma Gram (explore13), q-designs and random designs as for ζ, C_f = 0.19527 (s4).
+Setup: exact digamma Gram (analysis), q-designs and random designs as for ζ, C_f = 0.19527 (s4).
 
 | N | natural d² | continuum d² | c_head^DH | random+ρ_1 | E_LC | random/natural, DH | random/natural, ζ |
 |---|---|---|---|---|---|---|---|
@@ -132,7 +132,7 @@ Setup: exact digamma Gram (explore13), q-designs and random designs as for ζ, C
 
 ## N1 (not pursued)
 Analytic-kernel eigen-decay theorems (Widom, Little–Reade) need an analytic kernel with decaying spectrum. On a window, Weil's form is an archimedean symbol growing like log|t|, minus a finite shift sum, plus a rank-2 polar part.
-- Its near-null depth e^{−4πμ} (Mori) is fixed by the gamma factor and the conductor, so DH has the same mechanism (explore19).
+- Its near-null depth e^{−4πμ} (Mori) is fixed by the gamma factor and the conductor, so DH has the same mechanism (analysis).
 - A lower bound on λ_min is a positivity certificate, i.e. finite zero verification (TREE N1 barriers).
 
 ## Review
@@ -149,11 +149,11 @@ reviewer (verdict only, evidence inline):
 - arXiv search (approach arxiv, four queries): no learning-curve, kernel-regression or deterministic-equivalent treatment of Nyman–Beurling/Báez-Duarte.
 - Darses–Hillion (1805.06733, 2006.02953) randomize the θ_k, but inside expectation-type criteria, not as i.i.d. designs.
 - BBLS 2000 and Burnol bound the continuum problem D(λ) from below only. Our q-design values are D(λ)² log(1/λ) = 0.1595, 0.0643, 0.0282, 0.0273, 0.0293, 0.0304, 0.0327, 0.0337 at 1/λ = 2, 3, 5, 10, 20, 40, 80, 160. They lie far below C and approach it slowly from below; Burnol's toy model expects order C/log(1/λ).
-- explore13's Farey relaxation is the same continuum problem at N ≤ 20. Its 0.0280 at N = 10, B = 30 was unconverged; the q → ∞ value is δ²L = 0.0273.
+- analysis's Farey relaxation is the same continuum problem at N ≤ 20. Its 0.0280 at N = 10, B = 30 was unconverged; the q → ∞ value is δ²L = 0.0273.
 - New as far as found, all numerical: the continuum second-order coefficient C₂^cont ≈ −0.06 of D(λ), the head constant c_head ≈ 0.06 with its θ-profile, the random-design stall, and the real-dilation head functional ℓ(x) (D4).
 
 ## Suggested NOGO line
-- explore31 (Orca, exploration: learning theory — kernel-regression learning curves, omniscient risk/deterministic equivalents, spectral bias → N5, N1) NO IDEA: a learning-curve formula depends only on the feature pool and n (correct for generic features: Gaussian sketches match it to 0–4%), but Báez-Duarte's 1/k (uniform leverage, like all dilations in [1/N, 1]) beat it 1.25–4.5× (2.2× off already at N = 2) while random subsets of the same pool stall at d² ≈ 0.1 to N = 640 (5–15× worse than 1/k) — an aligned design (jumps on {1/m}); the continuum limit, Burnol's D(1/N), has C₂ ≈ −0.06 against ≈ 0 for d_N (N-independent head constant 0.06 from θ ∈ [1/5, 1], 70–80% of nb2nd's fixed-head functional at real dilations; continuum head overshoots J: Σ ≥ 3.597 > 3.563); DH alike; N1 eigen-decay is a gamma-factor effect [ExploreLearn](Riemann/Deep/ExploreLearn/REPORT.md)
+- analysis NO IDEA: a learning-curve formula depends only on the feature pool and n (correct for generic features: Gaussian sketches match it to 0–4%), but Báez-Duarte's 1/k (uniform leverage, like all dilations in [1/N, 1]) beat it 1.25–4.5× (2.2× off already at N = 2) while random subsets of the same pool stall at d² ≈ 0.1 to N = 640 (5–15× worse than 1/k) — an aligned design (jumps on {1/m}); the continuum limit, Burnol's D(1/N), has C₂ ≈ −0.06 against ≈ 0 for d_N (N-independent head constant 0.06 from θ ∈ [1/5, 1], 70–80% of nb2nd's fixed-head functional at real dilations; continuum head overshoots J: Σ ≥ 3.597 > 3.563); DH alike; N1 eigen-decay is a gamma-factor effect [ExploreLearn](Riemann/Deep/ExploreLearn/REPORT.md)
 
 ## Suggested TREE/COROLLARIES fix (known, routine; not learning theory)
 - N5: liminf d_N² log N ≥ C = 2 + γ − log 4π exactly, unconditionally. This replaces C − 6·10⁻¹² and needs no verification height:
@@ -169,26 +169,26 @@ RH relevance: N5
 - Continuum values are q → ∞ extrapolations: a + b/q fits, consistent to ~3·10⁻⁵ in d² at N ≤ 20 and ~10⁻⁴ at N = 160. For N ≥ 320 only head refinements were run.
 - The random-design stall is measured to N = 640 only (6 reps there). Under RH a Poisson design accumulating at 0 may still converge, extremely slowly; not tested.
 - The fixed-head ratio 0.70 → 0.80 is extrapolated to 1 only by assumption (O(1/L)); not shown.
-- Memory is measured as physical footprint (top's mem). RSS can be higher because it counts the pages of the memory-mapped Gram file: s2b at MMAX 1600 had footprint 246 MB and RSS 329 MB.
-- **Memory-cap breach.** Two early runs of s3b_big.py at N = 2880 (Q = 16, 37 s; Q = 64, 9.4 min) peaked at 311–337 MB physical footprint, above the 300 MB cap. They were fixed (in-place LAPACK, one copy) and rerun at 173 MB (Q = 16) and ≤ 200 MB (Q = 64), with identical results.
+- Memory is measured as physical footprint (top's mem). RSS can be higher because it counts the pages of the memory-mapped Gram file: s2b at MMAX 1600 had footprint  and RSS .
+- **Memory-cap breach.** Two early runs of s3b_big.py at N = 2880 (Q = 16, 37 s; Q = 64, 9.4 min) peaked at 311– physical footprint, above the  cap. They were fixed (in-place LAPACK, one copy) and rerun at [measurement omitted] (Q = 16) and ≤ [measurement omitted] (Q = 64), with identical results.
 
 ## Files (Riemann/Deep/ExploreLearn/)
 - REPORT.md, derivations.md, logs/ (outputs of every run below, including s8.log).
 - Scripts:
   - run with uv run --no-project --with numpy --with scipy (s7 adds --with mpmath);
-  - single-threaded; intermediates go to .scratch/explore31/;
+  - single-threaded; intermediates go to [local file];
   - peak memory is physical footprint from memcap.py / maximum RSS from /usr/bin/time -l.
 
 | script | purpose | time | peak |
 |---|---|---|---|
-| s0_gram.py | Vasyunin Gram G_M (copied from nb2nd t0_gram.py); 2880 → G2880.npy | 25 s | ≤ 230 MB RSS |
-| s1_qdesign.py | q-designs → continuum δ² | 6 s | 167 MB footprint |
-| s2_lc.py, s2b_pinned.py | E_LC vs natural vs random | 15 s | ≤ 250 MB footprint (RSS 329 MB) at MMAX 1600; use 1200 for margin |
-| s3_hybrid.py | head refinements; qext mode = Q-extrapolation | 30–50 s | ≤ 243 MB |
-| s3b_big.py | head refinement at N ≤ 2880 | 35 s (Q = 16), 9 min (Q = 64) | ≤ 200 MB after the fix |
-| s4_dh.py | DH adversarial | 16 s | 68 MB |
-| s5_spectral.py | Gram spectrum, spectral truncation | 3 s | 126 MB |
-| s6_random.py | random designs with a fine pool | 40 s (N = 160), 3 min (N = 640) | ≤ 116 MB |
-| s7_headfun.py | ℓ(x) at real x, fixed-head prediction | 10 s | 66 MB |
-| s8_sketch.py | control: Gaussian sketches against E_LC | 10 s | 100 MB footprint, 157 MB RSS |
+| s0_gram.py | Vasyunin Gram G_M (copied from nb2nd t0_gram.py); 2880 → G2880.npy | 25 s | ≤ [measurement omitted] RSS |
+| s1_qdesign.py | q-designs → continuum δ² | 6 s |  footprint |
+| s2_lc.py, s2b_pinned.py | E_LC vs natural vs random | 15 s | ≤ [measurement omitted] footprint at MMAX 1600; use 1200 for margin |
+| s3_hybrid.py | head refinements; qext mode = Q-extrapolation | 30–50 s | ≤ [measurement omitted] |
+| s3b_big.py | head refinement at N ≤ 2880 | 35 s (Q = 16), 9 min (Q = 64) | ≤ [measurement omitted] after the fix |
+| s4_dh.py | DH adversarial | 16 s |  |
+| s5_spectral.py | Gram spectrum, spectral truncation | 3 s |  |
+| s6_random.py | random designs with a fine pool | 40 s (N = 160), 3 min (N = 640) | ≤ [measurement omitted] |
+| s7_headfun.py | ℓ(x) at real x, fixed-head prediction | 10 s |  |
+| s8_sketch.py | control: Gaussian sketches against E_LC | 10 s |  footprint,  RSS |
 | memcap.py | footprint check and abort | – | – |

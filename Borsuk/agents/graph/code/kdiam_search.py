@@ -6,6 +6,7 @@ Penalty P = sum_{k-subsets} softmin_{pairs} (1-s_ij)^2 + 10 sum_pairs max(0, s_i
 starts (gradient with frozen softmin weights, exact as beta -> inf).  After each run: rescale to diameter 1, check alpha <= k-1
 exactly (tol 1e-6) by brute force over k-subsets.
 Usage: kdiam_search.py d k N STARTS SEED [beta]"""
+import os as _paths_os
 import sys, itertools, json, time, numpy as np
 from scipy.optimize import minimize
 d, k, N, NS, seed = map(int, sys.argv[1:6]); beta = float(sys.argv[6]) if len(sys.argv) > 6 else 300.0
@@ -36,4 +37,4 @@ out = {'d': d, 'k': k, 'N': N, 'bound_(k-1)(d+1)': (k - 1) * (d + 1), 'starts_ru
        'found': len(found), 'sec': round(time.time() - t0, 1)}
 print(json.dumps(out))
 if found: json.dump(found[0], open('Borsuk/agents/graph/kdiam_found_d%d_k%d_N%d.json' % (d, k, N), 'w'))
-np.save('Borsuk/.scratch/kdiam_best_d%d_k%d_N%d.npy' % (d, k, N), best[1])
+np.save((_paths_os.environ.get('RIEMANN_PATH_4BA1A8AF8F', 'input-4ba1a8af8f-%d-%d-%d')) % (d, k, N), best[1])

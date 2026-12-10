@@ -151,7 +151,7 @@ M9 (energy for fixed χ; 9.3). I4 with r = R_ε := f_ε*f_ε and r = R_ε'' (rea
  Y* (block-internal isolation) vs R1 (isolation from all on-line zeros): differ by O(log T) zeros near T, 2T. ✓ Lemma M holds.
 
 
-## 4. Numerical falsification attempts (logs/lemmaM_hs.log; lemmaM_hs.py; peak 189 MB, 91 s, one thread)
+## 4. Numerical falsification attempts (logs/lemmaM_hs.log; lemmaM_hs.py; peak [measurement omitted], 91 s, one thread)
 
 Setup: 800 unfolded ζ zeros (t ≈ 18000–18600, Riemann/Deep/ExploreHelio/results/zeta_zeros.npy), two windows: a C^∞ bump η² and
  2610.08965's second window smoothed at the edges (ε = 0.05). Planted per κ: tight pairs, spread clusters (diam ≤ κ', gaps < κ, up to

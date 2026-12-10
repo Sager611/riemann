@@ -5,9 +5,9 @@ worst log g*/log (kappa_w log p)^(1/b) [Thm A] = 0.10866 at (p, g*, w) = (402291
 worst log g*/log (0.814 log p)^(3/b) [Thm B', p >= 5] = 0.10832 at (5, 2)
 worst log g*/log (1.956 log p)^(3.4/b) [Thm D] = 0.05881 at (190321, 149)
 g* histogram (top 12 values): [(113, 9), (127, 7), (131, 4), (137, 2), (139, 5), (149, 2), (151, 1), (157, 1), (163, 1), (179, 1), (181, 1), (211, 1)]
-memcap: peak 18 MB rc=0
+
        14.58 real         9.58 user         8.73 sys
-            86032384  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -23,4 +23,4 @@ memcap: peak 18 MB rc=0
                24622  involuntary context switches
             68891268  instructions retired
             60144085  cycles elapsed
-             2261328  peak memory footprint
+

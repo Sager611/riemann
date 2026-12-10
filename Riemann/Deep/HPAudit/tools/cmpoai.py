@@ -1,6 +1,6 @@
 import os, re, sys, collections
 ours_root = os.environ.get('OURS_OAI', os.path.join(os.path.dirname(__file__), '..', '..', 'QRH', 'OAI'))
-trk_root = os.environ['TRK_OAI']  # <QuasiRiemannTracker clone>/submissions/2026-10-06-openai-baseline/src/Submissions/openai_baseline/OAI
+trk_root = os.environ['TRK_OAI']  # <QuasiRiemannTracker clone>/submissions/2026-10-06-external-baseline/src/Submissions/openai_baseline/OAI
 def norm(s, kind):
     if kind == 'ours':
         s = s.replace('Riemann.Deep.QRH.OAI.', 'OAI.').replace('Riemann.Deep.QRH.Ext.', '')

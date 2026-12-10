@@ -1,4 +1,4 @@
-# Theory notes (agent open5): blocking structures of fans near r = 3/10, apex shifts, a free-apex target
+# Theory notes (agent a research track): blocking structures of fans near r = 3/10, apex shifts, a free-apex target
 
 Labels as in NOTE.md. Fan: regular simplex directions v_0..v_4 (⟨v_s, v_t⟩ = −1/4), rotation Q, apex c; cells C_s(c) = c + Q·C_s,
 C_s = {z : ⟨z, v_s⟩ ≥ ⟨z, v_t⟩ ∀t}. Edge midpoints of the cell tetrahedra (on S(0, R)): M_xy ∝ −(v_x + v_y), x < y (10 points, the

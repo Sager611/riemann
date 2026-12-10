@@ -51,7 +51,7 @@ Hint: Replace the deprecated name:
 'Settle4.borsuk4_iff_open_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Settle4.P7Rule_of_P7Pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Settle4.borsuk4_iff_open_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
-memcap: peak 2640 MB, rc 0, 128 s
+
 
 real	2m7.982s
 user	1m25.907s

@@ -1,4 +1,4 @@
-# LostLaw — derivations (lostlaw, Orca, 12 Nov 2026)
+# LostLaw — derivations (lostlaw, analysis, 12 Nov 2026)
 
 Setting = MoriRate (ii′). Even sector. Z ⊂ ℝ symmetric, locally finite (ζ's ordinates under RH, or an RH-consistent model),
 Q(u) = Σ_{γ∈Z} m_γ|û(γ)|² on L²(−a, a), a = ½ log μ, û(t) = ∫u e^{itx}. A = Friedrichs operator of Q: compact resolvent,
@@ -71,14 +71,14 @@ digits (c = 5: 4.002816064e−18; 10: 5.026355931e−44; 16: 7.293623148e−76) 
 (Gram_UU is a Gram matrix of D⁻¹ > 0), so ‖S*⁻¹‖ ≤ max M and |(Y*ᵀS*⁻¹R*)_ab| ≤ ‖Y_a‖ max M ‖R_b‖, added as a ball to X − YᵀZ̃; norms
 from upper endpoints (sqrt of a ball straddling 0 is NaN in Arb). Same certified ε as the standard mode at c = 5, 10 (all digits).
 (f) More nodes: K2 = 3 × max(201, ⌈5c²/3⌉) at c = 10 raises ε/Galerkin from 0.61–0.65 to 0.79–0.83 for the full and every model form.
-At c = 20 the certificate has order ≈ 1100 (Kp = 788, |G| = 8032), beyond the 300 MB cap for dense Arb matrices (killed at 291 MB in
+At c = 20 the certificate has order ≈ 1100 (Kp = 788, |G| = 8032), beyond the  cap for dense Arb matrices (killed at [measurement omitted] in
 assembly); ExploreFMM's structured O(n) LDL would be needed.
 
 ## 6. Upper bounds beyond the solvable N (tailritz.py) and the finite-μ statements
 Rayleigh–Ritz on the orthonormal set {x/|x|} ∪ {φ_j : N₁ < j ≤ N₂}, x = Σ_{k≤N₁} x_kφ_k a Galerkin ground state (exact midpoint
 coefficients): H₀₀ = xᵀM x/xᵀx, H₀p = Σ_k M_{j_p k}x_k/|x|, H_pq = M_{j_p j_q} (closed-form entries in Arb, |x| = √(xᵀx) as a ball);
 any exact w gives λ ≤ wᵀHw/wᵀw (reviewer: CORRECT). Gains over N₁: 0.018 (μ = 5, 200 → 700), 0.030 (μ = 10, 520 → 1000),
-0.026 (μ = 16, 520 → 900) nats; RSS ≤ 222 MB (no N₂ × N₂ solve).
+0.026 (μ = 16, 520 → 900) nats; RSS ≤ [measurement omitted] (no N₂ × N₂ solve).
 Finite-μ consequences at μ = 10 (F(S) = log(λ/λ_min(Q_S)), certified endpoints, margins from their logarithms):
 - F(γ) < 4g₂(y) for γ₄, γ₉, γ₁₀, γ₁₄ (y = 0.484, 0.764, 0.792, 0.968) by ≥ 0.0035, 0.0218, 0.0229, 0.0280: the exact equality fails.
 - F({γ₁, γ₁₄, γ₃₅}) ≥ 19.0779 > 19.0203 ≥ F(γ₁) + F(γ₁₄) + F(γ₃₅): strict super-additivity (margin 0.058). For the other multi-sets only

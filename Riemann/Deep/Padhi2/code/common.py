@@ -1,5 +1,5 @@
 """padhi2: shared setup. Imports Padhi's certified scan (certify/arb/scan_arb.py) from the upstream repo copy
-(env PADHI_REPO, default .scratch/padhi2/repo/ramanujans-inequality-main) and defines the N3 variants."""
+(env PADHI_REPO, default [local file]) and defines the N3 variants."""
 import os, sys, math
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..'))
 REPO = os.environ.get('PADHI_REPO', os.path.join(ROOT, '.scratch', 'padhi2', 'repo', 'ramanujans-inequality-main'))

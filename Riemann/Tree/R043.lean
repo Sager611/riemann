@@ -13,5 +13,5 @@
 | zero-free box 0 < Im s < 14 | argument principle needed (Z alone misses off-line zeros) | ξ boundary enclosure | 2k–5k |
 
 Shortcut via our Hardy files: Λ(1/2+it) is real (Riemann/Deep/Hardy/Repr.lean), so a certified sign change of
-Λ(1/2+it) on [14.13, 14.14] plus the intermediate value theorem gives the first zero. Queued for an Orca deep dive.
+Λ(1/2+it) on [14.13, 14.14] plus the intermediate value theorem gives the first zero. Queued for an analysis deep dive.
 -/

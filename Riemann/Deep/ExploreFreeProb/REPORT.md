@@ -15,11 +15,11 @@ Short answer (pyramid):
 - C1, brief target (a). FALSE PREMISE: the d = 4 heat/affine invariant ℓ₃⁴/ℓ₄³ drifts along the de Bruijn–Newman time.
   Only the d → ∞ limit holds: e^{−(τ/d²)∂²}P_d(z/d) → Ξ_τ. The backward time s(d,n) is a Γ-factor quantity, the same for DH and
   flat in τ (≤ 10⁻³): no Λ information.
-- C4. explore15's screened sector lemma (neighbours heal an off-line pair) survives exact adversarial model tests:
+- C4. analysis's screened sector lemma (neighbours heal an off-line pair) survives exact adversarial model tests:
   every S(T)-admissible configuration tried has J^{d,0} threshold ≥ 1.596× the isolated-pair (sector-lemma) value.
   A record lead (≈ 2.6·10²⁵), not RH, and not a proof.
 
-# explore65 (Orca exploration): finite free probability → N6 (Jensen polynomials), with the brief's N2 premise tested
+# analysis: finite free probability → N6 (Jensen polynomials), with the brief's N2 premise tested
 
 Tool transferred: the finite free structure of Jensen polynomials (MSS ⊞_d / ⊠_d; Arizmendi–Perales cumulants; Hermite flow).
 - Reversed Jensen polynomial = symbol acting on x^d: J*^{d,n}(x) := x^d J^{d,n}(1/x) = F^{(n)}(D)x^d, F(x) = Σ γ(k)x^k/k!.
@@ -125,14 +125,14 @@ Coordinates: after an affine change of x, J*^{d,n} = exp(−D²/2 + Σ_{k=3}^d �
   (0.65/(3√(n+d)) at n = 1000, d = 4, 20, 60; c2_checks.py), so its ceiling is n ≳ 2–4 d^{4/3}. The basin is an interval
   (spot checks at ±k r₃/8 and at 1.125–4 r₃, d = 10, 40).
 
-## C4 (falsification test of explore15's screened sector lemma, N6): neighbouring zeros heal an off-line pair; the lead survives
+## C4 (falsification test of analysis's screened sector lemma, N6): neighbouring zeros heal an off-line pair; the lead survives
 
 The sector lemma (Chasse; GORTTW Thm 3.6) is sharp for sector data alone. Its extremal configuration is one isolated pair:
 d_max = ⌊1/sin²θ⌋ with θ = arg w (c3: w = 5 − i gives 26). Finite free view: J* = ⊞_d over pair and rank-one factors,
 and the zero-mesh kernel (1+x)^d = J_d(e^x) carries no Hermite divisor. Newton's inequality fails by e^{−2τ} for
 C(d,j)e^{τj(j−1)}. So Jensen's damping (d)_j↓/d^j is not (log-cylinder heat flow) ∘ (multiplier sequence) for any τ > 0, and
-de Bruijn's healing cannot be read off the operator. explore16 found this first ([ExploreQDeform](../ExploreQDeform/REPORT.md) T3'). The question is whether the zeros themselves heal.
-That is explore15's screened sector lemma ([ExploreLatticeGas](../ExploreLatticeGas/REPORT.md)), heuristic ×1.6 in the S(t)-worst
+de Bruijn's healing cannot be read off the operator. analysis found this first ([ExploreQDeform](../ExploreQDeform/REPORT.md) T3'). The question is whether the zeros themselves heal.
+That is analysis's screened sector lemma ([ExploreLatticeGas](../ExploreLatticeGas/REPORT.md)), heuristic ×1.6 in the S(t)-worst
 case. Their gap and cluster cases above T were not tested. This section tests them exactly.
 Model (c4_heal.py, c4_extra.py): x-family J^{d,0} of F = Π(1 + x/ζ²) for finite zero sets at height γ₀ = 10⁴, spacing
 Δ = 0.85 = 2π/log(γ₀/2π), offset β = 1.6Δ (ξ above T = 3·10¹² has a/Δ = 0.3733/0.234 = 1.6). Off-line pairs are
@@ -155,11 +155,11 @@ Model (c4_heal.py, c4_extra.py): x-family J^{d,0} of F = Π(1 + x/ζ²) for fini
 | 8 random: Wigner spacings, random gap ≤ 7.42Δ, half the neighbours off-line (denser than ζ) | 1.749 – 4.866 |
 Convergence in the zero count: real neighbours 4.056 → 4.294 → 4.335 (26, 62, 82 zeros); worst gap 1.52 → 1.66 → 1.596.
 Reading. All 18 configurations with neighbours and ξ's maximal offset 1.6Δ heal by ≥ 1.596× (10 are count-calibrated to ζ at T).
-This matches explore15's heuristic ×1.6. A small offset (0.21Δ) heals by only 1.13×, but its own isolated threshold is
+This matches analysis's heuristic ×1.6. A small offset (0.21Δ) heals by only 1.13×, but its own isolated threshold is
 (1.6/0.21)² = 58× higher, so the maximal offset decides. Healing grows with β/Δ: it is weak for DH-like small
 offsets and strong at ξ's maximal offset 1.6Δ, the case that sets the record. So "sector + explicit zero counting" would
 lift the x-family range from 1.6144·10²⁵ to ≈ 2.58·10²⁵ (×1.596). All shifts follow from Rolle (J^{d,n} ∝ D^n J^{d+n,0})
-plus the Kim–Lee wedge (n ≥ 1.4·10¹⁴). explore15's record-type IDEA survives this falsification attempt. It is still not a proof. Missing:
+plus the Kim–Lee wedge (n ≥ 1.4·10¹⁴). analysis's record-type IDEA survives this falsification attempt. It is still not a proof. Missing:
 (1) a rigorous healing lemma, e.g. an MSS barrier (Stieltjes transform of the real factors) bounding the imaginary part of the
     bad pair under ⊞ with rank-one factors, with infinitely many zeros and the far cluster at x = 0;
 (2) the worst case over all S(T)-admissible configurations, not 18 samples (the minimum here is a sample, not a ceiling);
@@ -181,20 +181,20 @@ plus the Kim–Lee wedge (n ≥ 1.4·10¹⁴). explore15's record-type IDEA surv
   hyperbolicity; 2605.31356: Appell polynomials f_n(∂)z^n ↔ free infinitely divisible laws). Farmer 2008.07206: large-n
   hyperbolicity is generic.
 - The box-certificate ceiling (C2) is a negative and was not found stated; it is not claimed as a discovery.
-- C3 uses Schur–Malo–Szegő (classical); the finding is an internal correction. C4's mechanism is explore15's, and the
-  factorisation obstruction is explore16's.
+- C3 uses Schur–Malo–Szegő (classical); the finding is an internal correction. C4's mechanism is analysis's, and the
+  factorisation obstruction is analysis's.
 - No entry for DISCOVERIES.md.
 
 ## Suggested NOGO line
-- explore65 (Orca, exploration: finite free probability — ⊞_d/⊠_d structure, Arizmendi–Perales cumulants, finite free CLT and Hermite flow → N6, N2) BARRIER: Gaussian-centred cumulant-box (CLT) certificates for Jensen hyperbolicity need |ρ₃(n)| ≤ r₃(d) ≤ 1/(3√(d−2)) (exact Hankel obstruction; r₃ ≈ 0.16d^{−2/3} computed to d = 60); with ρ₃√n → 2/3 (computed to n = 1150, heuristic limit, ξ and DH alike) this needs n ≳ 4d (≈ 17d^{4/3} with the basin), far behind the Kim–Lee wedge; the de Bruijn–Newman flow is not a ⊞-Hermite flow on J^{d,n} (d = 4 invariant ℓ₃⁴/ℓ₄³ drifts), only its d → ∞ limit (τ/d²); s(d,n) is a Γ-factor quantity; audit: the shift-0 6.398·10²⁵ (Spark) is a t-family degree (P_{2d} = J^{d,0} ⊙_d M_d; w = 5 − i: x ≤ 26, t ≤ 103), so the x-family record is unchanged and Spark's t-gain is ≈ 2× (1.98), not 4×; explore15's screened lemma survives exact adversarial models (≥ 1.596×) [ExploreFreeProb](Riemann/Deep/ExploreFreeProb/REPORT.md)
+- analysis BARRIER: Gaussian-centred cumulant-box (CLT) certificates for Jensen hyperbolicity need |ρ₃(n)| ≤ r₃(d) ≤ 1/(3√(d−2)) (exact Hankel obstruction; r₃ ≈ 0.16d^{−2/3} computed to d = 60); with ρ₃√n → 2/3 (computed to n = 1150, heuristic limit, ξ and DH alike) this needs n ≳ 4d (≈ 17d^{4/3} with the basin), far behind the Kim–Lee wedge; the de Bruijn–Newman flow is not a ⊞-Hermite flow on J^{d,n} (d = 4 invariant ℓ₃⁴/ℓ₄³ drifts), only its d → ∞ limit (τ/d²); s(d,n) is a Γ-factor quantity; audit: the shift-0 6.398·10²⁵ (Spark) is a t-family degree (P_{2d} = J^{d,0} ⊙_d M_d; w = 5 − i: x ≤ 26, t ≤ 103), so the x-family record is unchanged and Spark's t-gain is ≈ 2× (1.98), not 4×; analysis's screened lemma survives exact adversarial models (≥ 1.596×) [ExploreFreeProb](Riemann/Deep/ExploreFreeProb/REPORT.md)
 
-## Requested TREE fix (orchestrator)
+## Requested TREE fix
 N6 line: "at shift 0, J^{d,0} of Ξ_t hyperbolic for d ≤ 6.398·10²⁵" → "at shift 0, Pólya's t-variable Jensen polynomials P_m of Ξ_t
 (degree m) hyperbolic for m ≤ 6.398·10²⁵ (≈ 2× the t-range 3.229·10²⁵ implied by our x-range via P_{2d} = J^{d,0} ⊙_d M_d and γ > 0;
 GORZ's J^{d,0} unchanged at 1.6144·10²⁵, where the sector lemma is sharp)". The same applies to COROLLARIES l. 60 (6.4568·10²⁵
 is a t-degree) and to R483's "4×". Within the t-family, Rolle extends Spark's range to every shift n with m + n ≤ 6.4568·10²⁵.
 
-RH relevance: N6 (barrier for finite-free CLT certificates; audit of the shift-0 record; explore15's screened lemma survives, record only); N2 (premise of the finite-free heat-flow route false; no Λ information).
+RH relevance: N6 (barrier for finite-free CLT certificates; audit of the shift-0 record; analysis's screened lemma survives, record only); N2 (premise of the finite-free heat-flow route false; no Λ information).
 
 ## Files
 Scripts in this directory, outputs in logs/:
@@ -203,4 +203,4 @@ Scripts in this directory, outputs in logs/:
 - c2_basin.py → c2_basin.log; c2_checks.py → c2_checks.log;
 - c3_family.py → c3_family.log, footprint_c3.log;
 - c4_heal.py, c4_extra.py, c4_random.py → c4_heal_small.log, c4_heal_large.log, c4_heal_counted.log, c4_extra.log, c4_random.log.
-Footprint: memcap peaks ≤ 31 MB (gamma.py), all others ≤ 16 MB; CPU ≈ 45 min in total, single-threaded.
+Footprint: resource wrapper peaks ≤ [measurement omitted] (gamma.py), all others ≤ [measurement omitted]; CPU ≈ 45 min in total, single-threaded.

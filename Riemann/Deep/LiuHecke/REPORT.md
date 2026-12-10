@@ -10,7 +10,7 @@ Source: arXiv e-print TeX `number_fields_v2.tex` (11,410 lines). Details and the
   - Theta function: Kazhdan–Patterson (with the 1985 correction) works over any global field containing μ_n. Tame uniqueness is KP Cor. I.3.6. Part II keeps the S-part as a finite sum of local products, so uniqueness at places above 3 is never needed.
   - Gauss-sum corrections Λ = Λ_{Q(ω)}∘N_{F/Q(ω)} and G_0: Davenport–Hasse prime by prime plus Weil's index product formula. F/Q(ω) need not be normal.
   - Quadratic large sieve: Goldmakher–Louvel Thm 1.1 (any number field). Cubic large sieve: Blomer–Goldmakher–Louvel Thm 1.3 (any K ⊇ μ_n, n ≥ 3), with bound (MN)^ε(M+N+(MN)^{2/3}). Both statements were checked in the arXiv TeX.
-  - OpenAI's primitive-roots preprint (§§3–8, App. A) is written for "a fixed cyclotomic field" but uses only μ12 ⊂ F. Cureton–Thorner (Hexagon 2610.00200v2, Prop. "field-scope") re-checked it for every F ⊇ μ12 and formalized the KP cubic constructions over such F in Lean.
+  - the cited source's primitive-roots preprint (§§3–8, App. A) is written for "a fixed cyclotomic field" but uses only μ12 ⊂ F. Cureton–Thorner (Hexagon 2610.00200v2, Prop. "field-scope") re-checked it for every F ⊇ μ12 and formalized the KP cubic constructions over such F in Lean.
 - The degree of F enters only through constants, log powers (1+log Z)^{r_F+|S_f|−1}, height orders and AFE lengths U^{1/2}H^{r_F}:
   - H ≤ Z^τ with τ < d_min/10⁴.
   - Lengths above 1/2 use M2 without prime sums, and the coefficient D^{−θ} ≤ U^{−θ/2} covers them.
@@ -29,9 +29,9 @@ Source: arXiv e-print TeX `number_fields_v2.tex` (11,410 lines). Details and the
 
 ## Comparison
 - Cureton–Thorner get 31/32 for every K, Lean-checked, by the same route. They avoided the 7/8 moments as "further requirements".
-- Hu (Hexagon 2610.00216, 13 Oct) gets 7/8 for every unitary Hecke character of every number field by the same route. He transfers OpenAI §§17–18 by citing their locations, and his list of field-sensitive inputs (App. A) matches Liu's. His paper is on Hexagon, not arXiv, and is not limited to special fields.
+- Hu (Hexagon 2610.00216, 13 Oct) gets 7/8 for every unitary Hecke character of every number field by the same route. He transfers the cited source §§17–18 by citing their locations, and his list of field-sensitive inputs (App. A) matches Liu's. His paper is on Hexagon, not arXiv, and is not limited to special fields.
 - Rubinstein–Restrepo Borrero (Hexagon 2610.00220) treat only Q(√−3), via the CM curves y² = x³ + d.
 
 ## Remaining risk, outside the field step
-- Not machine-checked anywhere: the general-field moments M1, M2 and row count; M2 for κ < 3/4, needed since κ♭ = 0.74977 (Liu 2610.12234 Prop 28.1 goes below OpenAI's printed 3/4 ≤ κ ≤ 1); and the Xu–Sang averaged numerator, even over Q(√−3).
-- Only OpenAI's 7/8 (ζ and Dirichlet L-functions) is Lean-checked; our port builds with no sorry. Part II's ~5,000 lines of moment derivations were not checked line by line here.
+- Not machine-checked anywhere: the general-field moments M1, M2 and row count; M2 for κ < 3/4, needed since κ♭ = 0.74977 (Liu 2610.12234 Prop 28.1 goes below the cited source's printed 3/4 ≤ κ ≤ 1); and the Xu–Sang averaged numerator, even over Q(√−3).
+- Only the cited source's 7/8 (ζ and Dirichlet L-functions) is Lean-checked; our port builds with no sorry. Part II's ~5,000 lines of moment derivations were not checked line by line here.

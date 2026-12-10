@@ -1,5 +1,6 @@
 
 # Reproduce DPC large-gap quadratic forms (TeX 905-966): I, J_K, max J/I in nested polynomial spaces.
+import os as _paths_os
 import sys, time, itertools, math
 import numpy as np
 from flint import arb, arb_mat, ctx
@@ -114,7 +115,7 @@ for ph in PHIS:
                     x=X[a,b]; Jt[rp*NT+a,sp*NT+b]=float(x.mid()); maxrad=max(maxrad,float(x.rad()))
     print(" Jtilde done t=%.1f maxrad=%.2e"%(time.time()-t0,maxrad))
     Js=(Jt+Jt.T)/2
-    np.save('/Users/adriansager/playground/riemann/.scratch/dpcaudit/Jsym_%s.npy'%ph.replace('/','_'), Js)
+    np.save((_paths_os.environ.get('RIEMANN_PATH_015CC1FB36', 'input-015cc1fb36-%s'))%ph.replace('/','_'), Js)
     fl=float((4*ell/arb.pi()).mid()); phf=float(phi.mid())
     out=[]
     for R in sorted(set([0,2,4,6,8,10,RMAX])):

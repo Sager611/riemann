@@ -1,5 +1,6 @@
 # 2-level CEGAR on a sample of the extreme type-3 body: is there S (all pairs <= 1, containing the contact p1) whose
 # graph of pairs with distance in [t, 1] is not 5-colourable?  CANDIDATE = a diameter-<=1 set with beta5 >= t.
+import os as _paths_os
 import numpy as np, sys, json, time
 sys.path.insert(0, 'Borsuk/code')
 from p6_pd import body, interior
@@ -17,4 +18,4 @@ t0 = time.time(); res = cegar(m, U, V, BAD, tl=tl, root=0)
 out = {'m': m, 't': t, 'conflict_edges': int(len(U)), 'res': res[0], 'info': [int(x) if not isinstance(x, (list, np.ndarray, str)) else (len(x) if not isinstance(x, str) else x) for x in res[1:]], 'sec': round(time.time() - t0)}
 print(json.dumps(out), flush=True)
 if res[0] == 'CANDIDATE':
-    S = np.asarray(res[1]); np.save('Borsuk/.scratch/fuzzy_S_%s.npy' % t, C[S])
+    S = np.asarray(res[1]); np.save((_paths_os.environ.get('RIEMANN_PATH_97DD36A47F', 'input-97dd36a47f-%s')) % t, C[S])

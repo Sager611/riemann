@@ -13,4 +13,4 @@
     window [1e+02, Y^1.5]: max (Gz + G_rho/5)/sqrt(y) = +0.3034
     window [1e+03, Y^1.5]: max (Gz + G_rho/5)/sqrt(y) = +0.1320
     window [1e+04, Y^1.5]: max (Gz + G_rho/5)/sqrt(y) = +0.0746
-memcap: peak 14 MB rc=0
+

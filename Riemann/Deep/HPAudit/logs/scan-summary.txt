@@ -2,7 +2,7 @@
 
 A: Riemann/Deep/QRH (our port): files 2944 lines 501906; nonzero: decide_kernel_cfg 4, import_Lean 1, instance_prio 2, local_riemannZeta_def 1
 B: positive-gap-contact-return + closest-fraction-contact (own dirs): files 473 lines 56359; nonzero: decide_kernel_cfg 46, instance_prio 24
-C: exact-contact-point + 4 direct deps (openai-baseline, hailey-collet, arvi-repeated-marks, arvi-selected-leaf): files 7570 lines 1113279; nonzero: decide_kernel_cfg 682, implemented_by 5, unsafe 5, opaque 5, partial 6, addDecl 1, run_cmd 5, elab 36, import_Lean 4, instance_prio 28, local_riemannZeta_def 1
+C: exact-contact-point + 4 direct deps (external-baseline, hailey-collet, arvi-repeated-marks, arvi-selected-leaf): files 7570 lines 1113279; nonzero: decide_kernel_cfg 682, implemented_by 5, unsafe 5, opaque 5, partial 6, addDecl 1, run_cmd 5, elab 36, import_Lean 4, instance_prio 28, local_riemannZeta_def 1
 B/C: 3 transitive deps (sil-density-split, density-split-fine-chain, arvi-density): files 961 lines 260868; nonzero: decide_kernel_cfg 774, instance_prio 35
 D: AxiomMath/DedekindZetaZeroFree @09afbb4 (all 5528 files incl. vendor): files 5528 lines 1294970; nonzero: sorry 2, opaque 7, run_cmd 6, instance_prio 10
 

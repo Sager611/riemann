@@ -2,7 +2,7 @@ BLOCKED: the archive's host step needs every kept character to be a character of
 
 # AlpExt: which steps of Alpöge's claimed RH/GRH proof are specific to Dirichlet characters, and where does it stop for ψ on ℚ(√−23)? (alpext, 20 Nov 2026, 21:13–21:44 UTC)
 
-Archive .scratch/alp/lean/src/ (READ-ONLY; no Lean, no lake); paths relative to it. CB = Development/AutomorphicArithmetic/CharacterBoxes, TGC = Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses. Step table: SCOPE.md. Probes: PROBES.md. Target: L(s, ψ) = L(s, ρ) = ζ_K/ζ, K = ℚ(α) the cubic field of discriminant −23, ρ = Ind ψ the 2-dimensional representation of S₃ = Gal(H/ℚ), H = ℚ(√−23, α).
+Archive [local file] (READ-ONLY; no Lean, no lake); paths relative to it. CB = Development/AutomorphicArithmetic/CharacterBoxes, TGC = Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses. Step table: SCOPE.md. Probes: PROBES.md. Target: L(s, ψ) = L(s, ρ) = ζ_K/ζ, K = ℚ(α) the cubic field of discriminant −23, ρ = Ind ψ the 2-dimensional representation of S₃ = Gal(H/ℚ), H = ℚ(√−23, α).
 
 ## Short answer
 - Before the host nothing breaks: the level and the windowed Landau endgame have KNOWN analogues for L(s,ρ) (Hecke's continuation; P3: functional equation with root number +1, L(1,ρ) = 2π log α/√23 to 15 digits, real coefficients Λ(n)·tr ρ(Frob_n), positive combinations for 0 < w ≤ 1).
@@ -54,7 +54,7 @@ Formalism/LocalRingCardinality/RhoDetPrimeEqMuTildeMulChiPow.lean:80-82   host :
 | R3: abelian CM host E ⊇ F (e.g. ℚ(ζ₂₃)), chain twisted by ψ∘N_{E/F} | S5 | ψ∘N is no character of Gal(E/ℚ); the core weights primes by host.cls p, and E ∩ H ⊆ F makes every host-class function ρ-orthogonal (P1 C: exact; ℚ(ζ₂₃) data p ≤ 10⁶, max |mean tr ρ|·√n = 0.77); unit-valued twists change no valuation. A new trace-sensitive construction: NEEDS-NEW-INPUT, UNKNOWN |
 - Inert-blindness: on primes inert in F, tr ρ(Frob) = 0 and tr ρ(Frob²) = 2, as for 1 ⊕ χ_F (P1 B: those class indicators lie in the span of linear characters); so an inert-prime sum relative to F itself cannot separate L(s,ρ) from ζ·L(s,χ₋₂₃). P2 shows the supersingular places of ψ's own CM curve are exactly these primes.
 
-## 5. Probes (PROBES.md; all exact or certified, memcap peaks ≤ 14 MB)
+## 5. Probes (PROBES.md; all exact or certified, resource wrapper peaks ≤ [measurement omitted])
 - P0: one real root of x³ − x − 1 (signature (1,1)); complex conjugation = transposition, Z(S₃) = 1; first exponent > 2 class group at D = −23; Frobenius types for p ≤ 2·10⁵ (0 mismatches). P0b: blocked ring class orders, e.g. ℚ(√−11) f = 2 (h = 3), ℚ(i) f = 6, 7.
 - P1: colour balance with ψ: partner well-definedness fails (A); orthogonality needs ρ (B: rank 4 < 6; exact 9/9 with Irr(G)); CM hosts cannot see ρ (C).
 - P2: j₀ = −616750 − 1084125α − 820750α²; v_P(D^a℘(0)) = a·p/(p²−1) + O(log_p a) at every P above p inert in F (degrees 1 and 2; p = 5…43; a ≤ 398), none at split p.
@@ -71,7 +71,7 @@ Formalism/LocalRingCardinality/RhoDetPrimeEqMuTildeMulChiPow.lean:80-82   host :
 - One reviewer, verdict only, evidence inline (logs/reviewer.md): AGREE on the host failure (C2), Lemma A (C3), Lemma B (C4); overall 'BLOCKED at the host step' AGREE for the unchanged archive mechanism; CANNOT JUDGE exhaustiveness of the footprint (C1); DISAGREE with three wordings (partner: centrality needed uniformly over weights; R3 does not exclude new trace-sensitive constructions; P2 is a finite check; positivity needs w ≥ 0; NOGO wording: ψ's values lie in the CM field ℚ(ζ₃)). All fixed in SCOPE/PROBES and here.
 
 ## 8. Consequences for the loop (PostRH/OPEN.md item 1)
-- If the archive is verified, it proves nothing new for Hecke L-functions of imaginary quadratic fields: ζ_K for disc −23 stays the smallest open Dedekind case. Alpöge expects the Extended RH "with more time" (.scratch/alp/remark.txt l.8-9); by this barrier that needs a host that is not a CM field over which definite unitary groups live, or a new way for the target to enter the divisibility count.
+- If the archive is verified, it proves nothing new for Hecke L-functions of imaginary quadratic fields: ζ_K for disc −23 stays the smallest open Dedekind case. Alpöge expects the Extended RH "with more time" ([local file] l.8-9); by this barrier that needs a host that is not a CM field over which definite unitary groups live, or a new way for the target to enter the divisibility count.
 - Next falsification target (rank 1): theta lifts on U(n) relative to F/ℚ itself (F = ℚ(√−23) is CM) twisted by ψ: is any p-adic valuation of a lattice or period datum at a split prime 𝔭 | p of F sensitive to ψ(𝔭)? The archive's divisibility sits at inert places, where ψ is trivial (inert-blindness); unramified twists add no Gauss sums.
 
 ## Suggested NOGO line
@@ -80,5 +80,5 @@ Alpöge's route: targets must be characters of a CM host's Galois group; ℚ(√
 ## Files
 - Riemann/Deep/AlpExt/REPORT.md (this), SCOPE.md (target entry, step table S1–S13 with file:line and types, rewrites R1–R3, host producer), PROBES.md (P0–P3, Lemmas A and B, limits).
 - code/p0_cm_obstruction.py (P0, sympy), code/p0b_ring_class.py (P0b), code/p1_colour_balance_psi.py (P1; idea of AlpChain/code/colour_balance_exact.py, exact Fractions), code/p2_divisibility_d23.py (P2, python-flint, exact in ℚ(α)), code/p3_landau_rho.py (P3, mpmath).
-- logs/p0_cm_obstruction.log, p0b_ring_class.log, p1_colour_balance_psi.log, p2_divisibility_d23.log, p2_divisibility_d23_k60.log, p3_landau_rho.log (memcap peaks at the end of each), logs/reviewer.md.
-- Scratch (not for the repo): .scratch/alpext/STATE.md, .scratch/alpext/pchar_files.txt (the 54 PChar files).
+- logs/p0_cm_obstruction.log, p0b_ring_class.log, p1_colour_balance_psi.log, p2_divisibility_d23.log, p2_divisibility_d23_k60.log, p3_landau_rho.log (resource wrapper peaks at the end of each), logs/reviewer.md.
+- Scratch (not for the repo): [local file], [local file] (the 54 PChar files).

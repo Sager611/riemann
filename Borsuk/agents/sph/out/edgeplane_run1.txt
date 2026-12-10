@@ -1,16 +1,16 @@
 {"theta": 92.0, "N": 40, "sets": 12, "edges_tot": 682, "all_edges_ok": 1, "some_edge_ok": 12, "bad_colourings": 0, "fail_reasons": {"gap": 47}, "maxdeg": 20}
-memcap: peak 36 MB, rc 0, 12 s
+
 {"theta": 98.0, "N": 40, "sets": 12, "edges_tot": 681, "all_edges_ok": 2, "some_edge_ok": 12, "bad_colourings": 0, "fail_reasons": {"gap": 34}, "maxdeg": 19}
-memcap: peak 36 MB, rc 0, 9 s
+
 {"theta": 103.0, "N": 40, "sets": 12, "edges_tot": 704, "all_edges_ok": 1, "some_edge_ok": 12, "bad_colourings": 0, "fail_reasons": {"gap": 39}, "maxdeg": 21}
-memcap: peak 36 MB, rc 0, 6 s
+
 {"theta": 104.0, "N": 40, "sets": 12, "edges_tot": 697, "all_edges_ok": 1, "some_edge_ok": 12, "bad_colourings": 0, "fail_reasons": {"gap": 39}, "maxdeg": 21}
-memcap: peak 36 MB, rc 0, 7 s
+
 {"theta": 106.0, "N": 40, "sets": 12, "edges_tot": 691, "all_edges_ok": 1, "some_edge_ok": 12, "bad_colourings": 0, "fail_reasons": {"gap": 41}, "maxdeg": 20}
-memcap: peak 36 MB, rc 0, 7 s
+
 {"theta": 110.0, "N": 40, "sets": 12, "edges_tot": 719, "all_edges_ok": 1, "some_edge_ok": 12, "bad_colourings": 0, "fail_reasons": {"gap": 55}, "maxdeg": 24}
-memcap: peak 36 MB, rc 0, 11 s
+
 {"theta": 115.0, "N": 40, "sets": 12, "edges_tot": 841, "all_edges_ok": 0, "some_edge_ok": 12, "bad_colourings": 0, "fail_reasons": {"gap": 81}, "maxdeg": 21}
-memcap: peak 36 MB, rc 0, 12 s
+
 {"theta": 119.0, "N": 40, "sets": 12, "edges_tot": 882, "all_edges_ok": 0, "some_edge_ok": 12, "bad_colourings": 0, "fail_reasons": {"gap": 105}, "maxdeg": 26}
-memcap: peak 37 MB, rc 0, 12 s
+

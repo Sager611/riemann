@@ -59,4 +59,4 @@ round 285 n=288 best fan 0.8966 good fans 1/400
 round 290 n=293 best fan 0.9094 good fans 1/400
 round 295 n=298 best fan 0.9145 good fans 1/400
 final n 303 best fan 0.9145049706129789 admissible True
-memcap: peak 115 MB, rc 0, 140 s
+

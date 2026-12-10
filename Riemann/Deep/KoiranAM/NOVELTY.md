@@ -23,7 +23,7 @@ implies GIPIT for K ≠ ℚ, DERIVATION §9); Rojas–Zhu 1803.04104 (2018, MDZH
 (one small prime with a root, Kuperberg's lemma) is Baldwin–Sivek 2611.06705 (4 Nov 2026), who also note Agol knew it.
 
 ## Searches
-- arXiv monthly listings 2026-10 and 2026-11 (.scratch/lst.py), titles: regex "Nullstellensatz|Arthur|AM\b|coAM|Koiran|
+- arXiv monthly listings 2026-10 and 2026-11 ([local file]), titles: regex "Nullstellensatz|Arthur|AM\b|coAM|Koiran|
   polynomial hierarchy" over cs.CC, math.AG, math.NT (math.AG 2026-11 failed once, fetched in the second run), and the
   same plus "Riemann" over math.AG, cs.CC, cs.SC, math.AC, math.CO: 24 + 39 hits, none on HN in AM or on GRH removal
   (closest: 2611.07280 Nullstellensatz proof complexity; 2610.21039, 2610.14417 algebraic Nullstellensätze).

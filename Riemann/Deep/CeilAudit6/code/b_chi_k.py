@@ -1,7 +1,9 @@
-# ceilaudit6 copy of explore38 s9_chi4.py: d2 from file (argv[4]); B for N up to NMAX.
-# explore38 s9: control with an Euler product: L(s, chi_{-4}) (GRH true numerically). NB Gram (digamma, period 4), on-line zeros
+# ceilaudit6 copy of analysis s9_chi4.py: d2 from file (argv[4]); B for N up to NMAX.
+# analysis s9: control with an Euler product: L(s, chi_{-4}) (GRH true numerically). NB Gram (digamma, period 4), on-line zeros
 # by sign changes of Z_chi, Burnol/Christoffel bound (generic bound() from s7), deficit L^2 (d_N^2 - B) vs L.
 # usage: uv run --no-project --with numpy --with scipy --with mpmath python3 s9_chi4.py NMAX TZ KON
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import sys, math, time, json, resource
 import numpy as np
 import mpmath as mp
@@ -9,8 +11,8 @@ from math import gcd
 from scipy.special import digamma
 t0 = time.time()
 NMAX = int(sys.argv[1]); TZ = float(sys.argv[2]); KON = int(sys.argv[3])
-OUT = '/Users/adriansager/playground/riemann/.scratch/ceilaudit6/'
-src = open('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreChristoffel/code/s7_dh.py').read()
+OUT = (_paths_os.environ.get('RIEMANN_PATH_48D9786C5E', 'input-48d9786c5e') + '/')
+src = open((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/ExploreChristoffel/code/s7_dh.py')).read()
 exec(src[src.index('def bound('):src.index('# ---------------- zeta validation')])
 q = 4
 S = [0.0, 1.0, 1.0, 0.0]   # A(y) = sum_{n<=y} chi_{-4}(n) = S[floor(y) mod 4]

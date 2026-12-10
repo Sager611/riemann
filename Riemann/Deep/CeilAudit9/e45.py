@@ -1,4 +1,4 @@
-# ceilaudit9 E45: twisted means and a two-piece split against Levinson's concavity (Jensen) step, explore45's setting
+# ceilaudit9 E45: twisted means and a two-piece split against Levinson's concavity (Jensen) step, analysis's setting
 # (zeta, theta = 1/2, P(x) = x, Q(x) = 1 - b x, b = 1.03217, R = 1.24618, y = T0^theta; V = zeta + (b/L) zeta'; line sigma = a = 1/2 - R/L).
 # U(Psi) = (1/2) log mean|V Psi|^2 is the Jensen bound for m = mean log|V Psi|; concavity loss J = U - m.
 # (i) twist: U_B = (1/2) log mean|V Psi B|^2 - mean log|B|, B = 1 + sum_{k=2..K} beta_k k^{-s} (beta complex, optimised); identity: = Jensen bound of

@@ -1,1 +1,0 @@
-mkdir -p Borsuk/agents/t4dep/aws/o5a8; export BLK_ROOT=Borsuk/agents/t4dep/.scratch/blk/agents; $PY Borsuk/agents/t4dep/o5/a8_admit.py Borsuk/agents/t4dep/.scratch/blk/agents/open5b/certs/eq/E1b_cert_+1+1.json Borsuk/agents/t4dep/aws/o5tr/E1b_frames8.json 8 Borsuk/agents/t4dep/aws/o5a8/a8_low5.jsonl low5/ > Borsuk/agents/t4dep/aws/o5a8/a8_low5.out 2>&1; echo ALLDONE

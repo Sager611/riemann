@@ -2,9 +2,9 @@ AUDIT PASSED: every item of class-number-10000 holds as written, given its two s
 
 # ImqAudit: line-by-line referee of class-number-10000 (Riemann/Deep/ImqClass2), 19 Nov 2026
 
-Agent imqaudit (Orca), node N11. Read-only web (cln-imq-2k v1.4 postproc.gp, 71 lines). Nobody contacted. No Lean, no
+Agent imqaudit, node N11. Read-only web (cln-imq-2k v1.4 postproc.gp, 71 lines). Nobody contacted. No Lean, no
 commits; Riemann/Deep/ImqClass2/, ImqClass/ and discoveries/ untouched. Chain with source line numbers: FULLPROOF.md.
-Every compute process ran alone, single-threaded, under .scratch/memcap.sh 290 (peaks below; max 218 MB, isieve2).
+Every compute process ran alone, single-threaded, under [local file] 290 (peaks below; max , isieve2).
 
 ## Verdict per item (claim of discoveries/class-number-10000.md, verbatim pieces)
 
@@ -37,9 +37,9 @@ Every compute process ran alone, single-threaded, under .scratch/memcap.sh 290 (
   {M ≤ N}; N = 3·10⁴ (12,152 tier-3 lanes): tier 4 = own {M ≤ N} exactly (8045 d, equal M values), 0 certified lanes
   with M ≤ N, nearest certified lanes M = N + 2 (wincmp.py). A tier-1 over-count anywhere in the window would show here.
   Second window, production regime with pairs and phase B (nA 1292, nP 15,999): [131,000,000,000, 131,000,040,000], N = 3·10⁴,
-  12,158 fundamental d: tier 4 = own {M ≤ N} (8 d, equal M), 0 certified lanes with M ≤ N, nearest M = N + 181; peak 140 MB.
+  12,158 fundamental d: tier 4 = own {M ≤ N} (8 d, equal M), 0 certified lanes with M ≤ N, nearest M = N + 181; peak [measurement omitted].
 - Sieve rerun: one production segment of chunk c08, [130,904,138,240, 132,872,184,319] (738,017,280 lanes, -T 20000):
-  lanes = certF 18,743,296 + cert1 719,273,984, t3 0, bad 0; 46 s, peak 218 MB.
+  lanes = certF 18,743,296 + cert1 719,273,984, t3 0, bad 0; 46 s, peak [measurement omitted].
 - Per-h table: all h = 1..10⁴ present (count ≥ 1), total 410,810,155; the 18 rows (count, largest d) of lists_sha256.txt
   recomputed from perh_h10000.txt: identical; 127 h (120 random, seed 1119, plus 1..5, 9819, 10⁴): the listed largest d is
   fundamental with exactly that h (hcount; perhsample.py).
@@ -87,11 +87,11 @@ Every compute process ran alone, single-threaded, under .scratch/memcap.sh 290 (
 
 - Production slice: chunk c08's first four segments [125,000,000,000, 132,872,184,319] rerun with the production build:
   the log line "seg 4 … X=180903 nA 1292 nP 15993 lanes 2952069120 certF 74973184 cert1 2877095936 (A 2439912960,
-  pairs 413885440, B 23297536) t3 0" is identical to sieve_logs/p_c08.log; peak 208 MB.
+  pairs 413885440, B 23297536) t3 0" is identical to sieve_logs/p_c08.log; peak [measurement omitted].
 - threshold.py 10000 (python-flint): "10000 27.36 7.627e11 27.53", identical to thresholds.txt.
-- Holmin et al. (GRH, consistency only): class_group_orders.txt (6.9 MB, sha256 8b9551b8…, as in ImqClass2, deleted
+- Holmin et al. (GRH, consistency only): class_group_orders.txt (, sha256 8b9551b8…, as in ImqClass2, deleted
   after use) against perh_h10000.txt: 5000 odd h ≤ 9999, 0 differences, 36,132,505 fields both (hkcheck.py, own script).
-- Not rerun (forbidden or out of scope): the 53 GB table download and mjx extraction (the 18 SHA-256 rows), the full
+- Not rerun (forbidden or out of scope): the  table download and mjx extraction (the 18 SHA-256 rows), the full
   sieve (3.5 h). Their correctness rests on the code audit (Steps 2, 5), the chunk and slab logs, the reruns above and the
   cross-checks (rows ≤ 5000 = ImqClass, ≤ 2000 = 2610.21511, odd h = HJKMP, 127 largest d exact).
 
@@ -132,8 +132,8 @@ suggested page fixes: S1 (add p ≥ 17 to the phase-B display), S2 optional.
 | perhsample.py, hkcheck.py | per-h table consistency, 127-h sample; HJKMP comparison |
 | logs/ | isieve2 logs (c08 segments, windows), t4/adv/perh/small hcount outputs, PARI output, threshold rerun, STATE.md |
 
-Process: every run under memcap 290 MB; peaks: isieve2 208–218 MB (c08), 140 MB (window 2), 52 MB (window 1, N = 3·10⁴);
-hcount ≤ 41 MB; PARI 17 MB; threshold.py too short-lived for memcap's 2-3 s sampling (cert.py states < 100 MB). Downloads (postproc.gp, class_group_orders.txt) deleted.
+Process: every run under resource wrapper ; peaks: isieve2 208– (c08),  (window 2),  (window 1, N = 3·10⁴);
+hcount ≤ [measurement omitted]; PARI ; threshold.py too short-lived for resource wrapper's 2-3 s sampling (cert.py states < [measurement omitted]). Downloads (postproc.gp, class_group_orders.txt) deleted.
 
 RH relevance: N11
 

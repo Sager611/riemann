@@ -3,6 +3,7 @@
 s-graph on L n B(0, sqrt s) (tabu); (2) else, for each point-group representative y of the origin's s-neighbours, the
 lens B(0) n B(y) goes to bnb_colour.py with forced edge (0, y).  NONE for all y = no counterexample of diameter sqrt s.
 Usage: d2_bnb.py LAT SMIN SMAX OUT TL"""
+import os as _paths_os
 import sys, json, itertools, subprocess, numpy as np
 sys.path.insert(0, 'Borsuk/code')
 from tabu import colour_tabu
@@ -52,7 +53,7 @@ for s in range(SMIN, SMAX + 1):
     from bnbpool import run_bnb, py
     jobs = []
     for key, y in sorted(reps.items()):
-        ys = ','.join(map(str, y)); fn = 'Borsuk/.scratch/llb_%s_%d_%s.npy' % (lat, s, ys.replace(',', '_').replace('-', 'm'))
+        ys = ','.join(map(str, y)); fn = (_paths_os.environ.get('RIEMANN_PATH_C6DC84D8F4', 'input-c6dc84d8f4-%s-%d-%s')) % (lat, s, ys.replace(',', '_').replace('-', 'm'))
         o = subprocess.run(py() + ['Borsuk/code/latlens_export.py', lat, str(s), ys, fn], capture_output=True, text=True).stdout.split()
         n_, i0, iy = map(int, o)
         jobs.append({'fn': fn, 's': s, 'K': K, 'F': '%d,%d' % (i0, iy), 'TL': TL, 'tag': '%s_%d_%s' % (lat, s, ys)})

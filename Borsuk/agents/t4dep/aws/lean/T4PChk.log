@@ -1,8 +1,8 @@
-/home/ec2-user/l7lean/t4p/T4PChk.lean:282:29: warning: `if_false` has been deprecated: Use `ite_false` instead
+[local path]:282:29: warning: `if_false` has been deprecated: Use `ite_false` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-	Command being timed: "lake env lean -o /home/ec2-user/l7lean/t4p/T4PChk.olean -i /home/ec2-user/l7lean/t4p/T4PChk.ilean /home/ec2-user/l7lean/t4p/T4PChk.lean"
+	Command being timed: "lake env lean -o [local path] -i [local path] [local path]"
 	User time (seconds): 7.93
 	System time (seconds): 1.11
 	Percent of CPU this job got: 170%
@@ -11,7 +11,7 @@ Hint: Replace the deprecated name:
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 3194956
+
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 5
 	Minor (reclaiming a frame) page faults: 99464

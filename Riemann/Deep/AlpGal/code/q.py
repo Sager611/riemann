@@ -1,7 +1,8 @@
 # q.py: query alpdep's name table. usage: q.py REGEX [maxhits]
 # prints: dist  kind  fullname  file:start-end   (dist = alpdep BFS distance from the roots, -1 = off the cone)
+import os as _paths_os
 import sys, re, numpy as np
-R = '/Users/adriansager/playground/riemann/.scratch/'
+R = (_paths_os.environ.get('RIEMANN_PATH_D80BA37B6A', 'input-d80ba37b6a') + '/')
 rx = re.compile(sys.argv[1]); mx = int(sys.argv[2]) if len(sys.argv) > 2 else 200
 dist = np.load(R + 'alpdep/dist.npy', mmap_mode='r')
 hits = []

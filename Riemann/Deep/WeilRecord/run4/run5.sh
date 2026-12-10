@@ -1,7 +1,7 @@
 #!/bin/sh
 # log 5 (x = 25) phase (weilrec4): waits for run155c.sh; picks parameters from the 1.55 results:
 #  B (gap 0.65, Omega 1920, N 4210) if R2 (1.55 at gap 0.65) certified, else A (gap 0.86, Omega 2380, N 5210) if R1 certified.
-cd /Users/adriansager/playground/riemann/.scratch/weilrec4
+cd ${RIEMANN_PATH_E8D297610B:-input-e8d297610b}
 PY=./venv/bin/python; T="/usr/bin/time -l"
 while pgrep -f run155c.sh >/dev/null; do sleep 120; done
 if rg -q 'RESULT.*CERTIFIED' c155_R2.log; then SEL=B; N=4210; OM=1920; GA=561/100; U0=1087; U1=362;

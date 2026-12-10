@@ -10,7 +10,7 @@ L5.6 d^2/n sum                       max LHS/RHS = 0.814435  at (100000.0, 'x=m'
 L5.7                                 max LHS/RHS = 0.661218  at (1000, -1, 1001.790465708609)
 L5.8                                 max LHS/RHS = 0.517146  at (1000, 2, 1009.8907882190022)
        44.19 real        33.81 user         0.81 sys
-            90554368  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -26,5 +26,5 @@ L5.8                                 max LHS/RHS = 0.517146  at (1000, 2, 1009.8
               101014  involuntary context switches
            425759773  instructions retired
            189560983  cycles elapsed
-            21070328  peak memory footprint
-memcap: peak 73 MB rc=0
+
+

@@ -1,4 +1,4 @@
-# Open5 — separator + boundary-list extension (agent t4dep, orchestrator review 1113 START 2; PARKED at review 1613, see first section)
+# a research track — separator + boundary-list extension (agent a research track, review review 1113 START 2; PARKED at review 1613, see first section)
 
 Labels: **proved** (proof here; adversarial reviewer rounds 13:05–16:05, fixes applied), **proved in Lean** (lean/SepW.lean, SepBIP.lean),
 **certified** (exact rational arithmetic), **numerical** (floating point; SAT is exact on the float near-diameter graphs).
@@ -37,7 +37,7 @@ PowK 8/12, 8/12 (2/36, 10/36); d5 6/21, 3/21 (0/63, 36/63); EQ/E 12/24, 4/24 (28
 0/3 (9/9, 0/9); low5 25/26, 0/26 (76/78, 0/78). At T = 0.95 and the tight levels same-list short edges do occur with the contacts
 (1,936 resp. 6,479), never where W2′'s inequality excludes them.
 Reading: the contacts restrict single vertices (non-empty lists; same-list short vertices never adjacent at 0.99) but not the residual
-COMPONENTS where an obstruction would live: at T = 0.99 every one of the 879,006 core edges joins vertices with different lists or with
+COMPONENTS where an obstruction would live: at T = 0.99 every one of the 879, edges joins vertices with different lists or with
 ≥ 4 colours — exactly the edges Lemma R does not address; two thirds of the core vertices keep ≥ 4 colours; residual odd cycles are as
 frequent as in the control; the anchoring makes cores more frequent than in the control (lists shrink). The Petersen residual is the
 Petersen graph with 3-lists and degree 3 = list size; its colourability follows from the degree-choosability theorem (Erdős–Rubin–

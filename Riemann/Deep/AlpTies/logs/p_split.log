@@ -5,4 +5,4 @@ E=Q(zeta_3): ST can be nonempty (P != conj P) for T = [7, 13, 19, 31, 37, 43, 61
 E=Q(zeta_12): ST can be nonempty (P != conj P) for T = [5, 7, 13, 17, 19, 29, 31, 37, 41, 43, 53, 61]...; impossible (P = conj P) for T = [11, 23, 47, 59, 71, 83, 107, 131, 167, 179, 191]...
    residues mod 12: allowed [1, 5, 7], excluded [11]
 method mismatches: 0 of 134
-memcap: peak 0 MB rc=0
+

@@ -1,7 +1,7 @@
 /-!
 # Round 135 — audits of 7 new arXiv papers + the sphere record's imported bound
 
-Scouts (8/8 ran):
+review (8/8 ran):
 * 2610.29790 (Gauss–Fourier conjecture for second-kind zeros; Theorem 0.4: a real multiple zero M of
   (p′/p)′ occurs iff at least 3 root loci of 1/p, including a conjugate non-real pair, meet at M): no
   numerical counterexample (108 integer polynomials of degree 3–4). First unjustified step: l. 1691–1694

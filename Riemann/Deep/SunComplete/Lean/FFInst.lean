@@ -4,9 +4,9 @@ import Mathlib.FieldTheory.Finite.Basic
 /-!
 # sunlean · FFInst: `FFacts F` for every finite field, from Mathlib — NOT COMPILED
 
-Compiling this file needs `Sieve` and `Mathlib.FieldTheory.Finite.Basic` together: killed at 312 MB
-(cap 300 MB). `card_prim` is compiled separately in `FFCoreC.lean` (284 MB); `FFCoreP.lean`
-(`primePow`, `two_eq_zero`, `FieldTheory.Finite.Basic` alone) was killed at 309 MB.
+Compiling this file needs `Sieve` and `Mathlib.FieldTheory.Finite.Basic` together: killed at [measurement omitted]
+(cap ). `card_prim` is compiled separately in `FFCoreC.lean` (); `FFCoreP.lean`
+(`primePow`, `two_eq_zero`, `FieldTheory.Finite.Basic` alone) was killed at [measurement omitted].
 
 `primePow` ← `FiniteField.isPrimePow_card`; `card_prim` ← `IsCyclic.card_orderOf_eq_totient` on
 `Fˣ` (cyclic: `RingTheory.IntegralDomain`) with `Fintype.card_units` and `orderOf_units`;

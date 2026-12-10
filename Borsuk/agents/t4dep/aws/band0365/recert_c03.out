@@ -27,4 +27,4 @@ pair 4 4 face ax 1 sg +1: ok, patches 408, fails 0, worst -2.1587e-05
 pair 4 4 face ax 2 sg +1: ok, patches 320, fails 0, worst -0.00124008
 pair 4 4 face ax 3 sg +1: ok, patches 2496, fails 0, worst -8.77235e-06
 ALL OK  total patches 18224 leaves 15966
-memcap: peak 5 MB, rc 0, 436 s
+

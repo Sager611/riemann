@@ -9,4 +9,4 @@ J=11: Stieltjes H0 min/max 2.09e-09  H1 min/max 1.36e-10  ratio m_J/m_{J-1} 9.36
 J=12: Stieltjes H0 min/max 9.16e-12  H1 min/max 1.36e-10  ratio m_J/m_{J-1} 9.7091
 J=13: Stieltjes H0 min/max 9.16e-12  H1 min/max 5.94e-13  ratio m_J/m_{J-1} 10.0091
 J=14: Stieltjes H0 min/max 3.88e-14  H1 min/max 5.94e-13  ratio m_J/m_{J-1} 10.2751
-memcap: peak 0 MB rc=0
+

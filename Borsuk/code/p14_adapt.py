@@ -3,6 +3,9 @@
 # Omega = B(0, sqrt(R2)) ∩ ⋂ B(Pt_i, sqrt(r2_i)) ∩ {x4 <= 1/2} with dyadic centres and rational radii^2 enclosing H(u).
 # All box tests are exact in float64 (dyadic coordinates with few bits).  Soundness: a blocking X gives one cell pair per
 # fan (cells containing its points) that satisfies every clause.
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import numpy as np, sys, json, time, subprocess, os
 sys.path.insert(0, 'Borsuk/code')
 from p6_pd import body
@@ -49,7 +52,7 @@ for it in range(maxit):
     if any(len(p) == 0 for p in pairs):
         print(json.dumps({'it': it, 'result': 'UNSAT (a fan has no zone pair)', 'cells': n})); break
     used = np.unique(np.concatenate([p.ravel() for p in pairs])); vid = -np.ones(n, np.int64); vid[used] = np.arange(len(used)); nU = len(used)
-    fn = '/tmp/p14a_%d.cnf' % os.getpid(); ncl = 0; nvar = nU
+    fn = (_paths_os.path.join(_paths_tmp(), 'p14a_%d.cnf')) % os.getpid(); ncl = 0; nvar = nU
     with open(fn, 'w') as fh:
         fh.write('p cnf 0 0\n')
         U0, U1 = LO[used], HI[used]
@@ -63,7 +66,7 @@ for it in range(maxit):
     with open(fn) as fh: fh.readline(); rest = fh.read()
     with open(fn, 'w') as fh: fh.write('p cnf %d %d\n' % (nvar, ncl)); fh.write(rest)
     del rest
-    r = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True, timeout=3600)
+    r = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True, text=True, timeout=3600)
     os.path.exists(fn) and os.remove(fn)
     if r.returncode == 20:
         print(json.dumps({'it': it, 'result': 'UNSAT', 'cells': n, 'zone_cells': nU, 'vars': nvar, 'clauses': ncl, 'min_side': float(S_.min()), 'sec': round(time.time() - t0)}), flush=True); break

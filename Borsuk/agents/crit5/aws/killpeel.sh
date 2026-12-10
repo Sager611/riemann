@@ -1,1 +1,0 @@
-pkill -f "kpeel.py aws/b0333_full" ; echo killed

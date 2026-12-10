@@ -17,7 +17,7 @@ Chain (all proved below from the cited Props):
 Failing step: Thm 8.6's quantitative core (201) with (MASTER-SCALAR+) `g_k ≥ 1.878`:
 `⟨H_k f, A_{k+1} H_k f⟩ ≥ g_k |⟨e_k,f⟩|²`. Because `H_k f` minimises the form over all old-core
 completions, (201) gives `Q(v) ≥ g_k ⟨e_k,v⟩²` for EVERY odd `v` on window `log (k+1)` (`Thm86Quant`).
-Rigorous Arb evaluation (`.scratch/desogus/rigorous.py`) of an explicit odd polynomial `v` on window
+Rigorous Arb evaluation (`[local file]`) of an explicit odd polynomial `v` on window
 `log 8` gives `Q(v)/⟨e_7,v⟩² ≤ 5.7e-7` (N=40), `1.2e-10` (N=80): `Witness7` ⇒ `¬ Thm86Quant 7 g`.
 The step's conclusion is not refuted (it holds if RH holds); its proof is.
 -/
@@ -101,7 +101,7 @@ def Thm86Quant (k : ℕ) (g : ℝ) : Prop :=
   ∀ f : ℝ → ℂ, TestFn (Real.log (k + 1 : ℕ) / 2) f → OddReal f →
     g * pairing k f ^ 2 ≤ groundNormSq k * (weilQ f).re
 
-/-- Rigorous Arb computation (`.scratch/desogus/rigorous.py`, explicit odd polynomial of degree 79,
+/-- Rigorous Arb computation (`[local file]`, explicit odd polynomial of degree 79,
 `Q(v)/⟨e_7,v⟩² ∈ [1.1016027e-10 ± 3e-18]`), transferred to a smooth test by density of
 `C_c^∞(-a,a)` in the form domain (dilate then mollify; the form is continuous for
 `∫ log(2+|r|) |v̂|²`). Numerical fact; cited, not an axiom. -/

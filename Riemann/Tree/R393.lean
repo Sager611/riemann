@@ -12,7 +12,7 @@
 * Harvest: Holland's localization A >= 64(B + d) (2608.08682, l. 2041) could be relaxed, but no constant K helps: Holland's wedge
   has exponent 5/3 against 3/2 for the two-thirds wedge, which at d = 1.6141e25 starts at n = 3.4e37; Holland's would beat it
   only with K < 2.7e-10 (1.4e-17 at d = 1e40): DEAD (superseded by savvak).
-* Wild (orchestrator's check; the scout timed out): the Polya-Wiman theorem (Craven-Csordas-Smith 1987, Kim 1990) gives F^(n) in
+* Wild: the Polya-Wiman theorem (Craven-Csordas-Smith 1987, Kim 1990) gives F^(n) in
   the Laguerre-Polya class for large n, i.e. J^{d,n} hyperbolic for every d once n >= n0, only for functions with finitely many
   nonreal zeros; for F(x) = sum gamma(k) x^k / k! that means all but finitely many zeta zeros on the line (unknown). The
   hypothesis cannot simply be dropped: sum x^{2k} / (k!)^4 has genus 0 and every derivative violates a Turan inequality. Ki-Kim's

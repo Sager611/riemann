@@ -1,7 +1,7 @@
 /-!
 # Round 427 — node N4 (Robin/Lagarias), round 12: Gracia Llorente's 2-adic Robin theorem (Zenodo 24044336: v_2(n) ≤ 73 from the 7/8 half-plane) authenticated: statement, exact identity and 2-slot lemma hold, it inherits Chourasiya–Simonič's unsupported b_4 (harmless); float model reproduced (K = 75 with our range and B_2); prior art: Axler v_2(n) ≤ 20 (Thm 1.4), an unreviewed 25-free claim; biomechanics, cosmic rays and avalanches give no route
 
-* Node: N4 Robin/Lagarias (twelfth round; R422 before). Round type: [check] a candidate's source before an Orca launch
+* Node: N4 Robin/Lagarias (twelfth round; R422 before). Round type: [check] a candidate's source before an analysis launch
   (robin2adic, harvest6 candidate 1).
 * [check] Zenodo 24044336 (A. Gracia Llorente, 7 Nov 2026, PDF): Theorem 1 as quoted (hypotheses: zeta != 0 for Re s > 7/8 and
   cited explicit estimates; conclusion: Robin for every n > 5040 with v_2(n) <= 73); Proposition 2 is an exact identity

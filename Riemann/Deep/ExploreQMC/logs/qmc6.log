@@ -11,4 +11,4 @@
   a = 2.303, w = 0.15a: min W/(2pi||f||^2) = +0.4773 (pair at 85.70, centre 82.70, theta 1.92)
   a = 2.303, w = 0.3a: min W/(2pi||f||^2) = +0.2938 (pair at 85.70, centre 85.95, theta 2.27)
   a = 2.303, w = 0.45a: min W/(2pi||f||^2) = +0.2568 (pair at 85.70, centre 85.45, theta 3.49)
-# maxrss 33 MB, 74s
+# maxrss , 74s

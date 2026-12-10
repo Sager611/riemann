@@ -17,7 +17,7 @@ row            B1tab   B1(0.54)  ratio   B2tab  B2      B3tab   B3      | eps=2d
 0.93750-0.96875   35.35   35.3454  0.9999  5.180  5.1795   91.86   91.851 | 0.01880       35.9427   36.2009   38.5041    3.050   4.841  0.4234
 0.96875-1.00000   46.06   46.0542  0.9999  4.897  4.8969   86.84   86.838 | 0.02109       46.9103   47.3260   50.5971    3.440   4.378  0.7649
        14.36 real        12.07 user         0.23 sys
-            37650432  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -33,5 +33,5 @@ row            B1tab   B1(0.54)  ratio   B2tab  B2      B3tab   B3      | eps=2d
                16966  involuntary context switches
            431334116  instructions retired
            190301938  cycles elapsed
-            15090216  peak memory footprint
-memcap: peak 16 MB rc=0
+
+

@@ -10,7 +10,7 @@ cert768 (certs/cert768.json, checked by code/cert_aug.py with EPS = 1/1000, m = 
 f(α) = Σ_{n≤21} B_n H_{2n}(√(2π)α/s) e^{−πα²/s²}, f^(u) = s Σ (−1)^n B_n H_{2n}(√(2π)su) e^{−πs²u²},
 A piecewise linear on the 78 nodes λ + k·dg, dg = 192/9625, A(x) = A(U) = 0 for x ≥ U.
 Each checked fact is one named hypothesis below (exact statement; checker lines in the docstrings).
-Rational constants (from .scratch/pplean/cert_exact.out): c_cert = −0.3478616532233634 (binary64) ≤
+Rational constants (from [local file]): c_cert = −0.3478616532233634 (binary64) ≤
 c0 = −347861653223/10¹²; J_θ(f) ≥ J_lo = 0.306839281979 − 3.75·10⁻¹³ ≥ 153419640989/(5·10¹¹);
 f^(0) = 1.0011 − 3·10⁻¹⁶ ≤ 10011/10000; min_k A_k = A_0 = −378347742845/758342134484.
 Proved here: (H) on [λ, ∞)² from R1, R2 and R3 (R3 derived), the margin, Theorem 1 at λ = 96/125, monotonicity.

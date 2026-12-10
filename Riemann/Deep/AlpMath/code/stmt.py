@@ -1,5 +1,6 @@
+import os as _paths_os
 import sys,re
-base = "/Users/adriansager/playground/riemann/.scratch/alp/lean/src/"
+base = (_paths_os.environ.get('RIEMANN_PATH_49AB2E8759', 'input-49ab2e8759') + '/')
 for arg in sys.argv[1:]:
     f, ln = arg.rsplit(":", 1); ln = int(ln)
     L = open(base + f, encoding="utf-8").read().split("\n")

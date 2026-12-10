@@ -1,4 +1,4 @@
-# Review 3 of SINGULAR.md new items (fresh reviewer subagent, 2026-12-02 ~14:30 UTC; report returned inline, saved by normal4)
+# Review 3 of SINGULAR.md new items
 
 1. Corollary UM-NC — NO GAPS (NC's strict inequalities hold for the closed sets with ε = α/2 − τ, β = 65.9° − τ; QN(i)).
 2. Lemma FP — MINOR: write "N(y) ∩ (−N(y)) = ∅ by K4, since |y − y| = 0" instead of "{y − y} = ∅". Otherwise sound (Prop. C excludes opposite

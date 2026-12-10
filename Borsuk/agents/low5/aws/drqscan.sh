@@ -1,1 +1,0 @@
-cd Borsuk/agents/low5 && bash run_jobs.sh jobs_drqscan.txt aws/drqscan.jsonl 6 drqscan.py

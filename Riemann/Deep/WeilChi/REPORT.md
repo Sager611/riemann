@@ -30,22 +30,22 @@ The "rigorous (re-run)" rows reproduce the earlier margins to all printed digits
 "Margin" is 1 - lambda_max(B^T P^{-1} B) of the dual check (sec. 4) at the stated eps; it is proved > 0 by Lemma 5.5 (Cholesky of the midpoint, Arb residual, row-sum bound). A function supported in a smaller window is supported in [-a, a] and Q_chi is the same functional there, so each bound holds on every smaller window too.
 Prime-free windows: no chi(n) Lambda(n) with n < e^{2a} is nonzero (chi_-4(2) = chi_8(2) = 0; chi_-3(2) = chi_5(2) = -1), so there Q_chi is purely archimedean, (1/2 pi) int [log(q/pi) + Re psi(1/4 + a_chi/2 + it/2)] |F|^2. Its symbol is negative near t = 0 (log(4/pi) + psi(3/4) = -0.844 for chi_-4), so even this needs a proof; the certificate gives it.
 
-Rigorous re-runs (logs/rig_*.log, node sets in logs/scan_*_rig.json): same node sets and the same margins to all printed digits. Times and peaks: chi_-3 c = 30: 30 s and 28 s, 0.17 GB; chi_-3 c = 35: 235 s and 222 s, 0.49 GB; chi_-4 c = 47: 728 s (including the 56 s scan) and 708 s, 0.98 GB and 0.90 GB.
+Rigorous re-runs (logs/rig_*.log, node sets in logs/scan_*_rig.json): same node sets and the same margins to all printed digits. Times and peaks: chi_-3 c = 30: 30 s and 28 s, ; chi_-3 c = 35: 235 s and 222 s, ; chi_-4 c = 47: 728 s (including the 56 s scan) and 708 s,  and .
 Run data of the first runs (logs/*.log hold one JSON line per run; table.py prints them all):
 | run | K2 | t1 | bits | kscan (odd/even) | selected odd/even | K+ / K- / J- / G | order | max radius | time | peak RSS |
 |---|---|---|---|---|---|---|---|---|---|---|
 | chi_-4, c = 47, even | 201 | 1 | 448 | 8.1e8 / 3.0e8 | 794 / 253 | 598 / 824 / 114 / 43649 | 938 | 6.2e-128 | 472 s | not measured |
 | chi_-4, c = 47, odd | 201 | 1 | 448 | same | same | 598 / 824 / 114 / 43648 | 938 | 6.6e-126 | 401 s | not measured |
 | chi_-3, c = 47, even | 1001 | 1 | 448 | 1.5e9 / 5.5e8 | 968 / 334 | 1124 / 1043 / 152 / 56067 | 1195 | 2.0e-125 | 1510 s | not measured (old code; see sec. 11) |
-| chi_-3, c = 47, odd (not certified) | 201 | 1 | 320 | same | 1015 / 364 | 815 / 1043 / 152 / 56066 | 1195 | 4.9e-86 | 1064 s | 1.34 GB |
-| chi_-3, c = 30, even | 201 | 1 | 384 | 9.2e6 / 3.4e6 | 224 / 63 | 211 / 250 / 28 / 11386 | 278 | 1.4e-109 | 23 s | 167 MB |
-| chi_-3, c = 30, odd | 201 | 1 | 384 | same | same | 211 / 250 / 28 / 11385 | 278 | 7.4e-108 | 29 s | 167 MB |
-| chi_-3, c = 35, even | 201 | 1 | 384 | 4.2e7 / 1.6e7 | 721 / 31 | 147 / 749 / 19 / 36937 | 768 | 5.2e-108 | 260 s | 485 MB |
-| chi_-3, c = 35, odd | 201 | 1 | 384 | same | same | 147 / 749 / 19 / 36936 | 768 | 1.4e-106 | 220 s | 486 MB |
-| chi_5, c = 40, even | 601 | 1 | 384 | 1.2e8 / 4.5e7 | 311 / 96 | 469 / 347 / 44 / 18268 | 391 | 2.8e-108 | 110 s | 408 MB |
-| chi_5, c = 40, odd | 601 | 1 | 384 | same | same | 469 / 347 / 44 / 18267 | 391 | 2.5e-107 | 186 s | 256 MB |
-| chi_8, c = 40, even | 601 | 1 | 384 | 3.9e7 / 1.4e7 | 195 / 47 | 373 / 229 / 28 / 11105 | 257 | 6.1e-109 | 48 s | 218 MB |
-| chi_8, c = 40, odd | 601 | 1 | 384 | same | same | 373 / 229 / 28 / 11104 | 257 | 1.9e-107 | 46 s | 171 MB |
+| chi_-3, c = 47, odd (not certified) | 201 | 1 | 320 | same | 1015 / 364 | 815 / 1043 / 152 / 56066 | 1195 | 4.9e-86 | 1064 s |  |
+| chi_-3, c = 30, even | 201 | 1 | 384 | 9.2e6 / 3.4e6 | 224 / 63 | 211 / 250 / 28 / 11386 | 278 | 1.4e-109 | 23 s |  |
+| chi_-3, c = 30, odd | 201 | 1 | 384 | same | same | 211 / 250 / 28 / 11385 | 278 | 7.4e-108 | 29 s |  |
+| chi_-3, c = 35, even | 201 | 1 | 384 | 4.2e7 / 1.6e7 | 721 / 31 | 147 / 749 / 19 / 36937 | 768 | 5.2e-108 | 260 s |  |
+| chi_-3, c = 35, odd | 201 | 1 | 384 | same | same | 147 / 749 / 19 / 36936 | 768 | 1.4e-106 | 220 s |  |
+| chi_5, c = 40, even | 601 | 1 | 384 | 1.2e8 / 4.5e7 | 311 / 96 | 469 / 347 / 44 / 18268 | 391 | 2.8e-108 | 110 s |  |
+| chi_5, c = 40, odd | 601 | 1 | 384 | same | same | 469 / 347 / 44 / 18267 | 391 | 2.5e-107 | 186 s |  |
+| chi_8, c = 40, even | 601 | 1 | 384 | 3.9e7 / 1.4e7 | 195 / 47 | 373 / 229 / 28 / 11105 | 257 | 6.1e-109 | 48 s |  |
+| chi_8, c = 40, odd | 601 | 1 | 384 | same | same | 373 / 229 / 28 / 11104 | 257 | 1.9e-107 | 46 s |  |
 
 ## 2. The form (derivation in DERIVATION.md)
 chi primitive mod q, a_chi = 0 (even chi) or 1 (odd chi), F(t) = int f(x) e^{itx} dx, g(x) = int f(y) conj f(y - x) dy (|F|^2 is the transform of g):
@@ -90,7 +90,7 @@ cert_chi.py ports our audited re-implementation (../ChekAudit/evidence/cert2.py)
 - **Scan.** C and numpy scans agree exactly (sec. 4).
 - **Memory-lean rewrite.** After the blockwise Woodbury and residual rewrite (sec. 11), the chi_-4, c = 30 margin is unchanged to all 12 printed digits (2.23133452614e-36; logs/leancheck.log).
 - **The method can fail, and then says so.** chi_-3 at c = 40, even f, K2 = 201: margin -2.6e-68, not certified. With K2 = 601 it gives +3.1e-67 (logs/m3_40_tests.log). The minorant had too little slack; Q itself was not negative. Likewise t1 = 1/2 with 8 neighbours at chi_-3, c = 47, odd f gave -2.2e-75.
-- **chi_-3 at c = 47, odd f, is not certified.** With K2 = 201 and default knobs, Rayleigh-Ritz on 6 block inverse-iteration vectors finds two negative eigenvalues of the midpoint of Id - W: -1.8e-41 and -2.7e-54 (logs/m3_47_cert.log). So the minorant itself is indefinite there, and Lemma 5.5 rightly fails. An earlier single-vector inverse iteration had reported only 1.75e-75, the eigenvalue closest to 0. Larger K2 (as for the even f, K2 = 1001) should repair it, but in this implementation the Woodbury solve then needs more than the 1.5 GB allowed (sec. 11). The same memory wall stopped chi_-3 at c = 40 (K2 = 601).
+- **chi_-3 at c = 47, odd f, is not certified.** With K2 = 201 and default knobs, Rayleigh-Ritz on 6 block inverse-iteration vectors finds two negative eigenvalues of the midpoint of Id - W: -1.8e-41 and -2.7e-54 (logs/m3_47_cert.log). So the minorant itself is indefinite there, and Lemma 5.5 rightly fails. An earlier single-vector inverse iteration had reported only 1.75e-75, the eigenvalue closest to 0. Larger K2 (as for the even f, K2 = 1001) should repair it, but in this implementation the Woodbury solve then needs more than the  allowed (sec. 11). The same memory wall stopped chi_-3 at c = 40 (K2 = 601).
 - Every certificate in sec. 1 uses Chekmachev's default knobs (t1 = 1, 65 neighbours) and K2 = 201 to 1001. Lemma 5.5 is a proof whatever the eigenvalue estimate: it shows Id - W >= s0 - ||E|| >= nu > 0 directly.
 
 ## 6. How the slack decays: consistent with exp(-4 pi c / q)
@@ -112,11 +112,11 @@ The ratio of the margin's slope in eps (kappa = (Delta - margin)/eps) is about 3
 
 ## 7. Replay
 From Riemann/Deep/WeilChi, Python packages only via uv, one process, single-threaded:
-    cc -O2 -o /tmp/cscan cscan.c -lm
-    cc -O2 -ffp-contract=off -o /tmp/rscan rscan.c
-    export WEILCHI_RSCAN=/tmp/rscan WEILCHI_SCAN=/tmp OMP_NUM_THREADS=1     # rigorous scan; WEILCHI_CSCAN=/tmp/cscan instead gives the float scan
+    cc -O2 -o [local path] cscan.c -lm
+    cc -O2 -ffp-contract=off -o [local path] rscan.c
+    export WEILCHI_RSCAN=[local path] WEILCHI_SCAN=[local path]      # rigorous scan; WEILCHI_CSCAN=[local path] instead gives the float scan
     uv run --no-project --with mpmath --with numpy --with python-flint python3 cert_chi.py m4 47 even 2^-200 448 201     # and: odd
-    uv run --no-project --with mpmath --with numpy --with python-flint python3 cert_chi.py m3 47 even 2^-275 448 1001    # chi_-3, even f (> 1.5 GB with the final code? peak not measured)
+    uv run --no-project --with mpmath --with numpy --with python-flint python3 cert_chi.py m3 47 even 2^-275 448 1001    # chi_-3, even f (>  with the final code? peak not measured)
     uv run --no-project --with mpmath --with numpy --with python-flint python3 cert_chi.py m3 30 even 2^-170 384 201     # chi_-3, all f at c = 30; and odd
     uv run --no-project --with mpmath --with numpy --with python-flint python3 cert_chi.py m3 35 even 2^-200 384 201     # chi_-3, all f at c = 35; and odd
     uv run --no-project --with mpmath --with numpy --with python-flint python3 cert_chi.py p5 40 even 2^-140 384 601     # and odd; p8: 2^-91
@@ -159,12 +159,12 @@ No error found in either pass.
 - Trusted for every row: Arb / python-flint 0.9.0 encloses correctly; IEEE-754 binary64 +, -, * in the C scan; this Python and C code, which is not checked by a proof assistant.
 - Trusted only for rows marked "float budget": the float scan's error budget, which assumes libm cos to a few ulp.
 - The analytic chain is Chekmachev's (audited in ../ChekAudit/REPORT.md). Its port to chi is derived in DERIVATION.md. The explicit formula and Weil's criterion for one L-function are standard.
-- Resources. Every run was one single-threaded process. The chi_-3, c = 47 even certificate ran on the first version of the code, which built the full Gram matrix. Its peak memory was not measured, and it probably exceeded the brief's 1.5 GB. Two odd runs with that code were stopped: one (K2 = 1001, 448 bits) passed 2.4 GB before I killed it, and a smaller one (K2 = 201, 384 bits) reached 1.52 GB. The code was then rewritten (Gram blocks built directly, Woodbury and residual in blocks). A memory watchdog (memwatch.sh) stopped four runs above 1.45 GB:
+- Resources. Every run was one single-threaded process. The chi_-3, c = 47 even certificate ran on the first version of the code, which built the full Gram matrix. Its peak memory was not measured, and it probably exceeded the brief's . Two odd runs with that code were stopped: one (K2 = 1001, 448 bits) passed  before I killed it, and a smaller one (K2 = 201, 384 bits) reached . The code was then rewritten (Gram blocks built directly, Woodbury and residual in blocks). A memory review () stopped four runs above :
   - chi_-3, c = 47, odd, K2 = 201 with 8 neighbours (first code version);
   - chi_-3, c = 40, even and odd, K2 = 601, block solves;
   - chi_-3, c = 40, even, single solve.
-  The cause is the rigorous arb_mat solve with the positive-node Gram block (order about 1000, entries of very different sizes) at 384 bits. Diagonal scaling or a blocked Cholesky would remove it; that is the next step for chi_-3 beyond c = 35 and for c > 47. Measured peaks of the certificates: 0.17 to 0.49 GB (chi_-3 at c = 30 and 35, chi_5, chi_8); chi_-4 at c = 47 was not measured.
+  The cause is the rigorous arb_mat solve with the positive-node Gram block (order about 1000, entries of very different sizes) at 384 bits. Diagonal scaling or a blocked Cholesky would remove it; that is the next step for chi_-3 beyond c = 35 and for c > 47. Measured peaks of the certificates: 0.17 to  (chi_-3 at c = 30 and 35, chi_5, chi_8); chi_-4 at c = 47 was not measured.
 - Not progress toward GRH itself. Windows cannot cover R: the slack falls like exp(-4 pi c/q), and the scan grows like exp(2 sigma(c)), about exp(4 sqrt c).
 
 ## 12. Files
-DERIVATION.md (the form, lattice identity on L^2, minorant, conventions); RIGOR.md (proof of the scan bound); rscan.c (rigorous scan); logs/scan_*_rig.json (rigorous node sets with their bound E); logs/rig_*.log (re-runs); cert_chi.py (certificate); cscan.c (C pre-scan); scan_check.py (C vs numpy scan); galerkin_chi.py (independent upper bounds); ef_check.py (explicit formula against zeros); mu_dist.py (distribution of mu at selected nodes); table.py (all runs as a table); queue*.sh (the exact run sequences, including the stopped ones); memwatch.sh (the memory watchdog); logs/ (every run).
+DERIVATION.md (the form, lattice identity on L^2, minorant, conventions); RIGOR.md (proof of the scan bound); rscan.c (rigorous scan); logs/scan_*_rig.json (rigorous node sets with their bound E); logs/rig_*.log (re-runs); cert_chi.py (certificate); cscan.c (C pre-scan); scan_check.py (C vs numpy scan); galerkin_chi.py (independent upper bounds); ef_check.py (explicit formula against zeros); mu_dist.py (distribution of mu at selected nodes); table.py (all runs as a table); queue*.sh (the exact run sequences, including the stopped ones);  (the memory review); logs/ (every run).

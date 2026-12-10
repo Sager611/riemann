@@ -1,4 +1,4 @@
-# open3b notes — the type-3 crux (r = 1/3) after Lemma X: margins, rule families (agent open3b, 2026-12-02)
+# a research track notes — the type-3 crux (r = 1/3) after Lemma X: margins, rule families (agent a research track, 2026-12-02)
 
 Labels: PROVED, CERTIFIED (exact/interval, script), NUMERICAL. Library: c3b.py (crux/open3 convention: contacts at 90/210/330 deg in W = (x1,x2), R = 1/sqrt3, Pi = (x3,x4)).
 Coordinates: A_k(x) = 1 - |x - p_k|^2 >= 0, delta = 1/3 - |x|^2 >= 0, nu = sqrt2 b. Lorentz identity (PROVED, one line from

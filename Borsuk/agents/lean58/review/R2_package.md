@@ -2,7 +2,7 @@
 ## Source: simplex8 proof.md (paper proof; reviewer 2026-12-01: no substantive gaps), up to §3 n ≤ 7
 # Simplex barrier: Borsuk holds in R^n (3 <= n <= 8) for every set containing a regular simplex of edge = diameter
 
-Agent simplex8, 2026-12-01.  Status: proof + certified computation (scripts below); reviewer 2026-12-01 23:13 UTC: no substantive gaps (one cosmetic: empty minimum, fixed).
+Agent a research track, 2026-12-01.  Status: proof + certified computation (scripts below); reviewer 2026-12-01 23:13 UTC: no substantive gaps (one cosmetic: empty minimum, fixed).
 
 ## Statement
 **Theorem B.** Let 3 <= n <= 8 and let K ⊂ R^n be bounded with diam K = 1, containing the vertices v_0, ..., v_n of a
@@ -320,7 +320,7 @@ theorem borsuk7_iff_rowsB : BorsukN 7 ↔
     RowOn 7 6 (Set.Icc (9/32) (5/12)) ∧ RowOn 7 7 (Set.Icc (9/32) (3/7)) ∧ RowOn 7 8 (Set.Ico (9/32) (7/16)) := by ...
 
 ## #print axioms (compile logs)
-# #print axioms of every main lean58 theorem (Lean v4.35.0-rc2, Mathlib 065356127b); from Borsuk/.scratch/lean58/build/*.log
+# #print axioms of every main lean58 theorem (Lean v4.35.0-rc2, Mathlib 065356127b); from [local file]
 LNBasic.lean (errors: 0)
   Borsuk58.borsukN_iff_unit: [propext, Classical.choice, Quot.sound]
   Borsuk58.exists_minBall: [propext, Classical.choice, Quot.sound]

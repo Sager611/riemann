@@ -51,7 +51,7 @@ Q2 = 4(1−s)/(2 + t(1−s)) ✓ (by hand). Q3..Q6 re-derived independently (qk_
 
 ## 2. Falsification tests of the saddle input (this audit's own code)
 
-saddle_num.py (mpmath, 70–200 digits; logs/saddle_num_12pts.log, 433 s, peak 69 MB). Mt by direct quadrature, the k = 1 term,
+saddle_num.py (mpmath, 70–200 digits; logs/saddle_num_12pts.log, 433 s, peak [measurement omitted]). Mt by direct quadrature, the k = 1 term,
 on the horizontal ray through the complex saddle; validated against the real-axis integral with k ≤ 3 theta terms at x0 = 2000
 and 10^6 (real z: agreement to all 50 digits) and at complex z = 2000(1 + 0.1e^{iθ}), θ = π/2, 3π/4 (agreement 2·10⁻⁴⁸).
 Edge |z − x0| = x0/10, 12 points, plus the centre:
@@ -72,7 +72,7 @@ qk_check.py (logs/qk_check.log): Q2..Q6 re-derived directly in u (Ψ' = 2 log u0
 SC l. 106–116 to 10⁻⁵⁰ at five u; Q_k(t,0) = 2 − t + t²/2, −2 + t², 4 + t − 5t²/2, −12 − 5t + 15t²/2, 48 + 26t − 28t² + O(t³)
 (SD l. 41 ✓); Ψ^{(k)}(10^8) by numerical differentiation of Ψ = f(u0(x), x) matches Q_k/(x^{k−1}2u0) to ≤ 6·10⁻⁹⁸, k = 1..6.
 
-## 3. Spot check of one certified SavvaK cell by a different method (spotcheck.py, logs/spotcheck_1e40.log, 158 s, 41 MB)
+## 3. Spot check of one certified SavvaK cell by a different method (spotcheck.py, logs/spotcheck_1e40.log, 158 s, )
 
 n0 = 10^40 lies in cell 917 (ε ∈ [0.0114625, 0.011475], L = 87.18380). Method: h(n0 + j), j = 0..6, by direct quadrature at 330
 digits (error estimate 8·10⁻³⁴⁸), the exact matching equations Δ²h(n0+k) = Σ ±log(1 + 1/U) (k = 0..3; no Q_k, no R_k series, no 6kL/n
@@ -170,12 +170,12 @@ Regime: d > D_all and n²log(n+2) ≥ 24d³ ⇒ n > N* (else n²log(n+2) ≤ 5.6
   on its own balls), so nothing depends on it.
 - Holland's identities (factorization l. 1676–1680, V_m expansion, 3F2 ODE, Jacobi diagonal difference l. 1421): check_identities.py and
   check_jacobi.py rerun from copies: all True / max error 7·10⁻⁴⁹ ✓. Not re-audited (outside the brief): Laguerre defect, Jacobi model,
-  four-coefficient matching (Brouwer replacement of the 1/30 contraction) — they had the orchestrator reviewer's CORRECT.
+  four-coefficient matching (Brouwer replacement of the 1/30 contraction) — they had the review reviewer's CORRECT.
 
-## 6. Reruns (logs/reruns.txt; copies in .scratch/jwaudit/runs, deleted after)
+## 6. Reruns (logs/reruns.txt; copies in [local file], deleted after)
 
 HollandK certify.py 90 2.6 1000 1.4 and 80 2.6 1000 1.4; SavvaK certify6.py 80 2.3 1000 1.33 and 24 4 400 1.33 -self: all four logs and both
-witness CSVs byte-identical to the committed files; 7 s, 6 s, 37 s, 134 s; peak 85 MB RSS / 65 MB (memcap). SavvaK chk_alg, chk_rec,
+witness CSVs byte-identical to the committed files; 7 s, 6 s, 37 s, 134 s; peak [measurement omitted] RSS /  (resource wrapper). SavvaK chk_alg, chk_rec,
 chk_jacobi6: output identical to chk.log. Final lines: K_res ≤ 23.0332, K_N(9e24) ≤ 5.6413, "K <= 24: PASS"; K_SELF ≤ 2.756·10^25 PASS;
 K ≤ 6416.59 ≤ 7000; K_SELF(B) ≤ 2.430·10^114.
 
@@ -192,7 +192,7 @@ The alternative D_all = d0 = 1.6141·10^25 rests on a Lean-checked, unrefereed h
 
 ## 8. Reviewer on the most delicate step (§1 A2–A3, pasted inline with all formulas)
 
-reviewer (gpt-6-astra, xhigh), verdict-only: **CORRECT** — horizontal ray legitimate (Re(z/(u0+s)²) > 0 throughout); absorption valid and
+reviewer (analysis, analysis), verdict-only: **CORRECT** — horizontal ray legitimate (Re(z/(u0+s)²) > 0 throughout); absorption valid and
 ∫|s|³e^{−κ0s²/4} = 16/κ0²; concavity gives both tangent-line tails including the finite left tail; amplitude covers the whole ray;
 evaluate at α ≥ a* − β = 44.94665 (HC does: alo), core + amplitude ≈ 5.322·10⁻²⁰; S6 covers both remaining pieces; 4δ means 4 sup|δ|
 (HC uses 4δA). No missing term or uniformity loss. (logs/reviewer.txt)

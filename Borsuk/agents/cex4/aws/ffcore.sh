@@ -1,1 +1,0 @@
-timeout 20000 $PY Borsuk/agents/cex4/ff_core.py Borsuk/agents/cex4/out/cf0_family36_s11_U.npy 0.999 6000 1500 5 Borsuk/agents/cex4/aws/ffcore0999_f36 > Borsuk/agents/cex4/aws/ffcore0999_f36.out 2>&1 & wait

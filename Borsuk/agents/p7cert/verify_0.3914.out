@@ -4,4 +4,4 @@
 4. r-pruned leaves: 236 OK (exact rational)
 5. certified leaves re-run: 61 OK, direction patches 1035264
 ALL CHECKS PASSED: P7(r0) for r0 = 0.3914 (cells of the contact configuration have diameter < 1)
-memcap: peak 21 MB, rc 0, 238 s
+

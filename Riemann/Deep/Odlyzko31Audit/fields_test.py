@@ -3,8 +3,10 @@
 (ct <= Odlyzko 1976 GRH Table 1, ct >= classical, ct < Prop D limits). Own code. Usage:
   uv run --no-project python3 fields_test.py > logs/fields_test.log
 """
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import json, math, csv, bisect
-SRC = '/Users/adriansager/playground/riemann/Riemann/Deep/Odlyzko31/'
+SRC = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/Odlyzko31/')
 cert = json.load(open(SRC + 'certified.json'))
 R = [e for e in cert['results'] if e['kind'] == 'table']
 tab = {w: {(e['n'], e['r1']): e['cert_rd'] for e in R if e['w'] == w} for w in ('classical', 'ct', 'ab')}
@@ -70,7 +72,7 @@ print('memory list vs data/lmfdb_min.json (non-Galois minima): disagreements', a
 report('minimal fields n<=8', [(f'|d|={d}', n, r1, math.log(d) / n) for (n, r1), d in mins.items()])
 report('lmfdb_min.json', [(lab, n, n - 2 * r2, math.log(d) / n) for n, r2, gal, lab, d in lm])
 # --- quadratic fields and their Hilbert class fields (degree 2h, rd = sqrt|D|)
-Q = [tuple(map(int, l.split(','))) for l in open('/Users/adriansager/playground/riemann/.scratch/odlaudit/quadh.csv')]
+Q = [tuple(map(int, l.split(','))) for l in open((_paths_os.environ.get('RIEMANN_PATH_5FD6B59C05', 'input-5fd6b59c05.csv')))]
 report('imag. quadratic Hilbert class fields', [(f'D={D},h={h}', 2 * h, 0, 0.5 * math.log(-D)) for D, h in Q if D < 0])
 report('real quadratic Hilbert class fields', [(f'D={D},h={h}', 2 * h, 2 * h, 0.5 * math.log(D)) for D, h in Q if D > 0])
 report('quadratic fields', [(f'D={D}', 2, 0 if D < 0 else 2, 0.5 * math.log(abs(D))) for D, h in Q], ws=('ct', 'ab'))

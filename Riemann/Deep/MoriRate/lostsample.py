@@ -1,5 +1,5 @@
 # lostsample.py (morirate): bottom of the Weil form after deleting one zero (a "lost sample") from the zero side.
-# Q = Galerkin matrix of the zeta Weil form on [-L/2, L/2], L = ln c (c = mu), CCM Fourier basis (explore19 wmat.py, closed forms).
+# Q = Galerkin matrix of the zeta Weil form on [-L/2, L/2], L = ln c (c = mu), CCM Fourier basis (analysis wmat.py, closed forms).
 # Under RH (true to these heights) Q(f) = sum_{gamma>0} 2|F(gamma)|^2; deleting gamma_k gives Q - 2 b b^T, b_j = F_j(gamma_k).
 # Smallest eigenvalue x* of Q - 2bb^T: root of 2 sum_i c_i^2/(E_i - x) = 1 on [0, E_1), c = V^T b (secular equation).
 # Prediction (potential theory, Mori Thm 4 dual certificate): log(E_1/x*) ~ 2 g2(y), y = gamma/(2 pi c), g2(y) = log((2+sqrt(4-y^2))/y) (y<2), 0 (y>=2).

@@ -1,4 +1,4 @@
-# ceilaudit9 E30v: integer check of the LP adversary (e30.py) with explore30's exact two-bump kernel.
+# ceilaudit9 E30v: integer check of the LP adversary (e30.py) with analysis's exact two-bump kernel.
 # f = phi_w(x - a') + e^{i theta} phi_w(x + a'), phi(s) = (1 - s^2)^8, a' = a - w, w = 0.03a, modulated to t0 (block centre);
 # K(gamma, d) = Re[fhat(gamma - i d) conj(fhat(gamma + i d))], W_norm = sum_rho K / (D 2 pi ||f||^2).
 # Block: M periods of the LP placement, integer zeros by cumulative rounding (k zeros at an atom: floor(k/2) off-line pairs d = 0.37 where

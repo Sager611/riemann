@@ -33,7 +33,7 @@ exponents, O((r + log p) log³ p). Total O((log p)^{10.8978} + r log³ p) bit op
 The least non-residue is prime, because a product of r-th powers is an r-th power. (b), (c): standard (Tonelli–Shanks,
 AMM 1977); deterministic once a non-residue is supplied; costs as stated. ∎
 
-Known in polynomial form: OpenAI QRH preprint (30 Sep 2026), Corollary cor:nonresidues-square-roots (paper.tex
+Known in polynomial form: the cited source QRH preprint (30 Sep 2026), Corollary cor:nonresidues-square-roots (paper.tex
 l. 320–362: n(p) ≤ C(log p)^{32}, C unspecified, via BIMS's weak-GRH theorem with ε = 7/16; deterministic square roots by
 Tonelli–Shanks); Hexagon 2610.00178 (11 Oct), Section sec:roots (l. 10430–10470): all roots of X^n − a in F_p in
 deterministic time polynomial in n and log p. New here only: the exponent 7.8978 with constant 1 in (a) (already
@@ -42,9 +42,9 @@ ExplProg Thm 3) and the resulting explicit running-time exponents. Routine.
 *Check* (logs/nr_output.txt, nr.c, 5 s): for all primes p ≤ 10⁷: max n_2 = 53 (p = 9,257,329), max n_3 = 29
 (p = 4,775,569, over p ≡ 1 mod 3), max n_5 = 19; the largest log n_r(p)/log((log p)^{7.8978}) for p ≥ 17 is 0.187.
 
-## 2. Auxiliary primes with numbers (the only analytic input of OpenAI's factoring theorem)
+## 2. Auxiliary primes with numbers (the only analytic input of the cited source's factoring theorem)
 
-OpenAI, *Deterministic Polynomial Factorization over Prime Fields* (4 Oct 2026), eq. (auxiliary)
+external, *Deterministic Polynomial Factorization over Prime Fields* (4 Oct 2026), eq. (auxiliary)
 (00-introduction.tex l. 49–57): for primes q ≤ n, ℓ is an *auxiliary prime for (p, q)* if ℓ ∉ {2, 3, p, q},
 ℓ ≡ 1 (mod 12q) and p^{(ℓ−1)/q} ≢ 1 (mod ℓ).
 
@@ -76,9 +76,9 @@ auxiliary prime is ≤ 2113 and ≤ 20 q² log p; the bound exceeds it by a fact
 p ≡ 1 mod (product of the first k primes ≡ 1 mod 12q), up to 10^{37.8}: ℓ_q(p) grows like the k-th such prime
 (≤ 2521), far below the bound.
 
-## 3. OpenAI's factoring theorem on a Lean-checked analytic input (routine input substitution)
+## 3. the cited source's factoring theorem on a Lean-checked analytic input (routine input substitution)
 
-**Proposition C.** In OpenAI's factoring preprint the analytic theorem (Theorem analytic:hecke, 10-analytic.tex
+**Proposition C.** In the cited source's factoring preprint the analytic theorem (Theorem analytic:hecke, 10-analytic.tex
 l. 9–18: Hecke L-functions over cyclotomic fields ⊇ μ_12 zero-free on Re s > 1 − 10^{−6}; proof in the companion
 *Primitive roots for every admissible integer base*, Theorem 1.2, not Lean-checked) is used only through Lemma
 analytic:explicit (l. 39–48) (dependency audit: the scope check below), which needs a zero-free strip for the Dedekind zeta functions of K = ℚ(μ_{12q}) and
@@ -117,10 +117,10 @@ N_{F_{Q^k}/F_Q}(x) is an r-th power in F_Q. *Proof:* x^{(Q^k−1)/r} = (x^{(Q^k�
 r ∤ p − 1, no element of F_p is an r-th non-residue of F_{p^k}; with d = ord_r(p), Lemma N reduces the problem to
 F_{p^d} = F_p(ζ_r) when v_r(k/d) = 0.
 
-**Algorithmic form: KNOWN.** OpenAI's table (01-table.tex l. 45–193) builds K_q = F_p(ζ_q) (one call to factor Φ_q,
+**Algorithmic form: KNOWN.** the cited source's table (01-table.tex l. 45–193) builds K_q = F_p(ζ_q) (one call to factor Φ_q,
 degree q − 1) and a generator ω_q of the q-primary subgroup of K_q^× — a q-th power non-residue of F_p(ζ_q) — in
 O(ℓ_q^{10} B^{40}) bit operations plus that call (09 l. 244–268); with Theorem B the search bound is explicit. For any
-explicit field k ⊇ K_q (q odd), OpenAI's Lemma ff:unitroot (02-finite-fields.tex l. 106–) gets the q-primary generator of
+explicit field k ⊇ K_q (q odd), the cited source's Lemma ff:unitroot (02-finite-fields.tex l. 106–) gets the q-primary generator of
 every component by its eigenvector branch (solve v^{Q^{d/q}} = ζ_q v when q | d; else ω_q, by v_q(Q^d − 1) = v_q(Q − 1) +
 v_q(d)) and then extracts promised q-th roots in k[X]/H. Factoring over explicitly given F_{p^k} reduces to F_p
 (Kriebel, Zenodo 23205034).
@@ -128,7 +128,7 @@ v_q(d)) and then extracts promised q-th roots in k[X]/H. Factoring over explicit
 *Check of the composite-field construction, including q = 2* (primary.py, logs/primary_output.txt, 70 random fields
 k = F_p[t]/(g), p from 1009 to 1,000,033, r ∈ {2, 3, 5, 7}, [k : F_p] ≤ 14, ζ_r given): the output has order exactly
 r^{v_r(|k|−1)} in all 70 (25 by the eigenvector branch, 39 by the auxiliary-prime base step with U_r ⊗ k, 3 trivial,
-3 by the case below). The one case outside OpenAI's lemmas: r = 2, p ≡ 3 (mod 4), v_2([k : F_p]) = 1, where
+3 by the case below). The one case outside the cited source's lemmas: r = 2, p ≡ 3 (mod 4), v_2([k : F_p]) = 1, where
 v_2(p² − 1) = 1 + v_2(p + 1) exceeds what the eigenvector step gives. Then: a nonzero u ∈ F_{p²} with u^p = −u (a kernel vector), i = u/c with
 c² = −u² in F_p (so i² = −1), the least prime ℓ ≡ 1 (mod 4) with (ℓ/p) = −1 written as ℓ = a² + b², and x = a + bi has
 norm ℓ, a non-square of F_p, so x is a non-square of F_{p²} (Lemma N); x^{(|k|−1)/2^t}, t = v_2(|k| − 1), generates the 2-Sylow subgroup ([k : F_{p²}] is odd, so x stays a non-square of k).
@@ -163,36 +163,36 @@ only on the part trivial on the image of the global units, and (CT)/(Cheb) produ
 χ(𝔮) ≠ 1, not small *elements* a_0 + a_1θ + …: a generator of 𝔮 is small only up to units, and for k ≥ 3 the unit group
 is infinite (its covering radius, hence the generator size, is not polylogarithmic in general). For imaginary quadratic
 K (k = 2) the unit group is finite and Theorem E goes through. The dual (Kummer) form — small primes ℓ whose Gauss
-periods give the non-residue — is Theorem B, which is what OpenAI's table uses.
+periods give the non-residue — is Theorem B, which is what the cited source's table uses.
 
 ## 5. ERH steps, algorithm by algorithm (task 3)
 
 | Algorithm | ERH step (faithful source, line) | Replaced by | Status |
 |---|---|---|---|
-| Tonelli–Shanks, Cipolla | a quadratic non-residue mod p (Ankeny/Bach) | Thm A(a) | KNOWN: OpenAI QRH Cor. (l. 320–362) |
+| Tonelli–Shanks, Cipolla | a quadratic non-residue mod p (Ankeny/Bach) | Thm A(a) | KNOWN: external QRH Cor. (l. 320–362) |
 | Adleman–Manders–Miller 1977 | r-th power non-residue mod p | Thm A(a) | KNOWN: Hexagon 2610.00178 sec:roots (l. 10430–10470) |
-| Huang 1985/1991 (abelian Galois group) | primitive r-th non-residues in finite fields (IKS 0804.1974 l. 94–97 for the common mechanism; Huang named as special case of Rónyai 1992, l. 100–105) | OpenAI table + Thm B | subsumed by OpenAI's theorem; original not read (paywalled) |
-| Rónyai 1988 (prime r ∣ deg f; time poly(n^r, log q)) | primitive r-th non-residues in a field k ⊇ F_q(ζ_r), used to solve x^r = a (IKS l. 94–97, 111–121; IKRS 0811.3165 l. 150–165) | r = 2, 3: Hexagon 2610.00178 Thms even-splitting (l. 10605), three-divisible-splitting (l. 10735); all r: OpenAI table ω_r + Thm B | KNOWN (r = 2, 3); subsumed (all r) |
+| Huang 1985/1991 (abelian Galois group) | primitive r-th non-residues in finite fields (IKS 0804.1974 l. 94–97 for the common mechanism; Huang named as special case of Rónyai 1992, l. 100–105) | the cited source table + Thm B | subsumed by the cited source's theorem; original not read (paywalled) |
+| Rónyai 1988 (prime r ∣ deg f; time poly(n^r, log q)) | primitive r-th non-residues in a field k ⊇ F_q(ζ_r), used to solve x^r = a (IKS l. 94–97, 111–121; IKRS 0811.3165 l. 150–165) | r = 2, 3: Hexagon 2610.00178 Thms even-splitting (l. 10605), three-divisible-splitting (l. 10735); all r: external table ω_r + Thm B | KNOWN (r = 2, 3); subsumed (all r) |
 | Rónyai 1992 (Galois groups) | decomposing algebras with explicit automorphisms under GRH (IKS l. 485: "Theorem 2.3 in [ro4]") — same non-residue mechanism | as above | subsumed |
-| Evdokimov 1994 ((n^{log n} log q)^{O(1)}) | as Rónyai 1988, in algebras of dimension n^{log n} (IKS l. 124–128; IKRS l. 165–167) | as above | unconditional by the classical route below; subsumed by OpenAI (claimed polynomial) |
-| Ivanyos–Karpinski–Saxena 2009 (m-schemes) | "needed only to find primitive r-th nonresidues in a finite field F_q" (IKS l. 94–97); the field k ⊇ F_p with s-th non-residues for all s ≤ m, "poly(log p, m^m) time under GRH" (l. 465–466) | OpenAI table + Lemma ff:unitroot + Thm B (+ q = 2 case) | unconditional (classical route below) |
-| BIMS 2017 (r-th roots) | Weak GRH, Conj. 6.3 (l. 732–735): a Dirichlet strip of half-width ε; n(p, r) = O(log^{4/(1−2ε)} p) (Thm thm-npr, l. 784–787) | (H): ε = B − ½ gives exponent 15.8 in their analysis; Thm A(a) gives 7.8978 with constant 1 | KNOWN (OpenAI used ε = 7/16, A = 32) |
-| OpenAI 2026 (poly time, every degree) | none; uniform Hecke strip of width 10^{−6} (companion Thm 1.2) only in Section 10 | (CT) + Thm B (Prop. C) | claimed, unrefereed; analytic input now Lean-checked |
+| Evdokimov 1994 ((n^{log n} log q)^{O(1)}) | as Rónyai 1988, in algebras of dimension n^{log n} (IKS l. 124–128; IKRS l. 165–167) | as above | unconditional by the classical route below; subsumed by external (claimed polynomial) |
+| Ivanyos–Karpinski–Saxena 2009 (m-schemes) | "needed only to find primitive r-th nonresidues in a finite field F_q" (IKS l. 94–97); the field k ⊇ F_p with s-th non-residues for all s ≤ m, "poly(log p, m^m) time under GRH" (l. 465–466) | external table + Lemma ff:unitroot + Thm B (+ q = 2 case) | unconditional (classical route below) |
+| BIMS 2017 (r-th roots) | Weak GRH, Conj. 6.3 (l. 732–735): a Dirichlet strip of half-width ε; n(p, r) = O(log^{4/(1−2ε)} p) (Thm thm-npr, l. 784–787) | (H): ε = B − ½ gives exponent 15.8 in their analysis; Thm A(a) gives 7.8978 with constant 1 | KNOWN (external used ε = 7/16, A = 32) |
+| external 2026 (poly time, every degree) | none; uniform Hecke strip of width 10^{−6} (companion Thm 1.2) only in Section 10 | (CT) + Thm B (Prop. C) | claimed, unrefereed; analytic input now Lean-checked |
 
-*Classical route without OpenAI's splitter.* The subroutine that IKS name as the only use of GRH — primitive r-th
+*Classical route without the cited source's splitter.* The subroutine that IKS name as the only use of GRH — primitive r-th
 non-residues of the working field k ⊇ F_p(ζ_r) and roots of x^r − a in k-algebras (IKS l. 94–97 say this is the only
 use of GRH in their paper, which includes the algebra decompositions of l. 485, 548, 600 via Rónyai 1992's Theorem 2.3;
-the field k: l. 465–466) — is supplied without GRH by OpenAI's
+the field k: l. 465–466) — is supplied without GRH by the cited source's
 elementary table (01-table) and Lemma ff:unitroot (02 l. 106–), with auxiliary primes from Theorem B (Cureton–Thorner
 only), plus the q = 2 exceptional case above. The table's one call to factor Φ_q (degree q − 1) is made with the classical
-algorithm itself, by induction on q using only entries for primes < q (the same induction as OpenAI's Prop.
-table:construction), and the working field k is the compositum of the K_s so obtained. These parts do not use OpenAI's
+algorithm itself, by induction on q using only entries for primes < q (the same induction as the cited source's Prop.
+table:construction), and the working field k is the compositum of the K_s so obtained. These parts do not use the cited source's
 odd-degree splitter (sections 04–07); our OAINum audit and primary.py checked them. Hence, taking IKS's description of the GRH use as faithful, Rónyai's
 poly(n^r, log p) splitting (prime r | n) and Evdokimov's (n^{log n} log p)^{O(1)} complete factorization hold
 unconditionally. Inputs with p at most the square of the working dimension (ff:unitroot needs p > h²) go to Berlekamp's
-deterministic algorithm, polynomial in p and hence within the same bound. Routine; superseded by OpenAI's claimed
+deterministic algorithm, polynomial in p and hence within the same bound. Routine; superseded by the cited source's claimed
 polynomial bound.
 
-**Strongest unconditional deterministic factoring theorem** (claimed, unrefereed): OpenAI's — complete factorization
+**Strongest unconditional deterministic factoring theorem** (claimed, unrefereed): the cited source's — complete factorization
 over F_p in O(((n + 1)⌈log₂ p⌉)^{500000}) bit operations with (CT) as the only analytic input (Prop. C); over explicitly
 given F_{p^k} via Zenodo 23205034's reductions.

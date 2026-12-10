@@ -1,12 +1,13 @@
-# explore31 s8 (control): is E_LC implemented right?  Gaussian sketches of the same pool (features psi_i = sum_j S_ij phi_j,
+# analysis s8 (control): is E_LC implemented right?  Gaussian sketches of the same pool (features psi_i = sum_j S_ij phi_j,
 # S_ij iid N(0,1)) are the setting where the deterministic equivalent is accurate; compare with E_LC, random subsets, natural.
 # theta = 1 pinned (Schur complement as in s2b).  usage: uv run --no-project --with numpy --with scipy python3 s8_sketch.py MMAX REPS
+import os as _paths_os
 import sys, math, time
 import numpy as np
 from scipy.linalg import eigh, cho_factor, cho_solve
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from memcap import check, mem
-OUT = '/Users/adriansager/playground/riemann/.scratch/explore31/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_7662F3A402', 'input-7662f3a402') + '/')
 EG = 0.57721566490153286061
 G = np.load(OUT + 'G2880.npy', mmap_mode='r')
 MMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 1200

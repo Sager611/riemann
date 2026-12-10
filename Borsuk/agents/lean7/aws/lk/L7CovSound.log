@@ -84,7 +84,7 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 3141328
+
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
 	Minor (reclaiming a frame) page faults: 101594

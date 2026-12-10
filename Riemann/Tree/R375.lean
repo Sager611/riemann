@@ -16,8 +16,8 @@
   times below them at c = 10, 16, 20): HOLDS.
 * Harvest: Zhu 2608.24827 (TeX l. 2416-2425): prove its conjectured law (RH-conditional); identify the O(1/ln N) correction;
   a certificate-cost lower bound via low-zero sampling; the correction is checkable on existing data (low).
-* Wild: an overlapping multiscale Schur split, deflating the simple even ground state in each block, could cut the 35 GB
-  matrix stage at c = 47 to about 1 GB plus interfaces (needs a certified interface Schur-complement bound; candidate).
+* Wild: an overlapping multiscale Schur split, deflating the simple even ground state in each block, could cut the
+  matrix stage at c = 47 to about [measurement omitted] plus interfaces (needs a certified interface Schur-complement bound; candidate).
 * Exploration: origami (a crease-network Hessian has no link to the explicit formula), operads (no canonical Koszul
   structure on Li or Jensen series), proof complexity (finite Weil windows have polynomial-size PSD certificates; no RH
   content): no route.

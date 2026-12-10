@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Column generation, continuous positions, for the finite-N CUE multiplicity LP (explore50).
+"""Column generation, continuous positions, for the finite-N CUE multiplicity LP (analysis).
 max E[sum m^2]/N over laws of N-multisets on the circle with Haar (Diaconis-Shahshahani) moments for a constraint set:
  P (E|p_k|^2 = k, k<=N), P3 (+ E p_a p_b conj p_{a+b} = 0, a+b<=N), L4 (+ all len(lam)+len(mu)=4, |lam|<=N).
 Pricing: batch Adam over positions for each multiplicity pattern (s singles, d doubles[, t triples]).

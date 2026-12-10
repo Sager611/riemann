@@ -1,6 +1,7 @@
 # Adversarial spherical crux sets: T ⊂ S^3, angular diameter <= 120 deg (inner products >= -1/2), containing the great-circle
 # triangle.  Objective: fraction of a fixed set of random rotations of the regular simplex partition (apex 0) for which some
 # cell contains a pair of T with inner product <= -1/2 + tol (angle >= ~119.7 deg).  Greedy + local search.
+import os as _paths_os
 import numpy as np, json, sys
 sys.path.insert(0, 'Borsuk/code')
 rng = np.random.default_rng(int(sys.argv[1])); tol = float(sys.argv[2]); NR = 1500
@@ -38,5 +39,5 @@ for trial in range(int(sys.argv[3])):
         f2, np2 = fail_frac(T2)
         if f2 >= f: Ta, f, npairs = T2, f2, np2
     print(json.dumps({'trial': trial, 'points': len(Ta), 'near120_pairs': int(npairs), 'fail_fraction': round(f, 4)}), flush=True)
-    if f > best[0]: best = (f, Ta); np.save('Borsuk/.scratch/sphT_adv_%s.npy' % sys.argv[1], Ta)
+    if f > best[0]: best = (f, Ta); np.save((_paths_os.environ.get('RIEMANN_PATH_BBE86EA5B7', 'input-bbe86ea5b7-%s')) % sys.argv[1], Ta)
 print(json.dumps({'best_fail_fraction': round(best[0], 4)}))

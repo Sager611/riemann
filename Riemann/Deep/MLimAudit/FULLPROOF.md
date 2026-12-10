@@ -1,6 +1,6 @@
 # mlimaudit FULLPROOF: the chain behind lim sup M(x)/√x > 2.0739001417, lim inf < −2.0764178466
 
-Sources (local copies in .scratch/mlimaudit/src, deleted after the audit): OtR = Odlyzko–te Riele 1985 scan
+Sources (local copies in [local file], deleted after the audit): OtR = Odlyzko–te Riele 1985 scan
 (Odlyzko's site, mertens.disproof.pdf; PDF page = journal page − 136); BT = Best–Trudgian arXiv 1209.3843 TeX
 (LinearIndependence-v14.tex); Hu = Hurst arXiv 1610.08551 TeX (ComputingMertensFunction.tex); W = Weisz
 Zenodo 23651459 (THEOREM.md, data/README.md); C = Riemann/Deep/MLimsup/certify.py; L = Riemann/Deep/MLimAudit/lean_certify.py.
@@ -68,11 +68,11 @@ every y₀: lim sup m(y) ≥ h_K(y₀) ≥ lim inf m(y), h_K(y) = Σ_ρ k(γ)e^{
 - Cosmetic: certify.log's "± 4·10⁻⁴⁰" and "± 3.2·10⁻²⁴" are print rounding of str(40)/str(30); true radii (L):
   known sums 9.9·10⁻⁶⁰ (as W's 1.3·10⁻⁵⁹), final bounds 2.5·10⁻³⁴ (L at 128 bits). Conservative either way.
 - Not load-bearing: SHA-256 vs the package's own SHA256SUMS.txt (integrity only); --phases floats (kernel.py input).
-- Memory: C holds gamma as numpy <U9860: 14400·9860·4 B = 568 MB, plus zip bytes: the 0.9 GB. L streams rows.
+- Memory: C holds gamma as numpy <U9860: 14400·9860·4 B = , plus zip bytes: the . L streams rows.
 
 ## S5. Falsification and independent recomputation (logs in this directory)
 - lean_certify.py (lean_certify.log): S₊, S₋, P₊, P₋ and both bounds reproduced to all printed digits of certify.log;
-  Weisz's JP certificates reproduced inside his radii (|Δmid| 3.6·10⁻⁶⁰, 4.6·10⁻⁵⁹). Peak 28 MB (memcap).
+  Weisz's JP certificates reproduced inside his radii (|Δmid| 3.6·10⁻⁶⁰, 4.6·10⁻⁵⁹). Peak  (resource wrapper).
 - mp_falsify.py (mpmath only; mp_falsify.json):
   (a) 50 extra zeros n = 14401 + 120k (k < 49) and 20311: |γ_mp − γ_Arb| ≤ 4.7·10⁻²¹; every Arb |c| upper bound
       ≥ mpmath 1/|ρζ′(ρ)|, at most 5.7·10⁻¹⁵ relative above (print rounding of the 15-digit file).
@@ -82,13 +82,13 @@ every y₀: lim sup m(y) ≥ h_K(y₀) ≥ lim inf m(y), h_K(y) = Σ_ρ k(γ)e^{
   (d) k(γ) by a direct breakpoint sweep of ∫g(x)g(x−γ)dx (no R, no interpolation formula) at the same zeros, both
       kernels: agree to 3.7·10⁻³¹ (dump's 30 digits); the terms 2k Re(c e^{iθ}) agree to 3.4·10⁻³¹.
   (e) c = 1/(ρζ′(ρ)) from Weisz's γ for zeros 1, 2, 72, 14400 at 75 digits vs his c strings: ≤ 4.8·10⁻⁶².
-- mp_fullsum.py (mpmath, all 14,400 zeros, phases at 33,300 bits, 80-digit sums; 25 MB): S₊, S₋, JP₊, JP₋ agree with
+- mp_fullsum.py (mpmath, all 14,400 zeros, phases at 33,300 bits, 80-digit sums; ): S₊, S₋, JP₊, JP₋ agree with
   the Arb sums to ≤ 4.4·10⁻⁴⁵ (print precision of the Arb side). Library-independent check of the whole known part.
-- fullprec_newton.py (own code, Arb at 33,100 bits; ~65 s and ~190 MB RSS per zero): fresh random zeros (seed 20261120,
+- fullprec_newton.py (own code, Arb at 33,100 bits; ~65 s and ~[measurement omitted] RSS per zero): fresh random zeros (seed 20261120,
   range 73–14400): zeros 7338, 8578, 9656: N(B) ⊂ B, Im N(B) in his γ ball, c(N(B)) in his c balls: 3/3
-  (|ζ(s₀)| ≈ 10⁻⁹⁸⁴⁸ at his midpoints; memcap peak 189 MB). B = 1/2 + iγ^W ± 2(rad + ulp) in both coordinates.
+  (|ζ(s₀)| ≈ 10⁻⁹⁸⁴⁸ at his midpoints; resource wrapper peak [measurement omitted]). B = 1/2 + iγ^W ± 2(rad + ulp) in both coordinates.
 
-## S6. The condition, narrowed (lowprec_all.py, lowprec_all.json; peak 24 MB, 326 s)
+## S6. The condition, narrowed (lowprec_all.py, lowprec_all.json; peak [measurement omitted], 326 s)
 - All 14,400 Weisz zeros against Arb's acb.zeta_zeros(n, ·) at 96 bits: |γ_n^W − γ_n^Arb| ≤ 5.2·10⁻²⁵ for every n
   (index n and ~28 digits confirmed; 0 mismatches); δ_n := upper|c_n^W(mid) − c_n^Arb| ≤ 6.8·10⁻²⁵, and every Weisz c ball
   meets our rigorous c ball (0 disagreements).

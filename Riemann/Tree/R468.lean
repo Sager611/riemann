@@ -7,7 +7,7 @@
   formula": 110 records, 32 unseen on topic; 12 texts pre-extracted (lesson 228); Spark's 24193168 (13 Nov) has no files.
 * [check] E. De Jesus, Zenodo 24171237 (12 Nov 2026), 'Certified Weil Positivity in Two Windows': certified two-sided bounds for the
   spectral infimum, L = 0.8: [1.43300048827856, 1.674]·10⁻¹⁷; L = log √5 = 0.80471895621705018: [8.27343868254787, 9.475]·10⁻¹⁸.
-  Orchestrator: our WeilSimple bracket at c = 5 (CCM's QW_λ, REPORT l.226) is [6.1089, 9.28104]·10⁻¹⁸: consistent, intersection
+  review: our WeilSimple bracket at c = 5 (CCM's QW_λ, REPORT l.226) is [6.1089, 9.28104]·10⁻¹⁸: consistent, intersection
   [8.2734, 9.2810]·10⁻¹⁸ (A401172's a(5) = 17 either way); below the record: HOLDS.
 * [check] Zenodo 22105737 (Aug 2026, positivity up to a = (1/2) log 5): complete certificate; its boxed λ_min(S₊) =
   5.35928198745683500559·10⁻¹⁸ (TeX l.1411–1428) is the Schur minimum of a proof majorant, 'not claimed to equal the spectral bottom':
@@ -28,8 +28,8 @@
   Theorem 2 (l.123–145): the identity QW_λ^N(g ∗ ḡ♯) = Σ_k g̃(ρ_k)g̃(1 − ρ̄_k) over the spectral zeros of the truncated operator
   σ_S(N, λ) is not in the cited Connes 1999 Thm 4 or CCM 2511.22755 §5; with Theorem 1 (real spectrum, fine) it would make every
   truncated Weil matrix positive semidefinite, which is Weil positivity itself (circular); the S-limit of Theorem 4 ('Euclid
-  guarantees the exhaustion') is harmless, since the local terms stabilize for fixed g (its own Theorem 3). Scout FLAW, checked by
-  the orchestrator in the text: REFUTATIONS.
+  guarantees the exhaustion') is harmless, since the local terms stabilize for fixed g (its own Theorem 3). review FLAW, checked by
+  the review in the text: REFUTATIONS.
 * Withdrawn: A. Fernandez, Zenodo 23991459 v2 (5 Nov 2026), withdraws the RH-proof claim of his Gaussian Weil–Toeplitz certificate
   (Zenodo 17567141): REFUTATIONS (status line).
 * Not read beyond titles: 24 further unseen records (frameworks; 23440529, an audit of Desogus's Three Gates, already in REFUTATIONS;
@@ -39,7 +39,7 @@
   of Li coefficients has determinant −0.0037321667 < 0, so RH does not make them a moment sequence), Koebe–Andreev–Thurston circle
   packing (no canonical triangulation from zeros; Rodin–Sullivan needs domain data), Edmonds' matching polytope (inequalities only
   after arbitrary zero-gap encodings): no transfer.
-* Scouts: 8, all answered; the decisive comparison (c = 5 brackets) and the Franchi Viceré step checked by the orchestrator.
+* review: 8, all answered; the decisive comparison (c = 5 brackets) and the Franchi Viceré step checked by the review.
 -/
 
 namespace Fayed.R468

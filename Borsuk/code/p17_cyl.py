@@ -1,4 +1,5 @@
 # Crux bodies with a z-cylinder: Omega_3 ∩ {|z - c| <= r} (z = (x3, x4)): best sampled fan and beta5 bracket.
+import os as _paths_os
 import numpy as np, sys, json, ctypes
 sys.path.insert(0, 'Borsuk/code')
 from p6_pd import body
@@ -22,7 +23,7 @@ def sample(N, interior=True):
     for n_, c_ in cuts: o &= X @ n_ <= c_
     o &= ((X[:, 2:] - cz) ** 2).sum(1) <= rz * rz
     return np.concatenate([B, X[o][:N // 5]]).astype(np.float32)
-lib_c = ctypes.CDLL('Borsuk/.scratch/libwt.dylib'); lib_c.worst.restype = ctypes.c_long
+lib_c = ctypes.CDLL((_paths_os.environ.get('RIEMANN_PATH_D7B91EE370', 'input-d7b91ee370.dylib'))); lib_c.worst.restype = ctypes.c_long
 P_ = lambda a: a.ctypes.data_as(ctypes.c_void_p)
 def bestfan(S, lo=0.8, starts=5):
     n = len(S); I, J, DD = [], [], []

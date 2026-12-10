@@ -11,6 +11,8 @@ elements at the root, else symmetry is switched off).  Orbital branching: at nod
 stabiliser of I (explicit block form: coordinates grouped by their column over I up to sign), the exclude branch removes
 the whole H-orbit of the branching vertex (Ostrowski et al.); C stays H-invariant, so the search remains complete.
 Usage: bnb_colour.py FILE.npy s K F1,F2,... TL OUT TAG"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, os, time, subprocess, tempfile, numpy as np
 sys.path.insert(0, 'Borsuk/code')
 from tabu import colour_tabu
@@ -37,7 +39,7 @@ def colourable(idx):
             for v in range(m): f.write(' '.join(str(v * K + q + 1) for q in range(K)) + ' 0\n')
             for a, b in zip(U.tolist(), W.tolist()):
                 for q in range(K): f.write('-%d -%d 0\n' % (a * K + q + 1, b * K + q + 1))
-        r = subprocess.run(['bash', '.scratch/memcap.sh', '200', str(int(KTL)), 'Borsuk/.scratch/tools/kissat/build/kissat', '-q', f2], capture_output=True, text=True); os.remove(f2)
+        r = subprocess.run(['bash', (_paths_os.environ.get('RIEMANN_PATH_800FC4CD4A', 'input-800fc4cd4a.sh')), '200', str(int(KTL)), (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', f2], capture_output=True, text=True); os.remove(f2)
         if r.returncode == 10:
             col = np.full(m, -1)
             for L in (int(x) for l in r.stdout.split('\n') if l.startswith('v') for x in l.split()[1:]):
@@ -53,7 +55,7 @@ def kissat_unsat(idx):
         for v in range(m): f.write(' '.join(str(v * K + c + 1) for c in range(K)) + ' 0\n')
         for a, b in zip(U.tolist(), W.tolist()):
             for c in range(K): f.write('-%d -%d 0\n' % (a * K + c + 1, b * K + c + 1))
-    rc = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', f2], capture_output=True).returncode
+    rc = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', f2], capture_output=True).returncode
     os.remove(f2); return rc == 20
 SYM = os.environ.get('BNB_SYM', '')
 Vi = np.rint(V * 1e6).astype(np.int64)

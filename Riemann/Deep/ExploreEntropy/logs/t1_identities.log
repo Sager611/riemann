@@ -10,7 +10,7 @@ t=14.134725 phi(t)-phi(0)=6.18273215351811  LK=6.18273215351811
 -ln pi - gamma + I0 = -5.37218341922566558223295749745
 Gaussian: LHS/||f||^2 = -3.80138709243076896300163580581  (closed form ln(1/2pi) - gamma - 2ln2 = -3.80138709243076896300163580581 ) vs D -5.37218341922566558223295749745
         4.51 real         3.10 user         0.25 sys
-            52035584  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -26,4 +26,4 @@ Gaussian: LHS/||f||^2 = -3.80138709243076896300163580581  (closed form ln(1/2pi)
                14632  involuntary context switches
            587062810  instructions retired
            373988520  cycles elapsed
-            29147640  peak memory footprint
+

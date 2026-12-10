@@ -1,4 +1,4 @@
-# explore22 derivations (electrochemistry -> RH tree)
+# analysis derivations (electrochemistry -> RH tree)
 
 Notation: F is xi, mv (xi with zeros 6, 7 replaced by 1/2 +- delta + i 39.2524, delta = 0.15 unless stated) or dh
 (Davenport-Heilbronn Lambda); all satisfy F(s) = F(1-s) and are real on Re s = 1/2. z_rho = -i(rho - 1/2), w_rho = z_rho^2,
@@ -21,7 +21,7 @@ x_rho = 1/w_rho. Code: [code/](code/); outputs: [results/](results/).
   (the prime number theorem main term), plus non-passive archimedean and pole elements (Re psi(1/4) < 0; Re 1/(s-1) < 0 for
   Re s < 1). Since Re Z_P(sigma+it) <= Z_P(sigma) = theta(P)/2 + sum_{p<=P} log p/(p^sigma - 1), the balance closes only for
   sigma > 1 (trivial region). Passivity of the parts does not transfer; the sum's passivity is RH (the sign problem of Weil's
-  prime terms, R379; the network form of explore12's quantum graphs).
+  prime terms, R379; the network form of analysis's quantum graphs).
 - Test (results/t1_pr.jsonl, t in [1, 200], step 0.1): G(eps, t) = Re F'/F(1/2 + eps + it).
   xi: G > 0 on eps = 0.02, 0.1, 0.2, 0.3 (min 2 eps sigma_1 at t = 1, sigma_1 = sum 1/gamma^2 = 0.0231050).
   mv: G < 0 only on t in [39.2, 39.4] for eps = 0.02, 0.1 (beta - 1/2 = 0.15); G > 0 for eps = 0.2, 0.3.
@@ -59,10 +59,10 @@ x_rho = 1/w_rho. Code: [code/](code/); outputs: [results/](results/).
 ## D3. Kramers-Kronig / Bode (T3)
 - KK holds for every function analytic and bounded-type in the right half-plane; the gain-phase (Bode) relation holds iff the
   function is minimum phase (outer). For F(1/2 + a + w): minimum phase <=> no zeros with beta > 1/2 + a. a = 0: Beurling's outer
-  criterion (N5, explore13); Bode's sensitivity integral is Jensen/Littlewood: Balazard-Saias-Yor 1999,
+  criterion (N5, analysis); Bode's sensitivity integral is Jensen/Littlewood: Balazard-Saias-Yor 1999,
   (1/2 pi) int log|zeta(1/2+it)| dt/(1/4+t^2) = sum_{beta>1/2} log|rho/(1-rho)|.
 - Each off-line pair adds 2 log|rho/(1-rho)| = (2 beta - 1)/|rho|^2 (results/t3_bode.json): DH 8.40e-5 (85.70), 2.31e-5
-  (114.16), 5.37e-6 (166.48), 1.44e-5 (176.70), total 1.27e-4 (explore13's floor 2.54e-4 counts the 8 zeros of the
+  (114.16), 5.37e-6 (166.48), 1.44e-5 (176.70), total 1.27e-4 (analysis's floor 2.54e-4 counts the 8 zeros of the
   quartets); mv 1.95e-4; a pair at height 3e12 with beta - 1/2 = 1e-3: 2.2e-28. A KK/minimum-phase test on line data must resolve
   these numbers: far worse than locating the zero.
 
@@ -92,7 +92,7 @@ x_rho = 1/w_rho. Code: [code/](code/); outputs: [results/](results/).
   On t > 1, {1/(kt)} = 1/(kt): error S/t, S = sum c_k/k, contributing S^2; on (1/2, 1): {1/t} = 1/t - 1 and {1/(kt)} = 1/(kt)
   (k >= 2): error 1 + c_1 - S/t. With A = 1 + c_1: d^2 >= 2S^2 - 2 ln2 A S + A^2/2 >= (A^2/2)(1 - ln^2 2), so c_1 >= 0 alone
   gives d^2 >= 0.259773 for every N; the natural coefficients are c_k = -mu(k) (sum_k mu(k)[x/k] = 1), so c_1 = -1, A ~ 0.
-- NNLS (results/t5_posnb.txt; Vasyunin Gram as explore13): zeta d+^2 = 0.858, 0.506, 0.2947, 0.2733, 0.27105, 0.271034
+- NNLS (results/t5_posnb.txt; Vasyunin Gram as analysis): zeta d+^2 = 0.858, 0.506, 0.2947, 0.2733, 0.27105, 0.271034
   (N = 1, 2, 5, 10, 20, >= 40; support 3-9, 11, 13, 17, 19, 23, 31) against free d^2 = 0.00935 at N = 160. DH: d+^2 plateaus
   at 0.066867 from N = 20 (free 0.0347 at N = 80). Sign variants for zeta (N = 10, 40, 160): c_1 free, c_k >= 0 (k >= 2):
   0.028132, 0.027225, 0.027225 (stalls); Mobius pattern c_k (-mu(k)) >= 0: 0.025883, 0.013511, 0.009659; c_1 <= 0 only: equal to

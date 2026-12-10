@@ -251,38 +251,38 @@ G_{n}:=\langle r_n,r_m,r_k\rangle=S_n,
 
 ## (d) Compile log (clean rebuild, one `lake env lean --threads=1 -D autoImplicit=false` per module in dependency order, all rc 0) and #print axioms
 ```
-Defs: memcap: peak 1413 MB, rc 0, 9 s
-CycleA: memcap: peak 1442 MB, rc 0, 11 s
-CycleB: memcap: peak 1421 MB, rc 0, 12 s
-CycleC: memcap: peak 1416 MB, rc 0, 10 s
-IsCycleP: memcap: peak 1501 MB, rc 0, 8 s
-Parity: memcap: peak 1443 MB, rc 0, 13 s
-BlocksA: memcap: peak 1425 MB, rc 0, 10 s
-BlocksB: memcap: peak 1437 MB, rc 0, 10 s
-Orbits: memcap: peak 1423 MB, rc 0, 9 s
-Prim0: memcap: peak 1416 MB, rc 0, 10 s
-Bridge: memcap: peak 1574 MB, rc 0, 8 s
-OrbitsB: memcap: peak 1641 MB, rc 0, 13 s
-PrimA: memcap: peak 1418 MB, rc 0, 12 s
-PrimB1: memcap: peak 1406 MB, rc 0, 10 s
-PrimB2: memcap: peak 1429 MB, rc 0, 11 s
-Prop5A: memcap: peak 1627 MB, rc 0, 17 s
-Prop5B: memcap: peak 1679 MB, rc 0, 54 s
-Prop5C: memcap: peak 1653 MB, rc 0, 11 s
-Small: memcap: peak 1593 MB, rc 0, 9 s
-Small23: memcap: peak 1761 MB, rc 0, 15 s
-Lemma7A: memcap: peak 1831 MB, rc 0, 10 s
-Lemma7B: memcap: peak 1847 MB, rc 0, 10 s
-Lemma7C: memcap: peak 1900 MB, rc 0, 24 s
-Inputs: memcap: peak 1790 MB, rc 0, 10 s
-Alt: memcap: peak 1897 MB, rc 0, 12 s
-Wreath: memcap: peak 1737 MB, rc 0, 57 s
-WreathA: memcap: peak 1780 MB, rc 0, 11 s
-WreathB: memcap: peak 1777 MB, rc 0, 12 s
-WreathC: memcap: peak 1777 MB, rc 0, 11 s
-B2: memcap: peak 1789 MB, rc 0, 10 s
-Main: memcap: peak 1919 MB, rc 0, 12 s
-Check: memcap: peak 1877 MB, rc 0, 9 s
+Defs: resource wrapper: peak [measurement omitted], rc 0, 9 s
+CycleA: resource wrapper: peak [measurement omitted], rc 0, 11 s
+CycleB: resource wrapper: peak [measurement omitted], rc 0, 12 s
+CycleC: resource wrapper: peak [measurement omitted], rc 0, 10 s
+IsCycleP: resource wrapper: peak [measurement omitted], rc 0, 8 s
+Parity: resource wrapper: peak [measurement omitted], rc 0, 13 s
+BlocksA: resource wrapper: peak [measurement omitted], rc 0, 10 s
+BlocksB: resource wrapper: peak [measurement omitted], rc 0, 10 s
+Orbits: resource wrapper: peak [measurement omitted], rc 0, 9 s
+Prim0: resource wrapper: peak [measurement omitted], rc 0, 10 s
+Bridge: resource wrapper: peak [measurement omitted], rc 0, 8 s
+OrbitsB: resource wrapper: peak [measurement omitted], rc 0, 13 s
+PrimA: resource wrapper: peak [measurement omitted], rc 0, 12 s
+PrimB1: resource wrapper: peak [measurement omitted], rc 0, 10 s
+PrimB2: resource wrapper: peak [measurement omitted], rc 0, 11 s
+Prop5A: resource wrapper: peak [measurement omitted], rc 0, 17 s
+Prop5B: resource wrapper: peak [measurement omitted], rc 0, 54 s
+Prop5C: resource wrapper: peak [measurement omitted], rc 0, 11 s
+Small: resource wrapper: peak [measurement omitted], rc 0, 9 s
+Small23: resource wrapper: peak [measurement omitted], rc 0, 15 s
+Lemma7A: resource wrapper: peak [measurement omitted], rc 0, 10 s
+Lemma7B: resource wrapper: peak [measurement omitted], rc 0, 10 s
+Lemma7C: resource wrapper: peak [measurement omitted], rc 0, 24 s
+Inputs: resource wrapper: peak [measurement omitted], rc 0, 10 s
+Alt: resource wrapper: peak [measurement omitted], rc 0, 12 s
+Wreath: resource wrapper: peak [measurement omitted], rc 0, 57 s
+WreathA: resource wrapper: peak [measurement omitted], rc 0, 11 s
+WreathB: resource wrapper: peak [measurement omitted], rc 0, 12 s
+WreathC: resource wrapper: peak [measurement omitted], rc 0, 11 s
+B2: resource wrapper: peak [measurement omitted], rc 0, 10 s
+Main: resource wrapper: peak [measurement omitted], rc 0, 12 s
+Check: resource wrapper: peak [measurement omitted], rc 0, 9 s
 'Riemann.Deep.LeanPrefix.prefix_reversals' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Riemann.Deep.LeanPrefix.prop5_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Riemann.Deep.LeanPrefix.isPreprimitive_of_line' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Exact margin checks for the kappa-dependent steps of OpenAI 7/8, Lemma 18.1.
+"""Exact margin checks for the kappa-dependent steps of external 7/8, Lemma 18.1.
 
 (1) Paper (TeX l. 12947-12984): centered range A > 5M/6 with A + (6k-1)z <= M.
     sup z/M = 1/(6(6k-1)); A_comp <= 3M/2 - A + 2z; A_comp + (6k-1)z <= 5M/2 - 2A + 2z.
 (2) Lean port, robust gate (Energy/LiveClippingDefect.lean, robust_reflected_low and
     robust_reflected_low_admissible): exact LP by vertex enumeration over the rationals,
     with clipping defect e and reflection slack xi (the port uses e = xi = M0/56).
-Pure stdlib, runs in < 1 s, about 16 MB.
+Pure stdlib, runs in < 1 s, about [measurement omitted].
 """
 import itertools
 from fractions import Fraction as F

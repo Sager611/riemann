@@ -1,6 +1,7 @@
 """Exact straddling examples in K8 barycentric-height coordinates."""
 
 from __future__ import annotations
+import os as _paths_os
 
 from dataclasses import dataclass, replace
 from fractions import Fraction
@@ -45,7 +46,7 @@ def q(a: int, b: int = 1) -> Q5:
 ZERO, ONE = q(0), q(1)
 SQRT5 = Q5(Fraction(0), Fraction(1))
 ROOT = Path(__file__).resolve().parents[3]
-TOOLS = ROOT / "Borsuk/.scratch/tools"
+TOOLS = ROOT / (_paths_os.environ.get('RIEMANN_PATH_1979AD439A', 'input-1979ad439a'))
 
 
 def sqr(x: Q5) -> Q5:

@@ -40,4 +40,4 @@
 {"round": 38, "v": 6, "sub_pen": 7.901643570217445e-17, "insert_pen": 1.0013350636027911, "after": 0.7829401948574841}
 {"round": 39, "v": 20, "sub_pen": 6.343380405074575e-17, "insert_pen": 1.7646075342727778, "after": 0.8226817301641989}
 {"strategy": "structured", "rounds": 40, "best": 0.7286907654828234}
-memcap: peak 69 MB, rc 0, 781 s
+

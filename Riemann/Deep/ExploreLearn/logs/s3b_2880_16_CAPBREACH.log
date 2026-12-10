@@ -4,7 +4,7 @@ row 32/60 t=20s
 row 48/60 t=29s
 N=2880 Q=16: natural d2L=0.045558 C2=-0.00504; +head[1/5,1]: d2L=0.038593 C2=-0.06053; gain L^2(d2_nat-d2)=0.05548  t=37s footprint/resident (310.968968, 326.582272)
        37.33 real        31.50 user         0.79 sys
-           326615040  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -20,4 +20,4 @@ N=2880 Q=16: natural d2L=0.045558 C2=-0.00504; +head[1/5,1]: d2L=0.038593 C2=-0.
                73075  involuntary context switches
            462793723  instructions retired
            196603326  cycles elapsed
-            27509216  peak memory footprint
+

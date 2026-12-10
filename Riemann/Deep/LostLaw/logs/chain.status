@@ -68,7 +68,7 @@ gal_c35_add exit=0
 gal_c40_add exit=0
 waiting-go
 cert_c10_K3add exit=0
-cert_c20 KILLED rss=290864
+cert_c20 KILLED 290864
 cert_c20 exit=137
 tailritz_c10 exit=143
 tailritz_c5 exit=0

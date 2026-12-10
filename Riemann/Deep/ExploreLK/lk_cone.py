@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""explore58: cone test E(delta; I) for real-rooted trig polynomials of type <= pi (normalised units).
+"""analysis: cone test E(delta; I) for real-rooted trig polynomials of type <= pi (normalised units).
 Column = base f(x) = prod_{k=1}^{2n} sin(pi (x - x_k)/P), P = 2n (type pi, density 1), scaled x -> s x (type s*pi).
 v(f) = (m_0..m_J, d), m_j = <f^(j)^2>, d = zero-sum of f'^2 per unit length. Target v_Z = (pi^{2j}/(2j+1), pi^2/3).
 Phase-1 LP + column generation (pricing over zero positions with cyclic gaps >= delta*s).

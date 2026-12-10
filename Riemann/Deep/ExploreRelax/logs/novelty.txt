@@ -1,4 +1,4 @@
-explore51 novelty scan, 2026-11-19 ~19:10-19:20 UTC (python3 .scratch/axq.py, .scratch/lst.py; Zenodo API)
+analysis novelty scan, 2026-11-19 ~19:10-19:20 UTC (python3 [local file], [local file]; Zenodo API)
 arXiv API (sorted by date, SEEN = already in our files):
  abs:"de Bruijn-Newman" AND abs:upper -> SEEN 2610.27343, 2609.37164, 1904.12438
  abs:"de Bruijn-Newman" AND (limit|barrier|heuristic) -> SEEN 2611.06245, 2610.32694, 2609.37164

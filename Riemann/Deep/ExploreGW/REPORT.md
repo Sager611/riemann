@@ -1,7 +1,7 @@
 NO IDEA: gravitational-wave and black-hole mathematics transfers only known structures: Chandrasekhar's isospectral map is the Maass weight shift (it touches only the Gamma factor), quasinormal-mode spectral instability is the Davenport–Heilbronn instability of zeros inside a functional-equation class, a mirrored cavity is Lagarias–Suzuki (it needs only 0 < Re ρ < 1), and chirp matched filtering is Odlyzko–Schönhage/Hiary/Turing; each is blind to Davenport–Heilbronn or restates a known result.
 
-# explore25: gravitational-wave astronomy and black-hole perturbation theory → RH tree
-Orca agent explore25, 11 Nov 2026, 12:26–13:20 UTC. Every number below comes from [code/](code/) (Arb through python-flint, mpmath). Outputs are in [outputs.txt](outputs.txt) and derivations in [derivations.md](derivations.md). Each run took under 15 min and under 100 MB, single-threaded.
+# analysis: gravitational-wave astronomy and black-hole perturbation theory → RH tree
+Study, 11 Nov 2026, 12:26–13:20 UTC. Every number below comes from [code/](code/) (Arb through python-flint, mpmath). Outputs are in [outputs.txt](outputs.txt) and derivations in [derivations.md](derivations.md). Each run took under 15 min and under , single-threaded.
 
 ## Short answer
 - **Chandrasekhar–Darboux (N13).** The Regge–Wheeler ↔ Zerilli map is, on the modular surface, the Maass weight shift: φ_{k+2}(s) = φ_k(s)(1 − s + k/2)/(s + k/2). The factor is unimodular on Re s = 1/2, and its "algebraically special" point s = 1 + k/2 is a holomorphic form for k ≥ 2. The resonances ρ/2 are shared by every weight. A finite Darboux chain carries ζ's scattering matrix to that of a ξ with one pair moved off the line, and Davenport–Heilbronn (DH) carries the same structure. **Dead (known).**
@@ -10,7 +10,7 @@ Orca agent explore25, 11 Nov 2026, 12:26–13:20 UTC. Every number below comes f
 - **Chirps, matched filtering, stationary phase (N8, N10).** These tools are already in zeta computation: Odlyzko–Schönhage, Hiary's quadratic chirp sums, Booker/Büthe explicit-formula Turing, Gabcke. Data on the critical line see a zero pair only through u = δ². Turing's certificate is already optimal in its number of witnesses. **Dead (engineering, already optimal).**
 - **Rest.** The overtone law corresponds to the Gamma poles, which cancel the trivial zeros. Regge poles have no continuation in the horocyclic mode. Hellings–Downs positivity is covered by R419. PN/EOB resummation of the Riemann–Siegel remainder has no RH node. **Dead.**
 
-## Survey (arXiv API, abstracts; queries in .scratch/explore25/survey1.sh, survey2.sh)
+## Survey (arXiv API, abstracts; queries in [local file], survey2.sh)
 - **Black-hole perturbation theory.**
   - Chandrasekhar 1975 (RW/Zerilli isospectral, superpartner potentials W² ± W′).
   - Glampedakis–Johnson–Kennefick 1702.06459 (Darboux transformation; key role of algebraically special modes; Kerr analogue).
@@ -88,11 +88,11 @@ Orca agent explore25, 11 Nov 2026, 12:26–13:20 UTC. Every number below comes f
   - **Shape.** Off-line zeros stay a fixed number of mean spacings from the line: (β − 1/2)·log(13t/2π)/2π ≈ 0.11–0.22 for c = 0.5 and 0.32–0.36 for block A, in every 200-band up to 800. This is the 1/log T scale of Selberg and Hejhal. It is not a Nollert–Price branch, where perturbed overtones jump to new open curves, far from the unperturbed overtones, along which the damping grows only logarithmically.
 - **(a) DH and moved pair.**
   - The family ends at a DH-type function and is unstable for every c ≠ 0 at large enough height. That instability is the DH filter: a stability argument that uses only the FE class must fail here.
-  - Moving a pair off the line is an EP at positive de Bruijn–Newman time (explore24).
+  - Moving a pair off the line is an EP at positive de Bruijn–Newman time (analysis).
 - **(b) Restatement.**
   - Bombieri–Hejhal 1995: under GRH and a weak pair-correlation hypothesis, almost all zeros of such combinations lie on the line.
   - Selberg; Hejhal 1311.4862; 2010.10490.
-  - EPs: explore24 (T2/T3). R2 (the DH filter).
+  - EPs: analysis (T2/T3). R2 (the DH filter).
   - Lehmer pairs play the same role here as in the Csordas–Smith–Varga bounds on Λ.
 - **Dead (barrier, made quantitative).** Inside its FE class, RH for L(s, χ₁₃) below height 790 survives only admixtures c ∈ (−0.0022, 0.0130). This window shrinks to {0} as T → ∞, because arbitrarily close Lehmer pairs occur.
 
@@ -110,8 +110,8 @@ Orca agent explore25, 11 Nov 2026, 12:26–13:20 UTC. Every number below comes f
 - **(a) DH-correct but RH-blind.** DH and the moved pair have real box spectra; the mirror can see only β ≥ 1.
 - **(b) Restatement.**
   - Lagarias–Suzuki 2006.
-  - The HB ladder at the zero-free abscissa (explore22, R323).
-  - explore24: absorber/laser points of the modular scattering matrix are the prime number theorem.
+  - The HB ladder at the zero-free abscissa (analysis, R323).
+  - analysis: absorber/laser points of the modular scattering matrix are the prime number theorem.
 - **Dead.**
 
 ### T4 Chirps, matched filtering, stationary phase (N8, N10; N2, N6)
@@ -124,19 +124,19 @@ Orca agent explore25, 11 Nov 2026, 12:26–13:20 UTC. Every number below comes f
     - The optimal matched window = explicit-formula Turing (Booker, Büthe, Platt–Trudgian).
 - **Off-line-pair matched filter.**
   - Moving γ₁ < γ₂ to γ̄ ± iδ gives Z_mod(t) = Z_red(t)·((t−γ̄)² + u) with u = δ²; u = −g²/4 is the on-line pair. This is linear in u.
-  - So any statistic on the line sees only u, with constant Fisher information. Certifying an off-line pair needs precision ~ min(δ², g²/4)·|Z_red|: explore23's δ² law.
+  - So any statistic on the line sees only u, with constant Fisher information. Certifying an off-line pair needs precision ~ min(δ², g²/4)·|Z_red|: analysis's δ² law.
   - "Faster than Turing" is impossible in witnesses: sign changes must cover N(T+H) − N(T) zeros, and Turing adds only O(log T). Only the per-evaluation cost can improve, and that is Odlyzko–Schönhage/Hiary.
 - **(a) DH.** Z_DH superposes the same chirps (same θ, same log n) with other amplitudes. Its own template fits it, off-line zeros included. The moved pair is flagged only by ζ's own template, which is finite verification.
-- **(b) Restatement.** Turing, Booker, Büthe, Odlyzko–Schönhage, Hiary, Gabcke, Berry–Keating; explore23.
+- **(b) Restatement.** Turing, Booker, Büthe, Odlyzko–Schönhage, Hiary, Gabcke, Berry–Keating; analysis.
 - **Dead (no new test needed; T4 adds no numbers).**
 
 ### T5 Other items (no test)
-- **Overtone law vs N(T) (N8, N7).** The monodromy law (equally spaced overtones) corresponds to the Gamma poles of the archimedean factor. In φ(s) = √π Γ(s−1/2)ζ(2s−1)/(Γ(s)ζ(2s)) they cancel the trivial zeros, so there is no overtone tower. The mean density of nontrivial zeros is the archimedean phase θ(t) (explore23).
+- **Overtone law vs N(T) (N8, N7).** The monodromy law (equally spaced overtones) corresponds to the Gamma poles of the archimedean factor. In φ(s) = √π Γ(s−1/2)ζ(2s−1)/(Γ(s)ζ(2s)) they cancel the trivial zeros, so there is no overtone tower. The mean density of nontrivial zeros is the archimedean phase θ(t) (analysis).
 - **Regge poles.** The horocyclic Fourier mode n plays the angular momentum. Watson–Sommerfeld over n is Poisson summation, and the Eisenstein coefficients |n|^{s−1/2}σ_{1−2s}(|n|) have no canonical continuation in n. So there are no Regge trajectories of zeros.
 - **Completeness and transients.**
   - Green's function = QNMs + branch cut + prompt response is the explicit formula ψ(x) = x − Σx^ρ/ρ − log 2π − ½log(1 − x^{−2}).
   - Long-lived sums of short-lived modes (2406.06685) correspond to Littlewood's Ω±(x^{1/2} log log log x). Both are known.
-- **Hellings–Downs / noise-weighted inner products (N1).** Generic positive-definite kernels, DH-blind (R419, explore17).
+- **Hellings–Downs / noise-weighted inner products (N1).** Generic positive-definite kernels, DH-blind (R419, analysis).
 - **PN/EOB/Padé resummation of the Riemann–Siegel remainder.** Already resurgent (Berry 1995) and not the bottleneck of zero verification.
 
 ## Ranking (RH relevance × chance × gain)
@@ -149,7 +149,7 @@ Orca agent explore25, 11 Nov 2026, 12:26–13:20 UTC. Every number below comes f
 | T5 rest | N1, N7, N13 | none | 0 | none | dead |
 
 ## Suggested NOGO line
-- explore25 (Orca, exploration: gravitational-wave astronomy and black-hole perturbation theory — chirp matched filtering, PN/EOB resummation, Chandrasekhar–Darboux isospectrality, quasinormal-mode pseudospectra, mirrors, Hellings–Downs → N13, N8, N10, N1) NO IDEA: Chandrasekhar's RW↔Zerilli map is the Maass weight shift (φ_{k+2} = φ_k(1 − s + k/2)/(s + k/2), Gamma factor only; a finite Darboux chain links ζ to a moved pair); quasinormal-mode instability is DH instability inside an FE class (cos c·L(s, χ₁₃) + sin c·DH-block: off-line pairs born at critical values of Z_L/Z_G; below height 790 all zeros stay on the line only for c ∈ (−0.0022, 0.0130), the ends set by Lehmer pairs; the block alone ≈ 56 pairs below 800); a mirror in the cusp makes modes real using only 0 < Re ρ < 1 (Lagarias–Suzuki; DH's box spectrum real to 200); chirp matched filtering is Odlyzko–Schönhage/Hiary/Turing, and on-line data see a pair only through δ² [ExploreGW](Riemann/Deep/ExploreGW/REPORT.md)
+- analysis (analysis, exploration: gravitational-wave astronomy and black-hole perturbation theory — chirp matched filtering, PN/EOB resummation, Chandrasekhar–Darboux isospectrality, quasinormal-mode pseudospectra, mirrors, Hellings–Downs → N13, N8, N10, N1) NO IDEA: Chandrasekhar's RW↔Zerilli map is the Maass weight shift (φ_{k+2} = φ_k(1 − s + k/2)/(s + k/2), Gamma factor only; a finite Darboux chain links ζ to a moved pair); quasinormal-mode instability is DH instability inside an FE class (cos c·L(s, χ₁₃) + sin c·DH-block: off-line pairs born at critical values of Z_L/Z_G; below height 790 all zeros stay on the line only for c ∈ (−0.0022, 0.0130), the ends set by Lehmer pairs; the block alone ≈ 56 pairs below 800); a mirror in the cusp makes modes real using only 0 < Re ρ < 1 (Lagarias–Suzuki; DH's box spectrum real to 200); chirp matched filtering is Odlyzko–Schönhage/Hiary/Turing, and on-line data see a pair only through δ² [ExploreGW](Riemann/Deep/ExploreGW/REPORT.md)
 
 ## Files
 - [REPORT.md](REPORT.md) (this file), [derivations.md](derivations.md) (D1 Chandrasekhar–Maass, D2 EP births, D3 Hermite–Biehler box), [outputs.txt](outputs.txt) (verbatim results).

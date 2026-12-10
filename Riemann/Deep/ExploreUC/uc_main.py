@@ -1,4 +1,4 @@
-# uc_main.py - explore2: dBN flow near Lehmer's pair via Cauchy jets; tests T1 (doubling), T2 (Poon frequency), T3 (windowed Laguerre)
+# uc_main.py - analysis: dBN flow near Lehmer's pair via Cauchy jets; tests T1 (doubling), T2 (Poon frequency), T3 (windowed Laguerre)
 import mpmath as mp, time, sys
 mp.mp.dps = 80
 T0 = time.time()

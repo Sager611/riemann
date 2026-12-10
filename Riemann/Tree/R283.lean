@@ -7,7 +7,7 @@
 * Computation: Robin margins positive for colossally abundant n with log n up to 1.23*10^7 (margin * sqrt(log n) about 9.0*10^4
   there); Lagarias' form: smallest relative margin for n <= 10^7 at n = 12 (0.0114), and among superabundant n beyond, the
   smallest found 0.0293 at n = 2,021,649,740,510,400 (2602.15905 reduces a Lagarias counterexample to superabundant n).
-* Adversarial: Zenodo 20931450 proves only restricted families (no all-n claim); nothing to refute. One scout (21-free lemma
+* Adversarial: Zenodo 20931450 proves only restricted families (no all-n claim); nothing to refute. One review (21-free lemma
   check) timed out.
 * Exploration ideas: LLL search for near-relations sum a_p log p ~ 0 with Robin weights to enumerate near-violators (N4);
   entropy-decrement bounds for Liouville correlations (2610.12869) toward explicit psi(x) - x errors (N10, bridge unproved).

@@ -8,6 +8,7 @@ Input: points 'a/DEN b/DEN c/DEN d/DEN' with one common denominator DEN (crux_ra
 writes the far-graph 5-colouring CNF (clique symmetry breaking: the 5 colours of a 5-clique are fixed), runs kissat and drat-trim.
 Usage: crux_cert.py POINTS.txt T_NUM T_DEN WORKDIR [--no-drat] [--band]
 --band: edges only for T^2 <= |y_i - y_j|^2 <= 1 (exact), the one-sided unit band of PAIR.md F3."""
+import os as _paths_os
 import sys, subprocess, os, numpy as np
 lines = [l.split() for l in open(sys.argv[1]) if l.strip() and not l.startswith('#')]
 DEN = int(lines[0][0].split('/')[1]); assert all(int(t.split('/')[1]) == DEN for l in lines for t in l)
@@ -59,7 +60,7 @@ with open(cnf, 'w') as f:
     for a, b in E:
         for c in range(k): f.write('-%d -%d 0\n' % (a * k + c + 1, b * k + c + 1))
     for c, q in enumerate(Q): f.write('%d 0\n' % (q * k + c + 1))
-T = os.environ.get('CRUX_TOOLS', 'Borsuk/.scratch/tools')
+T = os.environ.get('CRUX_TOOLS', (_paths_os.environ.get('RIEMANN_PATH_1979AD439A', 'input-1979ad439a')))
 print('points', n, 'edges', len(E), 'band' if BAND else 'far', 'clique', len(Q), 'membership exact OK', flush=True)
 r = subprocess.run([T + '/kissat/build/kissat', '-q', cnf, drat, '--no-binary'], capture_output=True, text=True)
 print('kissat', {10: 'SAT', 20: 'UNSAT'}.get(r.returncode, r.returncode), flush=True)

@@ -1,6 +1,6 @@
-# Reviewer verdict (one independent reviewer subagent, verdict only, evidence pasted inline; 20 Nov 2026)
+# Reviewer verdict (one independent reviewer review, verdict only, evidence pasted inline; 20 Nov 2026)
 
-Brief: claims C1–C7 (target footprint; host-step failure; Lemma A; Lemma B; rewrites R1–R3; transferring steps; NOGO wording) with the Lean quotes and probe numbers inline (.scratch/alpext/ not kept; the claims are those of SCOPE.md §0–§2 and PROBES.md).
+Brief: claims C1–C7 (target footprint; host-step failure; Lemma A; Lemma B; rewrites R1–R3; transferring steps; NOGO wording) with the Lean quotes and probe numbers inline ([local file] not kept; the claims are those of SCOPE.md §0–§2 and PROBES.md).
 
 Verdict (verbatim, abridged):
 - C1 CANNOT JUDGE: the quoted interfaces establish target-entry points, not exhaustiveness; absence of PChar does not exclude indirect dependencies.

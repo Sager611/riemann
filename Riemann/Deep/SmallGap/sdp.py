@@ -5,7 +5,7 @@
 #   g(y)      = sum_{i,j<=d, i=j mod 2} X_ij phi_i phi_j(y)                  (f >= 0)
 #   -g^(t)/1  = sum X'_ij phi_i phi_j(t) + (t^2 - c) sum Y'_ij phi_i phi_j(t), c = (s lam)^2   (fhat <= 0 on |xi| >= lam)
 #   phi_i(y) = h_i(sqrt(pi) y)  (so phi_i phi_j = poly * e^{-pi y^2});  fhat(0) = s * g^(0) = 1.
-# usage: OMP_NUM_THREADS=1 uv run --no-project --with cvxpy --with numpy --with scipy python3 sdp.py d lam [s]
+# usage:  uv run --no-project --with cvxpy --with numpy --with scipy python3 sdp.py d lam [s]
 import numpy as np, cvxpy as cp, sys, time
 from scipy.special import roots_hermite
 from numpy.polynomial.legendre import leggauss

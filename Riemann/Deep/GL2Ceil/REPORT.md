@@ -40,17 +40,17 @@ Run: `cd Riemann/Deep/GL2Ceil && HLBITS=20 uv run --no-project --with numpy --wi
 
 | ξ (setting) | κ_up | result | cells (dual + crude) | time, peak | log |
 |---|---|---|---|---|---|
-| 25/256 (θ_KS = 7/64) | 0.070057 | CERTIFIED | 1141 + 19 | 185 s, 83 MB | logs/run_25_256_0.070057.log |
-| 25/256 | 0.0700565 | CERTIFIED (HLBITS=17) | 1184 + 19 | 199 s, 85 MB | logs/run_25_256_0.0700565.log |
-| 25/256 | 0.0700564 | CERTIFIED (HLBITS=18) | 1211 + 19 | 235 s, 83 MB | logs/run_25_256_0.0700564.log |
-| 25/256 | **0.07005633** | CERTIFIED (HLBITS=20) | 1257 + 19 | 198 s, 83 MB | logs/run_25_256_0.07005633.log |
-| 1/8 (Ramanujan), RMAX 22 | 0.089711 | CERTIFIED | 905 + 3 | 114 s, 83 MB | logs/run_1_8_0.089711.log |
-| 1/8 | 0.0897105 | CERTIFIED (HLBITS=17) | 930 + 3 | 139 s, 85 MB | logs/run_1_8_0.0897105.log |
-| 1/8 | 0.0897103 | CERTIFIED (HLBITS=18) | 978 + 3 | 152 s, 86 MB | logs/run_1_8_0.0897103.log |
-| 1/8 | **0.08971026** | CERTIFIED (HLBITS=21) | 1014 + 3 | 157 s, 83 MB | logs/run_1_8_0.08971026.log |
-| 4/7 (ζ), R0 1/8, RMAX 6, Λ 6 | 0.40896 | CERTIFIED | 429 + 97 | 73 s, 84 MB | logs/run_4_7_0.40896.log |
+| 25/256 (θ_KS = 7/64) | 0.070057 | CERTIFIED | 1141 + 19 | 185 s,  | logs/run_25_256_0.070057.log |
+| 25/256 | 0.0700565 | CERTIFIED (HLBITS=17) | 1184 + 19 | 199 s,  | logs/run_25_256_0.0700565.log |
+| 25/256 | 0.0700564 | CERTIFIED (HLBITS=18) | 1211 + 19 | 235 s,  | logs/run_25_256_0.0700564.log |
+| 25/256 | **0.07005633** | CERTIFIED (HLBITS=20) | 1257 + 19 | 198 s,  | logs/run_25_256_0.07005633.log |
+| 1/8 (Ramanujan), RMAX 22 | 0.089711 | CERTIFIED | 905 + 3 | 114 s,  | logs/run_1_8_0.089711.log |
+| 1/8 | 0.0897105 | CERTIFIED (HLBITS=17) | 930 + 3 | 139 s,  | logs/run_1_8_0.0897105.log |
+| 1/8 | 0.0897103 | CERTIFIED (HLBITS=18) | 978 + 3 | 152 s,  | logs/run_1_8_0.0897103.log |
+| 1/8 | **0.08971026** | CERTIFIED (HLBITS=21) | 1014 + 3 | 157 s,  | logs/run_1_8_0.08971026.log |
+| 4/7 (ζ), R0 1/8, RMAX 6, Λ 6 | 0.40896 | CERTIFIED | 429 + 97 | 73 s,  | logs/run_4_7_0.40896.log |
 | 4/7 | 0.4089595 | not certified: margin 2·10⁻⁷ below the λ-grid loss at 2⁻¹⁷ | — | 35 s | logs/run_4_7_0.4089595.log |
-Cell lists: logs/ceil_<ξ>_<κ_up>.json. One thread, < 90 MB everywhere.
+Cell lists: logs/ceil_<ξ>_<κ_up>.json. One thread, < [measurement omitted] everywhere.
 
 ## Float ceiling vs degree of Q (max over R and λ; Ritz with odd Chebyshev terms; floatceil.py → logs/floatceil.log)
 | deg Q | 1 | 3 | 5 | 7 | 11 | 15 | 19 | 27 | 39 | 59 | ∞ (EL ODE) |
@@ -72,26 +72,26 @@ AT21's published degree-27 parameters give 0.0696050 / 0.0896557 (their Q coeffi
 - Taylor and integration test (taylorcheck.py, logs/taylorcheck.log): at three cells (R = 9.87, 20, 6.02) the direct Arb dual at R_c ± d
   is above the Taylor lower bound used by the certificate for d = 2⁻¹², 2⁻¹⁰, 2⁻⁸ (gap ~ d³), and an mpmath quadrature of the dual
   integrals agrees with the Arb moment evaluation to 10⁻¹⁶.
-- Reproducible: ceil.py is deterministic; the float stage only proposes (σ, μ), every inequality is decided in Arb. Peak 83–87 MB, one thread.
+- Reproducible: ceil.py is deterministic; the float stage only proposes (σ, μ), every inequality is decided in Arb. Peak 83–, one thread.
 - Independent replay (replay.py; logs/replay_*.log): a re-implementation of the whole check (exact-rational integrals by the finite
   formula ∫₀¹e^{ax}G = e^aX − Y instead of ₁F₁ moments, bounds, Taylor assembly, λ-subcells, crude cells, tails, strip) replays every cell
-  of the cell lists whose tiling covcheck.py verifies: REPLAY OK for ξ = 25/256 at 0.07005633 (1257 dual + 19 crude cells, 0 failures, tails and strip OK, 219 s, 90 MB) and for ξ = 1/8 at
+  of the cell lists whose tiling covcheck.py verifies: REPLAY OK for ξ = 25/256 at 0.07005633 (1257 dual + 19 crude cells, 0 failures, tails and strip OK, 219 s, ) and for ξ = 1/8 at
   0.08971026 (1014 + 3 cells, 0 failures, 180 s). It shares only the untrusted float proposer build().
-- Reviewer 1 (decisive argument pasted inline with exact values, .scratch/gl2ceil/reviewer_brief.txt): "VERDICT: CORRECT ... no
+- Reviewer 1 (decisive argument pasted inline with exact values, [local file]): "VERDICT: CORRECT ... no
   mathematical gap found ... SIGNIFICANCE: SIGNIFICANT — a useful method-specific barrier, placing the supplied record within 7.61·10⁻⁷
   of its ceiling. Scope: mathematical review only; unseen implementation and certificate output were not independently verified."
-- Reviewer 2 (final numbers + covcheck/xcheck/taylorcheck, .scratch/gl2ceil/reviewer_brief2.txt): "GAP — implementation caveat
+- Reviewer 2 (final numbers + covcheck/xcheck/taylorcheck, [local file]): "GAP — implementation caveat
   substantially reduced, not independently closed; no new mathematical objection. SIGNIFICANT barrier; the last-digit tightening alone is
   ROUTINE ... Remaining todo: independent verifier audit and certificate replay, including tails and correspondence between certified
   cells and coverage"; wording: say computer-assisted, state ξ = ν/2 with monotonicity, do not imply other one-piece variants.
   Response: replay.py (above) and the wording of Claim 1. Reviewer 3 (replay evidence): "STILL OPEN — ... does not
   replace the requested soundness audit of replay.py's inequalities and rigorous rounding". Reviewer 4 (code audit, replay.py pasted inline,
-  .scratch/gl2ceil/reviewer_brief4.txt): "SOUND under the supplied lemmas/domain assumptions and exact Q conversion ... KP factors,
+  [local file]): "SOUND under the supplied lemmas/domain assumptions and exact Q conversion ... KP factors,
   reflection, iexp, exponential indices, and all first/second derivative signs are correct ... Floats select witnesses or Rs, not trusted
   bounds ... No false-pass defect found". Net: mathematics CORRECT (reviewer 1), implementation independently replayed and audited SOUND.
 
 ## Novelty
-- Scouts: python3 .scratch/lst.py 'Levinson|mollifier|critical line|zeros on the critical|proportion of zeros' --zenodo '"critical line"
+- review: python3 [local file] 'Levinson|mollifier|critical line|zeros on the critical|proportion of zeros' --zenodo '"critical line"
   "Levinson"' (math.NT, CA, CV, SP, PR, FA, CO; 2026-10 and 2026-11): no GL(2) critical-line paper, no ceiling (hits 2610.08965, 2610.23467
   concern ζ, not this method's limit). TeX searched (optimal|best possible|limit|cannot|upper bound|Euler–Lagrange|variational):
   KRZ 1609.03738, PRZZ 1802.10521 (l.343–345: 100% would follow from θ = ∞; l.363: only an interim optimisation), BCY 1002.4127,
@@ -125,4 +125,4 @@ Levinson–Conrey for GL(2) is capped at κ_f ≤ 0.07005633 (ν < 25/128), ≤ 
   xcheck.py — comparison with Degree2Mol/cert.py's exact record values (logs/xcheck.log); taylorcheck.py — Taylor/integration test.
 - floatceil.py — float ceilings and the degree table (logs/floatceil.log); gapfloat.py, reach.py — float duality gap and fixed-dual reach.
 - DERIVATION.md — reductions, Lemma D, cell bounds, tails, with TeX line numbers.
-- Scratch (not needed): .scratch/gl2ceil/inner.py (κ(R, λ) landscape), reviewer_brief*.txt (the four review briefs), STATE.md.
+- Scratch (not needed): [local file] (κ(R, λ) landscape), reviewer_brief*.txt (the four review briefs), STATE.md.

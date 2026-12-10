@@ -3,6 +3,7 @@
 smaller orbit O_w (equivariant if every fibre has the same size), build the quotient graph (images of diametral pairs);
 if no diametral pair has a single image and the quotient is K-colourable, the pullback colours O's diameter graph.
 Usage: d1_quot_colour.py SET S K ITERS"""
+import os as _paths_os
 import sys, json, time, numpy as np
 sys.path.insert(0, 'Borsuk/code')
 import d1
@@ -35,6 +36,6 @@ for wn, (wfld, wpts) in sets.items():
             if best is None or conf < best: best = conf
             if conf == 0:
                 full = c[img]; assert not np.any(full[U] == full[V])
-                np.save('Borsuk/.scratch/d1_quotcol_%s_%d_%s.npy' % (name.replace(':', ''), int(round(float(vals[k0]))), wn.replace(':', '')), full); break
+                np.save((_paths_os.environ.get('RIEMANN_PATH_3C62AEBBA3', 'input-3c62aebba3-%s-%d-%s')) % (name.replace(':', ''), int(round(float(vals[k0]))), wn.replace(':', '')), full); break
         res |= {'q_edges': int(len(e)), 'best_conf': int(best)}
     print(json.dumps(res), flush=True)

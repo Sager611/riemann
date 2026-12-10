@@ -13,7 +13,7 @@
   (1/2, 2); log 2 is exact because no prime power enters below it, and just beyond it only (p, m) = (2, 1) enters (then
   3 at log 3). No published analytic extension: a rank-one perturbation argument for the n = 2 term is the natural
   next step (not attempted). Zeta-cycles (2106.01715 Thm 6.3) give no positivity-to-height conversion.
-* The small-basis lambda_min decay scout timed out.
+* The small-basis lambda_min decay review timed out.
 * Exploration: Kakeya (Wang-Zahl) sticky/multiscale structure could stratify high-energy quadruples in large-value
   estimates (2210.09581, 2507.08296; N7/N9, speculative idea); Fourier quasicrystals: under RH, uniformly discrete zero
   support would force a Hermite-Biehler model via Guinand-Weil (2312.11185 Thm 5), but uniform discreteness is unproved

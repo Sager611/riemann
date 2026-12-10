@@ -2,7 +2,7 @@ CORE MAPPED — the core is a Chebyshev/Stepanov-type UPPER bound for a weighted
 
 # AlpCore report (alpcore, 20 Nov 2026, 17:54–18:40 UTC)
 
-Archive paths are relative to .scratch/alp/lean/src/ (read-only). Full map: CORE.md (§8 = 1-page sketch).
+Archive paths are relative to [local file] (read-only). Full map: CORE.md (§8 = 1-page sketch).
 
 ## 1. The core, bottom-up
 | Piece | Statement | file:line |
@@ -21,12 +21,12 @@ Archive paths are relative to .scratch/alp/lean/src/ (read-only). Full map: CORE
 
 Classical vs new: Landau-type endgame, orthogonality, Stirling, Chowla–Selberg, Rallis/seesaw, supersingular divisibility (height-2 formal group) are classical in kind; new are the integral, nonvanishing m-step iteration with per-step divisibility (StepHyp), the windowed Landau formulation, the host-existence conditions (§3) and the proof of VWin.
 
-## 2. Falsification tests (own code; every run under .scratch/memcap.sh 290)
+## 2. Falsification tests (own code; every run under [local file] 290)
 | Test | What | Result |
 |---|---|---|
-| A (code/testA_cm_divisibility.py, logs/testA_K1000.log, peak 14 MB) | remark item 2 on y²=4x³−4x (Z[i]) and y²=4x³−4 (Z[ω]): v_p of the a-th derivative of ℘ − z^(−2) at 0, a ≤ 2000, exact rationals | inert p: v_p ≥ a/p + a/p³ + … − 0.96·log_p a for every a; the full v_p(a!) fails linearly; split p: v_p ≈ 0. PASS: inert-only, odd-power divisibility, exactly the classes ASK counts |
+| A (code/testA_cm_divisibility.py, logs/testA_K1000.log, peak [measurement omitted]) | remark item 2 on y²=4x³−4x (Z[i]) and y²=4x³−4 (Z[ω]): v_p of the a-th derivative of ℘ − z^(−2) at 0, a ≤ 2000, exact rationals | inert p: v_p ≥ a/p + a/p³ + … − 0.96·log_p a for every a; the full v_p(a!) fails linearly; split p: v_p ≈ 0. PASS: inert-only, odd-power divisibility, exactly the classes ASK counts |
 | B (code/testB_cost_bookkeeping.py, logs/testB.log) | explicit SizesTextAt parameters in log-space | RestSize, CostWindows, SizeWindows hold from log x ≈ 2.4e3/4.2e3/1.0e4 (ε = 0.04/0.02/0.01); relative error x^(−1/2+O(ε)); balance 1/m vs m/x ⇒ m ≍ √x; a per-lift cost ∝ m would give m ≍ x^(1/3) and exponent 2/3 (= remark item 14). PASS (documents Lean-checked arithmetic) |
-| C (code/testC_main_normalisation.py, logs/testC.log, peak 55 MB) | one-character toy: ASK − MAIN = Gz − Gchi_K on real primes, K = Q(√−d), d = 7…199, y ≤ 2·10⁶ | observed |ASK − MAIN|/√y ≤ 1.15; flipping the sign of L'/L(1,χ) in MAIN drifts to 2400·√y. PASS: MAIN is the true main term; the core bound is GRH-scale, not vacuous, not contradicted |
+| C (code/testC_main_normalisation.py, logs/testC.log, peak [measurement omitted]) | one-character toy: ASK − MAIN = Gz − Gchi_K on real primes, K = Q(√−d), d = 7…199, y ≤ 2·10⁶ | observed |ASK − MAIN|/√y ≤ 1.15; flipping the sign of L'/L(1,χ) in MAIN drifts to 2400·√y. PASS: MAIN is the true main term; the core bound is GRH-scale, not vacuous, not contradicted |
 No counterexample. Junk values: none involved (all tested quantities finite, positive arguments).
 
 ## 3. Least plausible steps (ranked; reviewer verdict in logs/reviewer_core.md)
@@ -51,4 +51,4 @@ Agrees: RH ⇐ EveryCharacter ⇐ every_character_of_theta_integrals_local_match
 - Riemann/Deep/AlpCore/REPORT.md (this), Riemann/Deep/AlpCore/CORE.md (map §0-§11, sketch §8).
 - Riemann/Deep/AlpCore/code/: importgraph.py, graphq.py (import graph; every file reachable from Main), kwdecls.py (keyword census of 1.06 M declarations), testA_cm_divisibility.py, testB_cost_bookkeeping.py, testC_main_normalisation.py.
 - Riemann/Deep/AlpCore/logs/: testA_K1000.log, testB.log, testC.log, reviewer_core.md.
-- Scratch (not for commit): .scratch/alpcore/ (files.txt, decls.txt = 202 MB index of all 1.06 M declarations, reusable by alpaudit/alpmath, delete when done; mods.txt, edges.bin, nlines.bin, reach.txt, STATE.md).
+- Scratch (not for commit): [local file] (files.txt, decls.txt =  index of all 1.06 M declarations, reusable by alpaudit/alpmath, delete when done; mods.txt, edges.bin, nlines.bin, reach.txt, STATE.md).

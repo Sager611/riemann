@@ -5,7 +5,7 @@
   "discovery_mode": false,
   "historical_filesystem_fallback": false,
   "python": "3.12.12 (main, Dec  5 2025, 21:10:47) [Clang 21.1.4 ]",
-  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "platform": "-26.5.1-arm64-arm-64bit",
   "runtime_strategy": "vendored python-flint0.8.0 linuxCPython3.12; system Python and libc",
   "steps": [
     {

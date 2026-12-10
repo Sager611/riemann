@@ -1,8 +1,8 @@
-MODEL: OpenAI's Lean-checked Lemma 18.1, z = 0 clause (ZeroAt, Energy/Bands.lean:22, delivered by terminal_certificate, Energy/CertifiedExistence.lean:42), contains Remark 12.18 for F = Q(√−3) at every bounded length, but only under the Lean hypothesis 51/100 ≤ β_* (false if GRH holds for the family; a packaging artefact); for F ⊃ μ12 the clause stays unrefereed in its prose constructions (G1), with no false step: the order-dependent step is re-derived and exactly tight; numerics to U = 10^8 (Q(√−3)) and 3·10^7 (Q(ζ12)) show no signal.
+MODEL: the cited source's Lean-checked Lemma 18.1, z = 0 clause (ZeroAt, Energy/Bands.lean:22, delivered by terminal_certificate, Energy/CertifiedExistence.lean:42), contains Remark 12.18 for F = Q(√−3) at every bounded length, but only under the Lean hypothesis 51/100 ≤ β_* (false if GRH holds for the family; a packaging artefact); for F ⊃ μ12 the clause stays unrefereed in its prose constructions (G1), with no false step: the order-dependent step is re-derived and exactly tight; numerics to U = 10^8 (Q(√−3)) and 3·10^7 (Q(ζ12)) show no signal.
 
 # Liu 2610.26835v2: Remark 12.18 and the z = 0 clause of M2 (liusext, 11 Nov 2026)
 
-Brief: .scratch/orca/liusext-brief.md. "l." = line of the e-print number_fields_v4.tex (13,294 lines); "o.l." = line of OpenAI's paper.tex (openai/math 1581d4cb, 16,677 lines); Lean paths are under Riemann/Deep/QRH/OAI/NumberTheory/DirichletL/. Derivation: DERIVATION.md.
+Brief: [local file] "l." = line of the e-print number_fields_v4.tex (13,294 lines); "o.l." = line of the cited source's paper.tex (the cited source/math 1581d4cb, 16,677 lines); Lean paths are under Riemann/Deep/QRH/OAI/NumberTheory/DirichletL/. Derivation: DERIVATION.md.
 
 ## Short answer
 - **(i) Lean model: yes for Q(√−3), with one condition.** The Lean statement ZeroAt bounds Σ_{z∈O, kept} |(X1X2)^{−1/2} S_z(X1) S_z(X2)|² Φ(N z/Z^{rowWidth}) by Z^{width+ε}, for every X_i ≤ Z^L and any L. Here S_z(X) = Σ_I η(I) (m⁶z/I)_6 N(I)^{it} W(N I/X). The balanced case (rowWidth = 1, X_i = Z^{1/2}) is included, and so is every other bounded length. The condition: terminal_certificate assumes 51/100 ≤ β_*, the supremum of the real parts of zeros of the Hecke family of Q(√−3).
@@ -40,7 +40,7 @@ Read in the Lean statements (not in their doc comments):
   - keep = nonexceptional.
 
   This gives Σ_{0<N z≤Z} |Z^{−1/4} S_z(Z^{1/2})|⁴ ≪ Z^{1+ε}.
-- **Liu's family is covered.** Liu takes one allowed generator per ideal prime to S. His family is a finite union of sub-collections of OpenAI's family, each twisted by a fixed S-unit character; that twist is a fixed η. All terms are nonnegative. Rows that induce a fixed nonprincipal character are added back by Liu's Lemma 12.14 (l. 7516–7538); for z = 0 this is trivial.
+- **Liu's family is covered.** Liu takes one allowed generator per ideal prime to S. His family is a finite union of sub-collections of the cited source's family, each twisted by a fixed S-unit character; that twist is a fixed η. All terms are nonnegative. Rows that induce a fixed nonprincipal character are added back by Liu's Lemma 12.14 (l. 7516–7538); for z = 0 this is trivial.
 - **So Lemma 18.1 implies Remark 12.18 over Q(√−3), as Lean statements.** This holds at every bounded length, including Liu's range m ≤ 1/2 + r_F/100. No regime is missing.
 - **The one condition.**
   - κ = 1 satisfies hκ0 and hκ, the latter by beta_le_one.
@@ -63,7 +63,7 @@ Read in the Lean statements (not in their doc comments):
   - z = 0 uses no amplifier (w = w_o = ℓ = 0, l. 6774–6776), no prime sum and no zero-free hypothesis.
   - Reflection: Lemma 12.6 (l. 6149). Centering: P − P_comp with Y1Y2 = X1X2 and L = M/4 (l. 7650–7660).
   - Two transforms (l. 6576–6981), then the exceptional rows (l. 7146–7327), then the add-back (l. 7516).
-  - Liu's §12 transcribes OpenAI §18: the threshold 5M/6 (o.l. 12594), L = M/4 (o.l. 12944), v_p(h′) ≡ 4 mod 6 (o.l. 14356) and the maximum A − M at v = L (o.l. 14765–14767) are all OpenAI's.
+  - Liu's §12 transcribes external §18: the threshold 5M/6 (o.l. 12594), L = M/4 (o.l. 12944), v_p(h′) ≡ 4 mod 6 (o.l. 14356) and the maximum A − M at v = L (o.l. 14765–14767) are all the cited source's.
 - **The double transform is an identity up to one positive enlargement.**
   - T1 sends the rows to Gauss-sum frequencies h (first bridge, l. 6628). The h-range is then enlarged from K to K + g, with g = J₊ + σ. T2 sends h to j (second bridge, l. 6850).
   - The Gauss sums cancel in the correlation F(D2a, E2b; j) = F(D2, E2; j) χ_a(j) χ̄_b(−j) (Lemma 12.10). The child is therefore the same plain family at width M′ = M + J − g − g2 + t2 ≤ M − σ (l. 6922–6927).
@@ -99,7 +99,7 @@ Read in the Lean statements (not in their doc comments):
 - **Validation** (m4 test):
   - multiplicativity in k: 0 failures in 20,000;
   - cubic reciprocity for primary primes: 0 failures in 200,001.
-- **Cost.** One process at a time, single-threaded; peak 12.6 MB (U = 10⁸, 1000 s CPU).
+- **Cost.** One process at a time, single-threaded; peak [measurement omitted] (U = 10⁸, 1000 s CPU).
 
 Q(√−3), X = U^{1/2} (logs/m4_ladder.log, m4_random.log, m4_prin.log, fit_m4.log):
 
@@ -151,18 +151,18 @@ Q(√−3), X = U^{1/2} (logs/m4_ladder.log, m4_random.log, m4_prin.log, fit_m4.
 | M4 ∝ U^α | α = 1.0120 (RSS 4.0·10⁻³) | α = 1.0145 (RSS 9.5·10⁻³) |
 | M4/(rows·E4) ∝ U^β | β = +0.0022 | β = −0.0004 |
 
-Peak memory was 3.5 MB.
+Peak memory was .
 
 **Verdict.** No exponent above 1 beyond the random model's log growth. The off-diagonal is negative over Q(√−3) (−2.2% sextic, −7.6% cubic) and about zero over Q(ζ12) (+0.3%, −1.4%). In both fields it is constant in U. No exceptional excess appears among nonprincipal rows.
 
 ## Novelty: is a Lindelöf-on-average sextic fourth moment known?
 - **No in the classical literature; yes in two 2026 preprints.**
-  - Classical (scout sc1, arXiv): Heath-Brown 2000 and Blomer–Goldmakher–Louvel 2014 Thm 1.3 (1112.1650) give U^{4/3+ε}.
-  - de Faveri 2610.04045 (2 Oct 2026) gives U^{1+1/n+ε}, i.e. 7/6 sextic and 4/3 cubic. That is optimal for arbitrary coefficients (sextic lower bound: Xu–Sang 2610.17675, which use OpenAI's unmarked moments).
-  - U^{1+ε} for the sextic family: OpenAI's 7/8 manuscript (Sept 2026), Lemma 18.1 with z = 0, over Q(√−3). It is Lean-checked under 51/100 ≤ β_* (part (i)).
+  - Classical: Heath-Brown 2000 and Blomer–Goldmakher–Louvel 2014 Thm 1.3 (1112.1650) give U^{4/3+ε}.
+  - de Faveri 2610.04045 (2 Oct 2026) gives U^{1+1/n+ε}, i.e. 7/6 sextic and 4/3 cubic. That is optimal for arbitrary coefficients (sextic lower bound: Xu–Sang 2610.17675, which use the cited source's unmarked moments).
+  - U^{1+ε} for the sextic family: the cited source's 7/8 manuscript (Sept 2026), Lemma 18.1 with z = 0, over Q(√−3). It is Lean-checked under 51/100 ≤ β_* (part (i)).
   - Liu's Remark 12.18 extends it to cyclotomic F ⊃ μ12 (unrefereed).
   - Cubic U^{1+ε}: open.
-- **Scan of this and last month** (scout sc2: lst.py over 7 categories and Zenodo; logs/novelty_scan.log): no other claim. 2611.01452 (first moments under GRH) and 2610.15316 (non-vanishing over F_q[T]) were checked: neither has a fourth moment.
+- **Scan of this and last month**: no other claim. 2611.01452 (first moments under GRH) and 2610.15316 (non-vanishing over F_q[T]) were checked: neither has a fourth moment.
 - **Our files:** R440, NOGO l. 447 and l. 499 (no phase-sensitive sextic or cubic estimate). Nothing contradicts.
 - **Our own observations are consistency remarks, not discoveries:** uncentered M2 equals the optimal large sieve, and the cubic deficit is 4M/45.
 
@@ -171,12 +171,12 @@ RH relevance: N7 (and N11). Remark 12.18 is the strongest single input of Liu's 
 Files (Riemann/Deep/LiuSext/):
 - DERIVATION.md;
 - m4.c (Q(√−3): modes run / rm / prin / test) and m4z12.c (Q(ζ12): run / rm / test). Compile with cc -O3, then run, e.g., ./m4 run 1e6 0.5.
-- exc_orders.py (uv run --no-project --with sympy, 61 MB) and fit_m4.py (--with numpy, 39 MB);
+- exc_orders.py (uv run --no-project --with sympy, ) and fit_m4.py (--with numpy, );
 - logs/{m4_ladder, m4_random, m4_prin, m4_lengths, m4z12, exc_orders, fit_m4, novelty_scan}.log.
 
-## Follow-up (orchestrator questions, 11 Nov 2026, about 22:05 UTC)
+## Follow-up
 
-**(1) Does OpenAI state the balanced moment explicitly? No.**
+**(1) Does external state the balanced moment explicitly? No.**
 - **Paper.** paper.tex never singles out the balanced case and never says "Lindelöf" or "on average". (rg over all 16,677 lines for Lindel, on average, fourth moment, large sieve; the only hits are the ones quoted below.) The balanced moment is only an instance of Lemma 18.1:
   - o.l. 12552: "\ll Z^{M+\epsilon}";
   - o.l. 12557–12558: "\item \(z=0\).  There is no restriction on the bounded nonnegative lengths \(n_1,n_2\), and no lower bound on the conductor.";
@@ -184,7 +184,7 @@ Files (Riemann/Deep/LiuSext/):
 - **Its only large-sieve statement** is the "Sextic large sieve" lemma (o.l. 4707–4723). It has strength (KD)^ε{K + D + (KD)^{2/3}} Σ|c_n|², which is U^{4/3} at the balanced point. The paper credits it to Blomer–Goldmakher–Louvel (BGL) Thm 1.3 and §3, and to Heath-Brown (o.l. 133–138). It never compares Lemma 18.1 with it.
 - **Lean doc comments.** None: rg for fourth moment and large sieve in the port gives nothing. Lindelöf occurs only as Mathlib's IsLindelöf and Phragmén–Lindelöf.
 
-**(2) Is it known in the literature? No, before OpenAI and Liu.**
+**(2) Is it known in the literature? No, before external and Liu.**
 
 | source | balanced normalised M4 | coefficients |
 |---|---|---|
@@ -193,7 +193,7 @@ Files (Riemann/Deep/LiuSext/):
 | BGL 2014, Thm 1.3, n-th order over K ⊃ μ_n | U^{4/3+ε} | arbitrary |
 | de Faveri 2610.04045, Thm 1.1 | U^{1+1/n+ε}: sextic 7/6, cubic 4/3 | arbitrary; optimal (sextic lower bound: Xu–Sang 2610.17675) |
 | Dunn–Radziwiłł 2109.07463 | Patterson's bias of cubic Gauss sums, under GRH; not a fourth moment | — |
-| OpenAI Lemma 18.1, z = 0 (Sept 2026) | U^{1+ε} over Q(√−3) | smooth plains; Lean-checked only under 51/100 ≤ β_* |
+| external Lemma 18.1, z = 0 (Sept 2026) | U^{1+ε} over Q(√−3) | smooth plains; Lean-checked only under 51/100 ≤ β_* |
 | Liu Remark 12.18 | U^{1+ε} over F ⊃ μ12 | smooth plains; unrefereed |
 
 - The cubic U^{1+ε} appears nowhere.
@@ -208,11 +208,11 @@ Files (Riemann/Deep/LiuSext/):
 - **Files that must be re-elaborated.** Everything downstream of PrimeGlobal inside the import closure of CertifiedExistence (2,231 files): 238 files with 32,151 lines (183 in Energy/, 55 in Moments/).
   - None imports Mathlib directly, so no Mathlib-heavy file is touched.
   - A fork under a new module prefix is clean, because no file of that closure outside the set imports one inside it. An in-place edit instead invalidates 250 port files.
-- **Blocker: the QRH oleans are not in .lake.** There is no .lake/build/lib/lean/Riemann/Deep/QRH; .lake/build holds 5.2 MB, and only Mathlib's 6.0 GB of oleans are present. Any check therefore first builds the unmodified upstream closure, 2,231 − 238 ≈ 1,993 files.
-  - **Time.** The port's own build (2,924 files) took 3.5 h of wall time at 4 Lean threads, about 17 thread-seconds per file. So the upstream part needs about 9.4 thread-hours: about 2.4 h at 4 threads, or 9–10 h single-threaded. The 238-file fork adds about 67 thread-minutes.
-  - **Memory: an estimate, not measured here.** About 2–3 GB RSS per lean process, since Mathlib and the QRH oleans are memory-mapped. Four threads would therefore need 8–12 GB, next to two other Lean agents.
-  - **Disk.** +1.4 GB of oleans, plus up to 8 GB of IR C files if Lake emits them as in the port build (these can be truncated); 56 GB is free.
-- **Verdict: NO-GO for a 3-hour Orca agent now.** The prerequisite build alone takes at least 2.4 h at 4 threads, or at least 9 h single-threaded, on a shared .lake.
+- **Blocker: the QRH oleans are not in .lake.** There is no .lake/build/lib/lean/Riemann/Deep/QRH; .lake/build holds , and only Mathlib's  of oleans are present. Any check therefore first builds the unmodified upstream closure, 2,231 − 238 ≈ 1,993 files.
+  - **Time.** The port's own build (2,924 files) took 3.5 h of wall time at 4 Lean threads, about [measurement omitted]-seconds per file. So the upstream part needs about 9.-hours: about 2.4 h at [measurement omitted], or 9–10 h single-threaded. The 238-file fork adds about [measurement omitted]-minutes.
+  - **Memory: an estimate, not measured here.** About 2– RSS per lean process, since Mathlib and the QRH oleans are memory-mapped. Four threads would therefore need 8–, next to two other Lean agents.
+  - **Disk.** + of oleans, plus up to  of IR C files if Lake emits them as in the port build (these can be truncated);  is free.
+- **Verdict: NO-GO for a 3-hour Study.** The prerequisite build alone takes at least 2.4 h at [measurement omitted], or at least 9 h single-threaded, on a shared .lake.
 - **GO once the QRH closure oleans exist**, for example from a separate overnight single-threaded lake build of Riemann.Deep.QRH.OAI.NumberTheory.DirichletL.Energy.CertifiedExistence (9–10 h), or from a restored olean archive.
   - The job would then take about 1.5–2 h: about 45 min of scripted edits, about 70 min to build the 238 files single-threaded, plus fix-ups.
   - Mathematical risk is low, because only PrimeGlobal's proof changes. Mechanical risk is moderate: renaming 238 modules, and hidden uses of beta in tactic blocks would only surface as elaboration errors.

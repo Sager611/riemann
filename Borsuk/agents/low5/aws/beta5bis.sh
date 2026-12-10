@@ -1,1 +1,0 @@
-cd Borsuk/agents/low5 && OMP_NUM_THREADS=1 /home/ec2-user/venv/bin/python beta5bis.py aws/fcW_b0333_s31_X.npy aws/fcW_fa0345_X.npy aws/fc5L_fr037_X.npy aws/fc5L_adv036_X.npy aws/fcW_nr0333_X.npy aws/fc5L_adv0355_X.npy > aws/beta5bis.jsonl 2>&1

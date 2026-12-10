@@ -1,4 +1,4 @@
-# Open5 bulk — set-dependent colourings: which families can be certified (agent t4dep, orchestrator 0813 START 2)
+# a research track bulk — set-dependent colourings: which families can be certified (agent a research track, review 0813 START 2)
 
 Labels: **proved** (proof here + reviewer), **certified** (exact computation, named checker), **numerical** (floating point; a FEASIBLE
 adversary witness gives a lower bound on a rule's threshold, i.e. an upper bound on its room; learner/optimiser values are upper bounds
@@ -89,4 +89,4 @@ Named decision "margin ≥ 2 % at r ≥ 0.305 with m ≤ 4 ⇒ try a certified c
 ## Files (Borsuk/agents/t4dep/o5/)
 blockers.py, adm.py, adm_summary.py, atlas_cegar.py, atlas_adv2.py, atlas_admit.py, atlas_transfer.py, atlas2opt.py, atlas_recheck.py,
 atlas_multi.py, a8_admit.py, kkmrule.py, e4_smt.py, e4_verify.py; ext/ = copies of
-open5's kkm_atlas.py (contact count generalised), kkm_block.py, geom5.py. Blocker copies for AWS: ../.scratch/blk/ (gitignored).
+open5's kkm_atlas.py (contact count generalised), kkm_block.py, geom5.py. Blocker copies for remote: [local file] (gitignored).

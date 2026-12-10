@@ -14,7 +14,7 @@ What was tried:
    - 192-, 27-, 10-, 768- and 1920-word codes plus coordinates at the same radius: SCIP proves every block is needed (for example 192 -> 768 for (11,4), 27 -> 108 for (9,4)).
 3. Ternary: subcode unions of the Golay [11,6] code and of the Hamming [4,2] code, with coordinates kept, dropped or added: 62 exact instances, 32 more ruled out by a structural lower bound. Nothing reached the table (for example K_3(12,3) via Golay: optimum 729 > 657).
 4. Short local searches: random-kernel unions of cosets (50 cell/kernel pairs; F_3-linear and additive F_4 kernels) reach only table values or worse (K_4(7,3) 32, K_4(7,2) 128, K_3(8,3) 27). A length-11 linear extension of the octacode plus greedy patching gives 802 words for (11,4), far above 512.
-Not done (out of time): extended Golay, Hamming [13,10], hexacode and [5,3]_4 bases; the ADS search for K_4(8,4) built on K_4(4,1) (24 < 27 would be a record); exact 2-coordinate splits (local search too weak, and SCIP needs more than 300 MB).
+Not done (out of time): extended Golay, Hamming [13,10], hexacode and [5,3]_4 bases; the ADS search for K_4(8,4) built on K_4(4,1) (24 < 27 would be a record); exact 2-coordinate splits (local search too weak, and SCIP needs more than ).
 Significance: nothing for the tables. The 1536 bound is in a cell nobody tabulates (no novelty search done beyond the tables and the ledger).
 Files: NOTE.md, codes/K4_12_4_1536.txt, verify.py (q = 3 or 4).
 

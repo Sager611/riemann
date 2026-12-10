@@ -1,9 +1,9 @@
 /-!
-# Round 115 — other thin families for the ring-class density mechanism (scouts, own knowledge)
+# Round 115 — other thin families for the ring-class density mechanism (review, own knowledge)
 
 | family | thin? | application | verdict |
 |--------|-------|-------------|---------|
-| Rankin–Selberg twists L(f ⊗ θ_χ), χ ring class of D | yes (h ≈ |D|^{1/2}, conductor ≈ |D|²) | almost all D: small prime in each class with a prescribed Hecke eigenvalue condition | promising → Orca |
+| Rankin–Selberg twists L(f ⊗ θ_χ), χ ring class of D | yes (h ≈ |D|^{1/2}, conductor ≈ |D|²) | almost all D: small prime in each class with a prescribed Hecke eigenvalue condition | promising → analysis |
 | cubic characters | no | least cubic non-residue | routine |
 | quartic CM class groups | yes | small least prime in every class | promising (degree-3 lattice lemma failed in Density2) |
 | Q(i) angular characters | no | Gaussian primes in sectors | routine |

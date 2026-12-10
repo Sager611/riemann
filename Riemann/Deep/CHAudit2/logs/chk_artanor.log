@@ -1,5 +1,5 @@
 max |D_quadrature - D_series| on 33 test points = 3.969047313034935e-15
-/Users/adriansager/playground/riemann/Riemann/Deep/CHAudit2/chk_artanor.py:16: RuntimeWarning: overflow encountered in square
+Riemann/Deep/CHAudit2/chk_artanor.py:16: RuntimeWarning: overflow encountered in square
   return 0.25 / np.cosh(y / 2) ** 2
 lam=-6       a=0.02   u0=-0.5   L1=0.143319 (ratio 0.0223)  TV=2.006794 (ratio 0.0469)
 lam=-6       a=0.02   u0=-1     L1=0.147617 (ratio 0.0715)  TV=2.035291 (ratio 0.1599)

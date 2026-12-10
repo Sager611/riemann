@@ -1,8 +1,9 @@
 
+import os as _paths_os
 import sys, json
 sys.argv = ['indep.py']
 exec(open('indep.py').read().split("if __name__ == '__main__':")[0])
-D = json.load(open('/Users/adriansager/playground/riemann/.scratch/robinchaudit/boxes.json')); B = D['boxes']
+D = json.load(open((_paths_os.environ.get('RIEMANN_PATH_108D6EE3CD', 'input-108d6ee3cd.json')))); B = D['boxes']
 def A(me): return arb(me[0])*arb(2)**me[1]
 for s in D['summary']:
     if s['X'] != 'probe': continue

@@ -1,6 +1,6 @@
 REFUTATION: §3.2 step "π(n²+n)>π(n²) is equivalent to π(x+x^{1/2})>π(x)" (TeX l.222), used to claim a prime in [x,x+x^{1/2+1/m}] "for arbitrary m>2 and 1≤x≤4.9e27" (l.230), is false. Worse, Theorem 2 itself is false for every m in (4.7078,15.831] at x just above 7 (m=15.831, x=7.5: [7.5,10.61] has no prime; RH plays no role). The intermediate claim stays unproved for 1.014e20<x≤4.97e27 when m>ln x/ln(2+x^{-1/2}) (≈66–92).
 
-Paper: M. Visser, "Primes in short intervals assuming the Riemann hypothesis", arXiv 2610.27830v1 (20 Oct 2026). Checked against the TeX source; numbers come from check.py in this directory (18 MB, 3 s).
+Paper: M. Visser, "Primes in short intervals assuming the Riemann hypothesis", arXiv 2610.27830v1 (20 Oct 2026). Checked against the TeX source; numbers come from check.py in this directory (, 3 s).
 ## 1. The step and where it is used
 - Upper Oppermann gives a prime in (x,x+√x) only when x=n². π(x+√x)=π(x) on [3,3.21), [7,8.15), [13,13.35), [23,24.09), [31,31.40) and [113,116.22) (integers 3, 7, 8, 13, 23, 24, 31, 113–116).
 - Used in: Theorem 2 (abstract l.111, statement l.156, proof l.220–241); Corollary and Theorem 3 (l.248–270, which is Theorem 2 with x=y^M, m=2M/(M−2)); Conclusions l.284 ("full Oppermann lets m→∞" is also false: m→∞ needs a prime in [x,x+√x], which fails at x=8). Theorem 1 does not use it.

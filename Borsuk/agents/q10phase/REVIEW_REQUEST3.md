@@ -64,11 +64,11 @@ From repo root (single-threaded):
 ```sh
 D=Borsuk/agents/q10phase
 cc -std=c17 -O3 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all "$D/bottom_cert.c" -lm -o "$D/bottom_cert.bin"
-bash .scratch/memcap.sh 290 120 "$D/bottom_cert.bin"
-bash .scratch/memcap.sh 290 120 "$D/bottom_cert.bin" --mutate
+"$D/bottom_cert.bin"
+"$D/bottom_cert.bin" --mutate
 rm "$D/bottom_cert.bin"
 ```
 
-Normal: geometry OK (130 menu entries, 144 orbit edges), R2 control OK, **153,959 boxes; 42,402 tip leaves; 32,640 orbit leaves** (2 s, 11 MB). Mutation removes the third pair orbit from frame search, rejects an unresolved box after 8,236 boxes (exit 1). Mutation rejection is not a theorem that the smaller set has a good frame.
+Normal: geometry OK (130 menu entries, 144 orbit edges), R2 control OK, **153,959 boxes; 42,402 tip leaves; 32,640 orbit leaves** (2 s, ). Mutation removes the third pair orbit from frame search, rejects an unresolved box after 8,236 boxes (exit 1). Mutation rejection is not a theorem that the smaller set has a good frame.
 
 **Finite/compact bridge:** the explicit set is finite and hence compact. After division by `√3` it forces distance **1** for every frame and tie assignment, so the *same* set works against every `T<1`. No approximation or compact-to-finite limit is needed. The reviewed top-cell bound remains valid; it cannot save this fixed fan. Q10 itself remains open.

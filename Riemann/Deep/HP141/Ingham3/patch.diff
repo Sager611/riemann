@@ -1,5 +1,5 @@
---- /Users/adriansager/playground/riemann/Riemann/Deep/Ingham3/cert.py	2026-11-06 13:09:30
-+++ /Users/adriansager/playground/riemann/Riemann/Deep/HP141/Ingham3/cert.py	2026-11-14 20:23:36
+--- Riemann/Deep/Ingham3/cert.py	2026-11-06 13:09:30
++++ Riemann/Deep/HP141/Ingham3/cert.py	2026-11-14 20:23:36
 @@ -30,10 +30,11 @@
  # ------------------------------------------------------------------ inputs (DERIVATION.md sec. 1)
  B2 = (arb(777) - arb(1081).sqrt())/852                 # Liu's contact B_2

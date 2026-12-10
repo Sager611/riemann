@@ -1,4 +1,4 @@
-"""Independent checks of the combinatorial / arithmetic lemmas of OpenAI's
+"""Independent checks of the combinatorial / arithmetic lemmas of external's
 "Universal Tensor Squares for Symmetric Groups" (Sep 24 2026). Exact integers.
  U1 Lemma 3.1 (candidate): r bounds, L self-conjugate of size n, M>=9 for n>=65         (n <= 200000)
  U2 Lemma 6.1 (two opposite prefixes): n <= max(H_i+W_j-1, floor(H_i W_j/(ij)))  (all partitions n<=30, all i,j)

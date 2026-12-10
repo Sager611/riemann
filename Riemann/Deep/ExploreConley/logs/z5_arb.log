@@ -12,4 +12,4 @@ Arb winding numbers on |w| = 0.6 at t = 0: H -> [2.0000 +/- 3e-9]   H' -> [1.000
 t1 = t_c + 1e-12: H(w*) = [-1.9948e-12 +/- 4.94e-18]  H(-0.3) = [0.087217 +/- 3.94e-7]  H(0.3) = [0.087432 +/- 4.29e-7]  => two real zeros: True
 t2 = t_c - 1e-12: H_t2 > 0 on [-0.6, 0.6]: True  ( 77 intervals)  => (with 2 zeros in |w|<0.6 by the circle certificate) the pair is non-real at t2
 CERT t_c in ( [-0.000711204734902982 +/- 2.08e-19] , [-0.000711204732902982 +/- 2.08e-19] )  time 18.9
-memcap: peak 15 MB rc=0
+

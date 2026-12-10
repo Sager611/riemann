@@ -6,9 +6,9 @@
   22 dodecahedral numbers suffice, n <= 2*10^6), 2511.11331 (graceful trees on 10 vertices), 2509.05280 (harmonious
   labelling, trees with <= 9 edges).
 * OEIS lists conjectured complete: A146029 (no new term to 2*10^6), A085152 (to 10^6; Stormer), A141273 (to 2*10^4).
-* Not pursued: MathOverflow 516491 and 513565 (amateur conjectures; the scout's literal-reading "failures" are not
+* Not pursued: MathOverflow 516491 and 513565 (amateur conjectures; the review literal-reading "failures" are not
   significant); Zenodo 23308381 (its formal "proof" assumes an equivalence with RH as a hypothesis; not checked further).
-* Not testable: 2610.36380 (no explicit constants). One scout timed out.
+* Not testable: 2610.36380 (no explicit constants). One review timed out.
 -/
 
 namespace Fayed.R269

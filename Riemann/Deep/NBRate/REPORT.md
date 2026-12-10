@@ -8,7 +8,7 @@ RESULT: 2611.03924's dip is real, not an artefact: certified d_640² log 640 = 0
   (The brief's "L²(0,1), unconstrained" is not this problem: on x > 1 the span is (Σc_k/k)/x.)
 - V2 = 2611.03924's d_n(1/2)² (their §subsec:dn): same with the constraint Σ c_k/k = 0 (span supported on (0,1]); V2 ≥ V1.
 - Checks: our Vasyunin-based constrained Gram equals 2611.03924's elementary series (1/jk)Σ_m (m mod j)(m mod k)/(m(m+1)) (digamma over a period) to 15 digits at
-  (2,2), (2,3), (3,5), (4,6), (5,7), (6,10) (logs/s1_double.log); G₁₁ = log 2π − γ, G₁₂, G₂₃ match explore13's direct integration.
+  (2,2), (2,3), (3,5), (4,6), (5,7), (6,10) (logs/s1_double.log); G₁₁ = log 2π − γ, G₁₂, G₂₃ match analysis's direct integration.
 
 ## (A) Certified values — method
 1. Cotangent sums exactly: cot(πm/k) as Arb balls (220 bits) → integers C_m = round(2^140 cot) ; V(a,k) = (1/k)Σ_{m≤(k−1)/2}(2(ma mod k) − k)C_m·2^−140 summed EXACTLY
@@ -101,13 +101,13 @@ This answers his open question (iv) ("identify the second-order term").
   structure J + D(N) (conditional; proof sketch); (iii) Veltri's normalisation slip and BCF's residue typo. (i) is a record/falsification datum; (ii) answers a stated open question.
 
 ## Caveats
-- The Theorem is a proof sketch under RH + simple zeros + BCF's hypothesis + (H′). Orchestrator reviewer: CORRECT; ROUTINE (explicit conditional refinement and erratum
+- The Theorem is a proof sketch under RH + simple zeros + BCF's hypothesis + (H′). review reviewer: CORRECT; ROUTINE (explicit conditional refinement and erratum
   of BCF's decomposition → COROLLARIES; certified d_N table → RECORDS); H′ = remainder uniformity only (the pair-series interchange is proved by domination with
   S(t) = Σ_ρ|ζ′(ρ)|⁻¹/(η² + (t−γ)²), checked here). Earlier algebra review: residues, α₁, the zero residue and contour orientations CORRECT. D₀'s value uses a 40-zero sum plus an extrapolated tail (empirical law −0.28 log(γ/2π)/γ²).
 - The rigorous part relies on Vasyunin's closed formula (literature theorem; checked here against an independent elementary series to 15 digits) and on standard IEEE
   error bounds (12u per entry) for the floating part of the λ_min certificate; all other arithmetic is exact integer arithmetic.
-- 2611.03924's n > 1280 values are not certified (memory cap: a 2560 Gram does not fit in 300 MB).
-- MEMORY CAP VIOLATED: s2_rig.py 1280 peaked at ~567 MB and s3_v2.py at ~462 MB (top), despite trimming; both finished (54 s, 33 s). Do not rerun at N = 1280 without
+- 2611.03924's n > 1280 values are not certified (memory cap: a 2560 Gram does not fit in ).
+- MEMORY CAP VIOLATED: s2_rig.py 1280 peaked at ~[measurement omitted] and s3_v2.py at ~[measurement omitted] (top), despite trimming; both finished (54 s, 33 s). Do not rerun at N = 1280 without
   further trimming (stream the Gram build; avoid eigvalsh).
 - Under RH + BCF's hypothesis the excursions above C are ≤ (J + D(N))/log N + o(1/log N) (d_N ≤ ramp) and Burnol makes those below C o(1); no finite computation
   sees this; the data cannot discriminate RH (logarithmic rate).
@@ -116,9 +116,9 @@ RH relevance: N5 (rate of the Nyman–Beurling criterion)
 
 ## Files
 Riemann/Deep/NBRate/: REPORT.md; derivation.md (second-order derivation + numerical check); results.txt (all run logs concatenated); code/ (scripts, run order
-s1 → s2 → s3 → s4 → s5 → s6 → s6b; they read/write .scratch/nbrate/, run with uv run --no-project --with python-flint --with numpy --with scipy --with mpmath):
+s1 → s2 → s3 → s4 → s5 → s6 → s6b; they read/write [local file], run with uv run --no-project --with python-flint --with numpy --with scipy --with mpmath):
 s1_double.py (double Gram, all-N d², V2, eigenvalues, ramp), s2_rig.py (rigorous V1 for all N ≤ 1280, λ_min certificate, ramp bounds), s3_v2.py (rigorous V2 at 6 n),
 s4_rate.py (J to 20 digits, optimal profile, profile families), s5_direct.py (critical-line quadrature of I_N), s6_pairs.py (pair term, 6 zeros), s6b_D0.py (D₀, 40 zeros).
-Working copies, rig_V1.npz (certified lo/hi for every N ≤ 1280, signs, ramp bounds) and STATE.md in .scratch/nbrate/ (gitignored).
+Working copies, rig_V1.npz (certified lo/hi for every N ≤ 1280, signs, ramp bounds) and STATE.md in [local file] (gitignored).
 
 Erratum (nbaudit, 19 Nov 2026, [NBAudit](../NBAudit/REPORT.md)): the V1 ball widths are < 3.2·10⁻²³ (max 3.14·10⁻²³ at N = 1068; 62 N above 10⁻²³), not ≤ 6.4·10⁻²⁴ for every N (that extrapolated the 18 logged N); every sign and value stands.

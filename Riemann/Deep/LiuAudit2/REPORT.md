@@ -1,8 +1,8 @@
 AUDIT INCOMPLETE: no false or missing number-field step in G1, G3, G4, G5; the field-specific coefficient algebra of the returned families and theta coefficients (Lemmas 3.4, 3.5, 4.2, M1 unit return) holds at all 418 tested exterior primes of norm ≤ 3000 of Q(ζ12) (2 of the 420 had no small generator), with explicit allowed generators; open: the per-row analytic bounds and the bookkeeping of the M1/M2 inductions (Lemmas 10.6, 12.13), the KP theta input (Prop 4.1, cited) and the sieve chain of Lemma 13.3. The T12 flag is withdrawn. It came from a phase bug in my own T12 code: every CRT pair phase was conjugated. Corrected, and with Liu's smoothing and the full c·n³ coefficients up to norm 3·10^5, a_0 = Λ̄γ_2 shows no residue (max z² over 81 classes 5.45, family-wise p = 0.29; no growth; random phases). The γ_2 positive control shows the predicted X^{5/6} term in 77 of the 81 classes.
 
-# Liu 2610.26835v2, Part II open items G1, G3, G4, G5 against OpenAI's Lean Q(√−3) model (liuaudit2, 12 Nov 2026)
+# Liu 2610.26835v2, Part II open items G1, G3, G4, G5 against the cited source's Lean Q(√−3) model (liuaudit2, 12 Nov 2026)
 
-Brief: .scratch/orca/liuaudit2-brief.md. Predecessor: ../LiuAudit/REPORT.md (audit 1). "l." = line of number_fields_v4.tex (arXiv e-print, 13,294 l.). "oai l." = line of openai/math preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/build/paper.tex (16,677 l.). Lean paths are relative to Riemann/Deep/QRH/OAI/NumberTheory/DirichletL/; they were read as text and not built. "CT Lean" = AxiomMath/DedekindZetaZeroFree, main branch, read through GitHub raw files and not built.
+Brief: [local file] Predecessor: ../LiuAudit/REPORT.md (audit 1). "l." = line of number_fields_v4.tex (arXiv e-print, 13,294 l.). "oai l." = line of the cited source/math preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/build/paper.tex (16,677 l.). Lean paths are relative to Riemann/Deep/QRH/OAI/NumberTheory/DirichletL/; they were read as text and not built. "CT Lean" = AxiomMath/DedekindZetaZeroFree, main branch, read through GitHub raw files and not built.
 
 ## Short answer
 - **Nothing false found.** Every change from Q(√−3) to F ⊇ μ12 is handled in the text (§2). Each handling is either exact algebra, tested in §3, or standard analysis, re-derived in §4.
@@ -36,7 +36,7 @@ Brief: .scratch/orca/liuaudit2-brief.md. Predecessor: ../LiuAudit/REPORT.md (aud
     - The other Λ^k twists are clean, except one leak: the γ_2 term reaches k = +2 in class 7 through degree-2 primes, where Λ² = 1. It disappears when those primes are removed.
 - **Prop 5.2.** Confirmed: the local Mellin factor 2^{2t+1}c^{−2t−2}Γ(5/6+t)Γ(7/6+t), the growth (1+|τ|)^{4r_Fσ}, and holomorphy on Re t > −5/6.
 - **Lean.**
-  - OpenAI's port covers Q(√−3) only.
+  - the cited source's port covers Q(√−3) only.
   - CT Lean (Cureton–Thorner, every F ⊇ μ12) contains counterparts of Lemma 3.4 and of the Gauss correction of Lemma 4.2, but no M1 or M2.
   - Over F, M1 and M2 have no Lean model.
 - **Open.** These are bounds with implied constants and Z^ε, so they cannot be falsified at computable sizes:
@@ -48,7 +48,7 @@ Brief: .scratch/orca/liuaudit2-brief.md. Predecessor: ../LiuAudit/REPORT.md (aud
 ## 1. Correspondence table (open items)
 Verdict column: ✓ correct (checked); ✓n numerically confirmed; P prose, not refereed line by line.
 
-| # | Liu item (l.) | OpenAI 7/8 paper (oai l.) | Lean, Q(√−3) (file:line) | field-specific content | verdict |
+| # | Liu item (l.) | the cited source 7/8 paper (oai l.) | Lean, Q(√−3) (file:line) | field-specific content | verdict |
 |---|---|---|---|---|---|
 | G3.1 | Prop 10.2, canonical inverse family bound (3940) | Lemma 17.2, canonical marked estimate (9296) | Descent/CanonicalRankExistence.lean:34 `canonical_marked_energy_exists`; Descent/CanonicalRankExistenceInduction.lean:25, 45 | allowed generators; unit classes; norm-sheet kernels (§2 rows 1–2) | P |
 | G3.2 | Lemma 10.6, closure of inverse families (4977–5061) | §17.5, canonical reduction and its induction (9783–11601) | Inversion/InitialEnergyCallerFamily.lean:57 `normalized_child_uniform` (child = unit·primary generator, frequency h ↦ u^5h, u ∈ μ6), :87 `fresh_initial_split_fixed_family` | unit twist ξ̄_ε replaces h ↦ u^5h (3708–3723); coefficient identity (5007–5011) | ✓n coefficients; ✓n closure inequalities from the stated allowances (T11); P allowances (14η row, l.4746; ν(Ω) ≪ Z^{11η/2+ε}, l.5022–5027) |
@@ -67,7 +67,7 @@ Verdict column: ✓ correct (checked); ✓n numerically confirmed; P prose, not 
 | G5.1 | Lemma 13.9, detector Sobolev (9149–9313) | §8, detector (4201–4687) | Hecke/DetectorRowwise.lean:35 `rowwise_energy`; Hecke/DetectorFourier.lean:13 `uniform_fourier_moment`; Detector.lean:69 `simultaneous_saturation` | none (parameter box, O((log U)^2) dyads) | ✓ |
 | G5.2 | §13.4–13.5, count and assembly (9226–9743) | §9, sextic row count (4687); §19 (15095) | Hecke/DetectorRowCount.lean:27 `inverse_count`, :42 `plain_count` | detector over F (Lemma 13.7, 8925) | ✓n formulas (audit 1, ../Hexagon2); P derivation |
 
-The OpenAI paper cites no Lean names. Lean matches are by content: four read-only scouts proposed them, and all 18 declarations above were re-located by rg.
+The the cited source paper cites no Lean names. Lean matches are by content: four read-only review proposed them, and all 18 declarations above were re-located by rg.
 
 ## 2. What changes from Q(√−3) to F ⊇ μ12, and where Liu handles it
 | change | Q(√−3) device (Lean) | Liu over F (l.) | status |
@@ -89,19 +89,19 @@ Candidate gaps (changes the text does not handle explicitly): none found.
 
 ## 3. Tests (code/, logs/)
 Every run is single-threaded and under perl alarm; time and memory are from /usr/bin/time -l.
-- theta_chars_q12.py 3000: 29 s, 82 MB.
-- theta_chars_q12.py 600: 12 s, 29 MB (second run).
-- theta_chars_q12.py 1500 with seeds 1 and 2: 41 MB each. B_S is replaced by two other isotropic complements, f″_j + Σ_i s_ij e_i with s symmetric. T4–T8 pass again, and λ changes as it should.
-- mellin_q12.py: 61 s, 35 MB.
-- lemma133_exponents.py: 8 s, 61 MB.
-- m1_closure.py: 4 s, 59 MB.
-- theta_bias_q12.py 3e5: run twice, 631 s and 624 s, ≤ 241 MB maximum RSS (footprint 20 MB). Memory was watched with top during both runs. The data are saved to .scratch/liuaudit2/data/bias3e5.npz, which is not committed.
-- theta_bias_analysis.py and theta_bias_twists.py: < 1 s, 43 MB.
+- theta_chars_q12.py 3000: 29 s, .
+- theta_chars_q12.py 600: 12 s,  (second run).
+- theta_chars_q12.py 1500 with seeds 1 and 2:  each. B_S is replaced by two other isotropic complements, f″_j + Σ_i s_ij e_i with s symmetric. T4–T8 pass again, and λ changes as it should.
+- mellin_q12.py: 61 s, .
+- lemma133_exponents.py: 8 s, .
+- m1_closure.py: 4 s, .
+- theta_bias_q12.py 3e5: run twice, 631 s and 624 s, ≤ [measurement omitted] maximum RSS (footprint ). Memory was watched with top during both runs. The data are saved to [local file], which is not committed.
+- theta_bias_analysis.py and theta_bias_twists.py: < 1 s, .
 - Follow-up runs:
   - fix_pairs.py: 2 s;
-  - theta_smooth_q12.py and theta_smooth_fits.py: 1–3 s, ≤ 47 MB;
+  - theta_smooth_q12.py and theta_smooth_fits.py: 1–3 s, ≤ [measurement omitted];
   - theta_bias_q12c.py at 3·10^4: 13 s; the C and numpy Gauss sums agree to 7.6e−15;
-  - theta_bias_q12c.py at 10^6: stopped at the time limit after 63% of the C Gauss sums. Python ≤ 93 MB, C ≤ 82 MB.
+  - theta_bias_q12c.py at 10^6: stopped at the time limit after 63% of the C Gauss sums. Python ≤ [measurement omitted], C ≤ [measurement omitted].
 
 Local square and cube classes at S are computed mod 8 (= p2^6) and mod 9 (= p3^4). This is valid because 1+p2^5 ⊂ F_{p2}^{×2}, since v_{p2}(4) = 4, and 1+p3^4 ⊂ F_{p3}^{×3}, since 3e/2 = 3 < 4. The dimensions found (5, 1, 1, 5) match the theory. H_S is computed on classes from tame symbols by Hilbert reciprocity.
 
@@ -143,7 +143,7 @@ The per-row raw-volume bounds and the theta mean squares (Lemma 13.3) were not r
   - §10.1 kernel bound: correct (re-derived).
   - Closure inequalities (l.4918–4924 = 4985–4988): they follow exactly from the two identities (l.4903–4908) and the stated allowances (T11). M′ ≤ M−2(V+ℓ)+32η follows from M̂ ≤ M−2(V+ℓ̂)+3η, with ĵ ≤ 2ℓ̂+η, plus 14η + 2η.
   - Gap: the allowances themselves, the projection mass ν(Ω) ≪ Z^{11η/2+ε_1} (l.5022–5027) and the weighted integrals (App. C.2, l.12566) are asserted, not displayed.
-    - Fixable: they are exponent bookkeeping on the same scheme as OpenAI §17.5.
+    - Fixable: they are exponent bookkeeping on the same scheme as external §17.5.
     - The Lean argument for that scheme transfers once the unit twists are absorbed. Over Q(√−3) it is `normalized_child_uniform`; over F the twist is (l.3708–3723).
     - Not refereed here.
 - **G1, M2.**
@@ -197,7 +197,7 @@ The per-row raw-volume bounds and the theta mean squares (Lemma 13.3) were not r
   - §13.4–13.5: the formulas are confirmed (audit 1; ../Hexagon2). The prose derivation was not re-refereed.
 - **No step is an error.**
 
-## 5. Literature (12 Nov 2026; read-only scout plus own fetches)
+## 5. Literature (12 Nov 2026; read-only review plus own fetches)
 - **Versions.**
   - arXiv 2610.26835: v1 19 Oct, v2 29 Oct; no v3.
   - Hexagon 2611.00082: v1 4 Nov only; v2 returns 404.

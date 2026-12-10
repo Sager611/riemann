@@ -1,5 +1,5 @@
-# t1_audit.py -- explore5 T-A: which Fourier-quasicrystal hypotheses fail for the zeta zero measure, and by how much
-# run: OMP_NUM_THREADS=1 uv run --no-project --with numpy python3 t1_audit.py
+# t1_audit.py -- analysis T-A: which Fourier-quasicrystal hypotheses fail for the zeta zero measure, and by how much
+# run:  uv run --no-project --with numpy python3 t1_audit.py
 import numpy as np, math, sys
 XMAX = 17.0                      # spectral side: n <= e^17 ~ 2.4e7
 N = int(math.exp(XMAX)) + 1

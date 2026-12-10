@@ -1,15 +1,15 @@
-# explore30 qmc1: Weil's zero sum as a quadrature with nodes at the zero ordinates (node N1).
+# analysis qmc1: Weil's zero sum as a quadrature with nodes at the zero ordinates (node N1).
 # W(f) = sum_rho K(gamma_rho, delta_rho),  K(t, d) = int g(y) cosh(d y) e^{ity} dy,  g = f * f^*,  rho = 1/2 + d + i gamma.
 # One zero of an off-line pair (rho, 1 - conj rho) contributes h_d(t) = Re[F(t - id) conj F(t + id)] = K(t, d).
 # (1) exactness int h_d = 2 pi ||f||^2 for every d; (2) Poisson: regular off-line lattices with step < pi/a are invisible;
 # (3) adversary above T: pairs only in the negative phases of a two-bump f, gaps elsewhere, |S| bounded -> W < 0;
-# (4) threshold scan in the half-width a.  Memory: everything chunked; self-abort above 250 MB RSS.
+# (4) threshold scan in the half-width a.  Memory: everything chunked; self-abort above  RSS.
 # usage: uv run --no-project --with numpy python3 qmc1_adversary.py [small|full]
 import numpy as np, math, sys, time, resource
 t0 = time.time()
 CAP = 250e6
 def memcheck(tag=''):
-    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss          # bytes on macOS
+    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss          # bytes on
     if rss > CAP:
         print(f'ABORT memory {rss/1e6:.0f} MB at {tag}', flush=True); sys.exit(3)
     return rss
@@ -20,7 +20,7 @@ WP = wq * (1 - sq**2)**M
 NORM_PHI2 = float(np.sum(wq * (1 - sq**2)**(2 * M)))
 CH = 2048
 
-def Phi(om):                            # int_{-1}^{1} phi(s) e^{i om s} ds, complex om; chunked (~5 MB per chunk)
+def Phi(om):                            # int_{-1}^{1} phi(s) e^{i om s} ds, complex om; chunked (~[measurement omitted] per chunk)
     om = np.asarray(om, dtype=complex).ravel()
     out = np.empty(om.shape, dtype=complex)
     for i in range(0, len(om), CH):

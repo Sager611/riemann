@@ -1,5 +1,5 @@
-/- UNCOMPILED DRAFT (nblplean, 2026-11-12). Not checked by Lean: every compile of it exceeds the 290 MB
-   per-process cap (imports alone: Pow.Real 334 MB, LpSeminorm.Defs 343 MB, LSeries.RiemannZeta 342 MB).
+/- UNCOMPILED DRAFT (nblplean, 2026-11-12). Not checked by Lean: every compile of it exceeds the
+   per-process cap (imports alone: Pow.Real , LpSeminorm.Defs , LSeries.RiemannZeta ).
    See ../../LEAN.md. Do not import from checked files. -/
 import Riemann.Deep.NBLp.Lean.draft.Sec7
 

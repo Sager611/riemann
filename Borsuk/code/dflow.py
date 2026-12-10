@@ -5,6 +5,8 @@
 graph (pairs within TOL of the maximal angle) is K-coloured by tabu, then kissat.  A non-K-colourable core with
 K = n + 1 is a candidate Borsuk counterexample (exact realisation still to be certified).
 Usage: dflow.py n N delta SEED ITERS K [TOL]"""
+import os as _paths_os
+from shutil import which as _paths_which
 import numpy as np, sys, json, time, os, subprocess, tempfile
 from scipy.optimize import linprog
 from scipy.sparse import coo_matrix
@@ -80,7 +82,7 @@ if E:
     col, conf = colour_tabu(N, U, W, k=K, iters=200000, seed=seed)
     out['tabu_conf'] = int(conf)
     c4, conf4 = colour_tabu(N, U, W, k=K - 1, iters=100000, seed=seed); out['tabu_conf_Km1'] = int(conf4)
-    if os.environ.get('DFSAVE') and conf4 > 0: np.save('Borsuk/.scratch/dflow_hard_%d_%d_%s_%d.npy' % (n, N, delta, seed), X)
+    if os.environ.get('DFSAVE') and conf4 > 0: np.save((_paths_os.environ.get('RIEMANN_PATH_7C5DA9C16C', 'input-7c5da9c16c-%d-%d-%s-%d')) % (n, N, delta, seed), X)
     if conf > 0:
         fd, fn = tempfile.mkstemp(suffix='.cnf'); os.close(fd)
         with open(fn, 'w') as f:
@@ -88,7 +90,7 @@ if E:
             for v in range(N): f.write(' '.join(str(v * K + c + 1) for c in range(K)) + ' 0\n')
             for i, j in E:
                 for c in range(K): f.write('-%d -%d 0\n' % (i * K + c + 1, j * K + c + 1))
-        rc = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True).returncode
+        rc = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True).returncode
         os.remove(fn); out['kissat'] = {10: 'SAT', 20: 'UNSAT'}.get(rc, rc)
-        if rc == 20: np.save('Borsuk/.scratch/dflow_%d_%d_%s_%d.npy' % (n, N, delta, seed), X)
+        if rc == 20: np.save((_paths_os.environ.get('RIEMANN_PATH_787697A861', 'input-787697a861-%d-%d-%s-%d')) % (n, N, delta, seed), X)
 print(json.dumps(out), flush=True)

@@ -37,4 +37,4 @@ theta=0.7000  c=0.3400 | E1 nu=0.2750 LB=0.340046 | (a) nu=0.2750 LB=0.340046 | 
 theta=0.7143  c=0.3640 | E1 nu=0.2857 LB=0.363980 | (a) nu=0.2857 LB=0.363980 | (b) nu=0.4082 LB=0.363980
 theta=0.7500  c=0.4191 | E1 nu=0.3125 LB=0.419075 | (a) nu=0.3333 LB=0.419075 | (b) nu=0.4286 LB=0.419075
 route (b) helps LB exactly for theta < 0.66664 (4t/7 = nu*(t))
-memcap: peak 0 MB rc=0
+

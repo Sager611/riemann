@@ -11,6 +11,6 @@
 880316 0:16 xadv.py  
 880318 0:16 xadv.py  
 880320 0:15 xadv.py  
-880500 0:00 86400 bash Borsuk/agents/normal4/aws/ps1.sh
-880501 0:00 Borsuk/agents/normal4/aws/ps1.sh  
+880500 0:00 86400 bash [local file]
+880501 0:00 [local file]
  13:48:27 up 18:40,  0 users,  load average: 70.19, 64.21, 57.31

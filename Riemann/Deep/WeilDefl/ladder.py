@@ -1,4 +1,4 @@
-# ladder.py (weildefl): is explore17's Phi-ladder the deflated subspace of the certificate matrix T?  NOT part of the proof.
+# ladder.py (weildefl): is analysis's Phi-ladder the deflated subspace of the certificate matrix T?  NOT part of the proof.
 # Reads the dump of cert.py (WD_DUMP): Yt (m x k, orthonormal-ish basis of T's near-null invariant subspace) and the negative columns of B
 # (phi_j scaled by sqrt(deff - dl_j); e_k = cos(pi k x/L) scaled by sqrt(-w_k); even sector only here). For v_i = Phi^{(2i)}|_W the vector
 # y_i = B^T v_i is T's near-null vector if v_i were M's near-null function (c = B^T psi, DERIVATION.md sec. 1). Prints the cosines of the

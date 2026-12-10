@@ -1,6 +1,6 @@
 # nbaudit FULLPROOF: the N5 chain with source line numbers
 
-Sources (TeX in .scratch/nbaudit/tex, deleted after): BD = Báez-Duarte math/0202141; Bu = Burnol math/0103058; BCF = 1211.5191; K = 2611.03924 riemann.tex;
+Sources (TeX in [local file], deleted after): BD = Báez-Duarte math/0202141; Bu = Burnol math/0103058; BCF = 1211.5191; K = 2611.03924 riemann.tex;
 Z2 = Zenodo 21898513 manuscript/rh_nyman_beurling_paper.tex; NB = Riemann/Deep/NBRate (REPORT.md, code/s2_rig.py = s2).
 
 ## 1. Definition (holds)

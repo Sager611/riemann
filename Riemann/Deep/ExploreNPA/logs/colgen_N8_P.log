@@ -25,4 +25,4 @@ it= 22 val=1.242943 slack=0.00e+00 maxred=1.856e-07 ub~1.242943 cols=2608 t=361s
 it= 23 val=1.242943 slack=0.00e+00 maxred=9.915e-08 ub~1.242943 cols=2620 t=376s
 FINAL N=8 S=P val=1.242943 slack=0.0e+00 support=9
   P(config has a multiple point)=0.9461; mass by #doubles: d=0:0.0539, d=1:0.9205, d=2:0.0256, d=3:0.0000, d=4:0.0000
-memcap: peak 64 MB rc=0
+

@@ -12,4 +12,4 @@ mode=dls theta=0.8889 nu=0.44445  min(2t-1,t/2)=0.44445  E1=0.41668  e1rate nu_K
 mode=dls theta=0.9000 nu=0.45000  min(2t-1,t/2)=0.45000  E1=0.42500  e1rate nu_K=0.45714  ceilaudit route(a) (2/7)(3t-1)=0.48571  worst@nu+0.002: (0.001998855590820303, (0.452, 0.452, 0.104))
 mode=dls theta=0.9500 nu=0.47500  min(2t-1,t/2)=0.47500  E1=0.46250  e1rate nu_K=0.50000  ceilaudit route(a) (2/7)(3t-1)=0.52857  worst@nu+0.002: (0.001998474121093774, (0.477, 0.477, 0.054))
 mode=dls theta=1.0000 nu=0.50000  min(2t-1,t/2)=0.50000  E1=0.50000  e1rate nu_K=0.50000  ceilaudit route(a) (2/7)(3t-1)=0.57143  worst@nu+0.002: (0.0019980926513671893, (0.502, 0.502, 0.004))
-memcap: peak 0 MB rc=0
+

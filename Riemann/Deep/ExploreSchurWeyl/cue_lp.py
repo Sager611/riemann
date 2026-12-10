@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite-N CUE analogue of the simple-zero LP (explore50).
+"""Finite-N CUE analogue of the simple-zero LP (analysis).
 Random N-multisets on Z_M (points z = w^x, w = e^{2 pi i/M}), rotation/reflection-invariant law.
 Constraints: Haar (Diaconis-Shahshahani) moments E p_lam conj(p_mu) = delta z_lam for chosen (lam, mu), |lam| = |mu| <= N.
 Objectives: max E[sum_rho m_rho^2]/N ; min E[#simple]/N ; min E[#distinct]/N.

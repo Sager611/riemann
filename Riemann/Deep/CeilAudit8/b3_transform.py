@@ -1,4 +1,4 @@
-# ceilaudit8 B3 (explore39): does another ground-state transform psi escape the Poincare margin?  Identity C (explore39):
+# ceilaudit8 B3 (analysis): does another ground-state transform psi escape the Poincare margin?  Identity C (analysis):
 # Q(f) - int V f^2 = E_psi(g) - R Var_nu(g), V = Q psi/psi, g = f/psi, R = 2<C,psi>^2.  Certificate: V >= 0 pointwise and P >= R.
 # Lemma (here): if V >= 0 then for every f not prop. to psi, P - R <= Q(f)/W_psi(f), W_psi(f) = Var_nu(f/psi); so
 # P - R <= min(lam0/W_psi(psi0), lam1/W_psi(phi1)): the margin is capped by Q's own eigenvalues for every psi.

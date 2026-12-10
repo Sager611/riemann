@@ -1,4 +1,4 @@
-# Lemma SNAP — near a face of the contact simplex, K reduces to a 3-/4-contact set (agent low5)
+# Lemma SNAP — near a face of the contact simplex, K reduces to a 3-/4-contact set (agent a research track)
 
 Status: PROVED (elementary). Reviewer 2026-12-02 ≈11:10 UTC: "no gap in Steps 1–5, the geometric corollary, or the compactness
 argument"; GAPS in presentation only (uniform cutoffs, a ratio, the word "splits") — fixed below.
@@ -62,8 +62,8 @@ Numbers (snapnum.py, snapnum2.py; tables below for r ∈ [0.3, 3/8] unless state
 - Same argument for four contacts (tetrahedron T ⊂ aff T ∋ o, d = dist(o, relbd T) ≤ R/3): Open4 reduces to 3-contact margins,
   completely if 3-contact sets have t ≤ 1 − ε*(r, R/3) (0.865 at r = 0.3, 0.860 at 1/3, 0.854 at 0.369; ρ ≥ 8r/9).
 
-## Degeneration test (orchestrator review 12:18): the complete reduction is UNREACHABLE — SNAP is a partial reduction
-- cex4 CERTIFIED (agents/cex4/out/tstar_r333_cert.json: 46-point admissible crux set, far graph at T = 0.9027929… not
+## Degeneration test: the complete reduction is UNREACHABLE — SNAP is a partial reduction
+- a research track CERTIFIED (agents/cex4/out/tstar_r333_cert.json: 46-point admissible crux set, far graph at T = 0.9027929… not
   5-colourable, kissat + drat-trim) a 3-contact set J with r_J = 1/3 and t(J) ≥ 0.902793. 𝒯 is non-increasing in ρ, so
   𝒯(ρ) ≥ 0.902793 for every ρ ≤ 1/3. The complete reduction needs 𝒯(15r/16) ≤ 1 − ε*(r, √r/4) = 0.8993 (r = 0.3), 0.8951 (1/3),
   0.8924 (0.3556); since 15r/16 ≤ 1/3 for r ≤ 0.3556, it FAILS on [0.3, 0.3556] (and above 0.3556 it would need unknown

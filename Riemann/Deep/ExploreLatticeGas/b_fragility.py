@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""b_fragility.py -- explore15, transfer A (N6): why no contraction/local-inequality proof can work.
+"""b_fragility.py -- analysis, transfer A (N6): why no contraction/local-inequality proof can work.
 
 (1) Fragility.  For J = J^{d,0} of Xi (positive coefficients a_j, zeros r_1 > ... > r_d < 0) let
       eps(d) = min over the local extrema x* between consecutive zeros of |J(x*)| / sum_j a_j |x*|^j.

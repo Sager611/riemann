@@ -1,5 +1,5 @@
 # indep.py: independent float (mpmath, 30 digits) recomputation of the isolated-zeros numbers. Not a certificate.
-# Run: cd Riemann/Deep/IsoAudit && OMP_NUM_THREADS=1 uv run --no-project --with mpmath python3 indep.py
+# Run: cd Riemann/Deep/IsoAudit &&  uv run --no-project --with mpmath python3 indep.py
 from indep_lib import *
 S2 = mp.sqrt(2)
 f0, Kr0, Ki0 = kern(S2)

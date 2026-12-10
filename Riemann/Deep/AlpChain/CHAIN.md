@@ -1,6 +1,6 @@
 # AlpChain: the core chain of Alpöge's claimed RH proof, re-derived on paper and checked numerically
 
-alpchain, 20 Nov 2026 (UTC). Archive root .scratch/alp/lean/src/ (READ-ONLY); notation file:line. Code: code/. Logs: logs/.
+alpchain, 20 Nov 2026 (UTC). Archive root [local file] (READ-ONLY); notation file:line. Code: code/. Logs: logs/.
 Tags: [classical] = literature statement, hypotheses compared; [new: derived here] = proved on paper below; [unchecked] = neither derived nor cited.
 Agree/Differ = my paper derivation vs the quoted Lean statement. On-cone = reached from riemannHypothesis (alpdep REPORT §1).
 
@@ -34,7 +34,7 @@ Paper proof (u = log y, g(u) = Gm F (e^u), W = [U, (1+δ)U], Φ(s) = ∫₀^∞ 
  (d) Contradiction. If some zero has Re ρ₀ > θ: either a real zero β > θ is the unique zero in a ball B(σ, r), σ−β < r ≤ σ−θ — then a_k(σ) ~ c_β(σ−β)^(−k−1) > 0 beats e^(ηU)(σ−θ)^(−k) for η < log((σ−θ)/(σ−β)) (k ≥ U); or B(σ, D) is zero-free (D ≤ σ−θ) and some zero has σ − Re ρ₁ < D — then a point z = σ+iγ has a unique nearest zero ρ at distance < D (landau_dichotomy, LandauDichotomy.lean:24-28; landau_nearest, LandauNearest.lean:36-39), |a_k(z)| ≍ |c_ρ||z−ρ|^(−k−1), while |a_k(σ)| = O((D−ε)^(−k)) by Cauchy on the zero-free ball: again a contradiction. The sign of c_β is where 'real zeros are caught': a real zero makes g large POSITIVE, so an UPPER bound suffices.
 Literature: Landau 1905 (one-sided bound on all of [y₀,∞) + Mellin positivity ⇒ real singularity at the abscissa) and Pringsheim's theorem are the classical core; localized one-sided oscillation is classical in kind (Kaczorowski–Pintz, Acta Math. Hungar. 1986/87; [unchecked]: statement not re-read). Window length: any fixed δ > 0 works, at the cost σ ≍ 1/δ² (rate I ≈ δ²/8); la = 3/2 (CharacterBoxes/EveryCharacter.lean plugWin) is δ = 1/2.
  Numbers (code/landau_tails_check.py, logs/landau_tails_check.log; exact incomplete Γ, 40 digits): with k = round(1.22(σ−2)U), log(T·σ^k) at U = 1…1000 is −6.2 … −32.9 for σ = 110 and −9.3 … −2058 for σ = 200 (bounded: the lemma holds), but grows to +1079 for σ = 60 (rate 0.0185 < log(60/58) = 0.034: fails). Chernoff threshold matches: rate 0.01852 vs log(110/108) = 0.01835.
-Contrapositive test (code/landau_window_toy.py, logs/landau_window_toy.log; y ≤ 4·10⁶, all integers, δ = 1/2, 43 windows Y = 2^(j/4) ∈ [16, 23170]; memcap peak 18 MB):
+Contrapositive test (code/landau_window_toy.py, logs/landau_window_toy.log; y ≤ 4·10⁶, all integers, δ = 1/2, 43 windows Y = 2^(j/4) ∈ [16, 23170]; resource wrapper peak [measurement omitted]):
  - Toy A_c: F = ζ(s)(1 + 4^(c−s)), an Euler product with zeros c + iπ(2k+1)/(2 log 2) (no real zero), G_F = ramp_F − y log y + (1+γ+κ)y with κ = −(−P'/P)(1) (the analogue of y·L'/L(1,χ)); κ = −0.5977 (c = 0.8), −0.6452 (c = 0.9). Leading pair ρ₀ = c ± 2.2662i, explicit-formula amplitude 2/|ρ₀(ρ₀−1)| = 0.3658 (0.3616); exact envelope max T/y^c = 0.4447 (0.4318).
  - θ = 0.6. Prediction: first violation at y* = (C/envelope)^(1/(c−θ)); observed (first violating integer y; first failing window Y; every later window fails?):
    | c | C | y* predicted (envelope / leading pair) | first violating y | first failing Y | all later fail |

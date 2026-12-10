@@ -62,7 +62,7 @@ int main(int argc,char**argv){
     int64_t bm=(int64_t)(b%q); double D=pow((double)q,1.5)*sqrt((double)K/(2*m0*m0*m0));
     Rec x={a,q, fr(-(double)((bm*inv((2*a)%q,q))%q)/q), fr(-(double)inv((4*a)%q,q)/q), (2.0/3)/D, eta/D, eta, D}; r[n++]=x; }
   qsort(r,n,sizeof(Rec),cmp3);
-  double c[8]; int64_t nk=0,bad=0; int64_t*keys=malloc(sizeof(int64_t)*5*KEYMAX); // conic keys, bounded (KEYMAX*40 bytes = 40 MB)
+  double c[8]; int64_t nk=0,bad=0; int64_t*keys=malloc(sizeof(int64_t)*5*KEYMAX); // conic keys, bounded (KEYMAX*40 bytes = )
   count(r,n,c,1,&keys,&nk,&bad);
   double c3=0,c23=0,c234=0,c1234=0,c34=0,c123=0; for(int m=0;m<8;m++){ c3+=c[m]; if(m&2)c23+=c[m]; if((m&6)==6)c234+=c[m]; if(m==7)c1234+=c[m]; if(m&4)c34+=c[m]; if((m&3)==3)c123+=c[m]; }
   // conic multiplicities among (x2,x3)-pairs

@@ -46,7 +46,7 @@ No other explicit bound for N ≥ 4 (NOVELTY.md). Our LinComb3 method gives noth
    mollified second moment is 1.13/log ξ against its exact 0.68–0.89/log U.
 
 ## Certificate
-cd Riemann/Deep/SelbergN4 && uv run --no-project --with python-flint --with mpmath --with numpy python3 selbergn4.py   (300 s, one thread, 95 MB; logs/cert.log, logs/result.json)
+cd Riemann/Deep/SelbergN4 && uv run --no-project --with python-flint --with mpmath --with numpy python3 selbergn4.py   (300 s, one thread, ; logs/cert.log, logs/result.json)
 Arb (python-flint 0.9.0, 128 bits). Part 1 reproduces Dousselin (asserted within 0.6% of every printed value; P1, P2 with rigorous tails over primes ≤ 10⁶). Part 2a–2c: ablation.
 Part 2d: special functions as Arb balls (series with tail bound for E, IE on [0,1]; erf closed form elsewhere; self-check against the defining double integral), sups over 128 X-boxes ×
 640 u-boxes, Φ on 200 t-cells, all floats rounded upward (×(1+10⁻¹²) products, ×(1+10⁻¹⁰) sums), κ_F = lower end of the ball; free parameters (θ, A) from a float search, only

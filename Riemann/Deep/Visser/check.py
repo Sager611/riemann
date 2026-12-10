@@ -1,4 +1,4 @@
-# Check of Visser, arXiv 2610.27830v1, Thm 2/3 (sec 3.2). Pure python, ~40 MB, <1 min.
+# Check of Visser, arXiv 2610.27830v1, Thm 2/3 (sec 3.2). Pure python, ~[measurement omitted], <1 min.
 import math, signal
 signal.alarm(300)
 N = 10**6

@@ -43,26 +43,26 @@ PARTIAL: float ceiling 3.30279 (r = 2); certified in Arb: no amplifier works for
 - **High modes:** integration by parts ((Iw)(0) = ⟨w,1⟩ = 0) gives ⟨w,Kw⟩ ≥ −C|w|². Over all runs C ≤ 0.221·δ_D and δ_W ≥ 0.35.
 - **Schur step:** Arb Cholesky of a 24×24 matrix.
 - **Covering of v:** M0 ⪰ 0, MS − 0.8M0 ⪰ 0, 1.6M0 − MS ⪰ 0 and 2-13 v-cells; 7-29 operator certificates per κ.
-- **Runs:** each κ takes 20-51 s and < 200 MB (peak per run in `logs/summary.txt`).
+- **Runs:** each κ takes 20-51 s and < [measurement omitted].
 
 | κ | float sup_v λ/κ² | certified (N = 24 Legendre modes of φ) |
 |---|---|---|
-| 3.2725 | 0.9996492 | yes: 29 operators (13 v-cells), D = 50, 289 bits, 130 MB, 26 s |
-| 3.273 | 0.9992138 | yes: 25 operators (11 v-cells), D = 50, 289 bits, 120 MB, 26 s |
-| 3.275 | 0.9974749 | yes: 23 operators (10 v-cells), D = 50, 289 bits, 129 MB, 25 s |
-| 3.28 | 0.9931487 | yes: 19 operators (8 v-cells), D = 50, 289 bits, 129 MB, 24 s |
-| 3.29 | 0.9845848 | yes: 19 operators (8 v-cells), D = 50, 289 bits, 129 MB, 25 s |
-| 3.30 | 0.9761375 | yes: 15 operators (6 v-cells), D = 50, 289 bits, 123 MB, 24 s |
-| 3.35 | 0.9355951 | yes: 15 operators (6 v-cells), D = 50, 292 bits, 129 MB, 24 s |
-| 3.40 | 0.8977374 | yes: 13 operators (5 v-cells), D = 50, 292 bits, 123 MB, 24 s |
-| 3.50 | 0.8293683 | yes: 11 operators (4 v-cells), D = 50, 292 bits, 133 MB, 25 s |
-| 3.60 | 0.7697185 | yes: 9 operators (3 v-cells), D = 50, 295 bits, 123 MB, 23 s |
-| 3.80 | 0.6720298 | yes: 9 operators (3 v-cells), D = 50, 297 bits, 115 MB, 20 s |
-| 4.00 | 0.5966355 | yes: 9 operators (3 v-cells), D = 52, 308 bits, 146 MB, 27 s |
-| 4.50 | 0.4655106 | yes: 9 operators (3 v-cells), D = 54, 322 bits, 154 MB, 29 s |
-| 5.00 | 0.3709250 | yes: 9 operators (3 v-cells), D = 55, 332 bits, 161 MB, 30 s |
-| 6.00 | 0.2334784 | yes: 7 operators (2 v-cells), D = 59, 358 bits, 152 MB, 37 s |
-| 8.00 | 0.1210863 | yes: 11 operators (4 v-cells; cell shrink 0.3), D = 67, 411 bits, 193 MB, 51 s |
+| 3.2725 | 0.9996492 | yes: 29 operators (13 v-cells), D = 50, 289 bits, , 26 s |
+| 3.273 | 0.9992138 | yes: 25 operators (11 v-cells), D = 50, 289 bits, , 26 s |
+| 3.275 | 0.9974749 | yes: 23 operators (10 v-cells), D = 50, 289 bits, , 25 s |
+| 3.28 | 0.9931487 | yes: 19 operators (8 v-cells), D = 50, 289 bits, , 24 s |
+| 3.29 | 0.9845848 | yes: 19 operators (8 v-cells), D = 50, 289 bits, , 25 s |
+| 3.30 | 0.9761375 | yes: 15 operators (6 v-cells), D = 50, 289 bits, , 24 s |
+| 3.35 | 0.9355951 | yes: 15 operators (6 v-cells), D = 50, 292 bits, , 24 s |
+| 3.40 | 0.8977374 | yes: 13 operators (5 v-cells), D = 50, 292 bits, , 24 s |
+| 3.50 | 0.8293683 | yes: 11 operators (4 v-cells), D = 50, 292 bits, , 25 s |
+| 3.60 | 0.7697185 | yes: 9 operators (3 v-cells), D = 50, 295 bits, , 23 s |
+| 3.80 | 0.6720298 | yes: 9 operators (3 v-cells), D = 50, 297 bits, , 20 s |
+| 4.00 | 0.5966355 | yes: 9 operators (3 v-cells), D = 52, 308 bits, , 27 s |
+| 4.50 | 0.4655106 | yes: 9 operators (3 v-cells), D = 54, 322 bits, , 29 s |
+| 5.00 | 0.3709250 | yes: 9 operators (3 v-cells), D = 55, 332 bits, , 30 s |
+| 6.00 | 0.2334784 | yes: 7 operators (2 v-cells), D = 59, 358 bits, , 37 s |
+| 8.00 | 0.1210863 | yes: 11 operators (4 v-cells; cell shrink 0.3), D = 67, 411 bits, , 51 s |
 
 ## (iii) Float ceiling (r = 1 unless stated)
 | deg P (ϑ = 1/4) | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 | L² closure |
@@ -89,11 +89,11 @@ PARTIAL: float ceiling 3.30279 (r = 2); certified in Arb: no amplifier works for
 ## (iv) RH version
 Under RH, BM's criterion gives λ > κ with the same pencil and constants, so the same ceiling applies (3.27-3.30). The RH
 record 3.63846723 (Durkan–Pearce–Crump 2610.28527) uses a different method: symmetric reduced-fraction coefficients,
-a weighted zero-count mean and finite quadratic forms (scout check of their TeX, l.76, l.144, l.792, l.941-968).
+a weighted zero-count mean and finite quadratic forms.
 It is not this pencil, so it was not analysed (brief).
 
 ## Novelty
-- `python3 .scratch/lst.py 'large gap|gaps between (consecutive )?zeros|Wirtinger|zero spacing|consecutive zeros' --zenodo '"large gaps" zeta'`
+- `python3 [local file] 'large gap|gaps between (consecutive )?zeros|Wirtinger|zero spacing|consecutive zeros' --zenodo '"large gaps" zeta'`
   (Oct-Nov 2026, 7 math categories, Zenodo) finds no work on the limits of BM's method. The hits are 2611.14486 (small
   gaps), 2610.22927, 2610.26038 and 2610.31744 (other gap questions), 2610.28527 (DPC), plus unrelated Zenodo records.
 - No ceiling is stated in BM 1410.3635 (l.70 states 3.18; l.237 says only that general amplifiers improve earlier work),
@@ -111,7 +111,7 @@ It is not this pencil, so it was not analysed (brief).
 - **No corner mode.** The r = 2 closure ceiling is 3.3027883 for N = 8, 20, 40 and 60 φ-modes.
 - **r = 2 landscape.** sup_v λ/κ² falls monotonically: 0.99412 (3.31), 0.96257 (3.35), 0.92550 (3.4), 0.80012 (3.6),
   0.62848 (4), 0.39567 (5), 0.25713 (6), 0.13769 (8).
-- **r = 1 at κ = 10.** The Arb-exact matrices give 0.07634 (cap-limited: κ = 14 hit 252 MB and was stopped).
+- **r = 1 at κ = 10.** The Arb-exact matrices give 0.07634 (cap-limited: κ = 14 hit  and was stopped).
 - **r = 5.** κ*_5 = 3.07110, continuing the fall after r = 2.
 
 ## Review

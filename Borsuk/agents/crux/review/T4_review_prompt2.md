@@ -1,9 +1,9 @@
-You are a fresh referee (second round). Decide whether the following theorem and its computer-assisted proof are correct and complete. A first referee found two gaps, now addressed: (1) nonfinite values (NaN) could falsely pass -> the certifier is now fail-closed (all sign checks are written as !(x >= 0) / !(x <= 0), every bound and corner value must be finite, a patch is accepted only if its best bound is finite and < -1e-12); (2) the decimal C = -0.22 was not exactly representable -> now C = -7/32 and D = 1653/16384 (exact binary64), with D >= 12/119 = d4(0.369) checked in exact rationals. Report: VERDICT (NO GAPS / GAPS), then a numbered list of remaining gaps (where, why it breaks the proof, fix). Be concise. Do not run anything; you may read /Users/adriansager/playground/riemann/Borsuk/agents/crux/t4vert.c for context; key excerpts below.
+You are a fresh referee (second round). Decide whether the following theorem and its computer-assisted proof are correct and complete. A first referee found two gaps, now addressed: (1) nonfinite values (NaN) could falsely pass -> the certifier is now fail-closed (all sign checks are written as !(x >= 0) / !(x <= 0), every bound and corner value must be finite, a patch is accepted only if its best bound is finite and < -1e-12); (2) the decimal C = -0.22 was not exactly representable -> now C = -7/32 and D = 1653/16384 (exact binary64), with D >= 12/119 = d4(0.369) checked in exact rationals. Report: VERDICT (NO GAPS / GAPS), then a numbered list of remaining gaps (where, why it breaks the proof, fix). Be concise. Do not run anything; you may read Borsuk/agents/crux/t4vert.c for context; key excerpts below.
 
 === NOTE ===
 # Theorem T4: four contacts, r ≥ 0.369 — the cap rule splits K into five parts (agent crux)
 
-Status: CERTIFIED (interval-arithmetic certificate, t4vert.c), proof below; reviewer verdict: see STATUS.md.
+Status: CERTIFIED (interval-arithmetic certificate, t4vert.c), proof below; reviewer verdict: see [local file].
 
 ## Statement
 Let K ⊂ ℝ⁴ be compact, diam K = 1, with smallest enclosing ball B(o, R), r = R² ≥ r₀ = 0.369. Suppose K contains four
@@ -86,7 +86,7 @@ Result: r₀ = 0.369, D = 1653/16384, C = −7/32: ALL OK, 23,440 patches (both 
 
 ## Reproduce
 `clang -O2 -o t4vert Borsuk/agents/crux/t4vert.c -lm; echo '0.369 0.10089111328125 -0.21875 0.5 0.00390625 2000000 0' | ./t4vert`
-(input: r₀ D C ZT minσ maxpatch verbose) → last line "ALL OK  total patches 23440" (≈ 3 min, single thread, < 10 MB).
+(input: r₀ D C ZT minσ maxpatch verbose) → last line "ALL OK  total patches 23440" (≈ 3 min, single thread, < [measurement omitted]).
 Outputs: Borsuk/agents/crux/cert/t4_0.369.out, t4_0.370.out, t4_0.372.out.
 
 

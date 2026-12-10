@@ -3,7 +3,7 @@ and discharge O5: Settle4.P7Cell (r0) with no hypotheses, plugged into Settle4.b
 Usage: uv run --no-project python Borsuk/agents/lean5/assemble_settle.py [OBLIGATIONS P7CELL OUT R0]
 Defaults: Borsuk/agents/lean4/Borsuk4Obligations.lean, Borsuk/agents/lean4/p7lean/P7Cell_1957.lean,
           Borsuk/agents/lean5/Borsuk4_P7.lean, 1957/5000.
-Then: bash .scratch/lean4/leanrun.sh -- lake env lean OUT   (repo root)."""
+Then: bash [local file] -- lake env lean OUT   (repo root)."""
 import pathlib
 import sys
 

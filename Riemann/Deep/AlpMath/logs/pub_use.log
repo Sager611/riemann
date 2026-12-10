@@ -50,4 +50,4 @@ NewformRep files: 6 proved-at: [] assumed-at: 1 ['Development/AutomorphicArithme
 RepNewform files: 23 proved-at: ['Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/KatoQuadraticCharacters/NewformTwistNorms/NewformOfAdmissibleTwist.lean:159', 'Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/KatoQuadraticCharacters/NewformTwistNorms/NewformOfAdmissibleTwist.lean:178'] assumed-at: 1 ['Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/KatoQuadraticCharacters/NewformTwistNorms/NewformOfAdmissibleTwist.lean:99']
 IsGalRepOfR files: 7 proved-at: [] assumed-at: 2 ['Development/AutomorphicArithmetic/AutomorphicVarieties/AutomorphicForms/TemperedLocalComponents/RealExistenceFromPublished.lean:19']
 IsBC files: 167 proved-at: ['Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsCuspParamGoodRowStatement.lean:14', 'Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/TrivialPartInBaseChangeStatement.lean:14'] assumed-at: 102 ['Development/AbelianVarietyTheory/Counterexamples/LevelGroupExamples/SectionBaseChangeOfBasis.lean:209']
-memcap: peak 0 MB rc=0
+

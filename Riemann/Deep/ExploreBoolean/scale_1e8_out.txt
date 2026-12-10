@@ -12,7 +12,7 @@ sys=0 X=100000000 n=5761455 q[0..3]=2.0000 3.0000 5.0000 7.0000 nodes=60792694
   decade 1e7: max|M|=3287 max|M|/sqrt(x)=0.454
   decade 1e8: max|M|=1928 max|M|/sqrt(x)=0.193
        11.06 real        10.58 user         0.17 sys
-           123322368  maximum resident set size
+
 
 $ ./scale 1 1e8 1 0 0 0 0 0 curve_1.txt
 sys=1 X=100000000 n=5761455 q[0..3]=3.0000 4.0000 6.0000 8.0000 nodes=47168388
@@ -28,7 +28,7 @@ sys=1 X=100000000 n=5761455 q[0..3]=3.0000 4.0000 6.0000 8.0000 nodes=47168388
   decade 1e7: max|M|=881 max|M|/sqrt(x)=0.122
   decade 1e8: max|M|=846 max|M|/sqrt(x)=0.085
         8.87 real         8.49 user         0.13 sys
-           123322368  maximum resident set size
+
 
 $ ./scale 2 1e8 1 0 0 0 0 0 curve_2.txt
 sys=2 X=100000000 n=5762206 q[0..3]=2.0000 3.0000 5.0000 7.0000 nodes=62380495
@@ -44,7 +44,7 @@ sys=2 X=100000000 n=5762206 q[0..3]=2.0000 3.0000 5.0000 7.0000 nodes=62380495
   decade 1e7: max|M|=462 max|M|/sqrt(x)=0.076
   decade 1e8: max|M|=223 max|M|/sqrt(x)=0.022
        12.98 real        12.51 user         0.18 sys
-           123322368  maximum resident set size
+
 
 $ ./scale 3 1e8 1 0 0 0 0 0 curve_3.txt
 sys=3 X=100000000 n=5761947 q[0..3]=3.0333 3.6765 6.0306 6.3702 nodes=52539286
@@ -60,7 +60,7 @@ sys=3 X=100000000 n=5761947 q[0..3]=3.0333 3.6765 6.0306 6.3702 nodes=52539286
   decade 1e7: max|M|=8555 max|M|/sqrt(x)=1.765
   decade 1e8: max|M|=682 max|M|/sqrt(x)=0.068
        14.81 real        14.31 user         0.18 sys
-           123322368  maximum resident set size
+
 
 $ ./scale 4 1e8 1 0.5 0 0 0 0 curve_4.txt
 sys=4 X=100000000 n=5977087 q[0..3]=1.5017 4.3897 4.4418 5.9651 nodes=76323807
@@ -76,7 +76,7 @@ sys=4 X=100000000 n=5977087 q[0..3]=1.5017 4.3897 4.4418 5.9651 nodes=76323807
   decade 1e7: max|M|=11742 max|M|/sqrt(x)=1.341
   decade 1e8: max|M|=6635 max|M|/sqrt(x)=0.663
        16.08 real        15.62 user         0.17 sys
-           131809280  maximum resident set size
+
 
 $ ./scale 5 1e8 1 0.25 0 0 0 0 curve_5.txt
 sys=5 X=100000000 n=7292542 q[0..3]=1.5576 2.3364 3.8940 5.4516 nodes=133574625
@@ -92,7 +92,7 @@ sys=5 X=100000000 n=7292542 q[0..3]=1.5576 2.3364 3.8940 5.4516 nodes=133574625
   decade 1e7: max|M|=36352 max|M|/sqrt(x)=3.640
   decade 1e8: max|M|=36003 max|M|/sqrt(x)=3.600
        24.31 real        23.47 user         0.25 sys
-           155795456  maximum resident set size
+
 
 $ ./scale 6 1e8 1 0.8 10 0 0 0 curve_6.txt
 sys=6 X=100000000 n=5738311 q[0..3]=2.0000 3.0000 5.0000 7.0000 nodes=58932219
@@ -108,5 +108,5 @@ sys=6 X=100000000 n=5738311 q[0..3]=2.0000 3.0000 5.0000 7.0000 nodes=58932219
   decade 1e7: max|M|=49161 max|M|/sqrt(x)=5.043
   decade 1e8: max|M|=43967 max|M|/sqrt(x)=4.397
        15.87 real        15.24 user         0.19 sys
-           122830848  maximum resident set size
+
 

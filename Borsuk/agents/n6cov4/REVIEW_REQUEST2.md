@@ -48,4 +48,4 @@ Thus an anchor-free sufficient test on any input is: there is an axis \(n\) whos
 
 **Remaining lemma:** for arbitrary \(X\), select a frame and positive enlargement with no contradictory alternating paths on the remaining actual lists, even when no removable circle or axial transversal exists. The proofs exclude this circle/lens fusion route, not other longer paths or any frame-free obstruction. No unrestricted endpoint or Lean claim.
 
-**Replay:** `export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1`; from repo root run `bash .scratch/memcap.sh 290 15 uv run --no-project --with numpy python -O Borsuk/agents/n6cov4/lens.py`. Append `--mutate` to zero the lender's tangential shift (retaining the circle and unit lens condition), requiring exit 1 at `no strict actual lender: 1/1`.
+**Replay:** `export      PYTHONDONTWRITEBYTECODE=1`; from repo root run `python -O Borsuk/agents/n6cov4/lens.py`. Append `--mutate` to zero the lender's tangential shift (retaining the circle and unit lens condition), requiring exit 1 at `no strict actual lender: 1/1`.

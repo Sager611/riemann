@@ -1,6 +1,7 @@
 # Full-precision (50 digits) region coefficients of 2602.05614 via Explicit611/sanity_authors.py's re-derivation of the paper's
 # formulas (M1-M7, TeX l. 590-945), then the max over a log-grid of [t0, t1] of the ratio bound/(t^{1/6} log t): <= 0.611 ?
-src = open('/Users/adriansager/playground/riemann/Riemann/Deep/Explicit611/sanity_authors.py').read()
+from pathlib import Path as _paths_Path
+src = open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/Explicit611/sanity_authors.py')).read()
 exec(src.split('print("region')[0])
 for (t0, t1, c, phi, paper) in regions:
     co = corput1(t0, t1, c, phi)

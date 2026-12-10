@@ -1,2 +1,2 @@
 {"leaves": 5565, "1_dmax_ok": true, "2_volume_ok": true, "2_disjoint_ok": true, "2_tiling_ok": true, "3_fund": 366, "3_fund_ok": true, "4_r": 3852, "4_r_ok": true, "5_cert": 1347, "other_kinds": [], "sec": 39.5, "EXACT_PARTS": "PASSED"}
-memcap: peak 45 MB, rc 0, 40 s
+

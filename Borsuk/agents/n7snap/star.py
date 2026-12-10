@@ -5,6 +5,8 @@ sum-zero hyperplane of R^7. The first antipodal pair forms p1,p2.
 The apex p0 joins the entire graph, so 8-colourability is exactly
 7-colourability of the spherical far graph.
 """
+import os as _paths_os
+from shutil import which as _paths_which
 
 from collections.abc import Iterable
 from itertools import combinations, product
@@ -15,8 +17,8 @@ from sys import argv
 from tempfile import TemporaryDirectory
 
 Vec = tuple[int, ...]
-KISSAT = Path("Borsuk/.scratch/tools/kissat/build/kissat")
-DRAT_TRIM = Path("Borsuk/.scratch/tools/drat-trim/drat-trim")
+KISSAT = Path((_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')))
+DRAT_TRIM = Path((_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim')))
 
 
 def dot(v: Vec, w: Vec) -> int:

@@ -24,7 +24,7 @@
 199 9 1.16e-30
 A7 ClassMean rerun: PASS 24 primes p = 3 mod 4, p < 200, dps 100, s-1 = 1e-30, max |err| 4.53e-30
        39.99 real        33.51 user         0.85 sys
-            57376768  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -40,5 +40,5 @@ A7 ClassMean rerun: PASS 24 primes p = 3 mod 4, p < 200, dps 100, s-1 = 1e-30, m
                78008  involuntary context switches
            413822088  instructions retired
            178165413  cycles elapsed
-            15172088  peak memory footprint
-memcap: peak 45 MB rc=0
+
+

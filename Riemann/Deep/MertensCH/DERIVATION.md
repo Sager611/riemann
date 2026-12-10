@@ -77,5 +77,5 @@ The ranges are contiguous, x₀ = X₀ and x_K = X₁, and X₁ = X₀ when ther
 - Harnack disc of Lemma H1: centre σ₀′ + it, radius σ₀′ − 1/2 = 0.52, used only for T₁ ≤ t ≤ T′, so the disc lies in 1/2 < Re s, |Im s| < T′ + 0.52 < T_PT.
 - Monotonicity in Lemma H4: each factor is evaluated at its worst endpoint; τ₁ uses x_{k+1}; D uses x_{k+1} when σ_H > θ (happens for θ < 0.93).
 - Rounding: c is the Arb upper bound of the maximum of all pieces, rounded up to 3 digits and re-compared in Arb (cert_ch.py, certify()).
-- Reviewer pass (reviewer subagent, 2026-11-11, on §0–§5 and certify()): FLAWED for two missing hypotheses only, θ < 1 in Lemmas H4–H5 and "no gap when there are no ranges"; both are now stated and asserted. H0, H1, H3 and the implementation of H4–H5 (endpoints, factor 1/π, G and its bound, rounding) were confirmed.
+- Reviewer pass (reviewer review, 2026-11-11, on §0–§5 and certify()): FLAWED for two missing hypotheses only, θ < 1 in Lemmas H4–H5 and "no gap when there are no ranges"; both are now stated and asserted. H0, H1, H3 and the implementation of H4–H5 (endpoints, factor 1/π, G and its bound, rounding) were confirmed.
 - Not re-derived here: M78 Lemmas A1–A4, B1–B2 (reviewed in M78) and the (C1) bisection checks of the LP certificates (Mertens78/verify.log); the black boxes (I4), (I5).

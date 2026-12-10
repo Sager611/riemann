@@ -1,25 +1,25 @@
 Traceback (most recent call last):
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
+  File "Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
+  File "Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
     st, n, X = cegar(thr)
     st, n, X = cegar(thr)
                ^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
+  File "Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
                ^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
+  File "Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
     st, col = colour(len(X), U, V, max(60, TL - (time.time() - t0)))
     st, col = colour(len(X), U, V, max(60, TL - (time.time() - t0)))
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 52, in colour
+  File "Borsuk/agents/crux/crux_beta2.py", line 52, in colour
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 52, in colour
+  File "Borsuk/agents/crux/crux_beta2.py", line 52, in colour
     for c in range(5): s.add_clause([-var(a, c), -var(b, c)])
     for c in range(5): s.add_clause([-var(a, c), -var(b, c)])
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/venv/lib/python3.12/site-packages/pysat/solvers.py", line 2543, in add_clause
+  File "[local path]", line 2543, in add_clause
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/venv/lib/python3.12/site-packages/pysat/solvers.py", line 2543, in add_clause
+  File "[local path]", line 2543, in add_clause
     res = pysolvers.cadical153_add_cl(self.cadical, clause)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     res = pysolvers.cadical153_add_cl(self.cadical, clause)
@@ -27,100 +27,100 @@ TypeError: integer expected
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: integer expected
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
+  File "Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
     st, n, X = cegar(thr)
                ^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
+  File "Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
     st, col = colour(len(X), U, V, max(60, TL - (time.time() - t0)))
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 52, in colour
+  File "Borsuk/agents/crux/crux_beta2.py", line 52, in colour
     for c in range(5): s.add_clause([-var(a, c), -var(b, c)])
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/venv/lib/python3.12/site-packages/pysat/solvers.py", line 2543, in add_clause
+  File "[local path]", line 2543, in add_clause
     res = pysolvers.cadical153_add_cl(self.cadical, clause)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: integer expected
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
+  File "Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
     st, n, X = cegar(thr)
                ^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
+  File "Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
     st, col = colour(len(X), U, V, max(60, TL - (time.time() - t0)))
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 52, in colour
+  File "Borsuk/agents/crux/crux_beta2.py", line 52, in colour
     for c in range(5): s.add_clause([-var(a, c), -var(b, c)])
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/venv/lib/python3.12/site-packages/pysat/solvers.py", line 2543, in add_clause
+  File "[local path]", line 2543, in add_clause
     res = pysolvers.cadical153_add_cl(self.cadical, clause)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: integer expected
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
+  File "Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
     st, n, X = cegar(thr)
                ^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
+  File "Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
     st, col = colour(len(X), U, V, max(60, TL - (time.time() - t0)))
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 52, in colour
+  File "Borsuk/agents/crux/crux_beta2.py", line 52, in colour
     for c in range(5): s.add_clause([-var(a, c), -var(b, c)])
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/venv/lib/python3.12/site-packages/pysat/solvers.py", line 2543, in add_clause
+  File "[local path]", line 2543, in add_clause
     res = pysolvers.cadical153_add_cl(self.cadical, clause)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: integer expected
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
+  File "Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
     st, n, X = cegar(thr)
                ^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
+  File "Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
     st, col = colour(len(X), U, V, max(60, TL - (time.time() - t0)))
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 52, in colour
+  File "Borsuk/agents/crux/crux_beta2.py", line 52, in colour
     for c in range(5): s.add_clause([-var(a, c), -var(b, c)])
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/venv/lib/python3.12/site-packages/pysat/solvers.py", line 2543, in add_clause
+  File "[local path]", line 2543, in add_clause
     res = pysolvers.cadical153_add_cl(self.cadical, clause)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: integer expected
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
+  File "Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
     st, n, X = cegar(thr)
                ^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
+  File "Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
     st, col = colour(len(X), U, V, max(60, TL - (time.time() - t0)))
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 52, in colour
+  File "Borsuk/agents/crux/crux_beta2.py", line 52, in colour
     for c in range(5): s.add_clause([-var(a, c), -var(b, c)])
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/venv/lib/python3.12/site-packages/pysat/solvers.py", line 2543, in add_clause
+  File "[local path]", line 2543, in add_clause
     res = pysolvers.cadical153_add_cl(self.cadical, clause)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: integer expected
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
+  File "Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
     st, n, X = cegar(thr)
                ^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
+  File "Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
     st, col = colour(len(X), U, V, max(60, TL - (time.time() - t0)))
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 52, in colour
+  File "Borsuk/agents/crux/crux_beta2.py", line 52, in colour
     for c in range(5): s.add_clause([-var(a, c), -var(b, c)])
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/venv/lib/python3.12/site-packages/pysat/solvers.py", line 2543, in add_clause
+  File "[local path]", line 2543, in add_clause
     res = pysolvers.cadical153_add_cl(self.cadical, clause)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: integer expected
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
+  File "Borsuk/agents/crux/crux_beta2.py", line 84, in <module>
     st, n, X = cegar(thr)
                ^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
+  File "Borsuk/agents/crux/crux_beta2.py", line 66, in cegar
     st, col = colour(len(X), U, V, max(60, TL - (time.time() - t0)))
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 52, in colour
+  File "Borsuk/agents/crux/crux_beta2.py", line 52, in colour
     for c in range(5): s.add_clause([-var(a, c), -var(b, c)])
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/venv/lib/python3.12/site-packages/pysat/solvers.py", line 2543, in add_clause
+  File "[local path]", line 2543, in add_clause
     res = pysolvers.cadical153_add_cl(self.cadical, clause)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: integer expected

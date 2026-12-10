@@ -1,6 +1,6 @@
-# Lean proof of T4Rule (365/1000) — Theorem B(0.365) (agent t4dep)
+# Lean proof of T4Rule (365/1000) — Theorem B(0.365) (agent a research track)
 
-Status (2026-12-03 05:28 UTC): **PROVED IN LEAN** (AWS build, lean7's toolchain v4.35.0-rc2 + Mathlib + oleans; all modules rc=0).
+Status (2026-12-03 05:28 UTC): **PROVED IN LEAN** (remote build, lean7's toolchain v4.35.0-rc2 + Mathlib + oleans; all modules rc=0).
 - `T4P.T4Rule_365 : Settle4.T4Rule (365/1000)` — axioms: propext, Classical.choice, Quot.sound + 30 native_decide (one per cone).
 - `Settle4.borsuk4_iff_open_365 : Borsuk4 ↔ Open3 ∧ Open4 (365/1000) ∧ Open5 (3/8)` — plus lean7's native_decide axioms
   (Settle4.band5, L7F.P7Rule_759). Replaces lean7's borsuk4_iff_open_38_final (Open4 (369/1000)).
@@ -20,17 +20,17 @@ W − X_i ≤ r_{i+1} < 73/200 via jung_phi + phi_bound — no g(s) function nee
 reduction (Gm p = Σβ_v E_v, r ≤ Σβ_v r_v) + direction patches (GbP_jensen, Cauchy–Schwarz tangent bound) = pd_dist_lt + cone_sound;
 (f) = T4Rule_of_cones (normal and orientation from lean6's exists_unit_normal, orient).
 
-## Data (not committed: 215 MB)
-30 files data/T4P_cXX.txt, 496480 leaves in total; sha256 in aws/lean/DATA_SHA256.txt. Stored on the AWS box (~/l7lean/t4p/data,
-certificates ~/t4d/certs) and locally (Borsuk/.scratch/t4lean/data). Produced by: t4pd.c (Lean semantics: candidates on the 2⁻⁴⁰ grid,
-dyadic r_v = ⌈F_v/4⌉₂₋₅₀) on the AWS box (gcc, x86-64): `T4PD_R1=0.365 T4PD_CERT=… t4pd aws/band0365/cXX.in` (aws_exact.sh), then
+## Data (not committed: )
+30 files data/T4P_cXX.txt, 496480 leaves in total; sha256 in aws/lean/DATA_SHA256.txt. Stored on the remote box ([local path],
+certificates [local path]) and locally ([local file]). Produced by: t4pd.c (Lean semantics: candidates on the 2⁻⁴⁰ grid,
+dyadic r_v = ⌈F_v/4⌉₂₋₅₀) on the remote box (gcc, x86-64): `T4PD_R1=0.365 T4PD_CERT=… t4pd aws/band0365/cXX.in` (aws_exact.sh), then
 lean_cert.py. Certificates are platform-dependent (float heuristics; clang/ARM gives a different valid c07) — a regenerated set must be
 re-checked by Lean; the proof above uses the recorded files. Exact re-check in the same semantics: exact_check2.py, 30/30 OK
 (aws/band0365/exact2_c*.log).
 
-## Build (AWS box, ~/riemann; lean7's ~/l7lean)
-`bash Borsuk/agents/t4dep/lean/aws_lean.sh gen|base|certs|asm|final` (work dir ~/l7lean/t4p; sources must lie under the lake root).
-Times: T4PRed 7 s, T4PChk 5 s, each T4PC 130 s / 3 GB (12 lanes, all 30 in 5 min), T4PAsm 60 s, T4PFinal 3 s.
+## Build (remote box, [local path]; lean7's [local path])
+`bash [local file] gen|base|certs|asm|final` (work dir [local path]; sources must lie under the lake root).
+Times: T4PRed 7 s, T4PChk 5 s, each T4PC 130 s /  (12 lanes, all 30 in 5 min), T4PAsm 60 s, T4PFinal 3 s.
 Local check (no certificates): concatenate T4PRed + T4PChk + T4PAsm bodies with imports L7T4, L7Route and compile with
-leanrun.sh (≈ 5 min, 3.4 GB).
+leanrun.sh (≈ 5 min, ).
 

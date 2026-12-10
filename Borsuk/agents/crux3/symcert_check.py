@@ -2,11 +2,13 @@
 """symcert_check.py (agent crux3): independent re-check of symcert.py's certificate from its JSON alone (Fractions, group
 rebuilt by brute force over integer matrices, different variable numbering), then kissat (DRAT) + drat-trim.
 Usage: symcert_check.py CERT.json [KISSAT DRATTRIM]"""
+import os as _paths_os
+from shutil import which as _paths_which
 import itertools, json, subprocess, sys, time
 from fractions import Fraction as Fr
 t0 = time.time(); C = json.load(open(sys.argv[1]))
-KIS = sys.argv[2] if len(sys.argv) > 2 else 'Borsuk/.scratch/tools/kissat/build/kissat'
-DT = sys.argv[3] if len(sys.argv) > 3 else 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = sys.argv[2] if len(sys.argv) > 2 else (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat'))
+DT = sys.argv[3] if len(sys.argv) > 3 else (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 Dn = int(C['Dn']); Tn, Td = map(int, C['T'].split('/')); T2 = Fr(Tn * Tn, Td * Td)
 P = [[Fr(v, Dn) for v in X] for X in C['points']]; n = len(P)
 r = Fr(1, 3); q = [[Fr(a, 3), Fr(b, 3), Fr(c, 3), Fr(0)] for a, b, c in [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]]

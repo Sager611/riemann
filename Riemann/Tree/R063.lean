@@ -1,5 +1,5 @@
 /-!
-# Round 63 — zeta23 reuse map (Anthropic formal-math, Mathlib v4.33, Apache-2.0)
+# Round 63 — zeta23 reuse map (external formal-math, Mathlib v4.33, Apache-2.0)
 
 | subtree | key theorems | unlocks for us | port effort |
 |---------|--------------|----------------|-------------|
@@ -13,5 +13,5 @@
 | ZeroSide / Analytic / Poisson | weighted argument principle, Poisson trace bounds | zero counting | ~1.5k |
 
 Plan: port ResidueTheoremInRectangle + WeilEF to v4.35, then formalize "Weil positivity on all windows ⇒ RH"
-on top of Riemann/Deep/Weil/Defs.lean (queued as an Orca deep dive).
+on top of Riemann/Deep/Weil/Defs.lean (queued as an analysis deep dive).
 -/

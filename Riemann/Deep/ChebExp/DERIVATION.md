@@ -320,7 +320,7 @@ The completeness of nflist for these groups is the one computational input taken
 | L10 / L100 / L1000 / L10000 | δ_2 | 0.595 / 0.426 / 0.366 / 0.344 | ≥ 10 / 100 / 1000 / 10⁴ | 10 / 19 / 58 / 249 + tail | 0.0032 / 0.0139 / 0.0039 / 0.0030 |
 
 The command `uv run --no-project --with python-flint python3 cert.py chains.json` runs in 105 s on one core, with
-peak RSS 38 MB (logs/cert_time.txt). It must be run from this directory, because it reads logs/direct_range.txt.
+  (logs/cert_time.txt). It must be run from this directory, because it reads logs/direct_range.txt.
 
 An independent floating-point re-evaluation (`xcheck.py`) uses mpmath quadrature for Φ, dense grids for the sups and
 a direct prime-power sum. For the first interval of each uniform chain it gives LHS/Φ(1) = 0.00415 (A) and
@@ -368,7 +368,7 @@ exceed the boundary maximum (§3.4).
     (200 fields: C2 157, C3 3, S3 32, C4 1, V4 3, D4 2, A4 0, S4 2). So are the class counts per field: |G| classes
     over ℚ for abelian L/ℚ, and two per quadratic subfield.
 
-**Reviewer passes (2026-11-06, two `reviewer` subagents).**
+**Reviewer passes (2026-11-06, two `reviewer` review).**
 - §3.2–§4.3: every piece was judged OK. The one gap: x > e^U was not stated in (3.1) and §4.3. It was always assumed
   (Lemma 3.1) and asserted by cert.py; it is now stated explicitly.
 - §3.1, §5.1–5.3 and the cert code: two points, both repaired in the text and neither changing any number.

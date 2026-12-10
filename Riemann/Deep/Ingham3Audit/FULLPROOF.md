@@ -1,6 +1,6 @@
 # FULLPROOF — the chain behind "a prime in (n^k, (n+1)^k)" (Ingham3), with source lines (audit pbpaudit, 14 Nov 2026)
 
-Sources (arXiv TeX, downloaded 14 Nov 2026 to .scratch/pbpaudit/, deleted afterwards): KLN = Kadiri–Lumley–Ng 2101.12263 (main.tex, 1867 lines); HSW = Hasanalizade–Shen–Wong 2107.06506; PT = Platt–Trudgian 2004.09765; HPY = Hiary–Patel–Yang 2207.02366. "D §n" = Riemann/Deep/Ingham3/DERIVATION.md section n.
+Sources (arXiv TeX, downloaded 14 Nov 2026 to [local file], deleted afterwards): KLN = Kadiri–Lumley–Ng 2101.12263 (main.tex, 1867 lines); HSW = Hasanalizade–Shen–Wong 2107.06506; PT = Platt–Trudgian 2004.09765; HPY = Hiary–Patel–Yang 2207.02366. "D §n" = Riemann/Deep/Ingham3/DERIVATION.md section n.
 
 ## 1. Inputs, as stated in the sources
 - (I1) ζ(s) ≠ 0 for Re s > B₂ + 2.2·10⁻²⁵⁴ (Bebel, Lean; Riemann/Deep/HPAudit/REPORT.md line 1: AUDIT PASSED, item (B)). Not re-audited here.
@@ -40,7 +40,7 @@ Sources (arXiv TeX, downloaded 14 Nov 2026 to .scratch/pbpaudit/, deleted afterw
 
 
 ## 4. Recomputation summary (details in REPORT.md)
-- cert.py rerun on a copy (.scratch, 369 s at background QoS, memcap peak 186 MB, max RSS 200.6 MB): logs/rerun_cert_result.json byte-identical to Riemann/Deep/Ingham3/logs/cert_result.json; cert.log identical apart from timings.
+- cert.py rerun on a copy (.scratch, 369 s at background QoS, resource wrapper peak [measurement omitted], max RSS ): logs/rerun_cert_result.json byte-identical to Riemann/Deep/Ingham3/logs/cert_result.json; cert.log identical apart from timings.
 - cellcheck.py (cert.py's own cell_bound/tail_bound, module re-executed at 128 and 256 bits, sparse p-grid): 20 cells + 5 tails; 128- and 256-bit values agree to 12 digits.
 - indep.py (own kernel, own λ-quadrature of S and F(σ) from the Stieltjes definitions, no moment tables, no p-grid, no exponent freezing, Gauss–Legendre in σ, best admissible row at each σ; floats): every certified cell value ≥ the direct value; ratio 1.012–1.018 at the binding cells, ≤ 1.42 elsewhere.
 - rows.py (256 bits): the eight rows used per σ-range, admissibility margins, q₁ > 0, B_P(B) > 0, for both δ runs.

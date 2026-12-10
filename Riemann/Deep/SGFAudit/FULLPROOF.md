@@ -100,7 +100,7 @@ verify_dual.py read line by line:
 - Thresholds (lesson 277): the claims are at λ = 31/40 and 119/200 exactly (k0h = λ), lower λ by monotonicity; θ at 4/7 and 1
   exactly. One fragility: without argv[3] the script reads θ from the JSON float 0.5714285714285714 < 4/7, which would not cover
   θ ∈ (0.5714285714285714, 4/7); the logged run (verify_t47exact_0775.log: theta=4/7) and REPORT.md l.57's rerun command pass 4/7. ✓
-Independent recomputation (indep_verify.py, own code, 256 bits; log indep_verify.log; memcap peak 15 MB, footprint 14.8 MB):
+Independent recomputation (indep_verify.py, own code, 256 bits; log indep_verify.log; resource wrapper peak [measurement omitted], footprint ):
 - Object: the integer lists certB/certB1 parsed from Lean/TheoremB.lean (= the JSON etas after verify_dual's rounding, all 235 and
   202 entries equal: cmp_cert.log), i.e. exactly the Lean props CertB/CertB1.
 - Method (different from theirs): each cos/sin from an exact rational argument (arb.sin_cos_pi_fmpq), centred third-order Taylor
@@ -133,7 +133,7 @@ Verdict §4: both certificates hold as stated; true margins are ≈ 2.8× the lo
 Page's Lean sentence ("Lemma 1, monotonicity and Theorem A machine-checked without hypotheses ..., Theorem B from the named Arb
 certificates CertB, CertB1, also for Schwartz kernels; sorry-free, standard axioms") matches the files.
 
-## 6. Falsification (falsify.py, falsify.log; float64 + Arb; peak 21 MB)
+## 6. Falsification (falsify.py, falsify.log; float64 + Arb; peak [measurement omitted])
 - F1 (Poisson with the m ≠ 0 term live): f = B₃(α/5) (cubic B-spline, C², supp [−10, 10] ∋ m/h = 9.032 resp. 5.042, f^ = 5sinc⁴(5u)),
   ∫f^dσ vs f(0) + Σ_{m≠0}f(m/h) + ∫f(P − 1) by direct quadrature: equal to 6.6·10⁻¹⁵ (CertB) and 1.2·10⁻¹⁴ (CertB1). Step 3 ✓.
 - F2 (constructible kernel just above the floor): Lamzouri's own f = λ_fR^(λ_f·), λ_f = 0.7892 (l.463–469). J at θ = 4/7 − 10⁻⁵ =

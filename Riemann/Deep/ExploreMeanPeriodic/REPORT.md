@@ -1,8 +1,8 @@
 NO IDEA: mean-periodicity (Fesenko–Ricotta–Suzuki) encodes only meromorphic continuation plus functional equation, so Davenport–Heilbronn and Epstein functions pass it; its one RH-sensitive add-on, the single-sign property of the boundary function, is Landau's theorem with a double real pole: already in the literature, blind on every computable window (DH's off-line zero flips the sign only below x ≈ 10^-275) and false in the literal F_q analogue although RH holds there; total positivity is Gröchenig's PF criterion (N6) and Nyman–Beurling is spectral synthesis in H², where synthesis holds (no Malliavin barrier) (nodes N13, N1, N5, N7)
 
-# explore14 — mean-periodic functions, spectral synthesis, Pompeiu, integral geometry → RH tree
+# analysis — mean-periodic functions, spectral synthesis, Pompeiu, integral geometry → RH tree
 
-Orca exploration, 6 Nov 2026, about an hour of reading and compute. All numerics in this directory (`runs.txt` has the verbatim output).
+analysis exploration, 6 Nov 2026, about an hour of reading and compute. All numerics in this directory (`runs.txt` has the verbatim output).
 
 ## Survey (one page)
 
@@ -16,7 +16,7 @@ Orca exploration, 6 Nov 2026, about an hour of reading and compute. All numerics
 - **Follow-ups**: Suzuki 0805.4547 (GL(2) cusp forms); Oliver 1307.6706 (automorphicity versus mean-periodicity) and 1311.6964 (adelic mean-periodicity on arithmetic surfaces). Search: arXiv API phrase queries, web_search (arxiv), and three GXL evidence queries. None found any 2013–2026 work on the single-sign property, or any link from spectral synthesis, Pompeiu or Radon range conditions to RH, beyond the items below.
 - **Synthesis and Nyman–Beurling**: Nyman 1950 (thesis: closed ideals of L¹(R₊) are standard, plus his criterion); Beurling 1955; Bercovici–Foias 1984; Nikolski 1995 (Ann. Inst. Fourier 45); Burnol math/0001013; Manzur–Noor–Santos 2111.05398 (the closure of the NB span is shift-invariant if and only if RH). Connes 1999 and Meyer 2005 (Duke) realise the zeros as a spectrum of the scaling action, with synthesis in nuclear spaces.
 - **Total positivity**: Schoenberg 1951 → Gröchenig 2007.12889: RH ⟺ (1/2π)∫e^{−ixτ}/ξ(1/2+τ)dτ is a Pólya frequency function. Already in N6 (2611.02944 PF order k*; R211, R313, R332).
-- **Pompeiu / integral geometry**: Brown–Schreiber–Taylor 1973 (the Pompeiu property holds exactly when the transforms of the moved sets have no common zero). We found no arithmetic link. Helgason–Ludwig was dismissed at scout level (R345, R362); Lax–Phillips is R5.5 and R58.
+- **Pompeiu / integral geometry**: Brown–Schreiber–Taylor 1973 (the Pompeiu property holds exactly when the transforms of the moved sets have no common zero). We found no arithmetic link. Helgason–Ludwig was dismissed at review level (R345, R362); Lax–Phillips is R5.5 and R58.
 
 ## Transfer 1 — single sign of the FRS boundary function (N13/N1 → really a Landau criterion)
 
@@ -80,7 +80,7 @@ The spectrum of a mean-periodic function lies in the strip set by its exponentia
 Nyman–Beurling (NB) asks whether ρ(1/x) is cyclic under the dilation semigroup on L²(0,1). Under the Mellin transform this is the shift semigroup on H²(Re s > 1/2). By Beurling–Lax the closed invariant subspaces are ΘH². The hull is the set of off-line zeros, and the Dirichlet series (→ 1 as Re s → ∞) excludes a singular inner factor. So synthesis holds there (Nyman 1950, Beurling 1955, Bercovici–Foias 1984, Nikolski 1995, Burnol 2001, 2111.05398).
 - Malliavin's failure of synthesis needs two-sided L¹. Closed ideals of L¹(R₊) are standard (Nyman 1950), so there is **no Malliavin-type barrier and no new criterion**.
 - The "Pompeiu" form is just the annihilator form of NB. The Pompeiu problem itself is trivial in one variable: (b^s − a^s)/s has zeros, so the property always fails. The rotations that make it non-trivial in Rⁿ have no counterpart in R₊^×.
-- Two-generator variant (dilates of ρ and of its χ-twist): dense ⟺ ζ and L(s,χ) share no off-line zero. This is weaker than RH but just as out of reach. The operator side was done in explore13.
+- Two-generator variant (dilates of ρ and of its χ-twist): dense ⟺ ζ and L(s,χ) share no off-line zero. This is weaker than RH but just as out of reach. The operator side was done in analysis.
 
 ## Transfer 5 — support theorems / Radon / Helgason–Ludwig (N7)
 
@@ -100,7 +100,7 @@ Honest trade-off: mean-periodicity is the right language for "functional equatio
 
 ## Suggested NOGO line
 
-- explore14 (Orca, exploration: mean-periodic functions, spectral synthesis, Pompeiu, integral geometry → N1, N5, N7, N13) NO IDEA: Fesenko–Ricotta–Suzuki mean-periodicity encodes only continuation + functional equation (DH and Epstein pass). Its single-sign criterion is Landau's theorem with a double real pole, already published (Fesenko, Suzuki, FRS). It is blind on every computable window: DH's 0.8085+85.70i flips the sign only below x ≈ 10^-275, and zeta's oscillation is 1.3e-11 of the main term. It is false in the literal F_q analogue although RH holds (ghost pole at s = 1+πi/log q). Smaller-space mean-periodicity is Littlewood, total positivity is Gröchenig/N6, and NB is synthesis in H² with no Malliavin barrier [ExploreMeanPeriodic](Riemann/Deep/ExploreMeanPeriodic/REPORT.md)
+- analysis NO IDEA: Fesenko–Ricotta–Suzuki mean-periodicity encodes only continuation + functional equation (DH and Epstein pass). Its single-sign criterion is Landau's theorem with a double real pole, already published (Fesenko, Suzuki, FRS). It is blind on every computable window: DH's 0.8085+85.70i flips the sign only below x ≈ 10^-275, and zeta's oscillation is 1.3e-11 of the main term. It is false in the literal F_q analogue although RH holds (ghost pole at s = 1+πi/log q). Smaller-space mean-periodicity is Littlewood, total positivity is Gröchenig/N6, and NB is synthesis in H² with no Malliavin barrier [ExploreMeanPeriodic](Riemann/Deep/ExploreMeanPeriodic/REPORT.md)
 
 ## Files
 

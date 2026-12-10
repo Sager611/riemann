@@ -6,6 +6,7 @@ entries -> |y| there); d (even sign changes): as b with |y| on zero blocks, plus
 has no zero entry; a (coordinate permutations in R^(n+1)): sorted y on each block of equal x0 entries.
 Each lens {z: <z,x0> >= THR, <z,y> >= THR} goes to nonobtuse_cegar (file pool, squared diameter 2|v|^2 - 2 THR).
 Usage: orbit_lens2.py POOL THR K FREE OUT"""
+import os as _paths_os
 import sys, json, os, subprocess, itertools, numpy as np
 pool, THR, K, FREE, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5]
 kind, vs = pool.split(':'); v = tuple(int(x) for x in vs.split(','))
@@ -40,12 +41,12 @@ print(json.dumps({'pool': pool, 'THR': THR, 'orbit': len(V), 'deg': len(NB), 're
 for key, j in reps.items():
     if (pool, THR, j) in done: continue
     y = V[j]; L = np.flatnonzero(((V @ x0) >= THR) & ((V @ y) >= THR))
-    fn = 'Borsuk/.scratch/olens_%s_%d_%d.npy' % (kind, THR, j); np.save(fn, V[L].astype(float))
+    fn = (_paths_os.environ.get('RIEMANN_PATH_4427412DCF', 'input-4427412dcf-%s-%d-%d')) % (kind, THR, j); np.save(fn, V[L].astype(float))
     Ll = L.tolist()
     if os.environ.get('BNB'):
-        p = subprocess.run(['bash', '.scratch/memcap.sh', '250', '40000', 'uv', 'run', '--no-project', '--with', 'numpy', 'python', 'Borsuk/code/bnb_colour.py', fn, str(s2), str(K), '%d,%d' % (Ll.index(0), Ll.index(j)), '36000', 'Borsuk/.scratch/bnb.jsonl', '%s_%d_%d' % (pool, THR, j)], capture_output=True, text=True)
+        p = subprocess.run(['bash', (_paths_os.environ.get('RIEMANN_PATH_800FC4CD4A', 'input-800fc4cd4a.sh')), '250', '40000', 'uv', 'run', '--no-project', '--with', 'numpy', 'python', 'Borsuk/code/bnb_colour.py', fn, str(s2), str(K), '%d,%d' % (Ll.index(0), Ll.index(j)), '36000', (_paths_os.environ.get('RIEMANN_PATH_85270B73F7', 'input-85270b73f7.jsonl')), '%s_%d_%d' % (pool, THR, j)], capture_output=True, text=True)
     else:
-        p = subprocess.run(['bash', '.scratch/memcap.sh', '220', '30000', 'uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python', 'Borsuk/code/nonobtuse_cegar.py', 'file:%s:%d' % (fn, s2), str(K), '4000', '1', FREE], capture_output=True, text=True)
+        p = subprocess.run(['bash', (_paths_os.environ.get('RIEMANN_PATH_800FC4CD4A', 'input-800fc4cd4a.sh')), '220', '30000', 'uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python', 'Borsuk/code/nonobtuse_cegar.py', 'file:%s:%d' % (fn, s2), str(K), '4000', '1', FREE], capture_output=True, text=True)
     lines = [json.loads(l) for l in p.stdout.split('\n') if l.startswith('{')]
     res = next((l for l in lines if 'result' in l), {'result': 'ERR', 'err': p.stderr[-200:]}); os.remove(fn)
     if 'nodes' in res: res['iters'] = res['nodes']

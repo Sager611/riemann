@@ -13,7 +13,7 @@ zeta mixed q=3: best SMT lower bound RHS/2pi =   -586.12 (X=0.5, lam*L=0.9999999
 zeta mixed q=4: best SMT lower bound RHS/2pi =   -948.37 (X=0.5, lam*L=0.24999999999999997); actual sum_j [W(a_j)-W(inf)] =   130.793; a=[0.75+0.j 1.  +0.j 0.4 +0.j 0.1 +0.j]
 zeta mixed q=6: best SMT lower bound RHS/2pi =  -1714.57 (X=1, lam*L=0.24999999999999997); actual sum_j [W(a_j)-W(inf)] =   330.312; a=[0.6 +0.j 0.75+0.j 1.  +0.j 0.4 +0.j 0.25+0.j 0.1 +0.j]
 zeta: H=1000.0 L=7.4213 N~1181; slack scale H/2pi = 159.2
-memcap: peak 91 MB rc=0
+
       187.81 real       148.45 user        97.52 sys
-           120881152  maximum resident set size
-             2228560  peak memory footprint
+
+

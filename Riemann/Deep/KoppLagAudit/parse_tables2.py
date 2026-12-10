@@ -1,4 +1,4 @@
-# ugoaudit: run from .scratch/ugoaudit/ (TeX: curl -s -L -o 2512.11311.tgz https://arxiv.org/e-print/2512.11311; tar xzf into kl/); order: parse_tables2.py -> ugo class 6000 300 > class6000.log -> compare.py
+# ugoaudit: run from [local file] (TeX: curl -s -L -o 2512.11311.tgz https://arxiv.org/e-print/2512.11311; tar xzf into kl/); order: parse_tables2.py -> ugo class 6000 300 > class6000.log -> compare.py
 import re, json
 T=open('kl/CLNO-Unit-generated-arxiv-apr-21-2026.tex').read().split('\n')
 def grp(s):

@@ -8,10 +8,12 @@ Input: float representatives (beta5sym.py UNSAT core). They are rounded to integ
 says: colour c_a in {0..4} for each representative and c_a != sigma_g(c_b) for every far triple, sigma_g fixes 0 and maps
 1 + i -> 1 + pi_g(i). (An equivariant cover restricted to the orbit-closed set G.X — trivial stabilisers — is such a colouring.)
 kissat (DRAT) + drat-trim.  Usage: symcert.py CORE.npy Tnum Tden OUTPREFIX [KISSAT DRATTRIM]"""
+import os as _paths_os
+from shutil import which as _paths_which
 import itertools, json, subprocess, sys, time, numpy as np
 core = np.load(sys.argv[1]); Tn, Td = int(sys.argv[2]), int(sys.argv[3]); OUT = sys.argv[4]
-KIS = sys.argv[5] if len(sys.argv) > 5 else 'Borsuk/.scratch/tools/kissat/build/kissat'
-DT = sys.argv[6] if len(sys.argv) > 6 else 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = sys.argv[5] if len(sys.argv) > 5 else (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat'))
+DT = sys.argv[6] if len(sys.argv) > 6 else (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 t0 = time.time()
 S = [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]
 G = []                                                     # (matrix as list of (src index, sign) per row, pi)

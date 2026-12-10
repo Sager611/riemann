@@ -1,4 +1,4 @@
-# PATCH.md — integral patch-extension lemma at r = 1/3 (open3b; orchestrator review 2026-12-03_0413 START 1)
+# PATCH.md — integral patch-extension lemma at r = 1/3 (open3b; review review 2026-12-03_0413 START 1)
 
 **RESULT (2026-12-03 07:35 UTC).** Tested as asked: the extension claim (quarter colouring of the far points {|b| >= β}, extended to the
 forced near-W patch) holds on C15*, open3's 435-point set and all certified T* sets (T = 0.999, β = 0.22; §§3–5), and the SAT
@@ -255,7 +255,7 @@ is proper with margin (U1); PE asks whether it extends.
 point blocking 1–5 colour classes) stalls with PE SAT on all runs (β = 0.25, T = 0.999; 400 iterations, 6 seeds, starts: none,
 tstar_r333, cb_r333_f, C15*, rucegar s13, blk48).  **Stop trigger:** PE UNSAT → minimise, exact check, record as barrier to PE.
 **Outcome P-PE (2026-12-03 10:17 UTC): HOLDS.**  pe_adv.py, 6 runs (400 iterations or 300 failed moves): final n 57–326, PE SAT on all.  Big sets
-(lx_ext.py, β = 0.25, AWS lxe1–4): PE holds on densestar, star_exact_4000, starplus, star0, adv740, adv1281, ubincr, rqadv s4/s5,
+(lx_ext.py, β = 0.25, remote lxe1–4): PE holds on densestar, star_exact_4000, starplus, star0, adv740, adv1281, ubincr, rqadv s4/s5,
 stars3 s1–s4, lxadv_s2.  Row sets (β = 0.25 / 0.30 / 0.35): PE holds on eq r 0.31 / 0.325 / 0.33, iso r 0.32, isoA 0.325, isoB 0.33,
 cb_r030eq, cb_r030iso, cb_r032iso (near conflicts 0 everywhere).
 **CERTIFIED (cert_u12.py mode U1P, 2026-12-03 10:17 UTC):** at r = 1/3, any point x ∈ Ω₃ and any point z with |b_z| <= β in the same closed

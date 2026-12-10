@@ -8,7 +8,7 @@
   negative moments): HOLDS.
 * Computation: convexity between mu(1/2) <= 13/84 and mu(B) = 0 (B = 0.87338196661320752) beats the classical line through
   mu(1) = 0 by 0.005-0.037 on sigma in [0.55, 0.85]; already classified routine (R280, NOGO): KNOWN. Exponent-pair bounds not
-  compared (scout omitted them).
+  compared.
 * Adversarial: a zero-free half-plane Re s > B gives log zeta(sigma + it) << (log t)^{(1-sigma)/(1-B)+eps}, hence mu(sigma) = 0
   for sigma > B (Titchmarsh 14.2, 14.5; R299): HOLDS.
 * Harvest: 2610.01035 states no open question.

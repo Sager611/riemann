@@ -6,7 +6,7 @@ in H = {sum x = 0} of Q^5), Xf (float n x 4, contacts first), rf).  load_all(roo
 import json, glob, os, sys
 from fractions import Fraction as Fr
 import numpy as np
-ROOT = os.environ.get('BLK_ROOT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # Borsuk/agents (or a copy: ../.scratch/blk/agents)
+ROOT = os.environ.get('BLK_ROOT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # Borsuk/agents (or a copy: [local file])
 
 
 def _basisH():

@@ -1,4 +1,4 @@
-# REG — set-dependent rules at the regular four-contact configuration crux4 (r = 1/3)   (agent crux3; 2026-12-03 05:28 UTC)
+# REG — set-dependent rules at the regular four-contact configuration crux4 (r = 1/3)   (agent a research track; 2026-12-03 05:28 UTC)
 Review 0413 asks for a rule whose choice depends on the set K, with a uniform margin, at crux4: contacts q_i = ⅓(±1,±1,±1,0) (even
 signs), R² = 1/3, outer body Ω = B̄(0,R) ∩ ⋂ B̄(q_i,1). Margin η on X: every part has diameter ≤ 1 − η.
 
@@ -63,7 +63,7 @@ Exact certificate (sepcert.py: integer geometry, rational fan directions, closed
   rotation at 0.95 (estimated good fraction ≥ 0.073 on every tested set); no common lower bound on that fraction is needed.
 - UB(1) + compactness (lemmas.md L13 with no fixed members): apply it to the Hausdorff-compact family of all COMPACT crux4 sets (finite
   sets are not closed under limits; their closure is). E₁ < 1 on every compact crux4 set gives one non-explicit uniform margin for all
-  of them, finite ones included. Numerically sup E₁ ≈ 0.27 (ub38's polar stars; 0.21 ours) — the global capacity inequality (agent cap).
+  of them, finite ones included. Numerically sup E₁ ≈ 0.27 (a research track's polar stars; 0.21 ours) — the global capacity inequality (agent cap).
 - Finite families of fans (first member that splits X; famblock.py CEGAR at crux4): the families built (up to |F| = 8) were all
   blockable (re-check with 1,000 tries); this does not exclude other families of that size.
 - Pole fans (ub38): at crux4 the pole fan's north cell has ambient diameter 1.035 even on Ω ∩ {x4 ≥ −0.2} (halfbody.py), so the X-free

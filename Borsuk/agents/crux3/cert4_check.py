@@ -2,11 +2,13 @@
 """cert4_check.py (agent crux3): independent re-check of a cert4.py JSON. Fractions for membership and distances, edges recomputed
 by a plain double loop, a NEW CNF with different variable numbering (var = a + n*c + 1) and its own 5-clique (found by brute force
 among the highest-degree vertices), kissat + drat-trim again.  Usage: cert4_check.py CERT.json OUTPREFIX [KISSAT DRATTRIM]"""
+import os as _paths_os
+from shutil import which as _paths_which
 import json, sys, itertools, subprocess
 from fractions import Fraction as Fr
 J = json.load(open(sys.argv[1])); OUT = sys.argv[2]
-KIS = sys.argv[3] if len(sys.argv) > 3 else 'Borsuk/.scratch/tools/kissat/build/kissat'
-DT = sys.argv[4] if len(sys.argv) > 4 else 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = sys.argv[3] if len(sys.argv) > 3 else (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat'))
+DT = sys.argv[4] if len(sys.argv) > 4 else (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 Dn = J['Dn']; T = Fr(J['T']); MODE = J['mode']
 P = [[Fr(c, Dn) for c in x] for x in J['points']]; n = len(P)
 q = [[Fr(s[0], 3), Fr(s[1], 3), Fr(s[2], 3), Fr(0)] for s in [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]]

@@ -67,4 +67,4 @@ cumulative profiling times:
 	tactic execution 5.77ms
 	type checking 51.3ms
 	typeclass inference 5.93ms
-memcap: peak 661 MB, rc 1, 9 s
+

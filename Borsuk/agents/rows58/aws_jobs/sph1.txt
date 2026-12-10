@@ -1,5 +1,0 @@
-$PY Borsuk/agents/rows58/sph_beta.py 3 5 300 1 600cell > Borsuk/agents/rows58/aws/sph_3_5_300.log 2>&1
-$PY Borsuk/agents/rows58/sph_beta.py 3 5 600 2 600cell > Borsuk/agents/rows58/aws/sph_3_5_600.log 2>&1
-$PY Borsuk/agents/rows58/sph_beta.py 3 5 1000 3 600cell > Borsuk/agents/rows58/aws/sph_3_5_1000.log 2>&1
-$PY Borsuk/agents/rows58/sph_beta.py 2 4 1500 4 > Borsuk/agents/rows58/aws/sph_2_4_1500.log 2>&1
-$PY Borsuk/agents/rows58/sph_beta.py 4 6 600 5 > Borsuk/agents/rows58/aws/sph_4_6_600.log 2>&1

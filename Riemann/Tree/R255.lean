@@ -1,7 +1,7 @@
 /-!
 # Round 255 — Wang-Sun restricted-sumset conjecture fails for A_1 = A_3 = {0,1,2}, A_2 = {0,2} (candidate); other hunts clean
 
-* Counterexample candidate (scout, orchestrator re-check by exhaustive search): Conjecture 1.1, inequality (L), of H. Wang and
+* Counterexample candidate: Conjecture 1.1, inequality (L), of H. Wang and
   Z.-W. Sun, arXiv 2210.12044 (= Sun's Conjecture 2(ii) in OEIS A357130, 2022): |L(A_1,...,A_n)| >= min{p(G),
   |A_1|+...+|A_n| - 2n + 1 + (n mod 2)}, where L = sums a_1+...+a_n with a_i in A_i and a_i != a_{i+1}. In Z (or Z/p, p >= 5)
   take n = 3, A_1 = A_3 = {0,1,2}, A_2 = {0,2}: a_2 = 0 forces a_1, a_3 in {1,2}, a_2 = 2 forces a_1, a_3 in {0,1}, so

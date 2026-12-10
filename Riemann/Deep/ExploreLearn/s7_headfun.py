@@ -1,4 +1,4 @@
-# explore31 s7: does nb2nd's head functional explain the continuum head gain?
+# analysis s7: does nb2nd's head functional explain the continuum head gain?
 # l(x) = <zeta'/zeta, zeta x^{-s}>_mu for real x >= 1 (nb2nd eq. (2), residues at s = 0, -2k; x^{s-1} in place of n^{s-1}):
 #   l(x) = -[log(2pi)(1 + log x - gamma) + a1]/x - sum_k (zeta(2k+1)-1) x^{-2k-1}/(2k(2k+1)) - [-(y/2)log(1-y^2) - atanh(y) + y], y = 1/x,
 #   a1 = pi^2/12 - gamma^2 - 2 gamma_1.  Head design H (dilations 1/x), Sigma_H = l_H^T Gram_H^{-1} l_H, Gram <zeta x1^{-s}, zeta x2^{-s}> = Q G_{m1 m2}, x = m/Q.

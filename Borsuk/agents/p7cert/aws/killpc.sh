@@ -1,1 +1,0 @@
-pkill -f "powlean.py 759 2000"; sleep 1; pgrep -fa powlean.py | head -3; echo killed

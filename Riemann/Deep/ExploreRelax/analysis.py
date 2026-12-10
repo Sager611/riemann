@@ -1,4 +1,4 @@
-"""explore51 analysis: (a) ceiling formula table, (b) Raymond's comparison path vs exact rows, (c) band rates,
+"""analysis analysis: (a) ceiling formula table, (b) Raymond's comparison path vs exact rows, (c) band rates,
 (d) single-probe visibility of the periodic and the irregular rows against zeta's phase-uniform penalty."""
 import sys, math, json
 import numpy as np, mpmath as mp

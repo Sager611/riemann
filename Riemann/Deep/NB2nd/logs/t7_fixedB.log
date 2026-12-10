@@ -8,7 +8,7 @@ K=60 (J-Sigma_K=0.0428) N in [100,250]: construction L^2I-CL mean +0.0299 sd 0.0
 K=60 (J-Sigma_K=0.0428) N in [250,450]: construction L^2I-CL mean +0.0293 sd 0.0006; residual vs J(B)+R(N): mean -0.0034 sd 0.0112; optimum mean -0.0011
 K=60 (J-Sigma_K=0.0428) N in [450,640]: construction L^2I-CL mean +0.0298 sd 0.0005; residual vs J(B)+R(N): mean +0.0012 sd 0.0129; optimum mean -0.0017
         0.78 real         0.31 user         0.15 sys
-            40665088  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -24,4 +24,4 @@ K=60 (J-Sigma_K=0.0428) N in [450,640]: construction L^2I-CL mean +0.0298 sd 0.0
                 2642  involuntary context switches
            552608307  instructions retired
            286429830  cycles elapsed
-            20431352  peak memory footprint
+

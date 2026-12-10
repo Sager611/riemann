@@ -4,7 +4,7 @@
 * Counterexample, confirmed twice (own closure and sympy): arXiv 2610.30892, Conjecture 4 (TeX l. 268): "if m + k < n then
   ⟨r_n, r_m, r_k⟩ < S_n", with r_i reversing the first i positions (l. 87–99), 2 ≤ k < m < n. But ⟨r_7, r_4, r_2⟩ = S_7
   (order 5040) and ⟨r_11, r_6, r_4⟩ = S_11; both lie in the case n odd, m + k = n − 1, which the paper's theorem leaves
-  open (l. 221–223). These are the only such triples with n ≤ 11. An Orca agent is characterizing the open case.
+  open (l. 221–223). These are the only such triples with n ≤ 11. An Study characterizing the open case.
 * Misread, no counterexample: OEIS A401236 (its terms lie in A373846 by definition; the reported "5" was an
   intermediate value).
 * Already known: 2307.15996 (locked polyomino tilings: the connectivity conjecture fails at n = 6, 50 locked tilings

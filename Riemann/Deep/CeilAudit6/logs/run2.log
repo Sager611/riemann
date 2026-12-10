@@ -1,9 +1,9 @@
 == zeta precision
 V table 17.2s
 done 19.2s
-memcap: peak 123 MB rc=0
+
        47.48 real        19.92 user        16.90 sys
-           129548288  maximum resident set size
+
 eps=1e-13: max|d2p-d2| over N<=1000: 2.029e-13; over all: 2.029e-13 at N=2
 N=1000: d2ref=6.5559639304e-03 d2pert=6.5559639305e-03 diff=+8.53e-14 |x|_2=8.720e+00 |x|_inf=1.100e+00 minpiv^2=3.905e-06
 N=1280: d2ref=6.3611026376e-03 d2pert=6.3611026377e-03 diff=+8.74e-14 |x|_2=9.467e+00 |x|_inf=9.813e-01 minpiv^2=2.465e-06
@@ -12,9 +12,9 @@ N=2560: d2ref=5.9375519574e-03 d2pert=5.9375519575e-03 diff=+6.45e-14 |x|_2=1.26
 N=3000: d2ref=5.6131043965e-03 d2pert=5.6131043965e-03 diff=+5.04e-14 |x|_2=1.366e+01 |x|_inf=9.833e-01 minpiv^2=4.804e-07
 N=4000: d2ref=5.4156989792e-03 d2pert=5.4156989792e-03 diff=+4.75e-14 |x|_2=1.548e+01 |x|_inf=9.839e-01 minpiv^2=2.753e-07
 maxrss MB 369.524736
-memcap: peak 0 MB rc=0
+
         7.99 real         2.14 user         4.31 sys
-           369885184  maximum resident set size
+
 eps=1e-11: max|d2p-d2| over N<=1000: 2.027e-11; over all: 2.027e-11 at N=2
 N=1000: d2ref=6.5559639304e-03 d2pert=6.5559639390e-03 diff=+8.63e-12 |x|_2=8.720e+00 |x|_inf=1.100e+00 minpiv^2=3.905e-06
 N=1280: d2ref=6.3611026376e-03 d2pert=6.3611026464e-03 diff=+8.88e-12 |x|_2=9.467e+00 |x|_inf=9.813e-01 minpiv^2=2.465e-06
@@ -23,23 +23,23 @@ N=2560: d2ref=5.9375519574e-03 d2pert=5.9375519640e-03 diff=+6.59e-12 |x|_2=1.26
 N=3000: d2ref=5.6131043965e-03 d2pert=5.6131044018e-03 diff=+5.36e-12 |x|_2=1.366e+01 |x|_inf=9.833e-01 minpiv^2=4.804e-07
 N=4000: d2ref=5.4156989792e-03 d2pert=5.4156989838e-03 diff=+4.56e-12 |x|_2=1.548e+01 |x|_inf=9.839e-01 minpiv^2=2.753e-07
 maxrss MB 369.672192
-memcap: peak 0 MB rc=0
+
         8.24 real         2.16 user         4.53 sys
-           370032640  maximum resident set size
+
 == chi4 precision
 psi table 0.2s
 done 47.1s
-memcap: peak 87 MB rc=0
+
        54.51 real        49.07 user        30.28 sys
-            92192768  maximum resident set size
+
 eps=1e-13: max|d2p-d2| over N<=1000: 1.266e-14; over all: 1.266e-14 at N=35
 N=1000: d2ref=1.9443475267e-02 d2pert=1.9443475267e-02 diff=+7.77e-16 |x|_2=6.853e+00 |x|_inf=1.047e+00 minpiv^2=3.802e-06
 N=1280: d2ref=1.8971576120e-02 d2pert=1.8971576120e-02 diff=-1.11e-16 |x|_2=7.679e+00 |x|_inf=1.681e+00 minpiv^2=2.341e-06
 N=2000: d2ref=1.6684256517e-02 d2pert=1.6684256517e-02 diff=-1.89e-15 |x|_2=9.380e+00 |x|_inf=9.643e-01 minpiv^2=9.887e-07
 maxrss MB 116.031488
-memcap: peak 0 MB rc=0
+
         6.27 real         1.01 user         3.65 sys
-           116391936  maximum resident set size
+
 == B zeta
 DELTA N=    10 L=2.3026 d2=2.3771865556e-02 B+tail=1.1627025149e-02 BL=0.026772 delta=+0.064391 C2=+0.019676
 N=     10 L=2.3026 B_K=1.1295901115e-02 Bdiag_K=1.1051075122e-02 tail=3.3112e-04 (B_K+tail)L=0.02677221 L^2(B_K+tail)-CL=-0.04471
@@ -114,12 +114,12 @@ N=   3900 L=8.2687 B_K=4.2540187049e-03 Bdiag_K=4.2985911848e-03 tail=1.8929e-04
 DELTA N=  4000 L=8.2940 d2=5.4156989792e-03 B+tail=4.4366286181e-03 BL=0.036798 delta=+0.067351 C2=-0.010561
 N=   4000 L=8.2940 B_K=4.2476769726e-03 Bdiag_K=4.2877796903e-03 tail=1.8895e-04 (B_K+tail)L=0.03679762 L^2(B_K+tail)-CL=-0.07791
 K=400 gamma_K=679.74 C_K=0.0435323541 tailC=2.659066e-03 C_K+tailC=0.0461914205 C=0.0461914179
-done 36 N in 7.9s maxrss 69 MB
-memcap: peak 26 MB rc=0
+done 36 N in 7.9s maxrss
+
        15.33 real         5.85 user         7.59 sys
-            69140480  maximum resident set size
+
 == B DH
-DH Gram N<=2800 built 0.0s; d2(10)=0.05286051 d2(400)=0.02834776 (explore13: d2 logN 0.122 at 10, 0.170 at 400)
+DH Gram N<=2800 built 0.0s; d2(10)=0.05286051 d2(400)=0.02834776 (analysis: d2 logN 0.122 at 10, 0.170 at 400)
 DH zeros: 2406 on-line < 2500, 109 off-line right members (beta>1/2) < 2500
 V_f checks: |V_f(rho_1)| = 1.000000000000; residues R_0..2 = [-0.56198518  0.22186286 -0.01946399]
 DELTA DH N=    5 L=1.6094 d2=6.59109899e-02 B_all+tail=5.26621073e-02 d2L=0.106080 BL=0.084756 delta=+0.034318 gapL=0.021323
@@ -179,10 +179,10 @@ DELTA DH N= 2700 L=7.9010 d2=2.25304722e-02 B_all+tail=1.99043557e-02 d2L=0.1780
 DELTA DH N= 2750 L=7.9194 d2=2.22501058e-02 B_all+tail=1.95730222e-02 d2L=0.176207 BL=0.155006 delta=+0.167897 gapL=0.021201
 DELTA DH N= 2800 L=7.9374 d2=2.19488869e-02 B_all+tail=1.93061516e-02 d2L=0.174217 BL=0.153240 delta=+0.166497 gapL=0.020976
 DH N= 2800 d2=2.194889e-02 d2L=0.17422  B_on+tail=1.892850e-02 B_all+tail=1.930615e-02 ratio=0.8796  L^2(d2-B_all)=+0.16650  eigmin=1.231
-DH on-line C share (zeros < 2500 + tail-free) = 0.192557; done 33.1s maxrss 104 MB
-memcap: peak 82 MB rc=0
+DH on-line C share (zeros < 2500 + tail-free) = 0.192557; done 33.1s maxrss
+
        35.29 real        16.96 user        13.69 sys
-           103579648  maximum resident set size
+
 == B chi4
 loaded d2c3000.npy
 chi_-4 Gram N<=3000 0.0s: d2(10)=0.045527 d2(10)logN=0.10483 d2(N)logN=0.13041
@@ -252,8 +252,8 @@ DELTA CHI N= 2900 L=7.9725 d2=1.62920988e-02 B+tail=1.49482261e-02 d2L=0.129888 
 DELTA CHI N= 2950 L=7.9896 d2=1.62909191e-02 B+tail=1.49469453e-02 d2L=0.130157 BL=0.119420 delta=+0.085790 gapL=0.010738
 DELTA CHI N= 3000 L=8.0064 d2=1.62878151e-02 B+tail=1.49458535e-02 d2L=0.130406 BL=0.119662 delta=+0.086022 gapL=0.010744
 chi4 N= 3000 d2=1.628782e-02 d2L=0.13041 B+tail=1.494585e-02 ratio=0.9176 L^2(d2-B)=+0.08602 eigmin=1.727
-sum_on 1/|rho|^2 (zeros < 900.0) = 0.152969; done 19.6s maxrss 145 MB
-memcap: peak 117 MB rc=0
+sum_on 1/|rho|^2 (zeros < 900.0) = 0.152969; done 19.6s maxrss
+
        29.16 real        12.63 user        12.48 sys
-           145604608  maximum resident set size
+
 RUN2 DONE 10:13:50

@@ -1,8 +1,8 @@
 BARRIER: Pólya–Turán real-zero transfer into orthogonal bases cannot certify hyperbolicity of Ξ's approximants — Romik's Meixner–Pollaczek pre-images fail Newton's inequality at every order N ≥ 2 for every positive Φ (ζ: c₂²/c₀c₄ = 0.386 < 1.4), Turán's Hermite pre-image is the de Bruijn–Newman function at time −1 (dead by Λ ≥ 0), and the MP, Hermite and continuous-Hahn approximants have non-real zeros from N = 2 (Arb), as do Laguerre–Pólya toys and Davenport–Heilbronn; Jensen's damping is Maclaurin-extremal (node N6).
 
-# explore63 — special-function positivity → N6 (Jensen hyperbolicity), N2 link
+# analysis — special-function positivity → N6 (Jensen hyperbolicity), N2 link
 
-Status: done 20 Nov 2026, 13:37–15:00 UTC. Scripts here, outputs in logs/. All peaks ≤ 40 MB (memcap lines in the logs).
+Status: done 20 Nov 2026, 13:37–15:00 UTC. Scripts here, outputs in logs/. All peaks ≤ [measurement omitted] (resource wrapper lines in the logs).
 
 ## Transfer
 
@@ -71,7 +71,7 @@ Status: done 20 Nov 2026, 13:37–15:00 UTC. Scripts here, outputs in logs/. All
 ## Other targets (why not chosen)
 - (a) N3, archimedean part of λ_n: S_∞(n) of Bombieri–Lagarias is explicit, (n/2) log n + O(n); λ_n > 0 is decided by the prime/zero part. A positive Laguerre combination φ gives the prime sum a sign only through Λ ≥ 0, and the pole term ∫φ cancels it to PNT accuracy (pole-anchored, R30/R31). Computing λ_n arithmetically costs Θ(n) digits (Johansson 10⁵, R118).
 - (a′) Schoenberg reading of Li (standard, not new): RH ⟹ K_{mn} = λ_m + λ_n − λ_{|m−n|} ⪰ 0, because K is Weil's Gram matrix on Li's test functions 1 − (1 − 1/s)^n (F_m F̃_n = (1 − w^m)(1 − w^{−n})). This is the right PSD object; R395/R482 tested the Toeplitz matrix of λ, which has zero diagonal. It is generic CND, true for any real ordinates (R433).
-- (b) N1: Legendre/Jacobi bases do not diagonalise Weil's translation-invariant form on a window. Positive-type kernel decompositions were explore17 (Kahane) and explore27 (design/minorant LP).
+- (b) N1: Legendre/Jacobi bases do not diagonalise Weil's translation-invariant form on a window. Positive-type kernel decompositions were analysis (Kahane) and analysis (design/minorant LP).
 
 ## Novelty check (20 Nov 2026)
 - arXiv API: "Meixner-Pollaczek" ∧ (xi ∨ zeta ∨ Riemann): 5 hits. 1902.06330 (Romik: the lemma and the open question; the Hermite–Poisson = de Bruijn–Newman theorem is his). 1412.1220 (Inoue: MP partial sums of a meromorphic completed ζ, "almost all zeros real, four complex near the origin" at degree 260 — a different function; ours is entire Ξ with ≈ 0.4N non-real zeros on an arc at the resolution edge). 2512.11405 (expansions of η, ζ in hypergeometric polynomials with zeros on the line; nothing on approximant zeros). 2605.26846 (Stirling polynomials). 0805.0725 (physics).
@@ -101,9 +101,9 @@ Status: done 20 Nov 2026, 13:37–15:00 UTC. Scripts here, outputs in logs/. All
 | Hermite–Pólya pre-image (sufficient) | — | — | needs Λ ≤ −1 | false (Rodgers–Tao) |
 
 ## Suggested NOGO line
-- explore63 (Orca, exploration: special-function positivity — Pólya–Turán real-zero transfer into Hermite, Meixner–Pollaczek and continuous-Hahn bases (Turán 1959, Romik 1902.06330) → N6, N2) BARRIER: Romik's MP pre-images fail Newton at every order N ≥ 2 for every positive Φ (Hausdorff moments: c₂²/c₀c₄ ≤ 1 < 1.4; ζ 0.386, DH 0.469; every λ < 1.151, grid to λ = 30, and λ → ∞); Turán's Hermite pre-image is de Bruijn–Newman at time −1 (Λ ≥ 0); the MP, Hermite and continuous-Hahn approximants have non-real zeros from N = 2 (Arb; the arc's foot sits at the resolution edge 4.51√N, resp. 2.96N^{2/3}; LP toys and DH alike); Jensen's damping (d)_k/d^k is Maclaurin-extremal among finite multipliers, so N6's T² law stands [ExplorePositivity](Riemann/Deep/ExplorePositivity/REPORT.md)
+- analysis (analysis, exploration: special-function positivity — Pólya–Turán real-zero transfer into Hermite, Meixner–Pollaczek and continuous-Hahn bases (Turán 1959, Romik 1902.06330) → N6, N2) BARRIER: Romik's MP pre-images fail Newton at every order N ≥ 2 for every positive Φ (Hausdorff moments: c₂²/c₀c₄ ≤ 1 < 1.4; ζ 0.386, DH 0.469; every λ < 1.151, grid to λ = 30, and λ → ∞); Turán's Hermite pre-image is de Bruijn–Newman at time −1 (Λ ≥ 0); the MP, Hermite and continuous-Hahn approximants have non-real zeros from N = 2 (Arb; the arc's foot sits at the resolution edge 4.51√N, resp. 2.96N^{2/3}; LP toys and DH alike); Jensen's damping (d)_k/d^k is Maclaurin-extremal among finite multipliers, so N6's T² law stands [ExplorePositivity](Riemann/Deep/ExplorePositivity/REPORT.md)
 
 ## Files
-- mp_core.py (f_n, ω, c_{2n}, Ξ); mp_lemma_check.py; mp_c2n.py; mp_approx_roots.py; check_approx.py; mp_lambda.py; herm_route.py; dh_c2n.py; hahn_d2n.py; hahn_roots.py; hahn_toys.py; logs/ (coefficient tables c2n_*.txt, d2n_*.txt and every run's output with its memcap peak).
+- mp_core.py (f_n, ω, c_{2n}, Ξ); mp_lemma_check.py; mp_c2n.py; mp_approx_roots.py; check_approx.py; mp_lambda.py; herm_route.py; dh_c2n.py; hahn_d2n.py; hahn_roots.py; hahn_toys.py; logs/ (coefficient tables c2n_*.txt, d2n_*.txt and every run's output with its resource wrapper peak).
 
 RH relevance: N6 (and N2, through Romik's Hermite–Poisson = de Bruijn–Newman identity).

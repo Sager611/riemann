@@ -1,11 +1,11 @@
 # odlyzko31: novelty check (6 Nov 2026)
 
-Question: has anyone derived unconditional root-discriminant lower bounds (Odlyzko-Poitou type) from the 2026 zero-free strips (Cureton-Thorner's 31/32 for every zeta_K, the Dirichlet half-planes, OpenAI's 7/8 for zeta, Liu's Hecke half-planes)?
+Question: has anyone derived unconditional root-discriminant lower bounds (Odlyzko-Poitou type) from the 2026 zero-free strips (Cureton-Thorner's 31/32 for every zeta_K, the Dirichlet half-planes, the cited source's 7/8 for zeta, Liu's Hecke half-planes)?
 
 ## Searches
 | Source | Query | Result |
 |---|---|---|
-| arXiv math.NT listings 2026-10, 2026-11 (`.scratch/lst.py`, titles) | discriminant, Odlyzko, Poitou, root discriminant | 4 title hits: 2610.13295, 2610.16505 (Hecke modules of ternary lattices), 2610.19597 (Erdős-Odlyzko-Sárközy), 2610.26510 (density of A4-quartic discriminants); none relevant |
+| arXiv math.NT listings 2026-10, 2026-11 (`[local file]`, titles) | discriminant, Odlyzko, Poitou, root discriminant | 4 title hits: 2610.13295, 2610.16505 (Hecke modules of ternary lattices), 2610.19597 (Erdős-Odlyzko-Sárközy), 2610.26510 (density of A4-quartic discriminants); none relevant |
 | arXiv API (all years, newest first) | all:"root discriminant"; abs:Odlyzko AND abs:discriminant; abs:Cureton; abs:"discriminant bounds"; abs:Poitou AND abs:discriminant; abs:"quasi-Riemann"; abs:"quasi-Riemann" AND abs:discriminant; abs:"Odlyzko bound(s)"; abs:"zero-free" AND abs:"root discriminant"; abs:"Dedekind zeta" AND abs:"zero-free strip"; abs:discriminant AND abs:Dedekind AND abs:unconditional | no paper on discriminant lower bounds from a zero-free strip; 2026 hits are applications of the strips to other problems (2611.06705, 2610.37179, 2610.26835, 2610.24900, 2610.20600, 2610.18491, 2610.15989, 2610.20058, 2611.02280) |
 | TeX of the closest 2026 papers | Cureton-Thorner (Hexagon 2610.00200v2, the source of the 31/32 strip); Frei-Sofos-Widmer 2610.18491 (applications of quasi-RH to class groups); 2610.20600 (small defining polynomials; cites Cureton-Thorner) | no discriminant lower bound; "Odlyzko" occurs only as Lagarias-Odlyzko (Chebotarev); 2610.20600 uses Minkowski's second theorem only |
 | Zenodo API | "discriminant bounds"; "Odlyzko bounds"; "root discriminant" "quasi-Riemann"; "discriminant" "Cureton"; "Odlyzko" "zero-free"; "root discriminant" "unconditional"; "discriminant bounds" "number field" | nothing relevant (unit-distance, Fermat, Malle-type records; Zenodo 23605077 "Zero-Free Boundary Strips ..." has no discriminant content) |

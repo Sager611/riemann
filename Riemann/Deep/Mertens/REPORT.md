@@ -30,7 +30,7 @@ companion copies the body of Mathlib's private `LSeries_eq_mul_integral_aux`
 ## Gaps
 None for the target. Companion needs 0 ≤ θ (for θ < 0 the bound is false anyway, since
 |M(N)| < 1 eventually forces μ(p) = 0 at large primes; not formalized).
-Not wired into Riemann.lean / TREE.md (outside my allowed paths) — orchestrator to add imports.
+Not wired into Riemann.lean / TREE.md (outside my allowed paths) — review to add imports.
 
 ## Build
 `lake build Riemann.Deep.Mertens.ZeroFree Riemann.Deep.Mertens.Converge`

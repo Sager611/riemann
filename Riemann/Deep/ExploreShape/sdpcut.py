@@ -1,4 +1,4 @@
-"""explore53: J-th order local criterion, SDP with cutting planes (validated forms).
+"""analysis: J-th order local criterion, SDP with cutting planes (validated forms).
 Base: sdpJ LMIs (poly basis N0, s-grid); cuts: for each violation found on a fine s-grid with a larger basis Nv
 (validate.basis), add the linear constraint v^T M(s) v >= tol (v = violating eigenvector).  Repeat until the smallest
 eigenvalue (relative to the H^J Gram matrix at scale g) is >= -1e-9 on the fine grid.

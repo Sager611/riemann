@@ -1,6 +1,6 @@
 # RCAudit — derivations (referee of Riemann/Deep/Combos/NOTE.md §0–1)
 
-Date 2026-11-12. Auditor: rcaudit (Orca). Line numbers refer to Combos/NOTE.md as of this date. Notation as in NOTE §0.
+Date 2026-11-12. Auditor: rcaudit. Line numbers refer to Combos/NOTE.md as of this date. Notation as in NOTE §0.
 Scripts and outputs: checks/ (l12.py, l4g.gp, epstein.py, summaries *.out, l4g_out.txt, ep_big*.json).
 
 ## 0. Imported facts

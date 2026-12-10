@@ -1,8 +1,8 @@
 # Theorem U — the union of all d-cliques of a diameter graph in ℝ^d is (d+1)-colourable (4 ≤ d ≤ 8)
 
-Agent edm6, 2026-12-04. Status: PROVED — reviewer 1 (fresh, 2026-12-04 ~12:55 UTC): Theorem U proved, no gaps; GAPS only
+Agent a research track, 2026-12-04. Status: PROVED — reviewer 1 (fresh, 2026-12-04 ~12:55 UTC): Theorem U proved, no gaps; GAPS only
 in the scope of Corollary U′ (finiteness of H; witness wording; isolated base vertices; n ≥ 6), fixed below; reviewer 2
-(fresh, ~13:20 UTC): COMPLETE, no mathematical gap (two wording fixes, applied). Novelty scout (arXiv + math.MG listings
+(fresh, ~13:20 UTC): COMPLETE, no mathematical gap (two wording fixes, applied). Novelty review (arXiv + math.MG listings
 2026-11/12): NOT FOUND (novelty_U.md). Labels: proved = proof below.
 
 ## Statement

@@ -2,9 +2,9 @@ AUDIT PASSED: every step of DERIVATION.md and cert.py checks out against its sou
 
 # UnitCoverAudit — referee report on discovery unit-group-cover (Riemann/Deep/UnitCover), 19 Nov 2026
 
-Agent unitaudit (Orca). Read-only web (two arXiv e-prints); nobody contacted; no Lean; UnitCover/ and discoveries/
-untouched. Chain with line numbers: FULLPROOF.md. Every process < 300 MB (memcap peaks 15–136 MB; one Lemma D run that
-did all 1328 cells in one process grew to 295 MB and was killed after its first half; rerun in two halves, 134/136 MB).
+Agent unitaudit. Read-only web (two arXiv e-prints); nobody contacted; no Lean; UnitCover/ and discoveries/
+untouched. Chain with line numbers: FULLPROOF.md. Every process < [measurement omitted] (resource wrapper peaks 15–; one Lemma D run that
+did all 1328 cells in one process grew to  and was killed after its first half; rerun in two halves, 134/).
 
 ## Verdict per item (claim of discoveries/unit-group-cover.md, verbatim order)
 
@@ -35,7 +35,7 @@ did all 1328 cells in one process grew to 295 MB and was killed after its first 
   ≪ P^{1−σ}, σ ≤ 1/7, conductors > Y), ineffective Linnik for conductors ≤ Y (l.158, l.252).
 - **C. Certificate code** (FULLPROOF §7): every proof step a certified Arb sign; floats only choose parameters, each
   re-certified; outward rounding of printed constants; coverage from log 9 (cells) and log 3 (sup over Q) with no gaps;
-  undecided Arb comparisons fall back safely. Rerun of `cert.py all`: identical log, 51.1 s, 23 MB (logs/cert_rerun.txt).
+  undecided Arb comparisons fall back safely. Rerun of `cert.py all`: identical log, 51.1 s,  (logs/cert_rerun.txt).
 - **D. Independent recomputation** (code in this folder, logs/): indep_classes.py (own extended-gcd lattice insertion,
   canonical HNF, own Smith form: 1, 4, 48, 2340 closed sets, 57 classes for k = 4, tables and sets identical to cert.py;
   brute force on 10 groups), indep_union.py (mpmath.iv 256-bit: every a₁, b₁, sup U and table row), indep_delta.py (all

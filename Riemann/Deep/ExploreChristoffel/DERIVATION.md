@@ -1,4 +1,4 @@
-# explore38 derivation: Burnol's zero vectors at finite λ are Christoffel–Darboux kernels of a de Branges-type space
+# analysis derivation: Burnol's zero vectors at finite λ are Christoffel–Darboux kernels of a de Branges-type space
 
 Notation: K = L²(0,∞), Mellin on Re s = 1/2 with dτ/2π; (f,g) linear in f. χ = 1_(0,1], χ₁ = (1 + log t)χ (Mellin 1/s − 1/s²), M f(t) = t⁻¹∫₀ᵗ f (multiplier 1/(1−s)),
 U = Báez-Duarte operator (multiplier (s/(1−s))·ζ(1−s)/ζ(s)), V = (1 − M)²U, multiplier V(s) = (s/(1−s))³/χ(s) with ζ(s) = χ(s)ζ(1−s); |V| = 1 on the line,

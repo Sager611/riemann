@@ -1,1 +1,0 @@
-cd Borsuk/agents/crit5 && ( $PY klock_search.py certs/b0333_610_full.json 99/100 certs/b0333_610_core099.json 12 aws/klock_b0333_099.json 20000 > aws/klock_b0333_099.out 2>&1 & ) ; ( $PY klock_search.py certs/b0333_610_full.json 99/100 certs/b0333_610_core099.json 24 aws/klock_b0333_099_L24.json 20000 > aws/klock_b0333_099_L24.out 2>&1 & ) ; wait; echo ALLDONE

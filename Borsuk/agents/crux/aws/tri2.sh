@@ -1,1 +1,0 @@
-bash Borsuk/agents/crux/aws_tri2.sh

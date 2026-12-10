@@ -3,6 +3,8 @@
 theta from three (n - 1 in general) points of X and within theta of all of X; then colour the diameter graph.
 Floating point (tolerance 1e-9); a non-(n+1)-colourable outcome must be re-derived exactly before any claim.
 Usage: closure.py SEEDFILE.npy MAXN ROUNDS SEED K"""
+import os as _paths_os
+from shutil import which as _paths_which
 import numpy as np, sys, json, os, subprocess, tempfile, itertools, time
 sys.path.insert(0, 'Borsuk/code')
 from tabu import colour_tabu
@@ -79,7 +81,7 @@ if conf:
         for v in range(N): f.write(' '.join(str(v * K + cl + 1) for cl in range(K)) + ' 0\n')
         for i, j in E:
             for cl in range(K): f.write('-%d -%d 0\n' % (i * K + cl + 1, j * K + cl + 1))
-    rc = subprocess.run(['bash', '.scratch/memcap.sh', '290', '1800', 'Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True).returncode
+    rc = subprocess.run(['bash', (_paths_os.environ.get('RIEMANN_PATH_800FC4CD4A', 'input-800fc4cd4a.sh')), '290', '1800', (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True).returncode
     os.remove(fn); out['kissat'] = {10: 'SAT', 20: 'UNSAT'}.get(rc, rc)
-    if rc == 20: np.save('Borsuk/.scratch/closure_hit_%d.npy' % seed, X)
+    if rc == 20: np.save((_paths_os.environ.get('RIEMANN_PATH_334941B237', 'input-334941b237-%d')) % seed, X)
 out['s'] = round(time.time() - t0, 1); print(json.dumps(out), flush=True)

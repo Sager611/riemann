@@ -1,4 +1,4 @@
-NO FLAW FOUND: reduction re-derived by hand; all provided checks reproduce; 5,000+ critical-stratum leaves re-excluded by my own Arb/LP/Krawczyk prover with masses unrestricted; full coverage of the n=6 critical tree verified. Not checkable: Lei–Zhang entropy theorem, n=7 N=6 tree (54 GB logs withheld), smaller-strata leaves (never logged).
+NO FLAW FOUND: reduction re-derived by hand; all provided checks reproduce; 5,000+ critical-stratum leaves re-excluded by my own Arb/LP/Krawczyk prover with masses unrestricted; full coverage of the n=6 critical tree verified. Not checkable: Lei–Zhang entropy theorem, n=7 N=6 tree ( logs withheld), smaller-strata leaves (never logged).
 
 # Audit: Wikström, computer-assisted Krzyż n = 6, 7 (Zenodo 23964169 v2.0; arXiv:2610.15206)
 Claim: |a_n| ≤ 2/e for n = 6, 7, equality only for rotations of f_n = exp(−(1−z^n)/(1+z^n)).
@@ -23,7 +23,7 @@ shasum all OK; verify_release PASS; smoke PASS; replay leaves 9,331/9,331; split
 
 ## Could not be checked
 - Lei–Zhang entropy theorem (arXiv:2605.03949, v2): essential and not audited. The cited AM 2021 results were taken as given.
-- n=7 N=6 node trees: the 54.46 GB logs are withheld ("available by arrangement"). Only the batch chain and samples could be checked.
+- n=7 N=6 node trees: the  logs are withheld ("available by arrangement"). Only the batch chain and samples could be checked.
 - Smaller-strata leaves are never logged: coverage inside a job rests on the DFS code plus Kraft counts, and the arithmetic on the Taylor-model kernel (enclosures.tex not re-proved; n=7 N=5 alone is 6.7e10 nodes). My own branch-and-bound was too slow beyond N=1.
 - The 18M n=6 leaves were only sampled. The 618 (n=7) and 188 (n=6) logged mass contractions that the author's reference could not certify are not directly certified by anyone; my leaf checks do not rely on them.
 

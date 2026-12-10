@@ -1,4 +1,4 @@
-# t1_pr.py (explore22): positive-real (passivity) test of the 'xi network' Z(w) = F'/F(1/2 + w), Re w = eps > 0,
+# t1_pr.py (analysis): positive-real (passivity) test of the 'xi network' Z(w) = F'/F(1/2 + w), Re w = eps > 0,
 # i.e. Foster/Lagarias: Z is PR on Re w > 0 iff F has no zeros right of the line (RH for xi).
 # Scans G(eps, t) = Re F'/F(1/2 + eps + i t) for t in [t0, t1]; reports min, argmin and the negative intervals.
 # Usage: t1_pr.py <xi|mv|dh> t0 t1 dt eps1,eps2,...

@@ -11,7 +11,7 @@ def S(y):
 def psi(x): return S(4 * x) * S(4 * (1 - x))
 def quad(P):
     """composite Gauss-Legendre: P panels (P multiple of 8, so 1/8, 1/4, 3/4, 7/8 are panel ends), 48 nodes each.
-    (leggauss(n) builds an n x n companion matrix: n = 4800 took 520 MB and the first D run was killed by memcap.)"""
+    (leggauss(n) builds an n x n companion matrix: n = 4800 took  and the first D run was killed by memcap.)"""
     P = int(8 * np.ceil(P / 8)); g, w = np.polynomial.legendre.leggauss(48)
     a = np.arange(P) / P; h = 1.0 / P
     X = (a[:, None] + h / 2 + h / 2 * g[None, :]).ravel(); Wt = np.tile(h / 2 * w, P)

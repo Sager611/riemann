@@ -9,7 +9,7 @@
   declaration; Candidate.bound (Candidate/Main.lean l.9-14) is followed by #print axioms (l.16). R319's 'axiom output not
   found' is settled at source level (the printed axiom list itself was not run here).
 * State of the art: no NEW Nov 2026 arXiv item improves B_2 or the density exponent A(sigma) <= 30/13; the closest,
-  2610.15989, is local (sigma <= 4/5). hexagonmath.org index not parsed (scout: no ids extracted).
+  2610.15989, is local (sigma <= 4/5). hexagonmath.org index not parsed.
 * Exploration: representation zeta functions of groups (2509.13254 Thm 1: SL_3(Z) has an Euler product and local
   functional equations but a natural boundary at Re s = 5/8) separate local Euler structure from global analytic
   continuation, already noted in R305 (known); quantum modular forms / Habiro (2009.07236, 1310.2261, 1704.06367) and

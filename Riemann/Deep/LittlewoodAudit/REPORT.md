@@ -2,7 +2,7 @@ AUDIT PASSED: every item (a)–(f) of littlewood-half-plane holds as written, ap
 
 # LittlewoodAudit: line-by-line referee of littlewood-half-plane (Riemann/Deep/Littlewood78), 19 Nov 2026
 
-Agent lwaudit (Orca), node N11. Read-only web access (arXiv TeX of Dusart 1002.0442). Nobody contacted. No Lean, no commits.
+Agent lwaudit, node N11. Read-only web access (arXiv TeX of Dusart 1002.0442). Nobody contacted. No Lean, no commits.
 Riemann/Deep/Littlewood78/ and discoveries/ untouched. The chain with source line numbers is in FULLPROOF.md.
 
 ## Verdict per item (hypothesis H(B), B = 0.87338196661320752, Lean-checked: HPAudit l.1, l.38)
@@ -84,7 +84,7 @@ If the error terms are weakened to the classical Rosser–Schoenfeld shapes, 1/(
 covers): (a) still holds (worst margin 0.0152), 0.116 from Λ = 4 holds (0.0203), the Λ ≤ 3 value holds (0.0153), ω(8) < 0;
 only the 0.115 threshold moves from 3.13 to 3.14. So only (b)'s decimal 3.13 needs Dusart's exact constants.
 
-## Reviewer (one subagent, the most delicate step pasted inline)
+## Reviewer (one review, the most delicate step pasted inline)
 
 Step: Hadamard identity (signs, ½ψ term), the involution ρ ↔ 1 − ρ̄ for complex χ, Lemma 6 (pairs) with fixed points and
 multiplicities, and the loop (Z-bound, (★), where κ₁ < 1 and κ₀ ≥ 0 are used). Verdict: CORRECT ("pairing nonnegative sums
@@ -107,8 +107,8 @@ S2 also in HP141/REPORT.md l.25 ("limit 0.11694"). Full list: dependents.txt.
 ## Files (Riemann/Deep/LittlewoodAudit/)
 
 FULLPROOF.md (the chain, line references P: PROOF.md, C: cert.py, D: Dusart TeX); lwcheck.py + lwcheck_B.log, lwcheck_78.log
-(+ .err: /usr/bin/time and memcap peaks, ≤ 16 MB); trans.py + trans.log; lwweak.py + lwweak.log; classno.py +
-classno_1e7.log (peak 55 MB); complexL.py + complexL.log (41 MB); thresh.gp + thresh.log; sidemax.gp + sidemax.log;
-cplxsanity.py + cplxsanity.log; dependents.txt. Every run under .scratch/memcap.sh 290, one process at a time.
+(+ .err: /usr/bin/time and resource wrapper peaks, ≤ [measurement omitted]); trans.py + trans.log; lwweak.py + lwweak.log; classno.py +
+classno_1e7.log; complexL.py + complexL.log (); thresh.gp + thresh.log; sidemax.gp + sidemax.log;
+cplxsanity.py + cplxsanity.log; dependents.txt. Every run under [local file] 290, one process at a time.
 
 RH relevance: N11

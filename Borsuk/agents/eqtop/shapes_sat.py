@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SAT census of OpenAI #156-type support-complex systems by GSS shape (agent eqtop).
+"""SAT census of external #156-type support-complex systems by GSS shape (agent eqtop).
 
   uv run --no-project --with python-sat python Borsuk/agents/eqtop/shapes_sat.py \
       [--min-m 2 --max-m 10] [--shapes "0,1,2,3;0,2,4"] [--modes W,N,NC,NCS,MAX] \

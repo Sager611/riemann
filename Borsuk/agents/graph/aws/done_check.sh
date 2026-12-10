@@ -1,1 +1,0 @@
-ps aux | grep -E "agents/graph/code|code/(p17_real|circ_sos|sos_dual|sw_index|k4_sat)" | grep -v grep | grep -v done_check | wc -l

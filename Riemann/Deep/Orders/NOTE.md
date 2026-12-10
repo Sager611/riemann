@@ -172,9 +172,9 @@ perfect sequences for every 12 ≤ N ≤ 160 and all 11 working orders.
 
 ## 7. Remarks
 
-- The scout table was wrong in three places: N = 11 is not perfect for + ÷ − ×,
+- The review table was wrong in three places: N = 11 is not perfect for + ÷ − ×,
   × ÷ + − and ÷ × + − (N0 = 12, not 10, 8, 8), and it omitted the sporadic small N.
 - Whether an order fails is decided in its first five moves. Among working orders the
   cyclic class only fixes the round type; the rest of the argument is uniform.
-- verify.py: about 6 s, peak memory about 100 MB, no dependencies beyond Python 3.
+- verify.py: about 6 s, peak memory about [measurement omitted], no dependencies beyond Python 3.
 - Open: counting perfect sequences; other starting numbers; removing an operation.

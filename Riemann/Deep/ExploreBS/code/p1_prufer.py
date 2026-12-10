@@ -1,4 +1,4 @@
-# p1_prufer.py (explore57): Prufer angle of Hardy's Z w.r.t. the theta-oscillator (y'/theta')' + theta' y = 0.
+# p1_prufer.py (analysis): Prufer angle of Hardy's Z w.r.t. the theta-oscillator (y'/theta')' + theta' y = 0.
 # Z = r sin(phi), Z'/theta' = r cos(phi);  phi' = (theta'(Z'^2 - Z Z'') + theta'' Z Z')/(Z'^2 + theta'^2 Z^2).
 # Checks: (1) crossings of k*pi by phi = sign changes of Z (count), (2) phi + theta + arg zeta'(1/2+it) = const mod 2pi,
 # (3) floor: min phi' vs (1/2) log 2 (RH + Speiser prediction), (4) same for Davenport-Heilbronn (DH) on [18, TDH].

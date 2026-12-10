@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """chebaudit: for all 405 kernels: g(s0) = min(a, b/2) (mpmath digamma) range, and Phi(1) by plain closed form AND by
 mpmath quadrature of int_0^U F(u) e^{-u} du, compared with cert's printed P1."""
+from pathlib import Path as _paths_Path
 import json, re
 import mpmath as mp
 mp.mp.dps = 30
-D = '/Users/adriansager/playground/riemann/Riemann/Deep/ChebExp/'
+D = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ChebExp/')
 chains = json.load(open(D + 'chains.json'))
 P1c = {}; cur = None; idx = 0
 for line in open(D + 'logs/cert_output.txt'):

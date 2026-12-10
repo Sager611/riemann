@@ -27,5 +27,5 @@ F9 055: theta 11/20 quad-vs-arb max rel.diff (W2, W2') 1.21e-40; R +-1e-3 rel: m
 F9 060: theta 3/5 quad-vs-arb max rel.diff (W2, W2') 6.13e-41; R +-1e-3 rel: max kappa - kappa_cert [-1.6968e-7 +/- 1.22e-12]; checks True
 F9 uniform: theta 1/2 quad-vs-arb max rel.diff (W2, W2') 2.81e-40; R +-1e-3 rel: max kappa - kappa_cert [-1.1139e-7 +/- 2.93e-12]; checks True
        16.54 real        10.90 user         0.34 sys
-            15270392  peak memory footprint
-memcap: peak 23 MB rc=0
+
+

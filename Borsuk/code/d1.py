@@ -10,6 +10,7 @@ the refined search over subsets S that avoid pairs at squared distance > s).
 All arithmetic is exact: coordinates in Z[w] (w = phi or sqrt 2) scaled to integers, int64 with an
 overflow guard.  Usage: python d1.py [group ...]   (groups: A4 B4 F4 H4 ROOTS)
 """
+import os as _paths_os
 import sys, itertools, json, time
 from fractions import Fraction as Fr
 from math import lcm
@@ -293,7 +294,7 @@ def check_set(name, field, pts, vt, out):
 
 if __name__ == '__main__':
     groups = sys.argv[1:] or ['ROOTS', 'A4', 'B4', 'F4', 'H4']
-    with open('Borsuk/.scratch/d1_results.jsonl', 'a') as out:
+    with open((_paths_os.environ.get('RIEMANN_PATH_FD1474D50F', 'input-fd1474d50f.jsonl')), 'a') as out:
         for g in groups:
             for name, field, pts, vt in sets_for(g):
                 print(f'{name}: n={len(pts)}', file=sys.stderr, flush=True)

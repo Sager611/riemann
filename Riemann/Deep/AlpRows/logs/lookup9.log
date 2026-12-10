@@ -13,4 +13,4 @@ GlobalTheory.Fc.StageZeroRow.row_rRows_stage0_alt [T] dist=8 Development/Automor
 GlobalTheory.LocalRows.lg1_sLp_sO_hTF [T] dist=8 Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/AtChoice.lean:27-28
 GlobalTheory.T.open0_of_unitary_group_hypotheses [T] dist=6 Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/OpenOrbitOfUnramifiedExponents.lean:75-76
 GlobalTheory.T.period_entries_tie_and_level_valuations_at_built [T] dist=8 Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/SixRowsAtMemberStatement.lean:12-13
-memcap: peak 0 MB rc=0
+

@@ -1,4 +1,4 @@
-# t3_davenport.py — explore6 T3: the rotation family (contains the constant at alpha = 0).
+# t3_davenport.py — analysis T3: the rotation family (contains the constant at alpha = 0).
 # sup_alpha |S_x(alpha)|, S_x(alpha) = sum_{n<=x} mu(n) e(n alpha), on a 4x-oversampled grid (rfft), x = 2^k.
 # Compares with |M(x)| = |S_x(0)| and with the proven exponents: Davenport (log-power), textbook split under a
 # zero-free half-plane Re s > Theta for all Dirichlet L: (2+Theta)/3; Baker-Harman under GRH: 3/4.

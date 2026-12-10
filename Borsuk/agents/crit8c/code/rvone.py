@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """RV_d numerics for one graph given as group+S (Cayley) or edge list; optional vertex deletion.
 Usage: rvone.py SPEC d STARTS SEED   SPEC = cay:GROUPFILE.json:s1,s2,...[:del=v1,v2] | json:EDGEFILE (nv, edges)
-Prints best penalty, quantiles, max edge ip; saves best vectors to /tmp/rv_best.npy"""
+Prints best penalty, quantiles, max edge ip; saves best vectors to [local path]"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, numpy as np
 from scipy.optimize import minimize
 spec, d, starts, seed = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
@@ -35,5 +37,5 @@ for s in range(starts):
     vals.append(r.fun)
     if r.fun < best[0]: best = (r.fun, r.x)
 vals = np.sort(vals); Z = best[1].reshape(n, d); U = Z / np.linalg.norm(Z, axis=1)[:, None]
-np.save('/tmp/rv_best.npy', U)
+np.save((_paths_os.path.join(_paths_tmp(), 'rv_best.npy')), U)
 print(json.dumps({'n': n, 'edges': int(len(E)), 'd': d, 'starts': starts, 'best': float(vals[0]), 'q': [float(v) for v in vals[:5]], 'max_edge_ip': float(np.max(np.einsum('ij,ij->i', U[E[:, 0]], U[E[:, 1]])))}))

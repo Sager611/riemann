@@ -1,4 +1,4 @@
-# t3_windows.py (explore32): Beckner-type window bounds vs exact Galerkin minima vs the prime part, sectors even/odd.
+# t3_windows.py (analysis): Beckner-type window bounds vs exact Galerkin minima vs the prime part, sectors even/odd.
 # Parts in CCM's basis (closed forms of weil_matrix.py, copied from Riemann/Deep/WeilSimple): Arch, pole, primes.
 import sys, json, numpy as np
 from flint import arb, ctx, fmpq

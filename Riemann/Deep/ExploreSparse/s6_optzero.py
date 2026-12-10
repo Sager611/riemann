@@ -1,5 +1,6 @@
-# explore61 s6: zero formula along the hybrid optimizer.  Q = dist(P_W1 h, V_N)^2 vs (1/L) sum_rho |M[P_W1perp T e](rho)|^2,
+# analysis s6: zero formula along the hybrid optimizer.  Q = dist(P_W1 h, V_N)^2 vs (1/L) sum_rho |M[P_W1perp T e](rho)|^2,
 # R = |P_W1perp T e|^2, Z = sum_rho |M[g](rho)|^2/|g|^2 (zero visibility of the roughness g = P_perp Te).  usage: s6_optzero.py npzfile NZ MMAX
+from pathlib import Path as _paths_Path
 import sys, os, math, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -9,7 +10,7 @@ t0 = time.time()
 f, NZ, MMAX = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 z = np.load(f); head = [int(k) for k in z['head']]; e = z['e']
 N = int(f.split('_N')[1].split('_')[0]); Qg = int(f.split('_Q')[1].split('_')[0]); L = math.log(N)
-gam = np.load('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy')[:NZ]
+gam = np.load((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy'))[:NZ]
 s = 0.5 + 1j * gam
 def Dsum(s):
     out = np.zeros(len(s), complex)

@@ -1,8 +1,8 @@
 OPEN: the needed bound is not falsified (the kept Bessel phase costs nothing in exact Kloosterman-fraction sums, which sit at the random-model size N^{−1/2}, far below the needed Q^{−1/4}X0^δ) and is neither equivalent to nor implied by a named open conjecture; the closest known result is the Bombieri–Iwaniec double large sieve, which keeps the phase and in e1rate's own bookkeeping gives ν < min{2θ−1, θ/2} on (3/5, 1), so route (a)'s target is met on [5/8, 0.8] modulo one unproved spacing lemma, while on (3/5, 5/8) the exact gap is a Deshouillers–Iwaniec-type type-II bound with the phase kept losing less than X0^{(5−8θ)/(4(1−θ))} (1/8 at θ = 0.6).
 
 # e1phase — falsification of ceilaudit10's e1rate lead (type II keeps the Bessel phase)
-Orca e1phase, 20 Nov 2026, 16:56–18:2x UTC. Inputs read-only: Riemann/Deep/E1Rate/{DERIVATION.md, exponents.py}, Riemann/Deep/CeilAudit10/{REPORT.md §2, code/e1_routes.py, e1_delta.py}.
-Exponents: powers of T; relative = divided by the main term ≍ H = T^θ; ε-losses suppressed. Code/logs: Riemann/Deep/E1Phase/code/ (memcap peaks ≤ 155 MB, max RSS ≤ 176 MB by /usr/bin/time -l; memcap lines in logs).
+analysis e1phase, 20 Nov 2026, 16:56–18:2x UTC. Inputs read-only: Riemann/Deep/E1Rate/{DERIVATION.md, exponents.py}, Riemann/Deep/CeilAudit10/{REPORT.md §2, code/e1_routes.py, e1_delta.py}.
+Exponents: powers of T; relative = divided by the main term ≍ H = T^θ; ε-losses suppressed. Code/logs: Riemann/Deep/E1Phase/code/ (resource wrapper peaks ≤ [measurement omitted], max RSS ≤ [measurement omitted] by /usr/bin/time -l; resource wrapper lines in logs).
 
 ## 1. The needed bound, exactly (e1rate notation)
 Defining lines. DERIVATION.md l. 12–13: O = Σ_g (4π/g) Σ_{(p,q)=1} Σ_n β_p γ_q α_n e(nq̄/p) Φ(n/(pq)), Φ(x) = e(−x)𝒲(x), |β_p| ≤ P^{−1}, |γ_q| ≤ Q^{−1},
@@ -26,7 +26,7 @@ Observation: for A = 1 the plain large sieve for the fractions q̄/p (spacing �
   length N/√X0 costs X0^{1/4} (heuristic, assuming the shifted points stay 1/P²-spaced) and gives exactly E1's ν < (3θ−1)/4 at the block.
 
 ## 2. Falsification attempts
-### 2.1 Direct computation of (★) with the phase kept (ls.py → ls.log; exact q̄ = q⁻¹ mod p; peak 155 MB)
+### 2.1 Direct computation of (★) with the phase kept (ls.py → ls.log; exact q̄ = q⁻¹ mod p; peak [measurement omitted])
 Model: p, q ∈ [y, 2y), (p,q) = 1; n ∈ [N, 2N), w(n/N) = sin²(π(n/N−1)); Φ = w·exp(iX0√((n/N)·y²/(pq))) (phase X0 at the centre, as l. 16–17; amplitude dropped);
 sizes tied as at θ = 0.6, ν = 0.22857: N = y^{1.125}, X0* = y^{1.75}. Relative l¹ = Σ_{p,q}|Σ_n C(n)Φ e(nq̄/p)| / (R·Σw). C: d(n)/max (structured), random
 unimodular (mean of 3), adversarial = best of 6 Boyd ∞→1 ascents (starts: d(n), dechirped d(n), random, conjugated rows). Control "randfr": q̄/p → uniform random.
@@ -121,13 +121,13 @@ Use. The kept phase of O (every block, arbitrary β_p γ_q α_n, no Vaughan) is 
 - Novelty (light, no claim): arXiv search (approach arxiv) "double large sieve Kloosterman fractions Bessel phase", "twisted second moment zeta short intervals
   mollifier Kloosterman", "double large sieve … short interval zeta": no hit applying the double large sieve to the short-window dual (only Tang 2608.14852,
   2401.01057, θ = 1 or single pairs); our repo: "double large sieve" only in Riemann/Deep/ExploreDeterminant (unrelated). Before any DISCOVERIES entry: prove SL,
-  full reviewer, monthly-listing novelty scan (AGENTS.md).
+  full reviewer, monthly-listing novelty scan ([local file]).
 
 ## Suggested NOGO line
-- e1phase (Orca, N8 falsification of ceilaudit10's e1rate lead): OPEN, not falsified — its load-bearing instance is (★) Σ_{p,q}|Σ_n C(n)e(nq̄/p)Φ(n/(pq))| with A = 1 (no Vaughan, arbitrary C), which with the Bessel phase kept costs nothing numerically (adversarial ratio 0.98–0.99 up to 10X0*, size N^{−1/2} ≪ needed Q^{−1/4}); Kuznetsov + spectral large sieve with the phase in the test function pays the sharp Weyl term (mass ≍ X0, δ = 1/2 returns), so any proof must be non-spectral or sign-exploiting; the Bombieri–Iwaniec double large sieve keeps the phase bilinearly and gives ν < min{2θ−1, θ/2} (> E1 on (3/5,1), ≥ route (a) on [5/8,0.8]) modulo the open spacing lemma SL for (q̄/p, pq) at scale (1/N, PQ/X0) (numerically true to 1%, beyond Farey spacing); zeros: LB +≤ 0.0025 only on θ ∈ (0.6, 0.6101); route (a) at θ = 0.6 still needs δ < 1/8.
+- e1phase: OPEN, not falsified — its load-bearing instance is (★) Σ_{p,q}|Σ_n C(n)e(nq̄/p)Φ(n/(pq))| with A = 1 (no Vaughan, arbitrary C), which with the Bessel phase kept costs nothing numerically (adversarial ratio 0.98–0.99 up to 10X0*, size N^{−1/2} ≪ needed Q^{−1/4}); Kuznetsov + spectral large sieve with the phase in the test function pays the sharp Weyl term (mass ≍ X0, δ = 1/2 returns), so any proof must be non-spectral or sign-exploiting; the Bombieri–Iwaniec double large sieve keeps the phase bilinearly and gives ν < min{2θ−1, θ/2} (> E1 on (3/5,1), ≥ route (a) on [5/8,0.8]) modulo the open spacing lemma SL for (q̄/p, pq) at scale (1/N, PQ/X0) (numerically true to 1%, beyond Farey spacing); zeros: LB +≤ 0.0025 only on θ ∈ (0.6, 0.6101); route (a) at θ = 0.6 still needs δ < 1/8.
 
 ## Files
 Riemann/Deep/E1Phase/: REPORT.md; code/diag.py → diag.log (binding block/piece/DI term, route (a), θ = 0.6, 0.7, 0.8); code/ls.py → ls.log ((★) with exact q̄, X0 scan,
-adversarial/random/d(n), random-fraction control; peak 155 MB); code/spec.py → spec.log (Weyl-law mass of the Kuznetsov majorant); code/dls_count.py → dls_count.log and
+adversarial/random/d(n), random-fraction control; peak [measurement omitted]); code/spec.py → spec.log (Weyl-law mass of the Kuznetsov majorant); code/dls_count.py → dls_count.log and
 code/dls_count2.py → dls_count2.log (SL counts, all p, q and primes); code/book.py → book_dls.log (bookkeeping with the double large sieve), book_all.log (with e1rate's
-DI/Weil blocks, θ = 0.85–0.9); code/lb_dls.py → lb_dls.log (LB effect, crossover 0.6101). .scratch/e1phase/STATE.md. No downloads; nothing written outside these paths.
+DI/Weil blocks, θ = 0.85–0.9); code/lb_dls.py → lb_dls.log (LB effect, crossover 0.6101). [local file] No downloads; nothing written outside these paths.

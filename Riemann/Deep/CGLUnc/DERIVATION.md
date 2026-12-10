@@ -115,11 +115,11 @@ Escape route 'any configuration-wise lemma on one window's data' (marks.py): on-
 ## D7. Family-wide one-window cap: not obtained
 cover_marks.py: 720 relaxed mark patterns (S ≤ 8, relaxed at record/MT/optimal windows); maximise t with
  Ψ − Σλ_iΦ_i ⪰ tI (Ψ = 2∫₀¹T_sym(α)α dα, Φ_i the patterns' form-factor matrices): t* = −0.0181 < 0 (SCS; the ν-capped
- runs were cut by the 1200 s watchdog). No window-independent double adversary exists in this library, so one-window
+ runs were cut by the 1200 s review). No window-independent double adversary exists in this library, so one-window
  caps are per window only (float: MT 0.676483, record 0.677662, optimal TEN window 0.677965).
 
 
-## D8. Orchestrator referee (Prop D/D2: GAP repairable) — repaired in PROOF.md / REPORT.md
+## D8. review referee (Prop D/D2: GAP repairable) — repaired in PROOF.md / REPORT.md
 Class = arena ActualDefectEstimate for every ZeroConfig (Z_X on-line simple, fields checked); augmented normalised Gram
 G₀₀ = 1 with certified rational λ; one common configuration X̄_B by operator-norm convergence + PD margin; complex only
-Hermitian/|k|²; family J ≤ 96 (orchestrator rerun J = 96, min pivot 3.8468e−4); uncovered freedoms listed.
+Hermitian/|k|²; family J ≤ 96; uncovered freedoms listed.

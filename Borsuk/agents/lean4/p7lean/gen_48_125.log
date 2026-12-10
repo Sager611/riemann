@@ -7,4 +7,4 @@ facet 5 leaves 916 solves 1141 fails 0 time 470
 facet 6 leaves 916 solves 1143 fails 0 time 520
 facet 7 leaves 916 solves 1143 fails 0 time 588
 total {'leaves': 7328, 'solves': 9140, 'fail': 0, 'exact_rej': 0} allok True time 588 s
-memcap: peak 88 MB, rc 0, 591 s
+

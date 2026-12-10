@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact check of the univalence certificate of arXiv 2610.21472, Thm 6.1 (pair x=9/16, y=3/8).
 Recomputes H = Q/B_a, 1/B(0)^2, the Schur-Cohn data of the Dieudonne polynomials P_c and
-Sturm root counts on [-1,1]; special values c = 0, +-1/sqrt2.  Needs sympy.  ~15 s, < 100 MB."""
+Sturm root counts on [-1,1]; special values c = 0, +-1/sqrt2.  Needs sympy.  ~15 s, < [measurement omitted]."""
 import sympy as sp
 I = sp.I
 x, y = sp.Rational(9, 16), sp.Rational(3, 8)

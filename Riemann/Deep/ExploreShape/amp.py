@@ -1,4 +1,4 @@
-"""explore53: the amplifier for the certificate. Float: top eigenvector of (C0, R) for the Arb-certified rational J = 4 form
+"""analysis: the amplifier for the certificate. Float: top eigenvector of (C0, R) for the Arb-certified rational J = 4 form
 (logs/cert4_k3.34.json) at kappa, degree d, twist v optimised; converted to GapBar's convention
 f(U) = sum_n A_n P_n(2U/theta - 1) (optmid.py: a = R^{-1} y, A = a * norm), A_0 = 1, 16 digits.
 usage: amp.py d kappa D_cert out.json [form.json]"""

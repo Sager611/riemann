@@ -7,7 +7,7 @@ import Riemann.Deep.LeanPrefix.Parity
 A word in the generators is coded by a natural number c (base 3, lowest digit applied first:
 0 = r_n, 1 = r_m, 2 = r_k) and a length f. The kernel evaluates the word on every point
 (decide +kernel: the kernel itself evaluates; no compiled evaluation) and checks that it is the transposition (0, P 0); then
-G = S_n by IsCycleP.G_eq_top_of_swap. Words found by .scratch/prefixlean/words.py.
+G = S_n by IsCycleP.G_eq_top_of_swap. Words found by [local file]
 -/
 
 namespace Riemann.Deep.LeanPrefix

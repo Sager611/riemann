@@ -1,6 +1,6 @@
 #!/bin/bash
 # run_fwht.sh — exact spectra sweep (sequential, single-threaded)
-B=/Users/adriansager/playground/riemann/.scratch/explore33/fwht
+B=${RIEMANN_PATH_857081054E:-input-857081054e}
 echo "## system 0 (primes), all x <= 96"
 for x in $(seq 2 96); do $B 0 $x 1 0 | head -2; done
 for x in 23 47 89; do

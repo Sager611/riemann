@@ -2,10 +2,12 @@
 """cert3u_check.py (agent crux3): independent re-check of cert3u.py JSON. Contacts p_k are handled as exact elements a + b*sqrt3 of Q(sqrt3)
 (coordinates), distances computed componentwise in Q(sqrt3); signs decided by comparing squares (independent code path); new CNF numbering
 (var = a + n*c + 1); kissat + drat-trim.  Usage: cert3u_check.py CERT.json OUTPREFIX"""
+import os as _paths_os
+from shutil import which as _paths_which
 import json, sys, subprocess
 from fractions import Fraction as Fr
 J = json.load(open(sys.argv[1])); OUT = sys.argv[2]; T = Fr(J['T'])
-KIS = 'Borsuk/.scratch/tools/kissat/build/kissat'; DT = 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')); DT = (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 class Q3:
     def __init__(s, a, b=0): s.a, s.b = Fr(a), Fr(b)
     def __add__(s, o): o = o if isinstance(o, Q3) else Q3(o); return Q3(s.a + o.a, s.b + o.b)

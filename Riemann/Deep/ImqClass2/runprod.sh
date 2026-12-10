@@ -10,7 +10,7 @@ while read -r name lo hi; do
   [ -z "$name" ] && continue
   [ -f STOPSIEVE ] && { echo "stopped before $name $(date +%H:%M:%S)" >> runs/prod.status; break; }
   if [ -f runs/p_$name.log ] && rg -q '^DONE' runs/p_$name.log; then continue; fi
-  OMP_NUM_THREADS=1 perl -e 'alarm 1800; exec @ARGV' ./isieve2 $N $lo $hi runs/p_$name
+  OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" perl -e 'alarm 1800; exec @ARGV' ./isieve2 $N $lo $hi runs/p_$name
   rc=$?
   if [ $rc -ne 0 ]; then echo "FAIL $name [$lo,$hi] exit $rc $(date +%H:%M:%S)" >> runs/prod.status; else echo "chunk $name [$lo,$hi] end $(date +%H:%M:%S)" >> runs/prod.status; fi
 done < "$F"

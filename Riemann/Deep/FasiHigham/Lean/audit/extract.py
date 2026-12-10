@@ -1,4 +1,5 @@
 
+import os as _paths_os
 import re, os
 base = 'Riemann/Deep/FasiHigham/Lean/'
 want = {'Defs.lean': ['def qcoef', 'def cs', 'def c ', 'theorem conv '],
@@ -33,5 +34,5 @@ for f, keys in want.items():
                         block.append(lines[k]); k += 1
                 out.append('-- ' + f + '\n' + '\n'.join(lines[j:i] + block))
                 break
-open('.scratch/fasilean/statements.txt', 'w').write('\n\n'.join(out) + '\n')
+open((_paths_os.environ.get('RIEMANN_PATH_A53B3BE109', 'input-a53b3be109.txt')), 'w').write('\n\n'.join(out) + '\n')
 print(len(out), sum(x.count('\n') for x in out))

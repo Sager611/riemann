@@ -1,5 +1,5 @@
 /-!
-# Round 120 — triage of 8 recent Zenodo claims (Sep–Oct 2026; Zenodo API sorted by date; scouts downloaded and read them)
+# Round 120 — triage of 8 recent Zenodo claims (Sep–Oct 2026; Zenodo API sorted by date; review downloaded and read them)
 
 No discovery, no significant refutation. Every flaw below is visible on first reading.
 * 23334982 Islam, "Formal Proof in Lean 4": no axiom or sorry, but it proves only the reformulation
@@ -9,7 +9,7 @@ No discovery, no significant refutation. Every flaw below is visible on first re
 * 23028070 Islam, "machine-checked, one bit": circular. The premise structure SelfGrounding already contains RH,
   and Faces carries the equivalences as fields.
 * 23441946 Mehennaoui: conditional only (windowed determinants with real zeros converging to Ξ, then Rouché).
-* 23161134 Caceres: RH-equivalent energy criteria; explicitly not a proof. A scout objected to
+* 23161134 Caceres: RH-equivalent energy criteria; explicitly not a proof. A review objected to
   ψ(x) − x ≪ x^Θ log² x with Θ = sup Re ρ, but that bound is standard (explicit formula with T = x; Ingham).
 * 23120700 Saito, a claimed disproof: "π(x) − li(x) is unbounded both ways" contradicts nothing.
   Von Koch allows O(√x log x), and Littlewood's Ω± is consistent with RH.

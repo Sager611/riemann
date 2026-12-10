@@ -7,7 +7,7 @@
   function fields (2611.02217 Thm 1.1); no Selberg-class extension.
 * Wild (GL(2) transfer): Euler product, prime coefficients and the approximate functional equation hold for a newform
   L(s, f), but there is no pole at s = 1, Lambda_f(n) is not nonnegative, the degree is 2, and the amplified
-  fourth-moment/product-moment estimate behind Liu's Prop. v:prop:refined-numerator (OpenAI Lemma 18.1) has no GL(2)
+  fourth-moment/product-moment estimate behind Liu's Prop. v:prop:refined-numerator (external Lemma 18.1) has no GL(2)
   analogue: that estimate (plus cubic-theta positivity) is the exact missing input.
 * Computation: the Davenport-Heilbronn off-line zero 0.808517182457 + 85.699348485378 i confirmed (mpmath, two seeds,
   |f| = 3.8*10^-21): our R2 filter stands.

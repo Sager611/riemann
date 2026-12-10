@@ -117,7 +117,7 @@ margin is the least angle ∠(u, −w) over same-coloured cells.  Not a position
 
 - **N10 (2026-12-03 01:16 UTC) CERTIFIED transversal (forbidden-arc) argument — the whole anchored family is dead for every cap radius**
   (c15_arcs.py, mpmath interval arithmetic; reviewer GAPS fixed: outward-rounded radians from exact degree endpoints, conservative cap
-  threshold, exact tiling checks; AWS run arcs30b).  For every box [α0, α0 + 1°] × [β0, β0 + 1°], α ∈ [−30°, 30°], the code exhibits, for
+  threshold, exact tiling checks; remote run arcs30b).  For every box [α0, α0 + 1°] × [β0, β0 + 1°], α ∈ [−30°, 30°], the code exhibits, for
   each colour k, a witness u ∈ W_0 (pole 0's witnessed directions) and a dual-cone vector n = Σ_j λ_j (V_k − V_j), λ >= 0, with
   max_box <n(α, β), u> + |n|/√6 < 0, i.e. d(u, T_k(α, β)) > ε*; every witness has <u, p̂_k> <= 1/4 < sin ε*, so it also avoids every cap of
   radius <= 90° − ε*.  Pole 0 is certified on 124 of the 360 β-boxes for every α-box; the three 120°-shifted copies cover all 360.
@@ -168,7 +168,7 @@ Claim: every Π-rotation-invariant crux body at r = 1/3 fits NC(β) for every β
 cos(120° + δ) >= (|w|² − 2/3)/(2|w|R) >= −1/√2, so δ <= 15°, and its cell lies in cap(p̂_k, 45°) ⊂ cap(p̂_k, 65.9°)) + a branch-and-bound
 certificate over (w-wedge, s ∈ (0, 1/2], γ ∈ [0°, 180°]) (cert_inv4.py).  Reviewer (2026-12-02 22:44 UTC) on cert_inv3: GAPS — patch radius used cos at
 the patch centre (must use the latitude nearest the equator), projection distances not certified, float gaps between boxes; all three
-fixed in cert_inv4.py (feasible-witness upper bounds on d(u, T_k), boxes enlarged by 1e-9).  Running on AWS in 9 γ-chunks (ci4_*).
+fixed in cert_inv4.py (feasible-witness upper bounds on d(u, T_k), boxes enlarged by 1e-9).  Running on remote in 9 γ-chunks (ci4_*).
 Remaining caveat: floating point (not interval) arithmetic; the margins (1e-6° on slack, 1e-9 on boxes) dominate rounding by orders
 of magnitude but are not a formal enclosure.
 - Lemma LI (local invariance ⇒ slice cell; elementary, to review): if K ∋ R_φ y for all φ in a two-sided neighbourhood of 0 (R_φ = rotation

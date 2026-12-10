@@ -3,6 +3,6 @@
 # Prints one JSON line: U < Lodd, U < L2, rig [true, true], even_simple true.
 set -e
 cd "$(dirname "$0")"
-cc -O2 -ffp-contract=off -o /tmp/ws_rscan rscan.c
-rm -rf /tmp/ws_scan /tmp/ws_rerun.jsonl; mkdir -p /tmp/ws_scan
-OMP_NUM_THREADS=1 WZ_RSCAN=/tmp/ws_rscan WZ_SCAN=/tmp/ws_scan uv run --no-project --with mpmath --with numpy --with python-flint python3 run_windows.py /tmp/ws_rerun.jsonl 2
+cc -O2 -ffp-contract=off -o ${TMPDIR:-$(python3 -c 'import tempfile; print(tempfile.gettempdir())')}/ws_rscan rscan.c
+rm -rf ${TMPDIR:-$(python3 -c 'import tempfile; print(tempfile.gettempdir())')}/ws_scan ${TMPDIR:-$(python3 -c 'import tempfile; print(tempfile.gettempdir())')}/ws_rerun.jsonl; mkdir -p ${TMPDIR:-$(python3 -c 'import tempfile; print(tempfile.gettempdir())')}/ws_scan
+OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" WZ_RSCAN=${TMPDIR:-$(python3 -c 'import tempfile; print(tempfile.gettempdir())')}/ws_rscan WZ_SCAN=${TMPDIR:-$(python3 -c 'import tempfile; print(tempfile.gettempdir())')}/ws_scan uv run --no-project --with mpmath --with numpy --with python-flint python3 run_windows.py ${TMPDIR:-$(python3 -c 'import tempfile; print(tempfile.gettempdir())')}/ws_rerun.jsonl 2

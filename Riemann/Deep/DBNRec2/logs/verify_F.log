@@ -23,9 +23,9 @@ CHECKED 200000 row 58 elapsed 399.46
   },
   "seconds": 502.46025666594505
 }
-memcap: peak 44 MB rc=0
+
       513.18 real       311.89 user       218.42 sys
-            62652416  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -41,7 +41,7 @@ memcap: peak 44 MB rc=0
              1005826  involuntary context switches
            533241178  instructions retired
            618309187  cycles elapsed
-             2244944  peak memory footprint
+
 total 855216
 drwxr-xr-x@   6 adriansager  staff        192 Nov 20 15:39 .
 drwxr-xr-x@ 182 adriansager  staff       5824 Nov 20 15:31 ..

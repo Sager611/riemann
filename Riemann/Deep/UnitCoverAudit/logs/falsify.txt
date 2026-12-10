@@ -8,4 +8,4 @@ B: q=12 (H=4) k=4 delta=1/20 r=14 s=5: E[C_r^k] = 0.0003646 <= (3.1) 0.0005062: 
 B: q=15 (H=8) k=2 delta=1/10 r=16 s=5: E[C_r^k] = 0.0002253 <= (3.1) 0.0003103: True; exact Pr(S_N != G) = 1.06e-05 <= Lemma C bound 0.00632: True
 B: q=16 (H=8) k=3 delta=1/10 r=14 s=5: E[C_r^k] = 0.0007311 <= (3.1) 0.00102: True; exact Pr(S_N != G) = 3.54e-05 <= Lemma C bound 0.0245: True
 B: q=5 (H=4) k=4 delta=0 r=12 s=3: E[C_r^k] = 0.0002519 <= (3.1) 0.0005311: True; exact Pr(S_N != G) = 3.09e-05 <= Lemma C bound 0.0347: True
-memcap: peak 15 MB rc=0
+

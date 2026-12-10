@@ -1,4 +1,4 @@
-# ew_scan.py (explore67): Galerkin spectra of Weil's form Q = QW_lambda (c = lambda^2) and of its Markov part B = Q - pole,
+# ew_scan.py (analysis): Galerkin spectra of Weil's form Q = QW_lambda (c = lambda^2) and of its Markov part B = Q - pole,
 # both parity sectors, on a grid of windows c; floating point at working precision (orientation only, not rigorous).
 # B^ev = Q^ev - 2|cosh(x/2)><cosh(x/2)|, B^odd = Q^odd + 2|sinh(x/2)><sinh(x/2)| (pole: +2<f,cosh>^2 even, -2<f,sinh>^2 odd).
 # Usage: ew_scan.py N c1 c2 ...  (c decimal or p/q). Output: one JSON line per c.

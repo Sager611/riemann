@@ -101,7 +101,7 @@ this gives g(Π_k) > T_k for every k ≥ 15, so every k ≥ 15 is excluded.
 (The brief's route via Robin's ω(n) ≤ 1.3841 log n/log log n gives a cruder D₀; the k-split is sharper and needs no extra input.)
 
 **3.5 Robustness.** Replacing 0.11 by c, cert.py bisects the smallest c (3 decimals) with D₀(c) ≤ 10¹⁸ (the sieve range): c = 0.037.
-So a constant three times weaker than Littlewood78's suffices. For c = 0.037 the degree k = 15 is no longer excluded (its D₁₅⁺(c) ≤ 10¹⁸ enters D₀(c)) and the induction starts at k = 16; cert.py picks the base K for each c (the smallest K ≥ 15 with every k ∈ [K, 60] excluded), and the step constant computed at k = 15 bounds every later step (orchestrator reviewer note).
+So a constant three times weaker than Littlewood78's suffices. For c = 0.037 the degree k = 15 is no longer excluded (its D₁₅⁺(c) ≤ 10¹⁸ enters D₀(c)) and the induction starts at k = 16; cert.py picks the base K for each c (the smallest K ≥ 15 with every k ∈ [K, 60] excluded), and the step constant computed at k = 15 bounds every later step.
 
 ## 4. The computation (cert.py)
 

@@ -1,4 +1,4 @@
-"""explore53 cross-check of the higher moments <S^k>, k <= 4, against an INDEPENDENT implementation of BM's printed
+"""analysis cross-check of the higher moments <S^k>, k <= 4, against an INDEPENDENT implementation of BM's printed
 9-fold integrand (GapLambda search/bm/bmfloat.py, extended here from k <= 2 to k <= K; unshifted mollifier, real P).
 Compares, at the Wirtinger-optimal P for fixed v, the ratios <(v-S)^k>/<1> with moments.py (twist switched off).
 usage: crosscheck.py r theta kappa deg v n"""

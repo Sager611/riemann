@@ -1,4 +1,4 @@
-FORMALIZED: Theorem A, both directions (char 𝕜 = 0, G finite connected simple, n ≥ 2: A(G) ≅ A_RW(G) ⟺ G regular, or bipartite biregular with d₁/d₂ ∈ (𝕜^×)³), via Theorem N "⇒" (BCS22 Thm 2.4(i) "⇒" proved, not assumed), Theorem I (1)+(2), Lemma 2, Corollary 4.1 and §5; Corollary A: A(K_{1,2}), A(K_{1,3}), A(K_{2,3}) ≇ A_RW over ℚ (the survey's statement is false over ℚ), and over 𝕜 the statement holds for all G ⟺ every positive rational is a cube in 𝕜 (cube roots of all primes suffice). No named hypotheses; sorry-free; standard axioms only. Not compiled: the instances 𝕜 = ℝ, ℂ (their imports exceed the 290 MB cap).
+FORMALIZED: Theorem A, both directions (char 𝕜 = 0, G finite connected simple, n ≥ 2: A(G) ≅ A_RW(G) ⟺ G regular, or bipartite biregular with d₁/d₂ ∈ (𝕜^×)³), via Theorem N "⇒" (BCS22 Thm 2.4(i) "⇒" proved, not assumed), Theorem I (1)+(2), Lemma 2, Corollary 4.1 and §5; Corollary A: A(K_{1,2}), A(K_{1,3}), A(K_{2,3}) ≇ A_RW over ℚ (the survey's statement is false over ℚ), and over 𝕜 the statement holds for all G ⟺ every positive rational is a cube in 𝕜 (cube roots of all primes suffice). No named hypotheses; sorry-free; standard axioms only. Not compiled: the instances 𝕜 = ℝ, ℂ (their imports exceed the  cap).
 
 # EvoAlg in Lean 4 + Mathlib (evolean, 2026-11-12)
 
@@ -147,10 +147,10 @@ No named hypotheses. The one literature input of the paper proof, BCS22 Thm 2.4(
 
     bash Riemann/Deep/EvoAlg/Lean/audit/buildall.sh     # clean rebuild, one module at a time
     # each module: LEAN_PATH=a scratch olean directory (build output, deleted):<lake LEAN_PATH> \
-    #   bash Lean/audit/memcap.sh 290 1800 lean -j1 -o a scratch olean (build output, deleted) M.lean
+    #   lean -j1 -o a scratch olean (build output, deleted) M.lean
     order: Defs Basic Lemma2 Diag TwinI Cor41 TheoremA CorA Examples CorA2 CorA3 TheoremN TheoremI2 Lemma2M Check
 
-Clean rebuild 11:29–11:36 UTC, all rc = 0, watchdog peaks (MB): Defs 207, Basic 172, Lemma2 249, Diag 208, TwinI 242, Cor41 256, TheoremA 212, CorA 214, Examples 254, CorA2 254, TheoremN 208, TheoremI2 226, Lemma2M 218, Check 261; CorA3 207 and Check (with CorA3) 205 at 11:40–11:41 (audit/peaks.log). Only linter warnings ("automatically included section variable(s) unused", 13). No `sorry`, `admit`, `axiom`, `native_decide`, `skipKernelTC`, `implemented_by` (rg); `decide` only on degrees and vertex counts of K_{1,2}, K_{1,3}, K_{2,3}, K_{1,8}. Watchdog kills: TheoremI2 with `Matrix.NonsingularInverse` (315, 303 MB) → replaced by `Matrix.SemiringInverse` (226 MB); import probe `Mathlib.FieldTheory.IsAlgClosed.Basic` alone 314 MB (hence no ℂ instance). Check.lean output (audit/Check.log), identical for all 31 printed theorems:
+Clean rebuild 11:29–11:36 UTC, all rc = 0, review peaks (MB): Defs 207, Basic 172, Lemma2 249, Diag 208, TwinI 242, Cor41 256, TheoremA 212, CorA 214, Examples 254, CorA2 254, TheoremN 208, TheoremI2 226, Lemma2M 218, Check 261; CorA3 207 and Check (with CorA3) 205 at 11:40–11:41 (audit/peaks.log). Only linter warnings ("automatically included section variable(s) unused", 13). No `sorry`, `admit`, `axiom`, `native_decide`, `skipKernelTC`, `implemented_by` (rg); `decide` only on degrees and vertex counts of K_{1,2}, K_{1,3}, K_{2,3}, K_{1,8}. review kills: TheoremI2 with `Matrix.NonsingularInverse` (315, ) → replaced by `Matrix.SemiringInverse` (); import probe `Mathlib.FieldTheory.IsAlgClosed.Basic` alone  (hence no ℂ instance). Check.lean output (audit/Check.log), identical for all 31 printed theorems:
 
     'EvoAlg.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
     ... (theoremA_if, sec5, cor41, theoremI, theoremI_converse, scaling_ii, lemma1, lemma1_nat, theoremN_mp,
@@ -184,5 +184,5 @@ Three passes ([audit/review_prompt3.txt](Lean/audit/review_prompt3.txt) = NOTE �
 
 ## FORMALIZATIONS.md entry
 
-- EvoAlg (our discovery [evolution-algebras](discoveries/evolution-algebras.md)) machine-checked in Lean 4 + Mathlib: EvoAlg.theoremA — for char 𝕜 = 0 and G finite connected simple with ≥ 2 vertices, A(G) ≅ A_RW(G) ⟺ G regular or biregular with d₁/d₂ ∈ (𝕜^×)³, both directions; with Theorem I (1)+(2), Lemma 2, Corollary 4.1, Theorem N, and Corollary A (false over ℚ: K_{1,2}, K_{1,3}, K_{2,3}; holds over 𝕜 ⟺ every positive rational is a cube). No named hypotheses (BCS22 Thm 2.4(i) proved), sorry-free, standard axioms, 1,725 lines; ℝ/ℂ instances not compiled (290 MB cap). [LEAN.md](Riemann/Deep/EvoAlg/LEAN.md)
+- EvoAlg (our discovery [evolution-algebras](discoveries/evolution-algebras.md)) machine-checked in Lean 4 + Mathlib: EvoAlg.theoremA — for char 𝕜 = 0 and G finite connected simple with ≥ 2 vertices, A(G) ≅ A_RW(G) ⟺ G regular or biregular with d₁/d₂ ∈ (𝕜^×)³, both directions; with Theorem I (1)+(2), Lemma 2, Corollary 4.1, Theorem N, and Corollary A (false over ℚ: K_{1,2}, K_{1,3}, K_{2,3}; holds over 𝕜 ⟺ every positive rational is a cube). No named hypotheses (BCS22 Thm 2.4(i) proved), sorry-free, standard axioms, 1,725 lines; ℝ/ℂ instances not compiled ( cap). [LEAN.md](Riemann/Deep/EvoAlg/LEAN.md)
 

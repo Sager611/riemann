@@ -10,7 +10,7 @@ random/edge max Phi = -0.3479745137 vs c_cert -0.3478616532 : OK
 max fhat on [U,12] = -1.025e-197
 min f on [0,12] = 5.906e-126
        36.96 real        25.89 user         1.02 sys
-           279085056  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -26,5 +26,5 @@ min f on [0,12] = 5.906e-126
                91495  involuntary context switches
            561510414  instructions retired
            360558215  cycles elapsed
-            19907088  peak memory footprint
-memcap: peak 23 MB rc=0
+
+

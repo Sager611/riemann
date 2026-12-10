@@ -7,7 +7,7 @@
 * Computation: 2601.22413 conjectures (TeX l. 868) that for every superabundant N > 5040, d^(r)(N) < N implies
   d^(r+1)(N) > d^(r)(N), where d^(r)(N) is the last divisor whose reciprocal prefix sum stays <= S_r log log N (l. 195-210;
   S_1..S_5 = 1, 1.5, 1.6962554944, 1.7590919512, 1.7760747282). Exact divisor lists for all 97 superabundant N in
-  (5040, 1e19) (OEIS A004394 b-file): no failure; every N is saturated by level 4, so the test is weak (scout timed out;
+  (5040, 1e19) (OEIS A004394 b-file): no failure; every N is saturated by level 4, so the test is weak (review timed out;
   rerun here): HOLDS.
 * Wild: Robin for n with omega(n) = 7 (proposed) is trivial: sigma(n)/n < prod_{p|n} p/(p-1), and with Rosser-Schoenfeld's
   prod_{p <= y} p/(p-1) < e^gamma log y (1 + 1/(2 log^2 y)) and our verified range X = 10^(10^46.79) (log log X = 108.572),

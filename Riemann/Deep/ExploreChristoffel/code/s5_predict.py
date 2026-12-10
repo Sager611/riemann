@@ -1,7 +1,8 @@
-# explore38 s5: (i) out-of-sample test: predict C2(N) = L^2 d_N^2 - C L at N = 2560, 5120 from B(N) + flat deficit, vs 2611.03924's V2;
+# analysis s5: (i) out-of-sample test: predict C2(N) = L^2 d_N^2 - C L at N = 2560, 5120 from B(N) + flat deficit, vs 2611.03924's V2;
 # (ii) regression c2o ~ a + beta*c2B on [100,1280]; (iii) asymptotics of c2B from s3 runs at large N.
+import os as _paths_os
 import numpy as np, math
-OUT = '/Users/adriansager/playground/riemann/.scratch/explore38/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_75C836D3B0', 'input-75c836d3b0') + '/')
 EG = 0.57721566490153286061; C = 2 + EG - math.log(4 * math.pi)
 Z = np.load(OUT + 'compare.npz'); N = Z['N']; L = Z['L']; c2B = Z['c2B']; c2o = Z['c2o']
 m = N >= 100

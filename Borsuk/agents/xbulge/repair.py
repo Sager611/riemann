@@ -1,4 +1,5 @@
 """Exact admissibility, angular TRI2 core, and frozen-exterior SAT replay."""
+import os as _paths_os
 from collections.abc import Sequence
 from dataclasses import dataclass
 from fractions import Fraction
@@ -16,7 +17,7 @@ Edge = tuple[int, int]
 ZERO = (0, 0)
 T = Fraction(19, 20)
 BORSUK = Path(__file__).resolve().parents[2]
-TOOLS = BORSUK / '.scratch/tools'
+TOOLS = BORSUK / (_paths_os.environ.get('RIEMANN_PATH_600366A8E5', 'input-600366a8e5'))
 HERE = Path(__file__).resolve().parent
 
 

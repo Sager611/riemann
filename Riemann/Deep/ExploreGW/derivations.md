@@ -1,4 +1,4 @@
-# explore25 derivations
+# analysis derivations
 
 ## D1 Chandrasekhar-Darboux = Maass weight shift (T1)
 - Schwarzschild: V_RW, V_Z = W^2 -/+ W' + beta (superpartners); intertwiners A_+/- = -/+ d/dr* + W.

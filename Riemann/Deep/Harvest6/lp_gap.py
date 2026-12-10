@@ -1,4 +1,4 @@
-# usage: OMP_NUM_THREADS=1 uv run --no-project --with scipy --with numpy python3 Riemann/Deep/Harvest6/lp_gap.py
+# usage:  uv run --no-project --with scipy --with numpy python3 Riemann/Deep/Harvest6/lp_gap.py
 # quick LP estimate for Lamzouri 2611.14486 Thm Main2 (not a certificate):
 # maximize f(0) + 2 int_0^theta f(a) a da  s.t. f = sum c_k hat_k (even, c>=0), int f = 1, fhat(xi) <= 0 for |xi| >= lam (sampled)
 import numpy as np, sys

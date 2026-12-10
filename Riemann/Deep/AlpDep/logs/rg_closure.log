@@ -249,4 +249,4 @@ USERS
   weylLatticeDescent_holds <- Formalism/SharpRestriction/GrowthBounds/ChartRank/HypVin.lean:73 valIntN_of
   weylLatticeDescent_of_integral_models <- Formalism/SharpRestriction/GrowthBounds/IntegralWeylLatticeSpan/WeylLatticeDescentHolds.lean:11 weylLatticeDescent_holds
   weylLatticeDescent_of_valuation <- Formalism/SharpRestriction/GrowthBounds/IntegralWeylLatticeSpan/WeylLatticeDescentOfIntegralModels.lean:279 weylLatticeDescent_of_integral_models
-memcap: peak 13 MB rc=0
+

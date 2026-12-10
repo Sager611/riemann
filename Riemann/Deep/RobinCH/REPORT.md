@@ -5,7 +5,7 @@ RECORD: Robin for 5041 <= n <= 10^(10^46.79), Nicolas for p_k <= 1.78*10^48 (b0 
 Agent robinch, 2026-11-05. Base: Riemann/Deep/RobinHeight (agent robinh). Files in this folder:
 - PROOF.md: the new lemmas (12: pointwise θ from Chirre–Helfgott; 11_k: k-box ramp; 13: sharper second-order term).
 - certify3.py: the certificates (levels 2, 3, 4) and the endpoint search; certify.py, certify2.py: unchanged copies used as libraries.
-- check_all2.py: reruns every inequality behind this report (ALL PASS, 460 s on one core, 80 MB).
+- check_all2.py: reruns every inequality behind this report (ALL PASS, 460 s on one core, ).
 - test_b2k.py: numerical test of Lemma 11_k (448 cases, PASS).
 
 ## 1. Short answer
@@ -94,7 +94,7 @@ Tradeoffs:
     (3) Level 3, b0 = 1: Nicolas on [1e7, 6.30e47]: PASS (419 boxes, min 9.35e-06, k <= 57); Robin on CA with largest prime in [1e10, 6.46e46]: PASS (1171 boxes, min 2.03e-06, k <= 57) => Robin for 5041 <= n <= 10^(10^46.4480); 460s
     ALL PASS total 460s
 
-- Runtime 460 s wall (296 s CPU) on one core, peak memory 80 MB (/usr/bin/time -l).
+- Runtime 460 s wall (296 s CPU) on one core,   (/usr/bin/time -l).
 - Endpoint searches (certify3.py 2 / 3 / 4; adaptive boxes from width 0.25 down to 10^−6 in log x): Level 2-CH 10^41.855569 / 10^40.928055 (0.87338…), 10^41.778132 / 10^40.852343 (7/8), 10^36.553270 / 10^35.741733 (none); Level 3 10^48.252447 / 10^47.156206, 10^48.247204 / 10^47.152610, 10^47.799392 / 10^46.810759 (Nicolas / Robin). The claims above are these endpoints rounded down to three digits.
 - test_b2k.py (mpmath, 448 cases: β ∈ {0.5, 0.875, 0.97}, γ ∈ {30, 300, 3000}, L ∈ {23, 70}, k ∈ {1, 2, 4, 8, 16, 32}, one-sided and centred, 2k/(λγ) ∈ {0.2, 0.3, 0.6, 2}): worst ratio true/bound 0.9954 for (B2_k) and 0.9725 for (B1′); the closed forms for F and MAD_k agree with direct quadrature. PASS.
 
@@ -109,19 +109,19 @@ Pass 2 (adversarial, the brief's list):
 4. Window uniformity: η is evaluated at the left end of each window (ball L − λ/2), the factor 1 + η_1 is switched on for any box or window reaching beyond 10^38 (η_CH jumps up by 3.6·10^−27 there).
 5. Robin's margins compare n(x_a)·(lower bound of the positive terms) with the sup over the box of n(x)·(negative terms); valid since n increases.
 
-Independent reviewer (read-only subagent, PROOF.md sections 1–3 and certify3.py): Lemma 11_k (both bounds, Fubini, signs, the transform bound), the centred decomposition and the M endpoints in the code, the pairing and normalisation, Lemma 13's derivation and nDup2, and Lemma 12's inequalities are OK. It flagged two wording errors, both fixed: Lemma 13's "twice as large" holds only as η → 0, and η_CH is decreasing only for a fixed factor (jump at 10^38; the code already used the larger factor).
+Independent reviewer (read-only review, PROOF.md sections 1–3 and certify3.py): Lemma 11_k (both bounds, Fubini, signs, the transform bound), the centred decomposition and the M endpoints in the code, the pairing and normalisation, Lemma 13's derivation and nDup2, and Lemma 12's inequalities are OK. It flagged two wording errors, both fixed: Lemma 13's "twice as large" holds only as η → 0, and η_CH is decreasing only for a fixed factor (jump at 10^38; the code already used the larger factor).
 
 Second reviewer (REPORT.md and PROOF.md against the check_all2.py output): all ranges round down correctly except one exponent (Level 2-CH, 7/8: 40.49 → 40.48); the suggested DISCOVERIES line rounded up and left out the half-plane input; Chirre–Helfgott's height is 3·10^12 + 1 + π/3, not 3·10^12; C_T was mistyped in PROOF.md; novelty statements must read "found in these searches". All fixed; it confirmed the two PROOF.md repairs.
 
 ## 6. Novelty pass (5 Nov 2026)
 
-- arXiv math.NT listings 2026-10 (866 entries) and 2026-11 (141), keyword scan of titles (scout): only Molnar 2610.12816 (a parameterised Robin-type inequality, no range in n).
+- arXiv math.NT listings 2026-10 (866 entries) and 2026-11 (141), keyword scan of titles: only Molnar 2610.12816 (a parameterised Robin-type inequality, no range in n).
 - arXiv search (arXiv mode): nothing beyond 2510.23889 (structure of a least CA counterexample) and older claimed proofs.
 - Zenodo phrase searches ("Robin's inequality", "Robin inequality", "colossally abundant", "Nicolas inequality", Chirre AND Helfgott, primorial AND Riemann): Polak 21808589 (10^(10^22.85)) is still the only deposit with a verified Robin range found in these searches; Fabbian 23782485 (uniform Mertens bound); Daugherty–Ryan–Ward 23501709 (Lean-formalised Chirre–Helfgott argument for Dusart's bound on Σ 1/p, x ≥ 10372) and 23475184 (Lean Chebyshev bounds from the 7/8 half-plane): neither gives a Robin or Nicolas range. Others are claimed proofs or unrelated.
 - Our files: RobinHeight (10^(10^38.71)); R334/R344 records. No work found in these searches combines Chirre–Helfgott with Robin or Nicolas.
 - Verdict: new record (Level 2-CH: routine substitution of a preprint bound into our method; Level 3: new smoothing step for this problem).
 
-Suggested lines for the orchestrator:
+Suggested lines for the review:
 - TREE.md N4 record: "Robin verified for 5041 ≤ n ≤ 10^(10^46.79), Nicolas for p_k ≤ 1.78·10^48 (RH to 3·10^12 + 1 + π/3 via Chirre–Helfgott's pointwise ψ bound, the 0.87338… half-plane, centred k-box smoothing; robinch); without any half-plane 10^(10^46.44) and 6.30·10^47; before: RobinHeight 10^(10^38.71), Polak 10^(10^22.85)".
 - DISCOVERIES.md: "Robin's inequality verified to 10^(10^46.79) and Nicolas' to p_k ≤ 1.78·10^48 (Chirre–Helfgott ψ bound, k-box smoothed tail, 0.87338 half-plane); 10^(10^46.44) without the half-plane (N4)."
 

@@ -40,9 +40,9 @@ Audited: Riemann/Deep/LiRate/proofs.md (P), discoveries/li-remainder.md. Proofs:
 6. P's Barrier ("RH does not supply" cancellation in Z_T) is a heuristic remark, not a barrier theorem; the proved part is the range
    [1/4, 1/2] for the pointwise exponent.
 
-## Numerical falsification (FULLPROOF F12; every process under memcap 290 MB)
-- λ_n for n ≤ 10⁵ recomputed independently from Odlyzko's 10⁵ zeros (RH above them) with an explicit tail bound (zeros_lambda.py, 31 MB): agrees with the
-  FFT rerun (97 MB) to 4.9·10⁻⁶ everywhere, within 2% of the error bound; λ_100000 = Johansson's value.
+## Numerical falsification (FULLPROOF F12; every process under resource wrapper )
+- λ_n for n ≤ 10⁵ recomputed independently from Odlyzko's 10⁵ zeros (RH above them) with an explicit tail bound (zeros_lambda.py, ): agrees with the
+  FFT rerun () to 4.9·10⁻⁶ everywhere, within 2% of the error bound; λ_100000 = Johansson's value.
 - Theorem 1 ratio Σ_{n≤N}R²/(c₁N^{3/2}√log N) over every 100 ≤ N ≤ 10⁵: 1.472–2.694; Thm 2 window ratio 0.11–0.32.
 - Theorem 1's inequality chain evaluated with real zeros and λ_n at N = 10³–10⁵, two weights and the corner T = N^{1/2}/2: every
   inequality holds; actual Σ R² is 6.1× the finite-N bound at 10⁵. Lemma A constants, c₁, 0.289, κ₃ and Thm 2 consistent.
@@ -58,7 +58,7 @@ Montgomery as restated by 2108.09258 (uniform |α| ≤ 1); Arias de Reyna: abstr
 Merlini–Sala–Sala 1903.06233 (wording, λ_tiny = λ̃); Coffey math-ph/0505052, 0507042 (only an O(n^{1/2+ε}) conjecture; compatible).
 
 ## Review
-reviewer subagent on Theorem 1 steps (3)–(7) pasted inline: VERDICT CORRECT (one slip, θ(T) ≥ 1/(1.01T) needs T ≥ 3: fixed).
+reviewer review on Theorem 1 steps (3)–(7) pasted inline: VERDICT CORRECT (one slip, θ(T) ≥ 1/(1.01T) needs T ≥ 3: fixed).
 
 ## Not covered
 Lean files (out of scope), heuristics H1–H3 of derivation.md, novelty.

@@ -2,6 +2,7 @@
 # alpdep: analysis of the lazy BFS result: shortest name paths from the roots to each target, and per target the
 # "path cone" (reached decls from which the target is reachable inside the reached subgraph), with the decls
 # closest to the target listed (distance-to-target <= K).
+import os as _paths_os
 import sys, numpy as np
 OUT = sys.argv[1]; targets = [t for t in sys.argv[2].split(',') if t]; K = int(sys.argv[3]); conet = set(sys.argv[4].split(','))
 dist = np.load(OUT + '/dist.npy'); par = np.load(OUT + '/par.npy'); eoff = np.load(OUT + '/eoff.npy'); elen = np.load(OUT + '/elen.npy')
@@ -45,7 +46,7 @@ with open(OUT + '/names.tsv') as fh:
         q = ln.rstrip('\n').split('\t')
         if int(q[0]) in need: info[int(q[0])] = q
 nf = set(int(info[i][3]) for i in info); files = {}
-with open('/Users/adriansager/playground/riemann/.scratch/alpcore/files.txt') as fh:
+with open((_paths_os.environ.get('RIEMANN_PATH_75B4C97CA1', 'input-75b4c97ca1.txt'))) as fh:
     for k, ln in enumerate(fh):
         if k in nf: files[k] = ln.strip()[2:]
 def show(i):

@@ -1,1 +1,0 @@
-bash Borsuk/agents/t4dep/aws_cs2.sh

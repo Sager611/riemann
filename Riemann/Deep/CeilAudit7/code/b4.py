@@ -1,5 +1,5 @@
 # ceilaudit7 B: (1) CUE one-point 4th-order ratio R = <Z^2 Z_x^2>/<Z^4> (normalised units, 1 zero per unit) via Toeplitz;
-# (2) LP: block mixtures of band-limited Gaussians, energy-weighted spectrum exactly flat on [-pi,pi] (second order = class S of explore60),
+# (2) LP: block mixtures of band-limited Gaussians, energy-weighted spectrum exactly flat on [-pi,pi] (second order = class S of analysis),
 #     matching <X^4>/<X^2>^2 = M4, <X^2X'^2>/<X^4> = R, <|X|>/<X^2>^(1/2) = M1; minimise the zero density (Rice per component, length-weighted).
 import sys, numpy as np
 from scipy.optimize import linprog

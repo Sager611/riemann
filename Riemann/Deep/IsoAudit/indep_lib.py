@@ -1,5 +1,5 @@
 # indep.py: independent mpmath recomputation (isoaudit). Formulas re-derived from DERIVATION.md, not from cert.py.
-# Run: OMP_NUM_THREADS=1 uv run --no-project --with mpmath python3 indep.py
+# Run:  uv run --no-project --with mpmath python3 indep.py
 import mpmath as mp, sys, time
 mp.mp.dps = 30
 t0 = time.time()

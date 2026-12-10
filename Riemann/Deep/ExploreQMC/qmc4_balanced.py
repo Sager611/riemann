@@ -1,4 +1,4 @@
-# explore30 qmc4: balanced adversary (second-order control of S and S_1 = int S) at T = 3e12 and the needed gaps.
+# analysis qmc4: balanced adversary (second-order control of S and S_1 = int S) at T = 3e12 and the needed gaps.
 # usage: uv run --no-project --with numpy python3 qmc4_balanced.py
 import numpy as np, math, sys, time
 sys.path.insert(0, '.')

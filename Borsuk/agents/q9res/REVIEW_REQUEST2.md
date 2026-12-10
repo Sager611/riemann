@@ -26,4 +26,4 @@ Fix any eligible \(T\). The eight core off-anchor points are active via the four
 
 **Rule only.** Keep the unrestricted core 8-colouring and colour each blocker 0 unless its target already has colour 0, then use 1. A blocker has no other unit neighbour, so this gives eight parts of diameter below 1 on the finite witness. No disproof of Borsuk or of the residual nine-colour implication. A successor must permit changing some initially frozen labels (or change the initial colouring).
 
-**Command:** `bash .scratch/memcap.sh 290 40 uv run --no-project --with numpy python -O Borsuk/agents/q9res/patch_block.py` with the common environment. `--mutate` removes a blocker orbit and fails the coverage check.
+**Command:** `python -O Borsuk/agents/q9res/patch_block.py` with the checker dependencies installed. `--mutate` removes a blocker orbit and fails the coverage check.

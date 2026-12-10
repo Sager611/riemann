@@ -1,6 +1,6 @@
 BARRIER: Eremenko–Novikov and Sturm–Hurwitz–Kellogg need an exact spectral gap, but Z (like Davenport–Heilbronn, χ₈, χ₋₈) has a flat local spectral measure reaching frequency 0, and any argument whose only input on Z is that measure (all untwisted mean values of Z^{(i)}(t)Z^{(j)}(t+h)) proves at most 1/√3 = 57.735% of zeros on the line, below the 67.36% record, since a variance-matched Gaussian process has the same measure and exactly that zero density (Rice) (node N8)
 
-# explore60 — oscillation theory (spectral gaps force sign changes) → N8 (Orca exploration, 20 Nov 2026)
+# analysis — oscillation theory (spectral gaps force sign changes) → N8
 
 ## 0. Repo check
 - `rg -i 'Sturm|Hurwitz|Eremenko|Novikov|Poltoratski|Mitkovski|Kellogg|zero.crossing|Kedem|Logan|sign change|spectral gap|Beurling.Malliavin|Kac.Rice'`
@@ -8,7 +8,7 @@ BARRIER: Eremenko–Novikov and Sturm–Hurwitz–Kellogg need an exact spectral
   (reverse question); Sturm only as nodal counts (ExploreGFF) and Prüfer angles (ExploreBS: Prüfer angle of Z = Levinson–
   Montgomery's arg ζ′ count); Kac–Rice in R343 ("random-model counts do not transfer"). No hit: Kedem, Logan, higher-order
   crossings, Rice's formula as a method ceiling.
-- Repeats avoided: explore37/41/42/58/59, GapJInf, R343, R34/R56 (Laguerre–Pólya toolbox), explore57 (Prüfer = Levinson).
+- Repeats avoided: analysis/41/42/58/59, GapJInf, R343, R34/R56 (Laguerre–Pólya toolbox), analysis (Prüfer = Levinson).
 
 ## 1. Transfer
 Tools, exact statements:
@@ -54,7 +54,7 @@ sign-change density is θ′/π, and the record (≥ 67.36% of all zeros simple 
 Functions: ζ; Davenport–Heilbronn f (mod 5, odd); χ₈ (mod 8, even, S(χ₈) = 8e(−1/16) ≠ 0: Z-biased, 2610.31744); χ₋₈ (odd,
 S = 0). oscz.py: Euler–Maclaurin Hurwitz ζ with 12 Bernoulli terms; Z against mpmath ≤ 7.9·10⁻¹³, discarded imaginary part
 ≤ 2·10⁻¹² of max|Z| (logs/zgrid.log). Grid t ∈ [0, 2000], step 0.01. Sign changes to 2000: ζ 1517 (= N(2000)), χ₈ and χ₋₈
-2178 (= N), DH 1861 against ≈ 2029 zeros (168 off the line). Peaks: 226 MB (zgrid, mpmath checks), 70 MB (rmodel), else < 30 MB.
+2178 (= N), DH 1861 against ≈ 2029 zeros (168 off the line). Peaks:  (zgrid, mpmath checks),  (rmodel), else < [measurement omitted].
 
 ### 2a. Smallest case: first 100 zeros (t ≤ 236.6)
 - Power fraction below aθ′, a = .1/.25/.5/.75/1, at t = 150 (window 60, Hann): ζ .058/.152/.311/.530/.778; DH
@@ -128,7 +128,7 @@ C(n log n)^{2/3} (Juškevičius–Sahasrabudhe, 2005.01695). Certified ceiling: 
 - Repairs leave 𝒮: E–N on Z|M|² with L¹ control (|∫_I ZW| < ∫_I |Z|W) is Selberg's method (k = 1); Kellogg's k-fold version
   needs Z ⊥ all frequencies below ≈ cθ′ on each window, which the flat spectrum forbids; the argument form of E–N (sign
   changes ≥ phase winding/π, zeros of the analytic signal add winding) is Levinson's method; Kedem's HOC = the Prüfer/
-  Levinson–Montgomery count (explore57) and Bui–Hall's pairing of zeros of Z^{(k)} (2304.05178); Logan needs a band-pass
+  Levinson–Montgomery count (analysis) and Bui–Hall's pairing of zeros of Z^{(k)} (2304.05178); Logan needs a band-pass
   signal (Z's band reaches 0; its top octave n ≤ N^{1/2} is a short Dirichlet polynomial whose zeros are not ζ's);
   Mitkovski–Poltoratski's G_X = 2πD_*(X) sees only the density of the zero set (equal for ζ, DH, χ after unfolding).
 - Scope of the ceiling: inputs = Z's local spectral measure, i.e. all untwisted second-order mean values
@@ -154,7 +154,7 @@ C(n log n)^{2/3} (Juškevičius–Sahasrabudhe, 2005.01695). Certified ceiling: 
   proved), the no-gap claim for E–N argued in the original variable (stationary phase), simple ⇒ sign change only.
 
 ## Suggested NOGO line
-- explore60 (Orca, exploration: oscillation theory: spectral gaps and sign changes — Eremenko–Novikov, Sturm–Hurwitz–Kellogg, Kedem's higher-order crossings, Logan, Mitkovski–Poltoratski → N8) BARRIER: Eremenko–Novikov and Sturm–Hurwitz–Kellogg need an exact spectral gap, but Z's local spectral measure is flat on [−θ′, θ′] down to frequency 0 (so are Davenport–Heilbronn's, χ₈'s, χ₋₈'s); a variance-matched Gaussian with that measure has exactly 1/√3 = 57.735% of the maximal zero density (Rice), so arguments using only that measure (all untwisted mean values of Z^{(i)}Z^{(j)}) cannot pass 57.735% < 67.36% (reviewer: ceiling sound after fixes; chirps with 9.7% are numerical evidence only); same spectrum with independent or random Euler-product phases gives .665 and .748 against ζ's .997 (T = 10⁶); Kedem's D_k is constant for ζ, χ₈, χ₋₈ and jumps at k = 1 by DH's 168 off-line zeros; χ₈'s frequency-0 term (2610.31744) confirmed (∫Z/T^{3/4} = 1.20–1.27 vs 1.2552); the repairs (mollifier with L¹ control, phase winding) are Selberg's and Levinson's methods [ExploreOsc](Riemann/Deep/ExploreOsc/REPORT.md)
+- analysis (analysis, exploration: oscillation theory: spectral gaps and sign changes — Eremenko–Novikov, Sturm–Hurwitz–Kellogg, Kedem's higher-order crossings, Logan, Mitkovski–Poltoratski → N8) BARRIER: Eremenko–Novikov and Sturm–Hurwitz–Kellogg need an exact spectral gap, but Z's local spectral measure is flat on [−θ′, θ′] down to frequency 0 (so are Davenport–Heilbronn's, χ₈'s, χ₋₈'s); a variance-matched Gaussian with that measure has exactly 1/√3 = 57.735% of the maximal zero density (Rice), so arguments using only that measure (all untwisted mean values of Z^{(i)}Z^{(j)}) cannot pass 57.735% < 67.36%; same spectrum with independent or random Euler-product phases gives .665 and .748 against ζ's .997 (T = 10⁶); Kedem's D_k is constant for ζ, χ₈, χ₋₈ and jumps at k = 1 by DH's 168 off-line zeros; χ₈'s frequency-0 term (2610.31744) confirmed (∫Z/T^{3/4} = 1.20–1.27 vs 1.2552); the repairs (mollifier with L¹ control, phase winding) are Selberg's and Levinson's methods [ExploreOsc](Riemann/Deep/ExploreOsc/REPORT.md)
 
 RH relevance: N8 (critical-line proportion): an exact ceiling (1/√3) for every argument that uses only Z's local spectral
 measure; unconditional for the class 𝒮, applied to Z through the standard diagonal mean value (granted, not re-proved);
@@ -165,6 +165,6 @@ it does not touch mollifier, pair-correlation or TEN methods.
   logs/analyze1.log, analyze2.log), rmodel.py (phases; logs/rmodel.log), witness.py (chirps; logs/witness.log), acf.py (unfolded
   autocorrelation, time-domain Rice ratio; logs/acf.log).
 - Reproduce: `uv run --no-project --with mpmath --with numpy --with scipy python3 Riemann/Deep/ExploreOsc/zgrid.py 2000 0.01
-  zeta,dh,chi8,chim8` (90 s; writes logs/grid_*.npz, deleted after use, 8 MB), then `analyze.py E1,E2,E3,E4`,
-  `rmodel.py 10000 300 6`, `rmodel.py 1000000 150 4`, `witness.py <delta> 10 20`; every run under memcap 290 MB.
+  zeta,dh,chi8,chim8` (90 s; writes logs/grid_*.npz, deleted after use, ), then `analyze.py E1,E2,E3,E4`,
+  `rmodel.py 10000 300 6`, `rmodel.py 1000000 150 4`, `witness.py <delta> 10 20`; every run under resource wrapper .
 

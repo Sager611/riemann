@@ -1,4 +1,4 @@
-# crit8c notes — n = 8 graph-first nominee H3a (agent crit8c, 2026-12-03)
+# a research track notes — n = 8 graph-first nominee H3a (agent a research track, 2026-12-03)
 
 Labels: proved = proof; certified = exact computation with a reproducible script; numerical = solver output.
 
@@ -113,7 +113,7 @@ sum_Q max(min_pairs (1 - s), 0)^2. 60 random + 60 simplex starts: all best = c3 
 section 4. Controls: 27 points in R^8 and 28 points in R^9: 0 (tripled simplex); d = 2, 3, 4, 5 at n = 3d + 4: c3.
 Evidence (numerical) for Yi's conjecture f4(E^8) = 27, i.e. no alpha = 3 counting counterexample in R^8.
 
-### AWS class-wide runs (code/fk2.py, 2 h each, 12 processes; predictions P5, P6 written before launch: both CONFIRMED)
+### remote class-wide runs (code/fk2.py, 2 h each, 12 processes; predictions P5, P6 written before launch: both CONFIRMED)
 | run | starts | best | reading |
 |---|---|---|---|
 | 28 points, alpha <= 3, separation 0.15 (2 processes) | 41,143 | 0.7347939747 = c3 + 18 * 0.15^4 | the decagon collapse persists, repulsion paid |
@@ -121,7 +121,7 @@ Evidence (numerical) for Yi's conjecture f4(E^8) = 27, i.e. no alpha = 3 countin
 | 37 points, alpha <= 4, separation 0.15 (2) | 421 | 0.84923 | |
 No counterexample; the alpha = 4 counting class in R^8 also ends in collapsed basins.
 
-## 8. Realising H3a (orchestrator review 1113, START 3)
+## 8. Realising H3a
 Request: certify alpha <= 3 exactly; anchor a K7 as a unit regular simplex; seek a rank <= 8 PSD Gram realisation with unit
 edges and all distances <= 1 (no cosphericity), or an exact infeasible subsystem.
 - alpha(H3a) = 3: certified twice (section 3); 28 > 9 * 3 excludes nine colours.

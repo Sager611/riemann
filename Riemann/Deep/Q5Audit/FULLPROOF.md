@@ -83,6 +83,6 @@ F3 Paper's table (l.828-842) vs F2: κ(1/4) = 0.17638, κ(1/6) = 0.11467, κ(1/8
 F4 indep_closed.py (mpmath hyp2f1, 30 digits): g₁, g₂ of (SRT) solve the homogeneous ODE (residual ≤ 10⁻²⁹), W(u) of (spec: Wronsk) equals
     g₁g₂' − g₁'g₂ (and W cosh u = √5/2, Abel), the paper's f'(0), g₀'(0), g₁(0), g₂(0), v₁(0), v₂(0) reproduced, C₁(R) of (const: C1R) gives
     S_R(R) = 0 (≤ 2·10⁻²⁹) and S_R'(0) equal to the BVP value to 10 digits at θ = 1/2, 1/4, 1/10. So (SRT) is the BVP solution (C4).
-F5 q5cert.py rerun on a copy (.scratch): log byte-identical to Degree2Mol/logs/q5cert.log; 1.1 s, 35 MB max RSS. flintsem.py: arb(fmpq) is
+F5 q5cert.py rerun on a copy (.scratch): log byte-identical to Degree2Mol/logs/q5cert.log; 1.1 s,  max RSS. flintsem.py: arb(fmpq) is
     an enclosing ball, exp encloses, strict < is True only when certain, fmpq_poly(poly) is composition (used by Q_cheb).
 

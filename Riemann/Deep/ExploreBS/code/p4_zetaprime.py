@@ -1,4 +1,4 @@
-# p4_zetaprime.py (explore57): pointwise check of (P4): phi'(t) = -theta'(t) - Re zeta''/zeta'(1/2+it)
+# p4_zetaprime.py (analysis): pointwise check of (P4): phi'(t) = -theta'(t) - Re zeta''/zeta'(1/2+it)
 #   = (1/2) log 2 + sum_{rho'} (beta'-1/2)/((beta'-1/2)^2 + (t-gamma')^2) + E(t),  E(t) -> 0,
 # with the nontrivial zeros rho' of zeta' (both signs of gamma').  Zeros found by Newton from a grid of starts, deduplicated;
 # count checked by the argument principle on [1/2+eps, 5] x [tlo, thi] (contour integral of zeta''/zeta').

@@ -7,6 +7,7 @@ gamma_2(n) = q_n^{-1/2} sum_{x mod n} chi_n(x)^2 e(x/n) on a_n; CRT with cubic r
 Prediction (Liu, l.5290-5296, 2892): rms_b |sum a_0| ~ X^{1/2} (no main term); rms_b |sum gamma_2| ~ X^{5/6}.
 Run: uv run --no-project --with numpy python3 theta_bias_q12.py [X=300000] [out.npz]
 """
+import os as _paths_os
 import sys, math, cmath, itertools, random, time
 import numpy as np
 from fractions import Fraction as Fr
@@ -376,8 +377,8 @@ def Lambda(i):
 G2 = np.zeros(len(primes), dtype=complex); LAM = np.zeros(len(primes), dtype=complex)
 # degree-1 Gauss sums in C (gauss_cubic.c, same definition as gamma2 above); degree-2 by the numpy routine
 import subprocess, os
-GC = os.environ.get('GAUSS_CUBIC', '/Users/adriansager/playground/riemann/.scratch/liuaudit2/bin/gauss_cubic')
-TMP = os.environ.get('LA2_TMP', '/Users/adriansager/playground/riemann/.scratch/liuaudit2/data')
+GC = os.environ.get('GAUSS_CUBIC', (_paths_os.environ.get('RIEMANN_PATH_D75B353D19', 'input-d75b353d19')))
+TMP = os.environ.get('LA2_TMP', (_paths_os.environ.get('RIEMANN_PATH_942DD10944', 'input-942dd10944')))
 def w_deg1(i):
     P = primes[i]; a = P['agen']; l = P['l']
     Na = norm(a); cp = conjprod(a)

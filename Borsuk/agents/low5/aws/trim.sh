@@ -1,1 +1,0 @@
-cd Borsuk/agents/low5 && /home/ec2-user/venv/bin/python trimlogs.py aws/ub5.log aws/ub5b.log aws/ub5c.log aws/ub5d.log aws/ub5e.log aws/ub5f.log aws/ub5g.log aws/ub4.log aws/ub4b.log > aws/trim.out 2>&1

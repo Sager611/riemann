@@ -1,4 +1,4 @@
-# explore20 T1: zeros of the one-sided transform Xi+(z) = 2 int_0^inf K(u) e^{izu} du (Gardner / continuous Enestrom-Kakeya side)
+# analysis T1: zeros of the one-sided transform Xi+(z) = 2 int_0^inf K(u) e^{izu} du (Gardner / continuous Enestrom-Kakeya side)
 # K = Phi (zeta) or PhiDH; Xi(z) = Xi+(z) + Xi+(-z).  Theorem (EK): K > 0 decreasing on (0, inf) => Xi+ != 0 on Im z >= 0.
 import numpy as np, sys
 sys.path.insert(0, __file__.rsplit('/', 1)[0])

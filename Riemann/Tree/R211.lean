@@ -6,9 +6,9 @@
 * Verified (others' counterexample, correct): 2611.00156 (Gyarmati–Matolcsi–Ruzsa fails in D₄¹⁴, ratio 3375/3364 > 1;
   small powers m ≤ 4 enumerated directly).
 * No counterexample: 2611.02191 (n ≤ 5 exhaustive), 2610.36483 (LIS counts log-concave, n ≤ 10), 2611.05137 (p = 4
-  unfolding threshold, random n ≤ 12), openai/math Hodge-for-powers preprint (Prop. 5.2, smallest case).
+  unfolding threshold, random n ≤ 12), the cited source/math Hodge-for-powers preprint (Prop. 5.2, smallest case).
 * Not testable in two minutes: 2607.21517 (objects of size up to 8·10⁶), 2610.37420 (L² bounds only), 2611.01711
-  (asymptotic). One scout was rate-limited by the arXiv API (429); axq.py now retries.
+  (asymptotic). One review was rate-limited by the arXiv API (429); axq.py now retries.
 -/
 
 namespace Fayed.R211

@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/lx_ext.py 0.999 0.25 Borsuk/agents/open3b/out/stars3_s1.npy Borsuk/agents/open3b/out/stars3_s2.npy Borsuk/agents/open3b/out/stars3_s3.npy

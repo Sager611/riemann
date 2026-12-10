@@ -5,4 +5,4 @@
 {"seed": "front_d0.06_best.json", "T": 0.965768, "ok": true, "inDRq": true, "d": 0.0594, "eta_min": 0.0594, "lam_min": 0.1396, "sec": 14.8}
 {"seed": "symE3.json", "T": 0.966614, "ok": true, "inDRq": true, "d": 0.0594, "eta_min": 0.0594, "lam_min": 0.1319, "sec": 16.7}
 FINAL 0.374 0.9666142269135345 48.8
-memcap: peak 69 MB, rc 0, 51 s
+

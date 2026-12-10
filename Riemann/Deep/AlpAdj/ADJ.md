@@ -1,6 +1,6 @@
 # AlpAdj ADJ.md: the AdjointLiftingTheorem unfolded
 
-Archive root .scratch/alp/lean/src/ (READ-ONLY). AV = Development/AutomorphicArithmetic/AutomorphicVarieties; DTC = AV/ModularityArgument/ThresholdArguments/DenseThresholdCases; W = AV/WeilGroupCharacters; UODR = W/UniversalOrdinaryDeterminantRing.lean; OZ = AV/TheoremsMuLinked/OrdZero.lean. Notation file:line.
+Archive root [local file] (READ-ONLY). AV = Development/AutomorphicArithmetic/AutomorphicVarieties; DTC = AV/ModularityArgument/ThresholdArguments/DenseThresholdCases; W = AV/WeilGroupCharacters; UODR = W/UniversalOrdinaryDeterminantRing.lean; OZ = AV/TheoremsMuLinked/OrdZero.lean. Notation file:line.
 
 ## 0. The statement (DTC/AutomorphicPointGalois.lean:35-39)
 AdjointLiftingTheorem: ∀ l, CM field L with ¬∃ primitive l-th root of unity in L, s : HidaSetting l L Ω, V : s.Lev with V.S' = s.S, c : Coef l with Large L c, 2 ≤ n ≤ 4, r : Resid V.frame c.O n with r.V0ok, B : UniversalOrdinaryDeterminantRing r, ι : Q̄_l ≅ C, x : B.Pt, ρ : V.frame.G₀ → GL_n(Q̄_l):

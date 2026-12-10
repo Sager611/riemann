@@ -1,9 +1,10 @@
-# z8_scale.py — explore66 bounded-scale run (P4, P5) on the first 20000 zeros of zeta (Arb zeta_zeros, rigorous isolation).
+# z8_scale.py — analysis bounded-scale run (P4, P5) on the first 20000 zeros of zeta (Arb zeta_zeros, rigorous isolation).
 # For each consecutive pair k: g_k, u_k = (g/2)^2 (z = 2 gamma units), far tidal constant S_k = sum_{j not in pair, both signs} 1/(c_k - x_j)^2
 # (exact over the 20000 listed zeros, density tail beyond), forward rate gdot_k = 4/g - 2 g Sigma_k (Sigma_k = sum 1/((x_{k+1}-x_j)(x_k-x_j))),
 # P5 exit time in the frozen far field t_c(k) = -(1/(4S)) log(1/(1 - 2 S u)) when 2 S u < 1 (else the frozen model never collides).
+from pathlib import Path as _paths_Path
 import time, os, sys, numpy as np
-LOG = '/Users/adriansager/playground/riemann/Riemann/Deep/ExploreConley/logs/'
+LOG = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreConley/logs/')
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 20000
 f = LOG + 'zeros_1_%d.npy' % N
 T0 = time.time()

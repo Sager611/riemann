@@ -51,7 +51,7 @@ No finite-set bridge is needed: the statement is for every bounded K (apply it t
 | 7 | √(3/5) | 140.768° | (5 − √15)/4 | 0.281754 | 9/32 = 0.281250 |
 | 8 | 4/5 | 143.130° | 5/18 | 0.277778 | 5/18 (= r₀) |
 
-The orchestrator's candidate (LEDGER § Shared) is confirmed: its 'centroid directions of the two halves' are the extremal
+The review's candidate (LEDGER § Shared) is confirmed: its 'centroid directions of the two halves' are the extremal
 pairs of Theorem LR.
 
 ## 4. Rational identity (Lean-friendly; sharp for even n) — proved
@@ -173,7 +173,7 @@ LNLowSharp.log:'Borsuk58.borsuk7_iff_rowsB_sharp' depends on axioms: [propext,
 LNLowSharp.log- Classical.choice,
 LNLowSharp.log- Quot.sound,
 LNLowSharp.log- Borsuk58.ThmA.bb7._native.native_decide.ax_1_1]
-LNLowSharp.log-memcap: peak 2365 MB, rc 0, 202 s
+LNLowSharp.log-resource wrapper: peak [measurement omitted], rc 0, 202 s
 LNLowOdd.log:'Borsuk58.LowOdd.copos' depends on axioms: [propext, Classical.choice, Quot.sound]
-LNLowOdd.log-memcap: peak 2423 MB, rc 0, 181 s
+LNLowOdd.log-resource wrapper: peak [measurement omitted], rc 0, 181 s
 

@@ -1,7 +1,7 @@
 DISCOVERY: for every A > 3/2, all but O(X^{1−c}) fundamental discriminants D with |D| ≤ X, negative or positive, have primes in every ideal class (narrow if D > 0) in every interval (x, x + x|D|^{−κ}] with x ≥ |D|^A; so every primitive binary quadratic form of discriminant D, definite or indefinite, represents a prime ≤ 2|D|^A. Before: A > 1.6536 for D < 0 (RCApps); in the literature |D|^{20/3+ε} with density-zero exceptions (Ditchen 2013, definite forms only); nothing on average for indefinite forms.
 
 # RCApps2 report (2026-10-21)
-Proofs: [NOTE.md](NOTE.md). Brief: `.scratch/orca/rcapps2-brief.md`. Paper proofs, not refereed, no Lean. Unconditional except the marked conditional rows.
+Proofs: [NOTE.md](NOTE.md). Brief: `[local file]`. Paper proofs, not refereed, no Lean. Unconditional except the marked conditional rows.
 
 ## Theorems (complete proofs in the NOTE)
 - **Prop 1 (tool).** For every family covered by Density2 (ring class characters of any imaginary quadratic order, anticyclotomic characters, narrow ring class characters of real quadratic orders), Σ_χ N(σ;t,χ) ≪ (𝔔T)^{2(1−σ)/(3−2σ)+ε} for 0.6 ≤ σ ≤ 1. The old exponent 2σ(1−σ) (Combos Thm 1, Density2 A–C) is larger for every σ in (½, 1). Method: a mollifier as long as the per-D large sieve threshold 𝔔^{1/2}, and the first-moment zero detector of Humphries–Thorner; the k-th power step disappears.
@@ -28,7 +28,7 @@ Proofs: [NOTE.md](NOTE.md). Brief: `.scratch/orca/rcapps2-brief.md`. Paper proof
 - Lead: pairs of ideals in one class come from t² + |D|y² = 4nn′, so summing over D gives Hurwitz class number sums, which the Eichler–Selberg trace formula turns into Maass-form Hecke eigenvalues. Open step: match the main terms with the genus characters.
 
 ## Novelty check
-34 arXiv API queries and 6 evidence-API claims (files in `.scratch/rcapps2`). Relevant: Ditchen 1312.1502 (definite forms), Zaman 1506.01635 (exceptional-zero case), Sardari 1802.06193 and 1803.03218 (GRH), Gaudet 2408.01610, Pascadi–Thorner 2508.14888, Blomer–Thorner 2410.17158 (GL(m) families, not class groups). No average result for indefinite forms; no per-D density for class group families below 2σ(1−σ).
+34 arXiv API queries and 6 evidence-API claims (files in `[local file]`). Relevant: Ditchen 1312.1502 (definite forms), Zaman 1506.01635 (exceptional-zero case), Sardari 1802.06193 and 1803.03218 (GRH), Gaudet 2408.01610, Pascadi–Thorner 2508.14888, Blomer–Thorner 2410.17158 (GL(m) families, not class groups). No average result for indefinite forms; no per-D density for class group families below 2σ(1−σ).
 
 ## Significance (for the reviewer)
 A new record exponent 3/2 for both signs of D. The method is a known detector (Humphries–Thorner) fed with this project's per-D large sieves, so it is classical; the real-quadratic statement is new. The conditional exponents (1.5998, 8/5, 0.6251) are routine corollaries for COROLLARIES.md. Supersedes RCApps Thm 2 and Combos Thm 1.

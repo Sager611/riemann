@@ -1,5 +1,5 @@
        16.57 real        11.78 user         0.40 sys
-           190545920  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -15,5 +15,5 @@
                41830  involuntary context switches
            455015833  instructions retired
            247131201  cycles elapsed
-            21201400  peak memory footprint
+
 polled_peak_rss_KB=185120

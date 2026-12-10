@@ -13,9 +13,9 @@ eta 0.5 sigma 0.5 max |zeta|/RHS on t in [0.013, 1e4] (step 0.5) = 0.1752 at t =
 eta 0.5 sigma 0.85 max |zeta|/RHS on t in [0.013, 1e4] (step 0.5) = 0.1789 at t = 45.513 233 s
 eta 0.5 sigma 0.92 max |zeta|/RHS on t in [0.013, 1e4] (step 0.5) = 0.1816 at t = 45.513 250 s
 eta 0.5 sigma 1.5 max |zeta|/RHS on t in [0.013, 1e4] (step 0.5) = 0.2824 at t = 4478.013 266 s
-memcap: peak 18 MB rc=0
+
       267.02 real       239.75 user       151.37 sys
-            38338560  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -31,4 +31,4 @@ memcap: peak 18 MB rc=0
               636617  involuntary context switches
            334031212  instructions retired
            366072204  cycles elapsed
-             2326864  peak memory footprint
+

@@ -6,7 +6,7 @@
 (4) X* = 6.809387, g* = 1.203915, K = 61, cells 3253; min det lower bounds: S_odd ([4.7444099412606053819279371599606959267e-11 +/- 4.73e-49], 1.65730141011263), S_even+C/2 ([9.5174596952480640170544437773736227910e-11 +/- 4.92e-49], 2.681394246637159)
 CERTIFIED per-gap validity (J=6): True
         7.15 real         5.90 user         0.23 sys
-            42893312  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -22,5 +22,5 @@ CERTIFIED per-gap validity (J=6): True
                10551  involuntary context switches
            425747627  instructions retired
            197608529  cycles elapsed
-            22741472  peak memory footprint
-memcap: peak 21 MB rc=0
+
+

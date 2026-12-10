@@ -105,7 +105,7 @@ trial 167: uncolourable config with 39 pts -> edge-critical H: 18 points, 40 edg
 trial 168: uncolourable config with 39 pts -> edge-critical H: 29 points, 73 edges; SDP max t = -0.007706146350633247; EXCLUDED by the relaxation
 trial 169: uncolourable config with 37 pts -> edge-critical H: 27 points, 65 edges; SDP max t = -0.006777401508800663; EXCLUDED by the relaxation
 trial 171: uncolourable config with 39 pts -> edge-critical H: 34 points, 88 edges; SDP max t = -0.009566551782525483; EXCLUDED by the relaxation
-/home/ec2-user/riemann/Borsuk/agents/open3b/sdp_cegar.py:48: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+Borsuk/agents/open3b/sdp_cegar.py:48: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
   try: p.solve(solver=cp.CLARABEL)
 trial 172: uncolourable config with 32 pts -> edge-critical H: 24 points, 59 edges; SDP max t = -0.011394108182192494; EXCLUDED by the relaxation
 trial 175: uncolourable config with 34 pts -> edge-critical H: 26 points, 59 edges; SDP max t = -0.005467476921610791; EXCLUDED by the relaxation

@@ -9,4 +9,4 @@ R6 gap half-width 0.80 Delta, 18 real + 22 off-line pairs            d_max/d_iso
 R7 gap half-width 3.02 Delta, 18 real + 22 off-line pairs            d_max/d_iso = 2.660  (63 s)
 R8 gap half-width 6.85 Delta, 19 real + 21 off-line pairs            d_max/d_iso = 1.749  (81 s)
 min ratio over these configurations: 1.611
-memcap: peak 15 MB rc=0
+

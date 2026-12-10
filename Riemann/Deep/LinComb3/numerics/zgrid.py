@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """lincomb3 numerics step 1: Hardy Z-functions Z_j(t) of three odd primitive characters mod 7 on a grid.
 Z_j(t) = e^{i theta_Arb(t,chi_j)} L(1/2+it, chi_j) (python-flint/Arb), real. Grid t = T0 + k*H, k < K.
-Run: OMP_NUM_THREADS=1 perl -e 'alarm 1800; exec @ARGV' uv run --no-project --with python-flint --with numpy python3 zgrid.py <n> [Tmax]
+Run:  perl -e 'alarm 1800; exec @ARGV' uv run --no-project --with python-flint --with numpy python3 zgrid.py <n> [Tmax]
 """
 import sys, time, numpy as np
 from flint import dirichlet_char, ctx

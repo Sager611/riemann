@@ -1,4 +1,4 @@
-# zgrid.py (explore60): Z on t in [0, TMAX], step H, for zeta, dh, chi8, chim8; saves logs/grid_<name>.npz; spot checks vs mpmath.
+# zgrid.py (analysis): Z on t in [0, TMAX], step H, for zeta, dh, chi8, chim8; saves logs/grid_<name>.npz; spot checks vs mpmath.
 import sys, time, numpy as np
 sys.path.insert(0, 'Riemann/Deep/ExploreOsc')
 import oscz as Z

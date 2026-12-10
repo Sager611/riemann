@@ -1,1 +1,0 @@
-cd Borsuk/agents/low5 && bash run_jobs.sh jobs_exactE.txt aws/exactE.jsonl 4 rotmeasure5.py

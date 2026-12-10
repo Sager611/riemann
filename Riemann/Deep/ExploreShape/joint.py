@@ -1,4 +1,4 @@
-"""explore53: joint optimisation of the J-th order local criterion and BM's amplifier (midpoint mollifier, r, theta, deg d).
+"""analysis: joint optimisation of the J-th order local criterion and BM's amplifier (midpoint mollifier, r, theta, deg d).
 Central forms C_k = <(S - v0)^k> kappa^k (k <= 2J) in the amplifier basis of GapBar's optmid; twist v = v0 + dv.
 Loop: data m_2j(y) -> SDP (sdpJ relaxation, N-poly basis) -> form a, phi -> amplifier y = top eigvec of (C0, R),
 R = sum_{j>=1} a_j C_2j(v) (h_J = -a0 lambda_max(C0, R) > 1 means Lambda > kappa) -> repeat.

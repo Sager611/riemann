@@ -1,7 +1,7 @@
 DISCOVERY: for every A > 1.6536 (real root of A³−5A²+14A−14), all but O(X^{1−c}) negative fundamental discriminants |D| ≤ X have primes in every ring class in every interval (x, x + x|D|^{−κ}] with x ≥ |D|^A; so every form of discriminant D represents a prime ≤ 2|D|^A. The density-one record was |D|^{20/3+ε} with a density-zero exceptional set (Ditchen 2013). c = κ = 10^{−4} for A ≥ 1.7.
 
 # RCApps report (2026-10-21)
-Proofs: [NOTE.md](NOTE.md). Brief: `.scratch/orca/rcapps-brief.md`. Paper proofs, not refereed, no Lean. No 2026 half-plane is used.
+Proofs: [NOTE.md](NOTE.md). Brief: `[local file]`. Paper proofs, not refereed, no Lean. No 2026 half-plane is used.
 
 ## Theorems (complete proofs in the NOTE)
 - **Prop 1 (tool).** Σ over fundamental D, X/2 < |D| ≤ X, of Σ_{χ²≠1} N(σ,T;χ) ≪ (XT)^{10(1−σ)/(3−2σ)+ε}. This is Humphries–Thorner's zero detector with our per-D second moment Σ_χ|L(½,χ)|² ≪ |D|^{1/2+ε} in place of convexity. The general GL₂ bound (Pascadi–Thorner 2025) gives X^{11}.

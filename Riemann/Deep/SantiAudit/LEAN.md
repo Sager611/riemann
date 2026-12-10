@@ -1,6 +1,6 @@
 FORMALIZED: Theorem E1 — for every θ ∈ (1/2, 1), liminf S/N ≥ h(θ; κ₁) ≥ h(1/2; κ₁) > 0.0055 — as a sorry-free Lean theorem (`E1Lean.theoremE1`) from the named inputs H1 (E1-M moment), H2 (SL Thm 1.3), H3 (SL Thm 5.1) and H4 (Arb certificate for c(P₁, Q₁, 177/20, 3/25)); H3 is itself derived (`sl51`, `theoremE1_parity`) from the parity product per window, Wang's pair-sum limit and the optimal-density limit; all algebra and numerics proved from Mathlib's elementary-function theorems (fields of `Fns`).
 
-# E1 Lean formalization (e1lean, Orca, 12–14 Nov 2026)
+# E1 Lean formalization (e1lean, analysis, 12–14 Nov 2026)
 
 Files: `Riemann/Deep/SantiAudit/Lean/` — Defs, Detector, AlgebraH, AlgebraC, Numeric, Kappa, Arch, Parity, Bounds2, Check (compiled); Inst (uncompiled intended instance, 54 lines). Namespace `E1Lean`. Standard axioms only; no sorry, admit, axiom, decide, native_decide.
 
@@ -24,7 +24,7 @@ Files: `Riemann/Deep/SantiAudit/Lean/` — Defs, Detector, AlgebraH, AlgebraC, N
 | H4 | 3302.286923204427565638 ≤ c(P₁, Q₁, 177/20, 3/25) ≤ 3302.286923204427565640 | e1_constants.py/.log (python-flint Arb, 4000 bits): c = [3302.286923204427565639012 ± 4.36e−22] | certificate |
 | `Fns` fields | √, sin, cos, exp, log facts (below) | Mathlib theorems of this toolchain (names, binders checked in .lake/packages/mathlib) | Mathlib |
 
-`Fns` fields = Mathlib theorems (namespace Real): sqrt_nonneg, mul_self_sqrt, sin_bound (|sin x − (x − x³/6)| ≤ |x|⁵/100), cos_bound (≤ |x|⁴·5/96), sin_two_mul, cos_two_mul, sin_sq_add_cos_sq, sin_sub, sin_lt, sin_gt_sub_cube (x − x³/6 < sin x), exp_pos, exp_zero, exp_add, exp_one_gt_d9, exp_one_lt_d9, quadratic_le_exp_of_nonneg, exp_bound_div_one_sub_of_interval (e^x ≤ 1/(1 − x), 0 ≤ x < 1), log_le_iff_le_exp; plus `rpow` (T^θ, a bare symbol). cot := cos/sin (Real.cot_eq_cos_div_sin). Instance: Inst.lean (`Fns.real`, uncompiled: Trigonometric.Bounds, ExponentialBounds, Log.Basic, Pow.Real exceed the 300 MB cap).
+`Fns` fields = Mathlib theorems (namespace Real): sqrt_nonneg, mul_self_sqrt, sin_bound (|sin x − (x − x³/6)| ≤ |x|⁵/100), cos_bound (≤ |x|⁴·5/96), sin_two_mul, cos_two_mul, sin_sq_add_cos_sq, sin_sub, sin_lt, sin_gt_sub_cube (x − x³/6 < sin x), exp_pos, exp_zero, exp_add, exp_one_gt_d9, exp_one_lt_d9, quadratic_le_exp_of_nonneg, exp_bound_div_one_sub_of_interval (e^x ≤ 1/(1 − x), 0 ≤ x < 1), log_le_iff_le_exp; plus `rpow` (T^θ, a bare symbol). cot := cos/sin (Real.cot_eq_cos_div_sin). Instance: Inst.lean (`Fns.real`, uncompiled: Trigonometric.Bounds, ExponentialBounds, Log.Basic, Pow.Real exceed the  cap).
 
 ## Main statements (verbatim; proofs in the files)
 ```lean
@@ -163,28 +163,28 @@ Numerics (Lean-proved, rational): √2 ∈ [1.41421356237, 1.41421356238]; sin, 
 Not formalized (named inputs only): E1-M's proof (Mellin–Parseval, Bessel/Hankel, integration by parts, Estermann FE, Young's main term); SL §4 (Littlewood, argument principle); Wang's theorem; the Lamzouri bound Q ≥ 2tN − (2t − 1)S − t²d (Hilbert space; its consequence `parity_of_lamzouri` is proved); the double integral c(P, Q, R, ν) (opaque; H4 is the Arb certificate); the count asymptotics.
 
 ## Build
-Mathlib: `rm .lake && bash .scratch/memcap.sh 290 3000 lake exe cache get` (12 Nov 22:20 UTC; the machine was suspended 12 Nov 22:38 → 14 Nov 17:23 UTC and memcap's wall clock killed the run on resume, TIME); rerun `bash .scratch/memcap.sh 290 1500 lake exe cache get` (14 Nov 17:24): 7555 already decompressed, 1360 decompressed, no downloads, peak 125 MB, rc = 0. LEAN_PATH = `lake env printenv LEAN_PATH` (Riemann/Deep/SantiAudit/Lean/audit/leanpath.txt). Imports: Mathlib.Basic.Real.Basic (Data.Real.Basic is deprecated in this Mathlib), Tactic.Linarith, Positivity, Ring, FieldSimp, NormNum, LinearCombination. Each module separately, one at a time, lean directly (no lake build), oleans to .scratch/e1lean/olean (build output, deleted at the end):
+Mathlib: `rm .lake && lake exe cache get` (12 Nov 22:20 UTC; the machine was suspended 12 Nov 22:38 → 14 Nov 17:23 UTC and resource wrapper's wall clock killed the run on resume, TIME); rerun `lake exe cache get` (14 Nov 17:24): 7555 already decompressed, 1360 decompressed, no downloads, peak [measurement omitted], rc = 0. LEAN_PATH = `lake env printenv LEAN_PATH` ([local file]). Imports: Mathlib.Basic.Real.Basic (Data.Real.Basic is deprecated in this Mathlib), Tactic.Linarith, Positivity, Ring, FieldSimp, NormNum, LinearCombination. Each module separately, one at a time, lean directly (no lake build), oleans to [local file] (build output, deleted at the end):
 
-    LEAN_PATH=.scratch/e1lean/olean:$(cat Riemann/Deep/SantiAudit/Lean/audit/leanpath.txt) OMP_NUM_THREADS=1 bash .scratch/memcap.sh 290 1800 \
-      /usr/bin/time -l ~/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean -j1 \
-      -o .scratch/e1lean/olean/Riemann/Deep/SantiAudit/Lean/$m.olean Riemann/Deep/SantiAudit/Lean/$m.lean
+    LEAN_PATH=[local file]:$(cat [local file])  \
+      /usr/bin/time -l [local path] -j1 \
+      -o [local file] Riemann/Deep/SantiAudit/Lean/$m.lean
 
 Scripts: Lean/audit/mk.sh (one module), verify.sh (clean rebuild), gendet.py (xs₁ from params_exp010.json), gennum.py (Numeric's rational enclosures; Bounds2's trig_xhi block was generated the same way at x = 3535534/10⁷, exporting the opposite ends). Final clean rebuild (14 Nov, system load ≈ 15, background QoS), every module rc = 0:
 
-| module | wall | footprint (time -l) | memcap peak (top MEM) |
+| module | wall | footprint (time -l) | resource wrapper peak (top MEM) |
 |---|---|---|---|
-| Defs | 29 s | 243 MiB | 173 MB |
-| Detector | 45 s | 253 MiB | 244 MB |
-| AlgebraH | 63 s | 252 MiB | 235 MB |
-| AlgebraC | 106 s | 281 MiB | 272 MB |
-| Numeric | 53 s | 262 MiB | 240 MB |
-| Kappa | 53 s | 248 MiB | 229 MB |
-| Arch | 62 s | 250 MiB | 231 MB |
-| Parity | 105 s | 284 MiB | 257 MB |
-| Bounds2 | 72 s | 274 MiB | 249 MB |
-| Check | 37 s | 239 MiB | 207 MB |
+| Defs | 29 s |  |  |
+| Detector | 45 s |  |  |
+| AlgebraH | 63 s |  |  |
+| AlgebraC | 106 s |  |  |
+| Numeric | 53 s |  |  |
+| Kappa | 53 s |  |  |
+| Arch | 62 s |  |  |
+| Parity | 105 s |  |  |
+| Bounds2 | 72 s |  |  |
+| Check | 37 s |  |  |
 
-Peaks over the whole session: footprint ≤ 294 MiB (one early unsplit Algebra.lean, top MEM 274 MB; split into AlgebraH/AlgebraC), top MEM ≤ 274 MB; all under the 300 MB cap.
+Peaks over the whole session: footprint ≤ [measurement omitted] (one early unsplit Algebra.lean, top MEM ; split into AlgebraH/AlgebraC), top MEM ≤ [measurement omitted]; all under the  cap.
 
 ## Static scan
 `rg -n -w 'sorry|admit|native_decide|skipKernelTC|decide' Riemann/Deep/SantiAudit/Lean/*.lean` and `rg -n '^\s*axiom\s' Riemann/Deep/SantiAudit/Lean/*.lean`: no match (rc = 1).
@@ -194,13 +194,13 @@ Peaks over the whole session: footprint ≤ 294 MiB (one early unsplit Algebra.l
     'E1Lean.theoremE1' depends on axioms: [propext, Classical.choice, Quot.sound]
     (same line for kappa1_gt_kstar, inputs_consistent, detector_admissible, hc_pos_iff, h_pos_iff, hc_mono_k, hc_mono_c, cot_sub_gt, cW_lt, cW_lt_one, h_mono_theta, nu_range_iff, nu2_range_iff, exponent_iff, range_lt_half, sqrt_eq_of, sqrt2_bounds, trig_xlo, cW_half_ge, exp_810242, kappa_bounds, h_half_gt, kstar_half_lt, Rroot_eq, root_step, per_T, ratio_parity, sl51, H3_of_inputs, theoremE1_parity, parity_of_lamzouri, trig_xhi, cW_half_le, le_log_of_exp_le, exp_Llo_le, kappa_upper, h_half_le, e1_enclosures)
 
-## Review (statement fidelity, verdict-only reviewer subagents; prompts and answers in Lean/audit/)
+## Review (statement fidelity, verdict-only reviewer review; prompts and answers in Lean/audit/)
 - Pass 1 (E1.md §1 statement, SL Thm 1.2/1.3/5.1 and the Prop 2.5 step pasted with all Lean definitions, `Fns`, `Inputs`, H1–H4, main statements): **ISSUES** — (1) conditional reduction, (2) abstract `Inputs`/`rpow`, (7) H4 is a hypothesis: by the brief's design (named inputs); (3) H2 extends SL Thm 1.3 beyond SL's range (5): flagged in Fidelity (audited content of SL §4); (4) parity required for every T: fixed, now eventual; (5) `xs₁` not auditable from the paste: checked mechanically, its 100 rationals equal params_exp010.json's x_j (set ν = 999/10000) in order, P₁ uses that set's r_P = 7707/10000, and e1_constants.py (H4) reads the same set; (6) numerics weaker than E1.md's decimals: two-sided enclosures added (`e1_enclosures`).
 - Pass 2 (same paste + these replies): **FAITHFUL**.
 - Pass 3 (`e1_enclosures` against E1.md §4's Arb values): **FAITHFUL** — all Arb values inside the bounds, directions correct; conditional on H4.
 
 ## Disk and .lake
-.lake was the placeholder file; deleted and filled by `lake exe cache get` (allowed by the brief). Left as it is: a real directory with Mathlib and its dependencies (7.1 GB); the orchestrator restores the placeholder. No `lake build` was run. Build output .scratch/e1lean/olean and the downloads (SL PDF, its text, the Zenodo JSON) deleted at the end.
+.lake was the placeholder file; deleted and filled by `lake exe cache get` (allowed by the brief). Left as it is: a real directory with Mathlib and its dependencies (); the review restores the placeholder. No `lake build` was run. Build output [local file] and the downloads (SL PDF, its text, the Zenodo JSON) deleted at the end.
 
 ## FORMALIZATIONS.md entry
 - Theorem E1 (simple critical zeros in every window (T, T + T^θ], θ > 1/2; N8) formalized as an architecture: `E1Lean.theoremE1` — liminf S/N ≥ h(θ; κ₁) ≥ h(1/2; κ₁) > 0.0055 for every θ ∈ (1/2, 1) — from named inputs H1 (E1-M moment), H2 (SL Thm 1.3), H3 (SL Thm 5.1, itself derived from the parity product, Wang's pair sum and the optimal density: `theoremE1_parity`), H4 (Arb certificate); algebra, detector admissibility, SL Thm 5.1's deduction and the E1.md §4 enclosures proved; sorry-free, standard axioms, Mathlib real functions as named fields (instance uncompiled). [LEAN.md](Riemann/Deep/SantiAudit/LEAN.md)

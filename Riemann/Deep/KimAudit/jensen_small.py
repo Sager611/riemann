@@ -2,7 +2,7 @@
 """kimaudit T7: (a) normalisation of gamma(m) (Riemann's phi, (I1)) against mpmath's xi; (b) hyperbolicity of J^{d,n} for small n
 at d = floor(D_n), floor(D_n)+1, 2 floor(D_n) (D_n from the theorem's formula; the theorem itself is claimed only for n >= n_*).
 Hyperbolicity is certified by d+1 sign alternations of J^{d,n} on (-oo, 0) at points between the polyroots approximations.
-Run: bash .scratch/memcap.sh 290 900 uv run --no-project --with mpmath python3 jensen_small.py"""
+Run: python3 jensen_small.py"""
 import time
 import mpmath as mp
 from mpmath.calculus.quadrature import GaussLegendre

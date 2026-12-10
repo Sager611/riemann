@@ -71,7 +71,7 @@ gap274 half of it: endpoint 0.10731010412884912 gain 2.408e-04
 gap30 new credit beyond Raymond: mean dS 0.0970; endpoint 0.10712641381493623 gain 4.245e-04
 gap30 half of it: endpoint 0.10733784737535904 gain 2.130e-04
       175.73 real       134.86 user         1.82 sys
-            70254592  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -87,5 +87,5 @@ gap30 half of it: endpoint 0.10733784737535904 gain 2.130e-04
               227009  involuntary context switches
            418671699  instructions retired
            185631738  cycles elapsed
-            18809360  peak memory footprint
-memcap: peak 56 MB rc=0
+
+

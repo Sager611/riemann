@@ -44,4 +44,4 @@ kappa  n=P  small gap  I            R        Wirtinger (pi/kappa)^2   ratio
 4.000   20    0.842  [-pi,pi]     0.84920  0.61685  1.3767
 4.000   20    0.842  [-1.5pi,pi]  0.68046  0.61685  1.1031
 4.000   20    0.842  [-2pi,2pi]   0.64898  0.61685  1.0521
-memcap: peak 0 MB rc=0
+

@@ -1,7 +1,7 @@
 BARRIER: rows of off-line zero pairs that obey the heat-flow zero ODE (extreme case: the heat flow of cos(πρz) − cosh(πρy₀)) pass all 67 of Raymond's certified sources while reaching the line only at t = 0.1018, and pass every phase-uniform σ_eff > 1 input until (16/L²)·log cosh(L(2θ₁₄₁ − 1)/4) = 0.0957, so the record 0.10755 can drop by at most 5.3% on its sources and 11% overall (node N2).
 
-# explore51 — Dyson Brownian motion / local relaxation flow → N2 (de Bruijn–Newman)
-Orca agent explore51. Started 14 Nov 2026 21:45 UTC; the session stalled for 5 days after 20 minutes; work resumed 19 Nov 18:53 UTC. Scripts in this folder, outputs in logs/. All processes: one core, peak ≤ 64 MB RSS (/usr/bin/time -l; memcap peaks ≤ 47 MB).
+# analysis — Dyson Brownian motion / local relaxation flow → N2 (de Bruijn–Newman)
+Study. Started 14 Nov 2026 21:45 UTC; the session stalled for 5 days after 20 minutes; work resumed 19 Nov 18:53 UTC. Scripts in this folder, outputs in logs/. All processes: one core, peak ≤ [measurement omitted] RSS (/usr/bin/time -l; resource wrapper peaks ≤ [measurement omitted]).
 
 ## 0. Transfer
 - Tool: the heat-flow zero dynamics (Csordas–Smith–Varga; Polymath 15 Prop 3.1), read as β = ∞ Dyson Brownian motion. Two DBM notions are tested: Erdős–Schlein–Yau's local equilibrium (relaxation of the environment of a particle) and Bourgade–Erdős–Yau–Yin's coupling of two configurations that have the same density.
@@ -94,7 +94,7 @@ Orca agent explore51. Started 14 Nov 2026 21:45 UTC; the session stalled for 5 d
 | CUE row l_c = 16 (seed 2) | 0.102754 | −0.051 (t = 0.0975) | +0.185 |
 
 - So a configuration that satisfies every one of Raymond's source inequalities (and the strip, and lies above X) takes 0.1018. His chain, or any re-optimised comparison path on these sources, cannot prove Λ < 0.1018. To go below, new source certificates must exclude such rows; the floor for any phase-uniform design stays 0.0957.
-- The run stopped at its 1700 s cap (peak 45 MB) after 4 of 7 configurations, slowed by the jet image sums.
+- The run stopped at its 1700 s cap after 4 of 7 configurations, slowed by the jet image sums.
 - pathcheck.py: all three rigidified rows stay below his certified path at every tabulated time (e.g. l_c = 12: q(0.05) = 0.1881 against 0.2047). This is a consistency check of his kernel lemma; it passed.
 - Residual risk (designs other than Raymond's). The row's signature in a design Σ_l w_l P_{h_l} is at most Σ_l |w_l|·2πρ·e^{−πρ(h_l − y)}·cosh-factor. That is exponentially small in the probe–row distance; for Raymond's row-0 design (9 nodes, heights 2.5–6, |w| ≤ 16.9) at t = 0 it is ≲ 10⁻³ of the mean. The primes p ≈ N₀ (v_p = log p/2 ≈ πρ) give every design a band contribution ≥ (1/π)∫e^v|R̂(v)|dv near πρ, of ratio ≈ W·e^{πρ(1−y₀)}/(πρ) ≈ 1.6–3 to the signature when R̂ is smooth there. A design whose transform has a peak narrower than ~0.6 at πρ could in principle see the row. An LP over all signed designs failed numerically (HiGHS status 4) and is not used.
 
@@ -128,7 +128,7 @@ Orca agent explore51. Started 14 Nov 2026 21:45 UTC; the session stalled for 5 d
 - Relaxation/DBM: even certified local equilibrium (every neighbour of the top pair real) gives only ≈ 0.071–0.077 at T₀. Λ ≤ 0 remains RH itself (t_B → 0 only as L → ∞ or θ → 1/2).
 
 ## Suggested NOGO line
-- explore51 (Orca, exploration: local relaxation flow / Dyson Brownian motion → N2) BARRIER: rows of off-line pairs (heat flow of cos(πρz) − cosh(πρy₀), ẏ = −πρ·coth(πρy)) pass the chain's inputs. A rigidified row passes all 67 of Raymond's certified sources and takes 0.1018, so his chain cannot go below 0.1018. For any phase-uniform σ_eff > 1 data from θ₁₄₁ and RH to 3·10¹², the floor is (16/L²)log cosh(L(2θ−1)/4) = 0.0957. Theorem Zero needs C ≥ 4(2θ−1). Certified local equilibrium would give only ≈ 0.075 [ExploreRelax](Riemann/Deep/ExploreRelax/REPORT.md)
+- analysis BARRIER: rows of off-line pairs (heat flow of cos(πρz) − cosh(πρy₀), ẏ = −πρ·coth(πρy)) pass the chain's inputs. A rigidified row passes all 67 of Raymond's certified sources and takes 0.1018, so his chain cannot go below 0.1018. For any phase-uniform σ_eff > 1 data from θ₁₄₁ and RH to 3·10¹², the floor is (16/L²)log cosh(L(2θ−1)/4) = 0.0957. Theorem Zero needs C ≥ 4(2θ−1). Certified local equilibrium would give only ≈ 0.075 [ExploreRelax](Riemann/Deep/ExploreRelax/REPORT.md)
 
 ## Files
 - row_exact.py: exact periodic heat flow (trigonometric polynomial), the N = 2 and N = 4 checks, the N = 400 environments, hitting times. Output logs/row_exact.out and .json.
@@ -139,11 +139,11 @@ Orca agent explore51. Started 14 Nov 2026 21:45 UTC; the session stalled for 5 d
 - raycheck.py <rows67.json>: configurations against Raymond's 67 certified sources. Output logs/raycheck.out. To get the input: download Zenodo 23752103 Proof_and_Replay.zip, then unzip -p it 'Proof_and_Replay/Lambda_Peer_Review/verification/arcs/ACTUAL_67_ROW_ARC_INPUTS.json'.
 - pathcheck.py: rows against his certified path. Output logs/pathcheck.out.
 - logs/novelty.txt: the novelty queries and their hits.
-- Replay (one core, < 64 MB each): uv run --no-project --with numpy [--with mpmath] python3 Riemann/Deep/ExploreRelax/<script>.py, from the repo root; zeta_env.py first (~5 min). The others take 10 s–3 min.
+- Replay (one core, < [measurement omitted] each): uv run --no-project --with numpy [--with mpmath] python3 Riemann/Deep/ExploreRelax/<script>.py, from the repo root; zeta_env.py first (~5 min). The others take 10 s–3 min.
 
 RH relevance: N2
 
-## Orchestrator review (19 Nov 2026, orchestrator 45)
-- Rerun of analysis2.py on a copy: identical (overall min ratio 3.15; rigidified rows identical), memcap peak 48 MB.
+## review review (19 Nov 2026, review 45)
+- Rerun of analysis2.py on a copy: identical (overall min ratio 3.15; rigidified rows identical), resource wrapper peak [measurement omitted].
 - Reviewer: GAP, ROUTINE. Sampled source checks (8192 x, three t per row) do not certify uniform bounds in x ≥ X and t; single-height margins do not cover signed designs (the narrow-peak case stays open); the window splice (strip, Hadamard structure, tail and source bounds) and the spliced collision time are not certified; "data the configuration satisfies" is a conditional restriction, not a ceiling for all phase-uniform methods; (a) is the classical cos(az) − c example. A method floor would need a certified feasible witness for the complete relaxation.
 - Gate: not a discovery; NOGO line and a TREE N2 barrier note (model ceiling).

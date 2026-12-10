@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/rqv_diag.py 0.9999 0.125 3 Borsuk/agents/open3b/exact/open3_star_exact_4000.json

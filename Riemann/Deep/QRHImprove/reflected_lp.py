@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact LP for the reflected-energy exponent of OpenAI 7/8, Lemma 14.3, and the 13/15 floor.
+"""Exact LP for the reflected-energy exponent of external 7/8, Lemma 14.3, and the 13/15 floor.
 
 Lemma 14.3 (as used in Liu 2610.12234, Lemmas 16.1/22.1): for rows of length m and remaining
 marked prime length l (theta length Z^(1+l)), local exponents
@@ -10,12 +10,12 @@ marked prime length l (theta length Z^(1+l)), local exponents
 k_LP(m,l) = max(Eref) - m.  Liu's closed form: k = max(0, (1+3l-2m)/4, m+l-1, (3l-1)/2).
 
 Variant "trilinear" (sketch; not in the papers): the active slot tuple coefficient carries the
-mark-mark phase (q/p)_3^2 (OpenAI (14.5) with j_p = j_q = 0).  Split the active slots P = P1*P2;
+mark-mark phase (q/p)_3^2 (external (14.5) with j_p = j_q = 0).  Split the active slots P = P1*P2;
 by reciprocity the P2-phase is conj((P1*n/P2)_3).  Cauchy over P1, then Heath-Brown's cubic large
-sieve (OpenAI (14.6)) in (m = P1*n, P2) gives N*L1 + L2 + (N*L)^(2/3); the split L1 = (L/N)^(1/2)
+sieve (external (14.6)) in (m = P1*n, P2) gives N*L1 + L2 + (N*L)^(2/3); the split L1 = (L/N)^(1/2)
 makes this max(N, (NL)^(2/3)): the L term of Lemma 14.2 drops, i.e. za-u -> max(0, (2za-v)/3).
 
-Run: python3 reflected_lp.py   (numpy only, ~10 s, <60 MB)
+Run: python3 reflected_lp.py   (numpy only, ~10 s, <[measurement omitted])
 """
 import itertools
 import numpy as np

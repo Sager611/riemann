@@ -1,5 +1,5 @@
 # T8 adversarial: long-window Pavlov constant [w]_A2 = <|F(s+it)|^2><|F(s+it)|^-2> on Re s = s, t in [60, 420],
-# zeta (Carlson/RH: zeta(2s)^2/zeta(4s)) vs Davenport-Heilbronn f (dh_copy.py = explore23's dh.py, Euler-Maclaurin Hurwitz).
+# zeta (Carlson/RH: zeta(2s)^2/zeta(4s)) vs Davenport-Heilbronn f (dh_copy.py = analysis's dh.py, Euler-Maclaurin Hurwitz).
 import numpy as np, mpmath as mp
 from dh_copy import hurwitz, f as fdh
 ts = np.arange(60.0, 420.0, 0.005)

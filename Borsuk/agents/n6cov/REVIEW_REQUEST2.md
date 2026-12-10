@@ -38,9 +38,9 @@ In particular the possible copies relative to the base are the four independent 
 ## Replay
 
 ```sh
-env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 \
-  UV_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 \
-  bash .scratch/memcap.sh 290 20 uv run --no-project --with numpy python -O Borsuk/agents/n6cov/frames.py
+env     \
+   PYTHONDONTWRITEBYTECODE=1 \
+  python -O Borsuk/agents/n6cov/frames.py
 ```
 
 Checker verifies the alignment and roll, compares the exact formula to independent branch constraints on 111 rational frames (including ties), and enumerates the 72 profile arrangements, five compatible with a base. `--mutate` drops condition 3 and must fail at `aligned fork lost`. Coverage of *all real frames* and all compatible contact-preserving unions is the algebraic proof above; the rational-frame comparisons alone do not assert it.

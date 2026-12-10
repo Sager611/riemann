@@ -19,7 +19,7 @@
 
 **Method.** Lemma 1 is classical and the method is routine (the same mechanism as our ring class theorems); the statements are new.
 
-**Status.** Paper proofs, refereed by cmaudit (12 Nov 2026): AUDIT PASSED — CMQuartic Lemmas 1–4, Theorem A (0.6 ≤ σ ≤ 1), Proposition C, Theorem B, CM2 Theorems 1–3, CM3 Lemma P_F and Theorems 1–3 correct as stated; defects cosmetic (σ-range and wording, fixed above); no counterexample in 22 test fields with d_K ≤ 10⁸ or in the family sieve over all 1429 CM fields over Q(√5) with 500 < N𝔡 ≤ 16000; orchestrator rerun of its genus check identical ([CMAudit](../Riemann/Deep/CMAudit/REPORT.md)). Not in Lean.
+**Status.** Paper proofs, refereed by cmaudit (12 Nov 2026): AUDIT PASSED — CMQuartic Lemmas 1–4, Theorem A (0.6 ≤ σ ≤ 1), Proposition C, Theorem B, CM2 Theorems 1–3, CM3 Lemma P_F and Theorems 1–3 correct as stated; defects cosmetic (σ-range and wording, fixed above); no counterexample in 22 test fields with d_K ≤ 10⁸ or in the family sieve over all 1429 CM fields over Q(√5) with 500 < N𝔡 ≤ 16000; review rerun of its genus check identical ([CMAudit](../Riemann/Deep/CMAudit/REPORT.md)). Not in Lean.
 
 **Review.** Main inequalities correct.
 

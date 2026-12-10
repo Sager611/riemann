@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # alprows: look up declarations by exact name or dotted suffix in alpdep's names.tsv; print kind, file:line range, cone dist.
 # usage: lookup.py name1 name2 ...   (or -f file with one name per line)
+import os as _paths_os
 import sys, numpy as np
-S = '/Users/adriansager/playground/riemann/.scratch/'
+S = (_paths_os.environ.get('RIEMANN_PATH_D80BA37B6A', 'input-d80ba37b6a') + '/')
 args = sys.argv[1:]
 if args and args[0] == '-f':
     args = [l.strip() for l in open(args[1]) if l.strip()]

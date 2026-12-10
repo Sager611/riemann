@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/lvfar_exact.py 48 10000 99980001/100000000 14161/1000000

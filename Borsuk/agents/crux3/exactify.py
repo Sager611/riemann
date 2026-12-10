@@ -7,6 +7,8 @@ non-contact points strictly inside B(0, R), all distances <= 1 (contacts include
 contacts lie on the sphere, so no 3-contact representation).  Then E_T and P_good on a Haar sample (seeded) for the listed T.
 Output JSON: {config, R2, contacts, points (strings), checks, E: {T: value}, haar: n, seed}.
 Usage: exactify.py SET.npy CONF OUT.json T1,T2,... [NHAAR]"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, math, numpy as np
 from fractions import Fraction as Fr
 sys.argv_saved = list(sys.argv)
@@ -16,7 +18,7 @@ NH = int(sys.argv[5]) if len(sys.argv) > 5 else 20000
 src = open('Borsuk/agents/crux3/cert4u.py').read()
 head = src.split("Qf = np.array")[0]
 g = {'__name__': 'cert4u_head'}
-sys.argv = ['cert4u.py', sys.argv_saved[1], CONF, '1', '1', '/tmp/crux3_exactify']
+sys.argv = ['cert4u.py', sys.argv_saved[1], CONF, '1', '1', (_paths_os.path.join(_paths_tmp(), 'crux3_exactify'))]
 exec(compile(head, 'cert4u_head', 'exec'), g)
 Q, R2, lam = g['Q'], g['R2'], g['lam']
 Qf = np.array([[float(c) for c in q] for q in Q]); Dn = 3 * 10 ** 16; pts = [list(q) for q in Q]

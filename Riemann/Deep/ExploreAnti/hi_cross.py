@@ -1,4 +1,4 @@
-# explore55: bilinear form of Conjecture H at the 10^12 window: B_ij - u_i u_j = -P_i(1)P_j(1)/12 for P in {x, x^2, x^3, P_BHB, P_2D}.
+# analysis: bilinear form of Conjecture H at the 10^12 window: B_ij - u_i u_j = -P_i(1)P_j(1)/12 for P in {x, x^2, x^3, P_BHB, P_2D}.
 import numpy as np, sys, json, re, mpmath as mp
 from moll import mobius, bound_complex, bound_real
 mp.mp.dps = 40; TWOPI = 2*np.pi; t0 = 267653395647; path = sys.argv[1]; th = float(sys.argv[2])

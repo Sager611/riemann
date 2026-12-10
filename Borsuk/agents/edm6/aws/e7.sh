@@ -1,1 +1,0 @@
-bash Borsuk/agents/edm6/code/aws_e7.sh

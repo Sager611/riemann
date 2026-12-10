@@ -1,4 +1,4 @@
-"""Lemma-level checks of OpenAI's "A Cyclic Polytabloid Proof of Saxl's Conjecture"
+"""Lemma-level checks of the cited source's "A Cyclic Polytabloid Proof of Saxl's Conjecture"
 (Sections 3-5), recomputed from the definitions with exact arithmetic.
 
  C  band high set: the only 0-1 filling of B_m with the staircase high margins is B_h (m<=9),

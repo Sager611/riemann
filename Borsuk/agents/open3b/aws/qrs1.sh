@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/qr_struct.py 0.999 0.25 0 Borsuk/agents/open3b/exact/open3_densestar_r0333.json Borsuk/agents/open3b/exact/open3_starplus_r0333.json Borsuk/agents/open3b/exact/open3_star_exact_4000.json Borsuk/agents/cex4/sets/tstar_r333.npy

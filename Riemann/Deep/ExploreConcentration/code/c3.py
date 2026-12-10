@@ -1,6 +1,7 @@
-# explore44 c3: values of zeta and DH on [T, 2T] at sigma; Littlewood means, tails vs Bohr lift (c2) and Herbst; Littlewood check with known DH zeros.
+# analysis c3: values of zeta and DH on [T, 2T] at sigma; Littlewood means, tails vs Bohr lift (c2) and Herbst; Littlewood check with known DH zeros.
+import os as _paths_os
 import numpy as np, mpmath as mp, json, time, sys
-sys.path.insert(0, '/Users/adriansager/playground/riemann/.scratch/explore44')
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_B80713A11D', 'input-b80713a11d')))
 from dhlib import hurwitz, f as fdh
 t0 = time.time()
 T = float(sys.argv[1]); h = float(sys.argv[2]); sigs = [float(v) for v in sys.argv[3].split(',')]
@@ -30,9 +31,9 @@ for sig in sigs:
     idz = np.nonzero((lz[1:-1] < lz[:-2]) & (lz[1:-1] < lz[2:]) & (lz[1:-1] < -2.0))[0] + 1
     r['zeta_deep_minima'] = [(float(t[i]), float(lz[i])) for i in idz[:40]]
     res[str(sig)] = r
-    np.save('/Users/adriansager/playground/riemann/.scratch/explore44/vals_T%g_s%g.npy' % (T, sig), np.stack([lz, lf]).astype(np.float32))
+    np.save((_paths_os.environ.get('RIEMANN_PATH_48E6FD8CF4', 'input-48e6fd8cf4-%g-%g')) % (T, sig), np.stack([lz, lf]).astype(np.float32))
     print('sigma', sig, 'zeta mean %.5f var %.4f min %.2f | DH mean %.5f var %.4f min %.2f | #deep minima zeta %d DH %d' % (r['zeta_mean'], r['zeta_var'], r['zeta_min'], r['dh_mean'], r['dh_var'], r['dh_min'], len(idz), len(idx)), round(time.time() - t0, 1), flush=True)
     print('   P_T(log|zeta|<-r)', {k: round(v, 5) for k, v in r['zeta_low'].items()})
     print('   P_T(log|DH|<-r)  ', {k: round(v, 5) for k, v in r['dh_low'].items()})
-json.dump(res, open('/Users/adriansager/playground/riemann/.scratch/explore44/c3_T%g.json' % T, 'w'))
+json.dump(res, open((_paths_os.environ.get('RIEMANN_PATH_D3D702DC7D', 'input-d3d702dc7d-%g')) % T, 'w'))
 print('done', round(time.time() - t0, 1))

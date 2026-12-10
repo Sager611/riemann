@@ -163,8 +163,8 @@ No error found in either file.
   myceil (K = 36), 5 points per cell: target ≤ D ≤ M at all 25 points (min (D − t)/t = 3.0e-7; (M − D)/M ≥ 1.3e-9 at the centres,
   ≥ 0 everywhere): weak duality respected and the certified inequality holds pointwise. An assembly or sign error common to ceil.py
   and replay.py would have shown D > M or D < t; none.
-6.6 Reruns on copies in /tmp (memcap 290 MB): replay.py 25/256: REPLAY OK, 1257 dual + 19 crude, 0 failures, tails and strip OK,
-  250 s, rss 88 MB, memcap peak 59 MB; replay.py 1/8: REPLAY OK, 1014 dual + 3 crude, 0 failures, 214 s, rss 87 MB, peak 58 MB;
+6.6 Reruns on copies in [local path] (resource wrapper ): replay.py 25/256: REPLAY OK, 1257 dual + 19 crude, 0 failures, tails and strip OK,
+  250 s, rss , resource wrapper peak [measurement omitted]; replay.py 1/8: REPLAY OK, 1014 dual + 3 crude, 0 failures, 214 s, rss , peak [measurement omitted];
   covcheck.py: COVER OK for 25/256 (1276 cells, R ∈ [0.5, 28]), 1/8 (1017, [0.5, 22]), ζ 4/7 (526, [0.125, 6.125]).
 6.7 Reviewer (verdict-only, both items pasted inline with the numbers of 6.4): ITEM 1 (class reduction: real P ⇒ √(AC); the
   papers' X-formula is the complex-P infimum; complex Q dominated by its real part) CORRECT; ITEM 2 (concave lower bound vs convex

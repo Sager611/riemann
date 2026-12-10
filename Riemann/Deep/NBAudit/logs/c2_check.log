@@ -10,7 +10,7 @@ NMAX=1280 intervals intersect the NMAX=640 rerun intervals for every N <= 640: T
 max |b3 double - certified mid| over N <= 1280: 5.919e-14
 interval consistency with monotonicity (lo_{N+1} <= hi_N) for all N: True
         1.34 real         0.63 user         0.17 sys
-            49758208  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -26,5 +26,5 @@ interval consistency with monotonicity (lo_{N+1} <= hi_N) for all N: True
                 1686  involuntary context switches
            434376621  instructions retired
            224257848  cycles elapsed
-            21824016  peak memory footprint
-memcap: peak 0 MB rc=0
+
+

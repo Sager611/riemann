@@ -1,4 +1,4 @@
-# R5 — fresh statement-fidelity review (orchestrator-launched reviewer, 2026-12-04 16:19 UTC)
+# R5 — fresh statement-fidelity review
 
 **FAITHFUL.** The four fixed-dimension equivalences have no additional hypotheses. They reduce Borsuk’s assertion to the stated rows; they do not assert that the rows hold.
 

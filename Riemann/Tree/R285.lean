@@ -7,7 +7,7 @@
   are of A_a, not of the limit operator. 2609.04908 reconstructs gamma_1..gamma_3 exactly but takes them as inputs and
   assumes RH. Neither is testable as a claim about zeta.
 * State of the art (newest spectral realisations, missing property): Connes-Consani-Moscovici prolate operator (2310.18423;
-  low zeros appear only after a quotient/conditioned scaling, so a direct discretisation does not show them: the scout's
+  low zeros appear only after a quotient/conditioned scaling, so a direct discretisation does not show them: the review
   "flaw" is a misreading), "Zeta spectral triples" (2511.22755; convergence unproved), LeClair-Mussardo spectral flow
   (2406.01828; identification open), Yakaboylu (2408.15135, our R51), Suzuki 2606.09096 (framework).
 * Wild: number variance of the first 10,000 zeros at unfolded length 10: 0.311 vs GUE 0.579, the expected finite-height

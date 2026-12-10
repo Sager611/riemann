@@ -32,7 +32,7 @@ Dependencies (same as the paper): Lemmas 2.3–2.9 of 2602.05614 (2.3, 2.4 are H
 ## Where 0.568 binds
 t ≈ 2.30·10^6 (n1 = 605, K = 133, R = 4: the trivial part 2Σ_{n<532} n^{-1/2} plus a single 74-term block r = 4): ratio 0.56772. There the van der Corput bound and the trivial Riemann–Siegel bound cross. Next binding points: 0.56329 (trivial bound, n1 = 7, t ≈ 308) and 0.5598 for t ≥ 10^10. The remaining gap to the floor 0.5075 belongs to the method: the trivial part 2Σ_{n<4K} n^{-1/2} with K ≥ t^{1/3} and r ≥ 4 is forced by the lemma hypotheses.
 
-## Certificate (one command, 6.5 min, single thread, max RSS 49 MB, uv + python-flint + numpy)
+## Certificate (one command, 6.5 min, single thread, max RSS , uv + python-flint + numpy)
 ```
 uv run --no-project --with python-flint --with numpy python3 Riemann/Deep/Explicit611/certify.py 0.568 ABCEF 500 39894 1e10 6000
 ```
@@ -57,7 +57,7 @@ Sanity and cross-checks:
 - First run, without exact Weyl sums: 0.5725 for t ≥ 3 and 0.4841 for t ≥ 8.97·10^17 (log `run_05725.log`).
 
 ## Novelty pass (2026-11-05/06)
-- `python3 .scratch/lst.py 'zeta.*(explicit|estimate)|explicit.*zeta|subconvex|van der Corput|exponent pair' math.NT math.CA --zenodo '"zeta" "explicit" "critical line"'`: Oct–Nov 2026 listings give only 2611.05267 and 2610.07765 (van der Corput property of cubes and squares, combinatorial). Zenodo (most recent first): nothing relevant.
+- `python3 [local file] 'zeta.*(explicit|estimate)|explicit.*zeta|subconvex|van der Corput|exponent pair' math.NT math.CA --zenodo '"zeta" "explicit" "critical line"'`: Oct–Nov 2026 listings give only 2611.05267 and 2610.07765 (van der Corput property of cubes and squares, combinatorial). Zenodo (most recent first): nothing relevant.
 - HAL (`zeta explicit`, 20 newest): nothing on ζ(1/2+it) bounds.
 - arXiv API:
   - `all:Revers AND all:zeta`: only 2602.05614, still v1.
@@ -69,7 +69,7 @@ Sanity and cross-checks:
 ## Caveats
 - The certificate is only as sound as 2602.05614's Lemmas 2.5–2.9 (unrefereed, v1). An error there would also void 0.611. The new steps use those lemmas per block, exactly as stated. The only exception is item 8, which has the literal variant 0.5782.
 - Part A trusts arb's ζ (standard, rigorous ball arithmetic).
-- Needs the reviewer verdict before a DISCOVERIES entry (AGENTS.md).
+- Needs the reviewer verdict before a DISCOVERIES entry ([local file]).
 
 RH relevance: N9 (explicit subconvexity on the critical line; quantitative record)
 

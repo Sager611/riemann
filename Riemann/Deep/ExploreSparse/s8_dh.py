@@ -1,10 +1,12 @@
-# explore61 s8: adversarial Davenport-Heilbronn version of s3_rate + s5_zero.
+# analysis s8: adversarial Davenport-Heilbronn version of s3_rate + s5_zero.
 # DH: A(y) = S[floor(y) mod 5], S = (0, 1, 1+kappa, 1, 0); dilation functions A(theta/x); Gram <A(Q/(jx)), A(Q/(kx))> = Q gd(j,k)
-# (merged-breakpoint digamma formula copied from explore38 s10_farey.py; natural Gram from ceilaudit6 gram.c 'per' mode).
+# (merged-breakpoint digamma formula copied from analysis s10_farey.py; natural Gram from ceilaudit6 gram.c 'per' mode).
 # Every A(1/(kx)) is constant on each I_m and 0 on (1,inf): V_N^DH in PC (piecewise constants on the harmonic partition), chi in PC.
 # omega^2 = dist(A_theta, PC)^2 from the jumps a_n (x = theta/n); kappa_DH(N) = L (pi_N^2 - omega^2) = L dist(P_PC A_theta, V_N)^2.
 # Zero formula prediction: sum_{online} |G(rho)|^2  +  L * sum_{offline, beta>1/2} (2 beta - 1) |G(rho)|^2 (H^2 evaluation floor), G = M[P_perp A_theta].
 # usage: uv run --no-project --with numpy --with scipy python3 s8_dh.py NMAX MMAX
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import sys, os, math, time, json
 import numpy as np
 from math import gcd
@@ -32,13 +34,13 @@ def gd(h, k):
         return v / g
     return cache[(a_, b_)] / g
 betaDH = sum(S[r] * (digamma((r + 1) / QP) - digamma(r / QP)) / QP for r in range(1, QP))
-G = np.array(np.memmap('/Users/adriansager/playground/riemann/.scratch/explore61/Gdh1000.bin', dtype=np.float64, mode='r', shape=(1000, 1000))[:NMAX, :NMAX])
+G = np.array(np.memmap((_paths_os.environ.get('RIEMANN_PATH_4BFA161C45', 'input-4bfa161c45.bin')), dtype=np.float64, mode='r', shape=(1000, 1000))[:NMAX, :NMAX])
 print('Gram check G11 =', G[0, 0], ' gd(1,1) =', gd(1, 1), ' G23 =', G[1, 2], ' gd(2,3) =', gd(2, 3), flush=True)
 Lc = cholesky(G, lower=True, overwrite_a=True, check_finite=False); del G
 ks = np.arange(1, NMAX + 1)
 y = solve_triangular(Lc, betaDH / ks, lower=True, check_finite=False)
 d2 = 1 - np.cumsum(y * y)
-dz = json.load(open('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreHelio/results/dh_zeros.json'))
+dz = json.load(open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreHelio/results/dh_zeros.json')))
 gon = np.array(dz['online']); off = np.array(dz['offline']); TMAX = dz['TMAX']
 son = 0.5 + 1j * gon; soff = off[:, 0] + 1j * off[:, 1]
 Ns = [n for n in [10, 40, 160, 640, 1000] if n <= NMAX]

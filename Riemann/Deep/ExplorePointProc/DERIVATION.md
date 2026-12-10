@@ -1,4 +1,4 @@
-# ExplorePointProc: derivations (explore40, 12 Nov 2026)
+# ExplorePointProc: derivations (analysis, 12 Nov 2026)
 
 Notation as ../ExploreDPP and ../SmallGap: f^(u) = ∫ f(α) e^{−2πiαu} dα; J_θ(f) = f(0) + 2∫_0^θ f(α)α dα; θ0 = 399993/700000 = 4/7 − 10⁻⁵;
 unfolded ordinates x = γ log T/2π (mean spacing 1); D(λ) = lower density of consecutive gaps ≤ λ (Lamzouri 2611.14486).
@@ -15,16 +15,16 @@ Conclusion: single-window integrality never constrains F beyond 1; in particular
 (2108.09258 Cor. 1.2, Thm 17_25: lower bound 0 for b ≤ 1 + 1/√3 from G_1) or to the Montgomery–Taylor multiplicity bound.
 For comparison the GUE variance is A(L) + (1/π²)[1 − cos 2πL + 2πL(π/2 − Si 2πL)] (0.38807 at L = 1.5): far from rigid.
 
-## 2. explore34's small-gap duals are not point processes
+## 2. analysis's small-gap duals are not point processes
 Hard-core simple process (gaps ≥ λ), Palm atom μ(λ) := ν({λ}) one-sided. Windows A ∋ λ, −A of length < λ contain ≤ 1 point,
 so P_0(points at λ and at −λ) ≥ 2μ(λ) − 1, and each such triple gives a pair at distance 2λ: μ(2λ) ≥ 2μ(λ) − 1 (triangle /
 hypermetric inequality; general form E[N_φ(N_φ − 1)] ≥ 0 for integer-valued step functions φ, here φ = 1_A + 1_{−A} − 1_{[−ε,ε]}).
 Lattice version (sites kh, μ_k = h(1 + η_k)): μ_p + μ_q − μ_{p+q} ≤ 1, μ_p + μ_q − μ_{|q−p|} ≤ 1, Σ_{k=p}^{p+k0−1} μ_k ≤ 1.
-explore34's certified duals (θ = 4/7): μ(λ) = 0.757, μ(2λ) = 0.367 at λ = 0.775: 2μ(λ) − 1 − μ(2λ) = +0.147 (0.156 at 0.77,
+analysis's certified duals (θ = 4/7): μ(λ) = 0.757, μ(2λ) = 0.367 at λ = 0.775: 2μ(λ) − 1 − μ(2λ) = +0.147 (0.156 at 0.77,
 0.165 at 0.76): violated. θ = 1 duals satisfy it (−0.20, −0.22). logs/triangle_explore34_duals.log.
 
 ## 3. Exact local realizability in the dual LP (float floors)
-dual_pattern.py: explore34's lattice LP (maximise t, P(α) ≥ |α|1_θ + t on [0, 1/(2h)], η_k = −1 for k < k0) plus a probability
+dual_pattern.py: analysis's lattice LP (maximise t, P(α) ≥ |α|1_θ + t on [0, 1/(2h)], η_k = −1 for k < k0) plus a probability
 vector p on hard-core words of length R (ones ≥ k0 sites apart), shift-consistent (P(prefix = u) = P(suffix = u) for every
 (R−1)-word u), P(site occupied) = h, and P(X_0 = X_k = 1) = h·μ_k for k0 ≤ k < R. In 1D consistent R-marginals extend to a
 stationary (R−1)-Markov process, so this is exactly realizability of the range-(R−1) pair data. t* > 0: witness exists, the
@@ -32,8 +32,8 @@ augmented method fails at λ. Crossings λ*(t* = 0), θ = 4/7:
 | X | plain | + triangle/packing rows | R = 20 (range 2.14) | R = 30 (range 3.2) |
 |---|---|---|---|---|
 | 10 | 0.7632 | 0.7617 | 0.7513 | 0.7437 |
-| 18 | 0.7722 (explore34) | – | – | 0.7524 |
-| 26 | 0.7758 (explore34) | – | – | 0.7562 |
+| 18 | 0.7722 (analysis) | – | – | 0.7524 |
+| 26 | 0.7758 (analysis) | – | – | 0.7562 |
 Lattice step at range ≈ 2.2, X = 10: k0 = 7/10/14 → 0.7513/0.7517/0.7516 (k0 = 20 > 900 s). Fit R = 30: λ*(X) ≈ 0.7640 − 0.2031/X
 (X = 18 predicted 0.7527, measured 0.7524) against plain 0.7839 − 0.207/X: the floor drops by ≈ 0.020 at every X.
 Realizable optimum at λ = 0.75 (X = 18, R = 30, logs/struct_R30_X18_lam0.75.json): Palm gap law λ: 0.707, 2λ: 0.125, 1.607: 0.055,
@@ -98,7 +98,7 @@ f^(u) = s Σ (−1)^n B_n H_{2n}(√(2π)su) e^{−πs²u²}; P(y) = p(y²), Q(v
 | 77/100 = 0.77 | 231/100 = 3λ | 1/50 | 0.64792 | 4.547 | −0.3495936313 | 0.3070550 | 1.0011 | +0.0051423 |
 | 31/40 = 0.775 | 463/200 | 1/50 | 0.64413 | 4.560 | −0.3532730208 | 0.3083008 | 1.0011 | +0.0137468 |
 All PASS, rerun 12 Nov 11:40 UTC after the print-only change to 10 digits: margins identical (logs/cert_check_*.log and
-cert_check_*_fullarb.log, ≤ 15 s and ≤ 42 MB each). Independent check (xcheck_aug.py, mpmath 40 digits + float): J by quadrature
+cert_check_*_fullarb.log, ≤ 15 s and ≤ [measurement omitted] each). Independent check (xcheck_aug.py, mpmath 40 digits + float): J by quadrature
 0.306839281978626 (λ = 0.768), f^ by direct numerical Fourier transform equal to the Hermite formula at 7 points, max Φ over 10⁶ random
 and 15,000 edge points −0.3479745137 ≤ c_cert = −0.3478616532, f^ < 0 on [U, 12], f > 0 on [0, 12] (logs/xcheck_768.log).
 Corollary. D(λ) > 0 for every λ ≥ 0.768, unconditionally (inputs as SmallGap: Lamzouri's Prop SmallSetZeros with Conrey's density
@@ -115,4 +115,4 @@ Plain (A = β = c = 0, U = λ): J(0.7851) = 0.99896 (D = 20), 0.99971 (D = 40). 
 Threshold ≈ 0.7678, converged in D. U = 1.99λ (nearest neighbours only): no gain (c = β = 0), so the gain is the next-nearest pair.
 θ = 1 (RH, Montgomery's range): plain 0.6046, augmented 0.6042 (D = 20; β = 0, c ≈ +0.003): realizability is nearly inert there.
 Next: 3-gap version (U ≤ 4λ, A(x, y) on a 2D grid; memory-bound here) should approach the range-3.2 lattice floor ≈ 0.764.
-Hard lower limit for any realizability-augmented pair method: 7/11 (the 7/11-discrete sine DPP is a genuine process, explore34 Thm A).
+Hard lower limit for any realizability-augmented pair method: 7/11 (the 7/11-discrete sine DPP is a genuine process, analysis Thm A).

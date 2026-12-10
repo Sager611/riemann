@@ -1,1 +1,0 @@
-cd Borsuk/agents/low5 && bash run_jobs.sh jobs_powopt1.txt aws/powopt1.jsonl 11 powopt5.py

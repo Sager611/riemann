@@ -33,4 +33,4 @@ master colouring clauses 786825
 {"round": 580, "stored": 581, "n_X": 106, "mono_pairs": 713, "sec": 189}
 {"round": 600, "stored": 601, "n_X": 104, "mono_pairs": 418, "sec": 196}
 {"round": 620, "stored": 621, "n_X": 95, "mono_pairs": 513, "sec": 203}
-memcap: killed at 311 MB > 290 MB (peak 311 MB)
+resource wrapper: killed at [measurement omitted] >

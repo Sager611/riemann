@@ -1,6 +1,0 @@
-BAND_D=5 $PY Borsuk/agents/rows58/band5.py 'EQ:1/3+F2' 0.92 3000 5 Borsuk/agents/rows58/aws/bandF2_0.92_5 20000 200 > Borsuk/agents/rows58/aws/bandF2_0.92_5.log 2>&1
-BAND_D=5 $PY Borsuk/agents/rows58/band5.py 'EQ:1/3+F2' 0.92 3000 6 Borsuk/agents/rows58/aws/bandF2_0.92_6 20000 200 > Borsuk/agents/rows58/aws/bandF2_0.92_6.log 2>&1
-BAND_D=5 $PY Borsuk/agents/rows58/band5.py 'EQ:1/3+F2' 0.93 3000 5 Borsuk/agents/rows58/aws/bandF2_0.93_5 20000 200 > Borsuk/agents/rows58/aws/bandF2_0.93_5.log 2>&1
-BAND_D=5 $PY Borsuk/agents/rows58/band5.py 'EQ:1/3+F2' 0.93 3000 6 Borsuk/agents/rows58/aws/bandF2_0.93_6 20000 200 > Borsuk/agents/rows58/aws/bandF2_0.93_6.log 2>&1
-BAND_D=5 $PY Borsuk/agents/rows58/band5.py 'EQ:1/3+F2' 0.94 3000 5 Borsuk/agents/rows58/aws/bandF2_0.94_5 20000 200 > Borsuk/agents/rows58/aws/bandF2_0.94_5.log 2>&1
-BAND_D=5 $PY Borsuk/agents/rows58/band5.py 'EQ:1/3+F2' 0.94 3000 6 Borsuk/agents/rows58/aws/bandF2_0.94_6 20000 200 > Borsuk/agents/rows58/aws/bandF2_0.94_6.log 2>&1

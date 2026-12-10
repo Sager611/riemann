@@ -1,4 +1,4 @@
-# zeta_ft.py (explore35): Fourier coefficients of {alpha*gamma} mod 1 for zeta zeros vs Landau's prime-power prediction,
+# zeta_ft.py (analysis): Fourier coefficients of {alpha*gamma} mod 1 for zeta zeros vs Landau's prime-power prediction,
 # and the Erdos-Turan bound vs the measured discrepancy.  Input: zeros (one per line or .npy), T = max ordinate used.
 import sys, json, math, numpy as np
 def Lam(n):

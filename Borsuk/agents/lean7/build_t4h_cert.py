@@ -1,7 +1,8 @@
 
 """Build the T4h' certificate modules L7T4hC_<TAG>.lean (agent lean7) from t4cert.c outputs.
 Usage (repo root): uv run --no-project python Borsuk/agents/lean7/build_t4h_cert.py [TAG ...]
-Reads Borsuk/agents/lean7/aws/t4h_<TAG>.cert.gz and t4h_pieces.txt; writes Borsuk/.scratch/lean7/mods/L7T4hC_<TAG>.lean."""
+Reads Borsuk/agents/lean7/aws/t4h_<TAG>.cert.gz and t4h_pieces.txt; writes [local file]<TAG>.lean."""
+import os as _paths_os
 import gzip
 import hashlib
 import pathlib
@@ -11,7 +12,7 @@ from fractions import Fraction
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 D7 = ROOT / 'Borsuk/agents/lean7'
-MODS = ROOT / 'Borsuk/.scratch/lean7/mods'
+MODS = ROOT / (_paths_os.environ.get('RIEMANN_PATH_D3DD273AD5', 'input-d3dd273ad5'))
 DVAL = Fraction(529, 8192)
 
 

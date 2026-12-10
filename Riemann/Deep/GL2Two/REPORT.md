@@ -83,15 +83,15 @@ GL2Ceil ceilings ≤ 0.07005633, ≤ 0.08971026). The two-piece gains are float 
   to 10⁻¹⁷; control run with ψ₂ ≡ 0 in the same code (logs/joint_*_control.log) fixes the noise floor (GRC 3·10⁻¹³, uncond. 4·10⁻¹²).
   Multistart (ms.sh → logs/multistart.log; starts: KRZ's Q, two random Q, the R′ = 3 optimum; first step = exact (P₁, P₂) solve):
   all 8 runs climb to the same optimum (best 0.0897101789550 GRC, 0.0664220692898 uncond.; slow starts still 10⁻¹¹ below at iteration 4).
-- Reproducibility: val_bcy*.py, xcheck.py, gain.py rerun from this directory (.scratch/gl2two/rerun.sh): every value identical; only the
+- Reproducibility: val_bcy*.py, xcheck.py, gain.py rerun from this directory ([local file]): every value identical; only the
   rounding-level asymmetry diagnostic of M changes (t-chunked summation order). gain.py uses θ₂ = 25/298 itself, resol.py 25/298 − 10⁻⁷: same digits.
 - Cross-term hypotheses audited by rg over KRZ l.1216–1640 for every constraint on ν: only ν₁+ν₂ < 1 (l.1278), ν₁+ν₂ < 2 (l.1392), ν₂ ≤ ν₁ (l.1418).
-- Complex Q never helps with real P₁, P₂ (DERIVATION §6). Resources: one thread, every kept run < 300 MB except one: the first resol.py run
-  peaked at 389 MB at its finest resolution (cap breach; c2_mat now chunks t and self-aborts above 280 MiB; the rerun, identical output,
-  peaked at 267 MiB: logs/resol.time; first run kept as logs/resol_first_run_389MB.*).
+- Complex Q never helps with real P₁, P₂ (DERIVATION §6). Resources: one thread, every kept run < [measurement omitted] except one: the first resol.py run
+  peaked at [measurement omitted] at its finest resolution (cap breach; c2_mat now chunks t and self-aborts above ; the rerun, identical output,
+  peaked at [measurement omitted]: logs/resol.time; first run kept as logs/resol_first_run_389MB.*).
 
 ## Review
-Reviewer (decisive chain pasted inline, .scratch/gl2two/reviewer_brief.txt): "GAP (global optimality and maximal admissible lengths
+Reviewer (decisive chain pasted inline, [local file]): "GAP (global optimality and maximal admissible lengths
 unproved) … ROUTINE (useful numerical audit, but neither a certified barrier nor an improved record)." Supported in its words: "No record found in the
 tested families; negligible improvement near the one-piece optimum." Response: wording now says numerical and local (descent + R scan +
 multistart), not "cannot"; lengths split into explicit statements vs consequences of published estimates (the reviewer's distinction; the cross-term
@@ -99,7 +99,7 @@ hypotheses were audited: ν₁+ν₂ < 1, ν₁+ν₂ < 2, ν₂ ≤ ν₁ only,
 (DERIVATION §6). Not done: a certified two-piece ceiling (a dual for the bilinear (P, Q) problem), so the negative stays numerical.
 
 ## Novelty
-- python3 .scratch/lst.py 'mollifier|critical line|cusp form|Levinson' --zenodo '"two-piece mollifier"' (math.NT, CA, CV, SP, PR, FA, CO;
+- python3 [local file] 'mollifier|critical line|cusp form|Levinson' --zenodo '"two-piece mollifier"' (math.NT, CA, CV, SP, PR, FA, CO;
   2026-10, 2026-11; logs/novelty_lst.log): 13 title hits, none on GL(2) multi-piece mollifiers (2610.08965, 2610.23467 are ζ); Zenodo 24101490
   ("xiprime-two-piece-mollifier", a Lean repository claiming 88.45% for ζ under axioms) is unrelated to GL(2).
 - OpenAlex citers of KRZ (Math. Z., W2726356247; 7; logs/novelty_openalex.log): Pratt–Robles, PRZZ, Sono (generalised mollifiers for ζ), AT21,
@@ -126,4 +126,4 @@ boundary layers of e^{Ry}Q; relative gain ≈ c₁⁻³)."
 - val_bcy.py, val_bcy2.py, val_bcy3.py — BCY/KRZ reproduction; xcheck.py — Cauchy-formula check of the derivative algebra.
 - gain.py, resol.py — first-order gains at the one-piece optima, resolution check; rscan.py — R scan; joint.py, ms.sh — joint alternating optimisation, multistart.
 - logs/ — all outputs and /usr/bin/time -l files. DERIVATION.md — formulas with TeX lines, lengths audit, validation, complex Q.
-- Run (each < 300 MB, one thread): cd Riemann/Deep/GL2Two && uv run --no-project --with numpy python3 <script>.py [args]; params from Degree2Mol/params.json (read-only).
+- Run (each < [measurement omitted], one thread): cd Riemann/Deep/GL2Two && uv run --no-project --with numpy python3 <script>.py [args]; params from Degree2Mol/params.json (read-only).

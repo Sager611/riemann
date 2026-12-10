@@ -1,7 +1,7 @@
 #!/bin/sh
-# run.sh -- full certificate (about 40 min, one single-threaded process at a time, < 120 MB)
+# run.sh -- full certificate (about 40 min, one single-threaded process at a time, < [measurement omitted])
 set -e
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}"
 cd "$(dirname "$0")"; mkdir -p logs; rm -f logs/JL0.json
 UV="uv run --no-project --with python-flint --with numpy python3"
 $UV bprime.py > logs/bprime.log 2>&1                              # routine rerun with B' (Mertens78 pipeline)

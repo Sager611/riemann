@@ -1,5 +1,6 @@
 # Minimal-ish UNSAT core of the extreme type-3 body at threshold thr: CEGAR UNSAT set, then block-deletion minimisation
 # with kissat; report the core's distance profile (how many edges are > 1, i.e. impossible in a diameter-1 set).
+import os as _paths_os
 import numpy as np, sys, json, time
 sys.path.insert(0, 'Borsuk/code')
 from p6_survey import boundary, cegar, d2, kissat_colour
@@ -24,7 +25,7 @@ for blk in [400, 200, 100, 50, 25, 12, 6, 3, 1]:
         trial = keep.copy(); trial[idx[s:s + blk]] = False
         if trial.sum() >= 6 and unsat(X[trial]): keep = trial
     print(json.dumps({'blk': blk, 'core': int(keep.sum()), 'sec': round(time.time() - t0)}), flush=True)
-Y = X[keep]; np.save('Borsuk/.scratch/ext3_mincore_%s.npy' % thr, Y)
+Y = X[keep]; np.save((_paths_os.environ.get('RIEMANN_PATH_D4FFD7A3B6', 'input-d4ffd7a3b6-%s')) % thr, Y)
 D = np.sqrt(np.maximum(d2(Y, Y), 0)); iu = np.triu_indices(len(Y), 1); dd = D[iu]; e = dd >= thr
 print(json.dumps({'core': len(Y), 'edges': int(e.sum()), 'edges_gt1': int((dd > 1).sum()), 'edges_in_[thr,1]': int((e & (dd <= 1)).sum()),
                   'max_dist': round(float(dd.max()), 4), 'norms': np.round(np.sort(np.linalg.norm(Y, axis=1)), 3).tolist()[:40]}), flush=True)

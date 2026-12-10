@@ -1,4 +1,4 @@
--- Ported from https://github.com/AlexKontorovich/PrimeNumberTheoremAnd (commit c39a751132c88b6e8080b74c74023fd95b3d8be0), file PrimeNumberTheoremAnd/Wiener.lean, with the openai/math (commit 1581d4cbdd69a0faf34b2089614fe2a814316a6a) compatibility patch lean/patches/PrimeNumberTheoremAnd-lean4341.patch applied.
+-- Ported from https://github.com/AlexKontorovich/PrimeNumberTheoremAnd (commit c39a751132c88b6e8080b74c74023fd95b3d8be0), file PrimeNumberTheoremAnd/Wiener.lean, with the the cited source/math (commit 1581d4cbdd69a0faf34b2089614fe2a814316a6a) compatibility patch lean/patches/PrimeNumberTheoremAnd-lean4341.patch applied.
 -- Apache License 2.0 (Riemann/Deep/QRH/NOTICE). Modified: import paths rewritten to Riemann.Deep.QRH.Ext.*; added open QRHPNT; W21.integrable_fourier renamed into namespace QRHPNT.
 /-
 Adapted from PrimeNumberTheoremAnd by Alex Kontorovich and contributors.

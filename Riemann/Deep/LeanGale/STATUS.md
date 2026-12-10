@@ -7,7 +7,7 @@ literature inputs: Hinrichs2002 — A. Hinrichs, "Spherical codes and Borsuk's c
 #print axioms (gale_fails, gale_fails_le_1000, gale_ball_fails, claim1_n7, claim1_n8, claim2, splx_simplex): [propext, Classical.choice, Quot.sound]
 NOT-FORMALIZED: none
 last reviewer verdict (three fresh reviewers, 22 Nov): statement faithfulness "VERDICT: FULLY-PROVED-AND-FAITHFUL / No gaps under the supplied evidence and explicitly permitted literature inputs."; literature inputs "VERDICT: FULLY-PROVED-AND-FAITHFUL / No gaps in the literature inputs on the supplied evidence."; vacuity "VERDICT: FULLY-PROVED-AND-FAITHFUL / No gaps found in the supplied vacuity audit."
-next step: none (orchestrator: FORMALIZATIONS.md entry)
+next step: none
 
 ## What is proved
 - Claim (1): points7.txt (84 points, ℝ⁷) and points8.txt (85 points, ℝ⁸) have no partition into n + 1 parts of diameter ≤ σₙ·D; β₈/D = √(8900856812318928/10000000213244525), β₉/D = √(9023994457279939/10000000157507010) exactly, both > σₙ; the page's decimals as 10-place roundings (|x − d| < 5·10⁻¹¹).
@@ -15,11 +15,11 @@ next step: none (orchestrator: FORMALIZATIONS.md entry)
 - Every n ≥ 3: n = 3, 4 from our record sets (Gale/points.txt, Gale45/points4.txt), n = 5…1000 from the family, n > 1000 from Hinrichs 2002 via "a Borsuk counterexample is a Gale counterexample" (σₙ < 1, proved).
 - Methods: lower bounds of points7, points3, points4 by kernel-checked refutation certificates (Cert.lean: forward checking with colour-symmetry cuts, one natural number per state; 18887 / 2834 / 2936 tokens); points8 and the family by the NOTE §3 lemma (Gale7 Vx.not_colourable); upper bounds by explicit colourings.
 
-## Build (one module at a time, .scratch/lean4/leanrun.sh -- lake build Riemann.Deep.LeanGale.<M>; build.log)
-Final sequential rebuild: 35 modules, errors 0; peaks ≤ 2.4 GB (Rows00–19 13–20 s each). First builds: P3 4.7 GB 282 s, P4 5.1 GB 152 s, P7 3.2 GB 93 s, P8 2.5 GB 41 s. Only deprecation/style warnings.
+## Build (one module at a time, [local file] -- lake build Riemann.Deep.LeanGale.<M>; build.log)
+Final sequential rebuild: 35 modules, errors 0; peaks ≤ [measurement omitted] (Rows00–19 13–20 s each). First builds: P3  282 s, P4  152 s, P7  93 s, P8  41 s. Only deprecation/style warnings.
 
 ## History
-- 22 Nov 11:44 UTC BLOCKED-MEMCAP (the 290 MB cap; .scratch/memcap.sh measured RSS of mmapped oleans); lifted by Adrian the same day.
+- 22 Nov 11:44 UTC BLOCKED-resource wrapper (the  cap; [local file] measured RSS of mmapped oleans); lifted by Adrian the same day.
 
 ## T6 SimplexPartitionBound
 DONE
@@ -30,7 +30,7 @@ theorems: LeanGale.simplexPartitionBound : SimplexPartitionBound; LeanGale.gale_
 #print axioms (simplexPartitionBound, gale_ball_fails'): [propext, Classical.choice, Quot.sound]
 literature inputs: none new; Voronov's SimplexPartitionBound is now a theorem, so the ball form needs only Hinrichs2002
 method: colouring by the nearest vertex of the regular simplex splx n (argmax ⟪U_j, x⟫); frame identity ⟪x,y⟫ = n/(n+1)·Σ⟪U_j,x⟫⟪U_j,y⟫; same cell ⇒ ⟪x,y⟫ + κₙ/2·(‖x‖²+‖y‖²) ≥ 0 by a copositivity lemma (concavity along (e_j, −e_j) reduces to disjoint supports; Cauchy–Schwarz plus the integer bound st ≤ κₙ²(n+1−s)(n+1−t)); then ‖x−y‖² ≤ (1+κₙ)/2 = σₙ² (PLAN.md T6)
-build: lake env lean BallAlg 1.0 GB 62 s, BallGeo 1.6 GB 77 s, Ball 1.8 GB 51 s, Check 1.5 GB 59 s; errors 0, warnings 0; check.py passes
+build: lake env lean BallAlg  62 s, BallGeo  77 s, Ball  51 s, Check  59 s; errors 0, warnings 0; check.py passes
 NOT-FORMALIZED: none
 last reviewer verdict (two fresh reviewers, 27 Nov, final version): statement faithfulness and completeness "VERDICT: FULLY-PROVED-AND-FAITHFUL / COMPLETE against the supplied sources, git evidence, and compilation/axiom logs."; vacuity and mathematics "VERDICT: FULLY-PROVED-AND-FAITHFUL / Based on the supplied source and compilation/axiom evidence, no mathematical or vacuity gap found."
-next step: none (orchestrator: discovery page Lean line, FORMALIZATIONS.md, PROOF.md/paper may cite simplexPartitionBound and gale_ball_fails')
+next step: none

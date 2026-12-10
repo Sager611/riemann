@@ -1,7 +1,9 @@
 # rscan_test.py (wsgsaudit): empirical test of rscan.c's a-priori rounding bound E (cert_simple.py l. 115-170):
 # runs rscan_dbg.c (rscan.c + printing the prime sum s_c(k)) and compares 2|s_c(k) - s(k)| with E, s(k) = sum_n w_n cos(r_k ln n) in Arb.
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, math, subprocess
-sys.path.insert(0, '/tmp/wsgs_copy')
+sys.path.insert(0, (_paths_os.path.join(_paths_tmp(), 'wsgs_copy')))
 import mpmath as mpm
 from flint import arb, ctx, fmpq
 import cert_simple as CS
@@ -19,7 +21,7 @@ kmax = max(b[1] for b in blocks); na = len(S2.atoms); gam = na*u/(1 - na*u)
 E = 2*(sigW*(1 + u)*(gam*(1 + u) + u + 1e-15) + float(dW.upper())*1.0001 + sigW*1.0001*2*math.pi*kmax*float(emax.upper())*2.0**-64)
 E += 3*u*(30 + 2*sigW*1.0001); E *= 1.01   # |H|, |T| <= 30 here (H, T are set to 0 below; the term only enlarges E)
 inp = "\n".join(tab) + f"\n{K.hex()}\n{na}\n" + "\n".join(at) + "\n" + f"{(1.0).hex()} {(1e-6).hex()}\n{len(blocks)}\n" + "\n".join(f"{a} {b} {(0.0).hex()} {(0.0).hex()}" for a, b in blocks) + "\n"
-out = subprocess.run(['/tmp/wsgs_rscan_dbg'], input=inp, capture_output=True, text=True, check=True).stdout.split('\n')
+out = subprocess.run([(_paths_os.path.join(_paths_tmp(), 'wsgs_rscan_dbg'))], input=inp, capture_output=True, text=True, check=True).stdout.split('\n')
 worst = 0.0; nn = 0
 for line in out:
     if not line: continue

@@ -45,9 +45,9 @@ formula t_row=0.095731403  de Bruijn y0^2/2=0.278774257
 (D) cue1 k=1: y_max(t) at [0, 0.0125, 0.025, 0.05, 0.075, 0.1]: 0.74669 0.62781 0.51236 0.29540 0.05649 0.00000
 (D) cue1 k=200: y_max(t) at [0, 0.0125, 0.025, 0.05, 0.075, 0.1]: 0.74669 0.67150 0.59629 0.44540 0.29088 0.10294
 done 31.2s
-memcap: peak 44 MB rc=0
+
        35.89 real        27.76 user        21.28 sys
-            60751872  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -63,4 +63,4 @@ memcap: peak 44 MB rc=0
                79531  involuntary context switches
             94981021  instructions retired
             88815837  cycles elapsed
-             2261328  peak memory footprint
+

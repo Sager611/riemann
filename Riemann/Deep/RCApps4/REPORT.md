@@ -18,7 +18,7 @@ DISCOVERY: two thresholds drop from 3/2 to A₀ = (3+√69)/10 = 1.130662…: (1
 - **Sectors.** For ∞-type ℓ the dual count gets the weight T_ℓ(T/(2√M)) (Chebyshev); Markov's inequality keeps Poisson and Mellin
   losses at (1+ℓ²)^{O(1)} ≤ X^{O(δ)} for |ℓ| ≤ X^δ (Lemma 2^∠, Theorems 1^∠, 2^∠); [R] Prop 1′ covers β > 9/10.
 
-## Checks (all exact or to rounding; scripts in .scratch/rcapps4/)
+## Checks (all exact or to rounding; scripts in [local file])
 - Lemma 2⁺ orbit form: 534 real quadratic orders × 16 pairs, 8544/8544 exact; wrong variants fail.
 - Unfolded identity (Grössencharacters computed from ideal generators): 60 tests, max rel. deviation 8.9·10⁻¹⁶.
 - Lemma 6⁺ main term vs brute force: e.g. 44.4781 vs 44.4781, 19.3945 vs 19.3948 (where X′ ≫ c√M).

@@ -1,4 +1,4 @@
-# Review 2 (fresh reviewer subagent, 2026-12-04 ~14:35 UTC) — request: review_req_2.md
+# Review 2 — request: review_req_2.md
 (The reviewer is read-only; this file records its verdicts verbatim, then the fixes applied by jointcap.)
 
 **C1 — PASS.** Given the cited chord classification for r < 0.3125, §10 follows from §6. The VF direction is unit: ‖x_v − y_v‖² = ρ²(2 + √6/2) = 1.

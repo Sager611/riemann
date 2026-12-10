@@ -1,6 +1,6 @@
 # Natural-number Nyman–Beurling–Báez-Duarte criterion in L^p(0,1), 1 < p < 2, for Dedekind zeta functions
 
-Node N5. Author: Orca agent `nflp`, 2026-11-05. Paper proof (no Lean). It adapts [NBLp] = `Riemann/Deep/NBLp/PROOF.md`
+Node N5. Author: Study`, 2026-11-05. Paper proof (no Lean). It adapts [NBLp] = `Riemann/Deep/NBLp/PROOF.md`
 (the case K = ℚ) and [NBLp2] = `Riemann/Deep/NBLp2/PROOF.md` lemma by lemma; each item is marked **unchanged**,
 **changed (how)** or **new**, with its K-dependence. Inputs not proved here are quoted in §2.
 

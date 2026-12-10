@@ -46,5 +46,5 @@ D: = Riemann/Deep/PrimRootNum/DERIVATION.md, C: = cert.py, T: = tail.py, S: = si
   quadrature (indep_kappa.py, zcmp.py): equal to EP's closed forms to 10–14 digits.
 - RS62 (D:19–22; T:9–13): Thm 5 Cor. |Σ1/p − log log x − M| ≤ 1/(2log²x), x ≥ 286; Thm 7 lower Π bound x ≥ 285, upper x > 1; Thm 4
   θ(x) > x(1 − 1/log x), x ≥ 41 — ranges from the quotation in arXiv 2608.01498 (TeX l.686, 806, 826, 1197–1200). Every use: x ≥ 288.
-- Reviewer subagent (S1, S2, (2.2), T1, application to primitive roots): VERDICT CORRECT.
+- Reviewer review (S1, S2, (2.2), T1, application to primitive roots): VERDICT CORRECT.
 

@@ -2,6 +2,7 @@
 # Body = H(u) ∩ B(c4, 1 + r4) [∩ B(c5, 1 + r5)] (enclosing balls of the node's configurations) ∩ support slabs, with the
 # constant-width support witnesses of p16_cwtree.  Splits: configuration split (principal axis) when the witness radius
 # exceeds RW, else a support-interval split along the critical pair of the best fan.  Leaf: best sampled fan < 1 - margin.
+import os as _paths_os
 import numpy as np, sys, json, time, ctypes, subprocess
 sys.path.insert(0, 'Borsuk/code')
 from p5_T import H_params
@@ -39,7 +40,7 @@ def sample(balls, halves, wballs, N):
     o &= X[:, 3] <= 0.5
     for v, lo_, hi_ in halves: t = X @ v; o &= (t >= lo_) & (t <= hi_)
     return np.concatenate([B, X[o][:N // 5]]).astype(np.float32)
-lib_c = ctypes.CDLL('Borsuk/.scratch/libwt.dylib'); lib_c.worst.restype = ctypes.c_long
+lib_c = ctypes.CDLL((_paths_os.environ.get('RIEMANN_PATH_D7B91EE370', 'input-d7b91ee370.dylib'))); lib_c.worst.restype = ctypes.c_long
 P_ = lambda a: a.ctypes.data_as(ctypes.c_void_p); fanlib = [np.r_[rng.uniform(-np.pi, np.pi, 6), np.zeros(4)] for _ in range(4)]
 def bestfan(S, lo=0.85):
     S = np.ascontiguousarray(S); n = len(S); I, J, DD = [], [], []

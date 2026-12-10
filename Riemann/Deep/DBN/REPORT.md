@@ -4,7 +4,7 @@ DISCOVERY: in arXiv:2609.37164 (Planat, v1 and v2), the lower-barrier certificat
 **Sources.**
 - Gomila: github.com/judegomila/dbn-lambda-01787854-candidate-audit; primary paper dated 20 Aug 2026 (not 2025, not on arXiv, not peer reviewed).
 - arXiv:2609.37164 is by **Michel Planat**, not Gomila (v1 29 Sep, v2 7 Oct 2026). It imports Gomila's certificate and claims Lambda <= 0.1779532546 ("audit-relative").
-- Inputs: Polymath arXiv:1904.12438v2 (Theorems 1.2 and 1.3) and Platt–Trudgian 2021. Texts are in `.scratch/dbn/{gom,pm15,planat_v1,planat_v2}`.
+- Inputs: Polymath arXiv:1904.12438v2 (Theorems 1.2 and 1.3) and Platt–Trudgian 2021. Texts are in `[local file]{gom,pm15,planat_v1,planat_v2}`.
 
 ## Gomila's argument, reconstructed
 - **Criterion.** Polymath Theorem 1.2 at X = 6000000185827, t0 = 129/800, y0^2 = 87677/2500000, giving Lambda <= t0 + y0^2/2 = 0.1787854.
@@ -29,4 +29,4 @@ DISCOVERY: in arXiv:2609.37164 (Planat, v1 and v2), the lower-barrier certificat
 - **Planat's algebra:** pair kernel, bridge numerator (c^2 - r^2)(c^2 - r^2 - 4) and transport kernel checked exactly in sympy; (1/2)Re(M'/M) = 6.72293909. True L_0.99 near X is 6.45–6.49 (G >= 4.4) against the certified > 3.679. The two-envelope comparison holds.
 - **Not re-run:** the full 3.15M-row sweep, every prism's derivative bounds, the 7688 Taylor coefficients.
 
-**Files** (`.scratch/dbn/`): `floor.py` (floor); `feval.py` and `theta_build.py` (f_t at X, Arb phases); `validate_f.py` (H/B check); `check_gomila_mesh.py`; `variants2.py` and `scan_lower.py` (Planat nodes); `misc_checks.py` and `sym_tail.py`. CPU about 8 min; peak 0.9 GB (transient).
+**Files** (`[local file]`): `floor.py` (floor); `feval.py` and `theta_build.py` (f_t at X, Arb phases); `validate_f.py` (H/B check); `check_gomila_mesh.py`; `variants2.py` and `scan_lower.py` (Planat nodes); `misc_checks.py` and `sym_tail.py`. CPU about 8 min; peak [measurement omitted] (transient).

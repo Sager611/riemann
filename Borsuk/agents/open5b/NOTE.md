@@ -1,4 +1,4 @@
-# Open5 upper residual: the aligned fan with per-K apex (agent open5b)
+# a research track upper residual: the aligned fan with per-K apex (agent a research track)
 
 Labels: **proved** (proof + fresh reviewer), **certified** (exact rational computation, two independent verifiers), **numerical**.
 Setting as open5 (KKM.md, KKM_ALIGNED.md): five contacts p_t, |p_t|² = R, 0 = Σλ_t p_t (λ > 0), model H = {Σx = 0} ⊂ ℝ⁵,
@@ -47,7 +47,7 @@ claimed; these need not be the only such configurations):
 regular and G-invariant as a set; four frames different modulo a common positive factor per configuration); both require T2 = 1 and exit
 with status 1 on an incomplete configuration group: 24/24 each; mutate_sym.py: all 14 mutations and the scaled-copies group test rejected.
 This extends open5's Theorem EQ (D5 configurations; last witness R = 8523/25000 = 0.34092) to R ≈ 0.3700. Across the S3×S2 scan (symscan.py, 12 radii, 920
-grid configurations, AWS) the three non-aligned invariant frames were blocked at EVERY configuration (numerical); the aligned one is
+grid configurations, remote) the three non-aligned invariant frames were blocked at EVERY configuration (numerical); the aligned one is
 the binding frame.
 
 ## Also certified: the 2-frame atlas {FS_al, power diagram} with per-K choice fails (Theorem ATLAS2)
@@ -73,7 +73,7 @@ All in R5 (0.301 < R < 0.369). verify_atlas.py (Fractions) and verify_atlas2.py 
   0.97531 (0.373), 0.97071 (0.3735), 0.96661 (0.374), 0.96507 (0.3742), 0.96358 (0.3744), 0.96292 (0.37449) (lower estimates of the
   thresholds). The restricted DRq search found no T = 1 blocker at these ten radii: this suggests, but does not show, that FS_al has room
   on DRq ∩ [0.371, r_B); not certified (9-dimensional configuration B&B with a 44-variable inner problem; low decision value, see below).
-- Fixed rotations (any regular fan QU, apex per K; rotblock.py, rotnear.py, rotsearch.py, rotrecheck.py; AWS): at E1b, E2, E3 (R ≈ 0.3485,
+- Fixed rotations (any regular fan QU, apex per K; rotblock.py, rotnear.py, rotsearch.py, rotrecheck.py; remote): at E1b, E2, E3 (R ≈ 0.3485,
   0.3565, 0.3625; d = 0.10, 0.083, 0.03) every sampled rotation is blocked within numerical tolerance (best-found τ ≥ 0.999999) — 400 Haar
   + 200 near-aligned (ε = 0.01–0.2) each, 16 starts; the eleven E1b values and the one E3 value below 1 − 10⁻⁶ were rechecked with 96
   starts and reached 1 to six decimals; two E1b values equal to the cutoff 0.999999 were not rechecked; plus 4 Nelder–Mead searches each

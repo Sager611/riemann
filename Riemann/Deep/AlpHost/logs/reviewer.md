@@ -1,4 +1,4 @@
-# AlpHost — reviewer rounds (independent 'reviewer' subagent; briefs in .scratch/alphost/reviewer_task*.md)
+# AlpHost — reviewer rounds (independent 'reviewer' review; briefs in [local file])
 
 ## Round 1 (statements, counting, references, circularity pasted inline)
 - 1 MeanSq: DISAGREE as stated — missing large-Y threshold (a resonating κ = χ_{q0} gives |S(q0)|² ≈ y² log²Z). FIX: the Lean statement has it (QH.meanSqK: ∃ C ∀ ε K ∃ Y0 ∀ Y ≥ Y0); with |P| ≥ U^{9/10} the resonance costs y² log²Z/|P| ≤ Y^{2K}(400K log Y)² e^{−0.9Y^{ε/6}}.

@@ -31,8 +31,8 @@ For any M and any fixed ρ>0, B can be set up as a successful borrowing control 
 This construction uses the discontinuous exact-unit D3E trigger: the limiting rings themselves are deep (excess `2+(1−λ²)/12`). A rule freeing geometric deep bulges or permitting arbitrary non-nearest loans beyond 1/2 is not refuted here. The unrestricted endpoint and the uniform finite-to-compact obligation are unchanged.
 
 ```sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
+export      PYTHONDONTWRITEBYTECODE=1
 for f in test_repair repair borrow; do
-  bash .scratch/memcap.sh 290 60 uv run --no-project --with numpy python -O "Borsuk/agents/xbulge/$f.py" || exit
+  python -O "Borsuk/agents/xbulge/$f.py" || exit
 done
 ```

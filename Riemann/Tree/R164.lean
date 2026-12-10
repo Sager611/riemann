@@ -14,7 +14,7 @@
   valid but does not contradict the published asymptotic conjecture as quoted (overclaim).
 * 2610.22559 (CNCF colouring): verified: the 25-vertex planar graph has no closed-neighbourhood conflict-free 3-colouring (UNSAT by
   our DPLL), a 4-colouring exists — their counterexample is correct.
-* Orca tricover: RECORD (pending review/novelty): covering factor 500000000000000/470233160167623 = 1.063302298421 with 6003
+* analysis tricover: RECORD (pending review/novelty): covering factor 500000000000000/470233160167623 = 1.063302298421 with 6003
   homothetic triangles (was 1.0631883 with 303, arXiv 2609.06558), exact check; and a theorem λ_simplex ≥ 1.0633083237 (the
   paper's numerical candidate, now proved as a limit of explicit chains).
 * Zenodo Goldbach uploads 23569038, 23560521, 23546544: conditional/finite verifications; not pursued.

@@ -1,1 +1,0 @@
-tail -20 ~/l7lean/kern/logs/BUILD.txt; ls ~/l7lean/kern/logs | head; head -c 2000 ~/l7lean/kern/logs/KC_T4_0.log; head -c 1500 ~/l7lean/kern/logs/KQCore.log

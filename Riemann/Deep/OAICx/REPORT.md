@@ -1,6 +1,6 @@
 NO FLAW FOUND: 40 claims checked (7 objects verified, 30 statements read)
 
-# OAICx: audit of OpenAI's claimed counterexamples to famous conjectures (github.com/openai/math)
+# OAICx: audit of the cited source's claimed counterexamples to famous conjectures (github.com/the cited source/math)
 
 Date: 2026-11-04. Source fetched read-only (contents/trees API and raw files); no clone, no Lean build.
 Scripts in this folder rerun in seconds, single-threaded: `python3 check_*.py`.
@@ -25,7 +25,7 @@ direct-finiteness design. No gap was found.
    Comparator checker enforces the axiom list in any case.
 3. Where a claim names an explicit object (a graph, polytope, algebra, presentation or design), I recomputed it
    exactly with my own code.
-4. GitHub issues on openai/math do not exist (only 4 PRs, and conversations are locked). I found no public reports of
+4. GitHub issues on external/math do not exist (only 4 PRs, and conversations are locked). I found no public reports of
    flaws.
 
 ## Table

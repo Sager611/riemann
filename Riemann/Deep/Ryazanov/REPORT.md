@@ -15,7 +15,7 @@ DISCOVERY: Ryazanov (arXiv 1808.10774v11) Theorem 1 fails at the sentence before
 - For 2 ≤ j < n! the jump is Σ_{d|j} μ(d) = 0. For n! < m < 2n! the jump is −μ(m), because the only divisor of m left out is m itself.
 - Bertrand's postulate gives a prime p with n!/2 < p < n!. Then 2p lies in (n!, 2n!), μ(2p) = 1, and the jump at 2p is −1. But the jump at 2p − n! is 0. So φ*_n is not n!-periodic.
 - Neither [2p−1, 2p) nor [2p, 2p+1) is one of the exceptional intervals, yet φ*_n changes by −1 between them. So φ*_n ≠ χ = 1 on at least one of them.
-- Numbers (`.scratch/ryazanov/check.py`, exact rational arithmetic): φ*_n ≠ 1 at **every** whole number in (n!, 2n!) for n = 3,4,5,6. Also φ*_n(n!) = 1/5, 1.027, 2.083, 2.203 for n = 3,4,5,6, where the paper claims 0.
+- Numbers (`[local file]`, exact rational arithmetic): φ*_n ≠ 1 at **every** whole number in (n!, 2n!) for n = 3,4,5,6. Also φ*_n(n!) = 1/5, 1.027, 2.083, 2.203 for n = 3,4,5,6, where the paper claims 0.
 - The true error stays large. ∫ over [1, 20·n!] alone gives ‖χ−φ*_n‖²_* ≥ 0.0398, 0.0391, 0.0386, 0.0319 for n = 3..6, against the paper's bound ζ(2)/n!² = 0.0457, 0.0029, 1.1e-4, 3.2e-6. So (4.3) is already false at n = 4, 5, 6.
 - The sequence's convergence is not refuted in Lean; only its proof is. The numbers give no sign that it converges.
 
@@ -23,11 +23,11 @@ DISCOVERY: Ryazanov (arXiv 1808.10774v11) Theorem 1 fails at the sentence before
 - Defined: `a`, `delta`, `phiStar` (exactly (4.1)–(4.2)), `chi`, `InR` (class 𝔑), `distSq` (L²_*), `TheoremD`, `Converges`.
 - Proved: `phiStar_mem` (φ*_n ∈ 𝔑) and `ryazanov_RH : TheoremD → Converges → RH` (the paper's logic). Also `periodic_of_ak`: the inference "every a_k periodic ⇒ φ*_n periodic" is valid; it is the premise that is false.
 - Refutations for all n ≥ 3: `akPeriodic_false` (a_{n!−1}(1) = 1/(n!−1) but a_{n!−1}(1+n!) = 2/(n!−1)), `not_periodic`, `coincide_false`. Helpers: `phi_nat`, `jump`, `jump_small`, `jump_two_p`, `bertrand_p`. All of it is bundled in `ryazanov_gap`.
-- Not yet imported in `Riemann.lean` (orchestrator). Axiom check: `.scratch/ryazanov/Axioms.lean`.
+- Not yet imported in `Riemann.lean`. Axiom check: `[local file]`.
 
 ## Novelty (web_search, Semantic Scholar; no contact with the author)
 - No critique of 1808.10774 was found. Semantic Scholar lists 0 citing papers. The search turned up only the author's own earlier "A disproof of the RH" on academia.edu (403, unread).
 - The error is elementary (a period-k function is not n!-periodic). It is significant only because it is the paper's sole substantive step. **Pending reviewer judgement.**
 
 ## Files
-`.scratch/ryazanov/src/RIEMANN_2026_08_31.tex` (v11 source), `check.py` (exact numbers), `cites.json`.
+`[local file]` (v11 source), `check.py` (exact numbers), `cites.json`.

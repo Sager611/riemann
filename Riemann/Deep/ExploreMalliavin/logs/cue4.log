@@ -1,8 +1,8 @@
-/Users/adriansager/.cache/uv/archive-v0/qeYRZesdl1pjKwt3xfGkW/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: divide by zero encountered in slogdet
+[local path]:2366: RuntimeWarning: divide by zero encountered in slogdet
   sign, logdet = _umath_linalg.slogdet(a, signature=signature)
-/Users/adriansager/.cache/uv/archive-v0/qeYRZesdl1pjKwt3xfGkW/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: overflow encountered in slogdet
+[local path]:2366: RuntimeWarning: overflow encountered in slogdet
   sign, logdet = _umath_linalg.slogdet(a, signature=signature)
-/Users/adriansager/.cache/uv/archive-v0/qeYRZesdl1pjKwt3xfGkW/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: invalid value encountered in slogdet
+[local path]:2366: RuntimeWarning: invalid value encountered in slogdet
   sign, logdet = _umath_linalg.slogdet(a, signature=signature)
 N=1: D_N(pi) exact=2 = (ceil(N/2)+1)(floor(N/2)+1)? True; float=None; K_N(pi)=1/2 = 0.500000
 N=2: D_N(pi) exact=4 = (ceil(N/2)+1)(floor(N/2)+1)? True; float=4.0; K_N(pi)=4/9 = 0.444444
@@ -20,4 +20,4 @@ q=1: fixed-chaos bound G>=0.33333; zeta/CUE G(x)~3/(pi^2 x^2) falls below it for
 q=2: fixed-chaos bound G>=0.06667; zeta/CUE G(x)~3/(pi^2 x^2) falls below it for x > 2.14
 q=3: fixed-chaos bound G>=0.00137; zeta/CUE G(x)~3/(pi^2 x^2) falls below it for x > 14.89
 q=4: fixed-chaos bound G>=0.00015; zeta/CUE G(x)~3/(pi^2 x^2) falls below it for x > 44.66
-memcap: peak 0 MB rc=0
+

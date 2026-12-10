@@ -86,14 +86,14 @@ T_c is diagonal on V^4 (all 4-tuples, repeats included) for every V in the table
 
 ## 4. Reproduce
 
-Run `cd Riemann/Deep/Sunflower && PYTHONDONTWRITEBYTECODE=1 python3 <script>`. Runtimes are CPU time; peak memory is maximum resident set size.
+Run `cd Riemann/Deep/Sunflower && PYTHONDONTWRITEBYTECODE=1 python3 <script>`. Runtimes are CPU time; peak memory is .
 
 | Script | CPU time | Peak memory |
 |---|---|---|
-| qc_check.py | 11 s | 39 MB |
-| tester_n2.py | 83 s | 86 MB |
-| dimcount.py | 5 s | 19 MB |
-| transfer_check.py | 3 s | 16 MB |
+| qc_check.py | 11 s |  |
+| tester_n2.py | 83 s |  |
+| dimcount.py | 5 s |  |
+| transfer_check.py | 3 s |  |
 
 The scripts read only the formulas above and do not need the paper.
 

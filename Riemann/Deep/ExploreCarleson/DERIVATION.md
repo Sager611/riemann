@@ -1,10 +1,10 @@
-# explore42 derivation: the continuous Nyman–Beurling distance in a Sonine space, Riesz geometry of the zero evaluators, Carleson constant of shifted zeros
+# analysis derivation: the continuous Nyman–Beurling distance in a Sonine space, Riesz geometry of the zero evaluators, Carleson constant of shifted zeros
 
-Notation as explore38 ([DERIVATION](../ExploreChristoffel/DERIVATION.md)): K = L²(0,∞), Mellin on Re s = ½ with dτ/2π, (f,g) linear in f; χ₁ = (1 + log t)1_(0,1];
+Notation as analysis ([DERIVATION](../ExploreChristoffel/DERIVATION.md)): K = L²(0,∞), Mellin on Re s = ½ with dτ/2π, (f,g) linear in f; χ₁ = (1 + log t)1_(0,1];
 A = inverse Mellin of Z(s) = (s−1)ζ(s)/s², supported in (0,1]; D_θf(t) = f(t/θ); C_λ = closed span{D_θA : λ ≤ θ ≤ 1}; D(λ) = dist(χ₁, C_λ) ≤ d_N for λ = 1/N.
 M f(t) = t⁻¹∫₀ᵗf (multiplier 1/(1−s)), M′f(t) = ∫_t^∞ f(u)du/u (multiplier 1/s), (1−M)⁻¹ = (1−M)* = 1−M′ (all unitary on K).
 J f(t) = f(1/t)/t (Mellin f̂(1−s)), C f(v) = 2∫₀^∞ cos(2πvt) f(t) dt (unitary, C² = 1). CJ has multiplier 2(2π)^{−s}Γ(s)cos(πs/2) = 1/χ(s).
-V = explore38's unitary, multiplier (s/(1−s))³/χ(s), so V = −(1−M)³CJ and V⁻¹ = −JC(1−M′)³. Q_λ = projection onto L²[λ,∞). ℓ := log(λ/v).
+V = analysis's unitary, multiplier (s/(1−s))³/χ(s), so V = −(1−M)³CJ and V⁻¹ = −JC(1−M′)³. Q_λ = projection onto L²[λ,∞). ℓ := log(λ/v).
 
 ## 1. C_λ sits in a Sonine space (Lemma 1)
 VA = JA (V = Z̄/Z on the line), supported in [1,∞); V commutes with D_θ, so VD_θA = D_θJA is supported in [θ,∞) ⊂ [λ,∞). Also D_θA ⊂ L²(0,1). Hence
@@ -20,7 +20,7 @@ H₃ := {h ∈ L²(0,λ) : h ⊥ 1, ℓ, ℓ²} onto L²(0,λ) ((1−M′)ℓ^k 
   V⁻¹g = −JCh,  ‖P_(0,1)V⁻¹g‖² = ‖P_(1,∞)Ch‖² = ‖h‖² − ‖P_(0,1)Ch‖² = ((I − T)h, h),  (χ₁, V⁻¹g) = ((1−M′)³Vχ₁, h) = −(q, h),
   q := CJχ₁,  q(v) = 2∫₁^∞ cos(2πvt)(1 − log t) dt/t = −2[(1 + log a)Ci(a) + J(a)],  a = 2πv,  J(a) = ∫_a^∞ cos u · log u · du/u,
   T(v,v′) = sin 2π(v−v′)/(π(v−v′)) + sin 2π(v+v′)/(π(v+v′))  on (0,λ)²  (T = P_(0,λ)CP_(0,1)CP_(0,λ): the even prolate concentration operator, band (0,1)).
-So F(λ) = (P_{H₃}q, (P_{H₃}(I−T)P_{H₃})⁻¹P_{H₃}q) ≥ ε(λ) := ‖P_{H₃}q‖² = ‖(1−Q_λ)Vχ₁‖² = ∫₀^λ|Σ_j b_j(2πt)^{2j}|²dt (explore38 §2; the two computations agree to 7 digits).
+So F(λ) = (P_{H₃}q, (P_{H₃}(I−T)P_{H₃})⁻¹P_{H₃}q) ≥ ε(λ) := ‖P_{H₃}q‖² = ‖(1−Q_λ)Vχ₁‖² = ∫₀^λ|Σ_j b_j(2πt)^{2j}|²dt (analysis §2; the two computations agree to 7 digits).
 F − ε is the gain from the time–frequency defect of T (top eigenvalue μ₀ = 0.038 at N = 2, 5.2·10⁻⁵ at N = 10). Nyström, graded nodes v = λx³, M = 40 vs 80: 7 digits.
 
 ## 3. The zero part (Lemma 3) and the joint bound
@@ -31,11 +31,11 @@ evaluators) is that statement in his extended Sonine space L_a. After J and dila
 extension of de Branges' K_a (L_a is a 2-dimensional one), so the transfer is finite-dimensional bookkeeping, not done here. Rigorously
   D(λ)² ≥ F(λ) + c_Wᴴ G_W⁻¹ c_W   (evaluators of W_λ at any finite set of zeros, with multiplicity), with equality over all zeros under synthesis.
 Computable lower bound without Theorem A: S := W^⊥ + span{Y_ρ : ρ ∈ R} ⊂ C_λ^⊥ contains L²(1,∞), so ‖P_Sχ₁‖² = ‖P_{R + span y}χ₁‖², y_ρ = P_(0,1)Y_ρ.
-Write Y_ρ = ψ_ρ + JCh_ρ with h_ρ = (1−M′)³[1_(0,λ)(V(ρ)t^{−ρ} + F_ρ(t))] (F_ρ = Σ a_j(ρ)(2πt)^{2j}, explore38 §2); h_ρ is t^{−ρ} times a constant plus
+Write Y_ρ = ψ_ρ + JCh_ρ with h_ρ = (1−M′)³[1_(0,λ)(V(ρ)t^{−ρ} + F_ρ(t))] (F_ρ = Σ a_j(ρ)(2πt)^{2j}, analysis §2); h_ρ is t^{−ρ} times a constant plus
 Σ_j t^{2j}-terms plus a polynomial of degree ≤ 2 in ℓ (exact algebra above), so Ch_ρ(u) = 2Σ_n (−1)^n(2πu)^{2n}/(2n)! ∫₀^λ t^{2n}h_ρ exactly
 (∫₀^λ t^m ℓ^k = λ^{m+1}k!/(m+1)^{k+1}). Since Y_ρ ⊥ V⁻¹L²(0,λ):
   (y_j, y_i) = H_ij − ∫₀¹ Ch_j \overline{Ch_i} du,   (y_j, P_(0,1)V⁻¹g) = ∫₀^λ (CP_(0,1)Ch_j)(v) \overline{h(v)} dv,   (χ₁, y_i) = c_i,
-with H, c explore38's exact finite-λ Gram and scalar products. The block system (R in the H₃ basis, y over K zero pairs) is solved by a Schur complement
+with H, c analysis's exact finite-λ Gram and scalar products. The block system (R in the H₃ basis, y over K zero pairs) is solved by a Schur complement
 (s15_joint.py). Its value is a lower bound for D² for every finite K; by Theorem A it tends to D² as K → ∞.
 
 ## 4. Carleson / Shapiro–Shields reading

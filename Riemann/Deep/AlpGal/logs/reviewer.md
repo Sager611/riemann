@@ -3,7 +3,7 @@
 ## Brief
 You are an independent REVIEWER. Read-only. Do NOT run tools unless a single quick 'rg -n' on one named file is essential; you have < 2 minutes. Judge the VERDICT below from the evidence pasted here and reply in <= 25 lines: AGREE/DISAGREE with the verdict, then numbered concrete problems (overclaims, missed degeneracies, wrong inferences), each with a fix.
 
-CONTEXT: Lean 4 archive claiming RH. Its Galois-representation input is Row0b (archive root .scratch/alp/lean/src/, GR = Development/AutomorphicArithmetic/Foundations/GaloisRepresentations). Question: is the formal notion 'Galois representation attached to π' the standard one (Chenevier–Harris, Shin, Caraiani, BLGGT), could a trivial object satisfy it, and does the route use more than it guarantees?
+CONTEXT: Lean 4 archive claiming RH. Its Galois-representation input is Row0b (archive root [local file], GR = Development/AutomorphicArithmetic/Foundations/GaloisRepresentations). Question: is the formal notion 'Galois representation attached to π' the standard one (Chenevier–Harris, Shin, Caraiani, BLGGT), could a trivial object satisfy it, and does the route use more than it guarantees?
 
 EVIDENCE (verbatim or close paraphrase, file:line):
 E1 GR/TypeConditions/WeightsConjBis.lean:69-73: def Row0b : Prop := ∀ (E Ω) [NumberField E] [IsCMField E] [IsAlgClosure E Ω] (l prime) (ι : Qbar l ≃+* ℂ) (a : ℕ), 1 ≤ a → ∀ (π : CuspSub E a) (χ : HChar (maximalRealSubfield E)), (CG.mk π).IsRegAlg → PolarizedPair π χ → ∃ (r : G E Ω →* GL (Fin a) (Qbar l)) (wt : ℤ) (HT : (E →+* Qbar l) → Multiset ℤ), PropsB Rc π ι r wt HT. Here Rc = recT := fun h rc => IsRecT h rc (GR/IntegralStructures/Development.lean:18).

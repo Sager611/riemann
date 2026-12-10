@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""q1_margins.py -- explore16, transfers T1/T2 (N6, N2): q-deformed Jensen polynomials of Xi and of Davenport-Heilbronn.
+"""q1_margins.py -- analysis, transfers T1/T2 (N6, N2): q-deformed Jensen polynomials of Xi and of Davenport-Heilbronn.
 
 Families, for the GORZ sequence gamma(n) (8 xi(1/2+z) = sum gamma(n) z^{2n}/n!) and J^{d,n}(X) = sum_j C(d,j) gamma(n+j) X^j:
   L_s  (Laguerre / theta family):  sum_j C(d,j) e^{s j^2} gamma(n+j) X^j.   s <= 0: q^{j^2}-damping (q = e^{s}), a multiplier

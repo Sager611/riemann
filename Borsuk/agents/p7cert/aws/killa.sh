@@ -1,1 +1,0 @@
-pkill -f "red5a.jsonl"; pkill -f "t5cap_adv.py [0-9.]* 30 11 "; pkill -f adv5deep.py; sleep 2; echo n_red5b $(pgrep -fc "t5cap_adv.py [0-9.]* 24 21 "); uptime; nproc --all

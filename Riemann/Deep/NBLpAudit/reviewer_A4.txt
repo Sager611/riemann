@@ -1,4 +1,4 @@
-Reviewer subagent (builtin `reviewer`, 12 Nov 2026 ~14:50 UTC), task: verdict on Lemma H + A4 of Riemann/Deep/NBLp/PROOF.md,
+Reviewer review (builtin `reviewer`, 12 Nov 2026 ~14:50 UTC), task: verdict on Lemma H + A4 of Riemann/Deep/NBLp/PROOF.md,
 text pasted verbatim (PROOF.md lines 9–26, 155–160, 172–181, 241–246, 263–294); no computation allowed.
 VERDICT: CORRECT
 1. Hadamard cancellation: B = −Σ Re(1/ρ) real; the real-part sum converges absolutely (Σ 1/ρ itself need not);

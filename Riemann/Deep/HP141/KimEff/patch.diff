@@ -1,5 +1,5 @@
---- /Users/adriansager/playground/riemann/Riemann/Deep/KimEff/certify.py	2026-11-11 12:32:50
-+++ /Users/adriansager/playground/riemann/Riemann/Deep/HP141/KimEff/certify.py	2026-11-14 20:25:44
+--- Riemann/Deep/KimEff/certify.py	2026-11-11 12:32:50
++++ Riemann/Deep/HP141/KimEff/certify.py	2026-11-14 20:25:44
 @@ -7,7 +7,7 @@
  # python-flint is supplied at run time by uv (--with python-flint); it is not installed system-wide (no pip).
  from flint import arb, ctx  # pyright: ignore[reportMissingImports]

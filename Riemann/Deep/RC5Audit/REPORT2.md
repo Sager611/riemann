@@ -1,6 +1,6 @@
 AUDIT PASSED: (a) [R2] Propositions 1 and 2 are correct as stated (Prop 1 is not load-bearing for RCApps5; Prop 2 is F₂ for D > 0), (b) the Humphries–Thorner inequality [R] uses is exactly HT §5 (bound_int) with Cor 4.4 (cor:MVT) at θ₂ = 0, which GRC for the dihedral, CM and λ = ¼ Maass families allows, and [R] uses it within its hypotheses, and (c) every [R4] step that RCApps5 §6 and the indefinite-forms corollary use is correct; the only defects are cosmetic constants (C(π_χ) ≤ 16D, not 12D, for odd narrow characters).
 
-# RC5Audit follow-up: [R2] Props 1–2, the Humphries–Thorner input, [R4] for D > 0 and sectors (2026-11-12, orchestrator 31)
+# RC5Audit follow-up: [R2] Props 1–2, the Humphries–Thorner input, [R4] for D > 0 and sectors (2026-11-12, review 31)
 
 Long derivations: [DERIVATION2.md](DERIVATION2.md). Scripts and outputs: [checks/](checks/) (`fampos.gp`, `fampos*.out`). References: [R] = [RCApps NOTE](../RCApps/NOTE.md), [R2] = [RCApps2 NOTE](../RCApps2/NOTE.md), [R4] = [RCApps4 NOTE](../RCApps4/NOTE.md), [R5] = [RCApps5 NOTE](../RCApps5/NOTE.md), [D2] = [Density2 NOTE](../Density2/NOTE.md), [C] = [Combos NOTE](../Combos/NOTE.md); HT = Humphries–Thorner, arXiv 2103.05634 (e-print of 13 Mar 2024 = Compositio Math. 160 (2024) 1041–1072), TeX line numbers.
 
@@ -56,6 +56,6 @@ D > 0 analogue of `fam.c`. The family is the fundamental D ∈ (X/2, X]. Narrow 
 
 - Theorem 1⁺'s normalisation: the pole-killed R_X stays at 0.009–0.021 for N from 2.9√X to X/2 (at N = X/8: 0.016, 0.017, 0.016, 0.016 for X = 1000 … 8000; at N = X/2 it falls, 0.020 → 0.009). The pole-present R_X grows almost linearly in N (0.15 → 1.33, ×9 for N ×16, at X = 8000) and with X at fixed N/X = ½ (0.57, 0.80, 0.99, 1.33, slope ≈ 0.41).
 - Family-size normalisation: the pole-killed sum is 1.1–2.1 times Σh⁺·Σ|b|² for N ≥ 2.9√X, the family size of the narrow class characters, far below Theorem 1⁺'s X^{3/2} (Σ_D h⁺ = 0.45–0.66X here). Its slow rise at N = X/8 (1.13 → 2.10) is the trivial character, about half of the sum. With a mollifier of length V = √X/2 that term can be as large as X·V·Σ|b|² ≍ X^{3/2}Σ|b|² (heuristic scale), which Theorem 1⁺ allows. At N ≤ 2√X it is 3–8 (χ = 1 carries 75–90 %, as for D < 0).
-- Memory 24 MB, 241 s for X = 8000; gp under a perl fork-and-kill timer.
+- Memory , 241 s for X = 8000; gp under a perl fork-and-kill timer.
 
 RH relevance: N7, N11. These inputs feed the "every A > 1" least-prime line (records only, no RH node moves). Together with RC5Audit's first report, the analytic chain of RCApps5 Theorems 3, 3⁺ and 3^∠ is now refereed: the family sieve, the density, F₂, the HT input, and the D > 0 and sector reductions, down to the refereed Combos Lemmas and the published HT inequality. Only margin-checked: [R] §2's exceptional-set and Siegel bookkeeping ((I4)–(I6), E₂, §2.4(e), §2.5).

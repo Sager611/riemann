@@ -17,7 +17,7 @@
    PASS: odd Robin at every odd CA number with x_1 in [5e8, 6.46e46] (b0 = 1.000000000) => all odd N < n <= 10^(10^46.4480): 1221 boxes, min margin after odd correction 1.07e-05, k <= 57; 62s
 ALL PASS total 339s
       339.15 real       283.39 user         4.87 sys
-           417038336  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -33,4 +33,4 @@ ALL PASS total 339s
               401787  involuntary context switches
            421127691  instructions retired
            179218730  cycles elapsed
-            21332496  peak memory footprint
+

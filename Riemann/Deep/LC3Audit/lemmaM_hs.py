@@ -1,7 +1,7 @@
 # Lemma M numerical falsification test (lc3audit): merged multiset Z' vs Z on unfolded zeta zeros with planted clusters.
 # HS norms are computed exactly (up to quadrature) on the Fourier side: sum_ij w_i w_j g(p_i-p_j) = int R(a)|sum_i w_i e(-a p_i)|^2 da,
 # g = K^2 = R^, R = f*f supported in [-1,1]. Bounds use tabulated |g''''|.
-# Run: bash .scratch/memcap.sh 290 900 uv run --no-project --with numpy python3 Riemann/Deep/LC3Audit/lemmaM_hs.py
+# Run: python3 Riemann/Deep/LC3Audit/lemmaM_hs.py
 import numpy as np, time
 t0 = time.time(); rng = np.random.default_rng(20261112)
 Z = np.load('Riemann/Deep/ExploreHelio/results/zeta_zeros.npy')
@@ -28,7 +28,7 @@ def Rfun(kind, a):                                     # R(a) = int f(u) f(a-u) 
     return out/c**2
 _x, _w = np.polynomial.legendre.leggauss(64); _e = np.linspace(-1, 1, 65)      # composite GL: 64 panels x 64 nodes on [-1, 1]
 al_x = np.concatenate([0.5*(b-a)*_x + 0.5*(a+b) for a, b in zip(_e[:-1], _e[1:])]); al_w = np.concatenate([0.5*(b-a)*_w for a, b in zip(_e[:-1], _e[1:])])
-# (leggauss(4096) would build a 4096^2 companion matrix: > 290 MB)
+# (leggauss(4096) would build a 4096^2 companion matrix: > )
 def hs2(kind, Rv, p, wts):                             # sum_ij w_i w_j g(p_i - p_j), chunked over points
     acc = np.zeros(al_x.size, complex)
     for s in range(0, p.size, 400):

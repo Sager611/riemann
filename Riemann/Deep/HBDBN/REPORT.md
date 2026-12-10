@@ -12,7 +12,7 @@ Read from the TeX (e-print), with Polymath's TeX/PDF (arXiv 1904.12438v2) and Po
 6. *Lemma 10 (new conjugate-pair inequality): PROVED.* K_p = 2pw/Δ and ∂_pK_p = ((2w+4B)Δ−8Bw²)/Δ². K_h/h ≥ 2/(D+A+3r) is equivalent to r(A−r) ≥ 0. Then Φ ≥ 0 closes the case 𝒩 > 0. At (λ,μ) = (1,0) it reduces to the old p² ≥ 5q comparison.
 7. *Theorem 12 (24 steps).* q' = −2−4hΣ'K_h ≤ −2−k_i·q. The own pair gives K_p(0,h) = 2p/(B−q) and ∂_pK_p(0,h) = −2(B+q)/(B−q)². The bracket decreases in q. The strip theorem keeps every contact height at q ≤ q_i, which is the certificate's range. Each gate is exactly Q_i(t_{i+1}) ≤ q_{i+1}, so each step's hypothesis holds at the previous step's output.
 
-**Certificates (python-flint/Arb at 128 bits plus exact fractions; peak memory 33 MB):**
+**Certificates (python-flint/Arb at 128 bits plus exact fractions;  ):**
 - All 24×9 entries of the final tables (Z, ψ, ψ₂, δ₀–δ₂, ρ₀–ρ₂) are true upper bounds (relative slack ≥ 2e-14).
 - From the printed entries: max ε₀ = 0.01909 < 1/50. min(C^cert−C) = 2.0511e-6 (row 2). min(G−G^cert) = 1.1046e-6 (row 6). Smallest gate (E₂₀) = 2.787e-8 (row 5). 8.6377 ≤ k ≤ 10.3152. All exactly as printed.
 - Bernstein: all 4800 coefficients exceed 13/10000. The least one is the printed fraction exactly (row 21, piece ℓ = 4).

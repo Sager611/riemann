@@ -9,7 +9,7 @@ c= 45 l=3.8067 W_BJ=      4633 W_BJ/2=     2316
 c= 47 l=3.8501 W_BJ=      4686 W_BJ/2=     2343 | cert Km=6301 order=7170
 c= 71 l=4.2627 W_BJ= 2.489e+04 W_BJ/2=1.245e+04
 c=100 l=4.6052 W_BJ= 1.113e+05 W_BJ/2=5.567e+04
-memcap: peak 126 MB rc=0
+
 
 real	0m49.199s
 user	0m41.009s

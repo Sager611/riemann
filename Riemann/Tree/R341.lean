@@ -18,7 +18,7 @@
 * Exploration: Krein strings / canonical systems (1204.1827 Thm 4: explicit positive Hamiltonian only for xi(1/2 + omega - iz),
   omega > 1; omega -> 0 is RH-equivalent), quantum-chaos semiclassics (2406.01828, 2406.12852, 2505.21192: heuristic or
   non-normalizable), Helton-Vinnikov determinantal representations (need strict hyperbolicity; finitely many real-rooted slices do
-  not propagate, example X^2 + YZ - 10Z^2): no idea. explore7 (Orca, monotonicity formulas for the heat flow): no idea (NOGO).
+  not propagate, example X^2 + YZ - 10Z^2): no idea. analysis: no idea (NOGO).
 -/
 
 namespace Fayed.R341

@@ -42,9 +42,9 @@ rho=2.139977977 pi*rho=L/4=6.722939092 L=26.891756369
    4.00  2.500  2.147e-02   3.173e-10      4.897e-02  1.057e-03  4.841e-02
    6.00  3.500  7.467e-03   4.441e-16      2.951e-02  2.506e-04  2.919e-02
 done
-memcap: peak 44 MB rc=0
+
        80.48 real        51.34 user        35.36 sys
-            63930368  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -60,4 +60,4 @@ memcap: peak 44 MB rc=0
               210851  involuntary context switches
            122757666  instructions retired
            136480304  cycles elapsed
-             2228560  peak memory footprint
+

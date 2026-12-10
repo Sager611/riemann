@@ -1,4 +1,4 @@
-# hdx_kron.py (explore64): sanity check of the Kronecker ceiling on actual functions f_T = u(x) cos(T x) (float64, x-space quadrature).
+# hdx_kron.py (analysis): sanity check of the Kronecker ceiling on actual functions f_T = u(x) cos(T x) (float64, x-space quadrature).
 # Natural hard-link localization (1 - m(z) = min(z/2a', 1)). Prediction: R(f_T)/|f_T|^2 -> -sum_n 2 w_n (1-m(ln n)) cos(T ln n) <u,T_n u>/|u|^2
 # (smooth parts -> 0 as T grows). Also Q(f_T)/|f_T|^2 = local part + R: the local part carries the archimedean log T growth.
 import sys, math, numpy as np

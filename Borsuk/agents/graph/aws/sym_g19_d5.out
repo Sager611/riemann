@@ -1,7 +1,7 @@
 {"q": 19, "d": 5, "neq": 966, "ncol": 7945, "nnz": 23182, "sec": 0.0}
 {"built_sec": 0.1}
 {"status": "optimal", "kappa": 0.0065031373954846285, "sec": 25.1}
-	Command being timed: "/home/ec2-user/venv/bin/python code/circ_sos_sym.py 19 1,2,3,5,7 5 1e-4 CLARABEL aws/cert/sym_g19_d5.npz"
+	Command being timed: "[local path] code/circ_sos_sym.py 19 1,2,3,5,7 5 1e-4 CLARABEL aws/cert/sym_g19_d5.npz"
 	User time (seconds): 251.84
 	System time (seconds): 106.36
 	Percent of CPU this job got: 1379%
@@ -10,7 +10,7 @@
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 399512
+
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 1
 	Minor (reclaiming a frame) page faults: 275539

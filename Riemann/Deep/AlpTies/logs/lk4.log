@@ -16,4 +16,4 @@
 7 D ./Development/AbelianVarietyTheory/Definitions/GlobalTwisting/AllRows.lean:15 GlobalTheory.Fc.Lg1
 ## Col\.Ch$|Built\.Ch$|(^|\.)Ch\.Kmap$|\.Kmap$ 1 hits; 1 on cone
 13 D ./Formalism/LocalRingCardinality/DataKernels.lean:63 Formalism.BasicNotions.ColumnChain.Kmap
-memcap: peak 18 MB rc=0
+

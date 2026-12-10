@@ -9,4 +9,4 @@
 {"tag": "stretched step 2->3 (eps = 2.00001 U(2))", "c": "3", "kind": "odd", "eps": "2.670380e-03", "K2": 401, "NG": 30, "rigorous": false, "margin": "-0.00332462707852", "U_up": null, "rss": 63, "wall": 1.5, "expect": false, "PASS": true}
 {"tag": "K2=201 at c=7 odd (logged failure)", "c": "7", "kind": "odd", "eps": "4.779037e-26", "K2": 201, "NG": 40, "rigorous": false, "margin": "-2.65664431662e-24", "U_up": null, "rss": 63, "wall": 1.2, "expect": false, "PASS": true}
 {"tag": "K2=401 at c=7 odd (logged success)", "c": "7", "kind": "odd", "eps": "4.779037e-26", "K2": 401, "NG": 40, "rigorous": true, "margin": "1.00772672362e-24", "U_up": null, "rss": 68, "wall": 1.6, "expect": true, "PASS": true}
-memcap: peak 21 MB rc=0
+

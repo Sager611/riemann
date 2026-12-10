@@ -1,6 +1,6 @@
 {"q": 73, "d": 8, "g": 25, "n0": 5, "neq": 50025, "ncol": 441799, "sec": 1.4}
 {"nz": 7085, "forced_zero_orbits": 2, "eq_orbits": 1451, "sec": 3.1}
-/home/ec2-user/riemann/Borsuk/agents/graph/code/circ_sos_gamma.py:226: FutureWarning: 
+Borsuk/agents/graph/code/circ_sos_gamma.py:226: FutureWarning:
     You didn't specify the order of the reshape expression. The default order
     used in CVXPY is Fortran ('F') order. This default will change to match NumPy's
     default order ('C') in a future version of CVXPY.
@@ -8,6 +8,6 @@
     
   B0 = cp.bmat([[cp.reshape(w00, (1, 1)), math.sqrt(q) * cp.reshape(w0, (1, k2 + 1))], [math.sqrt(q) * cp.reshape(w0, (k2 + 1, 1)), Re0]])
 {"built_sec": 3.9}
-/home/ec2-user/riemann/Borsuk/agents/graph/code/circ_sos_gamma.py:245: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+Borsuk/agents/graph/code/circ_sos_gamma.py:245: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
   prob.solve(solver=SOLVER, verbose=False)
 {"status": "optimal_inaccurate", "kappa": 0.4781998594418001, "max_eq_residual_all_rows": 5.113252365721108e-05, "sec": 276.0}

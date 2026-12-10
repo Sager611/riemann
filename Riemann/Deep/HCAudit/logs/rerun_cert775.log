@@ -7,7 +7,7 @@ EPS added to B_0: 1/1000
 (5) margin J - fhat(0) - 2 c_cert = [0.01374683343 +/- 2.11e-12]  -> PASS
 time 4.9s
         6.12 real         3.14 user         0.26 sys
-            40943616  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -23,5 +23,5 @@ time 4.9s
                13536  involuntary context switches
            444070400  instructions retired
            243084730  cycles elapsed
-            19628560  peak memory footprint
-memcap: peak 19 MB rc=0
+
+

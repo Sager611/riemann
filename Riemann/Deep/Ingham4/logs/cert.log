@@ -31,7 +31,7 @@ small x (theta = 856/1000): 22 gap records below 10000000 (largest (154, 4652353
 theta=0.856: 4932 cells on [42, 300] all R < 1 (max 0.9711 at log x = 191.82); tail from L*=300: R <= 0.0142; small x below e^42: gap records + OeS-H-P; CERTIFIED  42s
 theta=0.855: FAILS at the cell starting at log x = 187.70 (R = 1.0005)  16s
 theta=0.855, cells of width 0.004 on [184, 198]: max R 1.1520 at log x = 190.608 (exceeds 1)  33s
-part main: peak memory 104 MB, 101s
+part main:  , 101s
 Ingham4 certificate, python-flint 0.9.0 prec 128
 half-plane: B2 = [0.87338196661320751993 +/- 9.74e-22] ; T* = B2 + 2.2e-254 < B = 0.87338196661320760
 kernel: sup_{y>=pi} |sin y|/y <= 0.2173 checked on 8000 subintervals of [pi, 2pi]
@@ -62,7 +62,7 @@ small x (theta = 857/1000): 22 gap records below 10000000 (largest (154, 4652353
 theta=0.857: 4932 cells on [42, 300] all R < 1 (max 0.9319 at log x = 191.68); tail from L*=300: R <= 0.0084; small x below e^42: gap records + OeS-H-P; CERTIFIED  42s
 theta=0.856: FAILS at the cell starting at log x = 187.84 (R = 1.0027)  16s
 theta=0.856, cells of width 0.004 on [183, 197]: max R 1.1064 at log x = 190.392 (exceeds 1)  33s
-part a0: peak memory 92 MB, 99s
+part a0:  , 99s
 Ingham4 certificate, python-flint 0.9.0 prec 128
 half-plane: B2 = [0.87338196661320751993 +/- 9.74e-22] ; T* = B2 + 2.2e-254 < B = 0.87338196661320760
 kernel: sup_{y>=pi} |sin y|/y <= 0.2173 checked on 8000 subintervals of [pi, 2pi]
@@ -74,7 +74,7 @@ KLN rows at H0 = 3e12: A(sigma0) = 0.65:3.7970 0.70:5.6890 0.75:8.4115 0.80:12.2
 theta=0.860 (delta=1): FAILS at the cell starting at log x = 195.96 (R = 1.0008)  20s
 small x (theta = 861/1000): 22 gap records below 10000000 (largest (154, 4652353)), all g <= p^theta (worst log g/log p = 0.7124 at p = 7); 1476 <= 9999991^theta; e^42 < 4e18
 theta=0.861 (delta=1): 4932 cells on [42, 300] all R < 1 (max 0.8497 at log x = 198.62); tail from L*=300: R <= 0.0163; small x below e^42: gap records + OeS-H-P; CERTIFIED  43s
-part delta1: peak memory 104 MB, 72s
+part delta1:  , 72s
 Ingham4 certificate, python-flint 0.9.0 prec 128
 half-plane: B2 = [0.87338196661320751993 +/- 9.74e-22] ; T* = B2 + 2.2e-254 < B = 0.87338196661320760
 kernel: sup_{y>=pi} |sin y|/y <= 0.2173 checked on 8000 subintervals of [pi, 2pi]
@@ -104,5 +104,5 @@ k=6 (A1+CS): every n >= 100: 5448 cells on [27.631, 300] (max R 0.7032 at L=177.
 k=5 (A1+CS): x0 = e^227.92 (n0 = e^45.5840 = 6.2644e+19); 3442 cells on [227.92, 400] all R < 1 (max 0.9997 at L=227.92); tail from L*=400: R <= 0.0528; CERTIFIED  53s
 k=4 (A1+CS): x0 = e^364.71 (n0 = e^91.1775 = 3.9617e+39); 2753 cells on [364.71, 640] all R < 1 (max 0.9997 at L=364.71); tail from L*=640: R <= 0.0238; CERTIFIED  42s
 k=3 (A1+CS): x0 = e^1405.27 (n0 = e^468.4233 = 2.7144e+203); 3979 cells on [1405.27, 2400] all R < 1 (max 0.9999 at L=1405.27); tail from L*=2400: R <= 0.0162; CERTIFIED  60s
-part cs: peak memory 164 MB, 357s
+part cs:  , 357s
 all parts done: peak memory per part (MB) main 104, a0 92, delta1 104, cs 164; total 631s

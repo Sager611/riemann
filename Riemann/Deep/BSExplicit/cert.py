@@ -1,5 +1,5 @@
 # bsexpl certificate: every constant of DERIVATION.md in arb balls (python-flint), 200-bit precision.
-# Run: OMP_NUM_THREADS=1 uv run --no-project --with python-flint python3 cert.py > cert_output.txt   (< 2 s, < 50 MB)
+# Run:  uv run --no-project --with python-flint python3 cert.py > cert_output.txt   (< 2 s, < [measurement omitted])
 import sys
 from flint import arb, ctx
 

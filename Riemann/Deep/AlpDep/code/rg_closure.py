@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # alpdep method 2 (independent of build_graph.py): backward closure of a seed name set by rg whole-word matching
 # on SHORT names (over-approximates Lean name resolution), enclosing declaration taken from alpcore's decls.txt.
+import os as _paths_os
 import sys, subprocess, re, os, time
-SRC = '/Users/adriansager/playground/riemann/.scratch/alp/lean/src'
-DECLS = '/Users/adriansager/playground/riemann/.scratch/alpcore/decls.txt'
+SRC = (_paths_os.environ.get('RIEMANN_PATH_3D7293B722', 'input-3d7293b722'))
+DECLS = (_paths_os.environ.get('RIEMANN_PATH_8E23FA2EEE', 'input-8e23fa2eee.txt'))
 seeds = sys.argv[1].split(','); roots = set(sys.argv[2].split(',')); maxlev = int(sys.argv[3]); cap = int(sys.argv[4])
 KWD = re.compile(r"^(?:(?:@\[[^\]]*\]\s*)|(?:private|protected|noncomputable|partial|unsafe|nonrec|scoped|local)\s+)*(theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque|axiom)\s+([^\s:(\[{]+)")
 seen = set(seeds); frontier = list(seeds); lev = 0; t0 = time.time()

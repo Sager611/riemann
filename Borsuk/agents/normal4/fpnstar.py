@@ -1,11 +1,13 @@
 # fpnstar.py S.npy EPS1,EPS2,... : FPN* test (SINGULAR.md s8): G*_eps = pairs with 1 - 2 sin(eps/2) <= |y - z| <= 1 whose pair-lenses
 # eps-conflict (lensconf_p superset test, PBAND=1); 5-colourability by CaDiCaL (contacts pre-coloured). FRAME env as in fixed_test.
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, subprocess, os, sys, json, time
-os.environ.setdefault('LENSCONF', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../.scratch/lensconf_p'))
+os.environ.setdefault('LENSCONF', os.path.join(os.path.dirname(os.path.abspath(__file__)), (_paths_os.environ.get('RIEMANN_PATH_A02216B963', 'input-a02216b963'))))
 import fixed_test as ft
 from pysat.solvers import Cadical153
 S = np.load(sys.argv[1]); n = len(S); t0 = time.time()
-fn = '/tmp/fpns_%d.pts' % os.getpid(); fe = '/tmp/fpns_%d.edges' % os.getpid(); ft.write_pts(fn, S)
+fn = (_paths_os.path.join(_paths_tmp(), 'fpns_%d.pts')) % os.getpid(); fe = (_paths_os.path.join(_paths_tmp(), 'fpns_%d.edges')) % os.getpid(); ft.write_pts(fn, S)
 for e in [float(x) for x in sys.argv[2].split(',')]:
     env = dict(os.environ); env['PEPS'] = str(e); env['PBAND'] = '1'
     subprocess.run([ft.BIN, 'pairs', fn, fe], check=True, env=env, stderr=subprocess.DEVNULL)

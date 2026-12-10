@@ -6,7 +6,7 @@ NOVELTY: NEW
 Reviewer: fhrev, 2026-11-05. I read PROOF.md, REPORT.md and all the code (fh2lib, good, goodsmall, mktab, assembly, large_tau,
 smalln, identities, verify, the sanity scripts, ../FasiHigham/arb_cert.py). I re-derived every lemma by hand, re-ran
 verify.py, and tested the theorem and the intermediate bounds with independent code. I found no gap. All findings
-below are cosmetic or concern the sanity tooling; none affects the proof. Scripts and logs are in `.scratch/fhrev/`.
+below are cosmetic or concern the sanity tooling; none affects the proof. Scripts and logs are in `[local file]`.
 
 ## Verdict in one paragraph
 
@@ -127,7 +127,7 @@ computations agree with the theorem and with every intermediate bound I tested.
 
 | check | what | result |
 |---|---|---|
-| verify.py --sanity (run on a copy in .scratch/fhrev/run) | steps A–G and S1–S4 | ALL STEPS PASSED (1298 s); regenerated tab203.json is byte-identical to the committed file |
+| verify.py --sanity (run on a copy in [local file]) | steps A–G and S1–S4 | ALL STEPS PASSED (1298 s); regenerated tab203.json is byte-identical to the committed file |
 | exact rationals (python-flint fmpq_series, `exact.py exact`) | m = 203 (n ≤ 6000); m = 205, 251, 301, 351, 401 (n ≤ 5000) | every c_n > 0. The proof's lower bound (best Good l, correct ν-dependence) is ≤ the true value for every n ≥ 8; min log(true/LB) = 0.0437–0.0461, smallest at l = 0, r* ≈ 0.2, then near τ ≈ 2.0–2.5 (0.050). The margin profile does not depend on ν. |
 | Arb balls (`exact.py arb`) | m = 203, n ≤ 40 000 (τ ≤ 98); m = 401, n ≤ 30 000 (τ ≤ 75), across the τ = 60 seam | every c_n > 0; LB ≤ true for sampled n, min margin 0.045 / 0.052 |
 | Lemma 3 by quadrature, independent integrand (θ_m and Arb I_ν, no E-series; `goodtest.py`) | 61 cases at m = 203, 67 at m = 401, 10 at m = 1001, 9 at m = 203 with l = 100, 300, 1000. Includes the weakest table rows: l ≥ 5 at r* ≈ 0.1165 (e = 0.49), l = 1 at r* ≈ 0.031, rows straddling y_J, and r* ≈ 1.59 | every J_l > 0 and above the bound. Min margin 0.045; at the weak rows 0.40–2.4. Reproduces S2 (log J = 615.3595). |
@@ -139,7 +139,7 @@ computations agree with the theorem and with every intermediate bound I tested.
 ## Novelty (2026-11-05)
 
 No earlier proof of the diagonal case, for all odd m or for all m ≥ any bound, was found. The sources below are listed
-newest first. Downloads are in `.scratch/fhrev/nov/`.
+newest first. Downloads are in `[local file]`.
 
 - **Goodchild, Zenodo 23919117.**
   - The Zenodo API shows a single version, v1 of 3 Nov 2026.

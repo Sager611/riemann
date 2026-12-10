@@ -56,4 +56,4 @@ L10000   248 int    83.661  0.00304  0.004038  +9.98e-04  0.999006  True  0.9990
 L10000   249 tail   83.864  0.00732  0.008308  +9.88e-04  0.999000  True  0.999000  tail  -  OK
     tail conds (True, True, True)  direct min margin over Lambda = LN*f: 0.00830755825488614 at f = 1
 entries 46 flagged 0 min my margin 0.00400 (109 s)
-memcap: peak 34 MB rc=0
+

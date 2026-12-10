@@ -1,7 +1,9 @@
 # indep.py (wsgsaudit): independent mpmath checks of WeilSimple's matrix entries, mu(k) and inner-product closed forms.
-# Usage: indep.py c   (integer c = lambda^2). Imports the audited code from a /tmp copy only to compare against it.
+# Usage: indep.py c   (integer c = lambda^2). Imports the audited code from a [local path] copy only to compare against it.
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, time, json
-sys.path.insert(0, '/tmp/wsgs_copy')
+sys.path.insert(0, (_paths_os.path.join(_paths_tmp(), 'wsgs_copy')))
 import mpmath as mp
 from flint import arb, ctx, fmpq
 ctx.prec = 200

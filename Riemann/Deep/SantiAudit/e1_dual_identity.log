@@ -15,6 +15,6 @@ T=200 H=25 pq=6 n=2  Mellin -3.0988807186e-01-1.8905532624e-02j  x-space -3.0988
 T=200 H=25 pq=6 n=5  Mellin -3.7700435550e-02+6.1272715739e-04j  x-space -3.7700435550e-02+6.1272715739e-04j  rel diff 6.96e-13
 T=200 H=25 pq=6 n=9  Mellin 1.2594639660e-03+6.8553513104e-05j  x-space 1.2594639660e-03+6.8553513107e-05j  rel diff 1.28e-11
        42.77 real        38.96 user         0.55 sys
-           112377856  maximum resident set size
-            22823416  peak memory footprint
-memcap: peak 89 MB rc=0
+
+
+

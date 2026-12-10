@@ -1,1 +1,0 @@
-cd Borsuk/agents/crit8 && $PY code/circ_sos_cert.py aws/gam_p61_d8.npz aws/gamcert_p61_d8.json > aws/cert_gam_p61_d8.out 2>&1 && $PY code/circ_sos_verify.py aws/gamcert_p61_d8.json > aws/verify_gam_p61_d8.out 2>&1; gzip -kf aws/gamcert_p61_d8.json

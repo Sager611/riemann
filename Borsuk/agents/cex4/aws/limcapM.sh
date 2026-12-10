@@ -1,1 +1,0 @@
-gcc -O2 -o /tmp/cert4 Borsuk/code/cert4.c -lm; for C in -0.17 -0.175 -0.18 -0.185; do ( $PY Borsuk/agents/cex4/limcap_cert_in.py $C 0.99 M > /tmp/limcapM_$C.txt; timeout 7200 /tmp/cert4 < /tmp/limcapM_$C.txt > Borsuk/agents/cex4/aws/limcapM_$C.out 2>&1 ) & done; wait

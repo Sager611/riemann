@@ -1,4 +1,4 @@
-# ew_ritz.py (explore67): rigorous Rayleigh-Ritz UPPER bounds (Arb) for low eigenvalues of Weil's form Q and of its Markov part
+# ew_ritz.py (analysis): rigorous Rayleigh-Ritz UPPER bounds (Arb) for low eigenvalues of Weil's form Q and of its Markov part
 # B = Q - pole on trial vectors in E_N (exact dyadic coefficients; Galerkin entries are closed-form Arb enclosures, weil_matrix.py).
 # Prints upper bounds: QoddU >= E1odd(Q); Bev2U >= e2ev(B) (2-dim Ritz on B's two lowest Galerkin vectors); BoddU >= e1odd(B);
 # Qev2U >= E2ev(Q) (2-dim Ritz). Usage: ew_ritz.py N bits c1 c2 ...

@@ -1,5 +1,5 @@
 RH strip: Lam_L [1.9714 +/- 2.86e-5] a_L [0.29143 +/- 1.43e-6] log C_L [10.048 +/- 3.73e-4] J_L0 [19.596 +/- 2.42e-4] log RHP [20.347 +/- 1.17e-4] secs 0.0
-/Users/adriansager/playground/riemann/.scratch/mertensch/cert_ch.py:116: RuntimeWarning: divide by zero encountered in log
+[local path]:116: RuntimeWarning: divide by zero encountered in log
   lq = (s + a*(1 - th) - th)*lx + s*lr + a*np.log(2*np.exp(-lch) + np.exp((th - 1)*lx))
 theta 0.9409  log10 c = 4.3522  (float plan 4.3519)  X0 1e243.15  X1 1e333.50  ranges 1807  final ML092g8_e05  [19s]
 theta 0.9400  log10 c = 4.6232  (float plan 4.6230)  X0 1e244.05  X1 1e335.85  ranges 1836  final ML092g8_e05  [34s]

@@ -1,3 +1,3 @@
 {"inst": "Borsuk/agents/crux3/out/inst4_short_0.35.json", "nsamples": 5984, "thr": 0.95, "res": "UNSAT", "n": 750}
 {"inst": "Borsuk/agents/crux3/out/inst4_short_0.35.json", "nsamples": 5984, "thr": 0.97, "res": "UNSAT", "n": 1106}
-memcap: killed at 301 MB > 290 MB (peak 301 MB)
+resource wrapper: killed at [measurement omitted] >

@@ -12,7 +12,7 @@
 {"k": 20, "delta": 0.03, "threshold": [7.20312, 7.21094], "at_lo": ["4.168e-31", "1.905e-26"], "at_hi": ["-4.838e-32", "1.711e-26"], "first_negative_sector": "even", "grid_below": [{"c": 4.7227, "even": "2.619e-16", "odd": "2.319e-13", "ground": "even", "zeta_e": "2.780e-16", "zeta_o": "2.290e-13"}, {"c": 5.6523, "even": "7.446e-21", "odd": "9.028e-18", "ground": "even", "zeta_e": "7.228e-21", "zeta_o": "9.690e-18"}, {"c": 6.2734, "even": "2.089e-24", "odd": "3.936e-21", "ground": "even", "zeta_e": "4.935e-24", "zeta_o": "7.233e-21"}, {"c": 6.707, "even": "5.698e-27", "odd": "1.572e-23", "ground": "even", "zeta_e": "2.656e-26", "zeta_o": "5.130e-23"}, {"c": 7.0195, "even": "6.754e-29", "odd": "2.326e-25", "ground": "even", "zeta_e": "7.614e-28", "zeta_o": "1.622e-24"}, {"c": 7.1719, "even": "3.027e-30", "odd": "2.846e-26", "ground": "even", "zeta_e": "1.026e-28", "zeta_o": "2.742e-25"}], "s": 59.8}
 {"k": 20, "delta": 0.3, "threshold": [6.38672, 6.39062], "at_lo": ["7.222e-27", "5.459e-22"], "at_hi": ["-3.155e-27", "5.108e-22"], "first_negative_sector": "even", "grid_below": [{"c": 4.2305, "even": "8.456e-14", "odd": "4.589e-11", "ground": "even", "zeta_e": "8.855e-14", "zeta_o": "4.524e-11"}, {"c": 5.0391, "even": "7.884e-18", "odd": "7.577e-15", "ground": "even", "zeta_e": "7.518e-18", "zeta_o": "7.683e-15"}, {"c": 5.5781, "even": "1.666e-20", "odd": "1.826e-17", "ground": "even", "zeta_e": "1.690e-20", "zeta_o": "2.092e-17"}, {"c": 5.957, "even": "1.317e-22", "odd": "3.089e-19", "ground": "even", "zeta_e": "1.700e-22", "zeta_o": "3.102e-19"}, {"c": 6.2266, "even": "1.948e-24", "odd": "5.851e-21", "ground": "even", "zeta_e": "8.181e-24", "zeta_o": "1.184e-20"}, {"c": 6.3594, "even": "1.020e-25", "odd": "8.198e-22", "ground": "even", "zeta_e": "1.758e-24", "zeta_o": "3.042e-21"}], "s": 50.5}
       239.82 real       196.52 user         4.38 sys
-            38535168  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -28,4 +28,4 @@
               372016  involuntary context switches
             57432252  instructions retired
             53406400  cycles elapsed
-             1360184  peak memory footprint
+

@@ -1,8 +1,8 @@
 /-!
-# Round 459 — node N8 (critical-line proportion), round 26, the unseen Zenodo N8 records of R458 checked: Devine's 0.6792 simple and on the line under the vanishing-box hypothesis (Zenodo 21879591) holds as stated (conditional; was 2/3, Goldston–Suriajaya); Santibañez-Leal's positive density of simple critical zeros in windows [T, T + T^θ] from θ = 0.527 (Zenodo 23134787 v0.03; was 0.552, Steuding) has its key mean-square lemma proved (unrefereed; uses Wang's preprint); Yang–Yang's 'almost all' (22065921) exposes no file; Veltri's equivalence is Speiser's theorem; the AI monthly reports hold nothing unseen; the rest are cranks; explore44's concentration barrier goes to NOGO; learning theory, kinetic theory and Morse inequalities transfer no tool
+# Round 459 — node N8 (critical-line proportion), round 26, the unseen Zenodo N8 records of R458 checked: Devine's 0.6792 simple and on the line under the vanishing-box hypothesis (Zenodo 21879591) holds as stated (conditional; was 2/3, Goldston–Suriajaya); Santibañez-Leal's positive density of simple critical zeros in windows [T, T + T^θ] from θ = 0.527 (Zenodo 23134787 v0.03; was 0.552, Steuding) has its key mean-square lemma proved (unrefereed; uses Wang's preprint); Yang–Yang's 'almost all' (22065921) exposes no file; Veltri's equivalence is Speiser's theorem; the AI monthly reports hold nothing unseen; the rest are cranks; analysis's concentration barrier goes to NOGO; learning theory, kinetic theory and Morse inequalities transfer no tool
 
 * Node: N8 (26th round; R458 before). Round type: [check] of the unseen Zenodo records next to the node (R458's list of 20; lesson 216),
-  plus the result of the exploration agent explore44 and three exploration scouts.
+  plus the result of the exploration agent analysis and three exploration review.
 * [check] Devine, Zenodo 21879591 (10 Aug 2026), 'A 67.92% Bound for Simple Critical Zeros in a Vanishing Vertical Box': (27) under (1)
   max |β − 1/2| log T → 0 over T < γ ≤ 2T, liminf N0,s/N ≥ 0.6792; the box perturbation (21)–(26) is o(N) uniformly (endpoint vanishing,
   two integrations by parts, the close-pair bound of Goldston–Suriajaya 2603.28104, who proved 2/3 under (1)); the CGdL kernel and BGSTB's
@@ -26,11 +26,11 @@
 * Dropped after one look (no checkable claim on a node): 22210004 and 20985999 (Hamzah), 22181879 (Nogueira Grossi), 21989429 (Tully),
   21699477, 21669970, 21600554, 19446164 ('Fairy Monk'), 20033800 (Bonelli), 18924002 (Morató de Dalmases), 17688310 (Perisic), 17335645
   (Kim). With R458's three checks (22066689, 22287432, 21975237) this closes R458's list of 20.
-* Agent explore44 (Orca; log-Sobolev, Herbst, T₂, Weissler–Bayart → N9/N7, N8): BARRIER scoped to five transfers (Herbst lower tail;
+* Agent analysis: BARRIER scoped to five transfers (Herbst lower tail;
   Prop TL, a transport form of Littlewood's lemma: zero sum ≤ e^R·W₁(μ_T, μ_∞) + A(R) + O(log T/T); Herbst for Jensen; the Weissler–Bayart
   shift ½log₂(q/2); hypercontractive Lemma M): each conversion from the Bohr torus to [T, 2T] needs a W₁ rate, mean value or large-values
-  input of density or moment strength; T^∞ bounds are rotation-invariant while [T, 2T] moments are not (c7 rerun by the orchestrator:
-  identical, 4th-moment ratios 0.67 and 12.01 at θ = 0.91, 149 MB); Prop TL is a standard re-encoding: NOGO, no DISCOVERY.
+  input of density or moment strength; T^∞ bounds are rotation-invariant while [T, 2T] moments are not (c7 rerun by the review:
+  identical, 4th-moment ratios 0.67 and 12.01 at θ = 0.91, ); Prop TL is a standard re-encoding: NOGO, no DISCOVERY.
 * Exploration (each field had been tried: learning theory NOGO, kinetic theory R369/R389/R421, Morse flux R8.6): Sauer–Shelah (N5:
   threshold classes on zero ordinates have VC dimension 1, no bound), Cercignani's entropy-production coercivity (N1: reproduces the Weil
   certificates, c = 9.99·10⁻²² on [−7/8, 7/8]), weak Morse inequalities (N1: critical points of |ζ(1/2+it)|² ≥ simple critical zeros, no

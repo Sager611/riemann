@@ -1,5 +1,5 @@
 # FULLPROOF: Λ_f > 218/125 for primitive GL(2) L-functions (audit chain, gl2gapaudit, 20 Nov 2026)
-Sources: TeX of arXiv 1410.7765 (BMMRTW), line numbers of .scratch/gl2gapaudit/tex/1410.7765.tex (single file, same as GapFamily's);
+Sources: TeX of arXiv 1410.7765 (BMMRTW), line numbers of [local file] (single file, same as GapFamily's);
 per-gap tool: ExploreShape CERT.md Lemma 4 (l.110–121), cert5.py (copy in GapFamily, identical to ExploreShape's: checked below).
 
 ## 0. Objects

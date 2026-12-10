@@ -108,4 +108,4 @@
 {"shape": [0, 8], "m": 10, "d": 9, "mode": "NC", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 1089, "clauses": 7423, "time_s": 0.03, "result": "SAT", "fvector": [10, 45, 120, 210, 252, 210, 120, 45, 10]}
 {"shape": [0, 8], "m": 10, "d": 9, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 1089, "clauses": 7423, "time_s": 0.03, "result": "SAT", "fvector": [10, 45, 120, 210, 252, 210, 120, 45, 10]}
 {"shape": [0, 8], "m": 10, "d": 9, "mode": "TX", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 1089, "clauses": 7423, "time_s": 0.03, "result": "SAT", "fvector": [10, 45, 120, 210, 252, 210, 120, 45, 10]}
-memcap: peak 184 MB, rc 0, 18 s
+

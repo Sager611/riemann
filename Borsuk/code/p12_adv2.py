@@ -1,6 +1,7 @@
 # Set-cover adversary for the fan conjecture: grow X (diameter <= 1, inside B(0,R)) by unit pairs from a shell pool so that
 # as many of K random fan rotations (apex 0) as possible contain a unit pair of X inside one cone.  Then optimise the fan
 # (rotation + apex) for the final X.
+import os as _paths_os
 import numpy as np, sys, json, time
 sys.path.insert(0, 'Borsuk/code')
 from p6_survey import random_config, d2
@@ -52,7 +53,7 @@ for step in range(400):
     blk |= (Lp[:, a] == Lp[:, b])
     if step % 10 == 0: print(json.dumps({'step': step, 'n': len(X), 'blocked': int(blk.sum()), 'of': K, 'pool': len(pool), 'sec': round(time.time() - t0)}), flush=True)
 print(json.dumps({'final_n': len(X), 'blocked': int(blk.sum()), 'of': K, 'pool': len(pool), 'diam': round(float(np.sqrt(d2(X, X).max())), 5)}), flush=True)
-np.save('Borsuk/.scratch/adv2_%s_%d.npy' % (kind, seed), X)
+np.save((_paths_os.environ.get('RIEMANN_PATH_617FE8F23E', 'input-617fe8f23e-%s-%d')) % (kind, seed), X)
 # free fan optimisation on the final X
 D = np.sqrt(np.maximum(d2(X, X), 0))
 def obj(z):

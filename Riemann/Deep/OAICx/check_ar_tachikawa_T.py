@@ -3,6 +3,7 @@
 # Tachikawa counterexample preprints, and of the claimed  Ext_T^*(s,s) = k[tau], |tau| = 3.
 # Parameter q is specialised to a primitive element of GF(2^20) (multiplicative order 2^20-1 = 1048575),
 # a generic point for these low-degree computations (ranks over F_2(q) equal generic ranks).
+import os as _paths_os
 import numpy as np, re, itertools, sys
 NBIT=20; POLY=(1<<20)|(1<<3)|1          # x^20 + x^3 + 1
 N=(1<<NBIT)-1
@@ -40,7 +41,7 @@ def cprod(a,b):
     return out
 CM=np.array([[cprod(a,b) for b in CB] for a in CB])   # CM[a,b,:]
 # cross-check with the full multiplication table printed in the Tachikawa preprint
-tex=open('/Users/adriansager/playground/riemann/.scratch/oaicx/pp/A-counterexample-to-Tachikawas-second-conjecture-September-23-2026/build/sections/algebra.tex').read()
+tex=open((_paths_os.environ.get('RIEMANN_PATH_546303672E', 'input-546303672e.tex'))).read()
 st=tex.index(r'\begin{array}{c|cccccccccc}'); blk=tex[st:tex.index(r'\end{array}',st)]
 rows=[r for r in blk.split('\\\\') if '&' in r][1:]
 cols=['e','f','x','y','z','u','v','t','j','n']

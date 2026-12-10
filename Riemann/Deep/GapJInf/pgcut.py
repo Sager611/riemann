@@ -19,7 +19,7 @@ class PerGap:
         self.cuts = []
         for w in np.concatenate([np.linspace(1, 3, 21), np.geomspace(3, 100, 30)]):
             self.add_point(w * w)
-        # second oracle (explore53's Legendre bubble basis, degree NP): small gaps, where the mode sums lose accuracy
+        # second oracle (analysis's Legendre bubble basis, degree NP): small gaps, where the mode sums lose accuracy
         NP = 30
         self.PG, self.PB = polybasis(NP, J)
         self.pkeys = [(2 * mm + 1, 2 * l) for (mm, l) in self.tkeys]

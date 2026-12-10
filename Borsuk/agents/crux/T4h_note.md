@@ -21,7 +21,7 @@ for fixed multipliers it is convex in h (coefficient θ0²/Θ ≥ 0), so the cer
 
 Files: t4vert.c (input `r0 D C ZT minsig maxpatch verbose HLO HHI`; without HLO HHI it is the T4 certifier, regression ALL OK
 23,440), cert/t4h_{Alo,Ahi,B}.{in,out}. One unsplit run h ∈ [−13/256, 0] failed at 3 patches (bound +1e-5…+8e-5, the h-hull
-loses sharpness); splitting at −3/128 fixed it. Numerical adversary (crux_adv4h.py, SLSQP; AWS h3/h4, r ∈ [0.3751, 0.3901]):
+loses sharpness); splitting at −3/128 fixed it. Numerical adversary (crux_adv4h.py, SLSQP; remote h3/h4, r ∈ [0.3751, 0.3901]):
 h ∈ [−0.05, 0], C = −0.24: 0.9906; h ∈ [0, 0.065], C = −0.20: 0.984; h ∈ [−0.075, 0]: ≥ 1.003 for every C (fails).
 
 **Use for five contacts (R5, r ∈ [3/8, 0.38305]; now p7cert's regime).** o = Σλ_i p_i; drop index m, H = aff(others):

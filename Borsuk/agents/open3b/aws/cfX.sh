@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/eval_central.py 4000 20 0.999 Borsuk/agents/open3b/out/lvfar_X48p.npy Borsuk/agents/open3b/out/lvfar_X96p.npy Borsuk/agents/open3b/out/lvfar_X48.npy

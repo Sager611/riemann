@@ -2,6 +2,7 @@
 #   avoid: X ∩ C = ∅  -> N ∩ {<x,v> < t}         meet: X ∩ C ≠ ∅ -> X ⊂ C ⊕ B(0,1) ⊂ B(c_C, r_C + 1)
 # Slab split when the worst same-cone pair (p,q) has |p-q| > 1+eps:  h_X(v) < t (p gone) | h_X(v) >= t (then <x,v> >= t-1, q gone).
 # Leaf: a fan (library, then optimised) whose same-cone sample pairs are all < 1 - margin.
+import os as _paths_os
 import numpy as np, sys, json, time, ctypes
 sys.path.insert(0, 'Borsuk/code')
 from p6_pd import body, interior
@@ -16,7 +17,7 @@ for i0 in range(0, n, 250):
     d = d2(S32[i0:i0 + 250], S32); a, b = np.nonzero(d >= lo2); s = (i0 + a) < b; I.append((i0 + a[s]).astype(np.int32)); J.append(b[s].astype(np.int32)); DD.append(np.sqrt(d[a[s], b[s]]).astype(np.float32)); del d
 I, J, DD = np.concatenate(I), np.concatenate(J), np.concatenate(DD); o = np.argsort(-DD); I, J, DD = I[o], J[o], DD[o]
 print(json.dumps({'samples': n, 'far_pairs': len(I), 'sec': round(time.time() - T0)}), flush=True)
-lib_c = ctypes.CDLL('Borsuk/.scratch/libwt.dylib'); lib_c.worst.restype = ctypes.c_long
+lib_c = ctypes.CDLL((_paths_os.environ.get('RIEMANN_PATH_D7B91EE370', 'input-d7b91ee370.dylib'))); lib_c.worst.restype = ctypes.c_long
 S32c = np.ascontiguousarray(S.astype(np.float32)); LAB = np.zeros(n, np.uint8); CUR = {}
 def setnode(alive):
     m = alive[I] & alive[J]; k = np.flatnonzero(m)

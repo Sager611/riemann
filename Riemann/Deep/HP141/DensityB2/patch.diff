@@ -1,5 +1,5 @@
---- /Users/adriansager/playground/riemann/Riemann/Deep/DensityB2/verify.py	2026-11-05 23:17:00
-+++ /Users/adriansager/playground/riemann/Riemann/Deep/HP141/DensityB2/verify.py	2026-11-14 20:25:44
+--- Riemann/Deep/DensityB2/verify.py	2026-11-05 23:17:00
++++ Riemann/Deep/HP141/DensityB2/verify.py	2026-11-14 20:25:44
 @@ -5,7 +5,7 @@
  from fractions import Fraction as F
  import time

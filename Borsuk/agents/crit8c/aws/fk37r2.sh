@@ -1,1 +1,0 @@
-$PY Borsuk/agents/crit8c/code/fk2.py 37 8 4 7200 102 rand 0 Borsuk/agents/crit8c/aws/fk37r2

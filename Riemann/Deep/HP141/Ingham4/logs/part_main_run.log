@@ -1,4 +1,4 @@
-== start 19:37:01 cwd=/Users/adriansager/playground/riemann/Riemann/Deep/HP141/Ingham4 cmd: uv run --no-project --with python-flint --with mpmath --with sympy python3 cert.py part main
+== start 19:37:01 cwd=Riemann/Deep/HP141/Ingham4 cmd: uv run --no-project --with python-flint --with mpmath --with sympy python3 cert.py part main
 Ingham4 certificate, python-flint 0.9.0 prec 128
 half-plane: B2 = [0.87338196661320751993 +/- 9.74e-22] ; T* = B2 + 2.2e-254 < B = 0.87334585610671858
 kernel: sup_{y>=pi} |sin y|/y <= 0.2173 checked on 8000 subintervals of [pi, 2pi]
@@ -33,10 +33,10 @@ theta=0.856: 4932 cells on [42, 300] all R < 1 (max 0.9673 at log x = 191.82); t
 theta=0.855: FAILS at the cell starting at log x = 187.74 (R = 1.0018)  17s
 hp141: theta=0.855 ok = False
 theta=0.855, cells of width 0.004 on [184, 198]: max R 1.1475 at log x = 190.608 (exceeds 1)  33s
-part main: peak memory 104 MB, 106s
-memcap: peak 89 MB rc=0
+part main:  , 106s
+
       113.43 real        93.93 user        61.80 sys
-           109101056  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -52,5 +52,5 @@ memcap: peak 89 MB rc=0
               284715  involuntary context switches
            171487398  instructions retired
            166600294  cycles elapsed
-             2195792  peak memory footprint
+
 == end 19:38:54 rc=0

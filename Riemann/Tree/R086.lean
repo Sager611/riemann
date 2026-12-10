@@ -3,7 +3,7 @@
 
 | target | cost | value |
 |--------|------|-------|
-| DH off-line zero near 0.8085 + 85.6993i (rectangle count = 1) — would make dh_offline unconditional | high | high → queued (Orca) |
+| DH off-line zero near 0.8085 + 85.6993i (rectangle count = 1) — would make dh_offline unconditional | high | high → queued |
 | certified DH evaluation via L(s, χ) mod 5 at height 85.7 | high | high (prerequisite) |
 | first zero of Dirichlet beta L(s, χ₋₄) ≈ 1/2 + 6.0209i | medium | high |
 | first zero of L(s, χ₋₃) ≈ 1/2 + 8.0397i | medium | high |

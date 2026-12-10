@@ -3,12 +3,13 @@
 # Re s = sigma_H for |t| >= T') on [X0, X1], monotone final range [X1, oo).  See DERIVATION.md.
 # Float (numpy) code only chooses parameters; every reported constant is re-evaluated in Arb (python-flint).
 # Run: uv run --no-project --with python-flint --with numpy python3 cert_ch.py [thetas...]
+from pathlib import Path as _paths_Path
 import json, math, sys, os, time
 import numpy as np
 from flint import arb, ctx
 HERE = os.path.dirname(os.path.abspath(__file__))
 M78 = os.path.join(HERE, '..', 'Mertens78') if os.path.exists(os.path.join(HERE, '..', 'Mertens78')) else \
-      '/Users/adriansager/playground/riemann/Riemann/Deep/Mertens78'
+      (str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/Mertens78')
 sys.path.insert(0, M78)
 from cert import Cert, J0_direct          # Mertens78 checker (B = 7/8 certificates, Arb)
 ctx.prec = 200  # hp141 spot-check: second precision (cert_ch.py uses 120)

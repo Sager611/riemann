@@ -1,9 +1,9 @@
 NO IDEA: quantitative unique continuation controls how small a solution can be on sets and how often it can vanish; for ξ and the de Bruijn–Newman flow H_t that is Jensen's formula in z and Angenent's zero-number theorem in (x, t), both already in use, and neither sees whether a zero is on the line or whether a zero is born at t > 0. Tests at Lehmer's pair (γ ≈ 7005): moving a zero pair off the line changes doubling indices by 0.01–1.6 %; Poon's frequency is ≥ 1 at creation points, but an ordinary zero already reaches 1.13 at s = 0.14; FE-symmetric Carleman windows see an off-line pair at height Y only if the window is narrower than about Y (0.78–1.00 Y); and the Harnack/Poisson bound never beats the break-even point of Raymond's derivative lever.
 
-# Exploration explore2: quantitative unique continuation → RH tree (2026-11-05)
+# Exploration analysis: quantitative unique continuation → RH tree (2026-11-05)
 
 Field: Carleman estimates, Almgren/Poon frequency and the doubling index, Logunov–Malinnikova, the Landis conjecture, and quantitative and backward uniqueness for parabolic equations.
-Sources: arXiv site search plus abs pages (no API), two Evidence-API claims (the third hit the daily quota), one scout (three more timed out), our NOGO/TREE/DBN6/HBDBN.
+Sources: arXiv site search plus abs pages (no API), two Evidence-API claims (the third hit the daily quota), one review (three more timed out), our NOGO/TREE/DBN6/HBDBN.
 Four transfers were tested numerically and five were argued. None survives.
 
 ## Survey (2020–2026)
@@ -92,7 +92,7 @@ Planted models replace two real zeros a, b by m ± iY, i.e. F = H₀·(z−w)(z�
 - **Landis and Meshkov (Frank–Ivanisvili 2026).** No ζ-object solves a Schrödinger equation with bounded potential (−Z''/Z has poles at the zeros). The decay of Ξ is fixed by Γ, e^{−π|t|/4}. Dies at once.
 - **Logunov–Papazov / Levinson log-log.** This needs a function holomorphic across the line whose bounds degenerate toward it from both sides. ξ is entire with no such degeneration, while Ξ'/Ξ and 1/Ξ have poles on the line. Dies.
 - **Turán–Nazarov lemma (propagation of smallness for exponential sums).** This is Turán's power-sum method, used for zero density near σ = 1 since the 1950s. At most a constant gain near σ = 1, which is not RH-relevant. Not pursued.
-- **Huang–Jiang and Sun–Wang (Ornstein–Uhlenbeck frequency).** In one dimension this is Angenent's theorem. The Ornstein–Uhlenbeck flow is explore1's Hermite attractor (wrong direction). Dies.
+- **Huang–Jiang and Sun–Wang (Ornstein–Uhlenbeck frequency).** In one dimension this is Angenent's theorem. The Ornstein–Uhlenbeck flow is analysis's Hermite attractor (wrong direction). Dies.
 - **ℂ² structure.** H(z, t) is entire in (z, t). Creation points are real branch points of {H = 0} → t. Bezout/Bernstein-type counts bound how many there are, never zero. Dies.
 
 ## Ranking (RH relevance × chance × gain)
@@ -107,16 +107,16 @@ Planted models replace two real zeros a, b by m ± iY, i.e. F = H₀·(z−w)(z�
 ## Side notes for node owners
 - **N2.** Planat–Raymond 2611.06245 (4 Nov 2026), unconditional Λ < 0.156821, is above the 7/8-based bounds, so it needs no tree change. Their "collision exclusion" is the T2 problem done by certified numerics, not by unique continuation.
 - **N2 record line.** TREE.md still names 0.13963 as the record. DBN6 (2026-10-21) found Raymond's unrefereed 0.116398 under the same 7/8 hypothesis. The N2 owner should reconcile the two.
-- **N2 tooling.** Cauchy jets on one circle (384 ξ-values, 45 s, 41 MB) give the whole local (x, t)-field: zeros, collisions, landings and frequencies. The isolated-pair landing estimate Y²/2 is beaten by the neighbours by 0.15–26 % at γ = 7000.
+- **N2 tooling.** Cauchy jets on one circle (384 ξ-values, 45 s, ) give the whole local (x, t)-field: zeros, collisions, landings and frequencies. The isolated-pair landing estimate Y²/2 is beaten by the neighbours by 0.15–26 % at γ = 7000.
 
-## Suggested NOGO line (orchestrator)
-- explore2, quantitative unique continuation (Carleman, Almgren/Poon frequency, doubling index, Landis, backward uniqueness): blind to on/off-line and to zero creation. Moving a pair off the line changes doubling indices ≤ 1.6 %. Poon's frequency is ≥ 1 at creation points, but ordinary zeros reach 1.13 at s = 0.14 (γ = 7000) and exceed 1 above γ ≈ 6·10⁵. FE-symmetric Carleman windows need width < Y. The Harnack/Poisson bound for ∂_hS never beats the break-even of Raymond's derivative lever. [report](Riemann/Deep/ExploreUC/REPORT.md)
+## Suggested NOGO line
+- analysis, quantitative unique continuation (Carleman, Almgren/Poon frequency, doubling index, Landis, backward uniqueness): blind to on/off-line and to zero creation. Moving a pair off the line changes doubling indices ≤ 1.6 %. Poon's frequency is ≥ 1 at creation points, but ordinary zeros reach 1.13 at s = 0.14 (γ = 7000) and exceed 1 above γ ≈ 6·10⁵. FE-symmetric Carleman windows need width < Y. The Harnack/Poisson bound for ∂_hS never beats the break-even of Raymond's derivative lever. [report](Riemann/Deep/ExploreUC/REPORT.md)
 
 ## Files
-- `uc_main.py` (45 s, 41 MB): circle values, jets, validation and real zeros. It writes `jets.pkl` (deleted; rerun to regenerate).
-- `uc_tests.py` (55 s, 43 MB): Lehmer collision, planted pairs, T1–T3 (T3 thresholds by bisection).
-- `uc_t4.py` (5 s, 39 MB): Poisson ratios at γ ≈ 7005.
-- `uc_t4b.py` (4 s, 73 MB): the DBN6 lever kernel table against the Poisson break-even.
+- `uc_main.py` (45 s, ): circle values, jets, validation and real zeros. It writes `jets.pkl` (deleted; rerun to regenerate).
+- `uc_tests.py` (55 s, ): Lehmer collision, planted pairs, T1–T3 (T3 thresholds by bisection).
+- `uc_t4.py` (5 s, ): Poisson ratios at γ ≈ 7005.
+- `uc_t4b.py` (4 s, ): the DBN6 lever kernel table against the Poisson break-even.
 - `outputs.txt`: all outputs, with times and peak memory.
 - Runs were single-threaded, at nice 19, under a hard alarm ≤ 1500 s, one process at a time.
 

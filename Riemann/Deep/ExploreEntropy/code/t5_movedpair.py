@@ -1,4 +1,4 @@
-# t5_movedpair.py (explore32): parity of the ground state for xi-like forms with a zero pair moved off the line (explore19's model).
+# t5_movedpair.py (analysis): parity of the ground state for xi-like forms with a zero pair moved off the line (analysis's model).
 # For each (k, delta): bisection for the first window c where min(lambda_even, lambda_odd) < 0; report which sector crosses first and
 # the ground-state parity on a grid of positive windows below the threshold.
 import sys, json, math, time

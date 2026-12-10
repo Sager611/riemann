@@ -1,6 +1,6 @@
 AUDIT PASSED: Lamzouri arXiv 2609.02882v2 (latest): Prop 2.1, Lemma 3.1 (= BGST Lemma 5, same hypotheses) and Lemma 3.2 re-derived line by line, no gap; Thm 1.1 follows; constants recomputed in Arb; no counterexample in 27,000 random multisets and 288 adversarial local searches; one harmless misquote of Lemma 3.2 in 2610.26841.
 
-Auditor: lamz2audit (Orca), 11 Nov 2026. Sources: TeX e-prints 2609.02882 v1 and v2, BGST 2306.04799 v1, 2610.26841 v2, 2610.08965 v1, 2608.13637 v2, 1002.4127, six citing papers; Lean repo AxiomMath/ZetaZerosV2 @ 1d7edeb. Line numbers are TeX lines of 2609.02882 v2 unless stated.
+Auditor: lamz2audit, 11 Nov 2026. Sources: TeX e-prints 2609.02882 v1 and v2, BGST 2306.04799 v1, 2610.26841 v2, 2610.08965 v1, 2608.13637 v2, 1002.4127, six citing papers; Lean repo AxiomMath/ZetaZerosV2 @ 1d7edeb. Line numbers are TeX lines of 2609.02882 v2 unless stated.
 
 ## 1. Statements used
 
@@ -67,7 +67,7 @@ Flags (none affects a theorem):
 - F4. The (2.4) hypothesis 1 ≤ A < 2 is stronger than needed: b₁ > 0 needs only A < 5/2 + √2.
 - F5. The step noted in P3 is unwritten but routine.
 
-## 3. Falsification tests (scripts here, logs in logs/; all single-threaded, < 60 MB, < 1 min each)
+## 3. Falsification tests (scripts here, logs in logs/; all single-threaded, < [measurement omitted], < 1 min each)
 
 | Test | Result |
 |---|---|
@@ -87,7 +87,7 @@ Versions:
 - BGST 2306.04799: v1 only (7 Jun 2023); published Acta Arith. 214 (2024) 357–376; the published text was not read.
 
 Alpöge–Furman 2608.13637:
-- v2 (19 Aug 2026) is the latest. Proof found by Claude, verified by the authors, formalized in the zeta23 Lean library.
+- v2 (19 Aug 2026) is the latest. Proof found by analysis, verified by the authors, formalized in the zeta23 Lean library.
 - Its energy input is Montgomery's prime-side second moment (Thm thm:HS, the "Theorem 5.7" of l.641), an independent derivation of what Lemma 3.2 gives (window ψ, dyadic range).
 - No reported error. 2610.08965 (l.1968–1990) notes that AF §7.2's period-256 "optimal" law (p₀ = 0.68182868746, not public) is not the least share. That concerns AF's barrier section, not its theorem.
 
@@ -132,7 +132,7 @@ What survives each failure:
 - Without BGST: AF's prime-side route, which carries the same analytic content derived independently.
 - Without both: PRZZ 0.417293 (on the line) and 0.407511 (simple, on the line), and Ki–Lee 70% distinct. BGST's own 61.7% (Thm 2) needs a thin-box hypothesis.
 
-Suggested updates (for the orchestrator):
+Suggested updates (for the review):
 - TREE N8: "its K1" → "Knausgård 2609.33043 (K1)".
 - isolated-zeros.md caveat: "Lemma 3.2 refereed (LamzAudit2): sound; machine-checked in AxiomMath/ZetaZerosV2 (comparator claimed)".
 - IsoZero/AUDIT.md: add F1.

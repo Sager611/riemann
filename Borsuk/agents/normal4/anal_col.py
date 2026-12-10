@@ -1,9 +1,12 @@
 # anal_col.py W.npy : colour W (kissat), print class structure in w-coordinates (mu barycentric, nu = sqrt2*(x3,x4))
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import numpy as np, sys, subprocess, os
 import fixed_test as ft
 W = np.load(sys.argv[1]); n=len(W)
 E = ft.conflicts(W, 'anal')[:,:2].astype(np.int64)
-cnf='/tmp/n4_anal.cnf'
+cnf=(_paths_os.path.join(_paths_tmp(), 'n4_anal.cnf'))
 with open(cnf,'w') as f:
     f.write(f'p cnf {5*n} {n+5*len(E)+3}\n')
     for i in range(n): f.write(' '.join(str(5*i+c+1) for c in range(5))+' 0\n')
@@ -12,7 +15,7 @@ with open(cnf,'w') as f:
         np.savetxt(f, np.c_[a,b,np.zeros(len(E),dtype=np.int64)], fmt='%d')
     for k in range(3): f.write(f'{5*k+k+1} 0\n')
 del E
-KISSAT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../.scratch/tools/kissat/build/kissat')
+KISSAT=os.path.join(os.path.dirname(os.path.abspath(__file__)),(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')))
 out=subprocess.run([KISSAT,'-q',cnf],capture_output=True,text=True).stdout
 lits=[int(t) for line in out.splitlines() if line.startswith('v') for t in line.split()[1:]]
 pos=set(l for l in lits if l>0)

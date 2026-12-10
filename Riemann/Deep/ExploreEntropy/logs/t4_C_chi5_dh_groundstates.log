@@ -7,7 +7,7 @@
 {"kind": "dh", "c": 20, "N": 56, "bits": 200, "even": ["4.5167e-18", "2.1905e-11", "1.8028e-6"], "even_gs_min_over_max": 0.0, "even_gs_sign_changes": 0, "odd": ["1.419e-14", "1.0316e-8", "0.00028867"], "odd_gs_min_over_max": 1e-05, "odd_gs_sign_changes": 0, "sec": 13.9}
 {"kind": "dh", "c": 31, "N": 84, "bits": 240, "even": ["-6.0777e-30", "3.3454e-22", "1.3502e-16"], "even_gs_min_over_max": 0.0, "even_gs_sign_changes": 0, "odd": ["7.4555e-26", "2.1693e-19", "1.6489e-13"], "odd_gs_min_over_max": 0.0, "odd_gs_sign_changes": 0, "sec": 52.4}
       141.70 real       115.41 user         2.36 sys
-            95617024  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -23,4 +23,4 @@
               331896  involuntary context switches
            463625227  instructions retired
            187684878  cycles elapsed
-            28115424  peak memory footprint
+

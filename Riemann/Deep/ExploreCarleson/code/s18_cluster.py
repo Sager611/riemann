@@ -1,8 +1,9 @@
-# explore42 s18: is the zero form controlled by separation (Carleson/Shapiro-Shields lower Riesz bound) or by cluster multiplicity (box constant)?
-# Main-term Burnol Gram (explore38), c = (rho-1)/rho^2. B/|c~|^2 vs lmin for (a) two coalescing zeros, (b) first 400 zero pairs with inserted near-duplicates.
+# analysis s18: is the zero form controlled by separation (Carleson/Shapiro-Shields lower Riesz bound) or by cluster multiplicity (box constant)?
+# Main-term Burnol Gram (analysis), c = (rho-1)/rho^2. B/|c~|^2 vs lmin for (a) two coalescing zeros, (b) first 400 zero pairs with inserted near-duplicates.
+import os as _paths_os
 import math
 import numpy as np
-zc = np.load('/Users/adriansager/playground/riemann/.scratch/explore42/zeros_cache.npz'); g = zc['g']
+zc = np.load((_paths_os.environ.get('RIEMANN_PATH_5AA673F7D2', 'input-5aa673f7d2.npz'))); g = zc['g']
 rng = np.random.default_rng(3)
 def theta(t): return t / 2 * np.log(t / (2 * np.pi)) - t / 2 - np.pi / 8 + 1 / (48 * t) + 7 / (5760 * t ** 3)
 def dtheta(t): return 0.5 * np.log(t / (2 * np.pi)) - 1 / (48 * t ** 2) - 7 / (1920 * t ** 4)

@@ -1,4 +1,4 @@
-# BARRIER2.md — the local barrier for REVERSAL-CLOSED Lemma-M families (the class M1 actually uses) (agent cap2, 3 Dec 2026)
+# BARRIER2.md — the local barrier for REVERSAL-CLOSED Lemma-M families (the class M1 actually uses) (agent a research track, 3 Dec 2026)
 
 Labels: PROVED / CERTIFIED / NUMERICAL.  Why this file: the fresh review of HOPF.md (review_hopf_1.md, PASS WITH FIXES) found that
 ub's M1 orients each captured chord ("after possibly swapping x, y") and then applies Lemma M to the oriented chords, i.e. it uses

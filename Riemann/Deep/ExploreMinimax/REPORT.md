@@ -1,8 +1,8 @@
 BARRIER: by Le Cam's two-point method, no positive-margin argument from primes ≤ X rules out a near-line off-line zero pair at height t once log X < ½log(t/2π) (X below the Riemann–Siegel length √(t/2π)): moving ≤ 100 neighbouring zeros by < 1 spacing hides the pair from every Weil window c ≤ X to relative operator norm ~10⁻⁶ when log X ≤ 0.6·½log(t/2π) (→ 0 with more neighbours), never when log X ≥ ½log(t/2π) (heights 10³–10¹¹); the exact global version ζ(s)(1 + b p^{−s} + p^{1−2s}) shares every datum below p with ζ, is an Euler product with ζ's gamma factor (conductor p²) and has zeros on Re s = 0.9026 for p = b = 7; the law depends on the zero density only, so it is DH-blind and carries no RH information (node N1/N7)
 
-# ExploreMinimax — minimax lower bounds (Le Cam, Assouad, Fano) → N1, N7 (explore36, 12 Nov 2026)
+# ExploreMinimax — minimax lower bounds (Le Cam, Assouad, Fano) → N1, N7 (analysis, 12 Nov 2026)
 
-Brief: [.scratch/orca/explore36-brief.md](../../../.scratch/orca/explore36-brief.md). Proofs and conventions: [DERIVATION.md](DERIVATION.md) (D1–D6).
+Brief: [[local file]]([local file]). Proofs and conventions: [DERIVATION.md](DERIVATION.md) (D1–D6).
 
 ## 1. Transfer
 - Tool: Le Cam's two-point method in its noise-free form. If two hypotheses give data within η, every procedure whose
@@ -23,7 +23,7 @@ Brief: [.scratch/orca/explore36-brief.md](../../../.scratch/orca/explore36-brief
   - Every Z₁ keeps the symmetry and Re s ≤ ½ + δ < B₂ (δ ≤ 0.37). With moves ≤ 0.45 spacing it keeps the order of the
     ordinates and N(t) up to ±1 at the pair.
 - Heuristic (D4, Landau density; a conjecture, not a theorem): local compensation works approximately for L < L* = πD =
-  ½log(t/2π), i.e. X < X* = √(t/2π), the Riemann–Siegel main-sum length. explore30's off-line lattices are the exact
+  ½log(t/2π), i.e. X < X* = √(t/2π), the Riemann–Siegel main-sum length. analysis's off-line lattices are the exact
   lattice case.
 
 ## 2. Statements and tests
@@ -105,13 +105,13 @@ S1 is its local analogue: at height t, ζ has analytic conductor t/2π, and the 
 ## 3. Against the node lines (iii)
 - N1 (window records c ≤ 47 for all f, 71 even). Window c has the data of primes ≤ c. Against S1-type alternatives:
   - A near-line pair (δ ≲ 1.5/log c) is hidden above height ≈ 2πc², i.e. 13,900 at c = 47.
-  - Weil positivity sees isolated moved pairs (δ = 0.3) only below ≈ 13.9c, i.e. 640 at c = 47 (explore19's
+  - Weil positivity sees isolated moved pairs (δ = 0.3) only below ≈ 13.9c, i.e. 640 at c = 47 (analysis's
     c* ≈ 0.072m + 0.73).
   - So positivity uses about 1/20 of the height range in which its own data still fix the zeros against local
     compensation. No record moves. Positivity is not a Le Cam test: its margins (2⁻⁸⁰³ at c = 47) are far below the
-    η of S1, so S1 does not bound positivity's reach; explore19's law does.
+    η of S1, so S1 does not bound positivity's reach; analysis's law does.
 - N7 (RH verified to 3·10¹², Platt–Trudgian): the Riemann–Siegel main sum at T has n ≤ √(T/2π) = 6.9·10⁵ = X*(T).
-  Verification by Riemann–Siegel already works at the information floor. explore30's off-line lattice (step 0.467 at
+  Verification by Riemann–Siegel already works at the information floor. analysis's off-line lattice (step 0.467 at
   3·10¹², invisible for X < 6.9·10⁵) is the lattice case of S1.
 - No new bound on any node quantity.
 
@@ -148,13 +148,13 @@ at n ≥ p, by construction.
 - web_search (arXiv) was throttled (HTTP 429, retried once).
 - S4 is folklore in type: ζ times a Dirichlet polynomial with a functional equation, excluded by the Selberg-class axiom
   θ < ½.
-- explore30 has the lattice case; explore19 has the positivity reach.
+- analysis has the lattice case; analysis has the positivity reach.
 - New here: the Le Cam distance as a Weil-window operator norm, the √(t/2π) threshold with ζ's actual zeros at
   10³–10¹¹, the δ·log X ≲ 1.5 zone, the block (Assouad) test, the DH comparison and the 20× gap to positivity.
 - No discovery claimed: a barrier on information, with no node quantity moved.
 
 ## Suggested NOGO line
-- explore36 (Orca, exploration: minimax lower bounds — Le Cam two-point, Assouad hypercubes, Fano → N1, N7) BARRIER: primes ≤ X fix the zeros only through G(y) = Σ_ρ e^{iγ_ρ y} on |y| < log X (Weil windows c ≤ X); merging a zero pair at height t off the line (δ ≤ 0.2) and moving ≤ 100 neighbours by < 1 spacing changes every such window by ~10⁻⁶ of the bare pair's effect at log X ≤ 0.6·½log(t/2π) (falling like M^{−1.5}), never below 0.12 at log X ≥ ½log(t/2π) (t = 10³ … 10¹¹), so no positive-margin argument from primes ≤ X excludes near-line off-line zeros above 2πX², the Riemann–Siegel length (bounded moves also need δ log X ≲ 1.5; 20 % of a block hides at 0.5·L*); exact global pair ζ(s)(1 + bp^{−s} + p^{1−2s}): Euler product, ζ's gamma factor, conductor p², identical data below p, zeros at Re s = 0.9026 (p = b = 7); Weil positivity reaches only ≈ 13.9c (explore19) against 2πc² here; density-only, Davenport–Heilbronn obeys it with conductor 5: no RH information [ExploreMinimax](Riemann/Deep/ExploreMinimax/REPORT.md)
+- analysis BARRIER: primes ≤ X fix the zeros only through G(y) = Σ_ρ e^{iγ_ρ y} on |y| < log X (Weil windows c ≤ X); merging a zero pair at height t off the line (δ ≤ 0.2) and moving ≤ 100 neighbours by < 1 spacing changes every such window by ~10⁻⁶ of the bare pair's effect at log X ≤ 0.6·½log(t/2π) (falling like M^{−1.5}), never below 0.12 at log X ≥ ½log(t/2π) (t = 10³ … 10¹¹), so no positive-margin argument from primes ≤ X excludes near-line off-line zeros above 2πX², the Riemann–Siegel length (bounded moves also need δ log X ≲ 1.5; 20 % of a block hides at 0.5·L*); exact global pair ζ(s)(1 + bp^{−s} + p^{1−2s}): Euler product, ζ's gamma factor, conductor p², identical data below p, zeros at Re s = 0.9026 (p = b = 7); Weil positivity reaches only ≈ 13.9c (analysis) against 2πc² here; density-only, Davenport–Heilbronn obeys it with conductor 5: no RH information [ExploreMinimax](Riemann/Deep/ExploreMinimax/REPORT.md)
 
 RH relevance: N1 (window records see about 1/20 of the height their data could cover); N7 (zero verification needs prime data up to √(t/2π), where Riemann–Siegel already sits); no RH information.
 
@@ -166,16 +166,16 @@ average" wrong, now worst case ≥ K/2 and Hamming error ≥ K/2. All fixed in D
 ## Files and runs
 | file | what | run (single-threaded, perl alarm) |
 |---|---|---|
-| lecam1.py | one pair: compensation (Levenberg–Marquardt, HS norm), operator norms; args set δ M-list fracs op [offset] | 8–259 s, 36–186 MB (M = 800) |
-| lecam_stats.py | percentiles over pairs; args set npairs M fracs δ cap | 54–157 s, ≤ 44 MB |
-| lecam_multi.py | blocks of K pairs (Assouad); args set B K-list fracs | 28 s, 39 MB |
-| lecam_dh.py | DH off-line pairs vs on-line alternatives, ζ moved pairs at the same heights | 62 s, 46 MB |
-| fpb_check.py | S4: zeros of A, zero side = prime side, two-bump sign | 4 s, 127 MB |
+| lecam1.py | one pair: compensation (Levenberg–Marquardt, HS norm), operator norms; args set δ M-list fracs op [offset] | 8–259 s, 36– (M = 800) |
+| lecam_stats.py | percentiles over pairs; args set npairs M fracs δ cap | 54–157 s, ≤ [measurement omitted] |
+| lecam_multi.py | blocks of K pairs (Assouad); args set B K-list fracs | 28 s,  |
+| lecam_dh.py | DH off-line pairs vs on-line alternatives, ζ moved pairs at the same heights | 62 s,  |
+| fpb_check.py | S4: zeros of A, zero side = prime side, two-bump sign | 4 s,  |
 | logs/*.txt | outputs quoted above | – |
 
 Run: `uv run --no-project --with numpy python3 lecam1.py z1e8 rel 100,200 0.6,0.8,1.0 op` from this directory. Inputs are
 read from ../ExploreHelio/results and ../ExploreDPP/logs.
 
 Process note: the first fpb_check.py run recomputed a 4001-node Gauss–Legendre rule per call. It ran 600 s to its alarm,
-peaked at 287 MB (below the 300 MB cap) and printed nothing. It was fixed with precomputed nodes (4 s, 127 MB). Every
-other script self-aborts above 280 MB.
+peaked at [measurement omitted] (below the  cap) and printed nothing. It was fixed with precomputed nodes (4 s, ). Every
+other script self-aborts above .

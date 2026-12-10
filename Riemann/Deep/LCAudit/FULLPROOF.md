@@ -49,7 +49,7 @@ E3. Littlewood (DERIVATION §8.2): f = L(s,χ)ψ⁺(s) = Σχ(m)b_m m^{−s}, b_
  2π∫_{σ⁺}^{2}ν(σ)dσ ≤ ∫log|f(σ⁺+it)| − ∫log|f(2+it)| + O(log T) ⇒ Σ_{T<γ≤2T, β>σ⁺}(β − σ⁺) ≤ (T/4π)log c_+ + o(T) ✓ (zeros of ψ⁺ only add to the left side).
  β − σ⁺ = (2π/log T)(y − ρ), y = (β − ½)log T/2π ⇒ Σ(y − ρ)^+ ≤ (B(ρ) + o(1))(T/2π)log T, B(ρ) = (1/4π)log c*(2πρ) (θ → 4/7) ✓.
 E4. Unsmoothing (Wu l.425–428 "as in BCHB §3"): ∫_T^{2T}g(w)dw = ∫|f|²Φ, Φ = Gaussian-smoothed 1_{[T,2T]}, Φ = 1 − O(e^{−log²T}) on [T + Δlog T, 2T − Δlog T]; the two edge pieces (length T^{1−η}log T) are o(T) by Prop. 3.1 at a slightly smaller/larger T (y = T^θ = T_1^{θ′}, θ′ < 4/7). For an upper bound |f|² ≥ 0 suffices ✓.
-E5. Certificate rerun (copy in .scratch/lcaudit/run, memcap): output identical to IsoZero/logs/cert8.log (logs/cert8_rerun.log): c = 10⁻⁴: p ≥ 0.672491254, 2p − 1 ≥ 0.344982508.
+E5. Certificate rerun (copy in [local file], resource wrapper): output identical to IsoZero/logs/cert8.log (logs/cert8_rerun.log): c = 10⁻⁴: p ≥ 0.672491254, 2p − 1 ≥ 0.344982508.
 E6. Independent recomputation (indep_p.py, logs/indep_p.log; K by 400-node Gauss–Legendre and 40-digit tanh-sinh quadrature instead of closed forms; sup's by 1e−5 grids + golden section):
  C(f_0) = 1.32749929632059 (quadrature = closed form); c = 10⁻⁴: λ = 1.22382e−7 (β_T = −0.667 < 0, so λ_C = 2(1 − K(2c))), ρ_max = 1.2236206, ρ = 1.2036, α_ρ = 0.6702740537 at y* = 1.38857, B = 1.403822e−5:
  p = 0.672491254144, 2p − 1 = 0.344982508288 ✓ (cert: ≥ 0.672491254, ≥ 0.344982508). c = 10⁻³: 2p − 1 = 0.344974576351 ✓. ρ scan: ρ = 1.210 gives 0.672491327 (cert's ρ valid, not optimal; gain 7e−8).

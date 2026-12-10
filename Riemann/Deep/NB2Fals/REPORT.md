@@ -27,7 +27,7 @@ BARRIER HOLDS: with the zeros' almost-periodic terms regressed out (random-ampli
    - |C₂| ≈ 0.019 (the C₃-only value): N ≈ 8·10⁴ (fitted shape) to 5·10⁵ (shape B);
    - |C₂| ≈ 0.007 (the C₄-model value): N ≈ 1·10⁶ to 1·10⁷;
    - |C₂| ≈ 0.004 (the trend-free Q value): N ≈ 6·10⁶ to 5·10⁷.
-   A dense double Gram at N = 10⁵ takes 80 GB, so this is out of reach of the present method under the 300 MB cap.
+   A dense double Gram at N = 10⁵ takes , so this is out of reach of the present method under the  cap.
 7. **No identity replaces the data.**
    - The problem is one-sided: S_N = max_x [2x·Lr − xᵀG_N x], so constructions bound C₂^opt from above, while lower bounds need dual (Burnol-type) certificates, known only at first order.
    - Proving C₂ < 0 therefore needs an N-dependent construction with mean end gain κ_c > (J − Σ_K) + D₀ ≥ 0.0253 (the head part is rigorous for K ≤ 5500 and D₀ = −0.0131 is from nb2nd; the optimum has κ ≈ 0.030 at N ≤ 5500, extrapolating to 0.040–0.044).
@@ -36,7 +36,7 @@ BARRIER HOLDS: with the zeros' almost-periodic terms regressed out (random-ampli
 ## Data (f0_perN.py dense N ≤ 4000; f0p_packed.py packed N ≤ 5500)
 - One script merges NB2nd t0 (Gram), t2 (d_N², R), t5 (ℓ, Σ) and t8 (κ), with the same formulas; per N one matrix-vector product with the leading block of the in-place Cholesky factor (U_N leading block of U): S_N = L²‖U_N c_N − U_N^{−T}b_N‖², I_N = 1 − 2c_N·b + ‖U_N c_N‖², C₂(N) = L²d_N² − CL, κ(N) = S_N − Σ_N, identity C₂ = (J − Σ_N) + R − κ to 6e−13.
 - Checks: N ≤ 640 identical to NB2nd t8 (κ means 0.0275/0.0311/0.0273); d_N² at 640, 695, 1280 = NBRate certified to 5e−15; C₂(N) on [800,1280]: mean −0.00617, sd 0.00088 (NBRate certified −0.0062, 0.0009); packed = dense to 1e−15 (N = 640…4000).
-- Size: N = 4000 dense 65 s, peak 204 MB; N = 5500 packed 158 s, peak 227 MB (N = 6000 would need ≈ 280 MB: stopped at 5500). λ_min(G_5500) = 5.5e−8, cond 1.1e8 (≤ for all N ≤ 5500 by interlacing): double precision suffices.
+- Size: N = 4000 dense 65 s, peak [measurement omitted]; N = 5500 packed 158 s, peak [measurement omitted] (N = 6000 would need ≈ : stopped at 5500). λ_min(G_5500) = 5.5e−8, cond 1.1e8 (≤ for all N ≤ 5500 by interlacing): double precision suffices.
 - Per-N values: data/perN_640.csv (required table), data/perN_5500.csv.gz (N ≤ 5500): C₂, κ, J − Σ_N, R, d_N².
 - Shape of the data: smooth in u = log N (step |ΔC₂| rms 3e−4 at N ≈ 300, 2e−5 at N ≈ 3500): all uncertainty is low-frequency. Periodogram of C₂ (Hann, [100,4000], resolution 2π/T = 1.70): peaks at 2.6 (amp. 0.0038), 11.1, 16.4; κ: 14.0 (0.014, γ₁), 20.8, 25.1.
 - Head: Σ_N non-decreasing ⇒ J − Σ_∞ ≤ J − Σ_5500 = 0.03839 (rigorous up to double rounding).
@@ -111,24 +111,24 @@ A statistics reviewer was given the regression model and the error bars inline (
   - "every model gives C₂ < 0" became "every full-window estimate is negative", since the refuted shape A gave +0.0098 ± 0.006 on [640,4000] (13).
 
 ## Proposed NOGO line (replaces nb2nd's)
-"nb2nd + nb2fals (Orca, N5 rate): C₂ = (J − Σ_∞) + D₀ − κ̄ (finite-N identity). Per-N data, N ≤ 5500, with the zero terms regressed out: free amplitudes are numerically singular beyond K ≈ 5 zeros, while random amplitudes are stable from K = 50 to 100. They give C₂ < 0, at ≥ 3σ only if the 1/L expansion stops at C₃/L (−0.019 ± 0.0035); with C₄/L², −0.007 ± 0.024. The sign needs N ≈ 10⁵–10⁷ or the 1/L expansion of κ(N) [NB2Fals](Riemann/Deep/NB2Fals/REPORT.md)"
+"nb2nd + nb2fals: C₂ = (J − Σ_∞) + D₀ − κ̄ (finite-N identity). Per-N data, N ≤ 5500, with the zero terms regressed out: free amplitudes are numerically singular beyond K ≈ 5 zeros, while random amplitudes are stable from K = 50 to 100. They give C₂ < 0, at ≥ 3σ only if the 1/L expansion stops at C₃/L (−0.019 ± 0.0035); with C₄/L², −0.007 ± 0.024. The sign needs N ≈ 10⁵–10⁷ or the 1/L expansion of κ(N) [NB2Fals](Riemann/Deep/NB2Fals/REPORT.md)"
 
 ## Files
-Riemann/Deep/NB2Fals/. Run with uv run --no-project --with numpy --with scipy [--with mpmath], single-threaded, under .scratch/memcap.sh 290. Intermediates go to .scratch/nb2fals/ (perN{N}.npz, zeros100.npz).
+Riemann/Deep/NB2Fals/. Run with uv run --no-project --with numpy --with scipy [--with mpmath], single-threaded, under [local file] 290. Intermediates go to [local file] (perN{N}.npz, zeros100.npz).
 | script | does | peak |
 |---|---|---|
-| code/f0_perN.py | dense Gram for N ≤ 4000 → per-N C₂, κ, J − Σ_N, R, d², cond | 204 MB (N = 4000; maxrss 219 MB) |
-| code/f0p_packed.py | the same with packed storage, N ≤ 5500 | 227 MB (maxrss 243 MB) |
-| code/e0_look.py | first look: step noise, periodograms, zeros ≤ 100 | 25 MB |
-| code/f1_fits.py | free-amplitude OLS fits, K = 0…50, block bootstrap, leakage | 173 MB |
-| code/f2_gp.py | random-amplitude GLS: main fits, windows, out-of-sample, projection | 115 MB |
-| code/f3_robust.py | fitted shape, K = 100, 1/L-modulated lines, ML trend tests, C₄/L², β profile | 135 MB |
-| code/f5_head.py | Σ_K extrapolations; the one-sided Q route | 26 MB |
+| code/f0_perN.py | dense Gram for N ≤ 4000 → per-N C₂, κ, J − Σ_N, R, d², cond |  (N = 4000; maxrss ) |
+| code/f0p_packed.py | the same with packed storage, N ≤ 5500 |  (maxrss ) |
+| code/e0_look.py | first look: step noise, periodograms, zeros ≤ 100 |  |
+| code/f1_fits.py | free-amplitude OLS fits, K = 0…50, block bootstrap, leakage |  |
+| code/f2_gp.py | random-amplitude GLS: main fits, windows, out-of-sample, projection |  |
+| code/f3_robust.py | fitted shape, K = 100, 1/L-modulated lines, ML trend tests, C₄/L², β profile |  |
+| code/f5_head.py | Σ_K extrapolations; the one-sided Q route |  |
 | code/f6_proj.py | data-free s.e. projections, C₃ and C₃ + C₄ | not sampled (< 3 s) |
 | code/f7_ols_oos.py | out-of-sample tests of the identifiable OLS fits | not sampled (< 3 s) |
 | code/f4_export.py | writes the CSV files in data/ | not sampled (< 3 s) |
 - logs/: the outputs of each script (the _5500 suffix marks the N ≤ 5500 runs).
-- logs/f2_checks_A.log holds the shape-A half of a run whose shape-B half the watchdog killed at 355 MB: freed blocks of the 0.01-step projection were not returned by macOS malloc. The rerun used step 0.02 (f2_checks_B*.log, peak 111 MB).
+- logs/f2_checks_A.log holds the shape-A half of a run whose shape-B half the review killed at [measurement omitted]: freed blocks of the 0.01-step projection were not returned by  malloc. The rerun used step 0.02 (f2_checks_B*.log, peak [measurement omitted]).
 - data/perN_640.csv, data/perN_5500.csv.gz: the per-N table.
 
 ## Caveats

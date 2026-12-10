@@ -2,7 +2,7 @@ RECORD: Lambda <= 0.1383621 (was 0.13963), given the Lean-checked half-plane and
 
 # Re-optimised Hakimoglu-Brown barrier with the half-plane Re s > 0.87338196661320752 (node N2, 2026-11-05)
 
-**Result.** Λ ≤ 1383621/10⁷ = 0.1383621 (< 0.13837). Rows: `table_theta.csv`. Check: `verify.py` (exact rationals plus Arb), all checks pass in 124 s with 37 MB peak memory on one core.
+**Result.** Λ ≤ 1383621/10⁷ = 0.1383621 (< 0.13837). Rows: `table_theta.csv`. Check: `verify.py` (exact rationals plus Arb), all checks pass in 124 s with  peak memory on one core.
 **Side result (needs only 7/8, our sorry-free QRH port):** Λ ≤ 695163/(5·10⁶) = 0.1390326 (`table_78.csv`, all pass). HB's own 24-row table left 0.0006 unused.
 **Premises.**
 1. ζ(s) ≠ 0 for Re s > θ = 5458637291332547/6250000000000000. This is Bebel's Lean-kernel-checked statement, tracker submission `2026-10-31-positive-gap-contact-return`, statement checked in R310. Its axiom list was not checked. The table needs only θ ≤ 0.873381966624.
@@ -70,7 +70,7 @@ Gain decomposition (all with HB's analytic constants):
   - 2611.06245 (Planat–Raymond, 4 Nov 2026: unconditional Λ < 0.156821, unrefereed). This is new for TREE N2, which lists 0.2 as the unconditional record.
 - **Other sources.** math.CV 2026-11: none. arXiv search: none. Zenodo API (161 hits; newest checked): no Λ claim below 0.13963.
 - **QuasiRiemannTracker.** It has no Λ entries. Two later half-planes exist: 0.87338196661320751993 (Watson–Bebel, 31 Oct) and "the closest declarable fraction above (777−√1081)/852" (Bebel, 1 Nov). Both move θ by less than 10⁻¹⁹, and the table already covers them.
-- **Verdict.** No published Λ below 0.13963 was found, so 0.1383621 would be the record. The reviewer verdict is in §5; the orchestrator's own novelty pass is still needed.
+- **Verdict.** No published Λ below 0.13963 was found, so 0.1383621 would be the record. The reviewer verdict is in §5; the review's own novelty pass is still needed.
 
 ## 5. Status and caveats
 - This is a new table for HB's theorem; the analysis is unchanged. Our three new parts are the time grid, the per-row optimisation, and the half-plane input.

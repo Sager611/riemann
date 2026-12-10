@@ -1,4 +1,4 @@
-# wmat.py (explore19): Weil-type form on the window [-L/2, L/2], L = ln c, in CCM's Fourier basis (= Woodward-Lawson basis),
+# wmat.py (analysis): Weil-type form on the window [-L/2, L/2], L = ln c, in CCM's Fourier basis (= Woodward-Lawson basis),
 # generalised from Riemann/Deep/WeilSimple/weil_matrix.py (closed forms, DERIVATION.md sec. 2 there) to gamma factor
 # (q/pi)^{s/2} Gamma((s + a)/2): archimedean symbol log(q/pi) + Re psi(z0 + it/2), z0 = 1/4 + a/2, kernel exponents b_k = 2k + 2 z0.
 #   form: Q(f) = [pole: 2<f,cosh(x/2)>^2 - 2<f,sinh(x/2)>^2 if pole] + (1/2pi) int symbol |F|^2 dt - 2 sum_{n<c} wt(n) C_f(log n).

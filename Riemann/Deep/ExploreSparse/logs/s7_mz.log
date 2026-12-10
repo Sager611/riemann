@@ -4,9 +4,9 @@ T<=   200: S_z=1.0909e-03 S_I=1.1916e-03 S_z/S_I=0.915 | share of |g|^2 below T:
 T<=   500: S_z=1.1868e-03 S_I=1.4025e-03 S_z/S_I=0.846 | share of |g|^2 below T: 0.949
 T<=  1000: S_z=1.2272e-03 S_I=1.5011e-03 S_z/S_I=0.817 | share of |g|^2 below T: 0.972
 R=9.2631e-04  Plancherel |g|^2 (t<1000.0) = 9.0050e-04  Z = S_z/R = 1.325  MZ-average Z_I = S_I/R = 1.621  t=147s mem (42.009032, 63.619072)
-memcap: peak 44 MB rc=0
+
       155.54 real       132.61 user        85.30 sys
-            63963136  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -22,4 +22,4 @@ memcap: peak 44 MB rc=0
               311491  involuntary context switches
            249379321  instructions retired
            270241052  cycles elapsed
-             2326864  peak memory footprint
+

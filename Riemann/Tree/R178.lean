@@ -12,7 +12,7 @@
   reciprocal sum equals 1/45; agrees to 10⁻¹⁸); Zenodo 23580985 and 23576452 (RH "proofs" by numerology and by
   definition; nothing to refute).
 * RamRepair: the unconditional Ramanujan inequality (N_R = 38,358,837,683) was already posted on 14 Oct 2026 (liqsweep,
-  via OpenAI's 7/8 zero-free half-plane); our second proof, along Padhi's route, is left incomplete.
+  via the cited source's 7/8 zero-free half-plane); our second proof, along Padhi's route, is left incomplete.
 * Orders: logged in DISCOVERIES (a complete answer to the open question of 2610.10095).
 -/
 

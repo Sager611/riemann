@@ -4,12 +4,14 @@
 # (C helper 'dense', 10^6 points per window) at each row's binding cell: tests (L2)  Q_i - s log(x/X) <= (1-theta)A' + theta B',
 # Q_i(t,x) <= Q+(x') + (1-theta) D, max_cell Q+ <= certify's Arb UB, and the termwise amplitude bounds. Falsification only: nothing certified.
 # usage: falsify_dense.py ROW [ROW ...]   (cwd = repo root; writes Riemann/Deep/DBNRecAudit/logs/dense_r<ROW>.json)
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, subprocess, os
 import mpmath as mp
 from fractions import Fraction as Fr
 mp.mp.dps = 34
-DL = '.scratch/dbnrecaudit/dl/Proof_and_Replay__Lambda_Peer_Review__'
-OUT = 'Riemann/Deep/DBNRecAudit/logs/'; TMP = '/tmp/dbnra_keep/'; DENSE = TMP + 'dense'
+DL = (_paths_os.environ.get('RIEMANN_PATH_28CCD03DD2', 'input-28ccd03dd2'))
+OUT = 'Riemann/Deep/DBNRecAudit/logs/'; TMP = (_paths_os.path.join(_paths_tmp(), 'dbnra_keep/')); DENSE = TMP + 'dense'
 plan = {int(r['row']): r for r in json.load(open(DL + 'inputs__workspace__lambda_round14__material__m8_late__M8_LATE_PLAN.json'))['rows']}
 aff = {int(r['row']): r for r in json.load(open(DL + 'verification__referee__ALL_67_ORIGINAL_AFFINE_NATIVE.json'))['rows']}
 K = 4096; X = mp.mpf(6000000185827); PI = mp.pi; Dd = 4*3.141592653589793/0.6931471805599453   # bb anchor spacing (the same double)

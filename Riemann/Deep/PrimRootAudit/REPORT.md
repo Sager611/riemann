@@ -2,9 +2,9 @@ AUDIT PASSED: every step of DERIVATION.md, cert.py, tail.py and sieve.py checks 
 
 # PrimRootAudit — referee report on discovery prime-primitive-root (Riemann/Deep/PrimRootNum), 19 Nov 2026
 
-Agent ppraudit (Orca). Read-only web (one arXiv e-print, 2608.01498, for the Rosser–Schoenfeld ranges); nobody contacted; no Lean;
+Agent ppraudit. Read-only web (one arXiv e-print, 2608.01498, for the Rosser–Schoenfeld ranges); nobody contacted; no Lean;
 PrimRootNum/ and discoveries/ untouched. Chain with D:/C:/T:/EPD: line numbers: FULLPROOF.md. One compute process at a time,
-all under memcap 290 MB (peaks 8–163 MB; one unpruned sweep attempt reached 292 MB and was killed, see Files).
+all under resource wrapper  (peaks 8–; one unpruned sweep attempt reached  and was killed, see Files).
 
 ## Verdict per item (claim of discoveries/prime-primitive-root.md, verbatim order; H = zero-free Re s > B = 0.8733819666132076)
 
@@ -27,7 +27,7 @@ all under memcap 290 MB (peaks 8–163 MB; one unpruned sweep attempt reached 29
   sieve: inclusion-probability identity, h(p_j) = 1/(l_j − 1) ≤ 1/(p_j − 1), σ_m ≤ 0), (2.2), (4.1)–(4.4), Theorems A/B/B′; the tail:
   Buchstab–Selberg weights (T1), Selberg's minimum and Σ|ρ| ≤ c_σξ/G (T2), T3(a)(b)(c), (5.3)–(5.5) re-derived (Abel error terms
   (2Ψ(1) + 4J + K₃)/(2u³) confirmed), R_B(c), the cells and the u ≥ 60 extension, cost K_A/K_B, (5.6) and its extension to L ≥ L₁;
-  Theorem D, Corollary E. Every inequality direction checked. Reviewer subagent on S1/S2/(2.2)/T1: CORRECT (remarks: (2.2) needs T ≥ 0
+  Theorem D, Corollary E. Every inequality direction checked. Reviewer review on S1/S2/(2.2)/T1: CORRECT (remarks: (2.2) needs T ≥ 0
   — certified T > 0 for every weight used; r need not lie in the bump's support, only r ≤ x is used).
 - **Rosser–Schoenfeld 1962 ranges** (used as published, only at x ≥ 286 resp. 41): arXiv 2608.01498 (TeX l.686, 806, 826, 1197–1200)
   quotes RS62: |Σ_{p≤x}1/p − log log x − M| ≤ 1/(2log²x) for x ≥ 286 (Thm 5, Cor. p. 70); Π_{p≤x}(1 − 1/p) ≥ e^{−γ}(1 − 1/(2log²x))/log x
@@ -54,7 +54,7 @@ all under memcap 290 MB (peaks 8–163 MB; one unpruned sweep attempt reached 29
   sieve at 256 bits: C 924,930 / 11,886,728 identical, own least κ = table κ (logs/indep_kappa2.txt). sizes.py: the page's and DERIVATION
   sec. 7's size table reproduced digit for digit (logs/sizes.txt).
 - **D. Falsification.** gstar.py (segmented, vectorized; validated per prime against two brute-force methods for p ≤ 10⁵): all 5,761,454
-  primes 3 ≤ p ≤ 10⁸ in 144 s, 68 MB. Max g* = 223 (p = 73,189,117; new record beyond the page's range), records ≤ 10⁷ identical to the
+  primes 3 ≤ p ≤ 10⁸ in 144 s, . Max g* = 223 (p = 73,189,117; new record beyond the page's range), records ≤ 10⁷ identical to the
   page. Worst log g*/log bound: Theorem A 0.10866 (p = 4,022,911, ω = 4), B′ 0.10832 (p = 5), D 0.05881. Per ω(p − 1) = 1…8 the largest
   g* is 3, 61, 131, 211, 193, 223, 193, 137 — bounds are ≥ 10¹⁹. Tail lower bounds tested against truth: exact G_q(ξ_q) (enumeration of
   squarefree d < ξ, P⁺(d) < q) for all 9,577 primes q ∈ [50, 10⁵] at u = u₁, u₁ + 0.1: max G_lo/G = 0.964 (q = 53); true Part A(u₁) =
@@ -80,13 +80,13 @@ all under memcap 290 MB (peaks 8–163 MB; one unpruned sweep attempt reached 29
 Everything survives as written. Dependents (rg): DISCOVERIES.md l.11 (half-plane consequences line), TREE.md l.15 (N11 record),
 RECORDS.md l.15 and Riemann/Deep/HP141/ (θ₁₄₁ rerun: HP141/PrimRootNum/cert.py is identical, HP141/ExplProg/cert.py changes only B and its
 core check, so this audit of the method carries over; the θ₁₄₁ numbers 26.85/23.69/7.896 rest on HP141's θ₁₄₁ input and were not rerun
-here), Riemann/Tree/R409.lean l.5. COROLLARIES.md, NOGO.md: none (NOGO l.217–218 concern the OpenAI primitive-root preprint).
+here), Riemann/Tree/R409.lean l.5. COROLLARIES.md, NOGO.md: none (NOGO l.217–218 concern the the cited source primitive-root preprint).
 
 ## Files (Riemann/Deep/PrimRootAudit/)
 FULLPROOF.md (chain with line numbers); gstar.py + bf.py (exact g*(p); logs/gstar_1e7.txt, logs/gstar_1e8.txt); indep_kappa.py
 (logs/indep_kappa.txt); zcmp.py (Lemma Z vs EP closed forms); tail_check.py (logs/tail_check.txt); tail_margin.py (logs/tail_margin.txt);
-sweep.py (logs/sweep_rows1-2500.txt, logs/sweep_sample.txt); sizes.py (logs/sizes.txt); targ.py (logs/targ.txt); bprime.py (logs/bprime.txt). Footprints (memcap): gstar 1e8 68 MB, 144 s; indep_kappa 163 MB; tail_check 23 MB; tail_margin 129 MB; sweep
-≤ 20 MB with the cache pruned (one unpruned attempt hit 292 MB from mpmath's per-interval quadrature cache and was killed by memcap; the
+sweep.py (logs/sweep_rows1-2500.txt, logs/sweep_sample.txt); sizes.py (logs/sizes.txt); targ.py (logs/targ.txt); bprime.py (logs/bprime.txt). Footprints (resource wrapper): gstar 1e8 , 144 s; indep_kappa ; tail_check ; tail_margin ; sweep
+≤ [measurement omitted] with the cache pruned (one unpruned attempt hit  from mpmath's per-interval quadrature cache and was killed by resource wrapper; the
 full 10⁴-row sweep was then cut to rows 1–2750 plus a 25-step sample because the machine's load (≈ 27) slowed it 5-fold). Rerun: cd Riemann/Deep/PrimRootAudit && uv run --no-project --with numpy python3 gstar.py 1e8; uv run --no-project
 --with mpmath python3 indep_kappa.py 1 2 10000; uv run --no-project --with mpmath --with numpy --with python-flint python3 tail_check.py.
 

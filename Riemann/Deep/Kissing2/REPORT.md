@@ -136,7 +136,7 @@ A class is a set of minimal lines with abs(cos) ≤ 1/4. Known best: 248 lines. 
   At k = 13 (normalized minimum 5.50) one exceptional coset would need 2.4× the average.
   F₃ cosets (θP ⊂ M) contain ω-triples, so they keep one vector per orbit. Beating 7 783 then needs index ≤ 3⁷.
   In Leech, avoiding subspaces reach only half dimension; if P48p behaves the same, the index is ≥ 3¹².
-  Not computed (the 26.2M-line shell exceeds the 500 MB budget). Lead left open.
+  Not computed (the 26.2M-line shell exceeds the  budget). Lead left open.
 
 ## 7. Near misses
 None above a record. Closest structural miss: tesseract completion. Each completion adds +32 caps at no deletion,

@@ -5,12 +5,14 @@ every point exactly in B(0, sqrt(1/3)) cap_k B(p_k, 1) and in the frame (F: x_j 
 3 <= j < D, x_D <= 1/2); band edges recomputed = all pairs (contacts included) with exact squared distance in [T2, 1];
 fresh CNF with the contact triangle fixed to colours 0, 1, 2 (valid by colour symmetry: the contacts are pairwise at distance 1);
 kissat + DRAT + drat-trim.  Usage: band_check5.py CERT.json [KISSAT DRATTRIM]"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, subprocess
 from fractions import Fraction as Fr
 from math import lcm
 J = json.load(open(sys.argv[1])); T2 = Fr(J['T2']); FRAME = J['frame']; K = int(J['K']); D = int(J['D'])
-KIS = sys.argv[2] if len(sys.argv) > 2 else 'Borsuk/.scratch/tools/kissat/build/kissat'
-DT = sys.argv[3] if len(sys.argv) > 3 else 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = sys.argv[2] if len(sys.argv) > 2 else (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat'))
+DT = sys.argv[3] if len(sys.argv) > 3 else (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 def q3(s):
     a, b = s.split('+'); return Fr(a), Fr(b.replace('*sqrt3', ''))
 PC = [[q3(c) for c in p] for p in J['contacts']]

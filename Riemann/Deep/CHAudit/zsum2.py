@@ -1,7 +1,8 @@
 
+import os as _paths_os
 import numpy as np
 from flint import acb, acb_series, ctx
-S='/Users/adriansager/playground/riemann/.scratch/chaudit/'
+S=(_paths_os.environ.get('RIEMANN_PATH_97F6DB1F5B', 'input-97f6db1f5b') + '/')
 d=np.load(S+'zp.npy'); g0=d[0]; z0=d[1]
 a=np.load(S+'z2a.npy'); b=np.load(S+'z2b.npy')
 g1=np.concatenate([a[0],b[0]]); z1=np.concatenate([a[1],b[1]])

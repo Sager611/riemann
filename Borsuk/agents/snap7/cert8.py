@@ -10,10 +10,12 @@ of diameter >= sqrt(T2), i.e. t(J) >= sqrt(T2)). Certificate: kissat DRAT proof 
 Usage: cert8.py build X.npy r_num/r_den M t_level OUT.json [--core] [--kcore] [--sb]      (t_level: float CEGAR level; T2 = min exact |x-y|^2
           over pairs with exact |x-y|^2 >= t_level^2 - 1e-8)
        cert8.py check OUT.json        (independent recomputation from the stored exact data + DRAT check)"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, os, subprocess, hashlib, time
 from fractions import Fraction as F
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-KISSAT = os.path.join(ROOT, '.scratch/tools/kissat/build/kissat'); DRAT = os.path.join(ROOT, '.scratch/tools/drat-trim/drat-trim')
+KISSAT = os.path.join(ROOT, (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat'))); DRAT = os.path.join(ROOT, (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim')))
 K = 8; DIM = 7; Q = 10 ** 12
 
 def gram(r, M):

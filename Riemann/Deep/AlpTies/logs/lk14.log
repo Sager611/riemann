@@ -9,4 +9,4 @@
 ## divisionPairing_rational_on_rationalPoints 2 hits; 2 on cone
 13 T ./Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/DivisionPairingRationalOnRationalPointsStatement.lean:15 GlobalTheory.T.divisionPairing_rational_on_rationalPoints'
 14 T ./Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/DivisionPairingRationalOnRationalPoints.lean:24 GlobalTheory.Mem.R3.divisionPairing_rational_on_rationalPoints
-memcap: peak 21 MB rc=0
+

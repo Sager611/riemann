@@ -20,7 +20,7 @@ first example: N = 39 D = 13
   l = 29 split in Q(sqrt 13): a_l = 0  chi(l) = e(2 pi i * 1/2 )
   l = 43 split in Q(sqrt 13): a_l = 2  chi(l) = e(2 pi i * 0 )
        11.43 real         2.83 user         1.29 sys
-            64045056  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -36,5 +36,5 @@ first example: N = 39 D = 13
                53365  involuntary context switches
            509423137  instructions retired
            269770904  cycles elapsed
-            15352312  peak memory footprint
-memcap: peak 14 MB rc=0
+
+

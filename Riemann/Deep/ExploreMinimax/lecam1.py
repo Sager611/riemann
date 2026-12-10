@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""explore36 / lecam1: Le Cam two-point indistinguishability of an off-line pair under prime data up to X = e^L.
+"""analysis / lecam1: Le Cam two-point indistinguishability of an off-line pair under prime data up to X = e^L.
 
 Data D_L (primes <= e^L, explicit formula) <=> zero-side Toeplitz symbol G(y) = sum_rho e^{i gamma_rho y} on [-L, L]
 (Weil window a = L/2: Q(f) = int int G(x - x') f(x) conj f(x') dx dx', f in L^2(-a, a)).
@@ -10,6 +10,7 @@ Le Cam distance (window a): eta = ||T_h|| (operator norm on L^2(-a, a)); proxy f
   ||T_h||_HS^2 = int_{-L}^{L} |h(y)|^2 (L - |y|) dy.
 Prediction: eta_min(M) -> 0 iff L < L*(t) = (1/2) log(t / 2 pi)  (X < sqrt(t / 2 pi)).
 """
+from pathlib import Path as _paths_Path
 import json, sys, resource, math
 import numpy as np
 
@@ -25,7 +26,7 @@ def guard():
         print(f"ABORT: RSS {m:.0f} MB > {CAP_MB}", flush=True)
         sys.exit(3)
 
-ROOT = '/Users/adriansager/playground/riemann/Riemann/Deep'
+ROOT = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep')
 
 def load_gram(path):
     """gram_win -zeros output: 'ZG n=.. tc=..' then 'ZZ n=.. offsets' -> absolute ordinates."""

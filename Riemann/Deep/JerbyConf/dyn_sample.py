@@ -1,4 +1,6 @@
 # summary of gram_win -dyn on 200 isolated bad points of Jerby's Zenodo table (data as in jerby_data.py); run from JerbyConf/
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import re, collections, csv
 rows = [l for l in open('logs/dyn_gbg_sample.log') if l.startswith('DYNSUM')]
 conf = sum(1 for l in rows if 'confined_along_diagonal=yes' in l)
@@ -8,7 +10,7 @@ print(collections.Counter(re.search(r'count_range=\[(-?\d+),(-?\d+)\]', l).group
 bad = [int(re.search(r'n=(\d+)', l).group(1)) for l in rows if 'confined_along_diagonal=no' in l]
 collided = set(int(re.search(r'n=(\d+)', l).group(1)) for l in coll)
 mu = {}
-with open('/tmp/jc_zen/Zonedo/250000-GramPoints_Dataset/GramPoints_CORE_1_250000.csv') as f:
+with open((_paths_os.path.join(_paths_tmp(), 'jc_zen/Zonedo/250000-GramPoints_Dataset/GramPoints_CORE_1_250000.csv'))) as f:
     r = csv.reader(f); next(r)
     want = set(int(re.search(r'n=(\d+)', l).group(1)) for l in rows)
     for row in r:

@@ -1,9 +1,9 @@
-  rss after V 93 MB
-  rss after G 203 MB
-  rss after chol 219 MB
-  rss after solves 219 MB
-  rss after perN 219 MB
-NMAX=4000: G11=1.260661401507813 G12=0.772209255990873 G23=0.441103509279402; times V 43.4s G 2.0s chol 1.0s perN 14.5s; maxrss 219 MB
+  rss after V
+  rss after G
+  rss after chol
+  rss after solves
+  rss after perN
+NMAX=4000: G11=1.260661401507813 G12=0.772209255990873 G23=0.441103509279402; times V 43.4s G 2.0s chol 1.0s perN 14.5s; maxrss
   lambda_min(G_NMAX) ~ 1.0031e-07, lambda_max ~ 5.9475, cond ~ 5.929e+07; dpocon 1-norm rcond 9.503e-10; identity check |C2-(J-Sig+R-kappa)| max 2.81e-13
   d2[640] = 0.0070170593529379  C2 = -0.005498  Sigma = 3.523012
   d2[695] = 0.0067526049812376  C2 = -0.013107  Sigma = 3.523199
@@ -15,4 +15,4 @@ NMAX=4000: G11=1.260661401507813 G12=0.772209255990873 G23=0.441103509279402; ti
   N in [450,640]: C2 -0.00172 sd 0.00254 | kappa 0.0273 sd 0.0153 | J-Sig 0.0398 | R -0.0142 sd 0.0132
   N in [800,1280]: C2 -0.00617 sd 0.00088 | kappa 0.0306 sd 0.0075 | J-Sig 0.0393 | R -0.0149 sd 0.0078
   N in [1280,2560]: C2 +0.00014 sd 0.00258 | kappa 0.0269 sd 0.0072 | J-Sig 0.0390 | R -0.0120 sd 0.0067
-memcap peak 204 MB rc=0 (watchdog stderr, recorded before cleanup)
+resource wrapper peak [measurement omitted] rc=0 (review stderr, recorded before cleanup)

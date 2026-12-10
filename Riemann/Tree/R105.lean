@@ -10,6 +10,6 @@
 | ζ(σ+it) ≪ t^ε for σ > (1+θ)/2 = 15/16 | Titchmarsh §5.1 / 14.2 | high |
 
 With θ = 7/8 these are the first unconditional power savings (x^{7/8+ε}) in the prime number theorem and for M(x),
-assuming the OpenAI theorem. Formal target after the port: ψ(x) = x + O(x^{7/8+ε}) (reuse perron33, convexity_holds).
+assuming the the cited source theorem. Formal target after the port: ψ(x) = x + O(x^{7/8+ε}) (reuse perron33, convexity_holds).
 Also: arXiv 2609.29898 (Kazin–Kadyrov) disproves "Yang's conjecture" on a tempered ξ, not RH — no audit needed.
 -/

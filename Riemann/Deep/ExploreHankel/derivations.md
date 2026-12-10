@@ -1,4 +1,4 @@
-# explore13 derivations (Wiener-Hopf / Hankel / Nehari-AAK / H-infinity -> RH tree)
+# analysis derivations (Wiener-Hopf / Hankel / Nehari-AAK / H-infinity -> RH tree)
 
 Notation. s = 1/2 + i tau on the critical line; P = Cauchy(0, 1/2) probability measure, dP = dtau / (2 pi |s|^2).
 H^2_+ / H^2_- = Hardy spaces of Re s > 1/2 / Re s < 1/2 = Mellin images of L^2(0,1) / L^2(1,inf).
@@ -69,7 +69,7 @@ so no Toeplitz/Wiener-Hopf Fredholm theory and no half-plane index.  sigma = 1/2
 ## 7. Weil positivity (N1) as a truncated Wiener-Hopf operator
 Q(f) = W(f * f~) = sum_gamma |f^(gamma)|^2 under RH: the convolution operator on L^2(0, L) whose symbol is the pure point measure
 sum_gamma delta_gamma.  No spectral (Wiener-Hopf) factorization exists for a singular symbol (Szegő-Kolmogorov-Krein need
-int log w' /(1 + tau^2) > -inf); window positivity is Krein's extension problem (explore8) or a frame bound (R368).
+int log w' /(1 + tau^2) > -inf); window positivity is Krein's extension problem (analysis) or a frame bound (R368).
 Several L-functions: Weil forms decouple over characters, the matrix symbol is diagonal, partial indices are the scalar ones.
 
 ## 8. Control dictionary (H-infinity / H2)

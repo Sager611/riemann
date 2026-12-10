@@ -8,7 +8,7 @@
   counterexample for n ≤ 9 subcubic or cubic n = 10); zombie-damage conjectures C1–C4 of 2607.16382 (n ≤ 9; bridgeless
   cubic to n = 18); 2610.35274 (every cubic graph bisectable; authors to n = 32; prism C₁₇□K₂ bisects);
   2610.03729 (polyhedral graphs Schurian; authors to n = 16; dodecahedron Schurian).
-* Orca progress: Gale R⁷ certified 69-point counterexample, β₈/D = 0.9433983 > σ₇ = 0.9419651 (agent still pushing);
+* analysis progress: Gale R⁷ certified 69-point counterexample, β₈/D = 0.9433983 > σ₇ = 0.9419651 (agent still pushing);
   Fasi–Higham diagonal certified positive for all n and odd m ≤ 201 (Arb).
 -/
 

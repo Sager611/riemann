@@ -4,7 +4,7 @@
 * Node: N1 Weil/Connes positivity (ninth round; R420 before). Round type: falsify new claims.
 * [falsify] Veltri, Zenodo 24124207 (11 Nov 2026), §7: A(g) = (1/π)∫|ĝ|²θ′ dr + 2ĝ(i/2)ĝ(−i/2) on real odd g supported in
   [−a, a] is ≥ 0 for a ≤ 0.349 (Thm 7.2, elementary), a ≤ 0.360 (his earlier Temple certificate) and has a negative
-  eigenvalue for a > 0.3715. Orchestrator (the scout timed out): odd-Legendre Galerkin (degree ≤ 5, 9, 13, 17) gives
+  eigenvalue for a > 0.3715. review (the review timed out): odd-Legendre Galerkin (degree ≤ 5, 9, 13, 17) gives
   thresholds a* = 0.37183, 0.37166, 0.37163, 0.37162 (upper bounds, converging) and λ_min = 0.0659, 0.0334, 0.00033 at
   a = 0.349, 0.360, 0.3715 (sine basis converges more slowly to the same value): HOLDS (barrier added to the N1 line).
 * [falsify] Mori, Zenodo 24116425 v4 (λ_min ≤ 1.362·10⁹ μ²³ e^{−4πμ}, μ = λ² ≥ 5) against Chekmachev, Zenodo 23848597
@@ -14,12 +14,12 @@
 * [falsify] Kastoris, Zenodo 22864295 (single version, 21 Sep 2026; author Kastoris alone): Thm 6.2 (eqs. 87–88) gives
   |QW_λ(k_λ, k_λ)|/‖k_λ‖² ≤ Cλ^A δ_4(λ) with C, A, c₀, λ₀ existential ('A is not optimized'), δ_4(λ) = 1 − χ_4(λ) ≍
   λ⁵e^{−4πλ²}; no (log λ)³ form: NOT TESTABLE; R419's 'Connes–Kastoris, ε_λ ≤ C δ_4(λ)(log λ)³' corrected on the N13 line
-  (orchestrator read the PDF lines).
+.
 * [check] state of the art since R420: new Zenodo 24120157 v5 (Wiktorowicz: A401172 predictions; its a = 2.3029 LDL
   certificate is self-declared not fully rigorous), 24126058 (near-zero spectral clusters, no positivity), 24136767
   (disclaims a proof); 2611.12152, 2611.13129, 2610.32704, 2611.02944 and Zenodo 24076153 seen before; HAL nothing newer:
   HOLDS, Chekmachev's 1.925 (2.131 even) stands.
-* Veltri's Li-truncation claim ('the prime side converges to λ_n at rate X^{−1/2} for all n iff RH'): the scout timed
+* Veltri's Li-truncation claim ('the prime side converges to λ_n at rate X^{−1/2} for all n iff RH'): the review timed
   out; an asymptotic equivalence that finite X can only illustrate: not run.
 * Exploration (tool transfers, tested): Wald's SPRT on 'zero on the line' indicators (assumes independence; no bound),
   the epidemic final-size relation 1 − z = e^{−R₀z} (no positive renewal kernel for ζ), the Welch bound for phase vectors

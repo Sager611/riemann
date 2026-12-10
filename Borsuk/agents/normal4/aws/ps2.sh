@@ -1,1 +1,0 @@
-for p in $(pgrep -f "python.*(xadv|xang|saturate|e1_net|cegar_fixed)"); do echo "$p $(tr "\0" " " < /proc/$p/cmdline | cut -c1-90) $(tr "\0" "\n" < /proc/$p/environ | grep -E "^(SEED|TAG)=" | tr "\n" " ")"; done > Borsuk/agents/normal4/aws/ps2.txt 2>&1

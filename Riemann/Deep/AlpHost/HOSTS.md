@@ -1,6 +1,6 @@
 # AlpHost — HOSTS.md: the host statements in standard notation (alphost, 20 Nov 2026)
 
-Archive root src = .scratch/alp/lean/src (READ-ONLY); AA = src/Development/AutomorphicArithmetic; GL3 = src/Formalism/GL3MeanSquares; JCS = GL3/GenusMeanAsymptotics/JacobiCharacterSums. Quotes ≤ 20 lines, file:line.
+Archive root src = [local file] (READ-ONLY); AA = src/Development/AutomorphicArithmetic; GL3 = src/Formalism/GL3MeanSquares; JCS = GL3/GenusMeanAsymptotics/JacobiCharacterSums. Quotes ≤ 20 lines, file:line.
 
 ## 1. PairGood / PairEx / RealBox / ThinH (AA/CharacterBoxes/PairGood.lean:10-41)
 - tw ξ q d i j (a) = ξ(a)·(a/q)^i·(a/d)^j, Jacobi symbols, i, j ∈ {0, 1} (:10-11).
@@ -43,7 +43,7 @@ Consequence (quadratic reciprocity, d ≡ 3 (4), d ≡ −1 (p)): (p/d) = (d/p)(
 - Verdict for ThinH: KNOWN (classical PNT for Dirichlet characters of log-conductor ≤ 2x^{ε/5}log²x at y ≥ e^{x^{ε/3}}, exceptional zeros excluded by hypothesis; c uniform in B because the bounded-conductor real characters are absorbed into x0(B)). Real characters NOT divisible by q or d do not need RealBox: their conductor is ≤ 8B (fundamental discriminants have 2-part ≤ 8).
 
 
-## 6. PairEx: proof tree to the analytic inputs (all on the cone, BFS distance from riemannHypothesis in brackets; .scratch/o66_q.py)
+## 6. PairEx: proof tree to the analytic inputs (all on the cone, BFS distance from riemannHypothesis in brackets; [local file])
 - QH.pairEx (AA/MeanSquareBounds/pairEx.lean:112-169) [10]: pair_exists with τ = ε/2, N0 = 8M, K = A, z' = z log²Y; bounds ← BoxAll via pairEx_box; |L'/L(1, χ)| ≤ 4 log Y ← QH.kappa4 (Kappa4Loglog.lean:126-128) applied with the box only (no averaging); boxes ← GoodC (Box.1).
 - QH.pair_exists (PairExists.lean:9-12) [11]: pair_share with η = 1/2 ⇒ one q ∈ G1, one d ∈ G2 (nonempty since share ≥ 1/2 of a nonempty set); Rows ⇒ WinPair (rows_of_mem, RowsOfMem.lean:7).
 - QH.pair_share (PairShare.lean:26-31) [12]: ∃ C ∀ ε ∈ (0, 1/52), τ > 0, K ≥ 1, η > 0, N0 ≥ 1 ∃ Y0 ∀ Y ≥ Y0, X ≤ Y^K, z' ∈ [z log²Y, K² z log²Y]: share ≥ 1 − η of q ∈ PPset(8, 3, e^z) are GoodQ, and for each such q a share ≥ 1 − η of d ∈ primeSetTwoBounds(z, z', q) (= PPset(16·oddM(z, q), a0, e^{z'}), ExistsCoprimePrimePairSetSecondEqPPset.lean) are GoodD. ← stage1 (Stage1Succ.lean:36) [13], stage2 (CharOf.lean:61) [13] ← QH.stage (StagePow.lean:41-46) [14].

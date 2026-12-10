@@ -1,4 +1,4 @@
-# dh_class.py (explore56): adversarial check. Is Davenport-Heilbronn in the positive symmetric class (S2), and does S3 apply?
+# dh_class.py (analysis): adversarial check. Is Davenport-Heilbronn in the positive symmetric class (S2), and does S3 apply?
 # DH (as ExploreHelio/dh.py): f(s) = 5^{-s} sum_r a_r zeta(s, r/5), a = (1, k, -k, -1), k = kappa; odd, conductor 5.
 # Lambda(s) = (5/pi)^{(s+1)/2} Gamma((s+1)/2) f(s) = int_0^inf theta(x) x^{(s+1)/2} dx/x, theta(x) = sum_n c_n n exp(-pi n^2 x/5).
 # Positive law <=> theta > 0 on (0, inf). Then F(s) = Lambda(s)/Lambda(1) = E[Y^s] with F(1-s) = F(s).

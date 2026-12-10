@@ -37,7 +37,7 @@
 ## 3. Reruns (code/qlab.py: Padhi's certify/arb/scan_arb.q_arb with his published kernels (c, f); labelled copy of his logN,
 checked equal to the original on the first 3000 calls of each run; logs/qlab_*.log, logs/qv_*.log)
 - (a) published constants, 126 intervals [43, 1100): every q equals scan_arb_{0,1}.txt (max |diff| 1.1e-16); max q on [57, 1100)
-  0.991367809 on [872, 877]; argmin counts N1 190026, N2 150903, N4 3513525, N3 0. 246 s, peak 70 MB (memcap), RSS 101 MB.
+  0.991367809 on [872, 877]; argmin counts N1 190026, N2 150903, N4 3513525, N3 0. 246 s, peak [measurement omitted] (resource wrapper), RSS .
 - (b) 'both flaws' Table 2 C (uniform C ×2.046, T<=e^29 bound = row 1): [797, 1000) 27 intervals, identical, max 0.9913678095 [872, 877].
 - (b) 'all fixes': identical, max 0.9913678095 [872, 877]; N3 deleted ('none'): identical on [797, 1000) (27 intervals).
 - KLN ×2: max q 0.991916 [872, 877] (+0.00055); KLN deleted: q 852-1165 (KLN essential for σ < 0.97).
@@ -51,5 +51,5 @@ checked equal to the original on the first 3000 calls of each run; logs/qlab_*.l
 - Thm 5.2 sketch (code/rep/rep.py): F(z, η, σ) = Σ_m k_m W((z + (2σ−1)m)/η), W = Laplace transform of BTY's weight on [0, U];
   the second zero enters a1 Re(F(σ−1+η1−id) + F(σ−η1−id)) scaled by the primary η, so d* scales like η. Not audited: next target.
 - d* halved (DSTAR_SCALE=0.5; 421 cells lk <= 32, k <= 140; max Δlog N+ 0.1936 at 120,32): q 1.0324 [847,857], 1.0610 [872,877],
-  1.0742 [877,882], 1.0728 [917,927], 1.0507 [937,947] (logs/qv_dhalf_847.log; lower bounds). Peaks 62/59 MB (memcap).
+  1.0742 [877,882], 1.0728 [917,927], 1.0507 [937,947] (logs/qv_dhalf_847.log; lower bounds). Peaks 62/ (resource wrapper).
 - 19 Nov 2026 (session resumed after a 5-day pause): Zenodo 23440770 still has versions v1.0 (16 Oct) and v2 (17 Oct) only.

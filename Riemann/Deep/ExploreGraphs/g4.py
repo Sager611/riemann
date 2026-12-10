@@ -1,4 +1,4 @@
-# explore12 g4: adversarial (a): window realisation of the Davenport-Heilbronn "prime side" by a directed flower
+# analysis g4: adversarial (a): window realisation of the Davenport-Heilbronn "prime side" by a directed flower
 import numpy as np, math, time
 from g1 import spectrum, make_test
 from g2 import dh_coeffs

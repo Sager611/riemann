@@ -1,6 +1,6 @@
 # CubicCheb: Chebotarev for almost all cubic fields from the ring class results
 
-Date 2026-10-21. Brief: `.scratch/orca/cubiccheb-brief.md`. Scratch: `.scratch/cubiccheb/` (`dict.gp` → `dict.out`
+Date 2026-10-21. Brief: `[local file]`. Scratch: `[local file]` (`dict.gp` → `dict.out`
 dictionary check; `least.gp` → `least.out` least primes; `ax.py`, `ax2.py` → `q3.out` arXiv API; `gxl.py` → `gxl_c1.out`,
 `gxl_c2.out` GXL evidence API; sources read as text: `ptbw.txt`, `lotz.txt`, `cloz.txt`, `p_1606.06103.txt` (EPW),
 `p_2405.08383.txt` (Lemke Oliver–Smith), `p_1601.03012.txt`, `p_2004.14410.txt`). [C], [D2], [R], [R2], [R3], [R4] as in
@@ -124,7 +124,7 @@ h(D) classes at once (that is entry 2 itself).
 | Lemke Oliver–Thorner–Zaman, Invent. 235 (2024), Thm 1.1, Cor 3.8 | all cubic fields, 2-dim part | ≪ X^ε | Σ_{p≤x}tr ρ(Frob_p) ≪ x e^{−c√log x} for x ≥ (log D)^{O(1/ε)}; zero-free strip of width ≍ε for heights ≤ D^{O(1)} | routine from the strip |
 | Lemke Oliver–Smith, arXiv 2405.08383 | every G | bad Galois fields ≤ Δ^{ε(1+o(1))}; fields over a bad subfield (here the quadratic resolvent) uncontrolled (their Rem 1.11) | H ≥ (log Δ)^{(2+2/ε)[K:F]} | no |
 | every field: Ge–Milinovich–Pollack (Math. Z. 2019); Cho–Lemke Oliver–Zaman (arXiv 2512.24963, Thm 2.5); Cho–Kim (PAMS 2021); Burgess | every cubic field | none | for fundamental d_K (D_{K̃} = \|d_K\|³): identity \|d_K\|^{3/2+ε}; non-identity \|d_K\|^{3/4+ε}; 3-cycles \|d_K\|^{9/16+ε} if d_K < 0; transpositions \|d_F\|^{1/(4√e)+ε} | – |
-| 2026 half-planes (unrefereed: Liu B♭, OpenAI 7/8); Frei–Sofos–Widmer arXiv 2610.18491; [ArtinHalfPlane](../ArtinHalfPlane/NOTE.md) | every field | none | (C log Δ_{K̃})^{7.99} | – |
+| 2026 half-planes (unrefereed: Liu B♭, external 7/8); Frei–Sofos–Widmer arXiv 2610.18491; [ArtinHalfPlane](../ArtinHalfPlane/NOTE.md) | every field | none | (C log Δ_{K̃})^{7.99} | – |
 | ours, Theorem B (entry 2) | fundamental d_K | O(X^{1−c}) discriminants; field count not controlled | \|d_K\|^{1.1307+ε} | yes |
 | ours, Theorem A | fundamental d_K | O(X^ε) discriminants; O(X^{1/3+ε}) fields | \|d_K\|^{A}, any A > 0 | yes (asymptotic) |
 

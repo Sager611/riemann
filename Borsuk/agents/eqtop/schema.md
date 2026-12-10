@@ -1,11 +1,11 @@
 # Equality-case schema for Borsuk lower bounds (agent eqtop, 2026-12-02)
 
-Status labels: **proved** (proof here; reviewer verdict in STATUS.md), **certified** (exact computation, script named),
-**open**. Reference text of OpenAI #156: /tmp/oai156.txt (copy: Borsuk/.scratch/eqtop/oai156.txt, gitignored)
+Status labels: **proved** (proof here; reviewer verdict in [local file]), **certified** (exact computation, script named),
+**open**. Reference text of external #156: [local path] (copy: [local file], gitignored)
 (Prop 4.1, Lemma 4.2, Thm 4.3, Lemma 5.2, 5.3, 6.1–6.4, Thm 6.5).
 
 ## 0. Summary
-1. OpenAI's 11th part in ℝ⁹ comes from an *equality case*: an index-tight set whose diametral structure is *graded*
+1. the cited source's 11th part in ℝ⁹ comes from an *equality case*: an index-tight set whose diametral structure is *graded*
    (partner sets carry the same kind of structure one level down). §2 axiomatises this as a **graded spectral
    structure (GSS)** of shape n = (n₁ = 0, n₂, …, n_k) (n_j = dimension of level j).
 2. Theorem E (§3): for a GSS, every cover by d + 1 parts yields a support complex obeying explicit rules (purity,
@@ -19,7 +19,7 @@ Status labels: **proved** (proof here; reviewer verdict in STATUS.md), **certifi
    the shapes of S^a, ℝP², ℂP²** (candidates; existence beyond these examples is not claimed).
 4. **Census (certified, shapes_sat.py):** every GSS shape with d ≤ 8 has a satisfiable rule system (robust: the encoder's
    extra predicates only shrink the solution set). At d = 9 the shape (0,1,2,3) is UNSAT under F0–F3, C and T3 (DRAT,
-   drat-trim VERIFIED); T3 holds for ℝP³ (common perpendiculars), so this is OpenAI's Thm 6.5; for other (0,1,2,3)-GSS T3
+   drat-trim VERIFIED); T3 holds for ℝP³ (common perpendiculars), so this is the cited source's Thm 6.5; for other (0,1,2,3)-GSS T3
    needs the common-triple property. ((0,3,4), SAT, is excluded by Theorem P.)
 5. **Forced complexes (certified, enum_topo.py; forced by the derived rules F0–F3 and C):** (0,1,2) → ℝP²₆ only;
    (0,2,4) → ℂP²₉ only ((0,2,3) → K₈, moot); manifold_check.py: |ℝP²₆| ≅ ℝP², |ℂP²₉| ≃ ℂP².
@@ -29,14 +29,14 @@ Status labels: **proved** (proof here; reviewer verdict in STATUS.md), **certifi
    T2 ((0,2,4) with v₂ = 0 in ℝ⁸) cannot occur. (Theorem O, thmO.md, is an independent proof of T1.)
 7. **Barrier Q7-E (§8):** for d ≤ 8 and every index-tight GSS, Theorem E's support-complex predicates (on an abstract K)
    are satisfiable, and wherever F2 applies (n_k ≥ 1) the standalone degree condition (some g: X → |K| with
-   g_*[X]₂ = Σ facets) holds: degree-one collapse for spheres, u² ≠ 0 for (0,1,2), (0,2,4). OpenAI's contradiction
+   g_*[X]₂ = Σ facets) holds: degree-one collapse for spheres, u² ≠ 0 for (0,1,2), (0,2,4). the cited source's contradiction
    (the predicates are UNSAT) has no analogue in ℝ⁵–ℝ⁸. Not covered: arguments coupling one admissible map on X and on the
    partner sets beyond these predicates. Conditional remark in §8 on predicates valid on a whole shape class.
 
 ## 1. Setting (any compact X)
 X ⊂ ℝ^d compact, D = diam X > 0, R = {(x,y) : |x−y| = D}, R(x) = {y : (x,y) ∈ R}. A cover by m sets of diameter < D gives
 a continuous **admissible** f: X → Δ^{m−1} (f_i ≥ 0, Σf_i = 1, S(x) ∩ S(y) = ∅ for x R y, S(x) = {i : f_i(x) > 0}),
-smooth if X is a smooth manifold (OpenAI Lemma 2.4; partition of unity). Support complex K(f) = {I : I ⊆ S(x) for some x}.
+smooth if X is a smooth manifold (external Lemma 2.4; partition of unity). Support complex K(f) = {I : I ⊆ S(x) for some x}.
 M(X) = measure box space, Φ_f(μ⁺,μ⁻) = ∫f dμ⁺ − ∫f dμ⁻ ∈ Σ_m (ℓ¹ sphere), odd, ‖Φ_f‖₁ = 1, and the exact-support
 property {i : Φ_f(μ)_i > 0} = ∪_{x ∈ supp μ⁺} S(x) (Lemma T(a), agents/n8/lemma_T.md). For closed Y ⊆ X, M(Y) ⊆ M(X).
 
@@ -59,10 +59,10 @@ A **GSS of depth k, shape (n₁,…,n_k), index i** on a closed Y ⊆ X (relatio
   - (G6) Kernel. If (y,z) ∈ E⁻ ∖ E°, some point of R_Y(y) is diametral to every point of supp ν_z.
   - (G7) Chart triviality. For each y₀, E|_{Y ∖ R_Y(y₀)} ≅ (Y ∖ R_Y(y₀)) × S^{i′} smoothly, respecting the involution.
 
-**Example (OpenAI §3–4).** J = Sym_k(ℝ) (verified by OpenAI §3–4), and by the same invariant-sphere proofs Herm_k(ℂ),
+**Example (the cited source §3–4).** J = Sym_k(ℝ) (verified by the cited source §3–4), and by the same invariant-sphere proofs Herm_k(ℂ),
 Herm_k(ℍ) (not re-checked here); spin factors are the rank-2 case, shape (0,a); the exceptional Herm₃(𝕆) is not claimed;
 non-simple algebras such as ℝ ⊕ Sym₂(ℝ) violate (G1). Y = primitive idempotents, trace metric,
-Σ_Y = {A ∈ J : tr|A| = 1}, σ_Y(A) = (ν_{A⁺}, ν_{A⁻}) with ν_Q the measure of OpenAI (3.1) (∫ f dν_Q = E_V(Q); its support
+Σ_Y = {A ∈ J : tr|A| = 1}, σ_Y(A) = (ν_{A⁺}, ν_{A⁻}) with ν_Q the measure of external (3.1) (∫ f dν_Q = E_V(Q); its support
 is every primitive idempotent below the range of Q, (3.2) — not only eigenprojectors, which (G5) needs); R(x) = idempotents of the Peirce
 0-space of x; E⁻ = {B ≤ 0 on x^⊥}, E° = {B < 0}; (G5) = "a positive spectral subspace of dimension ≥ 2 meets every
 hyperplane x₀^⊥"; (G6) = kernel line; (G7) = affine-chart trivialisation. Shapes: (0, δ, 2δ, …, (k−1)δ), δ = 1, 2, 4.
@@ -72,7 +72,7 @@ Index tightness: by Lemma T, i ≤ d whenever Y ⊆ X ⊂ ℝ^d. The mechanism c
 needs **i = d**, i.e. **d + 1 = m := Σ_{j=1}^k (n_j + 1)** (unwinding (G3): i_j = 1 + n_j + i_{j−1}, i₁ = 0). All dimension
 statements below assume this index tightness.
 
-## 3. Theorem E (equality consequences) — proved, by OpenAI's proofs with (G1)–(G7) in place of Jordan facts
+## 3. Theorem E (equality consequences) — proved, by the cited source's proofs with (G1)–(G7) in place of Jordan facts
 Let X carry a GSS of depth k ≥ 2, shape n, index i, and let f: X → Δ^{M−1} be admissible.
 - (a) M ≥ i + 1.  *Proof.* Φ_f∘σ_X: S^i → Σ_M ≅ S^{M−1} is odd (Borsuk–Ulam). [Prop 4.1]
 - (b) Let M = i + 1 and f smooth. Then F := Φ_f∘σ_X has odd degree and is onto [Prop 4.1], and:
@@ -95,7 +95,7 @@ Let X carry a GSS of depth k ≥ 2, shape n, index i, and let f: X → Δ^{M−1
    dim M_L = a − 1.
 4. g := a regular value of G = (x,z) ↦ G_x(z) in the open negative orthant of Σ_a (Sard; G is smooth on G^{−1}(negative
    orthant): there all J labels are used by ν_z, so by (G6) z ∈ E° — a kernel point would need a J label disjoint from all
-   of them — and (G4) gives smoothness). [OpenAI p. 10 "It has no kernel either"]
+   of them — and (G4) gives smoothness). [external p. 10 "It has no kernel either"]
 5. y = (λr, (1−λ)g). A preimage s of y has σ(s)⁺ using only I, hence avoiding R(x₀); by (G5) σ(s)⁺ = λδ_x; S(x) = I so
    x ∈ U_I; by (G4) s = ι(λ,x,z) with F(s) = (λf(x), (1−λ)G_x(z)), so f_I(x) = r, G_x(z) = g; conversely. In the
    coordinates (λ, x, z) of (G4) and (mass, I-block, J-block) of the target, F = (λ, f_I(x), G_x(z)) has invertible
@@ -117,8 +117,8 @@ as an axiom.)
 Remarks. (i) T3 at level j needs C at level j − 1: three points x₀, y, y′ with y, y′ ∈ R(x₀) have a common partner only
 inside R(x₀) ∩ R(y) ∩ R(y′), i.e. a common partner of y, y′ within the depth-(j−1) structure R(x₀). At depth 2 two
 distinct points never have a common partner (unique partners), so **T3 never applies at level 3**.
-(ii) Strong heredity (OpenAI "no additional triangles on C") follows from T3 only together with exact complementarity of
-the child system (OpenAI Lemma 5.2 for ℝP²₆); it is not imposed separately, and for (0,1,2,3) the solver derives it.
+(ii) Strong heredity (external "no additional triangles on C") follows from T3 only together with exact complementarity of
+the child system (external Lemma 5.2 for ℝP²₆); it is not imposed separately, and for (0,1,2,3) the solver derives it.
 
 ## 4. Lemma 2 (admissible shapes) — proved
 For a GSS (levels X_j, j = 1..k):
@@ -172,13 +172,13 @@ Lemma 2(iii) mode T omits C although Theorem E(c) derives it — e.g. (0,0,1) wi
 | (0,1,2) | 5 | SAT | ℝP²₆ |
 | (0,2,3) | 7 | SAT | K₈ (shape excluded by Theorem P) |
 | (0,2,4) | 8 | SAT | ℂP²₉ |
-| (0,1,2,3) | 9 | **UNSAT** | also with N dropped (mode Tn: F0–F3, C, T3): DRAT 19.9 MB, drat-trim VERIFIED (core 82,235 of 357,667 clauses, 209 s); T3 holds for ℝP³, so = OpenAI Thm 6.5 |
+| (0,1,2,3) | 9 | **UNSAT** | also with N dropped (mode Tn: F0–F3, C, T3): DRAT , drat-trim VERIFIED (core 82,235 of 357,667 clauses, 209 s); T3 holds for ℝP³, so = external Thm 6.5 |
 | (0,3,4) | 9 | SAT | shape excluded by Theorem P |
 | (0,1,2,4) | 10 | SAT | |
-| (0,2,3,4) | 12 | UNSAT with N and T3 imposed (AWS, CaDiCaL, 785 s, 15.1 M clauses; no DRAT) | T3 at level 4; its level-3 shape (0,2,3) is excluded by Theorem P when index-tight |
+| (0,2,3,4) | 12 | UNSAT with N and T3 imposed (remote, CaDiCaL, 785 s, 15.1 M clauses; no DRAT) | T3 at level 4; its level-3 shape (0,2,3) is excluded by Theorem P when index-tight |
 | (0,3,5), (0,3,6), (0,4,5), (0,4,6) | 10–12 | runs stopped | shapes excluded by Theorem P (and odd a ≥ 3) |
 
-Without T3, (0,1,2,3) is SAT: the triple rule (three lines of ℝ⁴ have a common perpendicular) is essential, as in OpenAI.
+Without T3, (0,1,2,3) is SAT: the triple rule (three lines of ℝ⁴ have a common perpendicular) is essential, as in external.
 With the non-derivable strengthening X (exact complementarity) some non-admissible shapes become UNSAT; irrelevant.
 
 ## 6. Forced complexes and the degree rule (certified, enum_topo.py)
@@ -218,7 +218,7 @@ Degree rule (F2): f: X → |K| with f_*[X] = [Σ facets] ≠ 0.
 - (c) for the shapes with n_k ≥ 1, i.e. (0, d−1) with d ≥ 2, (0,1,2), (0,2,4), the standalone degree condition holds:
   some map g: X → |K| has g_*[X]₂ = Σ facets (collapse to S^{d−1} = |∂Δ^d|; thmP.md Consequences with manifold_check.py
   for ℝP²₆, ℂP²₉).
-Hence OpenAI's contradiction (the predicates are UNSAT, Thm 6.5) has no analogue for d ≤ 8, and for the shapes in (c)
+Hence the cited source's contradiction (the predicates are UNSAT, Thm 6.5) has no analogue for d ≤ 8, and for the shapes in (c)
 (all shapes where F2 applies) neither has a contradiction between the predicates and the mod-2 cohomology ring of X.
 These predicates and the standalone degree condition cannot certify a counterexample for d ≤ 8; whether one exists is not
 decided here.
@@ -226,15 +226,15 @@ Not covered: arguments that couple one admissible map f on X and on the partner 
 same g also realises F3's restrictions is not claimed); sets without an index-tight GSS; non-topological methods.
 Conditional remark: (d+1)-part covers exist for ℝP² ⊂ ℝ⁵ (6 parts, NOGO), ℂP² ⊂ ℝ⁸ (9 parts, R045), the regular simplex
 (singletons) and round spheres (classical). So every predicate valid on the whole class of shape (0,1,2) is satisfiable
-(ℝP² is a member by OpenAI's Sym(ℝ) proofs), and the same holds for (0,2,4) and (0,a) provided ℂP² and round spheres are GSS
+(ℝP² is a member by the cited source's Sym(ℝ) proofs), and the same holds for (0,2,4) and (0,a) provided ℂP² and round spheres are GSS
 members (Herm₃(ℂ) and spin-factor cases of §2, not re-checked here).
 Status: (a) proved; (b) certified (+ two one-line arguments); (c) proved, with manifold_check.py certified and the
-Whitehead–Milnor classification [classical]. Reviewer verdicts in STATUS.md.
+Whitehead–Milnor classification [classical]. Reviewer verdicts in [local file].
 
 ## 9. Brief item 3 (other topological invariants)
 - **Proved (trivial):** every invariant of free ℤ₂-spaces that is monotone under equivariant maps (ℤ₂-index, coindex,
   Stiefel–Whitney height h(Y) = max{h : w₁^h ≠ 0}, Fadell–Husseini ideal, cohomological index) is, on M(X) and on every
-  space mapping equivariantly into M(X) (box complexes, Hom(K₂,·), the OpenAI spectral sphere), bounded by its value on
+  space mapping equivariantly into M(X) (box complexes, Hom(K₂,·), the external spectral sphere), bounded by its value on
   S^d, because Lemma T(b) gives a ℤ₂-map M(X) → S^d (for the Fadell–Husseini ideal: Index(S^d) ⊆ Index(M(X)), so the
   colouring obstruction it yields is ≤ d + 1; the ideal itself is not a number). So the colouring bounds they give are
   ≤ d + 1. Beating d + 1 needs the finer structure of the test map Φ_f (its orthant/face structure), which is what Theorem E uses.
@@ -250,6 +250,6 @@ Whitehead–Milnor classification [classical]. Reviewer verdicts in STATUS.md.
 - enum_topo.py — enumeration, automorphisms, Betti numbers, cup pairing (`--shape 0,2,4`)
 - manifold_check.py — integral homology of K and all links, bistellar PL-sphere certificates (`--shape 0,2,4`)
 - out/census.jsonl, out/census_every.jsonl, aws/hs_*.jsonl — results; out/cnf/ (gitignored) — `--dimacs-dir out/cnf`, then
-  `Borsuk/.scratch/tools/kissat/build/kissat F.cnf F.drat` and `Borsuk/.scratch/tools/drat-trim/drat-trim F.cnf F.drat`
+  `[local file] F.cnf F.drat` and `[local file] F.cnf F.drat`
 - thmP.md — Lemma C (strict excess) and Theorem P (depth-3 shapes are (0,a,2a); u² ≠ 0)
 - thmO.md — Theorem O (independent proof of the orientable (0,1,2) case)

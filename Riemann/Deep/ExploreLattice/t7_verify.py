@@ -1,4 +1,4 @@
-# t7_verify.py (explore48): verify every birth (jump of the off-line count) found by t6_dist.py:
+# t7_verify.py (analysis): verify every birth (jump of the off-line count) found by t6_dist.py:
 # exact zero count in (Ta, Tb] from NE, on-line count by a fine scan (step = base/fac), Newton localisation of off-line zeros.
 import math, sys, json, time
 sys.path.insert(0, '.')

@@ -1,4 +1,4 @@
-# t4_onset.py (explore48): first off-line zero T_off of E*(z,.) vs the smoothing height T_s = 2 pi y, with exact counting (count.py).
+# t4_onset.py (analysis): first off-line zero T_off of E*(z,.) vs the smoothing height T_s = 2 pi y, with exact counting (count.py).
 # For each lattice: N0 scan of F on (0, Tmax]; off-line counts N(T)-N0(T) at checkpoints r*T_s; bisection to the first off-line zero;
 # complex Newton to locate it. Also T1 = first t with |beta| >= 1 (smoothing-tail criterion) and max|beta| below T_off.
 import math, cmath, sys, time, json, bisect

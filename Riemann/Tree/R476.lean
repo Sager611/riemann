@@ -3,7 +3,7 @@
 
 * Node: N5 (15th round; R461 before). Round type: the unseen HAL claimed-proof notes (queued since 12 Nov; HAL search on
   'Riemann hypothesis' shows nothing newer than 8 Nov); PDFs fetched with curl's default agent (HAL's bot check answers
-  browser agents), pdftotext into .scratch/r476/txt; Agélas v3 is under embargo, v2 used.
+  browser agents), pdftotext into [local file]; Agélas v3 is under embargo, v2 used.
 * [falsify] Robart, HAL hal-05850770 v1: Theorem 2 (Σ γ_n² < ∞, γ_n = Σ_{k≤n} μ(k)/k) is false unconditionally:
   Σ_{n≤N} γ_n² = ∫_1^{N+1} m², ∫_1^∞ m(x)x^{−s−1}dx = 1/(sζ(s+1)) would be H² on Re s > −1/2, impossible at
   1/2 + 14.1347i; sieve: S(10⁴) = 1.52994, S(10⁶) = 1.66344, S(10⁷) = 1.72904 (slope ≈ 0.029 per log N).
@@ -13,7 +13,7 @@
   0.0792909824, H2 margin 6.1·10⁻⁶ at r = 0.1 (closed form K(x) = 1/(2x) − 1/(x−1) + ζ(x)/x); grid check of τ·Im I
   at r = 0.1, 0.3, τ ≤ 400: values around 0.079 with ζ-driven fluctuations: FLAW (REFUTATIONS).
 * [falsify] Agélas, HAL hal-05060598 v2: Proposition 4.1's (30) fails for a_n = (−1)^{n+1} at s = 3/4 (difference
-  7.69 … 6188 for p_k = 97 … 99991, ratio to the bound 6.0 … 27509); the scout's Davenport–Heilbronn test satisfies
+  7.69 … 6188 for p_k = 97 … 99991, ratio to the bound 6.0 … 27509); the review Davenport–Heilbronn test satisfies
   Proposition 4.2's hypothesis (bounded partial sums) but P_k(s, a_DH) is a sum of two Euler products, so no
   contradiction there; the decisive failure is (30)/(64): FLAW (REFUTATIONS).
 * [falsify] Arbai Part I (hal-05852361): Theorem 3.5 (3.10) with Ω non-vanishing makes det_Fred(I − L_s) infinite at

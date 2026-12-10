@@ -1,13 +1,13 @@
 /-!
-# Round 457 — node N8 (critical-line proportion), round 24, falsification of cglunc's ceiling for the arena's TEN certificates (no certificate of the class proves κ > 153/227 = 0.6740088 on windows cos(√2 s) + Σ_{j≤48} c_j cos(2πjs), 31/46 on the record's window) and of its Chirre–Gonçalves–de Laat obstruction: reruns identical and J = 96 also certified; the arena's certificates are universal over gap vectors, but the dual's realization by a ZeroConfig is unshown (scout FLAW, referee GAP: repairs sent to cglunc); all arena windows lie in the family; the arena's κ also bounds simple zeros on the line, beating 2610.08965's 0.6735382 there; no earlier ceiling; BGSTB's unconditional pair correlation holds; Bufetov's quasi-symmetries, Kadec's 1/4 theorem and Spencer's discrepancy transfer no tool
+# Round 457 — node N8 (critical-line proportion), round 24, falsification of cglunc's ceiling for the arena's TEN certificates (no certificate of the class proves κ > 153/227 = 0.6740088 on windows cos(√2 s) + Σ_{j≤48} c_j cos(2πjs), 31/46 on the record's window) and of its Chirre–Gonçalves–de Laat obstruction: reruns identical and J = 96 also certified; the arena's certificates are universal over gap vectors, but the dual's realization by a ZeroConfig is unshown; all arena windows lie in the family; the arena's κ also bounds simple zeros on the line, beating 2610.08965's 0.6735382 there; no earlier ceiling; BGSTB's unconditional pair correlation holds; Bufetov's quasi-symmetries, Kadec's 1/4 theorem and Spencer's discrepancy transfer no tool
 
 * Node: N8 (24th round; R455 before). Round type: falsification of a fresh barrier of ours (lesson 191: its class and its freedoms), run in
   parallel with an independent referee; agent cglunc (Riemann/Deep/CGLUnc, PROOF.md Props U, O, D).
-* Orchestrator reruns (Arb): certify_dual.py slack ν − H_W − e(X) = 7.17961349690469e−5 at S = 46, p = 31; verify_cover.py M ≻ 0 with
-  min pivot 3.846792603e−4 at J = 16, 48 and, new, J = 96 (265 MB, 207 s): the ceiling 153/227 persists with 96 harmonics.
+* review reruns (Arb): certify_dual.py slack ν − H_W − e(X) = 7.17961349690469e−5 at S = 46, p = 31; verify_cover.py M ≻ 0 with
+  min pivot 3.846792603e−4 at J = 16, 48 and, new, J = 96 (, 207 s): the ceiling 153/227 persists with 96 harmonics.
 * [falsify] class: ActualDefectEstimate (knausgard-ten-win10-lp Solution.lean l.16111–16115) fixes Z : ZeroConfig; the certificate
   enters actual_dyadic as hCert : ∀ g ≥ 0, c ≤ Fw W g (l.16225–16227), universal over gap vectors, and actual_defect_estimate is
-  applied to zetaZeroConfig; the dual lemma does not show that its periodic patterns are realized by a ZeroConfig (scout FLAW).
+  applied to zetaZeroConfig; the dual lemma does not show that its periodic patterns are realized by a ZeroConfig.
 * Referee (independent): GAP, repairable: the class's scope (ZeroConfig hypotheses, a uniform O(1), the limit order), D2's tr(MG) > 0
   needs the normalized Gram matrix with G₀₀ = 1 and certified λᵢ ≥ 0, Σλᵢ = 1, uniform convergence for the concatenated configuration,
   Hermitian Gram matrices for complex coefficients, 'all windows' narrowed; SIGNIFICANT after the repairs (a tight finite-dimensional

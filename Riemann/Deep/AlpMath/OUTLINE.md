@@ -1,6 +1,6 @@
 # OUTLINE — proof cone of Alpöge's riemannHypothesis (alpmath, 20 Nov 2026)
 
-Paths relative to `.scratch/alp/lean/src/` (read-only copy of lean.tar.gz, sha256 9631b4f0…). "D/AA" = `Development/AutomorphicArithmetic`. Plain-language reading of each Lean statement; timeline item numbers refer to remark.pdf p. 3–4.
+Paths relative to `[local file]` (read-only copy of lean.tar.gz, sha256 9631b4f0…). "D/AA" = `Development/AutomorphicArithmetic`. Plain-language reading of each Lean statement; timeline item numbers refer to remark.pdf p. 3–4.
 File-level cone: the import closure of `D/AA/CharacterBoxes/MainConclusion.lean` is 175,178 of the 175,191 non-Mathlib modules (logs/import_cone.log), so "on the cone" below means reached by name from the root, read by hand.
 
 ## L0 root

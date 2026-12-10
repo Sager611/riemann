@@ -11,7 +11,7 @@ half-plane says only that zeta sums of length N never exceed about N^B (and N^{1
 above their typical size N^{1/2}; every way of inserting that (pointwise, Hölder, moment interpolation, exponent
 pairs, reflection principle, double zeta sums) gives back exactly the range DensityB already found.
 Proofs: [PROOF.md](PROOF.md). Certificate: [verify.py](verify.py) (exact rationals, ALL PASS, 0.01 s). Numerical
-cross-check: [explore2.py](explore2.py). Paper arguments, not refereed, no Lean.
+cross-check: [analysis.py](analysis.py). Paper arguments, not refereed, no Lean.
 
 ## Table
 | σ range | old record (source) | new bound | derivation (binding input; why the half-plane does not help) |
@@ -56,8 +56,8 @@ cross-check: [explore2.py](explore2.py). Paper arguments, not refereed, no Lean.
 ## Side findings
 - Bug in our DensityB/repro/explore.py: Ivić's zeta-from-exp terms were combined with min instead of max.
   Harmless for DensityB (identical values at σ = 0.80, 0.84, 0.86, 0.87); at σ = 0.78 it produces a spurious
-  2.00000 below the table value 2.00893. explore2.py uses the correct max. (File outside this round's write
-  scope; the orchestrator may patch line "min(t-6*(s-0.5), 5*t-32*(s-0.5))" to max.)
+  2.00000 below the table value 2.00893. analysis.py uses the correct max. (File outside this round's write
+  scope; the review may patch line "min(t-6*(s-0.5), 5*t-32*(s-0.5))" to max.)
 - Typo in the ANTEDB blueprint, Theorem "Reflection principle" (additive_energy.tex): the printed conclusion
   "ρ ≤ min(2 − 2σ, k(3−4σ)/2 + s' − 1)" is vacuous in the diagonal case; the correct form is
   "ρ ≤ max(2 − 2σ, k(3−4σ)/2 + (s' − α)/2)" (PROOF.md Lemma R; verify.py B7). The ANTEDB Python code does not
@@ -65,17 +65,17 @@ cross-check: [explore2.py](explore2.py). Paper arguments, not refereed, no Lean.
 - The half-plane does improve Heath-Brown's double-zeta bound for short sums (τ > 7/4 at ρ ≤ 1/2), only at
   points that bind nothing.
 
-## Numerical cross-check (explore2.py, 22 values of σ)
+## Numerical cross-check (analysis.py, 22 values of σ)
 new − old = 0 for every σ ≤ 0.856 (0.750, 0.755, …, 0.855, 0.856); −0.00407 at 0.858, −0.01008 at 0.860,
 −0.02178 at 0.865, −0.02712 at 0.870 (DensityB reproduced). Grid maxima (step 0.004) can undershoot the table by
 up to about 0.002; the old/new difference is the test. Values in PROOF.md §9.
 
 ## Rerun (about 2 minutes)
-`cd Riemann/Deep/DensityB2 && python3 verify.py && python3 explore2.py`
-(standard library only; explore2.py reads ../DensityB/repro/explore.py and best_beta.json.)
+`cd Riemann/Deep/DensityB2 && python3 verify.py && python3 analysis.py`
+(standard library only; analysis.py reads ../DensityB/repro/explore.py and best_beta.json.)
 
 ## Novelty pass (for the record table; this report claims no new bound)
-- `python3 .scratch/lst.py 'zero.density|large values|density estimate|Dirichlet polynomial|zero-density|large value' math.NT math.CA --zenodo '"zero density"'`:
+- `python3 [local file] 'zero.density|large values|density estimate|Dirichlet polynomial|zero-density|large value' math.NT math.CA --zenodo '"zero density"'`:
   6 title hits in 2026-10/11 (2611.05000, 2610.15989, 2610.18923, 2610.24958, 2610.36885, 2610.37371); abstracts
   read: none improves A(σ) for ζ on [0.75, 0.86] (2610.18923: trilinear sums via Guth–Maynard and Chen–Gupta–Li;
   2610.15989: short strips). Zenodo (15 newest of 156): nothing relevant.

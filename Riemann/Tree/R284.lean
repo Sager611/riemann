@@ -7,8 +7,8 @@
   Yoshida / Connes-Consani (2L <= log 2).
 * Our record re-checked: explicit-formula consistency PASS (primes and zeros sides agree to 1.8e-31 and 8.1e-29); PROOF.md
   section 1(B) constants recomputed independently (C = a(640) - 9/2 = 0.12359..., margins 3.9e-4 and 6.2e-4; finite tail
-  2.82e-4 < 3.59e-4); full Arb re-run not possible for scouts (no python-flint). Extending beyond 1.55 needs the out-of-core
-  rewrite noted in REPORT4 (memory 4-5 GB at 1.55).
+  2.82e-4 < 3.59e-4); full Arb re-run not possible for review (no python-flint). Extending beyond 1.55 needs the out-of-core
+  rewrite noted in REPORT4 (memory 4- at 1.55).
 * Heuristic computation: smallest eigenvalues of a 20-mode Legendre discretisation stay positive but tiny up to L = 2.0
   (5.9e-12 at 1.5, 1.7e-15 at 2.0); cos^k bump families give no useful certificates.
 * Exploration ideas: SDP / rational PSD blocks with Bernstein subdivision for Weil kernels (from coding-theory SDP, N1);

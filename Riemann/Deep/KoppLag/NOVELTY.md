@@ -15,7 +15,7 @@ The complete list of unit-generated real quadratic orders O = ℤ[ε] (Δ = n² 
 - Count erratum found: text l.1609 says 86 orders; Tables 2A/2B list 55 + 37 = 92 entries = 89 distinct real orders (+ Δ = −4, −3).
 
 ## Searches (all negative for a solution)
-- arXiv monthly listings math.NT 2026-10 and 2026-11 (`.scratch/lst.py`, titles matching unit.generated|Kopp|Lagarias|real quadratic orders|class group|
+- arXiv monthly listings math.NT 2026-10 and 2026-11 (`[local file]`, titles matching unit.generated|Kopp|Lagarias|real quadratic orders|class group|
   one class per genus|idoneal|Richaud|Degert): 8 title hits, none on unit-generated orders or 2-torsion class groups of real orders.
   Nearest: 2610.29347 (21 Oct 2026; d − x² factorizations for Q(√p), Q(√2p): different problem), 2610.18491 (FSW, quasi-RH applications: ℓ-torsion, small generators; no real-quadratic exponent-2 list).
 - arXiv API: au:Kopp AND au:Lagarias (3 papers: 2512.11311, 2407.08048, 2212.09177; no sequel "II" posted); abs:"unit-generated" (only 2512.11311 in math.NT);
@@ -30,7 +30,7 @@ The complete list of unit-generated real quadratic orders O = ℤ[ε] (Δ = n² 
   Louboutin–Mollin–Williams 1993 ("Class groups of exponent two in real quadratic fields") is returned as neutral:
   "determining all real quadratic fields of ERD-type having class group of exponent ≤ 2 (with one possible exceptional value ruled out by the GRH)".
 - Our files: `rg -i 'idoneal|unit-generated|Kopp|one class per genus'` over the repo: only Harvest4 (this candidate), ImqClass2/novelty.txt (title seen),
-  Exp48 (imaginary exponents 2, 4, 8: Jaswal Zenodo 23251444/23547020), Combos/ArtinHalfPlane notes (OpenAI QRH 5 Oct: idoneal numbers, imaginary only).
+  Exp48 (imaginary exponents 2, 4, 8: Jaswal Zenodo 23251444/23547020), Combos/ArtinHalfPlane notes (external QRH 5 Oct: idoneal numbers, imaginary only).
 
 ## Prior results and what is new
 | result | scope | status |
@@ -38,7 +38,7 @@ The complete list of unit-generated real quadratic orders O = ℤ[ε] (Δ = n² 
 | Kopp–Lagarias 2026 | unit-generated orders, Δ < 10¹⁰ | computed list; completeness open (Problem 1.7) |
 | Louboutin–Mollin–Williams 1993 | maximal orders of ERD type | complete with one possible exception; none under GRH |
 | Biró 2003, Byeon–Kim–Lee | class number 1, maximal n² ± 4 | unconditional (h = 1 only) |
-| OpenAI QRH note (5 Oct 2026), Jaswal (Zenodo) | imaginary: idoneal numbers, exponents 2/4/8 | complete given the half-plane |
+| external QRH note (5 Oct 2026), Jaswal (Zenodo) | imaginary: idoneal numbers, exponents 2/4/8 | complete given the half-plane |
 | **this work** | all unit-generated real orders, wide and narrow | complete given the half-plane; elementary and unconditional for Δ < 10¹⁸ |
 
 New: (1) the solution of Problem 1.7 (both parts), (2) the elementary split-prime criterion (Lemma A, Cor. B) for unit-generated orders, which alone

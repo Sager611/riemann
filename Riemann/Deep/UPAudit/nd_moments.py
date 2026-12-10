@@ -2,8 +2,9 @@
 # J_q(a) := int_{|t-gamma_p| <= 6/L} (|M_toy(1/2+it)|^q - |M_bg(1/2+it)|^q) dt  (excess q-moment caused by the zero).
 # Bin a of the density profile carries ~ c0 N e^{-kappa a} zeros, so the q-moment ~ N sum_a e^{-kappa a} J_q(a):
 # finite uniformly in L iff the growth rate g_q := lim d log J_q / da satisfies g_q < kappa. Lemma Z predicts g_q <= q*theta.
+from pathlib import Path as _paths_Path
 import numpy as np, sys, json, math
-sys.path.insert(0, '/Users/adriansager/playground/riemann/Riemann/Deep/UPAudit')
+sys.path.insert(0, (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/UPAudit'))
 from nc_toy import Toy, background, planted
 qs = [1.0, 1.5, 2.0, 2.5, 3.0, 4.0]
 res = {}
@@ -27,4 +28,4 @@ for L in ([20.0] if len(sys.argv) > 1 else [44.0]):  # toy is scale invariant in
         for kap in (8/7, 1.6):
             ps = np.cumsum(np.exp(-kap*A)*J); out[f'partial_k{kap:.3f}'] = [float(f'{x:.3g}') for x in ps[[len(ps)//3, 2*len(ps)//3, -1]]]
         print('SUMMARY', json.dumps(out), flush=True); res[f'summary_{L}_{q}'] = out
-if len(sys.argv) == 1: json.dump(res, open('/Users/adriansager/playground/riemann/Riemann/Deep/UPAudit/logs/nd_moments.json', 'w'), indent=1)
+if len(sys.argv) == 1: json.dump(res, open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/UPAudit/logs/nd_moments.json'), 'w'), indent=1)

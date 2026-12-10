@@ -1,4 +1,4 @@
-You are a fresh, skeptical reviewer of exact screening certificates for a candidate graph. Work in /Users/adriansager/playground/riemann; you may run the commands below (each takes seconds, < 300 MB). Verdict: COMPLETE (every listed claim is correctly certified) or GAPS (list each precisely). Be concise; under 2 minutes; do not explore beyond the named files.
+You are a fresh, skeptical reviewer of exact screening certificates for a candidate graph. Work in [local path]; you may run the commands below (each takes seconds, < [measurement omitted]). Verdict: COMPLETE (every listed claim is correctly certified) or GAPS (list each precisely). Be concise; under 2 minutes; do not explore beyond the named files.
 
 GRAPH H (file Borsuk/agents/crit8b/out/g13k3_m02.jsonl, one JSON line with 'nv' and 'edges'): G13 = Cay(Z13, ±{1,5}); G13[K3] = K3-blow-up (vertex v*3+a, a=0,1,2; adjacent iff same block or blocks adjacent in G13); H = G13[K3] minus vertices 2 and 8 (one vertex of blocks 0 and 2), relabelled: 37 vertices, 245 edges.
 

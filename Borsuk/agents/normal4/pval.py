@@ -1,6 +1,8 @@
 # pval.py S.npy : compare lensconf_p (C) with pairconf.py (Python) edge sets at eps = 0 and eps = 2 (FRAME env as usual)
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, subprocess, os, sys, json
-os.environ.setdefault('LENSCONF', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../.scratch/lensconf_p'))
+os.environ.setdefault('LENSCONF', os.path.join(os.path.dirname(os.path.abspath(__file__)), (_paths_os.environ.get('RIEMANN_PATH_A02216B963', 'input-a02216b963'))))
 import fixed_test as ft
 import xconf_lib as xl
 S = np.load(sys.argv[1]); n = len(S)
@@ -9,13 +11,13 @@ def rows_minus(y):
     D = y[None] - C; return np.vstack([y[None], D]), np.r_[(y @ y + 1 - r) / 2, (D * D).sum(1) / 2]
 def rows_plus(y, s):
     D = y[None] - C; return np.vstack([-y[None], -D]), np.r_[(y @ y + 1 - (R + s) ** 2) / 2, ((D * D).sum(1) + 1 - (1 + s) ** 2) / 2]
-ft.write_pts('/tmp/pval.pts', S)
+ft.write_pts((_paths_os.path.join(_paths_tmp(), 'pval.pts')), S)
 for e in [0.0, 2.0]:
     env = dict(os.environ)
     if e > 0: env['PEPS'] = str(e)
     else: env.pop('PEPS', None)
-    subprocess.run([ft.BIN, 'pairs', '/tmp/pval.pts', '/tmp/pval.edges'], check=True, env=env)
-    E = np.fromfile('/tmp/pval.edges', sep=' ').reshape(-1, 4); Ec = set(map(tuple, E[:, :2].astype(int).tolist()))
+    subprocess.run([ft.BIN, 'pairs', (_paths_os.path.join(_paths_tmp(), 'pval.pts')), (_paths_os.path.join(_paths_tmp(), 'pval.edges'))], check=True, env=env)
+    E = np.fromfile((_paths_os.path.join(_paths_tmp(), 'pval.edges')), sep=' ').reshape(-1, 4); Ec = set(map(tuple, E[:, :2].astype(int).tolist()))
     s = 2 * np.sin(np.radians(e) / 2) + (1e-6 if e > 0 else 0)
     Dm = np.sqrt(((S[:, None] - S[None]) ** 2).sum(-1)); Ep = set()
     for i in range(n):

@@ -1,6 +1,7 @@
 # Adversarial fan game in R^4: X (diameter <= 1) starts from a seed; repeat: best simplex fan (rotation Q, apex c) for X;
 # adversary adds a pool point z (within 1 of all of X) that has a partner x in X with |x - z| >= 1 - tol in the same cone
 # of the current fan (choosing the z that keeps most pool points alive).  Track the best fan value per round.
+import os as _paths_os
 import numpy as np, sys, json, time
 sys.path.insert(0, 'Borsuk/code')
 from p6_survey import random_config, d2
@@ -66,4 +67,4 @@ for r in range(rounds):
         keep = [int(((((pool - pool[a]) ** 2).sum(1) <= 1) & (((pool - pool[b]) ** 2).sum(1) <= 1)).sum()) for a, b in pick]
         a, b = pick[int(np.argmax(keep))]; add = [pool[a], pool[b]]
     for z in add: X = np.vstack([X, z]); pool = pool[((pool - z) ** 2).sum(1) <= 1]
-np.save('Borsuk/.scratch/adv_%s_%d.npy' % (seed_kind, seed), X)
+np.save((_paths_os.environ.get('RIEMANN_PATH_E681204A0B', 'input-e681204a0b-%s-%d')) % (seed_kind, seed), X)

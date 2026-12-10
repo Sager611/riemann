@@ -115,4 +115,4 @@ On a unit pair \(2(\|d\|^2-\|m\|^2)=F\ge1/6\); thus \(n\cdot m\ge1/6\) (the cone
 
 ## Replay
 
-`bash .scratch/memcap.sh 290 20 python3 -O Borsuk/agents/n6row4/check3.py` checks the scalar slacks in §§2, 3, 5. `--mutate` changes the deformation's coefficient from 1/25 to 1/26 and must fail at `strict cone at p=1`. The compactness and geometry proofs are independent of that replay. Fresh review requested; no claim of unrestricted adaptive satisfiability.
+`python3 -O Borsuk/agents/n6row4/check3.py` checks the scalar slacks in §§2, 3, 5. `--mutate` changes the deformation's coefficient from 1/25 to 1/26 and must fail at `strict cone at p=1`. The compactness and geometry proofs are independent of that replay. Fresh review requested; no claim of unrestricted adaptive satisfiability.

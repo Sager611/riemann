@@ -5,7 +5,7 @@ Construction (deterministic given zeta_r; only F_p-linear algebra, exponentiatio
   (i)  e >= 1, and r odd or p^(d0 r^(e-1)) = 1 mod 4: solve x^(p^(d0 r^(e-1))) = zeta_r x (kernel of Frob^f - zeta_r),
        g = x^((|k|-1)/r^t).
   (ii) e = 0: auxiliary prime l (l = 1 mod 12r, p not an r-th power mod l), Gauss-period field U_r, V = U_r (x) k
-       (a field: gcd(r, D) = 1), u in V with u^|k| = zeta_r u, w = u^((|k|^r-1)/r^(t+1)), g = w^r  (OpenAI's table step
+       (a field: gcd(r, D) = 1), u in V with u^|k| = zeta_r u, w = u^((|k|^r-1)/r^(t+1)), g = w^r  (external's table step
        with K_q replaced by k).  r = 2 and |k| = 3 mod 4: g = -1.
   (iii) r = 2, p = 3 mod 4, e = 1 (k_1 = F_{p^2}): u with u^p = -u, i = u/c (c^2 = -u^2 in F_p), least prime
        l = 1 mod 4 with (l/p) = -1, l = a^2 + b^2, x = a + b i (norm l: a non-square of F_{p^2}), g = x^((|k|-1)/2^t).
@@ -183,7 +183,7 @@ def construct(F, r, zeta):
         xb = F.vec(F.mul(i_el, [b % p]))
         x = F.el([((a % p) if j == 0 else 0) + xb[j] for j in range(D)])     # x = a + b*i
         return F.pw(x, (Q - 1) // 2 ** t), 'r=2,p=3 mod 4,e=1 (l=%d=%d^2+%d^2)' % (l, a, b), l
-    # e = 0: OpenAI table step with K_q replaced by k
+    # e = 0: external table step with K_q replaced by k
     l = aux_prime(p, r)
     a = structure_constants(l, r, p)
     def vmul(x, y):

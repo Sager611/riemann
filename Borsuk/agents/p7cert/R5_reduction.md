@@ -1,9 +1,9 @@
-# R5 reduction: five contacts with a light contact or a split apex fall to T4h (agent p7cert)
+# R5 reduction: five contacts with a light contact or a split apex fall to T4h (agent a research track)
 
 Status: **PROVED** (given the certified computations). Lemma R: proof below, certified sub-step R4 (tet_height_cert.py, exact rationals);
 reviewer 2026-12-02 05:12 UTC GAPS (one rounding: √0.3081 > 0.555067, not 0.555068; fixed), fresh reviewer 05:14 UTC NO GAPS.
-T4h — agent crux (Borsuk/agents/crux/T4h_note.md, certified by t4vert.c, cert/t4h_*): referee (p7cert's reviewer) 05:21 UTC NO GAPS;
-the three interval certificates rerun independently (gcc build on AWS, aws/t4h_rerun/): ALL OK, 19,744 / 13,120 / 19,648 patches.
+T4h — agent crux (Borsuk/agents/crux/T4h_note.md, certified by t4vert.c, cert/t4h_*): referee (a research track's reviewer) 05:21 UTC NO GAPS;
+the three interval certificates rerun independently (gcc build on remote, aws/t4h_rerun/): ALL OK, 19,744 / 13,120 / 19,648 patches.
 
 **Setting (R5).** K ⊂ ℝ⁴ compact, diam K ≤ 1, minimal ball B̄(o, √r), 3/8 < r ≤ 0.38305. Contacts p_1..p_5 ∈ K, |p_a − o|² = r,
 affinely independent, o = Σ λ_a p_a, λ_a > 0, Σ λ_a = 1 (Lemma C). q_ab = |p_a − p_b|² ≤ 1, s_ab = 1 − q_ab.
@@ -46,7 +46,7 @@ Then the hypotheses of T4h hold for I. Hence K splits into five parts of diamete
 defect vector s_T of the four contacts lies in conv{0, D e_k} (k = 1..6) and h ∈ [h₀, h₁], the five parts have diameter < 1.
 [T4's proof (T4_note (a)–(d), (f), (g)) never uses o′ ∈ conv; it enters T4h only through Lemma S4 to put s_T in the simplex. The
 heavy contacts lie on the 2-sphere S(o, √r) ∩ H, centred at o′, so the coordinates of T4h are valid for any tetrahedron; r = ρ(s_T) + h².]
-Certificates (crux's t4vert.c, gcc build on AWS; the r0 input is informative only), all inputs binary64-exact:
+Certificates (crux's t4vert.c, gcc build on remote; the r0 input is informative only), all inputs binary64-exact:
 
 | D | h-piece | C | patches | result |
 |---|---|---|---|---|

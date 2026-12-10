@@ -14,7 +14,7 @@ zeta [10000.0,14000.0] dt=0.004 M=4521 line eval 47s; Im(chi'/chi) max 0.0e+00
   KS distance to Cauchy(0,1/2): 0.00016; median -0.0001; P(|eta|<1/2) = 0.4999 (Cauchy 0.5)
   Littlewood weighted counts (sum of beta-1/2 right of the line): W(F)=-0.0059; W(V_c=2)=-0.0000; W(V_c=0.5)=-0.0000; W(V_c=0.2)=0.0001
   total 57s
-memcap: peak 196 MB rc=0
+
        62.67 real        56.19 user        38.10 sys
-           311263232  maximum resident set size
-             2294096  peak memory footprint
+
+

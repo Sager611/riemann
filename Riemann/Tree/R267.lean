@@ -1,9 +1,9 @@
 /-!
-# Round 267 — Sun's 2009-2026 papers, one per scout: everything holds; three scout transcription errors
+# Round 267 — Sun's 2009-2026 papers, one per review: everything holds; three review transcription errors
 
-* Scout errors (orchestrator re-check from the TeX): 1407.0967 Conj. 4.3(ii) (the scout dropped the factor 4/3; with it,
-  sum_{k=1}^{p-1} G_k == -(4/3) p^3 B_{p-3} (mod p^4) holds for all 5 <= p < 80); 1408.5381 Conj. 5.1 (the scout used
-  (-1)^((p-1)/2) for (2/p); correct form holds for p = 3 mod 4, p < 200) and Conj. 5.3 (the scout dropped 1/(2k-1); R_n(x)
+* review errors: 1407.0967 Conj. 4.3(ii) (the review dropped the factor 4/3; with it,
+  sum_{k=1}^{p-1} G_k == -(4/3) p^3 B_{p-3} (mod p^4) holds for all 5 <= p < 80); 1408.5381 Conj. 5.1 (the review used
+  (-1)^((p-1)/2) for (2/p); correct form holds for p = 3 mod 4, p < 200) and Conj. 5.3 (the review dropped 1/(2k-1); R_n(x)
   is irreducible for n <= 8).
 * Typo only: 2603.29973 Conj. 3 writes f_4 where the section defines f_3 (with f_3 it matches to 30 digits).
 * Hold in tested cases: 1012.3141 (1.1) and Remark 1.1, 2009.04379 (conjectures W2-W15, IX1-IX2, smallest cases), 2507.18589

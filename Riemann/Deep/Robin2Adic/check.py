@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# check.py -- independent float cross-check of cert.py (mpmath; no Arb Gamma, no sigma-cells, no running min).  ~1-2 min, < 100 MB
+# check.py -- independent float cross-check of cert.py (mpmath; no Arb Gamma, no sigma-cells, no running min).  ~1-2 min, < [measurement omitted]
 #   uv run --no-project --with python-flint --with mpmath python3 Riemann/Deep/Robin2Adic/check.py
 # (1) W(s) = 4 int_{H0}^oo Nbar(s,t) t^-3 dt by quadrature in u = log t (exact log kt), against cert.W_kln / W_cs (Arb closed form);
 # (2) zero sum as the continuous Stieltjes integral x^{-1/2} tau + int_{1/2}^{B} (L/2)(x^{s-1} - x^{-s}) 2 min(tau/2, W(s)) ds,

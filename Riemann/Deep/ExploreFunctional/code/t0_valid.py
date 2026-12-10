@@ -1,5 +1,6 @@
+import os as _paths_os
 import sys, numpy as np, math, time
-sys.path.insert(0, '.scratch/explore39'); from xform import Form
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_FE3DD36D99', 'input-fe3dd36d99'))); from xform import Form
 t0 = time.time()
 for c in [1.2, 2.0]:
     F = Form(c)

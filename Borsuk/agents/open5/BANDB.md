@@ -1,4 +1,4 @@
-# Band B — five contacts with r_B ≤ r ≤ 3/8 (agent open5, re-running agent dr5's pipeline)
+# Band B — five contacts with r_B ≤ r ≤ 3/8 (agent a research track, re-running agent a research track's pipeline)
 
 r_B = 50351/135868 + 1/256 = 3256431/8695552 ≈ 0.3744939.
 
@@ -23,8 +23,8 @@ r ≥ r_B splits. So the residual R5 shrinks from (0.301, 3/8) to (0.301, r_B).
 
 ## Reproduction
 Queue: bandB/mk_qB5.py (writes qB5.txt: 60 facet runs for cell 0, 75 tree lines, 105 cover lines; dr5 code and inputs read-only, outputs
-Borsuk/agents/open5/aws/bandB/), runner bandB/runB.sh (3 passes, 12 workers, reuses dr5's 12 finished trees and 14 cover chunks),
-summary bandB/cert_final_B.py → CERT_SUMMARY_B.md. Certificate files are gitignored (≈ 200 MB); regenerate with the queue.
+Borsuk/agents/open5/aws/bandB/), runner [local file] (3 passes, 12 workers, reuses a research track's 12 finished trees and 14 cover chunks),
+summary bandB/cert_final_B.py → CERT_SUMMARY_B.md. Certificate files are gitignored (≈ ); regenerate with the queue.
 
 ## Lean integration (not done; what it needs)
 lean7's Band5 (src/L7DRFinal.lean) is band-A specific in its real-side lemma (L7DRMain: r < 759/2000, λ_min ≥ 183/2000, s ≤ 23/25) and its

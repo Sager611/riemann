@@ -1,10 +1,11 @@
 # audit_mpcheck.py (dbaraudit): mpmath (dps 30) vs double for the cost ratio U_all / sum_g U_g on a reduced chain configuration
 # (first 60 zeros, every 8th zero n >= 20 -> m = 6 zeros at spacing 0.99 L^{-3/4}), L = 40, 160: is a ratio near 1 (or < 1) real?
+from pathlib import Path as _paths_Path
 import numpy as np, mpmath as mp, importlib.util, time
-spec = importlib.util.spec_from_file_location('dU', '/Users/adriansager/playground/riemann/Riemann/Deep/DbarAudit/rerun/dbar_U.py')
+spec = importlib.util.spec_from_file_location('dU', (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/DbarAudit/rerun/dbar_U.py'))
 dU = importlib.util.module_from_spec(spec); spec.loader.exec_module(dU)
 mp.mp.dps = 30; t0 = time.time()
-def Kmp(z, w, L):  # explore59's kernel K(z,w), a = 1/2, real nodes
+def Kmp(z, w, L):  # analysis's kernel K(z,w), a = 1/2, real nodes
     a = mp.mpf(1) / 2; d = z - w
     I = mp.mpf(L) if d == 0 else (1 - mp.expj(-L * d)) / (1j * d)
     return ((a * a + w * w) * I + (a - 1j * w) + (a + 1j * w) * mp.expj(-L * d)) / (2 * a)

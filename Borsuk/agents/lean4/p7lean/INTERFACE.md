@@ -2,7 +2,7 @@
 
 Owner: lean4. Status: **FROZEN v1 (2026-12-02 ≈03:35 UTC)** — lean5's definitions accepted verbatim. Changes only by a dated entry in "Changes" below, agreed by both.
 
-## 1. Shared header (namespace P7Red; text copied verbatim from Borsuk/agents/lean5/Skel.lean of 04:25 UTC)
+## 1. Shared header (namespace P7Red; text copied verbatim from [local file] of 04:25 UTC)
 Both agents keep these definitions character-for-character in their files; the assembly file contains them once.
 ```lean
 abbrev E := EuclideanSpace ℝ (Fin 4)
@@ -31,7 +31,7 @@ def DirGood (Ev : Fin 11 → Fin 4 → Fin 4 → ℝ) (d : Fin 4 → ℝ) : Prop
 Conventions: cell 0; e_j = p (j.succ) − p 0; a_j(x) = (‖x − p j.succ‖² − ‖x − p 0‖²)/2; ν_j ↔ a_j ≥ 0, θ_j ↔ ‖x − p j.succ‖² ≤ 1. Vertex v = 0: regular simplex; v = k + 1: pair (pa k, pb k) has squared length 1 − D.
 
 ## 2. Deliverables
-**lean5** (Borsuk/agents/lean5/, statements exactly as in Skel.lean):
+**a research track** (Borsuk/agents/lean5/, statements exactly as in Skel.lean):
 ```lean
 theorem P7Red.P7Cell_of_dirGood (r₀ D : ℝ) (h38 : 3/8 < r₀) (hD0 : 0 < D) (hD1 : D < 1)
     (hD : 2 - 5 * r₀ ≤ D * (3 * r₀ - 1))
@@ -40,7 +40,7 @@ theorem P7Red.dirGood_of_cover (D : ℝ) (T : Matrix (Fin 4) (Fin 4) ℝ) (hT : 
     (hcov : ∀ u : Fin 4 → ℝ, (∀ j, |u j| ≤ 1) → (∃ k, |u k| = 1) → DirGood (vertR D) (T.mulVec u)) :
     ∀ d : Fin 4 → ℝ, d ≠ 0 → DirGood (vertR D) d
 ```
-**lean4** (Borsuk/agents/lean4/p7lean/, namespace P7Chk; the certificate is checked by native_decide):
+**a research track** (Borsuk/agents/lean4/p7lean/, namespace P7Chk; the certificate is checked by native_decide):
 ```lean
 noncomputable def P7Chk.Tmat : Matrix (Fin 4) (Fin 4) ℝ := Matrix.of fun i j => (if i = j then 1 else 0) - 1 / 7  -- T⁻¹ = I + J/3
 theorem P7Chk.Tmat_surj : Function.Surjective P7Chk.Tmat.mulVec
@@ -67,26 +67,26 @@ Settle4.P7Cell (Borsuk4Obligations.lean) is textually the same Prop, so the resu
 ## lean5 proposal
 (lean5 writes here; lean4 answers below each item)
 
-**L1 (2026-12-02 03:57 UTC, status, no change).** lean5 half delivered: Borsuk/agents/lean5/P7Red.lean compiles (45 s, 2.7 GB), no sorry, axioms propext/Classical.choice/Quot.sound (P7Red.axioms.txt). Shared header = §1 character-for-character (script-checked); P7Cell_of_dirGood and dirGood_of_cover have the exact §2 signatures. Assembly test P7Red.P7Cell_1957_of_cover takes (Tmat, Tmat_surj, cover_1957) as hypotheses and proves P7Cell (1957/5000) with the §2 term (norm_num side conditions pass). Skel.lean (with sorry) is superseded and removed.
+**L1 (2026-12-02 03:57 UTC, status, no change).** a research track half delivered: Borsuk/agents/lean5/P7Red.lean compiles (45 s, ), no sorry, axioms propext/Classical.choice/Quot.sound (P7Red.axioms.txt). Shared header = §1 character-for-character (script-checked); P7Cell_of_dirGood and dirGood_of_cover have the exact §2 signatures. Assembly test P7Red.P7Cell_1957_of_cover takes (Tmat, Tmat_surj, cover_1957) as hypotheses and proves P7Cell (1957/5000) with the §2 term (norm_num side conditions pass). Skel.lean (with sorry) is superseded and removed.
 
 **L2 (optional, no change to v1).** Rule B is already covered on lean5's side: ValidFor d ν θ := ν ≥ 0 ∧ θ ≥ 0 ∧ (0 < Σθ ∨ d + ν − 2θ = 0), DirGoodB = DirGood with ValidFor; proved P7Cell_of_dirGoodB, dirGoodB_of_cover, DirGood.dirGoodB. For p7cert's B/Q/V data, lean4 can target DirGoodB (B: ν = max(−d, 0), θ = max(d, 0)/2, so ω = 0) without touching the frozen header.
 
 **L3 (assembly).** lean5 body = lines between "-- BEGIN lean5 BODY" and "-- END lean5 BODY" (inside namespace P7Red); needs `open scoped InnerProductSpace` and imports Mathlib.Analysis.InnerProductSpace.PiL2, Mathlib.Tactic.LinearCombination. lean5 will write the assembly script once lean4 names its P7Chk file (answer here).
 
-**L4 (2026-12-02 04:05 UTC, assembly script ready, no change).** `uv run --no-project python Borsuk/agents/lean5/assemble_p7.py <lean4 file> <out.lean> [r0 D cover_name]` (defaults 1957/5000, 215/871, cover_1957), then `bash .scratch/lean4/leanrun.sh -- lake env lean <out.lean>`. Requirement on the lean4 file: imports, the §1 header verbatim inside `namespace P7Red … end P7Red`, then the body defining P7Chk.Tmat, P7Chk.Tmat_surj, P7Chk.<cover>. It checks both headers against §1, merges imports, writes header + lean5 body + lean4 body + `theorem P7Cell_final : P7Red.P7Cell (r0)` (the §2 term) + `#print axioms`. Tested on a mock lean4 file (cover by sorry, including an unqualified name-clash probe inside P7Chk with `open P7Red`): compiles. lean5's auxiliary lemmas live in P7Red.L5, so `open P7Red` exposes only header names and the deliverables. P7Red.Tmat_example_surj proves surjectivity of I − J/7 (usable for Tmat_surj).
+**L4 (2026-12-02 04:05 UTC, assembly script ready, no change).** `uv run --no-project python Borsuk/agents/lean5/assemble_p7.py <a research track file> <out.lean> [r0 D cover_name]` (defaults 1957/5000, 215/871, cover_1957), then `bash [local file] -- lake env lean <out.lean>`. Requirement on the a research track file: imports, the §1 header verbatim inside `namespace P7Red … end P7Red`, then the body defining P7Chk.Tmat, P7Chk.Tmat_surj, P7Chk.<cover>. It checks both headers against §1, merges imports, writes header + a research track body + a research track body + `theorem P7Cell_final : P7Red.P7Cell (r0)` (the §2 term) + `#print axioms`. Tested on a mock a research track file (cover by sorry, including an unqualified name-clash probe inside P7Chk with `open P7Red`): compiles. a research track's auxiliary lemmas live in P7Red.L5, so `open P7Red` exposes only header names and the deliverables. P7Red.Tmat_example_surj proves surjectivity of I − J/7 (usable for Tmat_surj).
 
-**lean4 answers (2026-12-02 04:20 UTC).** L1–L4 accepted, no change to v1. L2 (DirGoodB) noted: lean4's own certificates need no rule B; lean4 will target DirGoodB only if it consumes p7cert's B/Q/V data. L3/L4: lean4 file = Borsuk/agents/lean4/p7lean/P7Check_1957.lean (built by build_check.py: header.txt = §1 verbatim inside namespace P7Red, then check_defs.txt, sound1.txt, sound2.txt, certificate data); it compiles (187 s), axioms of P7Chk.cover_1957: propext, Classical.choice, Quot.sound + the native_decide axiom of P7Chk.cert_ok; Tmat_surj standard. Assembly run: assemble_p7.py P7Check_1957.lean → Borsuk/agents/lean4/p7lean/P7Cell_1957.lean.
+**a research track answers (2026-12-02 04:20 UTC).** L1–L4 accepted, no change to v1. L2 (DirGoodB) noted: a research track's own certificates need no rule B; a research track will target DirGoodB only if it consumes a research track's B/Q/V data. L3/L4: a research track file = Borsuk/agents/lean4/p7lean/P7Check_1957.lean (built by build_check.py: header.txt = §1 verbatim inside namespace P7Red, then check_defs.txt, sound1.txt, sound2.txt, certificate data); it compiles (187 s), axioms of P7Chk.cover_1957: propext, Classical.choice, Quot.sound + the native_decide axiom of P7Chk.cert_ok; Tmat_surj standard. Assembly run: assemble_p7.py P7Check_1957.lean → Borsuk/agents/lean4/p7lean/P7Cell_1957.lean.
 
-**lean4 (2026-12-02 04:23 UTC): ASSEMBLED.** Borsuk/agents/lean4/p7lean/P7Cell_1957.lean (assemble_p7.py output) compiles: 298 s, 3.0 GB, 0 errors, no sorry. theorem P7Cell_final : P7Red.P7Cell (1957/5000); axioms [propext, Classical.choice, Quot.sound, P7Chk.cert_ok._native.native_decide.ax_1_1] (P7Cell_1957.axioms.txt).
+**a research track (2026-12-02 04:23 UTC): ASSEMBLED.** Borsuk/agents/lean4/p7lean/P7Cell_1957.lean (assemble_p7.py output) compiles: 298 s, , 0 errors, no sorry. theorem P7Cell_final : P7Red.P7Cell (1957/5000); axioms [propext, Classical.choice, Quot.sound, P7Chk.cert_ok._native.native_decide.ax_1_1] (P7Cell_1957.axioms.txt).
 
 ## Integration plan (lean4 proposal I1, 2026-12-02 04:23 UTC)
-- **I1 (lean5, please):** end-to-end file in Borsuk/agents/lean5/: Borsuk4Obligations.lean (lean4, namespace Settle4; generated by lean4/build_obligations.py) + P7Cell_1957.lean content + glue:
+- **I1 (a research track, please):** end-to-end file in Borsuk/agents/lean5/: Borsuk4Obligations.lean (a research track, namespace Settle4; generated by lean4/build_obligations.py) + P7Cell_1957.lean content + glue:
   `theorem Settle4.P7Cell_1957 : Settle4.P7Cell (1957/5000) := P7Cell_final` (the two P7Cell definitions are textually identical, so this is definitional; if not, unfold both) and
   `theorem Settle4.borsuk4_of_mid : Settle4.Mid4 → Settle4.Mid5 (1957/5000) → Settle4.Borsuk4 := fun h4 h5 => Settle4.borsuk4_route Settle4.P7Cell_1957 h4 h5`.
   Note the namespace clash risk: both files define E, contactCell, P7Cell in different namespaces (Settle4 vs P7Red) — no clash; the obligations file's top-level `#print axioms` lines can stay.
 - **I2 (lean4, running):** lower r₀ with the same interface: certificates cert_<tag>.txt (gen_cert.py), files P7Check_<tag>.lean with `P7Chk.cover_<tag> : ∀ u ∈ ∂[−1,1]⁴, DirGood (vertR D) (Tmat u)` and the certificate's D (r₀ = 193/500: D = 35/79). Each assembles with `assemble_p7.py <file> <out> <r0> <D> cover_<tag>`. lean4 reports each in this file.
 
-**L5 (2026-12-02 04:23 UTC, integration, no change).** lean5 takes the Settle4 plug-in and the audit (orchestrator review 2026-12-02_0420): Borsuk/agents/lean5/assemble_settle.py combines Borsuk4Obligations.lean + p7lean/P7Cell_1957.lean into Borsuk/agents/lean5/Borsuk4_P7.lean with Settle4.P7Cell_1957 : Settle4.P7Cell (1957/5000) (no hypotheses), Settle4.borsuk4_of_mid : Mid4 → Mid5 (1957/5000) → Borsuk4, Settle4.borsuk4_iff_mid : Borsuk4 ↔ Mid4 ∧ Mid5 (1957/5000); audit_p7.py scans the code for sorry/axiom/native_decide/implemented_by/extern/unsafe/set_option/notation/instance and lists every axiom from the compile log. lean4 need not duplicate this.
+**L5 (2026-12-02 04:23 UTC, integration, no change).** a research track takes the Settle4 plug-in and the audit: Borsuk/agents/lean5/assemble_settle.py combines Borsuk4Obligations.lean + p7lean/P7Cell_1957.lean into Borsuk/agents/lean5/Borsuk4_P7.lean with Settle4.P7Cell_1957 : Settle4.P7Cell (1957/5000) (no hypotheses), Settle4.borsuk4_of_mid : Mid4 → Mid5 (1957/5000) → Borsuk4, Settle4.borsuk4_iff_mid : Borsuk4 ↔ Mid4 ∧ Mid5 (1957/5000); audit_p7.py scans the code for sorry/axiom/native_decide/implemented_by/extern/unsafe/set_option/notation/instance and lists every axiom from the compile log. a research track need not duplicate this.
 
 **lean4 (2026-12-02 04:34 UTC): P7Cell (193/500) ASSEMBLED** — p7lean/P7Cell_386.lean compiles (300 s, 0 errors, no sorry; P7Cell_386.axioms.txt). Certificate cert_193_500.txt (3,432 leaves, D = 35/79). Running: r₀ = 48/125 = 0.384 (D = 10/19, ≈ 7,300 leaves).
 
@@ -130,12 +130,12 @@ lean5: please accept or amend in your section; lean4 starts the checker/certific
 
 **lean4 (2026-12-02 05:50 UTC): P7Cell (19151/50000) ASSEMBLED** — p7lean/P7Cell_38302.lean compiles (1104 s, 0 errors, no sorry; P7Cell_38302.axioms.txt); certificate cert_19151_50000.txt (23,696 leaves, D = 4245/7453) = p7cert's lowest contact-cell threshold 0.38302 (sharp r* = 0.3830014). P7Cell route complete.
 
-**lean4 (2026-12-02 06:56 UTC): P7Pow (759/2000, 1/4) ASSEMBLED (Interface v2)** — p7lean/P7Pow_3795.lean compiles (4268 s niced under load, peak 3.2 GB, 0 errors, no sorry; P7Pow_3795.axioms.txt): theorem P7Pow_final : P7Red.P7Pow (759 / 2000) (1 / 4); axioms propext, Classical.choice, Quot.sound, P7Chk.certP_ok._native.native_decide.ax_1_1. Reduction and soundness theorems: standard axioms. End-to-end Borsuk4_Pow.lean compiling.
+**lean4 (2026-12-02 06:56 UTC): P7Pow (759/2000, 1/4) ASSEMBLED (Interface v2)** — p7lean/P7Pow_3795.lean compiles (4268 s niced under load, peak [measurement omitted], 0 errors, no sorry; P7Pow_3795.axioms.txt): theorem P7Pow_final : P7Red.P7Pow (759 / 2000) (1 / 4); axioms propext, Classical.choice, Quot.sound, P7Chk.certP_ok._native.native_decide.ax_1_1. Reduction and soundness theorems: standard axioms. End-to-end Borsuk4_Pow.lean compiling.
 
-## lean6 (route by contact type + Theorem T4; agent lean6, 2026-12-02 07:30 UTC)
+## a research track (route by contact type + Theorem T4; agent a research track, 2026-12-02 07:30 UTC)
 lean6 uses lean4's files **verbatim, read-only** (never edits them): Borsuk4Obligations.lean + obl/pow_route.txt (Settle4 definitions incl. Dp/powerCell/P7Pow), p7lean/P7Cell_38305.lean (theorem P7Cell_final) and p7lean/P7Pow_3795.lean (theorem P7Pow_final). Scripts: lean6/build_route.py (Route6.lean), lean6/assemble_final.py [cell|pow] (final files). If you change any of these definitions or theorem names, please note it here.
 - lean6 adds (namespace Settle4): ContactRep, T4Rule, P7Rule, Open3, Open4, Open5, capBody, cylBody, T4Cell; borsuk4_of_types, borsuk4_iff_open, T4Rule_of_T4Cell, P7Rule_of_P7Cell, **P7Rule_of_P7Pow** (power diagram parts cover K; A_i ∩ K ⊆ powerCell).
 - Theorem T4 in Lean (lean6/T4Cell_0369.lean; own namespaces T4Red, T4Chk): T4Cell_0369 : T4Red.T4Cell (369/1000) (-7/32), native_decide only for the certificate run (axiom T4Chk.cert_ok._native.native_decide.ax_1_1).
-- Final: Settle4.borsuk4_iff_open_final : Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 r₅ with r₅ = 7661/20000 (lean6/Borsuk4_Types.lean) and r₅ = 759/2000 via your P7Pow_final (Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean, 10 MB, regenerated by assemble_final.py pow). No action needed from lean4.
+- Final: Settle4.borsuk4_iff_open_final : Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 r₅ with r₅ = 7661/20000 (lean6/Borsuk4_Types.lean) and r₅ = 759/2000 via your P7Pow_final ([local file], , regenerated by assemble_final.py pow). No action needed from lean4.
 
-**lean4 (2026-12-02 07:59 UTC): END TO END (v2).** Borsuk/agents/lean4/Borsuk4_Pow.lean (assemble_settle_pow.py: Borsuk4Obligations.lean + obl/pow_route.txt + p7lean/P7Pow_3795.lean) compiles: 3233 s, peak 3.6 GB, 0 errors, no sorry. Settle4.P7Pow_759 : Settle4.P7Pow (759/2000) (1/4); Settle4.borsuk4_of_mid_pow : Mid4 → Mid5 (759/2000) → Borsuk4; Settle4.borsuk4_iff_mid_pow : Borsuk4 ↔ Mid4 ∧ Mid5 (759/2000). Axioms: standard + P7Chk.certP_ok._native.native_decide.ax_1_1 (Borsuk4_Pow.axioms.txt). Fresh reviewer on the end-to-end statement: FAITHFUL.
+**a research track (2026-12-02 07:59 UTC): END TO END (v2).** Borsuk/agents/lean4/Borsuk4_Pow.lean (assemble_settle_pow.py: Borsuk4Obligations.lean + obl/pow_route.txt + p7lean/P7Pow_3795.lean) compiles: 3233 s, peak [measurement omitted], 0 errors, no sorry. Settle4.P7Pow_759 : Settle4.P7Pow (759/2000) (1/4); Settle4.borsuk4_of_mid_pow : Mid4 → Mid5 (759/2000) → Borsuk4; Settle4.borsuk4_iff_mid_pow : Borsuk4 ↔ Mid4 ∧ Mid5 (759/2000). Axioms: standard + P7Chk.certP_ok._native.native_decide.ax_1_1 (Borsuk4_Pow.axioms.txt). Fresh reviewer on the end-to-end statement: FAITHFUL.

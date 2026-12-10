@@ -4,8 +4,9 @@
 # Background: real zeta zeros near 15000 rescaled to density L/2pi; planted pairs rho = 1/2 +- d + i gamma_p.
 # Ratios: R+ = |M(1/2+y+it)|/((1+W_{-y})(1+On)^{k-1}), R- = |M(1/2-y+it)|/(X^y (1+W)(1+On)^{k-1}), A = 12.
 # Naive route (DPC l.665-670) would allow |M| ~ X^{k d}; Lemma Z says X^{d} up to (1+On)^{k-1} factors.
+from pathlib import Path as _paths_Path
 import numpy as np, sys, json, math
-ZEROS = np.load('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy')
+ZEROS = np.load((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy'))
 def S(x):
     x = np.clip(np.asarray(x, float), 0.0, 1.0)
     g = lambda y: np.where(y > 0, np.exp(-1/np.maximum(y, 1e-300)), 0.0)
@@ -76,4 +77,4 @@ if __name__ == '__main__':
                 ex.update({f'e-({c})': math.log(Mc[(round(c*d, 6), '-')]/M0)/(m.th*L) for c in (0.5, 1.0)})
                 row = dict(L=L, cfg=cfg, a=a, d=round(d, 4), k=m.k, logXd=round(m.th*a, 3), logM0=math.log(M0), **worst, **ex)
                 res.append(row); print(json.dumps({kk: (round(v, 4) if isinstance(v, float) else v) for kk, v in row.items()}), flush=True)
-    json.dump(res, open('/Users/adriansager/playground/riemann/Riemann/Deep/UPAudit/logs/nc_toy%s.json' % ('_tiny' if tiny else ''), 'w'), indent=1)
+    json.dump(res, open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/UPAudit/logs/nc_toy%s.json') % ('_tiny' if tiny else ''), 'w'), indent=1)

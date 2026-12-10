@@ -1,4 +1,4 @@
-# explore47 validation (double precision, scipy): explicit-formula identity for the Beurling–Selberg majorant/minorant
+# analysis validation (double precision, scipy): explicit-formula identity for the Beurling–Selberg majorant/minorant
 # R^± of [-t,t] (type Δ, primes n < e^Δ) on Odlyzko zeros1 (first 10^5 zeros).
 import sys, os, math, time
 import numpy as np

@@ -1,10 +1,11 @@
-# z6_mesh.py — explore66, P4 smallest case: forward gap rates gdot_k = 4/g_k - 2 g_k S_k at t = 0 (zero ODE), first 100 gaps of
+# z6_mesh.py — analysis, P4 smallest case: forward gap rates gdot_k = 4/g_k - 2 g_k S_k at t = 0 (zero ODE), first 100 gaps of
 # zeta (z = 2 gamma; all zeros +-x_j up to n = 400, tail by density) and of Davenport–Heilbronn (real zeros + its off-line pairs, gamma < 140).
 # P4: for the globally minimal gap m, S <= 2/m^2 (lattice equality) => gdot >= 0. Test: sign of gdot_k and the lattice ratio S_k g_k^2 / 2.
+from pathlib import Path as _paths_Path
 import mpmath as mp, json, time
 mp.mp.dps = 20
 T0 = time.time()
-LOG = '/Users/adriansager/playground/riemann/Riemann/Deep/ExploreConley/logs/'
+LOG = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreConley/logs/')
 xz = [2*mp.zetazero(n).imag for n in range(1, 401)]
 print('zeta zeros', round(time.time()-T0, 1), 's', flush=True)
 def rates(xs, others, nmax, tailrho=None):

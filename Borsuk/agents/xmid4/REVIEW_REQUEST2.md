@@ -34,9 +34,9 @@ For every such **squared** circumradius, a nine-point diameter-one set forces th
 ## Replay from repo root
 
 ```sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
+export      PYTHONDONTWRITEBYTECODE=1
 D=Borsuk/agents/xmid4
-bash .scratch/memcap.sh 290 20 uv run --no-project --with numpy python -O "$D/polar_check.py"
-bash .scratch/memcap.sh 290 20 uv run --no-project --with numpy python -O "$D/patch_check.py"
+python -O "$D/polar_check.py"
+python -O "$D/patch_check.py"
 bash "$D/probe_patch.sh"
 ```

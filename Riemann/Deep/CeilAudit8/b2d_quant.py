@@ -4,7 +4,7 @@ import numpy as np, math, sys, importlib.util
 spec = importlib.util.spec_from_file_location('b2c', 'Riemann/Deep/CeilAudit8/b2c_turan_stable.py')
 src = open('Riemann/Deep/CeilAudit8/b2c_turan_stable.py').read().split("run(6708")[0]
 src = src.replace("range(0, far_real.size, 1000)", "range(0, far_real.size, 250)").replace("far_real[None, j:j+1000]", "far_real[None, j:j+250]")
-b2c = {}; exec(src, b2c)   # sized: 6001 x 250 doubles = 12 MB per temporary
+b2c = {}; exec(src, b2c)   # sized: 6001 x 250 doubles =  per temporary
 Z = b2c['Z']; M = b2c['M']
 def fm(x, real, pair, gbar, x0, m):
     near = real[np.abs(real-x0) <= b2c['RN']]; far = real[np.abs(real-x0) > b2c['RN']]

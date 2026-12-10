@@ -1,3 +1,5 @@
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, itertools
 from pysat.solvers import Cadical153
 def chi_ge(N, E, k):
@@ -15,7 +17,7 @@ def load(fn, T):
         N = rec['N']; S = set(rec['S']) | {N - s for s in rec['S']}
         E = [(i, j) for i in range(N) for j in range(i + 1, N) if (j - i) % N in S]
     return N, E
-for fn, T, name in [('/tmp/g13e.jsonl', 0, 'G13'), ('/tmp/gamma19.jsonl', 0, 'Gamma19'), ('Borsuk/agents/graph/out/critsub_SG92.jsonl', 0, 'H0')]:
+for fn, T, name in [((_paths_os.path.join(_paths_tmp(), 'g13e.jsonl')), 0, 'G13'), ((_paths_os.path.join(_paths_tmp(), 'gamma19.jsonl')), 0, 'Gamma19'), ('Borsuk/agents/graph/out/critsub_SG92.jsonl', 0, 'H0')]:
     N, E = load(fn, T)
     k = 7
     full = chi_ge(N, E, k)

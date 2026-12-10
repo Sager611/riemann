@@ -8,7 +8,7 @@
   [5041, 10^(10^46.79)], and as no GA1 number lies in [5, 5040], no extraordinary number lies in (4, 10^(10^46.79)] (RH iff 4 is
   the only one); before 10^8576 (their Cor. lowerbound).
 * Adversarial: the newest Zenodo Robin-based RH claim found (F. Vega, 7018145, ICRDM 2022 slides): its Lemma 2 restates Robin's
-  Proposition correctly, so a scout's FLAW there is not one; the first false step was not located this round.
+  Proposition correctly, so a review FLAW there is not one; the first false step was not located this round.
 * Harvest: 2008.04787 asks (l. 85) whether f_{2,1}(n) exceeds its limsup infinitely often and (l. 400) whether the odd Robin
   inequality holds on the finite gap 277093800961598968947975375 < n < c_0 (candidate: close it with RH to 3e12 and explicit
   theta bounds); 1905.09327 (l. 178) asks to improve Ramanujan's constant c_1 > 1.393.

@@ -1,7 +1,9 @@
 
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import json
-exec(open('/Users/adriansager/playground/riemann/.scratch/oddrlean/genlib.py').read())
-d = json.load(open('/Users/adriansager/playground/riemann/.scratch/oddrlean/num3.json'))
+exec(open((_paths_os.environ.get('RIEMANN_PATH_8EB8CDCF2C', 'input-8eb8cdcf2c.py'))).read())
+d = json.load(open((_paths_os.environ.get('RIEMANN_PATH_7FF5FF69A6', 'input-7ff5ff69a6.json'))))
 L2LO = F(*d['L2LO']); L2HI = F(*d['L2HI'])
 def msel(q, thr=F(1, 10**13)):
     a = q-1
@@ -53,7 +55,7 @@ theorem gamma_bounds (hL : LogLike L) {{g : ℝ}}
   have a4 := L_21_16_le hL
   push_cast at h1 h2
   constructor <;> linarith'''
-t = open('/Users/adriansager/playground/riemann/.scratch/oddrlean/GammaL.tmpl',encoding='utf-8').read().replace('GAMMA_NUMERIC', txt)
-open('/Users/adriansager/playground/riemann/Riemann/Deep/OddRobin/Lean/GammaL.lean','w',encoding='utf-8').write(t)
+t = open((_paths_os.environ.get('RIEMANN_PATH_70EF256C14', 'input-70ef256c14.tmpl')),encoding='utf-8').read().replace('GAMMA_NUMERIC', txt)
+open((str(_paths_Path(__file__).resolve().parents[5]) + '/Riemann/Deep/OddRobin/Lean/GammaL.lean'),'w',encoding='utf-8').write(t)
 print('ok')
 

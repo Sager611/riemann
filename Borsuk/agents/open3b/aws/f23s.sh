@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/f23_X.py 2 Borsuk/agents/open3b/out/stars3_s1.npy Borsuk/agents/open3b/out/stars3_s4.npy Borsuk/agents/open3b/out/stars3_s2.npy

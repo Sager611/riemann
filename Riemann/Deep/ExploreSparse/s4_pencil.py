@@ -1,4 +1,4 @@
-# explore61 s4: from s1 npz files: relative in-W1 constant c_e = L Q/R along the hybrid optimizer, the pencil sup_e L e'(S-Om)e / e'Om e,
+# analysis s4: from s1 npz files: relative in-W1 constant c_e = L Q/R along the hybrid optimizer, the pencil sup_e L e'(S-Om)e / e'Om e,
 # the Lemma-B cosine R/sqrt((D^2-R) Q), and N-stability of the scaled head profile L*e.  usage: python3 s4_pencil.py
 import glob, math, numpy as np
 from scipy.linalg import eigh

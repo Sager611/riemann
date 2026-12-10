@@ -1,4 +1,4 @@
-# Review 2 of CRUX_AFTER_X.md (fresh pi reviewer subagent, 2026-12-02 ~09:35 UTC)
+# Review 2 of CRUX_AFTER_X.md (fresh review reviewer review, 2026-12-02 ~09:35 UTC)
 
 1. §2 corollary: false as stated. Let u_α ∈ Π be unit vectors at angle α, and add y_0 = −p/2 + u_0/2, y_150 = −p/2 + u_150/2,
    z_120 = −q/2 + u_120/2, z_30 = −q/2 + u_30/2. Together with p, q, r these form an admissible crux set; all points are spherical.

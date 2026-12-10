@@ -1,4 +1,4 @@
-# LEAN_IFACE — PowDR (ExPowDR on DR) as finite exact checks (agent dr5, for lean4/lean6)
+# LEAN_IFACE — PowDR (ExPowDR on DR) as finite exact checks (agent a research track, for lean4/lean6)
 
 Status: **FROZEN v1 (2026-12-02 13:05 UTC)**.  Changes only by a dated entry under "Changes".  Mathematics: METHOD.md.
 Style and conventions follow Borsuk/agents/p7cert/LEAN_CERT.md and Borsuk/agents/lean4/p7lean/INTERFACE.md v2 (cell 0 after relabelling,

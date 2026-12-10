@@ -1,8 +1,9 @@
 # nb2fals f6: data-free projection of the GP posterior sd of the constant for windows u in [log 100, u_hi],
 # trend = 1 (C3/L) or 2 (C3/L + C4/L^2); hyperparameters from the N <= 4000 REML fits (f3 (a)); K = 50 lines; grid step 0.02.
+import os as _paths_os
 import math, numpy as np
 from scipy.linalg import cho_factor, cho_solve, toeplitz
-Z = np.load('/Users/adriansager/playground/riemann/.scratch/nb2fals/zeros100.npz'); gam = Z['gam']; zp = np.abs(Z['zp']); K = 50; d = 0.02
+Z = np.load((_paths_os.environ.get('RIEMANN_PATH_92FCDC351C', 'input-92fcdc351c.npz'))); gam = Z['gam']; zp = np.abs(Z['zp']); K = 50; d = 0.02
 i, j = np.triu_indices(K, 1); om = gam[j] - gam[i]; la = np.log(gam[0] * gam[1] / (gam[i] * gam[j])); lb = np.log((gam[1] - gam[0]) / om)
 HP = {'B (alpha=1, beta=1)': (0.706, 7.84, 1.62e-4, 1.0, 1.0), 'fitted (alpha=1.05, beta=0.80)': (0.518, 7.75, 1.62e-4, 1.05, 0.80)}
 def sdc(hp, uh, trend):

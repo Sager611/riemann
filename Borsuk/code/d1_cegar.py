@@ -6,6 +6,7 @@ CEGAR over subsets S of L_s containing x0 whose pairs are all at squared distanc
 greedily to L_s, blocks every S on which it is proper.  UNSAT of the proposer = no subset of P with diameter
 sqrt(s) and a non-5-colourable diameter graph.  Exact keys throughout; colourings checked edge by edge.
 """
+import os as _paths_os
 import sys, json, time
 import numpy as np
 from pysat.solvers import Solver
@@ -32,7 +33,7 @@ def run(name, X, key, fv, tl=600):
     return out
 
 if __name__ == '__main__':
-    src = sys.argv[1] if len(sys.argv) > 1 else 'Borsuk/.scratch/d1v2_results.jsonl'
+    src = sys.argv[1] if len(sys.argv) > 1 else (_paths_os.environ.get('RIEMANN_PATH_B73F000358', 'input-b73f000358.jsonl'))
     todo = {}
     for line in open(src):
         r = json.loads(line)

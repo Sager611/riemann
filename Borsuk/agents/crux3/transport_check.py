@@ -8,6 +8,9 @@ within 1 of every contact, contacts pairwise <= 1); every crux edge (9799/10000)
 threshold T' = 9789/10000: (0.999)^2 d^2 in [T'^2, 1] (checked exactly for every edge).  Hence every 5-colouring of the shrunk set has a
 monochromatic pair at distance in [T', 1]: no fixed rule at that Open4 configuration has margin > 1 - T' = 2.11 %.
 Usage: transport_check.py [--rerun]"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import sys, os, hashlib, subprocess, json, numpy as np
 from fractions import Fraction as Fr
 pts_file = 'Borsuk/agents/crux/aws/band/w_s103/points.txt'
@@ -45,8 +48,8 @@ for a, b in E:
     ok &= Tp2 <= d2 <= 1
 res['every_crux_edge_in_shrunk_band'] = bool(ok)
 if '--rerun' in sys.argv:
-    open('/tmp/crux3_cruxcert.cnf', 'wb').write(cnf)
-    rk = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', '/tmp/crux3_cruxcert.cnf', '/tmp/crux3_cruxcert.drat', '--no-binary'], capture_output=True, text=True).returncode
-    dt = subprocess.run(['Borsuk/.scratch/tools/drat-trim/drat-trim', '/tmp/crux3_cruxcert.cnf', '/tmp/crux3_cruxcert.drat'], capture_output=True, text=True).stdout if rk == 20 else ''
+    open((_paths_os.path.join(_paths_tmp(), 'crux3_cruxcert.cnf')), 'wb').write(cnf)
+    rk = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', (_paths_os.path.join(_paths_tmp(), 'crux3_cruxcert.cnf')), (_paths_os.path.join(_paths_tmp(), 'crux3_cruxcert.drat')), '--no-binary'], capture_output=True, text=True).returncode
+    dt = subprocess.run([(_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim')), (_paths_os.path.join(_paths_tmp(), 'crux3_cruxcert.cnf')), (_paths_os.path.join(_paths_tmp(), 'crux3_cruxcert.drat'))], capture_output=True, text=True).stdout if rk == 20 else ''
     res['rerun_kissat_rc'] = rk; res['rerun_drat_trim'] = 's VERIFIED' if 's VERIFIED' in dt else dt[-200:]
 print(json.dumps(res), flush=True)

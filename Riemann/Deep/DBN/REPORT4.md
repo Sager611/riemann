@@ -26,7 +26,7 @@ NO DISCOVERY: Raymond's premises A1–A3 behind Planat's Λ ≤ 0.148612 are wri
 - **Verdict: proved** from published theorems.
 - The constant in Thm 1.5 is ineffective, but only compactness is used, so this is harmless.
 
-## New independent checks (`.scratch/raymond/work/RESULTS.txt`)
+## New independent checks (`[local file]`)
 - **Masses.** I recomputed them in numpy: Euler-mollified head, product tail, reflected branch, and the actual cutoff with new terms. This covered cells 320, 450 and 595 in all 6 classes, plus cells 400 and 500 in classes 0–4.
   - Every value lies inside Raymond's enclosures, with slack ≥ 5.5e-4 below and ≥ 1.9e-3 above, and slack ≥ 0.020 on the weighted mass.
 - **Floor formula (9.2)**, recomputed from the stored budgets with my own Euler cap, for all 3,312 budgets (2 providers × cells 320–595 × 6 classes):
@@ -50,7 +50,7 @@ NO DISCOVERY: Raymond's premises A1–A3 behind Planat's Λ ≤ 0.148612 are wri
 - **Unrefereed:** the analytic text is unrefereed and AI-assisted.
 - **Tightest margins:** the cone conditions (1e-7, tight by design) and cell 0 against the phase infimum (0.025).
 
-**Files** (`.scratch/raymond/`):
+**Files** (`[local file]`):
 - Small files and unzipped sources from the three deposits.
 - `work/{masses,masses2,floorcheck,wall_true,toy_checks}.py`.
-- CPU about 5 min, niced; peak 0.68 GB.
+- CPU about 5 min, niced; peak [measurement omitted].

@@ -1,4 +1,4 @@
-# explore8 results (2026-11-05), printed outputs of the scripts in this folder (one process at a time, single-threaded)
+# analysis results (2026-11-05), printed outputs of the scripts in this folder (one process at a time, single-threaded)
 
 ## test_identity.py 5  (lattice identity vs galerkin_fast, cosine-basis f, ||x||^2 = 1.1429)
 c 5 Galerkin Q(f) = 0.031327234043802055
@@ -70,18 +70,18 @@ c=24.5 P=1.5*2L:  no ext 15997625/791/3955354 | ext envelope 9.443: 122580 nodes
 c=24.5 P=2*2L:    no ext 21330166/1021/3955354 | ext envelope 8.688: 77011 nodes, 1253 neg, last 34074
 
 ## torus_sos2.py (group-ring SOS on Z^4 = <2,3,5,7>, c = 10, P = 1.5*2L, Gram support = exponent box; CLARABEL)
-box (1,1,1,1), |B| = 81: none 2*beta = 13.1698; sep (4 free atoms) 11.4648; mixed (206 free atoms) 6.3538  [~33 s, RSS 0.89 GB]
-(degree too low: 'none' should be 7.075 at sufficient degree; box (2,2,1,1) needed ~2 GB and was stopped)
+box (1,1,1,1), |B| = 81: none 2*beta = 13.1698; sep (4 free atoms) 11.4648; mixed (206 free atoms) 6.3538  [~33 s, RSS ]
+(degree too low: 'none' should be 7.075 at sufficient degree; box (2,2,1,1) needed ~[measurement omitted] and was stopped)
 
 ## torus_lp.py (sampled LP with cutting planes on T^4; envelope = max of the prime polynomial; then lattice scan), c = 10
 P=1.5*2L none:                         envelope 7.0750 (= 2 sigma), lattice 8198 nodes, 64 negative, last 5548, min w -2.489
 P=1.5*2L sep (7 atoms, box 6,4,3,3):    envelope 4.7200, sum|e| 2.32, lattice 794 nodes, 59 negative, last 543, min w -2.549
-P=1.5*2L mixed (53 atoms, box 3,2,1,1): envelope 3.3815 (sampled residual -4.6e-3), sum|e| 4.70, lattice 220 nodes, 31 negative, last 109, min w -2.465  [RSS 0.86 GB]
-(box 4,3,2,2: RSS 2.0 GB, stopped by its 500 s alarm, no result)
-P=1.25*2L mixed (33 atoms, box 3,2,1,1): envelope 3.7356 (sampled residual -8.0e-3), sum|e| 3.59, lattice 257 nodes, 33 negative, last 171, min w -3.282 [RSS 0.72 GB]
+P=1.5*2L mixed (53 atoms, box 3,2,1,1): envelope 3.3815 (sampled residual -4.6e-3), sum|e| 4.70, lattice 220 nodes, 31 negative, last 109, min w -2.465  [RSS ]
+(box 4,3,2,2: RSS , stopped by its 500 s alarm, no result)
+P=1.25*2L mixed (33 atoms, box 3,2,1,1): envelope 3.7356 (sampled residual -8.0e-3), sum|e| 3.59, lattice 257 nodes, 33 negative, last 171, min w -3.282 [RSS ]
 c=16 P=1.25*2L none: envelope 9.9438 (= 2 sigma), lattice 145263 nodes, 152 negative, last 77404, min w -3.070
 c=16 P=1.25*2L sep (6 atoms, box 6,4,2,2,2,2): envelope 7.7166, sum|e| 1.79, lattice 15812 nodes, 155 negative, last 8608, min w -3.979
-c=16 P=1.25*2L mixed (122 atoms, box 2,1,1,1,1,1): envelope 5.4078 (sampled residual -1.0e-1; scan used 5.51), sum|e| 6.90, lattice 1757 nodes, 83 negative, last 1070, min w -4.671 [RSS 1.6 GB: over the 1 GB rule]
+c=16 P=1.25*2L mixed (122 atoms, box 2,1,1,1,1,1): envelope 5.4078 (sampled residual -1.0e-1; scan used 5.51), sum|e| 6.90, lattice 1757 nodes, 83 negative, last 1070, min w -4.671 [RSS : over the  rule]
 (the printed "||C_p|| = 2.510" in torus_lp.py output is the c = 10 value; c = 16: 3.639)
 
 ## bb.py tlp_c10_1.25_mixed.npz 0.05 (branch-and-bound on T^4, second-order Taylor bound, float64)
@@ -89,7 +89,7 @@ level 0: boxes 331776, unresolved 75384, h = 1.31e-01, min centre value -3.7385
 level 1: boxes 1206144, unresolved 143852, h = 6.54e-02, min centre value -3.7433
 level 2: boxes 2301632, unresolved 47172, h = 3.27e-02, min centre value -3.7453
 level 3: boxes 754752, unresolved 0, h = 1.64e-02, min centre value -3.7463
-beta(LP) = 3.7356, verified envelope: Phi >= -3.7856 on the whole torus (boxes checked 4594304)  [13 s, RSS 0.57 GB]
+beta(LP) = 3.7356, verified envelope: Phi >= -3.7856 on the whole torus (boxes checked 4594304)  [13 s, RSS ]
 ## rescan.py tlp_c10_1.25_mixed.npz 3.7856 10
 c=10 P=5.7565: certified envelope 3.7856: scan to r=290.7, nodes 268, negative 33, last neg r 171.4, weights < 1: 72
 ## Chekmachev's certificates for comparison (ChekAudit evidence, our cert.py)

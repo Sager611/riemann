@@ -6,7 +6,7 @@ N=160: R=L2I-CL-J -0.00542; X(N) +0.06947; L<R,Rsh> +0.16366; L2*2I1 -1.16689; L
 N=320: R=L2I-CL-J -0.02924; X(N) +0.05389; L<R,Rsh> -0.05912; L2*2I1 -1.43574; L2*I2 +0.18859; j_opt +3.80659; tilt:L2I-CL +0.80079; tilt+head:L2I-CL +0.01439; opt:L2d2-CL -0.00180
 N=640: R=L2I-CL-J +0.00600; X(N) +0.03663; L<R,Rsh> +0.05284; L2*2I1 -1.09129; L2*I2 +0.11289; j_opt +4.83330; tilt:L2I-CL +0.93139; tilt+head:L2I-CL +0.01118; opt:L2d2-CL -0.00550
         0.91 real         0.51 user         0.13 sys
-            49676288  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -22,4 +22,4 @@ N=640: R=L2I-CL-J +0.00600; X(N) +0.03663; L<R,Rsh> +0.05284; L2*2I1 -1.09129; L
                 2546  involuntary context switches
            455780879  instructions retired
            220099775  cycles elapsed
-            20529656  peak memory footprint
+

@@ -1,9 +1,9 @@
-# t3b_universal.py — explore6 T3: methods that use only "g multiplicative, |g| <= 1" (Katai/BSZ, Daboussi,
+# t3b_universal.py — analysis T3: methods that use only "g multiplicative, |g| <= 1" (Katai/BSZ, Daboussi,
 # Montgomery-Vaughan) cannot give power savings even against a badly approximable rotation.
 # g(p) = e(-p*phi) on primes, g(p^k) = 0 (k >= 2), so g(n) = mu^2(n) e(-phi * sopf(n)); then
 # T(x) = sum_{n<=x} g(n) e(n*phi) contains pi(x) exactly (phase 0 at primes) and |T(x)| ~ x/log x.
 # Compare: sum_{n<=x} mu(n) e(n*phi) ~ sqrt(x) (Test A), proven x^{4/5+eps} (Vaughan-type minor-arc bound).
-# Memory: int8/int32 sieve arrays, chunked sums (peak well under 1 GB).
+# Memory: int8/int32 sieve arrays, chunked sums.
 import numpy as np, math, time
 t0 = time.time()
 X = 10**7

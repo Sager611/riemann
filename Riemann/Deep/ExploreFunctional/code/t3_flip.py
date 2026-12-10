@@ -1,8 +1,9 @@
-# t3_flip.py (explore39): term-wise Beurling-Deny minorant Q_flip = Q - F (anti-Markov parts flipped), per parity.
+# t3_flip.py (analysis): term-wise Beurling-Deny minorant Q_flip = Q - F (anti-Markov parts flipped), per parity.
 # lambda_0(Q) >= lambda_0(Q_flip) and Q_flip is Markov, so Barta evaluates it; where lambda_0(Q_flip) < 0 no Markov comparison of the
 # explicit-formula terms certifies the window.
+import os as _paths_os
 import sys, numpy as np, math, json, time
-sys.path.insert(0, '.scratch/explore39'); from xform import Form, barta_lp
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_FE3DD36D99', 'input-fe3dd36d99'))); from xform import Form, barta_lp
 kind = sys.argv[1] if len(sys.argv) > 1 else 'zeta'
 rho = 1.324717957244746
 t0 = time.time()

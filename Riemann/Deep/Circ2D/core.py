@@ -1,5 +1,5 @@
 # core.py -- independent mpmath reconstruction of the planar certificate
-# (OpenAI preprint "A sharp Fourier certificate for planar circle packing").
+# (the cited source preprint "A sharp Fourier certificate for planar circle packing").
 # Written from the TeX formulas only (not from the authors' verification code).
 import mpmath as mp
 import re, os

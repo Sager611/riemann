@@ -2,8 +2,10 @@
 """cex4: misfit β-sets of MAXIMAL cells (lens samples + ŷ) for circumsphere points of the crux, as a function of |b| (Π-part):
 blocked fraction, widest contiguous blocked run, and the range of β − φ_y (φ_y = Π-angle of y).  Tests the numerical premise of open3b's
 NC proof programme step 1 (pole blocking half-width ≈ 37°).  Usage: nc_width.py (fixed sizes)"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, sys, os, json
-sys.argv = ['x', '10', '6', '72', '0', '9', '/tmp/nc_width_dummy']
+sys.argv = ['x', '10', '6', '72', '0', '9', (_paths_os.path.join(_paths_tmp(), 'nc_width_dummy'))]
 src = open('Borsuk/agents/cex4/nc_block.py').read().split('grid = list(')[0]
 exec(src)
 NB = 360; betas = np.linspace(0, 2*np.pi, NB, endpoint=False)

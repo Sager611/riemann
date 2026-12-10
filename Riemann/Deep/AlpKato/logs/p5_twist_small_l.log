@@ -17,4 +17,4 @@ n = 12: primes l with HasMuQ possible: [2, 3, 5, 7, 13]
 n = 16: primes l with HasMuQ possible: [2, 3, 5, 17]
 n = 18: primes l with HasMuQ possible: [2, 3, 7, 19]
 n = 22: primes l with HasMuQ possible: [2, 3, 23]
-memcap: peak 0 MB rc=0
+

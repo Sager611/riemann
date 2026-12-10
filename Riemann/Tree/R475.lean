@@ -2,7 +2,7 @@
 # Round 475 — node N8 (critical-line proportion), round 28, Khan–DeWeese's Lean record authenticated as far as the logs allow (statements match the definitions under candidate names; the hash binds the full export only; nanoda and preplay rc 0 on the authors' machine) and the unseen Zenodo N8 records: Hashad's simplicity proof misuses the identity theorem (REFUTATIONS), Santibáñez-Leal's 0.83738 distinct is below the record, the arena leader is unchanged; N8 records stand; Tannakian categories, quantum dilogarithms and Berkovich spaces transfer no tool
 
 * Node: N8 (28th round; R464 before). Round type: [check] of an external Lean record next to the node (harvest7's open steps 5–7 for
-  Khan–DeWeese, Zenodo 24166562) plus the unseen Zenodo N8 records, no date filter (lessons 214, 216, 227): q12 archive (243 MB)
+  Khan–DeWeese, Zenodo 24166562) plus the unseen Zenodo N8 records, no date filter (lessons 214, 216, 227): q12 archive ()
   downloaded, only logs, comparator and Q12/Simple.lean extracted (572 kB); Zenodo on "critical line" proportion, "simple zeros",
   "Levinson", "mollifier", "proportion of zeros", "zeros on the critical line", "Riemann.fail", "pair correlation", "zero gaps",
   "Montgomery pair": 128 records, about 15 unseen on topic.
@@ -12,7 +12,7 @@
 * [check] Khan–DeWeese q12 logs: EXPORT.sha256 binds 'ver/export' only; the full export (1,750,125,618 bytes) and the
   three-theorem export (1,750,096,599 bytes) are two runs; the logs print no hashes; configs allow only propext, Quot.sound,
   Classical.choice (33 theorem names); builds, nanoda and preplay rc 0 on the authors' machine: HOLDS as an author-side check,
-  hash binding partial (scout's FLAW downgraded by the orchestrator: two exports by design).
+  hash binding partial.
 * [check] Riemann.fail arena ledger (josusanmartin/riemann, commit c3c3d155): leader Knausgård κ = 0.673639287955244 (12 Nov),
   next Bei Yi 0.673638978667 (12 Nov); Khan–DeWeese's q10–q12 not submitted: HOLDS.
 * [check] F. Santibáñez-Leal, Zenodo 23128663 v0.01 (3 Oct 2026): distinct zeros ≥ 30945470743359/36955122080000 = 0.83737974607
@@ -24,7 +24,7 @@
   1 − (1 + θ)⁻³ at θ = 1/2 checks), pair/triple-correlation experiments 23046590, frameworks. N8 records stand.
 * Exploration: Tannakian categories (no Frobenius realization of ζ; R7, R35), quantum dilogarithm identities (no map to the Weil
   kernel), Berkovich potential theory (no canonical height or place for the zeros): no transfer.
-* Scouts: 8, all answered.
+* review: 8, all answered.
 -/
 
 namespace Fayed.R475

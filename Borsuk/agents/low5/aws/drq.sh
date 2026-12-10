@@ -1,1 +1,0 @@
-cd Borsuk/agents/low5 && bash run_jobs.sh jobs_drq.txt aws/frontierDRq.jsonl 2 frontier.py && bash run_jobs.sh jobs_powadvq.txt aws/powadvq.jsonl 2 powadv.py

@@ -1,5 +1,5 @@
 # pairtest.py (morirate): (a) a pair at distance delta: zero gamma_{k+1} moved to gamma_k + delta (delta -> 0 = double zero);
-# (b) several zeros deleted at once (additivity of the lost-sample law). Galerkin matrix as in lostsample.py (explore19 wmat.py).
+# (b) several zeros deleted at once (additivity of the lost-sample law). Galerkin matrix as in lostsample.py (analysis wmat.py).
 # Usage: pairtest.py c sector mode   (mode = pair:k  or  sets)
 import sys, os, json, math, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ExploreAntenna', 'code'))

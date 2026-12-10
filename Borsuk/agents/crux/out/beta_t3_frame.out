@@ -1,3 +1,3 @@
 {"inst": "Borsuk/agents/crux/out/inst_t3_frame.json", "nray": 6000, "nsup": 1992, "maxdist": 1.1547}
 {"thr": 0.97, "res": ["UNSAT", "1400"]}
-memcap: killed after 2400 s (peak 105 MB)
+resource wrapper: killed after 2400 s

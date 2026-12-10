@@ -15,7 +15,7 @@
   (needs a rational positive-real transfer; Weil's symbol is not rational; R316), Fourier quasicrystals (2610.10652 needs integer
   masses and a pure-point transform; the zeros' measure carries the continuous Gamma term): no idea.
 * Processed: dirli (N3): first explicit certified Li ranges for Dirichlet L-functions, Re lambda_n(chi) > 0 for n <= 26.12 t0(q)^2,
-  q <= 400,000 (routine, COROLLARIES; reviewer: correct, block coverage rechecked by the orchestrator).
+  q <= 400,000 (routine, COROLLARIES; reviewer: correct, block coverage rechecked by the review).
 -/
 
 namespace Fayed.R339

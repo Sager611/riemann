@@ -1,4 +1,4 @@
-# Reviewer verdict on statement fidelity (fresh reviewer subagent, 2026-12-02 04:00 UTC)
+# Reviewer verdict on statement fidelity
 
 Brief: Borsuk/agents/lean5 review brief (inline statements: shared header, ValidFor/DirGoodB, P7Cell_of_dirGood(B), dirGood_of_cover, P7Cell_1957_of_cover, axioms; questions (a) identity with Settle4.P7Cell, (b) hypotheses no stronger than the certificate provides, (c) vacuity/junk values, (d) vertex encoding).
 

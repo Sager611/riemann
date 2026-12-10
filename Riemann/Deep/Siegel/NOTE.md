@@ -4,11 +4,11 @@ Paper: B. Kerr, "A simpler proof that there are no Landau–Siegel zeros" (v1, 1
 arXiv comment). Read from the TeX e-print (`siegel_zero_proof.tex`, 419 lines). Equation numbers below are the
 compiled ones: (1) bias, (3)/(4) Frobenius, (9) = `eq:PS`, (11) = `eq:count-condition`.
 
-Other sources read: OpenAI, "Uniform exclusion of Landau–Siegel zeros" (1 Oct 2026, TeX at
-github.com/openai/math/…/build/paper.tex); Banks, arXiv 2610.15483 (TeX, structure and abstract);
+Other sources read: external, "Uniform exclusion of Landau–Siegel zeros" (1 Oct 2026, TeX at
+github.com/the cited source/math/…/build/paper.tex); Banks, arXiv 2610.15483 (TeX, structure and abstract);
 D. W. Masser, Invent. Math. 63 (1981) 81–95, pp. 81–83 (scan at GDZ, PPN356556735_0063 / LOG_0011; not kept,
 GDZ terms forbid redistribution); Tao's blog post of 19 Oct 2026 and its comments; arXiv API listings.
-Arithmetic checks: `check.py` (pure Python, < 2 s, < 50 MB) → `check_output.txt`.
+Arithmetic checks: `check.py` (pure Python, < 2 s, < [measurement omitted]) → `check_output.txt`.
 
 ## 0. Shape of the proof
 Siegel zero ⇒ χ(p) = −1 on almost all log-mass of primes ≤ Q (Lemma 1). Pigeonhole over polynomials
@@ -23,13 +23,13 @@ all N⁴ points. Masser: deg F ≥ ((N−1)/3)^{4/3} > D ≥ deg F. Contradictio
 - 1/(s−1) − 1/(s−β) = (1−β)/((s−1)(s−β)) ≤ (1−β) log²X since s−β ≥ s−1. Right error term (sharper:
   min(log X, (1−β) log²X)). Implied constant absolute.
 - "Davenport, eq. (2), p. 89": content standard; exact page/number not checkable (book not openly available).
-  OpenAI §2 proves the identical bound in full, so nothing hangs on the citation.
+  external §2 proves the identical bound in full, so nothing hangs on the citation.
 
 ## 2. Number field and Frobenius: correct for q ≠ 8
 - K = Q(√q, √2) has degree 4 and {1, √q, √2, √2q} is a Z-basis of O = Z[√q, √2] iff q ∉ {1, 8} (up to squares
   q ≠ 2·□). Fundamental discriminants: only q = 8 fails (K = Q(√2), O = Z[√2]; also Lemma 7's hypothesis fails:
   v = (4, √2, −2√2, −1) is Q-dependent). q = −8, −4, 4m are fine (√q = 2√m). Harmless: the proof is only used for
-  |q| ≥ q_0. OpenAI uses squarefree d and excludes d = 2 explicitly.
+  |q| ≥ q_0. external uses squarefree d and excludes d = 2 explicitly.
 - For q < 0 one must read √(2q) as √2·√q (sign convention). Harmless.
 - (√q)^p = q^{(p−1)/2} √q ≡ (q/p) √q, (√2)^p ≡ (2/p) √2 (Euler's criterion; χ(p) = (q/p) for odd p ∤ q),
   p-th power is additive mod p and fixes Z mod p ⇒ (3), (4). The Milne citation is unnecessary.
@@ -89,9 +89,9 @@ Implicit: ((N−1)/3)^μ ≥ ((N−1)/3)^{4/3} needs (N−1)/3 ≥ 1 (true for N
   Choose γ > 30(C+1), then ε ≲ 1/(C γ²), then |q| ≥ q_0(γ, ε). γ, ε depend only on absolute constants, so q_0
   is absolute.
 - Not in the paper: the finite range |q| < q_0. It follows from finiteness: finitely many χ; each L(s, χ) has
-  finitely many zeros in [½, 1) and L(1, χ) ≠ 0; zeros β < ½ give (1−β) log|q| > ½ log 3. OpenAI §5 does this
+  finitely many zeros in [½, 1) and L(1, χ) ≠ 0; zeros β < ½ give (1−β) log|q| > ½ log 3. external §5 does this
   via a sequence argument. So "absolute c" is consistent; effective in principle, but Kerr's c is not explicit
-  (explicit versions of the OpenAI route: Banks δ₀ = 3·10⁻³ for q ≥ 10¹⁰; arXiv 2610.21511: 5.8·10⁻⁴, Lean).
+  (explicit versions of the external route: Banks δ₀ = 3·10⁻³ for q ≥ 10¹⁰; arXiv 2610.21511: 5.8·10⁻⁴, Lean).
 
 ## 10. Davenport–Heilbronn sanity test: passes
 Arithmetic input beyond "a Dirichlet series with a real zero":
@@ -102,8 +102,8 @@ Arithmetic input beyond "a Dirichlet series with a real zero":
 The real zero enters only through (a), as "χ(p) = −1 on ≥ ~97.5 % of the log-mass up to Q". A DH-type linear
 combination of L-functions has neither (a) nor (b); the argument does not apply to it.
 
-## 11. Comparison with OpenAI (1 Oct 2026)
-| | OpenAI | Kerr |
+## 11. Comparison with external (1 Oct 2026)
+| | external | Kerr |
 |---|---|---|
 | auxiliary object | interpolation determinant Δ ≠ 0 (greedy rows, weights 1:H:H) | Siegel-lemma polynomial F (weights 1:8:8) |
 | non-vanishing | self-proved uniform interpolation lemma (nearest-point + Lagrange) | Masser 1981, Theorem 1 |
@@ -111,13 +111,13 @@ combination of L-functions has neither (a) nor (b); the argument does not apply 
 | exponent gap | log U vs (3/4)(1 + S₂/S₁) log U | (4/3) log N vs (13/10) log B, needs 13/10 > 5/4 |
 | small q | explicit sequence argument | not stated |
 Same field, same points, same analytic lemma. Kerr trades the self-contained interpolation lemma for a
-45-year-old published zero estimate; the OpenAI interpolation lemma would also give a Masser-type bound
+45-year-old published zero estimate; the external interpolation lemma would also give a Masser-type bound
 (with a worse constant), which Kerr's proof could use instead (only log D ≈ (4/3) log N matters).
 
 ## 12. Public record (fetched 2026-10-21)
 arXiv 2610.21099: v1 only, no comments. Tao, "A sketch of the proof of non-existence of Siegel zeroes"
 (19 Oct 2026): lists Banks, Kerr, Green simplifications; praises Kerr's use of Masser; no error raised against
-Kerr in the fetched comments. arXiv 2610.21511 builds on a Lean formalization of the OpenAI argument.
+Kerr in the fetched comments. arXiv 2610.21511 builds on a Lean formalization of the external argument.
 
 ## 13. Minor slips (none affects correctness)
 1. "K has degree four", Z-basis: false for q = 8 (one modulus; covered by the finite step).

@@ -1,6 +1,6 @@
 # OUTLINE — Masullo, *The Music of the Primes* (940 pp., PDF 20 Nov 2026 18:13 UTC)
 
-PDF page = printed page (offset 0). `l.` = line in `.scratch/masullo/music.txt`. Formula claims confirmed on page images (see PROBES.md / logs).
+PDF page = printed page (offset 0). `l.` = line in `[local file]`. Formula claims confirmed on page images (see PROBES.md / logs).
 
 ## Structure (TOC, p. 3–5, l. 1–120)
 | Ch. | pp. | content |

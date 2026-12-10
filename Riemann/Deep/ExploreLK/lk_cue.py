@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""explore58: CUE characteristic polynomials as exact real-rooted type-pi trig polynomials (period N, density 1).
+"""analysis: CUE characteristic polynomials as exact real-rooted type-pi trig polynomials (period N, density 1).
 Target (discrete analogue of Z): flat spectrum over frequencies -N/2..N/2 and Gonek ratio d/m1 = 1 (zeta, RH).
 Columns: CUE samples, optionally 'hard-core' modified to all gaps >= delta. LP feasibility (cone).
 """

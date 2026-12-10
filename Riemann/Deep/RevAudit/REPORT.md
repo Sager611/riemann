@@ -62,12 +62,12 @@ Adversarial scans step t by a fraction of the peak width of the sum (Kr/(4L) for
 
 - arXiv 2602.05614: v1 only (5 Feb 2026, 40 pp.), no journal reference, no erratum.
 - OpenAlex W7128004822: 3 citing works, all using 0.611 (and 0.566) as input, none checking it: 2603.16023 (Tudzi, divisor problem), 2607.10053 (Tudzi, d₃), 2609.22624 (Fiori et al., zero density; "recent claimed improvements"; also uses Remark 3.1's 0.470795 t^{1/6} log t + 4.04972 t^{1/6} − 21.5437 for t > 7·10^11).
-- Zenodo: "2602.05614" 0 hits; creator Revers: nothing on ζ; title (zeta AND explicit): 37 hits, none on t^{1/6} log t bounds (R433: Rafiq 22952309 re-verifies HPY, not Revers). arXiv listings Oct–Nov 2026, math.NT and math.CA (`.scratch/lst.py`): no erratum, check, improvement or formalization.
+- Zenodo: "2602.05614" 0 hits; creator Revers: nothing on ζ; title (zeta AND explicit): 37 hits, none on t^{1/6} log t bounds (R433: Rafiq 22952309 re-verifies HPY, not Revers). arXiv listings Oct–Nov 2026, math.NT and math.CA (`[local file]`): no erratum, check, improvement or formalization.
 - Side finding (not our input): 2603.16023 l. 549 quotes HPY for 0.592 t^{1/6} log t on 200 ≤ t < 5.5·10^7; HPY prove 0.592 only up to 10^7 (l. 299–310) and 0.618 on [10^7, 5.5·10^7) (l. 312–337); the Lehman-type bound reaches 0.6179 at 5.5·10^7.
 
 ## 6. Dependency map
 
-New check (`make_hpy_variant.py` → `/tmp/revaudit_hpy/certify_hpy.py`): Explicit611's certificate with Revers's 2.7/2.9 replaced by HPY's refereed Lemmas 2.5/2.6 (constant 2 − 4/π, β = 32/(3√(πc)) + (2−4/π)/W^{1/3}; 10 exact replacements, nothing else changed). HPY's lemmas have no t ≥ 5·10^6, r ≥ 4 or c < 3 hypothesis, so item 8 is moot. Run `certify_hpy.py 0.568 ABCEF 500 39894 1e10 6000` (copy under /tmp, 301 s, 47 MB; `logs/run_hpy_0568.log`): **ALL PARTS OK**; max ratios A 0.56693 (Arb, no lemma), B 0.56329, C 0.56797 at (n₁, K) = (611, 152), E (t ≥ 10^10) 0.560078, F (t ≥ 8.97·10^17) 0.482061 (same numbers in the exploratory run at 0.65, `logs/run_hpy_065.log`). Reviewer (verdict-only, formulas inline): all five swapped bounds CORRECT, "no unrefereed constant remains necessary".
+New check (`make_hpy_variant.py` → `[local path]`): Explicit611's certificate with Revers's 2.7/2.9 replaced by HPY's refereed Lemmas 2.5/2.6 (constant 2 − 4/π, β = 32/(3√(πc)) + (2−4/π)/W^{1/3}; 10 exact replacements, nothing else changed). HPY's lemmas have no t ≥ 5·10^6, r ≥ 4 or c < 3 hypothesis, so item 8 is moot. Run `certify_hpy.py 0.568 ABCEF 500 39894 1e10 6000` (copy under /tmp, 301 s, ; `logs/run_hpy_0568.log`): **ALL PARTS OK**; max ratios A 0.56693 (Arb, no lemma), B 0.56329, C 0.56797 at (n₁, K) = (611, 152), E (t ≥ 10^10) 0.560078, F (t ≥ 8.97·10^17) 0.482061 (same numbers in the exploratory run at 0.65, `logs/run_hpy_065.log`). Reviewer (verdict-only, formulas inline): all five swapped bounds CORRECT, "no unrefereed constant remains necessary".
 
 | Entry | Inputs from 2602.05614 | If 2.5–2.9 failed | Refereed-only (HPY + Gabcke + Arb) |
 |---|---|---|---|
@@ -80,7 +80,7 @@ New check (`make_hpy_variant.py` → `/tmp/revaudit_hpy/certify_hpy.py`): Explic
 | HPY 0.618 (refereed), sub-Weyl 54.6 t^{27/164} (uses 0.618 on [3, e^75]) | none | hold | hold |
 | citing works 2603.16023, 2607.10053, 2609.22624; Harvest3 candidate 5 | 0.611 | void | can use 0.568 |
 
-The variant's bounds dominate the original ones pointwise (X_m gains 1 + 2/π; β_H ≥ β_R because cW^{1/3} ≥ 0.3·5π^{1/3} > 0.56 = (6/π−1)/(1+2/π)), so under the hypotheses the certificate asserts it rests on either lemma set. Suggested for the orchestrator: replace the record's caveat "rests on Lemmas 2.5–2.9 of 2602.05614 (unrefereed)" by "holds with HPY's refereed lemmas (0.56797; t ≥ 10^10: 0.5601); Revers's lemmas audited correct (RevAudit)".
+The variant's bounds dominate the original ones pointwise (X_m gains 1 + 2/π; β_H ≥ β_R because cW^{1/3} ≥ 0.3·5π^{1/3} > 0.56 = (6/π−1)/(1+2/π)), so under the hypotheses the certificate asserts it rests on either lemma set. Suggested for the review: replace the record's caveat "rests on Lemmas 2.5–2.9 of 2602.05614 (unrefereed)" by "holds with HPY's refereed lemmas (0.56797; t ≥ 10^10: 0.5601); Revers's lemmas audited correct (RevAudit)".
 
 ## 7. Referee verdict (plain words)
 

@@ -54,7 +54,7 @@ with a unit pair in one part, i.e. the rule fails).
 | reg:-0.24 | 0.375 | 1 | 0.9905 | edges 1.000,1.000,1.000,1.000,1.000,1.000; t = 0.5; unit pairs p1-p2 p1-p3 p1-p4 p2-p3 p2-p4 p2-y p3-p4 p3-x p4-x a+-p2 a+-a- a--p2 a--y |
 
 
-## Type 4, cap rule on AWS (a1: 60 starts, seeds 101–145) — max(part 1, part 5) per cap level C
+## Type 4, cap rule on remote (a1: 60 starts, seeds 101–145) — max(part 1, part 5) per cap level C
 | r | C = −0.18 | −0.20 | −0.22 | −0.24 | −0.26 | best |
 |---|---|---|---|---|---|---|
 | 0.375 (local) | – | 0.978 (0.968/0.978) | – | 0.991 | 1.002 | ≈ 0.978 |
@@ -71,7 +71,7 @@ with a unit pair in one part, i.e. the rule fails).
   0.975 (r = 0.37), 1.015 (0.365), 1.040 (0.36), 1.083 (0.35), 1.139 (0.34). No gain below 0.37: the adversary puts a horizontal
   diametral pair (two contacts at level −√(r − 1/4)) as low as possible, which makes the cylinders tall.
 
-## Type 5 below 0.38 (crux_adv5.py, AWS a2/a3, 40 starts)
+## Type 5 below 0.38 (crux_adv5.py, remote a2/a3, 40 starts)
 - P7 power cells (weights −1.5 λ_i) with min weight ≥ λ0: r = 0.378: 1.049 (λ0 = 0.1; worst: 3 heavy + 2 light contacts 0.134);
   r = 0.375: 1.08–1.16; r = 0.37: 1.09–1.17. Power cells do not extend below 0.38 even for non-degenerate weights.
 - Cap rule on the four heavy contacts (light contact p5, frame n ⊥ aff(p1..p4), cap level relative to that hyperplane):
@@ -80,7 +80,7 @@ with a unit pair in one part, i.e. the rule fails).
   by neither rule.
 
 
-## Type 3: β₅ of the outer body Ω₃(T) = B(0, R) ∩ ⋂ B(P_i, 1) ∩ {|x3| ≤ ½, x4 ≤ ½} (crux_beta2.py, AWS b3; samples 6000 rays
+## Type 3: β₅ of the outer body Ω₃(T) = B(0, R) ∩ ⋂ B(P_i, 1) ∩ {|x3| ≤ ½, x4 ≤ ½} (crux_beta2.py, remote b3; samples 6000 rays
 + 1500 support points; CEGAR with CaDiCaL; UNSAT = β₅(sample) ≥ thr, an exact-able lower bound; COL = colourable sample)
 | r | triangle (arcs) | edges | thr 0.98 | thr 0.99 |
 |---|---|---|---|---|
@@ -99,7 +99,7 @@ Reading: fixed partitions of the 3-contact outer body have at most ≈ 1–2 % r
   two contacts sit in two of the b-sector classes. Not a cone/fan structure.
 
 
-## Type 3 with the four frame witnesses fixed (crux_beta3.py, AWS w1): β₅ of Ω₃ ∩ B(p±, 1) ∩ B(q±, 1) ∩ slab, r = 1/3
+## Type 3 with the four frame witnesses fixed (crux_beta3.py, remote w1): β₅ of Ω₃ ∩ B(p±, 1) ∩ B(q±, 1) ∩ slab, r = 1/3
 | witnesses | thr 0.94 | 0.96 | 0.98 |
 |---|---|---|---|
 | on the axis, t = 0.5 / 0.45 / 0.4227 | UNSAT | UNSAT | COL |
@@ -122,7 +122,7 @@ has ≤ 2 % margin even at 32 fans and no certification path (the blocking probl
 
 
 ## R5 (five contacts, r ∈ (3/8, 0.384]) — paired with cex4 (PAIR.md)
-### Fixed rules vs adversary (crux_adv5.py; frame witnesses a± realised; AWS p1–p4)
+### Fixed rules vs adversary (crux_adv5.py; frame witnesses a± realised; remote p1–p4)
 - P7 power cells w = −1.5 λ: r = 0.382: 0.976; 0.380: 0.995; 0.378: 1.049; 0.376: 1.077 (worst = split apex F2: 3 heavy contacts
   forming a unit triangle, 2 light contacts at unit distance from all three and close to each other; 9 unit edges).
 - Cap rule on the four heavy contacts (p5 = lightest, frame n ⊥ aff(p1..p4)): fails once λ5 ≥ 0.11–0.13 (1.00–1.03 at 0.376–0.38).
@@ -141,15 +141,15 @@ has ≤ 2 % margin even at 32 fans and no certification path (the blocking probl
 - So power diagrams of the contacts (any weights) fail on the split apex at r ≤ ≈0.3753 (numerical): near 3/8 the rule must use
   more than the contacts (frame or non-power cells). The optimal lift is symmetric (w_heavy = 0, w_light = Δ), Δ ≈ β·s45 with
   β = 0.23 (0.384), 0.29 (0.38), 0.34 (0.378), 0.47 (0.376) — weights affine in the squared edges (p7cert's Lemma V) are natural:
-  rule powd:β, w_a = β Σ_b (1 − |p_a − p_b|²) (AWS p5 running).
+  rule powd:β, w_a = β Σ_b (1 − |p_a − p_b|²) (remote p5 running).
 - Sampled β₅ of the contacts-only outer bodies (crux_beta3.py, w2): F2 at 0.378 ∈ [0.90, 0.93) (UNSAT 0.90, COL 0.93); F2 at 0.38
   and four adversary configurations at 0.3752: COL at 0.90. Large room for non-power partitions.
 
-### Weights affine in the squared edges (rule powd:β, w_a = β Σ_b (1 − |p_a − p_b|²)), adversary (AWS p5, p7)
+### Weights affine in the squared edges (rule powd:β, w_a = β Σ_b (1 − |p_a − p_b|²)), adversary (remote p5, p7)
 - r = 0.382: β = 0.25 → 0.961; 0.380: 0.975; 0.3795: 0.979; 0.379: 0.989 (β = 0.3: 0.991); 0.378: ≥ 1.0007 for all β; 0.376: ≥ 1.046.
 - Two competing worst families: F2 (vertex of Lemma S's simplex, wants a large lift) and F4 V-shape (one light contact with two
   equal short edges, an interior point of the simplex; wants a smaller lift). Best power per configuration: F4 0.961 (0.378),
-  0.978 (0.376). Handoff to p7cert: HANDOFF_p7cert.md (certify powd:0.25 for r ≥ 0.3795 by their vertex method).
+  0.978 (0.376). Handoff to a research track: HANDOFF_p7cert.md (certify powd:0.25 for r ≥ 0.3795 by their vertex method).
 ### Merged-pair cap rule with frame near 3/8 (EL: two lightest within s0)
 | r | s0 = 0.3 | 0.45 | 0.6 |
 |---|---|---|---|
@@ -160,7 +160,7 @@ has ≤ 2 % margin even at 32 fans and no certification path (the blocking probl
   lower light contact, as in the cap rule).
 
 ## Type-3 crux, deeper (r = 1/3, equilateral unit contact triangle T on a great circle, frame |x3| ≤ ½, x4 ≤ ½)
-### β₅ of Ω₃^frame with denser samples (crux_beta2.py; AWS b5, x1)
+### β₅ of Ω₃^frame with denser samples (crux_beta2.py; remote b5, x1)
 | samples (rays + support) | thr 0.99 | 0.995 | 1.0 |
 |---|---|---|---|
 | 7.4k (seed 1001) | COL | | |
@@ -206,9 +206,9 @@ Bodies Ω₃^frame ∩ (Π × D(c, ρ)) with the three touching points (0, v_j),
 - A fixed partition of the outer body only has to avoid distances in [1 − ε, 1] inside classes; classes may contain pairs > 1.
   In the continuum a connected class still has diameter < 1 − ε, so the gain is only through classes made of pieces > 1 apart
   (cross distances of two connected pieces form an interval).
-- Data: the certified 0.99 core (3,576 points): 91 % of its far pairs are > 1. The 0.98 core (1,907 points) is band-colourable
+- Data: the certified 0. (3,576 points): 91 % of its far pairs are > 1. The 0. (1,907 points) is band-colourable
   at [0.98, 1] (CaDiCaL 248 s) — but its band classes are single 0.98-linkage clusters containing pairs > 1, i.e. a sparse-sample
-  artefact; the continuum test is the band CEGAR with interior shell points (crux_band.py, AWS bc1).
+  artefact; the continuum test is the band CEGAR with interior shell points (crux_band.py, remote bc1).
 - w-coordinates (μ, √2 b) make the sphere part an orthogonality problem: diametral ⇔ ⟨w, w′⟩ = 0, non-contact pairs need b-angles
   > 90° apart (closed b-quadrants are diametral-free), the obstruction sits at the contacts and their partner spheres S_k.
 
@@ -273,7 +273,7 @@ Bodies Ω₃^frame ∩ (Π × D(c, ρ)) with the three touching points (0, v_j),
   free of cross edges. canon_test.py: true on 791 sets (deep points in Q_1 in 300+ of them). Mechanism (heuristic): deep y is
   near the Reuleaux arc A_p, so its non-contact partners z lie near p (A^p_z ≈ 0.5–0.99, Lemma Q(a) in the limit); a point z near
   p must satisfy 2⟨z − p, y′ − p⟩ ≥ |z − p|² for every neighbour y′ of p, which pins b_z when p's shallow neighbours spread.
-  Adversary: canon_adv.py (AWS canonadv).
+  Adversary: canon_adv.py (remote canonadv).
 
 ## Theorem SR (08:00 UTC, PROVED: 3 fresh reviewers, the first two found definition gaps only, repaired; SR_note.md)
 - Constant-width K ⊂ ℝⁿ splits into n + 1 ⇔ the closure V̄ of its singular set does. Proof: a proper splitting of V̄ (Lemma P:
@@ -283,5 +283,5 @@ Bodies Ω₃^frame ∩ (Π × D(c, ρ)) with the three touching points (0, v_j),
   antipodal-free by (P) and (W2) → Proposition N.
 - Meaning: the smooth part of a constant-width body never obstructs Borsuk; Borsuk in ℝⁿ ⇔ singular closures split. For the
   crux and the project: search spaces for obstructions can be restricted to singular skeletons (e.g. of ball polytopes).
-- Recent arXiv listings (math.MG 2026-11/12, math.CO 2026-11): nothing on this (scout); 2611.05631 'On Diameter Graphs Problems: A
+- Recent arXiv listings (math.MG 2026-11/12, math.CO 2026-11): nothing on this; 2611.05631 'On Diameter Graphs Problems: A
   proof of Brass's Conjecture' may be relevant to finite diameter graphs in ℝ⁴ (not read).

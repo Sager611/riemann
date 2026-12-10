@@ -25,7 +25,7 @@
     moduli, natural zeros kept); (ii) random search on the restoration
     optimisation of Thm op:restoration.
 
-Run:  python3 verify.py      (single thread; about 20 s and 30 MB on an M-series Mac,
+Run:  python3 verify.py      (single thread; about 20 s and  on an M-series Mac,
       Python 3.14 + mpmath 1.3.0; 99 checks; runtime and memory are printed at the end)
 """
 import cmath

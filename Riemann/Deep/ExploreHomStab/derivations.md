@@ -1,4 +1,4 @@
-# explore9 derivations (homological stability → RH tree)
+# analysis derivations (homological stability → RH tree)
 
 ## 1. Where the arithmetic enters (from the TeX sources, e-prints read 2026-11-05)
 
@@ -28,7 +28,7 @@ F = A Π ζ̃ Π g^{−1/2}. Degree check: k(2k − 1) − 3k(k − 1)/2 = k(k +
 Numerics (cfkrs.py): Taylor coefficients of F by an FFT on a polycircle (N = 32, radii 0.1·(1, 0.93, 0.86)); odd p ≤ 2·10^4 exactly; p > 2·10^4 by the p^{−2} term of log A_p,
   log A_p = t²(h_4 − h_2 − h_2²/2 − S_2/2) + t³(h_6 − h_4 + h_2 − h_2 h_4 + h_2² + h_2³/3 − S_3/3) + O(t⁴), t = 1/p, h_m = h_m(p^{−z}), S_m = Σ_{i≤j}(y_i y_j)^m,
   summed with τ_m = Σ_{p > P0} (log p)^m p^{−2}/m! (primes to 10^7, PNT integral beyond). k = 1 check: A(0) = ½ Π_{p odd}(1 − 1/(p(p+1))) = 0.42266532 (carefree constant 0.70444220 × 6/5 × ½) = 2 × 0.21133266. ✓
-Independent check (check_cfkrs.py): direct recipe sum at shifts α = δ(1, √2, √3), 60 digits, linear extrapolation in δ (M_k(−α) = Π X(1/2 − α) M_k(α), so the error is O(δ)): k = 2, L = 14: 20.0389043 vs FFT 20.0389047; k = 3, L = 14: 163.80516 vs 163.80592 (O(δ²) remainder). N = 40, r = 0.12 reproduces the k = 3 coefficients to 1e−11. k = 4 (N = 24, r = 0.15, 467 s, 182 MB) and (N = 20, r = 0.18) agree to 1e−11 relative; leading coefficient 6.9159159e−12 = a_4 / 4,838,400 with a_4 = 3.346·10^{−5} (Keating–Snaith factor Π_{j≤4} j!/(2j)!).
+Independent check (check_cfkrs.py): direct recipe sum at shifts α = δ(1, √2, √3), 60 digits, linear extrapolation in δ (M_k(−α) = Π X(1/2 − α) M_k(α), so the error is O(δ)): k = 2, L = 14: 20.0389043 vs FFT 20.0389047; k = 3, L = 14: 163.80516 vs 163.80592 (O(δ²) remainder). N = 40, r = 0.12 reproduces the k = 3 coefficients to 1e−11. k = 4 (N = 24, r = 0.15, 467 s, ) and (N = 20, r = 0.18) agree to 1e−11 relative; leading coefficient 6.9159159e−12 = a_4 / 4,838,400 with a_4 = 3.346·10^{−5} (Keating–Snaith factor Π_{j≤4} j!/(2j)!).
 Diaconu–Whitehead residue (1804.00690 Thm A, family χ_{2d} = χ_{8d}): (9/(256π)) 2^{1/4}(−181 + 128√2) Γ(1/4)^4 ζ(1/2)^7 Π_{p odd} P(p^{−1/2}) = −0.003420 (theirs: ≈ −0.0034). ✓
 
 ## 3. DH mean square (dh_test.py)

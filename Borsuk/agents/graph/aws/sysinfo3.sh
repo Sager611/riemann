@@ -1,1 +1,0 @@
-free -m | head -2; uptime; ps aux --sort=-%mem | grep -v grep | grep python | head -14 | awk "{print \$4, \$6/1e6, \$10, \$13, \$14}"

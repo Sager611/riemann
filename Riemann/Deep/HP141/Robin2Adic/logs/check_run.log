@@ -1,4 +1,4 @@
-== start 19:25:11 cwd=/Users/adriansager/playground/riemann/Riemann/Deep/HP141/Robin2Adic cmd: uv run --no-project --with python-flint --with mpmath python3 check.py
+== start 19:25:11 cwd=Riemann/Deep/HP141/Robin2Adic cmd: uv run --no-project --with python-flint --with mpmath python3 check.py
 KLN rows at H0 = 3e12: not admissible (dropped): ['0.60']
 KLN rows at H0 = 3e12: A(sigma0) = 0.65:2.7922 0.70:3.7563 0.75:4.9832 0.80:6.5478 0.85:8.5122 0.86:8.9580 0.87:9.4220 0.88:9.9044 0.89:10.406 0.90:10.926 0.91:11.466 0.92:12.024 0.93:12.601 0.94:13.196 0.95:13.810 0.96:14.441 0.97:15.089 0.98:15.753 0.99:16.431
 (1) W(s): Arb closed form (cert) / quadrature; KLN quad uses the exact (log kt)^{2s}, so ratio >= 1:
@@ -10,9 +10,9 @@ KLN rows at H0 = 3e12: A(sigma0) = 0.65:2.7922 0.70:3.7563 0.75:4.9832 0.80:6.54
   s=0.873  KLN 2.56757e-15 ratio 1.0 | CS 2.64015e-16 ratio 0.999999996 | mpmath-cf/quad KLN 1.0 CS 0.999999996
 (2,3) CS_b4_corrected: continuous zero term 7.569977e-24; majorant 7.6484741e-24 = 2^-76.7911; cert 7.6617938e-24; cert/check 1.001741
 (2,3) KLN_RH3e12: continuous zero term 8.703014e-23; majorant 8.7108642e-23 = 2^-73.2815; cert 8.7364609e-23; cert/check 1.002938
-memcap: peak 25 MB rc=0
+
       191.00 real       131.55 user        87.40 sys
-            42074112  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -28,5 +28,5 @@ memcap: peak 25 MB rc=0
               551765  involuntary context switches
            229898910  instructions retired
            230300002  cycles elapsed
-             2261328  peak memory footprint
+
 == end 19:28:22 rc=0

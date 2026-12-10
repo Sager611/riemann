@@ -1,4 +1,4 @@
-# Reviewer (verdict-only, no tools), 2026-11-20 08:21-08:23 UTC, run a6c64639, model gpt-6-astra (thinking xhigh)
+# Reviewer (verdict-only, no tools), 2026-11-20 08:21-08:23 UTC, run a6c64639, model analysis (analysis)
 Task: the explicit complex saddle bound, steps S1-S6 + the G-oscillation bound, pasted inline with all formulas (FULLPROOF.md §1 / §8):
 S1 saddle fixed point and beta; S2 contour [0, al/2] + vertical + horizontal ray through u0(z); S3 ray concavity (Re(z/u^2) > 0);
 S4 core: C3 <= c3 e^{2al}, C3 s1 <= kappa0/4, error <= 16 C3/kappa0^2, relative c3 sqrt(2 phi2) e^{-al}/(pi^2 cos^2 2beta);

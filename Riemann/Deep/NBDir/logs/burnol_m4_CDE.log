@@ -11,9 +11,9 @@ E: L=     40 L*||P_R 1||^2 = 0.123979  (R: 50 zeros, |g|<60.0; limit sum_R 1/|rh
 E: L=    100 L*||P_R 1||^2 = 0.127950  (R: 50 zeros, |g|<60.0; limit sum_R 1/|rho|^2 = 0.130739); L*|b0|^2=0.027333 vs 1/|rho0|^2=0.027396
 E: L=   1000 L*||P_R 1||^2 = 0.130481  (R: 50 zeros, |g|<60.0; limit sum_R 1/|rho|^2 = 0.130739); L*|b0|^2=0.027333 vs 1/|rho0|^2=0.027396
 E: L= 100000 L*||P_R 1||^2 = 0.130719  (R: 50 zeros, |g|<60.0; limit sum_R 1/|rho|^2 = 0.130739); L*|b0|^2=0.027333 vs 1/|rho0|^2=0.027396
-memcap: peak 27 MB rc=0
+
       309.59 real       241.73 user       154.65 sys
-            89341952  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -29,4 +29,4 @@ memcap: peak 27 MB rc=0
               618794  involuntary context switches
            406775736  instructions retired
            484539429  cycles elapsed
-             2326864  peak memory footprint
+

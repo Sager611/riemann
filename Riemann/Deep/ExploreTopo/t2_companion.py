@@ -1,4 +1,4 @@
-# explore18 test T2: class AIII/BDI winding (Toeplitz-type index) of a companion E with Re E = F on the critical line.
+# analysis test T2: class AIII/BDI winding (Toeplitz-type index) of a companion E with Re E = F on the critical line.
 #   Exact companion  E_c = F + c F'       (on the line: A - i c A', A = F(1/2+it) real)
 #   Levinson's       E_L = (1 - lam/L) F + F'/L,  lam = gamma-factor log-derivative (= h * (zeta + zeta'/L) for xi)
 # Index bound: N_0(window) >= |W| - 1, W = (1/pi) * change of arg E along the line.

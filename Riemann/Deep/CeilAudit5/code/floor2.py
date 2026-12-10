@@ -2,6 +2,7 @@
 # ceilaudit5 floor2.py (N1): least eigenvalue of Weil's zero-side form q[g] = sum_rho fhat(rho), f = g*g~, on L^2[-a/2, a/2]
 # with the TRUE zeros 1/2 +- i gamma_k (gamma_k <= GMAX) plus ONE hypothetical off-line quadruple 1/2 +- delta +- i gamma0.
 # on-line zero: |G(i g)|^2 + |G(-i g)|^2 ; off-line pair at +-gamma0: 2Re[G(d+i g0) conj G(-d+i g0)] + same at -g0;  G(z) = int g(x) e^{zx} dx.
+import os as _paths_os
 import sys, math, json
 import numpy as np, mpmath as mp
 GMAX = float(sys.argv[1]); g0 = float(sys.argv[2])
@@ -30,4 +31,4 @@ for d in (0.05, 0.1):
         out.append(dict(delta=d, a=a, N=N, lam=lam, pair_only=pair_only))
         print('delta %.2f a %4.1f N %4d: least eigenvalue with true zeros %.4e | pair alone %.4e | ratio %.3f' % (d, a, N, lam, pair_only, lam/pair_only), flush=True)
         del H
-json.dump(out, open('.scratch/ceilaudit5/floor2.json', 'w'), indent=1)
+json.dump(out, open((_paths_os.environ.get('RIEMANN_PATH_27C76956DE', 'input-27c76956de.json')), 'w'), indent=1)

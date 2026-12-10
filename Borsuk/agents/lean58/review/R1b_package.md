@@ -203,7 +203,7 @@ theorem borsuk8_iff_rows : BorsukN 8 ↔
     RowOn 8 9 (Set.Icc (5/18) (4/9)) := by ...
 
 ## #print axioms (from compile logs)
-# #print axioms of every main lean58 theorem (Lean v4.35.0-rc2, Mathlib 065356127b); from Borsuk/.scratch/lean58/build/*.log
+# #print axioms of every main lean58 theorem (Lean v4.35.0-rc2, Mathlib 065356127b); from [local file]
 LNBasic.lean (errors: 0)
   Borsuk58.borsukN_iff_unit: [propext, Classical.choice, Quot.sound]
   Borsuk58.exists_minBall: [propext, Classical.choice, Quot.sound]

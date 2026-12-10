@@ -99,7 +99,7 @@ Previous best (fresh samples): crux3 0.573 (regular 0.36), 0.715 (short-edge 0.3
 Reading: contact confinement removes one side, not the capacity problem; the coupling between different hubs (diam X ≤ 1) carries
 the factor 1.4–5 between these bounds and the true maximum, as at r = 1/3 (ub MACHINERY §3).
 
-## 4. Lead for set-dependent rules (for crux3 / the orchestrator) — NUMERICAL
+## 4. Lead for set-dependent rules (for crux3 / the review) — NUMERICAL
 Pole fan: v₀ = n (normal of H) and the four other axes v_a = −n/4 + (√15/4) t_a with t_a the regular tetrahedron Procrustes-aligned
 to the contact directions (polefan38.py, cell diameters by stratum sampling + SLSQP, bodydiam38.py).
 - On Ω ∩ {x₄ ≥ −β}: all five cells < 1 for β ≤ 0.4 at r = 0.365 (short-edge: north cell 0.997, lower cells ≤ 0.962; regular: 0.985 /

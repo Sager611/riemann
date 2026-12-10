@@ -1,4 +1,4 @@
-# li3_certify.py (explore56): Arb certificate that lambda_3 < 0 for an explicit positive symmetric law (so the
+# li3_certify.py (analysis): Arb certificate that lambda_3 < 0 for an explicit positive symmetric law (so the
 # change-of-measure positivity of BPY 2001 / arXiv 2411.08863 stops at lambda_2), plus a law matching zeta's first two
 # Esscher cumulants (kt_1 = lambda_1, kt_2 = lambda_2 - 2 lambda_1) with lambda_3 < 0.
 # M(w) = p cosh(a w) + (1-p) cosh(b w); F(s) = M(s-1/2)/M(1/2) = E[Y^s] for a positive Y, F(s) = F(1-s), F(0) = F(1) = 1.

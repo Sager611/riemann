@@ -1,2 +1,0 @@
-$PY Borsuk/agents/rows58/cegar5b.py 0.84 0.005 2500 51 Borsuk/agents/rows58/aws/far_star51 5 6 star 2000 0 > Borsuk/agents/rows58/aws/far_star51.log 2>&1
-$PY Borsuk/agents/rows58/cegar5b.py 0.84 0.005 2500 52 Borsuk/agents/rows58/aws/far_star52 5 6 star 2000 0 > Borsuk/agents/rows58/aws/far_star52.log 2>&1

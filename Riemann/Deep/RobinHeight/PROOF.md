@@ -11,7 +11,7 @@ n(x) := sqrt(x) log x (normalisation used by the certificate); T0 := 3*10^12; ga
 | # | statement | source |
 |---|---|---|
 | H1 | every zero rho = beta + i gamma with 0 < gamma <= T0 has beta = 1/2 | Platt-Trudgian, Bull. LMS 53 (2021), arXiv 2004.09765, abstract/main theorem |
-| H2 | zeta(s) != 0 for Re s > b0, b0 = 7/8 (variant b0 = 0.87338196661320752); by the functional equation also none with Re s < 1 - b0 | OpenAI 2026 (Lean-checked, sorry-free port in Riemann/Deep/QRH); variant: Bebel (Lean-checked per QuasiRiemannTracker, axioms unchecked) |
+| H2 | zeta(s) != 0 for Re s > b0, b0 = 7/8 (variant b0 = 0.87338196661320752); by the functional equation also none with Re s < 1 - b0 | external 2026 (Lean-checked, sorry-free port in Riemann/Deep/QRH); variant: Bebel (Lean-checked per QuasiRiemannTracker, axioms unchecked) |
 | H3 | abs(N(t) - (t/2pi) log(t/(2 pi e))) <= R(t) := 0.1038 log t + 0.2573 log log t + 9.3675 for t >= e | Hasanalizade-Shen-Wong, J. Number Theory 235 (2022), arXiv 2107.06506, Corollary 1.2 (label main-thm) |
 | H4 | sum over all nontrivial zeros of 1/(rho(1-rho)) = 2 + gamma - log 4pi = 0.0461914179... | classical (Davenport, Ch. 12; also Nicolas 2012, arXiv 1202.0729, eq. (beta)) |
 | H5 | psi_1(x) := int_0^x psi = x^2/2 - sum_rho x^{rho+1}/(rho(rho+1)) - x log 2pi + zeta'(-1)/zeta(-1) - sum_{r>=1} x^{1-2r}/(2r(2r-1)), x >= 1, the rho-series absolutely convergent | Ingham 1932, Thm 28 |

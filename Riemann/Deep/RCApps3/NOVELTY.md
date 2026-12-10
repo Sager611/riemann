@@ -1,6 +1,6 @@
 NEW: nothing found states or implies Theorem 1 (large sieve over pairs (D, χ ∈ Cl(D)^), D ~ X, at the family size X^{3/2} for N ≤ X^{5/6}), Theorem 2 (zero density on average over D, X^{(13−8σ)/(7−2σ)}) or Theorem 3 (every form of discriminant D represents a prime ≤ 2|D|^A, any A > 1.1307, for all but O(X^{1−c}) D). Caveats: the pair-counting device behind Lemma 2 is known (Soundararajan 2000, Heath-Brown–Pierce 2017); for a² + nb² alone, Baier–Zhao 2007 already give a prime < 4n for density-one n.
 
-# Adversarial novelty check of RCApps3 (2026-10-21; raw data in `.scratch/rcnov3/`)
+# Adversarial novelty check of RCApps3 (2026-10-21; raw data in `[local file]`)
 
 ## Closest work, per claim
 | Claim | Closest prior work (statement read) | Comparison | Verdict |
@@ -20,7 +20,7 @@ Also read, no overlap: Duke–Friedlander–Iwaniec, Duke 79 (1995) (mean values
 - GXL evidence API, 11 claims (`gxl_0–6.json`, `gxlB_0–3.json`, `gxl.out`, `gxlB.out`): support only for Ditchen, Zaman 2018, Sardari, Heath-Brown–Pierce, Humphries–Khan, Young and Hecke one-level-density papers; nothing for Theorems 1–3.
 - arXiv: API 16 queries answered before rate limiting (`ax.out`); HTML search 68 queries (`axh1–3.out`); 25 abstracts (`abs_*.html`); TeX read with rg: Heath-Brown–Pierce 1409.3177, Hough 1005.1458, Young 2208.03358, Ditchen 1312.1502, Pascadi–Thorner 2508.14888, Baier–Zhao math/0605563; newest math.NT listing, 15–21 Oct 2026, 207 entries (`nt_recent.html`).
 - zbMATH Open API with reviews, 38 queries (`zb.out`, `zbr_*.out`); Semantic Scholar citations of Ditchen (4), Humphries–Thorner (11), Heath-Brown–Pierce (22) (`s2cit.out`); OpenAlex 7 searches before the IP budget ran out (`oa.out`).
-- Zenodo API, 10 queries (`zen.out`); Hexagon API, all 323 works (none new since the RCApps2 audit), keyword scan plus rg of the 102 math.NT TeX sources (only 2610.00178 §54); openai/math, 749 preprints, none new, keyword scan (`hxoai.out`).
+- Zenodo API, 10 queries (`zen.out`); Hexagon API, all 323 works (none new since the RCApps2 audit), keyword scan plus rg of the 102 math.NT TeX sources (only 2610.00178 §54); the cited source/math, 749 preprints, none new, keyword scan (`hxoai.out`).
 
 ## Residual risk
 - Not opened: Duke–Friedlander–Iwaniec, Annals 1995 (roots of quadratic congruences), Iwaniec–Li 2007, Duke–Kowalski 2000 (statement taken from Ditchen), Kowalski–Michel 2002 beyond Cor 7. Journals outside arXiv were searched only through zbMATH and OpenAlex metadata.

@@ -1,4 +1,4 @@
-# explore30 qmc3: needed gap at d = 0.37 for narrower bumps vs the asymptotic allowed gaps 4 pi A
+# analysis qmc3: needed gap at d = 0.37 for narrower bumps vs the asymptotic allowed gaps 4 pi A
 # (A = 0.0946: arXiv 2606.31441 Cor. improvedzeta; A = 0.1038: HSW 2022; A = 0.112: Trudgian 2014), plus the S_1 check
 # (max |int (S_mod - mean)| over the block, compared with Trudgian's |S_1(t)| <= 0.059 log t + 2.067).
 # usage: uv run --no-project --with numpy python3 qmc3_gap.py

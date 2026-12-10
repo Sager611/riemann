@@ -15,9 +15,9 @@ theta  om^2   pi_N^2/om^2 - 1 at N = [10, 40, 160, 640, 1280, 2000]   [L*(pi^2-o
 3/10  0.029052 (|rho|^2 0.3782)  3.94e-01 2.50e-01 1.72e-01 1.38e-01 1.22e-01 1.15e-01   [0.908 0.921 0.875 0.894 0.876 0.874]
 chi: d_N^2 log N at N = [10, 40, 160, 640, 1280, 2000] 0.0547 0.0469 0.0474 0.0453 0.0455 0.0465
 done 9s mem (79.348216, 95.567872)
-memcap: peak 24 MB rc=0
+
        18.57 real         6.10 user         8.10 sys
-           114049024  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -33,4 +33,4 @@ memcap: peak 24 MB rc=0
                33213  involuntary context switches
             74489995  instructions retired
             71731223  cycles elapsed
-             2244944  peak memory footprint
+

@@ -9,7 +9,7 @@
   'conjecture' hits); our 0.107559925318 and 0.2788 already beat their 0.156821 and 953/3200: NONE.
 * Own-record audit (DBNB2 REPORT l. 1-12, mpmath at 60 digits): b0 - B_2 = 7.097e-20 with B_2 = (777 - sqrt 1081)/852, so Bebel's
   edge B_2 + 2.2e-254 moves Lambda by 0.2507 (b0 - B_2) = 1.8e-20 only; the exact rational is 0.10755992531713450753 < 0.107559925318;
-  the starting height (2 b0 - 1)^2 + 10^-12 = 0.5576563719687857 is as quoted (the scout's 'FLAW' came from my task text, which
+  the starting height (2 b0 - 1)^2 + 10^-12 = 0.5576563719687857 is as quoted (the review 'FLAW' came from my task text, which
   dropped the 10^-12 startup gap): HOLDS.
 * Adversarial: Zenodo RH proofs via heat flow, de Bruijn-Newman, Laguerre-Polya or Jensen polynomials since 1 Nov: the newest
   (23891946, 23891944; 2 Nov) are already in NOGO (framework, no proof claim): KNOWN.

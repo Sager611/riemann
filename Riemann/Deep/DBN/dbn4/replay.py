@@ -1,7 +1,8 @@
 
+import os as _paths_os
 import json, math, sys
 from fractions import Fraction as F
-base='/Users/adriansager/playground/riemann/.scratch/dbn3/src/anc/certificate/'
+base=(_paths_os.environ.get('RIEMANN_PATH_2D2DAACEC0', 'input-2d2daacec0') + '/')
 def load(kind='refined'):
     return [json.load(open(base+'inputs/'+kind+'/'+n)) for n in ['SOURCE_OLD_ENHANCED.json','SOURCE_RETUNED.json']]
 def kernels(S):

@@ -10,7 +10,7 @@ unwrapped points 129549; max |d arg zeta| there 1.012e-02; Im f(-r) = 0.000e+00 
 dft done t=75.7s
 wrote logs/lam_r998.txt; worst error bound 6.398e-38; total 76.5s
        77.56 real        40.38 user         1.40 sys
-           198311936  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -26,4 +26,4 @@ wrote logs/lam_r998.txt; worst error bound 6.398e-38; total 76.5s
               184849  involuntary context switches
            445356386  instructions retired
            210245911  cycles elapsed
-            14795256  peak memory footprint
+

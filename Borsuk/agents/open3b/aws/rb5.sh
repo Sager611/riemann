@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/real_batch.py Borsuk/agents/open3b/out/sdpcegar_s105.json 3

@@ -1,6 +1,6 @@
 time: command terminated abnormally
        71.52 real        44.63 user         1.04 sys
-            21053440  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -16,4 +16,4 @@ time: command terminated abnormally
               171678  involuntary context switches
         275184055082  instructions retired
         104707471838  cycles elapsed
-            19726696  peak memory footprint
+

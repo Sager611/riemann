@@ -1,4 +1,4 @@
-# explore61 working notes (appended as found; REPORT.md is the deliverable)
+# analysis working notes (appended as found; REPORT.md is the deliverable)
 - W1 := {f ∈ L²(0,∞): f = a_m + b/x on I_m = (1/(m+1), 1/m) (m ≥ 1), f = b/x on (1,∞); one b}. Closed.
   ρ_{1/k} ∈ W1: on I_m, {1/(kx)} = (1/k)(1/x) − ⌊m/k⌋. χ ∈ W1. Hence V_N ⊂ W1 for all N.
   RH ⇒ V_∞ = W1 (χ ∈ V_∞ and contractions f(kx) keep V_∞; 1_(0,1/k) = χ(kx) span the piecewise constants; ρ_1 gives b).

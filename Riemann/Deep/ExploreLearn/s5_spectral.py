@@ -1,13 +1,14 @@
-# explore31 s5: "spectral bias" picture of the Baez-Duarte fit.  Eigen-decomposition of the natural Gram G_M (M = 1440):
+# analysis s5: "spectral bias" picture of the Baez-Duarte fit.  Eigen-decomposition of the natural Gram G_M (M = 1440):
 # lambda_j (descending), target coefficients theta_j^2 = (u_j . b)^2 / lambda_j (explained variance per eigenmode), sum = 1 - d_M^2.
 # Spectral-truncation learning curve E_spec(J) = 1 - sum_{j<=J} theta_j^2 (top-J eigenmodes, the KRR/PCA order) vs d_N^2 (first N dilations).
 # usage: uv run --no-project --with numpy --with scipy python3 s5_spectral.py
+import os as _paths_os
 import sys, math
 import numpy as np
 from scipy.linalg import eigh
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from memcap import check, mem
-OUT = '/Users/adriansager/playground/riemann/.scratch/explore31/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_7662F3A402', 'input-7662f3a402') + '/')
 __import__('os').makedirs(OUT, exist_ok=True)
 EG = 0.57721566490153286061
 C = 2 + EG - math.log(4 * math.pi)

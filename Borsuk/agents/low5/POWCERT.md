@@ -1,4 +1,4 @@
-# Theorem PowAll — no power diagram of the contacts splits the five-contact outer body (agent low5)
+# Theorem PowAll — no power diagram of the contacts splits the five-contact outer body (agent a research track)
 
 Status: CERTIFIED (exact rational box certificates, independent exact verifier: VERIFIED for all twelve configurations below).
 Reviewer 2026-12-02 ≈12:10 UTC: mathematics sound (normalisation, admissibility, coverage, exact arithmetic); GAPS in the verifier only

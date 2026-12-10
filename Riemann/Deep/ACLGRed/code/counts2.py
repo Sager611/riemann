@@ -1,5 +1,6 @@
+import os as _paths_os
 import json, math
-rows = [json.loads(l) for l in open('/Users/adriansager/playground/riemann/.scratch/aclgred/spec_all.jsonl')]
+rows = [json.loads(l) for l in open((_paths_os.environ.get('RIEMANN_PATH_41FFC23967', 'input-41ffc23967.jsonl')))]
 sig = [2, 3, 4]
 print("| λ² | N | dim/sector | ev<1e-10 | odd<1e-10 | ev<1e-2 | odd<1e-2 | " + " | ".join("#(1e-2, ½log%d)" % s for s in sig) + " | #(1e-2, 1) | first non-min ev / odd |")
 print("|" + "---|"*(10 + len(sig) - 2))

@@ -16,4 +16,4 @@ UpperTheory.Gal.Lim.limFinOdd_of dist 7
   limFinOdd_of[7] < coreAll_of[6] < galoisLocalGlobal_of_geometry_lift[5] < galoisLocalGlobalStrong_of_geometry_lift[4] < galoisRepresentations_of_thetaLift[3] < galoisLocalGlobalStrong_recParameter[2] < everyCharacter[1] < allChi[0]
 UpperTheory.Gal.Int.Cong.congFinOdd_of_ex dist 6
   congFinOdd_of_ex[6] < galoisLocalGlobal_of_geometry_lift[5] < galoisLocalGlobalStrong_of_geometry_lift[4] < galoisRepresentations_of_thetaLift[3] < galoisLocalGlobalStrong_recParameter[2] < everyCharacter[1] < allChi[0]
-memcap: peak 0 MB rc=0
+

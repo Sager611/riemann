@@ -1,1 +1,0 @@
-ls -la ~/l7lean/mods/ | head; ls ~/riemann/Borsuk/agents/lean7/lk/mods/ | head; ls ~/riemann/Borsuk/agents/lean7/lk/mods/data | head -3; ls ~/riemann/Borsuk/agents/lean7/lk/mods/data | wc -l

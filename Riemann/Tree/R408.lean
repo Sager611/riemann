@@ -12,9 +12,9 @@
   t^{-min(delta/2, 1/31)}; delta = 1/8 already gives t^{-1/31}: HOLDS.
 * Akbary-Maarefparvar 2508.11125 Thm (l. 379-381): GRH only through Ihara's bound (l. 1279-1333). Index 2 means h = 2^t, so the
   class group is (Z/2)^{t-2} x Z/4 of exponent 4 and lies in EKN's exponent-4 list, complete without GRH (Exp48, largest |D| 435,435);
-  exact class numbers by counting reduced forms for every d <= 435,435 (orchestrator, 2.4 s) give 161 fields, largest d = 40,755,
+  exact class numbers by counting reduced forms for every d <= 435,435 give 161 fields, largest d = 40,755,
   equal to the paper's table, and the classical 65 with one class per genus as a sanity check: HOLDS (polya_index2.py).
-* Fuselier-Iezzi-Kozek-Morrison-Namoijam 2306.03051: the scout's FLAW stands: besides Littlewood's bound (l. 808-846) GRH enters
+* Fuselier-Iezzi-Kozek-Morrison-Namoijam 2306.03051: the review FLAW stands: besides Littlewood's bound (l. 808-846) GRH enters
   through Wesolowski's Thm 6.4 (l. 997-999); not routine, and Page-Wesolowski 2309.10432 is already unconditional.
 * Exploration: collective motion (Cucker-Smale flocking, Vicsek, graph consensus), paired-comparison ranking (Bradley-Terry, Elo,
   Rank Centrality, HodgeRank) and tidal harmonic analysis (Doodson sums, Rayleigh criterion): dissipative or finite-graph

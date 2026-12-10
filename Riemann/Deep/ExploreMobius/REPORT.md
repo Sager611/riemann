@@ -1,12 +1,12 @@
 NO IDEA: Möbius-disjointness bounds for mean-zero observables also hold for g ≡ 1, so they cannot bound M(x); and every family that passes through the constant returns exactly the zero-free exponent fed into its constant part: for the digit twists e(α s₂(n)) the two-constants inequality on the arc is an identity for the frequency-0 part (1+z)^λ (the sup form even loses log₂(1+sin πδ)), for rotations the major arcs need the half-plane ((2+Θ)/3 ≥ Θ), and the size of M(X) sits in correlations at shifts h ≳ X/16 (measured to 2^22), out of reach of the 2026 two-point Chowla theorem, while even uniform square-root Chowla would give only Θ = 3/4.
 
-# Exploration explore6: Möbius disjointness (Sarnak), Chowla and Möbius pseudorandomness → RH tree (2026-11-05)
+# Exploration analysis: Möbius disjointness (Sarnak), Chowla and Möbius pseudorandomness → RH tree (2026-11-05)
 
-Field: Sarnak's conjecture, Chowla, Gowers uniformity of μ, digit and automatic sequences, quantitative rates. Brief: .scratch/orca/explore6-brief.md. Notation: M(x) = Σ_{n≤x} μ(n); Θ = exponent of M; B_2 = (777 − √1081)/852 = 0.8733819666 (the tree's Lean-checked half-plane for ζ and every Dirichlet L); c(α) = −log₂|cos πα|. Derivations: [derivations.md](derivations.md).
+Field: Sarnak's conjecture, Chowla, Gowers uniformity of μ, digit and automatic sequences, quantitative rates. Brief: [local file] Notation: M(x) = Σ_{n≤x} μ(n); Θ = exponent of M; B_2 = (777 − √1081)/852 = 0.8733819666 (the tree's Lean-checked half-plane for ζ and every Dirichlet L); c(α) = −log₂|cos πα|. Derivations: [derivations.md](derivations.md).
 
 ## Survey (one page)
 - **Sarnak's conjecture.** Proved for rotations (Davenport 1937, uniform (log x)^{−A}), nilsequences (Green–Tao 0807.1736, (log N)^{−A}), horocycle flows (Bourgain–Sarnak–Ziegler 2013: Kátai-type criterion, no rate), automatic sequences (Müllner 1602.03042, qualitative), AC0 and the whole Walsh system (Green 2012; Bourgain 1109.2784), skew products (Liu–Sarnak, Wang; Lau–Ma 2602.03399), systems with singular spectrum (el Abdalaoui 2006.07646). Survey: Ferenczi–Kułaga-Przymus–Lemańczyk 1710.04039. el Abdalaoui 2607.29275: the Möbius flow has entropy (6/π²) log 3. Tao: log-Sarnak ⟺ log-Chowla. Algom–Wang 2406.06956: the decay in log-Sarnak can be arbitrarily slow.
-- **Chowla.** Matomäki–Radziwiłł–Tao 2015 (averaged), Tao 2016 (log, k = 2), Helfgott–Radziwiłł (1/√log log), Pilatte (JAMS 2026, (log)^{−c}). **OpenAI, "Ordinary two-point correlations of multiplicative functions" (24 Sep 2026, github openai/math, 87 pp.): the ordinary two-point Chowla conjecture, with a (log X)^{−c} saving, c absolute, for each fixed pair of affine forms.** The method uses high traces of a divisor graph. Follow-ups: Wang–Yi 2610.16394, Lü–Wang–Wu 2610.20242 (Σ Λ(n)μ(n+2) = o(x), the parity-problem model case), Huo–Lian–Ouyang 2610.12869, Wang–Yang 2610.34912. Chinis 2105.14653: Siegel zeros imply Chowla and Sarnak along a subsequence.
+- **Chowla.** Matomäki–Radziwiłł–Tao 2015 (averaged), Tao 2016 (log, k = 2), Helfgott–Radziwiłł (1/√log log), Pilatte (JAMS 2026, (log)^{−c}). **external, "Ordinary two-point correlations of multiplicative functions" (24 Sep 2026, github external/math, 87 pp.): the ordinary two-point Chowla conjecture, with a (log X)^{−c} saving, c absolute, for each fixed pair of affine forms.** The method uses high traces of a divisor graph. Follow-ups: Wang–Yi 2610.16394, Lü–Wang–Wu 2610.20242 (Σ Λ(n)μ(n+2) = o(x), the parity-problem model case), Huo–Lian–Ouyang 2610.12869, Wang–Yang 2610.34912. Chinis 2105.14653: Siegel zeros imply Chowla and Sarnak along a subsequence.
 - **Short intervals, Gowers norms.**
   - Matomäki–Teräväinen 1911.09076: all intervals, θ > 0.55. Matomäki–Shao–Tao–Teräväinen 2204.03754: nilsequences in all intervals of length X^{5/8+ε}, (log)^{−A}. MRSTT 2411.05770: almost all intervals, X^{1/3+ε}. MRTTZ 2007.15644: averaged version.
   - The brief's 2610.09567 is Matomäki–Pandey–Pliego–Teräväinen–Wang. Λ minus its Cramér model is Gowers-uniform in all [X, X+X^{3/5+ε}], and μ cancels in all [X, X+X^{19/35+ε}]. Method: mean values of triple products of Dirichlet polynomials with Guth–Maynard large values.
@@ -24,7 +24,7 @@ Field: Sarnak's conjecture, Chowla, Gowers uniformity of μ, digit and automatic
 - **g ≡ 1 test (added here).** For a uniquely ergodic system and ∫f = 0 we have Σ_{n≤N} f(T^n x) = o(N), at the rate of unique ergodicity (O(1) for the observable e(θ) of a rotation). So every Möbius-disjointness statement about mean-zero observables also holds for g ≡ 1. An argument that combines such statements with properties 1 shares with μ (multiplicativity, |g| ≤ 1, an Euler product, a Type I/II decomposition) would prove Σ_{n≤N} 1 = o(N). The same holds for g = χ and g = n^{it}. A mechanism must use μ's distance from these at power scale, and the only known source of that is a zero-free region.
 
 ## Test A — measured exponents to 2^27 = 1.34·10^8 (`t1_sieve_twists.py`, `t1_out.txt`)
-Segmented sieve: M(10^8) = 1928 and L(10^8) = −3884 check; 103 s, 497 MB. m(K) = max_{2^K≤y<2^{K+1}} |Σ_{n≤y} μ(n)f(n)|.
+Segmented sieve: M(10^8) = 1928 and L(10^8) = −3884 check; 103 s, . m(K) = max_{2^K≤y<2^{K+1}} |Σ_{n≤y} μ(n)f(n)|.
 
 | f | fitted exponent (K = 12..26) | m(K)/2^{K/2} at K = 20, 23, 26 | best proven rate |
 |---|---|---|---|
@@ -66,7 +66,7 @@ All exponents are 1/2 within the fit noise (±0.1 on 15 windows; the random cont
 - **Verdict: dead.** By-product: square-root cancellation on ‖α‖ ≥ δ for every δ > 0 would imply RH, but that hypothesis is stronger than RH and open even under GRH.
 
 ## T2 — two-point Chowla (now a theorem) → Mertens (N10, N7) (`t2_chowla_fft.py`, `t2b_scaling.py`, `t2_out.txt`, `t2b_out.txt`, D3)
-**Idea tested.** OpenAI's 2026 theorem gives a log-power saving for each fixed shift. Can correlations bound M? Identities: M(X)² = C(0) + 2Σ_{h<X} C_X(h), and ΣM(x)² = D(0) + 2ΣD(h). Here Q(H) = 2Σ_{h≤H}C/C(0), R(H) = (D(0) + 2Σ_{h≤H}D)/D(0), and V(H) = window variance/(6H/π²).
+**Idea tested.** the cited source's 2026 theorem gives a log-power saving for each fixed shift. Can correlations bound M? Identities: M(X)² = C(0) + 2Σ_{h<X} C_X(h), and ΣM(x)² = D(0) + 2ΣD(h). Here Q(H) = 2Σ_{h≤H}C/C(0), R(H) = (D(0) + 2Σ_{h≤H}D)/D(0), and V(H) = window variance/(6H/π²).
 
 | H = X/2^j | j = 12 | 10 | 8 | 6 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|---|---|---|
@@ -83,7 +83,7 @@ All exponents are 1/2 within the fit noise (±0.1 on 15 windows; the random cont
 - **Mean square.** The log-mean of M(x)²/x is 0.0294, 0.0301, 0.0295 at X = 2^18, 2^20, 2^22. The sum Σ_ρ 1/|ρζ'(ρ)|² over 300 zero pairs (mpmath) is 0.0287, the prediction under RH and simple zeros. Random signs give 0.56 (sd 0.35), against 6/π² = 0.608. So M's mean square is about 20 times below random, a property of the zeros, not of local statistics. One sequence at large H is noisy (control sd 0.8–2.0). The evidence is the agreement across X and with the zero sum.
 - **Triangle route.** √(C(0) + 2Σ|C(h)|) = X^{0.7355} for μ and for random signs alike, while |M(X)| = X^{0.356}. Uniform square-root Chowla over all h ≤ X gives only Θ ≤ 3/4. Uniform |C_X(h)| ≪ X^{1−η} gives Θ ≤ 1 − η/2, so beating B_2 needs η > 0.2532 for every h up to X. That would imply a strip, and no known argument derives it even from GRH.
 - **DH.** The identities hold for every sequence; the Chowla inputs use multiplicativity, so they pass. **Power saving.** Fixed-shift results stop at log savings, and M needs signed cancellation over shifts h ≍ X.
-- **Verdict: dead (range barrier).** The OpenAI theorem changes nothing for M.
+- **Verdict: dead (range barrier).** The the cited source theorem changes nothing for M.
 
 ## T3 — rotations and the Sarnak toolbox at the N7 frontier (N7) (`t3_davenport.py`, `t3b_universal.py`, `t3_out.txt`, `t3b_out.txt`, D4)
 - **Rotations, a family through the constant.**
@@ -102,7 +102,7 @@ All exponents are 1/2 within the fit noise (±0.1 on 15 windows; the random cont
 - **At BeyondB2's levers.** These need a power saving Z^{−λ}: λ ≥ 0.000382 for the direct lever, σ ≥ 0.0035 for the dual lever, to reach 0.873. The Sarnak toolbox offers three tools, and none gives a power:
   - Kátai–BSZ: rate at most 1/log, capped as above.
   - Type I/II bounds for μ against a sum of characters Σ_u b_u ψ_u: the bilinear form factors over u and reduces to the family large sieve, the route BeyondB2 measured to lose Z^{0.0333} at the contact (its LS1).
-  - OpenAI's divisor-graph trace method: it proves log-power savings only, and I found no step in it that would give a power of Z.
+  - the cited source's divisor-graph trace method: it proves log-power savings only, and I found no step in it that would give a power of Z.
 - **DH.** Davenport's major arcs need zero-free regions for L(s, χ), which DH lacks; the minor arcs use Vaughan's identity for μ. **Power saving.** It stops at the major arcs: Σ μχ is the strip itself.
 - **Verdict: dead.** Side remark (routine, off-tree, novelty not checked): sup_α|Σ_{n≤x} μ(n)e(nα)| ≪ x^{(2+B_2)/3+ε} unconditionally in this tree's setting.
 
@@ -120,7 +120,7 @@ All exponents are 1/2 within the fit noise (±0.1 on 15 windows; the random cont
 - the Sarnak toolbox mapped onto BeyondB2's levers.
 
 ## Suggested NOGO lines
-- explore6 (Orca: Möbius disjointness / Sarnak / Chowla) NO IDEA. Mean-zero disjointness bounds also hold for g ≡ 1. Families through the constant return the exponent fed in: for digit twists the two-constants inequality on the arc is an identity at (1+z)^λ, with sup-form slack log₂(1+sin πδ); for rotations (2+Θ)/3 ≥ Θ. M(X)'s size sits at shifts h ≳ X/16 (measured to 2^22), beyond the 2026 two-point Chowla theorem, and uniform square-root Chowla would give only 3/4. [ExploreMobius](Riemann/Deep/ExploreMobius/REPORT.md)
+- analysis NO IDEA. Mean-zero disjointness bounds also hold for g ≡ 1. Families through the constant return the exponent fed in: for digit twists the two-constants inequality on the arc is an identity at (1+z)^λ, with sup-form slack log₂(1+sin πδ); for rotations (2+Θ)/3 ≥ Θ. M(X)'s size sits at shifts h ≳ X/16 (measured to 2^22), beyond the 2026 two-point Chowla theorem, and uniform square-root Chowla would give only 3/4. [ExploreMobius](Riemann/Deep/ExploreMobius/REPORT.md)
 - Possible new FILTER line next to the DH filter: inputs that g ≡ 1 (or χ, n^{it}) also satisfies cannot bound M(x).
 
 ## Files
@@ -130,6 +130,6 @@ All exponents are 1/2 within the fit noise (±0.1 on 15 windows; the random cont
 - `t3_davenport.py` → `t3_out.txt`; `t3b_universal.py` → `t3b_out.txt`
 - `derivations.md` (D1–D4)
 
-Each script ran alone, single-threaded, under `perl -e 'alarm 1800'` with `uv run --no-project --with numpy [--with mpmath]`. Longest run 103 s; peak 692 MB (`t2_chowla_fft.py`). Scratch: `.scratch/explore6/STATE.md`; downloads deleted.
+Each script ran alone, single-threaded, under `perl -e 'alarm 1800'` with `uv run --no-project --with numpy [--with mpmath]`. Longest run 103 s; peak [measurement omitted] (`t2_chowla_fft.py`). Scratch: `[local file]`; downloads deleted.
 
 RH relevance: N7 (zero-free strips: no route from disjointness; the strip only feeds the field), N10 (Mertens: the size of M lives at frequency 0 and at shifts h ≍ X); N5 not touched.

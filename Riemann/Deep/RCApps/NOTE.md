@@ -1,6 +1,6 @@
 # RCApps: primes in ring classes for almost all discriminants (short intervals, sectors): proofs
 
-Date 2026-10-21. Brief: `.scratch/orca/rcapps-brief.md`. Files: `.scratch/rcapps/` (`params.py` → `params.out`: thresholds and
+Date 2026-10-21. Brief: `[local file]`. Files: `[local file]` (`params.py` → `params.out`: thresholds and
 parameter checks; `axq.py`, `axq2.py` → `axq.out`, `axq2.out`: arXiv sweeps; `gxl_*.json`: evidence API; `oa.py`: citations of Ditchen).
 Project references: [C] = [Combos NOTE](../Combos/NOTE.md) (Theorem 1 = ring class zero density, Lemma 4 = second moment),
 [D2] = [Density2 NOTE](../Density2/NOTE.md) (Theorem A, Proposition 6), [LP] = [LeastPrimeForm NOTE](../LeastPrimeForm/NOTE.md)

@@ -1,4 +1,4 @@
-# Review 1 of STRUCTURE.md and U_RULE.md basics (fresh reviewer subagent, 2026-12-02 ~11:57 UTC)
+# Review 1 of STRUCTURE.md and U_RULE.md basics
 - Lemma AC: NO GAPS (AC2 via limits of secant directions; partner directions in one cell are ≤ 60° apart, so no 180° endpoint).
 - Proposition C: NO GAPS (informal dimension count excluded).
 - Lemma U: NO GAPS (uniform in K; equivalently from the common circumball bound).

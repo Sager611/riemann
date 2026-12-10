@@ -1,11 +1,11 @@
 IDEA: build unconditional N8 certificates from the NPA level-2 moment matrix of Rudnick–Sarnak-range zero words, not from word lists: in the exact CUE(N) analogue with off-line pairs of every depth, sparse deep pairs fake the top triples for free (triples alone keep 1–8 % of their gain, N = 4–6), while the full level-2 set (triples plus their quartic diagonal partners) keeps 89–96 % (N = 4–6; N = 4, angles Z₄₈: level 2 ≥ 0.842987 for every law with off-line pairs of any depth, partly interval-checked, against 0.817137 at bandwidth one) (node N8)
 
-# ExploreNPA — NPA hierarchy (moment matrices of words, SOS duals) → N8 simple zeros on the line (explore52, 19 Nov 2026, from 20:16 UTC)
+# ExploreNPA — NPA hierarchy (moment matrices of words, SOS duals) → N8 simple zeros on the line (analysis, 19 Nov 2026, from 20:16 UTC)
 
 Code: [offline_lp.py](offline_lp.py) (direct LP), [npa_cg.py](npa_cg.py) (column generation, same model; `-rays` = infinitely deep pairs),
-[verify_n4.py](verify_n4.py) (50-digit primal and arb dual checks), [colgen_open.py](colgen_open.py) (explore50's continuous-position
+[verify_n4.py](verify_n4.py) (50-digit primal and arb dual checks), [colgen_open.py](colgen_open.py) (analysis's continuous-position
 column generation plus the open-top sets), queues [run_n6.sh](run_n6.sh), [run_inside.sh](run_inside.sh), [run_colgen.sh](run_colgen.sh); logs in [logs/](logs/).
-Every run single-threaded under `.scratch/memcap.sh 290`; finished runs peaked ≤ 256 MB maxrss (≤ 230 MB by memcap); runs above the cap
+Every run single-threaded under `[local file] 290`; finished runs peaked ≤ [measurement omitted] maxrss (≤ [measurement omitted] by resource wrapper); runs above the cap
 (the first N = 6 L4 off-line attempt, N = 7 L4, N = 6–7 at M = 28–36) were killed and are reported as such.
 
 ## 1. Transfer (bridges measured before choosing)
@@ -13,8 +13,8 @@ Every run single-threaded under `.scratch/memcap.sh 290`; finished runs peaked �
 |---|---|---|
 | N1: NPA lift of Weil positivity (translation/dilation words of a test function) | translations commute, so every word moment matrix is Toeplitz in one variable: level k = Weil positivity on a larger span (Bochner/Krein), no new constraint; dilations are not symmetries of Weil's distribution, so their Gram matrices carry no state structure (= NOGO R8.9, R40, R458) | collapses at level 1 |
 | N13: self-testing / rigidity of the CCM ground state | the rigidity statement is classical moment theory (Carathéodory–Fejér–Pisarenko for Toeplitz forms, Krein for the continuous case: the extension at the bottom of the spectrum is unique and atomic); simple even ground states also occur for Davenport–Heilbronn at its failing window (TREE N13) | no RH information |
-| N8 small gaps (explore34/40) | the commutative NPA limit is exact local realizability, already in explore40 (float floors 0.744–0.764, certified 0.768); 7/11 DPP cap | saturated |
-| N8 simple zeros on the line (zeta23/TEN, record 0.6736393) | zeta23's rank–trace inequality is NPA level 1: the 2×2 Hankel matrix of (d, tr G̃, tr G̃²) (AF 2608.13637 §7(d): Chebyshev–Markov–Stieltjes, m = 1); AF §7(e): single-bandwidth higher moments add nothing (they need X^k ≤ T^{2−ε}, and dimension d = λN caps the method at λ); bandwidth-one ceiling 0.6818287 (AF's Lean law); explore50: RS-range triples help, but only for on-line (RH-world) laws | CHOSEN |
+| N8 small gaps (analysis/40) | the commutative NPA limit is exact local realizability, already in analysis (float floors 0.744–0.764, certified 0.768); 7/11 DPP cap | saturated |
+| N8 simple zeros on the line (zeta23/TEN, record 0.6736393) | zeta23's rank–trace inequality is NPA level 1: the 2×2 Hankel matrix of (d, tr G̃, tr G̃²) (AF 2608.13637 §7(d): Chebyshev–Markov–Stieltjes, m = 1); AF §7(e): single-bandwidth higher moments add nothing (they need X^k ≤ T^{2−ε}, and dimension d = λN caps the method at λ); bandwidth-one ceiling 0.6818287 (AF's Lean law); analysis: RS-range triples help, but only for on-line (RH-world) laws | CHOSEN |
 
 Tool (NPA, Navascués–Pironio–Acín 0803.4290): outer approximations by moment matrices Γ_{u,v} = ⟨u*v⟩ over words of length ≤ k;
 level k adds the words of length k; PSD of Γ couples odd words to even ones (|⟨u*v⟩|² ≤ ⟨u*u⟩⟨v*v⟩); dual = SOS certificate.
@@ -27,11 +27,11 @@ computations evaluate every such word exactly in the RS range Σ|ξ| < 2 by the 
 zeros by the explicit formula).
 
 ## 2. Statement and finite test problem
-Exact finite-N analogue (extends explore50's cue_lp.py to the unconditional world): laws of N-point configurations on Z_M made of on-line
+Exact finite-N analogue (extends analysis's cue_lp.py to the unconditional world): laws of N-point configurations on Z_M made of on-line
 points (count 1) and off-line pairs (count 2, depth s from a grid up to 5–7, weight 2cosh(ks) in p_k, p_{−k} = conj p_k by ρ ↦ 1 − ρ̄);
 constraints = Diaconis–Shahshahani values of the chosen words, |λ| = |μ| ≤ N (the RS range); objective = min E[#simple on-line]/N.
 Sets: P = pairs (level 1 = bandwidth one); P3 = P + triples; Q4 = P + all length-4 words with ℓ(λ) = ℓ(μ) = 2; L4 = all words with
-ℓ(λ) + ℓ(μ) ≤ 4 (the level-2 data); world "on" = no pairs (explore50, RH world), "off" = pairs allowed (unconditional world).
+ℓ(λ) + ℓ(μ) ≤ 4 (the level-2 data); world "on" = no pairs (analysis, RH world), "off" = pairs allowed (unconditional world).
 - Claim A (barrier). Triples alone (P3) do not survive off-line zeros: sparse deep off-line pairs, with phases making |p_{a+b}| small while
   p_a p_b is large, move E p_a p_b conj p_{a+b} at vanishing pair cost; the P3 gain over P tends to 0 as the depth and M grow.
 - Claim B (idea). The level-2 data (L4) survive: the quartic words price the same move (|p_a p_b conj p_{a+b}| ≤ (|p_a p_b|² + |p_{a+b}|²)/2,
@@ -41,7 +41,7 @@ Sets: P = pairs (level 1 = bandwidth one); P3 = P + triples; Q4 = P + all length
   what remains are priced trade-offs (L4 −4 to −11 %, L4c −5 to −13 % of the gain).
 
 ## 3. Tests (min E[#simple on-line]/N; logs/)
-a) Smallest case N = 3 (M = 96, logs/off_N3_M96.log): P 0.848059, P3 0.868199 in both worlds (explore50's 1.151941/1.131801 reproduced as 2 − max Σm²/N).
+a) Smallest case N = 3 (M = 96, logs/off_N3_M96.log): P 0.848059, P3 0.868199 in both worlds (analysis's 1.151941/1.131801 reproduced as 2 − max Σm²/N).
 b) N = 4, M = 48, depths s ≤ 5 on a 12-point grid, plus "rays" (logs/off_N4_M48_*.log, cg_N4_M48_rays.log):
    rays = infinitely deep pairs at infinitesimal weight; they reach only the top words |λ| = |μ| = N, with directions from
    c_k = 1 + e^{−kΔ}w^k (two pairs, depth gap Δ, relative angle w; Δ = ∞: one pair), 7201 directions (npa_cg.py -rays).
@@ -58,7 +58,7 @@ c) N = 5, M = 40 (cg_N5_M40.log, cg_N5_M40_rays.log): P 0.795205; P3 on 0.819693
    Q4 0.799171 both; L4 on 0.826144, off 0.824675, + rays 0.824016 (kept 93.1 %).
 d) N = 6, M = 24, 8 depths + 27,937 rays incl. three-pair ones (cg_N6_M24.log): P 0.806701; P3 on 0.825733, off + rays 0.807557 (kept 4.5 %);
    L4 on 0.838170, off + rays 0.834591 (kept 88.6 %; rerun with 12,385 rays, three-pair rays on a 24-angle grid, cg_N6_M24_L4off.log,
-   230 MB; the first attempt with 27,937 rays was killed by the 290 MB cap).
+   ; the first attempt with 27,937 rays was killed by the  cap).
 e) Certificates (verify_n4.py; logs/verify_*.log):
    - primal, P3 off, N = 4, M = 48, s ≤ 5: the optimal law re-solved on its 9-column support at 50 digits: value 0.818792412597, residual
      1.2·10⁻⁵³, all weights ≥ 0; the faking column is ONE configuration, two off-line pairs of depth 5 at angles 0 and 7/48, weight 1.9·10⁻¹⁸.
@@ -81,7 +81,7 @@ f) Where the gain sits (logs/cg_opentop.log, cg_inside_N6N7.log). "o" sets keep 
 | 4, 48 | 0.817137 | 0.817275 | 0.837171 | 0.817885 | 0.844041 | 2.8 % |
 | 5, 40 | 0.795205 | 0.796848 | 0.819693 | 0.800269 | 0.826144 | 16.4 % |
 | 6, 24 | 0.806701 | 0.807541 | 0.825733 | 0.814086 | 0.838170 | 23.5 % |
-   The top level |λ| = N is Σ|ξ| = 2, the boundary of the Rudnick–Sarnak range (explore50's dictionary ξ = k/N): almost all of the small-N
+   The top level |λ| = N is Σ|ξ| = 2, the boundary of the Rudnick–Sarnak range (analysis's dictionary ξ = k/N): almost all of the small-N
    gain sits there, and there the triples are fakeable while the quartics protect them. The inside share grows with N.
 
 
@@ -91,8 +91,8 @@ g) More checks (logs/cg_N6_M24_opentop_off.log, cg_L4c.log, cg_inside_N6N7.log, 
      off + rays 0.819318: no free fake, but a priced loss of 5.5 % and 12.6 % of the gain (L4 loses less: its (3,1) words still constrain).
    - N = 7, M = 21 (on-line): P 0.824515, P3o 0.825753, P3 0.849848, L4o 0.835332 (L4 killed by the cap): inside share of the triple gain
      4.9 % (N = 5–7: 6.7, 4.4, 4.9 %), while the inside level-2 gain grows (L4o − P: 0.0008, 0.0051, 0.0074, 0.0108 for N = 4–7).
-   - N = 8, continuous positions (colgen_open.py = explore50's column generation plus the open-top sets; colgen_N8_P.log, colgen_N8_P3o.log;
-     max E[Σm²]/N, converged to reduced cost < 10⁻⁷): P 1.242943, P3o 1.240929, P3 1.222849 (explore50): the inside share of the triple
+   - N = 8, continuous positions (colgen_open.py = analysis's column generation plus the open-top sets; colgen_N8_P.log, colgen_N8_P3o.log;
+     max E[Σm²]/N, converged to reduced cost < 10⁻⁷): P 1.242943, P3o 1.240929, P3 1.222849 (analysis): the inside share of the triple
      gain is 10.0 %; the triple information still sits mostly on the top level.
 
 ## 4. Why (NPA mechanism; proofs in the finite analogue)
@@ -122,17 +122,17 @@ g) More checks (logs/cg_N6_M24_opentop_off.log, cg_L4c.log, cg_inside_N6N7.log, 
   8/7 words of weight σ < 4/7 are untouched by off-line zeros (K T^{2σδ}/N ≤ T^{(2σ − 8/7)δ}).
 - Transferred claim (conditional on the load-bearing input of §1, not proved here): an unconditional N8 certificate built from RS-range
   word statistics of ζ's zeros (holomorphic, complex γ) must carry the quartic words next to every triple word it uses near the top of
-  the range; triples-only certificates (explore50's P3 route) are defeated by sparse deep off-line zeros, exactly as CGL kernels are (Prop O).
+  the range; triples-only certificates (analysis's P3 route) are defeated by sparse deep off-line zeros, exactly as CGL kernels are (Prop O).
 - What is NOT shown: (i) the continuum limit N → ∞ (the analogue's top level is ζ's RS boundary Σ|ξ| = 2, reachable only as a limit of
   inside words, where faking costs are finite, not zero; at N ≤ 7 most of the gain sits on that level, the inside share of the level-2
   gain growing from 3 % to ≈ 24 % for N = 4–6); (ii) any bound for ζ: no certificate in zeta23's Gabor-matrix frame was built (it needs a
-  configuration-wise degree-4 matrix inequality, an Orca-size job); (iii) the unconditional evaluation of RS-range triple/quartic words in
+  configuration-wise degree-4 matrix inequality, an analysis-size job); (iii) the unconditional evaluation of RS-range triple/quartic words in
   zeta23's frame (AF §7(e) asserts it for tr G̃^k; the mixed-frequency words are the same diagonal computation, not re-derived here).
 - Comparison with the node: record 0.6736393 (arena TEN), TEN ceiling 153/227, AF's bandwidth-one ceiling 0.6818287, which is this
   analogue's P problem at N = 256 (their explicit 256-periodic law with near-CUE form factor). P falls with N (0.848, 0.817, 0.795 at
   N = 3–5; 0.757057 at N = 8, continuous positions, logs/colgen_N8_P.log) towards it; in the RH world triples add 0.019–0.025 (N = 4–8)
   and level 2 adds 0.027–0.032 (N = 4–6); 89–96 % of the level-2 gain survives off-line pairs at N = 4–6. Level 2 is the first input class beyond bandwidth one that the analogue
-  says can survive off-line zeros; explore50's triples-only route needs RH (Claim A).
+  says can survive off-line zeros; analysis's triples-only route needs RH (Claim A).
 - Next step (if pursued): the continuum version of the off-line LP (stationary laws, Montgomery form factor on [0, 1], RS-range triple and
   quartic form factors on Σ|ξ| ≤ 2 − ε, off-line pairs with weights T^{ξδ}) to see whether a level-2 gain survives ε → 0 and N → ∞.
 
@@ -152,7 +152,7 @@ g) More checks (logs/cg_N6_M24_opentop_off.log, cg_L4c.log, cg_inside_N6N7.log, 
   matrix, semidefinite): nothing on higher correlations for simple-zero proportions; 2609.02882 (Lamzouri, 67.25 % simple on the line)
   and 2501.14545 (Baluyot–Goldston–Suriajaya–Turnage-Butterbaugh, box hypothesis) are pair-only; arXiv search for NPA/moment-matrix
   hierarchies applied to zeta zeros: none (0803.4290 itself only).
-- Our files: explore50 (ExploreSchurWeyl: triples/L4 gains, on-line laws only, "nothing proved for ζ"); AF §7(d)–(f) (rank–trace as
+- Our files: analysis (ExploreSchurWeyl: triples/L4 gains, on-line laws only, "nothing proved for ζ"); AF §7(d)–(f) (rank–trace as
   Chebyshev–Markov–Stieltjes, single-bandwidth "higher moments add nothing", HL*(4) ⇒ 13/18); cglunc Prop O (deep pairs kill CGL kernels);
   Yang–Yang (Zenodo 21975237, GUE moments, REFUTATIONS). The off-line extension, the rays, the quartic protection and the boundary
   concentration are not in any of them.
@@ -162,6 +162,6 @@ g) More checks (logs/cg_N6_M24_opentop_off.log, cg_L4c.log, cg_inside_N6N7.log, 
   words, off-line laws or moment-matrix closure.
 
 ## Suggested NOGO line
-- explore52 (Orca, exploration: quantum information / NPA hierarchy (moment matrices of operator words, SOS duals, Tsirelson, self-testing) → N8, N1, N13) IDEA: N1 lifts collapse at level 1 (commuting translations give Weil positivity again), N13 self-testing is Krein/Pisarenko (no RH information); N8: in the exact CUE(N) analogue with off-line pairs (the unconditional world) sparse deep pairs fake the top Rudnick–Sarnak triples for free, so triples alone (explore50's route) keep 1–8 % of their gain without RH (certified primal, N = 4), while the level-2 moment matrix (triples with their quartic diagonal partners) keeps 89–96 % (N = 4–6; N = 4: ≥ 0.842987 for every law and depth, partly interval-checked, vs 0.817137 at bandwidth one); free fakes need a word whose diagonal partner is unconstrained (NPA closure); at small N the gain sits mostly on the RS boundary Σ|ξ| = 2; no bound for ζ [ExploreNPA](Riemann/Deep/ExploreNPA/REPORT.md)
+- analysis (analysis, exploration: quantum information / NPA hierarchy (moment matrices of operator words, SOS duals, Tsirelson, self-testing) → N8, N1, N13) IDEA: N1 lifts collapse at level 1 (commuting translations give Weil positivity again), N13 self-testing is Krein/Pisarenko (no RH information); N8: in the exact CUE(N) analogue with off-line pairs (the unconditional world) sparse deep pairs fake the top Rudnick–Sarnak triples for free, so triples alone (analysis's route) keep 1–8 % of their gain without RH (certified primal, N = 4), while the level-2 moment matrix (triples with their quartic diagonal partners) keeps 89–96 % (N = 4–6; N = 4: ≥ 0.842987 for every law and depth, partly interval-checked, vs 0.817137 at bandwidth one); free fakes need a word whose diagonal partner is unconstrained (NPA closure); at small N the gain sits mostly on the RS boundary Σ|ξ| = 2; no bound for ζ [ExploreNPA](Riemann/Deep/ExploreNPA/REPORT.md)
 
 RH relevance: N8 (unconditional proportion of simple zeros on the line: which correlation data can pass AF's bandwidth-one ceiling 0.6818 without RH).

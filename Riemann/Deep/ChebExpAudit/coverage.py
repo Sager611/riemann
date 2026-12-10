@@ -1,7 +1,8 @@
 
+from pathlib import Path as _paths_Path
 import json, math
 from fractions import Fraction as Fr
-c = json.load(open('/Users/adriansager/playground/riemann/Riemann/Deep/ChebExp/chains.json'))
+c = json.load(open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ChebExp/chains.json')))
 tot = 0
 for ch in c:
     ivs = ch['intervals']; tot += len(ivs)

@@ -1,12 +1,14 @@
-# nbaudit c2: analyse the exact certified intervals of the lean N <= 1280 rerun (/tmp/nbaudit/loh_V1_lean.txt):
+# nbaudit c2: analyse the exact certified intervals of the lean N <= 1280 rerun ([local path]):
 # widths, sign margins (mpmath, 50 digits), shipped-table rows, containment of the b1 mpmath values (N <= 100), agreement with b3 double sweep.
 # usage: uv run --no-project --with mpmath --with numpy python3 c2_check.py
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import mpmath as mp, numpy as np
 from fractions import Fraction as Fr
 mp.mp.dps = 50
 C = 2 + mp.euler - mp.log(4 * mp.pi)
 I = {}
-for line in open('/tmp/nbaudit/loh_V1_lean.txt'):
+for line in open((_paths_os.path.join(_paths_tmp(), 'nbaudit/loh_V1_lean.txt'))):
     N, a, b, c, d = map(int, line.split()); I[N] = (Fr(a, b), Fr(c, d))
 NM = max(I); assert sorted(I) == list(range(1, NM + 1)), 'gap in N'
 W = {N: float(I[N][1] - I[N][0]) for N in I}
@@ -32,11 +34,11 @@ tab = {40: '0.012715197195337', 41: '0.012326491948694', 48: '0.011873207147379'
 bad = [N for N, v in tab.items() if abs(mp.mpf(v) - mp.mpf(I[N][0].numerator) / I[N][0].denominator) > 10 ** -(len(v.split('.')[1]) ) ]
 print('REPORT table d_N^2 rows agree with certified intervals to the printed digits:', not bad, bad)
 L640 = {}
-for line in open('/tmp/nbaudit/loh_V1.txt'):
+for line in open((_paths_os.path.join(_paths_tmp(), 'nbaudit/loh_V1.txt'))):
     N, a, b, c, d = map(int, line.split()); L640[N] = (Fr(a, b), Fr(c, d))
 ov = all(max(I[N][0], L640[N][0]) <= min(I[N][1], L640[N][1]) for N in L640)
 print('NMAX=1280 intervals intersect the NMAX=640 rerun intervals for every N <= 640:', ov)
-d1 = np.load('/tmp/nbaudit/d1_b3.npy')
+d1 = np.load((_paths_os.path.join(_paths_tmp(), 'nbaudit/d1_b3.npy')))
 dev = max(abs(d1[N] - float((I[N][0] + I[N][1]) / 2)) for N in range(1, NM + 1))
 print(f'max |b3 double - certified mid| over N <= {NM}: {dev:.3e}')
 mono = all(I[N + 1][0] <= I[N][1] for N in range(1, NM))

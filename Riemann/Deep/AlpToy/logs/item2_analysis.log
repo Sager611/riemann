@@ -41,4 +41,4 @@ Q(sqrt-7)  t     11 split  1000   max v_p = 0 (no growth)
 Q(sqrt-7)  sigma 11 split   499   max v_p = 2 (no growth)
 Q(sqrt-7)  t      2 split  1000   max v_p = 0 (no growth)
 INERT: all D^p t == 0 mod p: True ; max C_ln = 36.334 ; max C_logp = 39.917 ; max w* = 50.000 ; min excess v - ap/(p^2-1) = -250.875
-memcap: peak 0 MB rc=0
+

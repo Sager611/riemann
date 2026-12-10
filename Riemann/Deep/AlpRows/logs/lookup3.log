@@ -14,4 +14,4 @@ GlobalTheory.rowsFinDim_link [T] dist=7 Development/AbelianVarietyTheory/Proofs/
 GlobalTheory.rowsPos_typeP [T] dist=7 Development/AbelianVarietyTheory/Proofs/FlagMeasures/RowsPosTypeP.lean:9-11
 GlobalTheory.wuDecayOfGap [T] dist=7 Development/AbelianVarietyTheory/Proofs/FlagMeasures/WuDecayOfGap.lean:7-8
 UpperTheory.GalC.final_alt_alt [T] dist=7 Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/CFinal.lean:19-22
-memcap: peak 0 MB rc=0
+

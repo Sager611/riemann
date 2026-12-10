@@ -1,6 +1,6 @@
-after V 63.700992 MB
-after G 76.824576 MB
-after chol 78.348288 MB
+after V
+after G
+after chol
 N=    2 d2=0.289964573742202 d2logN=0.2009881268 minusC=+1.5480e-01
 N=   10 d2=0.023771865556039 d2logN=0.0547367433 minusC=+8.5453e-03
 N=   40 d2=0.012715197195337 d2logN=0.0469048297 minusC=+7.1341e-04

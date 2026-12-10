@@ -1,4 +1,4 @@
-== start 19:30:33 cwd=/Users/adriansager/playground/riemann/Riemann/Deep/HP141/Littlewood78 cmd: uv run --no-project --with python-flint python3 cert.py cert_output.txt
+== start 19:30:33 cwd=Riemann/Deep/HP141/Littlewood78 cmd: uv run --no-project --with python-flint python3 cert.py cert_output.txt
 B = [0.8733458561067185768011848000000000000000000000000000000000000000000000000000 +/- 4.23e-78]  b = 1-B = [0.1266541438932814231988152000000000000000000000000000000000000000000000000000 +/- 4.23e-78]
 limit constant (pi^2/6) e^-gamma (1-B) = [0.1169731864314921121776032474434027965417172055339013824867505897785971219525 +/- 3.70e-77]
 
@@ -84,9 +84,9 @@ limit constant (pi^2/6) e^-gamma (1-B) = [0.116973186431492112177603247443402796
   loglog q=5: |L(1,chi)| <= 59.335  (= 11.867 loglog q; (1/2)log q = 74.2)
   loglog q=10: |L(1,chi)| <= 122.143  (= 12.214 loglog q; (1/2)log q = 11013.2)
   loglog q=20: |L(1,chi)| <= 261.397  (= 13.070 loglog q; (1/2)log q = 242582597.7)
-memcap: peak 16 MB rc=0
+
       215.78 real        94.88 user        72.17 sys
-            34603008  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -102,5 +102,5 @@ memcap: peak 16 MB rc=0
               472507  involuntary context switches
            182441349  instructions retired
            224325047  cycles elapsed
-             2277712  peak memory footprint
+
 == end 19:34:09 rc=0

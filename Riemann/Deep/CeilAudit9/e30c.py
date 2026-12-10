@@ -1,4 +1,4 @@
-# ceilaudit9 E30c: anchored LP thresholds (block ends at S = S_1 = 0, explore30's 1-unit margins + rm units for integer rounding).
+# ceilaudit9 E30c: anchored LP thresholds (block ends at S = S_1 = 0, analysis's 1-unit margins + rm units for integer rounding).
 import sys, math
 sys.path.insert(0, 'Riemann/Deep/CeilAudit9')
 from e30 import single_anchored, bounds

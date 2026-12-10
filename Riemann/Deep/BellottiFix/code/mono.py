@@ -1,6 +1,7 @@
 
+from pathlib import Path as _paths_Path
 import json, math
-tab = json.load(open('/Users/adriansager/playground/riemann/Riemann/Deep/BellottiFix/code/tables.json'))
+tab = json.load(open((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/BellottiFix/code/tables.json')))
 def lT(s):
     s = s.strip(); return math.log(3e12) if s.startswith('3') else float(s[5:-1])
 def nulog(L, L0):  # nu(T)*log T with branch chosen by T0 (as in the paper)

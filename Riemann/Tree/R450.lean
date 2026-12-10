@@ -14,14 +14,14 @@
 * [falsify] Hairpin weight at zero-sampled points: Möbius polynomial of length 500, the last 10,000 of 22,491 zeros against
   10,000 random points: mean |R R*(x − iy)| ratios 1.310, 1.307, 1.287 at y = 0.05, 0.1, 0.2 against 1.322, 1.311, 1.286:
   no correlation with the zeros (the rigorous bound needs none: Hölder with sparse kernels): HOLDS.
-* [known] A scout's 'FLAW' (Steps 5c and 6b–6d are sketches, R448's obstruction) is a judgment of detail, not an error: the
-  orchestrator's referees then checked those steps (below). No prior art (arXiv Oct–Nov 2026 listings, API, Zenodo, HAL).
-* Referees (orchestrator, three independent, exact text pasted): Steps 0–3 and 7 GAP repairable (b₀ is a polynomial;
+* [known] A review 'FLAW' (Steps 5c and 6b–6d are sketches, R448's obstruction) is a judgment of detail, not an error: the
+  review's referees then checked those steps (below). No prior art (arXiv Oct–Nov 2026 listings, API, Zenodo, HAL).
+* Referees: Steps 0–3 and 7 GAP repairable (b₀ is a polynomial;
   oppositely signed coincident slits when γ₂ − γ₁ = h need the total signed jump; side endpoints off the shifted ordinates;
   the block endpoint in the reduction); Step 5 CORRECT; Steps 4 and 6 GAP repairable (box sides through on-line zeros,
   truncation of v, depth bins over all off-line zeros, the Ψ moments by cell Hölder–Young–Minkowski, the order of choices).
   dpcuncond repaired all eight; two re-reviews: every gap CLOSED, CORRECT at the level of a refereed proof sketch;
-  all referees: SIGNIFICANT. Orchestrator reruns: threshold.py byte-identical, toy_weight.py matches.
+  all referees: SIGNIFICANT. review reruns: threshold.py byte-identical, toy_weight.py matches.
 * Gate: new theorem → DISCOVERIES (N8, small-gap-two-thirds) + RECORDS (0.768 → 2/3) + TREE N8 (the R448 'heuristic, open'
   clause replaced: DPC needs RH only beyond length T^{1/2}; below 2/3 it needs an unconditional (2+δ)-th moment of rough
   Möbius polynomials longer than T^{1/2}) + a mandatory Lean agent.

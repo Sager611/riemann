@@ -1,13 +1,13 @@
 Traceback (most recent call last):
-  File "/Users/adriansager/playground/riemann/Riemann/Deep/NPAFrame/cg_law.py", line 160, in <module>
+  File "Riemann/Deep/NPAFrame/cg_law.py", line 160, in <module>
     main()
-  File "/Users/adriansager/playground/riemann/Riemann/Deep/NPAFrame/cg_law.py", line 154, in main
+  File "Riemann/Deep/NPAFrame/cg_law.py", line 154, in main
     val=val, rmax=rmax, sw=np.array([w for _, _, w in SUPP]), sm=np.array([m for m, _, _ in SUPP]),
                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (40,) + inhomogeneous part.
-memcap: peak 184 MB rc=1
+
       260.22 real       199.15 user       132.80 sys
-           223461376  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -23,4 +23,4 @@ memcap: peak 184 MB rc=1
               664522  involuntary context switches
            288520007  instructions retired
            415864860  cycles elapsed
-             2294096  peak memory footprint
+

@@ -1,5 +1,5 @@
 
-# explore40: continuum primal LP (float, sampled) for Lamzouri's small-gap criterion, plain vs 2-gap realizability-augmented.
+# analysis: continuum primal LP (float, sampled) for Lamzouri's small-gap criterion, plain vs 2-gap realizability-augmented.
 # f(a) = sum_n c_n h_{2n}(sqrt(2pi) a/s)  (h_n orthonormal Hermite functions), fhat(u) = s sum_n c_n (-1)^n h_{2n}(sqrt(2pi) s u).
 # Plain (Thm Main2): f>=0, fhat(0)=1, fhat<=0 on [lam,inf), maximise J_theta(f) = f(0)+2 int_0^theta f(a) a da ; works iff J>1.
 # Augmented (hard-core set Z_0, gaps g_i>=lam, consecutive-gap realizability, U<=3 lam): fhat<=0 on [U,inf) only, and

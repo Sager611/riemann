@@ -36,7 +36,7 @@
 'E1PLean.kstar_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E1PLean.kstar_det_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
        10.36 real         2.86 user         2.95 sys
-          1461862400  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -52,5 +52,5 @@
                18373  involuntary context switches
          11906714240  instructions retired
           8709823381  cycles elapsed
-           250743120  peak memory footprint
-memcap: peak 199 MB rc=0
+
+

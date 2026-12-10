@@ -1,6 +1,6 @@
 NO IDEA: Bérard's Ehrenfest-time cutoff, run with the L¹-optimal (Beurling–Selberg) Tauberian kernel, is exactly Carneiro–Chandee–Milinovich's 2015 one-endpoint proof of |S(t)| ≤ (¼ + o(1)) log t/log log t, so microlocal tools reproduce ¼ and nothing better; going below needs uniform cancellation of the orbit sum Σ_{n<e^Δ}Λ(n)n^{−1/2−it} past Δ_E ≈ 2 log log t, which neither field has, and on Odlyzko's windows (2.5·10³–1.4·10²¹) that sum is statistically a random-phase sum (node N9).
 
-# ExploreMicrolocal: microlocal and semiclassical analysis → RH tree (explore47, Orca, 12 Nov 2026)
+# ExploreMicrolocal: microlocal and semiclassical analysis → RH tree (analysis, analysis, 12 Nov 2026)
 
 ## Choice (measured before choosing; DERIVATION §1)
 - rg (synonyms) in NOGO/Tree/TREE: no microlocal, Egorov, Gårding, Fefferman–Phong, Bérard, Ehrenfest hits; Berry–Keating only in R51,
@@ -11,7 +11,7 @@ NO IDEA: Bérard's Ehrenfest-time cutoff, run with the L¹-optimal (Beurling–S
   Sharp Gårding (−Ch), Fefferman–Phong (−Ch²) and anti-Wick (≥ inf σ) errors are O(1) against margins ε_c ≈ e^{15.9}c⁵e^{−4πc}. Measured
   (n1_symbol.py, |ξ| ≤ 400): inf σ_c = −2.54 at c = 2 and −5.05 at c = 47, and σ_c < 0 on 1.1 and 117 phase-space cells, while Q_c has no
   negative eigenvalue. The only exact symbol certificate, plane-wave anti-Wick, is Krein's positive extension ⇔ Q_c ≥ 0 (already in
-  explore19's dictionary).
+  analysis's dictionary).
 - N13, two-term Weyl law, not chosen: one degree of freedom ⇒ Bohr–Sommerfeld ⇒ N_H − N̄ = O(1), while N_ζ − N̄ = S(T) is unbounded
   (Tsang Ω±; Selberg's mean square (1/2π²) log log T): prolatefals' barrier in general form, known since Berry–Keating 1999.
 - Chosen: tool (b), Bérard's Ehrenfest-time cutoff → N9 quantity S(t), with consequences for N1 (Mori's ϖ) and N8 (gap constant).
@@ -29,7 +29,7 @@ TB(Δ) = Σ|weights| ~ e^{Δ/2}/Δ, so Δ_E = 2 log log t − 2 log log log t an
 "new and simple proof" (1503.00955) verbatim (Goldston–Gonek's ½ came from S(t+h) − S(t), two endpoints). Bérard's own kernel
 (Hörmander's Tauberian theorem) has more L¹ excess than Beurling's H^±, which are L¹-extremal, so the microlocal version gives ≥ ¼.
 
-## Tests (logs/; every process < 290 MB, peaks 18–228 MB)
+## Tests (logs/; every process < [measurement omitted], peaks 18–)
 - Smallest case (bt_validate.py, first 10⁵ zeros, t = 100 and 1000, Δ = 3–7, both signs): Σ_γ R^±(γ) over the zeros matches the
   explicit-formula side to ≤ 4·10⁻³; the pole term equals 2 to 10⁻⁴; τ_exact is within 0.1–0.4 % of log(t/2π)/(2Δ). Example brackets:
   t = 100, Δ = 5: −0.0178 ≤ S = −0.0024 ≤ 0.0112.
@@ -79,11 +79,11 @@ S(t) × Selberg, Gårding × RH) found no transfer beyond these.
 ## Files
 DERIVATION.md (choice, dictionary, statement, tests, range, N1 scan); btlib.py; bt_validate.py; bt_window.py; bt_summary.py; bt_range.py;
 n1_symbol.py; logs/bt_validate.txt, logs/bt_zeros*.txt|json, logs/bt_summary.txt, logs/bt_range.txt, logs/n1_symbol.txt. The Odlyzko tables (zeros1, zeros3–5 from
-www-users.cse.umn.edu/~odlyzko/zeta_tables/) were downloaded to .scratch/explore47 and then deleted. To rerun, fetch them into
+www-users.cse.umn.edu/~odlyzko/zeta_tables/) were downloaded to [local file] and then deleted. To rerun, fetch them into
 ./zeros/ (curl -s -L -o zeros/zeros1 <url>/zeros1, likewise zeros3–5), then run bt_validate.py, bt_window.py zeros1 1000 3000 | 20000 22000 |
 90000 100000, bt_window.py zeros3 | zeros4 | zeros5, bt_summary.py, bt_range.py and n1_symbol.py.
 
 ## Suggested NOGO line
-- explore47 (Orca, exploration: microlocal and semiclassical analysis — Bérard's Ehrenfest-time Weyl remainder, sharp Gårding/Fefferman–Phong, anti-Wick, two-term Weyl laws → N9; N1, N13 measured) NO IDEA: Bérard's cutoff with the L¹-optimal kernel is CCM's 2015 one-endpoint proof of |S(t)| ≤ (¼+o(1))log t/log log t (Δ_E ≈ 2 log log t); below ¼ needs uniform cancellation of Σ_{n<e^Δ}Λ(n)n^{−1/2−it} past Δ_E (the same limit sets Mori's ϖ > ½ and GG's gap π); on Odlyzko windows 2.5·10³–1.4·10²¹ (364,000 checks) the transferred bound holds, is 1.4–3.0 × max|S| and its orbit sums are random-phase-generic; Gårding/FP/anti-Wick have no small parameter on Weil windows (h_eff ≍ 1) [ExploreMicrolocal](Riemann/Deep/ExploreMicrolocal/REPORT.md)
+- analysis (analysis, exploration: microlocal and semiclassical analysis — Bérard's Ehrenfest-time Weyl remainder, sharp Gårding/Fefferman–Phong, anti-Wick, two-term Weyl laws → N9; N1, N13 measured) NO IDEA: Bérard's cutoff with the L¹-optimal kernel is CCM's 2015 one-endpoint proof of |S(t)| ≤ (¼+o(1))log t/log log t (Δ_E ≈ 2 log log t); below ¼ needs uniform cancellation of Σ_{n<e^Δ}Λ(n)n^{−1/2−it} past Δ_E (the same limit sets Mori's ϖ > ½ and GG's gap π); on Odlyzko windows 2.5·10³–1.4·10²¹ (364,000 checks) the transferred bound holds, is 1.4–3.0 × max|S| and its orbit sums are random-phase-generic; Gårding/FP/anti-Wick have no small parameter on Weil windows (h_eff ≍ 1) [ExploreMicrolocal](Riemann/Deep/ExploreMicrolocal/REPORT.md)
 
 RH relevance: N9 (S(t) constant), with consequences for N1 (Mori's ϖ) and N8 (GG gap constant).

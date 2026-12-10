@@ -8,7 +8,7 @@
 * Survived small cases: 507271, 504437, 504439, 504473, 504012, 501409, 501356, 501454, 479857, 479729, 403375, 389126,
   389037, 383495, 360496, 356789, 374173, 337419, 331984, 331979, 331255, 319745, 321823, 325659, 316709; 331253 has small
   misses below its stated thresholds only. Page 4 timed out.
-* Gale (Orca): certified record β₄/D ≥ 0.8906210556 for an explicit 170-point set (exact integers, two exhaustive searches,
+* Gale: certified record β₄/D ≥ 0.8906210556 for an explicit 170-point set (exact integers, two exhaustive searches,
   DRAT proof; previous 0.8892809651). Pending review and novelty.
 * AllDisc re-review CORRECT: the least-prime entry of DISCOVERIES now covers all discriminants (positive definite or
   indefinite forms). EvoAlg review: proofs correct (only the BCS22 quotation to authenticate); REPORT line 1 fixed.

@@ -38,4 +38,4 @@ theta   c(theta)  nu*=kinv(c)  E1      sepDI   sep(nu1=1)  phase-kept  cap  -> a
 0.950    0.6357        inf   0.4625  0.5143   0.9000    0.5429   0.50   nu gain only
 0.975    0.6548        inf   0.4813  0.5429   0.9500    0.5571   0.50   nu gain only
 1.000    0.6725        inf   0.5000  0.5714   1.0000    0.5714   0.50   none
-memcap: peak 46 MB rc=0
+

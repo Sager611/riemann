@@ -25,7 +25,7 @@ SUMMARY {"L": 44.0, "q": 2.0, "growth": 0.778, "q_theta": 1.12, "partial_k1.143"
 SUMMARY {"L": 44.0, "q": 2.5, "growth": 0.972, "q_theta": 1.4, "partial_k1.143": [3.3, 3.32, 3.32], "partial_k1.600": [1.67, 1.67, 1.67]}
 SUMMARY {"L": 44.0, "q": 3.0, "growth": 1.166, "q_theta": 1.68, "partial_k1.143": [7.01, 7.12, 7.19], "partial_k1.600": [3.5, 3.5, 3.5]}
 SUMMARY {"L": 44.0, "q": 4.0, "growth": 1.555, "q_theta": 2.24, "partial_k1.143": [30.9, 35.1, 71.8], "partial_k1.600": [14.8, 14.8, 14.8]}
-memcap: peak 25 MB rc=0
+
 
 real	1m56.743s
 user	1m39.037s

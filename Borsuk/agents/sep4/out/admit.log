@@ -5,4 +5,4 @@
 {"name": "cert/um_neardeg_086", "r": 0.3333333333333333, "n": 312, "w": [0.3234, 0.3333, 0.3333, 0.0099], "dmin_cc": 0.0001, "diam": 0.9999999999985937, "SEP4_1@0.99": true, "SEP4c@0.99": true, "SEP4_1@0.97": true, "SEP4c@0.97": true, "SEP4_1@0.95": true, "SEP4c@0.95": true, "val_COL": 0.86016, "val_SEP4_1": 0.89473, "val_SEP4c": 0.86016, "sec": 3.4}
 {"name": "cert/um_neardeg_0885", "r": 0.3333333333333333, "n": 259, "w": [0.3234, 0.3333, 0.3333, 0.0099], "dmin_cc": 0.0001, "diam": 0.9999999999985937, "SEP4_1@0.99": true, "SEP4c@0.99": true, "SEP4_1@0.97": true, "SEP4c@0.97": true, "SEP4_1@0.95": true, "SEP4c@0.95": true, "val_COL": 0.88564, "val_SEP4_1": 0.88564, "val_SEP4c": 0.88564, "sec": 3.4}
 {"name": "cert/um_neardeg_0903", "r": 0.3333333333333333, "n": 385, "w": [0.3234, 0.3333, 0.3333, 0.0099], "dmin_cc": 0.0001, "diam": 0.9999999999985937, "SEP4_1@0.99": true, "SEP4c@0.99": true, "SEP4_1@0.97": true, "SEP4c@0.97": true, "SEP4_1@0.95": true, "SEP4c@0.95": true, "val_COL": 0.90303, "val_SEP4_1": 0.90303, "val_SEP4c": 0.90303, "sec": 8.0}
-memcap: killed at 297 MB > 290 MB (peak 297 MB)
+resource wrapper: killed at [measurement omitted] >

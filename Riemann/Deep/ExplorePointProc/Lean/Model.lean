@@ -4,11 +4,11 @@ import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.Positivity
 
 /-!
-# Theorem 1 of explore40 (DERIVATION §4) from named analytic hypotheses
+# Theorem 1 of analysis (DERIVATION §4) from named analytic hypotheses
 
 Model of the zeros (ordinates only, Lamzouri 2611.14486 l.175–183, 404–410): γ n (n ≥ 1, with multiplicity,
 nondecreasing), N T = N(T), and the unfolding scale sc T = log T/(2π) (abstract: Real.log and π are not
-importable under the 290 MB cap). D(λ) > 0 is DPos, E_λ(T) is Elam, Z_0(T) = Z(T) ∖ E_λ(T) is Z0; the
+importable under the  cap). D(λ) > 0 is DPos, E_λ(T) is Elam, Z_0(T) = Z(T) ∖ E_λ(T) is Z0; the
 hard-core property of Z_0, the count #Z_0 = N(T) − #E_λ(T), #E_λ ≤ 2·#(small gaps) and the reindexing of the
 pair sum over Z_0 as a sum over the increasing sequence xs of its unfolded ordinates are proved here.
 The analytic inputs are the named hypotheses Steps12 (Lamzouri's (Eq:ReductionGoodSet2), l.425–440, in the

@@ -7,4 +7,4 @@
 {"set": "open4_reg036_E1exact.json", "R2": 0.36, "unit_pairs": 213, "E1": 0.5875, "bad_cells_with_balanced_pair": 0.691, "bad_cells_unbalanced_only": 0.309}
 {"set": "open4_short0365_E1exact.json", "R2": 0.365, "unit_pairs": 197, "E1": 0.6602, "bad_cells_with_balanced_pair": 0.703, "bad_cells_unbalanced_only": 0.297}
 {"set": "open4_short0368_E1exact_best.json", "R2": 0.368, "unit_pairs": 269, "E1": 0.7638, "bad_cells_with_balanced_pair": 0.72, "bad_cells_unbalanced_only": 0.28}
-memcap: peak 37 MB, rc 0, 4 s
+

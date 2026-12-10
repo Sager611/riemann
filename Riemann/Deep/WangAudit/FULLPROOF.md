@@ -82,13 +82,13 @@ c(θ) = 2 − θ/2 − cot(θ/√2)/√2 (l.122); c′ = cot²(θ/√2)/2 > 0 (l
 ## 10. Versions and SL's use
 - v1 (TeX zeros.tex, 7 Sep) vs v2 (6 Oct), §2–§4 token diff (vdiff2.py, ratio 0.984): wording only, plus v1's distinct-zero bound
   (eq:window-bound-distinct, N^d/N ≥ 3/2 − C(f)/2) moved to v2's new §5 (thm:distinct-all). Proofs of Prop 2.1, Thm 2.2 (= thm:local-pair in both),
-  lem_norm … prop:optimal identical ⇒ SL's citation of v1 is to the same proof. v1 acknowledgment: AI-assisted drafting ("ChatGPT-6 Astra"), author-verified.
+  lem_norm … prop:optimal identical ⇒ SL's citation of v1 is to the same proof. v1 acknowledgment: AI-assisted drafting ("ChatGPT-6 analysis"), author-verified.
 - SL v0.03 Thm 5.1 (sl.txt l.844–870): uses, for η ∈ C_c^∞((−λ/2, λ/2)) real even, ∫η² = 1, 0 < λ < θ: q_T = Q_T/N → C(f) ("[14, Theorem 2.2]";
   really Wang's §3 lemma (eq:unweighted) + N(I) ~ HL/2π), then f → cosine density (C(f) → C_λ = 2 − c(λ), prop:optimal's last part), then λ → θ.
   Q_T is Wang's S_K(I) (same scaled zeros i(ρ−½)L/2π, K = f̂). SL does NOT use Lamzouri's Prop 2.1, (eq:both-counts) or thm:distinct-all
   (its parity inequality is its own [4, Prop 2.5], audited in SantiAudit). Order of limits T → ∞, f → f_λ, λ → θ matches Wang's ✓.
 
-## 11. Reviewer (one subagent, 19:08Z; Steps lem_norm, lem:localization, BGST Lemma 1, prop:pointwise pasted inline with exact formulas): CORRECT
+## 11. Reviewer (one review, 19:08Z; Steps lem_norm, lem:localization, BGST Lemma 1, prop:pointwise pasted inline with exact formulas): CORRECT
 - Contour shift crosses no poles (Im ±1, δ+δ′±1); reflection preserves window and multiplicity; signs/normalisation of Lemma 1 right; Landau's
   zero sum taken symmetrically; the two trivial-zero series must be combined before x ↓ 1: Σ_k x^{−2k−1/2−it}·2/((2k−½+it)(2k+3/2+it))
   ≪ x^{−5/2}/(1+t²), uniformly for x ≥ 1 (each series alone ~ log 1/(1−x^{−2}) diverges as x ↓ 1; checked by hand) ✓; cross term B·D̄ by
@@ -101,7 +101,7 @@ c(θ) = 2 − θ/2 − cot(θ/√2)/√2 (l.122); c′ = cot²(θ/√2)/2 > 0 (l
 - Jump cancellation at x = n (prime power) in Lemma 1: x·Λ(n)n^{−3/2−it} = x^{−1}Λ(n)n^{1/2−it} at n = x ⇒ RHS continuous in x ✓.
 - SL's Thm 5.1 class: the PDF layout puts the "∞" of C_c^∞ on the next line (sl.txt l.855–856), so SL writes C_c^∞ (SantiAudit's "minor: C_c" is an extraction artifact).
 
-## 13. Numerics (falsification; all single-threaded under memcap 290 MB; logs in this directory)
+## 13. Numerics (falsification; all single-threaded under resource wrapper ; logs in this directory)
 | check | script → log | result |
 |---|---|---|
 | BGST (2.7), 12 random a, |Im a| < 1 | int27_recheck.py | rel. err ≤ 1.0e−31 ✓ (first run 5e−3 = quadrature near the pole −a ± i, fixed by breakpoints); Im a = 1.2: fails (rel 1.3), as it must |
@@ -115,6 +115,6 @@ c(θ) = 2 − θ/2 − cot(θ/√2)/√2 (l.122); c′ = cot²(θ/√2)/2 > 0 (l
 | prop:optimal: C(f_λ) by quadrature; coercivity C(f) − C_λ ≥ (1 − 2λ²/π²)‖h‖², 300 random h per λ; η_ε approximants | finite_checks.py | C(f_λ) = C_λ to 1e−7 (λ = 0.3, 0.55, 0.8, 1) ✓; min ratio 0.985, 0.948, 0.897, 0.810 ≥ 0.982, 0.939, 0.870, 0.797 ✓; C(f_ε) ↓ C_λ as ε → 0 ✓ |
 | lem:coeff, x = 1 … 10⁵ (Λ by sieve to 2·10⁶, PNT tails) | finite_checks.py | Σa_n² − log x ∈ [−0.31, 0.16] ✓; Σ n a_n²/(x log²2x) ≤ 1.68 ✓ |
 | Lamzouri (eq:finite), 20000 random conjugation-invariant multisets, K = f̂_λ at complex points | finite_checks.py | min (LHS − RHS) = 0 (equality: one double real point) ✓, never negative |
-- Memory: footprints 29–153 MB (/usr/bin/time -l on python); finite_checks first run (Λ sieve to 4·10⁶) had max RSS 309 MB with footprint unmeasured
-  (memcap sampled 58 MB) → rerun at 2·10⁶ (footprint 153 MB), identical results; run-1 log kept as finite_checks_run1_N4e6.log.
+- Memory: footprints 29– (/usr/bin/time -l on python); finite_checks first run (Λ sieve to 4·10⁶) had max RSS  with footprint unmeasured
+  (resource wrapper sampled ) → rerun at 2·10⁶ (footprint ), identical results; run-1 log kept as finite_checks_run1_N4e6.log.
 - zeros.py stopped at 1250 zeros (CPU-starved at 18 % under background QoS; ≤ 2000 as briefed).

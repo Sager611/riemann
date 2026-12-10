@@ -1,7 +1,8 @@
+import os as _paths_os
 import glob, os, math
 from decimal import Decimal, getcontext, ROUND_FLOOR
 getcontext().prec = 50
-base = "/Users/adriansager/playground/riemann/.scratch/bothaaudit/b/AlexGenusCore-weil-ground-state-simple-even-04f6404/data/piece4/glue"
+base = (_paths_os.environ.get('RIEMANN_PATH_DC60378138', 'input-dc60378138'))
 Ls = sorted({os.path.basename(f).split('_')[1] for f in glob.glob(base + "/g_*.json")}, key=float)
 lines = ["30 240 660 -"]
 for L in Ls:

@@ -1,5 +1,8 @@
 # Where is the 5-colouring obstruction of the extreme type-3 body?  CEGAR at thr; reduce the NOT set to a 5-core
 # (iteratively drop points of degree < 5); kissat UNSAT check of the core; statistics of |x|, |a|, |y|, which boundary part.
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import numpy as np, sys, json, subprocess, os
 sys.path.insert(0, 'Borsuk/code')
 from p6_survey import boundary, cegar, d2
@@ -27,8 +30,8 @@ for u, v in zip(U, V):
 # symmetry breaking: first edge's endpoints colours 1, 2
 cnf.append('%d 0' % (5 * U[0] + 1)); cnf.append('%d 0' % (5 * V[0] + 2))
 cnf.insert(0, 'p cnf %d %d' % (5 * n, len(cnf)))
-open('/tmp/ext3core.cnf', 'w').write('\n'.join(cnf) + '\n')
-k = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', '/tmp/ext3core.cnf'], capture_output=True, text=True, timeout=3000)
+open((_paths_os.path.join(_paths_tmp(), 'ext3core.cnf')), 'w').write('\n'.join(cnf) + '\n')
+k = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', (_paths_os.path.join(_paths_tmp(), 'ext3core.cnf'))], capture_output=True, text=True, timeout=3000)
 nx = np.linalg.norm(Y, axis=1); na = np.linalg.norm(Y[:, :2], axis=1); ny = np.linalg.norm(Y[:, 2:], axis=1)
 part = np.where(nx > R - 1e-9, 'sphere', 'other')
 dk = np.sqrt(((Y[:, None, :] - P[None]) ** 2).sum(-1)).max(1)
@@ -38,4 +41,4 @@ vals, cnts = np.unique(part, return_counts=True)
 print(json.dumps({'core': n, 'edges': len(U), 'kissat_rc': k.returncode, 'parts': dict(zip(vals.tolist(), cnts.tolist())),
                   'norm_hist': np.histogram(nx, bins=8, range=(0.3, R + 1e-6))[0].tolist(),
                   'na_hist': np.histogram(na, bins=8, range=(0, R + 1e-6))[0].tolist(), 'ny_hist': np.histogram(ny, bins=8, range=(0, R + 1e-6))[0].tolist()}), flush=True)
-np.save('Borsuk/.scratch/ext3_core.npy', Y)
+np.save((_paths_os.environ.get('RIEMANN_PATH_FCEF2EE232', 'input-fcef2ee232.npy')), Y)

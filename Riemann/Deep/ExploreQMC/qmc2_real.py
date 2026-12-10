@@ -1,7 +1,7 @@
-# explore30 qmc2: (a) delta-dependence of the adversary's needed gap (delta strictly inside the B_2 half-plane);
+# analysis qmc2: (a) delta-dependence of the adversary's needed gap (delta strictly inside the B_2 half-plane);
 # (b) real zeros near t0 = 15000 (ExploreHelio zeta_zeros.npy): true configuration, one merged off-line pair,
 #     and adversarial blocks of K off-line zeros (count-preserving) seen by the c = 47 window.
-# usage: uv run --no-project --with numpy python3 qmc2_real.py      (imports qmc1_adversary; chunked, < 100 MB)
+# usage: uv run --no-project --with numpy python3 qmc2_real.py      (imports qmc1_adversary; chunked, < [measurement omitted])
 import numpy as np, math, sys, time
 sys.path.insert(0, '.')
 from qmc1_adversary import TwoBump, adversary, Sbounds, memcheck

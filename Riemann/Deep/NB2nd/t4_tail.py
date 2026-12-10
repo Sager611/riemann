@@ -1,7 +1,8 @@
 # nb2nd t4: how much of the tail gain is the single jump/tilt direction? For each N in [100,640]:
 # S_N (full), S_h (head support 1..K free), S_ht (head + tilt direction delta = -mu log n/L^2), S_hte (head + tilt + end support [N e^-0.5, N]).
+import os as _paths_os
 import math, numpy as np
-O = '/Users/adriansager/playground/riemann/.scratch/nb2nd/'
+O = (_paths_os.environ.get('RIEMANN_PATH_9CCB7ACB62', 'input-9ccb7acb62') + '/')
 Z = np.load(O + 'G640.npz'); G = Z['G']; b = Z['b']; mu = Z['mu'].astype(float); NMAX = len(b)
 EG = 0.57721566490153286061; C = 2 + EG - math.log(4 * math.pi); J = 3.5626634565363677
 ks = np.arange(1, NMAX + 1); K = 60

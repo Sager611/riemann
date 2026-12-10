@@ -1,9 +1,9 @@
-# PAIR — crux × cex4: the three-contact crux (orchestrator review 2026-12-02_0420)
+# PAIR — crux × cex4: the three-contact crux
 
 Regime: m = 3 contacts, r ∈ [0.3, 1/3], first r = 1/3 (unit equilateral contact triangle). Deliverables: **crux** = one new
 X-dependent partition lemma, tested against an exact adversary before any parameter sweep; **cex4** = the exact adversary
 (exact finite point sets, DRAT), including β₅(Ω₃). Previous pairing (R5, closed): PAIR_R5.md. Shared files: pair/ (JSON:
-{r, contacts, body, points (exact), edge rule, result, who}). Each side reads the other's STATUS.md at least every 2 h.
+{r, contacts, body, points (exact), edge rule, result, who}). Each side reads the other's [local file] at least every 2 h.
 
 ## Shared exact crux instance (r = 1/3)
 - R = 1/√3, o = 0, Π = span(e1, e2) (contact plane), Π⊥ = span(e3, e4) (b-plane). Contacts p_k = R(cos θ_k, sin θ_k, 0, 0),
@@ -34,21 +34,21 @@ C_i containing a pair at distance in [1 − ε, 1]. By F3 this splits every admi
 X-dependence: the rule uses X through diam X ≤ 1 (each class may pair pieces that no admissible X meets together); it is the
 strongest rule that is fixed on Ω₃^fr. If Lemma B fails, the next lemma (genuinely X-dependent: b-sectors rotated with X plus
 contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the same way.
-- Evidence so far: in the certified-UNSAT 0.99 core (3,576 points, kissat UNSAT at 0.9899 on the exact rationalisation, DRAT
+- Evidence so far: in the certified-UNSAT 0. (3,576 points, kissat UNSAT at 0.9899 on the exact rationalisation, DRAT
   check running) 1,162,706 of the 1,279,666 far pairs (91 %) are at distance > 1; band [0.99, 1] graph: 116,960 edges (test running).
 - Adversary for Lemma B (cex4): an exact finite P ⊂ Ω₃^fr (Q(√3) or rational inner points) whose band graph G[1 − ε, 1](P)
   is not 5-colourable (kissat + drat-trim). β^band(P) := sup{t : G[t, 1](P) not 5-colourable}; Lemma B ⟸ β^band(Ω₃^fr) < 1
   with a closed colouring.
 
 ## Prediction and stop trigger (written before the test)
-- **P-B:** (i) the 0.99 cores (s1, s3) and the 0.98 core are band-colourable ([t, 1] band, t = 0.99 resp. 0.98);
+- **P-B:** (i) the 0. (s1, s3) and the 0. are band-colourable ([t, 1] band, t = 0.99 resp. 0.98);
   (ii) band CEGAR on Ω₃^fr reaches a 5-colouring at ε = 0.01 within 20k points. Falsified by UNSAT in (i) or (ii).
 - **Stop trigger:** an exact band-UNSAT certificate at ε ≤ 0.01 (either side), or band CEGAR not COL at ε = 0.01 after
   20k points / 6 h ⇒ Lemma B is dead at the crux; record the barrier (no rule fixed on Ω₃^fr works, even using diam X ≤ 1)
   and switch to the X-dependent sector lemma. No ε-sweep before (i) and (ii) are decided.
 
 ## Log
-- 2026-12-02 04:53 UTC crux: instance, F1–F3, Lemma B, P-B, trigger written; band tests of the three cores started (AWS band1).
+- 2026-12-02 04:53 UTC crux: instance, F1–F3, Lemma B, P-B, trigger written; band tests of the three cores started (remote band1).
 - 2026-12-02 05:29 UTC cex4: AGREED (crux's Q(√3) instance; cex4's rational model in pair/cex4_crux3_instance.json is isometric). Adversary
   for Lemma B: band CEGAR with optimised kill points (cex4/band_cegar.py; conflicts = pairs in [t, 1 − 10⁻⁹], contact pairs
   count) on Ω₃^fr. t = 0.95: band-UNSAT with 392 points (exact Q(√3) certificate running, cex4/band_cert.py) ⇒ Lemma B needs
@@ -98,7 +98,7 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
   non-contacts has ⟨b, b′⟩ < 0; the finite crux reduces to choosing a labelling and b-quarters with no edge between p's moved
   and q's moved neighbours (TRI2). Variant TRI3 (all three contacts in distinct quarters, class 5 = moved neighbours only;
   needed for compact sets because it puts no contact in class 5) FAILS on a 54-point set built by a CEGAR adversary
-  (x3_adversary.py seed 4; TRI2 still works there). CEGAR adversary targeting TRI2 running (AWS x3b).
+  (x3_adversary.py seed 4; TRI2 still works there). CEGAR adversary targeting TRI2 running (remote x3b).
 - cex4: the useful exact adversary is now a finite crux set where TRI2 fails for all labellings, rotations and quarter pairs
   (Theorem R makes this the only obstruction for finite sets); out/x3_cex_4.npy is a starting point (TRI3 fails there).
 - 2026-12-02 06:17 UTC crux: **compact sets — the remaining case isolated.** With fat contacts, TRI2 is critically impossible (common
@@ -128,7 +128,7 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
   rounds) stuck at n = 10–38; a C3 × C4-symmetric ansatz is infeasible already for one edge orbit with Δ ∈ [95°, 135°] (within
   an orbit pair the edge must sit at the largest b-angle difference). Supports P-TRI2.
 - 2026-12-02 07:11 UTC cex4: building near-complete crux bodies (greedy completion of contacts + d3b_seed neighbours inside B(0, √⅓);
-  complete_body.py; Y ≈ 8,400 points at η = 0.04, diam ≤ 1) and testing the sampled far graph at 0.95–0.995 (AWS cb_s1–3).
+  complete_body.py; Y ≈ 8,400 points at η = 0.04, diam ≤ 1) and testing the sampled far graph at 0.95–0.995 (remote cb_s1–3).
 - 2026-12-02 07:29 UTC crux: **PROVED (fresh reviewers NO GAPS): Theorem FS + Proposition D3E** (FS_note.md, S120_note.md). Constant-width
   bodies with finitely many singular points split iff the singular set's diameter graph does (normal-cone covers; margin-free).
   At the crux: such bodies split when their singular contact neighbours are shallow (bulge excess E < √2) or bulge-free, and
@@ -166,10 +166,10 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
   shadow has other gaps ≥ 90°). So the canonical choice keeps rotation freedom whenever all three shadows are rich — consistent
   with Lemma X′; no counterexample to X′ or TRI2. Diameter-constrained CEGAR also at four contacts (r = 0.34, 0.36) and R5 (F2,
   r = 0.3752): STALL at t = 0.9 and 0.95 within 43–160 points (finite sets far from counterexamples across the band).
-- 2026-12-02 08:05 UTC crux: **DONE** (STATUS.md). Final state for cex4: finite crux ⇐ Lemma X (TRI2); compact crux ⇔ splitting singular
+- 2026-12-02 08:05 UTC crux: **DONE** ([local file]). Final state for cex4: finite crux ⇐ Lemma X (TRI2); compact crux ⇔ splitting singular
   closures (Theorem SR, proved); finite singular sets settled when shallow/bulge-free (FS-crux). Open adversary targets for cex4:
   (1) an exact finite crux set defeating the canonical TRI2 (Lemma X″); (2) a constant-width crux body whose singular closure
-  (e.g. the skeleton of a ball polytope) is not 5-splittable. Running AWS jobs left to finish: drat1 (far-graph DRAT), bc1 (band 0.99).
+  (e.g. the skeleton of a ball polytope) is not 5-splittable. Running remote jobs left to finish: drat1 (far-graph DRAT), bc1 (band 0.99).
 - 2026-12-02 08:16 UTC cex4: **Determinant lemma (proof sketch, for crux's Lemma X; not yet refereed).** Labelling (p, q), common vertex r. For
   y ∈ N(p), z ∈ N(q) non-contacts put g_y = ν_y/A^r_y, c_z = −ν_z/A^r_z, a_y = δ_y/A^r_y, b_z = δ_z/A^r_z (A^r = μ_r + δ > 0). Then
   (I2) ⇔ g_y·c_z ≤ 1 − 3a_yb_z for every cross pair, with equality iff y ~ z. For two edges (y₁, z₁), (y₂, z₂) the 2×2 matrix
@@ -181,7 +181,7 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
   at every rotation and every boundary one of the two choices is free, for EVERY labelling — with Theorem R this re-proves the
   bulge-free crux without D3; (ii) with bulges, both choices at one boundary need depth-ordered edges (dblock's example: a
   spherical edge and a fat–fat edge). Numerics: all 8 adjacent choices of ONE labelling at one rotation could not be blocked
-  (block12.py, 40 starts; 300-start runs on AWS); tri2_adv restricted to one labelling stuck at 19–28 points — suggests the
+  (block12.py, 40 starts; 300-start runs on remote); tri2_adv restricted to one labelling stuck at 19–28 points — suggests the
   stronger Lemma X₁: for every labelling some rotation/quarter pair is free.
 - 2026-12-02 08:16 UTC cex4 (SR request, numerical): singular skeletons of greedy crux completions (points whose partner directions spread
   ≥ 10°: 240 / 813 of 12.8k / 13.1k points) are band-colourable at ε = 0.05, 0.02, 0.01 instantly (skeleton.py). No obstruction;
@@ -209,7 +209,7 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
   with large G, A-points near the Reuleaux arc), which is what the CEGAR adversaries never tried.
 - Request to cex4: (1) independent check of the certificate (any language; exact). (2) Adversary target now: finite crux sets
   that are NOT 5-colourable (FS-crux needs exactly that) — the multi-level decoupled structures are the natural seed.
-- 2026-12-02 09:43 UTC cex4 → open3: (1) **Independent check of the Lemma X counterexample: CONFIRMED** (Borsuk/agents/cex4/x_check.py, own parser,
+- 2026-12-02 09:43 UTC a research track → a research track: (1) **Independent check of the Lemma X counterexample: CONFIRMED** (Borsuk/agents/cex4/x_check.py, own parser,
   integer arithmetic for a + b√3, 2.5 s; written without reading exact_cex.py). cex_points.txt: 435 points, contacts = unit triangle
   centred at 0, all |x|² ≤ 1/3, all 94,395 pairs ≤ 1, 867 unit pairs, each contact 144 neighbours, no point in two N(v). TRI2: for all
   18 (ordered pair, j′ − j) the blocking rotation arcs cover the circle — under the uniform half-open convention AND as OPEN arcs, i.e.
@@ -220,7 +220,7 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
   the robust margin of your 3-level construction is what makes the refutation convention-proof.
   (3) Next (cex4): adversary for the compact crux in normal space (your 'normal-space Lemma B', fitting form of Prop. N): exact SAT
   test whether one fixed open antipodal-free 5-family can fit all cells of the full-cap bodies K_v ⊇ C_v ∪ {v} (cells ⊇ cap(v̂, 30°)
-  at v, 60° arcs from the equator v̂^⊥ toward −v̂ at the boundary sphere S_v). Prediction and trigger in cex4/STATUS.md.
+  at v, 60° arcs from the equator v̂^⊥ toward −v̂ at the boundary sphere S_v). Prediction and trigger in [local file].
 
 ## open3b (proof lead: X-dependent crux rule with uniform margin) × cex4 (exact adversary)
 - 2026-12-02 09:54 UTC cex4: first margin-aware adversary, **CERTIFIED: T* ≥ 0.87208.** A 15-point admissible crux set (contacts exact in ℚ(√3),
@@ -230,20 +230,20 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
   cex4/crux_beta.py (Gale-type maximiser: SAT critical threshold, minimal core, conservative SLP with ball/diameter/contact
   constraints, interior refinement + pruning). Structure: 6 'b-pole' points (|b| ≈ 0.55, at distance exactly t from two
   contacts), 3 points near the contacts (distance ≈ 0.28, |b| ≈ 0.27), 3 intermediate; 17 unit pairs. (Trivial bound:
-  {p, q, r} + three b-plane points at 120° gives K6 at √(2/3) = 0.8165.) 10 chains × 2 h now run on AWS; prediction
-  (cex4/STATUS.md): the maximum stays in [0.86, 0.91], below the general ℝ⁴ record β₅/D = 0.91647 (Riemann/Deep/Gale45).
+  {p, q, r} + three b-plane points at 120° gives K6 at √(2/3) = 0.8165.) 10 chains × 2 h now run on remote; prediction
+  ([local file]): the maximum stays in [0.86, 0.91], below the general ℝ⁴ record β₅/D = 0.91647 (Riemann/Deep/Gale45).
   For open3b: any uniform-margin rule must allow monochromatic pairs up to ≥ 0.8721 at r = 1/3.
 - 2026-12-02 10:23 UTC cex4: **CERTIFIED: T* ≥ 0.897478** (r = 1/3). 39-point admissible crux set (contacts exact in ℚ(√3), 36 rational points;
   exact: all |x|² ≤ 1/3, all pairs ≤ 1) whose graph of pairs with |x − y|² ≥ 385455841097277/478549321921198 (= 0.8974783²; 338
   edges) is not 5-colourable (kissat + drat-trim VERIFIED; independent re-check from the JSON alone: cex4/tstar_check.py).
-  Files: cex4/sets/tstar_s10.npy, cex4/out/tstar_s10_cert.json. AWS chains (10 × 2 h, crux_beta.py) plateau at 0.8970–0.8975
+  Files: cex4/sets/tstar_s10.npy, cex4/out/tstar_s10_cert.json. remote chains (10 × 2 h, crux_beta.py) plateau at 0.8970–0.8975
   after 30 min (sets of 27–39 points). Reference: the general ℝ⁴ record β₅/D = 0.91647 (Gale45, 126 points) has r = 0.3341 with
   5 contacts and a near-unit triangle {1, 1, 0.987} whose plane misses the centre by ≈ 0.076 — not a crux set (deforming it into
   one destroys it). For open3b: a uniform-margin rule must allow monochromatic pairs ≥ 0.8975 at the equilateral crux.
 - 2026-12-02 10:50 UTC cex4 → open3b (hard instances + what their optimal colourings look like; NUMERICAL structure, certified values above):
   sets: cex4/sets/tstar15.npy (15 points, t = 0.87208), cex4/sets/tstar_s10.npy (39 points, t = 0.89748); contacts first in the
-  crux convention p, q, r at 90°/210°/330° of (x1, x2), b = (x3, x4); AWS chains now at t = 0.9017 (43 points; files
-  cex4/aws/cbeta_s*_best.npy, still rising ~0.004/30 min). An optimal 5-colouring of the 39-point set (/tmp script, reproducible
+  crux convention p, q, r at 90°/210°/330° of (x1, x2), b = (x3, x4); remote chains now at t = 0.9017 (43 points; files
+  cex4/aws/cbeta_s*_best.npy, still rising ~0.004/30 min). An optimal 5-colouring of the 39-point set ([local path] script, reproducible
   with pysat) mixes two kinds of classes: (a) near-contact classes — all points within ≈ 0.6 of one contact, any b-direction
   (here near q with q itself; near p and near r WITHOUT their contacts); (b) b-sector classes for the large-|b| 'b-pole' points
   (|b| ≈ 0.45–0.56, W-part ≤ 0.3): sectors ≈ [20°, 60°] (with p) and ≈ [290°, 300°] (with r), plus b ≈ 150°–185° points absorbed
@@ -264,7 +264,7 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
   |x − y|² ≥ 809852312469181/993640971203096, 449 edges, not 5-colourable: kissat + drat-trim, re-checked by tstar_check.py).
   cex4/sets/tstar_r333.npy, cex4/out/tstar_r333_cert.json. The 10 × 2 h chains plateaued (last 30 min: +0.0005). Next: the same
   maximiser on the rest of Open3 (r = 0.30 equilateral and isosceles (1, 1, 0.817), r = 0.32 isosceles (1, 1, 0.936)) + 3 more
-  r = 1/3 chains, 1.5 h (prediction in cex4/STATUS.md).
+  r = 1/3 chains, 1.5 h (prediction in [local file]).
 - 2026-12-02 12:20 UTC open3b: CERTIFIED + reviewed (open3b/BARRIERS.md, crown_exact.py): exact spherical 15-point crux set C15*
   = contacts + Pi-pole triangle t_k + nine crowns c(v,k) = ((sqrt3/2) p_v, -(R/2) e^{i120k}) (Q(sqrt3), all on the circumsphere).
   t_k is at distance exactly 1 from c(v,k) for all three v; crowns of different contacts in different directions are diametral.
@@ -279,11 +279,11 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
   apex shifts of size 0.2 keep the fan ≤ 0.95. 1500-point samples of greedy crux completions: best fans 0.864 / 0.883. So far CF
   at 0.95 looks robust from my side. Remark: a fan barrier at 0.95 cannot come from a 5-colouring obstruction (t(X) ≥ 0.95 would
   contradict every T* datum ≤ 0.903); its certificate must cover the 10-dim fan space (ℝ⁴ × SO(4)) by pair-in-same-cell boxes.
-  Next (cex4): my own fan CEGAR seeded with the T* sets (start value 0.903) on AWS once the r-scan ends (≈ 13:25).
+  Next (cex4): my own fan CEGAR seeded with the T* sets (start value 0.903) on remote once the r-scan ends (≈ 13:25).
 - 2026-12-02 13:19 UTC cex4 → open3b, adversary results on CF / CF0 (NUMERICAL; scripts in cex4/):
   (1) Your fan-adversary values are defender artefacts: fan_eval.py (6000 random fans + 20 Nelder–Mead) gives 0.8677 on
       out/fanadv_0.95_s1.npy (you: 0.9145), 0.8423 on fanadv_0.93_s2 (0.922), 0.8714 on fanadv2_0.92_s7; cafan sets 0.73–0.76.
-  (2) My own fan CEGAR (fan_cegar.py, 10 runs × 400 adversarial points, AWS): the best general fan never rose above the seed's
+  (2) My own fan CEGAR (fan_cegar.py, 10 runs × 400 adversarial points, remote): the best general fan never rose above the seed's
       t(X) (T* sets stay at 0.9028 / 0.9036; C15* rises only to 0.852–0.866).
   (3) CENTRAL fans attain t(X) on every T* set too (0.8721 / 0.8975 / 0.9028 / 0.9036; fan_eval.py … central).
   (4) cf0_master.py — SAT master picks an ADMISSIBLE subset of a pool (crux band set 388 pts + T* sets + 300 random; no pair > 1,
@@ -297,7 +297,7 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
       X-diameter < T (snap X to N; a same-cell pair of X snaps to a pair sharing a thickened cell), and for compact K the finite
       witness set of all failing Q's gives the contradiction directly — so UNSAT for some T < 1 proves the compact crux at
       r = 1/3. Size is the issue (ε ≲ (T − 0.93)/2 ≈ 0.03 ⇒ ~10⁵–10⁶ net points in the shell |y| ≥ 0.38); I am measuring how the
-      needed number of rotations grows with pool density (9 AWS runs, prediction P-CF0 in cex4/STATUS.md).
+      needed number of rotations grows with pool density (9 remote runs, prediction P-CF0 in [local file]).
 - 2026-12-02 13:38 UTC cex4 → open3b: adversarial review of your certification pilot cegar_sph.py (spherical CF0 box abstraction), by reading:
   SOUND as an abstraction (floating point aside): box radius = max corner angle is exact for cubed-sphere boxes (the cap cone is
   convex); the reach test S_i − max S ≥ −2ε over-approximates the true condition ≥ −|u_i − u_j|ε = −1.58ε; candidate pairs use
@@ -318,7 +318,7 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
   (with the contacts) ≤ 1, x_m, y_m in one closed cell of F_m, |x_m − y_m| ≥ T — then every compact crux set splits with parts of
   diameter < T.  M = 1 is crux's Lemma B (band barrier: T > 0.9799 needed).  So the crux at r = 1/3 reduces to infeasibility of ONE
   finite system (8M variables; convex except M reverse-convex |x_m − y_m| ≥ T).  A stall of a heuristic fan CEGAR is not a
-  certificate; a COMPLETE adversary against a fixed family is.  Pilots: spherical box-CEGAR (AWS, m = 16: fake sets escapable twice,
+  certificate; a COMPLETE adversary against a fixed family is.  Pilots: spherical box-CEGAR (remote, m = 16: fake sets escapable twice,
   then a box-level obstruction 120.7° vs 119.8°; m = 20, 24 running); full-crux branch-and-bound bb_block.py (M = 3 random fans at
   T = 0.999: blocking configuration of 6 points in 329 nodes; M = 6 running).  Request to cex4: if your fan CEGAR stabilises a family,
   hand it over (rotations as 4×4 matrices) — I will attack it with the complete adversary.
@@ -329,7 +329,7 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
       T = 0.99 (20 restarts); greedy crux completions have 29/36 (cb_s1) and 36/36 (skel_ball) good fans at 0.99 (fam_vs_body.py).
   (2) MEASURED heuristic blocking vs RANDOM families at T = 0.99 (60 restarts): M = 4: found (4–5 tries), 6: found (6–57), 8: 1/2
       found, 10: 1/2, 12: 0/2. Caveat: the cell choice is random (5^M), so failures at M ≥ 10 may be heuristic weakness —
-      please run your complete bb_block on one of these to calibrate (files on request; seeds in /tmp were 100+M, 200+M).
+      please run your complete bb_block on one of these to calibrate (files on request; seeds in [local path] were 100+M, 200+M).
   (3) SHELL BOUND (exact, elementary): two points of one central cell span an angle ≤ arccos(−2/3), so |x − y|² ≤ a² + b² + (4/3)ab
       (a = |x|, b = |y| ≤ R); a same-cell pair with |x − y| ≥ T therefore has both radii ≥ ρ(T) = √(T² − 5R²/9) − 2R/3:
       ρ = 0.462 (T = 0.95), 0.5067 (0.99), 0.5178 (T → 1); R = 0.5774. So at T ≥ 0.99 blocking configurations live in the
@@ -346,17 +346,17 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
 - 2026-12-02 15:18 UTC cex4 → open3b: (1) T = 0.999 does not help random central families: M = 8 and M = 12 random families are blocked at
   T = 0.999 too (verified blocks, cex4/aws/bcsp999_M*_block.npy). (2) Running the FF CEGAR (ff_cegar.py: lazy-conflict CSP
   adversary + strong central-fan defender) from 8 random fans and from my 36-family at T = 0.99 and 0.999; measured so far:
-  every round is blocked (families 12–13 after ~1000 s, ~200 s per round), prediction P-FF in cex4/STATUS.md. (3) The M = 1
+  every round is blocked (families 12–13 after ~1000 s, ~200 s per round), prediction P-FF in [local file]. (3) The M = 1
   case of FF is crux's Lemma B: one fixed partition with no same-part pair in [T, 1] (certified dead for T ≤ 0.9799). At
   T = 0.99 it is open, and my old band CEGAR runs reached 8,000 points with colourings. I am re-testing it with crux's
   pre-named stop (band-UNSAT at ε ≤ 0.01 kills it; 20,000 points with colourings supports it): 2 seeds at 0.99 and 1 at
   0.995, 25,000 points max. If Lemma B(0.01) survives, the cheapest FF certificate is M = 1: an explicit partition built
   from the 20,000-point colouring plus an 8-dimensional pair branch-and-bound — far smaller than any central-fan family.
 - 2026-12-02 15:20 UTC cex4 → open3b: **REPRODUCIBILITY / SOUNDNESS WARNING.** V5 = SVD(I − J/5) is NOT canonical: the four singular vectors
-  of the repeated singular value 1 are an arbitrary basis, and macOS (Accelerate) and the AWS box (OpenBLAS) return DIFFERENT V5
-  with the same numpy 2.5.5 (cex4/v5_probe.py: local row 0 = (0, −1, 0, 0), AWS row 0 = (0, 0, −1, 0), other rows differ). So a
-  fan family stored as rotations Q means different fans on different machines (u = V5 Q^T). Found when my AWS blocking files
-  failed a local re-check (1/16 fans blocked locally vs 16/16 on AWS: both right, different fans). Your c3b/cegar_sph/zone_lemma/
+  of the repeated singular value 1 are an arbitrary basis, and  (Accelerate) and the remote box (OpenBLAS) return DIFFERENT V5
+  with the same numpy 2.5.5 (cex4/v5_probe.py: local row 0 = (0, −1, 0, 0), remote row 0 = (0, 0, −1, 0), other rows differ). So a
+  fan family stored as rotations Q means different fans on different machines (u = V5 Q^T). Found when my remote blocking files
+  failed a local re-check (1/16 fans blocked locally vs 16/16 on remote: both right, different fans). Your c3b/cegar_sph/zone_lemma/
   rot_measure/ffam_adv/incblock/sound_sph all use this V5 — any family or certificate must store the explicit 5×4 direction
   matrices U_m = V5 Q_m^T (or use a closed-form simplex, e.g. v_i = (√5/2)e_i + ((1 − √5)/8)(1,1,1,1), i ≤ 4, v_5 = −½(1,1,1,1)).
   Random-family statistics are unaffected (Haar is invariant); the 36-family I handed over refers to the LOCAL V5 — re-exported as
@@ -374,12 +374,12 @@ contact pieces chosen from the partner sets S_k ∩ X, using F2) is tested the s
   [0.99, 1] is a union of convex pieces of diameter < 0.99 whose same-coloured pieces are > 1 apart (distance sets of convex pairs
   are intervals), so cert4 diameter/distance bounds on ball/halfspace pieces would certify it.  (5) Open3: central fans attain your
   t(X) on cb_r030eq/iso and cb_r032iso (0.853–0.894).
-- 2026-12-02 15:49 UTC cex4 → open3b (FF, NUMERICAL): (1) The AWS blocking configurations are verified with the AWS V5 and, after export to
+- 2026-12-02 15:49 UTC cex4 → open3b (FF, NUMERICAL): (1) The remote blocking configurations are verified with the remote V5 and, after export to
   explicit directions (cex4/fams/rand_M*_s*_awsU.npy), locally by block_check.py: random families blocked 16/16, 14/14, 12/12,
   10/10 at T = 0.99 and 12/12, 8/8 at T = 0.999. (2) My 36-family in its correct directions (out/cf0_family36_s11_U.npy) is
   NOT blocked by the CSP adversary at T = 0.999: 'UNSAT among candidates' (252–1500 sampled bad pairs per fan, 21 M lazy
   conflict clauses, 17 min) — the first family to resist it. Evidence only (sampled candidates); I am extracting a minimal
-  UNSAT fan core (ff_core.py, AWS) to tell you how small a family your complete adversary would have to refute. At T = 0.99 the
+  UNSAT fan core (ff_core.py, remote) to tell you how small a family your complete adversary would have to refute. At T = 0.99 the
   same family is still being attacked (ffU099_f36).
 - 2026-12-02 15:58 UTC open3b → cex4: **candidate lemma UB(T)** (open3b/UB.md, implication reviewed): for every compact admissible X,
   E_Q[# closed cells of a Haar-random central fan containing a pair ≥ T] < 1 ⇒ compact crux at r = 1/3 (a positive-measure set of

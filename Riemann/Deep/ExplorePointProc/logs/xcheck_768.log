@@ -9,4 +9,4 @@ J (quadrature) = 0.306839281978626  fhat(0)= 1.0011
 random/edge max Phi = -0.3479745137 vs c_cert -0.3478616532 : OK
 max fhat on [U,12] = -1.025e-197
 min f on [0,12] = 5.906e-126
-memcap: peak 23 MB rc=0
+

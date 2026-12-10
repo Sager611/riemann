@@ -24,7 +24,7 @@
 {"m": 5, "r": 0.32, "it": 23, "lam_min_weight": 0.1092, "facets": [[0.06556, 0.95243, 0.96637], [0.12892, 0.90596, 0.94035]], "lam_lb": 0.96637, "sec": 6.0}
 {"m": 5, "r": 0.32, "it": 24, "lam_min_weight": 0.1568, "facets": [[0.10054, 0.92682, 0.95092], [0.11651, 0.91509, 0.94555]], "lam_lb": 0.95092, "sec": 6.3}
 {"m": 5, "r": 0.32, "it": 25, "lam_min_weight": 0.0687, "facets": [[0.04109, 0.97027, 0.97794], [0.13052, 0.90478, 0.9415]], "lam_lb": 0.97794, "sec": 6.5}
-/home/ec2-user/venv/lib/python3.12/site-packages/scipy/optimize/_numdiff.py:710: RuntimeWarning: invalid value encountered in subtract
+[local path]:710: RuntimeWarning: invalid value encountered in subtract
   df = [f_eval - f0 for f_eval in f_evals]
 {"m": 5, "r": 0.32, "it": 26, "lam_min_weight": 0.1709, "facets": [[0.11085, 0.91925, 0.94675], [0.12328, 0.91011, 0.94193]], "lam_lb": 0.94675, "sec": 6.7}
 {"m": 5, "r": 0.32, "it": 27, "lam_min_weight": 0.0317, "facets": [[0.01839, 0.98674, 0.9903], [0.07491, 0.9456, 0.96353]], "lam_lb": 0.9903, "sec": 7.0}

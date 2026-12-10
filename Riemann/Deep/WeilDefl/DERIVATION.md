@@ -104,7 +104,7 @@ S-solve tolerance max(target*1e-6, npr_prev*1e-17) with npr_prev = 1e-13 at the 
 s0 factors 0.5, 0.25, 0.1 and nu = s0/2 in all (F2) tests; mpmath dps = 0.3 p_hi + 10; binary64 bound factors 8u, 3u, u, 1.01, 1 + 1e-12, gamma_n;
 lean row blocks bs = 48; checkpoint strings with 0.302 p_hi + 15 digits.
 
-## 7. Why the tail-integral ladder of explore17 cannot carry the full-space certificate (the reviewer's GAP, quantified)
+## 7. Why the tail-integral ladder of analysis cannot carry the full-space certificate (the reviewer's GAP, quantified)
 Setting of the brief: V = span{Phi^{(j)}|_W}, B and Q_V from the tails t_j = Phi^{(j)} 1_{|u|>L/2} via Q(Phi^{(j)}|_W, h) = -Q_R(t_j, h)
 (Q_R(Phi^{(j)}, h) = 0 for every h because Phi^ = Xi vanishes at every zero), Q_{V-perp} by Galerkin plus a high-frequency bound.
 (O1) The coupling functions are rough. As a function on W, beta_j(z) := Q(Phi^{(j)}|_W, delta_z) = -Q_R(t_j, delta_z) contains
@@ -129,7 +129,7 @@ Setting of the brief: V = span{Phi^{(j)}|_W}, B and Q_V from the tails t_j = Phi
   (A graded analysis direction by direction was not done.)
 Conclusion: the deflation idea is sound and pays only in the exact finite reduction (sec. 3-5), with the near-null subspace taken from T itself
 (float64 eigensolve + refinement). The Phi-ladder explains that subspace: k(c) = 4, 9, 15, 19, 24, 28 (even) at c = 5, 10, 16, 20, 25, 29 for tau = 1e-2,
-close to explore17's k ~ c, and at c = 16 the cosines of the principal angles between span{B^T Phi^(2i)|_W : i < 19} (B^T psi is the T-vector of a
+close to analysis's k ~ c, and at c = 16 the cosines of the principal angles between span{B^T Phi^(2i)|_W : i < 19} (B^T psi is the T-vector of a
 near-null function psi, sec. 1) and span(Yt) are all >= 0.84 (ladder.py, logs/ladder.log). But its tail identity cannot replace the high-precision
 information.
 (O5) Scan growth (why no linear algebra reaches the record range by this route): kscan = 2 L e^{2 sigma + 1} reproduces the code's kscan exactly

@@ -12,12 +12,12 @@ Replay from repo root:
 
 ```sh
 D=Borsuk/agents/q10deep3
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1
-bash .scratch/memcap.sh 290 10 clang -std=c17 -O2 -Wall -Wextra -Wpedantic -Werror \
+export
+clang -std=c17 -O2 -Wall -Wextra -Wpedantic -Werror \
   -Wconversion -Wshadow -Wstrict-prototypes -fsanitize=undefined -fno-sanitize-recover=all \
   "$D/peel.c" -o "$D/peel.bin"
-bash .scratch/memcap.sh 290 10 "$D/peel.bin"
-bash .scratch/memcap.sh 290 10 "$D/peel.bin" --mutate  # expected exit 1
+"$D/peel.bin"
+"$D/peel.bin" --mutate  # expected exit 1
 rm "$D/peel.bin"
 ```
 

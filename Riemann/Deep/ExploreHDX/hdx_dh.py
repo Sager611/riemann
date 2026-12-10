@@ -1,4 +1,4 @@
-# hdx_dh.py (explore64): adversarial check. Davenport-Heilbronn's Weil-type form (no pole, atoms -b(n)/sqrt n, b from -L'/L) under the
+# hdx_dh.py (analysis): adversarial check. Davenport-Heilbronn's Weil-type form (no pole, atoms -b(n)/sqrt n, b from -L'/L) under the
 # same localization: on Kronecker functions u(x) cos(Tx) with T ln p -> theta_p (all primes p < c, independent), the long-range atoms
 # (n >= c', never inside a link) give  R(f_T)/|f_T|^2 -> -<u, P(theta) u>/|u|^2,  P(theta) = sum_{c'<=n<c} b(n) cos(k(n).theta)/sqrt n (T_n + T_n^*).
 # Ceiling: Lam_long^DH = sup_theta lambda_max P(theta).  Random search over theta, then an arb Rayleigh quotient at rational theta, signed u.

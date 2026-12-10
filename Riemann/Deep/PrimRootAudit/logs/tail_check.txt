@@ -13,4 +13,4 @@
    K_B = 0.0090630839 (cert 0.00906308)
    acap used = 2609/1000; Psi(1) = psi(0.65) = 1.7504869 (cert 1.75049)
 done 8 s
-memcap: peak 23 MB rc=0
+

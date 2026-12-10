@@ -1,7 +1,8 @@
-# explore37 u3: actual Baez-Duarte V1 distances d_N(S)^2 for dilation sets S (Vasyunin Gram, double, copied from
+# analysis u3: actual Baez-Duarte V1 distances d_N(S)^2 for dilation sets S (Vasyunin Gram, double, copied from
 # Riemann/Deep/NBRate/code/s1_double.py) against the unconditional time-domain floors eta_M(S)^2 of u1_exact.py;
 # minimality constants delta_{m,N}^2 = 1/(G_N^{-1})_{mm}; optimal coefficients c*_k(N) vs mu(k).
 # usage: uv run --no-project --with numpy python3 u3_gram.py NMAX MTIME
+import os as _paths_os
 import sys, math, time, resource, json
 import numpy as np
 from math import gcd
@@ -104,5 +105,5 @@ for nm, S in fam.items():
     act = [dS(S, N) for N in Ns]
     res[nm] = {'floor': fl, 'actual': act}
     print(f'{nm:14s} | ' + ' '.join(f'{x:.5e}' for x in fl) + ' | ' + ' '.join(f'{x:.5e}' for x in act), flush=True)
-json.dump({'Ns': Ns, 'fam': res}, open('/Users/adriansager/playground/riemann/.scratch/explore37/out/u3_%d_%d.json' % (NMAX, MT), 'w'))
+json.dump({'Ns': Ns, 'fam': res}, open((_paths_os.environ.get('RIEMANN_PATH_EC7731C890', 'input-ec7731c890-%d-%d')) % (NMAX, MT), 'w'))
 print(f'done {time.time()-t0:.1f}s peak rss {rss():.0f} MB', flush=True)

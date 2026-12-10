@@ -1,13 +1,14 @@
-# nb2fals f0p: as f0_perN.py but packed storage (upper, column-major, 4N^2 bytes) so that N ~ 5500 fits under the 290 MB cap.
+# nb2fals f0p: as f0_perN.py but packed storage (upper, column-major, 4N^2 bytes) so that N ~ 5500 fits under the  cap.
 # A = U^T U (dpptrf); the leading N-block of U factors G_N (packed prefix). Per N: v = U_N c_N (dtpmv on the prefix), S_N = L^2||v - y_N||^2.
-# usage: uv run --no-project --with numpy --with scipy --with mpmath python3 f0p_packed.py NMAX -> .scratch/nb2fals/perN{NMAX}.npz
+# usage: uv run --no-project --with numpy --with scipy --with mpmath python3 f0p_packed.py NMAX -> [local file]{NMAX}.npz
+import os as _paths_os
 import sys, math, time, resource
 import numpy as np, mpmath as mp
 from scipy.linalg import lapack, blas
 t0 = time.time()
 NMAX = int(sys.argv[1])
 EG = 0.57721566490153286061; C = 2 + EG - math.log(4 * math.pi); J = 3.5626634565363677
-OUT = '/Users/adriansager/playground/riemann/.scratch/nb2fals/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_BCD22A87FC', 'input-bcd22a87fc') + '/')
 def rss(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20
 off = np.zeros(NMAX + 2, dtype=np.int64)
 for k in range(1, NMAX + 1): off[k + 1] = off[k] + k // 2 + 1

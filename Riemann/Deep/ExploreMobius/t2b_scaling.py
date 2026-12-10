@@ -1,4 +1,4 @@
-# t2b_scaling.py — explore6 T2 follow-up: the rigidity of M sits at shifts/windows H ~ X (scales with X), and the
+# t2b_scaling.py — analysis T2 follow-up: the rigidity of M sits at shifts/windows H ~ X (scales with X), and the
 # random-sign control averaged over 32 seeds. No FFT: Q(H), R(H), V(H) from cumulative sums.
 #   Q(H) = 2 sum_{1<=h<=H} C_X(h) / C(0),  C_X(h) = sum_{n<=X-h} a_n a_{n+h}
 #   R(H) = (D(0) + 2 sum_{1<=h<=H} D(h)) / D(0),  D(h) = sum_n a_n a_{n+h} (X+1-n-h)   [R(X-1) = sum_{x<=X} S(x)^2 / D(0)]

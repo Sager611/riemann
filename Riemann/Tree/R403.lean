@@ -1,5 +1,5 @@
 /-!
-# Round 403 — node N7 (zero-free regions and zero density), round 11: records stand (tracker, hexagonmath and Zenodo since R391: nothing new; no new version of the six quoted papers); the 'before' of our family zero-density corollary authenticated in Chen-Gupta-Li's TeX; Heath-Brown 1979's family result is in no public source (a scout FLAW repeated my own example); no open question in Liu or Chang-Wang; metamaterials, cartography and tomography give no route
+# Round 403 — node N7 (zero-free regions and zero density), round 11: records stand (tracker, hexagonmath and Zenodo since R391: nothing new; no new version of the six quoted papers); the 'before' of our family zero-density corollary authenticated in Chen-Gupta-Li's TeX; Heath-Brown 1979's family result is in no public source (a review FLAW repeated my own example); no open question in Liu or Chang-Wang; metamaterials, cartography and tomography give no route
 
 * Node: N7 zero-free regions and zero-density constants (eleventh round; R391 before).
 * [check] QuasiRiemannTracker (GitHub API): no PR updated after 2026-11-06 02:00 UTC; hexagonmath.org's newest items
@@ -13,7 +13,7 @@
 * Adversarial novelty: Heath-Brown, J. London Math. Soc. (2) 19 (1979) 221-232 (paywalled; it also treats Dirichlet
   L-functions; DensityQ did not read it): zbMATH 0393.10043 has no review, OpenAlex and Semantic Scholar no abstract, its 37
   Semantic Scholar citing contexts and one GXL evidence query state no family bound; Chen-Gupta-Li cite only Heath-Brown's
-  companion large-values paper (J. London Math. Soc. 20 (1979) 8-18). A scout's FLAW ("Thm. 1: (qT)^{9(1 - sigma)/(7 sigma - 1)}")
+  companion large-values paper (J. London Math. Soc. 20 (1979) 8-18). A review FLAW ("Thm. 1: (qT)^{9(1 - sigma)/(7 sigma - 1)}")
   repeated the hypothetical example in my task and cites no source: NOT TESTABLE; the COROLLARIES caveat stays (now with
   these sources).
 * Harvest: the TeX of Liu 2610.26835 and Chang-Wang 2611.00924 states no explicit open problem: NONE.

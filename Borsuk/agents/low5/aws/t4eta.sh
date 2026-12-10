@@ -1,1 +1,0 @@
-cd Borsuk/agents/low5 && bash t4eta_jobs.sh jobs_t4eta.txt 6

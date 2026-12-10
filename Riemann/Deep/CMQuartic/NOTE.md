@@ -1,8 +1,8 @@
 # CMQuartic: class group characters of CM fields — relative large sieve, zero density, primes in every class for almost all fields
 
-Date 2026-10-21. Brief: .scratch/orca/cmquartic-brief.md. Paper proofs, not refereed, no Lean. References: [C] = [Combos NOTE](../Combos/NOTE.md)
+Date 2026-10-21. Brief: [local file] Paper proofs, not refereed, no Lean. References: [C] = [Combos NOTE](../Combos/NOTE.md)
 (Lemma 3, Lemma 5, (F4)–(F6)), [D2] = [Density2 NOTE](../Density2/NOTE.md) (Proposition 6, Proposition 7, Lemma 4), [R] = [RCApps NOTE](../RCApps/NOTE.md) (§2),
-[R2] = [RCApps2 NOTE](../RCApps2/NOTE.md) (Proposition 1, Theorems 2′ and 4). Scratch (.scratch/cmquartic/): cmcount.gp + run2.gp (class counts, Lemmas 2–3),
+[R2] = [RCApps2 NOTE](../RCApps2/NOTE.md) (Proposition 1, Theorems 2′ and 4). Scratch ([local file]): cmcount.gp + run2.gp (class counts, Lemmas 2–3),
 reldet.gp (Lemma 1), leastp.gp (least primes per class), params_cm.py → params_cm.out (Theorem B parameters), axq*.py → axq*.out (arXiv), gxl.py → gxl.out,
 src/ (sources of Thorner–Zaman 1604.01750 and Habegger–Pazuki 1506.02485). Unconditional unless marked.
 
@@ -46,7 +46,7 @@ Inputs (cited).
 - (I6) [IK Thm 5.11; [R] (I6)]: for w ∈ C_c^∞([x,x+H]), x ≥ 2, W(s) := ∫w(u)u^{s−1}du and a primitive Hecke character χ of K or of F:
   Σ_𝔞 Λ(𝔞)χ(𝔞)w(N𝔞) = δ_{χ=1}W(1) − Σ_ρ W(ρ) + R_χ, |R_χ| ≤ C(n)(H/x + x^{−1/2})log(A(χ)x).
 - (HT) Humphries–Thorner, Compos. Math. 160 (2024), arXiv 2103.05634, over the number field F (their paper works over any number field; read
-  in .scratch/rcapps/src/2103.05634): let m ∈ {1,2}, 𝒮 a finite set of cuspidal automorphic representations of GL_m(A_F) (unitary central
+  in [local file]): let m ∈ {1,2}, 𝒮 a finite set of cuspidal automorphic representations of GL_m(A_F) (unitary central
   character trivial on R_{>0}) satisfying GRC, Q ≥ max_{π∈𝒮}C(π) (C(π) = d_F^m N𝔮_π Π_{v|∞}Π_j(3+|μ_{j,π}(v)|)), T ≥ 3, ε > 0 and
   V := Q^{m+ε}T^{m²n/2+1+ε}|𝒮|. For 0 ≤ σ ≤ 1 and every Y ≥ 3 with log Y ≍ log V,
   Σ_{π∈𝒮}N_π(σ,T) ≪_{ε,F} V^ε[Y^{2(1−σ)} + Y^{1/2−σ}(V·I₂)^{1/2} + Y^{1−σ}],  I₂ := Σ_{π∈𝒮}∫_{−T}^{T}|L^{ur}(½+iv,π)|²dv,
@@ -301,7 +301,7 @@ zeros, genus ones included, satisfy β ≤ B). For COROLLARIES.md, not DISCOVERI
    N𝔠√D ≤ |NΔ|^{1/2} < (4π/k)ⁿ(Nβ_𝔞Nβ_𝔞′)^{1/2} ≤ (4π/k)ⁿN·N𝔠 (Lemma 1, √d_K/d_F = √D), so kⁿ ≥ (4π)ⁿN/√D suffices and
    π_C(N) ≤ (1 + 4π(N/√D)^{1/n})ⁿ ≤ 2^{n−1}(1 + (4π)ⁿd_FN/√d_K)  (F = Q(√5): 2 + 1579N/√d_K instead of 2 + 4134N/√d_K).
    No unit or regulator enters, so the earlier unit-cube sketch (a factor ≍ R_F) is obsolete. Against the mean of Remark 2.1, ≍_n R_FN/(d_F√D)
-   (R_K = 2^{n−1}R_F/Q_K, Q_K ∈ {1,2}), the bound loses ≍_n d_F/R_F. Check (.scratch/cmnov/run3.gp → run3.out): on the 10 fields of §6,
+   (R_K = 2^{n−1}R_F/Q_K, Q_K ∈ {1,2}), the bound loses ≍_n d_F/R_F. Check ([local file] → run3.out): on the 10 fields of §6,
    max_C π_C(N) ≤ 0.43(1 + 4π(N/√D)^{1/2})² for every N ≤ N_max. With Fact (c) (uniform: Louboutin, Friedman) and ζ_F(1+2ε) ≤ ζ(1+2ε)ⁿ, Lemma 3
    holds with constant C(n)ε^{−n}log^{2n−1}(3d_K)(√d_K + d_FN), so Theorem A holds with a factor d_F^{O(1)} (sketch: d_F enters only through
    Lemma 3 and the ≤ h_F cosets). But (HT) and (TZ) are used with constants depending on F, so Theorem B is for each fixed F. Since the quartic CM

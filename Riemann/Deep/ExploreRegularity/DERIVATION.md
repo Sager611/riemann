@@ -1,4 +1,4 @@
-# explore43 derivation log (appends ≤ 60 lines)
+# analysis derivation log (appends ≤ 60 lines)
 
 ## §1 Bridges measured (14:21–15:00 UTC)
 Field tools: (a) Frieze–Kannan weak regularity, (b) regularity + counting lemma, (c) dense model theorem (Green–Tao, RTTV,
@@ -22,9 +22,9 @@ So a dense model is ε-accurate for G_s only for s ≳ 1/ε (both terms); gap st
 exceed 1/2. At s ≫ 1 the model sees only Σ²(s): ζ ≈ GUE (Berry saturation at T ~ 10⁴: Σ²(16) = 0.38), Poisson far off,
 DH (low height) less rigid (Σ²(16) = 1.57). Nothing there is a node quantity.
 (b)+(c): a counting-lemma or dense-model count of a band-limited kernel φ (φ^ ⊂ [−θ, θ]) is a band-limited n-level
-correlation sum; the a-discrete sine DPP, a = 1/(1+θ), shares all of them (Lagarias–Rodgers 1907.03391; explore34
+correlation sum; the a-discrete sine DPP, a = 1/(1+θ), shares all of them (Lagarias–Rodgers 1907.03391; analysis
 Theorem A) and has no gap below a. Hence no such argument proves D(λ) > 0 for λ < 1/(1+θ): 7/11 at θ = 4/7. Known
-(explore34's collapse); the regularity language adds no input. The dense model at scale 1/θ re-derives Montgomery's
+(analysis's collapse); the regularity language adds no input. The dense model at scale 1/θ re-derives Montgomery's
 F(α): ‖g‖₂² − ‖g‖₁ is the excess ∫φ^ min(|α|, 1), i.e. a re-encoding (R044's CIRCULAR).
 => The live question on N8 is Theorem U's open input (below 2/3): ∫_T^{2T}|R_T|^{2+δ} ≪ T for rough Möbius
 polynomials of length T^θ, θ ∈ (1/2, 4/7) (DPCUncond PROOF Step 5a, 6e). Tool (d) is the field's L^q (q > 2) engine.
@@ -91,7 +91,7 @@ line (κ = 2): λ > 1/2, DPC's RH value.
   The constant does not drift over seven decades of T. Weak test: |R_T| ≤ 2.5 here, and off-line zeros (the lemma's content) cannot
   occur in the RH-verified range; R454's planted-mechanism test covers that part.
 - Adversarial. The conclusion D(λ) > 0 is RH-blind: D(7/11) = 0.18–0.21 for ζ, 0.208 for the sine process, 0.118 for DH's on-line
-  zeros (explore34 table). The inputs are ζ-specific: Euler product (main term at Re s = 3/2) and a uniform density slope κ > 0;
+  zeros (analysis table). The inputs are ζ-specific: Euler product (main term at Re s = 3/2) and a uniform density slope κ > 0;
   DH has N(σ, T) ≫ T for 1/2 < σ < 1 (Voronin), so κ_DH = 0 and Theorem U′ says nothing for DH. No RH information (as for all N8
   gap results); the gain over 2/3 is Conrey's mollifier length 4/7 > 1/2 imported through κ = 2·(4/7).
 Verdict for the field: (a)–(c) give no input beyond band-limited correlations; (d) reproduces dpcbeyond. NO IDEA (new).

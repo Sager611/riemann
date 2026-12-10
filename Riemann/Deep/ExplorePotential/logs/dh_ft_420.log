@@ -43,7 +43,7 @@ dev profile {420: 18.17}
 | 40 | +0.0000 | +0.0000 | -1.4 | +5.2 | -0.0 | -1.4 |
 done 4.8
         5.55 real         4.69 user         0.32 sys
-            45285376  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -59,4 +59,4 @@ done 4.8
                 7982  involuntary context switches
            539815462  instructions retired
            256441054  cycles elapsed
-            19595768  peak memory footprint
+

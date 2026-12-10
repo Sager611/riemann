@@ -1,9 +1,9 @@
 {"q": 28, "d": 8, "neq": 3181, "ncol": 27753, "nnz": 82403, "sec": 0.1}
 {"built_sec": 0.2}
-/home/ec2-user/riemann/Borsuk/agents/crit8/code/circ_sos_sym.py:154: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+Borsuk/agents/crit8/code/circ_sos_sym.py:154: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
   prob.solve(solver=SOLVER, verbose=False)
 {"status": "optimal_inaccurate", "kappa": -0.0010915928935633817, "sec": 163.7}
-	Command being timed: "/home/ec2-user/venv/bin/python code/circ_sos_sym.py 28 1,6,7,8,13,14 8 1e-4 CLARABEL aws/sym_c7k4_d8.npz"
+	Command being timed: "[local path] code/circ_sos_sym.py 28 1,6,7,8,13,14 8 1e-4 CLARABEL aws/sym_c7k4_d8.npz"
 	User time (seconds): 1585.54
 	System time (seconds): 345.73
 	Percent of CPU this job got: 1167%
@@ -12,7 +12,7 @@
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 3560728
+
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 139
 	Minor (reclaiming a frame) page faults: 3008399

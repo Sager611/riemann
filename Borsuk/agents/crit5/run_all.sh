@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 PY="uv run --no-project python"
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" VECLIB_MAXIMUM_THREADS="${VECLIB_MAXIMUM_THREADS:-1}" MallocLargeCache="${MallocLargeCache:-0}" UV_OFFLINE="${UV_OFFLINE:-1}"
 need() { local g; for g in "$@"; do [ -f "$g" ] || { echo "MISSING $g"; exit 3; }; done; }
 sameT() { python3 -c "import json,sys; from fractions import Fraction as F; a=F(json.load(open('$1'))['T']); b=F(json.load(open('$2'))['T']); print('T match:', a, '$1', '$2') if a == b else sys.exit('T MISMATCH $1 $2')"; }
 for O in "" "-O"; do
@@ -25,30 +25,30 @@ for tt in 905_1000 91_100 92_100 93_100 94_100 96_100 97_100; do
   full=certs/crux5_full_$tt.json
   need "$f" "$full"
   sameT "$full" "$f"
-  python3 -c "import json,sys; d=json.load(open('$f')); json.dump({'indices': d['indices']}, open('/tmp/crit5_sub.json','w'))"
+  python3 -c "import json,sys; d=json.load(open('$f')); json.dump({'indices': d['indices']}, open("${TMPDIR:-$(python3 -c 'import tempfile; print(tempfile.gettempdir())')}/crit5_sub.json",'w'))"
   $PY -O klock_check.py "$full" "$f" | tail -2
-  $PY -O verify.py "$full" --sub /tmp/crit5_sub.json --diam-le-1 | rg '^A:|^C:|VERDICT' | cut -c1-220
+  $PY -O verify.py "$full" --sub ${TMPDIR:-$(python3 -c 'import tempfile; print(tempfile.gettempdir())')}/crit5_sub.json --diam-le-1 | rg '^A:|^C:|VERDICT' | cut -c1-220
   python3 tinterval.py "$full" "$f"
 done
 python3 tinterval.py certs/crux5_full_97_100.json certs/kpeel_crux5_97_100.json --exact | tail -1
 need certs/b0333_610_full.json certs/klock_b0333_099.json
 sameT certs/b0333_610_full.json certs/klock_b0333_099.json
-python3 -c "import json; d=json.load(open('certs/klock_b0333_099.json')); json.dump({'indices': d['indices']}, open('/tmp/crit5_sub.json','w'))"
+python3 -c "import json; d=json.load(open('certs/klock_b0333_099.json')); json.dump({'indices': d['indices']}, open("${TMPDIR:-$(python3 -c 'import tempfile; print(tempfile.gettempdir())')}/crit5_sub.json",'w'))"
 $PY -O klock_check.py certs/b0333_610_full.json certs/klock_b0333_099.json | tail -2
-$PY -O verify.py certs/b0333_610_full.json --sub /tmp/crit5_sub.json --diam-le-1 | rg '^A:|^C:|VERDICT' | cut -c1-220
+$PY -O verify.py certs/b0333_610_full.json --sub ${TMPDIR:-$(python3 -c 'import tempfile; print(tempfile.gettempdir())')}/crit5_sub.json --diam-le-1 | rg '^A:|^C:|VERDICT' | cut -c1-220
 python3 tinterval.py certs/b0333_610_full.json certs/klock_b0333_099.json --exact
 need certs/b0333_full_992.json certs/klock_b0333_992.json
 sameT certs/b0333_full_992.json certs/klock_b0333_992.json
 python3 dilate_check.py
-python3 -c "import json; d=json.load(open('certs/klock_b0333_992.json')); json.dump({'indices': d['indices']}, open('/tmp/crit5_sub.json','w'))"
+python3 -c "import json; d=json.load(open('certs/klock_b0333_992.json')); json.dump({'indices': d['indices']}, open("${TMPDIR:-$(python3 -c 'import tempfile; print(tempfile.gettempdir())')}/crit5_sub.json",'w'))"
 $PY -O klock_check.py certs/b0333_full_992.json certs/klock_b0333_992.json | tail -2
-$PY -O verify.py certs/b0333_full_992.json --sub /tmp/crit5_sub.json --diam-le-1 | rg '^A:|^C:|VERDICT' | cut -c1-220
+$PY -O verify.py certs/b0333_full_992.json --sub ${TMPDIR:-$(python3 -c 'import tempfile; print(tempfile.gettempdir())')}/crit5_sub.json --diam-le-1 | rg '^A:|^C:|VERDICT' | cut -c1-220
 python3 tinterval.py certs/b0333_full_992.json certs/klock_b0333_992.json --exact
 echo "=== DRAT checks of the four circle Kempe steps (CNF: kpeel.py --dump; proofs: kissat --no-binary)"
 for f in drat/x95/kempe_1_0 drat/x95/kempe_2_1 drat/x099/kempe_1_0 drat/x099/kempe_2_1; do
   need $f.cnf $f.drat
-  ../../.scratch/tools/drat-trim/drat-trim $f.cnf $f.drat | tr -d '\r' > /tmp/crit5_dt.txt
-  st=$(rg '^s ' /tmp/crit5_dt.txt || true)
+  ${DRAT_TRIM:-drat-trim} $f.cnf $f.drat | tr -d '\r' > ${TMPDIR:-$(python3 -c 'import tempfile; print(tempfile.gettempdir())')}/crit5_dt.txt
+  st=$(rg '^s ' ${TMPDIR:-$(python3 -c 'import tempfile; print(tempfile.gettempdir())')}/crit5_dt.txt || true)
   [ "$st" = "s VERIFIED" ] || { echo "$f: DRAT FAILED (status: $st)"; exit 4; }
   echo "$f: $st"
 done

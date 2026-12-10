@@ -5,4 +5,4 @@ round 15 n=18 best fan 0.8120
 round 20 n=23 best fan 0.9084
 BLOCKED (numerical) n=27 best 0.9222
 final n 27 best fan (fine search) 0.8509 adm True
-memcap: peak 71 MB, rc 0, 4 s
+

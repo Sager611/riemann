@@ -1,8 +1,8 @@
-NO IDEA: the inside level-2 gain survives the continuum falsification but nothing is certified — at fixed ε no zero-cost fake exists (rays act on nothing; convergent cluster families always raise a constrained diagonal quartic), off-line columns stay unused (lattices N = 6, 7), and the fixed-θ gain shows no decay up to N = 12: for words with Σ|ξ| ≤ 1 the open-band discretisation (AF's finite programme: Po(N) ≈ 0.68183 + 0.27/N², while explore52/npafals' closed analogue is inflated by ≈ 0.6/N by the single boundary word E|p_N|² = N) and the closed one agree at N = 10 and 12 (6.0 and 6.7·10⁻⁴; suggestive of a positive limit, not proof); no certificate for stationary laws, so goal (2) was not started (node N8)
+NO IDEA: the inside level-2 gain survives the continuum falsification but nothing is certified — at fixed ε no zero-cost fake exists (rays act on nothing; convergent cluster families always raise a constrained diagonal quartic), off-line columns stay unused (lattices N = 6, 7), and the fixed-θ gain shows no decay up to N = 12: for words with Σ|ξ| ≤ 1 the open-band discretisation (AF's finite programme: Po(N) ≈ 0.68183 + 0.27/N², while analysis/npafals' closed analogue is inflated by ≈ 0.6/N by the single boundary word E|p_N|² = N) and the closed one agree at N = 10 and 12 (6.0 and 6.7·10⁻⁴; suggestive of a positive limit, not proof); no certificate for stationary laws, so goal (2) was not started (node N8)
 
-# NPAFrame — does the level-2 (NPA) gain survive in the continuum? (node N8, npaframe, Orca)
+# NPAFrame — does the level-2 (NPA) gain survive in the continuum? (node N8, npaframe, analysis)
 
-Statement. Falsification-first test of explore52/npafals' level-2 lead in the continuum (stationary laws, bandwidth-one form factor on
+Statement. Falsification-first test of analysis/npafals' level-2 lead in the continuum (stationary laws, bandwidth-one form factor on
 the open band, Rudnick–Sarnak-range triple/quartic cumulants on Σ|ξ| ≤ 2 − ε, off-line pairs with weight e^{2π|ξ|y} = T^{|ξ|δ}).
 (i) Under the model hypothesis H the continuum question at fixed ε is the N → ∞ limit of the N-periodic problems at fixed θ = 1 − ε/2 (F1: level-2
 cumulant data transfer exactly, pair data on the grid; reduction R). (ii) No zero-cost fake exists at fixed ε:
@@ -23,7 +23,7 @@ stationary laws, so goal (2) was not started; its blocking step is a configurati
 - Level 1 (P): Bartlett spectrum Γ = |ξ|dξ on the OPEN band (−1, 1) (Montgomery/BGSTB; r̂ ∈ C_c(−1,1)).
 - Level 2 (L2(ε)): third and fourth cumulant spectra B, T vanish on {Σξ_j = 0, Σ|ξ_j| ≤ 2 − ε} (NPAFals lemma (C): mixed words = Gaussian
   values + O(1/log T), no RH, any compact subset of the open simplex). For three frequencies Σ|ξ_j| = 2 max|ξ_j|: triples live on max|ξ_j| ≤ 1 − ε/2.
-- Finite-N dictionary (the discretisation used by explore52/npafals): N-periodic laws, frequencies ξ = k/N, Γ({k/N}) = E|p_k|²/N²,
+- Finite-N dictionary (the discretisation used by analysis/npafals): N-periodic laws, frequencies ξ = k/N, Γ({k/N}) = E|p_k|²/N²,
   E p_a p_b p̄_{a+b} = N·B(a/N, b/N) + o(N), E p_λ p̄_μ − (Gaussian part, O(N²)) = N·T + o(N); 'level' n = |λ| ↔ Σ|ξ| = 2n/N.
   Fixed ε ↔ fixed θ = 1 − ε/2: inside words at levels ≤ θN. The continuum gain at ε is G_∞(θ) := lim_N G(N, ⌊θN⌋) (if it exists),
   G(N, n₀) = min[P + words of length 3–4 at levels ≤ n₀] − min[P] (closed: pairs k ≤ N; open G_o: pairs k ≤ N − 1, sets Po, To<n₀>);
@@ -42,7 +42,7 @@ stationary laws, so goal (2) was not started; its blocking step is a configurati
   factor (periodic model: p_k gets e^{2πikx/N}·2cosh(2πky/N)), so ≍ e^{4πσy} in a word of level σ = Σ|ξ|/2, ≍ e^{4πξy} in E|p_ξ|².
   (a) Rays (isolated pairs, y → ∞, density ν → 0, νe^{4πy} bounded, inserted independently): every constraint of P_open + L2(ε)
   (pair words on [−r, r], r < 1: O(e^{−4π(1−r)y}); words with σ ≤ θ := 1 − ε/2: O(e^{−2πεy})) tends to 0, cross terms with on-line
-  points carry smaller exponentials: rays, explore52's free fakes of top-level words, act on nothing at fixed ε (second review: correct).
+  points carry smaller exponentials: rays, analysis's free fakes of top-level words, act on nothing at fixed ε (second review: correct).
   (b) Growing clusters (B pairs per cluster, cluster rate ν/B; contributions νB^{m−1}e^{4πσy} to order-m words, reviewer's example):
   for B → ∞ the order-4 terms lead, and the leading effect on the level-σ quartics is Σ_c w_c p_c(ξ₁)p_c(ξ₂)p̄_c(ξ₃)p̄_c(ξ₄), where
   p_c(ξ) = Σ_i m_i e^{2πiξx_i}·2cosh(2πξy_i) (normalised) is an entire function of ξ. Its diagonal part Σ_c w_c |p_c(ξ)|²|p_c(σ − ξ)|² is a constrained
@@ -73,10 +73,10 @@ stationary laws, so goal (2) was not started; its blocking step is a configurati
   Dg<n₀> = diagonal quartics |p_a p_b|² only, Ph<n₀> = phase words (λ ≠ μ) only; cg_law.py also saves the final law).
   Values are master values of feasible laws (upper bounds for each finite min); lb = master − max reduced cost found (heuristic).
 - Off-line: npa_cg_lean.py (NPAFals copy, rowspec T<n₀> added in the local npa_cg.py): lattice Z_M, M = 3N, depths {0.05, 0.2, 0.6,
-  1.5, 4}, explore52's rays, exhaustive pricing; on vs off + rays on the same lattice = the immunity test at fixed θ.
+  1.5, 4}, analysis's rays, exhaustive pricing; on vs off + rays on the same lattice = the immunity test at fixed θ.
 - Open band: sets Po (pairs k ≤ N − 1, AF's finite programme) and To<n₀> (Po + words of length 3–4 at levels ≤ n₀); cg_lite.py =
-  cg_law.py with 1000 instead of 3000 CUE initial columns (memory). Every run single-threaded under .scratch/memcap.sh 290
-  (+ /usr/bin/time -l); queues run_q1–q17.sh, one process at a time; memcap peaks ≤ 278 MB for every finished run.
+  cg_law.py with 1000 instead of 3000 CUE initial columns (memory). Every run single-threaded under [local file] 290
+  (+ /usr/bin/time -l); queues run_q1–q17.sh, one process at a time; resource wrapper peaks ≤ [measurement omitted] for every finished run.
 
 
 ## 4. Evidence (RH world unless stated; logs/ in this folder; * = npafals' logs, same code family)
@@ -96,7 +96,7 @@ Fixed-θ gains G(N, ⌊θN⌋) = T_{⌊θN⌋} − P (master values; lb within 2
   λ ≠ μ only) 0.000324, T4 (all) 0.000378; N = 10: Dg5 0.000068, Ph5 0.000534, T5 0.000596 (logs/N8_Dg4, N8_Ph4, N10_Dg5, N10_Ph5).
   The moduli statistics (type mixing, Cov(|p_a|², |p_b|²)) give a small flat part; the growth is in the triples / off-diagonal words.
 - Pricing robustness: N = 10, seed 2, 2× batch, 2× Adam steps: P 0.743250 (seed 1: 0.743256), T5 0.743846 (0.743852): same gain 0.000596.
-- Off-line immunity at fixed θ (lattices Z_{3N}, depths {0.05, 0.2, 0.6, 1.5, 4}, explore52's rays incl. 3-pair clusters, exhaustive
+- Off-line immunity at fixed θ (lattices Z_{3N}, depths {0.05, 0.2, 0.6, 1.5, 4}, analysis's rays incl. 3-pair clusters, exhaustive
   pricing): N = 6, T4 (θ = 2/3): on 0.838057 = off + rays 0.838057 (P 0.837345*); N = 7, T5 (θ = 5/7): on 0.825180 = off + rays 0.825180
   (P 0.824515, reproduces npafals); off-line mass 0, no ray column priced in: the lattice gains (0.000712, 0.000665) are untouched.
 
@@ -106,7 +106,7 @@ Fixed-θ gains G(N, ⌊θN⌋) = T_{⌊θN⌋} − P (master values; lb within 2
   closed P(N) = 0.847708*, 0.815624*, 0.778268*, 0.757058*, 0.749498*, 0.743256, 0.733730, 0.726777 (N·(P − Po) = 0.41, 0.47, 0.54,
   0.57, 0.58, 0.59, 0.60, 0.61). Po(N) ≈ 0.681827 + 0.267/N² (fit on
   N = 8, 12; N = 4, 6, 10 within 3.1·10⁻⁴; it predicted N = 14 as 0.683189, run: 0.683188; AF's N = 256 optimum 0.6818287 within
-  2·10⁻⁶; a 3-parameter fit on N = 8, 10, 12 gave 0.6812, refuted by N = 14: extrapolations, not bounds); the closed excess ≈ 0.6/N is a pure boundary effect (F3 seen at level 1). explore52's and
+  2·10⁻⁶; a 3-parameter fit on N = 8, 10, 12 gave 0.6812, refuted by N = 14: extrapolations, not bounds); the closed excess ≈ 0.6/N is a pure boundary effect (F3 seen at level 1). analysis's and
   npafals' closed-model values carry it, and so does the closed table above.
 - What the boundary word does (logs/formfactor.log, E|p_k|²/k of the optimal laws): every bandwidth-one optimum has E|p_k|² = k up to
   the last constrained k, then a Bragg-type spike at the first free frequency, E|p_k|²/N² ≈ 0.86–0.88 (open: k = N, i.e. ξ = 1; N = 8:
@@ -125,7 +125,7 @@ Fixed-θ gains G(N, ⌊θN⌋) = T_{⌊θN⌋} − P (master values; lb within 2
   (open 0.000604, closed 0.000596) and again at N = 12 (open 0.000667, closed 0.000666): two different discretisations agree to
   10⁻⁵ (inside the 2·10⁻⁵ heuristic precision) on a gain of ≈ 6.7·10⁻⁴, still rising slowly. At θ = 2/3 the gap closes (N = 9: open 0.002142, closed 0.001182). At θ = 1/4 both are tiny and rise (open 0.000029, 0.000046;
   closed 0.000020, 0.000108 at N = 8, 12; logs/N8_To2, N12_To3): no decay, not yet met. At θ = 3/4 they are still apart at N = 8
-  (closed 0.001564*, open 0.003852); the N = 12 pair (94–95 features) hit 317/294 MB at iteration 0–1 under memcap and was
+  (closed 0.001564*, open 0.003852); the N = 12 pair (94–95 features) hit 317/ at iteration 0–1 under resource wrapper and was
   killed, and a 1000-CUE-column retry needed ≈ 20 s per iteration (stopped at 0.81 after 14 iterations); a θ = 0.7, N = 10 pair (To7/T7) was stopped likewise (≈ 15 s per iteration under the
   machine load, 0.79 after 15 iterations; logs/*_killed.log); so was the θ = 1/2, N = 14 pair (To7 at 0.805 after 20 iterations,
   18 s per iteration; Po(14) and P(14) finished).
@@ -148,7 +148,7 @@ Fixed-θ gains G(N, ⌊θN⌋) = T_{⌊θN⌋} − P (master values; lb within 2
   late decay) → wording corrected as now in the Statement and §4b. Overall ROUTINE: 'useful numerical diagnostics and conjectures'.
 
 ## 6. Novelty
-- No discovery is claimed (nothing certified), so the arXiv/Zenodo scan was not run. Our files: explore52 and npafals use the closed
+- No discovery is claimed (nothing certified), so the arXiv/Zenodo scan was not run. Our files: analysis and npafals use the closed
   analogue only (their P(N) carry the ≈ 0.6/N boundary excess of §4b); AF (2608.13637) set up the open programme at N = 256 but
   consider pair data only; npafals (B) proves only corner (3,1) words fakeable on the integer grid, F2(b) removes them for convergent
   cluster families in the continuum.
@@ -185,10 +185,10 @@ RH relevance: N8 (unconditional proportion of simple zeros on the line: whether 
 the unconditional part of level 2, carry a gain over the bandwidth-one optimum in the continuum, i.e. past AF's ceiling 0.6818287).
 
 ## Suggested NOGO line
-- npaframe (Orca, continuum falsification of the level-2 lead → N8) NO IDEA: at fixed ε (Rudnick–Sarnak words with Σ|ξ| ≤ 2 − ε, the
+- npaframe NO IDEA: at fixed ε (Rudnick–Sarnak words with Σ|ξ| ≤ 2 − ε, the
   unconditional part) no zero-cost fake exists (rays act on nothing; convergent cluster families always raise a constrained diagonal
   quartic, an entire-function argument that also removes npafals' corner candidates) and off-line columns stay unused (lattices);
-  the closed CUE(N) analogue of explore52/npafals is inflated by ≈ 0.6/N by the one boundary word E|p_N|² = N (open band = AF's
+  the closed CUE(N) analogue of analysis/npafals is inflated by ≈ 0.6/N by the one boundary word E|p_N|² = N (open band = AF's
   programme: 0.68183 + 0.27/N², a Bragg spike of mass ≈ 0.87 at ξ = 1); fixed-θ gains do not decay (Σ|ξ| ≤ 1: open = closed =
   6.7·10⁻⁴ at N = 12); nothing certified for stationary laws [NPAFrame](Riemann/Deep/NPAFrame/REPORT.md)
 
@@ -197,4 +197,4 @@ the unconditional part of level 2, carry a gain over the bandwidth-one optimum i
   npa_cg_lean.py, offline_lp.py (copies from NPAFals, rowspec T<n₀> added in npa_cg.py); colgen_open_copy.py (ExploreNPA copy, unused);
   cg_lite.py (cg_law.py with fewer CUE initial columns, memory); analyze_law.py, formfactor.py (law structure); run_q1–q17.sh
   (queues, one process at a time; superseded tails noted in their headers; killed runs kept as *_killed.log); logs/ (every run:
-  .log, .err with memcap peak and /usr/bin/time -l, .npz with duals and the final law; logs/summary.log one line per run).
+  .log, .err with resource wrapper peak and /usr/bin/time -l, .npz with duals and the final law; logs/summary.log one line per run).

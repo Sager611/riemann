@@ -4,7 +4,7 @@ Setting: X = (v_1..v_N) ⊂ ℝ^d, all distances ≤ 1; G = pairs at distance ex
 A graph H is a *diameter subgraph in ℝ^d* if H ⊆ G for such an X (vertices ↦ points, edges ↦ unit pairs). The *diameter
 dimension* ddim(H) is the least such d. Borsuk (finite) in ℝ^d ⟺ every H with ddim(H) ≤ d has χ(H) ≤ d + 1.
 
-## Cap 1 — topology (agent n8, Lemma T; reused, not re-proved)
+## Cap 1 — topology (agent a research track, Lemma T; reused, not re-proved)
 Borsuk/agents/n8/lemma_T.md: ind B₀(H) ≤ d and ind Hom(K₂, H) ≤ d − 1 for every diameter subgraph in ℝ^d; so the
 Lovász / box-complex / Hom(K₂,·) bounds never certify χ ≥ d + 2. Consequences for this node:
 - ddim(H) ≥ ind B₀(H) for every graph H. Kneser KG(m,k), Schrijver SG(m,k): ddim ≥ m − 2k + 1 = χ − 1; R069 realised the
@@ -62,7 +62,7 @@ Distinct points; d ≥ 3 where stated.
 - A vertex-transitive diameter graph (graph automorphisms suffice) on N ≥ d²/(d − 2) vertices, d ≥ 3, is K_d-free — proved:
   for the orbit F of a K_d A (t = |F|), Σ_{B∈F} |A ∩ B| = d²t/N, while ≥ d + (t − 1)(d − 2) = t(d − 2) + 2; so a K_d needs
   N < d²/(d − 2). Thresholds: N ≥ 9 (d = 5, 6), N ≥ d + 3 (d ≥ 7).
-- Sets containing a K_{d+1} split into d + 1 parts for d ≤ 7 — numerical only (orchestrator, code/simplex_cells.py:
+- Sets containing a K_{d+1} split into d + 1 parts for d ≤ 7 — numerical only (review, code/simplex_cells.py:
   nearest-vertex cells 0.911, 0.950, 0.974 for d = 5, 6, 7); not a proof.
 
 ## D11 (colour-forcing gadgets) — what is proved
@@ -96,7 +96,7 @@ Let q = d + 1 colours.
 
 ## What a counterexample's diameter graph must be (n = 5, 6, 7) — dependency map
 Let H be an (n+2)-critical subgraph of the diameter graph of a finite counterexample X ⊂ ℝⁿ. Then (status in brackets):
-1. ind B₀(H) ≤ n, so H is topologically loose: χ(H) ≥ ind B₀(H) + 2 [proved: Lemma T, agent n8].
+1. ind B₀(H) ≤ n, so H is topologically loose: χ(H) ≥ ind B₀(H) + 2 [proved: Lemma T, agent a research track].
 2. ϑ(H̄) and every signed Hoffman ratio ≤ 1/(1 − 2r) ≤ n + 1 [proved: Lemma V+, audit; Lemma V].
 3. α(H) ≥ 3, indeed every (n+2)-chromatic induced sub-configuration has α ≥ 3 [proved: Theorem A].
 4. Every j-clique link satisfies Λ (A)–(E) [proved: Lemma Λ, notes/D_link_lemma.md]; in ℝ⁵–ℝ⁷ this constrains only links of
@@ -105,5 +105,5 @@ Let H be an (n+2)-critical subgraph of the diameter graph of a finite counterexa
 Uncovered: graphs with α ≥ 3 whose chromatic number comes from counting (k-diametral configurations: numerically negative
 for k = 4, 5 and d = 4–7) or from ad hoc reasons. An exact exclusion of the counting class with α = 3 needs target K4
 (notes/E_K4_open.md), open. The only known mechanisms beyond these caps are counting (Kahn–Kalai, Bondarenko: dimension ≥ 64)
-and equality-case topology (OpenAI ℝP³ ⊂ ℝ⁹; agent n8, T3).
+and equality-case topology (external ℝP³ ⊂ ℝ⁹; agent a research track, T3).
 Lean obligation for any future candidate: exact coordinates → Borsuk/code/lean_cert.py (integer points; ℤ[φ], ℤ[√2] still open).

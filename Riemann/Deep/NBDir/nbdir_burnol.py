@@ -3,6 +3,7 @@ A identities; B Lemma B-chi (closed form vs quadrature); C orthogonality identit
 D zeros and the constant C_chi; E finite-lambda Burnol bound L*||P_R 1||^2 (R = zeros up to Tz).
 Usage: python3 nbdir_burnol.py <m4|5> <Tz> <parts e.g. ABCDE>
 """
+import os as _paths_os
 import sys, time, json
 import mpmath as mp
 import numpy as np
@@ -134,4 +135,4 @@ if "E" in parts:
         res.append(dict(L=Lval, LP=Lval * proj, asym=asym))
         print(f"E: L={Lval:7.0f} L*||P_R 1||^2 = {Lval*proj:.6f}  (R: {nR} zeros, |g|<{Tz}; limit sum_R 1/|rho|^2 = {asym:.6f}); |b0|^2={abs(b[0])**2:.6f} vs 1/|rho0|^2={1/abs(rc[0])**2:.6f}", flush=True)
     out["E"] = res
-json.dump(out, open(f"/Users/adriansager/playground/riemann/.scratch/nbdir/burnol_{name}_{Tz}_{parts}.json", "w"))
+json.dump(out, open(f"{_paths_os.environ.get('RIEMANN_PATH_6C723BAB88', 'input-6c723bab88')}{name}_{Tz}_{parts}.json", "w"))

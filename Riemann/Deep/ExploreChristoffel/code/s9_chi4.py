@@ -1,6 +1,7 @@
-# explore38 s9: control with an Euler product: L(s, chi_{-4}) (GRH true numerically). NB Gram (digamma, period 4), on-line zeros
+# analysis s9: control with an Euler product: L(s, chi_{-4}) (GRH true numerically). NB Gram (digamma, period 4), on-line zeros
 # by sign changes of Z_chi, Burnol/Christoffel bound (generic bound() from s7), deficit L^2 (d_N^2 - B) vs L.
 # usage: uv run --no-project --with numpy --with scipy --with mpmath python3 s9_chi4.py NMAX TZ KON
+import os as _paths_os
 import sys, math, time, json, resource
 import numpy as np
 import mpmath as mp
@@ -8,7 +9,7 @@ from math import gcd
 from scipy.special import digamma
 t0 = time.time()
 NMAX = int(sys.argv[1]); TZ = float(sys.argv[2]); KON = int(sys.argv[3])
-OUT = '/Users/adriansager/playground/riemann/.scratch/explore38/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_75C836D3B0', 'input-75c836d3b0') + '/')
 src = open(OUT + 's7_dh.py').read()
 exec(src[src.index('def bound('):src.index('# ---------------- zeta validation')])
 q = 4

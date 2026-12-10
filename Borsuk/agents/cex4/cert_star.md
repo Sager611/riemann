@@ -40,4 +40,4 @@ geodesically convex with angular diameter arccos(−2/3) < 180°.
 
 ## Numbers
 Exact-test Monte Carlo (40,312 directions in C_0): P(A) = 0.2023, P(B) = 0.1996 (star_family.py: 0.2017 / 0.1988; star_exact.py 0.2027 / 0.2025).
-Certified: see STATUS.md / aws/cstar_L*.out.
+Certified: see [local file] / aws/cstar_L*.out.

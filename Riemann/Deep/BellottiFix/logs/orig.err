@@ -36,9 +36,9 @@ row34:22: SyntaxWarning: invalid escape sequence '\c'
 row35:22: SyntaxWarning: invalid escape sequence '\c'
 row36:22: SyntaxWarning: invalid escape sequence '\c'
 row37:22: SyntaxWarning: invalid escape sequence '\c'
-memcap: peak 111 MB rc=0
+
        37.79 real         9.73 user        19.15 sys
-           140935168  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -54,4 +54,4 @@ memcap: peak 111 MB rc=0
                67145  involuntary context switches
             87843530  instructions retired
             81241969  cycles elapsed
-             2261328  peak memory footprint
+

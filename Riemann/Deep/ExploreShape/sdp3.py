@@ -1,4 +1,4 @@
-"""explore53: per-gap cone test for third-order local Wirtinger inequalities (J = 3), real symmetric case.
+"""analysis: per-gap cone test for third-order local Wirtinger inequalities (J = 3), real symmetric case.
 Valid form on a gap [0,g], g <= pi (units: gaps <= kappa*pi in u = tL become <= pi after omega -> kappa*omega):
   a0|f|^2 + a1|f'|^2 + a2|f''|^2 + a3|f'''|^2 + phi [f'' f']_0^g >= 0  for all real f in H^3, f(0)=f(g)=0.
 (The phi term telescopes over consecutive gaps: f', f'' are continuous at the zeros.)  Even symbol about the twist v =

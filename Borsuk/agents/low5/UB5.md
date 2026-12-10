@@ -1,4 +1,4 @@
-# UB — open3b's union-bound target, tested on five contacts (agent low5)
+# UB — a research track's union-bound target, tested on five contacts (agent a research track)
 
 Labels: PROVED (cited), CERTIFIED (exact set + named verifier), NUMERICAL (all E values are Monte Carlo ESTIMATES over Haar-random
 rotations; standard error ≈ 0.01 at 5,000–10,000 rotations unless stated). Fans: central regular simplex fans, apex o, Q ∈ O(4)

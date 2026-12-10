@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Numerics for Riemann/Deep/Smale (arXiv 2610.21472).  Needs numpy, scipy.  Each mode < 60 s, < 200 MB.
+"""Numerics for Riemann/Deep/Smale (arXiv 2610.21472).  Needs numpy, scipy.  Each mode < 60 s, < [measurement omitted].
   dieudonne        min |root| of the Dieudonne polynomials of H (pair 9/16, 3/8) over c in [-1,1]; zeros of H'
   cshape           degree-one pair W = e^{3.1z}: robust zero count of ((W-W(b))B_a)' in D, and 1/B(0)
   nmin             potential-theory count n_min = max(-sigma/omega) on Gamma_t = W({|B_a| = t}) (paper pair, C-shape)

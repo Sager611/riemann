@@ -1,6 +1,6 @@
 Nw=176: QT W_b QT^T contains I: True (max radius 2.08e-76)
        16.18 real        15.01 user         0.35 sys
-           142475264  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -16,4 +16,4 @@ Nw=176: QT W_b QT^T contains I: True (max radius 2.08e-76)
                15487  involuntary context switches
            410327835  instructions retired
            163029542  cycles elapsed
-            14713288  peak memory footprint
+

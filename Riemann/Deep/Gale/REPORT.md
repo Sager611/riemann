@@ -16,12 +16,12 @@ Previous record: the 101-point set of arXiv 2610.28828, with exact β₄/D = √
 ## How it was found
 - **Paper's method reproduced.** SAT search for the critical non-4-colourable edge prefix, then local max–min optimisation with that edge set fixed. Our local step is a sequential LP with conservative linearisation on a minimal UNSAT core, re-extracting the core after each step.
   - On the paper's set this reaches only 0.8892869.
-  - The paper's other moves (noisy pruning, twin splitting, add/delete/jitter; about 2 CPU-h) gave nothing more. Random restarts reach at most 0.873.
+  - The paper's other moves (noisy pruning, twin splitting, add/delete/jitter; about [measurement omitted]) gave nothing more. Random restarts reach at most 0.873.
 - **New move: interior refinement, then prune.** Add 60–200 convex combinations of nearby points. This leaves D and the current critical value unchanged. Re-optimising on the enlarged set finds a better core. Then cut back to that core's vertices (the ratio cannot drop) and polish.
-- **Progress.** Iterating the move (14 chains, about 10 CPU-h) gave 0.88933 → 0.89023 (118 pts) → 0.89042 (131) → 0.89059 (167) → 0.89062 (170).
+- **Progress.** Iterating the move (14 chains, about [measurement omitted]) gave 0.88933 → 0.89023 (118 pts) → 0.89042 (131) → 0.89059 (167) → 0.89062 (170).
 - **Rounding.** Rounding to the 10⁻⁸ grid lost 1.9·10⁻⁸.
 
 ## Caveats
 - The search had not converged: at N ≈ 170 a 30-min chain still gained about 3·10⁻⁵. More points or CPU time would likely give more.
 - This is a lower bound β₃,₄ ≥ 0.8906210556 from one explicit set. There is no structural explanation, and nothing is in Lean.
-- The set is far from spherical: distances from the centroid range over 0.484–0.589 D. It is highly balanced: 244 core edges sit at the critical length and 253 pairs at the diameter, each within 10⁻⁷.
+- The set is far from spherical: distances from the centroid range over 0.484–0.589 D. It is highly balanced:  edges sit at the critical length and 253 pairs at the diameter, each within 10⁻⁷.

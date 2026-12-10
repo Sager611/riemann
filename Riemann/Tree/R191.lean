@@ -2,7 +2,7 @@
 # Round 191 — fresh numeric records of October 2026 collected as targets
 
 * Targets with public data: 2610.00386 (a constant t: 0.4213 ≤ t ≤ 0.422685 improved to 0.4222286000 ≤ t ≤
-  0.4226846976 by an integer polynomial and a 947-cell discrete measure; Orca record hunt started), 2610.02912
+  0.4226846976 by an integer polynomial and a 947-cell discrete measure; analysis record hunt started), 2610.02912
   (μ(ζ(2)) < 5.0193784), 2610.14050 (3D snaky-corridor upper bound 3.4083, double-precision slack), 2610.10599 (random
   3-SAT threshold ≤ 4.268, with Lean), 2610.00044 (timetabling benchmarks).
 * Other fresh records (no public data): 2610.27799 (μ(ζ(2)) < 4.62675), 2610.13978 (203 spheres in a cube,

@@ -1,4 +1,4 @@
-# explore20: kernels for zeta (Phi), Davenport-Heilbronn (PhiDH) with closed-form derivatives
+# analysis: kernels for zeta (Phi), Davenport-Heilbronn (PhiDH) with closed-form derivatives
 # Normalisation: Xi(z) = xi(1/2+iz) = 2*int_R Phi(u) e^{izu} du, Phi(u) = sum_n (2 pi^2 n^4 e^{9u/2} - 3 pi n^2 e^{5u/2}) exp(-pi n^2 e^{2u}).
 # DH: Lambda_f(1/2+iz) = 2*int_R PhiDH(u) e^{izu} du, PhiDH(u) = e^{3u/2} sum_n a_n n exp(-pi n^2 e^{2u}/5), a_n = 1, k, -k, -1, 0 (mod 5).
 # Polymath dBN normalisation uses Phi_P(u) = Phi(2u); family Phi_P(u) e^{t u^2} <-> Phi(v) e^{s v^2}, t = 4 s.

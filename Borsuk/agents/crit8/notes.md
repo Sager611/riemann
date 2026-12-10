@@ -1,4 +1,4 @@
-# crit8 notes: C7[K4] in R^8, radial vector colourings (agent crit8, 2026-12-02)
+# a research track notes: C7[K4] in R^8, radial vector colourings (agent a research track, 2026-12-02)
 
 ## 1. Candidate C7[K4] (Catlin-type lexicographic blow-up)
 G = C7[K4]: blocks B_0..B_6 (4 vertices each), complete inside blocks and between cyclically consecutive blocks.

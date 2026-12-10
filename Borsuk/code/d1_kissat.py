@@ -2,22 +2,25 @@
 """D1 hard thresholds, second pass: kissat 5-colourability of the local graphs H_s[L_s] that tabu did not colour.
 SAT (colouring checked edge by edge) = threshold resolved (no subset with diameter sqrt(s) and a non-5-colourable
 diameter graph); UNSAT = input for the subset CEGAR d1_cegar.py.  Usage: python d1_kissat.py RESULTS.jsonl [TL]"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import sys, json, time, subprocess, os
 import numpy as np
 sys.path.insert(0, 'Borsuk/code')
 import d1
 src = sys.argv[1]; TL = int(sys.argv[2]) if len(sys.argv) > 2 else 900
-KIS = 'Borsuk/.scratch/tools/kissat/build/kissat'
+KIS = (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat'))
 todo = {}
 for line in open(src):
     r = json.loads(line)
     for b in r.get('bad', []): todo.setdefault(r['set'], {})[b['key']] = b['s']
 done = set()
-if os.path.exists('Borsuk/.scratch/d1_kissat.jsonl'):
-    for line in open('Borsuk/.scratch/d1_kissat.jsonl'): r = json.loads(line); done.add((r['set'], r['key']))
-out = open('Borsuk/.scratch/d1_kissat.jsonl', 'a')
+if os.path.exists((_paths_os.environ.get('RIEMANN_PATH_116F6F49BE', 'input-116f6f49be.jsonl'))):
+    for line in open((_paths_os.environ.get('RIEMANN_PATH_116F6F49BE', 'input-116f6f49be.jsonl'))): r = json.loads(line); done.add((r['set'], r['key']))
+out = open((_paths_os.environ.get('RIEMANN_PATH_116F6F49BE', 'input-116f6f49be.jsonl')), 'a')
 def kissat5(m, U, V):
-    fn = '/tmp/d1k_%d.cnf' % os.getpid()
+    fn = (_paths_os.path.join(_paths_tmp(), 'd1k_%d.cnf')) % os.getpid()
     with open(fn, 'w') as f:
         f.write('p cnf %d %d\n' % (5 * m, m + 5 * len(U)))
         for v in range(m): f.write(' '.join(str(5 * v + c + 1) for c in range(5)) + ' 0\n')

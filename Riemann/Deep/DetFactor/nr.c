@@ -1,7 +1,7 @@
 /* Least prime quadratic, cubic, quintic non-residues for all primes p <= N (default 1e7).
    For r in {2,3,5}: over primes p with r | p-1, the least n with n^((p-1)/r) != 1 mod p (n is then prime).
    Prints the maxima, the worst p, and the largest ratio log n_r(p) / log((log p)^{7.8978}).
-   Build: cc -O2 -o /tmp/nr nr.c -lm ; run: /tmp/nr 10000000 */
+   Build: cc -O2 -o [local path] nr.c -lm ; run: [local path] 10000000 */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>

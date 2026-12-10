@@ -1,4 +1,4 @@
-# hdx_nested.py (explore64): smallest nested cases (float64, as hdx_garland.py): links almost the window.
+# hdx_nested.py (analysis): smallest nested cases (float64, as hdx_garland.py): links almost the window.
 # N13: window lambda'^2 = 40, 41.5 from links lambda^2 = 227/6; N1: window 49, 50 from links 47. Hard and cosine translation links.
 import sys, math, numpy as np
 sys.path.insert(0, 'Riemann/Deep/ExploreFunctional/code'); sys.path.insert(0, 'Riemann/Deep/ExploreHDX')

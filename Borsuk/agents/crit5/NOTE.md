@@ -2,7 +2,7 @@
 
 Labels: **proved** (proof here + fresh reviewer), **certified** (exact rational computation; solver-free check, or SAT with DRAT),
 **CaDiCaL-trusted** (UNSAT without DRAT), **reported** (certified by another agent, not re-checked here), **numerical** (search).
-Window 2026-12-03 19:15–22:00 UTC. Brief: BRIEF.md (review 2026-12-03_1913, START 2). Reviews: round 1 GAPS → fixed; round 2 GAPS
+Window 2026-12-03 19:15–22:00 UTC. Brief: [local file] (review 2026-12-03_1913, START 2). Reviews: round 1 GAPS → fixed; round 2 GAPS
 (new Lemma C, scope, R5 definition, run_all.sh) → fixed in this version. Exact outputs: VERIFY_LOG.md.
 
 ## Answer: negative for every T ≤ 0.992008 (R1–R5) and every T < 1 (R1–R3); 0.992008 is a certified lower bound for the R5 obstruction, not its endpoint
@@ -22,7 +22,7 @@ No reducibility lemma built from the configurations R1–R5 below can be unavoid
    diam < 1 (max d² ≈ 0.9999942), the dilation x ↦ o + s(x − o) with s = 1000002/10⁶ keeps it in the Open5Fin domain (exact:
    s²·max d² < 1, s²R² ∈ (0.3042, r_B)) and maps G_T(Y) to G_{sT}(sY); with (992008/10⁶)² < s²H (exact, dilate_check.py) this gives
    every 0 < T ≤ 992008/10⁶. Also at T0 = 99/100: a 275-point certificate (T² ∈ [70623639167786433/2⁵⁶, 35311838784075465/2⁵⁵) ∋ 0.9801). Here R5 = "one colour pair {a,b}, swapping any number of its components" (§5). Checks need no solver (klock_check.py,
-   verify.py --sub). Found by a bounded-length SAT search on AWS (klock_search.py, paths ≤ 12; prediction P2 confirmed). Smaller
+   verify.py --sub). Found by a bounded-length SAT search on remote (klock_search.py, paths ≤ 12; prediction P2 confirmed). Smaller
    independent certificates on crux5_r333 at T = 0.905, 0.91, 0.92, 0.93, 0.94, 0.96, 0.97 (31–40 points).
 4. **R4 (certified + Lemma C):** obstruction at every 0 < T ≤ 999/1000 (circle instance at T = 999/1000: whole X, every vertex has a
    5-colouring of G − v with all five colours on N(v); below 999/1000 the witness is the contracted induced subset of Lemma C). Literal
@@ -149,7 +149,7 @@ b0333_610_full.json; validity intervals by tinterval.py, exact endpoints, decima
 | 992/1000 (b0333_610; certs/klock_b0333_992.json, set b0333_full_992.json = same points) | 225 | 1108 | 5 / 32 | [0.991981, 0.992006) |
 **Search history (peels, kpeel.py).** circle x_T95_M18 (19/20): 38 → ∅, 2 Kempe steps (DRAT); circle x_T099_M36 (99/100): 74 → ∅,
 2 steps (DRAT); crux5 at 0.945 / 0.95 / 0.975: 35 / 34 / 34 → ∅ with 10 / 12 / 7 steps (CaDiCaL); star2_nr0333 at 0.93 / 0.95: → ∅
-(CaDiCaL); crux5 at 0.98: 5 Kempe steps, then killed by the 290 MB cap (unfinished).
+(CaDiCaL); crux5 at 0.98: 5 Kempe steps, then killed by the  cap (unfinished).
 Circle family, heuristic (walks on the circle C only; no conclusion for walks through off-circle hubs): a closed walk has total
 angular displacement 0 (mod 2π); for an odd closed walk through v the deviations from
 the nominal π-steps sum to π (mod 2π), so the chain between opposite-coloured neighbours of v must wind around C; the colour classes
@@ -179,7 +179,7 @@ all points on the circumsphere, where RD never applies.
 - **Dead (proved):** reducibility lemmas (induced-subset form, §1) whose configurations each need a vertex of far-degree ≤ d (fixed
   d ≥ 5) or a nested pair (R1–R3), at every T ∈ (0, 1), already at the single configuration c*.
 - **Dead (certified + Lemma C):** R4 at every 0 < T ≤ 999/1000; R1–R5 together at every 0 < T ≤ 992008/10⁶ (b0333's configuration,
-  with the admissible dilation s = 1000002/10⁶; crux5's configuration for T < 0.9701499, approximate). Prediction P2 (written before the run: b0333's T = 0.99 core contains a lock-everything subset) CONFIRMED.
+  with the admissible dilation s = 1000002/10⁶; crux5's configuration for T < 0.9701499, approximate). Prediction P2 (written before the run: b0333's T = 0. contains a lock-everything subset) CONFIRMED.
   A one-colour-pair Kempe reducibility proof of Open5Fin would need T > 0.992008; the node is PARKED. Reopen trigger: a reduction beyond one colour pair (Kempe sequences, multi-vertex reducible sets) with a
   proved geometric reason to be unavoidable, or an argument that lock-everything subsets cannot exist for T close to 1.
 - **Open:** how far the R1–R5 obstruction extends above the certified lower bound 0.992008 (bounded searches at 0.993, 0.994 found

@@ -19,5 +19,5 @@ exponents within delta0: {3: [(4, '-3.3735e-80'), (5, '0.00111989')], 5: [(2, '0
    n/N =      737.0 >c0  cost  0.000901694  log-margin [-0.0011712885, -0.0011712885]  (OR) holds: True
    n/N =     4757.0 >c0  cost   0.00103316  log-margin [-0.0011825184, -0.0011825184]  (OR) holds: True
         0.52 real         0.37 user         0.07 sys
-            34668544  maximum resident set size
-memcap: peak 0 MB rc=0
+
+

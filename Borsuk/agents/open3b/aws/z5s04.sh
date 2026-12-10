@@ -1,1 +1,0 @@
-NBINS=5 $PY Borsuk/agents/open3b/cert_zone.py 0 0 4 267/2 998001/1000000 40000000

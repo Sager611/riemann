@@ -1,5 +1,5 @@
---- /Users/adriansager/playground/riemann/Riemann/Deep/ExplProg/cert.py	2026-11-06 05:50:55
-+++ /Users/adriansager/playground/riemann/Riemann/Deep/HP141/ExplProg/cert.py	2026-11-14 20:22:53
+--- Riemann/Deep/ExplProg/cert.py	2026-11-06 05:50:55
++++ Riemann/Deep/HP141/ExplProg/cert.py	2026-11-14 20:22:53
 @@ -39,14 +39,14 @@
  
  # ---------------------------------------------------------------- sec 0: the half-plane constant

@@ -7,6 +7,7 @@ K ⊂ B(c, 1 + r) ∩ B(c - v, 1 + r) whenever T_v ⊂ B(c, r) (r certified by c
 A leaf is (a) a fan (dyadic apex and directions) whose 5 closed cones cut N into pieces of certified diameter < 1, or
 (b) infeasible: some T_v certified empty, or diam N certified < 1 (K has diameter 1).
 Usage: python rtree.py ROOT.json OUT.jsonl BUDGET SEED"""
+import os as _paths_os
 import numpy as np, sys, json, time, subprocess, os, ctypes
 from fractions import Fraction as Fr
 sys.path.insert(0, 'Borsuk/code')
@@ -17,7 +18,7 @@ BALLS = [(np.array(c, float), float(r2)) for c, r2 in root['balls']]          # 
 HALVES = [(np.array(a, float), float(b)) for a, b in root['halves']]          # a.x <= b
 R = float(np.sqrt(BALLS[0][1])) * (1 + 1e-12); RU = float(root.get('R', R))
 INIT = [(np.array(v, float), float(lo), float(hi)) for v, lo, hi in root.get('init', [])]
-WMAX = int(os.environ.get('RT_WMAX', '24')); CERT = os.environ.get('RT_CERT', 'Borsuk/.scratch/cert4'); NDUMP = [0]; MARGIN = float(os.environ.get('RT_MARGIN', '0.025')); MAXB = int(os.environ.get('RT_MAXB', '150000'))
+WMAX = int(os.environ.get('RT_WMAX', '24')); CERT = os.environ.get('RT_CERT', (_paths_os.environ.get('RIEMANN_PATH_F3E49FEF76', 'input-f3e49fef76'))); NDUMP = [0]; MARGIN = float(os.environ.get('RT_MARGIN', '0.025')); MAXB = int(os.environ.get('RT_MAXB', '150000'))
 def dy(x, k=40): return float(Fr(round(x * 2 ** k), 2 ** k))
 def dyup(x, k=40): return float(Fr(int(np.ceil(x * 2 ** k)), 2 ** k))
 def dydn(x, k=40): return float(Fr(int(np.floor(x * 2 ** k)), 2 ** k))
@@ -55,7 +56,7 @@ def sample(balls, halves, N):
     B = d * s_[:, None] * (1 - 1e-9); B = B[inside(B, balls, halves)]
     X = rng.uniform(-1, 1, (8 * N, 4)) * R; X = X[inside(X, balls, halves)][:N // 4]
     return np.concatenate([B, X]).astype(np.float32)
-lib_c = ctypes.CDLL('Borsuk/.scratch/libwt.dylib'); lib_c.worst.restype = ctypes.c_long
+lib_c = ctypes.CDLL((_paths_os.environ.get('RIEMANN_PATH_D7B91EE370', 'input-d7b91ee370.dylib'))); lib_c.worst.restype = ctypes.c_long
 P_ = lambda a: a.ctypes.data_as(ctypes.c_void_p)
 fanlib = [np.r_[rng.uniform(-np.pi, np.pi, 6), np.zeros(4)] for _ in range(6)]
 def bestfan(S, lo=0.85):
@@ -148,7 +149,7 @@ while stack and nodes < BUDGET:
             rj = cert([bodies[j]], ['D 0 0 1.0 %r %d' % (float(RU), MAXB)])
             if not rj or rj[0][0] != '1':
                 if NDUMP[0] < 6:
-                    NDUMP[0] += 1; open('Borsuk/.scratch/rt_fail_%d.txt' % NDUMP[0], 'w').write('1\n' + body_text(*bodies[j]) + '1\nD 0 0 1.0 %r %d\n' % (float(RU), MAXB))
+                    NDUMP[0] += 1; open((_paths_os.environ.get('RIEMANN_PATH_6F82B4B6BC', 'input-6f82b4b6bc-%d')) % NDUMP[0], 'w').write('1\n' + body_text(*bodies[j]) + '1\nD 0 0 1.0 %r %d\n' % (float(RU), MAXB))
                 print(json.dumps({'fanfail': j, 'res': rj, 'sampled': round(f, 4), 'sec': round(time.time() - tc, 1)}), flush=True)
                 break
             res.append(rj[0])

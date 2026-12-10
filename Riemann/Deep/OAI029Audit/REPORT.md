@@ -1,6 +1,6 @@
 AUDIT PASSED: no false or unjustified step in the zero-exclusion core of 029 Theorem 1.2; every internal step (§§3–8, App. A) re-derived, all exponents exact, local identities brute-forced (planted errors fail); KP84 + erratum and Goldmakher–Louvel supply exactly what is used (checked at statement level; their refereed proofs not re-proved).
 
-Source: openai/math preprints/Primitive-roots-for-every-admissible-integer-base-October-4-2026/build/sections/*.tex (fetched 14 Nov 2026). Chain with line numbers: [FULLPROOF.md](FULLPROOF.md).
+Source: the cited source/math preprints/Primitive-roots-for-every-admissible-integer-base-October-4-2026/build/sections/*.tex (fetched 14 Nov 2026). Chain with line numbers: [FULLPROOF.md](FULLPROOF.md).
 
 ## Short answer
 - Theorem 1.2 (01-introduction.tex l.38–45) holds as written: F **cyclotomic** with μ12 ⊂ F, every finite-order η: no zeros of L_F(s,η) in Re s > 1 − 10⁻⁶. The proof gives 1 − 1/20000 (06-zero-free l.716–717, 755–757).
@@ -24,7 +24,7 @@ Source: openai/math preprints/Primitive-roots-for-every-admissible-integer-base-
 - P7.3 local sums: C_{t,k}(J) from its definition (05-poisson l.498–507) by brute force over Z/13ⁿ and Z/37ⁿ against the closed values (l.571–578): 136 cases, max relative difference 1.6·10⁻¹². Planted error (τ1 → τ5 in C_{t,1}) fails: 1.95.
 - P7.3 Euler factor: series (l.538–548) vs closed form (l.644–654) at 12 random points, p = 13, 37, η built as −γ1γ2ϑ from actual Gauss sums: 4.4·10⁻¹⁶; H(E1 = 0) − 1 formula (l.690–694): 4·10⁻¹⁰. Planted sign ϑ → −ϑ (kills the −D1 = first term of 1/L) fails: 7·10⁻².
 - L3.4 finite-field identities at degree-one primes 13, 37, 61, 73, 97: χ(−1) = 1, τ1τ5 = Q, τ0 = −1, (Q^{−1/2}G2)³ = Q^{−1/2}J(ρ,ρ), G1G2 = χ̄(4)J(ρ,ρ)G3: all ≤ 2.4·10⁻¹⁵.
-- Footprint: max RSS 16 MB (/usr/bin/time -l); memcap peaks below its 2 s sampling (runs < 10 s).
+- Footprint: max RSS  (/usr/bin/time -l); resource wrapper peaks below its 2 s sampling (runs < 10 s).
 - Not testable at feasible sizes: the asymptotic second moment P4.1 itself. Earlier passes (R470) stand: kusasyu36's sextic-twist reflection identity for Patterson's theta over Q(ω) (8 primes, 2.5·10⁻¹³) and L6.2's algebra at (ζ12 − 2).
 
 ## Reviewer (delicate step pasted inline; two runs)

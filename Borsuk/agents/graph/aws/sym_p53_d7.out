@@ -1,7 +1,7 @@
 {"q": 53, "d": 7, "neq": 19360, "ncol": 169709, "nnz": 517017, "sec": 0.7}
 {"built_sec": 1.2}
 Command terminated by signal 9
-	Command being timed: "/home/ec2-user/venv/bin/python code/circ_sos_sym.py 53 1,4,6,7,9,10,11,13,15,16,17,24,25 7 1e-4 CLARABEL aws/cert/sym_p53_d7.npz"
+	Command being timed: "[local path] code/circ_sos_sym.py 53 1,4,6,7,9,10,11,13,15,16,17,24,25 7 1e-4 CLARABEL aws/cert/sym_p53_d7.npz"
 	User time (seconds): 137.58
 	System time (seconds): 198.48
 	Percent of CPU this job got: 99%
@@ -10,7 +10,7 @@ Command terminated by signal 9
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 100740004
+
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 21
 	Minor (reclaiming a frame) page faults: 94248221

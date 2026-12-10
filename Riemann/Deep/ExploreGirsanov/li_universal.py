@@ -1,4 +1,4 @@
-# li_universal.py (explore56): is lambda_n > 0 forced by the change-of-measure structure alone?
+# li_universal.py (analysis): is lambda_n > 0 forced by the change-of-measure structure alone?
 # Class: positive symmetric laws. V = log Y; under the Esscher tilt Q_{1/2} (density ∝ Y^{1/2}) V has an even law g.
 # Then F(s) = E_P[Y^s] = M(s - 1/2)/M(1/2), M(w) = E_g[e^{wV}], satisfies F(0)=F(1)=1, F(s)=F(1-s) (BPY: F = 2 xi for zeta).
 # Li: lambda_n = (1/(n-1)!) d^n/ds^n [s^{n-1} log F(s)] at s=1 = sum_m C(n,m) kt_m/(m-1)!, kt_m = (log M)^{(m)}(1/2)

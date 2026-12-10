@@ -1,6 +1,6 @@
 # TIES — the theta-lattice ties of Alpöge's archive, unfolded (alpties, 20 Nov 2026)
 
-Archive .scratch/alp/lean/src/ (READ-ONLY). Paths relative to it. GI = Development/AbelianVarietyTheory/Proofs/GlobalInterpolation; TPS = Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries. dist = alpdep name-BFS cone distance (code/lk.py, logs/lk*.log).
+Archive [local file] (READ-ONLY). Paths relative to it. GI = Development/AbelianVarietyTheory/Proofs/GlobalInterpolation; TPS = Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries. dist = alpdep name-BFS cone distance (code/lk.py, logs/lk*.log).
 
 ## 1. laws_true_fam (GI/FivePointLawsTrueChains.lean:46-63, dist 17)
 - Statement (:46-50): ∀ B : Mem.Base, X : PreX B.toPre, I : TC B X, I.Ok → I.JetsIn → ∀ l : I.Laws, l0 : I.Law0 l, Z : TC.Later B (I.cols l), u : B.Word, a : I.ι, ∃ Bd : Built.Dat (I.rec7 l Z) u with Bd.ch = tw (I.tw l l0 Z) u a, ∀ i ≤ R.m Nonempty (Split (Bd.J.A i) Bd.J.T), Bd.Sees, ∀ i < R.m ∃ k : Bd.Ker i with KerEq ∧ KerDil ∧ KerUK ∧ KerBar ∧ KerP, and Bd = dat I l Z u a.

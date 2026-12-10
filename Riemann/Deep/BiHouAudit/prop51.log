@@ -15,7 +15,7 @@ cells 6185378  nu range 2325573 8510950  min N_nu = -8.767065 at nu = 5042995 (g
   N = -8.249719  nu = 8449825  gamma = 4271409.41989
 M = 14 - min N_nu = 22.767065   (Bi-Hou: N_nu >= -8.76707, M = 22.7671; 6 185 380 cells; nu = 5 042 995)  33s
        33.95 real        26.00 user         0.70 sys
-           246710272  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -31,5 +31,5 @@ M = 14 - min N_nu = 22.767065   (Bi-Hou: N_nu >= -8.76707, M = 22.7671; 6 185 38
                76190  involuntary context switches
            414747604  instructions retired
            179324581  cycles elapsed
-            18792952  peak memory footprint
-memcap: peak 215 MB rc=0
+
+

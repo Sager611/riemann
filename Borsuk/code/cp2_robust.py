@@ -4,6 +4,7 @@ Greedy net p_1..p_N; local cell radii rho_p (Fubini-Study, estimated from a pool
 d(p,q) + rho_p + rho_q > pi/2.  A proper K-colouring gives the continuum K-cover 'colour of the nearest net point', whose
 parts contain no orthogonal pair (if the radii are true bounds): positive margin, so Borsuk holds for this projector set.
 Usage: cp2_robust.py FIELD k N K INFL ITERS SEED [POOLMULT]"""
+import os as _paths_os
 import numpy as np, sys, json, time
 sys.path.insert(0, 'Borsuk/code')
 from tabu import colour_tabu
@@ -45,4 +46,4 @@ for sd in range(1, 6):
     print(json.dumps({'seed': sd, 'iters': ITERS * sd, 'conf': int(conf)}), flush=True)
     if bestc is None or conf < bestconf: bestc, bestconf = c, conf
     if conf == 0:
-        np.save('Borsuk/.scratch/robust_%s%d_%d_%d.npy' % (field, k, N, seed), np.c_[Z.real, Z.imag, rho, c]); break
+        np.save((_paths_os.environ.get('RIEMANN_PATH_C791FB0D96', 'input-c791fb0d96-%s-%d-%d-%d')) % (field, k, N, seed), np.c_[Z.real, Z.imag, rho, c]); break

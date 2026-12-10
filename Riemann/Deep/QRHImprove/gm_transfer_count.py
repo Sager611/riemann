@@ -7,7 +7,7 @@ It is applied to products M^i P^j Q of the inverse polynomial M (length r), the 
 selected prime sums Q (total length z <= L, each used once), next to Liu's moment counts e_I, e_S, e_L
 (arXiv 2610.12234 (34.5)-(34.7); arXiv 2610.26835 (14.3)). Class count = min over cutoffs t of the max over
 adversarial splits (r,m). Chen-Gupta-Li (arXiv 2507.08296) prove a GM analogue only for all characters mod one q.
-Run: python3 gm_transfer_count.py   (numpy only; about 70 s, about 30 MB)
+Run: python3 gm_transfer_count.py   (numpy only; about 70 s, about [measurement omitted])
 """
 import time
 import numpy as np

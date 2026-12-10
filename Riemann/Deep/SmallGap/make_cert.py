@@ -1,5 +1,5 @@
 # make_cert.py: optimal SDP + eta * strictly interior SDP (margin) -> certificate JSON (decimal Hermite coefficients)
-# usage: OMP_NUM_THREADS=1 uv run --no-project --with cvxpy --with numpy --with scipy python3 make_cert.py d s lam d_int margin eta out.json
+# usage:  uv run --no-project --with cvxpy --with numpy --with scipy python3 make_cert.py d s lam d_int margin eta out.json
 #   s as fraction string (e.g. 11/10), lam decimal string (e.g. 0.7852)
 import sys, json, math, gc, numpy as np
 from fractions import Fraction

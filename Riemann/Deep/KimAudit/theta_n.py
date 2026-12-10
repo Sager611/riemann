@@ -3,7 +3,7 @@
 at moderate n, from the Taylor coefficients gamma(n+m) (moments of Riemann's phi by Gauss-Legendre panels), NOT from
 the mixture identity. R = R_n := (9/10)(n-1/2)^2/(u(n)+1)^2 (the theorem's formula, claimed only for n >= n_*).
 (1) argument principle on the boundary of W_{R_n}; (2) first sign change of Theta^{(n)}(-s), s > R_n;
-(3) argument principle on W_{0.999 s1}. Run: bash .scratch/memcap.sh 290 1500 uv run --no-project --with mpmath python3 theta_n.py n dps M"""
+(3) argument principle on W_{0.999 s1}. Run: python3 theta_n.py n dps M"""
 import sys, time
 import mpmath as mp
 from mpmath.calculus.quadrature import GaussLegendre

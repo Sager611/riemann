@@ -54,7 +54,7 @@ regenerates the 13 104 lines from F3.txt and compares).
 - 2611.03682 (32-39) and 2611.01906 (49-61) are both already superseded by Kravatskiy's repository:
   32..39 = 352800, 370376, 390990, 415334, 501687, 505503, 611522, 769180 (Cohn's table);
   49..60 = 52 431 568 .. 57 968 343 from a 7 783-line P48p class (Kamenetsky: 7 193); 61 = 88 260 394 (codes).
-  So 49D needs a P48p class of >= 7 784 lines; not attempted beyond analysis (needs > 300 MB for the 26.2M-line pool).
+  So 49D needs a P48p class of >= 7 784 lines; not attempted beyond analysis (needs >  for the 26.2M-line pool).
 - arXiv math.MG / math.CO listings Oct-Nov 2026: no newer 38D bound.
 
 ## Negative results (NOGO)

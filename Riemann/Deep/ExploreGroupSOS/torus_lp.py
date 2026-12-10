@@ -1,6 +1,7 @@
 # torus_lp.py: optimal envelope on the S-unit torus T^4 (c = 10, primes 2,3,5,7) by LP with cutting planes (not a certificate):
 #  minimize beta s.t. beta + Phi(theta) >= 0, Phi = -2 sum_{n<c} w_n cos(theta.v_n) + 2 sum_{v in F} e_v cos(theta.v),
 #  F = S-units in an exponent box whose log lands in the gap [L, P-L] mod P ('sep': pure prime powers only). Then lattice scan.
+import os as _paths_os
 import sys, math, itertools, numpy as np
 from scipy.optimize import linprog
 from weil_lat import atoms, m_sym, hplus
@@ -45,7 +46,7 @@ for it in range(6):
         vmin = min(vmin, val.min()); worst.append(T[np.argsort(val)[:40]])
     S = np.vstack([S] + worst)
     if vmin > -1e-3: break
-np.savez(f'/Users/adriansager/playground/riemann/.scratch/explore8/tlp_c{c:g}_{fac}_{mode}.npz', F=F, e=e, beta=beta, Vfix=Vfix, Wfix=Wfix, lg=lg, P=P, L=L)
+np.savez(f'{_paths_os.environ.get("RIEMANN_PATH_F0E36E22B8", "input-f0e36e22b8")}{c:g}_{fac}_{mode}.npz', F=F, e=e, beta=beta, Vfix=Vfix, Wfix=Wfix, lg=lg, P=P, L=L)
 env = 2 * beta  # in the units of the table (2*beta vs 2 sigma): Phi >= -beta  <=> symbol prime part >= -beta
 at = atoms(c)
 sig = beta + max(0.0, -vmin)

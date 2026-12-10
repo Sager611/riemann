@@ -4,13 +4,13 @@ lower the refined quasi-RH exponent B_flat = 0.874886647040 (Liu, arXiv 2610.268
 
 The three inputs are t-aspect statements about zeta alone. The refined system needs bounds for the sextic
 conductor family {psi_u : u sixth-power-free, N(u) ~ U} over F, at heights <= Z^tau with tau -> 0
-(OpenAI 7/8 paper, Lemma 8.1). So no published input fills a slot. Below, each input is plugged in as a
+(the cited source 7/8 paper, Lemma 8.1). So no published input fills a slot. Below, each input is plugged in as a
 HYPOTHETICAL transfer T -> U at its exact published exponent (optimistically: the incumbent's numerator
 shift theta is kept for every new numerator route), and the optimisation is rerun.
 
 Slots: numerator first moment over a class B, |B| = U^R: K = (3R+1)/4 (Liu (14.5), Xu-Sang);
        class count R = R_kappa(delta,x) (Liu (14.3)), at most the family zero count U^{A(a)(1-a)}, a=(1+delta)/2.
-Run: python3 new_inputs_check.py        (numpy only; about 100 s, about 55 MB)
+Run: python3 new_inputs_check.py        (numpy only; about 100 s, about [measurement omitted])
 """
 import math
 import time

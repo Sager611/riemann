@@ -1,5 +1,5 @@
        10.45 real         9.04 user         0.39 sys
-            60276736  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -15,5 +15,5 @@
                12725  involuntary context switches
            515697766  instructions retired
            229318568  cycles elapsed
-            20513272  peak memory footprint
+
 polled_peak_KB=58640

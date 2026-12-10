@@ -22,7 +22,7 @@ Inputs: ζ(s) ≠ 0 for Re s > 0.8733819666132076 (Bebel, Lean); RH up to 3·10^
 
 ## Certificate (one command)
 uv run --no-project --with python-flint --with mpmath --with sympy python3 Riemann/Deep/Ingham4/cert.py
-(Arb, 128 bits; 632 s, one thread; four parts run one after another in separate processes, peak 104, 92, 104, 164 MB; nothing left running; writes logs/cert.log and logs/cert_result.json.) θ = 0.856: 4932 cells on log x ∈ [42, 300] (max bound 0.9711 at 191.82), tail from 300 (0.0142), small x: CERTIFIED; θ = 0.855 fails. Ingham3's pipeline: θ = 0.857 (0.9319), 0.856 fails. Conditional runs: θ = 0.842 (max 0.8666; 0.841 fails), k = 6 every n (5448 cells on [6 log 100, 300], max 0.7032; n ≤ 100 direct), k = 5, 4, 3 thresholds.
+(Arb, 128 bits; 632 s, one thread; four parts run one after another in separate processes, peak 104, 92, 104, ; nothing left running; writes logs/cert.log and logs/cert_result.json.) θ = 0.856: 4932 cells on log x ∈ [42, 300] (max bound 0.9711 at 191.82), tail from 300 (0.0142), small x: CERTIFIED; θ = 0.855 fails. Ingham3's pipeline: θ = 0.857 (0.9319), 0.856 fails. Conditional runs: θ = 0.842 (max 0.8666; 0.841 fails), k = 6 every n (5448 cells on [6 log 100, 300], max 0.7032; n ≤ 100 direct), k = 5, 4, 3 thresholds.
 
 ## Checks
 - Independent float quadrature (check.py; exact KLN and CS shapes, true kernel envelope, no moment tables): certificate / direct = 1.012–1.207 at 19 points (Ingham3's pipeline: 1.015–1.126 at 8 points); random test of both kernel bounds (6·10⁴ points each, max ratio 0.9999999995); logs/check.log, logs/check_A0.log.
@@ -32,7 +32,7 @@ uv run --no-project --with python-flint --with mpmath --with sympy python3 Riema
 - Monotonicity: δ(x) decreases and h = x^θ increases in x; cell bounds use the worst end of each cell (asserted log x (1 − B) > 1); the tail majorant is non-increasing (conditions checked in Arb).
 - No RH above 3·10^{12} (T₀ = 3·10^{12} in both densities). Theorem A uses no unrefereed zero count.
 - cs_repro.py: Chourasiya–Simonič's B₁, B₂, B₃ recomputed from their lemmas: table/ours = 1.0000–1.0009 in all 13 rows used.
-- Reviewer subagents on the tail lemma, the small-x step, the B₁ correction, the generalization to real x and the CS-in-cells step: two wording slips and three missing assertions found and fixed (Bertrand for the gap below 4·10^{18}, log x (1 − B) > 1 per cell, CS rows contiguous).
+- Reviewer review on the tail lemma, the small-x step, the B₁ correction, the generalization to real x and the CS-in-cells step: two wording slips and three missing assertions found and fixed (Bertrand for the gap below 4·10^{18}, log x (1 − B) > 1 per cell, CS rows contiguous).
 
 ## Novelty
 NOVELTY.md: arXiv listings Oct–Nov 2026 (math.NT), arXiv API, web search (arXiv mode), GXL evidence API, Zenodo, HAL, OSF, our files. The only all-x power-saving results found are x^{7/8} (ours; Visser). Lu–Yuan (OSF 2025) is asymptotic ("for sufficiently large n", Thm 1). Refereed post-KLN explicit densities (Johnston–Yang, Cully-Hugill–Johnston) tabulate only σ ≥ 0.98.

@@ -1,4 +1,5 @@
 # Best sampled fan (and optional beta5 bracket) of an outer body ∩ ⋂ B(w, 1) for given witness points w (not renormalised).
+import os as _paths_os
 import numpy as np, sys, json, time, ctypes
 sys.path.insert(0, 'Borsuk/code')
 from p6_pd import body
@@ -20,7 +21,7 @@ def sample(N, interior=True):
     for c, Rb in balls: o &= ((X - c) ** 2).sum(1) <= Rb * Rb
     for n_, c_ in cuts: o &= X @ n_ <= c_
     return np.concatenate([B, X[o][:N // 5]]).astype(np.float32)
-lib_c = ctypes.CDLL('Borsuk/.scratch/libwt.dylib'); lib_c.worst.restype = ctypes.c_long
+lib_c = ctypes.CDLL((_paths_os.environ.get('RIEMANN_PATH_D7B91EE370', 'input-d7b91ee370.dylib'))); lib_c.worst.restype = ctypes.c_long
 P_ = lambda a: a.ctypes.data_as(ctypes.c_void_p)
 def bestfan(S, lo=0.8, starts=4):
     n = len(S); I, J, DD = [], [], []

@@ -57,9 +57,9 @@ Not re-derived here: DI 1984 Lemma 1 itself (taken as stated in Baluyot's audite
 - Conrey-structure route in windows: Conrey 1989's Gaussian-window proposition ν < 4θ − 24/7 (SL l. 190–192) and Das–Pujahari arXiv 2104.10243
   Thm 1 (window version of Conrey's Thm 2; their bound gives ν < 4a − 24/7, their statement 2a − 10/7 takes the larger of two conditions —
   misstatement, l. 487–494); both < (4/7)(2θ−1) for every θ < 1. Tang 2608.14852: single-pair reciprocity, no mollifier.
-- Scans (arXiv listings math.NT 2026-10/11, arXiv API, Zenodo, scout's 8 arXiv queries): (4/7)(2θ−1) in windows T^θ not found.
+- Scans (arXiv listings math.NT 2026-10/11, arXiv API, Zenodo, review 8 arXiv queries): (4/7)(2θ−1) in windows T^θ not found.
 
-## For the orchestrator (gate)
+## For the review (gate)
 - Not a discovery for N8's zero counts: h(θ) and every lower bound for simple/critical zeros in windows are unchanged.
 - RECORDS.md candidate: short-window mollified moment (E1-M) for ν < min{1/2, (4/7)(2θ−1)} on θ > 9/11 (before (3θ−1)/4, SL ν_B).
 - NOGO.md candidate (barrier): separating the Bessel weight of the short-window dual reduces it to the θ = 1 off-diagonal at height H²/T,
@@ -68,8 +68,8 @@ Not re-derived here: DI 1984 Lemma 1 itself (taken as stated in Baluyot's audite
 
 ## Files
 DERIVATION.md (§1 form, §2 separation, §3 DI/Weil, §4 rest of SL + cap, §5 obstruction, §6 falsification, §7 review, §8 transfer barrier,
-§9 prior art); exponents.py/.log (grid minimax over blocks; peak 14 MB); kappa_opt.py/.log, kappa_opt.json (detector optimum; peak 47 MB);
-h_table.py/.log, h_cols.py/.log (mpmath κ and h tables; peak 15 MB); falsify.py/.log (F1, F2; < 50 MB).
+§9 prior art); exponents.py/.log (grid minimax over blocks; peak [measurement omitted]); kappa_opt.py/.log, kappa_opt.json (detector optimum; peak [measurement omitted]);
+h_table.py/.log, h_cols.py/.log (mpmath κ and h tables; peak [measurement omitted]); falsify.py/.log (F1, F2; < [measurement omitted]).
 
 RH relevance: N8
 

@@ -3,7 +3,7 @@
 Ω₃ = B(0, √(1/3)) ∩ ⋂ B(p_i, 1), p_1, p_2, p_3 a unit equilateral triangle on a great circle (circumradius √(1/3)): the
 outer body of the three-contact configuration at the top of the type-3 range (three contacts hold the centre only for
 r ≤ 1/3). A contacts-only rule at the crux is a partition of Ω₃ into 5 parts of diameter < 1; it exists iff β₅(Ω₃) < 1.
-Earlier (crux, sampled CEGAR): UNSAT 0.98, COL 0.99; convex partitions ≈ 1.03 (R040). Prediction P-T3 and trigger: STATUS.md.
+Earlier (crux, sampled CEGAR): UNSAT 0.98, COL 0.99; convex partitions ≈ 1.03 (R040). Prediction P-T3 and trigger: [local file].
 
 ## Exact facts (elementary)
 - Each point of Ω₃ is at distance ≥ 1 from at most one contact, except the contacts themselves: |x − p_1|, |x − p_2| ≥ 1 and
@@ -13,7 +13,7 @@ Earlier (crux, sampled CEGAR): UNSAT 0.98, COL 0.99; convex partitions ≈ 1.03 
   120° of every contact.
 - Rational model: (0,0,0,0), (1,0,0,0), (½,½,½,½) minus the centroid (½,⅙,⅙,⅙): exact unit triangle, r = 1/3 (t3_cert.py).
 
-## Numerical results (body_cegar.py; AWS unless stated)
+## Numerical results (body_cegar.py; remote unless stated)
 | body | t | result |
 |---|---|---|
 | Ω₃ | 0.9 | UNSAT, 130 points (local) |

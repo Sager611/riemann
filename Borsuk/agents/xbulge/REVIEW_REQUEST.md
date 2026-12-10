@@ -46,9 +46,9 @@ For the contact cutoff let m=max μᵢ≥1/3. Then Sₓ≥m(1−m−δ): if μ�
 ## Reproduce / scope
 
 ```sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
+export      PYTHONDONTWRITEBYTECODE=1
 for f in test_repair repair barrier; do
-  bash .scratch/memcap.sh 290 60 uv run --no-project --with numpy python -O "Borsuk/agents/xbulge/$f.py" || exit
+  python -O "Borsuk/agents/xbulge/$f.py" || exit
 done
 ```
 

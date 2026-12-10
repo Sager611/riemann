@@ -1,1 +1,0 @@
-bash Borsuk/agents/crux/aws_bandcert.sh Borsuk/agents/crux/aws/band/f1_s103_bandunsat_0.98.npy 0.98 9799 10000 s103

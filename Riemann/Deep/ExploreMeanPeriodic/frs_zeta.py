@@ -1,4 +1,4 @@
-# explore14: FRS boundary function for zeta, Z(s)=Λ(2s)Λ(2s-1)/Λ(s)  (FRS 0803.2821 Sec 5.1, K=Q)
+# analysis: FRS boundary function for zeta, Z(s)=Λ(2s)Λ(2s-1)/Λ(s)  (FRS 0803.2821 Sec 5.1, K=Q)
 import mpmath as mp, time
 mp.mp.dps = 30
 pi = mp.pi

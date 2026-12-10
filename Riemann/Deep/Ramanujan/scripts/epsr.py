@@ -1,5 +1,6 @@
+import os as _paths_os
 import os
-BASE = os.path.abspath(os.environ.get('RAMAUDIT', '.scratch/ramaudit')) + '/'
+BASE = os.path.abspath(os.environ.get('RAMAUDIT', (_paths_os.environ.get('RIEMANN_PATH_4E7CCFCFAD', 'input-4e7ccfcfad')))) + '/'
 import mpmath as mp, time, json
 mp.mp.dps = 60
 def epsR(L):

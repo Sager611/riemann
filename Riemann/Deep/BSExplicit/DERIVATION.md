@@ -1,10 +1,10 @@
-# bsexpl: derivation (Orca agent bsexpl, 2026-11-06)
+# bsexpl: derivation
 
 Goal: an explicit c(k) with (1 − β) log d_F ≥ c(k) for every quadratic F/k and every real zero β ∈ (0,1) of
 L(s, χ_{F/k}) = ζ_F(s)/ζ_k(s), k ≠ Q; then an explicit effective Brauer–Siegel constant over k.
 Notation: n = [k:Q]; d = |discriminant|; M = normal closure of F over Q; k̃ = normal closure of k over Q;
 T* = B_2 + 2.2·10⁻²⁵⁴, B_2 = (777 − √1081)/852 = 0.8733819666… (zero-free half-plane Re s > T* for every Dirichlet
-L-function, Lean-kernel-checked, Bebel 1 Nov 2026, TREE.md N7); fallback 7/8 (OpenAI, Lean port Riemann/Deep/QRH).
+L-function, Lean-kernel-checked, Bebel 1 Nov 2026, TREE.md N7); fallback 7/8 (external, Lean port Riemann/Deep/QRH).
 
 ## 1. Banks's chain (arXiv 2610.31402v2, TeX `BrauerSiegel-CURRENT.tex`) and what is not explicit
 
@@ -111,7 +111,7 @@ c_2 = 2/log 3 ⟺ d_M ≥ 3^{n/2}: n = 2 trivially, n ≥ 3 from Minkowski and n
 ## 6. Without the Lean-checked half-plane
 
 Replace (a) by any explicit k = Q constant: Guo 2610.30476 c_Q = 1/100 (audited, Riemann/Deep/SiegelGuo), 2610.21511
-c_Q = 5.811·10⁻⁴ (Lean threshold), OpenAI 7/8 half-plane (Lean port, Riemann/Deep/QRH): (1 − 7/8) log 9 = 0.2747.
+c_Q = 5.811·10⁻⁴ (Lean threshold), external 7/8 half-plane (Lean port, Riemann/Deep/QRH): (1 − 7/8) log 9 = 0.2747.
 The D4 part of the n = 2 result and Lemma D use nothing from 2026.
 
 ## 7. Comparison with the general-field half-planes (not used above)

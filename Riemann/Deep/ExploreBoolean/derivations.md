@@ -1,4 +1,4 @@
-# ExploreBoolean — derivations (explore33, 12 Nov 2026)
+# ExploreBoolean — derivations (analysis, 12 Nov 2026)
 
 Notation. x ≥ 2, P_x = primes ≤ x, n = π(x), cube {0,1}^{P_x} ≅ subsets S, m_S = Π_{p∈S} p. Knapsack down-set D_x = {S : Σ_{p∈S} log p ≤ log x} ≅ squarefree m ≤ x; f_x = 1_{D_x}, α = |D_x|/2^n = Q(x)/2^n. Integer Walsh coefficients F(T) := 2^n \hat f(T) = Σ_{S∈D} (−1)^{|S∩T|}. Generalized primes q_1 < q_2 < … give D_q(x) = {S : Π_{i∈S} q_i ≤ x}, M_q(x) = Σ_{S∈D_q(x)} (−1)^{|S|}.
 
@@ -24,7 +24,7 @@ Product measure π with Pr[p ∈ S] = q_p := 1/(p+1): π(S) = C_x/m_S, C_x = Π_
 Checked exactly for x = 10, 30, 60, 100 (biased_check.py; |\tilde f_π| = 1.3·10^{−19} at x = 100). Peres applies with the same bound (it holds for LTFs in product spaces, O'Donnell Ch. 8 exercise); KKL and Friedgut hold only with losses in the smallest bias λ = 1/(x+1) (general hypercontractivity). Either way RH needs |\tilde f_π(P_x)| ≤ x^{1/2+ε} e^{−θ(x)/2}: no Fourier-tail bound sees e^{−x/2}. For general biases the amplification is Π 1/√(q_p(1−q_p)) ≥ 2^n, minimal at q = 1/2: no product basis helps.
 
 ## D4 Symmetrization: the top coefficient sees only the ω-profile
-F(P_x) is invariant under permuting coordinates, so F(P_x) = Σ_k (−1)^k A_k, A_k = #{S ∈ D: |S| = k} = π_k^*(x): M(x) = Σ_k (−1)^k π_k^*(x) = P_x(−1), P_x(z) = Σ_{m≤x} μ²(m) z^{ω(m)} (explore1's prime-factor gas). Level profile: for T random with Pr[p ∈ T] = α, the coefficient is a Selberg–Delange sum with mean sign z = 1 − 2α:
+F(P_x) is invariant under permuting coordinates, so F(P_x) = Σ_k (−1)^k A_k, A_k = #{S ∈ D: |S| = k} = π_k^*(x): M(x) = Σ_k (−1)^k π_k^*(x) = P_x(−1), P_x(z) = Σ_{m≤x} μ²(m) z^{ω(m)} (analysis's prime-factor gas). Level profile: for T random with Pr[p ∈ T] = α, the coefficient is a Selberg–Delange sum with mean sign z = 1 − 2α:
 
   F(T) ≈ G_T x (log x)^{−2α}/Γ(1 − 2α)   (main term; vanishes at α = 1/2 and α = 1).
 

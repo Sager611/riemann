@@ -1,6 +1,6 @@
 #!/bin/sh
 # smoke test of the patched bc.py at mu=5 (small N); log: smoke5.log
-cd /Users/adriansager/playground/riemann/.scratch/weilrec2
+cd ${RIEMANN_PATH_5D0BC0F699:-input-5d0bc0f699}
 PY=../weil/venv/bin/python
 nice -n 10 $PY bc.py grams 5 140 320 > grams_5.log 2>&1 || { echo "grams failed"; exit 1; }
 nice -n 10 $PY bc.py band 5 140 48 7/4 320 > band_5.log 2>&1 || { echo "band failed"; exit 1; }

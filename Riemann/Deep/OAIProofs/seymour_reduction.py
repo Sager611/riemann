@@ -1,4 +1,4 @@
-r"""Random tests of the two reduction lemmas of OpenAI's Seymour paper (Section 1),
+r"""Random tests of the two reduction lemmas of the cited source's Seymour paper (Section 1),
 on arbitrary oriented graphs (the lemmas' internal steps do not need a counterexample).
 
 Lemma 1.2 (subset deficit), per-step claims for any D, S, T subsetneq E and v in S

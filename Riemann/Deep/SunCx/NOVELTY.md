@@ -118,6 +118,6 @@ Every failing P is a permutation; all non-bijective P work. The best circular or
 
 ## Files
 - verify_sumset.py: (1) certificates and counts (25 s).
-- verify_a229827.py: (2) lemmas, q ≤ 8 full classification and witnesses (30 s, 85 MB).
-- classify_sumset.c, classify_a229827.c: exhaustive runs, with expected outputs in the headers (q = 9: 10.5 s, 50 MB).
+- verify_a229827.py: (2) lemmas, q ≤ 8 full classification and witnesses (30 s, ).
+- classify_sumset.c, classify_a229827.c: exhaustive runs, with expected outputs in the headers (q = 9: 10.5 s, ).
 - a229827_witnesses.txt: 335 circular orders.

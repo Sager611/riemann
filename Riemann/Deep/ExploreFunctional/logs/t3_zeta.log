@@ -1,7 +1,7 @@
-/Users/adriansager/playground/riemann/.scratch/explore39/xform.py:44: RuntimeWarning: divide by zero encountered in divide
+[local path]:44: RuntimeWarning: divide by zero encountered in divide
   z = np.asarray(z, float); return np.exp(s.sg*z/2)/(np.exp(z) - np.exp(-z))
 {"kind": "zeta", "sec": "even", "c": 1.8, "n": 20, "lam0_Q": 0.00939338, "lam0_Qflip": 0.00928118, "normF": 0.003483, "jev_min": -0.1582, "barta_Qflip": 0.00925437, "t": 2.7}
-/Users/adriansager/playground/riemann/.scratch/explore39/xform.py:44: RuntimeWarning: divide by zero encountered in divide
+[local path]:44: RuntimeWarning: divide by zero encountered in divide
   z = np.asarray(z, float); return np.exp(s.sg*z/2)/(np.exp(z) - np.exp(-z))
 {"kind": "zeta", "sec": "even", "c": 1.9, "n": 20, "lam0_Q": 0.00335637, "lam0_Qflip": 0.00149665, "normF": 0.02466, "jev_min": -0.45531, "barta_Qflip": 0.00144787, "t": 4.3}
 {"kind": "zeta", "sec": "even", "c": 2.0, "n": 20, "lam0_Q": 0.00132936, "lam0_Qflip": -0.00439461, "normF": 0.05694, "jev_min": -0.69659, "barta_Qflip": -0.00446774, "t": 5.9}
@@ -25,9 +25,9 @@
 {"kind": "zeta", "sec": "odd", "c": 10.0, "n": 28, "lam0_Q": 5.48982e-15, "lam0_Qflip": -3.9861, "normF": 4.15, "t": 17.4}
 {"kind": "zeta", "sec": "odd", "c": 20.0, "n": 28, "lam0_Q": 3.36619e-16, "lam0_Qflip": -6.69522, "normF": 6.812, "t": 17.9}
 {"kind": "zeta", "sec": "odd", "c": 47.0, "n": 28, "lam0_Q": -6.86762e-15, "lam0_Qflip": -11.5173, "normF": 11.61, "t": 18.6}
-memcap: peak 70 MB rc=0
+
        22.13 real        15.78 user        11.37 sys
-            97304576  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -43,4 +43,4 @@ memcap: peak 70 MB rc=0
                80988  involuntary context switches
             78281461  instructions retired
             63809194  cycles elapsed
-             2244944  peak memory footprint
+

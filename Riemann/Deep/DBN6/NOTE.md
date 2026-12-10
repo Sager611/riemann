@@ -1,8 +1,8 @@
 # Working notes: DBN6, Λ below 0.13963 under the 7/8 theorem (2026-10-21)
 
 ## Sources
-- arXiv e-prints read from the TeX: Hakimoglu-Brown 2610.12803v1 (sha256 141d758a…), Polymath 1904.12438v2, and Planat 2610.18214 (sha256 4599b663…, 48 MB with its ancillary files).
-- Raymond's deposit 23272725 was read from the copy already in .scratch/raymond (downloaded this morning; not touched).
+- arXiv e-prints read from the TeX: Hakimoglu-Brown 2610.12803v1 (sha256 141d758a…), Polymath 1904.12438v2, and Planat 2610.18214 (sha256 4599b663…,  with its ancillary files).
+- Raymond's deposit 23272725 was read from the copy already in [local file] (downloaded this morning; not touched).
 
 ## Hakimoglu-Brown's chain as a function of the wall X (evidence/hbmodel.py)
 - Rate: k_i = 4{λC/p − μG − 2λ/(B−q) − 2μ(B+q)/(B−q)²}, with p = 61/20 and B = p².
@@ -58,4 +58,4 @@
 - Estimated gain: 0.0013–0.0017 if G comes close to the ideal, and less once real certification losses are paid.
 
 ## Hygiene
-- No commits. Only Riemann/Deep/DBN6 and .scratch/dbn6 were edited, and .scratch/dbn6 has been deleted. No orphaned processes.
+- No commits. Only Riemann/Deep/DBN6 and [local file] were edited, and [local file] has been deleted. No orphaned processes.

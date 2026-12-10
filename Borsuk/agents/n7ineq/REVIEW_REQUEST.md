@@ -32,11 +32,11 @@ The four omitted masks `3,5,81,57` cover `127`, with private bits `2,4,64,8` res
 From repo root:
 
 ```sh
-export UV_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 MallocLargeCache=0
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export  PYTHONDONTWRITEBYTECODE=1
+export
 p=Borsuk/agents/n7M
-bash .scratch/memcap.sh 290 45 uv run --no-project --python 3.11 --with numpy python -O "$p/check_restricted.py" "$p/joint_free_skeleton_orbit.json" --faces 2345 --centres 23 --skeleton --orbit
-bash .scratch/memcap.sh 290 15 uv run --no-project --python 3.11 --with numpy python -O Borsuk/agents/n7ineq/check.py
+python 3.11 --with numpy python -O "$p/check_restricted.py" "$p/joint_free_skeleton_orbit.json" --faces 2345 --centres 23 --skeleton --orbit
+python 3.11 --with numpy python -O Borsuk/agents/n7ineq/check.py
 ```
 
 The first replay passed all pairs and 441 cuts; the second reported `31 > 30`. Appending `--opposite` to the second rejects with exit 1. Strict mypy and Ruff passed. No fit or enlarged search. (F) separates one assignment, not the 441-cut feasible set; full (M), the row-3 cap, and SNAP⁺ remain open. No finite-to-compact step or Lean settlement is claimed.

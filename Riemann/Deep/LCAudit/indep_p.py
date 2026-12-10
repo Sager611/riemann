@@ -15,7 +15,7 @@ def Ki(y):
     return (np.cosh(2*math.pi*np.outer(y, xg))*f0) @ wg
 def H(y, thb):
     y = np.atleast_1d(np.asarray(y, float)); res = np.empty_like(y)
-    for i in range(0, len(y), 2000):              # chunks: 2000 x 400 doubles = 6.4 MB (memory cap)
+    for i in range(0, len(y), 2000):              # chunks: 2000 x 400 doubles =  (memory cap)
         yc = y[i:i+2000]
         res[i:i+2000] = 1 - (1 - thb)**2*4*Ki(yc)**2/(1 + Ki(2*yc))
     return res

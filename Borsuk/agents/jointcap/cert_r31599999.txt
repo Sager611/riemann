@@ -13,4 +13,4 @@
   s in [0.03096, 0.03354]: psi >= 0.0704  (141 cells)
   s in [0.03354, 0.03612]: psi >= 0.0086  (61 cells)
 r = 31599999/100000000, |c| = 3/25, b = 5159999/100000000: cells verified 4189/4189; CERTIFIED charge >= 1.084057  (exact: lower endpoint > 1: True)
-memcap: peak 36 MB, rc 0, 17 s
+

@@ -2,7 +2,7 @@ AUDIT PASSED: Theorem A (a prime in (x, x + x^{0.856}] for every real x ≥ 1) h
 
 # Ingham4Audit — line-by-line referee report on Theorem A (ingham4audit, 20 Nov 2026)
 
-Agent ingham4audit (Orca, node N10). Read-only web (arXiv e-prints via curl -o: KLN 2101.12263, Cully-Hugill–Johnston 2111.10001; deleted afterwards); nobody contacted; no Lean, no commits. Audited: discoveries/primes-short-intervals.md (Theorem A), Riemann/Deep/Ingham4/ (DERIVATION §1 (I4′), §2, §3′, §5, §6; cert.py part main), against Ingham3Audit (whose checks of the common pipeline transfer: FULLPROOF §0) and R501. FULLPROOF.md has the chain with DERIVATION sections and KLN TeX lines.
+Agent ingham4audit. Read-only web (arXiv e-prints via curl -o: KLN 2101.12263, Cully-Hugill–Johnston 2111.10001; deleted afterwards); nobody contacted; no Lean, no commits. Audited: discoveries/primes-short-intervals.md (Theorem A), Riemann/Deep/Ingham4/ (DERIVATION §1 (I4′), §2, §3′, §5, §6; cert.py part main), against Ingham3Audit (whose checks of the common pipeline transfer: FULLPROOF §0) and R501. FULLPROOF.md has the chain with DERIVATION sections and KLN TeX lines.
 
 ## Findings
 - F1 (KLN, harmless, unstated). KLN's argument bound (TeX l. 1439–1448) turns "(…)log X + (…)log T + b₉" into "log T·[(…) + b₉/log H₀]" using H₀ ≤ T; this needs b₉ ≥ 0, which KLN do not state. True: b₉ = 48.17 at both heights (kln_indep.py).
@@ -19,7 +19,7 @@ Agent ingham4audit (Orca, node N10). Read-only web (arXiv e-prints via curl -o: 
 | (3) §2 for real x | HOLDS | re-derived (FULLPROOF §4); R501: PP ratio ≤ 0.2053 |
 | (4) §5 cells, tail | HOLDS | (i)–(iv) and every tail step re-derived; 4932 contiguous cells, 42.0 → 300.0 exact; R_an(300) = 0.014177 independently (cert 0.014196); all monotonicity conditions true; R_an non-increasing to L = 10^4 (tail_small.py) |
 | (5) small x | HOLDS | 1476^{1000} ≤ 9999991^{856}; 2e^{42} = 3.48·10^{18} < 4·10^{18} (Bertrand); log 4/log 7 = 0.712414; R501 sieve |
-| (6) certificate, worst cell | HOLDS | cert.py part main on a byte-identical copy: results identical (111 s, memcap 89 MB, max RSS 109 MB); worst cell [191.82, 191.84] by direct σ-integration of KLN's F(σ) with the true envelope, best row at every σ, 256 bits: 0.950941 ≤ 0.971108 (worstcell.py) |
+| (6) certificate, worst cell | HOLDS | cert.py part main on a byte-identical copy: results identical (111 s, resource wrapper , max RSS ); worst cell [191.82, 191.84] by direct σ-integration of KLN's F(σ) with the true envelope, best row at every σ, 256 bits: 0.950941 ≤ 0.971108 (worstcell.py) |
 
 ## What survives if an input fails (from DERIVATION §8; not rerun here)
 - KLN's proof not accepted at H₀ = 3·10^{12} (only Lemma 4.14 as printed): pipeline A0 (triangle, KLN at 3.0610046·10^{10}) certifies x^{0.857} for every real x ≥ 1.
@@ -33,16 +33,16 @@ Agent ingham4audit (Orca, node N10). Read-only web (arXiv e-prints via curl -o: 
 - θ₁₄₁ = 0.8733458561… in place of B only trims the σ-integral by 3.6·10^{−5} at the top (estimated < 0.01 of Z near log x = 190.6, from the band breakdown of DERIVATION §9): θ = 0.855's peak 1.152 stays > 1.14, so the certified exponent stays 0.856.
 
 ## Recomputations (logs/)
-- cert.py part main on a byte-identical copy (sha1 1a25901e…): main, main_minus, main_minus_fine == Riemann/Deep/Ingham4/logs/cert_result.json; 111 s, memcap 89 MB, max RSS 109 MB (rerun_main.log, rerun_part_main.json, rerun_main_footprint.txt).
-- kln_indep.py: KLN Lemma 4.14 from the TeX at 256 bits, I(A,n) by quadrature; Table 1 (KLN's H₀) within 4.4·10^{−4}; at 3·10^{12}: 19 admissible rows, row 0.60 fails U > 1 (0.976213); cert.py equal to 1.1·10^{−37}; 68 s, memcap 18 MB, max RSS 44 MB (kln_indep.log).
-- kernel_check.py: envelope, monotonicity, C₂/λ², 10 moment entries + 10 mom() calls at 256 bits; 23 s, memcap 52 MB, max RSS 98 MB (kernel_check.log).
-- worstcell.py (+ kln_core.py): the worst cell by direct σ-integration at 256 bits: 0.950940998468 (λ-tails two ways, identical to 12 digits; 480 s and 166 s; memcap ≤ 23 MB) (worstcell_test.log, worstcell.log); with 6 instead of 3 σ-nodes per cell: 0.950941031702 (Δ = 3.5·10^{−8}; 261 s; worstcell_ns2.log).
-- tail_small.py: A_max, B_max, M*, M₁ independently; R_an(300) = 0.014177 (cert 0.014196); monotonicity conditions; R_an(L) for L up to 10^4; small-x integers; 116 s, memcap 19 MB (tail_small.log).
+- cert.py part main on a byte-identical copy (sha1 1a25901e…): main, main_minus, main_minus_fine == Riemann/Deep/Ingham4/logs/cert_result.json; 111 s, resource wrapper , max RSS  (rerun_main.log, rerun_part_main.json, rerun_main_footprint.txt).
+- kln_indep.py: KLN Lemma 4.14 from the TeX at 256 bits, I(A,n) by quadrature; Table 1 (KLN's H₀) within 4.4·10^{−4}; at 3·10^{12}: 19 admissible rows, row 0.60 fails U > 1 (0.976213); cert.py equal to 1.1·10^{−37}; 68 s, resource wrapper , max RSS  (kln_indep.log).
+- kernel_check.py: envelope, monotonicity, C₂/λ², 10 moment entries + 10 mom() calls at 256 bits; 23 s, resource wrapper , max RSS  (kernel_check.log).
+- worstcell.py (+ kln_core.py): the worst cell by direct σ-integration at 256 bits: 0.950940998468 (λ-tails two ways, identical to 12 digits; 480 s and 166 s; resource wrapper ≤ [measurement omitted]) (worstcell_test.log, worstcell.log); with 6 instead of 3 σ-nodes per cell: 0.950941031702 (Δ = 3.5·10^{−8}; 261 s; worstcell_ns2.log).
+- tail_small.py: A_max, B_max, M*, M₁ independently; R_an(300) = 0.014177 (cert 0.014196); monotonicity conditions; R_an(L) for L up to 10^4; small-x integers; 116 s, resource wrapper  (tail_small.log).
 
 ## Reviewer
-- One reviewer subagent on the most delicate step (KLN's proof at H₀ = 3·10^{12}: the H₀ inventory, the formulas of C₁, C₂, M, b₁₂ and every monotonicity step pasted inline): CORRECT ("U(T)^{e(T)} ≤ U(H₀)^{e(T)} ≤ U(H₀)^{e(H₀)} … does not require U(T) > 1"; "drop the σ₀ = 0.60 row"; "the rectangle, Jensen and Gabriel steps introduce no additional height restriction").
+- One reviewer review on the most delicate step (KLN's proof at H₀ = 3·10^{12}: the H₀ inventory, the formulas of C₁, C₂, M, b₁₂ and every monotonicity step pasted inline): CORRECT ("U(T)^{e(T)} ≤ U(H₀)^{e(T)} ≤ U(H₀)^{e(H₀)} … does not require U(T) > 1"; "drop the σ₀ = 0.60 row"; "the rectangle, Jensen and Gabriel steps introduce no additional height restriction").
 
 ## Files
-REPORT.md, FULLPROOF.md; kln_indep.py, kln_core.py, kernel_check.py, worstcell.py, tail_small.py (kln_indep.py and kernel_check.py import Riemann/Deep/Ingham4/cert.py read-only with sys.dont_write_bytecode = True; the runs logged here used a byte-identical copy). Run each as: bash .scratch/memcap.sh 290 900 uv run --no-project --with python-flint --with mpmath --with sympy python3 Riemann/Deep/Ingham4Audit/<script> (worstcell.py takes NG NS, e.g. 3 1); logs/ (rerun_main.log, rerun_part_main.json, rerun_main_footprint.txt, kln_indep.log, kernel_check.log, worstcell_test.log, worstcell.log, worstcell_ns2.log, tail_small.log, *_footprint.txt).
+REPORT.md, FULLPROOF.md; kln_indep.py, kln_core.py, kernel_check.py, worstcell.py, tail_small.py (kln_indep.py and kernel_check.py import Riemann/Deep/Ingham4/cert.py read-only with sys.dont_write_bytecode = True; the runs logged here used a byte-identical copy). Run each as: python-flint --with mpmath --with sympy python3 Riemann/Deep/Ingham4Audit/<script> (worstcell.py takes NG NS, e.g. 3 1); logs/ (rerun_main.log, rerun_part_main.json, rerun_main_footprint.txt, kln_indep.log, kernel_check.log, worstcell_test.log, worstcell.log, worstcell_ns2.log, tail_small.log, *_footprint.txt).
 
 RH relevance: N10

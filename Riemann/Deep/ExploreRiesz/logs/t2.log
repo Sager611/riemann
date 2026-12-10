@@ -37,4 +37,4 @@ Avdonin block means: N | zeta: max|mean-c|, frac<1/4 | CUE (one CUE(12288)) | Po
  128 zeta 0.009 1.000 sd 0.0036 | CUE 0.736 0.594 sd 0.3019 | Poisson 108.45 0.010 sd 59.580
  256 zeta 0.004 1.000 sd 0.0018 | CUE 0.529 0.667 sd 0.2474 | Poisson 106.76 0.000 sd 59.413
  512 zeta 0.002 1.000 sd 0.0009 | CUE 0.264 0.917 sd 0.1480 | Poisson 100.26 0.000 sd 59.041
-memcap: peak 139 MB rc=0
+

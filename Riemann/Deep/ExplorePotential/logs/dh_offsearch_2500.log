@@ -1,13 +1,13 @@
 gaps 2405 seeded 217 total deficit 217.44
-/Users/adriansager/playground/riemann/.scratch/explore35/dh_ft.py:22: RuntimeWarning: invalid value encountered in power
+[local path]:22: RuntimeWarning: invalid value encountered in power
   return 5.0**(-s)*sum(A[r]*hurwitz(s, r/5.0, M) for r in A)
-/Users/adriansager/playground/riemann/.scratch/explore35/dh_ft.py:15: RuntimeWarning: invalid value encountered in power
+[local path]:15: RuntimeWarning: invalid value encountered in power
   out += N**(1 - s)/(s - 1) + 0.5*N**(-s)
-/Users/adriansager/playground/riemann/.scratch/explore35/dh_ft.py:15: RuntimeWarning: invalid value encountered in divide
+[local path]:15: RuntimeWarning: invalid value encountered in divide
   out += N**(1 - s)/(s - 1) + 0.5*N**(-s)
-/Users/adriansager/playground/riemann/.scratch/explore35/dh_ft.py:16: RuntimeWarning: invalid value encountered in power
+[local path]:16: RuntimeWarning: invalid value encountered in power
   fac = s.copy(); term = N**(-s - 1)
-/Users/adriansager/playground/riemann/.scratch/explore35/dh_offsearch.py:20: RuntimeWarning: invalid value encountered in divide
+[local path]:20: RuntimeWarning: invalid value encountered in divide
   step = fs/dd; step = np.where(np.abs(step) > 0.3, 0.3*step/np.abs(step), step)
 newton done 148.2 converged off-line candidates 1962 unique 109
 distinct off-line right members 109 -> zeros off the line 218 vs deficit 217.4 366.1
@@ -58,7 +58,7 @@ x = 3: off-line phase gamma log x mod 2pi, 8 bins from 0: [42, 11, 0, 5, 3, 0, 7
 x = 4: off-line phase gamma log x mod 2pi, 8 bins from 0: [24, 17, 8, 1, 1, 10, 20, 28]  on-line: [319, 338, 319, 233, 237, 311, 325, 324]
 done 366.2
       367.04 real       343.76 user         4.98 sys
-            57475072  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -74,4 +74,4 @@ done 366.2
               315217  involuntary context switches
            566620201  instructions retired
            298340681  cycles elapsed
-            19743224  peak memory footprint
+

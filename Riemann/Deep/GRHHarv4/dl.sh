@@ -1,6 +1,6 @@
 #!/bin/bash
 # download + extract arXiv e-prints for grhharv4; writes <id>/ and <id>.hits
-cd /Users/adriansager/playground/riemann/.scratch/grhharv4
+cd ${RIEMANN_PATH_C13414CCD9:-input-c13414ccd9}
 for i in $(cat ids.txt); do
   [ -d "$i" ] && continue
   curl -s -L -A 'grhharv4-research' -o "$i.tgz" "https://arxiv.org/e-print/$i"

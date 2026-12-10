@@ -1,4 +1,5 @@
 
+import os as _paths_os
 import re
 out=[]
 for f in ["LemmaZ2","LemmaZW","WiredB"]:
@@ -24,10 +25,10 @@ for f in ["LemmaZ2","LemmaZW","WiredB"]:
             txt="\n".join(blk); txt=re.sub(r"\s*:= by\s*$","",txt)
             out.append(txt); i=j+1; continue
         i+=1
-open(".scratch/dpcblean/statements_new.txt","w").write("\n".join(out)+"\n")
+open((_paths_os.environ.get('RIEMANN_PATH_29CD027C44', 'input-29cd027c44.txt')),"w").write("\n".join(out)+"\n")
 p=open("Riemann/Deep/DPCBeyond/PROOF.md").read()
 a=p.index("## Lemma Z"); b=p.index("## Step 6e′")
 c=p.index("(a) Lemma Z with"); e=p.index("(b) y-integral")
-open(".scratch/dpcblean/proof_parts.txt","w").write(p[a:b]+"\n...\n"+p[c:e])
+open((_paths_os.environ.get('RIEMANN_PATH_0B4634C796', 'input-0b4634c796.txt')),"w").write(p[a:b]+"\n...\n"+p[c:e])
 print(len("\n".join(out)), len(p[a:b])+len(p[c:e]))
 

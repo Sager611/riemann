@@ -1,3 +1,5 @@
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, time, numpy as np, cProfile, pstats
 sys.path.insert(0, 'Borsuk/agents/dr5')
 from slicetree import *
@@ -20,6 +22,6 @@ def run():
     for t in range(3):
         u = rng.normal(size=4); xx = np.linalg.solve(L.T, u / np.linalg.norm(u))
         t1 = time.time(); v, z, Ys = kelley(F, Q, xx, xx, Ys[-8:]); print('dir', t, 'V', round(v, 5), 'nY', len(Ys), 'npsd', len(Q.psd), 't', round(time.time() - t1, 1))
-cProfile.run('run()', '/tmp/dr5_prof')
-p = pstats.Stats('/tmp/dr5_prof'); p.sort_stats('cumtime').print_stats(12)
+cProfile.run('run()', (_paths_os.path.join(_paths_tmp(), 'dr5_prof')))
+p = pstats.Stats((_paths_os.path.join(_paths_tmp(), 'dr5_prof'))); p.sort_stats('cumtime').print_stats(12)
 

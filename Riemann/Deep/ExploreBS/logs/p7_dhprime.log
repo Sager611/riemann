@@ -20,4 +20,4 @@ DH' zero (55.24777988 + 88.65572872j): beta'-1/2 = 54.7478, Poisson term at t = 
 DH' zero (57.24819765 + 88.68741804j): beta'-1/2 = 56.7482, Poisson term at t = 85.70: 0.017573
 DH' zero (55.97562622 + 88.70818943j): beta'-1/2 = 55.4756, Poisson term at t = 85.70: 0.0179731
 DH zero near 0.8085+85.6993i: (0.808517182457 + 85.6993484854j)  its reflection 1 - conj: (0.191482817543 + 85.6993484854j)
-memcap: peak 15 MB rc=0
+

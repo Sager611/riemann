@@ -7,4 +7,4 @@ c_w^3 L_w^2 >= kappa failures: [2601, 2676, 2726, 2776, 2901, 2951, 2976, 3101, 
 c_w <= 0.474 for w > 100: True; c_10000 = 0.397605
 RSS-limited chunk done
 done 188 s
-memcap: peak 20 MB rc=0
+

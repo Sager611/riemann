@@ -1,4 +1,4 @@
-# myceil.py kap(R=9.867773), xi = 25/256: K, kappa, lambda   (each under memcap 290 600; peaks 0-19 MB)
+# myceil.py kap(R=9.867773), xi = 25/256: K, kappa, lambda   (each under resource wrapper 290 600; peaks 0-)
 8 0.0635673028276 0.777742879
 12 0.06953162147029 0.770937068
 18 0.07004449905582 0.770592804

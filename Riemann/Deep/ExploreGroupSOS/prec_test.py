@@ -1,9 +1,10 @@
 # prec_test.py: Ozawa-style "numerical SOS + exact residual absorption" on the even Galerkin matrix Q_N of the Weil window form.
 # For working precision b: round Q to b bits, Cholesky of (Q_b - tau I) in b-bit arithmetic, exact residual E = Q - tau I - L L^T,
 # success iff ||E||_F < tau (then Q >= tau - ||E|| > 0 on the Galerkin space). tau = lambda_min/2.
+from pathlib import Path as _paths_Path
 import sys, mpmath as mp, time
 from flint import arb, ctx
-sys.path.insert(0, '/Users/adriansager/playground/riemann/Riemann/Deep/ChekAudit/evidence')
+sys.path.insert(0, (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ChekAudit/evidence'))
 import galerkin_fast as gf
 def run(c, N, hp_bits):
     ctx.prec = hp_bits; mp.mp.prec = hp_bits

@@ -1,6 +1,6 @@
-# Review brief 1 (agent geo5): two certified claims about rule SEP-1c (Open5, Borsuk n = 4)
+# Review brief 1 (agent a research track): two certified claims about rule SEP-1c (a research track, Borsuk n = 4)
 
-Repository root: /Users/adriansager/playground/riemann. Files under Borsuk/agents/geo5/. Python 3 standard library only for the verifiers.
+Repository root: [local path] Files under Borsuk/agents/geo5/. Python 3 standard library only for the verifiers.
 
 ## Definitions (from Borsuk/agents/t4dep/o5/SEP.md)
 - Admissible five-contact set K in R^d: finite, diam K <= 1, smallest enclosing ball B(0, sqrt r), exactly five points of K on its sphere

@@ -1,1 +1,0 @@
-sleep 60; cd Borsuk/agents/graph && /usr/bin/time -v $PY code/sos_dual_scs.py circ:19:1,2,3,5,7 5 1e-4 aws/cert/g19_scs.npz 1e-7 2>&1 | grep -E "status|built|saved|nvar|Maximum resident|Elapsed"

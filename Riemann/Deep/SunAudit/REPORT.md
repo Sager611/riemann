@@ -1,8 +1,8 @@
-COUNTEREXAMPLES: 1811.10503 Conj 4.9 (Q and F_5: n=2, A={0,1,2}; F_11: n=3,4, A={0,1,2,5}; F_13: n=4, A={0,1,3,4}); 1208.2683 Conj 2.1 (n=9, 0<alpha<0.0023); 1208.2683 Conj 3.1 ((A,B)=(3,-26), n=5); 1211.1588 Conj 4.30(iii) (m=1, n=2); 1809.07766 Conj 6.8 (6.15) (n=7); 1402.6641 Conj 2.25 (n=5, true count of prime ideals); misprint-level: 2405.03626 Conj 3.9 (p=7), 1405.0290 Conj 4.4(ii) (n=8), 1211.1588 Conj 2.6 (4006). Scout leads 1809.07766 Conj 6.1, 6.6(ii), 1402.6641 Conj 3.5(i): MISREAD.
+COUNTEREXAMPLES: 1811.10503 Conj 4.9 (Q and F_5: n=2, A={0,1,2}; F_11: n=3,4, A={0,1,2,5}; F_13: n=4, A={0,1,3,4}); 1208.2683 Conj 2.1 (n=9, 0<alpha<0.0023); 1208.2683 Conj 3.1 ((A,B)=(3,-26), n=5); 1211.1588 Conj 4.30(iii) (m=1, n=2); 1809.07766 Conj 6.8 (6.15) (n=7); 1402.6641 Conj 2.25 (n=5, true count of prime ideals); misprint-level: 2405.03626 Conj 3.9 (p=7), 1405.0290 Conj 4.4(ii) (n=8), 1211.1588 Conj 2.6 (4006). review leads 1809.07766 Conj 6.1, 6.6(ii), 1402.6641 Conj 3.5(i): MISREAD.
 
 # Sun conjecture audit (sunaudit)
 
-All statements read from the latest arXiv TeX (`e-print`, final versions: 1811.10503v6, 1208.2683v9, 1211.1588v29, 1809.07766v10, 1402.6641v12, 2405.03626v8, 1405.0290v5, 1601.04988v3, 2606.18234v5). Every row below is re-checked by `verify.py` (stdlib only, 0.2 s, 17 MB: ALL PASS).
+All statements read from the latest arXiv TeX (`e-print`, final versions: 1811.10503v6, 1208.2683v9, 1211.1588v29, 1809.07766v10, 1402.6641v12, 2405.03626v8, 1405.0290v5, 1601.04988v3, 2606.18234v5). Every row below is re-checked by `verify.py` (stdlib only, 0.2 s, : ALL PASS).
 
 | paper | conjecture | instance | proof / certificate | novelty |
 |---|---|---|---|---|
@@ -15,9 +15,9 @@ All statements read from the latest arXiv TeX (`e-print`, final versions: 1811.1
 | 2405.03626v8 | 3.9 (p = 3 mod 4): det[x+((j+k)/p)+((j-k)/p)+(j/p)y+(k/p)z+(jk/p)w]_{0..(p-3)/2} = (-1)^{(h(-p)+1)/2} p^{(p-7)/4}(p-2m_p w)x | p=7: det = -7x - 8z + 4xw - 4yz (at (0,0,1,0): -8, formula 0) | exact det. Without the (k/p)z term the formula holds for all p = 3 mod 4, p<110, with Sun's m_7..m_59 = 2,1,-3,-1,3,1,0,8 | misprint; insignificant |
 | 1405.0290 (Nanjing Univ. J.) | 4.4(ii): n>7 = k+m with p = phi(k)+phi(m/2)-1 prime, 2 a primitive root mod p | n=8: m even gives p=2,2,2 | exhaustive | misprint: OEIS A235987 (Sun) states phi(n-k)/2; that version fails only n<=5 (n<=3000). Known |
 | 1211.1588 | 2.6: 2C ⊇ {4006,4007,...}, C={x>0: 2x-3, 2x+3 prime} | 4006 ∉ C+C (4006=2*2003, 4009=19*211) | exhaustive; only miss in [4000,20000] | off by one: Sun's OEIS A187759 comment lists 4006 as exception. Known |
-| 1809.07766 | 6.1 (scout lead "fails p=5,11,13") | holds: p=5: s=0,t=1,rhs=1; p=13: 3+9 vs 2; p=11 is not 1 mod 4 | holds for all p = 1 mod 4, p<3000 | MISREAD |
-| 1809.07766 | 6.6(ii) (6.12) (scout lead "fails p=17,41,73") | holds: p=17: 5 inversions vs 3 | holds for all odd p<3000 | MISREAD |
-| 1402.6641 | 3.5(i) (scout lead "fails n=6") | 6 = 2+4: p_2,p_4,p_5 = 3,7,11 | every s in 5..20000 represented, 3,4 not | MISREAD |
+| 1809.07766 | 6.1 | holds: p=5: s=0,t=1,rhs=1; p=13: 3+9 vs 2; p=11 is not 1 mod 4 | holds for all p = 1 mod 4, p<3000 | MISREAD |
+| 1809.07766 | 6.6(ii) (6.12) | holds: p=17: 5 inversions vs 3 | holds for all odd p<3000 | MISREAD |
+| 1402.6641 | 3.5(i) | 6 = 2+4: p_2,p_4,p_5 = 3,7,11 | every s in 5..20000 represented, 3,4 not | MISREAD |
 
 ## Checked, no failure (literal statements, smallest allowed cases)
 - 1811.10503: 4.1 (all n-subsets of Z/5..Z/13, Z/25, Z/5^2, Z/35, Z/5^3, Z/11:Z/5, Z/31:Z/5, Heis(F_5); Z/49, Z/7^2 n<=4 all, n=5 sampled), 4.2 (n<=21), 4.3-4.5 (n<=300; 4.4(ii) fails exactly at n=7 as stated), 4.6 (n<=10), 4.7 (n<=10), 4.8 (n<=14), 4.10 (all subsets of Z/4..Z/12; Z/3^2, Z/3xZ/9, Z/5^2, Z/3^3 sizes 4..8 and full; the excluded Z/2^2xZ/2, Z/2xZ/4, Z/2xZ/6, Z/4^2 do fail).

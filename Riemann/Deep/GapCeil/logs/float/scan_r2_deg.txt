@@ -5,9 +5,9 @@ r=2 theta=0.2499 deg 16: kappa_max = 3.280311 [60s]
 r=2 theta=0.2499 deg 20: kappa_max = 3.286566 [73s]
 r=2 theta=0.2499 deg 24: kappa_max = 3.290507 [87s]
 r=2 theta=0.2499 deg 28: kappa_max = 3.293148 [100s]
-peak 132 MB
+peak [measurement omitted]
       101.47 real        93.75 user         1.20 sys
-           139083776  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -23,4 +23,4 @@ peak 132 MB
                88511  involuntary context switches
            428609698  instructions retired
            168945201  cycles elapsed
-            24822264  peak memory footprint
+

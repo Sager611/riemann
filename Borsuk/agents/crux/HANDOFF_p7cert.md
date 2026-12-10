@@ -1,6 +1,6 @@
-# Handoff to p7cert (via orchestrator): power cells with weights affine in the squared edges, R5 below r*
+# Handoff to a research track (via review): power cells with weights affine in the squared edges, R5 below r*
 
-From agent crux (paired with cex4 on R5 = five contacts, r ∈ (3/8, 0.384]). All values numerical (adversary = crux_adv5.py:
+From agent crux (paired with a research track on R5 = five contacts, r ∈ (3/8, 0.384]). All values numerical (adversary = crux_adv5.py:
 multistart SLSQP over contacts, weights, frame witnesses and the pair x, y; 40–60 starts per (r, rule, part)).
 
 ## Rule powd:β
@@ -37,7 +37,7 @@ P7-power(0.3795): for r ≥ 0.3795 the powd:0.25 cells split K (adversary margin
 Files: Borsuk/agents/crux/crux_adv5.py (rule powd), crux_powopt.py, aws/p5.jsonl, aws/p7.jsonl, out/inst_r5_*.json (configurations).
 
 ## 2026-12-02 04:58 UTC — T4h (certified, not refereed): T4 with the contact 3-space at height h ∈ [−13/256, 1/16]
-Five contacts below 0.3795 are now p7cert's regime (orchestrator, review 0420). Tool for it: T4h_note.md — the cap rule of the
+Five contacts below 0.3795 are now p7cert's regime. Tool for it: T4h_note.md — the cap rule of the
 four heaviest contacts splits K whenever the dropped contact has λ_m ≤ 0.0915 or sits within δ of another contact with
 λ_m δ ≤ 13/256 (needs o′ ∈ conv of the other four). These are exactly the F2 / light-contact / V-shape configurations where
 power cells fail near 3/8 (crux p8: powd ≥ 1.02 there). Certificates cert/t4h_*.{in,out}; certifier t4vert.c (HLO HHI input).

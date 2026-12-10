@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 # Sun's conjectures on `ⁿ√·` of prime and Lucas sequences: 1211.1588 Conj. 4.30(iii); 1208.2683 Conj. 3.1
 
 The sources are about `ℝ` and `ⁿ√x = x ^ (1/n)`. `Mathlib.Analysis.SpecialFunctions.Pow.Real` does not
-load under the 290 MB cap (killed at 318 MB), so the root is a parameter: any `rt : ℕ → K → K` on a
+load under the  cap (killed at [measurement omitted]), so the root is a parameter: any `rt : ℕ → K → K` on a
 linearly ordered field `K` with `rt n x > 0` and `(rt n x) ^ n = x` for `n ≥ 1`, `x > 0` (`IsRootFn`).
 Positive `n`-th roots are unique in an ordered field, so for `K = ℝ` every such `rt` agrees with
 `x ↦ x ^ (1/n : ℝ)` on `x > 0`, and the refutations below hold for the real conjectures.

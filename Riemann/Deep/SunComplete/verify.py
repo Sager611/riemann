@@ -13,6 +13,8 @@
   5. (optional, --cross) recompiles crossA.c / crossB.c and compares with crossA.out / crossB.out.
 All inequalities use fractions.Fraction; sqrt(q) is replaced by a rational upper bound.
 """
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, gzip, math, random, itertools, time, os, subprocess
 from fractions import Fraction as Fr
 from math import gcd, isqrt
@@ -393,8 +395,8 @@ def check_cross(full=False):
         " crossA.out: 74 non-prime q, all cycles ok" % (tot, QCUT))
     if full:
         for src in ['crossA', 'crossB']:
-            subprocess.run(['cc', '-O2', '-o', '/tmp/' + src, os.path.join(HERE, src + '.c')], check=True)
-            out = subprocess.run(['/tmp/' + src, str(QCUT)], capture_output=True, text=True, timeout=600).stdout
+            subprocess.run(['cc', '-O2', '-o', (_paths_os.path.join(_paths_tmp(), '')) + src, os.path.join(HERE, src + '.c')], check=True)
+            out = subprocess.run([(_paths_os.path.join(_paths_tmp(), '')) + src, str(QCUT)], capture_output=True, text=True, timeout=600).stdout
             assert out == open(os.path.join(HERE, src + '.out')).read(), src
         say("[5'] --cross: crossA/crossB recompiled and rerun; outputs identical")
 

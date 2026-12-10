@@ -1,4 +1,4 @@
-# explore24 derivations (non-Hermitian physics → RH tree)
+# analysis derivations (non-Hermitian physics → RH tree)
 
 Notation: H_t(z) = ∫_0^∞ e^{tu²}Φ(u) cos(zu) du, H_0(z) = ξ(1/2 + iz/2)/8, ∂_t H = −∂_z² H, zeros of H_0 at z = 2γ.
 
@@ -14,7 +14,7 @@ Csordas–Smith–Varga (Constr. Approx. 10 (1994)): λ = ((1 − 5Δ²g/4)^{4/5
 
 ## D2. Re-entry EP of an off-line pair (forward flow)
 For z = x + iy with partner z̄: ẏ = −1/y − 2yS′, S′ = Σ_k |z − z_k|^{−2}, so d(y²)/dt = −2 − 4S′y² and
-t_e = (1/4S) log(1 + 2Sy₀²) ≤ y₀²/2 (de Bruijn). This is Planat 2609.37164's inequality and explore15's screening factor 2Sδ²/log(1 + 2Sδ²).
+t_e = (1/4S) log(1 + 2Sy₀²) ≤ y₀²/2 (de Bruijn). This is Planat 2609.37164's inequality and analysis's screening factor 2Sδ²/log(1 + 2Sδ²).
 An off-line pair at t = 0 is a broken-PT state whose EP lies at t_e > 0, hence Λ ≥ t_e. Nothing forces t_e ≤ 0.
 
 ## D3. Krein / Pontryagin index of Weil's form

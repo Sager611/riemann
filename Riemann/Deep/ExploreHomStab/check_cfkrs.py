@@ -1,4 +1,4 @@
-# explore9: independent check of cfkrs.py -- evaluate the CFKRS recipe sum directly at small shifts
+# analysis: independent check of cfkrs.py -- evaluate the CFKRS recipe sum directly at small shifts
 #   sum_eps prod_{eps_j=-1} X(1/2+a_j) R(eps a),  R = A * prod_{i<=j} zeta(1+b_i+b_j),  X(1/2+a) = e^{-aL} g(a)
 # with the same truncated Euler product as cfkrs.py (primes <= P0 exactly, p^{-2} tail by prime sums).
 # Usage: python3 check_cfkrs.py k L delta [P0]

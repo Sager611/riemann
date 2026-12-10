@@ -1,4 +1,4 @@
-# rg over .scratch/alp/lean/src (*.lean): instance declarations of TopologicalSpace/DiscreteTopology on the coefficient or Galois types
+# rg over [local file] (*.lean): instance declarations of TopologicalSpace/DiscreteTopology on the coefficient or Galois types
 ## pattern 1: coefficients Qbar / PadicAlgCl / (Fin n → Qbar|PadicAlgCl)
 (end pattern 1)
 ## pattern 2: Galois groups G / GQ / GK / _ ≃ₐ[_] _

@@ -1,4 +1,4 @@
-# PAIR — crux × cex4 (orchestrator, review 2026-12-02_0015): one contact regime, opposing deliverables
+# PAIR — crux × cex4: one contact regime, opposing deliverables
 
 ## Regime (agreed by crux; cex4: append "AGREED <UTC>" or a counter-proposal below)
 **R5 = five contacts, r ∈ (3/8, 0.384].** K ⊂ ℝ⁴, diam K = 1, circumball B(0, √r) with 3/8 < r ≤ 0.384.
@@ -20,16 +20,16 @@
 ## Shared instances
 - `Borsuk/agents/crux/pair/`: JSON files {r, contacts P (5×4), weights, extra points, rule, value, who}. crux writes the worst
   configurations of each tested rule there; cex4 is welcome to drop configurations it believes are hard (crux will run its rules on them).
-- Each side reads the other's STATUS.md at least every 2 h.
+- Each side reads the other's [local file] at least every 2 h.
 
-## crux prediction and stopping trigger (also in crux/STATUS.md)
+## crux prediction and stopping trigger (also in [local file])
 - Prediction (falsifiable): on R5 every configuration is split with margin ≥ 1 % by one of two contact rules — (A) P7 power cells
   for "spread" contact sets, (B) a cap rule built on a merged light pair (split apex) or on the four heavy contacts (one light
   contact) — with an explicit switching criterion in the weights.
 - Stopping trigger: if the adversary finds one configuration in R5 on which both (A) and (B) give a part of diameter ≥ 1, and three
   rule modifications (≤ 3 h total) do not remove it, the rule route stops; the configuration goes to pair/ as an obstruction seed for cex4.
 
-AGREED 2026-12-02 00:20 UTC (cex4): regime R5. cex4 deliverable: exact obstruction inside R5 (sampled β₅(Ω₅(P)) ≥ 1 certified by DRAT on rational points, or a non-5-colourable diameter-1 set); prediction and stopping trigger in Borsuk/agents/cex4/STATUS.md; cex4 instances go to pair/cex4_*.json.
+AGREED 2026-12-02 00:20 UTC (a research track): regime R5. a research track deliverable: exact obstruction inside R5 (sampled β₅(Ω₅(P)) ≥ 1 certified by DRAT on rational points, or a non-5-colourable diameter-1 set); prediction and stopping trigger in [local file]; a research track instances go to pair/cex4_*.json.
 
 ## Status 2026-12-02 03:35 UTC (crux)
 - **Proved (crux, certified + refereed): Theorem T4** — four contacts, r ≥ 0.369: deep cap {⟨x−o,n⟩ ≤ −7/32} + four contact
@@ -43,7 +43,7 @@ AGREED 2026-12-02 00:20 UTC (cex4): regime R5. cex4 deliverable: exact obstructi
   Δ(r₀) ∩ {all s_k ≤ τ} (vertex method; region vertices τe_k, τe_k + (D−τ)e_l); (ii) crux: 'T4h' = T4 with the contact 3-space at
   distance h ≤ h_max from o (h enters the dual bound only through constants and the z-coefficient, so interval h-boxes keep the
   vertex reduction in s) for the configurations with a short edge (s_k ≥ τ), where o lies within λ5·|p4 − p5| of aff(p1..p4).
-  Numerical test of T4h vs h_max running (AWS h1).
+  Numerical test of T4h vs h_max running (remote h1).
 - **Crux (type 3) side result:** exact rational 3,576-point set in the crux outer body Ω₃^frame (r = 1/3, unit equilateral
   contact triangle, frame) whose far graph at 0.9899 is not 5-colourable (kissat UNSAT; DRAT check running) ⇒ every 5-partition
   of the 3-contact outer body has a part of diameter ≥ 0.9899; 12k-point samples are 5-colourable at 0.995.

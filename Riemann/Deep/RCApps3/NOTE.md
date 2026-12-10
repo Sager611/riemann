@@ -1,6 +1,6 @@
 # RCApps3: a family large sieve for ring class characters, and the almost-all exponent (3+√69)/10
 
-Date 2026-10-21. Brief: `.scratch/orca/rcapps3-brief.md`. Files in `.scratch/rcapps3/`: `dualcheck.py`, `dualcheck2.py`,
+Date 2026-10-21. Brief: `[local file]`. Files in `[local file]`: `dualcheck.py`, `dualcheck2.py`,
 `dualcheck3.py` → `dualcheck*.out` (the dual identities of §1, exact on all 28 test pairs), `localcheck.py` (Lemma 7),
 `poissoncheck.py` (Lemma 6 against brute force), `famls.c` + `mkb.py` → `numerics1.md`, `numerics2.txt` (the family sum 𝒬(b)
 computed by brute force over all orders, §7), `thresh.py` (thresholds), `notes0.md`–`notes2.md` (working notes), `ax*.xml`,
@@ -442,7 +442,7 @@ Since max h(Δ) ≍ √X log X, 𝒬 ≈ 0.12X‖b‖² corresponds to Σ_{(D,χ
   4nn' = T² − Δy², is Soundararajan's device, summed over d by Heath-Brown–Pierce 2017 with upper-bound counts only); (ii) the pole-killing weight w(v) − ℓ^{2−2σ−2it'}w(ℓ²v), which removes
   the trivial-character main term from the class I sums of every D simultaneously; (iii) the squarefree-supported detector that keeps
   the class I coefficients independent of D.
-- Adversarial check (2026-10-21, [NOVELTY.md](./NOVELTY.md), raw data `.scratch/rcnov3/`): NEW. Closest: Ditchen's large sieve for
+- Adversarial check (2026-10-21, [NOVELTY.md](./NOVELTY.md), raw data `[local file]`): NEW. Closest: Ditchen's large sieve for
   varying fields (N + N^{1/2}Q^{5/2+ε}), Pascadi–Thorner 2025 (N + Q²|S|, here N + X^{7/2}), Young 2024 (sharp, but Eisenstein
   series of trivial nebentypus); all weaker than the sum of the per-D sieves for N ≤ X. Caveats: the pair-counting device behind
   Lemma 2 is known (above), and for a² + nb² Baier–Zhao 2007 already give a prime < 4n for density-one n.

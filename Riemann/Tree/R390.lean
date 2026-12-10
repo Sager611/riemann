@@ -8,7 +8,7 @@
   abundant"', '"Nicolas inequality"') after 2026-11-02 and HAL after 2026-10-15: nothing: HOLDS.
 * Routine corollary (COROLLARIES): Sole-Planat (1011.1825) prove RH iff Psi(N_k)/(N_k log log N_k) > e^gamma/zeta(2) for all
   primorials N_k, k >= 3 (Psi the Dedekind function); as Psi(N)/N = (N/phi(N)) prod_{p <= p_k}(1 - p^-2) and the product exceeds
-  1/zeta(2), the criterion holds for every primorial with p_k <= 1.78e48 by our Nicolas range (the scout timed out; derived and
+  1/zeta(2), the criterion holds for every primorial with p_k <= 1.78e48 by our Nicolas range (the review timed out; derived and
   the statement checked in the abstract here).
 * Computation: the first 3000 colossally abundant numbers (Alaoglu-Erdos critical values eps(p, a) = log((p^(a+1) - 1)/(p^(a+1) -
   p))/log p; the first ten match A004490): the Robin ratio R = sigma(n)/(e^gamma n log log n) falls from 1.00556 at 5040 to 0.98325

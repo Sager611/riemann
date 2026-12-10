@@ -1,7 +1,7 @@
-# t1_sieve_twists.py — explore6 (Möbius disjointness -> RH tree), Test A + digit histograms for T1.
+# t1_sieve_twists.py — analysis (Möbius disjointness -> RH tree), Test A + digit histograms for T1.
 # Segmented sieve for mu(n) and lambda(n), n < N = 2^27 (1.34e8). Partial sums of mu(n) f(n) for zero-entropy f,
 # dyadic-window maxima, samples, and digit-sum histograms c_k(L) = sum_{n<2^L, s_2(n)=k} mu(n).
-# Run: OMP_NUM_THREADS=1 perl -e 'alarm 1800; exec @ARGV' uv run --no-project --with numpy python3 t1_sieve_twists.py
+# Run:  perl -e 'alarm 1800; exec @ARGV' uv run --no-project --with numpy python3 t1_sieve_twists.py
 import numpy as np, time, json, sys, math
 LOGN = int(sys.argv[1]) if len(sys.argv) > 1 else 27
 N = 1 << LOGN

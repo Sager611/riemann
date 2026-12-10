@@ -7,7 +7,10 @@ Input: net + neighbours + radius estimates from cp2_part.py (npz).
    Label of net point (j,k) = k - h_j in H = Z_3^2.
 3. Exact integer check of every same-label pair: d(p,q) + rho_p + rho_q < pi/2 (see cp2_part_check.py for the algebra).
 Parts A_lam = union of Voronoi cells of label-lam points cover CP^2; z, w in one part have d(z,w) < pi/2, so every part
-has projector diameter < sqrt 2.  Writes Borsuk/.scratch/cert_<tag>.npz.  Usage: cp2_cert.py NPZ T0 TL TAG [SLACK]"""
+has projector diameter < sqrt 2.  Writes [local file]<tag>.npz.  Usage: cp2_cert.py NPZ T0 TL TAG [SLACK]"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import numpy as np, sys, json, subprocess, time, os, tempfile
 src, T0, TL, tag = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
 SLACK = float(sys.argv[5]) if len(sys.argv) > 5 else 1e-9
@@ -25,8 +28,8 @@ for m in [1.01, 1.03, 1.1, 1.3, 2.0, 4.0]:
     parts = np.array_split(todo, 4); procs = []
     for part in parts:
         Rf = np.zeros(N); Rf[part] = rt[part] * m * nrm[part]
-        fd, fn = tempfile.mkstemp(suffix='.bin', dir='/tmp'); os.close(fd); open(fn, 'wb').write(run_vor(Rf))
-        procs.append((part, Rf, fn, subprocess.Popen('Borsuk/.scratch/cp2_vor < ' + fn, shell=True, stdout=subprocess.PIPE)))
+        fd, fn = tempfile.mkstemp(suffix='.bin', dir=(_paths_tmp())); os.close(fd); open(fn, 'wb').write(run_vor(Rf))
+        procs.append((part, Rf, fn, subprocess.Popen((_paths_os.environ.get('RIEMANN_PATH_F952B302CF', 'input-f952b302cf') + ' < ') + fn, shell=True, stdout=subprocess.PIPE)))
     new = []
     for part, Rf, fn, pr in procs:
         out = pr.communicate()[0].decode().split('\n'); (os.path.exists(fn) and os.remove(fn))
@@ -37,7 +40,7 @@ for m in [1.01, 1.03, 1.1, 1.3, 2.0, 4.0]:
     stats.append({'margin': m, 'tried': int(len(todo)), 'failed': len(new)}); todo = np.array(new, np.int64)
     print(json.dumps(stats[-1] | {'s': round(time.time() - t0, 1)}), flush=True)
 if len(todo): print(json.dumps({'uncertified': int(len(todo))})); sys.exit(1)
-np.savez('Borsuk/.scratch/radii_%s.npz' % tag, Z=Z, nb=nb, R=R)
+np.savez((_paths_os.environ.get('RIEMANN_PATH_81A2EFD308', 'input-81a2efd308-%s')) % tag, Z=Z, nb=nb, R=R)
 # a certified radius bound stays valid when enlarged: use the orbit maximum (labels are H-translates of A_0)
 R = np.repeat(R.reshape(NORB, 9).max(1), 9)
 rho = np.arctan(R / nrm) * (1 + 1e-12)
@@ -50,13 +53,13 @@ for a in range(0, C, 128):
     ii, jj = np.nonzero(O <= th); m_ = jj > ii + a; U.append(ii[m_] + a); V.append(jj[m_])
 U = np.concatenate(U); V = np.concatenate(V)
 print(json.dumps({'rho_max': round(float(rho.max()), 5), 'rho_med': round(float(np.median(rho)), 5), 'cand': C, 'empty_orbits': sum(1 for o in orbits if not o), 'edges': int(len(U))}), flush=True)
-fd, fn = tempfile.mkstemp(suffix='.cnf', dir='/tmp'); os.close(fd)
+fd, fn = tempfile.mkstemp(suffix='.cnf', dir=(_paths_tmp())); os.close(fd)
 with open(fn, 'w') as f:
     f.write('p cnf %d %d\n' % (C, NORB + len(U)))
     for o in orbits: f.write(' '.join(map(str, o)) + ' 0\n')
     np.savetxt(f, np.c_[-(U + 1), -(V + 1), np.zeros(len(U), np.int64)], fmt='%d')
 try:
-    pr = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True, timeout=TL); rcode = pr.returncode; out = pr.stdout
+    pr = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True, text=True, timeout=TL); rcode = pr.returncode; out = pr.stdout
 except subprocess.TimeoutExpired: rcode = -1; out = ''
 (os.path.exists(fn) and os.remove(fn))
 res = {10: 'SAT', 20: 'UNSAT', -1: 'TIME'}.get(rcode, 'ERR%d' % rcode); print(json.dumps({'sat': res, 's': round(time.time() - t0, 1)}), flush=True)
@@ -67,7 +70,7 @@ for q in A0:
     j, g = divmod(int(q), 9)
     if h[j] < 0: h[j] = g
 J, K = np.divmod(np.arange(N), 9); ka, kb = np.divmod(K, 3); ha, hb = np.divmod(h[J], 3); lab = 3 * ((ka - ha) % 3) + (kb - hb) % 3
-np.savez('Borsuk/.scratch/cert_%s.npz' % tag, Z=Z, R=R, nb=nb, lab=lab, A0=A0)
+np.savez((_paths_os.environ.get('RIEMANN_PATH_644A522529', 'input-644a522529-%s')) % tag, Z=Z, R=R, nb=nb, lab=lab, A0=A0)
 # exact integer pair check
 def ip(x):
     m, e = np.frexp(x); return int(m * (1 << 53)), int(e) - 53   # x = M * 2^E exactly

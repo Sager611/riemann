@@ -1,5 +1,5 @@
 14:56:58 master3 start (NEWROW_DEADLINE 1795193100 SHELL_DEADLINE 1795194180)
-14:57:06 check.py rc=0 memcap: peak 0 MB rc=0
+14:57:06 check.py rc=0 resource wrapper: peak [measurement omitted] rc=0
 14:57:59 regen_r8: 6 of 6 prep lines identical
 14:58:00 row 8 T 0.913695 shells (tranche 2) 0.01 0.02 0.035 0.05 0.07 0.09 0.11 0.13 0.15 0.17 0.1868
 15:11:21 cert row 8 rc=0 A 0.9435220629628779 B 0.913695 dA 0.05610515258682241 dB 0.05353399950608589
@@ -20,7 +20,7 @@
 16:59:27 new-row deadline: stop before row 13
 16:59:27 master3 done
 16:59:28 final: chain G with Riemann/Deep/DBNRec/logs/cert_r1.json Riemann/Deep/DBNRec/logs/cert_r2.json Riemann/Deep/DBNRec/logs/cert_r3.json Riemann/Deep/DBNRec2/logs/cert_r4.json Riemann/Deep/DBNRec2/logs/cert_r5.json Riemann/Deep/DBNRec2/logs/cert_r6.json Riemann/Deep/DBNRec2/logs/cert_r7.json Riemann/Deep/DBNRec3/logs/cert_r8.json Riemann/Deep/DBNRec3/logs/cert_r9.json Riemann/Deep/DBNRec3/logs/cert_r10.json Riemann/Deep/DBNRec3/logs/cert_r11.json Riemann/Deep/DBNRec3/logs/cert_r12.json
-16:59:29 mkrec source G rc=0: {"source": ".scratch/dbnrec3/ws/dbnrec/MAIN_CLOCK_SOURCE_REC.json", "sha256": "0045c6f68e1f1fbe30c1c7b0b5ef646f9c167cfca1c6c4119c9dab6b3977fc97", "rows": [{"row": 1, "dA": "421960013248130330601273025655960251/9671406556917033397649408000000000000", "dB": "200602987794214576039517398448097313/483570
+16:59:29 mkrec source G rc=0: {"source": "[local file]", "sha256": "0045c6f68e1f1fbe30c1c7b0b5ef646f9c167cfca1c6c4119c9dab6b3977fc97", "rows": [{"row": 1, "dA": "421960013248130330601273025655960251/9671406556917033397649408000000000000", "dB": "200602987794214576039517398448097313/483570
 17:01:16 make_flow G rc=0 "endpoint_decimal": 0.1074104394940699
 17:01:17 mkrec verifier G rc=0: {"flow_sha256": "b484ea2acb771e320309fc2e00b73c5f0217c0e2be82b39a262894ffa6fd7d09", "source_sha256": "0045c6f68e1f1fbe30c1c7b0b5ef646f9c167cfca1c6c4119c9dab6b3977fc97", "steps": 219875, "endpoint": "8
 17:06:51 verify G rc=0 "PASS": true

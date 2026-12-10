@@ -8,4 +8,4 @@ N=4 M=48 depths=[0.01, 0.03, 0.1, 0.2, 0.35, 0.6, 1.0, 1.5, 2.2, 3.0, 4.0, 5.0] 
   DS  on  ncons=25: minSimpleOn=0.844041 supp=16 offline-zero share=0.00e+00 resid=2.1e-15 minw=0.0e+00  maxM2=1.155959
   DS  off ncons=25: minSimpleOn=0.842991 supp=15 offline-zero share=1.32e-19 resid=2.0e-10 minw=0.0e+00
 done t=7.8s
-memcap: peak 26 MB rc=0
+

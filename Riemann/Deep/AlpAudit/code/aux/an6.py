@@ -1,5 +1,6 @@
+import os as _paths_os
 import re, collections
-D = '/Users/adriansager/playground/riemann/.scratch/alpaudit/'
+D = (_paths_os.environ.get('RIEMANN_PATH_C9E6B0F05D', 'input-c9e6b0f05d') + '/')
 r = re.compile(r"(?<![\w.'])_nested\w*")
 hits = [l for l in open(D + 'cls_bad.tsv') if '\t_nested\t' in l and r.search(l.split('\t', 2)[2])]
 print('_nested tokens at identifier start:', len(hits), hits[:3])

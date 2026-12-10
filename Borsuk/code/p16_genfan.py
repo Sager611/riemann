@@ -1,4 +1,5 @@
 # Regular vs general fans (5 arbitrary directions E_j + apex c; cones argmax <x - c, E_j>) on an outer body with witnesses.
+import os as _paths_os
 import numpy as np, sys, json, time, ctypes
 sys.path.insert(0, 'Borsuk/code')
 from p6_pd import body, interior
@@ -14,7 +15,7 @@ lo = 0.85; I, J, DD = [], [], []
 for i0 in range(0, n, 500):
     d = d2(S[i0:i0 + 500], S); a, b = np.nonzero(d >= lo * lo); m = (i0 + a) < b; I.append((i0 + a[m]).astype(np.int32)); J.append(b[m].astype(np.int32)); DD.append(np.sqrt(d[a[m], b[m]]))
 I, J, DD = np.concatenate(I), np.concatenate(J), np.concatenate(DD); o = np.argsort(-DD); I, J, DD = np.ascontiguousarray(I[o]), np.ascontiguousarray(J[o]), DD[o]
-lib_c = ctypes.CDLL('Borsuk/.scratch/libwt.dylib'); lib_c.worst.restype = ctypes.c_long
+lib_c = ctypes.CDLL((_paths_os.environ.get('RIEMANN_PATH_D7B91EE370', 'input-d7b91ee370.dylib'))); lib_c.worst.restype = ctypes.c_long
 P_ = lambda a: a.ctypes.data_as(ctypes.c_void_p); S = np.ascontiguousarray(S); alive = np.ones(n, np.uint8); lab = np.zeros(n, np.uint8)
 def phiE(E, c):
     E = np.ascontiguousarray(E, dtype=np.float64); c = np.ascontiguousarray(c, dtype=np.float64)

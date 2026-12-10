@@ -4,9 +4,9 @@ Line numbers refer to D4.tex of the v2 e-print (10669 lines). Frames: "unit" mea
 
 ## Sources
 - e-print: https://arxiv.org/e-print/2609.25120. The abs page (fetched 23 Oct 2026) lists only v1 (20 Sep) and v2 (24 Sep 15:41 UTC).
-- Supplement: https://github.com/creelie/d4-voronoi-cells (main last pushed 23 Oct 2026; releases v1.0.0 … v1.4.0, v1.12.0, v3). v2 cites Zenodo 10.5281/zenodo.22880335, which is v1.3.0 (190 MB); the concept DOI is 10.5281/zenodo.22766562.
+- Supplement: https://github.com/creelie/d4-voronoi-cells (main last pushed 23 Oct 2026; releases v1.0.0 … v1.4.0, v1.12.0, v3). v2 cites Zenodo 10.5281/zenodo.22880335, which is v1.3.0 (); the concept DOI is 10.5281/zenodo.22766562.
 - Release v1.4.0 notes (24 Sep 2026 12:28 UTC) say: "v1.3.0 asserted the general bound without that hypothesis. It did so through Lemma 2.7 (shell localisation) and Lemma 2.9 (radial reduction), and both are false as stated", citing the 2.9-centre and 49-ball examples (repo independent_verification/proof_gaps/). The repo paper on main has a new abstract ("… unless 24 to 28 other centres lie within √6 of its centre, not all at distance 2") and a new Conjecture "Crowded near-contacts".
-- LLM24 data: doi:10.4121/74ce1c25-6fca-4680-8a36-e9c18e7e9594, mirrored in the repo as third_party/llm24-certificate/LasserreSphericalCodes.zip.part-00 and part-01.
+- LLM24 data: doi:10.4121/a run, mirrored in the repo as third_party/llm24-certificate/LasserreSphericalCodes.zip.part-00 and part-01.
 
 ## Task 1: the quantitative steps of the main chain
 | step | TeX | verdict |
@@ -59,6 +59,6 @@ It is explicit, not silent. TeX 2493–2511: "The theorem was first proved by de
 - cert23_check.py: takes the path to certificate_d8.txt.
 
 ## Process notes and leads
-- One Monte Carlo run (removed) peaked at 947 MB, above the 300 MB rule. Every other run stayed under 170 MB and 2 min.
+- One Monte Carlo run (removed) peaked at [measurement omitted], above the  rule. Every other run stayed under  and 2 min.
 - Lead for a future audit: the repo-only version claims that the cells alone bound the density of every 4D packing by 0.63477, "below the three-point bound". That number is not on arXiv and is unverified here.
 

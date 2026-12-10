@@ -1,4 +1,4 @@
-# explore18 common: completed functions with a functional equation F(s) = F(1-s), real on the critical line.
+# analysis common: completed functions with a functional equation F(s) = F(1-s), real on the critical line.
 #   xi   : Riemann xi.
 #   mv   : xi with the 6th/7th zero pair moved off the line to 1/2 +- 0.15 + i*39.2524 (FE and reality kept, no Euler product).
 #   dh   : Davenport-Heilbronn Lambda_f(s) = (5/pi)^{(s+1)/2} Gamma((s+1)/2) f(s) (FE, real on the line, zeros off the line).

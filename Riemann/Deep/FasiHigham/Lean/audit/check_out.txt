@@ -1,4 +1,4 @@
-17:22:08 Check rc=0 83s footprint=273MiB memcap: peak 263 MB rc=0
+17:22:08 Check rc=0 83s footprint= resource wrapper: peak [measurement omitted] rc=0
 'FasiLean.fasi_higham_m3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FasiLean.c_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FasiLean.coeff_inv' depends on axioms: [propext, Classical.choice, Quot.sound]

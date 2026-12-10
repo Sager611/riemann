@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# check_all.py -- reruns every certificate behind OddRobin/REPORT.md (one core, ~5 min, < 0.5 GB):
+# check_all.py -- reruns every certificate behind OddRobin/REPORT.md (one core, ~5 min, < [measurement omitted]):
 #   cd Riemann/Deep/OddRobin && uv run --no-project --with python-flint --with mpmath --with numpy python3 check_all.py
 # (1) gap.py: no odd n with N < n < c0 violates (eps-cost enumeration, arb); dfs_gap.py: the same by exhaustive branch-and-bound;
 # (2) oddca.py 5e8: every odd CA number from c0 = 67N to x_1 = 5e8 satisfies the odd inequality (arb, exact products);

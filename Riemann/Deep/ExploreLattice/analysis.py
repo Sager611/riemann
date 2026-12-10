@@ -1,4 +1,4 @@
-# analysis.py (explore48): merge first-off-line-zero data; Airy test.
+# analysis.py (analysis): merge first-off-line-zero data; Airy test.
 # Birth law tested: Im rho_1 = k T_s + |a'_j| (k T_s / 2)^{1/3}, T_s = 2 pi y, a'_j = zeros of Ai' (-1.0188, -3.2482, -4.8201, -6.1633).
 import json, math, glob, os
 A = [1.018793, 3.248198, 4.820099, 6.163307, 7.372177]

@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/cert_inv2.py 3.0 20 && cp Borsuk/agents/open3b/out/cert_inv_failed.npy Borsuk/agents/open3b/aws/cert_inv2_failed.npy 2>/dev/null; true

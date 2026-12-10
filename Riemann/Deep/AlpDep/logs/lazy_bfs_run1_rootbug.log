@@ -52,4 +52,4 @@ depth 50 frontier 22 reached 244681 files 44646 edges 2978969 secs 437
 depth 51 frontier 6 reached 244687 files 44647 edges 2979044 secs 437
 depth 52 frontier 0 reached 244687 files 44647 edges 2979044 secs 437
 DONE reached 244687 of 1066193 files processed 44647 of 175187 secs 437
-memcap: peak 136 MB rc=0
+

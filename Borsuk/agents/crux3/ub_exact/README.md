@@ -1,4 +1,4 @@
-# FOR AGENT ub38 (1/3 < r ≤ 3/8, m ≥ 4) — crux3's exact UB adversaries above 1/3 and what they show
+# FOR AGENT a research track (1/3 < r ≤ 3/8, m ≥ 4) — a research track's exact UB adversaries above 1/3 and what they show
 All files: exact rationals, Open4 regime checked by ubx_check.py (contacts on the sphere, unique positive weights, others strictly
 inside, diam ≤ 1, listed pairs exactly unit, R2 ∈ [3/10, 369/1000)); E by measureE.py (20,000 fresh Haar rotations, seed 12345,
 T = 1 counts ALL exact unit pairs). Numerical estimates, not bounds.
@@ -54,7 +54,7 @@ What they show (m4_structure.md §J; lemmas.md L12):
    randomise the apex either: E1 rises with the shift radius (0.715 → 0.750 at ρ = 0.1, r = 0.368; 0.210 → 0.406 at crux4).
 8. Any uniform margin above 1/3 is ≤ 9.06 %: Open4Fin(r₄, η) is false for η > 0.0906 when r₄ > 1/3 (CEILINGS.md).
 
-# ub_exact — exact Open4 adversaries for the union bound (agent crux3)
+# ub_exact — exact Open4 adversaries for the union bound (agent a research track)
 
 Each JSON is an EXACT finite set in the Open4 regime (ubx_check.py: EXACT_OK, R2 ∈ [3/10, 369/1000)): four rational contacts on the sphere |q|² = R2 (R2 rational, field "R2"),
 positive barycentric weights for the centre 0, every other point rational and strictly inside the ball, all pairwise distances
@@ -77,7 +77,7 @@ None has an exact unit pair, so E at T = 1 is 0; they are adversaries for UB(T) 
 | open4_short0365_E095.json | short-edge vertex (greedy at T = 0.95) | 73/200 | 260 | 0.380 | 0.595 | 1.795 |
 
 Also exact, with certified far-graph obstructions (cert/um_*.json, cert4u.py): their best central fan equals t(X) ≈ 0.875–0.924 and
-E(0.999) ≤ 0.146 (STATUS.md table).
+E(0.999) ≤ 0.146 ([local file] table).
 
 ## Exact UB(1) adversaries: exact unit pairs (ub4x.py; independently re-checked by ubx_check.py: EXACT_OK)
 Each new point is z = x + u with u an exact rational unit vector (inverse stereographic projection), placed in x's cell of a currently

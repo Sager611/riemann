@@ -1,4 +1,4 @@
-/* Test of the extremal argument (Section 3, Proposition 3.1) of OpenAI's
+/* Test of the extremal argument (Section 3, Proposition 3.1) of external's
    Seymour paper on small oriented graphs with all indegrees positive.
    For compatible pairs (P,Q) containing the diagonal we check, with our own code:
     C1 every column of P and every row of Q is a proper subset of X

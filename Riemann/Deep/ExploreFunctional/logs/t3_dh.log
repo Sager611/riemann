@@ -1,7 +1,7 @@
-/Users/adriansager/playground/riemann/.scratch/explore39/xform.py:44: RuntimeWarning: divide by zero encountered in divide
+[local path]:44: RuntimeWarning: divide by zero encountered in divide
   z = np.asarray(z, float); return np.exp(s.sg*z/2)/(np.exp(z) - np.exp(-z))
 {"kind": "dh", "sec": "even", "c": 2.5, "n": 20, "lam0_Q": 0.385225, "lam0_Qflip": 0.385225, "normF": 0.0, "jev_min": 1.6766, "barta_Qflip": 0.381916, "t": 2.8}
-/Users/adriansager/playground/riemann/.scratch/explore39/xform.py:44: RuntimeWarning: divide by zero encountered in divide
+[local path]:44: RuntimeWarning: divide by zero encountered in divide
   z = np.asarray(z, float); return np.exp(s.sg*z/2)/(np.exp(z) - np.exp(-z))
 {"kind": "dh", "sec": "even", "c": 3.0, "n": 20, "lam0_Q": 0.208722, "lam0_Qflip": 0.208722, "normF": 0.0, "jev_min": 1.3161, "barta_Qflip": 0.205049, "t": 4.9}
 {"kind": "dh", "sec": "even", "c": 3.2, "n": 20, "lam0_Q": 0.162, "lam0_Qflip": 0.147582, "normF": 0.3603, "jev_min": 1.2159, "barta_Qflip": 0.142246, "t": 7.0}
@@ -21,4 +21,4 @@
 {"kind": "dh", "sec": "odd", "c": 10.0, "n": 28, "lam0_Q": 5.44173e-05, "lam0_Qflip": -1.09538, "normF": 1.926, "t": 22.6}
 {"kind": "dh", "sec": "odd", "c": 20.0, "n": 28, "lam0_Q": 7.06774e-14, "lam0_Qflip": -3.13336, "normF": 3.602, "t": 23.1}
 {"kind": "dh", "sec": "odd", "c": 31.0, "n": 28, "lam0_Q": 3.68606e-14, "lam0_Qflip": -4.90794, "normF": 5.815, "t": 23.6}
-memcap: peak 71 MB rc=0
+

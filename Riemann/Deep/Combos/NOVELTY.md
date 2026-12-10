@@ -2,7 +2,7 @@ NEW: no published result implies Theorem 1 (Σ_χ N(σ;t) ≪ |D|^{2σ(1−σ)+�
 
 # Novelty of the ring class zero-density theorem (2026-10-20)
 
-Searched: about 105 arXiv API queries (class group, ring class, Hecke, dihedral or quadratic form, combined with zero density, large sieve, least prime or Linnik; hits in `.scratch/combosv/ax/all.json`); the arXiv math.NT listings for Aug–Oct 2026 (1938 titles); the Hexagon site (16 terms); the GXL evidence API (4 claims). Full texts searched with rg: 21 arXiv sources (`.scratch/combosv/src/`), Kowalski–Michel 2002, Blomer 2004, and the theses of Zaman (Toronto 2017) and Gaudet (Rutgers 2023). Closest published bounds for Σ_χ N(σ,T,χ), with χ over the ring class characters of D = f²d_K:
+Searched: about 105 arXiv API queries (class group, ring class, Hecke, dihedral or quadratic form, combined with zero density, large sieve, least prime or Linnik; hits in `[local file]`); the arXiv math.NT listings for Aug–Oct 2026 (1938 titles); the Hexagon site (16 terms); the GXL evidence API (4 claims). Full texts searched with rg: 21 arXiv sources (`[local file]`), Kowalski–Michel 2002, Blomer 2004, and the theses of Zaman (Toronto 2017) and Gaudet (Rutgers 2023). Closest published bounds for Σ_χ N(σ,T,χ), with χ over the ring class characters of D = f²d_K:
 
 | Source | Bound | Compared with Theorem 1 |
 |---|---|---|

@@ -1,9 +1,9 @@
-You are a fresh referee. Decide whether the following theorem and its computer-assisted proof are correct and complete. Report: VERDICT (NO GAPS / GAPS), then a numbered list of gaps (each: where, why it breaks the proof, how to fix). Be concise; check the mathematics and the excerpted code against the proof. Do not run anything; you may read Borsuk/agents/crux/t4vert.c (repo root /Users/adriansager/playground/riemann) if you need more context, but the key excerpts are below.
+You are a fresh referee. Decide whether the following theorem and its computer-assisted proof are correct and complete. Report: VERDICT (NO GAPS / GAPS), then a numbered list of gaps (each: where, why it breaks the proof, how to fix). Be concise; check the mathematics and the excerpted code against the proof. Do not run anything; you may read Borsuk/agents/crux/t4vert.c (repo root [local path]) if you need more context, but the key excerpts are below.
 
 === NOTE (statement and proof) ===
 # Theorem T4: four contacts, r ≥ 0.369 — the cap rule splits K into five parts (agent crux)
 
-Status: CERTIFIED (interval-arithmetic certificate, t4vert.c), proof below; reviewer verdict: see STATUS.md.
+Status: CERTIFIED (interval-arithmetic certificate, t4vert.c), proof below; reviewer verdict: see [local file].
 
 ## Statement
 Let K ⊂ ℝ⁴ be compact, diam K = 1, with smallest enclosing ball B(o, R), r = R² ≥ r₀ = 0.369. Suppose K contains four
@@ -82,7 +82,7 @@ Result: r₀ = 0.369, D = 0.100841, C = −0.22: ALL OK, 22,240 patches (both ce
 
 ## Reproduce
 `clang -O2 -o t4vert Borsuk/agents/crux/t4vert.c -lm; echo '0.369 0.100841 -0.22 0.5 0.00390625 2000000 0' | ./t4vert`
-(input: r₀ D C ZT minσ maxpatch verbose) → last line "ALL OK  total patches 22240" (≈ 3 min, single thread, < 10 MB).
+(input: r₀ D C ZT minσ maxpatch verbose) → last line "ALL OK  total patches 22240" (≈ 3 min, single thread, < [measurement omitted]).
 Outputs: Borsuk/agents/crux/cert/t4_0.369.out, t4_0.370.out, t4_0.372.out.
 
 

@@ -1,12 +1,12 @@
 #!/bin/bash
 # oaisext build driver: chunked, resumable lake build; one lean process; single-threaded.
 # Policy: LEAN_NUM_THREADS=1 (lake and lean single-threaded; measured); inherited background QoS (taskpolicy -b) + nice 19
-# (orchestrator order 22:58 UTC: no re-clamp).
-ROOT=/Users/adriansager/playground/riemann
+#.
+ROOT=$(git rev-parse --show-toplevel)
 cd $ROOT || exit 1
-S=.scratch/oaisext
+S=${RIEMANN_PATH_8C19A9312F:-input-8c19a9312f}
 L=Riemann/Deep/OAISext/logs
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 LEAN_NUM_THREADS=1
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}" VECLIB_MAXIMUM_THREADS="${VECLIB_MAXIMUM_THREADS:-1}" NUMEXPR_NUM_THREADS=1 LEAN_NUM_THREADS=1
 DEADLINE=$(date -j -u -f '%Y-%m-%d %H:%M' '2026-11-12 11:33' +%s)
 ts() { date -u +%FT%TZ; }
 count() { find .lake/build/lib/lean/Riemann/Deep/QRH .lake/build/lib/lean/Riemann/Deep/OAISext -name '*.olean' 2>/dev/null | wc -l | tr -d ' '; }

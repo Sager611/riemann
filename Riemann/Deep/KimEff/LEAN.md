@@ -40,7 +40,7 @@ Also proved: xi_jensen_hyperbolic_half (a = 1/2: no hH; (ii) and d ≤ 3.59 n²/
 
 | name | statement | source | why not proved |
 |---|---|---|---|
-| HalfPlane a0 | ζ(s) ≠ 0 for Re s > 1/2 + a0 = 0.87338196661320752 (zerosSq_xi then proves \|Re ρ − 1/2\| ≤ a0 via ξ(1−s) = ξ(s)) | (I2): Bebel, QuasiRiemannTracker, Lean-checked (B_2 = 0.87338196661320751993 < 1/2 + a0) | external Lean development, not ported; the repo's port (OpenAI 7/8) gives only a = 3/8 > a0. With a = 1/2 Mathlib proves it (halfPlane_half) |
+| HalfPlane a0 | ζ(s) ≠ 0 for Re s > 1/2 + a0 = 0.87338196661320752 (zerosSq_xi then proves \|Re ρ − 1/2\| ≤ a0 via ξ(1−s) = ξ(s)) | (I2): Bebel, QuasiRiemannTracker, Lean-checked (B_2 = 0.87338196661320751993 < 1/2 + a0) | external Lean development, not ported; the repo's port (the cited source 7/8) gives only a = 3/8 > a0. With a = 1/2 Mathlib proves it (halfPlane_half) |
 | ObreschkoffKimLee | P real, P(0) ≠ 0, all zeros in S(δ), d δ² ≤ 1 ⇒ J(P; d) hyperbolic | (I3): Obreschkoff 1961 as Kim–Lee arXiv 2105.05386 Thm 3 and corollary (TeX l.168–189, R423); P(0) ≠ 0 only weakens it | polynomial theorem of its own (Obreschkoff's sector theorem); not in Mathlib |
 | HadamardApprox γ F n | ∃ real P_k, zeros of P_k ⊆ zeros of Θ^{(n)}, P_k^{(j)}(0) → γ(n+j) ∀ j | (2.2) Hadamard (order 1/2, genus 0) + §3 partial products and Weierstrass; (I5) | Hadamard factorization is not in Mathlib |
 | GaussLucasGenus0 F n | zeros of Θ^{(n)} ⊆ closure(conv(zeros of Θ)) | (2.3) | needs the genus-0 product and its logarithmic derivative; Mathlib has polynomial Gauss–Lucas only |
@@ -95,7 +95,7 @@ lake env lean Riemann/Deep/KimEff/Lean/Axioms.lean:
 
 Not in the default build: Riemann.lean does not import it (add import Riemann.Deep.KimEff.Lean.Main to include it). The .lake placeholder was restored afterwards, so a re-check starts with rm .lake and lake exe cache get.
 
-Per-file compiles: 30–250 s each, one at a time. Memory (top, mem column): 330–345 MB during elaboration, peak ~450 MB at the end of a file; the Mathlib import baseline alone is ~300 MB, so splitting files did not lower it (Core was split into Core + Step; no change).
+Per-file compiles: 30–250 s each, one at a time. Memory (top, mem column): 330– during elaboration, peak ~[measurement omitted] at the end of a file; the Mathlib import baseline alone is ~[measurement omitted], so splitting files did not lower it (Core was split into Core + Step; no change).
 
 ## FORMALIZATIONS.md entry
 

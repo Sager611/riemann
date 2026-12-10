@@ -24,7 +24,7 @@ part C: all intervals in [75, 2000] certified (325 evaluations); max bound 54.59
 part T: t >= e^2000: 52.35827
 ALL PARTS OK: |zeta(1/2+it)| <= 54.6 t^(27/164) for t >= 3   (240 s)
       240.88 real       216.42 user         3.23 sys
-            60899328  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -40,4 +40,4 @@ ALL PARTS OK: |zeta(1/2+it)| <= 54.6 t^(27/164) for t >= 3   (240 s)
               288111  involuntary context switches
            421338472  instructions retired
            175171521  cycles elapsed
-            23233016  peak memory footprint
+

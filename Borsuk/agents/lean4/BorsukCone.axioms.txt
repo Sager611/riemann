@@ -1,4 +1,4 @@
-# lake env lean Borsuk/agents/lean4/BorsukCone.lean (2026-12-02 00:50 UTC, Lean v4.35.0-rc2, Mathlib 065356127b), 97 s, peak 2.5 GB
+# lake env lean Borsuk/agents/lean4/BorsukCone.lean (2026-12-02 00:50 UTC, Lean v4.35.0-rc2, Mathlib 065356127b), 97 s, peak [measurement omitted]
 'BorsukCone.cone_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorsukCone.simplexU_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorsukCone.cone_ball_diam_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -18,7 +18,7 @@ Stdlib + mpmath only.  "l.N" is line N of number_field_new_v1-4.tex (v3).
     numerically at 90 digits (the paper reduces them modulo the minimal
     polynomial; we do not redo that exact reduction).
 
-Run:  python3 verify.py      (single-threaded, about 6 min, about 30 MB; 106 checks)
+Run:  python3 verify.py      (single-threaded, about 6 min, about [measurement omitted]; 106 checks)
 """
 import random
 import sys

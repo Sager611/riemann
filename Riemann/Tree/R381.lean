@@ -7,7 +7,7 @@
 * [check] off arXiv: hexagonmath.org newest items unrelated; Zenodo ('"zero-free region"', '"zero density"', '"quasi-Riemann"'):
   23935840 gives no global zero-free bound, 23866253 proves no new region, 23975506, 23971353, 23933662, 23932214, 23881837
   are not records; HAL: none: HOLDS.
-* Adversarial (recompute B_2): the brief sent the scout to arXiv 2611.00082, an unrelated LDPC paper; Liu's B_2 is in
+* Adversarial (recompute B_2): the brief sent the review to arXiv 2611.00082, an unrelated LDPC paper; Liu's B_2 is in
   Hexagon 2611.00082 (hexagonmath.org numbering): NOT TESTABLE this round (redo from the Hexagon PDF).
 * Harvest: Lee 2602.14340 (primes between consecutive k-th powers for every n, k >= 86 unconditionally; zero-free rectangles
   such as 0.99168 <= sigma <= 1, H_R < |t| <= e^264.334 would give k = 70, TeX l. 182) is superseded by any half-plane below

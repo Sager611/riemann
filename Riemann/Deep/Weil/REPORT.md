@@ -32,7 +32,7 @@ Checks: explicit formula vs zeta zeros to 1e-28; Galerkin matrix vs Σ_γ|f̂(γ
 ## Rigorous certificate (cert/cert.py, Arb ball arithmetic)
 Q ≥ M = εI + C: ε = Φ(R) − P, using Φ increasing and S ≥ Φ − P (P = 2ΣΛ(n)n^{-1/2}); C = band-limited part (|r| ≤ R) plus rank-2 pole term. Legendre basis of size N.
 Bounded pieces: Legendre tail ‖E‖ ≤ 2‖P⊥C‖_HS (bound |j_n(x)| ≤ x^n/(2n+1)!!); composite Gauss quadrature error (Bernstein ellipse inside |Im r| < 1/2, explicit bound on ψ); node displacement; then Cholesky of the midpoint matrix + residual and radius bounds.
-Proven (both parity sectors): **Q(f) ≥ 9.99e-22 ‖f‖² for every complex f supported in [−7/8, 7/8]** (window 1.75, R=800, N=1050, ~8 min, 330 MB). Envelope estimate 1.38e-21 vs true about 1.3e-21, so the bound is nearly sharp.
+Proven (both parity sectors): **Q(f) ≥ 9.99e-22 ‖f‖² for every complex f supported in [−7/8, 7/8]** (window 1.75, R=800, N=1050, ~8 min, ). Envelope estimate 1.38e-21 vs true about 1.3e-21, so the bound is nearly sharp.
 Also certified: window 1.5 (≥2.0e-15), window 1.0 (≥5.0e-7). Consistency check: M_R ≤ Q against the independent x-space matrix.
 Window 1.875 (R=900, N=1230): approximate λ_min(M) = 1.44e-25 > 0, but the certificate failed because the assembled matrix radii came out infinite (a numerical assembly bug, not a mathematical failure; open).
 

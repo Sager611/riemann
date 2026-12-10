@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/cegar4d2.py 16 2 0.999 20 400 5

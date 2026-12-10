@@ -1,1 +1,0 @@
-bash Borsuk/agents/dr5/run_queue.sh Borsuk/agents/dr5/q2.txt 10; echo ALLDONE

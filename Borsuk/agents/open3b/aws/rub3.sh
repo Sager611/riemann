@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/ru_test.py 0.999 0.45 3 10 Borsuk/agents/open3b/aws/ubincr_r0.3333_T0.999_s206_ad2.npy Borsuk/agents/open3b/aws/rqadv_T0.999_b0.25_s4.npy Borsuk/agents/open3b/aws/lxadv_T0.999_b0.22_s2.npy Borsuk/agents/open3b/out/stars3_s4.npy Borsuk/agents/open3b/out/stars3_s1.npy

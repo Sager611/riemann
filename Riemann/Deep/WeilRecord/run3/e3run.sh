@@ -1,6 +1,6 @@
 #!/bin/sh
 # e3 (half-width 3/2) pipeline, one heavy process at a time, niced. Log: e3run.log
-cd /Users/adriansager/playground/riemann/.scratch/weilrec3
+cd ${RIEMANN_PATH_0D3DCF21E4:-input-0d3dcf21e4}
 PY=../weil/venv/bin/python; T="/usr/bin/time -l"
 for k in 0 1 2; do ln -sf ../weilrec/gramspart_e3_3000_384_${k}of3.bin .; done
 while [ "$(ls ../weilrec/gramspart_e3_3000_384_*of3.bin 2>/dev/null | wc -l | tr -d ' ')" -lt 3 ] || pgrep -f 'bc.py grams e3' >/dev/null; do sleep 60; done

@@ -82,4 +82,4 @@ ReciprocityTheory.ChartRestriction.G.T0.stdLat [D] dist=-1 ReciprocityTheory/Red
 ReciprocityTheory.ChartRestriction.L3.stdForm [D] dist=18 Formalism/PeriodIntegrals/HermitianGenusExtension/SemilocalHermitianLattices/FiniteDimensionalOfOrtho.lean:11-18
 ReciprocityTheory.ChartRestriction.L3.stdLat [D] dist=-1 Formalism/PeriodIntegrals/HermitianGenusExtension/SemilocalHermitianLattices/FiniteDimensionalOfOrtho.lean:19-21
 ReciprocityTheory.GeometryOfNumbersTheory.stdLat [D] dist=17 ReciprocityTheory/GeometryOfNumbers/LatticeCovolumes/InhabSt.lean:57-59
-memcap: peak 0 MB rc=0
+

@@ -1,4 +1,4 @@
-# Novelty scout, Theorem SR, 2026-12-02 07:58 UTC
+# Novelty review, Theorem SR, 2026-12-02 07:58 UTC
 
 **Verdict: PARTLY KNOWN; exact iff NOT FOUND.**  
 Closest results found:  

@@ -2,7 +2,7 @@
 
 **Status: KNOWN, and superseded.** The statement below, its elliptic-curve case and its proof route were already on
 Hexagon on 13 Oct 2026:
-- Rubinstein–Restrepo Borrero, Hexagon 2610.00220v1, Part I: OpenAI's 11/12 argument with ∂_z̄²θ gives
+- Rubinstein–Restrepo Borrero, Hexagon 2610.00220v1, Part I: the cited source's 11/12 argument with ∂_z̄²θ gives
   L(E_d, s) ≠ 0 for Re s > 17/12, E_d: y² = x³ + d (our G1 for j = 0, same route). Part II: L(s, ᾱη) ≠ 0 for
   Re s > 7/8 for every finite-order η of K, so L(E,s) ≠ 0 for Re s > 11/8 for every E with CM by K.
 - Hu, Hexagon 2610.00216v1, Thm 1.2: L_F(s, ψ) ≠ 0 for Re s > 7/8 for every unitary Hecke character ψ of every
@@ -10,7 +10,7 @@ Hexagon on 13 Oct 2026:
 Hu's 7/8 implies Theorem G, G1, G2 and G3 below with 11/12 replaced by 7/8. What remains is a corrected,
 independent write-up of the general-k step of the 11/12 route (R–RB §17 lists the general-k step for their 7/8 route
 as "what would still have to be written"; Hu reaches all types by another route). Everything is relative to unrefereed
-preprints: OpenAI, "The Quasi-Riemann Hypothesis" (5 Oct 2026, github.com/openai/math, build/paper2.tex; "paper2",
+preprints: the cited source, "The Quasi-Riemann Hypothesis" (5 Oct 2026, github.com/the cited source/math, build/paper2.tex; "paper2",
 numbering of paper2.pdf).
 
 ## 1. Statement
@@ -84,27 +84,27 @@ constant terms v^{2/3}, the radial cubic Gauss-sum series has the Kubota–Patte
 not cover its main terms. Negative k would need ∂_z^{|k|} formulas that were never derived. Conjugation avoids both.
 
 **Checks.** paper2 §§3–7 and App. A.2 were re-read line by line against the TeX (numbering checked in the pdf).
-`angular_check.py` (mpmath; 16 s, 22 MB) checks four things, each to ≤ 1e−16:
+`angular_check.py` (mpmath; 16 s, ) checks four things, each to ≤ 1e−16:
 (1) the Bessel–Mellin identity;
 (2) Lemma A for k = 1–4, and that the constant term is killed;
 (3) the one-mode forward and dual Mellin constants (c_k = 3^{5/2}/4, dual factor (i^k/4)(2π)^{−2s});
 (4) the one-mode functional equation in (c) for k = 1, 2, 3.
 None of this is machine-checked.
 
-**Novelty search (2026-10-21).** Sources: arXiv HTML search (the API was rate-limited); the Hexagon API; OpenAI's list
+**Novelty search (2026-10-21).** Sources: arXiv HTML search (the API was rate-limited); the Hexagon API; the cited source's list
 of 749 preprints (7/8, 11/12, Landau–Siegel, cubic first moment, Gaussian primes, modularity); Liu 2610.12234 and
 2610.26835; Xu–Sang 2610.15291; Cureton–Thorner (Hexagon 2610.00200v2); FSW 2610.18491; the web; the evidence API.
 - Liu, Xu–Sang, Cureton–Thorner and FSW: finite order only (Liu's angular Λ is a tool, not a target).
-- OpenAI's cubic-first-moment preprint has angular prime sums but no half-plane.
+- the cited source's cubic-first-moment preprint has angular prime sums but no half-plane.
 - Hits: Hu 2610.00216v1 and R–RB 2610.00220v1 (both Hexagon, 13 Oct 2026).
 
 ## 4. Record hunt (exponent level; no improvement of B♭ = 0.874886647)
-- Combining the two OpenAI methods is already done in the 7/8 paper: its (17.87) is paper2's Prop. 3.1, and its long-
+- Combining the two the cited source methods is already done in the 7/8 paper: its (17.87) is paper2's Prop. 3.1, and its long-
   witness branch e(r) = (1+5r)/6 (Lemma 17.6) is paper2's sixth-power trick. paper2 alone is capped at 11/12; even a
   perfect mean square for H ≥ D^h gives only 6/7 (h = 6/7). Prime amplifiers in paper2 lose: slot cost 2z, gain z.
 - **New lever:** the P_a^{1/6} term of the additive Gram bound (7/8 paper, Prop. 15.2). If it were P_a^θ, Liu's
   system gives B = 0.8724 (θ = 1/8), 0.8695 (1/12), 0.8637 (0), below the 13/15 floor, which assumes θ = 1/6
-  (`gram_theta.py`, 30 s, 30 MB; the coarse grid gives 0.874917 at θ = 1/6). **No-go:** the exceptional frequencies
+  (`gram_theta.py`, 30 s, ; the coarse grid gives 0.874917 at θ = 1/6). **No-go:** the exceptional frequencies
   k = a⁶e resonate exactly when the column character can be made principal. That needs ξ⁶ = 1 and an unweighted Gauss
   modulus, and the principal signal needs both (ξ(a)⁶ = 1 gives the ζ(6z) pole, §7.2; the unweighted s-sum gives
   ζ(w) at w = 1). A ξ of order 5, or a Möbius or nonprincipal weight on s, removes the loss and also kills the signal.

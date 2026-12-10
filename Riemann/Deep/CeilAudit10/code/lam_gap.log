@@ -5,9 +5,9 @@ lam=1.22 R=0.383575 2nu=0.959207 margin=0.6001
 lam=1.26 R=0.383392 2nu=0.93759 margin=0.5911
 lam=1.3 R=0.383209 2nu=0.917379 margin=0.5823
 LOW [1.10,1.30] 26 pts: min relative margin (2nu-R)/2nu = 0.58228 at lam=1.3 (R=0.383209, 2nu=0.917379)
-memcap: peak 30 MB rc=0
+
        90.71 real        86.35 user        53.36 sys
-            40796160  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -23,7 +23,7 @@ memcap: peak 30 MB rc=0
               145616  involuntary context switches
            171974205  instructions retired
            169612440  cycles elapsed
-             2195792  peak memory footprint
+
 lam=25.0 R=0.34650839 2nu=0.36026144 margin=0.03818 lam*(2nu-R)=0.343826
 lam=57.8265 R=0.33929537 2nu=0.34491148 margin=0.01628 lam*(2nu-R)=0.32476
 lam=133.756 R=0.33589225 2nu=0.33832681 margin=0.007196 lam*(2nu-R)=0.325637
@@ -35,4 +35,4 @@ lam=8856.24 R=0.33337099 2nu=0.33340861 margin=0.0001128 lam*(2nu-R)=0.333158
 lam=20485.0 R=0.33334961 2nu=0.33336588 margin=4.88e-5 lam*(2nu-R)=0.333257
 lam=47383.1 R=0.33334037 2nu=0.3333474 margin=2.11e-5 lam*(2nu-R)=0.3333
 HIGH [25,1e5] 60 pts (ratio 1.15): min relative margin = 1.0492e-5 at lam=95304.3; last lam*(2nu-R) = 0.333317 (asymptotic 1/3)
-memcap: peak 59 MB rc=0
+

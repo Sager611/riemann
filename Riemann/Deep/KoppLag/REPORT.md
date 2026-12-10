@@ -2,7 +2,7 @@ RESULT: Kopp–Lagarias Problem 1.7 solved: the unit-generated real quadratic or
 
 # Kopp–Lagarias Problem 1.7 without GRH or Siegel (node N11)
 
-Agent kopplag, 2026-11-06, 12:21–13:08 UTC. Brief: `.scratch/orca/kopplag-brief.md`. Proofs: [DERIVATION.md](DERIVATION.md). Novelty: [NOVELTY.md](NOVELTY.md).
+Agent kopplag, 2026-11-06, 12:21–13:08 UTC. Brief: `[local file]`. Proofs: [DERIVATION.md](DERIVATION.md). Novelty: [NOVELTY.md](NOVELTY.md).
 
 ## Claim
 Let O_Δ be the order of discriminant Δ = n² − 4 (n ≥ 3) or Δ = n² + 4 (n ≥ 1): these are all unit-generated real quadratic orders (Kopp–Lagarias Prop. 2.3).
@@ -32,7 +32,7 @@ by computation (Δ < 10¹⁰).
 5. **Exact class groups** (reduced indefinite forms, cycles, composition; integer arithmetic only) for all n ≤ 1000 and the 82 survivors.
 
 ## Certificate
-`cert.py` (`uv run --no-project --with numpy --with python-flint python3 cert.py`, 112–141 s, max RSS 188 MB (`/usr/bin/time -l`), single thread; two runs, identical output): Part 1 re-derives D₀ with arb balls
+`cert.py` (`uv run --no-project --with numpy --with python-flint python3 cert.py`, 112–141 s, max RSS  (`/usr/bin/time -l`), single thread; two runs, identical output): Part 1 re-derives D₀ with arb balls
 (bisection per k, k ≤ 60, induction constant 3.022 > 2.039), Part 2 sieves n ∈ [1001, 10⁹] in both families (58 + 24 survivors), Part 3 computes the
 class groups of 2080 orders exactly, Part 4 prints the list and compares it with Kopp–Lagarias Tables 2A/2B: IDENTICAL.
 Output `logs/cert_output.txt`; survivor log `logs/survivors.txt` (h between 21 and 192, none 2-torsion).
@@ -51,7 +51,7 @@ Output `logs/cert_output.txt`; survivor log `logs/survivors.txt` (h between 21 a
   the class number formula for orders holds with |Q − 1| ≤ 1.2·10⁻³⁸ (lfun at 38 digits), which checks the unit index and conductor factors used in step 3;
   L(1, χ_{Δ₀}) ≥ 6.57 × the Littlewood78 bound on all these Δ₀.
 - Constants re-checked by hand in DERIVATION §2.2, §3.2–3.4 (ε_n bounds for both signs, the −/+4 cases, μ − 1 ≤ ω, P_k ≥ f/φ(f), monotonicity of g).
-- Orchestrator reviewer (6 Nov, DERIVATION §§0–3 inline): CORRECT, SIGNIFICANT; its c = 0.037 base note is in DERIVATION §3.5.
+- review reviewer (6 Nov, DERIVATION §§0–3 inline): CORRECT, SIGNIFICANT; its c = 0.037 base note is in DERIVATION §3.5.
 - Two reviewer passes (verdict-only, excerpts inline). Pass 1 (Lemma A, Cor. B, §3): GAP = missing hypothesis n ≥ 1 in Lemma A's statement (it is in §0) and a
   rounding (3.0221 → 3.0220, the step needs only 2.039); both fixed. Pass 2 (§4–5, forms): GAP = the printed definition of a reduced form omitted 2|a| < √Δ + b
   (the code and §4.1 use the full definition); fixed. No mathematical gap found.
@@ -60,7 +60,7 @@ Output `logs/cert_output.txt`; survivor log `logs/survivors.txt` (h between 21 a
 arXiv listings math.NT Oct–Nov 2026, arXiv API (Kopp, Lagarias, unit-generated, one class per genus, Richaud–Degert, exponent two, idoneal), Semantic Scholar
 citations of 2512.11311 (2, unrelated), Zenodo quoted phrases (3 AI summaries without theorems), HAL (0), GXL Evidence API (only KL and LMW 1993):
 no solution of Problem 1.7 and no unconditional exponent-2 list for these orders. The idoneal-number analogue (imaginary) was completed in Oct 2026 from the
-same half-plane (OpenAI QRH note, Jaswal on Zenodo); the real unit-generated case was not treated. Details: NOVELTY.md.
+same half-plane (external QRH note, Jaswal on Zenodo); the real unit-generated case was not treated. Details: NOVELTY.md.
 
 ## Caveat
 - The range Δ ≥ 10¹⁸ rests on Littlewood78 (reviewed CORRECT in this project, not refereed) and through it on the Lean-checked half-plane; Littlewood78 itself

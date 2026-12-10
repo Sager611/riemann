@@ -39,7 +39,7 @@ for sigma in sigmas:
         an = a[1:] * n ** (-sigma)
         sel = an != 0
         an, logn = an[sel], logn[sel]
-        B = int(max(8, min(128, 2_000_000 // max(1, len(logn)))))  # E is B x len(logn) complex: <= 32 MB
+        B = int(max(8, min(128, 2_000_000 // max(1, len(logn)))))  # E is B x len(logn) complex: <=
         kk = np.arange(B)
         E = np.exp(-1j * h * np.outer(kk, logn))
         I = 0.0

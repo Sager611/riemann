@@ -5,7 +5,7 @@ import Riemann.Deep.DPCUncond.Lean.Tail
 
 rp ex lg x e := ex (e · lg x) for x > 0, 0 for x ≤ 0: Real.rpow on [0, ∞) for e ≠ 0 (Real.rpow_def_of_pos,
 Real.zero_rpow), built on dpclean's ExpLog (Riemann/Deep/DPCUncond/Lean/Tail.lean; Mathlib's Real.log and
-Real.rpow exceed the 290 MB cap, Riemann/Deep/OddRobin/LEAN.md). Lemmas: values, x^{e+f}, (xy)^e, (x^e)^f,
+Real.rpow exceed the  cap, Riemann/Deep/OddRobin/LEAN.md). Lemmas: values, x^{e+f}, (xy)^e, (x^e)^f,
 monotonicity in the base (e ≥ 0) and in the exponent (x ≥ 1), x^e ≤ max 1 x for e ∈ [0, 1].
 -/
 

@@ -72,7 +72,7 @@ Why the RH part matters mostly for θ ≳ 0.93: at the hand-over from Chirre–H
 
 ## Certificate
 
-One command, from this folder: sh run.sh (single-threaded, one process at a time, about 40 min, below 100 MB). It runs
+One command, from this folder: sh run.sh (single-threaded, one process at a time, about 40 min, below ). It runs
 - bprime.py: the routine B′ rerun (logs/bprime_results.json);
 - cert_ch.py: the 7/8 column (logs/cert_ch_results.json, log logs/cert_ch.log);
 - cert_ch.py --bp: the claimed column (logs/cert_ch_results_bp.json, logs/cert_ch_bp.log);
@@ -89,9 +89,9 @@ cert_ch.py imports Riemann/Deep/Mertens78/cert.py. Floating point only chooses X
 4. The self-checks found three bugs, all fixed before the final run: the maximum of the pieces was chosen by float, which overflows above 10^308 (caught by the Arb rounding re-check); the planner underflowed at θ ≤ 0.9 (plan 10^322.8 against Arb 10^384.0; the Arb value was a valid but poor bound; fixed with logaddexp); the range grid stopped at 10^3000 (extended to 10^100000 for θ < 0.91). logs/prelim/ keeps the runs before the final one.
 5. Hypotheses asserted in cert_ch.py and bprime.py: h ≤ x on every range, x ≥ 2·10^8, σ_L ≤ θ, σ_H ≤ θ and θ ≥ θ* in the final range, contiguous ranges from X₀ to X₁, T′ + 0.52 < T_PT, A′ > 0, 0 < a < 1, σ_H ≥ 0.89 (0.888 for B′, with the B2 exponent a′ < 2 asserted).
 6. Every constant of DERIVATION.md appears in the scripts (rg, see below).
-7. Footprint: one process at a time, single-threaded, at most 98 MB (top).
-8. Reviewer subagent pass on DERIVATION.md and certify(): FLAWED for two missing hypotheses (θ < 1 in Lemmas H4–H5; no gap between X₀ and X₁ when there are no ranges); both now stated and asserted in the code, no result changed. Lemmas H0, H1, H3 and the implementation of H4–H5 were confirmed.
-9. Independent float model (explore2.py, per-x optimal h, no ranges) gives 10^5.18 at θ = 0.9382 with 7/8 certificates against the certified 10^5.17.
+7. Footprint: one process at a time, single-threaded, at most  (top).
+8. Reviewer review pass on DERIVATION.md and certify(): FLAWED for two missing hypotheses (θ < 1 in Lemmas H4–H5; no gap between X₀ and X₁ when there are no ranges); both now stated and asserted in the code, no result changed. Lemmas H0, H1, H3 and the implementation of H4–H5 were confirmed.
+9. Independent float model (analysis.py, per-x optimal h, no ranges) gives 10^5.18 at θ = 0.9382 with 7/8 certificates against the certified 10^5.17.
 
 ## Novelty
 
@@ -102,10 +102,10 @@ NOVELTY.md: arXiv math.NT listings of Oct and Nov 2026, the arXiv API, HAL and Z
 - Black boxes: Chirre–Helfgott's bound (unrefereed arXiv v1) for x ≤ X₀ (10^240 at θ = 0.9409 up to 10^3840 at θ = 0.8992); Platt–Trudgian (refereed); Mertens78's certificates and lemmas (reviewer: correct, 5 Nov).
 - The gain is a constant, not an exponent: θ ≥ θ* of a half-plane certificate is still needed as x → ∞. For θ ≤ 0.9277 the part due to RH to 3·10^12 is at most 1.5×; the large gains over the record row there are routine (B′ certificates, re-optimised smoothing, Chirre–Helfgott for small x).
 - The real size of M(x) is about √x; all of this is far from sharp.
-- Only a subagent reviewer pass so far (item 8 of Checks); the formal reviewer verdict for DISCOVERIES is the orchestrator's step.
+- Only a review reviewer pass so far (item 8 of Checks); the formal reviewer verdict for DISCOVERIES is the review's step.
 
 RH relevance: N10.
 
 ## Files
 
-Riemann/Deep/MertensCH/: REPORT.md, DERIVATION.md, NOVELTY.md, run.sh (the one command), cert_ch.py (certificate), bprime.py (B′ translation), table.py, compare.py and bptable.py (comparison tables, floating point), explore2.py (first float exploration, untrusted), logs/ (final run of 2026-11-11 12:47–13:29 UTC: cert_ch*.log, cert_ch_results*.json, bprime_results.json, bprime.log, JL0.json, cert_*_Bp.json, table.md; logs/prelim/: earlier runs, identical constants).
+Riemann/Deep/MertensCH/: REPORT.md, DERIVATION.md, NOVELTY.md, run.sh (the one command), cert_ch.py (certificate), bprime.py (B′ translation), table.py, compare.py and bptable.py (comparison tables, floating point), analysis.py (first float exploration, untrusted), logs/ (final run of 2026-11-11 12:47–13:29 UTC: cert_ch*.log, cert_ch_results*.json, bprime_results.json, bprime.log, JL0.json, cert_*_Bp.json, table.md; logs/prelim/: earlier runs, identical constants).

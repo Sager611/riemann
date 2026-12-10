@@ -1,7 +1,7 @@
 NO DISCOVERY: Zhang's step (19) confuses a conjugate-pair factor with a zero quadruplet; an off-line quadruplet is two distinct factors (α and 1−α), so "l ≠ i" is no contradiction. Elementary and circular; formal refutation new but not significant.
 
 # Audit: Weicun Zhang, "A Proof of the Riemann Hypothesis via a New Expression of ξ(s)", Preprints.org 202108.0146 v60 (24 July 2026)
-PDF: `.scratch/zhang/p.pdf`, text `.scratch/zhang/p.txt` (curl is blocked by the CDN; Node `fetch` works).
+PDF: `[local file]`, text `[local file]` (curl is blocked by the CDN; Node `fetch` works).
 
 **Verdict: Lemma 6 (⇒ of eq. 13) is false; it fails at eq. (19).** §1, Lemmas 3, 4, 5, 7 and the convergence work (22)–(24) are fine.
 

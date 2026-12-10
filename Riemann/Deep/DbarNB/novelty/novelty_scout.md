@@ -1,4 +1,4 @@
-Novelty scout (2026-11-20; arXiv/Zenodo listing + GXL evidence API + repo scan)
+Novelty review (2026-11-20; arXiv/Zenodo listing + GXL evidence API + repo scan)
 
 Claim checked: under RH alone, continuous BBLS/Burnol D(lambda)^2 log(1/lambda) -> sum_rho m_rho^2/|rho|^2; also D(lambda)^2 << 1/log(1/lambda).
 

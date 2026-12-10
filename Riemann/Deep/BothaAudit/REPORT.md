@@ -45,7 +45,7 @@ not the values. Botha's own float levels agree: his mu_ref (= his upper bound fo
 - **Imported method.** rh60 v1 (bramble_trace, rStation, 26 Oct 2026) proves only positivity, inf σ(A_a) > 0 for a ≤ 2 (its Thm 1.1), by full-source
   Schur certificates: exact core elimination (displacement rank 2), interval assembly of the intermediate Schur matrix, a moment/Abel bound for the
   distant block, a structured backward-error LDL. rh45 v1 (lihongmin) supplies the Green-response identity and the bases. Botha's Theorem V is his
-  own shifted (μ) and deflated (ϑ⟨Φ, ·⟩²) general-L version; supplement/PROOFS.md P1–P23 re-derives every constant (written 31 Oct with Claude,
+  own shifted (μ) and deflated (ϑ⟨Φ, ·⟩²) general-L version; supplement/PROOFS.md P1–P23 re-derives every constant (written 31 Oct with analysis,
   reviewed only by AI agents, no human check). PROOFS §11 lists what it does not prove: stage S's cell evaluation (Elston's schur_upper, the
   prime-norm bound s(L) of (V1)), the implementation of Elston's integer Cholesky (V2), the operator setup (closability, min-max), Arb itself.
 - **Structure of one certificate** (record fields, L = 2 odd): core K = 512 with M = A_core − μ ≻ 0 by exact integer Cholesky (m_core = 1.79e-278,
@@ -61,20 +61,20 @@ not the values. Botha's own float levels agree: his mu_ref (= his upper bound fo
 - **Rule E** (N raised by 1024 at 1.92364501953125 after the registered λ_2 rungs failed at V4) is post hoc, but not needed: λ_2^ev(1.92365) ≥
   λ_2^ev(1.93262) ≥ μ_l2(1.93262) = 1.302e-236 (lem:mono), so min(μ_odd(1.92365) = 1.232e-236, 1.302e-236)/U(1.91913) = 448 > 1; the next step
   uses only bounds at 1.93262. Closure valid (also with our U, sec. 4).
-- **His certificate runs cannot be rerun under the 290 MB cap**: record field peak_gb = 1.49–3.43 GB per window (N = 12288–69632, 300–2630 s on a
-  64-vCPU VM). We reran what fits: the record checker (sec. 3a) and an independent recomputation of every bound we can bound from the other side.
+- **His certificate runs cannot be rerun under the  cap**: record field peak_gb = 1.49– per window (N = 12288–69632, 300–2630 s on a
+   VM). We reran what fits: the record checker (sec. 3a) and an independent recomputation of every bound we can bound from the other side.
 
 ## 3a. Rerun of Botha's own scripts (under the cap)
 - code/rh60route/check_steps.py data/piece4/glue data/piece4/windows.txt --stamp 7a3c6b28…b9e8: "ALL STEPS PASS (53 comparisons): simple-even
-  on [1.4035, 2] (minimum step ratio 2.099)"; with --l2-from 1.92364501953125=1.9326171875 (no rule E): the same line; 35 MB, < 15 s
+  on [1.4035, 2] (minimum step ratio 2.099)"; with --l2-from 1.92364501953125=1.9326171875 (no rule E): the same line; , < 15 s
   (logs/botha_check_steps*.out). This validates his records against his step rule; it recomputes no window (his own caveat).
-- certify.py / sr.c (Theorem V) and fr_sweep.py (K = 640, prec 4000: t = 1125 s and > 225 MB for the matrix alone) do not fit the cap:
+- certify.py / sr.c (Theorem V) and fr_sweep.py (K = 640, prec 4000: t = 1125 s and >  for the matrix alone) do not fit the cap:
   not rerun. In their place, sec. 4 recomputes the upper side independently and tests every lower bound against it.
 
 ## 4. Independent upper side: our rigorous U replaces fr_sweep on all of (1.7006, 2] (point.py, compare2.py; proofs FULLPROOF.md secs. 1–3)
 At every grid point point.py evaluates, in Arb from the generator balls (no rounded matrix), the Rayleigh quotient of deig's exact-dyadic even
 vector y_1 (U ≥ λ_1^even), the 2×2 Rayleigh–Ritz pencil on span(y_1, y_2) (U2 ≥ λ_2^even) and the odd quotient (Uo ≥ λ_1^odd), at c_q < e^{2L}
-(checked in Arb), so by monotonicity they bound the eigenvalues at L itself. Peaks: ≤ 44 MB per point (deig ≤ 41 MB), ≤ 50 s per point.
+(checked in Arb), so by monotonicity they bound the eigenvalues at L itself. Peaks: ≤ [measurement omitted] per point (deig ≤ [measurement omitted]), ≤ 50 s per point.
 (a) Consistency of every Botha lower bound with our upper bounds (a ratio < 1 would refute his record): Uo/μ_odd ∈ [2.20, 3.11], U2/μ_l2 ∈ [3.37, 6.39]
     (1365 at L = 1.89587, his weak 1/1024 rung), all 31 windows: no contradiction. Our U exceeds his U(L) by 1.43–2.15 (smaller basis: N ≤ 600).
 (b) Hybrid step test, his μ with OUR U: U_ours(c_q(L_i)) < min(μ_odd, μ_l2)(L_{i+1}) holds for all 30 consecutive pairs in (1.7006, 2], ratios
@@ -95,7 +95,7 @@ started from its certified endpoint U(30) = 3.27353749418e-150:
 | 92/3 → 251/8 | 6.75090730136e-154 | 1.350188e-153 | 1.00300264109e-157 | 1.350188e-154, 1.350188e-154 | 4450 / 4449 | 320 | 960 | ok | 115; [None, 34]; [100, 32] | 611.1 |
 | 251/8 → 385/12 | 1.00300264109e-157 | 2.006015e-157 | 1.72477599362e-161 | 2.006015e-158, 2.006015e-158 | 4763 / 4762 | 320 | 960 | ok | 106; [99, 31]; [95, 28] | 975.8 |
 
-covered: [30, 385/12] = [30, 32.083333]; ok steps 3, failed attempts 0; max RSS 115 MB
+covered: [30, 385/12] = [30, 32.083333]; ok steps 3, failed attempts 0; max RSS
 Hence (Courant–Fischer + monotonicity, ../WeilSimple sec. 5): for every λ² ∈ [30, 385/12] = [30, 32.0833] (L ∈ [1.7006, 1.7341]) QW_λ has a simple,
 even ground state; with WeilSimple and CCMFMM, λ² ∈ [2, 32.0833]. Steps of 0.67–0.71 in c; 6–16 min each on the shared machine. The chain was stopped
 at 20:01 UTC for time during the step from 385/12. Single windows λ² = 47, 54: not attempted (time; CCMFMM's λ² = 40 window took 1783 s, and the
@@ -107,7 +107,7 @@ Galerkin values (top eigenvalue of 2·PR_N on our even and odd bases, N = 200/40
 31 windows, margin s − Ritz₈₀₀ ≥ 0.0044 (L = 1.71002: 5.63092/5.63155/5.63187 vs s = 5.63654; L = 2: 7.97326/7.97400/7.97429 vs s = 7.97984).
 No violation; the near-agreement (0.07 %) also confirms the normalisation. This is a consistency test, not a proof of (V1).
 
-## 7. Reviewer (one reviewer subagent, on the most delicate new step: Lemma G + the hybrid step, values pasted inline)
+## 7. Reviewer (one reviewer review, on the most delicate new step: Lemma G + the hybrid step, values pasted inline)
 Verdict GAP, on wording only: Lemma G's "any vectors work" needs y_1, z_1 ≠ 0 and y_1, y_2 independent (else det(H − tG) ≡ 0); closed in
 FULLPROOF sec. 2 (Arb would return an infinite or NaN ball otherwise; every bound printed is finite). Everything else CORRECT: exact-dyadic vectors
 from floats are legitimate trial vectors; the pencil root bounds λ_2^even; the j = 0 even row matches the closed form; rounding c_q down is the
@@ -123,21 +123,21 @@ right direction; the hybrid step uses only the one-vector U and proves simple-ev
   P1–P23, AI-written and AI-reviewed), stage S's s(L) (Elston's schur_upper; our Galerkin test, sec. 6, finds no violation), Elston's integer
   Cholesky for (V2), and the operator setup.
 
-## 9. Cost and memory (one process at a time, single-threaded, background priority; every process under memcap 290 MB)
-| job | peak (maxrss / memcap) | wall time |
+## 9. Cost and memory (one process at a time, single-threaded, background priority; every process under resource wrapper )
+| job | peak (maxrss / resource wrapper) | wall time |
 |---|---|---|
-| point.py per window (gen + deig even/odd + Arb Rayleigh quotients), N = 320–600 | ≤ 44 MB (deig ≤ 41 MB) | 12–50 s |
-| truncation study c = 54.598, N = 800 (deig) | 69 MB | 48 s per sector |
-| CCMFMM chain step (gstate NG = 320; prep; slt LDL, n ≈ 3300–4500) | gstate 111, prep 72–83, LDL 15–16 MB | 6–15 min |
-| Botha's check_steps.py (both variants) | 35 MB | < 15 s |
-| Botha's certify.py per window (his record field peak_gb) | 1.47–3.43 GB | not run (cap) |
+| point.py per window (gen + deig even/odd + Arb Rayleigh quotients), N = 320–600 | ≤ [measurement omitted] (deig ≤ [measurement omitted]) | 12–50 s |
+| truncation study c = 54.598, N = 800 (deig) |  | 48 s per sector |
+| CCMFMM chain step (gstate NG = 320; prep; slt LDL, n ≈ 3300–4500) | gstate 111, prep 72–83, LDL 15– | 6–15 min |
+| Botha's check_steps.py (both variants) |  | < 15 s |
+| Botha's certify.py per window (his record field peak_gb) | 1.47– | not run (cap) |
 
 ## 10. Files (Riemann/Deep/BothaAudit/)
 - Scan and upper bounds: scan.py (FastWeilMat, Python Arb cross-check), gen.py (generators + entrywise test), deig.c (float LDL + inverse
   iteration; build: cc -O2 -o deig deig.c -lflint -lgmp -lmpfr -lm), post.py, one.sh, scan_grid.sh, mkgrid.py, point.py (rigorous U, U2, Uo),
   scan2.sh, compare2.py (his records vs ours; hybrid steps; his step ratios), falsify.py, scheck.py (sec. 6), weil_matrix.py (copy of CCMFMM's).
-- Chain: ccm/ (CCMFMM scripts, FULLPROOF sec. 5), chain.sh, table_chain.py; binaries and runs lived in .scratch/bothaaudit (deleted).
-- compare2.py and scheck.py read Botha's zip unpacked to .scratch/bothaaudit/b (fetch: Zenodo API record 23852617; deleted after the run).
+- Chain: ccm/ (CCMFMM scripts, FULLPROOF sec. 5), chain.sh, table_chain.py; binaries and runs lived in [local file] (deleted).
+- compare2.py and scheck.py read Botha's zip unpacked to [local file] (fetch: Zenodo API record 23852617; deleted after the run).
 - Logs: logs/points.jsonl (31 windows), logs/points_mem.txt, logs/compare2.out, logs/falsify.out, logs/conv.jsonl, conv30.jsonl, scan_N240.jsonl,
   scan_float.jsonl (float-only first pass), val.jsonl, logs/chain.jsonl / chain.out, logs/botha_check_steps*.out, logs/scheck.out, logs/grid.txt.
 

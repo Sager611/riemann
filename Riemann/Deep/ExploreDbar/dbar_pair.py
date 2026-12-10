@@ -1,4 +1,4 @@
-# explore59 dbar_pair.py : (a) close pair -> no 1/|zeta'| blow-up; (b) trivial-zero penalty nu_k; (c) off-line moved pair floor
+# analysis dbar_pair.py : (a) close pair -> no 1/|zeta'| blow-up; (b) trivial-zero penalty nu_k; (c) off-line moved pair floor
 import numpy as np, math, time
 from dbar_U import Kblock, U, zz
 t0 = time.time()

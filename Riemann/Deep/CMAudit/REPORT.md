@@ -2,7 +2,7 @@ AUDIT PASSED: CMQuartic Lemmas 1–4, Theorem A (for 0.6 ≤ σ ≤ 1), Proposit
 
 # CMAudit: referee of the CM least-prime chain (CMQuartic, CM2, CM3), 2026-11-12
 
-Brief: `.scratch/orca/cmaudit-brief.md`. Long derivations: [DERIVATION.md](DERIVATION.md) (D1–D10). Scripts and outputs: [checks/](checks/). Line numbers refer to [CMQuartic NOTE](../CMQuartic/NOTE.md) ([CMQ]), [CM2 NOTE](../CM2/NOTE.md), [CM3 NOTE](../CM3/NOTE.md). Refereed Q-analogues used as black boxes: [R2] Prop 1, [R3] Lemmas 3–9, [R5] Lemma P ([RC5Audit](../RC5Audit/REPORT.md), [REPORT2](../RC5Audit/REPORT2.md)), [C] Lemmas 2–5 ([RCAudit](../RCAudit/REPORT.md)).
+Brief: `[local file]`. Long derivations: [DERIVATION.md](DERIVATION.md) (D1–D10). Scripts and outputs: [checks/](checks/). Line numbers refer to [CMQuartic NOTE](../CMQuartic/NOTE.md) ([CMQ]), [CM2 NOTE](../CM2/NOTE.md), [CM3 NOTE](../CM3/NOTE.md). Refereed Q-analogues used as black boxes: [R2] Prop 1, [R3] Lemmas 3–9, [R5] Lemma P ([RC5Audit](../RC5Audit/REPORT.md), [REPORT2](../RC5Audit/REPORT2.md)), [C] Lemmas 2–5 ([RCAudit](../RCAudit/REPORT.md)).
 
 ## Verdict table
 
@@ -57,7 +57,7 @@ Brief: `.scratch/orca/cmaudit-brief.md`. Long derivations: [DERIVATION.md](DERIV
 
 ## Numerical falsification tests (all passed)
 
-**Per field.** Own PARI/GP 2.19 code ([checks/cmls.gp](checks/cmls.gp)): K = F(√−α), class groups by bnfinit, conjugation c from nfgaloisconj, 𝔇_{K/F} = 𝔇_K/f′(y), primes grouped into c-orbits, all ideals of norm ≤ N_max enumerated with class, O_F-content and Z-content. 22 fields: Q(√5) 13 (9 with prime D, 2 with D = p₁p₂, 2 with even 𝔡), d_K = 1.0·10⁴ … 1.0·10⁸, h_K = 3 … 239; Q(√2) 6, d_K = 2.8·10⁴ … 9.9·10⁷; Q(√10) 3 (h_F = 2, so 𝒵_K ≠ Ĉl_K), d_K = 1.7·10⁶ … 9.9·10⁷, h_K ≤ 180. N/√d_K ∈ {1/8, …, 16}; N ≤ 1.6·10⁵, up to 2.1·10⁵ ideals per field. Peak memory 51 MB, single-threaded ([out_q5.txt](checks/out_q5.txt), [out_q2.txt](checks/out_q2.txt)).
+**Per field.** Own PARI/GP 2.19 code ([checks/cmls.gp](checks/cmls.gp)): K = F(√−α), class groups by bnfinit, conjugation c from nfgaloisconj, 𝔇_{K/F} = 𝔇_K/f′(y), primes grouped into c-orbits, all ideals of norm ≤ N_max enumerated with class, O_F-content and Z-content. 22 fields: Q(√5) 13 (9 with prime D, 2 with D = p₁p₂, 2 with even 𝔡), d_K = 1.0·10⁴ … 1.0·10⁸, h_K = 3 … 239; Q(√2) 6, d_K = 2.8·10⁴ … 9.9·10⁷; Q(√10) 3 (h_F = 2, so 𝒵_K ≠ Ĉl_K), d_K = 1.7·10⁶ … 9.9·10⁷, h_K ≤ 180. N/√d_K ∈ {1/8, …, 16}; N ≤ 1.6·10⁵, up to 2.1·10⁵ ideals per field.  , single-threaded ([out_q5.txt](checks/out_q5.txt), [out_q2.txt](checks/out_q2.txt)).
 
 | Quantity | Result |
 |---|---|
@@ -89,7 +89,7 @@ Reading: the content-weighted constant is ≍ κ_K(N + √d_K) with no power of 
 - Pole killed: slope in N on [4√X, X/2] between −0.33 and 0.00; slope in X at fixed N/X = 1/16, 1/8, 1/4, 1/2: −0.07, +0.07, −0.03, +0.15 (the last is N = X/2, outside Theorem 1's range N ≤ X^{1−4δ}). LHS stays at the family size, as Theorem 1 says.
 - Pole present: slope in N 0.66 → 0.92, R1 up to 100: the trivial character, about N/√X times the family size (CM2 §4.9 Remark (1)).
 - N < 4√X (where a_V removes most of b): pole-killed R1 = 0.9–5.0, flat in X, with χ = 1 carrying 19–90 %, as for F = Q in RC5Audit.
-- Peak memory 127 MB; X = 16000 took 7.7 min.
+-  ; X = 16000 took 7.7 min.
 
 ## Literature check
 

@@ -3,9 +3,9 @@ L20 box region A s=-1 (|t|<=100): certified, 1960 boxes, min lower bound [3.6010
 L20 box region B u > 0 (|t|>=100): certified, 7 boxes, min lower bound [0.0037231233645886015385142 +/- 2.58e-26], 1 s
 L20 box region B u < 0 (|t|>=100): certified, 7 boxes, min lower bound [0.0050465764859665938440879 +/- 1.40e-27], 1 s
 L20: (K) CERTIFIED on 0<=b<=1/2, t != 0 (2-D boxes, no harmonicity)
-memcap: peak 0 MB rc=0
+
         7.90 real         1.14 user         4.80 sys
-            34947072  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -21,4 +21,4 @@ memcap: peak 0 MB rc=0
                 8138  involuntary context switches
             62372181  instructions retired
             39809469  cycles elapsed
-             2261328  peak memory footprint
+

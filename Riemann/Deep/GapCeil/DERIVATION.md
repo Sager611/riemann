@@ -136,12 +136,12 @@ is X^b d(X) with d ≥ δ > 0.
 
 | κ | float sup_v λ/κ² | certified (r = 2, N = 72, cells shrink 0.7; 0.4 at 3.305) |
 |---|---|---|
-| 3.305 | 0.9981910 | yes: 39 operators (18 v-cells), D = 50, 289 bits, max C/δ = 0.37, 179 MB, 206 s |
-| 3.31 | 0.9941218 | yes: 21 operators (9 v-cells), D = 50, 289 bits, max C/δ = 0.37, 166 MB, 168 s |
-| 3.35 | 0.9625653 | yes: 15 operators (6 v-cells), D = 50, 292 bits, max C/δ = 0.36, 159 MB, 145 s |
-| 3.50 | 0.8585740 | yes: 13 operators (5 v-cells), D = 50, 292 bits, max C/δ = 0.34, 187 MB, 151 s |
-| 4.00 | 0.6284830 | yes: 9 operators (3 v-cells), D = 76, 377 bits, N = 48, max C/δ = 0.63, 214 MB, 184 s |
-| 5.00 | 0.3956651 | yes: 9 operators (3 v-cells), D = 76, 397 bits, N = 48, max C/δ = 0.61, 284 MB, 147 s |
+| 3.305 | 0.9981910 | yes: 39 operators (18 v-cells), D = 50, 289 bits, max C/δ = 0.37, , 206 s |
+| 3.31 | 0.9941218 | yes: 21 operators (9 v-cells), D = 50, 289 bits, max C/δ = 0.37, , 168 s |
+| 3.35 | 0.9625653 | yes: 15 operators (6 v-cells), D = 50, 292 bits, max C/δ = 0.36, , 145 s |
+| 3.50 | 0.8585740 | yes: 13 operators (5 v-cells), D = 50, 292 bits, max C/δ = 0.34, , 151 s |
+| 4.00 | 0.6284830 | yes: 9 operators (3 v-cells), D = 76, 377 bits, N = 48, max C/δ = 0.63, , 184 s |
+| 5.00 | 0.3956651 | yes: 9 operators (3 v-cells), D = 76, 397 bits, N = 48, max C/δ = 0.61, , 147 s |
 
    - κ = 4 and 5 ran with N = 48 and D = 76. Their first runs, with D = 52 and 55, had failed even though the high-mode
      bound itself passed (C/δ ≤ 0.36).

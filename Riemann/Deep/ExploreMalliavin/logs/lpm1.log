@@ -13,4 +13,4 @@ L=1e+03: M1~0.182 floor~0.0066; background kurtosis 885.6 vs zeta M4~L^2/(2pi^2)
 L=1e+04: M1~0.102 floor~0.0017; background kurtosis 4229.5 vs zeta M4~L^2/(2pi^2)=5066059.2
 L=1e+06: M1~0.032 floor~0.0001; background kurtosis 76697.9 vs zeta M4~L^2/(2pi^2)=50660591821.2
 discrete LP J=32 M1=0.45: min zero density 0.06447, live length 1.0000; continuum 0.06090
-memcap: peak 0 MB rc=0
+

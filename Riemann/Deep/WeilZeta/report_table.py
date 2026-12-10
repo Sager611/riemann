@@ -1,5 +1,6 @@
 # report_table.py: the curated certificate table of REPORT.md sec. 2 (one row per c and parity; latest successful run wins),
-# with Chekmachev's own margin at his eps from his manifests (.scratch/weilzeta/chek, Zenodo 23847003) where our eps equals his.
+# with Chekmachev's own margin at his eps from his manifests ([local file], Zenodo 23847003) where our eps equals his.
+import os as _paths_os
 import json, glob, re, math, os
 from decimal import Decimal
 runs = {}
@@ -13,7 +14,7 @@ for f in ['logs/val.log', 'logs/z20.log', 'logs/z25.log', 'logs/z29.log']:
         key = (int(d['c']), d['sector'])
         tr = (reals[i], rss[i]) if len(reals) == len(js) else (None, None)
         runs[key] = (d, tr)
-chek = '/Users/adriansager/playground/riemann/.scratch/weilzeta/chek'
+chek = (_paths_os.environ.get('RIEMANN_PATH_E2EA3B1BAA', 'input-e2ea3b1baa'))
 print('| c | half-width a | parity of f | eps | margin (ours) | Chekmachev, same eps | bits | order / U | time (s) | peak RSS (GB) | status |')
 print('|---|---|---|---|---|---|---|---|---|---|---|')
 for (c, s), (d, (rr, mm)) in sorted(runs.items()):

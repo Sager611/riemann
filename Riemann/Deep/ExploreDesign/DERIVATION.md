@@ -1,4 +1,4 @@
-# ExploreDesign DERIVATION: guard-band exchange for the lattice design of Weil's form (explore27, 11 Nov 2026)
+# ExploreDesign DERIVATION: guard-band exchange for the lattice design of Weil's form (analysis, 11 Nov 2026)
 
 Notation as in ../WeilZeta/DERIVATION.md: c > 1, L = ln c, I = [-L/2, L/2], F(t) = int_I f e^{itx}, g = f * conj f(-.), supp g in [-L, L],
 g^(t) = int g e^{itx} = |F(t)|^2, ||f||^2 = (1/2pi) int |F|^2; pole(f) = 2|<f,cosh(x/2)>|^2 - 2|<f,sinh(x/2)>|^2;

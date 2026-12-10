@@ -18,4 +18,4 @@ e=5 k=11 eps=1 (1.0) a_2..a_11=[57, 0, 2225, 0, 0, -16807, 68457, 59049, 0, -316
    L(f,8) * pi^2 * sqrt7^0 / Omega^10 = 49/2880   numerator factors {7: 2}  denominator factors {2: 6, 3: 2, 5: 1}
    L(f,9) * pi^1 * sqrt7^1 / Omega^10 = 49/3840   numerator factors {7: 2}  denominator factors {2: 8, 3: 1, 5: 1}
    L(f,10) * pi^0 * sqrt7^0 / Omega^10 = 49/33792   numerator factors {7: 2}  denominator factors {2: 10, 3: 1, 11: 1}
-memcap: peak 14 MB rc=0
+

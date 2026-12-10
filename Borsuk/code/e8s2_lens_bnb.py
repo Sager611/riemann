@@ -4,6 +4,7 @@ Symmetry W(D8) (permutations, even sign changes); exact orbit canon: sorted |ent
 entry is 0); Stab(x0)-canon of y: per block of equal signed x0 entries (x0 != 0) sorted y*sign, zero block sorted |y|
 (+ parity of minus signs there when that part of y has no zero).  Lenses {z: <z,x0> >= THR, <z,y> >= THR} -> bnb_colour.py.
 Usage: e8s2_lens_bnb.py THR K OUT"""
+import os as _paths_os
 import sys, json, os, subprocess, itertools, numpy as np
 sys.path.insert(0, 'Borsuk/code')
 THR, K, out = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
@@ -41,7 +42,7 @@ for oc, x0 in sorted(orbs.items()):
     for key, j in reps.items():
         if (THR, tuple(x0), tuple(V[j].tolist())) in done: continue
         L = np.flatnonzero((G[i0] >= THR) & (G[j] >= THR)); Ll = L.tolist()
-        fn = 'Borsuk/.scratch/e8s2l_%d_%d_%d.npy' % (THR, i0, j); np.save(fn, V[L].astype(float))
+        fn = (_paths_os.environ.get('RIEMANN_PATH_0ED4CB80F0', 'input-0ed4cb80f0-%d-%d-%d')) % (THR, i0, j); np.save(fn, V[L].astype(float))
         jobs.append({'fn': fn, 's': s2, 'K': K, 'F': '%d,%d' % (Ll.index(i0), Ll.index(j)), 'TL': int(os.environ.get('BNB_TL', '72000')), 'tag': 'e8s2_%d_%d_%d' % (THR, i0, j), 'meta': {'THR': THR, 'x0': list(x0), 'y': V[j].tolist(), 'lens': len(L)}})
 from bnbpool import run_bnb
 def rec_(jb, res):

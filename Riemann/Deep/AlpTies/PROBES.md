@@ -1,4 +1,4 @@
-# PROBES — alpties (20 Nov 2026). Exact arithmetic; code/ and logs/ in this folder. memcap.sh 290 MB wrapper on every run (its sampler reported peak 0 MB: the runs were short, < 30 s, pure-Python/sympy on tiny inputs).
+# PROBES — alpties (20 Nov 2026). Exact arithmetic; code/ and logs/ in this folder.   wrapper on every run (its sampler reported peak [measurement omitted]: the runs were short, < 30 s, pure-Python/sympy on tiny inputs).
 
 ## A. InducedSimpleLowestAlcove is Jantzen's closed-bottom-alcove criterion, and it is sharp where the brief predicts (code/p_alcove.py, logs/p_alcove.log)
 - Archive statement (Development/AbelianVarietyTheory/PublishedTheorems/GlobalTheta/WeylDualWeylLatticesAgreeOfLowestAlcove.lean:19-25): for p prime, k of characteristic p, a dominant weight λ of GL_N with λ_i − λ_j + (j − i) ≤ p for all i < j, the polynomial model ∇(λ) = nablaSq k N λ ⊂ k[x_ij] is ≠ ⊥ and has no GL_N-submodules except ⊥ and itself (IsGLSubmodule: stable under GL_N(A) for every k-algebra A, i.e. as an algebraic-group module).

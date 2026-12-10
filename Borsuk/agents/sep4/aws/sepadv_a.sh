@@ -1,1 +1,0 @@
-SC_PLEPOOL=1000 SC_SECONDS=1800 $PY Borsuk/agents/sep4/sep4_cegar.py Borsuk/agents/sep4/conf/reg_0.3333.json 0.99 0.5 300 200000 81 Borsuk/agents/sep4/aws/sepadv_reg_0.3333 Borsuk/agents/sep4/pools/b95.npy

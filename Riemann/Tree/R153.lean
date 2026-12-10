@@ -7,7 +7,7 @@
 * Math.SE: Sun has no questions there. Sun's 1807.01181 Conj. 1.1 (a+b+c+d−1 = x = abcd solvable in every field of
   characteristic ≠ 2, 3): holds in F_p, p ≤ 13.
 * OEIS, other authors: nothing new on abelian groups; A394532's Carmichael generalization is already marked false there.
-  Rejected scout claim on A397806 (Malécot): its conjecture is that the MAXIMUM a(n) is attained by a sorted list, which a
+  Rejected review claim on A397806 (Malécot): its conjecture is that the MAXIMUM a(n) is attained by a sorted list, which a
   single value set where sorting is not optimal does not refute.
 * Timed out: MO pages 1–2; OEIS "finite field" by other authors.
 -/

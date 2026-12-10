@@ -9,4 +9,4 @@
   ... 18000000 boxes, stack 17
   ... 20000000 boxes, stack 15
   ... 22000000 boxes, stack 15
-memcap: killed after 1500 s (peak 26 MB)
+resource wrapper: killed after 1500 s

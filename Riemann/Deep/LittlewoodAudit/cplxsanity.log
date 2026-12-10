@@ -9,7 +9,7 @@ q=13 k=1 (complex, a=1): |L(1)|=1.406135 Z=0.23115 r1=-7.61e-04 (<= k1 Z = 2.33e
 q=13 k=6 (real, a=0): |L(1)|=0.662735 Z=0.19833 r1=-9.21e-04 (<= k1 Z = 2.00e-01) r0=+1.83e-05 (<= k0 Z = 1.05e-02) OK
 28 characters, 0 failures; max |r1|/(kappa_1 Z) = 0.008, max |r0|/(kappa_0 Z) = 0.003 (GRH zeros: small)
        12.56 real         7.40 user         0.26 sys
-            80035840  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -25,5 +25,5 @@ q=13 k=6 (real, a=0): |L(1)|=0.662735 Z=0.19833 r1=-9.21e-04 (<= k1 Z = 2.00e-01
                17615  involuntary context switches
            430252917  instructions retired
            192974121  cycles elapsed
-            19153400  peak memory footprint
-memcap: peak 18 MB rc=0
+
+

@@ -1,4 +1,4 @@
-# CERT.md — certifying a fan rule at the type-3 crux (r = 1/3): reduction and pilots (agent open3b)
+# CERT.md — certifying a fan rule at the type-3 crux (r = 1/3): reduction and pilots (agent a research track)
 
 Labels: PROVED, MEASURED (pilot runs, floating point), SKETCH.  Notation as in c3b.py: contacts p_k, R = 1/sqrt3,
 Omega_3 = B(0, R) ∩ ⋂_k B(p_k, 1); a *central fan* F_Q has the five closed cells C_i(Q) = {x : <x, Q v_i> >= <x, Q v_j> for all j}.
@@ -35,7 +35,7 @@ far pair subject to all convex constraints; T = 0.999)
 - Blocking is robust: with every far-pair endpoint required to be >= 0.01 or 0.03 inside its cell (<x, D_k − D_j> >= δ, i.e. ≈ 0.6° /
   1.9° from all cell walls) M = 10 and M = 20 are still blocked by the first start (solver outcome).  Without δ the computed optima
   sit on cell walls; the δ-runs show the walls are not needed for these instances.
-- M = 40: best shortest far pair 0.9884 after one start (337 s); runs with δ = 0.01 for M = 40, 60, 80 on AWS (blk_40/60/80).
+- M = 40: best shortest far pair 0.9884 after one start (337 s); runs with δ = 0.01 for M = 40, 60, 80 on remote (blk_40/60/80).
 - Designed families (famcegar.py: adversary as above, defender = best central fan found for the found configuration): blocked at
   every size up to 19 fans; each blocking configuration is easy for fans (best fan found 0.65–0.78, numerical), i.e. the adversary
   plants one near-diametral pair in a suitable cell per fan.
@@ -46,9 +46,9 @@ far pair subject to all convex constraints; T = 0.999)
 - Soundness test sound_sph.py: 514 real blocked cases, 0 violations.  Floating-point trap caught: a first 'UNSAT with 10 fans'
   (m = 8) came from contacts at 120.00000000000004° being declared incompatible; all comparisons now carry a 1e-9 tolerance.
 - Spherical sets (cegar_sph.py, T = 0.999, threshold angle 119.80°): m = 8, 12 box-level obstruction at once; m = 16 after 2 escapes
-  (120.7°); m = 20 after 16 escapes / 36 fans (121.1°, 1 h, 17 GB); m = 24 out of memory (45 GB, 210 M lazy clauses).
+  (120.7°); m = 20 after 16 escapes / 36 fans (121.1°, 1 h, ); m = 24 out of memory (, 210 M lazy clauses).
 - Full crux (cegar4d.py, shell rho_T = 0.5167 <= |x| <= R, L radial layers): m = 8, L = 2 obstruction (1.090 vs 0.999); m = 12, L = 2
-  obstruction (1.042, 28 GB, 54 min); m = 16 killed (memory).  Fake sets contain thousands of boxes.
+  obstruction (1.042, , 54 min); m = 16 killed (memory).  Fake sets contain thousands of boxes.
 
 ## 3. Reading
 - Certification of CF/CF0 over the full parameter space is reduced EXACTLY to the existence of a finite family with an infeasible

@@ -1,7 +1,7 @@
 AUDIT PASSED: Theorem 1 (hard-core augmentation of Lamzouri's Thm Main2) holds exactly as written, given Lamzouri's audited Prop SmallSetZeros, and the λ = 0.768 certificate is valid (margin 1.46·10⁻³; 7.0·10⁻⁴ by an independent second route); no counterexample on 22,490 zeros or on adversarial hard-core sequences.
 
-# HCAudit (Orca audit, N8, falsification first) — 12 Nov 2026, 17:20–17:55 UTC (agent hcaudit)
-Target: discoveries/small-gap-hardcore.md (DISCOVERIES N8), Riemann/Deep/ExplorePointProc (explore40). Proofs: [FULLPROOF.md](FULLPROOF.md).
+# HCAudit — 12 Nov 2026, 17:20–17:55 UTC (agent hcaudit)
+Target: discoveries/small-gap-hardcore.md (DISCOVERIES N8), Riemann/Deep/ExplorePointProc (analysis). Proofs: [FULLPROOF.md](FULLPROOF.md).
 Code: hc_indep.py, hc_rig.py, hc_zeros.py, hc_synth.py, hc_mf.py. Logs: logs/. Source: Lamzouri arXiv 2611.14486v1 TeX (l.n = its lines).
 
 ## Short answer
@@ -31,7 +31,7 @@ The brief's [T, 2T] / varying-log γ concern does not arise: Lamzouri never uses
 ## 3. Certificate and code audit (FULLPROOF §5)
 | check | result |
 |---|---|
-| reruns on /tmp copies (cert768, FULLARB=1, xcheck; cert770, cert775; shipped peaks 41 MB / 23 MB read first; neither script writes files) | identical to the shipped logs: margins 0.001462588425, 0.005142294469, 0.01374683343; all PASS |
+| reruns on [local path] copies (cert768, FULLARB=1, xcheck; cert770, cert775; shipped peaks  /  read first; neither script writes files) | identical to the shipped logs: margins 0.001462588425, 0.005142294469, 0.01374683343; all PASS |
 | f > 0, f^ < 0 on [U, ∞), independent of Sturm | Arb root isolation: p's only real root −0.000218; q's largest real root 40.357846 < w0 = 40.358051 < 2πs²U² (f^ changes sign 6·10⁻⁶ below U, harmless: k ≥ 3 distances > U strictly) |
 | M2 (checker: Cramér + Hermite ladder, M3 = 3536.5) | math re-derived; numerical max|f^'''| = 30.2: valid, loose |
 | second route (no Cramér): M2 ≤ 4326.5 by Arb ball cover, corners on a dg/40 lattice in Arb | c = −0.347481068, margin 7.014·10⁻⁴ > 0 PASS |
@@ -44,8 +44,8 @@ The brief's [T, 2T] / varying-log γ concern does not arise: Lamzouri never uses
 - cert_aug.py l.94 comment "+ 1e-15" is not implemented (float rounding of A, ~10⁻¹⁶, is covered by the final +10⁻¹² and FULLARB).
 - Statement: "λ < U" is never used, and "A = β = c = 0, U = λ recovers Thm Main2" needs any U ∈ (λ, 3λ] instead of U = λ.
 - Hypothesis can be weakened: f even, ≥ 0, L¹, C² near [−θ', θ'], sup u²|f^(u)| < ∞ (covers C_c² and Schwartz).
-- Watchdog: xcheck_aug.py peaks at 266 MiB RSS (its last line builds 43 Hermite arrays of 400,001 floats); memcap's ~3 s sampling
-  saw 23 MB and reports 0 MB for runs under one sample. Under the 300 MB cap, but short bursts escape the watchdog.
+- review: xcheck_aug.py peaks at [measurement omitted] RSS (its last line builds 43 Hermite arrays of 400,001 floats); resource wrapper's ~3 s sampling
+  saw  and reports  for runs under one sample. Under the  cap, but short bursts escape the review.
 
 ## 5. What Theorem 1 rests on
 Lamzouri 2611.14486v1 Prop SmallSetZeros and l.413–441 (unrefereed; lamzaudit PASSED line by line; Conrey's slope-8/7 density only
@@ -60,8 +60,8 @@ remainder → replaced by "for all large T" (ratio → 1 + log 2π < 4). It reco
 115 s without output; the proofread was done in-agent (fixed: multiplicity wording, a section reference, M_f = 0.776 in §6(a)).
 
 ## 7. Process
-One process at a time, single-threaded, memcap 290 MB. Peaks (ru_maxrss / memcap sample): cert768 43/20 MB, FULLARB 46/22, xcheck
-266 MiB/23 MB, cert770 41/0, cert775 41/19, hc_indep 47/0, hc_zeros 42/0, hc_synth 54/32, hc_rig 35/14, hc_mf 77/0. Each run ≤ 42 s.
-Downloads (/tmp/hcaudit) deleted. No edits outside Riemann/Deep/HCAudit/ and .scratch/hcaudit/.
+One process at a time, single-threaded, resource wrapper . Peaks ( / resource wrapper sample): cert768 43/, FULLARB 46/22, xcheck
+/, cert770 41/0, cert775 41/19, hc_indep 47/0, hc_zeros 42/0, hc_synth 54/32, hc_rig 35/14, hc_mf 77/0. Each run ≤ 42 s.
+Downloads ([local path]) deleted. No edits outside Riemann/Deep/HCAudit/ and [local file]
 
 RH relevance: N8

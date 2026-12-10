@@ -1,4 +1,4 @@
-# t1e_highprec.py -- explore3: validate the double-precision spectra (t <= 27) and extend to t = 30, 40 with
+# t1e_highprec.py -- analysis: validate the double-precision spectra (t <= 27) and extend to t = 30, 40 with
 # multiprecision QR eigenvalues (Arb acb_mat.eig(algorithm='approx')).
 import sys, time
 import numpy as np

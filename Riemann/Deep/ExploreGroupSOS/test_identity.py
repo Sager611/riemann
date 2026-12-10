@@ -1,6 +1,7 @@
 # test_identity.py: lattice identity at P = 2L, 3L, 5L vs Galerkin (galerkin_fast, independent code) for cosine-basis f.
+from pathlib import Path as _paths_Path
 import sys, math, numpy as np
-sys.path.insert(0, '/Users/adriansager/playground/riemann/Riemann/Deep/ChekAudit/evidence')
+sys.path.insert(0, (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ChekAudit/evidence'))
 from weil_lat import *
 from flint import ctx
 import galerkin_fast as gf

@@ -6,6 +6,7 @@ over subsets S of L_s containing 0 with all pairs at squared distance <= s (as i
 Lattices: Z4; D4 (even coordinate sum); A4 (Z^5, coordinate sum 0); A4* (5x - (sum x)1, x in Z^5, scaled by 5).
 Usage: python d2_lattice.py LATTICE SMAX
 """
+import os as _paths_os
 import sys, json, time, itertools
 import numpy as np
 from pysat.solvers import Solver
@@ -52,6 +53,6 @@ def solve(P, s, tl=3600):
 if __name__ == '__main__':
     name, smax = sys.argv[1], int(sys.argv[2]); P = points(name, smax)
     vals = sorted(set(((P * P).sum(1)).tolist()) - {0})   # lattice: squared distances = norms
-    out = open('Borsuk/.scratch/d2_%s.jsonl' % name.replace('*', 's'), 'w')
+    out = open((_paths_os.environ.get('RIEMANN_PATH_579EE9455D', 'input-579ee9455d-%s')) % name.replace('*', 's'), 'w')
     for s in vals:
         r = {'lattice': name, **solve(P, s)}; print(json.dumps(r), flush=True); out.write(json.dumps(r) + '\n'); out.flush()

@@ -1,4 +1,4 @@
-# run4.py (explore17): is the near-null ladder of the window Weil form spanned by the Riemann-Polya kernel Phi and its derivatives?
+# run4.py (analysis): is the near-null ladder of the window Weil form spanned by the Riemann-Polya kernel Phi and its derivatives?
 # Phi(u) = sum_n (2 pi^2 n^4 e^{9u/2} - 3 pi n^2 e^{5u/2}) exp(-pi n^2 e^{2u}), FT = Xi(t); Phi^{(j)} has FT (-it)^j Xi(t), zero at every zeta zero.
 import os, sys, time, math, numpy as np, mpmath as mp
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'WeilSimple'))

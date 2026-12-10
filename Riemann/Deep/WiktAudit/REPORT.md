@@ -1,4 +1,4 @@
-AUDITED SOUND UP TO: one unrepeated large run. The authors ran the 7300-bit core (K = 1088), the 192-bit assembly through M = 3,678,208 modes and the 918,464-pivot LDL once, and deposited only SHA-256 hashes and receipts of their core files and input matrices; a re-run needs about 6 GB of memory and 1-3 core-days per sector. All three gaps the authors declared are closed: the binary128 run plus our double-double division lemma, and our exact enumeration of the prime-norm breakpoints, which proves rho_W <= 11.101037276776648 < 11.101037276778 (the value used).
+AUDITED SOUND UP TO: one unrepeated large run. The authors ran the 7300-bit core (K = 1088), the 192-bit assembly through M = 3,678,208 modes and the 918,464-pivot LDL once, and deposited only SHA-256 hashes and receipts of their core files and input matrices; a re-run needs about [measurement omitted] of memory and 1--days per sector. All three gaps the authors declared are closed: the binary128 run plus our double-double division lemma, and our exact enumeration of the prime-norm breakpoints, which proves rho_W <= 11.101037276776648 < 11.101037276778 (the value used).
 
 # WiktAudit: is Wiktorowicz-Wiktorowicz's Weil positivity certificate at half-width 2.3029 rigorous?
 
@@ -14,7 +14,7 @@ RH relevance: N1 (Weil positivity on windows; RH iff positivity on every window)
   - The double-double run is also covered: + and * are Joldes-Muller-Popescu 2017, Algorithms 6 and 10 (Theorems 3.1 and 5.1). Their division (QD's accurate_div) has relative error < 10.0001 u^2 < 2^-102.6, which we prove in DDDIV.md. The budget assumes 2^-95.
 - **Their gaps (ii) and (iii), breakpoint completeness by count only and the rho_W generator not deposited: closed by recomputation.**
   - rhow_exact.c builds the operator from scratch. It enumerates all breakpoints exhaustively with exact integer labels; no floating-point comparison decides anything.
-  - Level 6 has 14,951,282 cells, exactly their count. Schur test with h = B^5 1: the proved bound is ‖B_p‖ <= ‖B‖ <= 11.101037276776648, below the 11.101037276778 used. 124 s, 75 MB.
+  - Level 6 has 14,951,282 cells, exactly their count. Schur test with h = B^5 1: the proved bound is ‖B_p‖ <= ‖B‖ <= 11.101037276776648, below the 11.101037276778 used. 124 s, .
 - **Further independent checks.** All match to the stated precision.
   - Our x-space Weil form (no Green identity) against their matrix entries.
   - Their pipeline code at small size against dense Schur complements.
@@ -59,7 +59,7 @@ First false or unjustified step: none.
   - Minimum cell width 1.07e-11, as theirs.
 - **(iii) rho_W generator not deposited.** Closed: rhow_exact.c, gen_consts.py and rhow_bound.py are a complete independent generator and checker. Our level-4 value 11.159163993665569 equals their quoted "order-4 value 11.159163994".
 
-## 4. What we recomputed (all single-threaded, under 130 MB)
+## 4. What we recomputed (all single-threaded, under )
 | check | result | file |
 |---|---|---|
 | Schur test for ‖B‖, exact labels (e,P,Q) = e a + log(P/Q). Comparisons: equal e exact in 128-bit; otherwise against integer enclosures of 2^56 e^{a} and 2^56 e^{2a} from 256-bit Arb balls; 0 undecided | levels 1-6: 43, 793, 11964, 148367, 1607080, 14951282 cells; max ratio 11.101037276776603; min h_5 = 112230.997 | rhow_exact.c, consts.h (gen_consts.py), rhow_exact6.log |
@@ -74,13 +74,13 @@ Notes:
 - The margin vanishes if rho_W is understated by about 1.2% (through t_M in the omitted tail). Our proved bound is 1.35e-12 below the value used.
 
 ## 5. What remains: exactly which computation
-- **Core** (step 4): 1088 x 1088 Arb matrices at 7300 bits, about 1.15 GB each, several alive at once (M, L^{-1}, T, T M, T M T^T). Our estimate is >= 6 GB; their run took 3433 s with 16 Arb threads. Above our 1.5 GB limit. Its output a23029_*_core.json is not deposited (SHA-256 in sha_duze_pliki.txt).
+- **Core** (step 4): 1088 x 1088 Arb matrices at 7300 bits, about [measurement omitted] each, several alive at once (M, L^{-1}, T, T M, T M T^T). Our estimate is >= ; their run took 3433 s with 16 Arb threads. Above our  limit. Its output a23029_*_core.json is not deposited (SHA-256 in sha_duze_pliki.txt).
 - **Source, transfer and assembly** (steps 5, 7-9) through M = 3,678,208 need that core JSON. Their run took about 1280 s per sector. The receipt numbers that come from it: covariance 0.13896 / 0.13803, SU, SV, aM, bM, vM and the generator maxima.
-- **LDL** (step 10) on the two 36.7 MB binaries a23029_*_pipeline.json.bin. These are not deposited (SHA-256 only). Cost: 918,464 pivots, about 4.2e11 pair updates. Their run took 20 core-hours (dd) and 54 core-hours (binary128) per sector.
-- None of these needs the 369 GB machine specifically. A workstation with about 8 GB and one to three core-days per sector could repeat everything with the deposited code. Until someone does, trust rests on one execution of published, readable code. That code is internally consistent: dd and f128 runs agree on the same SHA-256, and every receipt identity we could test holds.
+- **LDL** (step 10) on the two  binaries a23029_*_pipeline.json.bin. These are not deposited (SHA-256 only). Cost: 918,464 pivots, about 4.2e11 pair updates. Their run took -hours (dd) and -hours (binary128) per sector.
+- None of these needs the  machine specifically. A workstation with about [measurement omitted] and one to three core-days per sector could repeat everything with the deposited code. Until someone does, trust rests on one execution of published, readable code. That code is internally consistent: dd and f128 runs agree on the same SHA-256, and every receipt identity we could test holds.
 
 ## 6. Novelty pass (6 Nov 2026)
-- **arXiv.** python3 .scratch/lst.py 'Weil|positivity|quadratic form' math.NT for Nov and Oct 2026: 19 title hits, no windowed positivity certificate. 2610.32704 (RH-conditional spectral convergence) and 2611.02944 (PF orders of the Xi densities) are unrelated to window records.
+- **arXiv.** python3 [local file] 'Weil|positivity|quadratic form' math.NT for Nov and Oct 2026: 19 title hits, no windowed positivity certificate. 2610.32704 (RH-conditional spectral convergence) and 2611.02944 (PF orders of the Xi densities) are unrelated to window records.
 - **Zenodo.** "Weil quadratic form", 15 newest: nothing beyond a = 2.3029. Related: 23983773 (conditional lower bound e^{-(4 pi + eps) n}), 23939977 (Markov representation), 23847003 (Chekmachev data).
 - **Concept 23447302.** Three versions only: v1 23447303 (18 Oct, upper bound), v2 23673520 (26 Oct, kappa(23) >= 2^-68468), v3 23869032 (1 Nov, this certificate). No v4.
 - **HAL.** "Weil positivity" and "Weil quadratic form": nothing relevant.
@@ -89,7 +89,7 @@ Notes:
   - #60 (bramble_trace, a = 2, 26 Oct; long-double LDL with u = 2^-63, 4-step prime graph rho = 8.920292);
   - nothing claims more than a = 2 except this deposit.
 - **Our files.** No mention of rStation in TREE.md, DISCOVERIES.md or the NOVELTY files.
-- **For the orchestrator:**
+- **For the review:**
   - the N1 entry should list rStation #60 (half-width 2, c = 54.6, all f; same method; not audited by us) as a claim beyond Chekmachev's 1.925;
   - this deposit, at half-width 2.3029, is now audited sound up to the single unrepeated run.
 
@@ -105,4 +105,4 @@ Notes:
   - uv run --no-project --with python-flint python3 gen_consts.py
   - uv run --no-project --with mpmath python3 check_receipts.py <wyniki>/tor1/results_f128
   - the two Python checks need the deposit's kod/ directory as their first argument.
-- Downloads (deposit, rStation texts, JMP PDF) were deleted after use. State: .scratch/wiktaudit/STATE.md.
+- Downloads (deposit, rStation texts, JMP PDF) were deleted after use. State: [local file]

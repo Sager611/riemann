@@ -19,4 +19,4 @@ n=1322 edges=138319 kills=397/19997 t=590s
 n=1382 edges=152451 kills=334/19997 t=706s
 n=1442 edges=167326 kills=170/19997 t=775s
 LIMIT
-memcap: peak 147 MB, rc 0, 776 s
+

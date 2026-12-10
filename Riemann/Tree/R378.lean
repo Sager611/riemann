@@ -3,7 +3,7 @@
 
 * Node: N13 Hilbert-Polya and spectral approaches (eighth round; R359 before).
 * [check] state of the art: the Oct-Nov listings (math.NT, math.SP, math-ph, math.FA), Zenodo ('"Hilbert-Polya"', '"spectral realization"')
-  and HAL give no new operator claim; the scout's 'new' item, Suzuki 2610.32704 (assuming RH, the positive eigenvalues of a finite-interval
+  and HAL give no new operator claim; the review 'new' item, Suzuki 2610.32704 (assuming RH, the positive eigenvalues of a finite-interval
   self-adjoint extension converge to the zeta ordinates), is still v1 and was verified in R260: HOLDS.
 * Harvest: 2511.22755 sec. 8 (TeX l. 1388-1392) names exactly two missing steps. The second: k_lambda = E(h_lambda) (h_lambda the combination
   of the prolate functions h_{0,lambda}, h_{4,lambda} with vanishing integral; its Fourier transform tends to Xi uniformly on closed substrips

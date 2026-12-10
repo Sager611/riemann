@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/lvfar_exact.py 96 10000 998001/1000000 121/2500 10.95,13.448,14.718 1.673,5.416,14.459 2.0,2.0845,2.1163 0,17,41 && cp Borsuk/agents/open3b/out/lvfar_exact_n*.txt Borsuk/agents/open3b/aws/

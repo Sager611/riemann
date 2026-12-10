@@ -7,14 +7,14 @@ with H_2(μ) > 12; (F) Varjú–Xu Thm 1.1, and Cor 1.3 for f(d) > 2^{7.9π(d)};
 (H) Eberhard 2008.01223 Thm 1.3, Ferber–Jain–Sah–Sawhney 2106.04049 Thm 1.1, 2304.12075 Cor 1.2, all without ERH.
 
 ## Searches
-- arXiv API (`.scratch/axq.py`, 33 queries): au:Breuillard, au:Varju, au:Kogler, au:"Bary-Soroker", au:Kozma, au:Poonen,
+- arXiv API (`[local file]`, 33 queries): au:Breuillard, au:Varju, au:Kogler, au:"Bary-Soroker", au:Kozma, au:Poonen,
   au:Hokken, au:Garzoni, au:Sodin, au:Eberhard, au:Sawhney (2025-06 onwards); abs: "random polynomial(s)" AND irreducible;
   Odlyzko AND Poonen; Littlewood AND irreducible AND polynomial; "Galois group" AND "random polynomial"; "characteristic
   polynomial" AND irreducible (AND random / "Galois group" / "extended Riemann hypothesis"); "Riemann hypothesis" AND
   irreducible AND random; "Riemann hypothesis" AND "Galois group" AND random; Cureton AND Thorner; "Dedekind zeta" AND
   "zero-free" AND polynomial; and, without date limit from 2023-06: Littlewood AND irreducible AND polynomial, "Littlewood
   polynomials" AND irreducible, "random polynomial" AND irreducible AND coefficients, ti:irreducibility AND ti:random.
-- arXiv monthly listings 2026-10 and 2026-11 (`.scratch/lst.py`), math.NT, math.PR, math.CO, math.GR (the math.GR 2026-11 fetch
+- arXiv monthly listings 2026-10 and 2026-11 (`[local file]`), math.NT, math.PR, math.CO, math.GR (the math.GR 2026-11 fetch
   failed), title regex `random polynomial|irreducib|Galois group|Littlewood polynomial|Odlyzko|random matri.*polynomial|
   characteristic polynomial`: 33 hits, none on irreducibility of random polynomials or random matrices (closest: 2610.22764
   trinomials with small coefficients, 2610.10614 Laguerre polynomials).

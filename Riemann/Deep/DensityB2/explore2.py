@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# densityb2 explore2.py: numeric cross-check that the half-plane inputs do not change the zero-density
+# densityb2 analysis.py: numeric cross-check that the half-plane inputs do not change the zero-density
 # exponent A(sigma) below sigma* = 0.856092 (and do change it above, reproducing DensityB).
 # Own code. Reuses our DensityB pipeline (../DensityB/repro/explore.py: literature large-value estimates,
 # Halasz-Montgomery with best beta, subdivision, raising to powers, Corollary zero-large-cor-0) and adds:
@@ -9,7 +9,7 @@
 #   - new mode: the zeta pair (B - 1/2, 1/2) in (11.74) and in zeta-from-exp (optimistic: admissibility for a
 #     zeta-only pair is not checked; adding it can only lower the new bound), plus DensityB's inputs
 #     (Montgomery range from Lemma 1 via beta_new, LV_zeta = -inf above B).
-# Usage: python3 explore2.py [sigma ...]   (standard library only; about 10 s per sigma)
+# Usage: python3 analysis.py [sigma ...]   (standard library only; about 10 s per sigma)
 import sys, os, math, importlib.util
 sys.dont_write_bytecode = True  # do not leave __pycache__ in ../DensityB/repro
 HERE = os.path.dirname(os.path.abspath(__file__))

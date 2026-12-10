@@ -28,5 +28,5 @@ N=1e+03 DH on-line block [98,234] (100): lmin=0.6079 lmax=1.367 sig=0.7443 nmax=
 N=1e+03 DH on-line block [235,356] (100): lmin=0.4229 lmax=1.532 sig=0.6013 nmax=2 | zeta same window (74): lmin=0.6933 lmax=1.295 sig=1.0024
 N=1e+10 DH on-line block [98,234] (100): lmin=0.8230 lmax=1.171 sig=1.7086 nmax=1 | zeta same window (71): lmin=0.8836 lmax=1.114 sig=3.0288
 N=1e+10 DH on-line block [235,356] (100): lmin=0.7706 lmax=1.255 sig=1.3597 nmax=1 | zeta same window (74): lmin=0.8597 lmax=1.146 sig=2.4320
-29.5s maxrss 95 MB
-memcap: peak 76 MB rc=0
+29.5s maxrss
+

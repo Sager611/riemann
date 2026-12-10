@@ -1,5 +1,6 @@
+import os as _paths_os
 import sys
-sys.path.insert(0, '/Users/adriansager/playground/riemann/.scratch/weil')
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_6151CC84F7', 'input-6151cc84f7')))
 from flint import arb, arb_mat, ctx
 import weil
 from refute import coeffs

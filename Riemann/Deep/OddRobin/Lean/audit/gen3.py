@@ -1,6 +1,8 @@
 
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import math, json
-exec(open('/Users/adriansager/playground/riemann/.scratch/oddrlean/genlib.py').read())
+exec(open((_paths_os.environ.get('RIEMANN_PATH_8EB8CDCF2C', 'input-8eb8cdcf2c.py'))).read())
 def msel(q, thr=F(1, 10**13)):
     a = q-1
     for m in range(1, 40):
@@ -100,7 +102,7 @@ for (name, q) in [("u61", F(62,61)), ("u182", F(183,182)), ("u73", F(74,73))]:
     W(f"theorem L_{name}_le (hL : LogLike L) : L {lq(q)} ≤ {lq(Uq)} := {pfu}")
 emit("NumC", ["Riemann.Deep.OddRobin.Lean.NumA"], B)
 for k,v in files.items():
-    open(f'/Users/adriansager/playground/riemann/Riemann/Deep/OddRobin/Lean/{k}.lean','w',encoding='utf-8').write(v)
+    open(f'{str(_paths_Path(__file__).resolve().parents[5]) + "/Riemann/Deep/OddRobin/Lean/"}{k}.lean','w',encoding='utf-8').write(v)
 for k,v in INC.items(): print(k, float(v[0]), float(v[1]))
 print('eps', float(EPSLO), float(EPSHI), 'L2', float(L2LO), float(L2HI))
 print('u61 inc lower', float(UNI['u61'][0] - EPSHI*LOGP[61][1]))
@@ -111,5 +113,5 @@ json.dump({'EPSLO':[EPSLO.numerator,EPSLO.denominator],'EPSHI':[EPSHI.numerator,
   'LOGP':{str(p):[[v[0].numerator,v[0].denominator],[v[1].numerator,v[1].denominator]] for p,v in LOGP.items()},
   'INC':{f"{p}_{a}":[[v[0].numerator,v[0].denominator],[v[1].numerator,v[1].denominator]] for (p,a),v in INC.items()},
   'UNI':{k:[[v[0].numerator,v[0].denominator],[v[1].numerator,v[1].denominator]] for k,v in UNI.items()}},
-  open('/Users/adriansager/playground/riemann/.scratch/oddrlean/num3.json','w'))
+  open((_paths_os.environ.get('RIEMANN_PATH_7FF5FF69A6', 'input-7ff5ff69a6.json')),'w'))
 

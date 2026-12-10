@@ -1,4 +1,4 @@
-# fk_horizontal.py (explore56): Feynman-Kac (Gaussian) form of the de Bruijn-Newman flow.
+# fk_horizontal.py (analysis): Feynman-Kac (Gaussian) form of the de Bruijn-Newman flow.
 # H_t(z) = int_0^inf e^{t u^2} Phi(u) cos(z u) du (Polymath15 normalisation, H_0(z) = xi(1/2 + i z/2)/8).
 # Claim (t >= 0): H_t(z) = (1/8) E[ xi(1/2 + i z/2 + sqrt(t/2) G) ], G ~ N(0,1): the heat semigroup in sigma = Re s.
 # (Hubbard-Stratonovich e^{t u^2} = E e^{sqrt(2t) G u} and xi(1/2 + w) = 8 int Phi(u) cosh(2 w u) du.)

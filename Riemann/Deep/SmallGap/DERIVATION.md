@@ -51,5 +51,5 @@ Float thresholds λ*(d) (smallest λ with max J > 1, best of s ∈ {1.0, 1.1, 1.
 |---|---|---|---|---|---|
 | λ*(d) | 0.785901 | 0.785433 | 0.785301 | 0.785172 | 0.785072 |
 
-At λ = 0.7850: max J = 0.99992 (d = 61), 0.99996 (d = 67), 1.000086 (d = 100, solver inaccurate). λ*(d) falls by about 10^{−4} per 10 degrees, so the true extremal value is below 0.78507 and its limit is unknown: we computed no dual (upper) bound for J, hence no floor for this method. Certifying 0.7850 needs d ≳ 80 with better than double precision; with cvxpy that exceeds the 300 MB cap (d = 81: 401 MB).
+At λ = 0.7850: max J = 0.99992 (d = 61), 0.99996 (d = 67), 1.000086 (d = 100, solver inaccurate). λ*(d) falls by about 10^{−4} per 10 degrees, so the true extremal value is below 0.78507 and its limit is unknown: we computed no dual (upper) bound for J, hence no floor for this method. Certifying 0.7850 needs d ≳ 80 with better than double precision; with cvxpy that exceeds the  cap (d = 81: ).
 A compactly supported Selberg-type family (f^ = sin²(πbξ)·Σ_{|n|≤K}[c_n/(bξ − n)² + d_n/(bξ − n)], f ∈ C_c² iff c_0 + 2Σ(c_n + nd_n) = 0; sampled LP, .scratch only) reproduces Lamzouri at K = 1 but reaches only J ≤ 0.9994 at λ = 0.7851 (b ≤ 5, K ≤ 45): worse than the Gaussian family.

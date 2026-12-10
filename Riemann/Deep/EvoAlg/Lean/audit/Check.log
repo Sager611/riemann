@@ -29,5 +29,5 @@
 'EvoAlg.K18_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvoAlg.K2_16_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EvoAlg.not_cube_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-memcap: peak 205 MB rc=0
+
 rc=0

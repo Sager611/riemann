@@ -13,7 +13,7 @@ c=3.000 a=0.5493 | kill e -2.0810 o -2.1371 | arch e -1.8362 o -0.3782 | arch+po
 c=4.000 a=0.6931 | kill e -2.3785 o -2.4922 | arch e -2.1291 o -0.6186 | arch+pole e -0.23965 o -0.71502 | primes e -0.9009 o -0.9009 | Q e 8.884e-13 o 5.420e-10
 c=5.000 a=0.8047 | kill e -2.5764 o -2.7558 | arch e -2.3229 o -0.7758 | arch+pole e -0.37254 o -0.92907 | primes e -1.2191 o -1.2191 | Q e 9.143e-17 o 1.155e-14
         2.92 real         1.78 user         0.14 sys
-            42172416  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -29,4 +29,4 @@ c=5.000 a=0.8047 | kill e -2.5764 o -2.7558 | arch e -2.3229 o -0.7758 | arch+po
                 7289  involuntary context switches
            457008419  instructions retired
            241546555  cycles elapsed
-            21873144  peak memory footprint
+

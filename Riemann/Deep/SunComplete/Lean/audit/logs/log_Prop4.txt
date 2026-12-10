@@ -5,7 +5,7 @@ consider restructuring your `variable` declarations so that the variables are no
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
         8.40 real         5.11 user         1.97 sys
-          1581006848  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -21,5 +21,5 @@ Note: This linter can be disabled with `set_option linter.unusedSectionVars fals
                17402  involuntary context switches
          18288481810  instructions retired
          12692168641  cycles elapsed
-           275367984  peak memory footprint
-memcap: peak 240 MB rc=0
+
+

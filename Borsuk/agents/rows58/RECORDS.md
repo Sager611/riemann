@@ -1,6 +1,6 @@
 # rows58 records (numerical; P-TOP and P-UB dropped by review 2026-12-04_1212 — records only, no decision rides on them)
 
-## TOP: contact cells near Jung (topcell.py; SLSQP over contacts + two cell points, analytic Jacobians; AWS top1,
+## TOP: contact cells near Jung (topcell.py; SLSQP over contacts + two cell points, analytic Jacobians; remote top1,
 40 starts × 2 perturbation scales per (n, r); cell = nearest-contact cell ∩ ⋂ B(p_j, 1), as Settle4.P7Cell)
 Max squared cell diameter found (numerical lower bounds on the true maximum):
 

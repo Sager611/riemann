@@ -1,6 +1,7 @@
 # prolcount.py: M_low(t, tau) = #{even m : delta_m(t) <= tau} (exact rungs, ACLGFals prolate.py) at t^2 = c and c*sigma^2
+from pathlib import Path as _paths_Path
 import sys, json, math
-sys.path.insert(0, '/Users/adriansager/playground/riemann/Riemann/Deep/ACLGFals/code')
+sys.path.insert(0, (str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/ACLGFals/code'))
 import mpmath as mp
 from prolate import rungs
 out = []

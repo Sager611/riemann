@@ -1,1 +1,0 @@
-cd Borsuk/agents/low5 && bash run_jobs.sh jobs_fanadv.txt aws/fanadv.jsonl 4 fanadv.py

@@ -1,4 +1,4 @@
-# witness.py (explore19): rigorous negativity witness for the Davenport-Heilbronn Weil form on window c.
+# witness.py (analysis): rigorous negativity witness for the Davenport-Heilbronn Weil form on window c.
 # v = Galerkin ground vector (even block), rounded to dyadics; Q(f_v) = v^T T v enclosed in Arb (T: closed-form Arb entries).
 # Also prints F_v(t) sign changes on a real grid (zeros of the pattern) near the DH off-line zero 85.699 and the values at the DH pair.
 import sys, math, json

@@ -1,3 +1,4 @@
+import os as _paths_os
 import random, sys
 from collections import deque
 from math import gcd
@@ -85,5 +86,5 @@ if __name__ == "__main__":
             if best is None or r[0] < best[0]: best = r
         L, code, lh, e, lc = best
         print(n, m, k, "L", L, "h", lh, "e", e, "c", lc)
-        with open(".scratch/prefixlean/word_%d_%d_%d.txt" % (n, m, k), "w") as f:
+        with open((_paths_os.environ.get('RIEMANN_PATH_A5D2A51061', 'input-a5d2a51061-%d-%d-%d')) % (n, m, k), "w") as f:
             f.write("%d %d\n" % (L, code))

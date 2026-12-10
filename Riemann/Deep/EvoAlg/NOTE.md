@@ -1,6 +1,6 @@
 # When is A(G) ≅ A_RW(G)? A complete answer in characteristic 0, and what changes in characteristic p
 
-Orca deep dive, 2026-10-22 (brief: .scratch/orca/evoalg-brief.md). Paper proofs, not refereed, no Lean.
+analysis deep dive, 2026-10-22 (brief: [local file]). Paper proofs, not refereed, no Lean.
 Computer checks: [verify.py](verify.py) (default run about 25 s; --full 6–8 min). Summary: [REPORT.md](REPORT.md).
 
 ## 0. Problem and results
@@ -336,7 +336,7 @@ A_RW(G) → A(G) over C (verified for the diamond and C_{2,2}).
 
 ## 9. Computer verification (verify.py)
 
-Default run (≈ 25 s, < 150 MB; hard alarm 60 s), all passing:
+Default run (≈ 25 s, < [measurement omitted]; hard alarm 60 s), all passing:
 - **[N]+[P], finite fields, no theory used.** All natural bases of A(G) and A_RW(G) are enumerated by brute force:
   connected G with n ≤ 5 over F₃, n ≤ 4 over F₅ and F₇ (30 graph–field pairs). Their numbers equal Theorem N's
   product over twin classes. A(G) ≅ A_RW(G) is decided through all natural bases of A_RW(G) and agrees with

@@ -1,6 +1,6 @@
 # Natural-number Nyman–Beurling (Báez-Duarte) criterion in L^p(0,1) for Dirichlet L-functions, 1 < p < 2
 
-Node N5. Author: Orca agent `nblp2`, 2026-11-05. Paper proof (no Lean). It adapts [NBLp] = `Riemann/Deep/NBLp/PROOF.md`
+Node N5. Author: Study`, 2026-11-05. Paper proof (no Lean). It adapts [NBLp] = `Riemann/Deep/NBLp/PROOF.md`
 (the case q = 1) lemma by lemma; every item is marked **unchanged**, **changed (how)** or **new**. Inputs that are
 not proved here are quoted in §2.
 
@@ -76,7 +76,7 @@ Moreover, under (i), with `ε_0 := min{1/2, (2/p − 1)/2, 1 − 1/p}`, for ever
 * **[C8_χ]** (Elementary, `σ > 1`.) `L(s,χ) = Π_p (1 − χ(p)p^{−s})^{−1}`, `log L(s,χ) = Σ_p Σ_m χ(p)^m p^{−ms}/m`,
   `|log L(s,χ)| ≤ log ζ(σ)`, `|L(s,χ)|^{±1} ≤ ζ(σ)` (`1/L = Σ μ(n)χ(n) n^{−s}`); `conj L(s̄, χ) = L(s, χ̄)`;
   `L(σ,χ_0) = Σ_{(n,q)=1} n^{−σ}` is positive and decreasing on `(1,∞)`.
-* **[C9_χ]** (OpenAI 2026; Lean port `OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re` and
+* **[C9_χ]** (external 2026; Lean port `OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re` and
   `OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re`, `Riemann/Deep/QRH`, sorry-free.) For every `q ≥ 1`, every `χ` mod `q`
   and `Re s > 7/8` with `¬(χ = 1 ∧ s = 1)` (Mathlib's `χ = 1` is the principal character): `L(s,χ) ≠ 0`.
   **[C9']** (J. Bebel, QuasiRiemannTracker, github.com/GTimG/QuasiRiemannTracker, 31 Oct 2026; Lean-kernel-checked per the

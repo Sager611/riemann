@@ -7,7 +7,7 @@ n0^5 L E_F^(6) (at z ~ 3, via Delta^6 h) = -1.77762042038
 n0^5 L h^(6) part = 49.9666072145 (leading Q6 = 48 + 26t - 28t^2.., t = 2 eps: 49.9721237679)
 time 18.2 s
        18.78 real        17.26 user         0.32 sys
-            34603008  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -23,5 +23,5 @@ time 18.2 s
                21654  involuntary context switches
            492993189  instructions retired
            251582363  cycles elapsed
-            14549472  peak memory footprint
-memcap: peak 23 MB rc=0
+
+

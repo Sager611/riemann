@@ -1,5 +1,6 @@
+import os as _paths_os
 import json
-N = json.load(open('../IntCheb/CERTIFICATE_LOWER_new.json')); P = json.load(open('../../../.scratch/intchebaudit/tex/anc/CERTIFICATE_integer_Chebyshev_LOWER_2026-08-09.json'))
+N = json.load(open('../IntCheb/CERTIFICATE_LOWER_new.json')); P = json.load(open((_paths_os.environ.get('RIEMANN_PATH_8F403863D2', 'input-8f403863d2.json'))))
 pe, pm = P['cell_edges'], P['masses']; ne = N['cell_edges']
 # paper support intervals = maximal runs of positive-mass cells
 runs = []; k = 0

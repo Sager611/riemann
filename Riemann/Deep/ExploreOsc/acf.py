@@ -1,4 +1,4 @@
-# acf.py (explore60): Z in the class S? Normalised unfolded autocorrelation (1/V) int F(v)F(v+u) dv vs sinc(pi u), and the
+# acf.py (analysis): Z in the class S? Normalised unfolded autocorrelation (1/V) int F(v)F(v+u) dv vs sinc(pi u), and the
 # time-domain Rice ratio (1/pi) sqrt(int Z'^2 / int Z^2) / (theta'/pi) (flat-measure value 1/sqrt 3) vs the actual density.
 import sys, numpy as np
 sys.path.insert(0, 'Riemann/Deep/ExploreOsc')

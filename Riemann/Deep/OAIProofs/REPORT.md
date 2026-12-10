@@ -1,7 +1,7 @@
-NO FLAW FOUND: OpenAI's proofs of Seymour's second-neighbourhood conjecture, Saxl's conjecture and the tensor-square conjecture (plus the Hill and Zarankiewicz crossing-number proofs): every step read; lemmas tested on small cases; all hold.
+NO FLAW FOUND: the cited source's proofs of Seymour's second-neighbourhood conjecture, Saxl's conjecture and the tensor-square conjecture (plus the Hill and Zarankiewicz crossing-number proofs): every step read; lemmas tested on small cases; all hold.
 
-# Audit: OpenAI's claimed proofs of famous combinatorial conjectures (agent "oaiproofs", Nov 2026)
-Source: github.com/openai/math, preprints/<name>/build (TeX, single-file downloads). Method: every lemma that has a finite instance was retested with our own code, often in a form stronger than the paper needs (the pruning lemma for every binary relation, cyclic-module supports for the exact generator, the crossing bound for every normalized drawing, not only minimum ones). Exact integer or rational arithmetic, one single-threaded job at a time. Scripts are in this folder; their output lines are in OUTPUT.txt.
+# Audit: the cited source's claimed proofs of famous combinatorial conjectures (agent "oaiproofs", Nov 2026)
+Source: github.com/the cited source/math, preprints/<name>/build (TeX, single-file downloads). Method: every lemma that has a finite instance was retested with our own code, often in a form stronger than the paper needs (the pruning lemma for every binary relation, cyclic-module supports for the exact generator, the crossing bound for every normalized drawing, not only minimum ones). Exact integer or rational arithmetic, one single-threaded job at a time. Scripts are in this folder; their output lines are in OUTPUT.txt.
 
 | preprint | lemmas tested | ranges | verdict |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Every step of the first three papers was read against the TeX: Seymour (subset d
 - Solutions exist: SecondNeighborhood (43 files), Saxl (38), UniversalSquare (538), CompleteCrossing (46), Crossing (339, for the bipartite paper). All five were scanned with rg: no sorry, admit, native_decide, axiom, extern or unsafe, and no unusual options.
 
 ## Prior reports
-openai/math has issues and discussions disabled; no public refutation of these papers found.
+the cited source/math has issues and discussions disabled; no public refutation of these papers found.
 
 ## Caveat
-One run (saxl_cyclic S2-S4) peaked at 1.35 GB because the numpy batch was too large. cyc.py now caps the batch at about 50 MB; every other run stayed under 330 MB.
+One run (saxl_cyclic S2-S4) peaked at [measurement omitted] because the numpy batch was too large. cyc.py now caps the batch at about [measurement omitted]; every other run stayed under .

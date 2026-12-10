@@ -6,7 +6,7 @@
     nodes 970/970  3442s  (legendre steps 2.311e+08; chunk: values 34.7s, products 55.3s)
 grams_c done: g155_A0.bin  max raw radius A0 7.83e-134 B0 3.14e-133  3457s  flint 3.6.0
      3457.43 real      1902.14 user       130.20 sys
-          1731264512  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -22,4 +22,4 @@ grams_c done: g155_A0.bin  max raw radius A0 7.83e-134 B0 3.14e-133  3457s  flin
             12982623  involuntary context switches
       17032863498836  instructions retired
        4588650953434  cycles elapsed
-          1855817408  peak memory footprint
+

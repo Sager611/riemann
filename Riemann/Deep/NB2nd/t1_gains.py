@@ -1,9 +1,10 @@
 # nb2nd t1: decomposition of the optimal gain S_N = L^2 (I_N - d_N^2) = L^2 r^T G^{-1} r (r = G c_ramp - b, ramp c_k = -mu(k)(1 - log k/L))
 # by the support of the correction; theoretical l_n = <zeta'/zeta, zeta n^{-s}> vs L r_n; Sigma_K = l_K^T G_K^{-1} l_K.
-# usage: uv run --no-project --with numpy --with mpmath python3 t1_gains.py   (needs .scratch/nb2nd/G640.npz from t0_gram.py)
+# usage: uv run --no-project --with numpy --with mpmath python3 t1_gains.py   (needs [local file] from t0_gram.py)
+import os as _paths_os
 import math, time, numpy as np, mpmath as mp
 t0 = time.time()
-O = '/Users/adriansager/playground/riemann/.scratch/nb2nd/'
+O = (_paths_os.environ.get('RIEMANN_PATH_9CCB7ACB62', 'input-9ccb7acb62') + '/')
 Z = np.load(O + 'G640.npz'); G = Z['G']; b = Z['b']; mu = Z['mu'].astype(float); NMAX = len(b)
 EG = 0.57721566490153286061; C = 2 + EG - math.log(4 * math.pi); J = 3.5626634565363677
 mp.mp.dps = 30

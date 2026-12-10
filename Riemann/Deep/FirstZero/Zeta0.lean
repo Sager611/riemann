@@ -1,6 +1,6 @@
 /-
-Ported from PrimeNumberTheoremAnd (Apache 2.0) via Anthropic's zeta23 port
-(.scratch/fm/formal-math-main/zeta23/Zeta23/FromPNTPlus/{EulerMaclaurin,ZetaBounds}.lean):
+Ported from PrimeNumberTheoremAnd (Apache 2.0) via the cited source's zeta23 port
+([local file]{EulerMaclaurin,ZetaBounds}.lean):
 the first-order Euler–Maclaurin continuation ζ(s) = ζ₀ N s on Re s > 0, s ≠ 1.
 Local changes: namespaced, HolomorphicOn → DifferentiableOn ℂ, unused bound lemmas dropped.
 -/

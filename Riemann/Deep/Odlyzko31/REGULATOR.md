@@ -37,7 +37,7 @@ Friedman's §2 tables use unconditional discriminant floors d₀ and d₁. Our s
 The asymptotic exponents come from Zimmert's Satz 3 for large |D|, where no discriminant input appears. CM fields, whose units come from the totally real subfield, keep Zimmert as the only tool. So no general constant changes.
 
 ## Novelty scan (first)
-- `.scratch/lst.py 'regulator|units|Zimmert|Friedman' math.NT` over October and November 2026: 4 unrelated hits (prime units, Bloch's formula, explicit cubic units, Lubin–Tate regulators).
+- `[local file] 'regulator|units|Zimmert|Friedman' math.NT` over October and November 2026: 4 unrelated hits (prime units, Bloch's formula, explicit cubic units, Lubin–Tate regulators).
 - arXiv API, 7 queries (Zimmert; regulator + "lower bound"; Friedman + regulator; regulator + "explicit formula"; regulator + quasi-Riemann; regulators + number fields + lower bounds; Skoruppa + regulator): nothing using a zero-free strip.
 - Zenodo, 4 phrases, and HAL, 2: nothing relevant.
 

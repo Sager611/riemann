@@ -1,5 +1,5 @@
 #!/bin/bash
-# t4eta_jobs.sh — run the explicit-margin T4 certificates (agent low5) on the AWS box: compile, then each line of JOBS
+# t4eta_jobs.sh — run the explicit-margin T4 certificates (agent low5) on the remote box: compile, then each line of JOBS
 # "tag XF r0 DMAX C" -> aws/t4eta_<tag>.out ; at most NPAR in parallel.
 cd "$(dirname "$0")"; JOBS=$1; NPAR=${2:-6}
 mkdir -p bin aws; gcc -O2 -o bin/t4eta_aws t4eta.c -lm || exit 1

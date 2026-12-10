@@ -6,4 +6,4 @@ Formalism.MainNotions.DGamSize [D] dist=7 Formalism/SharpRestriction/ParamsHeigh
 Formalism.MainNotions.DesignExists [D] dist=9 Formalism/SharpRestriction/ParamsHeightRankConstant.lean:187-191
 Formalism.MainNotions.TestSideCounting.RestSize [D] dist=22 Formalism/SharpRestriction/GrowthBounds/DualFockLinear/RestCloudBOfThree.lean:105-106
 Formalism.MainNotions.TuSize [D] dist=7 Formalism/SharpRestriction/ParamsHeightRankConstant.lean:180-183
-memcap: peak 18 MB rc=0
+

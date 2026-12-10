@@ -5,4 +5,4 @@ strict < on overlapping balls: False False  certain: True
 fmpq_poly call with poly = composition: 12*x^2 + (-16)*x + 6 | expected 12x^2-16x+6 -> 12*x^2 + (-16)*x + 6
 4000-bit sqrt(3/5) radius: [1.25e-1204 +/- 1.71e-1207] ; 2sqrt(3/5) = [1.54919333848297 +/- 3.25e-15]
 1.5491 < 2 sqrt(3/5) certain: True
-memcap: peak 0 MB rc=0
+

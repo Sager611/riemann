@@ -15,9 +15,9 @@
 * Sibling record: the proportion of zeros of xi' on the line is still Conrey's 0.8137 (1983); no 2025-2026 improvement (already in
   NOGO and TREE R105): HOLDS.
 * Computation: the exact recheck of 2610.08965's period-256 law (Prop. 7.8, behind the barrier 0.68185) did not finish in the
-  scout's budget (the 14 MB archive plus 256 configurations of 256 points): NOT TESTED (candidate for a dedicated run).
+  review budget (the  archive plus 256 configurations of 256 points): NOT TESTED (candidate for a dedicated run).
 * Harvest: 2610.23467, 2609.02882, 2608.13637 items are recorded; 2610.12853 asks an analytic identity question, not a finite
-  computation: NONE. (Lamzouri 2610.26841's non-explicit isolation constant is being made explicit by the Orca agent isozero.)
+  computation: NONE. (Lamzouri 2610.26841's non-explicit isolation constant is being made explicit by the Study.)
 * Exploration: replicator dynamics and evolutionarily stable strategies (1210.5539: Lyapunov functions on a finite simplex; ESS
   is copositivity of a finite payoff matrix), homotopy type theory (1210.5658, 1308.0729: foundations only, no inequality or
   spectrum) and the Calderon inverse problem (1810.03797: Carleman uniqueness and log-stability for elliptic coefficients, no

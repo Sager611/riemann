@@ -1,5 +1,5 @@
 /-!
-# Round 116 — next "almost all D" problems (scouts, own knowledge; verdict lines partly lost)
+# Round 116 — next "almost all D" problems (review, own knowledge; verdict lines partly lost)
 
 | problem | known | note |
 |---------|-------|------|

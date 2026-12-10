@@ -36,7 +36,7 @@
    t=650000.310 sigma=2.0000 zeros=7  |log|z|-sum| = 4.256  vs 11log t+14 = 161.2
 4. worst ratio to Pintz bound: 0.0264  total 4.5s
         5.23 real         3.47 user         0.26 sys
-            98353152  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -52,5 +52,5 @@
                10154  involuntary context switches
            419494262  instructions retired
            165028634  cycles elapsed
-            20791824  peak memory footprint
-memcap: peak 0 MB rc=0
+
+

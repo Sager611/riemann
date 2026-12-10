@@ -40,12 +40,12 @@ RECORD: Λ_f > 1.744 (= 218/125) unconditionally for every primitive L-function 
   J=5 [1.74414, 1.74465]; J=6 [1.74516, 1.74566]); gl2form.log; gl2_J6_1.744m.json (float form);
   cert6_gl2_1.744m.log + cert5_gl2J6_1.744m.json (exact rational form; (1) p(1) = 0.0146, no real root ≥ 1; (2) det C =
   5.8·10⁻¹¹; (4) X* = 2.2195, g* = 2.1087, 110 cells, min det S_odd ≥ 2.64·10⁻⁷, min det(S_even + C/2) ≥ 6.0·10⁻⁷;
-  CERTIFIED); gl2crit_1.744m.log (H = 7.704685931·10⁻⁴ exact rational, CRITERION HOLDS). Peaks: SDP 163 MB, cert 22 MB.
+  CERTIFIED); gl2crit_1.744m.log (H = 7.704685931·10⁻⁴ exact rational, CRITERION HOLDS). Peaks: SDP , cert .
 - Z^{(k)}: bhtable_d1.log, zjoint_k1_l1.92_J4.log, zjoint_k1_l1.90_J356.log, zjoint_k2_l1.606_J6.log, bhopt_k2_d4.log,
-  zjoint.jsonl. Peaks ≤ 176 MB.
+  zjoint.jsonl. Peaks ≤ [measurement omitted].
 
 ## Checks
-- Clean rerun (.scratch/gapfamily/clean, fresh copies of cert5.py, exact5.py, exact6.py, gl2crit.py and the float form):
+- Clean rerun ([local file], fresh copies of cert5.py, exact5.py, exact6.py, gl2crit.py and the float form):
   CERTIFIED, H identical, output JSON byte-identical (cmp).
 - Sanity: the J = 1 bisection brackets √3 (their theorem); order 3 gives nothing, as for ζ (ExploreShape: order-3 gain tiny).
 - Moment identity: (−1)^{μ+ν}2^{μ+ν+1}/(μ+ν+1) = ∫_0^2(−s)^{μ+ν}ds, so the binomial expansion of g^{(j)} = e^{itL}(iL + d/dt)^j L
@@ -59,7 +59,7 @@ RECORD: Λ_f > 1.744 (= 218/125) unconditionally for every primitive L-function 
   not at gaps π(1 + o(1)). It verified the analytic implication, not the Arb run (that is the audited cert5.py pipeline).
 
 ## Novelty
-- python3 .scratch/lst.py (math.NT 2026-10/11, 'Wirtinger|large gap|gaps between (consecutive )?zeros|derivatives of
+- python3 [local file] (math.NT 2026-10/11, 'Wirtinger|large gap|gaps between (consecutive )?zeros|derivatives of
   Hardy|Z^{(k)}'): 6 titles (2611.14486, 2610.14127, 2610.22927, 2610.26038, 2610.28527, 2610.31744): none on GL(2) or
   higher-order inequalities. Zenodo '"large gaps"': 190 records, none on L-functions.
 - arXiv API: 'gaps zeros "cusp form"', '"large gaps" "modular form"', '"Wirtinger" "L-function"', 'gaps zeros GL(2)',
@@ -92,10 +92,10 @@ derivatives are known; for uniform spectral measures the gain is √3 → 1.7452
 ## Files
 - Riemann/Deep/GapFamily/: REPORT.md; uniform.py, gl2form.py, gl2crit.py (GL(2)); zk.py, bhcheck.py, bhopt.py, bhtable.py,
   zjoint.py, k0check.py (Z^{(k)}); copied unchanged from ExploreShape: sdpJ.py, sdpcut.py, validate.py, cert5.py, exact5.py,
-  exact6.py; logs/ (all runs above). .scratch/gapfamily/: STATE.md, z4check.py, meta.py, arxq*.py.
+  exact6.py; logs/ (all runs above). [local file]: STATE.md, z4check.py, meta.py, arxq*.py.
 - Reproduce: `python3 gl2form.py 6 1.744m 1e-5` (uv --with numpy --with scipy --with cvxpy), then
   `JJ=6 SRC=logs/gl2_J6_1.744m.json python3 cert5.py gl2J6_1.744m 0 0 0 61` (uv --with python-flint --with numpy; 10 s,
-  22 MB), then `python3 gl2crit.py gl2J6_1.744m 218/125`.
+  ), then `python3 gl2crit.py gl2J6_1.744m 218/125`.
 
 ## Ready lines
 - RECORDS.md: "GL(2) large gaps: Λ_f > 1.744 = 218/125 unconditionally for every primitive holomorphic or Maass cusp-form
@@ -104,7 +104,7 @@ derivatives are known; for uniform spectral measures the gain is √3 → 1.7452
 - REFUTATIONS.md candidate (float; two implementations; reviewer CONFIRMED): "Bui–Hall 2304.05181 Thm 2, k = 2: no linear P and no v gives h_2(1.606) > 1
   (max 0.9959, printed > 1.003); a degree-4 P repairs it (1.0175). k = 1 printed parameters give 0.993 (printed > 1.02) [GapFamily]"
 
-## Bui–Hall discrepancy: second implementation (orchestrator follow-up, 20 Nov 2026)
+## Bui–Hall discrepancy: second implementation
 - Outcome: CONFIRMED (reviewer). BH's printed numerical witnesses are not given by their own main-term formula, read either
   way; the theorem statements Λ^{(1)} > 1.9 and C(2) = 1.606 survive with other amplifiers (float). arXiv has only v1
   (o47_ver.py: v1, 2023-04-11); journal version Mathematika 69(3) (2023) 780–794, DOI 10.1112/mtk.12206 (CC BY-NC-ND), full
@@ -128,7 +128,7 @@ derivatives are known; for uniform spectral measures the gain is √3 → 1.7452
 - Reviewer (verdict-only, formulas and numbers pasted inline): CONFIRMED; "these findings invalidate the stated numerical
   certificates, not the theorem statements"; recovery is float (no rigorous error bounds for the replacement witnesses).
 
-## Run (from Riemann/Deep/GapFamily; env OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=VECLIB_MAXIMUM_THREADS=1; each under bash ../../../.scratch/memcap.sh 290 900)
+## Run (from Riemann/Deep/GapFamily; env OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=; each under bash [local file] 290 900)
 - GL(2) form: uv run --no-project --with numpy --with scipy --with cvxpy python3 gl2form.py 6 1.744m 1e-5   (writes logs/gl2_J6_1.744m.json)
 - GL(2) per-gap: JJ=6 SRC=logs/gl2_J6_1.744m.json uv run --no-project --with python-flint --with numpy python3 cert5.py gl2J6_1.744m 0 0 0 61
 - GL(2) criterion: uv run --no-project python3 gl2crit.py gl2J6_1.744m 218/125   (H = 7.704685931e-4, CRITERION HOLDS)
@@ -168,7 +168,7 @@ derivatives are known; for uniform spectral measures the gain is √3 → 1.7452
 - k = 0 check against ExploreShape crosscheck (r = 1, ϑ = 1/4, κ = 3.18, degree 5, v = 1.26, unshifted mollifier):
   h1 = 1.04053590 and |⟨(v−S)^n⟩/⟨1⟩| = 1, 0.03093412489, 0.09503611834, 0.008890623706, 0.02005977184 (n ≤ 4),
   identical to all printed digits (nodes 10,10,7,10,7,14,14; 8-node run differs by 4·10⁻⁵).
-- Q-weight check (independent, mpmath, .scratch/gapfamily/z4check.py): ϑ → 0, λ = 0 limit gives
+- Q-weight check (independent, mpmath, [local file]): ϑ → 0, λ = 0 limit gives
   ∫Z'^4/∫Z^4 ~ L⁴·6∫∫G_1² = L⁴/560 exactly, Hall's ∫Z⁴ ~ TL⁴/(2π²), ∫Z'⁴ ~ TL⁸/(1120π²).
 - Bui–Hall's printed parameters do NOT reproduce: k = 1, λ = 1.9, P = 1−2.5x, v = 0.2, η = 0.5 gives
   h_1 = 0.99315 (nodes 6 and 8 agree to 2·10⁻⁷), not > 1.02. Re-optimised linear P (a = 2.376), v = 0.237, η = λ/4:

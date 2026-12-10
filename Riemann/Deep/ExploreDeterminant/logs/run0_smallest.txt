@@ -7,4 +7,4 @@ CONIC x2x3-pairs/2=12 identity_fail=0 distinct_delta=12 max_pairs_per_delta=1 di
 RAND  off(mean of 4 shuffles): x2x3=16.5 x2x3x4=3.5 x1x2x3=2.5 all4=0.0 x3x4=84.0
 SHAPE V=1.000 x2x3/HWshape=0.01414 all4/(HWshape*H^-2)=0.00000 all4/(HWshape*Delta4^(2/3))=0.00000
 RATIO off_all4/diag=0  true/rand: x2x3=1.455 x2x3x4=1.714 all4=nan  saving(all4/x2x3)=0  H^2=4.15
-memcap: peak 0 MB rc=0
+

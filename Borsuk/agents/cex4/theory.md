@@ -2,7 +2,7 @@
 
 Setting: X ⊂ ℝ⁴ finite, diam X = 1, G = G(X) its diameter graph, r = squared radius of the smallest enclosing ball
 (circumball), centre c. A counterexample is X with χ(G) ≥ 6. Labels: **proved** (proof here; becomes "proved" in
-STATUS only after a reviewer verdict), **lit** (literature, scout-sourced, to verify), **num** (numerical).
+STATUS only after a reviewer verdict), **lit** (literature, review-sourced, to verify), **num** (numerical).
 
 ## 1. Clique–radius lemma (proved)
 **Lemma C.** If G contains K_k then r ≥ (k − 1)/(2k): K₃ ⇒ r ≥ 1/3, K₄ ⇒ r ≥ 3/8, K₅ ⇒ r ≥ 2/5 (= 2/5 by Jung).

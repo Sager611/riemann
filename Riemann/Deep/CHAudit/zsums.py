@@ -1,6 +1,7 @@
 
+import os as _paths_os
 import numpy as np, mpmath as mp
-d=np.load('/Users/adriansager/playground/riemann/.scratch/chaudit/zp.npy'); g=d[0]; zp=d[1]
+d=np.load((_paths_os.environ.get('RIEMANN_PATH_353712CEF7', 'input-353712cef7.npy'))); g=d[0]; zp=d[1]
 print('zeros',len(g),'max gamma',g[-1])
 # (1) Platt sums: delta*sum_{0<gamma<T} |coth(delta rho)|/|zeta'(rho)|, delta=pi/(2T)
 def platt(T):

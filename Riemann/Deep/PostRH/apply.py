@@ -7,7 +7,7 @@ r"""Apply the post-RH draft (Riemann/Deep/PostRH/DRAFT.md) once ROOT (TREE.md, A
 
 What --write does (exact-substring edits only):
   TREE.md        §1 of DRAFT.md: "<sentence> " inserted right after each node anchor; on the ROOT line right after the
-                 anchor's leading [ … ] tag, which is never edited (the orchestrator edits it by hand).
+                 anchor's leading [ … ] tag, which is never edited (the review edits it by hand).
   COROLLARIES.md §2 of DRAFT.md appended under '## If ROOT holds (Alpöge, verified <date>)' (default date: today, UTC).
 Markdown pipe escapes '\|' in the draft become '|' (TREE.md and COROLLARIES.md are lists, not tables).
 Every assertion (anchor count == 1, sentence absent, no 'If ROOT holds' already on the node line, block absent, ROOT tag

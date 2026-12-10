@@ -5,4 +5,4 @@ C lattice of off-line pairs                             zeros  58  d_max = 38850
 D pair in a gap of half-width 6.5 Delta, real beyond    zeros  62  d_max = 22438364  ratio to isolated 1.660  (89 s)
 D2 same gap, off-line pairs beyond                      zeros  58  d_max = 27254173  ratio to isolated 2.016  (43 s)
 E real below, off-line pairs from G0 up (xi near T)     zeros  58  d_max = 38245971  ratio to isolated 2.830  (38 s)
-memcap: peak 14 MB rc=0
+

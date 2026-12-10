@@ -1,8 +1,9 @@
+import os as _paths_os
 import re
-S = '/Users/adriansager/playground/riemann/.scratch/alp/lean/src/'
+S = (_paths_os.environ.get('RIEMANN_PATH_49AB2E8759', 'input-49ab2e8759') + '/')
 dn = re.compile(r'\b(def|theorem|lemma|abbrev|instance|structure|class|inductive|opaque|axiom|alias)\s+(_root_\.)?([A-Za-z0-9_.]*\.)?(RiemannHypothesis|riemannZeta|LFunction|IsPrimitive|NeZero|re|DirichletCharacter|Complex)\b')
 out = []
-for l in open('/Users/adriansager/playground/riemann/.scratch/alpaudit/scan3.txt', encoding='utf-8', errors='replace'):
+for l in open((_paths_os.environ.get('RIEMANN_PATH_F3169D8D9D', 'input-f3169d8d9d.txt')), encoding='utf-8', errors='replace'):
     p, ln, t = l.rstrip('\n').split(':', 2)
     m = dn.search(t.split('--')[0])
     if not m: continue

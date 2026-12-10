@@ -1,4 +1,4 @@
-# uc_tests.py - explore2 tests T1-T3 from saved Cauchy jets of H_0 near Lehmer's pair (z = 2*gamma ~ 14010.163)
+# uc_tests.py - analysis tests T1-T3 from saved Cauchy jets of H_0 near Lehmer's pair (z = 2*gamma ~ 14010.163)
 import mpmath as mp, time, pickle
 mp.mp.dps = 80
 T0 = time.time()

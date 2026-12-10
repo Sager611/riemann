@@ -1,4 +1,4 @@
-# p6_bsrank.py (explore57): Birman-Schwinger order |K-| + |J-| of Chekmachev's even-sector certificates (his Table A.2,
+# p6_bsrank.py (analysis): Birman-Schwinger order |K-| + |J-| of Chekmachev's even-sector certificates (his Table A.2,
 # Zenodo 23848597, p. 34) against the Bohr-Jessen Weyl count W(c) = 2 ln(c) E[exp X_c] (p5_lattice.py).  No fit: c = 71 and
 # every c are compared with the same formula.
 import math, numpy as np, sys

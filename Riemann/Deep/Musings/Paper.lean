@@ -120,7 +120,7 @@ theorem taylor_criterion (c : ℕ → ℝ) (x : ℝ) (hc : ∀ k, 0 ≤ c k)
 
 /-- Hence wherever `Re ξ(x+iy) = 0` for some `x` while `F(y) > 0`, the criterion fails at `y`.
 For `ξ`, `arg Γ(s/2)` grows like `(y/2) log x` as `x → ∞`, so `Re ξ(·+iy)` changes sign infinitely
-often on EVERY horizontal line `y ≠ 0` (numerics `.scratch/musings/signs.py`): the criterion holds
+often on EVERY horizontal line `y ≠ 0` (numerics `[local file]`): the criterion holds
 at no `y` with `F(y) ≠ 0`, so "if `F` had this property everywhere, RH would hold" is vacuous. -/
 theorem criterion_fails (c : ℕ → ℝ) (x : ℝ) (hF : 0 < c 0)
     (hs : Summable fun k => x ^ (2 * k) / (2 * k).factorial * c k)

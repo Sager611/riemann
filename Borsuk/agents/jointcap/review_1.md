@@ -1,4 +1,4 @@
-# Review 1 (fresh reviewer subagent, 2026-12-04T12:14:55.612Z)
+# Review 1
 
 1. **PASS** — \(p=D_\sigma q+2\min(s,t)\) proves both directions. \(M_\sigma d_\sigma=m_0\) holds for every sign vector.
 2. **PASS** — The determinant is nonpositive for every angle, and the cosine term averages to zero.

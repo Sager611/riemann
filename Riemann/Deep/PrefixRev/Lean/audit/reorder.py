@@ -1,4 +1,5 @@
 # Reorder LEAN.md sections into the brief's order and append build/scan/axioms sections.
+import os as _paths_os
 import re
 p = "Riemann/Deep/PrefixRev/LEAN.md"
 s = open(p).read()
@@ -9,7 +10,7 @@ by = {}
 for x in secs:
     title = x.split("\n", 1)[0][3:].strip()
     by[title] = x.rstrip() + "\n"
-extra = open(".scratch/prefixlean/md_build.txt").read().rstrip() + "\n"
+extra = open((_paths_os.environ.get('RIEMANN_PATH_C1680AA7A1', 'input-c1680aa7a1.txt'))).read().rstrip() + "\n"
 for x in ("\n" + extra).split("\n## ")[1:]:
     title = x.split("\n", 1)[0].strip()
     by[title] = "## " + x.rstrip() + "\n"

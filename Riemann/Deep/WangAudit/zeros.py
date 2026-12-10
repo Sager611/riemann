@@ -1,4 +1,4 @@
-# compute first N zeta zeros (ordinates) with mpmath; write .scratch/wangaudit/zeros.txt
+# compute first N zeta zeros (ordinates) with mpmath; write [local file]
 import sys, time
 import mpmath as mp
 mp.mp.dps = 20

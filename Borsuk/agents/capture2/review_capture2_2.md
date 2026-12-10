@@ -1,4 +1,4 @@
-# Fresh review 2 of CAPTURE2.md — fix check (reviewer subagent, Thu Dec  3 19:24:13 UTC 2026)
+# Fresh review 2 of CAPTURE2.md — fix check
 
 The four VF ceilings stand. V1–V6 and Corollary R’s numerical targets check out. The fixed D4 witness is valid; the claim made *after* its proof is too broad.
 

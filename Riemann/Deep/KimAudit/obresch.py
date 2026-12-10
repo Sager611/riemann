@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """kimaudit T8: random test of the cited input (I3) = Kim-Lee Thm 3 (Obreschkoff): Z(P) in S(delta) = {|Im z| <= delta|z|},
 Q hyperbolic, deg Q <= delta^-2  =>  P(D)Q hyperbolic. Control: deg Q = floor(delta^-2) + 1 (may fail).
-Run: bash .scratch/memcap.sh 290 600 uv run --no-project --with mpmath python3 obresch.py"""
+Run: python3 obresch.py"""
 import random
 import mpmath as mp
 mp.mp.dps = 50

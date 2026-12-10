@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """selbaudit check 1 (DERIVATION §10): signed local delta-sums, exact A_d ratios, exact Sigma_1 at finite xi.
-uv run --no-project --with numpy python3 deltasums.py   (single thread, < 200 MB)"""
+uv run --no-project --with numpy python3 deltasums.py   (single thread, < [measurement omitted])"""
 import math, sys, time
 import numpy as np
 T0 = time.time()

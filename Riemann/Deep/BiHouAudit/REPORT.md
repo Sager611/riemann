@@ -1,6 +1,6 @@
 **AUDIT PASSED**: x₁ < exp(3 484 971 332 733 178 124) holds as written. Every step of Bi–Hou's criterion re-derives, every constant recomputes (E = 2.39·10⁻¹¹, M = 22.767065, δ = 0.182865), and K2(v) = 1.000305250386512 recomputes from Gallego's separately certified zeros (rigorous ±6.9·10⁻⁷ against a margin of 3.05·10⁻⁴). Only the published inputs (Pintz's Lemmas 4–5 and Theorem A, and Platt–Trudgian) are taken on trust.
 
-Audit of hal-05838582v1 (Zhenyu Bi and Enze Hou, 26 Oct 2026) and of github.com/bzyzz/mertens_bound @ a0b267c. Agent: bihouaudit (Orca), 2026-11-14, 18:32–19:10 UTC. No Lean, no commits. Line-by-line chain with source line numbers: `FULLPROOF.md`.
+Audit of hal-05838582v1 (Zhenyu Bi and Enze Hou, 26 Oct 2026) and of github.com/bzyzz/mertens_bound @ a0b267c. Agent: bihouaudit, 2026-11-14, 18:32–19:10 UTC. No Lean, no commits. Line-by-line chain with source line numbers: `FULLPROOF.md`.
 
 ## 1. Short answer
 - **Criterion (Thm 4.8)**: no false step.
@@ -33,10 +33,10 @@ Audit of hal-05838582v1 (Zhenyu Bi and Enze Hou, 26 Oct 2026) and of github.com/
 | Range of M used | Only the trivial \|M(x)\| ≤ x (L4.2) and the window hypothesis. x₁ = min{x > 1 : \|M(x)\| ≥ √x}; ⌊x⌋ ≥ 2 is argued. | correct |
 | R462-type slips | Every constant re-derived (c0 = tan 1, e^{150}, 14, 16 = 2+14, 18 = 4+14, 11, 2, 15/π², 1/π, 2^{−11}, Table 3). No misprint changes a result. | none |
 
-## 3. K2 at v, recomputed (`k2_gallego.py` → `k2_bihou.json`, 61 s, 109 MB)
-- **Data**: Gallego's per-zero files (Zenodo 23700212, `cc_*.crho`), 17 data members (n ≤ 9.14·10⁶) of the 833 MB zip taken with HTTP Range requests; all SHA-256 match his SHA256SUMS.
+## 3. K2 at v, recomputed (`k2_gallego.py` → `k2_bihou.json`, 61 s, )
+- **Data**: Gallego's per-zero files (Zenodo 23700212, `cc_*.crho`), 17 data members (n ≤ 9.14·10⁶) of the  zip taken with HTTP Range requests; all SHA-256 match his SHA256SUMS.
   - Each row gives γ to 42 digits (r_γ = 5·10⁻²⁶) and c_ρ = 1/(ρζ′(ρ)) to 30 digits.
-  - Bi–Hou publish no per-zero data: their 330 MB cache is regenerable and not tracked.
+  - Bi–Hou publish no per-zero data: their  cache is regenerable and not tracked.
 - **Method**: phases γv mod 2π in exact integer arithmetic (v exact, 2π to 120 digits); float64 terms summed with fsum.
 - **No truncation T\***: all zeros below T0 are summed. The part n > 6·10⁵ (γ > 3.77·10⁵) has Σ 2e^{−kγ²}\|c_ρ\| = 7.385·10⁻¹², computed from certified \|c_ρ\|. This replaces an analytic bound on Σα, for which no unconditional one exists.
 - **Validation** (`val_mpmath.py`, 253 rows, 0 failures; mpmath at 50 digits, an independent library):
@@ -93,11 +93,11 @@ Audit of hal-05838582v1 (Zhenyu Bi and Enze Hou, 26 Oct 2026) and of github.com/
   - Pintz Thm A: the statement and proof skeleton match the scan.
   - Platt–Trudgian: RH and simplicity up to 3·10¹².
   - Every record since 1987 rests on the same inputs.
-- **Completeness of Gallego's list**: certified by his own row-by-row Arb run plus the Arb count. We re-verified 253 rows plus counts at T0, not all 16.7 M rows (that would take 42 thread-hours).
+- **Completeness of Gallego's list**: certified by his own row-by-row Arb run plus the Arb count. We re-verified 253 rows plus counts at T0, not all 16.7 M rows (that would take -hours).
   - Bi–Hou's own Arb zero list agrees in N(T0), δ, the ν index and K2 to 10⁻¹⁴.
 - **Bi–Hou's Lean development** (`lean/`): not run. It covers only the final deduction from four stated hypotheses.
 
-## 7. Files (this directory) and rerun (≈ 15 min, one core, peak 215 MB)
+## 7. Files (this directory) and rerun (≈ 15 min, one core, peak [measurement omitted])
 - `FULLPROOF.md`: the chain with bh.txt line numbers; Pintz scan cross-reference; numerics table; Gallego comparison.
 - `k2_gallego.py` → `k2_bihou.json`, `k2_bihou_sample.json`, `k2_gallego.log`.
 - `e_bound.py` → `e_bound.log`.
@@ -107,7 +107,7 @@ Audit of hal-05838582v1 (Zhenyu Bi and Enze Hou, 26 Oct 2026) and of github.com/
 - `delta_check.py` → `delta_check.log`.
 - `rescore.py` → `rescore.log`, `rescore.json`.
 - **Rerun**:
-  1. Fetch the zip's central directory: curl -r over the last 2 MB of `Gallego_2026_Mertens_bound_package.zip` (Zenodo 23700212).
+  1. Fetch the zip's central directory: curl -r over the last  of `Gallego_2026_Mertens_bound_package.zip` (Zenodo 23700212).
   2. Range-fetch the members `package/crho_format.py` and `package/data/cc_00000001…cc_08056619.crho` (zip bytes 0–455 381 407), inflate them into DATA, and put crho_format.py next to the scripts.
   3. Run each script with `uv run --no-project --with numpy [--with mpmath | --with python-flint==0.9.0] python3 <script> DATA …`.
 - **Sources**: bh.pdf from hal.science/hal-05838582/document; Pintz from numdam AST_1987__147-148__325_0.pdf; KN TeX from arXiv 2502.21021.

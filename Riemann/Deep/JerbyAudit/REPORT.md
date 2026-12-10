@@ -2,7 +2,7 @@ AUDIT PASSED: every item of the jerby-repulsion claim holds as written — Jerby
 
 # JerbyAudit — line-by-line referee of discoveries/jerby-repulsion.md
 
-Orca agent jerbyaudit, 19 Nov 2026, 20:16–20:50 UTC. One process at a time, single-threaded, peak 210 MB (memcap); no Lean, no commits. Proof chain with source lines: [FULLPROOF.md](FULLPROOF.md).
+Study, 19 Nov 2026, 20:16–20:50 UTC. One process at a time, single-threaded, peak [measurement omitted] (resource wrapper); no Lean, no commits. Proof chain with source lines: [FULLPROOF.md](FULLPROOF.md).
 
 ## 1. The claim, item by item
 
@@ -25,19 +25,19 @@ Margins: 4 − μ = 0.0318, 0.0551, 0.0771, equivalently 4|Z| − |Z′| = 0.585
 - Interval Newton N(X) ⊂ X with X = [m ± 10⁻⁴⁵] gives existence, uniqueness and the enclosure. The printed radii, up to 4.33·10⁻²¹, are decimal rounding from str(30); the computed radius is below 10⁻⁴⁵.
 - In the series [1/2 + it, i] → ζ, the coefficient z1 = iζ′ = dζ/dt. Z′ = Re(e^{iθ}(iθ′ζ + dζ/dt)), and the θ′ term contributes −θ′ Im(e^{iθ}ζ) = 0, so it cannot be mishandled. Evaluating on the Gram ball covers the true g_k. Good/bad and μ < 4 are certified Arb comparisons.
 - Zero-free cover: it starts 10⁻¹⁵ below g_{n−1} and ends 10⁻¹⁵ above g_{n+1} (decimal rounding of the endpoints ≤ 5·10⁻¹⁶), bisects at exact binary points (no gaps), and accepts a piece only when the enclosure of Z on a superset excludes 0. It holds.
-- Re-certified by a different algorithm: mean-value form Z(c) + [−r, r]·Z′([a, b]), own Gram enclosures, no mpmath (zf_mv.py: 414, 473 and 512 contiguous pieces, 232 s, 14 MB). Negative control: at n = 6708 the cover stops at the Lehmer zero 7005.0628661751.
+- Re-certified by a different algorithm: mean-value form Z(c) + [−r, r]·Z′([a, b]), own Gram enclosures, no mpmath (zf_mv.py: 414, 473 and 512 contiguous pieces, 232 s, ). Negative control: at n = 6708 the cover stops at the Lehmer zero 7005.0628661751.
 - Sampled own-RS check (zerocheck.py): no sign change on any block; min |Z| = |Z(g_{n±1})| = 0.2763, 0.3215, 0.2817, rising inward. The two missing zeros sit in the adjacent Gram intervals: zero counts [1, 3, 0, 0, 1, 0], [1, 1, 0, 0, 2, 2] and [1, 1, 0, 0, 3, 1] on j = n−3 … n+2. These are length-2 Rosser violations, as the page says.
 - Lean (read-only): JerbyConj is conj:rep word for word, over Mathlib ζ and Γ, with θ = ∫₀ᵗθ′. The hypotheses are exactly the certified records plus ThetaDerivPos (true, see above). The axioms are propext, Classical.choice and Quot.sound, with no sorry or axiom in the 696 lines (FULLPROOF S5).
 
 ## 3. Reviewer (most delicate step: Arb records ⇒ rigorous counterexample)
 
-A reviewer subagent received the code lines, formulas and outputs inline. Verdict CORRECT: "Interval-Newton inclusion N ⊆ X, with derivative bounded away from zero, proves existence in X and enclosure in N … The analytic log-Γ branch, real on the positive axis, fixes the standard θ normalization; no unknown 2πj shift remains … The series coefficient is iζ′(s) = dζ/dt … Outward-rounded evaluation on N encloses the values at its true Gram point … |Z′(g_n)| < 73.004 < 73.588 < 4|Z(g_n)|."
+A reviewer review received the code lines, formulas and outputs inline. Verdict CORRECT: "Interval-Newton inclusion N ⊆ X, with derivative bounded away from zero, proves existence in X and enclosure in N … The analytic log-Γ branch, real on the positive axis, fixes the standard θ normalization; no unknown 2πj shift remains … The series coefficient is iζ′(s) = dζ/dt … Outward-rounded evaluation on N encloses the values at its true Gram point … |Z′(g_n)| < 73.004 < 73.588 < 4|Z(g_n)|."
 
 ## 4. Corrections (cosmetic, outside the claim; not edited: discoveries/ and JerbyFals/ are read-only for this agent)
 
 1. Page, Certificate: "Radii are ≤ 4·10⁻²² for the g_k" is false as printed: certify_cx.log prints 4.27·10⁻²² and certify_cx3.log up to 4.33·10⁻²¹. Fix: "printed radii ≤ 4.4·10⁻²¹ (decimal rounding; the Newton enclosures have radius < 10⁻⁴⁵)".
 2. Page, Method: the targeted scan "of t ∈ [1.02·10^8, 1.0·10^9] (27.7 million Gram points, 2.5 million isolated bad) found all three counterexamples". The third (t = 1.155·10^9) came from scan R3, t ∈ [1.0023·10^9, 1.2023·10^9] (REPORT §5). Fix: "t ∈ [1.02·10^8, 1.20·10^9] (33.95 million Gram points, 3.02 million isolated bad)".
-3. Page, Claim: "Conjecture 8.1, l. 777" is the label con:8.1, which prints as Conjecture 4.2 (§4; the theorem counter is shared). Same in JerbyFals/LEAN.md. Orchestrator check (arXiv PDF of 2406.06548, 19 Nov): the printed numbers are Conjecture 1.1 (l. 313) and Conjecture 7.1 (l. 777, §7 of 9 sections), not 4.2; the page and LEAN.md now say 7.1.
+3. Page, Claim: "Conjecture 8.1, l. 777" is the label con:8.1, which prints as Conjecture 4.2 (§4; the theorem counter is shared). Same in JerbyFals/LEAN.md. review check (arXiv PDF of 2406.06548, 19 Nov): the printed numbers are Conjecture 1.1 (l. 313) and Conjecture 7.1 (l. 777, §7 of 9 sections), not 4.2; the page and LEAN.md now say 7.1.
 4. Page, Before: "verified it for every isolated bad Gram point with n < 2.54·10^8" was double-precision screening, with only the minimum Arb-certified (RECORDS says so). Add "(double-precision screening)".
 5. RECORDS.md l. 27: "false from n = 1,565,734,083" suggests that this is the first counterexample. Minimality is unproved: between n = 2.54·10^8 and 1.57·10^9 only 64 windows and proxy-selected bins were scanned. Fix: "false at n = 1,565,734,083 (first found)".
 
@@ -62,11 +62,11 @@ REFUTATIONS.md l. 37–38 (Jerby's PCC proof; 'corrected Gram's law ⟺ RH') are
 
 ## Files (Riemann/Deep/JerbyAudit/)
 
-- indep.py, logs/indep_cases.log, logs/indep_fidelity.log: independent μ (mpmath) and convention checks; 18 MB peak, 29 s.
-- jerbynum.py, logs/jerbynum_jerby.log, logs/jerbynum_ours.log: Jerby's approximations; 130 MB, 31 s.
-- zerocheck.py, logs/zerocheck.log: sampled zero counts; 210 MB, 22 s.
-- zf_mv.py, logs/zf_mv.log, logs/zf_mv_test.err (negative control): mean-value Arb cover; 14 MB, 232 s.
+- indep.py, logs/indep_cases.log, logs/indep_fidelity.log: independent μ (mpmath) and convention checks;  peak, 29 s.
+- jerbynum.py, logs/jerbynum_jerby.log, logs/jerbynum_ours.log: Jerby's approximations; , 31 s.
+- zerocheck.py, logs/zerocheck.log: sampled zero counts; , 22 s.
+- zf_mv.py, logs/zf_mv.log, logs/zf_mv_test.err (negative control): mean-value Arb cover; , 232 s.
 - FULLPROOF.md.
-- The .err files hold the /usr/bin/time -l and memcap lines.
+- The .err files hold the /usr/bin/time -l and resource wrapper lines.
 
 RH relevance: N8, N13

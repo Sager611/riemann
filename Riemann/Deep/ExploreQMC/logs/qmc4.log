@@ -6,4 +6,4 @@
   a = 1.925, w = 0.06a, q = 0.8: W/(D2pi||f||^2) = -0.6243, max|S| 4.355, max|int S| 2.507, needed gap 1.3924, pairs 1483 -> ADMISSIBLE
   a = 2.131, w = 0.03a, q = 0.8: W/(D2pi||f||^2) = -0.7879, max|S| 3.689, max|int S| 1.864, needed gap 1.1961, pairs 2679 -> ADMISSIBLE
   a = 2.303, w = 0.03a, q = 0.8: W/(D2pi||f||^2) = -0.9082, max|S| 3.640, max|int S| 1.622, needed gap 1.0899, pairs 2479 -> ADMISSIBLE
-# maxrss 54 MB, 21s
+# maxrss , 21s

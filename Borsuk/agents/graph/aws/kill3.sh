@@ -1,1 +1,0 @@
-pkill -f "sos_dual_scs.py circ:29"; pkill -f "sos_dual_scs.py circ:19"; sleep 2; ps aux | grep -E "agents/graph|code/(sos|sw_|circ)" | grep -v grep | awk "{print \$12, \$13, \$14, \$15}" | sort | uniq -c

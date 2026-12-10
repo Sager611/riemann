@@ -5,4 +5,4 @@ delta=0.0070 r=0.3070: eps>=0.03263 (4.66 delta) rho1>=0.18841 (rho1/s0>=0.843) 
 delta=0.0080 r=0.3080: eps>=0.04191 (5.24 delta) rho1>=0.20921 (rho1/s0>=0.936) mlow<=0.08684 g1<=0.07606 cap>=0.3235  Theorem-L value >= 28.798
 delta=0.0090 r=0.3090: eps>=0.05336 (5.93 delta) rho1>=0.23347 (rho1/s0>=1.044) mlow<=0.06455 g1<=0.03632 cap>=nan  Theorem-L value >= inf
 delta=0.0101 r=0.3101: eps>=0.06917 (6.85 delta) rho1>=0.26414 (rho1/s0>=1.181) mlow<=0.03717 g1<=0.00000 cap>=nan  Theorem-L value >= inf
-memcap: peak 33 MB, rc 0, 35 s
+

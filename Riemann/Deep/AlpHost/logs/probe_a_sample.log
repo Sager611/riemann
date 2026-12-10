@@ -11,4 +11,4 @@ M=4: L'/L(1) (Riesz Z=1e6): -2.471 -1.410 -0.368 0.768 2.570 ; max|.|/log(1e2) =
 M=4: share with |psi(y)| <= y^(1/2+1/104) on whole grid: 0/7833 ; share with |S| <= y^(1/2+1/104)/2 (archive box_of_S test): 0/7833
 M=4: mean over d of |S(1e6,y)|^2/(y log y) at y=100 178 316 562 1000 1778 3162 5623 10000: 2.197 2.117 2.008 1.892 1.785 1.706 1.648 1.621 1.609
 time 438.5s
-memcap: peak 41 MB rc=0
+

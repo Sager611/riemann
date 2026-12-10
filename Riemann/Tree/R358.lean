@@ -9,7 +9,7 @@
   + 4/(15 log^3 x) for x >= 10372) and 692-702 (Thm 6.12: sum_{p <= x} (log p)/p <= log x + E + 0.2/log x + 0.2/log^2 x for
   x >= 2974) match PROOF.md: HOLDS.
 * Adversarial (Lemma 6, pairs): the worst symmetric configuration is the real pair (B, 1 - B), ratio 0.99384 at (L, h) = (8, 1),
-  as PROOF.md states; a scout's FLAW used a zero set without the symmetry rho -> 1 - conj(rho) that every Dirichlet L-function
+  as PROOF.md states; a review FLAW used a zero set without the symmetry rho -> 1 - conj(rho) that every Dirichlet L-function
   has (false positive): HOLDS.
 * Computation (truth gap): min |L(1, chi)| max(3, log log q) is 0.70908 over the 30390 fundamental discriminants -d >= -10^5
   (d = 85507, h = 22) and 0.73821 over all non-principal chi mod primes q <= 1000 (chi_{-163}), about 6.4 times the proved 0.11:

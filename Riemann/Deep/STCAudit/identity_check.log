@@ -2,9 +2,9 @@ T=30.5     L5    N=4     ident_resid=+7.37e-11 L32dev=1.2e-09  N-M=1.1853 in [0.
 T=30.5     L20   N=4     ident_resid=+6.55e-11 L32dev=4.7e-10  N-M=1.1853 in [0.2335, 1.2259] OK
 T=30.5     L60   N=4     ident_resid=+7.37e-11 L32dev=1.2e-09  N-M=1.1853 in [0.2428, 1.2302] OK
 T=30.5     L150  N=4     ident_resid=+8.33e-11 L32dev=3.1e-09  N-M=1.1853 in [0.2474, 1.2356] OK
-/Users/adriansager/playground/riemann/Riemann/Deep/STCAudit/identity_check.py:47: RuntimeWarning: overflow encountered in power
+Riemann/Deep/STCAudit/identity_check.py:47: RuntimeWarning: overflow encountered in power
   Gx = (lambda t, j=j, X=X: 2*(((d+1j*t)**(-j)).real if X == 'R' else -((d+1j*t)**(-j)).imag))
-/Users/adriansager/playground/riemann/Riemann/Deep/STCAudit/identity_check.py:47: RuntimeWarning: invalid value encountered in power
+Riemann/Deep/STCAudit/identity_check.py:47: RuntimeWarning: invalid value encountered in power
   Gx = (lambda t, j=j, X=X: 2*(((d+1j*t)**(-j)).real if X == 'R' else -((d+1j*t)**(-j)).imag))
 T=30.5     C400  N=4     ident_resid=+8.33e-11 L32dev=9.5e-09  N-M=1.1853 in [0.2639, 1.2433] OK
 T=30.5     D6000 N=4     ident_resid=+8.33e-11 L32dev=9.5e-09  N-M=1.1853 in [0.2663, 1.2452] OK
@@ -31,4 +31,4 @@ T=20000.4  L20   N=22492 ident_resid=-1.93e-10 L32dev=2.0e-09  N-M=0.9498 in [-0
 T=20000.4  L60   N=22492 ident_resid=-1.75e-10 L32dev=2.9e-09  N-M=0.9498 in [0.0975, 1.2921] OK
 T=20000.4  L150  N=22492 ident_resid=-1.46e-10 L32dev=4.0e-09  N-M=0.9498 in [0.1110, 1.2930] OK
 T=20000.4  C400  N=22492 ident_resid=-1.46e-10 L32dev=1.5e-08  N-M=0.9498 in [0.2026, 1.2437] OK
-memcap: peak 41 MB KILLED TIME>1500s rc=137
+

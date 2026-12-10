@@ -1,6 +1,6 @@
 NO IDEA: Erdős–Turán with Landau–Gonek inputs only re-derives the Hlawka–Fujii–Ford–Zaharescu law of {αγ}. Given the primes, its ordinate sums differ from Landau's value only by −2Σ_{δ>0} x^{iγ}(cosh(δ log x) − 1), which Selberg's density bound makes ≪ T log²x/log T. So the law holds for every zero set obeying Selberg's bound and certifies nothing beyond zero density, and it never reaches N8's local quantities. The RH-sensitive variant, the on-line share of Landau's sum rule (1 for ζ under RH; 0.38 at x = 6 and −1.86 at x = 2 for Davenport–Heilbronn at T = 2500), is not fixed by Landau plus Selberg, and no unconditional method for it is known (node N8).
 
-# ExplorePotential: potential theory → N8 (explore35, 12 Nov 2026, 03:09–04:15 UTC)
+# ExplorePotential: potential theory → N8 (analysis, 12 Nov 2026, 03:09–04:15 UTC)
 
 Derivations: [DERIVATION.md](DERIVATION.md). Code: [code/](code/). Logs: [logs/](logs/).
 Notation: zeros ρ = β + iγ, δ = β − 1/2, 0 < γ ≤ T, counted with multiplicity. S(x, T) = Σ x^{iγ} sums over ordinates only; L(x, T) = Σ x^ρ.
@@ -9,7 +9,7 @@ Notation: zeros ρ = β + iγ, δ = β − 1/2, 0 < γ ≤ T, counted with multi
 
 | bridge | measurement | verdict |
 |---|---|---|
-| N1: CPD of a log kernel | In x-space Weil's archimedean kernel is −κ(\|x\|) = −e^{\|x\|/2}/(2 sinh\|x\|) ~ −1/(2\|x\|). That is a Riesz kernel with s = d and symbol 2θ′(t) ~ log(\|t\|/2π), not a logarithmic kernel. On mass-zero even f, the conditional (CPD) sector, Arch ≥ 0 holds up to c = 3.316 (a = 0.5995; float Galerkin, N = 50 and 90 agree to 4·10⁻⁴; logs/cpd_arch*.log). The margin there is 0.27 at c = 2.5 and 0.088 at c = 3, below the n = 2 atom ln 2/√2 = 0.49. Arch + pole already fails at c = 2.27 (explore32). The bound uses only the gamma factor, so DH satisfies it too. | rejected |
+| N1: CPD of a log kernel | In x-space Weil's archimedean kernel is −κ(\|x\|) = −e^{\|x\|/2}/(2 sinh\|x\|) ~ −1/(2\|x\|). That is a Riesz kernel with s = d and symbol 2θ′(t) ~ log(\|t\|/2π), not a logarithmic kernel. On mass-zero even f, the conditional (CPD) sector, Arch ≥ 0 holds up to c = 3.316 (a = 0.5995; float Galerkin, N = 50 and 90 agree to 4·10⁻⁴; logs/cpd_arch*.log). The margin there is 0.27 at c = 2.5 and 0.088 at c = 3, below the n = 2 atom ln 2/√2 = 0.49. Arch + pole already fails at c = 2.27 (analysis). The bound uses only the gamma factor, so DH satisfies it too. | rejected |
 | N1: energy duality / λ_min | Mori's bounds are already potential theory: the harmonic measure ω₂ and the Green function g₂ of ℂ∖((−∞,−2] ∪ [2,∞)), audited in MoriRate and LostLaw. Chekmachev's lattice identity is exact up to node selection, so it has no relaxation whose dual could cap it; only cost limits it (WeilDefl). | already done |
 | N10: integer Chebyshev dual | The dual of the resultant method is a measure τ with ∫ log\|Q\| dτ ≥ −ℓ deg Q for every integer Q. Zero distributions of integer polynomials are feasible but cap the method only at the known upper bound 0.4226847; equilibrium measures of capacity-1 sets give only t_Z ≤ 1. No RH content. | rejected |
 | N8: Erdős–Turán + Landau–Gonek | §2–§5 | chosen |
@@ -29,8 +29,8 @@ Smallest case: α = log 2/(2π), k = 1, x = 2. Predicted S/N = −(T/2πN) log 2
 | zeros | N | S(2)/N measured | predicted | max over x ≤ 40 of \|S − P\| (absolute) |
 |---|---|---|---|---|
 | ζ, 0 < γ < 2·10⁴ (ExploreHelio) | 22,491 | −0.06926 | −0.06936 | 6.5 |
-| ζ, t ≈ 10⁸ (gram_win -zeros, 330 windows, 21 s, 11 MB) | 20,458 | −0.02970 | −0.02956 | 7.7 |
-| ζ, t ≈ 9.8·10¹⁰ (explore34's 34 windows, H/2π = 89.8) | 2,107 | −0.01750 | −0.02088 | 17.8 |
+| ζ, t ≈ 10⁸ (gram_win -zeros, 330 windows, 21 s, ) | 20,458 | −0.02970 | −0.02956 | 7.7 |
+| ζ, t ≈ 9.8·10¹⁰ (analysis's 34 windows, H/2π = 89.8) | 2,107 | −0.01750 | −0.02088 | 17.8 |
 
 Every x ≤ 40 matches, prime powers and composites alike: the absolute error stays O(log T) (≤ 7.7 against \|P\| up to 2,300 at 2·10⁴ and 10⁸; ≤ 17.8 at 10¹¹, where log T = 25 and \|P\| ≤ 66; logs/zeta_ft_*.log). Discrepancies:
 
@@ -78,7 +78,7 @@ The on-line share separates them strongly. For ζ it is 1 under RH, but Landau p
 Selberg's bound could carry phase-coherent mass ≫ T. Nothing shows that such mass exists, and no unconditional method for the share is known.
 Moved pairs are invisible to both.
 
-Review (reviewer subagent, verdict only, claims inline): Lemma 1, Lemma 2 and the corollary are CORRECT (the constant may depend on x; Λ(x) = 0
+Review: Lemma 1, Lemma 2 and the corollary are CORRECT (the constant may depend on x; Λ(x) = 0
 off the prime powers). The universal reading "ordinate statistics see only zero density" was INCORRECT as stated and is repaired above to a
 statement about the Landau law. "Quadratic" holds only for δ log x small. The non-determination claim is qualified as above.
 
@@ -90,15 +90,15 @@ statement about the Landau law. "Quadratic" holds only for δ log x small. The n
   phase-locking statement for DH. It is a numerical observation, not a theorem; gate not met, no DISCOVERIES entry.
 
 ## Suggested NOGO line
-- explore35 (Orca, exploration: potential theory — Erdős–Turán discrepancy, Frostman/equilibrium duality, CPD of the log kernel, Fekete/integer Chebyshev → N8, N1, N10) NO IDEA: Erdős–Turán with Landau–Gonek inputs re-derives Hlawka–Fujii–Ford–Zaharescu's {αγ} law (ζ zeros at 2·10⁴ and 10⁸ match Landau's −(H/2π)Λ(x)/√x within 7.7 for all x ≤ 40; ET bound 8–18× the true discrepancy). Since Σ_{all γ} x^{iγ} = x^{−1/2}Σx^ρ − 2Σ_{δ>0} x^{iγ}(cosh(δ log x) − 1) and Selberg makes the last sum ≪ T log²x/log T, the law holds for every zero set obeying Selberg's bound and certifies only zero density. It is blind to moved pairs and to near-line families (a phase-locked 15% family moved to δ = 0.01 shifts Landau's sum by 0.16 against an error of 6.5), and it is global, so no N8 gap or multiplicity bound follows. Davenport–Heilbronn's on-line zeros carry only 0.38–0.61 of its Landau sum at x = 4, 6, 9, and −1.86 at x = 2 (T = 2500). Its 109 off-line pairs close the sum rule (residual ≤ 2.1) and are phase-locked (82/109 with 2^{iγ} ≈ −1). For ζ that share is 1 under RH, but Landau plus Selberg do not fix it. N1: Weil's archimedean kernel is −κ(\|x\|) ~ −1/(2\|x\|), not logarithmic; its mass-zero sector is positive only to c = 3.32 with margin below the n = 2 atom; λ_min's potential theory is Mori's (g₂); N10's dual is a polynomial construction [ExplorePotential](Riemann/Deep/ExplorePotential/REPORT.md)
+- analysis (analysis, exploration: potential theory — Erdős–Turán discrepancy, Frostman/equilibrium duality, CPD of the log kernel, Fekete/integer Chebyshev → N8, N1, N10) NO IDEA: Erdős–Turán with Landau–Gonek inputs re-derives Hlawka–Fujii–Ford–Zaharescu's {αγ} law (ζ zeros at 2·10⁴ and 10⁸ match Landau's −(H/2π)Λ(x)/√x within 7.7 for all x ≤ 40; ET bound 8–18× the true discrepancy). Since Σ_{all γ} x^{iγ} = x^{−1/2}Σx^ρ − 2Σ_{δ>0} x^{iγ}(cosh(δ log x) − 1) and Selberg makes the last sum ≪ T log²x/log T, the law holds for every zero set obeying Selberg's bound and certifies only zero density. It is blind to moved pairs and to near-line families (a phase-locked 15% family moved to δ = 0.01 shifts Landau's sum by 0.16 against an error of 6.5), and it is global, so no N8 gap or multiplicity bound follows. Davenport–Heilbronn's on-line zeros carry only 0.38–0.61 of its Landau sum at x = 4, 6, 9, and −1.86 at x = 2 (T = 2500). Its 109 off-line pairs close the sum rule (residual ≤ 2.1) and are phase-locked (82/109 with 2^{iγ} ≈ −1). For ζ that share is 1 under RH, but Landau plus Selberg do not fix it. N1: Weil's archimedean kernel is −κ(\|x\|) ~ −1/(2\|x\|), not logarithmic; its mass-zero sector is positive only to c = 3.32 with margin below the n = 2 atom; λ_min's potential theory is Mori's (g₂); N10's dual is a polynomial construction [ExplorePotential](Riemann/Deep/ExplorePotential/REPORT.md)
 
 RH relevance: N8 (ordinate statistics); also N7 (the law is a zero-density statement), N1 (archimedean CPD measured).
 
 ## Files
 code/: zeta_ft.py (Fourier coefficients of {αγ}, Erdős–Turán vs measured D), parse_gw.py (gram_win -zeros → ordinates; zeros at 10⁸:
-`gram_win -zeros 31 16 $(cat logs/nlist_1e8.txt)`, 21 s, 11 MB; zeros file not kept), dh_ft.py (DH on-line zeros, coefficients c(n)),
+`gram_win -zeros 31 16 $(cat logs/nlist_1e8.txt)`, 21 s, ; zeros file not kept), dh_ft.py (DH on-line zeros, coefficients c(n)),
 dh_off.py (T = 420 check with ExploreHelio's 9 pairs), dh_offsearch.py (off-line zeros from the deficit), dh_share.py, dh_alllaw.py,
 zeta_family.py (phase-locked ζ family model),
 cpd_arch.py with weil_matrix.py (copied unchanged from ../WeilSimple). logs/: every output and /usr/bin/time block. Data:
 logs/dh_ft_2500.json (2,406 on-line DH zeros), logs/dh_off_2500.json (109 off-line right members β + iγ below 2500).
-Peak RSS ≤ 81 MB for every process (cpd_arch 81, dh_ft 63, dh_offsearch 57, zeta_ft 39, gram_win 11); one process at a time.
+Peak RSS ≤ [measurement omitted] for every process (cpd_arch 81, dh_ft 63, dh_offsearch 57, zeta_ft 39, gram_win 11); one process at a time.

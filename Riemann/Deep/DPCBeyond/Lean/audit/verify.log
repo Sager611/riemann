@@ -1,31 +1,31 @@
-16:43:01 FinSum rc=0 44s footprint=255MiB memcap: peak 230 MB rc=0
-16:43:23 Model rc=0 22s footprint=264MiB memcap: peak 196 MB rc=0
-16:43:54 Liminf rc=0 31s footprint=250MiB memcap: peak 240 MB rc=0
-16:44:10 Params rc=0 16s footprint=268MiB memcap: peak 234 MB rc=0
-16:44:25 Gaps rc=0 15s footprint=256MiB memcap: peak 237 MB rc=0
-16:44:48 Tail rc=0 23s footprint=280MiB memcap: peak 247 MB rc=0
-16:45:11 Phi rc=0 23s footprint=265MiB memcap: peak 233 MB rc=0
-16:45:27 Step7 rc=0 16s footprint=273MiB memcap: peak 237 MB rc=0
-16:45:51 TheoremU rc=0 24s footprint=265MiB memcap: peak 248 MB rc=0
-16:46:21 DLam rc=0 30s footprint=280MiB memcap: peak 251 MB rc=0
-16:46:45 Hairpin rc=0 24s footprint=272MiB memcap: peak 249 MB rc=0
-16:47:09 Fine rc=0 24s footprint=271MiB memcap: peak 202 MB rc=0
-16:47:32 ParamsB rc=0 23s footprint=274MiB memcap: peak 262 MB rc=0
-16:48:03 Rpow rc=0 31s footprint=254MiB memcap: peak 239 MB rc=0
-16:48:29 Step7B rc=0 26s footprint=277MiB memcap: peak 254 MB rc=0
-16:49:09 HairpinB rc=0 40s footprint=282MiB memcap: peak 242 MB rc=0
-16:49:40 SumB rc=0 31s footprint=272MiB memcap: peak 245 MB rc=0
-16:50:11 DLamB rc=0 31s footprint=273MiB memcap: peak 248 MB rc=0
-16:50:42 TheoremUB rc=0 31s footprint=265MiB memcap: peak 245 MB rc=0
-16:51:23 FinalB rc=0 41s footprint=255MiB memcap: peak 246 MB rc=0
-16:51:56 LemmaZ rc=0 33s footprint=272MiB memcap: peak 256 MB rc=0
-16:52:04 LemmaM rc=0 8s footprint=262MiB memcap: peak 242 MB rc=0
-16:52:19 LemmaM4 rc=0 15s footprint=278MiB memcap: peak 245 MB rc=0
-16:53:02 LemmaM3 rc=0 43s footprint=274MiB memcap: peak 242 MB rc=0
-16:53:10 FineB rc=0 8s footprint=252MiB memcap: peak 206 MB rc=0
-16:53:24 LemmaZ2 rc=0 14s footprint=276MiB memcap: peak 252 MB rc=0
-16:53:40 LemmaZW rc=0 16s footprint=277MiB memcap: peak 210 MB rc=0
-16:53:57 CheckB rc=0 17s footprint=250MiB memcap: peak 242 MB rc=0
+16:43:01 FinSum rc=0 44s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:43:23 Model rc=0 22s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:43:54 Liminf rc=0 31s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:44:10 Params rc=0 16s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:44:25 Gaps rc=0 15s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:44:48 Tail rc=0 23s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:45:11 Phi rc=0 23s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:45:27 Step7 rc=0 16s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:45:51 TheoremU rc=0 24s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:46:21 DLam rc=0 30s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:46:45 Hairpin rc=0 24s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:47:09 Fine rc=0 24s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:47:32 ParamsB rc=0 23s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:48:03 Rpow rc=0 31s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:48:29 Step7B rc=0 26s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:49:09 HairpinB rc=0 40s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:49:40 SumB rc=0 31s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:50:11 DLamB rc=0 31s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:50:42 TheoremUB rc=0 31s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:51:23 FinalB rc=0 41s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:51:56 LemmaZ rc=0 33s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:52:04 LemmaM rc=0 8s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:52:19 LemmaM4 rc=0 15s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:53:02 LemmaM3 rc=0 43s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:53:10 FineB rc=0 8s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:53:24 LemmaZ2 rc=0 14s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:53:40 LemmaZW rc=0 16s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:53:57 CheckB rc=0 17s footprint= resource wrapper: peak [measurement omitted] rc=0
 'DPCBLean.step0B_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DPCBLean.step0B_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DPCBLean.step8B_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -98,7 +98,7 @@
 'DPCBLean.lemmaZ_point2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DPCBLean.m3_first_of_lemmaZ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DPCBLean.hairpin_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
-16:54:43 WiredB rc=0 47s footprint=262MiB memcap: peak 240 MB rc=0
+16:54:43 WiredB rc=0 47s footprint= resource wrapper: peak [measurement omitted] rc=0
 'DPCBLean.m3Inputs_of_wired' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DPCBLean.inputsFineB_of_wired' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DPCBLean.theoremUB_wired' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -79,4 +79,4 @@ round 385 n=388 best fan 0.8707
 round 390 n=393 best fan 0.8707
 round 395 n=398 best fan 0.8707
 final n 403 best fan (fine search) 0.87 adm True
-memcap: peak 102 MB, rc 0, 109 s
+

@@ -1,7 +1,7 @@
 #!/bin/bash
-# run_all.sh (explore48): rerun of all onset batches after the precision fix (one process at a time, memcap 290 MB).
+# run_all.sh (analysis): rerun of all onset batches after the precision fix (one process at a time, memcap ).
 cd "$(dirname "$0")"
-M=../../../.scratch/memcap.sh
+M=${RIEMANN_PATH_21845B1B35:-input-21845b1b35.sh}
 U="uv run --no-project --with python-flint python3"
 bash $M 290 900 $U t4_onset.py val 3 200 > logs/t4_val.log 2>&1
 bash $M 290 1500 $U t4_onset.py h1 3 300 > logs/t4_h1.log 2>&1

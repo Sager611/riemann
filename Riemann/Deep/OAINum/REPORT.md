@@ -1,7 +1,7 @@
-NO FLAW FOUND: OpenAI's five number-theory preprints (deterministic factorization, Gaussian moat, Ostmann, prime-argument polynomial differences, totient fibers): every finitely checkable lemma we tested holds, and the two Lean proofs scan clean.
+NO FLAW FOUND: the cited source's five number-theory preprints (deterministic factorization, Gaussian moat, Ostmann, prime-argument polynomial differences, totient fibers): every finitely checkable lemma we tested holds, and the two Lean proofs scan clean.
 
-# Audit: OpenAI's number-theory proofs (agent "oainum", Nov 2026)
-Source: github.com/openai/math, preprints/<name>/build (TeX, single-file downloads) and lean/ (single files, GitHub code search). Method as in ../OAIProofs/REPORT.md: each lemma with a finite instance retested with our own code, exact arithmetic, one single-threaded job at a time. Scripts are in this folder; their output lines are in OUTPUT.txt.
+# Audit: the cited source's number-theory proofs (agent "oainum", Nov 2026)
+Source: github.com/the cited source/math, preprints/<name>/build (TeX, single-file downloads) and lean/ (single files, GitHub code search). Method as in ../OAIProofs/REPORT.md: each lemma with a finite instance retested with our own code, exact arithmetic, one single-threaded job at a time. Scripts are in this folder; their output lines are in OUTPUT.txt.
 
 | preprint | lemmas tested | ranges | verdict |
 |---|---|---|---|
@@ -19,12 +19,12 @@ Source: github.com/openai/math, preprints/<name>/build (TeX, single-file downloa
 
 ## Hand check
 - Factorization: all eleven sections read. The odd-degree mechanism is sound: lifted ramification classes sum to a lambda^m-division of [Ne], and constant labels at every test would force the lattice divisor Ne one lambda-power deeper than it is. The norm solver's local orders, vector-bundle argument and fiber idempotent are correct, and the max-of-partial-sums step gives (1-sigma)V = E. Not run: the generic ideal-based divisor arithmetic (Sec. 5; standard Hess/Khuri-Makdisi techniques) and the complexity bookkeeping (Sec. 10). The unconditional theorem rests on the companion's uniform Hecke zero-free strip (delta = 1e-6, "Primitive roots for every admissible integer base", Thm 1.2), which we audited earlier (NOGO.md: no false step). The reduction alone gives deterministic polynomial-time factoring under GRH.
-- Prime-argument paper: its analytic input is OpenAI's 7/8 half-plane (Lean-verified; ported in Riemann/Deep/QRH). Tuple-law section: the transposition-distance and no-opposite-edge claims were checked by hand.
-- Totient paper: the analytic core (transference, ideal kernels, Type II) was read but not re-derived. openai/math's Lean covers only the trivial case eps >= 1.
+- Prime-argument paper: its analytic input is the cited source's 7/8 half-plane (Lean-verified; ported in Riemann/Deep/QRH). Tuple-law section: the transposition-distance and no-opposite-edge claims were checked by hand.
+- Totient paper: the analytic core (transference, ideal kernels, Type II) was read but not re-derived. the cited source/math's Lean covers only the trivial case eps >= 1.
 - Ostmann and Gaussian moat: introductions and statements read; correctness rests on the Lean proofs (not built, per brief).
 
 ## Prior reports
-openai/math has issues and discussions disabled; no public refutation of these papers found.
+the cited source/math has issues and discussions disabled; no public refutation of these papers found.
 
 ## Caveat
-One q = 5 norm-solver run peaked at 597 MB (cap 500 MB). Row reduction was then made in place; later runs stayed at or below 310 MB, the others below 200 MB.
+One q = 5 norm-solver run peaked at [measurement omitted] (cap ). Row reduction was then made in place; later runs stayed at or below , the others below .

@@ -5,8 +5,11 @@
    {v : |<p,q> + <v,q>| <= 1 for all q}, a convex set; its extent along a ray v = t u is min_q t_q(u) (closed form);
    radius = max over directions (random + hill climbing), using the NB nearest net points (a superset of the cell).
 3. SAT: A_0 = net points (overlap with s0 >= T0), one or more per H-orbit, no pair with d(p,q) + rho_p + rho_q > pi/2 - SLACK.
-   Labels: net point (j, k) -> k - h_j (H = Z_3^2 projectively).  Saves Borsuk/.scratch/part_<NORB>_<SEED>.npz.
+   Labels: net point (j, k) -> k - h_j (H = Z_3^2 projectively).  Saves [local file]<NORB>_<SEED>.npz.
 Usage: cp2_part.py NORB T0 SLACK NB NDIR TL SEED"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import numpy as np, sys, json, time, os, subprocess, tempfile
 NORB, T0, SLACK, NB, NDIR, TL, seed = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6]), int(sys.argv[7])
 w = np.exp(2j * np.pi / 3)
@@ -65,14 +68,14 @@ for a in range(0, C, 128):
     ii, jj = np.nonzero(O < th); m = jj > ii + a; U.append(ii[m] + a); V.append(jj[m])
 U = np.concatenate(U); V = np.concatenate(V)
 print(json.dumps({'cand': C, 'empty_orbits': sum(1 for o in orbits if not o), 'edges': int(len(U))}), flush=True)
-fd, fn = tempfile.mkstemp(suffix='.cnf', dir='/tmp'); os.close(fd)
+fd, fn = tempfile.mkstemp(suffix='.cnf', dir=(_paths_tmp())); os.close(fd)
 with open(fn, 'w') as f:
     f.write('p cnf %d %d\n' % (C, NORB + len(U)))
     for o in orbits: f.write(' '.join(map(str, o)) + ' 0\n')
     np.savetxt(f, np.c_[-(U + 1), -(V + 1), np.zeros(len(U), np.int64)], fmt='%d')
 t1 = time.time()
 try:
-    pr = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True, timeout=TL); rcode = pr.returncode; out = pr.stdout
+    pr = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True, text=True, timeout=TL); rcode = pr.returncode; out = pr.stdout
 except subprocess.TimeoutExpired: rcode = -1; out = ''
 (os.path.exists(fn) and os.remove(fn))
 res = {10: 'SAT', 20: 'UNSAT', -1: 'TIME'}.get(rcode, 'ERR%d' % rcode)
@@ -85,5 +88,5 @@ if res == 'SAT':
         j, g = divmod(int(q), 9)
         if h[j] < 0: h[j] = g
     J, K = np.divmod(np.arange(N), 9); ka, kb = np.divmod(K, 3); ha, hb = np.divmod(h[J], 3); lab = 3 * ((ka - ha) % 3) + (kb - hb) % 3
-    np.savez('Borsuk/.scratch/part_%d_%d.npz' % (NORB, seed), Z=Z, rt=rt, rho=rho, nb=nb, A0=A0, lab=lab, slack=SLACK)
+    np.savez((_paths_os.environ.get('RIEMANN_PATH_0DD7C95BDE', 'input-0dd7c95bde-%d-%d')) % (NORB, seed), Z=Z, rt=rt, rho=rho, nb=nb, A0=A0, lab=lab, slack=SLACK)
     print(json.dumps({'A0': len(A0), 'ov_min': round(float(ov[A0].min()), 4)}), flush=True)

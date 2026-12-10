@@ -1,4 +1,4 @@
-# B(r₁) for Lean (agent t4dep) — interface for a Lean agent
+# B(r₁) for Lean (agent a research track) — interface for a Lean agent
 
 **Superseded 2026-12-03 05:28 UTC: done by t4dep itself — lean/LEAN.md (T4P.T4Rule_365, Settle4.borsuk4_iff_open_365).**
 
@@ -31,9 +31,9 @@ r₄ ≤ R², ContactRep K c R 4 ⇒ Splits K). Today the route uses \`T4Rule_36
 ## Data
 - Inputs: aws/band0365/c00.in … c29.in (header \`ZT minsig maxpatch verbose\`, 7 vertex lines of hex defects s01 … s23, \`sites 5\`,
   5 site lines, \`-1\` = all same-colour pairs).
-- Certificates (not stored, 16 MB each): \`T4PD_R1=0.365 T4PD_CERT=f t4pd cNN.in\`; lines
+- Certificates (not stored,  each): \`T4PD_R1=0.365 T4PD_CERT=f t4pd cNN.in\`; lines
   \`L pa pb ax v0[4] σ depth\` + two lines \`C th θ[5] d0 d[3] dz nh H | μ₀ M[4] …\` (hex doubles = exact dyadics; first line the
   +direction candidate in piece pa, second the −direction candidate in piece pb). ~16.5k leaves per cone, 496,480 in total.
-- Size: lean6's T4Cell_0369 (20,526 leaves, 2 cells, 7 vertices) took 30 min / 2.9 GB; B(0.365) is ~24× more leaves (5 cells per
+- Size: lean6's T4Cell_0369 (20,526 leaves, 2 cells, 7 vertices) took 30 min / ; B(0.365) is ~24× more leaves (5 cells per
   cone): one Lean file per cone (30 runs), or coarser leaves. lean6 rounded multipliers to 2⁻²⁸ before evaluation (smaller data); t4pd
   does not yet — add it if the data size matters (the worst exact margin is −8·10⁻⁸, so rounding may force local re-subdivision).

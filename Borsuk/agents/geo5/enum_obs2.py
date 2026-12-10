@@ -1,5 +1,5 @@
 """enum_obs2.py (agent geo5): as enum_obs.py, but graphs (connected, K5-free, with automorphisms) are read from a JSON file made by
-export_graphs.py (no networkx needed; AWS).  Usage: enum_obs2.py GRAPHS.json M OUT.jsonl [I0 I1] (graph index range)."""
+export_graphs.py (no networkx needed; remote).  Usage: enum_obs2.py GRAPHS.json M OUT.jsonl [I0 I1] (graph index range)."""
 import sys, json, itertools, time
 sys.path.insert(0, '.')
 from enum_obs import colourings, covers, mmcs

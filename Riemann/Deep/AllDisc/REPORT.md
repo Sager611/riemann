@@ -1,7 +1,7 @@
 DISCOVERY: for every A > 1, all but O(X^{1−c}) non-square discriminants Δ ≡ 0, 1 (mod 4) with |Δ| ≤ X (fundamental or not, negative or positive) have degree-one prime ideals in every (narrow, if Δ > 0) ring class of the order of discriminant Δ, with norm in every interval (x, x + x|Δ|^{−κ}] with x ≥ |Δ|^A; so every primitive binary quadratic form of discriminant Δ, positive definite or indefinite, represents a prime ≤ 2|Δ|^A (c, κ > 0 depend on A; for 1 < A ≤ 1.2, κ = (A−1)/32000, c = (A−1)/16000).
 
 # AllDisc report (2026-10-22)
-Proofs: [NOTE.md](NOTE.md). Checks: [checks/](checks/). Brief: `.scratch/orca/alldisc-brief.md`. Paper proofs, not refereed, no Lean. Unconditional; same inputs as [RCApps5](../RCApps5/NOTE.md).
+Proofs: [NOTE.md](NOTE.md). Checks: [checks/](checks/). Brief: `[local file]`. Paper proofs, not refereed, no Lean. Unconditional; same inputs as [RCApps5](../RCApps5/NOTE.md).
 
 ## Result (task 1)
 - Theorems 3^o (Δ < 0) and 3⁺^o (Δ > 0) extend RCApps5 from fundamental D (61% of all discriminants) to every quadratic order. Each class gets ≥ ν_Δ H/(16h log 2x) primes.
@@ -18,7 +18,7 @@ Proofs: [NOTE.md](NOTE.md). Checks: [checks/](checks/). Brief: `.scratch/orca/al
 - Nowhere. Each use of fundamentality in RCApps–RCApps5 has a replacement (NOTE §8).
 - Not covered: sectors over non-maximal orders (not written out). A < 1 remains NOGO: the principal class has no prime below |Δ|/4.
 
-## Checks (all under hard alarms, < 40 MB)
+## Checks (all under hard alarms, < [measurement omitted])
 - Lemma G: 1462 discriminants with |Δ| ≤ 1500 (550 non-fundamental), 0 failures. Wide-class mutation: 465 of 712 fail.
 - Family sum over all orders: 0.22·X^{3/2}‖b‖², stable for N from X/16 to 1.5X (X = 2·10⁴, 4·10⁴); about one third of it comes from non-fundamental orders.
 - Least prime in every class, 19857 discriminants with |Δ| ≤ 20000 (7699 non-fundamental): P(Δ) ≤ 4.17|Δ| throughout; non-fundamental at most 1.34|Δ|.

@@ -1,6 +1,6 @@
 # DbarNB — DERIVATION (dbarnb, 20 Nov 2026). Lemmas R″ and R′ under RH; then Lemma C and (3v)
 
-Notation (explore59): V_L = {E = ∫_[0,L] e^{−iut}dμ(u)}, ‖E‖² = ∫∫e^{−|u−v|/2}dμdμ̄ = ∫|E|²w, w = 1/(2π(¼+t²)); Z = Z(T₂),
+Notation (analysis): V_L = {E = ∫_[0,L] e^{−iut}dμ(u)}, ‖E‖² = ∫∫e^{−|u−v|/2}dμdμ̄ = ∫|E|²w, w = 1/(2π(¼+t²)); Z = Z(T₂),
 T₂ = L⁶: ordinates γ (both signs, real by RH) with multiplicity m_γ; U_Z(ℓ) = min{‖E‖² : E ∈ V_ℓ, E = 1 on Z with mult.};
 ℓ := L′ = L − √L throughout (interval/band length). A, c, C: absolute constants, changing from line to line.
 
@@ -12,7 +12,7 @@ sup_μ |∫p̄ dμ|²/‖μ‖² = ‖p‖²_H, H = RKHS of the Ornstein–Uhlen
 (2θ)⁻¹[∫(|p′|² + θ²|p|²) + θ(|p(0)|² + |p(ℓ)|²)] = N_ℓ(p); the representer of p is the finite measure ν_p = (¼p − p″)du +
 (½p(0) − p′(0))δ₀ + (½p(ℓ) + p′(ℓ))δ_ℓ, so the minimum is attained in V_ℓ. Lagrange duality for min{‖μ‖² : jet constraints = targets} gives
 U = sup_a |Σ_j a_j|²/‖p_a‖²_H, and Σ_j a_j = p_a(0) (jets have value 0 at u = 0 for k ≥ 1). ∎
-Check: p = e^{iγu}: N = ℓ(γ² + ¼) + 1 = K(γ,γ) (explore59's kernel diagonal). Numerically checked (dual_check, §6).
+Check: p = e^{iγu}: N = ℓ(γ² + ¼) + 1 = K(γ,γ) (analysis's kernel diagonal). Numerically checked (dual_check, §6).
 Consequence: Lemma R″ ⇔ L|p(0)|² ≤ C·N_ℓ(p) for all p ∈ E_{Z(L⁶)}; it suffices to bound |p(0)|² by ∫_0^ℓ|p′|²χ, where
 χ = ψ², ψ ≥ 0 Gevrey-2, supp ψ ⊂ [0, ℓ], ψ = 1 on [ℓ/4, 3ℓ/4], |ψ^{(N)}| ≤ C^{N+1}(N!)²ℓ^{−N} (since ∫|p′|²χ ≤ N_ℓ(p)).
 
@@ -77,7 +77,7 @@ Proof. |p(0)| ≤ Σ_g|p_g(0)| ≤ Σ_g (B(M_g)/(ℓγ_g²))^{1/2}‖q_g‖_χ �
 ‖p′‖²_χ ≤ ∫_0^ℓ|p′|² ≤ N_ℓ(p); then §1 and L/ℓ → 1. Finiteness of S: charge each group to its largest-|γ| ordinate ρ (distinct
 representatives, |γ_g| ≤ |γ_ρ| ≤ √2|γ_g|);
 by §3(iii) S ≤ C(t₀) + 2Σ_ρ exp(β A₁ log|γ_ρ|/log log|γ_ρ|)/|γ_ρ|² < ∞ (B(M) = e^{βM}; Σ_ρ|γ|^{−2+o(1)} converges). ∎
-So, with explore59's reduction (3v): RH (+ Lemma C) ⇒ D(λ)² ≪ 1/log(1/λ).
+So, with analysis's reduction (3v): RH (+ Lemma C) ⇒ D(λ)² ≪ 1/log(1/λ).
 
 
 Lemma E (low/high decoupling; H fixed, H ≠ |γ| for all γ). Z_lo = Z(H), Z_hi = Z(L⁶)∖Z(H); for L ≥ L₀(H) the groups do not
@@ -100,10 +100,10 @@ Proof. p = p_lo + p_hi. |p_lo(0)|² ≤ U_{Z(H)}N(p_lo); |p_hi(0)|² ≤ (1+ε_L
 Σ_{g high}B(M_g)/γ_g² ≤ ε(H). Cauchy–Schwarz: |p(0)|² ≤ (U_{Z(H)} + (1+ε_L)S_hi/ℓ)(N(p_lo) + N(p_hi)), and by Lemma E
 N(p) ≥ (1 − θ_L)(N(p_lo) + N(p_hi)). Then §1. ∎
 Corollary (RH). lim_{L→∞} L·U_{Z(L⁶)}(L − √L) = Σ_ρ m_ρ²/|ρ|². Proof: ≥ L·U_{Z(H)}(ℓ) for every H (fewer constraints), and
-Claim F (explore59, REPAIR (2)) gives L·U_{Z(H)}(ℓ) → Σ_{|γ|<H}m²/|ρ|²; R′ gives limsup ≤ Σ_{|γ|<H}m²/|ρ|² + ε(H); let H → ∞. ∎
+Claim F (analysis, REPAIR (2)) gives L·U_{Z(H)}(ℓ) → Σ_{|γ|<H}m²/|ρ|²; R′ gives limsup ≤ Σ_{|γ|<H}m²/|ρ|² + ε(H); let H → ∞. ∎
 Remark. R′ is proved in the form needed (H fixed, L → ∞); the brief's uniformity in H ≤ L⁶ is not needed and not claimed.
 Remark (constants). Only (T) with its exponential constant is used; Erdélyi (arXiv:1602.02315, eq. (1.4)–(1.5)) gives the
-polynomial endpoint bound |f(0)| ≤ C n‖f‖_{L²[0,1]} for n real frequencies, consistent with the orchestrator's numerics
+polynomial endpoint bound |f(0)| ≤ C n‖f‖_{L²[0,1]} for n real frequencies, consistent with the review's numerics
 (coalescent jet worst, C(x)/m² ≤ 1, R508); under RH the exponential constants cost only |γ|^{o(1)} (§3(iii)).
 
 
@@ -141,12 +141,12 @@ sides are ≥ ¼ from t; G(s) = −Σ_m I^w_m(s) − R_tr(s), |I^w_m(s)| ≤ C t
 bounded by C_L. For σ ∉ [−¾, 7/4]: narrow family (s outside all Q_m, distance ≥ ¼), G = F₀ − Σ_m I_m − R_tr with σ > 7/4:
 |F₀| ≤ C(1+|s|)√L; σ < −¾: |F₀| ≤ C_L(1+|s|)^C e^{(L′+2/T₁)|σ|} off the discs |s+2k| < ½ (|1/χ(s)| ≤ C, |1/ζ(1−s)| ≤ C); inside the discs: bound F₀,
 R_high, R_tr separately on |s+2k| = ½, then the maximum principle for the entire G, |I_m(s)| ≤ C_L e^{(L−1)(|σ|+3/2)}. So |G(s)| ≤ C_L(1+|s|)^C e^{(L−½)max(0,−σ)} (L′ + 2/T₁ ≤ L − ½), PWS applies and
-DERIVATION §7 of explore59 (closure) puts ζG/s in the closed span. No use of RH in (i)–(iv).
+DERIVATION §7 of analysis (closure) puts ζG/s in the closed span. No use of RH in (i)–(iv).
 (v) On the line 1 − ζG = (1 − Φ) + ΦE_low + ζR_tr + ζR_high (ζF₀ = ΨΦ, Ψ = 1 − E_low), ‖ΦE_low‖ ≤ ‖E_low‖ = U^{1/2}
 (|Φ| ≤ 1), ‖1 − Φ‖² ≪ L⁻², ‖ζR_tr‖² ≪ e^{−5(√L−2)} (REPAIR (3ii)), ‖ζR_high‖² ≤ e^{−c′L²} by (iii). With ‖a+b‖² ≤ (1+η)‖b‖² +
 (1+η⁻¹)‖a‖², η = L^{−1/2}: D(λ)² ≤ (1 + L^{−1/2}) U_{Z(T₂)}(L − √L) + O(L^{−3/2}) — unconditionally (complex nodes).
 Where RH is used in the whole chain: only §1–5 (frequencies real; cluster bound §3(iii)). Off-line zeros below T₂ would make
-U ≥ floor ≈ 2b/|ρ|² (explore59 §4), so the reduction is consistent.
+U ≥ floor ≈ 2b/|ρ|² (analysis §4), so the reduction is consistent.
 
 ## 7. Theorem
 RH ⇒ lim_{λ→0} D(λ)² log(1/λ) = Σ_ρ m_ρ²/|ρ|²  (= 2 + γ − log 4π if all zeros are simple).

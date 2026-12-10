@@ -3,6 +3,8 @@
 |x_u - x_v|^2 <= t on non-edges (coincidences allowed).  A realisation as a diameter subgraph exists iff min t <= 1.
 Starts: unit-distance realisations (edges-only penalty from random points), then SLSQP on (X, t).
 Usage: mindiam.py GRAPH.jsonl d STARTS SEED [anchorK7: comma list]   (anchor fixes those vertices on a unit regular simplex)"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, time, numpy as np
 from scipy.optimize import minimize
 rec = json.loads(open(sys.argv[1]).readline()); N = rec['nv']; E = np.array(rec['edges'])
@@ -36,6 +38,6 @@ for st in range(starts):
     res.append((float(sn.max()), float(np.abs(se - 1).max()), t_init))
     print(json.dumps({'start': st, 'diam2_init': round(t_init, 4), 'diam2_min': float(sn.max()), 'edge_err': float(np.abs(se - 1).max()), 'ok': bool(o.success), 'sec': round(time.time() - t0, 1)}), flush=True)
     if sn.max() <= 1 + 1e-9 and np.abs(se - 1).max() < 1e-9:
-        np.save('/tmp/mindiam_sol.npy', X); print('REALISATION FOUND'); break
+        np.save((_paths_os.path.join(_paths_tmp(), 'mindiam_sol.npy')), X); print('REALISATION FOUND'); break
 good = [x for x in res if x[1] < 1e-7]
 print(json.dumps({'starts_feasible_ud': len(res), 'best_diam2': min(x[0] for x in good) if good else None}))

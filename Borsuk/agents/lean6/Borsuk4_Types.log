@@ -399,7 +399,7 @@ unsafe constants reached: [Lean.Name.anonymous._override,
  Array.anyMUnsafe,
  _private.Init.Data.Array.Basic.0.Array.anyMUnsafe.any]
 implemented_by/extern/csimp/unsafe in T4Chk, T4Red, P7Chk, P7Red, Settle4: []
-memcap: peak 3260 MB, rc 0, 3058 s
+
 
 real	50m58.064s
 user	38m16.048s

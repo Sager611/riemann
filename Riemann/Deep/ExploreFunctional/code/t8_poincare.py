@@ -1,11 +1,12 @@
-# t8_poincare.py (explore39): even-sector Weil positivity as a Poincare inequality (ground-state representation).
+# t8_poincare.py (analysis): even-sector Weil positivity as a Poincare inequality (ground-state representation).
 # Q^ev = M + 2 C C^T, M = Q - pole Markov (jump kernel kappa(|x-y|) + prime atoms >= 0, every c), C = cosh(x/2).
 # For psi > 0, f = psi g:  Q(f) - int (Q psi/psi) f^2 = E_psi(g) - R Var_nu(g),  E_psi(g) = 1/2 iint j_M psi psi (g(x)-g(y))^2,
 #   R = 2 <C,psi>^2, nu = C psi dx/<C,psi>.  With psi = ground state: Poincare constant P(E_psi, nu) = R + mu_W, where
 #   mu_W = min over f not ~ psi of [Q(f) - lam0 |f|^2]/W(f),  W(f) = (1/<C,psi>)[int (C/psi) f^2 - <C,f>^2/<C,psi>]  (= Var_nu(g)).
+import os as _paths_os
 import sys, numpy as np, math, json
 from scipy.linalg import eigh
-sys.path.insert(0, '.scratch/explore39'); from xform import Form
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_FE3DD36D99', 'input-fe3dd36d99'))); from xform import Form
 rho = 1.324717957244746
 for c in [1.2, rho, 1.5, rho**2, 2.0, 2.5, 3.0, 3.5, 4.0]:
     F = Form(c); n = 20; a = F.a

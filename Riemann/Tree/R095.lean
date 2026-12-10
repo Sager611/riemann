@@ -11,5 +11,5 @@
 | limit step | Lemma 2.6(ii): accumulating zeros ⇒ identically zero (identity theorem, mislabeled "Vitali"), auxiliary |
 | responses | none (empty arXiv comments) |
 
-Next: Orca audit to pin the failing step among (2.14)–(2.15) and Lemma 2.10.
+Next: analysis audit to pin the failing step among (2.14)–(2.15) and Lemma 2.10.
 -/

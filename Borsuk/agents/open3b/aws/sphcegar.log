@@ -1,6 +1,6 @@
                total        used        free      shared  buff/cache   available
 Mem:             123          13          98           0          11         107
 1
-Borsuk/agents/open3b/aws/sphcegar.sh: line 1: rg: command not found
-Borsuk/agents/open3b/aws/sphcegar.sh: line 1: rg: command not found
-Borsuk/agents/open3b/aws/sphcegar.sh: line 1: rg: command not found
+[local file]: line 1: rg: command not found
+[local file]: line 1: rg: command not found
+[local file]: line 1: rg: command not found

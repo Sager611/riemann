@@ -22,9 +22,9 @@ KLN rows at H0 = 3e12: A(sigma0) = 0.65:3.7970 0.70:5.6890 0.75:8.4115 0.80:12.2
 (4) KLN_RH3e12_delta1: E* <= 1.7706578e-22 = 2^-72.2581 -> K = 71; 1/E* >= 5.64762e+21; terms: zeros>H0 1.76987e-22, low 5.053e-26, G 2.797e-26, 2pi 1.19e-49; share s>=0.85: 0.555; W(0.85) 3.3711e-14, W(B-) 5.4499e-15; decreasing at 8 L: True; 6 s
     slot form: a counterexample has p_j^{a_j+1} > 1/E*, so a_j >= (p:min a_j) 2:76 3:48 5:33 7:27 11:22 13:20; a_j >= 2 while p_j <= 3.610e+11
 (4) min(CScorr,KLN): E* <= 7.6717883e-24 = 2^-76.7867 -> K = 75; 1/E* >= 1.30348e+23; terms: zeros>H0 7.59329e-24, low 5.053e-26, G 2.797e-26, 2pi 1.19e-49; share s>=0.85: 0.599; W(0.85) 1.5091e-15, W(B-) 2.5634e-16; decreasing at 8 L: True; 7 s
-peak RSS 37.4 MB, 21 s
+
        22.10 real        19.41 user         0.31 sys
-            39206912  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -40,5 +40,5 @@ peak RSS 37.4 MB, 21 s
                27314  involuntary context switches
            425430764  instructions retired
            178590791  cycles elapsed
-            15286824  peak memory footprint
-memcap: peak 23 MB rc=0
+
+

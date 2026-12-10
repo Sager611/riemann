@@ -1,4 +1,4 @@
-# explore61 s9: certified sampling defect.  For theta = a/b not of the form 1/k and every N:
+# analysis s9: certified sampling defect.  For theta = a/b not of the form 1/k and every N:
 #   dist(rho_theta, V_N)^2 >= dist(rho_theta, W1)^2 >= min_beta [ sum_{m<=M} f_m(beta) + beta^2 ]   (drop m > M: f_m >= 0)
 # f_m(beta) = |I_m| (q - q^2) [jump of floor(theta/x) at x = theta/n in I_m, fraction q]  - 2 beta * B_m + beta^2 * c_m,
 #   B_m = -(log(x/l) - q log(r/l)) (one jump; 0 if none),  c_m = 1 - m(m+1) log^2(1+1/m) = |1/x - avg|^2_{I_m}.

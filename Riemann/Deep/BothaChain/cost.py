@@ -1,4 +1,4 @@
-# cost.py (bothachain): wall and CPU seconds and peak RSS per chain point from the /usr/bin/time -l records in .scratch/bothachain/ccm/runs
+# cost.py (bothachain): wall and CPU seconds and peak RSS per chain point from the /usr/bin/time -l records in [local file]
 # (scan = rscan2 premise, g = gstate, o/d = prep + LDL of the odd / deflated certificate; dA = shared defl of a pair).
 import os, re, json
 H = os.path.dirname(os.path.abspath(__file__)); RUNS = os.path.join(H, '..', '..', '..', '.scratch', 'bothachain', 'ccm', 'runs')

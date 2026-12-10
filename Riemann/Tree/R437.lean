@@ -2,7 +2,7 @@
 # Round 437 — node N10 (explicit ψ and π − li bounds), round 13, falsification of the technical lemmas of Chirre–Helfgott 2511.14736 under our MertensCH record: Lemmas arborio, barbar and artanor (constants), zetinvbound, paulin, pommedupe, benvenuto and Prop. shiftbounded hold at random and corner parameters; arborio's 1/(16πu²) and zetinvbound's first bound are sharp in the limit (0.99992 at λ = −0.001, 0.99958 at s = −200); two harmless misprints; both papers still v1, no pre-emption; finite elements, S-matrix dispersion relations and tidal analysis transfer no tool
 
 * Node: N10 explicit ψ and π − li bounds (13th round; R428 before). Round type: falsify the unrefereed technical lemmas of our record's input
-  (chaudit's open item 7; TeX /tmp copy of the 2511.14736v1 e-print). The four [falsify] scouts timed out; the orchestrator ran each check.
+  (chaudit's open item 7; TeX [local path] copy of the 2511.14736v1 e-print). The four [falsify] review timed out; the review ran each check.
 * [falsify] Lemma arborio (l. 5513–5521): the proof's representation of φ̂_λ − I_λ (Lemma 5 of zbMATH06384942, eq. monthmayending)
   agrees with the direct Fourier integral to 1.2·10⁻¹¹ (8 λ, ~700 points); on |u| ∈ [1/2, 200] (step 0.004), 24 λ from ±10⁻⁶ to ±40:
   max 16πu²|f| = 0.999918 (λ = −0.001, u = −199.752; sharp as λ → 0 at quarter-integers), max (22/3)u²|f′| = 0.91666 (limit 11/12);
@@ -15,7 +15,7 @@
   20,000 random s and 182 corners: claim (i) max ratio 0.99958 (s = −200 + 10⁻⁶i: Stirling's lower bound for |Γ(1 − s)|, sharp on the
   negative real axis), claim (ii) max 0.384 (s = i): HOLDS.
 * [falsify] Prop. shiftbounded (l. 2697–2705) end to end with F = 1/ζ, T = 20, 30, x = 50, 10³, 10⁴, λ = ±0.5, 2, −2, −2π/T (residues at
-  the zeros, 40 trivial zeros and s* = 1 + λT/2π): max |LHS − ΣRes|/bound = 0.864 (T = 30, x = 10³, λ = −2π/T): HOLDS (the scout's
+  the zeros, 40 trivial zeros and s* = 1 + λT/2π): max |LHS − ΣRes|/bound = 0.864 (T = 30, x = 10³, λ = −2π/T): HOLDS (the review
   ratio 1.75 used only the ξ = +1 half of the bound).
 * [falsify] Lemmas paulin, pommedupe, benvenuto (l. 3061–3121, 2160): |w_{δ,σ}(t)| ≤ 1/(δ(σ − t)) + 2 on 3,000 random cases; pommedupe's
   trivial-zero sum stays below its right side on 424 cases, max 0.9999996 (σ → −2, δ → 0, x = 2: sharp), its "=" is a misprint for

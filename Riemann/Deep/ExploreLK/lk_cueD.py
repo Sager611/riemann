@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""explore58: add Gonek's shifted mean values D(a) = <sum_gamma Z(gamma+a)^2> / <Z^2> = 1 - (sin pi a / pi a)^2 (RH; normalised units)
+"""analysis: add Gonek's shifted mean values D(a) = <sum_gamma Z(gamma+a)^2> / <Z^2> = 1 - (sin pi a / pi a)^2 (RH; normalised units)
 to the cone test. Rows: m_0..m_J (pi^{2j}/(2j+1)), d = pi^2/3, D(a) on a grid. Columns: (hard-core) CUE char polys, period N, scaled by s.
 """
 import sys, math, json

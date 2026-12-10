@@ -7,4 +7,4 @@ Formalism.MainNotions.Lnk.size_window_at_five [T] dist=-1 Formalism/SharpRestric
 Formalism.MainNotions.SizesAt [D] dist=8 Formalism/SharpRestriction/ElevenLe.lean:134-139
 Formalism.MainNotions.ThickSetDensityEventually [D] dist=-1 Formalism/SharpRestriction/GlobalSchurBounds/WeightVectorSmallSharesSeven.lean:41-41
 Formalism.MainNotions.ZetaZeroFreeRegion.SizesAt [D] dist=-1 Formalism/SharpRestriction/GlobalSchurBounds/ZetaZeroFreeRegion.lean:205-211
-memcap: peak 0 MB rc=0
+

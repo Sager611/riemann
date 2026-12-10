@@ -1,4 +1,4 @@
 {"N": 179, "D": 5, "K": 6, "frame": "F", "band_candidates": 2997, "exact_band_edges": 2997}
 {"symmetry_clique": [0, 1, 2]}
 {"instance": "three-contact endpoint, R^2 = 1/3, contacts in Q(sqrt3)", "D": 5, "K": 6, "frame": "F", "T2": "80999/100000", "T": 0.8999944444272976, "band": "[sqrt(T2), 1]", "N_all": 179, "N_core": 179, "band_edges_core": 2997, "symmetry_clique": [0, 1, 2], "kissat_rc": 20, "drat_trim": ["s VERIFIED"], "core_contacts": [0, 1, 2]}
-memcap: peak 76 MB, rc 0, 170 s
+

@@ -1,3 +1,4 @@
+import os as _paths_os
 import glob, json, re, collections
 done = collections.defaultdict(set)
 for f in glob.glob('Borsuk/agents/dr5/aws/ccB/s_*.jsonl'):
@@ -12,5 +13,5 @@ for sl in SL:
     for i in range(0, len(miss), 40):
         chunk = miss[i:i + 40]
         tasks.append('DR5_BAND=B $PY Borsuk/agents/dr5/cover_check3.py %s %s Borsuk/agents/dr5/out/aggB_%s_%s.npz 0 2088 Borsuk/agents/dr5/aws/ccB/s_%s_%s_%d.r2.jsonl %s' % (a, b, a, b, a, b, chunk[0], ','.join(map(str, chunk))))
-open('Borsuk/agents/dr5/ccB_tasks_r2.txt', 'w').write('\n'.join(tasks) + '\n'); print('missing boxes', tot, 'tasks', len(tasks))
+open((_paths_os.environ.get('RIEMANN_PATH_9F81DD65CA', 'input-9f81dd65ca.txt')), 'w').write('\n'.join(tasks) + '\n'); print('missing boxes', tot, 'tasks', len(tasks))
 

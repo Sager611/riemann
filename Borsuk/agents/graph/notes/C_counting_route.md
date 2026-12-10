@@ -33,18 +33,18 @@ fails for 6 points in ℝ² (g_3(E²) = 5).
 |---|---|---|---|---|---|---|
 | 4 | 4 | 16 | mixed (multiset) | 5,905 (local, 1,470 s) | 0.99989 | no |
 | 5 | 4 | 19 | mixed (multiset) | 2,938 (local, 1,470 s) | 1.0 | no |
-| 4 | 4 | 16 | multiset (AWS) | 405,771 | 0.99989 | no |
-| 4 | 4 | 16 | distinct, sep 0.1 (AWS) | 154,997 | 1.279 | no |
-| 5 | 4 | 19 | multiset (AWS) | 199,122 | 0.99994 | no |
-| 5 | 4 | 19 | distinct (AWS) | 98,436 | 1.466 | no |
-| 6 | 4 | 22 | multiset (AWS) | 61,689 | 0.99998 | no |
-| 6 | 4 | 22 | distinct (AWS) | 34,987 | 1.717 | no |
-| 7 | 4 | 25 | multiset (AWS) | 28,638 | 1.0 | no |
-| 7 | 4 | 25 | distinct (AWS) | 19,015 | 1.715 | no |
-| 4 | 5 | 21 | multiset (AWS) | 9,420 | 1.0 | no |
-| 4 | 5 | 21 | distinct (AWS) | 6,453 | 3.009 | no |
-| 5 | 5 | 25 | multiset (AWS) | 3,500 | 1.0 | no |
-| 5 | 5 | 25 | distinct (AWS) | 2,341 | 4.153 | no |
+| 4 | 4 | 16 | multiset (remote) | 405,771 | 0.99989 | no |
+| 4 | 4 | 16 | distinct, sep 0.1 (remote) | 154,997 | 1.279 | no |
+| 5 | 4 | 19 | multiset (remote) | 199,122 | 0.99994 | no |
+| 5 | 4 | 19 | distinct (remote) | 98,436 | 1.466 | no |
+| 6 | 4 | 22 | multiset (remote) | 61,689 | 0.99998 | no |
+| 6 | 4 | 22 | distinct (remote) | 34,987 | 1.717 | no |
+| 7 | 4 | 25 | multiset (remote) | 28,638 | 1.0 | no |
+| 7 | 4 | 25 | distinct (remote) | 19,015 | 1.715 | no |
+| 4 | 5 | 21 | multiset (remote) | 9,420 | 1.0 | no |
+| 4 | 5 | 21 | distinct (remote) | 6,453 | 3.009 | no |
+| 5 | 5 | 25 | multiset (remote) | 3,500 | 1.0 | no |
+| 5 | 5 | 25 | distinct (remote) | 2,341 | 4.153 | no |
 
 Prediction P2 (STATUS) confirmed: no counting configuration with α ≤ 3 (d = 4–7) or α ≤ 4 (d = 4, 5) within 3 h per case (numerical,
 budget-limited; evidence for f₄(E^d) = 3d + 3 and f₅(E^d) = 4d + 4 in these dimensions). No further expansion.

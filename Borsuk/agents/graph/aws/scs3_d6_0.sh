@@ -1,1 +1,0 @@
-cd ~/riemann/Borsuk/agents/graph && /usr/bin/time -v $PY code/sos_dual_scs.py circ:22:1,2,3,4,6,10 6 1e-4 aws/cert/d6_0_scs.npz 1e-6 2000000 > aws/scs3_d6_0.out 2>&1

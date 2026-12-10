@@ -6,7 +6,7 @@ the two wrong table entries of 2508.11108 (ξ = 1/2, 2/3); the family shares of 
 
 | source | query | result |
 |---|---|---|
-| arXiv listings math.NT 2026-10, 2026-11 (.scratch/lst.py, show=2000) | title ~ Levinson, critical line, cusp form, modular L, mollifier, GL(2) | 17 title hits, none on critical-zero shares of GL(2) L-functions (2611.02933 "Modular L-functions and Chebyshev systems": real zeros of completed L-functions, abstract read; 2610.08965, 2610.23467: ζ) |
+| arXiv listings math.NT 2026-10, 2026-11 ([local file], show=2000) | title ~ Levinson, critical line, cusp form, modular L, mollifier, GL(2) | 17 title hits, none on critical-zero shares of GL(2) L-functions (2611.02933 "Modular L-functions and Chebyshev systems": real zeros of completed L-functions, abstract read; 2610.08965, 2610.23467: ζ) |
 | arXiv API (axq.py, sorted by date) | abs:Levinson AND abs:mollifier; abs:"critical line" AND abs:"cusp form"; … AND abs:"GL(2)"; … AND abs:"modular form"; abs:"short mollifier"; abs:Levinson AND abs:modular; abs:"proportion of zeros" AND abs:"L-function" | newest on-topic items: 2508.11108 (Aug 2025, only v1, abs page checked), AT21 = 2004.03581 (2020), Bernard 1404.6432 (2014); 2605.09282 is about Dirichlet families (low-lying zeros), 2609.39706 sixth moment |
 | OpenAlex citations | works citing AT21 (doi 10.1515/forum-2020-0104): 4 | 2022 zero density, 2024 extreme values, 2025/2026 moments of GL(2) L-functions: none improves 6.96%/8.96% |
 | OpenAlex citations | works citing KRZ19 (Math. Z. 291): 7 | AT21 is the only critical-zero improvement |

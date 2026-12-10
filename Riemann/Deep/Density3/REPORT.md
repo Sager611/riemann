@@ -1,7 +1,7 @@
 NO DISCOVERY: the ring class density exponent e(σ) = 2(1−σ)/(3−2σ) cannot be improved with second moments (proved optimal for that toolkit); known subconvexity improves it only for σ > 0.9995 (refereed input) or σ > 0.9915 (Yang's claimed ¼ − 1/120), which is routine and leaves the almost-all threshold 3/2 unchanged.
 
 # Density3 report (2026-10-21)
-Proofs: [NOTE.md](NOTE.md). Brief: `.scratch/orca/density3-brief.md`. Paper proofs, not refereed, no Lean. Notation: D < 0, N_D(σ;t) = number of zeros with β ≥ σ, |γ − t| ≤ 1, summed over the ring class characters of D; e(σ) is the current per-D exponent (RCApps2), already below Combos' 2σ(1−σ).
+Proofs: [NOTE.md](NOTE.md). Brief: `[local file]`. Paper proofs, not refereed, no Lean. Notation: D < 0, N_D(σ;t) = number of zeros with β ≥ σ, |γ − t| ≤ 1, summed over the ring class characters of D; e(σ) is the current per-D exponent (RCApps2), already below Combos' 2σ(1−σ).
 
 ## What was proved
 - **Prop 1 (barrier).** With the per-D large sieve on k-th powers, the first moment, the twisted second moment and any mollifier length, the best exponent is exactly e(σ). Combos' own Carlson argument, re-optimised (cutoff |D|^{1/(2(3−2σ))}, best k per block), already gives e(σ): its worst block has length |D|^{1/(2(3−2σ))}, where the large sieve and its square give the same bound. Checked numerically (`qa1.py`).

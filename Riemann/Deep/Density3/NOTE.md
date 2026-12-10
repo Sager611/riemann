@@ -1,6 +1,6 @@
 # Density3: can the ring class zero-density exponent be improved? Proofs and barriers
 
-Date 2026-10-21. Brief: `.scratch/orca/density3-brief.md`. Scratch: `.scratch/density3/` (`qa1.py` → `qa1.out`
+Date 2026-10-21. Brief: `[local file]`. Scratch: `[local file]` (`qa1.py` → `qa1.out`
 numerical checks; `axq.py`, `axq2.py` → `axq.out`, `axq2.out` arXiv searches; `src/yang/` TeX of arXiv 2607.04476).
 References: [C] = [Combos NOTE](../Combos/NOTE.md) (Lemmas 2–5, Thm 1), [D2] = [Density2 NOTE](../Density2/NOTE.md)
 (Lemma 4, Prop 6), [R2] = [RCApps2 NOTE](../RCApps2/NOTE.md) (Prop 1, Thm 2′, §4). Notation as there: D < 0, G = Cl(O),

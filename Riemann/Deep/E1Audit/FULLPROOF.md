@@ -1,5 +1,5 @@
 # E1Audit — line-by-line referee of Theorem E1 (santiaudit, 12 Nov 2026)
-Referee: e1audit (Orca), 12 Nov 2026. Sources: SL = Santibáñez-Leal, Zenodo 23134787 v0.03; TeX = main.tex v0.03 from the CAOS source zip (Zenodo 23135354),
+Referee: e1audit, 12 Nov 2026. Sources: SL = Santibáñez-Leal, Zenodo 23134787 v0.03; TeX = main.tex v0.03 from the CAOS source zip (Zenodo 23135354),
 line numbers "l." refer to that TeX (sl.tex, 1167 lines); Wang = arXiv 2609.07918 v2 (zeros_short_intervals.tex). E1 = Riemann/Deep/SantiAudit/E1.md.
 Equation map (PDF numbers = TeX labels): (10) eq:exactGaussian l. 363–369; (11) eq:representationerror l. 395–398; (12) eq:Estermann l. 433–438;
 (13) eq:profileMellin l. 455–458; (14) eq:dualMellin l. 469–475; (15) eq:multipliernorm l. 485; profile A_{ε,j} l. 383–387; §3.6 Hankel l. 656–705;
@@ -82,7 +82,7 @@ Exponent table at the edge, θ = 0.501, ν = 3/25 (compact windows at θ' = θ �
 - d → 0: strip (|Re d|/2, 1/4) stays nonempty; Y_0 ≍ log x is integrable against x^{2σ−1}; a_±(X,d) continuous at d = 0 (Γ(1/2) ≠ 0) ✓.
 - N0 < 1 (e.g. p = q = 1, all θ > 1/2): every n is in the tail; bound N0^{K/2} — no separate argument needed (SL's mod-1 convention l. 533–536 is unnecessary) ✓.
 - Uniformity in j < J: constants C_j grow (ψ_j ≈ e^{−y²}(2y²)^j/j!, L¹ norm ≈ 2^j/√(πj)) but J is fixed for fixed θ ✓ — liminf only, as E1 states.
-Numerics (all < 300 MB; peaks 17–62 MB):
+Numerics (all < [measurement omitted]; peaks 17–):
 - voronoi_check.py/.log (mpmath, dps 22): END-TO-END identity primal = Estermann residues + Σ_n dual (K-branch + −πB branch) for α = 0.03+0.02i, β = 0.05−0.01i,
   (p,q) = (1,3), A = complex Gaussian bump (ξc = 60, w = 6), 24 dual terms: |S| = 45.356107, relative error 1.7e−19 ✓. This checks (12), (14), Step 1's
   B = sin(πd/2)J_d + cos(πd/2)Y_d, the factor −π, the prefactor 4π/(gpq) and the branch/phase assignment at once (E1's own test compared only (14) with Step 1).
@@ -109,4 +109,4 @@ the Hankel bounds hold for all X > 0, so ν < 1/2 is not needed there; (iii) E1 
 asymptotic (|d| ≤ 1/4 needs L > 8R; j ≥ 1 residues need T^{1−2θ}L^5 → 0).
 - perterm_check2.py/.log (the rows cut from perterm_check): d = 0 EXACTLY (α = 0.01+0.02i, β = −α): ratios 0.507 (j = 0), 0.509 (j = 1) at T = 1e5, θ = 0.505,
   pq = 30, N0 = 26.7; 0.350 at T = 1e6, θ = 0.55, N0 = 7.54; tails ≤ 1.2e−4 at 8N0 ✓. N0 < 1 (p = q = 1, T = 1e6): |𝒯(n)|/(HX0(1)^{−1/2}) at n = 1, 2, 5:
-  N0 = 0.251: 1.2e−3, 2.0e−6, 1.2e−14; N0 = 0.063: 9.5e−12, then roundoff floor (≈ 5e−15); N0 = 0.001: floor — super-polynomial tail decay as claimed ✓. Peak 57 MB.
+  N0 = 0.251: 1.2e−3, 2.0e−6, 1.2e−14; N0 = 0.063: 9.5e−12, then roundoff floor (≈ 5e−15); N0 = 0.001: floor — super-polynomial tail decay as claimed ✓. Peak .

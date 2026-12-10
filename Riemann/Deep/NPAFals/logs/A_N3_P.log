@@ -1,10 +1,10 @@
 N=3 S=P features=3 patterns=3 B=256 steps=200
 it=  0 minSimple=0.847761 slack=0.00e+00 maxred=6.381e-05 lb~0.847698 cols=3600 t=0s
 it=  1 minSimple=0.847708 slack=0.00e+00 maxred=8.555e-06 lb~0.847699 cols=3648 t=1s
-FINAL N=3 S=P minSimple=0.847708 lb~0.847699 slack=0.0e+00 features=3 maxrss=83MB t=1s
-memcap: peak 0 MB rc=0
+FINAL N=3 S=P minSimple=0.847708 lb~0.847699 slack=0.0e+00 features=3 maxrss= t=1s
+
         7.67 real         1.99 user         4.85 sys
-            87703552  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -20,4 +20,4 @@ memcap: peak 0 MB rc=0
                 8600  involuntary context switches
             61353833  instructions retired
             49657917  cycles elapsed
-             2163024  peak memory footprint
+

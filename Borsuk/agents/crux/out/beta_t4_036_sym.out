@@ -3,4 +3,4 @@
 {"thr": 0.97, "res": ["COL", "522"]}
 {"thr": 0.99, "res": ["COL", "542"]}
 {"thr": 1.0, "res": ["COL", "469"]}
-memcap: peak 76 MB, rc 0, 59 s
+

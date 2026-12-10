@@ -1,6 +1,6 @@
 # CM3: least primes in every ideal class for almost all CM fields over F: every A > 1 (the exponent 1 is sharp)
 
-Date 2026-10-21. Brief: `.scratch/orca/cm3-brief.md`. Checks: [checks/](checks/) (§6). Paper proofs, not refereed, no Lean. Unconditional
+Date 2026-10-21. Brief: `[local file]`. Checks: [checks/](checks/) (§6). Paper proofs, not refereed, no Lean. Unconditional
 (no 2026 half-planes, no Kerr). References: [CM2] = [CM2 NOTE](../CM2/NOTE.md) (notation of its §0 throughout: F, n, U, R(m), S₀, P_F,
 admissible, 𝔯_A, ν_𝔫, 𝒪, O_𝔣, G_{K,𝔣}, j_𝔣, η_𝔣, T_𝔫, λ_χ, ω(K,𝔣), Φ, 𝒦(X)), [R5] = [RCApps5 NOTE](../RCApps5/NOTE.md) (the case F = Q),
 [CMQ] = [CMQuartic NOTE](../CMQuartic/NOTE.md), [R3] = [RCApps3 NOTE](../RCApps3/NOTE.md).
@@ -174,7 +174,7 @@ The transfer does not fail anywhere.
 
 ## 6. Numerical checks ([checks/](checks/), pari/gp 2.19, hard alarm on every run)
 
-- `lemmaP_rel.gp` → `lemmaP_rel.out` (19 s CPU, 19 MB). For K = F(√−β) and conductors 𝔣: Q′_{K,𝔣}(b) by direct enumeration of α (t in a box,
+- `lemmaP_rel.gp` → `lemmaP_rel.out` (19 s CPU, ). For K = F(√−β) and conductors 𝔣: Q′_{K,𝔣}(b) by direct enumeration of α (t in a box,
   √(t²−4μ) ∈ K, membership in the Z-lattice 𝔠𝔯 + 𝔠𝔯𝔣O_K = 𝔠𝔯O_𝔣; no class groups, no Lemma 1), against Σ_𝔢ω(K,𝔣/𝔢)Σ_C|S_C(b_𝔢)|² with
   G_{K,𝔣′} = Cl_{𝔣′O_K}(K)/⟨images of (O_F/𝔣′)^×⟩ (bnrinit) and ω from the roots of unity and the fundamental unit lying in O_{𝔣′}; b random
   Gaussian integers, so equality is exact.
@@ -186,7 +186,7 @@ The transfer does not fail anywhere.
   - Result: 141/141 (K, 𝔣) tests exact; 372 blocks (360 nonzero, 226 nonzero with 𝔢 ≠ 1); block weights ω ∈ {2, 4, 6, 8, 10, 24} (q = 2 in 16
     blocks); all 12073 pairs with different 𝔣-parts give 0 (step (a)); 22085 per-pair, per-𝔠 counts of step (b) agree; the ring class number
     formula |G_{K,𝔣}|·|(O_F/𝔣)^×|·[O_K^×:O_𝔣^×] = h_K|(O_K/𝔣)^×| holds for all 372 groups (|G| up to 1760, h_K ∈ {1, 2, 4, 24}).
-- `poisson_e2.gp` → `poisson_e2.out` (3 min CPU, 13 MB): [CM2] Lemma 9 with Lemma 10 for μ with square factors (e = 2, the pairs Lemma P_F
+- `poisson_e2.gp` → `poisson_e2.out` (3 min CPU, ): [CM2] Lemma 9 with Lemma 10 for μ with square factors (e = 2, the pairs Lemma P_F
   keeps), F = Q(√5), 𝔩 = O_F, 𝔠 = 1: brute force 2Σ_tΣ_{𝔶|𝔣(t)}Φ(N(t²−4μ)/(N𝔶²X′)) (𝔣(t) from rnfdisc) against
   (2^{1−n}/√d_F)(X′/√M₀)Σ_𝔶A_μ(𝔶)K₂(N𝔶²v) (A_μ by brute force from the criterion C_k, the dyadic prime included; K₂ by quadrature, Mellin check
   12.06947 vs 12.06955). Ratios brute/main at X′/√M₀ = 20, 40: μ = π₁₁²π₁₉π₂₉: 1.016, 0.989 (80, 160: 0.9965, 1.0008); μ = π₁₁²π₁₉²π₂₉: 0.996,

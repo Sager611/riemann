@@ -25,4 +25,4 @@
  chi4      G=   500 G2/G^2= 2.28 mean|D|^2/G= 1.00 max/G=     6.6 max_far/G=   6.6 | s0.55:R=9416,far=9079,CZ#=2507,maxI=1638.4/L*=18939 s0.6:R=693,far=693,CZ#=313,maxI=204.8/L*=6323 s0.65:R=0,far=0,CZ#=0,maxI=0.0/L*=2715 s0.7:R=0,far=0,CZ#=0,maxI=0.0/L*=1269 s0.75:R=0,far=0,CZ#=0,maxI=0.0/L*=616
  detector  G=   474 G2/G^2= 2.78 mean|D|^2/G= 1.00 max/G=    29.8 max_far/G=  29.8 | s0.55:R=8675,far=8356,CZ#=2020,maxI=204.8/L*=18939 s0.6:R=2218,far=2161,CZ#=678,maxI=51.2/L*=6323 s0.65:R=328,far=327,CZ#=121,maxI=25.6/L*=2715 s0.7:R=17,far=17,CZ#=6,maxI=12.8/L*=1269 s0.75:R=0,far=0,CZ#=0,maxI=0.0/L*=616
 time 103.7
-memcap: peak 129 MB rc=0
+

@@ -4,6 +4,8 @@ diameter sqrt(s) is assumed to contain.  S lies in the lens L = B(x0) n B(y) (ra
 neighbours in S; branch on the smallest ones z1 < z2 < ... (index order): S lies in L n B(z1) n ... and avoids the other
 neighbours of x0 below the last chosen one.  Each node runs nonobtuse_cegar (file pool) with MAXIT; NONE closes the node.
 Result NONE = no counterexample through (x0, y).  Usage: lens_rec.py FILE s x0 y K MAXIT DEPTH OUT TAG"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, os, subprocess, numpy as np, time
 fn, s, x0, y, K, MAXIT, DEPTH, out, tag = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6], int(sys.argv[7]), sys.argv[8], sys.argv[9]
 V = np.load(fn).astype(float); nr = (V * V).sum(1); t0 = time.time()
@@ -13,8 +15,8 @@ L = np.flatnonzero((dx <= s + 1e-7) & (dy <= s + 1e-7))
 N0 = [int(j) for j in L if abs(dx[j] - s) < 1e-7 and j != y]
 stats = {'nodes': 0, 'NONE': 0, 'open': 0}
 def cegar(P):
-    f2 = '/tmp/lensrec_%s_%d.npy' % (tag, os.getpid()); np.save(f2, V[P]); stats['nodes'] += 1
-    p = subprocess.run(['bash', '.scratch/memcap.sh', '220', '20000', 'uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python', 'Borsuk/code/nonobtuse_cegar.py', 'file:%s:%r' % (f2, s), str(K), MAXIT, '1', '0'], capture_output=True, text=True)
+    f2 = (_paths_os.path.join(_paths_tmp(), 'lensrec_%s_%d.npy')) % (tag, os.getpid()); np.save(f2, V[P]); stats['nodes'] += 1
+    p = subprocess.run(['bash', (_paths_os.environ.get('RIEMANN_PATH_800FC4CD4A', 'input-800fc4cd4a.sh')), '220', '20000', 'uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python', 'Borsuk/code/nonobtuse_cegar.py', 'file:%s:%r' % (f2, s), str(K), MAXIT, '1', '0'], capture_output=True, text=True)
     (os.path.exists(f2) and os.remove(f2))
     l2 = [json.loads(l) for l in p.stdout.split('\n') if l.startswith('{')]
     return next((l for l in l2 if 'result' in l), {'result': 'ERR'})['result']

@@ -59,6 +59,6 @@ The assignment on the surviving frame gives closed parts on a finite input. Take
 
 ## Replay and open gate
 
-From repo root set `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1`. For each of `rank2.py` and `pool.py` run `bash .scratch/memcap.sh 290 25 uv run --no-project --with numpy python -O Borsuk/agents/n6cov3/FILE`, then append `--mutate` and require failure. Rank-two certificate generation additionally needs `--with scipy` and `--generate`; replay needs neither.
+From repo root set `     PYTHONDONTWRITEBYTECODE=1`. For each of `rank2.py` and `pool.py` run `python -O Borsuk/agents/n6cov3/FILE`, then append `--mutate` and require failure. Rank-two certificate generation additionally needs `--with scipy` and `--generate`; replay needs neither.
 
 **Combined test:** a generic rank-two F4 placement with cross-copy nonpin loans cannot be admissible, already at its anchors. On the anchor-preserving pool the loans still leave one of the eight rolls. **What remains:** an all-four-blocks-invertible F4 placement test, and the actual-borrower absence lemma for arbitrary profiles with both anchors and the deficit cap. Even both gates would leave the unrestricted compact input (no second tetrahedron, no deficit cap), where the enlarged implication-path criterion is needed. No claim of a general cover or an all-frame obstruction.

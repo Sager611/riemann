@@ -96,4 +96,4 @@
 {"set": "open3_star0_r0333.json", "n": 1503, "R2": 0.33333, "unit_pairs": 0, "E1": 0.0, "P_some_bad": 0.0, "E1_over_delta2": 0.0}
 {"set": "open3_starplus_r0333_T99999.json", "n": 1955, "R2": 0.33333, "unit_pairs": 0, "E1": 0.0, "P_some_bad": 0.0, "E1_over_delta2": 0.0}
 {"set": "open3_starplus_r0333.json", "n": 1912, "R2": 0.33333, "unit_pairs": 0, "E1": 0.0, "P_some_bad": 0.0, "E1_over_delta2": 0.0}
-memcap: peak 229 MB, rc 0, 23 s
+

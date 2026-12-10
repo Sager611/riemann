@@ -18,7 +18,7 @@ large-value and moment chapters of the ANTEDB blueprint (github.com/teorth/expdb
 - LV(σ, τ): large-value exponent of Dirichlet polynomials Σ_{n∈[N,2N]} a_n n^{−it} with |a_n| ≤ 1, values ≥ N^σ on a
   1-separated set W ⊂ [T, 2T], T = N^τ (TTY's normalisation); |W| ≪ N^{LV(σ,τ)+o(1)}.
 - LV_ζ(σ, τ): the same for a_n = 1_I(n), I ⊂ [N, 2N] an interval ("zeta large values"), again with W ⊂ [T, 2T]
-  (the restriction matters here: near t = 0 the sum is ≈ |I|; orchestrator fix after review, 5 Nov 2026).
+  (the restriction matters here: near t = 0 the sum is ≈ |I|; review fix after review, 5 Nov 2026).
 - M(σ, A): ∫_T^{2T} |ζ(σ + it)|^A dt ≪ T^{M(σ,A)+o(1)}.
 - A(σ): infimum of A with N(σ − δ, T) ≪ T^{A(1−σ)+o(1)} (δ > 0 infinitesimal); in particular N(σ, T) ≪ T^{A(σ)(1−σ)+ε}.
 - Montgomery conjecture (MC) at (σ, τ): LV(σ, τ) ≤ 2 − 2σ.
@@ -132,7 +132,7 @@ A(B−)(1 − B) = 0.212504.
 General half-plane. The same proof under "ζ ≠ 0 for Re s > θ" (3/4 < θ < 1) gives A(σ) ≤ 3(θ − 1/2)/((5/2 − θ)σ −
 (5/2 − 2θ)) on [(5 − 4θ)/(7 − 6θ), θ); use Heath-Brown's twelfth moment for (iii): τ0 ≤ 3σ − 3/4 holds at σ = σ*(θ)
 because σ* > 3/4, and at σ = θ because 4θ² − 27θ/4 + 23/8 > 0 (negative discriminant); the 13/84 route can fail at the
-left end for smaller θ (e.g. θ = 0.8). For θ = 7/8 (OpenAI 2026) the range is [6/7, 7/8). With Bebel's newer
+left end for smaller θ (e.g. θ = 0.8). For θ = 7/8 (external 2026) the range is [6/7, 7/8). With Bebel's newer
 T_* = B_2 + 2.2·10^−254 in place of B the bound improves by O(10^−254) (immaterial).
 
 ## 4. Is this really better than everything known? (comparison)
@@ -155,7 +155,7 @@ it moot above B.
 is too small and the code returns a constant (4 − 4σ)/τ0 piece, an artefact of fixing τ0, also present without the
 new hypothesis).
 (4) Full numerical optimization of [cor-0] over τ0 with all estimates (repro/explore.py, τ-grid 0.004) gives the same
-values to within grid error (e.g. 1.7341 at 0.86); a scout's earlier "A(0.86) ≤ 1.72134" is not reproduced.
+values to within grid error (e.g. 1.7341 at 0.86); a review earlier "A(0.86) ≤ 1.72134" is not reproduced.
 
 ## 5. Self-review (two passes)
 

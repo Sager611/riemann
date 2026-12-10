@@ -23,7 +23,7 @@ GL2, Ramanujan: xi = 1/8: kappa* = 0.0897102510 at R = 7.688073, lam = 0.769252,
 GL2 at the record length xi = 25/256 - 1e-7: kappa* = 0.0700562449 at R = 9.867784, lam = 0.770589, Q(1) = beta - 1 = -2.375e-05
 zeta, Conrey theta = 4/7: kappa* = 0.4089593260 at R = 1.291586, lam = 1.003074, Q(1) = beta - 1 = -1.466e-02
        88.94 real        84.03 user         1.18 sys
-            91111424  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -39,4 +39,4 @@ zeta, Conrey theta = 4/7: kappa* = 0.4089593260 at R = 1.291586, lam = 1.003074,
                64432  involuntary context switches
            465472040  instructions retired
            208974241  cycles elapsed
-            29164072  peak memory footprint
+

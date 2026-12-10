@@ -1,7 +1,9 @@
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import json, re
 from fractions import Fraction as Fr
 from flint import fmpq_poly, fmpq
-d=json.load(open('/Users/adriansager/playground/riemann/Riemann/Deep/ExplorePointProc/certs/cert768.json'))
+d=json.load(open((str(_paths_Path(__file__).resolve().parents[5]) + '/Riemann/Deep/ExplorePointProc/certs/cert768.json')))
 B=[Fr(b) for b in d['B']]; B[0]+=Fr(1,1000); D=d['D']
 def q2(x): return fmpq(x.numerator, x.denominator)
 H=[fmpq_poly([1]), fmpq_poly([0,2])]
@@ -18,7 +20,7 @@ def parse(fn):
         if m: out.append(Fr(int(m.group(1)))); continue
         a,b=tok.split('/'); out.append(Fr(int(a),int(b)))
     return out
-lp=parse('/Users/adriansager/playground/riemann/.scratch/pplean/pcoef.txt'); lq=parse('/Users/adriansager/playground/riemann/.scratch/pplean/qcoef.txt')
+lp=parse((_paths_os.environ.get('RIEMANN_PATH_9685B86054', 'input-9685b86054.txt'))); lq=parse((_paths_os.environ.get('RIEMANN_PATH_02A836C303', 'input-02a836c303.txt')))
 fp=[Fr(int(c.p),int(c.q)) for c in p]; fq=[Fr(int(c.p),int(c.q)) for c in q]
 print('p match', lp==fp, len(lp), len(fp)); print('q match', lq==fq, len(lq), len(fq))
-A=[Fr(a) for a in d['A']]; lA=parse('/Users/adriansager/playground/riemann/.scratch/pplean/nodesA.txt'); print('A match', lA==A, len(lA))
+A=[Fr(a) for a in d['A']]; lA=parse((_paths_os.environ.get('RIEMANN_PATH_9172C2C178', 'input-9172c2c178.txt'))); print('A match', lA==A, len(lA))

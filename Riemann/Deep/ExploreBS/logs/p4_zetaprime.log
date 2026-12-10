@@ -15,4 +15,4 @@ t=  85.000 phi'=  1.23103 poisson=  0.87458 E=phi'-log2/2-poisson=+0.00987
 t=  90.000 phi'=  0.71852 poisson=  0.36137 E=phi'-log2/2-poisson=+0.01058
 t=  95.000 phi'=  2.42805 poisson=  2.06993 E=phi'-log2/2-poisson=+0.01155
 elapsed 284.3
-memcap: peak 26 MB rc=0
+

@@ -10,7 +10,7 @@ fit S_inf - A K^-th: th = 0.425, S_inf = 3.52490, rms 7.17e-05 -> J - S_inf = 0.
 fit a + b loglog K (divergent): b = 0.0070, rms 1.09e-04
 J - Sigma_640 = 0.039651
         0.66 real         0.29 user         0.17 sys
-            49856512  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -26,4 +26,4 @@ J - Sigma_640 = 0.039651
                 2453  involuntary context switches
            536770000  instructions retired
            278650410  cycles elapsed
-            19775992  peak memory footprint
+

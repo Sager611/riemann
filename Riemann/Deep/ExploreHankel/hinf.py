@@ -1,8 +1,9 @@
-# explore13 T1 test: the sup-norm (AAK/Nehari-type) Baez-Duarte problem
+# analysis T1 test: the sup-norm (AAK/Nehari-type) Baez-Duarte problem
 #   e_N = min_{c in R^N} sup_tau |1 + F(s) sum_k c_k k^{-s}| / |s|,  s = 1/2 + i tau,
 # for F = zeta and F = Davenport-Heilbronn f.  At every zero rho on the line the error is 1/|rho|, so e_N >= 1/|rho_1|.
 # LP: modulus by a 32-gon (true value <= LP value / cos(pi/32)); cutting planes on a fine grid tau in [0, TMAX].
 # Usage: python3 hinf.py zeta|dh N1,N2,... TMAX STEP
+import os as _paths_os
 import sys, math
 import numpy as np
 import mpmath as mp
@@ -17,7 +18,7 @@ def F(s):
         return mp.zeta(s)
     return mp.power(5, -s) * sum(A[r] * mp.zeta(s, mp.mpf(r) / 5) for r in A)
 taus = np.arange(0.0, TMAX + 1e-9, STEP)
-cache = f"/Users/adriansager/playground/riemann/.scratch/explore13/F_{which}_{TMAX}_{STEP}.npy"
+cache = f"{_paths_os.environ.get('RIEMANN_PATH_44FF457D52', 'input-44ff457d52')}{which}_{TMAX}_{STEP}.npy"
 try:
     Fv = np.load(cache)
 except FileNotFoundError:

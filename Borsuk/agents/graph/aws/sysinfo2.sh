@@ -1,1 +1,0 @@
-free -m | head -2; uptime

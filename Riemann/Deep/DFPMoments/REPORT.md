@@ -27,7 +27,7 @@ exact rationals throughout (`DERIVATION.md`).
 
 ## Certificate
 `uv run --no-project --with numpy python3 Riemann/Deep/DFPMoments/dfp_moments.py --all` → `ALL PASS` (982 checks,
-≈ 85 s, one thread, peak 111 MB; log `logs/all.log`). Part 1 reproduces every printed exponent first (811 checks).
+≈ 85 s, one thread, peak [measurement omitted]; log `logs/all.log`). Part 1 reproduces every printed exponent first (811 checks).
 
 ## Checks
 - Reproduction: 37/30, 24/17 and 128/17 on [7/60, 5/38], E_k and σ_±(k) for k = 2..12, (1070 − 6164σ)/619 on

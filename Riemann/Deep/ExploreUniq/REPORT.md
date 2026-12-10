@@ -1,18 +1,18 @@
-NO IDEA: Fourier-uniqueness theory reaches the tree only as exactness, and the Báez-Duarte system is already exact: the unitary Mellin multiplier (s−1)/s makes it lower-triangular on the Gauss cylinders (1/(j+1), 1/j] with Möbius coordinates (minimality: Vasyunin 1995; squarefrees suffice: Bagchi 2006), so it has no Heisenberg-type density margin (every dilation set missing a squarefree m fails unconditionally, floor (1 − log²2)/2 = 0.2598 at m = 1, ≈ 1/(2m²) at prime m, 0.02826 for prime dilations, Arb), the Hedenmalm–Montes-Rodríguez Gauss-map iteration never acts on it (one digit), its weighted form is Mayer's operator (L¹-bounded only for Re s ≥ 1, explore3), and Davenport–Heilbronn has the same floors (node N5).
+NO IDEA: Fourier-uniqueness theory reaches the tree only as exactness, and the Báez-Duarte system is already exact: the unitary Mellin multiplier (s−1)/s makes it lower-triangular on the Gauss cylinders (1/(j+1), 1/j] with Möbius coordinates (minimality: Vasyunin 1995; squarefrees suffice: Bagchi 2006), so it has no Heisenberg-type density margin (every dilation set missing a squarefree m fails unconditionally, floor (1 − log²2)/2 = 0.2598 at m = 1, ≈ 1/(2m²) at prime m, 0.02826 for prime dilations, Arb), the Hedenmalm–Montes-Rodríguez Gauss-map iteration never acts on it (one digit), its weighted form is Mayer's operator (L¹-bounded only for Re s ≥ 1, analysis), and Davenport–Heilbronn has the same floors (node N5).
 
-# Exploration explore37: Fourier uniqueness → RH tree (12 Nov 2026, 05:59–06:55 UTC)
+# Exploration analysis: Fourier uniqueness → RH tree (12 Nov 2026, 05:59–06:55 UTC)
 
 Field: Heisenberg uniqueness pairs (Hedenmalm–Montes-Rodríguez, Ann. Math. 2011; Canto-Martín–Hedenmalm–Montes-Rodríguez, JEMS 2014; Hedenmalm–Montes-Rodríguez 1503.04038; Radchenko–Ramos 2410.04557; Wan 2607.17159), Fourier interpolation and uniqueness pairs (Radchenko–Viazovska; Bondarenko–Radchenko–Seip 2005.02996 = BRS; Kulikov–Nazarov–Sodin 2306.14013; Lysen 2509.17600), Hardy and Beurling–Hörmander.
-Sources: arXiv abstract pages; TeX of 2005.02996, 2203.05030, 2607.12084, math/0011254, math/0607733, 0812.1689, 1809.09577 (rg only); arxiv.org site search (the export API returned 429); `.scratch/lst.py` listings; Zenodo API. Nodes: N5 (main), N1, N13.
+Sources: arXiv abstract pages; TeX of 2005.02996, 2203.05030, 2607.12084, math/0011254, math/0607733, 0812.1689, 1809.09577 (rg only); arxiv.org site search (the export API returned 429); `[local file]` listings; Zenodo API. Nodes: N5 (main), N1, N13.
 
 ## 1. Bridges measured
 
 | bridge | tool | node | outcome |
 |---|---|---|---|
-| B1 | HMR's engine: transfer operator of the Gauss-type map at the critical density | N5, N13 | edge annihilator = Gauss density; Jacobian weights give Mayer's L_s², L¹-bounded only for Re s ≥ 1; ζ only at s = ρ/2 (explore3) |
+| B1 | HMR's engine: transfer operator of the Gauss-type map at the critical density | N5, N13 | edge annihilator = Gauss density; Jacobian weights give Mayer's L_s², L¹-bounded only for Re s ≥ 1; ζ only at s = ρ/2 (analysis) |
 | B2 | exactness at criticality: critical interpolation pairs are complete and minimal, HMR's threshold has no slack | N5 | **chosen**: is Báez-Duarte's dilation set thinnable? No: exact on the squarefrees (Theorem A), known minimality |
 | B3 | criticality of the zeta-zero pair (BRS) | N1 | known: BRS attain Kulikov's density bound; it counts zeros, not their real parts |
-| B4 | Hardy, Beurling–Hörmander | N1 | vacuous on windows; the applicable uncertainty bounds relax the exact window form (explore32) |
+| B4 | Hardy, Beurling–Hörmander | N1 | vacuous on windows; the applicable uncertainty bounds relax the exact window form (analysis) |
 
 ## 2. Statements
 
@@ -40,14 +40,14 @@ Sources: arXiv abstract pages; TeX of 2005.02996, 2203.05030, 2607.12084, math/0
 - Σ_{j≥0} f_G(t+j) telescopes to 0, and J f_G = −f_G for J f(u) = u^{−2} f(1/u).
 - Every annihilator has h = f|_(0,1) = L²h, with L the Gauss transfer operator, so h ∝ 1/(1+x) by exactness of the Gauss map. This matches 1503.04038 (dense iff αβ < 4) and CHM-R (one-dimensional at αβ = 4).
 - Weighting the inverse family by t^{2s−2} turns the equation into h = L_s²h (Mayer). Since ∫_0^1 |L_s h| ≤ ∫_0^1 u^{2Re s−2}|h|, L_s is L¹-bounded iff Re s ≥ 1.
-- ζ's zeros are eigenvalue-one points of the continued L_s at Re s = ¼ (Efrat; explore3: |det(1 − L_b)| = 5.5·10⁻¹⁶ at b = ρ₁/2). No measure or L¹ uniqueness statement reaches them.
+- ζ's zeros are eigenvalue-one points of the continued L_s at Re s = ¼ (Efrat; analysis: |det(1 − L_b)| = 5.5·10⁻¹⁶ at b = ρ₁/2). No measure or L¹ uniqueness statement reaches them.
 - The Báez-Duarte system uses only the first digit (S0), so no iterate of the Gauss map acts on it.
 
 **S4 (B3, B4; argued, known).**
 - BRS's pair (γ, ±(log n)/4π) is exactly critical: their §2 attains Kulikov's bound 2N(T) + e^{4πW} ≥ 4WT − C log^{2+η}(4WT) at W = log(T/2π)/4π.
 - N(T) counts all zeros whatever their real parts, so criticality never sees real parts. For a Davenport–Heilbronn analogue only the conductor changes N(T), by (T/2π) log 5.
 - Hardy's and Beurling–Hörmander's hypotheses fail for every nonzero window function: its transform has exponential type, so even e^{−ε|t|} decay on ℝ forces 0.
-- The uncertainty bounds that do apply relax the exact window Galerkin problem (explore32: Arch > 0 only for a < 0.0856; Veltri's exact odd threshold is 0.3716).
+- The uncertainty bounds that do apply relax the exact window Galerkin problem (analysis: Arch > 0 only for a < 0.0856; Veltri's exact odd threshold is 0.3716).
 
 ## 3. Tests (code/, logs/)
 
@@ -85,7 +85,7 @@ Sources: arXiv abstract pages; TeX of 2005.02996, 2203.05030, 2607.12084, math/0
 - Floors sit 0.3–7 % below the N = 640 values.
 - Prime dilations: η_M² = η_∞² − 0.1488/M fits M = 1000, 1500, 2000 to 10⁻⁷ and gives η_∞² = 0.028408, against a stall near 0.028412. The thinned stall is a bulk quantity.
 - For ℕ every floor is 0, so the whole difficulty sits near 0: the Möbius choice is exact on (1/(N+1), 1] but diverges in L² (Báez-Duarte).
-- explore31's random-subset stalls (d² ≈ 0.1 to N = 640) are such floors.
+- analysis's random-subset stalls (d² ≈ 0.1 to N = 640) are such floors.
 - lim_N d_N(ℕ∖{1})² exists unconditionally and lies in [0.26462, 0.26583].
   - Under RH it equals lim δ²_{1,N}, δ²_{1,N} = 1/(G_N⁻¹)₁₁ = dist²(ρ₁, span{ρ_{1/k}: 2 ≤ k ≤ N}), which falls from 0.27656 (N = 20) to 0.26977 (N = 640); so RH forces it to fall by at least another 0.0039.
   - Least-squares fits L + B/log N to either sequence (N = 20–640 or 80–640) give L = 0.2641–0.2643, below the floor, so both are pre-asymptotic.
@@ -107,7 +107,7 @@ Sources: arXiv abstract pages; TeX of 2005.02996, 2203.05030, 2607.12084, math/0
   - Essential set = supp b = the n ≤ 60 coprime to 5. It contains the non-squarefree 4, 8, 9, 12, 16, … and misses the squarefree 5, 10, 15, 30, 35, 55.
   - Floors: ℕ∖{1}: ½; ℕ∖{4}: 0.03225; squarefrees: 0.0499; {1} ∪ primes: 0.0783.
   - ℕ∖{p}: p²η² ≈ |b_p|²/2 = |a_p|²/2, i.e. ½ for p ≡ ±1 mod 5 (0.4959 at 11, 0.50000 at 101 and 199) and κ²/2 = 0.040 for p ≡ ±2 (0.0400 at 3, 0.0403 at 7, 0.0347 at 2). For ζ, |μ(p)|²/2 = ½.
-- Floors and essential sets are fixed by the Dirichlet coefficients and the Euler product (squarefree support of μ), not by zeros. Theorem A is the same theorem for DH, whose own d_N stays positive (explore13).
+- Floors and essential sets are fixed by the Dirichlet coefficients and the Euler product (squarefree support of μ), not by zeros. Theorem A is the same theorem for DH, whose own d_N stays positive (analysis).
 - A moved-pair model has no Dirichlet series, hence no Báez-Duarte system.
 - So no RH information.
 
@@ -134,22 +134,22 @@ Sources: arXiv abstract pages; TeX of 2005.02996, 2203.05030, 2607.12084, math/0
 
 ## Suggested NOGO line
 
-- explore37 (Orca, exploration: Fourier uniqueness — Hedenmalm–Montes-Rodríguez Heisenberg uniqueness pairs and their Gauss-type transfer operators, Radchenko–Viazovska / Bondarenko–Radchenko–Seip interpolation, Kulikov–Nazarov–Sodin pairs, Hardy and Beurling–Hörmander → N5, N1, N13) NO IDEA: the field transfers only as exactness, and the Báez-Duarte system is already exact: the unitary Mellin multiplier (s−1)/s turns V1 into approximating 1 + log x on (0,1] by f(kx), f(x) = Σ_{i≤1/x}(1 + log ix), lower-triangular on the Gauss cylinders (1/(j+1), 1/j] with Möbius coordinates (minimality Vasyunin 1995, squarefrees suffice Bagchi 2006), so d_N(S) → 0 iff RH and S ⊇ squarefrees, and every S missing a squarefree m has an unconditional floor (Arb: 0.2645 without 1, of which (1 − log²2)/2 = 0.2598 from (1/2, 1]; 0.07089 without 2; 0.02826 for prime dilations; m²η² → ½ at primes, numerical) within 0.3–7 % of the N = 640 stalls (explore31's random stalls); RH ⟺ the optimal coefficients tend to −μ(k) (routine; 0.98 at k = 1, N = 640); the HMR Gauss-map iteration never acts (one digit), its Jacobian-weighted edge equation is Mayer's L_s² (L¹-bounded only for Re s ≥ 1; explore3); BRS's zero pair is exactly critical by counting all zeros; Hardy and Beurling–Hörmander are vacuous on windows (explore32); Davenport–Heilbronn has the same theorem with essential set supp(1/L) (the n ≤ 60 coprime to 5, 4 and 9 included) [ExploreUniq](Riemann/Deep/ExploreUniq/REPORT.md)
+- analysis (analysis, exploration: Fourier uniqueness — Hedenmalm–Montes-Rodríguez Heisenberg uniqueness pairs and their Gauss-type transfer operators, Radchenko–Viazovska / Bondarenko–Radchenko–Seip interpolation, Kulikov–Nazarov–Sodin pairs, Hardy and Beurling–Hörmander → N5, N1, N13) NO IDEA: the field transfers only as exactness, and the Báez-Duarte system is already exact: the unitary Mellin multiplier (s−1)/s turns V1 into approximating 1 + log x on (0,1] by f(kx), f(x) = Σ_{i≤1/x}(1 + log ix), lower-triangular on the Gauss cylinders (1/(j+1), 1/j] with Möbius coordinates (minimality Vasyunin 1995, squarefrees suffice Bagchi 2006), so d_N(S) → 0 iff RH and S ⊇ squarefrees, and every S missing a squarefree m has an unconditional floor (Arb: 0.2645 without 1, of which (1 − log²2)/2 = 0.2598 from (1/2, 1]; 0.07089 without 2; 0.02826 for prime dilations; m²η² → ½ at primes, numerical) within 0.3–7 % of the N = 640 stalls (analysis's random stalls); RH ⟺ the optimal coefficients tend to −μ(k) (routine; 0.98 at k = 1, N = 640); the HMR Gauss-map iteration never acts (one digit), its Jacobian-weighted edge equation is Mayer's L_s² (L¹-bounded only for Re s ≥ 1; analysis); BRS's zero pair is exactly critical by counting all zeros; Hardy and Beurling–Hörmander are vacuous on windows (analysis); Davenport–Heilbronn has the same theorem with essential set supp(1/L) (the n ≤ 60 coprime to 5, 4 and 9 included) [ExploreUniq](Riemann/Deep/ExploreUniq/REPORT.md)
 
 RH relevance: N5 (structure of the Báez-Duarte criterion: no thinning, no density margin); N1 and N13 untouched.
 
 ## Files
 
 - **code/** (run with `uv run --no-project --with mpmath --with numpy --with scipy --with python-flint python3 <file> <args>`; single-threaded, under `perl -e 'alarm N'`):
-  - u1_exact.py `1000`: S0/S1 checks, single removals, families (peak 132 MB);
-  - u3_gram.py `640 1000`: actual d_N(S)², δ_{m,N}, c*_k(N); the Vasyunin Gram is copied from ../NBRate (143 MB);
-  - u4_dh.py `1000`: Davenport–Heilbronn analogue (55 MB);
-  - u5_floors.py `2000`: floors to M = 2000, chunked dsyrk (256 MB);
-  - u6_arb.py, u6b_arb.py: Arb floors (97 MB, 191 MB).
-- **logs/**: their outputs. Working notes: .scratch/explore37/STATE.md.
+  - u1_exact.py `1000`: S0/S1 checks, single removals, families;
+  - u3_gram.py `640 1000`: actual d_N(S)², δ_{m,N}, c*_k(N); the Vasyunin Gram is copied from ../NBRate ();
+  - u4_dh.py `1000`: Davenport–Heilbronn analogue ();
+  - u5_floors.py `2000`: floors to M = 2000, chunked dsyrk ();
+  - u6_arb.py, u6b_arb.py: Arb floors (, ).
+- **logs/**: their outputs. Working notes: [local file]
 
 ## Caveats
 
 - Float numbers (T3, T4 float columns, T5) are double precision. The u3 Gram has condition number ≤ 1.6·10⁶ (../NBRate). Only the Arb floors are certificates.
 - The prime law m²η² → ½ and the extrapolated limits are numerical.
-- Memory: the first u5 version materialised the full matrix and fancy-index copies and peaked at 439 MB, over the 300 MB cap (a 7 s run). It was replaced by the chunked version, 256 MB with identical numbers. All other runs stayed ≤ 191 MB.
+- Memory: the first u5 version materialised the full matrix and fancy-index copies and peaked at [measurement omitted], over the  cap (a 7 s run). It was replaced by the chunked version,  with identical numbers. All other runs stayed ≤ [measurement omitted].

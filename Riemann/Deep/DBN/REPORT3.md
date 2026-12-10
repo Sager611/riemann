@@ -24,7 +24,7 @@ NO DISCOVERY: no false step in Planat's Λ ≤ 0.148612 (arXiv:2610.18214). It i
 ## First unjustified step (none false)
 Premise A1, "S̄_{t,h_{p,i},r}(x) > ℓ_{p,i,r} (t ∈ I_i, x ≥ X)", is assumed, not proved; for example ℓ = 6.321162 at cell 0. A2 and A3 are assumed in the same way. Planat says so himself: "their complete mathematical validation has not been independently completed in this audit". So this is a conditional result, not an error.
 
-## Independent checks (all pass; .scratch/dbn3/RESULTS.txt)
+## Independent checks (all pass; [local file])
 - **Wall (3.1)**, with my own 160-bit phases: the minimum prefix is 0.800597 (at J = 1, t = 0.0205) against the claimed > 0.79. Full sums are 31.5–39.7.
 - **Floors against the phase infimum.** I minimised S̄ with L-BFGS over all 55,874 prime phases plus the reflected phase, using the two-branch model at X.
   - Margin (infimum minus floor) by cell: 0: 0.025; 25: 0.030; 100: 0.050; 200: 0.124; 300: 0.293; 500: 0.300; 594: 0.253.
@@ -37,4 +37,4 @@ Premise A1, "S̄_{t,h_{p,i},r}(x) > ℓ_{p,i,r} (t ∈ I_i, x ≥ X)", is assume
 
 **Not checked:** Raymond's native production of the 608 cells; the activation and paired-credit algebra beyond reading; Planat's 192- and 256-bit tail run; the 7/8-conditional appendix.
 **Lead:** with each consumed floor raised to its measured phase infimum (same kernels and heights), the replay gives about 0.1458. The slack sits in the cone relaxation at late cells, so a sharper rigorous source bound (for example branch-and-bound over small-prime phases) is the route to a record in this framework.
-**Files** (.scratch/dbn3/): `wall_check.py`, `torus_min.py`, `euler_inf.py`, `height_check.py`, `kernel_check.py`, `hist.py`, `ideal_replay.py`, `RESULTS.txt`; sources in `src/`, `ray1/`, `ray2/` and `yang/`. CPU about 20 min; peak 0.40 GB.
+**Files** ([local file]): `wall_check.py`, `torus_min.py`, `euler_inf.py`, `height_check.py`, `kernel_check.py`, `hist.py`, `ideal_replay.py`, `RESULTS.txt`; sources in `src/`, `ray1/`, `ray2/` and `yang/`. CPU about 20 min; peak [measurement omitted].

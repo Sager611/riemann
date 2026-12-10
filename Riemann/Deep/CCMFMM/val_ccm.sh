@@ -2,7 +2,7 @@
 # validation (ccmfmm): reproduce ../WeilSimple's L_2 (defl) and L_odd certificates at c = 10, 16, 20 (logs/int.jsonl: same NG, bits, K2, eps)
 # in the particle form: point-mode LDL at nu = m(1 - 1e-9) must pass and at m(1 + 1e-9) must fail, m = WeilSimple's margin.
 cd "$(dirname "$0")"
-R=../../../.scratch/ccmfmm/runs; L=logs/val
+R=${RIEMANN_PATH_49D8825AA3:-input-49d8825aa3}; L=logs/val
 mkdir -p $L
 nu() { python3 -c "m=$1; print('%.12e %.12e' % (m*(1-1e-9), m*(1+1e-9)))"; }
 for spec in "10 80 320 201 7.348097e-40 9.55135345279e-37 1.349542e-41 7.19952806309e-40" \

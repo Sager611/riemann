@@ -1,4 +1,4 @@
-# explore9: check lvals.py against mpmath.dirichlet for a few small d.
+# analysis: check lvals.py against mpmath.dirichlet for a few small d.
 import sys
 import numpy as np, mpmath as mp
 mp.mp.dps = 20

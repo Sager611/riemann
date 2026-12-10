@@ -18,14 +18,14 @@ kappa=69/20 N=72 D=50 gam=25 Nw=176 prec=292 (Gamma 7s, setup 14s) TWISTED; Im p
   cell [1.43830,1.57892] -1                    False deltaD=[3.2386 +/- 4.29e-5] C=[+/- 0.997] deltaW=[2e+0 +/- 0.709] chol=FAIL at 0 ([+/- 2.82e+63]) (117s)
   cell [1.57892,1.88188] +1                    False deltaD=[2.8322 +/- 3.06e-5] C=[+/- 0.985] deltaW=[2e+0 +/- 0.315] chol=FAIL at 0 ([+/- 3.42e+63]) (117s)
   cell [1.57892,1.88188] -1                    False deltaD=[9.3110 +/- 2.33e-5] C=[1e+0 +/- 0.543] deltaW=[8e+0 +/- 0.322] chol=FAIL at 0 ([+/- 9.17e+62]) (118s)
-RESULT kappa=69/20: ALL_OK=False covered=True ; peak 130 MB, 118s
+RESULT kappa=69/20: ALL_OK=False covered=True ; peak [measurement omitted], 118s
 Traceback (most recent call last):
-  File "/Users/adriansager/playground/riemann/Riemann/Deep/GapBar/runcerttwball.py", line 92, in <module>
+  File "Riemann/Deep/GapBar/runcerttwball.py", line 92, in <module>
     json.dump(res, open('logs/certTWB_r%d_%s_%s.json' % (RR, klo, khi), 'w'), indent=1)
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 FileNotFoundError: [Errno 2] No such file or directory: 'logs/certTWB_r2_17/5_69/20.json'
       120.61 real        93.23 user         3.74 sys
-           136445952  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -41,4 +41,4 @@ FileNotFoundError: [Errno 2] No such file or directory: 'logs/certTWB_r2_17/5_69
               349251  involuntary context switches
            461847392  instructions retired
            251351423  cycles elapsed
-            28443152  peak memory footprint
+

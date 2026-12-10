@@ -12,7 +12,7 @@ COROLLARY: with the zero-free half-plane Re s > 7/8, lambda_n > 0 for all n <= 9
 - **Our independent proof and certificate** of the same statement (zeros above T only known to lie in 0 < β < 1)
   gives 708,505,587,700,793,981,366,435,840 = 78.714 T², which matches Fabbian's continuation to 0.011%. It is a second
   implementation of his number, not a new result.
-- **Possibly new, routine: the 7/8 half-plane.** If zeros above T satisfy |β − 1/2| ≤ 3/8 (OpenAI's half-plane
+- **Possibly new, routine: the 7/8 half-plane.** If zeros above T satisfy |β − 1/2| ≤ 3/8 (the cited source's half-plane
   Re s > 7/8, unrefereed, Lean proof builds in Riemann/Deep/QRH), the same argument certifies
   **λ_n > 0 for n ≤ 952,080,909,647,480,761,027,133,440 = 105.774 T²**: 1.373 times Fabbian's Theorem 1 and 1.344 times
   his continuation. The range scales like 1/a for strip half-width a, so 4/3 was expected. Nobody has an a = 3/8 range
@@ -58,7 +58,7 @@ Notation: λ_n = Σ_ρ [1 − (1 − 1/ρ)^n] (symmetric summation; Li 1997, Bom
 5. **Chain.** On integer blocks [n₁, n₂] the gain is taken at its worst end and Q_n is increasing in n; verify.py
    certifies gain > loss on about 95 contiguous blocks from 89 to N(a), every comparison as a ball sign. ∎
 
-Reviewer subagent (verdict only, two rounds): Steps 1–4 correct; the first round flagged that blocks below 10^4 needed
+Reviewer review (verdict only, two rounds): Steps 1–4 correct; the first round flagged that blocks below 10^4 needed
 bound 3a (omitted from the description), the second round: "CORRECT as a certification scheme".
 
 ## Inputs
@@ -67,10 +67,10 @@ bound 3a (omitted from the description), the second round: "CORRECT as a certifi
 |---|---|---|
 | Platt–Trudgian, Bull. LMS 53 (2021) | RH for 0 < γ ≤ 3,000,175,332,800 | refereed |
 | Hasanalizade–Shen–Wong, JNT 235 (2022), arXiv 2107.06506, Cor. 1.2 | E(t) (since R333; Trudgian 2014 dropped: reported error) | refereed |
-| OpenAI, "The Quasi-Riemann Hypothesis: a zero-free half-plane Re s > 7/8" (30 Sep 2026) | a = 3/8 | unrefereed; Lean proof builds here |
+| the cited source, "The Quasi-Riemann Hypothesis: a zero-free half-plane Re s > 7/8" (30 Sep 2026) | a = 3/8 | unrefereed; Lean proof builds here |
 | Mossinghoff–Trudgian–Yang, arXiv 2212.06867 | a(t) of the side line | refereed |
 
-## Certificate (Riemann/Deep/Li200k/verify.py; python-flint 0.9.0, FLINT 3.6; 39 s, peak 36 MB, one thread)
+## Certificate (Riemann/Deep/Li200k/verify.py; python-flint 0.9.0, FLINT 3.6; 39 s, peak [measurement omitted], one thread)
 
 Part 0: the per-zero inequality of step 1 on 3000 random off-line zeros (min slack 0.0037). Part 1: the zero at
 14.13–14.14 and n ≤ 88. Part 3: λ_n for n ≤ 600 computed directly (λ₁ = 0.0230957089661, as Johansson) lies above
@@ -86,7 +86,7 @@ none for Li coefficients, and §I.23.6 treats λ_n only for n ≤ 100; arXiv mat
 2026-11 (no Li-coefficient titles); GXL evidence API (2 claims: only the T²-scale statements of Oesterlé/Voros/Maślanka,
 nothing with a strip). Not found elsewhere.
 
-## Classification and suggested repo edits (orchestrator)
+## Classification and suggested repo edits
 
 - Routine deduction from the 7/8 half-plane → COROLLARIES.md: "λ_n > 0 for n ≤ 9.52·10^26 = 105.77 T² (7/8 half-plane)".
 - TREE N3 record: "λ_n > 0 for n ≤ 6.93·10^26 (Fabbian 2026, explicit proof from RH to T; 7.09·10^26 continuation,

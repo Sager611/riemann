@@ -1,6 +1,7 @@
 # nbrate: pair term D(N) of the BCF ramp, truncated to the first M zero pairs.
 # D(N) = sum_{rho1,rho2} K(rho1,rho2) N^{rho1+rho2-1} / (zeta'(rho1) zeta'(rho2)),
 # K(r1,r2) = (1/2pi i) int_{(c)} zeta(s) zeta(1-s) ds / ((r1-s)^2 (r2-1+s)^2 s(1-s)),  0 < c < 1/2 (here c = 1/4).
+import os as _paths_os
 import mpmath as mp, numpy as np, math, sys, time
 t0 = time.time()
 mp.mp.dps = 15
@@ -41,10 +42,10 @@ def Dtr(N):
             ph = np.exp(L * (rho[i] + rho[j] - 1))
             tot += Kd[(i, j)] * ph / (dz[i] * dz[j])
     return tot
-np.save('/Users/adriansager/playground/riemann/.scratch/nbrate/Ktab.npy', np.array([[Kd[(i, j)] for j in range(2 * M)] for i in range(2 * M)]))
-np.save('/Users/adriansager/playground/riemann/.scratch/nbrate/rho_dz.npy', np.array([rho, dz]))
+np.save((_paths_os.environ.get('RIEMANN_PATH_C5063879D3', 'input-c5063879d3.npy')), np.array([[Kd[(i, j)] for j in range(2 * M)] for i in range(2 * M)]))
+np.save((_paths_os.environ.get('RIEMANN_PATH_41AA12AC76', 'input-41aa12ac76.npy')), np.array([rho, dz]))
 # compare with Gram numerics R(N) = L^2 Q_BCF - C L - J
-O = '/Users/adriansager/playground/riemann/.scratch/nbrate/'
+O = (_paths_os.environ.get('RIEMANN_PATH_0CAC66040D', 'input-0cac66040d') + '/')
 bcf = np.load(O + 'bcf_rig_mid.npy')
 EG = 0.57721566490153286061; C = 2 + EG - math.log(4 * math.pi); J = 3.562663456536367655
 print('N, R(N)=L^2Q-CL-J (Gram, rigorous), D_trunc(N) (first M pairs), difference')

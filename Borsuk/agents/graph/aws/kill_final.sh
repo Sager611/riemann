@@ -1,1 +1,0 @@
-pkill -f "code/p17_real.py 22"; sleep 1; ps aux | grep -E "agents/graph" | grep -v grep | grep -v kill_final | wc -l

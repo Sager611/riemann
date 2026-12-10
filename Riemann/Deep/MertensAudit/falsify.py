@@ -1,12 +1,13 @@
 # falsify.py -- numerical falsification of the key lemmas behind the record (own code; flint acb zeta at 64 bits, numpy).
 # (R1) |1/zeta(s1+it)| <= Phi(t) (M78 Thm A3 with B'), all t in [0, 1e4]; (R2) <= C_inf(1000) t^a (Cor. A4), t in [1000, 1e4];
 # (R3) |1/zeta(0.85+it)| <= C_L t^{a_L} (MCH Lemma H1), t in [1000, 1e4]; (R4) J_L0 by trapezoid; (R5) Lemma A2 itself with true zeta values.
+from pathlib import Path as _paths_Path
 import json, math, time, sys
 import numpy as np
 from flint import acb, ctx
 import mpmath
 ctx.prec = 64
-M78 = '/Users/adriansager/playground/riemann/Riemann/Deep/Mertens78/'
+M78 = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/Mertens78/')
 BP = 0.87334585610671858; D = 0.875 - BP
 zr = lambda x: float(mpmath.zeta(x))
 def cert(fn, eta):

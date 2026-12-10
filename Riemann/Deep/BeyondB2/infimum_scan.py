@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """BeyondB2 infimum_scan.py: numerical infimum of the 2611.00082 sec-6 system under H(sigma) (REPORT sec. 2.1),
 b re-optimised on a grid, B by bisection; reproduces the sigma table (0.8722824, 0.8711429, 0.8699600, 0.8676503, 13/15).
-Run: uv run --no-project --with numpy --with sympy python infimum_scan.py   (single thread, ~250 s, ~90 MB)
+Run: uv run --no-project --with numpy --with sympy python infimum_scan.py   (single thread, ~250 s, ~[measurement omitted])
 Constraints (structural; paper-specific numerator bands m0 in (0.30,0.47), ly/h in (0.57,0.59), l/(h-1/40)<2/9 are
 re-choosable and NOT imposed; principal box relaxed to B>0.67 per verify.py B3):
   active  G_N - E_s(R_d) >= 0 on D;   G_L - E_s, G_R - E_s, -E_s - h Dsh >= 0 on D;  -E_s(R_s) >= 0 on D1,D2,D3;

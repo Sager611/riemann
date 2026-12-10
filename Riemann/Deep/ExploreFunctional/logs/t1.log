@@ -1,4 +1,4 @@
-/Users/adriansager/playground/riemann/.scratch/explore39/xform.py:44: RuntimeWarning: divide by zero encountered in divide
+[local path]:44: RuntimeWarning: divide by zero encountered in divide
   z = np.asarray(z, float); return np.exp(s.sg*z/2)/(np.exp(z) - np.exp(-z))
 ln rho = 0.281200
 {"kind": "zeta", "c": 1.2, "min_jev": 7.46128, "frac_jev<0": 0.0, "min_jodd": 0.03661, "atoms": [], "even_antiMarkov_atoms": [], "odd_antiMarkov_direct": [], "odd_antiMarkov_reflected": []}
@@ -42,9 +42,9 @@ ln rho = 0.281200
 {"gal": 0.07311318650220111, "gal1": 0.9262195732019066, "barta": -0.050836405950322475, "argmin_x/a": 0.9977, "phi>0": true, "phi_min/max": 0.0039, "r_median": 0.07324496298847821, "c": 2.0, "sec": "odd", "n": 16}
 {"gal": 0.07310719168097732, "gal1": 0.9262122933965751, "barta": -0.05510380641942029, "argmin_x/a": 0.999, "phi>0": true, "phi_min/max": 0.0039, "r_median": 0.07315124887408853, "c": 2.0, "sec": "odd", "n": 24}
 sec 20.5
-memcap: peak 44 MB rc=0
+
        23.70 real        17.49 user        12.29 sys
-            63832064  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -60,4 +60,4 @@ memcap: peak 44 MB rc=0
                91043  involuntary context switches
             81146025  instructions retired
             70644992  cycles elapsed
-             2244944  peak memory footprint
+

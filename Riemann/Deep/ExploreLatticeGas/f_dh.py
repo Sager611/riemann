@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""f_dh.py -- explore15, adversarial test (iii-a): the Davenport-Heilbronn function through the same Jensen tests.
+"""f_dh.py -- analysis, adversarial test (iii-a): the Davenport-Heilbronn function through the same Jensen tests.
 
 f(s) = ((1 - i k)/2) L(s, chi) + ((1 + i k)/2) L(s, conj chi), chi mod 5 with chi(2) = i,
 k = (sqrt(10 - 2 sqrt 5) - 2)/(sqrt 5 - 1); f(s) = 5^-s [z(s,1/5) - z(s,4/5) + k (z(s,2/5) - z(s,3/5))] (Hurwitz).

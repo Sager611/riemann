@@ -2,20 +2,20 @@ FORMALIZED: step (iii′), the finite hard-core pair-sum inequality (pairSum_le;
 
 # ExplorePointProc in Lean 4 + Mathlib (pplean, 2026-11-12)
 
-Lean v4.35.0-rc2, Mathlib v4.35.0-rc2 (repo lakefile). Riemann/Deep/ExplorePointProc/Lean/, 1,304 lines, namespace PPLean; not imported by Riemann.lean. No Mathlib zeta, Fourier, LSeries, log, π or exp (290 MB cap): the test-function calculus and log T/2π are abstract, every analytic input is a named hypothesis.
+Lean v4.35.0-rc2, Mathlib v4.35.0-rc2 (repo lakefile). Riemann/Deep/ExplorePointProc/Lean/, 1,304 lines, namespace PPLean; not imported by Riemann.lean. No Mathlib zeta, Fourier, LSeries, log, π or exp ( cap): the test-function calculus and log T/2π are abstract, every analytic input is a named hypothesis.
 
 | file | content | lines | peak |
 |---|---|---|---|
-| FinSum | HH (= (H)), pairSum, (iii′) pairSum_le, pairSum_weighted_le | 152 | 254 MiB |
-| Model | zero model Zeros, Zeros.Ordered; smallGaps, DPos, Elam (E_λ), Z0, xs; card_Elam_le, DPos.mono, card_Z0, Z0_sep, pairSum_Z0, xs_gap, xs_bounds; TestCalc; Steps12, FourierCc2, LemmaT′, ScaleToInf, RvM; core_arith | 260 | 264 MiB |
-| NoGood | weight_le, weight_unfold, last_term, eta_small, eps_small, exists_delta; no_good_height (the contradiction at one height T) | 186 | 274 MiB |
-| Theorem1 | theorem1_Cc2, theorem1, thmMain2, HH_div, margin_div | 114 | 258 MiB |
-| PL | plin, plin_tail, plin_mem, nodesA (78 nodes), Acert, Acert_tail, Acert_range | 187 | 268 MiB |
-| Herm | horner, pcoef, qcoef (22 exact coefficients each), CertP, CertQ, HermRep, pos_of_rep, neg_of_rep, fh0_of_rep | 120 | 245 MiB |
-| Cert | CertPos, CertNeg, CertJ, CertF0, CertA, Phi, CertR1, CertR2, certHH (R3 proved), cert_margin, dpos_768, dpos_ge_768, dpos_ge_768_exact | 143 | 255 MiB |
-| Liminf | Dlam (Mathlib liminf), dpos_iff, nToInf | 85 | 250 MiB |
-| Final | theorem1_D, D_pos_ge_768 | 32 | 247 MiB |
-| Check | #print axioms (23 theorems) | 25 | 245 MiB |
+| FinSum | HH (= (H)), pairSum, (iii′) pairSum_le, pairSum_weighted_le | 152 |  |
+| Model | zero model Zeros, Zeros.Ordered; smallGaps, DPos, Elam (E_λ), Z0, xs; card_Elam_le, DPos.mono, card_Z0, Z0_sep, pairSum_Z0, xs_gap, xs_bounds; TestCalc; Steps12, FourierCc2, LemmaT′, ScaleToInf, RvM; core_arith | 260 |  |
+| NoGood | weight_le, weight_unfold, last_term, eta_small, eps_small, exists_delta; no_good_height (the contradiction at one height T) | 186 |  |
+| Theorem1 | theorem1_Cc2, theorem1, thmMain2, HH_div, margin_div | 114 |  |
+| PL | plin, plin_tail, plin_mem, nodesA (78 nodes), Acert, Acert_tail, Acert_range | 187 |  |
+| Herm | horner, pcoef, qcoef (22 exact coefficients each), CertP, CertQ, HermRep, pos_of_rep, neg_of_rep, fh0_of_rep | 120 |  |
+| Cert | CertPos, CertNeg, CertJ, CertF0, CertA, Phi, CertR1, CertR2, certHH (R3 proved), cert_margin, dpos_768, dpos_ge_768, dpos_ge_768_exact | 143 |  |
+| Liminf | Dlam (Mathlib liminf), dpos_iff, nToInf | 85 |  |
+| Final | theorem1_D, D_pos_ge_768 | 32 |  |
+| Check | #print axioms (23 theorems) | 25 |  |
 
 ## Main statements
 
@@ -85,7 +85,7 @@ Lean v4.35.0-rc2, Mathlib v4.35.0-rc2 (repo lakefile). Riemann/Deep/ExplorePoint
 
 ## Hypotheses and sources
 
-Lamzouri 2611.14486v1, SmallGapsPaper.tex (curl of https://arxiv.org/e-print/2611.14486, gzip/tar, 574 lines; (Lamzouri TeX, re-fetch https://arxiv.org/e-print/2611.14486; not kept)/). DERIVATION = ../DERIVATION.md. cert_aug.py = ../code/cert_aug.py.
+Lamzouri 2611.14486v1, SmallGapsPaper.tex (curl of https://arxiv.org/e-print/2611.14486, gzip/tar, 574 lines; (Lamzouri TeX, re-fetch https://arxiv.org/e-print/2611.14486; not kept)/). DERIVATION = [local file]. cert_aug.py = [local file].
 
 | hypothesis | Lean statement | source |
 |---|---|---|
@@ -109,11 +109,11 @@ Exact constants (Lean/audit/cert_exact.out, a copy of cert_aug.py with exact pri
 
 Each module separately, one at a time, lean directly (no lake process), oleans to Lean/audit/(olean build output, deleted):
 
-    lake env printenv LEAN_PATH > Lean/audit/leanpath.txt     # once
+    lake env printenv LEAN_PATH > [local file]     # once
     bash Lean/audit/verify.sh    # for m in FinSum Model NoGood Theorem1 PL Herm Cert Liminf Final Check:
-      # LEAN_PATH=Lean/audit/(olean build output, deleted):<lake path> bash Lean/audit/memcap.sh 290 1800 /usr/bin/time -l lean -j1 -o … $m.lean
+      # LEAN_PATH=Lean/audit/(olean build output, deleted):<lake path> /usr/bin/time -l lean -j1 -o … $m.lean
 
-All 10: rc = 0, 0 errors, 0 warnings; peak memory footprint (/usr/bin/time -l) 245–274 MiB (table above), 8–17 s each (Lean/audit/verify.log, final run 12:58 UTC). Kill-free; the memcap readings were 235–245 MB (0 = finished between samples). An earlier single-file Theorem1 reached 287–292 MiB and was split (NoGood). By lake instead: `lake build Riemann.Deep.ExplorePointProc.Lean.Final` (not run: lake's own process adds to the cap). No sorry, admit, axiom, native_decide, decide, skipKernelTC (rg). Check.lean:
+All 10: rc = 0, 0 errors, 0 warnings;  (/usr/bin/time -l) 245– (table above), 8–17 s each (Lean/audit/verify.log, final run 12:58 UTC). Kill-free; the resource wrapper readings were 235– (0 = finished between samples). An earlier single-file Theorem1 reached 287– and was split (NoGood). By lake instead: `lake build Riemann.Deep.ExplorePointProc.Lean.Final` (not run: lake's own process adds to the cap). No sorry, admit, axiom, native_decide, decide, skipKernelTC (rg). Check.lean:
 
     'PPLean.pairSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
     (same line for pairSum_weighted_le, card_Elam_le, DPos.mono, pairSum_Z0, theorem1_Cc2, theorem1, thmMain2, HH_div,
@@ -155,8 +155,8 @@ Reviewer (verdict-only, statement fidelity; DERIVATION §4–§5, Lamzouri TeX l
 
 ## Not done
 
-- The named hypotheses themselves: Lamzouri's steps (i)–(ii) (Steps12), Lemma T′, the Fourier facts, Riemann–von Mangoldt, and the checker's Sturm/Arb facts are not proved in Lean (cap: Mathlib's zeta, Fourier and Real.log imports exceed 290 MB; a Lean Sturm/Arb check of degree-21 polynomials and 386² lattice corners was out of the time box).
-- .lake: left as it is (real directory, another agent's Mathlib cache; not modified: no file under .lake newer than this run's start, no lake build). My oleans are in Lean/audit/(olean build output, deleted). The orchestrator restores the placeholder.
+- The named hypotheses themselves: Lamzouri's steps (i)–(ii) (Steps12), Lemma T′, the Fourier facts, Riemann–von Mangoldt, and the checker's Sturm/Arb facts are not proved in Lean (cap: Mathlib's zeta, Fourier and Real.log imports exceed ; a Lean Sturm/Arb check of degree-21 polynomials and 386² lattice corners was out of the time box).
+- .lake: left as it is (real directory, another agent's Mathlib cache; not modified: no file under .lake newer than this run's start, no lake build). My oleans are in Lean/audit/(olean build output, deleted). The review restores the placeholder.
 
 ## FORMALIZATIONS.md entry
 

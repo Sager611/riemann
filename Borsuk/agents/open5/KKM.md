@@ -1,4 +1,4 @@
-# Theorem KKM — fixed-frame rules with set-dependent offsets reduce to 10-point blocking sets (agent open5)
+# Theorem KKM — fixed-frame rules with set-dependent offsets reduce to 10-point blocking sets (agent a research track)
 
 Labels: **proved** (elementary, below), **certified** (exact rational check, `kkm_verify.py`), **numerical**.
 
@@ -95,6 +95,6 @@ five Haar-random rotations (kkm/sol_*_fr031.json). So at fr031 no tested rotatio
 must depend on K (fans per K, low5: ≥ 8 % room numerically).
 
 ## Review
-- 2026-12-03 ≈01:40 UTC, fresh pi reviewer (KKM (i)–(iv), Consequence, PowK, verifier; reran kkm_verify.py -O: 12 VERIFIED; independent
+- 2026-12-03 ≈01:40 UTC, fresh review reviewer (KKM (i)–(iv), Consequence, PowK, verifier; reran kkm_verify.py -O: 12 VERIFIED; independent
   check of T2 = 1 and contacts/R matching low5's files): (A) OK, (B) OK, (C) OK; one wording GAP: "10-point subset" must read "at most 10
   points" (example: simplex vertices + centre, 6 points) — fixed above. No gap in KKM or PowK.

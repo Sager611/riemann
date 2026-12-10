@@ -37,9 +37,9 @@ Here is an exact fixed-frame test that keeps the distinction from mere unit sati
 ## Replay
 
 ```sh
-env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 \
-  UV_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 \
-  bash .scratch/memcap.sh 290 15 uv run --no-project --with numpy python -O Borsuk/agents/n6cov/loans.py
+env     \
+   PYTHONDONTWRITEBYTECODE=1 \
+  python -O Borsuk/agents/n6cov/loans.py
 ```
 
 This checks all 14 coordinates, every distance, closed cone/nearest maxima, four minimal branch cores, and the rolled cover. `--mutate` changes all lifts to type A, retaining geometry but losing the fork; must reject at `missing loan triangle: 0`. The first 24-point and compact ring trials are recorded separately in [MINIMAL_FAILURES.md](MINIMAL_FAILURES.md); neither is needed for §§1–4. No dimension or unrestricted endpoint is settled here.

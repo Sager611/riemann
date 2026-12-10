@@ -1,1 +1,0 @@
-bash Borsuk/agents/p7cert/aws_drv.sh "0.388 0.386 0.385 0.384" 2

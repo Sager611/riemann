@@ -10,9 +10,9 @@ t0=1e+08 L=16.58 b=0.300: humps 3000, large 0.562; witness zeros/unit 0.4340 (ze
 t0=1e+10 L=21.19 b=0.703: humps 3001, large 0.250; witness zeros/unit 0.1627 (zeta 1.0000); Omega_kinks/<F''^2> 0.0497 (all 3000 zeros rearranged: 0.1587); kinks 0.837 of zeros; cost at delta=0.1: 0.586 of <F''^2>
 t0=1e+10 L=21.19 b=0.500: humps 3001, large 0.343; witness zeros/unit 0.2453 (zeta 1.0000); Omega_kinks/<F''^2> 0.0324 (all 3000 zeros rearranged: 0.1587); kinks 0.755 of zeros; cost at delta=0.1: 0.382 of <F''^2>
 t0=1e+10 L=21.19 b=0.300: humps 3001, large 0.505; witness zeros/unit 0.3840 (zeta 1.0000); Omega_kinks/<F''^2> 0.0165 (all 3000 zeros rearranged: 0.1587); kinks 0.616 of zeros; cost at delta=0.1: 0.194 of <F''^2>
-memcap: peak 109 MB rc=0
+
       194.09 real       180.07 user       109.89 sys
-           131268608  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -28,4 +28,4 @@ memcap: peak 109 MB rc=0
               354895  involuntary context switches
            308494001  instructions retired
            338854263  cycles elapsed
-             2228560  peak memory footprint
+

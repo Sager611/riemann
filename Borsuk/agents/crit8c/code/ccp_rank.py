@@ -5,6 +5,8 @@ Gram G (centred, G 1 = 0) of points x_u: G >= 0, |x_u - x_v|^2 = G_uu + G_vv - 2
 tau(G) = sum_{i>r} lambda_i(G) (concave): each step solves the SDP  min <I - P, G>  over the feasible set, P = projector on the
 top-r eigenvectors of the previous G.  tau = 0 <=> rank <= r <=> a realisation in R^r.
 Usage: ccp_rank.py GRAPH.jsonl r STARTS SEED [ITERS] [init: rand|file.npy]   prints per-start final tau, lambda_{r+1}"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, time, numpy as np, cvxpy as cp
 fn, r, starts, seed = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
 ITERS = int(sys.argv[5]) if len(sys.argv) > 5 else 60
@@ -41,5 +43,5 @@ for s in range(starts):
     res.append((tau, float(w[r]), it + 1))
     print(json.dumps({'start': s, 'tau': tau, 'lam_r+1': float(w[r]), 'top': [round(float(x), 4) for x in w[:r + 2]], 'iters': it + 1, 'sec': round(time.time() - t0, 1)}), flush=True)
     if tau < 1e-9:
-        np.save('/tmp/ccp_rank_sol.npy', G.value); print('RANK <= %d SOLUTION FOUND' % r); break
+        np.save((_paths_os.path.join(_paths_tmp(), 'ccp_rank_sol.npy')), G.value); print('RANK <= %d SOLUTION FOUND' % r); break
 print(json.dumps({'best_tau': min(x[0] for x in res), 'starts': len(res)}))

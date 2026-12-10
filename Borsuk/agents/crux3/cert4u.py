@@ -7,10 +7,12 @@ Configurations: crux4 (contacts (1/3)(+-1,+-1,+-1), x4 = 0) or neardeg (transpor
 eps = 1e-2 deg).  Input: float points (npy) found by dcegar.py; points within 1e-9 of a contact are replaced by the exact contact, the
 others are shrunk by 1 - 1e-7 toward 0 and rounded to 1/(3*10^16).  Exact checks in Fractions; CNF with 5-clique symmetry breaking;
 kissat + drat-trim.  Usage: cert4u.py POINTS.npy crux4|neardeg Tnum Tden OUTPREFIX"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, math, subprocess, time, itertools, numpy as np
 from fractions import Fraction as Fr
 t0 = time.time(); Y = np.load(sys.argv[1])[:, :4]; CONF = sys.argv[2]; Tn, Td = int(sys.argv[3]), int(sys.argv[4]); OUT = sys.argv[5]
-KIS = 'Borsuk/.scratch/tools/kissat/build/kissat'; DT = 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')); DT = (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 R2 = Fr(1, 3)
 def rat_sphere_general(target, R2, base, D=10 ** 12):
     """exact rational point of the 2-sphere |u|^2 = R2 (u in R^3) near target, by stereographic projection from the rational point base"""

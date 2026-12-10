@@ -1,4 +1,4 @@
-r"""patch_ext.py - integral patch-extension tests (open3b, orchestrator review 0413).  For a finite admissible X at r = 1/3, the near-diameter
+r"""patch_ext.py - integral patch-extension tests (open3b, review review 0413).  For a finite admissible X at r = 1/3, the near-diameter
 graph G_T(X) (pairs at distance >= T).  For a patch P (contact zones B(p_k, RHO) ∩ X, RHO = 0 means the contacts only), sample K random
 5-colourings of G_T(X \ P) (CaDiCaL with random phases + blocking of the outside assignment) and test each for extension to X (SAT with
 the outside colours fixed).  Reports χ-feasibility of G_T(X), patch sizes, and the extension rate.

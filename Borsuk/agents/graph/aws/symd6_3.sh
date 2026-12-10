@@ -1,1 +1,0 @@
-cd ~/riemann/Borsuk/agents/graph && ulimit -v 30000000 && /usr/bin/time -v $PY code/circ_sos_sym.py 25 1,2,3,4,6,10,12 6 1e-4 CLARABEL aws/cert/symd6_3.npz > aws/symd6_3.out 2>&1

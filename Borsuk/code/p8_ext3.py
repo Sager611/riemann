@@ -1,4 +1,5 @@
 # Structure of a 5-colouring of the extreme type-3 body (rho = 1/3, unit equilateral contact triangle, slab cuts).
+import os as _paths_os
 import numpy as np, sys, json
 sys.path.insert(0, 'Borsuk/code')
 from p6_survey import boundary, cegar, d2
@@ -11,7 +12,7 @@ r = cegar(C, thr, TL=900, rng=rng, want=True)
 print(r[0], r[1])
 if r[0] == 'COL':
     Z, zc = r[4], r[5]
-    np.save('Borsuk/.scratch/ext3_col.npy', np.c_[Z, zc])
+    np.save((_paths_os.environ.get('RIEMANN_PATH_0914FA402F', 'input-0914fa402f.npy')), np.c_[Z, zc])
     a = Z[:, :2]; y = Z[:, 2:]; ra = np.linalg.norm(a, axis=1); ry = np.linalg.norm(y, axis=1)
     ang_a = np.degrees(np.arctan2(a[:, 1], a[:, 0])) % 360; ang_y = np.degrees(np.arctan2(y[:, 1], y[:, 0])) % 360
     for j in range(5):

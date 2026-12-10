@@ -2,9 +2,10 @@
 # Part A (their procedure, read-only import of Mertens78/cert.py): do the float-midpoint balls arb((lo+hi)/2,(hi-lo)/2) cover [lo,hi]?
 #        Same question for J0_direct's t-balls at sigma_L = 0.85 (the J_L0 of the record).
 # Part B (independent, mpmath.iv only): exact-endpoint cover of [-Y, Y] by bisection + the tail bracket, outward rounding.
+from pathlib import Path as _paths_Path
 import json, sys, time, math
 t0 = time.time()
-M78 = '/Users/adriansager/playground/riemann/Riemann/Deep/Mertens78'
+M78 = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/Mertens78')
 sys.path.insert(0, M78)
 from flint import arb, acb, ctx
 import cert as C78

@@ -25,7 +25,7 @@ single removals m in supp b: m, |b_m|, eta^2(N\{m}) at Mc=m, m^2 eta^2
   16 0.0872 1.35685e-05 0.0035
  101 1.0000 4.90100e-05 0.5000
  199 1.0000 1.26256e-05 0.5000
-peak rss 55 MB
+
         2.22 real         2.01 user         0.08 sys
-            57884672  maximum resident set size
-            19759608  peak memory footprint
+
+

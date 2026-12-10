@@ -1,6 +1,9 @@
 # Fan CEGAR (sampled, with fuzz): fans F_1..F_m; adversary = point-level CSP (kissat): choose sample points U (pairwise
 # distances <= kthr) containing, for every fan, a same-cone pair at distance >= cthr.  If SAT, add a new fan optimised on the
 # sample with a penalty for not splitting the adversary's points; repeat until UNSAT (every X with diam <= 1 split by a fan).
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import numpy as np, sys, json, time, subprocess, os
 sys.path.insert(0, 'Borsuk/code')
 from p6_pd import body, interior
@@ -45,7 +48,7 @@ while True:
     CP = [crit_pairs(z) for z in fans]
     if any(len(c) == 0 for c in CP): print(json.dumps({'result': 'a fan with no critical pair: certificate trivial', 'fans': len(fans)})); break
     V = np.unique(np.concatenate([c.ravel() for c in CP])); vid = -np.ones(n, np.int64); vid[V] = np.arange(len(V)); nV = len(V)
-    fn = '/tmp/fcg_%d.cnf' % os.getpid(); ncl = 0; nvar = nV
+    fn = (_paths_os.path.join(_paths_tmp(), 'fcg_%d.cnf')) % os.getpid(); ncl = 0; nvar = nV
     with open(fn, 'w') as fh:
         fh.write('p cnf 0 0\n')
         sub = D[np.ix_(V, V)]; a, b = np.nonzero(np.triu(sub > k2, 1))
@@ -58,7 +61,7 @@ while True:
     with open(fn) as fh: fh.readline(); rest = fh.read()
     with open(fn, 'w') as fh: fh.write('p cnf %d %d\n' % (nvar, ncl)); fh.write(rest)
     del rest
-    r = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True, timeout=3600)
+    r = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True, text=True, timeout=3600)
     os.path.exists(fn) and os.remove(fn)
     if r.returncode == 20:
         print(json.dumps({'result': 'UNSAT', 'fans': len(fans), 'critical_points': nV, 'clauses': ncl, 'sec': round(time.time() - t0)}), flush=True); break
@@ -66,7 +69,7 @@ while True:
     lits = [int(x) for l in r.stdout.splitlines() if l.startswith('v') for x in l[1:].split()]
     Xp = V[[x - 1 for x in lits if 0 < x <= nV]]
     print(json.dumps({'fans': len(fans), 'adversary_points': len(Xp), 'critical_points': nV, 'clauses': ncl, 'sec': round(time.time() - t0)}), flush=True)
-    np.save('Borsuk/.scratch/fcg_adv_%d_%d.npy' % (seed, len(fans)), S[Xp])
+    np.save((_paths_os.environ.get('RIEMANN_PATH_95AD0CBE42', 'input-95ad0cbe42-%d-%d')) % (seed, len(fans)), S[Xp])
     if len(fans) >= maxfans: print(json.dumps({'result': 'fan budget exhausted'})); break
     fans.append(optfan(Xp))
-np.save('Borsuk/.scratch/fcg_fans_%d.npy' % seed, np.array(fans))
+np.save((_paths_os.environ.get('RIEMANN_PATH_E329A2100B', 'input-e329a2100b-%d')) % seed, np.array(fans))

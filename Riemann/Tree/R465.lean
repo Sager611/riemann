@@ -6,7 +6,7 @@
   "zeta", "Connes" "trace formula", "prolate" "Riemann zeros", "Connes-Consani": 98 records, 78 unseen); texts pre-extracted (lesson 228).
 * [falsify] D. Alarcón, Zenodo 19297695 (28 Mar 2026), 'Gap ratio statistics of Riemann zeros': fits <r>(T) = 0.59891(13) + 1.245/log²T on
   21 points (Table 1, log T = 9.736 ... 24.145, Odlyzko and Platt zeros) and claims the limit lies 6.1σ below GUE (0.59971). Refit
-  (orchestrator, weighted least squares on his table): a + b/log²T: 0.598908 ± 0.000132 (6.1σ, χ²/dof 0.497, reproduced); a + b/log²T +
+: a + b/log²T: 0.598908 ± 0.000132 (6.1σ, χ²/dof 0.497, reproduced); a + b/log²T +
   c/log³T: 0.598695 ± 0.000517 (2.0σ, 0.515); GUE fixed with b/log²T + c/log³T: χ²/dof 0.690; a + b/log²(T/2π) (the natural variable of
   the zero density): 0.599582 ± 0.000114 (1.1σ, 0.686). FLAW: the deviation is a model artifact, not a measurement.
 * [check] R. Andrews Jr., Zenodo 23937987 v2.1 (4 Nov 2026), 'Convergence Claims for the CCM Construction: An Empirical Reassessment':

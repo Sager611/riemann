@@ -8,7 +8,7 @@
   [6 2^28, 1.65e15] and the Mosunov-Jacobson tables (LMFDB files, d < 6 2^28 used) (TeX l. 116-121, 502-518, 665-667); our
   explicit Littlewood bound (Littlewood78 REPORT l. 41) gives h(-d) > 2000 for d >= 2.957e10 and h(-d) > 10^4 for
   d >= 7.627e11 < 2^40, so every field with h <= 10^4 lies inside the range of the Mosunov-Jacobson tables: candidate for an
-  unconditional classification beyond h <= 2000 (Orca imqclass).
+  unconditional classification beyond h <= 2000.
 * Adversarial: the newest Zenodo GRH claim (23839754 Thm 8.1: eq. (78) gives O(3.81e-18), eq. (79) asserts an exact zero) is
   already in REFUTATIONS (R338): KNOWN.
 * Wild: Linnik's constant L = 5 binds at a moderate lambda_1 = (1 - beta_1) log q >= 0.348 (0906.2749, citing Heath-Brown

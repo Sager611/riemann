@@ -1,4 +1,4 @@
-# explore59 dbar_dh.py : Davenport-Heilbronn zeros (on-line by sign changes of Lambda, off-line refined) and U_DH(L)
+# analysis dbar_dh.py : Davenport-Heilbronn zeros (on-line by sign changes of Lambda, off-line refined) and U_DH(L)
 import numpy as np, mpmath as mp, time, sys
 from dbar_U import U
 mp.mp.dps = 20

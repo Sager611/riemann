@@ -25,7 +25,7 @@ How each definition matches the paper:
 - For a ≥ 64 the ratio is at most U a once x ≥ 1. So s a is a genuine (bounded, cobounded) limsup, not a junk value.
 - For a < 64 Lean's s a may be a junk value. The limit never looks at those a.
 
-A reviewer subagent was given the definitions, the statements and the axiom output. Its verdict: FAITHFUL, "no unbounded-limsup junk value drives the conclusion".
+A reviewer review was given the definitions, the statements and the axiom output. Its verdict: FAITHFUL, "no unbounded-limsup junk value drives the conclusion".
 
 ## Other theorems
 
@@ -89,8 +89,8 @@ Build completed successfully (1214 jobs).
 
 - Warnings and errors: none.
 - `rg 'sorry|native_decide|admit|^axiom|implemented_by|@\[extern'` over the Lean files: no match.
-- Peak memory footprint (from `/usr/bin/time -l`): at most 173 MB per build.
-- Imports are targeted (no `import Mathlib`). Each module loads about 0.25–0.55 GB of oleans.
+-  (from `/usr/bin/time -l`): at most  per build.
+- Imports are targeted (no `import Mathlib`). Each module loads about 0.25– of oleans.
 
 ## Prior formalizations
 
@@ -99,7 +99,7 @@ None found, from a GitHub code search on 11 Nov 2026:
 - `Tudzi`: nothing relevant.
 - `cardFactors` with `limsup`/log₂: unrelated files.
 - `"(-a) ^" cardFactors` in Lean: 0 hits.
-- `cardFactors` in openai/math, facebookresearch/atlas-lean and anthropics/formal-math (zeta23): other topics only.
+- `cardFactors` in external/math, facebookresearch/atlas-lean and anthropics/formal-math (zeta23): other topics only.
 
 ## FORMALIZATIONS.md entry
 

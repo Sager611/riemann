@@ -87,7 +87,7 @@ conj F = e^{−ivtL}G̃(β*;t), G̃(β;t) = ζ(½+β1−it)ζ(½+β2−it)M(½+�
   give certJ l.157-163 exactly; the cut at 700 (ratio βϑ/M < 1/40, remainder ≪ 10⁻¹⁰⁰⁰) is covered by the added 10⁻³⁰⁰.
   errs[m] = Σ_iC(m,i)tails[m−i]ϑ^{q0+i}‖φ‖², added to the radii before forming c_j and H. Verdict (d): HOLDS.
 
-## (2) Code audit (cert4.py, certJ.py; run copies in .scratch/gapcertaudit/run/ES = git HEAD, GapBar symlinked read-only; deleted after use)
+## (2) Code audit (cert4.py, certJ.py; run copies in [local file] = git HEAD, GapBar symlinked read-only; deleted after use)
 - cert4.py: a from the float witness by limit_denominator(10¹²), then exact Fractions (a0 += 2·10⁻⁵, φ12 += 2·10⁻⁶,
   φ32 := −a3); arb only from fmpq (exact) and arb.pi(). (1) p(1) > 0 exact; fmpq_poly.complex_roots (Arb-rigorous isolation,
   real roots with exact 0 imaginary part): real roots −5.441, 0.96554 < 1, complex pair 6.689 ± 5.143i ⇒ p > 0 on [1, ∞).
@@ -100,17 +100,17 @@ conj F = e^{−ivtL}G̃(β*;t), G̃(β;t) = ζ(½+β1−it)ζ(½+β2−it)M(½+�
   integer β (= 25, any β ≥ 24.74 is valid) and the precision (382 bits). a in amp_d64_k3.34.json = cert4's a (string-equal,
   checked); φ12, φ32 do not enter H (they telescope). Decision ok = H > 0 and c0 > 0 and imok and θ < 1/4 on Arb balls.
 
-## (3) Falsification runs (one process at a time, memcap 290 MB; logs in logs/)
+## (3) Falsification runs (one process at a time, resource wrapper ; logs in logs/)
 | run | result | time, peak |
 |---|---|---|
-| cert4.py 200 61 (copy) | JSON identical to the agent's; CERTIFIED True; S_odd(π) ≥ 1.0791e-5 (k ≤ 61), min cell lower bounds S_odd 4.0095e-6 (g ≈ π), S_even 0.016050 | 0.4 s, 35 MB RSS |
-| certJ.py amp_d64_k3.34 (D = 72, 382 bits) | identical to the agent's JSON (all fields but timing): H = 9.3142330897e-35 ± 1.92e-46, H/c0 = 0.00136298995295 ± 5.25e-15 | 195 s, 167 MB memcap, 211 MB RSS |
-| certJ.py same amplifier, D = 64 (361 bits): other truncation and precision | H = 9.31e-35 ± 5.38e-38, H/c0 = 0.001363 ± 1.78e-7, CERTIFIED True; every s_m, c_j ball overlaps D = 72's; mid differences (c4: 3.8e-6 rel.) < D = 64 radii (c4: 6.1e-6 rel.) | 204 s, 104 MB memcap, 163 MB RSS |
-| certJ.py test amplifier (d = 8, κ = 13/4, Wirtinger a, D = 60) | identical to the agent's test JSON | 115 s, 81 MB |
-| indep8.py (own, BM TeX only; extends GapAudit's indep7) same d = 8 test, n = 16 / 20 Gauss points | ⟨S^m⟩/⟨1⟩, m ≤ 8: n = 16 and n = 20 agree to ≤ 1.4·10⁻¹⁰; n = 20 vs certJ at D = 72: ≤ 5.5·10⁻¹⁴ for every m ≤ 8 (float limit); every D = 60 ball (relative radii 4·10⁻¹¹, 4·10⁻⁹, 3·10⁻⁷ at m = 6, 7, 8) contains the value | 17 s / 54 s, 61 / 126 MB |
-| certJ.py test amplifier at D = 72 | radii ≤ 7·10⁻¹⁴ relative for all m ≤ 8; CERTIFIED (Wirtinger form, H/c0 = 0.0153629584984787) | 175 s, 159 MB memcap, 222 MB RSS |
+| cert4.py 200 61 (copy) | JSON identical to the agent's; CERTIFIED True; S_odd(π) ≥ 1.0791e-5 (k ≤ 61), min cell lower bounds S_odd 4.0095e-6 (g ≈ π), S_even 0.016050 | 0.4 s,  RSS |
+| certJ.py amp_d64_k3.34 (D = 72, 382 bits) | identical to the agent's JSON (all fields but timing): H = 9.3142330897e-35 ± 1.92e-46, H/c0 = 0.00136298995295 ± 5.25e-15 | 195 s,  resource wrapper,  RSS |
+| certJ.py same amplifier, D = 64 (361 bits): other truncation and precision | H = 9.31e-35 ± 5.38e-38, H/c0 = 0.001363 ± 1.78e-7, CERTIFIED True; every s_m, c_j ball overlaps D = 72's; mid differences (c4: 3.8e-6 rel.) < D = 64 radii (c4: 6.1e-6 rel.) | 204 s,  resource wrapper,  RSS |
+| certJ.py test amplifier (d = 8, κ = 13/4, Wirtinger a, D = 60) | identical to the agent's test JSON | 115 s,  |
+| indep8.py (own, BM TeX only; extends GapAudit's indep7) same d = 8 test, n = 16 / 20 Gauss points | ⟨S^m⟩/⟨1⟩, m ≤ 8: n = 16 and n = 20 agree to ≤ 1.4·10⁻¹⁰; n = 20 vs certJ at D = 72: ≤ 5.5·10⁻¹⁴ for every m ≤ 8 (float limit); every D = 60 ball (relative radii 4·10⁻¹¹, 4·10⁻⁹, 3·10⁻⁷ at m = 6, 7, 8) contains the value | 17 s / 54 s, 61 /  |
+| certJ.py test amplifier at D = 72 | radii ≤ 7·10⁻¹⁴ relative for all m ≤ 8; CERTIFIED (Wirtinger form, H/c0 = 0.0153629584984787) | 175 s,  resource wrapper,  RSS |
 | hiprec.py: D = 60 test with +160 bits (510) | every s_m ball unchanged ⇒ the D = 60 radii are the Lemma T tail bound, not arithmetic error | 125 s |
-| majcheck.py: entrywise Lemma T on the certificate's arrays (κ = 3.34, D = 72, n ≤ 8) | max \|H_n[M][N]\|/majorant = 0.49 (n = 0, at (0,0)), ≤ 4.7·10⁻⁸ (n = 8); with the sharper (2+M+N)^n ≤ 0.49; for max(M, N) ≥ 64: ≤ 1.9·10⁻⁴⁶ | 174 s, 162 MB |
+| majcheck.py: entrywise Lemma T on the certificate's arrays (κ = 3.34, D = 72, n ≤ 8) | max \|H_n[M][N]\|/majorant = 0.49 (n = 0, at (0,0)), ≤ 4.7·10⁻⁸ (n = 8); with the sharper (2+M+N)^n ≤ 0.49; for max(M, N) ≥ 64: ≤ 1.9·10⁻⁴⁶ | 174 s,  |
 - Reading: the pipeline (τ-weights, sh-kernels, binomials) is right for every m ≤ 8 (an error would show at O(1)).
   Arb prints only certain digits, so a printed midpoint is rounded to its radius; the apparent "D = 60 vs D = 72"
   differences (1.4·10⁻⁷ at m = 8) are that rounding. Lemma T holds on every computed entry and is very conservative
@@ -173,18 +173,18 @@ cert5.py 0271dc508c4b5aa8, certJ5.py 49b566986a1077cf, certJ.py 9023b0588d88a589
 - Tail sum: region {M ≥ D or N ≥ D} ⊂ {M ≥ D} ∪ {M < D ≤ N}; Σ f(M)f(N)(A_M + A_N) = 2(Fn_tF0 + Fn_DF0_t); cut at 700 (ratio
   (3c/2)ϑ/M ≈ 0.0057, times (1 + 1/704)^12) + 10⁻³⁰⁰: covers the remainder (≪ 10⁻¹²⁰⁰). errs added to radii before c_j, H.
 
-## (F4) Follow-up runs (one process at a time, memcap 290 MB; logs/ with prefix as named)
+## (F4) Follow-up runs (one process at a time, resource wrapper ; logs/ with prefix as named)
 | run | result | time, peak |
 |---|---|---|
-| cert5.py J6m80_3.367 0 0 0 61, JJ = 6 (step 2) | JSON identical; CERTIFIED (J = 6) | 13 s, 18 MB |
-| certJ5.py amp_d80_k3.367_J6 (step 4, D = 72) | identical to the agent's JSON except timing | 643 s (loaded), 192 MB |
-| lemma46.py (sympy) | Lemma 4 coefficients, C, numerators of the certified form: identical to exact6/numer6; J = 5 to numer5 | 7 s, 72 MB RSS |
-| indep8.py MMAX = 12, n = 20, test amplifier | ⟨S^m⟩/⟨1⟩, m ≤ 12 (m ≤ 8 equal to the n = 20 run of REPORT.md) | 113 s, 160 MB |
-| certJ5.py test amplifier, J = 6 Wirtinger form, D = 60 | CERTIFIED; m ≤ 10 agree with indep8 to ≤ 6.8·10⁻¹², m = 11, 12 inside the balls | 251 s, 100 MB |
-| certJ5.py test amplifier, J = 6, D = 72 | CERTIFIED; m ≤ 12 agree with indep8 to ≤ 7.5·10⁻¹⁴ (m = 11, 12: 6.6·10⁻¹⁴, 7.5·10⁻¹⁴) | 365 s, 158 MB |
-| certJ5.py main amplifier at D = 70 (392 bits) | H = 1.144·10⁻³⁷ ± 7.50·10⁻⁴¹, CERTIFIED; overlaps D = 72 | 431 s, 148 MB |
+| cert5.py J6m80_3.367 0 0 0 61, JJ = 6 (step 2) | JSON identical; CERTIFIED (J = 6) | 13 s,  |
+| certJ5.py amp_d80_k3.367_J6 (step 4, D = 72) | identical to the agent's JSON except timing | 643 s (loaded),  |
+| lemma46.py (sympy) | Lemma 4 coefficients, C, numerators of the certified form: identical to exact6/numer6; J = 5 to numer5 | 7 s,  RSS |
+| indep8.py MMAX = 12, n = 20, test amplifier | ⟨S^m⟩/⟨1⟩, m ≤ 12 (m ≤ 8 equal to the n = 20 run of REPORT.md) | 113 s,  |
+| certJ5.py test amplifier, J = 6 Wirtinger form, D = 60 | CERTIFIED; m ≤ 10 agree with indep8 to ≤ 6.8·10⁻¹², m = 11, 12 inside the balls | 251 s,  |
+| certJ5.py test amplifier, J = 6, D = 72 | CERTIFIED; m ≤ 12 agree with indep8 to ≤ 7.5·10⁻¹⁴ (m = 11, 12: 6.6·10⁻¹⁴, 7.5·10⁻¹⁴) | 365 s,  |
+| certJ5.py main amplifier at D = 70 (392 bits) | H = 1.144·10⁻³⁷ ± 7.50·10⁻⁴¹, CERTIFIED; overlaps D = 72 | 431 s,  |
 | margin.py (D = 72 vs D = 70) | terms ±10⁻³³, H/max term 1.4·10⁻⁵, rad(H) = 5.58·10⁻⁴³ (c_6's ball), H/rad 2.05·10⁵ | <1 s |
 | cert5.py JJ = 5 (3.358 form) | JSON identical; CERTIFIED (J = 5) | 9 s |
-| majcheck.py 30 12 (Lemma T′ entrywise) | max ratio 0.49 (n = 0) … 2.9·10⁻²⁰ (n = 12) | 26 s, 34 MB |
+| majcheck.py 30 12 (Lemma T′ entrywise) | max ratio 0.49 (n = 0) … 2.9·10⁻²⁰ (n = 12) | 26 s,  |
 - Printing note: Arb strings show only certain digits, and the printed radius includes the rounding of the printed midpoint
   (c_6 prints ± 3.96·10⁻⁴⁵, while rad(H) = 5.58·10⁻⁴³ = 305·rad(c_6) gives the true rad(c_6) ≈ 1.8·10⁻⁴⁵).

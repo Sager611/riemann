@@ -1,4 +1,4 @@
-# DRAFT — for the orchestrator, if ROOT (TREE.md l.18) is verified
+# DRAFT — for the review, if ROOT (TREE.md l.18) is verified
 
 Exact-substring insertions; nothing here edits repo files. Every anchor below occurs exactly once in TREE.md (rg -F -c, 20 Nov 2026 19:03 UTC; rechecked by postrh2 21:2x UTC at HEAD 1259790d, REPORT.md "Recheck"). Apply with Riemann/Deep/PostRH/apply.py (dry run by default). Sources and verdicts: CONDITIONAL.md (rows A*, B*), CONSEQUENCES.md.
 
@@ -65,7 +65,7 @@ Exact-substring insertions; nothing here edits repo files. Every anchor below oc
 - If ROOT holds: Gaillard–Jindal's GRH reduction of SSR-SLP to one dimension ([2304.13605](https://arxiv.org/abs/2304.13605) l.360; Chebotarev only in ℚ(√a); postrh A26).
 - If ROOT holds: Martin's complete lists of degree-2 and -3 rationality fields of weight-2 CM newforms with trivial nebentypus, 23 quadratic and 18 cubic ([2509.24119](https://arxiv.org/abs/2509.24119) Thm thm2 l.188; ERH for quadratic characters, l.174, enters only through the exponent-2 and -3 lists, l.620, 665; finiteness for every d is already unconditional, COROLLARIES harvest4 (c); postrh A27).
 
-## 3. Pending checks: settled (postrh2, 20 Nov 2026 21:3x UTC; TeX in .scratch/postrh2/tex/, lines of the arXiv e-print source)
+## 3. Pending checks: settled (postrh2, 20 Nov 2026 21:3x UTC; TeX in [local file], lines of the arXiv e-print source)
 - B16 Λ_χ, Λ_K (Dobner 2005.05142 paper.tex): UNCONDITIONAL-UNDER-ROOT, moved to §2. ξ^F_t((1+iz)/2) = ∫ e^{tu²}Φ_F(u)e^{izu} du (l.236–240), the Rodgers–Tao flow with s = (1+iz)/2, as COROLLARIES.md:18 uses (zeros of H_0^χ in \|Im z\| ≤ 2(B − 1/2), de Bruijn Λ ≤ D²/2); γ unique up to scaling (l.244); Λ_F ≥ 0 (l.119); L(s, χ) real primitive and ζ_K lie in S♯ (l.194–216). Λ = 0 is scale-invariant anyway.
 - A13 exponents 3, 5 (EKN 1803.02056 main.tex; ARSX 2605.26020 boundary_CM_pts.tex): UNCONDITIONAL-UNDER-ROOT, moved to §2. EKN Thm 1 (l.148–175) is stated without hypothesis for \|D\| ≤ 3.1·10^20 (split-prime enumeration 4p^c = x² + \|D\|y², l.745–763, and a sieve for no split prime ≤ 193, l.785–794); ERH enters only through Bach–Sorenson's split prime for the quadratic field (Thm Bach_Bound l.250–258), bounds 9.7·10^10 (c = 3) and 2.3·10^20 (c = 5) (l.268–275); l.177. ARSX l.262–267: E = 2, 3, 4, 5, 8 complete under ERH, only input EKN's lists (l.666). Residual: EKN's removal of superfluous candidates (l.755) is not described.
 - A13 exponents 6, 7: STAYS CONDITIONAL, on a finite search: EKN's ERH bounds 2.5·10^25, 3.9·10^30 (l.273–274) exceed the 3.1·10^20 computed; ARSX l.268–269 make E = 6, 7 complete only if no fundamental D has exponent 6 in [3.1·10^20, 2.5·10^25], resp. 7 in [3.1·10^20, 3.9·10^30].

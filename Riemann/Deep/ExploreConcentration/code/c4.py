@@ -1,9 +1,11 @@
-# explore44 c4: Littlewood's lemma for DH on [sigma, 3] x [10, 420] with the known off-line zeros (explore23 list): zero sum = mean shift of log|F|.
+# analysis c4: Littlewood's lemma for DH on [sigma, 3] x [10, 420] with the known off-line zeros (analysis list): zero sum = mean shift of log|F|.
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import numpy as np, json, time, sys
-sys.path.insert(0, '/Users/adriansager/playground/riemann/.scratch/explore44')
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_B80713A11D', 'input-b80713a11d')))
 from dhlib import hurwitz, f as fdh
 t0 = time.time()
-Z = json.load(open('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreHelio/results/dh_zeros.json'))['offline']
+Z = json.load(open((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/ExploreHelio/results/dh_zeros.json')))['offline']
 T1, T2, SI = 10.0, 420.0, 3.0
 for sig in [0.6, 0.7]:
     t = np.arange(T1, T2, 0.002); tm = 0.5*(t[1:] + t[:-1])

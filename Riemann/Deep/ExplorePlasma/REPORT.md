@@ -1,6 +1,6 @@
 NO IDEA: plasma stability theory proves zero-free half-planes only for one-sided (Cauchy/Laplace) transforms of single-humped or monotone profiles; for Xi the step to the two-sided transform is Hermite–Biehler for Xi+(−z), which fails (Xi+ has zeros 13.788 − 7.411i, 20.744 − 11.828i, …), and every Gardner/Penrose hypothesis also holds for the Davenport–Heilbronn kernel, a moved-pair xi-like kernel and the de Bruijn–Newman kernels at t < 0, all of which have off-line zeros.
 
-# ExplorePlasma: plasma physics and kinetic theory → RH tree (explore20, Orca, 6 Nov 2026)
+# ExplorePlasma: plasma physics and kinetic theory → RH tree (analysis, analysis, 6 Nov 2026)
 
 Normalisation (code/kern.py): Ξ(z) = ξ(1/2 + iz) = 2∫_ℝ Φ(u)e^{izu}du, Φ(u) = Σ_n (2π²n⁴e^{9u/2} − 3πn²e^{5u/2}) exp(−πn²e^{2u}).
 Polymath's kernel is Φ_P(u) = Φ(2u), so Φ_P(u)e^{tu²} ↔ Φ(v)e^{sv²} with t = 4s; every t below is Polymath's (Λ ≤ 0.10756 in TREE N2).
@@ -18,7 +18,7 @@ Plasma: 1D electrostatic, fixed ions, f0 normalised, f̃0(s) = ∫f0(v)e^{−isv
 | Penrose criterion (winding of ε(ℝ)) | argument principle (R404) |
 | Gardner: single hump ⇒ no growing mode for any k | monotone kernel ⇒ zero-free half-plane for a one-sided transform (Eneström–Kakeya; T1) |
 | Kruskal–Oberman energy ∫abs(h)²/(−f0′/v) + field energy > 0 ⇒ real frequencies | Hilbert–Pólya (R51, R62); Weil's form is its analogue with an indefinite prime term |
-| Case–van Kampen modes; Krein signature of the continuum (Hagstrom–Morrison 1002.1039) | Pontryagin index = number of off-line zeros (explore18) |
+| Case–van Kampen modes; Krein signature of the continuum (Hagstrom–Morrison 1002.1039) | Pontryagin index = number of off-line zeros (analysis) |
 | Sturrock's wave energy ω ∂D/∂ω of a neutral mode | sgn γ_nΞ′(γ_n) alternates: Ξ is maximally Krein-indefinite (T3) |
 | two-stream (double-humped) instability | Pólya's increasing-kernel theorem; de Bruijn's large-t limit (mass at ±u*) (T2) |
 | Fokker–Planck (Ornstein–Uhlenbeck) smoothing of f0 | Ξ(e^{−τ}z)·exp(−(1 − e^{−2τ})z²/2): zeros only dilated; the de Bruijn–Newman flow is the Gibbs tilt Φe^{tu²} ("heating"), not collisions |
@@ -43,12 +43,12 @@ Plasma: 1D electrostatic, fixed ions, f0 normalised, f̃0(s) = ∫f0(v)e^{−isv
   with de Bruijn, Polya, Stieltjes, Hilbert transform) return nothing relevant. Listings 2026-10/11 of math.NT, math.CV, math.CA, math.SP (plasma words)
   and math-ph, physics.plasm-ph 2026-10 (zeta words): only Landau-level items (2610.14108, the Sierra–Townsend line, not Landau damping) and known
   de Bruijn–Newman papers; math.AP and physics.plasm-ph 2026-11 listings did not load (one retry each). Our files: R404's Penrose line, R369's kinetic line,
-  explore18's Krein line, R378's renewal line, R91's Eneström–Kakeya row ("not a polynomial").
+  analysis's Krein line, R378's renewal line, R91's Eneström–Kakeya row ("not a polynomial").
 - Zeta-side classics used: Pólya 1918 (increasing kernels on [0, 1]), 1926 (K_{iz}(a)), 1927 (e^{−u^{2n}}); de Bruijn 1950; Csordas–Norfolk–Varga 1986
   (Φ decreasing); Newman 1976; Rodgers–Tao 1801.05914 (Λ ≥ 0); Lagarias's Herglotz criterion (R399); E. Landau 1911.
 
 ## Transfers, tests, verdicts
-Code in code/, logs in logs/ (each run single-threaded, peak memory 40–130 MB).
+Code in code/, logs in logs/ (each run single-threaded,  40–).
 
 **T1. Gardner/Penrose = monotonicity ⇒ zero-free half-plane for a one-sided transform; the Hermite–Biehler gap (N2, N13).**
 Gardner's proof: Im of the boundary value of a Cauchy transform is local (Im C_g(x + i0) = πg(x)); with one sign change (single hump) and Re C < 0 at the
@@ -87,7 +87,7 @@ logs/dual.log): the real zeros become embedded eigenvalues of a Vlasov operator,
 1, 0, 1, 1, 0, 0, 0, 0 for Ξ and 0, 1, 0, 1, 1, 1, 0, 0 for Ξ_off: the parity of #{n: k_n² > k²}, while Ξ has 0 and Ξ_off 2 zeros in the upper half-plane.
 Krein/Sturrock: a simple real root ω0 of a real dispersion function D carries wave energy ∝ ω0 D′(ω0); for D = Ξ the signs alternate, so every adjacent pair
 may collide and leave the axis (it happens at t = −2 above). A Krein-definite (Gardner-type) system needs poles between roots, i.e. a Herglotz function
-such as −Ξ′/Ξ, whose Herglotz property is RH (Lagarias; R399, explore18). Weil's form (N1) is the Kruskal–Oberman analogue only up to its prime term, whose
+such as −Ξ′/Ξ, whose Herglotz property is RH (Lagarias; R399, analysis). Weil's form (N1) is the Kruskal–Oberman analogue only up to its prime term, whose
 sign is indefinite; Penrose's lesson (indefinite energy, still stable, decided by winding) maps to "Weil positivity is decided zero by zero", i.e. RH.
 Verdict: dead.
 
@@ -114,7 +114,7 @@ strip, and continuing 1/ζ past Re s = 1 is the unknown. Echoes are Landau's 191
 - Does a transfer "prove" real zeros for DH or the moved pair? T1 and T2 apply to all five kernels alike and prove only one-sided zero-freeness; T3 sees
   only real zeros. None separates ζ from the counterexamples, as required, because none says anything about Ξ's zeros off the line.
 - Restatement: T1 = Eneström–Kakeya (R91) + Hermite–Biehler (R34, R404); the Penrose criterion = argument principle (R404); T2's real-zero side = Pólya and
-  de Bruijn (N2 line), its barrier = Λ ≥ 0 (R71); T3 = Herglotz (R399), Krein (explore18), Lax–Phillips (R5.5, R58); T4 = N10 equivalences and renewal (R378).
+  de Bruijn (N2 line), its barrier = Λ ≥ 0 (R71); T3 = Herglotz (R399), Krein (analysis), Lax–Phillips (R5.5, R58); T4 = N10 equivalences and renewal (R378).
 
 ## Ranking (RH relevance × chance × gain)
 | transfer | node | RH relevance | chance | gain | verdict |
@@ -125,11 +125,11 @@ strip, and continuing 1/ζ past Re s = 1 is the unknown. Echoes are Landau's 191
 | T4 damping rates, echoes, Gevrey norms | N7, N10 | low | 0 | none | dead (known equivalences) |
 
 ## Suggested NOGO line
-- explore20 (Orca, exploration: plasma physics and kinetic theory, Landau damping, Penrose/Gardner, Case–van Kampen/Krein, echoes, Fokker–Planck → N2, N13, N7, N10, N1) NO IDEA: Gardner's single-hump stability, read in Fourier variables, gives zero-free half-planes only for one-sided transforms (Eneström–Kakeya: Ξ⁺(z) = 2∫_0^∞Φe^{izu} ≠ 0 on Im z ≥ 0); reaching Ξ = Ξ⁺(z) + Ξ⁺(−z) needs Hermite–Biehler for Ξ⁺(−z), false (Ξ⁺ has zeros 13.788 − 7.411i, 20.744 − 11.828i, …; AB′ − A′B = −Ξ′(γ_n)S(γ_n)/2 alternates); every Gardner/Penrose hypothesis survives Gaussian damping, so Λ ≥ 0 blocks it (H_{−2} has the pair 99.431 ± 0.497i), and the Davenport–Heilbronn and moved-pair kernels are single-humped and log-concave too; Φe^{tu²} turns two-stream only at t_b = 37.45 (Penrose-unstable at 47.72) ≫ Λ; the dual plasma f0′ = Ξ has embedded modes exactly at the real zeros (k_n² = 2πS(γ_n)) and never sees off-line ones [ExplorePlasma](Riemann/Deep/ExplorePlasma/REPORT.md)
+- analysis (analysis, exploration: plasma physics and kinetic theory, Landau damping, Penrose/Gardner, Case–van Kampen/Krein, echoes, Fokker–Planck → N2, N13, N7, N10, N1) NO IDEA: Gardner's single-hump stability, read in Fourier variables, gives zero-free half-planes only for one-sided transforms (Eneström–Kakeya: Ξ⁺(z) = 2∫_0^∞Φe^{izu} ≠ 0 on Im z ≥ 0); reaching Ξ = Ξ⁺(z) + Ξ⁺(−z) needs Hermite–Biehler for Ξ⁺(−z), false (Ξ⁺ has zeros 13.788 − 7.411i, 20.744 − 11.828i, …; AB′ − A′B = −Ξ′(γ_n)S(γ_n)/2 alternates); every Gardner/Penrose hypothesis survives Gaussian damping, so Λ ≥ 0 blocks it (H_{−2} has the pair 99.431 ± 0.497i), and the Davenport–Heilbronn and moved-pair kernels are single-humped and log-concave too; Φe^{tu²} turns two-stream only at t_b = 37.45 (Penrose-unstable at 47.72) ≫ Λ; the dual plasma f0′ = Ξ has embedded modes exactly at the real zeros (k_n² = 2πS(γ_n)) and never sees off-line ones [ExplorePlasma](Riemann/Deep/ExplorePlasma/REPORT.md)
 
 ## Files
 - code/kern.py: Φ and Φ_DH with closed-form derivatives, ξ and Λ_DH (mpmath). code/offline_np.py: the moved-pair kernel Φ_off (numpy).
-  code/onesided.py: Ξ⁺ for Φ and Φ_DH, zero finder (chunked; about 75 MB).
+  code/onesided.py: Ξ⁺ for Φ and Φ_DH, zero finder (chunked; about [measurement omitted]).
 - code/run_norm.py, run_shape.py, run_offline.py, run_onesided.py, run_dual.py, run_negt.py → logs/norm.log, shape.log, offline.log, onesided.log,
   dual.log, negt.log (rerun: `uv run --no-project --with mpmath --with numpy python3 code/run_<name>.py`, all six in about 4.5 min).
 

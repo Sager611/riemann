@@ -3,6 +3,8 @@
 # good iff S_m even (zeta: (-1)^n Z(g_n) > 0 iff S(g_n) even); isolated bad: S_m odd, S_{m-1}, S_{m+1} even; confined: exactly two angles in (x_{m-1}, x_{m+1}].
 # Viscosity: Z_U'/Z_U(x) = sum_j (1/2) cot((x - theta_j)/2); normalised s*mu = (2 pi/N) |Z_U'/Z_U(x_m)| (zeta: s = 2 pi/log(t/2pi); the zeta drift
 # pi/4 is cancelled to +-0.03 by the far zeros, logs/decomp_low.txt).  usage: cue_visc.py N MATRICES SEED
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, numpy as np, time
 N = int(sys.argv[1]); M = int(sys.argv[2]); rng = np.random.default_rng(int(sys.argv[3]))
 x = 2*np.pi*np.arange(N)/N
@@ -31,4 +33,4 @@ print('confined s*mu quantiles 1e-4,1e-3,1e-2,0.1,0.5:', ' '.join(f'{v:.3f}' for
 for L in (2.5, 2.2, 2.0, 1.948, 1.8, 1.7, 1.5, 1.2, 1.0):
     print(f'  P(confined and s*mu < {L}) per isolated bad = {np.sum(conf < L)/iso_tot:.3e}  (count {np.sum(conf < L)})')
 if len(zf): print('zero-free s*mu min', f'{zf.min():.3f}', 'median', f'{np.median(zf):.3f}')
-np.save(sys.argv[4] if len(sys.argv) > 4 else '/tmp/jc_cue.npy', conf)
+np.save(sys.argv[4] if len(sys.argv) > 4 else (_paths_os.path.join(_paths_tmp(), 'jc_cue.npy')), conf)

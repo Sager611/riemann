@@ -1,6 +1,6 @@
 # AlpKato: the definitions behind KatoTwoW and LemmaK, unfolded
 
-Archive: .scratch/alp/lean/src/ (READ-ONLY). Paths relative to it. DTC = Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases, AV = Development/AutomorphicArithmetic/AutomorphicVarieties.
+Archive: [local file] (READ-ONLY). Paths relative to it. DTC = Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases, AV = Development/AutomorphicArithmetic/AutomorphicVarieties.
 
 ## A. LemmaK
 

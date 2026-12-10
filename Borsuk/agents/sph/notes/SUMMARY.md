@@ -1,6 +1,6 @@
 # Agent sph — D13 (finite spherical sets in ℝ⁴): summary (2026-12-02)
 
-Full statements and proofs: notes/edgeplane.md. Every item marked **proved** was refereed by a fresh `reviewer` subagent with statement, full proof and (where used) the exact verifier inline; every verdict was "correct with minor fixes", fixes applied (dates in edgeplane.md). Exact certificates: `python3 code/lp_verify.py out/<file> <mode>` (standard library, rational arithmetic; modes b3, n16, b5, 1/2, c50, c42), all ALL OK.
+Full statements and proofs: notes/edgeplane.md. Every item marked **proved** was refereed by a fresh `reviewer` review with statement, full proof and (where used) the exact verifier inline; every verdict was "correct with minor fixes", fixes applied (dates in edgeplane.md). Exact certificates: `python3 code/lp_verify.py out/<file> <mode>` (standard library, rational arithmetic; modes b3, n16, b5, 1/2, c50, c42), all ALL OK.
 
 ## Results
 | # | statement | status |
@@ -41,10 +41,10 @@ Full statements and proofs: notes/edgeplane.md. Every item marked **proved** was
 - Every D14 ssd set (503) has a good directed edge (code/tmove.py); single-vertex all-bad configurations exist from ≈ 113° on (code/q1_anneal.py).
 
 ## Lean
-lean/SphD13.lean: Mathlib statements thmB2, thmB3, thmB4, thmB5, thmV, mindeg6, propC60, borsuk_sph (proofs `sorry`); compiles (leanrun.sh, 47 s, 2.4 GB).
+lean/SphD13.lean: Mathlib statements thmB2, thmB3, thmB4, thmB5, thmV, mindeg6, propC60, borsuk_sph (proofs `sorry`); compiles (leanrun.sh, 47 s, ).
 
 ## Novelty checks
-Scouts: arXiv listings math.MG 2026-11/12, math.CO 2026-12 — nothing on Borsuk for spherical sets, diameter graphs on S³ or KMW follow-ups; Kupavskii arXiv:1306.3910 (θ < 90°); Horváth–Prok arXiv:2501.16121 (χ ≥ n + 1 only); Katz–Mémoli–Wang arXiv:2301.13076 v2 (conjectures; their Thm 4.21 e ≥ 3n − 5 uses Kalai's g₂ ≥ 0; no theorem of type B5, V, C60). Not checked: Katz, DCG 4 (1989) §5.
+review: arXiv listings math.MG 2026-11/12, math.CO 2026-12 — nothing on Borsuk for spherical sets, diameter graphs on S³ or KMW follow-ups; Kupavskii arXiv:1306.3910 (θ < 90°); Horváth–Prok arXiv:2501.16121 (χ ≥ n + 1 only); Katz–Mémoli–Wang arXiv:2301.13076 v2 (conjectures; their Thm 4.21 e ≥ 3n − 5 uses Kalai's g₂ ≥ 0; no theorem of type B5, V, C60). Not checked: Katz, DCG 4 (1989) §5.
 
 ## Suggested TREE / NOGO lines
 - TREE D13: "proved for θ ≤ arccos(−0.4579) ≈ 117.25° (B5; ≤ 115.61° without Folkman numbers, B‴); every θ > 90° reduced to ssd-type configurations (V) with min degree ≥ 6, ≥ 16 points, and a pair at angle < 50° (< 42.004° above 120°) (C60, C42); open: (117.25°, 131.81°), needs a cluster lemma".

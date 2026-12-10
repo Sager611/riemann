@@ -1,4 +1,4 @@
-# hdx_decomp.py (explore64): which part of the Garland remainder R = K(1-m) is negative?  R = R_pole + R_arch + R_atoms
+# hdx_decomp.py (analysis): which part of the Garland remainder R = K(1-m) is negative?  R = R_pole + R_arch + R_atoms
 # (hard links, 1-m(z) = min(z/2a',1)).  Also lambda_min of R on the complement of the first k basis modes (high frequency).
 import sys, math, numpy as np
 sys.path.insert(0, 'Riemann/Deep/ExploreFunctional/code'); sys.path.insert(0, 'Riemann/Deep/ExploreHDX')

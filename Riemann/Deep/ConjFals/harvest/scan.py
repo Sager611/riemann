@@ -1,5 +1,6 @@
+import os as _paths_os
 import os, re, json, sys
-D='/Users/adriansager/playground/riemann/.scratch/conjfals'; T=D+'/tex'
+D=(_paths_os.environ.get('RIEMANN_PATH_ECD9E194FC', 'input-ecd9e194fc')); T=D+'/tex'
 PH=re.compile(r'we conjecture|is conjectured|conjecture that|numerical (evidence|computations?|experiments?) (suggest|indicate|support)|we expect that|open (problem|question)|it seems (that|likely)|we believe|we ask whether|it would be interesting to (know|determine|decide)|remains open',re.I)
 S={}
 for i in sorted(os.listdir(T)):

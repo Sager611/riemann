@@ -52,4 +52,4 @@ VF r=0.3121 s=0.008 ell=0.2600: hits 0/150 psi=0.0000 maxang=0.0
 VF r=0.3121 s=0.008 ell=0.2750: hits 0/150 psi=0.0000 maxang=0.0
 VF r=0.3121 s=0.008 ell=0.2900: hits 0/150 psi=0.0000 maxang=0.0
 VF r=0.3121 s=0.008 ell=0.3100: hits 0/150 psi=0.0000 maxang=0.0
-memcap: peak 68 MB, rc 0, 1354 s
+

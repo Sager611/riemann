@@ -1,4 +1,4 @@
-# explore31 derivations (learning curves -> N5)
+# analysis derivations (learning curves -> N5)
 
 Notation: rho_theta(x) = {theta/x}, chi = chi_(0,1], d_Theta^2 = dist(chi, span{rho_theta : theta in Theta})^2 in L^2(0,inf);
 Baez-Duarte d_N = d_Theta for Theta = {1/k : k <= N}; L = log N; C = 2 + gamma - log 4 pi; G = Vasyunin Gram of rho_{1/k};
@@ -26,7 +26,7 @@ t_k = (log(k/q) + 1 - gamma)/k (theta = q/k <= 1). So d_{q,N}^2 = 1 - q t^T G[q.
 D_{qq',N}, the union over q is dense in [1/N, 1] and theta -> rho_theta is L^2-continuous, hence d_{q,N} decreases to delta(log N)
 along divisibility chains. Numerically d_{q,N}^2 - delta^2 ~ a/q; extrapolation by a + b/q (+ c/q^2) fits.
 Mixed designs (natural plus head points) use the same index picture: dilation Q/k <-> index k, Gram Q G_{jk} with Vasyunin's
-formula evaluated on the fly for arbitrary (j, k) (explore13's general form <rho_{a/b}, rho_{c/d}> = a c G_{bc, ad} agrees).
+formula evaluated on the fly for arbitrary (j, k) (analysis's general form <rho_{a/b}, rho_{c/d}> = a c G_{bc, ad} agrees).
 DH: A(x) = Sum_{n<=x} a_n vanishes on (0,1), so <chi, A(theta/t)> = theta beta, beta = Int_1^inf A(y) y^-2 dy; Gram q G^f_{jk}.
 
 ## D4 nb2nd's head functional for real dilations

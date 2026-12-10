@@ -1,12 +1,14 @@
-# negctl.py (wsgsaudit): negative controls / falsification of the WeilSimple certificates (run from the /tmp copy, one process at a time).
+# negctl.py (wsgsaudit): negative controls / falsification of the WeilSimple certificates (run from the [local path] copy, one process at a time).
 # A sound certificate must FAIL whenever eps exceeds an upper bound of the eigenvalue it claims to bound from below:
 # truncated eigenvalues are upper bounds (min-max on E_N), lambda_k(N) >= lambda_k.
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, os, json, math
-sys.path.insert(0, '/tmp/wsgs_copy')
+sys.path.insert(0, (_paths_os.path.join(_paths_tmp(), 'wsgs_copy')))
 from flint import arb, acb_mat, ctx, fmpq
 from weil_matrix import WeilMat
 from run_windows import run_cert
-env = dict(os.environ, WZ_RSCAN='/tmp/ws_rscan', WZ_SCAN='/tmp/wsgs_scan', WS_M='1', OMP_NUM_THREADS='1')
+env = dict(os.environ, WZ_RSCAN=(_paths_os.path.join(_paths_tmp(), 'ws_rscan')), WZ_SCAN=(_paths_os.path.join(_paths_tmp(), 'wsgs_scan')), WS_M='1', OMP_NUM_THREADS='1')
 def eigs(cs, N, prec):
     ctx.prec = prec; W = WeilMat(fmpq(*[int(v) for v in cs.split('/')]) if '/' in cs else fmpq(int(cs))); out = {}
     for sec in ('even', 'odd'):

@@ -1,7 +1,7 @@
 # STLemP: Lemma P lifted to ring class groups; family mean squares of L(½, Sym^m f ⊗ θ_χ); new thresholds for Frobenius conditions in ideal classes
 
-Date 2026-10-22 (arXiv listings fetched 2026-10-21). Brief: `.scratch/orca/stlemp-brief.md`. Checks: [checks/](checks/) (§8; every script under a hard alarm, every process
-< 100 MB; the scratch directory `.scratch/stlemp/` with the arXiv listings was deleted). References: [C] = [Combos](../Combos/NOTE.md),
+Date 2026-10-22 (arXiv listings fetched 2026-10-21). Brief: `[local file]`. Checks: [checks/](checks/) (§8; every script under a hard alarm, every process
+< [measurement omitted]; the scratch directory `[local file]` with the arXiv listings was deleted). References: [C] = [Combos](../Combos/NOTE.md),
 [D2] = [Density2](../Density2/NOTE.md), [R] = [RCApps](../RCApps/NOTE.md), [R2] = [RCApps2](../RCApps2/NOTE.md), [R3] = [RCApps3](../RCApps3/NOTE.md),
 [R4] = [RCApps4](../RCApps4/NOTE.md), [R5] = [RCApps5](../RCApps5/NOTE.md) (Lemma P, Corollary P, Theorem 1), [RS] = [RSFam](../RSFam/NOTE.md),
 [CS] = [ChebST](../ChebST/NOTE.md) (with [FIX](../ChebST/FIX.md)); HT, PT, BTZ and inputs (J1)–(J6) as in [RS] §0 and [CS] header;
@@ -11,7 +11,7 @@ N_m(σ;t,χ), N_D^{c,m}(σ,T), e(σ) := (1−σ)/(3−2σ)); notation of [R3] §
 Q′_Δ, 𝒬′). Paper proofs, not refereed, no Lean. Unconditional, no 2026 half-planes; the preprint PT is used only where marked (the
 degree-3 threshold), as in [CS].
 
-**Repair (2026-10-22, after review; brief `.scratch/orca/stlempfix-brief.md`).** Lemma W(ii) took N := 2^{⌈log₂(P/s₀)⌉}, which is ≤ ½
+**Repair (2026-10-22, after review; brief `[local file]`).** Lemma W(ii) took N := 2^{⌈log₂(P/s₀)⌉}, which is ≤ ½
 for s₀ ≥ 2P, where (B1) fails, so the AFE blocks of Theorem MS with 2P ≤ s₀ < 4P (the single terms n = s₀, k = 1) were not covered.
 Now N := max{1, 2^{⌈log₂(P/s₀)⌉}} and class 𝔅 requires N = 2^j with j ≥ 0; those blocks are in 𝔅 with N = 1 (§3, §4; `checks/wcheck.py`).
 §7: the GRH comparison is x^{1/2}log² against x/h (an extra h removed). No bound, exponent or threshold changes.
@@ -395,7 +395,7 @@ gives 1 (m = 1), 2.039 (m = 2; grid of V), 3 (m = 3), 11/3 (m = 4, 5, 8) and rep
   exactly for s₀ ≥ 2P (32766 blocks, all with support {1}); only κ = 1 is admissible below 4; and, for m = 1, 2 and δ ≤ 1/1000, the
   Theorem MS exponents after the repair (N ≤ 8P₀ ≤ X′^{1−4δ}, s₀ ≤ X′, |t′| ≤ X′^δ, the single-term blocks at X′^{3/2+21δ}, the S₂ loss
   16δ², X′^{3/2+21δ} ≤ 16X^{3(m+1)/4+50δ}). Rerun the same day: `thresholds.py` (51 OK, 0 FAIL), `thr2.py`, `thr4.py`, `liftcheck.py`,
-  outputs identical to the stored ones; max RSS ≤ 70 MB.
+  outputs identical to the stored ones; max RSS ≤ [measurement omitted].
 - `famqE.c` (from [R5] `checks/famq.c`) → `famqE.out`: the family sums by brute force over all orders, X = 20000, for f = f_E, E = 37a
   (a_p by point counting, checked against a_5…a_43): mode 3: b = λ_E(n)n^{−½}φ₂(n/N) (unmollified, as in the AFE); mode 4: λ_{Sym²}(n)n^{−½}φ₂;
   mode 5: a_V(n)λ_E(n)n^{−5/6}φ₂ (V = √X/2); mode 6: a_V(n)λ_{Sym²}(n)n^{−5/6}φ₂ (V = X^{1/4}); mode 2: n^{−5/6}φ₂ (pole present).
@@ -410,7 +410,7 @@ gives 1 (m = 1), 2.039 (m = 2; grid of V), 3 (m = 3), 11/3 (m = 4, 5, 8) and rep
 | 80000 | 0.569 / 0.160 | 0.603 / 0.163 | 0.585 / 0.158 | 0.603 / 0.161 | 578.8 / 119.8 |
 
   The twisted sequences (no mollifier needed) stay at the family size from N = X/8 to N = 4X (support up to 16X), as (B2) predicts
-  for N ≤ X and better than Corollary L ((N/X)^{3/2}) beyond; the pole-carrying sequence grows like N. Runtime ≤ 2 min per entry, ≤ 3 MB.
+  for N ≤ X and better than Corollary L ((N/X)^{3/2}) beyond; the pole-carrying sequence grows like N. Runtime ≤ 2 min per entry, ≤ [measurement omitted].
 
 ## 9. Novelty (2026-10-21)
 - arXiv monthly listings math.NT 2026-09 (812 entries) and 2026-10 (625 entries): all titles scanned for Sato–Tate, Hecke eigenvalue,

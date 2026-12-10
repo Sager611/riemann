@@ -1,4 +1,4 @@
-"""Vertex lists of the weight-box polytopes P (see pbox.py), written as JSON for AWS runs (agent p7cert).
+"""Vertex lists of the weight-box polytopes P (see pbox.py), written as JSON for remote runs (agent p7cert).
 Usage: pbox_verts.py R0 R1 OUT.json  (boxes V, VF, F, FR, R as in STATUS)"""
 import sys, json, numpy as np, cdd
 R0, R1, OUT = float(sys.argv[1]), float(sys.argv[2]), sys.argv[3]

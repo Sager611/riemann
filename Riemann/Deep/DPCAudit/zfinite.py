@@ -1,13 +1,13 @@
 
-# Finite-T test of DPC Prop 1 (TeX 262-388) with actual zeta zeros (chunked; self-aborts above 280 MB RSS):
+# Finite-T test of DPC Prop 1 (TeX 262-388) with actual zeta zeros (chunked; self-aborts above  RSS):
 # E_T[V^j] (numerical, Riemann-Siegel Z on a grid) vs  sum_r C(j,r) gamma_{j-r} <(K/pi)^r c,c>/<c,c>,
 # gamma_m = Gaussian average of G^m (exact gamma-factor difference). Off-diagonal terms are e^{-12}-small for N=20.
 import numpy as np, mpmath as mp, math, sys, time, resource
 from scipy.special import loggamma
 t0=time.time()
-def rss_mb(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20   # macOS: bytes
+def rss_mb(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20   # : bytes
 def guard():
-    if rss_mb()>280: sys.exit("ABORT: RSS %.0f MB > 280 MB"%rss_mb())
+    if rss_mb()>280: sys.exit('ABORT: RSS %.0f MB >'%rss_mb())
 T=float(sys.argv[1]) if len(sys.argv)>1 else 2000.0
 phi=float(sys.argv[2]) if len(sys.argv)>2 else 0.6
 NPOL=int(sys.argv[3]) if len(sys.argv)>3 else 20

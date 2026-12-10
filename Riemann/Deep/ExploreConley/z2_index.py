@@ -1,4 +1,4 @@
-# z2_index.py — explore66: Conley data of the Lehmer pair across its collision t_c (zeta's own heat flow).
+# z2_index.py — analysis: Conley data of the Lehmer pair across its collision t_c (zeta's own heat flow).
 # Block D = {|w| <= r0} around c (midpoint of zeros 6709, 6710), t in [-2e-3, 0].
 # (i) 2D gradient-descent flow of |H_t|^2 (= Newton flow up to time change): exit set E_t = {w in dD : d_r |H_t|^2 < 0};
 #     E_t empty  =>  D is an attracting isolating block, Conley index = pointed S^0 (D/empty = D u {*}).
@@ -6,9 +6,10 @@
 # (iii) 1D flow xdot = H_t(x) on [-r0, r0]: index from the signs of H_t(+-r0).
 # Certification (40-digit floating, Taylor tail < 1e-28 relative): no zero of H_t, H_t' on dD for ANY t in [-2e-3, 0]
 #   via min_dD |H_{t_i}| > (Delta/2) * B2 + sampling slack, B2 >= max |d_t H| = max |H''| over the whole slab (majorant series).
+from pathlib import Path as _paths_Path
 import mpmath as mp, json, time
 mp.mp.dps = 40
-LOG = '/Users/adriansager/playground/riemann/Riemann/Deep/ExploreConley/logs/'
+LOG = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreConley/logs/')
 d = json.load(open(LOG + 'taylor_lehmer.json')); a = [mp.mpf(x) for x in d['a']]; K = len(a)
 tc = mp.mpf(json.load(open(LOG + 'lehmer_tc.json'))['tc'])
 fact = [mp.factorial(n) for n in range(K+1)]

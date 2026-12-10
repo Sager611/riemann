@@ -1,12 +1,12 @@
 IDEA: certify Weil windows dually by a Krein positive-definite extension whose atoms sit at logarithms of S-units (S = primes < c), with the high-frequency envelope proved on the S-unit torus (group-ring SOS or branch-and-bound on 𝕋^{π(c)}); at c = 10 and 16 the node scan of a lattice (Chekmachev-type) certificate drops 75× and 244× below Chekmachev's own scans, with no more bad nodes than his matrix order (33 vs 33, 83 vs 133) and no precision gain (node N1).
 
-# explore8: computer-assisted positivity certificates in group algebras (property (T) by sums of squares) -> RH tree
+# analysis: computer-assisted positivity certificates in group algebras (property (T) by sums of squares) -> RH tree
 
-Orca exploration, 2026-11-05, 17:50–20:50 UTC. Remote field; bridge checked against N1 (Weil positivity on windows) and N5.
+analysis exploration, 2026-11-05, 17:50–20:50 UTC. Remote field; bridge checked against N1 (Weil positivity on windows) and N5.
 Notation: window f ∈ L²(−L/2, L/2), L = ln c (half-width a = L/2); Q_c the Weil form (= PROOF.md sec. 0, = Chekmachev's Q_c);
 w_n = Λ(n)/√n, σ_c = Σ_{n<c} w_n; λ_min(c) = inf Q_c(f)/‖f‖² ≈ Θ_c = (2πΦ(a)/(2πc − 9/2))⁴ ≈ e^{−4πc} up to powers of c (Chekmachev's scale).
 
-## 1. Survey (arXiv API and abs pages; queries in .scratch/explore8/arxq.py)
+## 1. Survey (arXiv API and abs pages; queries in [local file])
 - Ozawa 1312.5431: Γ has (T) ⟺ Δ² − κΔ = Σ ξᵢ*ξᵢ in ℝ[Γ] (finite certificate). The engine is an order-unit lemma: Δ dominates every
   self-adjoint element of the augmentation ideal supported in a ball (Netzer–Thom 1110.5619: the SOS cone of the augmentation ideal has an
   interior point ⟺ H¹ = 0; Mizerka–Nowak 2301.07590: families of order units in powers of the augmentation ideal).
@@ -111,7 +111,7 @@ and a finite matrix) and sporadic high-frequency negative ω_k wherever all cos(
   positive trigonometric polynomials are SOS) or branch-and-bound on 𝕋^{π(c)}, which is cheap for π(c) = 4 but not for π(c) = 15
   (c = 47): couple the small primes, treat the large ones prime by prime. Tested: box-limited SOS on ℤ⁴ (torus_sos2.py, Gram support
   81 elements) gives 6.35 with S-unit atoms against 11.46 with prime powers only and 13.17 with none (degree too low to reach
-  2σ = 7.08 even without atoms; larger Gram supports needed > 1 GB and were stopped).
+  2σ = 7.08 even without atoms; larger Gram supports needed >  and were stopped).
 - Verdict: a different certificate design for N1 (dual, Krein): with prime-power atoms it saves only in the cheap part (scan); with
   S-unit atoms it also cuts the negative weights by a third against the zero-slack lattice (50 → 33, 125 → 83; Chekmachev's matrix
   orders 33, 133), the expensive high-precision part, with the potential to remove the sporadic ones altogether at c ≥ 47. Precision is unchanged (T1). Next steps: (i) certify the torus envelope in interval
@@ -165,7 +165,7 @@ x → −x (already used: two parity blocks); the Wedderburn decomposition on th
 N5 (Nyman–Beurling): no transfer found (its Gram matrix is a minimization, not a positivity certificate; d_N → 0 has no SOS form).
 
 ## 5. Suggested NOGO line
-- explore8 (Orca, exploration → N1): property-(T) SOS methods: Ozawa rounding needs a macroscopic gap, Weil's is ≈ e^{−4πc}, so every
+- analysis: property-(T) SOS methods: Ozawa rounding needs a macroscopic gap, Weil's is ≈ e^{−4πc}, so every
   window certificate needs ≳ log₂(1/λ_min) ≈ 17c bits; semilocal forms Q_S die just after the next prime enters (0.410, 0.572, 0.812,
   0.977); KKN induction fails (the gap shrinks with the window); prime-power-only Krein extensions shorten lattice scans but not their
   bad nodes (S-unit extensions alive, see report) [ExploreGroupSOS](Riemann/Deep/ExploreGroupSOS/REPORT.md)
@@ -175,9 +175,9 @@ Riemann/Deep/ExploreGroupSOS/: REPORT.md; results.log (all printed numbers); scr
 lp_ext.py (T2a), env.py (T2b), scan_wrap.py and scan_ext.py (T2c), torus_lp.py, bb.py, rescan.py and torus_sos2.py (T2d), prec_test.py (T1), semi.py and semi_thr.py
 (T3), lam_small.py. Run: uv run --no-project --with mpmath --with numpy --with scipy --with python-flint python3 <script> (torus_sos2:
 --with cvxpy --with clarabel); semi.py, prec_test.py and lam_small.py import ../ChekAudit/evidence/galerkin_fast.py.
-torus_lp.py writes tlp_*.npz (E found) into .scratch/explore8/ for bb.py and rescan.py. State: .scratch/explore8/STATE.md.
-Resource note: one process at a time, single-threaded; three dense LP/SDP runs exceeded the 1 GB memory rule (1.6–2.0 GB, ≤ 15 min
-each: torus_sos2 box (2,2,1,1), torus_lp box (4,3,2,2) at c = 10 and the c = 16 S-unit run); all others ≤ 0.9 GB. Side check: Chekmachev's Thm 1.1(b) (ε_c ≥ 0.97 Θ_c) is stated for c ≥ 3 only; our Galerkin bound
+torus_lp.py writes tlp_*.npz (E found) into [local file] for bb.py and rescan.py. State: [local file]
+Resource note: one process at a time, single-threaded; three dense LP/SDP runs exceeded the  memory rule (1.6–, ≤ 15 min
+each: torus_sos2 box (2,2,1,1), torus_lp box (4,3,2,2) at c = 10 and the c = 16 S-unit run); all others ≤ [measurement omitted]. Side check: Chekmachev's Thm 1.1(b) (ε_c ≥ 0.97 Θ_c) is stated for c ≥ 3 only; our Galerkin bound
 λ_min(2) ≤ 1.3296e-3 < 0.97 Θ₂ is therefore no conflict.
 
 RH relevance: N1 (certificate engineering only; no RH mechanism)

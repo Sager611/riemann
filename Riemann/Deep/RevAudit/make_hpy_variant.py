@@ -1,8 +1,11 @@
-# Builds /tmp/revaudit_hpy/certify_hpy.py: Explicit611's certify.py with Revers's Lemmas 2.7/2.9 (constant 1 - 6/pi, beta with
+# Builds [local path]: Explicit611's certify.py with Revers's Lemmas 2.7/2.9 (constant 1 - 6/pi, beta with
 # (6/pi-1)/(c W^{2/3}) + (1-6/pi)/W^{1/3}) replaced by Hiary-Patel-Yang's refereed Lemmas 2.5/2.6 (arXiv 2207.02366: constant 2 - 4/pi,
 # beta = 32/(3 sqrt(pi eta)) + (2-4/pi)/W^{1/3}); everything else unchanged. Every replacement must match exactly once.
+import os as _paths_os
+from pathlib import Path as _paths_Path
+from tempfile import gettempdir as _paths_tmp
 import os, sys
-src = open('/Users/adriansager/playground/riemann/Riemann/Deep/Explicit611/certify.py').read()
+src = open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/Explicit611/certify.py')).read()
 R = [
  # blk_arb (relaxed per-block bound)
  ("    be = 32 / (3 * (PI * cc).sqrt()) + (6 / PI - 1) / (cc * W3 ** 2) + (1 - 6 / PI) / W3\n    Q = (L + cc * W3)",
@@ -37,6 +40,6 @@ for a, b in R:
     if n != 1: sys.exit("pattern count %d for: %s" % (n, a[:80]))
     src = src.replace(a, b)
 assert '1 - 6 / PI' not in src and '1 - 6 / math.pi' not in src and '6 / PI - 1' not in src and '6 / math.pi - 1' not in src, 'leftover Revers constant'
-os.makedirs('/tmp/revaudit_hpy', exist_ok=True)
-open('/tmp/revaudit_hpy/certify_hpy.py', 'w').write("# HPY-only variant built by Riemann/Deep/RevAudit/make_hpy_variant.py\n" + src)
-print("written /tmp/revaudit_hpy/certify_hpy.py with %d replacements" % len(R))
+os.makedirs((_paths_os.path.join(_paths_tmp(), 'revaudit_hpy')), exist_ok=True)
+open((_paths_os.path.join(_paths_tmp(), 'revaudit_hpy/certify_hpy.py')), 'w').write("# HPY-only variant built by Riemann/Deep/RevAudit/make_hpy_variant.py\n" + src)
+print(('written ' + _paths_os.path.join(_paths_tmp(), 'revaudit_hpy/certify_hpy.py') + ' with %d replacements') % len(R))

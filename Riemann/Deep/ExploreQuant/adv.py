@@ -1,4 +1,4 @@
-# explore29 adversarial tests: does a quantizer criterion see a zero pair off the line?
+# analysis adversarial tests: does a quantizer criterion see a zero pair off the line?
 # (A) zeta with one pair of consecutive zeros replaced by an off-line pair (t = g0 +- i delta), (B) Davenport-Heilbronn.
 # Criteria: merged on-line gap (Lloyd-Max/Zador see only gaps), log-concavity (Fleischer's hypothesis = Laguerre),
 # Lloyd-Max 2-point uniqueness of |Xi|^alpha on the merged interval and on its sub-intervals, reverse water-filling R(D).

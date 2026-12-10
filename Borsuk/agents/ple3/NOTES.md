@@ -1,4 +1,4 @@
-# ple3 — PLE on the Open3 row (0.3042 < r <= 1/3): results (agent ple3, 2026-12-04)
+# a research track — PLE on the a research track row (0.3042 < r <= 1/3): results (agent a research track, 2026-12-04)
 
 **Verdict: no uniform proof and no exact falsifier of PLE(1/4, 0.999) on the row.**  What is established: the patch-neighbourhood lemma
 off the crux (triangle-freeness), an exterior-free reduction of PLE to the conflicted patch points (V2_Q), and two exact barriers that

@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Step (iii') of explore40's Theorem 1: the hard-core pair-sum inequality (DERIVATION §4)
+# Step (iii') of analysis's Theorem 1: the hard-core pair-sum inequality (DERIVATION §4)
 
 Points x 0, ..., x (n-1) with all gaps x (i+1) - x i ≥ λ ≥ 0, an even kernel F with F ≤ 0 on
 [U, ∞), U ≤ 3λ, and (H) F x + F (x + y) + A x - A y + β (1 - x) ≤ c for x, y ≥ λ. Then

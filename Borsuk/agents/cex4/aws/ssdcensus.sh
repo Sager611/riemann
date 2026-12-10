@@ -1,1 +1,0 @@
-nohup bash Borsuk/agents/cex4/ssd_census.sh > Borsuk/agents/cex4/aws/ssd_census.log 2>&1 &

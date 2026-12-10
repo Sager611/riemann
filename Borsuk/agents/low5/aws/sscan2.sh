@@ -1,1 +1,0 @@
-cd Borsuk/agents/low5 && bash run_jobs.sh jobs_sscan.txt aws/sscan2.log 3 starscan.py

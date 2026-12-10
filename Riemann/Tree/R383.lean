@@ -14,7 +14,7 @@
   computation tests only finite cases: not settleable.
 * Wild: Cesaro means A_N = (1/N) sum_{n<=N} lambda_n: an off-line zero gives finitely many terms z^n with |z| = r > 1 and
   arg z not 0 (no real zeros), so A_N, like lambda_n, is negative infinitely often; RH iff A_N > 0 for all N, and the geometric
-  sum damps the worst term by about gamma/N, a range gain of about 2 ln T/(2B - 1) = 76.9 in the coefficient of T^2 (scout
+  sum damps the worst term by about gamma/N, a range gain of about 2 ln T/(2B - 1) = 76.9 in the coefficient of T^2 (review
   estimate); not in 1304.7895 (coefficientwise criteria only); but every such range is a corollary of RH to T plus the
   half-plane, so a self-made criterion with a larger range is no progress: DEAD.
 * Exploration: Hele-Shaw flow and quadrature domains (Richardson moments are domain moments with no positivity; identifying

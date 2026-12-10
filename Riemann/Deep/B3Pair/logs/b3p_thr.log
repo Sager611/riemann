@@ -5,9 +5,9 @@ A^2(Bourgain + 1e-6): theta1 in [0.493908745, 0.493908745], nu1(theta1) = 0.1230
 A(TTY 89/1282,997/1282) = (89/2742,1184/1371): theta1 in [0.493899866, 0.493899866], nu1(theta1) = 0.123121, kappa = [0.08619802036 +/- 3.88e-12]
 A(TTY 89/1282 + 1e-6, 997/1282 + 1e-6): theta1 in [0.493899893, 0.493899893], nu1(theta1) = 0.123121, kappa = [0.08619797800 +/- 4.63e-12]
 A(TTY 652397/9713986,7599781/9713986): theta1 in [0.493901114, 0.493901114], nu1(theta1) = 0.123118, kappa = [0.08619605728 +/- 4.60e-12]
-memcap: peak 18 MB rc=0
+
        42.64 real        26.56 user        21.91 sys
-            34766848  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -23,4 +23,4 @@ memcap: peak 18 MB rc=0
                72525  involuntary context switches
            102013534  instructions retired
            105220847  cycles elapsed
-             2244944  peak memory footprint
+

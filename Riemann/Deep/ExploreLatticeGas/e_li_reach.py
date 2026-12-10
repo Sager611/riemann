@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""e_li_reach.py -- explore15, transfer C (N3, N6): Barvinok interpolation = Taylor-coefficient criteria; reach.
+"""e_li_reach.py -- analysis, transfer C (N3, N6): Barvinok interpolation = Taylor-coefficient criteria; reach.
 
 Li: lambda_n = sum_rho [1 - (1 - 1/rho)^n] are the Taylor coefficients of d/dz log xi(1/(1-z)) (Barvinok's
 interpolation object for the disc |z| < 1 = {Re s > 1/2}).  An off-line zero rho = 1/2 - delta + i T maps to

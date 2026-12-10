@@ -1,4 +1,4 @@
-# explore42 s14: zeta-free floor F(lam) = dist^2(chi_1, W_lam), W_lam = {f in L^2(0,1): V f = 0 on (0,lam)} (contains C_lam).
+# analysis s14: zeta-free floor F(lam) = dist^2(chi_1, W_lam), W_lam = {f in L^2(0,1): V f = 0 on (0,lam)} (contains C_lam).
 # Reduction (DERIVATION.md): F = <q, (I - T)^{-1} q>_{L^2(0,lam)},  q = C J chi_1,  q(v) = -2[(1 + log a) Ci(a) + J(a)], a = 2 pi v,
 # J(a) = int_a^inf cos(u) log(u)/u du;  T(v,v') = sin(2pi(v-v'))/(pi(v-v')) + sin(2pi(v+v'))/(pi(v+v')) (even prolate concentration, band (0,1)).
 # eps = ||q||^2 = ||(1-Q_lam) V chi_1||^2 (check against s11).

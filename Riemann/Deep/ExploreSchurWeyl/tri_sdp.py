@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""3-point SDP relaxation (explore50): tri_sym.py's LP plus the pivot positivity
+"""3-point SDP relaxation (analysis): tri_sym.py's LP plus the pivot positivity
   E sum_j (c + sum_k u(x_j - x_k))^2 >= 0 for all c, u  <=>  [[N, nu2^T], [nu2, nu3]] PSD  (nu3 as an M x M matrix).
 Solved with cvxpy/Clarabel.  usage: tri_sdp.py N M [tri|pair] [CLARABEL|SCS]"""
 import sys, numpy as np, cvxpy as cp

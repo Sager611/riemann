@@ -1,9 +1,10 @@
 """Step 7 (dbn5): Planat's UNCHANGED producer and auditor on sources whose floors are raised to our new
 certified paired-probe floors (max of Planat's refined floor and ours, per provider, cell and shift).
-Inputs : .scratch/dbn4v/evidence/SOURCE_*.json (dbn4 evidence sources: Planat refined + 786 kernels; sha checked)
+Inputs : [local file] (dbn4 evidence sources: Planat refined + 786 kernels; sha checked)
          EVIDENCE2/floors_dbn5.json (our certified floors, one per (cell, height, shift); see run5.py / check5.py)
 Outputs: EVIDENCE2/07_planat_run_dbn5.txt, EVIDENCE2/classical_dbn5.json.gz, EVIDENCE2/classical_dbn5_AUDIT.json
-Scratch: .scratch/dbn5/src (rebuilt sources), .scratch/dbn5/hist"""
+Scratch: [local file] (rebuilt sources), [local file]"""
+import os as _paths_os
 import gzip
 import hashlib
 import json
@@ -17,9 +18,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 E2 = HERE.parent
 REPO = E2.parents[3]
-PLANAT = REPO / '.scratch/dbn4v/arxiv/anc/certificate'
-EV4 = REPO / '.scratch/dbn4v/evidence'
-WORK = REPO / '.scratch/dbn5'
+PLANAT = REPO / (_paths_os.environ.get('RIEMANN_PATH_B0B212D2B7', 'input-b0b212d2b7'))
+EV4 = REPO / (_paths_os.environ.get('RIEMANN_PATH_11526F3721', 'input-11526f3721'))
+WORK = REPO / (_paths_os.environ.get('RIEMANN_PATH_070C691E18', 'input-070c691e18'))
 SRC = WORK / 'src'
 HIST = WORK / 'hist'
 NAMES = ['SOURCE_OLD_ENHANCED.json', 'SOURCE_RETUNED.json']

@@ -1,12 +1,13 @@
 # Fraction of uniformly random rotations of the regular simplex fan (apex at the circumcentre 0) that FAIL on a sampled
 # set X (some cone contains a pair at distance >= 1 - tol).  Bodies: W1 (4D Reuleaux triangle of revolution), greedy
 # crux completions of Omega_3, H(u) completions.
+import os as _paths_os
 import numpy as np, sys, json, ctypes, runpy
-sys.argv = ['x', 'Borsuk/.scratch/ext3_spec.json', '0', '10', '1']
+sys.argv = ['x', (_paths_os.environ.get('RIEMANN_PATH_D5BE265329', 'input-d5be265329.json')), '0', '10', '1']
 g = runpy.run_path('Borsuk/code/p16_cruxX.py'); d2 = g['d2']
 from scipy.spatial.transform import Rotation
 rng = np.random.default_rng(11)
-lib_c = ctypes.CDLL('Borsuk/.scratch/libwt.dylib'); lib_c.worst.restype = ctypes.c_long
+lib_c = ctypes.CDLL((_paths_os.environ.get('RIEMANN_PATH_D7B91EE370', 'input-d7b91ee370.dylib'))); lib_c.worst.restype = ctypes.c_long
 P_ = lambda a: a.ctypes.data_as(ctypes.c_void_p)
 sys.path.insert(0, 'Borsuk/code')
 from p6_cones import SIMP
@@ -40,7 +41,7 @@ print(json.dumps({'body': 'W1', 'fail_fraction': fail_fraction(W1)}), flush=True
 # greedy crux completions
 from p6_pd import body, interior
 from p6_survey import boundary
-rho, P, cuts = body(json.loads(open('Borsuk/.scratch/ext3_spec.json').read()))
+rho, P, cuts = body(json.loads(open((_paths_os.environ.get('RIEMANN_PATH_D5BE265329', 'input-d5be265329.json'))).read()))
 for s in range(6):
     C = np.concatenate([boundary(rho, P, cuts, 5000, rng), interior(rho, P, cuts, 1250, rng)]); key = np.linalg.norm(C, axis=1) + 0.3 * rng.random(len(C)); C = C[np.argsort(-key)]
     X = list(P); Xa = np.array(X)

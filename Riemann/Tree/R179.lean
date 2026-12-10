@@ -8,7 +8,7 @@
 * Under-specified: 2610.10108 (claimed counterexample to the multiple unicast conjecture of network coding): the routing
   side checks (182-vertex PG(2, 9) incidence network, 735 edges, all 157 session distances 5, so flow ≤ 147/157 < 1),
   but the encoding of F₉ and the point and line ordering are not fixed, and under a natural choice the stated property
-  d⁻ = d⁺ = 5 fails. Orca audit next.
+  d⁻ = d⁺ = 5 fails. analysis audit next.
 * Not checkable in 50 s: 2610.31637 (Simon's L² conjecture; infinite-scale construction), 2610.15199 (Rényi area law;
   the entropy algebra checks).
 * Agrees on small cases: 2610.01240 (Lehmer's permutation conjecture; 58 signatures, n ≤ 8). Timed out: Pólya annuli

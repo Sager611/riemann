@@ -4,11 +4,12 @@
 #        replaced by the certified (A', B') (only if A' <= first_hi and B' <= last_hi); asserts that nothing else changed; writes make_flow_rec.py
 #        (= HP141 make_flow_b2.py with the SOURCE path/hash swapped).
 #  mkrec.py verifier                   : writes verify_arcs_rec.py (= HP141 verify_arcs_141.py with the source/flow paths and hashes and the pinned
-#        terminal constants taken from the new flow summary; no mathematical check changed) into .scratch/dbnrec/verify/.
+#        terminal constants taken from the new flow summary; no mathematical check changed) into [local file]
+import os as _paths_os
 import sys, json, hashlib, copy
 from pathlib import Path
 from flint import fmpq
-WS = Path('.scratch/dbnrec/ws'); C = Path('Riemann/Deep/DBNRec/code')
+WS = Path((_paths_os.environ.get('RIEMANN_PATH_89E83DB0CC', 'input-89e83db0cc'))); C = Path('Riemann/Deep/DBNRec/code')
 OLD = 'lambda_round15/flow_main_v2/MAIN_CLOCK_SOURCE.json'; NEW = 'dbnrec/MAIN_CLOCK_SOURCE_REC.json'; FLOW = 'dbnrec/FLOW_REC.json.gz'
 def Q(v): return fmpq(*map(int, v.split('/'))) if '/' in v else fmpq(int(v))
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -55,6 +56,6 @@ else:
     t = swap(t, "Q(33041217100869987898812442879269,30948500982134506872478105600000000)", "Q(%d,%d)" % (int(mc.p), int(mc.q)))   # producer's min cap - q
     t = swap(t, "require([r['arcs']for r in rowstats]==[5120]*20+[2560]*46+[2],'all actual timecells completelyowned')",
              "require([r['arcs']for r in rowstats][:last_row]==[int(((rows[k]['end']-rows[k]['start'])/step).floor())for k in range(last_row)]and 0<rowstats[last_row]['arcs']<=int(((rows[last_row]['end']-rows[last_row]['start'])/step).floor())and all(r['arcs']==0 for r in rowstats[last_row+1:]),'all actual timecells completelyowned')  # dbnrec: same check for any stopping row")
-    vd = Path('.scratch/dbnrec/verify'); vd.mkdir(exist_ok=True); (vd/'verify_arcs_rec.py').write_text(t)
+    vd = Path((_paths_os.environ.get('RIEMANN_PATH_6001926343', 'input-6001926343'))); vd.mkdir(exist_ok=True); (vd/'verify_arcs_rec.py').write_text(t)
     (C/'verify_arcs_rec.py').write_text(t)
     print(json.dumps(dict(flow_sha256=hflow, source_sha256=hsrc, steps=summ['steps'], endpoint=str(e), headline=str(hd))))

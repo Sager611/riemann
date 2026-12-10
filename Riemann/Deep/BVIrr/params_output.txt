@@ -37,7 +37,7 @@ A =  96 : exponent 2 - A/32 = -1.00000  (RH: 2 - A/2 = -46.00)  l > A/eps
 == Varju-Xu Cor 1.3 range f(d) >= 2^{a pi(d)}: a = 1/(1-T) for a half-plane Re s > T for Dirichlet L-functions
 RH (VX's range, a = 2)                           T = 0.50000000000000000  a = 2.000000
 Cureton-Thorner 31/32 (via quadratic fields)     T = 0.96875000000000000  a = 32.000000
-7/8 (OpenAI zeta; Hu Hecke, unrefereed)          T = 0.87500000000000000  a = 8.000000
+7/8 (external zeta; Hu Hecke, unrefereed)          T = 0.87500000000000000  a = 8.000000
 Bebel Lean T* = B_2 + 2.2e-254                   T = 0.87338196661320755  a = 7.897769
 
 == BGS 2502.17218 exponential step: x = e^{c'n}; need eps < c' delta / 2 (delta = strip width)

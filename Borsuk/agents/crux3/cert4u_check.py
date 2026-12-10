@@ -3,10 +3,12 @@
 |q|^2 = R2 (from the cert, else from its 'conf' body:...:p/q, else 1/3; checked in [3/10, 369/1000)) with positive weights (Cramer's rule on the 4x4 system in the three varying coordinates + sum), the remaining coordinate of
 every contact equal to 0 (so 0 lies in their affine hull), every other point strictly inside the ball, all distances <= 1, far edges
 recomputed, new CNF (var = a + n*c + 1, no symmetry breaking), kissat + drat-trim.  Usage: cert4u_check.py CERT.json OUTPREFIX"""
+import os as _paths_os
+from shutil import which as _paths_which
 import json, sys, subprocess, itertools
 from fractions import Fraction as Fr
 J = json.load(open(sys.argv[1])); OUT = sys.argv[2]
-KIS = 'Borsuk/.scratch/tools/kissat/build/kissat'; DT = 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')); DT = (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 P = [[Fr(c) for c in x] for x in J['points']]; Q = [[Fr(c) for c in q] for q in J['contacts']]; n = len(P); T = Fr(J['T'])
 R2 = Fr(J['R2']) if 'R2' in J else (Fr(J['conf'].split(':')[-1]) if str(J.get('conf', '')).startswith('body:') else Fr(1, 3))
 assert Fr(3, 10) <= R2 < Fr(369, 1000), 'R2 outside the Open4 row'

@@ -1,6 +1,6 @@
 """gapjinf copy of ExploreShape/moments.py with CENTRED tau-moments: (tau1 + tau2 - CSH)^m instead of (tau1 + tau2)^m
 (mkn_shift), so that (S - v0)^k = ((X - v0 + CSH) + (T - CSH))^k has small terms (less cancellation at high k).
-Original docstring: explore53: higher spectral moments <S^k> of BM's main terms (midpoint mollifier, general r), k <= K.
+Original docstring: analysis: higher spectral moments <S^k> of BM's main terms (midpoint mollifier, general r), k <= K.
 Spectral picture: c_j(v) = <(v - S)^{2j}> is the mean of |F^{(j)}|^2 (u = tL units), F = e^{ivtL} zeta(s) zeta(s+i kappa pi/L) M(s+i kappa pi/2L).
 Reuses GapBar's gcore/gcore_r (read-only import); rho_parts extended to tau-moments (tau1+tau2)^m, m <= K.
 usage: moments.py r theta d kappa K  -> logs/mom_r{r}_d{d}_k{kappa}.json (raw moments s_k of the optimal amplifier, v, h1)"""

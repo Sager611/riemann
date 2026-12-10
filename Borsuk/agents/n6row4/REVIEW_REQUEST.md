@@ -57,8 +57,8 @@ Thus **T=√(79/80)** is a strict finite margin at Δ=0; at Δ≤1/160, **T=√(
 There is a surviving frame for this exact witness. Keep the Π sites proportional to `(1,1,1),(1,−1,−1),(−1,1,−1),(−1,−1,1)`; take the u_j at 0°,120°,240° in the plane of the first two columns of the rotation of quaternion `(8,11,−5,−37)`. `verify.py` checks over ℚ(√3) that in each B cone no circle pair is both present. For a centre u outside the cone, both endpoints in the cone would put their midpoint h u inside, impossible. Otherwise first form the bounded polygon in u⊥ given by `|n_l·v|≤n_l·u` for the three site-difference normals n_l. A pair in the cone would give a vector of length t/h in this polygon. The checker confirms independence of the normals and nonparallel strips in the tested plane, enumerates every feasible intersection of two strip sides (up to sign), and bounds each norm strictly below t/h. Convexity of norm gives the same bound on the polygon. Hence all closed cells have diameter <1 on this compact X. This is a certified survivor on one witness, not a universal rule. The floating proposal stopped at frame 225; no expansion. Replay from the repo root:
 
 ```sh
-env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1 \
-  bash .scratch/memcap.sh 290 20 uv run --no-project --with numpy python -O Borsuk/agents/n6row4/verify.py
+env      \
+  python -O Borsuk/agents/n6row4/verify.py
 ```
 
 Expected: exact margins OK; two of nine centre/cone combinations need strip checks (other seven have a negative centre margin). A deliberate `t/h → 1/100` mutation fails with `captured chord`.

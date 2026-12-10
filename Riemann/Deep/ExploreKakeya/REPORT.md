@@ -1,8 +1,8 @@
 NO IDEA: every Kakeya/multiscale transfer (sticky vs non-sticky large-value sets, multiscale additive energy, polynomial partitioning of the spikes) acts on Guth–Maynard's additive-energy and Heath-Brown inputs, and inside their cubic-trace chain these cannot move the density exponent 30/13: it is pinned at (σ, T) = (7/10, N^{6/5}). That point lies on Guth's complexity-barrier line σ = 1 − τ/4, the same line below which Bourgain–Kakeya fat-progression polynomials are genuine examples. Even perfect versions of both inputs only lower A(3/4) from 2.222 to 2.180, and the prime-modulus gap (7/3) has no intermediate scales to induct on.
 
-# Exploration explore4: Kakeya (Wang–Zahl) and multiscale harmonic analysis → RH tree (2026-11-05)
+# Exploration analysis: Kakeya (Wang–Zahl) and multiscale harmonic analysis → RH tree (2026-11-05)
 
-Field: Wang–Zahl's Kakeya in R³ (sticky case, convex Wolff axioms, induction on scales); Bourgain–Kakeya; Guth–Maynard (GM) large values; Heath-Brown's (HB) difference-set bound; Chen–Gupta–Li (CGL); Tao–Trudgian–Yang (TTY). Brief: .scratch/orca/explore4-brief.md. Notation: |b_n| ≤ 1, D(t) = Σ_{n∼N} b_n n^{it}, W ⊂ [0,T] 1-separated with |D| ≥ V = N^σ on W, T = N^τ, E(W) the additive energy of W, A(σ) the zero-density exponent.
+Field: Wang–Zahl's Kakeya in R³ (sticky case, convex Wolff axioms, induction on scales); Bourgain–Kakeya; Guth–Maynard (GM) large values; Heath-Brown's (HB) difference-set bound; Chen–Gupta–Li (CGL); Tao–Trudgian–Yang (TTY). Brief: [local file] Notation: |b_n| ≤ 1, D(t) = Σ_{n∼N} b_n n^{it}, W ⊂ [0,T] 1-separated with |D| ≥ V = N^σ on W, T = N^τ, E(W) the additive energy of W, A(σ) the zero-density exponent.
 
 ## Survey (one page)
 - **Kakeya.** Wang–Zahl 2210.09581 (with a sequel) prove the sticky case in R³ (Katz–Tao planiness and graininess, plus Furstenberg-set inputs). 2502.17655 proves the full case: δ-tubes that do not cluster in convex sets (Δ_max ≲ 1) have union volume ≳ |T|·|T|. The general case reduces to the sticky case by maximal-density factoring and induction on scales (Guth's outline 2508.05475). Follow-ups: sticky R⁴ under convex Wolff axioms (2609.22035), curved sticky Kakeya (2511.10918), and a non-sticky null Kakeya set (2506.18142).
@@ -83,8 +83,8 @@ CGL's 7/3 for general q (against 30/13 for T-smooth q) comes from the missing su
 - `t2_clusters.py`, `t2_out.txt`
 - `t3_bush.py`, `t3_out.txt`
 
-All runs were single-threaded under a perl alarm (longest 331 s). Scratch: `.scratch/explore4/STATE.md`, `survey_notes.md` (downloads deleted).
+All runs were single-threaded under a perl alarm (longest 331 s). Scratch: `[local file]`, `survey_notes.md` (downloads deleted).
 
-Suggested NOGO line: explore4 (Orca: Kakeya / Wang–Zahl / multiscale) NO IDEA. Energy and Heath-Brown inputs cannot move 30/13 (pinned at (7/10, 6/5) on Guth's barrier line σ = 1 − τ/4, where random-sign fat-progression polynomials first reach N^σ). Perfect inputs give A(3/4) ≥ 2.18. Prime q has no scales. [ExploreKakeya](Riemann/Deep/ExploreKakeya/REPORT.md)
+Suggested NOGO line: analysis NO IDEA. Energy and Heath-Brown inputs cannot move 30/13 (pinned at (7/10, 6/5) on Guth's barrier line σ = 1 − τ/4, where random-sign fat-progression polynomials first reach N^σ). Perfect inputs give A(3/4) ≥ 2.18. Prime q has no scales. [ExploreKakeya](Riemann/Deep/ExploreKakeya/REPORT.md)
 
 RH relevance: N7 (zero density, large values); secondarily N11 (q-aspect) and N9 (Conj 7.3 is Lindelöf on average over difference sets).

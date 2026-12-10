@@ -11,7 +11,7 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 # R3.1 deep dive — Weil positivity on a window
 
 Explicit-formula functional (Guinand–Weil), conventions checked numerically against zeta zeros
-(`.scratch/weil/check_ef.py`, `check_zeros.py`):
+(`[local file]`, `check_zeros.py`):
 
   Σ_γ h(γ) = h(i/2) + h(−i/2) + (1/2π)∫ h(r) Re ψ(1/4 + ir/2) dr − g(0) log π
              − Σ_n Λ(n) n^{-1/2} (g(log n) + g(−log n)),

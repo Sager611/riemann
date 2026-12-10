@@ -1,7 +1,7 @@
 NO REFUTATION: arXiv 2610.26686 checked line by line (Lemmas 3, 4, 6, 7, Thm 2, Prop 8, Thm 1; l. 321–683) and by exact computation for k = 4; no false step.
 
 # Sunflower conjecture (all k) audit: report (2026-10-22)
-Details: [NOTE.md](NOTE.md). Scripts: qc_check.py, tester_n2.py, dimcount.py, transfer_check.py (each < 90 s CPU, < 90 MB).
+Details: [NOTE.md](NOTE.md). Scripts: qc_check.py, tester_n2.py, dimcount.py, transfer_check.py (each < 90 s CPU, < [measurement omitted]).
 
 ## How it beats the k ≥ 4 barrier
 - The barrier (the naive count; Karingula–Lovett 2609.27044) is about testers on the Boolean cube. The paper never uses one. It bounds sunflower-free sets of vectors in [D]^n with D = 16k², then averages over random block systems (Prop 8).

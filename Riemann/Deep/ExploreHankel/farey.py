@@ -1,4 +1,4 @@
-# explore13 T2 test: Baez-Duarte (natural numbers, product order on Q+*, where Nehari/AAK fail) versus the
+# analysis T2 test: Baez-Duarte (natural numbers, product order on Q+*, where Nehari/AAK fail) versus the
 # half-space relaxation (all rational dilations theta = a/b in [1/N, 1], b <= B: the linearly ordered side where
 # Helson-Lowdenslager/AAK hold).  d_BD(N) >= D(log N) (continuous Beurling problem with memory log N) <= d_Farey(N,B).
 # Gram: <rho_alpha, rho_beta> = a c Vas(b c, a d) for alpha = a/b, beta = c/d (homogeneity), target theta(log(1/theta)+1-gamma).

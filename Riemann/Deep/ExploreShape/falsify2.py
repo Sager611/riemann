@@ -1,4 +1,4 @@
-"""explore53 falsification 2: F = H(x) sin(phi(x)), phi' = 1 + beta(1 + cos(x/R)) >= 1 (zero gaps pi/phi' <= pi),
+"""analysis falsification 2: F = H(x) sin(phi(x)), phi' = 1 + beta(1 + cos(x/R)) >= 1 (zero gaps pi/phi' <= pi),
 H any trig polynomial of period 2 pi R (|n| <= nmax).  min over H of sum_w p(w)|F^(w)|^2 / sum |F^|^2 (generalized eigenproblem);
 also a twist e^{i u x} is free in H.  Must be >= 0 for a valid form."""
 import sys, json

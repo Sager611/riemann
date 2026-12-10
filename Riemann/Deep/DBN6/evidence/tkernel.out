@@ -1,4 +1,4 @@
-$ python3 tkernel.py   (2 s, peak RSS 139 MB)
+$ python3 tkernel.py   (2 s,  )
 r=0.575 rho=0.40 mu=0.0:lam=1.9928 mu=0.1:lam=2.0768 mu=0.2:lam=2.0651 mu=0.3:lam=2.0144 mu=0.4:lam=1.9517 mu=0.5:lam=1.8815 mu=0.7:lam=1.7273 mu=1.0:lam=1.4770
 r=0.600 rho=0.40 mu=0.0:lam=1.9832 mu=0.1:lam=2.0510 mu=0.2:lam=2.0194 mu=0.3:lam=1.9667 mu=0.4:lam=1.9025 mu=0.5:lam=1.8309 mu=0.7:lam=1.6744 mu=1.0:lam=1.4210
 r=0.600 rho=0.45 mu=0.0:lam=1.8902 mu=0.1:lam=1.8280 mu=0.2:lam=1.7492 mu=0.3:lam=1.6615 mu=0.4:lam=1.5685 mu=0.5:lam=1.4722 mu=0.7:lam=1.2734 mu=1.0:lam=0.9666

@@ -4,6 +4,9 @@ a counterexample would contain a 6-critical compatible subset S (all pairs at sq
 a neighbour y in S, S lies in the lens of x0 and y.  Every vertex of S has >= 5 S-neighbours that are pairwise compatible (prune).
 If every pruned lens graph is 5-colourable (kissat SAT), the threshold is dead.  Kupavskii (s < 2r^2) and Lemma N (s = 2r^2)
 thresholds are skipped.  Usage: d1_local_sat2.py WORKER NWORKERS TL"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import sys, json, time, os, subprocess, tempfile
 import numpy as np
 sys.path.insert(0, 'Borsuk/code')
@@ -11,10 +14,10 @@ import d1
 from cegar import has_clique
 from tabu import colour_tabu
 W, NW, TL = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
-OUT = 'Borsuk/.scratch/d1_local_sat.jsonl'
-res = [json.loads(l) for l in open('Borsuk/.scratch/d1v2_results.jsonl')]
+OUT = (_paths_os.environ.get('RIEMANN_PATH_9F198AEBC7', 'input-9f198aebc7.jsonl'))
+res = [json.loads(l) for l in open((_paths_os.environ.get('RIEMANN_PATH_B73F000358', 'input-b73f000358.jsonl')))]
 done = set()
-for fn in ('Borsuk/.scratch/d10_cegar.out', 'Borsuk/.scratch/d1_one.jsonl', OUT):
+for fn in ((_paths_os.environ.get('RIEMANN_PATH_A4DF059A85', 'input-a4df059a85.out')), (_paths_os.environ.get('RIEMANN_PATH_B5FBACD65F', 'input-b5fbacd65f.jsonl')), OUT):
     if not os.path.exists(fn): continue
     for line in open(fn):
         try: r = json.loads(line)
@@ -33,7 +36,7 @@ def sat5(m, U, V, tl):
         v0 = max(range(m), key=lambda x: len(adj[x])); cl = [v0]; cand = set(adj[v0])
         while cand and len(cl) < 5:
             w = max(cand, key=lambda x: len(cand & set(adj[x]))); cl.append(w); cand &= set(adj[w])
-    fd, fn = tempfile.mkstemp(suffix='.cnf', dir='/tmp'); os.close(fd)
+    fd, fn = tempfile.mkstemp(suffix='.cnf', dir=(_paths_tmp())); os.close(fd)
     with open(fn, 'w') as f:
         f.write('p cnf %d %d\n' % (k * m, m + k * len(U) + len(cl)))
         base = (k * np.arange(m))[:, None] + np.arange(1, k + 1)[None, :]; np.savetxt(f, np.c_[base, np.zeros(m, np.int64)], fmt='%d')
@@ -44,7 +47,7 @@ def sat5(m, U, V, tl):
                 np.savetxt(f, np.c_[-(k * u + c + 1), -(k * v + c + 1), np.zeros(len(u), np.int64)], fmt='%d')
         for i, v in enumerate(cl): f.write('%d 0\n' % (k * v + i + 1))
     try:
-        p = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True, timeout=tl); rc = p.returncode
+        p = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True, text=True, timeout=tl); rc = p.returncode
     except subprocess.TimeoutExpired:
         rc = -1
     (os.path.exists(fn) and os.remove(fn))

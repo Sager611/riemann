@@ -44,7 +44,7 @@ RECORDS.md l.11 (the record); TREE.md l.14 (N10 record line), l.372 (R336), l.38
 
 ## Reviewer
 
-One reviewer subagent on the most delicate step, pasted inline (Lemma A2, Theorem A3, Corollary A4 with negative weights, the (C1) tail bracket): **VERDICT: CORRECT** — "for λ < 0, λ(h − u) = −|λ|h + |λ|u ≤ −|λ|(h − L1): the inequality direction is correct"; the linear term needs only c ≥ 0 and (C2), which (C1) already implies as |w| → ∞; both tail claims re-derived by differentiation. Its one remark (κ ≥ 0 is used) holds: κ = (1 + η − B)/2 > 0.
+One reviewer review on the most delicate step, pasted inline (Lemma A2, Theorem A3, Corollary A4 with negative weights, the (C1) tail bracket): **VERDICT: CORRECT** — "for λ < 0, λ(h − u) = −|λ|h + |λ|u ≤ −|λ|(h − L1): the inequality direction is correct"; the linear term needs only c ≥ 0 and (C2), which (C1) already implies as |w| → ∞; both tail claims re-derived by differentiation. Its one remark (κ ≥ 0 is used) holds: κ = (1 + η − B)/2 > 0.
 
 ## Method
 
@@ -53,7 +53,7 @@ Read every cited input at its source (KLN, Platt–Trudgian, Hurst e-prints, OEI
 ## Files (Riemann/Deep/MertensAudit/)
 
 REPORT.md, FULLPROOF.md; dumpplan.py, evalind.py, falsify.py, mpcheck.py, c1check.py, msanity.py, rademacher.py; logs/ (dumpplan.log, evalind.log, falsify.log, mpcheck.log, c1check.log, msanity.log, rademacher.log, plans.json).
-Footprint (memcap peak / max RSS): dumpplan 50 / 69 MB, evalind – / 33 MB, falsify 44 / 54 MB, c1check 39 / 56 MB, mpcheck 16 / 33 MB, rademacher 18 / 37 MB, msanity – / 168 MB ("–": done before memcap's first sample). A first msanity run (unchunked numpy, 9 s) reached 511 MB max RSS before memcap could sample it — over the 290 MB cap; rewritten in 10^6-chunks and rerun (logs/msanity.log is the rerun). One process at a time, single-threaded, background QoS kept.
+Footprint (resource wrapper peak / max RSS): dumpplan 50 / , evalind – / , falsify 44 / , c1check 39 / , mpcheck 16 / , rademacher 18 / , msanity – /  ("–": done before resource wrapper's first sample). A first msanity run (unchunked numpy, 9 s) reached  max RSS before resource wrapper could sample it — over the  cap; rewritten in 10^6-chunks and rerun (logs/msanity.log is the rerun). One process at a time, single-threaded, background QoS kept.
 
 RH relevance: N10
 

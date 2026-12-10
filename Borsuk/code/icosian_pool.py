@@ -3,6 +3,7 @@
 icosians = H4 roots of d1.icosians()), x* = Galois conjugate (sqrt5 -> -sqrt5).  Q is H4-invariant and exact over Q(sqrt5).
 For each squared distance s (exact (p + q*phi)/16) with enough pairs: whole-pool 5-colouring of the s-graph (tabu);
 COLOURED kills every subset of Q of diameter sqrt(s).  Usage: icosian_pool.py R Rs MINDEG OUT"""
+import os as _paths_os
 import sys, json, itertools, numpy as np
 sys.path.insert(0, 'Borsuk/code')
 import d1
@@ -34,7 +35,7 @@ import os as _o   # DONE_SKIP: window already in OUT
 if MINDEG < 1000 and _o.path.exists(out) and any(json.loads(l).get('R') == R and json.loads(l).get('Rs') == Rs and json.loads(l).get('window_done') for l in open(out) if l.startswith('{')): print('window done'); sys.exit()
 if MINDEG >= 1000: sys.exit()
 import hashlib, os
-sig = hashlib.sha1(np.ascontiguousarray(P).tobytes()).hexdigest()[:16]; seenf = 'Borsuk/.scratch/ico_sigs.txt'
+sig = hashlib.sha1(np.ascontiguousarray(P).tobytes()).hexdigest()[:16]; seenf = (_paths_os.environ.get('RIEMANN_PATH_096A99371C', 'input-096a99371c.txt'))
 known = dict(l.split() for l in open(seenf)) if os.path.exists(seenf) else {}
 if sig in known: print(json.dumps({'R': R, 'Rs': Rs, 'duplicate_of': known[sig]})); sys.exit()
 with open(seenf, 'a') as f: f.write('%s %s,%s' % (sig, R, Rs) + chr(10))

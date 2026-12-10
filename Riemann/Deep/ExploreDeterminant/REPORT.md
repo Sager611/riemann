@@ -1,6 +1,6 @@
 NO IDEA: the determinant method has no grip on μ(1/2) ≤ 13/84. The first spacing problem is already optimal. Huxley–Watt's second-spacing bound already equals the true count for the two conditions it uses (ratio 0.015–0.016 for t = 10^16–10^22, measured). The saving still missing (13/84 → 3/20, rate θ(σ) = (26+5σ)/(12(14+3σ))) lives on conics B_δ(4a,q) = 4(a'q' − aq), and each of these holds ≤ 2 counted pairs (box totals: median 1, max 3; Bombieri–Pila allows ≈ 100). So curve-by-curve determinant counts save nothing (node N9).
 
-# explore49: the Bombieri–Pila / Heath-Brown determinant method → N9 (Orca exploration, 14 Nov 2026, 18:47–19:35 UTC)
+# analysis: the Bombieri–Pila / Heath-Brown determinant method → N9
 
 ## Short answer
 - **No transfer.** Bourgain's 13/84 has two counting inputs:
@@ -112,11 +112,11 @@ Observations (not theorems):
 **Not seen elsewhere:** the measured counts, θ(σ), θ_V(s) and the threshold s > 3/4. These are bookkeeping and data (RECORDS/COROLLARIES level), not a discovery.
 
 ## 7. Other bridges, measured and rejected
-- N7/N10 (large values): the large-value points t_r are real numbers. Discretized as (round(t_r log p/2π))_p, they are integer points near a line, where determinant counts are trivial. Large-value bounds come from Fourier and energy arguments (explore4, explore46).
+- N7/N10 (large values): the large-value points t_r are real numbers. Discretized as (round(t_r log p/2π))_p, they are integer points near a line, where determinant counts are trivial. Large-value bounds come from Fourier and energy arguments (analysis, analysis).
 - N8/N12: no step counts lattice points near curves.
 
 ## Suggested NOGO line
-- explore49 (Orca, exploration: the Bombieri–Pila / Heath-Brown determinant method, integer points on and near curves → N9) no transfer: 13/84's only non-optimal input, the Bombieri–Iwaniec second-spacing count, is for ζ a count on conics B_δ(4a,q) = 4(a'q' − aq) with ≤ 2 counted pairs each (box totals median 1, max 3, vs Bombieri–Pila ≈ 100); Huxley–Watt already equals the true count for the conditions it uses (ratio 0.016, t ≤ 10^22, measured); the missing saving toward 3/20 (rate θ(σ) = (26+5σ)/(12(14+3σ)); Huxley's V-route needs s > 3/4) is cross-conic equidistribution of √(taq/π), which fibrewise determinant counts cannot see [ExploreDeterminant](Riemann/Deep/ExploreDeterminant/REPORT.md)
+- analysis no transfer: 13/84's only non-optimal input, the Bombieri–Iwaniec second-spacing count, is for ζ a count on conics B_δ(4a,q) = 4(a'q' − aq) with ≤ 2 counted pairs each (box totals median 1, max 3, vs Bombieri–Pila ≈ 100); Huxley–Watt already equals the true count for the conditions it uses (ratio 0.016, t ≤ 10^22, measured); the missing saving toward 3/20 (rate θ(σ) = (26+5σ)/(12(14+3σ)); Huxley's V-route needs s > 3/4) is cross-conic equidistribution of √(taq/π), which fibrewise determinant counts cannot see [ExploreDeterminant](Riemann/Deep/ExploreDeterminant/REPORT.md)
 
 ## Files
 - Code: spacing2.c (exact counts; usage in the header), conic_points.py, exponents.py, table.py, DERIVATION.md.
@@ -128,7 +128,7 @@ Observations (not theorems):
   - run5: α < 1/2;
   - run7: points per conic;
   - exponents.txt, table_final.md.
-- Every run was under memcap 290 MB; the peak was 70 MB.
+- Every run was under resource wrapper ; the peak was .
 - Reviewer: algebra (θ, θ_V, conic identity, x1 = 2b·x2) correct. The "barrier" claim was too strong and was downgraded to this fibrewise obstruction.
 
 RH relevance: N9 (obstruction for subconvexity via Bombieri–Iwaniec; it does not distinguish ζ from Davenport–Heilbronn).

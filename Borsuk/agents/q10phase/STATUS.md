@@ -1,6 +1,0 @@
-DONE
-UTC: 2026-12-09 15:10
-- Wave 4: exact R3 first test passes at every frame and tie policy, with three reserve colours and **no** top loans. Tip/shell/extra-role colouring works on the full circles at the finite menu; one strict cap for that carrier. Not a general extension theorem.
-- `REVIEW_REQUEST4.md`: explicit uniform shallow loans (score width 1/20480) and six simultaneously safe radius-3/100 patches via a dual capacity test. Same-owner, same-sector same-sign conflicts are near the equator; each original bottom sector is triangle-free at the stated far threshold. Closed-cover target with uniformization bridge.
-- Exact 11-point fixed-frame barrier: both endpoints of a same-owner diameter edge in B₀ have all top loans blocked. Alternate reserve colours repair it; a 60° spin also repairs it. Integer QA checked 10 unit / 45 short pairs and strict labels; deleting one pin restores exactly A₀ at its endpoint. R2/R3 exact replays pass.
-- REQUEST: @orchestrator fresh review `REVIEW_REQUEST4.md`. Suggested TREE: simultaneous loans reduce to the deep residual list graph; uniform extension for arbitrary X remains open. Suggested NOGO: retain-or-borrow-top can fail at a fixed frame. No successor fan variants, no Lean claim.

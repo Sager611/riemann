@@ -101,5 +101,5 @@ BV's RH calls in the proof: l.2433 (part 1: Prop 19 for K = Q(a)), l.2464–2466
 - 31/32: Lean statement ∀ K ∀ s (31/32 < Re s → s ≠ 1 → f s ≠ 0) — no n_K, no Siegel-zero clause; a real zero in (31/32, 1) is excluded.
 - Pointwise small x: only VX (X = 5 log d, primes ≈ d⁵) uses the RH bound at x polynomial in d; fixed by X = 81 log d, which VX's local
   Prop allows (q > d, l ≥ ε^{−1} log q/log d). All other uses have log x a power of d or n.
-- Reruns on copies under memcap 290 MB: params.py identical to params_output.txt (peak 7 MB footprint); littlewood.gp n = 2..15 counts
-  identical (peak 7 MB); kernel_check.py (Steps 2, 3, 5, 7 numerically; 80,000 samples, 0 violations).
+- Reruns on copies under resource wrapper : params.py identical to params_output.txt; littlewood.gp n = 2..15 counts
+  identical; kernel_check.py (Steps 2, 3, 5, 7 numerically; 80,000 samples, 0 violations).

@@ -1,6 +1,6 @@
 BARRIER: ζ's windowed Weil form is a killed Lévy jump process with prime jumps (its Markov part, needs Λ ≥ 0) plus anti-Markov terms (the pole on even functions, reflected prime atoms on odd ones), so Beurling–Deny tools (Barta/Allegretto–Piepenbrink, Cheeger, Muckenhoupt-type Hardy bounds, Holley–Stroock) certify positivity where a parity sector is Markov (even c ≤ ρ² = 1.7549, odd c ≤ 2) and, after flipping the anti-Markov terms, only to c ≈ 1.923 (even) / 2.06 (odd), below Yoshida's c = 2; beyond, an exact ground-state identity turns an even-sector certificate into Barta's pointwise condition plus a Poincaré inequality for the Doob-transformed process against the rank-one pole, whose relative margin even at the true ground state is 0.13, 1.2·10⁻⁴, 1.4·10⁻⁸ at c = 2, 3, 4 and ≤ 3·10⁻⁷³ at c = 20 (Galerkin; about the second even Weil eigenvalue), so a Poincaré estimate must be that sharp, and Davenport–Heilbronn is certified further (c ≈ 3.73) (node N1).
 
-# explore39: functional inequalities → N1 (Orca exploration, 12 Nov 2026, 08:43–09:42 UTC)
+# analysis: functional inequalities → N1
 
 Derivation: [DERIVATION.md](DERIVATION.md). Code: [code/](code/). Logs: [logs/](logs/). Conventions of ../WeilZeta and ../ExploreEntropy:
 I = [−a, a], a = ½ ln c (CCM: λ² = c), Q = pole + Arch − primes, w_n = Λ(n)/√n, κ(z) = e^{z/2}/(e^z − e^{−z}), J(z) = κ(|z|) − 2cosh(z/2),
@@ -9,9 +9,9 @@ D = ψ(1/4) − ln π = −5.3722, ρ = 1.324718 (ρ³ = ρ + 1). All numerics f
 ## 1. Transfer (bridge measured before choosing)
 | node | tool | reading | verdict |
 |---|---|---|---|
-| N1 | Cheeger/Buser, Barta, Poincaré, Muckenhoupt | Q = E_c − S(c) + pole, E_c the Dirichlet form of a killed Lévy process with Lévy measure κ(\|z\|)dz + Σ_{n<c} w_n δ_{±ln n} (explore17 T2: Markov because Λ ≥ 0; pole anti-Markov) | chosen |
-| N5 | Muckenhoupt (Hardy operator, Mellin version) | the Hardy operator H*g = ∫_x^∞ g/u is the Mellin multiplier 1/s that produces the NB weight \|s\|⁻²; d_N is a distance to integer dilations of a non-L² measure, not an operator norm; the zero-kernel side is explore38's | not chosen |
-| N13 | Perron–Frobenius, Poincaré gap | step one is RH-neutral (explore32) and certified to L ≤ 2 (Botha) | side remark only (§2 A, §3) |
+| N1 | Cheeger/Buser, Barta, Poincaré, Muckenhoupt | Q = E_c − S(c) + pole, E_c the Dirichlet form of a killed Lévy process with Lévy measure κ(\|z\|)dz + Σ_{n<c} w_n δ_{±ln n} (analysis T2: Markov because Λ ≥ 0; pole anti-Markov) | chosen |
+| N5 | Muckenhoupt (Hardy operator, Mellin version) | the Hardy operator H*g = ∫_x^∞ g/u is the Mellin multiplier 1/s that produces the NB weight \|s\|⁻²; d_N is a distance to integer dilations of a non-L² measure, not an operator norm; the zero-kernel side is analysis's | not chosen |
+| N13 | Perron–Frobenius, Poincaré gap | step one is RH-neutral (analysis) and certified to L ≤ 2 (Botha) | side remark only (§2 A, §3) |
 
 Tools transferred: (b) Barta's inequality / Allegretto–Piepenbrink positivity principle (λ₀ ≥ inf Hφ/φ for Markov forms, exact at the ground
 state), Cheeger's λ₀ ≥ h²/(2d) and its converse λ₀ ≤ h; (a) Muckenhoupt-type two-sided Hardy criteria, whose home is the nearest-neighbour
@@ -19,7 +19,7 @@ state), Cheeger's λ₀ ≥ h²/(2d) and its converse λ₀ ≤ h; (a) Muckenhou
 
 ## 2. Statements (proofs in DERIVATION.md)
 A (sign structure, exact). Reduced to [0, a], the even sector has kernel J(x−y) + J(x+y) + atoms, the odd sector J(x−y) − J(x+y) + atoms.
- - Even: min of the continuous kernel is 2J(a), so it is Markov ⟺ c ≤ ρ² = 1.754878 (explore32's ρ is the full-space threshold); even
+ - Even: min of the continuous kernel is 2J(a), so it is Markov ⟺ c ≤ ρ² = 1.754878 (analysis's ρ is the full-space threshold); even
    prime atoms are Markov (w_n ≥ 0).
  - Odd: continuous kernel [κ(\|x−y\|) − κ(x+y)] + 4 sinh(x/2) sinh(y/2) ≥ 0 for all c (the pole is Markov-compatible here); the reflected
    prime atoms −w_n δ(x + y − ln n) are anti-Markov: Markov ⟺ c ≤ 2.
@@ -82,7 +82,7 @@ dropped from W, which keeps it an upper bound):
 | (P − R)/R | 3.27 | 0.429 | 0.134 | 6.7e−3 | 1.2e−4 | 1.6e−6 | 1.4e−8 | ≤ 6.6e−13 | ≤ 3.4e−36 | ≤ 3.2e−73 |
 P − R tracks (λ₁ − λ₀)/W(φ₁) (1.5392e−4 vs 1.5587e−4 at c = 3): the margin is the second even Weil eigenvalue, not λ₀.
 Odd analogue C′ (logs/t11.log): relative margin of the domination E⁺_ψ ≥ E⁻_ψ at the odd ground state, η = 2.65, 1.82, 1.06, 0.29, 1.5e−2,
-5.0e−4, 8.0e−6 at c = 2.05, 2.1, 2.2, 2.5, 3, 3.5, 4 (≈ odd gap/5); looser than the even sector at equal c, as explore32's 'even fails first' predicts.
+5.0e−4, 8.0e−6 at c = 2.05, 2.1, 2.2, 2.5, 3, 3.5, 4 (≈ odd gap/5); looser than the even sector at equal c, as analysis's 'even fails first' predicts.
 
 Pinning (logs/t5.log, wmat CCM basis at 4πc/ln 2 + 128 bits; interlacing checked in every Galerkin space):
 | c | S(c) | λ₀(E^ev) = S + μ₀ | λ₁(E^ev) − S (Galerkin) | interval [λ₀, λ₁](Q^ev) (Galerkin) |
@@ -95,17 +95,17 @@ The Galerkin λ₀ are not converged (truth 9.2e−18, 1.3e−43, ≈1e−96; at
 
 Parity (logs/t7.log): the reflection identity Q(Eg) − Q(Rg) = −4∬ j(x+y) g g with g the positive odd ground state gives λ_ev ≤ λ_odd − 2I(c),
 I = 0.285, 0.210, 0.113 at c = 1.2, ρ, 1.5, but I < 0 from c = ρ² on (−0.011; −0.118 at c = 2). So CCM's step one follows from Markov tools
-for λ² ≤ ρ² only with a numerical comparison (Barta(odd) > Rayleigh(even)); analytically explore32's ρ stands.
+for λ² ≤ ρ² only with a numerical comparison (Barta(odd) > Rayleigh(even)); analytically analysis's ρ stands.
 
 ## 4. Adversarial
 - Davenport–Heilbronn (logs/t3_dh.log, t4.log): no pole, Markov for c ≤ 3 (even) and c ≤ 2 (odd); flip-certified even c ≤ 3.734–3.765, odd
   c ≤ 5.620–6.047, so the whole DH form is certified to c ≈ 3.73 against ζ's 1.92. At DH's failing window c = 31 (λ_min = −6.1e−30) the flip
   minorants are −5.26 (even), −4.91 (odd), as uninformative as ζ's −7.2 at c = 20. Markov certifiability tracks conductor and gamma factor
   (DH's margins are larger at equal c), not RH.
-- Moved ζ pairs (explore32's 14 models, first failure at c ∈ [2.03, 7.21]): their forms are Q_ζ + Δ with Δ a smooth finite-rank kernel; the
+- Moved ζ pairs (analysis's 14 models, first failure at c ∈ [2.03, 7.21]): their forms are Q_ζ + Δ with Δ a smooth finite-rank kernel; the
   Markov ranges end at c = 1.92 (even), and at c ∈ [2.03, 7.21] ζ's own Poincaré margin is ≤ 0.13 → ≤ 10⁻¹², so no constant-slack bound
   separates ζ from a model that fails there.
-- The Markov structure itself is Euler-product information (Λ ≥ 0; explore17), absent for DH and complex characters, but it does not feed
+- The Markov structure itself is Euler-product information (Λ ≥ 0; analysis), absent for DH and complex characters, but it does not feed
   positivity: beyond c ≈ 2 positivity is carried entirely by the anti-Markov terms (pole, reflected prime atoms). No RH information.
 
 ## 5. Verdict and novelty
@@ -120,15 +120,15 @@ for λ² ≤ ρ² only with a numerical comparison (Barta(odd) > Rayleigh(even))
   (ψ₀ min/max = 9.9e−9, logs/t5b.log) against a needed accuracy 6.6e−13.
 - New as far as found: the per-sector Markov thresholds (even ρ², odd 2; DH even 3), Barta certificates in those ranges, the flip ranges
   1.923/2.055 (DH 3.73/5.62), the Barta + Poincaré certificate form of even positivity with its margin table, the pinning of the killed Lévy process's decay
-  rates at S(c). All routine consequences of explore17's Markov decomposition; none moves a node quantity (analytic windows stay ≈ log 2).
+  rates at S(c). All routine consequences of analysis's Markov decomposition; none moves a node quantity (analytic windows stay ≈ log 2).
 - Prior work: Suzuki, arXiv 2606.09096 v3 (TeX read: Thm 4 proves a positive simple even ground state for sufficiently small a via the
   Markov property and irreducibility of a limiting Dirichlet form, citing Lenz–Stollmann–Veselić's Allegretto–Piepenbrink theorem; no
-  explicit range, no flip, no Poincaré margin); explore17 T2 (Markov part, pole anti-Markov), explore32 S2 (full-space PF exactly for c ≤ ρ).
+  explicit range, no flip, no Poincaré margin); analysis T2 (Markov part, pole anti-Markov), analysis S2 (full-space PF exactly for c ≤ ρ).
   arXiv search (5 queries, one rejected) found nothing else; rg of our NOVELTY files and reports: no Barta/Allegretto/Doob usage.
 - Reviewer: see §6.
 
 ## Suggested NOGO line
-- explore39 (Orca, exploration: functional inequalities — Barta/Allegretto–Piepenbrink, Cheeger/Buser, Muckenhoupt-type Hardy criteria, Poincaré/Holley–Stroock → N1, N13; N5 not chosen: no operator-norm structure, explore38 covers the kernel side) BARRIER: Q = E_c − S(c) + pole with E_c a killed Lévy process with prime jumps (Λ ≥ 0); Beurling–Deny tools certify positivity where a parity sector is Markov (even c ≤ ρ² = 1.7549, odd c ≤ 2; Barta brackets λ₀ within 0.4 %) and, flipping the anti-Markov terms (pole on even, reflected prime atoms on odd functions), to c ≈ 1.923 (even) / 2.06 (odd), below Yoshida's 2; Cheeger is vacuous (infinite jump intensity), the nearest-neighbour (Muckenhoupt) minorant stops at c = 1.357; beyond, an exact ground-state identity makes an even-sector certificate Barta's pointwise condition (inf Qψ/ψ ∈ [0, λ₀]) plus a Poincaré inequality for the Doob-transformed process against the rank-one pole, whose relative margin even at the true ground state, 0.13, 1.2e−4, 1.4e−8 at c = 2, 3, 4 and ≤ 3e−73 at c = 20 (Galerkin, ≈ second even Weil eigenvalue), is the sharpness a Poincaré estimate needs (worst-case, not impossibility; reviewer); the process's second decay rate is pinned within λ₁(Q^ev) of S(c) = 2Σ_{n<c}Λ(n)/√n − ψ(1/4) + ln π; DH is certified further (c ≈ 3.73): no RH information [ExploreFunctional](Riemann/Deep/ExploreFunctional/REPORT.md)
+- analysis (analysis, exploration: functional inequalities — Barta/Allegretto–Piepenbrink, Cheeger/Buser, Muckenhoupt-type Hardy criteria, Poincaré/Holley–Stroock → N1, N13; N5 not chosen: no operator-norm structure, analysis covers the kernel side) BARRIER: Q = E_c − S(c) + pole with E_c a killed Lévy process with prime jumps (Λ ≥ 0); Beurling–Deny tools certify positivity where a parity sector is Markov (even c ≤ ρ² = 1.7549, odd c ≤ 2; Barta brackets λ₀ within 0.4 %) and, flipping the anti-Markov terms (pole on even, reflected prime atoms on odd functions), to c ≈ 1.923 (even) / 2.06 (odd), below Yoshida's 2; Cheeger is vacuous (infinite jump intensity), the nearest-neighbour (Muckenhoupt) minorant stops at c = 1.357; beyond, an exact ground-state identity makes an even-sector certificate Barta's pointwise condition (inf Qψ/ψ ∈ [0, λ₀]) plus a Poincaré inequality for the Doob-transformed process against the rank-one pole, whose relative margin even at the true ground state, 0.13, 1.2e−4, 1.4e−8 at c = 2, 3, 4 and ≤ 3e−73 at c = 20 (Galerkin, ≈ second even Weil eigenvalue), is the sharpness a Poincaré estimate needs (worst-case, not impossibility; reviewer); the process's second decay rate is pinned within λ₁(Q^ev) of S(c) = 2Σ_{n<c}Λ(n)/√n − ψ(1/4) + ln π; DH is certified further (c ≈ 3.73): no RH information [ExploreFunctional](Riemann/Deep/ExploreFunctional/REPORT.md)
 
 RH relevance: N1 (analytic window positivity: why functional inequalities stop at Yoshida's log 2), N13 (per-sector Perron–Frobenius ranges for CCM's step one).
 
@@ -147,11 +147,11 @@ n = 14/20/28; Barta-LP unchanged from 400 to 800 grid points (1.44774e−3 → 1
 
 ## Files
 code/ (run with uv run --no-project --with numpy --with scipy [--with mpmath --with python-flint] python3 <script>, OMP etc. = 1, each under
-.scratch/memcap.sh 290):
+[local file] 290):
 - xform.py: x-space parity Legendre Galerkin (autocorrelation form of Arch), pointwise operator H, flip matrices, Hmat, barta_lp.
-- t0_valid.py (validation: c = 2 even 1.3293e−3, odd 0.07311; explore32 1.330e−3, 0.075), t1_sign_barta.py (kernel signs, first Barta),
+- t0_valid.py (validation: c = 2 even 1.3293e−3, odd 0.07311; analysis 1.330e−3, 0.075), t1_sign_barta.py (kernel signs, first Barta),
   t2_barta_lp.py (Barta-LP brackets), t3_flip.py zeta|dh, t4_bisect.py (flip ranges), t5_pinning.py, t5b_vectors.py (mpmath, CCM basis),
   t6_cheeger.py (cell chain, Cheeger, nearest-neighbour), t7_parity.py, t8_poincare.py, t9_consts.py, t10_robust.py (n and grid
   convergence), t11_odd_margin.py (C′).
-- wmat.py copied unchanged from ../ExploreEntropy/code (explore19's CCM-basis form, ζ and DH).
-logs/: one log per script; peak RSS 41–116 MB (/usr/bin/time -l), every process single-threaded, one at a time.
+- wmat.py copied unchanged from ../ExploreEntropy/code (analysis's CCM-basis form, ζ and DH).
+logs/: one log per script;  41– (/usr/bin/time -l), every process single-threaded, one at a time.

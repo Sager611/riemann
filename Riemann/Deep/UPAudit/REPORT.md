@@ -32,7 +32,7 @@ The proof is correct at θ ∈ (1/φ − 1, min{κ/2, 1}) with Conrey's κ = 8/7
 | (2) Numerics | no counterexample; N-A to N-E below | §6 |
 | (3) Inputs | correct, including uniformity, σ − ½ ≪ 1/log T, N(σ, 3T) and multiplicity | §7 |
 
-## Numerical falsification (all under memcap 290 MB; peak 33 MB)
+## Numerical falsification (all under resource wrapper ; peak [measurement omitted])
 
 - **N-A, identity (real zeros).** Tested at T = 10⁴ and 1.8·10⁴, three (θ, η, b) settings, up to 5 prime factors, prime-power packets 4, 8, 9, 16, 25, 27, …, and s = ½ ± y + it.
   - Newton power sums vs direct M(s): error 3·10⁻¹³.

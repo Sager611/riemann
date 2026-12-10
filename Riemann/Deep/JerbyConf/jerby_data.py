@@ -1,9 +1,11 @@
 # jerby_data.py -- jerbyconf: checks of Jerby's 250,000-point Zenodo table (GramPoints_CORE_1_250000.csv) against 2610.21952:
 # class counts (l. 341-343), min mu (l. 353), confined-pair normalised viscosity s*mu = 2 pi mu / log(g/2pi) (l. 657-663) per range,
 # trunk-slope ratio rho = |Z'(g_n)| (g_{n+1}-g_n) / A_act, A_act = max(|Z(g_{n-1})|, |Z(g_{n+1})|) (l. 1828-1851).
-# data: curl -s -L -o /tmp/jc_zen.zip https://zenodo.org/api/records/23390338/files/Zonedo.zip/content; unzip into /tmp/jc_zen
+# data: curl -s -L -o [local path] https://zenodo.org/api/records/23390338/files/Zonedo.zip/content; unzip into [local path]
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import csv, math, sys, collections
-fn = '/tmp/jc_zen/Zonedo/250000-GramPoints_Dataset/GramPoints_CORE_1_250000.csv'
+fn = (_paths_os.path.join(_paths_tmp(), 'jc_zen/Zonedo/250000-GramPoints_Dataset/GramPoints_CORE_1_250000.csv'))
 def num(s):
     s = s.strip()
     if '\x60' in s: s = s.split('\x60')[0]

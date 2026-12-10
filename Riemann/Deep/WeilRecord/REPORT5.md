@@ -40,11 +40,11 @@ ooc/runs/weights).  Full numbers: ooc/runs/r160b/state.json and log.txt.
 - Division-free W' = m W(X), H' = m^2 H with dyadic m; X by iterative refinement (5-7 exact products); block Cholesky
   with an exactly computed residual.
 - One process at a time, single-threaded, fresh process per stage, time budget 2100 s inside perl alarm 2400, restart
-  when RSS > 600 MB; every stage resumes at block level.
-- Resources (shared machine, load 6-27): 1.55: ~48 min wall, about 40 min CPU (old: ~2.8 h CPU, 4-5 GB), max RSS 563 MB
-  after the RSS guard (one early process reached 1.1 GB before it existed; killed, resumed).  1.6: 3.5 h wall on the
-  shared machine (load 6-45), 1.8 h user CPU + 0.2 h system in 24 processes, max RSS 566 MB, max footprint 632 MB.
-  Scratch disk peak ~10 GB (value files), deleted.
+  when RSS > ; every stage resumes at block level.
+- Resources (shared machine, load 6-27): 1.55: ~48 min wall, about 40 min CPU (old: ~2.8 h CPU, 4-), max RSS
+  after the RSS guard (one early process reached  before it existed; killed, resumed).  1.6: 3.5 h wall on the
+  shared machine (load 6-45), 1.8 h user CPU + 0.2 h system in 24 processes, max RSS , max footprint .
+  Scratch disk peak ~[measurement omitted] (value files), deleted.
 
 ## What failed (and why)
 - 1.6 at F = 448, tau = 2^-400 (ooc/runs/r160_F448): even lambda_min(H~') ~ 5.5e-124 but the error bound e_H' was
@@ -58,7 +58,7 @@ ooc/runs/weights).  Full numbers: ooc/runs/r160b/state.json and log.txt.
   1.6 run (~2.2 h CPU, 3-4 h wall here), F = 480, extrapolated even margin ~1e-125 (errors ~3e-132).
   Ready: make_config.py 25 w_25_32000.txt <dir> 1.31 440; chain.sh <dir>.
 - 1.7 (25, 27, 29 enter; Schur 5.564634257, Omega 4355, N 9698, d 4849): ~9 x the 1.6 cost (about 16-20 h CPU), margin
-  ~1e-147 if the decay rate holds, so F ~ 560; ~18 GB of scratch value files if the parities' values are generated
+  ~1e-147 if the decay rate holds, so F ~ 560; ~[measurement omitted] of scratch value files if the parities' values are generated
   one after the other.
 
 ## Files

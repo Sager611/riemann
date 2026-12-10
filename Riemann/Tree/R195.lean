@@ -8,7 +8,7 @@
   check; certificate re-accepted); Gale in R⁶, β₇/D = √(8786033541902487/9999999889285618) = 0.9373384468 with 66 points
   (was 0.93696724796), added to the R⁴, R⁵ entry.
 * No record: the covering-code table sweep (side result: K₄(12,4) ≤ 1536 for the untabulated length 12; a direct sum of
-  published codes gives 1792). Weil positivity beyond 1.55 needs an out-of-core rewrite (4–5 GB peak at L = 1.55).
+  published codes gives 1792). Weil positivity beyond 1.55 needs an out-of-core rewrite (4– peak at L = 1.55).
 -/
 
 namespace Fayed.R195

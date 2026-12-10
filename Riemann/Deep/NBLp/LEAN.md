@@ -1,8 +1,8 @@
-PARTIAL: Proposition N (Theorem A (ii) ⇒ (i), PROOF.md §3) is proved in Lean from Mathlib alone (NBLp.propN, NBLp.zeroFree_of_chiInW; axioms propext, Classical.choice, Quot.sound), and Lemma M (§4) is proved; the §4–§5 toolkit (Mellin–Plancherel, Lemmas T, PW, Γ(b), H, A, P) is stated as named hypotheses. Left: Theorem A (i) ⇒ (ii) (§7 A1–A7) and the corollaries. Their Lean drafts (draft/Sec7.lean, draft/A4.lean) were never compiled: the orchestrator's 290 MB per-process cap (08:36 UTC) is lower than what the imports alone need (Mathlib.Analysis.SpecialFunctions.Pow.Real 334 MB, Mathlib.MeasureTheory.Function.LpSeminorm.Defs 343 MB, Mathlib.NumberTheory.LSeries.RiemannZeta 342 MB).
+PARTIAL: Proposition N (Theorem A (ii) ⇒ (i), PROOF.md §3) is proved in Lean from Mathlib alone (NBLp.propN, NBLp.zeroFree_of_chiInW; axioms propext, Classical.choice, Quot.sound), and Lemma M (§4) is proved; the §4–§5 toolkit (Mellin–Plancherel, Lemmas T, PW, Γ(b), H, A, P) is stated as named hypotheses. Left: Theorem A (i) ⇒ (ii) (§7 A1–A7) and the corollaries. Their Lean drafts (draft/Sec7.lean, draft/A4.lean) were never compiled: the review's  per-process cap (08:36 UTC) is lower than what the imports alone need (Mathlib.Analysis.SpecialFunctions.Pow.Real , Mathlib.MeasureTheory.Function.LpSeminorm.Defs , Mathlib.NumberTheory.LSeries.RiemannZeta ).
 
 # NBLp in Lean 4 + Mathlib (nblplean, 2026-11-12)
 
-Lean v4.35.0-rc2, Mathlib v4.35.0-rc2 (repo lakefile.toml). Source: PROOF.md (Orca agent nblp, 5 Nov 2026), discovery [nyman-beurling-lp](../../../discoveries/nyman-beurling-lp.md).
+Lean v4.35.0-rc2, Mathlib v4.35.0-rc2 (repo lakefile.toml). Source: PROOF.md, discovery [nyman-beurling-lp](../../../discoveries/nyman-beurling-lp.md).
 
 ## Files
 
@@ -63,42 +63,42 @@ Lemma M (l. 131–138) is proved, not assumed. Prop N uses none of the hypothese
 
 ## Compile commands and output
 
-Each module compiled singly, oleans to .scratch/nblplean/olean (not .lake/build), with Lean/audit/mk.sh:
+Each module compiled singly, oleans to [local file] (not .lake/build), with Lean/audit/mk.sh:
 
 ~~~
-O=$PWD/.scratch/nblplean/olean
+O=$[local file]
 perl -e 'alarm 1500; exec @ARGV' lake env sh -c "LEAN_PATH=\"$O:\$LEAN_PATH\" exec lean -o $O/Riemann/Deep/NBLp/Lean/$n.olean Riemann/Deep/NBLp/Lean/$n.lean"
 ~~~
 
 | Module | Output | EXIT | Peak (8 s sampler) |
 |---|---|---|---|
-| Basic | (none) | 0 | 343 MB |
-| PropN | 'NBLp.propN' depends on axioms: [propext, Classical.choice, Quot.sound] | 0 | 456 MB |
-| Toolkit | 'NBLp.lemmaM' depends on axioms: [propext, Classical.choice, Quot.sound] | 0 | 487 MB |
+| Basic | (none) | 0 |  |
+| PropN | 'NBLp.propN' depends on axioms: [propext, Classical.choice, Quot.sound] | 0 |  |
+| Toolkit | 'NBLp.lemmaM' depends on axioms: [propext, Classical.choice, Quot.sound] | 0 |  |
 
-No errors, no sorry warnings. These ran under the brief's original memory rule ("330–450 MB accepted for lean"), before the orchestrator's correction to 290 MB; they are not re-runnable under the new cap.
+No errors, no sorry warnings. These ran under the brief's original memory rule ("330– accepted for lean"), before the review's correction to ; they are not re-runnable under the new cap.
 
 ## What blocked §7
 
-Peak memory footprint of lean on a file with only the imports and example : True := trivial (direct lean, /usr/bin/time -l, or the memcap watchdog):
+ : True := trivial (direct lean, /usr/bin/time -l, or the resource wrapper review):
 
 | Import | Peak |
 |---|---|
-| Mathlib.Data.Real.Basic | 223 MB |
-| Mathlib.Analysis.SpecialFunctions.Pow.Real | 334 MB |
-| Mathlib.MeasureTheory.Function.LpSeminorm.Defs | 343 MB |
-| LpSeminorm.TriangleInequality + Function.Floor + Measure.Lebesgue.Basic | 318 MB (killed) |
-| Mathlib.Analysis.SpecialFunctions.Gamma.Basic | 324 MB (killed) |
-| Mathlib.NumberTheory.LSeries.RiemannZeta | 342 MB (killed) |
-| Mathlib.Analysis.SpecialFunctions.Gamma.Deligne | 333 MB (killed) |
+| Mathlib.Data.Real.Basic |  |
+| Mathlib.Analysis.SpecialFunctions.Pow.Real |  |
+| Mathlib.MeasureTheory.Function.LpSeminorm.Defs |  |
+| LpSeminorm.TriangleInequality + Function.Floor + Measure.Lebesgue.Basic |  (killed) |
+| Mathlib.Analysis.SpecialFunctions.Gamma.Basic |  (killed) |
+| Mathlib.NumberTheory.LSeries.RiemannZeta |  (killed) |
+| Mathlib.Analysis.SpecialFunctions.Gamma.Deligne |  (killed) |
 
-On top of the imports, simp, field_simp, norm_num, linarith and nlinarith build the full simp set (another 130–260 MB); ring, positivity, gcongr, simp only stay flat. ChiInW needs eLpNorm, x^s needs Pow.Real, ζ needs LSeries.RiemannZeta: every §7 file exceeds 290 MB on import. A cap-compliant rewrite (zeta as a parameter Z, tactic-light proofs: .scratch/nblplean/light/) was abandoned for the same reason. Two 10 s probes (Pow.Real, LpSeminorm.Defs) peaked at 334 and 343 MB; the watchdog sampled 285 and 278 MB and did not kill them. The watchdog through lake env samples the lake process (about 120 MB) and can miss lean's peak, so its "peak 120 MB" for the light definitions file is not evidence of compliance. Every probe or attempt the watchdog killed (imports above; three attempts at the light toolkit file) went above 290 MB for a few seconds before the kill (313–408 MB).
+On top of the imports, simp, field_simp, norm_num, linarith and nlinarith build the full simp set (another 130–); ring, positivity, gcongr, simp only stay flat. ChiInW needs eLpNorm, x^s needs Pow.Real, ζ needs LSeries.RiemannZeta: every §7 file exceeds  on import. A cap-compliant rewrite (zeta as a parameter Z, tactic-light proofs: [local file]) was abandoned for the same reason. Two 10 s probes (Pow.Real, LpSeminorm.Defs) peaked at 334 and ; the review sampled 285 and  and did not kill them. The review through lake env samples the lake process (about [measurement omitted]) and can miss lean's peak, so its "peak [measurement omitted]" for the light definitions file is not evidence of compliance. Every probe or attempt the review killed (imports above; three attempts at the light toolkit file) went above  for a few seconds before the kill (313–).
 
 ## §7 drafts (NOT checked by Lean)
 
-- draft/Sec7.lean: §7 objects φ_ε, E_ε, Φ_ε, H_ε, H_{ε,N}, Φ_{ε,N}, R_ε = ζ(s)·invZeta(s+ε), Ψ_ε and r, ε₀, C_Γ, K_p, A_p (l. 247–257, §1); [C8] facts from Mathlib's ζ (1/ζ(1+ε) ≤ ε via Σn^{−σ} ≥ ∫₁^∞ x^{−σ}; ζ decreasing on (1,∞)); A1's identities on (0,1]; A5 (Lemma M + B(ε) ≤ K_pε ⇒ ‖χ + H_ε‖_p ≤ A_pε^{1−1/p} + ε); A6 (‖Φ_ε − Φ_{ε,N}‖²_{L²_σ''} ≤ CN^{−ε} and Lemma P at 1+ε ⇒ ‖H_{ε,N} − H_ε‖_p ≤ C'N^{−ε/2}); A7 (bound_of_A5_A6: N₀(p,ε); chiInW_of_eps: N → ∞ for fixed ε, then ε → 0); chiInW_of_A4_A6. First compile: 6 errors, all fixed; the second compile was killed by the supervisor at 361 MB.
+- draft/Sec7.lean: §7 objects φ_ε, E_ε, Φ_ε, H_ε, H_{ε,N}, Φ_{ε,N}, R_ε = ζ(s)·invZeta(s+ε), Ψ_ε and r, ε₀, C_Γ, K_p, A_p (l. 247–257, §1); [C8] facts from Mathlib's ζ (1/ζ(1+ε) ≤ ε via Σn^{−σ} ≥ ∫₁^∞ x^{−σ}; ζ decreasing on (1,∞)); A1's identities on (0,1]; A5 (Lemma M + B(ε) ≤ K_pε ⇒ ‖χ + H_ε‖_p ≤ A_pε^{1−1/p} + ε); A6 (‖Φ_ε − Φ_{ε,N}‖²_{L²_σ''} ≤ CN^{−ε} and Lemma P at 1+ε ⇒ ‖H_{ε,N} − H_ε‖_p ≤ C'N^{−ε/2}); A7 (bound_of_A5_A6: N₀(p,ε); chiInW_of_eps: N → ∞ for fixed ε, then ε → 0); chiInW_of_A4_A6. First compile: 6 errors, all fixed; the second compile was killed by the supervisor at [measurement omitted].
 - draft/A4.lean: A4 (B(ε) ≤ K_pε) from A3 on σ' = 1/p − ε/2, Lemma H, Lemma Γ(b), the toolkit's Plancherel identity and A4(b) (JEval: J converges and equals 2π[R(2σ')/(2σ') − 1/((2σ'−1)ζ(1+ε))], l. 280–291), via \|1−R\|² = 1 − 2Re R + \|R\|², ∫(σ²+t²)⁻¹ = π/σ and e^{8ε}y^ε ≤ 1 + εe⁴(8 + log y)y^{1/2}. Never compiled.
-- To check the drafts (about 350–500 MB per compile, one at a time, after Basic, PropN, Toolkit): lake env sh -c "LEAN_PATH=\"$O:\$LEAN_PATH\" lean -j1 -o $O/Riemann/Deep/NBLp/Lean/draft/Sec7.olean Riemann/Deep/NBLp/Lean/draft/Sec7.lean", then the same for draft/A4.
+- To check the drafts (about 350– per compile, one at a time, after Basic, PropN, Toolkit): lake env sh -c "LEAN_PATH=\"$O:\$LEAN_PATH\" lean -j1 -o $O/Riemann/Deep/NBLp/Lean/draft/Sec7.olean Riemann/Deep/NBLp/Lean/draft/Sec7.lean", then the same for draft/A4.
 - Not drafted: A2, A3 (Lemma PW applied to Ψ_ε; needs the removable zero of 1/ζ at 1), A4(b) itself (residues, or Parseval plus the Dirichlet series of φ_ε at 2σ'), A6's L²_σ'' bound (Lemmas T, H, A, Γ(b), P), the corollaries.
 
 ## Fidelity
@@ -109,15 +109,15 @@ On top of the imports, simp, field_simp, norm_num, linarith and nlinarith build 
 - Báez-Duarte [C10] (l. 82, arXiv math/0202141): RH ⟺ χ ∈ W_2. ChiInW 2 is that statement's W_2 membership; propN at p = 2 is its necessity half (a zero with Re > ½ gives ¬ChiInW 2), the same direction as NymanBeurling/Suff.lean's RH_of_NBApprox for the continuous family.
 - Toolkit: as in the table. Reviewer caveats: the docstring's "^" is PROOF.md's angular Fourier transform ĥ(t) = ∫h(u)e^{−iut}du ([C7], l. 75), not Mathlib's 2π-normalized 𝓕 (then 𝓜_σF(t) = 𝓕g(t/2π)); the toolkit's 1/(2π) and its L¹ formula are consistent with each other. LemmaA at s = 1 bounds a finite junk value of ‖ζ(1)‖⁻¹, absorbed by the existential constant. Lemma Γ(a) is not stated (only Γ(b) is used in §7).
 
-Reviewer (subagent, statement fidelity): Parts 1–2 (the checked files) FAITHFUL, with the caveats above; part 3 (drafts) not certifiable, definitions and §7 statements not supplied (and the drafts are unchecked anyway). Verdict: Lean/audit/reviewer_verdict.md.
+Reviewer (review, statement fidelity): Parts 1–2 (the checked files) FAITHFUL, with the caveats above; part 3 (drafts) not certifiable, definitions and §7 statements not supplied (and the drafts are unchecked anyway). Verdict: Lean/audit/reviewer_verdict.md.
 
 ## .lake
 
-.lake was a real directory (other agents' shared Mathlib cache, 7.4 GB); left exactly as found. No lake exe cache get, no placeholder restore; oleans went to .scratch/nblplean/olean.
+.lake was a real directory (other agents' shared Mathlib cache, ); left exactly as found. No lake exe cache get, no placeholder restore; oleans went to [local file]
 
 ## FORMALIZATIONS.md entry
 
-- NBLp (our discovery [nyman-beurling-lp](discoveries/nyman-beurling-lp.md)), PARTIAL: Proposition N (a zero with Re ρ > 1/p ⇒ 1_(0,1) ∉ L^p-closure of span{ρ_{1/k} : k ≥ 2}, i.e. Theorem A (ii) ⇒ (i)) proved from Mathlib alone (NBLp.propN, standard axioms) and Lemma M proved, §4–§5 lemmas as named hypotheses; §7 (i) ⇒ (ii) drafted, unchecked (imports exceed the 290 MB cap). Reviewer: checked statements FAITHFUL. [LEAN.md](Riemann/Deep/NBLp/LEAN.md)
+- NBLp (our discovery [nyman-beurling-lp](discoveries/nyman-beurling-lp.md)), PARTIAL: Proposition N (a zero with Re ρ > 1/p ⇒ 1_(0,1) ∉ L^p-closure of span{ρ_{1/k} : k ≥ 2}, i.e. Theorem A (ii) ⇒ (i)) proved from Mathlib alone (NBLp.propN, standard axioms) and Lemma M proved, §4–§5 lemmas as named hypotheses; §7 (i) ⇒ (ii) drafted, unchecked (imports exceed the  cap). Reviewer: checked statements FAITHFUL. [LEAN.md](Riemann/Deep/NBLp/LEAN.md)
 
 
 

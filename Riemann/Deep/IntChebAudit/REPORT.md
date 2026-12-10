@@ -28,7 +28,7 @@ The deviation from the TeX statement (no middle term, M ≠ 1) went to a reviewe
 ## Defects found (none load-bearing)
 1. Rounded UP in two dependents: RECORDS.md:8 ("at least 0.4222355") and TREE.md:14 ("t_Z([0,1]) ≥ 0.4222355").
    The certificate gives 0.42223549904149 < 0.4222355 (short by 9.6e-10), so as stated these lower bounds are unproved.
-   Fix (orchestrator; this audit may not edit them): write 0.4222354 or 0.4222354990.
+   Fix: write 0.4222354 or 0.4222354990.
 2. NOTE.md/REPORT.md call minleaf − V = 1.2e-11 the "true margin" of the published certificate. It is the slack of the
    bisection's last leaf bound; the true margin is min A − V = 1.0e-8 (published) and 1.73e-9 (ours), by independent search.
 3. "20,328 intervals" (page, REPORT.md) and "27,522" count all visited bisection nodes (4096 initial pieces + internal + leaves).
@@ -41,7 +41,7 @@ The deviation from the TeX statement (no middle term, M ≠ 1) went to a reviewe
    ~2.6e6 from density jumps 1.9e-5 away) and reported min A ≈ V + 6.4e-7; only refining ALL sampled minima found it.
 
 ## Dependents
-RECORDS.md:8 and TREE.md:14 (both: fix the rounding, item 1). NOGO.md:618 (explore35) and
+RECORDS.md:8 and TREE.md:14 (both: fix the rounding, item 1). NOGO.md:618 (analysis) and
 Riemann/Deep/ExplorePotential/REPORT.md mention integer Chebyshev methods only in general; neither uses the number.
 The N10 barrier itself (t_Z([0,1]) > 1/e, so integer-Chebyshev methods cannot reach the prime number theorem) needs only
 Pritsker's 0.4213 (2005) or older bounds; the record moves a constant, not the barrier.
@@ -51,7 +51,7 @@ Pritsker's 0.4213 (2005) or older bounds; the record moves a constant, not the b
   in our measure (23 of 23; cells.log).
 - Hypotheses: support [0,1], all masses > 0, c ≥ 0, 206 polynomials irreducible, primitive, lc ≥ 1, distinct (python-flint
   in verify.py and sympy independently); B < M exact. None violated, in either certificate.
-- Memory/time: every process under bash .scratch/memcap.sh 290; peaks 0-87 MB (logs). verify.py rerun 105 s.
+- Memory/time: every process under bash [local file] 290; peaks 0- (logs). verify.py rerun 105 s.
 - Side remark: thm:cert also holds with g_i = (1/d_i)∫log|Q_i| dμ ≥ G_i (for a library factor H_i = g_i exactly; the
   resultant subtraction only weakens). No gain here: the binding x, x−1, 2x−1 have |Res| = 1 with all 17 active Q_j (resone.py).
 
@@ -66,8 +66,8 @@ FULLPROOF.md (chain with line numbers); indep.py (independent mpmath/numpy code:
 G, leaves); localmin.py; gen_inputs.py (verify.py's stdin files); lowcert_dbg_patch.py (prints tight leaves); cmpG.py;
 cells.py; resone.py; logs: verify_rerun.log, exact_{new,pub}.log, rand_new.log, scan_new.log, escan_new.log, gscan_{new,pub}.log,
 G_{new,pub}.log, gcert_{new,pub}.out, cmpG_{new,pub}.log, tight_leaves_new.txt, localmin_new.log, cells.log, novelty_lst.log.
-Rerun: cd Riemann/Deep/IntChebAudit; bash ../../../.scratch/memcap.sh 290 900 uv run --no-project --with mpmath --with gmpy2
---with numpy python3 indep.py ../IntCheb/CERTIFICATE_LOWER_new.json gscan 48  (80 s, 81 MB). Runs on the published
+Rerun: cd Riemann/Deep/IntChebAudit; uv run --no-project --with mpmath --with gmpy2
+--with numpy python3 indep.py ../IntCheb/CERTIFICATE_LOWER_new.json gscan 48  (80 s, ). Runs on the published
 certificate need its ancillary JSON (anc/ in https://arxiv.org/e-print/2610.00386; deleted after use).
 
 RH relevance: N10

@@ -3,7 +3,7 @@
 
 Part A (pure Python, exact): the degree bound
     D = floor(1/sin^2(2*arctan(a/T))) = floor((1+u^2)^2/(4u^2)),  u = a/T,
-for T = 3,000,175,332,800 (Platt-Trudgian: RH true up to height T) and a = 3/8 (OpenAI 2026: no zero with
+for T = 3,000,175,332,800 (Platt-Trudgian: RH true up to height T) and a = 3/8 (external 2026: no zero with
 Re s > 7/8, hence |Re rho - 1/2| <= 3/8), plus the old bound a = 1/2 (trivial strip; GORTTW Thm 1.2 /
 Kim-Lee 2021), the conditional half-planes, and the Xi-family bound 1 + T^2/a^2 (Kim-Lee Thm 4 with strip a).
 Part B (exact): the sector geometry: every zero z = x+iy with |x| <= a, |y| > T gives w = z^2 with
@@ -17,7 +17,7 @@ E: consistency on the actual xi data: rigorous gamma(n) from Arb power series; J
    (9 sign changes at exact rational points) for 0 <= n <= 150, and J^{d,0} for d <= 40.
 F: FLINT isolates zero #12,363,153,437,139 (the first above T) on the critical line; with it RH holds up to
    T' = 3000175332800.2865 and the bound rises to D' (secondary: depends on FLINT's Turing-method code).
-Runtime (Apple M-series laptop, one thread): about 35 s, peak RSS about 76 MB (C: 11 s, F: 16 s).
+Runtime (Apple M-series laptop, one thread): about 35 s, peak RSS about [measurement omitted] (C: 11 s, F: 16 s).
 """
 import sys, time, random
 from fractions import Fraction as Fr

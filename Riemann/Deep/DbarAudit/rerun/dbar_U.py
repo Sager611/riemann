@@ -1,6 +1,7 @@
-# explore59 dbar_U.py : band-limited zero-interpolation cost U_Z(L) for the continuous Nyman-Beurling problem
+# analysis dbar_U.py : band-limited zero-interpolation cost U_Z(L) for the continuous Nyman-Beurling problem
 # V_L = {E(t)=int_[0,L] e^{-iut} dmu(u)} in L^2(w dt), w=1/(2pi(1/4+t^2)); <e^{-iut},e^{-ivt}> = e^{-|u-v|/2}.
 # K(z,w) = (1/2a)[(a^2+wb^2)(1-e^{-iL(z-wb)})/(i(z-wb)) + (a-i wb) + (a+i wb) e^{-iL(z-wb)}], a=1/2, wb=conj(w).
+from pathlib import Path as _paths_Path
 import sys, numpy as np, time
 a = 0.5
 def Kmat(Z, W, L):
@@ -23,7 +24,7 @@ def U(Zs, L, ret=False):
     u = float(np.real(np.vdot(one, c)))
     if ret: return u, c, np.linalg.cond(G)
     return u
-zz = np.loadtxt('/Users/adriansager/playground/riemann/Riemann/Deep/WangAudit/zeros1250.txt')[:, 1]
+zz = np.loadtxt((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/WangAudit/zeros1250.txt'))[:, 1]
 mode = (sys.argv[1] if len(sys.argv) > 1 else 'all') if __name__ == '__main__' else 'none'
 t0 = time.time()
 if mode in ('check', 'all'):

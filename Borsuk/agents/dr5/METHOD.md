@@ -1,4 +1,4 @@
-# ExPowDR on DR(r) by slice polytopes and LP-method certificates (agent dr5)
+# ExPowDR on DR(r) by slice polytopes and LP-method certificates (agent a research track)
 
 Labels: **proved** (argument below), **certified** (exact re-check of every LP bound, script), **numerical**.  Notation as in
 p7cert's LEAN_CERT.md / R5_reduction.md / DR_note.md.  Five-contact K: compact, diam K <= 1, minimal ball B(o, sqrt r),
@@ -83,12 +83,12 @@ No finite-to-compact bridge is needed (statement for compact K; each part strict
   and those binding in its recorded check LPs (≈ 10x faster on slice [0, 0.26]; the checker re-solves every LP on the stored cuts).
 
 ## 6. Reviews
-- 2026-12-02 ≈13:02 UTC, fresh pi reviewer: GAPS — only the quantification of V4 (holds on R', not on all of DR; METHOD restricted it already;
+- 2026-12-02 ≈13:02 UTC, fresh review reviewer: GAPS — only the quantification of V4 (holds on R', not on all of DR; METHOD restricted it already;
   Lemma Delta covers the rest; "does not affect §5").  Wording fixed in §2.
-- 2026-12-02 ≈13:04 UTC, fresh pi reviewer, per point: (A) Lemma Delta OK, (B) V1-V7/McCormick OK, (C) Lemma L OK, (D) leaf argument OK,
+- 2026-12-02 ≈13:04 UTC, fresh review reviewer, per point: (A) Lemma Delta OK, (B) V1-V7/McCormick OK, (C) Lemma L OK, (D) leaf argument OK,
   (E) safe LP bound and phase-1 emptiness OK, (F) theorem logic OK (sorted lam_0 <= 1/5, so s_01 <= 1 - (5/16)^2 = 231/256 < 0.92).
   **OVERALL NO GAPS.**
-- 2026-12-02 17:07 UTC, fresh pi reviewer on COVERAGE.md, LEAN_IFACE.md v2.1 and the slice-boundary fix: (A) case split, endpoints, arithmetic OK;
+- 2026-12-02 17:07 UTC, fresh review reviewer on COVERAGE.md, LEAN_IFACE.md v2.1 and the slice-boundary fix: (A) case split, endpoints, arithmetic OK;
   (B) case (a) via T4h′(529/8192, [−9/128, 3/32]) (ρ₅ = 1225500/3301489 > ρ₀, d4 decreasing) and witness μ in case (b) OK; (C) slice-boundary
   fix complete (cover conclusion ⇒ BOUNDS, PSD rows, YCERT ⇒ YBOX) OK; (D) GAP: the format must require r1 > 0 (0 < r0 ≤ r1) — fixed in
   LEAN_IFACE v2.2 and ref_check.py.

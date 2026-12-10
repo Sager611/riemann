@@ -1,4 +1,4 @@
 {"round": 0, "n": 15, "tested": 1, "attack_tau": 1.0, "added": true, "sec": 3}
 {"round": 10, "n": 105, "tested": 16, "attack_tau": 0.91224, "added": false, "sec": 184}
 {"round": 17, "n": 105, "status": "ATTACKER_STUCK", "sec": 341}
-memcap: peak 77 MB, rc 0, 342 s
+

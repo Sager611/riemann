@@ -1,14 +1,14 @@
 NO IDEA: every monotone quantity of the de Bruijn–Newman flow runs only in the smoothing direction (t increasing). The complex-side ones (Σ Im z, Σ (Im z)², zero exactly when all zeros are real) are Littlewood's lemma plus the de Bruijn/Planat contraction, and they work the same way for Davenport–Heilbronn, whose pair 0.8085 + 85.70i lands at t ≈ 0.1764. The real-side ones (Perelman-type entropy and Fisher information, Stam, the entropy power inequality, all theorems since arXiv 2602.15822) give only lower bounds on Λ and miss a planted off-line pair by factors of 10² to 10³. Li–Yau/Hamilton log-concavity gives the Turán inequalities at every t (also at t = −3) and for DH as well.
 
-# Exploration explore7: monotonicity formulas of geometric analysis → RH tree (2026-11-05)
+# Exploration analysis: monotonicity formulas of geometric analysis → RH tree (2026-11-05)
 
 Field: Perelman's entropies (F, W, reduced volume, pseudolocality), Huisken's monotonicity and Colding–Minicozzi entropy, Li–Yau and Hamilton Harnack inequalities, and 2015–2026 monotone functionals for zeros of heat flows.
-Target: N2 (Λ) and N6 (Laguerre/Turán/Jensen). Not repeated: Almgren/Poon frequency, doubling index, Carleman, Poisson bound for the derivative lever (explore2, [ExploreUC](../ExploreUC/REPORT.md)); Calogero–Moser dynamics (R62, R71).
+Target: N2 (Λ) and N6 (Laguerre/Turán/Jensen). Not repeated: Almgren/Poon frequency, doubling index, Carleman, Poisson bound for the derivative lever (analysis, [ExploreUC](../ExploreUC/REPORT.md)); Calogero–Moser dynamics (R62, R71).
 Conventions: H_t(z) = ∫₀^∞ e^{tu²}Φ(u) cos(zu) du with H₀(z) = Ξ(z/2)/8 (Polymath units). Then ∂_tH = −H'', and simple zeros move by dz_j/dt = 2Σ_{k≠j} 1/(z_j − z_k).
 
 ## Survey (arXiv abs and e-print pages, web_search approach arxiv, 24 queries)
 - **Geometric analysis.** In one space dimension each monotonicity formula collapses to a known object:
-  - Huisken's Gaussian density and Colding–Minicozzi parabolic frequency (2002.11015; ancient caloric functions 1902.01736) become Poon's frequency, which explore2 already tested.
+  - Huisken's Gaussian density and Colding–Minicozzi parabolic frequency (2002.11015; ancient caloric functions 1902.01736) become Poon's frequency, which analysis already tested.
   - Perelman's F and W are Fisher information and the log-Sobolev functional along the heat flow.
   - Li–Yau and Hamilton estimates (generalized: 2312.16181; backward Harnack: 2508.19680; W-entropy: 1303.1242) are lower bounds on the Hessian of log u, that is, log-concavity statements.
 - **Finite free information theory.** Garza-Vargas–Srivastava–Stier, arXiv 2602.15822 (Feb 2026), prove these for real-rooted polynomials:
@@ -35,7 +35,7 @@ Conventions: H_t(z) = ∫₀^∞ e^{tu²}Φ(u) cos(zu) du with H₀(z) = Ξ(z/2)
 ## Why the field stops short
 1. **Direction.** Real-rootedness survives the flow toward larger t (de Bruijn) and is generically lost toward smaller t (collisions). So a quantity that is monotone for all configurations and vanishes exactly when every zero is real must decrease in t. An upper bound on Λ then needs that quantity's value at t = 0, which encodes where the zeros of ξ are (zero-free regions), plus a decay rate. Λ ≤ 0 needs the value 0 at t = 0, which is RH itself.
 2. **Real-side functionals are one-sided.** Entropy, Fisher information, Stam and the entropy power inequality are defined and proved only where the zeros are real. Applied between t₀ < t₁, they are necessary conditions for real zeros at t₀. They can refute Λ ≤ t₀ but never prove it, which is the Rodgers–Tao direction.
-3. **Scale.** ε-regularity and pseudolocality would need the parabolic regularity time at height x, about (4π/log(x/4π))², to exceed the band 0.108 still to be crossed. That holds only up to x ≈ 5·10¹⁷, and the Gaussian density already exceeds the collision value above γ ≈ 6·10⁵ (explore2). Rodgers–Tao's Λ ≥ 0 is this mismatch.
+3. **Scale.** ε-regularity and pseudolocality would need the parabolic regularity time at height x, about (4π/log(x/4π))², to exceed the band 0.108 still to be crossed. That holds only up to x ≈ 5·10¹⁷, and the Gaussian density already exceeds the collision value above γ ≈ 6·10⁵ (analysis). Rodgers–Tao's Λ ≥ 0 is this mismatch.
 4. **Log-concavity survives the flow at every t.** Multiplying the kernel by e^{tu²} keeps Φ(√w)e^{tw} log-concave in w = u² for every t. So Li–Yau-type inputs (Turán, PF₂) cannot tell t < Λ from t ≥ Λ.
 
 ## Transfers and tests
@@ -105,8 +105,8 @@ Conventions: H_t(z) = ∫₀^∞ e^{tu²}Φ(u) cos(zu) du with H₀(z) = Ξ(z/2)
 | 3 | T2: Li–Yau/Hamilton → Turán, Laguerre hierarchy | N6 | low | 0: holds at t = −3 and for DH | none | dies |
 | 4 | reduced volume, Hamilton Harnack along vertical lines, Hall–Ho, vertical zero numbers | — | low | 0 | — | argued dead |
 
-## Suggested NOGO line (orchestrator)
-- explore7 (Orca exploration: monotonicity formulas — Perelman entropy, Huisken/Colding–Minicozzi, Li–Yau/Hamilton) NO IDEA: monotone quantities of the de Bruijn–Newman flow run only toward larger t.
+## Suggested NOGO line
+- analysis NO IDEA: monotone quantities of the de Bruijn–Newman flow run only toward larger t.
   - Complex-side ones (Σ Im z, Σ (Im z)², zero exactly when all zeros are real) are Littlewood's lemma plus the de Bruijn/Planat contraction and act alike on Davenport–Heilbronn (its 0.8085 + 85.70i pair lands at t ≈ 0.1764).
   - Real-side ones (Fisher information, entropy, Stam, entropy power inequality; theorems since 2602.15822) give only lower bounds on Λ and miss a planted pair by 10²–10³×.
   - Li–Yau log-concavity gives the Turán inequalities at every t (also t = −3) and for DH.
@@ -120,9 +120,9 @@ Conventions: H_t(z) = ∫₀^∞ e^{tu²}Φ(u) cos(zu) du with H₀(z) = Ξ(z/2)
 - **N2/N6.** The Laguerre hierarchy ∂_t L_k = (k+1)(2k+1)L_{k+1} − ½∂_x²L_k is a compact way to state how the flow moves Laguerre positivity between orders. It is routine (it follows from J_t = (J_yy − J_xx)/2), so it belongs at most in COROLLARIES.
 
 ## Files
-- `t1_stam.py` (6.7 s, 40 MB): truncated Xi from 50 zeros; Fisher information, entropy, Stam, EPI, backward collision, planted pairs, V and S monotonicity. It writes `zeros50.json`.
-- `t2_harnack.py` (108 s, 40 MB): ζ and DH kernels (evenness, positivity, log-concavity in u²), Turán ratios for t from −3 to 0.3, the Laguerre hierarchy check.
-- `t3_complexside.py` (1258 s at nice 19, 45 MB): Littlewood identity; DH off-line zero under the DH heat flow; the same pair planted in ζ.
+- `t1_stam.py` (6.7 s, ): truncated Xi from 50 zeros; Fisher information, entropy, Stam, EPI, backward collision, planted pairs, V and S monotonicity. It writes `zeros50.json`.
+- `t2_harnack.py` (108 s, ): ζ and DH kernels (evenness, positivity, log-concavity in u²), Turán ratios for t from −3 to 0.3, the Laguerre hierarchy check.
+- `t3_complexside.py` (1258 s at nice 19, ): Littlewood identity; DH off-line zero under the DH heat flow; the same pair planted in ζ.
 - `outputs.txt`: all outputs, with the landing-time correction.
 - `zeros50.json`: the first 50 ordinates of ζ's zeros (mpmath).
 - Runs were single-threaded, under `perl alarm` ≤ 1700 s, one process at a time. Downloads are deleted.

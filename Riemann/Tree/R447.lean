@@ -4,7 +4,7 @@
 * Node: N8 (17th round; R444 before). Round type: [check] the new inputs and the escape routes of a fresh record of ours
   (gapbar, 12 Nov 2026, Riemann/Deep/GapBar: certified Λ > 3.324 with F = e^{ivtℒ}ζ(s)ζ(s+iκπ/ℒ)M(s+iκπ/(2ℒ)), r = 2,
   degree-80 real P, ϑ = 2499/10000; float ceiling 3.32658). BM's Lemma main with shifts α₃ = −β₃ (l.364-384) was checked
-  in the TeX by the orchestrator and by gapbar's second reviewer before this round.
+  in the TeX by the review and by gapbar's second reviewer before this round.
 * [check] Reductions with the shifted amplifier (BM 1410.3635v3 l.137-233, l.385-410): complex Wirtinger needs only endpoint
   zeros; the zeros of F still contain t_n and t_n − κπ/ℒ (l.182: consecutive zeros of F differ by ≤ (1 + o(1))κπ/ℒ under
   Λ ≤ κ; zeros of M only add points), multiple zeros of ζ stay multiple zeros of F (Theorem gap2, l.212-224), |F| is free

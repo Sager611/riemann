@@ -1,4 +1,4 @@
-/Users/adriansager/playground/riemann/.scratch/lst.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[local path]:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   now = datetime.datetime.utcnow()
 2610.01035  [math.NT 2026-10]  The sixth moment of the Riemann zeta function
 2610.18923  [math.NT 2026-10]  Large value estimates for Dirichlet polynomials and trilinear sums over short intervals

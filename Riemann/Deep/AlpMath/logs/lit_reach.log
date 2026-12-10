@@ -11,4 +11,4 @@ Linnik -> [('linnik_of_literature', 455, True)]
 WeylBranching -> [('weyl_branching_of_literature', 543, True)]
 QuadraticClassFieldTheory -> [('quadratic_class_field_theory_of_literature', 477, True)]
 GreenCuspidal -> [('green_cuspidal_of_literature', 397, True)]
-memcap: peak 0 MB rc=0
+

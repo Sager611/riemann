@@ -1,4 +1,4 @@
-# explore25 outputs (verbatim from the runs, 11 Nov 2026; every run < 15 min, < 100 MB, single-threaded)
+# analysis outputs (verbatim from the runs, 11 Nov 2026; every run < 15 min, < [measurement omitted], single-threaded)
 
 ## t1_maass.py (mpmath, 30 digits)
 I_k(s) numeric vs closed form (-1)^{k/2} sqrt(pi) G(s-1/2) G(s) / (G(s+k/2) G(s-k/2)), k = 0,2,4,6 at s = 1.3+0.7i, 0.9+5i, 2.1-3i: rel. err <= 4.0e-27

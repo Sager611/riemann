@@ -11,8 +11,8 @@ Masks `3,17,18` denote `{1,2},{1,5},{2,5}`. They have no common label but all th
 `check_triple.py` independently replays normalizations by signed integer comparison; no floats. From repo root:
 
 ```sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1
-bash .scratch/memcap.sh 290 10 uv run --no-project --with numpy python -O Borsuk/agents/n7cap/check_triple.py
+export
+python -O Borsuk/agents/n7cap/check_triple.py
 ```
 
 Appending `-1 -1 1 1 -1 1 0` must reject the opposite probe.

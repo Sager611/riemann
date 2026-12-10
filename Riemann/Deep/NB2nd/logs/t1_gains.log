@@ -39,7 +39,7 @@ N=640: L^2 I_N - C L = 3.56866 (J = 3.56266); L^2 d^2 - C L = -0.00550; S_N = L^
    small+end gain (K, kap, gain): [(20, 1.0, 3.5473), (50, 1.0, 3.5518), (50, 2.0, 3.5658), (100, 1.0, 3.5577)]
 done 0.2s
         0.61 real         0.40 user         0.10 sys
-            55607296  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -55,4 +55,4 @@ done 0.2s
                 1076  involuntary context switches
            453357560  instructions retired
            215427968  cycles elapsed
-            19644920  peak memory footprint
+

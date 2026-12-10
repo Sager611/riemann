@@ -1,4 +1,4 @@
-"""bound_joint.py (NUMERICAL estimate; orchestrator review 2026-12-04_1212): ONE coupled first-order inequality for the balanced
+"""bound_joint.py (NUMERICAL estimate; review review 2026-12-04_1212): ONE coupled first-order inequality for the balanced
 AND vertex-facet families on the same completion K:
    E_1(X) <= (1/2pi^2) int_{S^3} Psi_r(phi_K(d), |m_K(d)|) dd,   Psi_r = 15 psi_bal + 20 psi_vf      (Theorem L*, both families)
 bounded over all K by one layer-cake LP with ONE tube/area budget per level (shared by both families), versus the separate sum.

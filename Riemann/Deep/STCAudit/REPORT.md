@@ -31,20 +31,20 @@ Papers: [CG] Casaña-Giner, Zenodo 23866074 (1 Nov 2026); [IS] Ismail, Zenodo 23
 - Exact S(T), N(T) − M(T) on [1, 74 920] (Odlyzko's 10⁵ zeros): max|S| = 1.6287; every CG line and every IS row (printed or corrected) holds; smallest slack CG ℓ5 0.407. No counterexample: the slips are in proofs, the bounds are 2–4× the truth here.
 - CG's envelope lies below IS's at every T ≥ e (by ≥ 0.47; 3.899 vs 5.256 at 3.06·10¹⁰). Leading constants differ by method: Backlund's Jensen-disc average of ζ-growth exponents (≈ 0.1 floor now) vs Turing's exact identity, whose only log T is c_{R,1}/(2π), minimised by LP. CG uses no Jensen disc in Thm 2.1, so the HSW slip does not touch it.
 
-## For the orchestrator
+## For the review
 - Robin2Adic/cert.py and Ingham4/cert.py use HSW's 9.3675; BW (2025, footnote, TeX l. 118) says that value is a typo for 9.4925, and the slip adds ≈ 1.5·10⁻⁵ more: re-run both with ≥ 9.4926, or with CG's 0.08382 log T + 5.326 (T ≥ 1) if CG is accepted.
 - Dependents: IS rows 7–9 and BW Table 2 depend on the Patel–Yang refutation (count once); the HSW slip is a new refutation-type item (HSW → BW → IS).
-- Files (Riemann/Deep/STCAudit/): certify_K.py, certify_all.sh, certify_K_*.log (KCERT); bw_constants_own.py/.log; hsw_slip_size.py/.log; earlier scripts and logs as listed in FULLPROOF.md. All processes ≤ 214 MB (memcap).
+- Files (Riemann/Deep/STCAudit/): certify_K.py, certify_all.sh, certify_K_*.log (KCERT); bw_constants_own.py/.log; hsw_slip_size.py/.log; earlier scripts and logs as listed in FULLPROOF.md. All processes ≤ [measurement omitted] (resource wrapper).
 
 RH relevance: N7, N9
 
 ## Dependents rerun with 9.4926 (14 Nov 2026)
-Copies in /tmp/stc2, 9.3675 → 9.4926 (≥ 9.4925 + 1.5·10⁻⁵) in every .py (Li200k: r(93675,10000) → r(94926,10000)); each run under memcap 290 MB; machine load ≈ 15, so wall times are 2–4× the logged ones. Logs: dep_*.log here; drivers dep_*.py, dep_rerun*.sh.
+Copies in [local path], 9.3675 → 9.4926 (≥ 9.4925 + 1.5·10⁻⁵) in every .py (Li200k: r(93675,10000) → r(94926,10000)); each run under resource wrapper ; machine load ≈ 15, so wall times are 2–4× the logged ones. Logs: dep_*.log here; drivers dep_*.py, dep_rerun*.sh.
 
 | Script (logged run) | Rerun | Result |
 |---|---|---|
-| Ingham3/cert.py (193 s, 199 MB) | 445 s, 186 MB; cert.log and cert_result.json differ from the logged ones only in timings | unchanged: k = 7 every n ≥ 1; x0 = e^217.45, e^288.73, e^468.84, e^1881.03 (k = 6…3) and the δ-variant rows identical |
-| Li200k/verify.py (39 s, 36 MB) | 148 s, 22 MB; E(T0) = 14.213738 confirms the new constant | unchanged: N = 708,505,587,700,793,981,366,435,840 (a = ½), 717,734,280,405,823,147,676,270,592 (MTY), 952,080,909,647,480,761,027,133,440 (7/8) |
-| RobinHeight/certify.py (library of check_all.py; no logged run) | record claims of check_all.py (2), (4) via dep_robinheight_record.py: 162 s, 20 MB, all PASS | unchanged: Robin to 10^(10^38.6095) (7/8) and 10^(10^38.7133) (0.87338…), Nicolas to 1.04·10⁴⁰, 1.31·10⁴⁰; Level 1 ranges PASS |
-| RobinCH/certify.py (identical copy, library of certify3.py; check_all2.py 460 s, 80 MB) | record claims of check_all2.py (2), (3) via dep_robinch_record.py: 173 s, 21 MB, all PASS (first check_all2.py attempt failed: numpy missing from my uv line) | unchanged: Robin to 10^(10^46.7931), Nicolas p_k ≤ 1.78·10⁴⁸ (b0 = 0.87338…); Level 2-CH 10^(10^40.5656) |
+| Ingham3/cert.py (193 s, ) | 445 s, ; cert.log and cert_result.json differ from the logged ones only in timings | unchanged: k = 7 every n ≥ 1; x0 = e^217.45, e^288.73, e^468.84, e^1881.03 (k = 6…3) and the δ-variant rows identical |
+| Li200k/verify.py (39 s, ) | 148 s, ; E(T0) = 14.213738 confirms the new constant | unchanged: N = 708,505,587,700,793,981,366,435,840 (a = ½), 717,734,280,405,823,147,676,270,592 (MTY), 952,080,909,647,480,761,027,133,440 (7/8) |
+| RobinHeight/certify.py (library of check_all.py; no logged run) | record claims of check_all.py (2), (4) via dep_robinheight_record.py: 162 s, , all PASS | unchanged: Robin to 10^(10^38.6095) (7/8) and 10^(10^38.7133) (0.87338…), Nicolas to 1.04·10⁴⁰, 1.31·10⁴⁰; Level 1 ranges PASS |
+| RobinCH/certify.py (identical copy, library of certify3.py; check_all2.py 460 s, ) | record claims of check_all2.py (2), (3) via dep_robinch_record.py: 173 s, , all PASS (first check_all2.py attempt failed: numpy missing from my uv line) | unchanged: Robin to 10^(10^46.7931), Nicolas p_k ≤ 1.78·10⁴⁸ (b0 = 0.87338…); Level 2-CH 10^(10^40.5656) |
 - Not rerun: RobinHeight/check_all.py and RobinCH/check_all2.py in full (their other parts are the direct Nicolas check to 10⁷, which does not use N(T), and the b0 = 1 rows); Ingham3/check.py (float cross-check, patched but not run).

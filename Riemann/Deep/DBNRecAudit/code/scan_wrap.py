@@ -4,6 +4,8 @@
 # by the groups b in {3,5,7,11} (table lookups) plus the 2-group's value (constant over anchors) at NOFF in-anchor offsets; the top NTOP anchors are then evaluated in full
 # (all 4095 terms of Q+, 4000 points over the whole anchor, C helper 'dense'). Compares with bb's CERT sup and the cert's binding cell.
 # usage: scan_wrap.py ROW NTOP [NOFF=8]   (cwd = repo root; writes Riemann/Deep/DBNRecAudit/logs/scan_r<ROW>_<NOFF>off.json)
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, subprocess, os, math
 sys.argv, args = sys.argv[:1], sys.argv[1:]
 sys.path.insert(0, 'Riemann/Deep/DBNRecAudit/code')
@@ -46,7 +48,7 @@ g2 = [gval(2, th20 + d*float(w2)) for d in grid]
 g2max = max(g2); high = [d for d, v in zip(grid, g2) if v >= g2max - 0.08]
 d0, d1 = min(high), max(high)
 offs = [d0 + (d1 - d0)*(i + 0.5)/noff for i in range(noff)]
-fn = '/tmp/dbnra_keep/scan_in.txt'
+fn = (_paths_os.path.join(_paths_tmp(), 'dbnra_keep/scan_in.txt'))
 with open(fn, 'w') as fo:
     fo.write('%d %d %d\n' % (len(groups) - 1, K, len(offs)))
     fo.write(' '.join('%.12g' % gval(2, th20 + o*float(w2)) for o in offs) + '\n')   # 2-group: constant over anchors (drift < 10^-6 turn)
@@ -56,19 +58,19 @@ with open(fn, 'w') as fo:
         fo.write('%d %d\n' % (u64(xs*w), int(mp.nint(mp.frac(mp.mpf(Dd)*w)*two64)) % (1 << 64)))
         fo.write(' '.join(str(int(mp.nint(mp.frac(mp.mpf(o)*w)*two64)) % (1 << 64)) for o in offs) + '\n')
         fo.write(' '.join('%.12g' % gval(b, (i + 0.5)/4096) for i in range(4096)) + '\n')
-out = subprocess.run(['/tmp/dbnra_keep/scan', fn, str(ntop)], capture_output=True, text=True, check=True).stdout.split('\n')
+out = subprocess.run([(_paths_os.path.join(_paths_tmp(), 'dbnra_keep/scan')), fn, str(ntop)], capture_output=True, text=True, check=True).stdout.split('\n')
 top = sorted(([int(a), int(o), float(v)] for a, o, v in (l.split() for l in out if l.strip())), key=lambda z: -z[2])
 os.remove(fn)
 res = dict(row=row, K=K, g2_high_region=[d0, d1], offsets=offs, ntop=len(top), top10=top[:10], full=[])
 binding = 3244584625
 res['binding_rank'] = next((i for i, z in enumerate(top) if z[0] == binding), None)
-fb = '/tmp/dbnra_keep/scan_b.txt'
+fb = (_paths_os.path.join(_paths_tmp(), 'dbnra_keep/scan_b.txt'))
 for k, o, v in top[:min(len(top), ntop)]:
     xk = xs + k*mp.mpf(Dd)
     with open(fb, 'w') as fo:
         fo.write('%d\n' % (K_ - 1))
         for n in range(2, K_ + 1): fo.write('%.17g %.17g %.17g %.17g\n' % (float(ln[n]/2), lo[n], hi[n], float(mp.fmod(xk*ln[n]/2, 2*PI))))
-    r = subprocess.run(['/tmp/dbnra_keep/dense', fb, 'b', '0', repr(Dd), '4000'], capture_output=True, text=True, check=True).stdout.split()
+    r = subprocess.run([(_paths_os.path.join(_paths_tmp(), 'dbnra_keep/dense')), fb, 'b', '0', repr(Dd), '4000'], capture_output=True, text=True, check=True).stdout.split()
     res['full'].append(dict(k=k, P=v, Qplus_max=float(r[0]), at=float(r[1])))
 os.remove(fb)
 res['full'].sort(key=lambda z: -z['Qplus_max'])

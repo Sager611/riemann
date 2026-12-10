@@ -3,6 +3,7 @@
 # Resolution = build_graph.py's parser and namespace/open resolution; dot-field fallback only for the first
 # component after the longest resolved prefix (or after an unresolved head = local variable), as in Lean.
 # usage: lazy_bfs.py SRC OUT roots(comma) maxdepth
+import os as _paths_os
 import sys, os, time, array
 import numpy as np
 SRCF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_graph.py')
@@ -18,7 +19,7 @@ TYPEK = np.zeros(256, dtype=bool)
 for c in 'SCIDAO': TYPEK[ord(c)] = True
 nl = len(last); N = int(nper.sum())
 first = np.zeros(len(nper) + 1, dtype=np.int64); np.cumsum(nper, out=first[1:])
-paths = [ln.rstrip('\n') for ln in open('/Users/adriansager/playground/riemann/.scratch/alpcore/files.txt')]
+paths = [ln.rstrip('\n') for ln in open((_paths_os.environ.get('RIEMANN_PATH_75B4C97CA1', 'input-75b4c97ca1.txt')))]
 def lookh(cands):
     if not cands: return set(), []
     a = np.fromiter(cands, dtype=np.uint64, count=len(cands))

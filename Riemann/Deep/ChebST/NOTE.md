@@ -1,6 +1,6 @@
 # ChebST: Sato–Tate in every ideal class, for almost all discriminants (proofs)
 
-Date 2026-10-21. Brief: `.scratch/orca/chebst-brief.md`. Scratch: `.scratch/chebst/` (deleted at the end of the run; the outputs
+Date 2026-10-21. Brief: `[local file]`. Scratch: `[local file]` (deleted at the end of the run; the outputs
 quoted here are reproduced in the text): `cms.py` (the polynomials of §1 built by Hermite interpolation and checked on grids),
 `cms_table.py` (degrees for sample intervals; the uniform bound of Corollary M5 on 287 intervals), `params.py` (every
 parameter inequality of §2 for 2 ≤ m ≤ 80, routes F, H, H′, at A = threshold + 10⁻⁴, 10⁻², 0.1, 0.25: 9908 checks, 0 failures),

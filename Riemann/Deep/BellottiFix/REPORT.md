@@ -70,7 +70,7 @@ corrected columns come from code/indep.py at 50 digits; the corrected code match
   checked in every row. Printed: ½ + H_{1/δ−1}. Reason: the k-th nearest representative on each side has d ≥ (k−1)δ.
 - (4.13), l.858–871, per r: Σ_{d>1} ≤ X^{2δ}√(2π)(2I/δ + 4e^{1/6−π/2}) ≤ X^{2δ}√(2π)·2.4·I/δ (printed), since 2 + 4(1−α0)e^{1/6−π/2}/I ≤ 2.1199.
 - l.933: |G(½+it)| ≤ Σ|θ_jθ_k|[j,k]^{-1/2} ≤ c²P·W/log²W ≤ 9.75707 W/log²W (arb), where [j,k]^{-1/2} = (jk)^{-1/2}Σ_{r|(j,k)}h(r),
-  h(p) = √p−1, c = sup S(y)/√y ≤ 2.574121012 (orchestrator's reviewer, 14 Nov: rounding repaired; Arb ball upper end 2.5741210108618) and P ≤ 1.4725205, so c²P < 9.757067. A cruder 16P ≤ 23.5603 would raise C by 3.5–17% instead.
+  h(p) = √p−1, c = sup S(y)/√y ≤ 2.574121012 and P ≤ 1.4725205, so c²P < 9.757067. A cruder 16P ≤ 23.5603 would raise C by 3.5–17% instead.
 - Reviewer, first pass: A (c3), B (c4 valid), D ((v+w)^4) CORRECT; C GAP only because the numerical constants were not yet certified.
   cert.py (arb) then certified them. Second pass: E (F_A) and F (certification) both GAP, on stated bounds only. E: F_A(0.576) =
   1.13615 > 1.1361, now stated as ≤ 1.1362, and the step fails only for some δ. F: propagate the float error, and quote c²P ≤ 9.757067.
@@ -111,7 +111,7 @@ corrected columns come from code/indep.py at 50 digits; the corrected code match
   50-digit implementation. code/prodP.py, sqfree.py, cert.py: the G constants. code/table.py, kln.py, mono.py, split.py: summaries.
   code/runall.sh runs everything.
 - logs/: orig.json (31/38 exact, the other 7 explained above), fix*.json, indep_all.json, spot50.json, table.md, kln.log, mono.log,
-  cert.log, plus memcap and /usr/bin/time peaks: every run < 141 MB RSS (cap 290 MB), one process at a time.
+  cert.log, plus resource wrapper and /usr/bin/time peaks: every run < [measurement omitted] RSS (cap ), one process at a time.
 
 
 RH relevance: N7

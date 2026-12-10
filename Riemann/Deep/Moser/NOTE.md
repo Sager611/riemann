@@ -90,7 +90,7 @@ four stages; V checks the first two for completeness, and the third is exhaustiv
    (min optimum 1.0000079): the tree must be regrown for a smaller K.
 2. Scale 0.9995: 14 986 leaves (from Keller's tree, adaptive). Scale 0.998: 29 137 leaves, 27 more
    orientations, 43 300 expansions in 23 min with 3 workers (from the 0.9995 tree). Record.
-3. Re-check 2026-10-23: verify_upper.py ACCEPT (~12 min, one low-power core, 56 MB); final re-run
+3. Re-check 2026-10-23: verify_upper.py ACCEPT (~12 min, one low-power core, ); final re-run
    09:14 UTC on the shipped cert/: ACCEPT, same area; polygon.json checked exactly against cert/header.json;
    crosscheck_exact.py OK (29 137 leaves pass Keller's exact.Geometry.valid; ~6 min).
    Review fixes (10:05 UTC): the floating-point atan2 winding test in check_shape replaced by an
@@ -101,7 +101,7 @@ four stages; V checks the first two for completeness, and the third is exhaustiv
    estimated limits 0.2445-0.2452, no gain.
 5. Scale 0.997 (area 0.24486): grown from the 0.998 tree; after ~66 000 expansions 29 700 leaves done,
    35 900 cells open and flat (single-core rate ~300 expansions/min under the CPU limits). It needs
-   >= 65 000 leaves = >= 30 MB in this format (budget 20 MB) and est. 4-11 more CPU-hours: stopped.
+   >= 65 000 leaves = >=  in this format (budget ) and est. 4-11 more CPU-hours: stopped.
 6. Certificate size: 461 bytes per leaf after xz; ~572 rows per leaf with ~2.4-digit weights (dense
    interior-point solutions). A leaf only needs about 2 rows per contact point (Caratheodory), so
    sparse basic re-solves should shrink certificates ~4x and make scales 0.997-0.9965 affordable.
@@ -113,4 +113,4 @@ version (Tao et al. constant 13a, whose best listed upper bound is still pi/12).
 
 ## Lower bound
 Not attempted: it needs a new certified minimisation of hull areas over arc placements (the
-rotation-only proof above used 434 million leaves, 9.9 GB). The upper bound was the easier target.
+rotation-only proof above used 434 million leaves, ). The upper bound was the easier target.

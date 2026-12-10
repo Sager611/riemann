@@ -17,4 +17,4 @@ P5: brute force over all k x k matrices mod q (q prime)
 P6: ClassNumberFormula2 integrality, E = Q(zeta12), F = Q(sqrt3), f = 2
   masses {1: '1/12', 2: '1/288', 3: '1/10368', 4: '23/2488320', 5: '23/5971968', 6: '38663/3009871872'}
   cases 1548 non-integral RHS 0 examples []
-memcap: peak 0 MB rc=0
+

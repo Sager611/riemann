@@ -1,5 +1,6 @@
+from pathlib import Path as _paths_Path
 import os,json,re,time,datetime,sys
-ROOT='/Users/adriansager/playground/riemann'
+ROOT=(str(_paths_Path(__file__).resolve().parents[4]))
 d=json.load(open(ROOT+'/.scratch/oaisext/closure.json'))
 up=set(d['up']); down=set(d['down'])
 def src(m): return os.path.join(ROOT,*m.split('.'))+'.lean'

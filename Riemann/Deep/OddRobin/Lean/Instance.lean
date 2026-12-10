@@ -6,8 +6,8 @@ import Mathlib.NumberTheory.LSeries.RiemannZeta
 /-!
 # Instantiation with Mathlib's Real.log, Real.exp, γ and RiemannHypothesis
 
-NOT COMPILED: its imports exceed the 290 MB memory cap (Mathlib.Analysis.SpecialFunctions.Log.Basic alone
-peaks at 326 MB, Mathlib.NumberTheory.LSeries.RiemannZeta alone at 342 MB). Every field below is a
+NOT COMPILED: its imports exceed the  memory cap (Mathlib.Analysis.SpecialFunctions.Log.Basic alone
+peaks at [measurement omitted], Mathlib.NumberTheory.LSeries.RiemannZeta alone at [measurement omitted]). Every field below is a
 Mathlib theorem or a LogSeries.lean theorem; the file only plugs them into Main.lean.
 -/
 

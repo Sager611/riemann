@@ -30,11 +30,11 @@ Then, with explicit constants and no other unproved input:
   computable"); Naslund (Hexagon 2610.00018, q^{3.99} for q ≥ q₀, "we do not compute q₀ or C"); ours L ≤ 7/3 with ≪_ε
   (COROLLARIES.md, ArtinHalfPlane). GRH: Bach–Sorenson p ≤ 2(q log q)² type bounds; 2404.08380.
 - Power-saving PNT in progressions from the 2026 half-planes: non-explicit only (Zenodo 23608576: x^{7/8} log²(qx), constant unspecified;
-  OpenAI, 5 Oct: x^{11/12}). Platt–Trudgian (arXiv 2610.29018) said the explicit version "could be improved almost instantly".
+  external, 5 Oct: x^{11/12}). Platt–Trudgian (arXiv 2610.29018) said the explicit version "could be improved almost instantly".
 - |L'/L(1, χ)|: unconditional C₅ log log q with C₅ ≈ 10¹¹ by formula only (Hexagon 2610.00256v3, Harvest1 evaluation); GRH gives
   2 log log q + O(1) (Ihara–Murty–Shimura).
 - Least character non-residue: explicit unconditional bounds only of Burgess strength q^{1/4+o(1)} (e.g. explicit Burgess for composite
-  q ≥ 1.627·10¹⁹, arXiv 2610.22939); polylogarithmic only under GRH (Bach: 3 log² q) or with an unspecified constant (OpenAI QRH,
+  q ≥ 1.627·10¹⁹, arXiv 2610.22939); polylogarithmic only under GRH (Bach: 3 log² q) or with an unspecified constant (external QRH,
   30 Sep, Cor 1.2: C(log p)³²).
 
 ## Method
@@ -54,13 +54,13 @@ DERIVATION.md has every step. In short:
   7307 certified cells in (log q, log x) for 64 ≤ x ≤ e⁶⁰, q ≤ x; an explicit tail for x ≥ e⁶⁰; x < q directly; q ≤ x < 66 exactly.
 
 ## Certificate
-One command (14 s, about 50 MB, one thread; python-flint Arb, 200 bits; every inequality a certified ball sign, else abort):
+One command (14 s, about [measurement omitted], one thread; python-flint Arb, 200 bits; every inequality a certified ball sign, else abort):
 
     cd Riemann/Deep/ExplProg && uv run --no-project --with python-flint --with mpmath python3 cert.py all
 
 Output: logs/cert_output.txt. The only non-Arb proof step is the exact least-prime sieve for 2 ≤ q < 100 in sanity.py (integer
 sieve; there log p(a,q) ≤ 0.426·log((q log q)^{7.8978}) and, for q ≥ 3, ≤ 0.313·log((φ(q) log q)^{7.8978}); run:
-uv run --no-project --with numpy python3 sanity.py, 7 min, ~0.5 GB; logs/sanity_output.txt).
+uv run --no-project --with numpy python3 sanity.py, 7 min, ~[measurement omitted]; logs/sanity_output.txt).
 
 ## Checks
 - Exact least primes for all 2 ≤ q ≤ 10⁴ and all classes (sieve to 10⁸): max log p(a,q)/log q = 1.83 (q = 5, p = 19); worst ratio
@@ -90,7 +90,7 @@ explicit polylogarithmic non-residue bound. Best previous numeric all-q results:
 as a constant (routine). Details: NOVELTY.md.
 
 ## Caveat
-- Everything is conditional only on H, which is Lean-kernel-checked (tracker admission) but not refereed; with OpenAI's 7/8 the same code
+- Everything is conditional only on H, which is Lean-kernel-checked (tracker admission) but not refereed; with the cited source's 7/8 the same code
   gives exponent 8 (not run).
 - Not refereed, no external reviewer yet. The constants are far from optimal: 72% of the leading coefficient comes from the ≈ 0.455 log q
   zeros below height 5/7 that the BMOR count cannot localise, all placed at height 0.

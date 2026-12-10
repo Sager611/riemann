@@ -6,9 +6,9 @@ kappa=4.0000 D=36: N=8 lam/k^2=0.596635 (v=1.3005) | N=16 lam/k^2=0.596636 (v=1.
 kappa=5.0000 D=38: N=8 lam/k^2=0.370925 (v=1.2886) | N=16 lam/k^2=0.370925 (v=1.2886) | lam=9.2731 ; ess ratio(v)=6.1426, 1/Var_w=6.1993 [38s]
 kappa=6.0000 D=40: N=8 lam/k^2=0.233478 (v=1.2767) | N=16 lam/k^2=0.233478 (v=1.2767) | lam=8.4052 ; ess ratio(v)=6.1823, 1/Var_w=6.2097 [44s]
 kappa=8.0000 D=43: N=8 lam/k^2=0.121086 (v=1.2421) | N=16 lam/k^2=0.121086 (v=1.2422) | lam=7.7495 ; ess ratio(v)=6.1162, 1/Var_w=6.1162 [50s]
-peak 104 MB
+peak [measurement omitted]
        50.99 real        45.49 user         1.98 sys
-           108675072  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -24,4 +24,4 @@ peak 104 MB
                63704  involuntary context switches
            449505648  instructions retired
            218552456  cycles elapsed
-            28099088  peak memory footprint
+

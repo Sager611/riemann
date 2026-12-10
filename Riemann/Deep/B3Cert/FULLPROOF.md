@@ -1,4 +1,4 @@
-# B3Cert — FULLPROOF (b3cert, Orca, 20 Nov 2026)
+# B3Cert — FULLPROOF (b3cert, analysis, 20 Nov 2026)
 Sources: SL = Santibáñez-Leal, Zenodo 23134787 v0.03, TeX = main.tex of the source zip 23135354 ("l." = its lines); E1 = Riemann/Deep/SantiAudit/E1.md;
 E1A = Riemann/Deep/E1Audit/FULLPROOF.md; CA = Riemann/Deep/CeilAudit/REPORT.md (B3). Notation as E1 §2: T large, L = log T, H = T^θ, K := T/H, τ := T/H²,
 shifts α, β with |α|, |β| ≤ C0/L (so |d|, |z| ≤ 1/8 for L ≥ 16C0; d = α+β, z = α−β), coprime p, q, pq ≤ y² = T^{2ν}, n ≥ 1,
@@ -116,8 +116,8 @@ Detector: SL/EXP-010 frozen (P, Q) (exactly admissible: P(0) = 0, P(1) = 1, Q(0)
 κ = 1 − R^{−1}log c(P, Q, R, ν). Every input of this chain other than Thm 1.2 is θ-free on (0, 1).
 
 
-## 6. Float falsification (own scripts; single-threaded; memcap peaks in logs/*.err)
-F1 (code/b3c_fals.py, logs/b3c_fals_part1.log + part2.log; peak 139 MB; part 1 killed by memcap at 309 MB on an unchunked Bessel array at T = 1e7,
+## 6. Float falsification (own scripts; single-threaded; resource wrapper peaks in logs/*.err)
+F1 (code/b3c_fals.py, logs/b3c_fals_part1.log + part2.log; peak [measurement omitted]; part 1 killed by resource wrapper at [measurement omitted] on an unchunked Bessel array at T = 1e7,
 θ = 0.40 — fixed, rows redone in part 2, nothing from the killed row used). Exact profile by FFT in u = H(e^{2y/H} − 1) (vs brute y-quadrature 2.0–2.1·10⁻⁵),
 complex β kept in the amplitude, both Hankel branches separately, r = n/N0 on 29 log-points in [0.003, 8] (𝒯 depends on (n, pq) only via n/pq, so this
 covers every n, p, q: N0 ≤ y²τ, r ≥ 1/N0), shifts (α, β) ∈ {(0.01, 0.02), (0.05+0.1i, −0.03+0.07i), (0.1+0.2i, −0.1−0.15i), (0.2−0.1i, 0.03+0.2i)}:
@@ -139,12 +139,12 @@ m(ρ) on 801 points of I_σ by s-quadrature, outer ∫_{I_σ}f·m·e^{iψ}dΛ, c
 | 1e6 | 0.45 | 2 | 1.4e4 | ±1 | 0.01380 / 0.01380 (≤ 8.0e−5) | 5.63 ≤ 54.4 | 11.4 ≤ 2.76e4 | 1.6e−5 ≤ 374 | 8.41e4 |
 | 1e6 | 0.40 | 0.01 | 1996 | ±1 | 0.31427 / 0.31427 (1.6e−6) | 5.66 ≤ 54.4 | 13.0 ≤ 2.81e4 | 6.2e−4 ≤ 374 | 8.54e4 |
 | 1e6 | 0.40 | 0.3 | 1.1e4 | ±1 | 0.19932 / 0.19932 (≤ 6.4e−5) | 5.63 ≤ 54.4 | 11.5 ≤ 2.76e4 | 5.6e−6 ≤ 374 | 8.42e4 |
-(shifts 0.05+0.1i, −0.03+0.07i; σ = +1 and −1 agree to 4 digits; θ = 0.40, r = 2 skipped: its grids would pass the 290 MB cap; peaks 272/233 MB.)
+(shifts 0.05+0.1i, −0.03+0.07i; σ = +1 and −1 agree to 4 digits; θ = 0.40, r = 2 skipped: its grids would pass the  cap; peaks 272/.)
 The Λ-route (Fubini + both substitutions + the I_σ/N_σ split, with χ̃) reproduces the ξ-route to ≤ 8·10⁻⁵: Step a is numerically exact. Each intermediate
 bound of the proof holds with room (|m| 10×, Var m 2000×, J on N_σ ≥ 10⁴×); the explicit constant C1 ≈ 8.5·10⁴ is loose (observed ≤ 0.36 per branch).
 
 
-## 7. Reviews (reviewer subagent; statement and proof of §§1–2 pasted inline each time)
+## 7. Reviews
 - Pass 1: "GAP" for bookkeeping only — (a) displayed majorant of Var f false at H = 1 (3.868 > 3), (b) (ii) needs H ≤ T, (c) Cor B′ tail gave T^{−9}; it confirmed
   Fubini, both substitutions, the three phases, α and the Jacobian; Step b; Step c (|m|, |∂_ρm| = O(X0^{−1/2})); Step d's signs and constants under c_r ≤ H/46;
   "Crucially, stationary-range cancellation survives: m remains inside the outer oscillatory integral. Absolute integration occurs only in the nonstationary region";
@@ -155,7 +155,7 @@ bound of the proof holds with room (|m| 10×, Var m 2000×, J on N_σ ≥ 10⁴�
 - Pass 4 (Lemma R and §4, pasted inline): VERDICT CORRECT — Fubini (‖G‖₁‖W‖₁), uniform holomorphic O(H/T), pole cancellation at d = 0 including for M − M_0
   (maximum modulus in d with β fixed; use slightly enlarged shift disks before Cauchy), off-band with the large-x tail, ε = +1 pointwise negligible, K-branch with
   sup|A| only. §5 (profile-free) not sent. Lemma R also checked numerically to 10⁻⁷–10⁻⁹ (F1).
-- Repair (orchestrator referee, 20 Nov): an independent referee found Lemma B (i)–(ii), Corollary B′ (n-sum, dual-total exponent) and Lemma R's direct
+- Repair: an independent referee found Lemma B (i)–(ii), Corollary B′ (n-sum, dual-total exponent) and Lemma R's direct
   Fourier-inversion proof CORRECT, and one removable GAP: §1 asserted Σ_j A_{−1,j} = A_{−1}, false as a convergent series (β = 0, ξ = T/2π:
   |A_{−1,j}(ξ)| ≳ (T/2)^je^{j²/H²}/j! for large j, so the terms do not tend to 0; exp(iφ)'s Taylor series converges only pointwise in y, and
   e^{|φ|} = exp(2πξ|e^{2y/H} − 1 − 2y/H|) is not integrable against e^{−y²}, so Σ_j and ∫dy do not commute), and §3 identified the sum of E1's
@@ -166,7 +166,7 @@ bound of the proof holds with room (|m| 10×, Var m 2000×, J on N_σ ≥ 10⁴�
   directly (FFT and quadrature of the y-integral), never a series. The theorem is unchanged.
 
 
-## 8. Step (5): Arb certificates (code/b3c_arb.py, logs/b3c_arb.log; python-flint, 4000 bits, exact rationals for every integral; rerun identical; peak 18.6 MB)
+## 8. Step (5): Arb certificates (code/b3c_arb.py, logs/b3c_arb.log; python-flint, 4000 bits, exact rationals for every integral; rerun identical; peak [measurement omitted])
 - Detector (SantiAudit/params_exp010.json, ν = 999/10000 set, nu12.py's construction): P(0) = 0, P(1) = 1, Q(0) = 1, Q(y) + Q(1 − y) ≡ 1 exactly, deg Q = 201.
 - Check: κ(3/25, R = 177/20) = 0.0844779079697484032032447429603 ± 4·10⁻³² = E1's κ1 to every digit.
 - κ := κ(121/1000, R = 44/5) = 0.0850387603917657602445070238217 ± 4.8·10⁻³² (c = 3138.99796501994347827760614809 ± 1.4·10⁻²⁷).

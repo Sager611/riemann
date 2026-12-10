@@ -1,16 +1,16 @@
 # Fourth moment below κ = 3/4: working notes (2026-10-21)
 
-Brief: `.scratch/orca/kappa-brief.md`. Verdict: [REPORT.md](REPORT.md), NO REFUTATION.
+Brief: `[local file]`. Verdict: [REPORT.md](REPORT.md), NO REFUTATION.
 
 ## Sources
-- **OpenAI 7/8:** `preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/build/paper.tex` (16,677 lines), fetched from github.com/openai/math via the GitHub API and raw.githubusercontent.
+- **the cited source 7/8:** `preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/build/paper.tex` (16,677 lines), fetched from github.com/the cited source/math via the GitHub API and raw.githubusercontent.
 - **Xu–Sang 2610.15291v7:** `seven_eighths_and_beyond_v7.tex` (2,894 lines).
 - **Liu 2610.12234:** `combine_v2-2.tex` (6,338 lines).
 - **Liu 2610.26835:** `number_fields_v2.tex` (11,410 lines).
-- The three arXiv sources come from the e-prints. All downloads lived in .scratch/kappa/, which is now deleted.
-- **Lean:** our port Riemann/Deep/QRH/OAI/NumberTheory/DirichletL (openai/math commit 1581d4cb).
+- The three arXiv sources come from the e-prints. All downloads lived in [local file], which is now deleted.
+- **Lean:** our port Riemann/Deep/QRH/OAI/NumberTheory/DirichletL (external/math commit 1581d4cb).
 
-## 1. Lemma 18.1 and its proof (OpenAI §18, l. 12477–14984)
+## 1. Lemma 18.1 and its proof (the cited source §18, l. 12477–14984)
 - **Statement** (l. 12531–12579): 3/4 ≤ κ ≤ 1. The z > 0 case requires n1 + n2 + 6κz ≤ M and, when κ < 1, β_* ≤ (1+κ)/2. The mesh is "uniform for κ ∈ [3/4,1]".
 - **Supporting lemmas:**
   - Lemma 18.2, "Common coefficient under complete extraction" (l. 13953–13996): no κ.
@@ -31,9 +31,9 @@ Brief: `.scratch/orca/kappa-brief.md`. Verdict: [REPORT.md](REPORT.md), NO REFUT
 | 14905–14907 | Principal exponent κz, contour cost 2ez | OK |
 
 - **General threshold.** In the comparison, write q = 6κ−1. The bounds become A_comp ≤ (2/3 + 1/(3q))M + ξ and A_comp + qz ≤ (5/6 + 1/(3q))M + ξ, so the margin is (q−2)M/(6q). It is positive for every κ > 1/2 and equals M/15 at q = 10/3.
-- **Why 13/18.** It is exactly the point where OpenAI's printed constants (M/20, 23/30, 14/15, M/15) survive unchanged.
+- **Why 13/18.** It is exactly the point where the cited source's printed constants (M/20, 23/30, 14/15, M/15) survive unchanged.
 - **No use below 11/15.** Going lower is useless: Liu 2610.26835 (l. 10205–10213) shows B ≥ 13/15 for this method, hence κ ≥ 11/15 > 13/18.
-- **§19 uses κ, but not as part of the lemma.** OpenAI's row count (κ = 3/4 + 2Δ, l. 15100; plain capacity ≤ 2/27, l. 15382–15384) uses κ ≥ 3/4 only to check that the selection fits the prime supply. The refinements redo this count themselves.
+- **§19 uses κ, but not as part of the lemma.** the cited source's row count (κ = 3/4 + 2Δ, l. 15100; plain capacity ≤ 2/27, l. 15382–15384) uses κ ≥ 3/4 only to check that the selection fits the prime supply. The refinements redo this count themselves.
 
 ## 2. Lean port
 - **The induction.** The plain moment is the Energy/ width induction:
@@ -51,7 +51,7 @@ Brief: `.scratch/orca/kappa-brief.md`. Verdict: [REPORT.md](REPORT.md), NO REFUT
 - **Every other consumption** is κ ≥ 0, κ ≥ 1/6 or 6κ−1 ≥ 0:
   - FirstSourceParameters, Natural*Stage, Capped*, ZeroGrowthPhysical, PositiveBalancedAdmission and PositiveHighSource.balanced_volume_bound;
   - the Moments/*ChildCapacity lemmas take only 0 ≤ κ.
-- **Outside the lemma:** Hecke/DetectorRowCountCrossing.lean:106, plain_capacity_bound ((1−2m)/(6κ) ≤ 2/27). This is OpenAI's own row count, and it fails at κ = 13/18 (1/13 > 2/27). The refinements do not use it.
+- **Outside the lemma:** Hecke/DetectorRowCountCrossing.lean:106, plain_capacity_bound ((1−2m)/(6κ) ≤ 2/27). This is the cited source's own row count, and it fails at κ = 13/18 (1/13 > 2/27). The refinements do not use it.
 - **kappa_margins.py** checks the robust gate by an exact rational LP (vertex enumeration):
   - κ = 3/4: 16/21 and 13/14 with no slack, and 131/168 and 53/56 at e = ξ = 1/56;
   - κ = 13/18: 23/30 and 14/15, and 659/840 ≤ 5/6 and 799/840 ≤ 1.
@@ -79,9 +79,9 @@ Brief: `.scratch/orca/kappa-brief.md`. Verdict: [REPORT.md](REPORT.md), NO REFUT
 - **Verdict.** All three are proofs by modification of the source. Their list of κ-dependent steps matches every κ-use found above, in both the TeX and the Lean. None is machine-checked.
 
 ## 4. Not checked here
-- OpenAI's proof for κ ≥ 3/4 itself: it is Lean-checked through our port (Riemann/Deep/QRH/REPORT.md), and was taken as given.
+- the cited source's proof for κ ≥ 3/4 itself: it is Lean-checked through our port (Riemann/Deep/QRH/REPORT.md), and was taken as given.
 - The refinements' other steps: the averaged numerator beyond its use of the moment, their parameter certificates, and Liu's general-field Part II beyond the moment's κ-steps.
 
 ## Cost
-- kappa_margins.py: 0.5 s and 16 MB peak (pure stdlib). Everything else was rg and reading.
+- kappa_margins.py: 0.5 s and  peak (pure stdlib). Everything else was rg and reading.
 - No Lean builds; no commits.

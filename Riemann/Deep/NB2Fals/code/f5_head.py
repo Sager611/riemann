@@ -1,8 +1,9 @@
 # nb2fals f5: (i) head constant: fits of Sigma_K on K in [40, NMAX] (Sigma_inf - A/log K; Sigma_inf - A K^-theta), J - Sigma_NMAX;
 # (ii) the one-sided combination C2 <= (J - Sigma_NMAX) + Qbar with Q = C2 - (J - Sigma_N) from the GP fits (fitted shape and B), trend and none.
+from pathlib import Path as _paths_Path
 import os, sys, math, numpy as np
 os.environ.setdefault('NB2F_NMAX', '4000'); sys.argv = ['f3', 'none']
-exec(open('/Users/adriansager/playground/riemann/Riemann/Deep/NB2Fals/code/f3_robust.py').read())
+exec(open((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/NB2Fals/code/f3_robust.py')).read())
 J = 3.5626634565363677; Sig = np.load(O + f'perN{NMX}.npz')['Sig']
 KK = np.arange(40, NMX + 1); S = Sig[KK - 1]
 def lsq(X): coef, *_ = np.linalg.lstsq(X, S, rcond=None); return coef, float(np.sqrt(np.mean((X @ coef - S) ** 2)))

@@ -12,7 +12,7 @@ DISCOVERY: Theorem A (Sun–Hou Conjecture 3.5(i), Nanjing Univ. J. Math. Biquar
 - **Sharpness.** A fails for q = 3, 5, 7 and holds for q = 4. B fails for q = 7 and every a₀ ≠ 0.
 - **Rigour.** All inequalities use exact `Fraction` arithmetic, with √q replaced by rational upper bounds. Field arithmetic is honest: F_p[x]/(f), with x verified to have order q−1. A brute-force DFT on 16 fields confirmed the character-sum bound (ratio at most 0.84). For q ≤ 81, exact α and κ (networkx) agree with the proved bounds.
 - **Novelty.** arXiv still has only v1 of both papers. An arXiv search on 2026-10-22 found no completion.
-- **Files** (`Riemann/Deep/SunComplete/`, under 1 MB):
+- **Files** (`Riemann/Deep/SunComplete/`, under ):
   - `NOTE.md` — full proofs.
   - `verify.py` — about 5–10 s; checks Lemma 6, re-derives E_A and E_B, checks all certificates and rebuilds 541 (B)-cycles; `--cross` reruns the C checks.
   - `certA.json`, `certB.json.gz` — certificates.

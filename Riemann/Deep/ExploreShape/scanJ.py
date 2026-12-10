@@ -1,4 +1,4 @@
-"""explore53: scan h_J (J-th order local criterion, joint with the amplifier) over kappa for several J at once.
+"""analysis: scan h_J (J-th order local criterion, joint with the amplifier) over kappa for several J at once.
 usage: scanJ.py r theta d Jmax kappa1 kappa2 ...   -> logs/scanJ_r{r}_d{d}.json (appends)"""
 import sys, os, json
 import numpy as np

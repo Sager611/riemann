@@ -8,4 +8,4 @@ OOS OLS K=0: fit [100,1280] -> (1280,5500]: weighted mean error +0.0050, rms err
 OOS OLS K=5: fit [100,1280] -> (1280,5500]: weighted mean error -377.7696, rms error 1034.6282 vs sd(y) 0.0052; c(fit) = +1252.3487
 OOS OLS K=0: fit [100,4000] -> (4000,5500]: weighted mean error -0.0021, rms error 0.0025 vs sd(y) 0.0013; c(fit) = -0.0193
 OOS OLS K=5: fit [100,4000] -> (4000,5500]: weighted mean error +0.0156, rms error 0.0175 vs sd(y) 0.0013; c(fit) = -0.0269
-memcap: peak 0 MB rc=0
+

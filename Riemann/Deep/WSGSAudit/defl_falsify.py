@@ -2,8 +2,10 @@
 # Mode 'orth': replace g by a vector orthogonal to the truncated ground vector xi_N. Then f = xi_N has <f, g> = 0 and
 # Q(f) = e1(N) <= U < eps, so Q(f) - eps||f||^2 + M<f,g>^2 < 0 and the certificate MUST fail. Mode 'normal': unchanged (control).
 # Usage: defl_falsify.py mode c eps bits K2   (env WS_NG, WS_M, WZ_RSCAN, WZ_SCAN as for cert_simple.py)
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys
-sys.path.insert(0, '/tmp/wsgs_copy')
+sys.path.insert(0, (_paths_os.path.join(_paths_tmp(), 'wsgs_copy')))
 import cert_simple as CS
 from flint import arb
 mode = sys.argv[1]

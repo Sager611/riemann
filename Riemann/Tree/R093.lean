@@ -10,5 +10,5 @@
 | off-line zero of the Epstein zeta x² + 5y² | high (no Epstein infrastructure) | high |
 | Lehmer pair near 7005 | high | high |
 | first Gram-law failure near 282.45 | high | medium |
-| a zero of ζ' with Re s > 1/2 | high | low (ζ' has such zeros; Speiser concerns Re s < 1/2 — a scout misread) |
+| a zero of ζ' with Re s > 1/2 | high | low (ζ' has such zeros; Speiser concerns Re s < 1/2 — a review misread) |
 -/

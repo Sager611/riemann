@@ -1,11 +1,13 @@
 
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, math, sys, json, time
 from scipy.optimize import linprog
 from numpy.polynomial import chebyshev as C
 X=6000000185827.0; LOGT=math.log(X/(4*math.pi)); RHO=LOGT/(4*math.pi); S=1/RHO
 TH=0.8733458561067185768; Y0=2*TH-1
 pr=math.pi*RHO; us=2*pr; A=2*S; M=200; PT=M*A
-d=np.load("/tmp/ceil3_lambda.npz"); u=d["u"]; mu=d["mu"]; UEX=math.log(1e7)
+d=np.load((_paths_os.path.join(_paths_tmp(), 'ceil3_lambda.npz'))); u=d["u"]; mu=d["mu"]; UEX=math.log(1e7)
 def points(ucut=math.log(3000.), bw=0.003, du=0.01, U=250.):
     m1=u<ucut; pu=[u[m1]]; pw=[mu[m1]]; m2=~m1
     b=np.floor((u[m2]-ucut)/bw).astype(np.int64)

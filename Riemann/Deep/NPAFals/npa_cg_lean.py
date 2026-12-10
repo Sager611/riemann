@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # npafals CHANGE vs ExploreNPA/npa_cg.py: memory-lean column generation (random initial on-line columns + big-M slacks, rays priced
-# as zero-mass columns instead of all appended, phase 1 on-line only, phase 2 all configurations), so N = 7 fits under 290 MB;
-# candidate columns copied (jobs after 23:33 UTC; before, views kept whole pricing blocks alive: N = 7 L4 off peaked at 287 MB).
+# as zero-mass columns instead of all appended, phase 1 on-line only, phase 2 all configurations), so N = 7 fits under ;
+# candidate columns copied (jobs after 23:33 UTC; before, views kept whole pricing blocks alive: N = 7 L4 off peaked at [measurement omitted]).
 # usage: npa_cg_lean.py N M s1,s2,... SETS world [-rays]   (SETS as npa_cg.py rowspec: P P3 L4 Q4 P3o L4o L4c)
 import sys, time, resource, os
 import numpy as np
@@ -41,7 +41,7 @@ def main():
                 idx = np.where(rc < -1e-10)[0]
                 if len(idx):
                     minrc = min(minrc, rc[idx].min()); o = idx[np.argsort(rc[idx])[:300]]
-                    cand += [(rc[i], F[:, i].copy(), ns[i] / N, 1.0, 'off' if lab(i)[1] else 'on') for i in o]   # copy: a view kept every block's F alive (287 MB at N = 7)
+                    cand += [(rc[i], F[:, i].copy(), ns[i] / N, 1.0, 'off' if lab(i)[1] else 'on') for i in o]   # copy: a view kept every block's F alive ( at N = 7)
                 del F, P
             if phase != 'on' and RAYS.shape[1]:
                 sc = np.maximum(1.0, np.abs(RAYS).max(axis=0)); rc = (-(yr @ RAYS)) / sc

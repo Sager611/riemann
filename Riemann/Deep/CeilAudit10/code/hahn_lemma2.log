@@ -12,4 +12,4 @@ k!                   roots neg:  73/300 images with non-real zeros (max|Im| 3.98
 (3/2)_k^0.5          roots neg:   0/300 images with non-real zeros (max|Im| 0, e.g. deg,scale None)
 (3/2)_k (=monic)     roots any:  11/300 images with non-real zeros (max|Im| 0.757, e.g. deg,scale (9, 30))
 (3/2)_k (=monic)     roots neg:  42/300 images with non-real zeros (max|Im| 1.4, e.g. deg,scale (8, 30))
-memcap: peak 14 MB rc=0
+

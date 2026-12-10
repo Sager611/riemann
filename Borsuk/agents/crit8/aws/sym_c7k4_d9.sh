@@ -1,1 +1,0 @@
-cd Borsuk/agents/crit8 && $PY code/circ_sos_sym.py 28 1,6,7,8,13,14 9 1e-4 CLARABEL aws/sym_c7k4_d9.npz > aws/sym_c7k4_d9.out 2>&1

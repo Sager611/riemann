@@ -65,8 +65,8 @@ A bound ≤1 proves (ii) simultaneously for the three vertices. It then holds fo
 Replay from root:
 
 ```sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1
-bash .scratch/memcap.sh 290 120 uv run --no-project --with numpy python -O Borsuk/agents/n7snap/A_replay.py
+export
+python -O Borsuk/agents/n7snap/A_replay.py
 ```
 
 ## Scope and compact bridge

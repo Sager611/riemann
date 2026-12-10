@@ -1,8 +1,9 @@
 
+import os as _paths_os
 import json, sys, time, gzip, hashlib, shutil
 from pathlib import Path
 from fractions import Fraction as F
-CERT=Path('/Users/adriansager/playground/riemann/.scratch/dbn3/src/anc/certificate')
+CERT=Path((_paths_os.environ.get('RIEMANN_PATH_D9E699F865', 'input-d9e699f865')))
 sys.path.insert(0,str(CERT/'code'))
 import produce_classical_portfolio as prod  # pyright: ignore[reportMissingImports]
 import audit_classical_portfolio as aud  # pyright: ignore[reportMissingImports]

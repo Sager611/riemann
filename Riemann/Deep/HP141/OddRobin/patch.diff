@@ -1,5 +1,5 @@
---- /Users/adriansager/playground/riemann/Riemann/Deep/OddRobin/transfer.py	2026-11-05 23:04:47
-+++ /Users/adriansager/playground/riemann/Riemann/Deep/HP141/OddRobin/transfer.py	2026-11-14 20:22:53
+--- Riemann/Deep/OddRobin/transfer.py	2026-11-05 23:04:47
++++ Riemann/Deep/HP141/OddRobin/transfer.py	2026-11-14 20:22:53
 @@ -39,7 +39,7 @@
  if __name__ == '__main__':
      XD = sys.argv[1] if len(sys.argv) > 1 else '5e8'

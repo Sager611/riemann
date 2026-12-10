@@ -2,11 +2,12 @@
 # ceilaudit5 selfcons.py: self-consistent near-band credit per row with Raymond's actual native share beta (ALL_67_ORIGINAL_AFFINE_NATIVE.json):
 # requirement for all x >= X: Q(theta(x)) <= Qmax - cr + s*log(x/X), s = (1-beta)*M/4 (M = node mass v(0)); with sup_{[X,x]} Q ~ Qmax - gap(logN(x)),
 # logN(x) = log(kappa*(x - X)) (Cramer level of the prime-power polynomial), the best credit is cr* = min_u [gap(log(kappa X (e^u - 1))) + s u].
+import os as _paths_os
 import sys, math, json
 import numpy as np
-sys.path.insert(0, 'Riemann/Deep/DBNHigh'); sys.path.insert(0, '.scratch/ceilaudit5')
+sys.path.insert(0, 'Riemann/Deep/DBNHigh'); sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_D6054E865F', 'input-d6054e865f')))
 import model as M, torus as T
-arc = sys.argv[1]; rows = M.load_rows(arc); B = json.load(open('.scratch/ceilaudit5/beta.json'))
+arc = sys.argv[1]; rows = M.load_rows(arc); B = json.load(open((_paths_os.environ.get('RIEMANN_PATH_E29784D61E', 'input-e29784d61e.json'))))
 X = 6000000185827.0
 G = 2048; th = np.arange(G)*2*math.pi/G
 lams = np.exp(np.linspace(math.log(0.5), math.log(8000.0), 260))
@@ -40,7 +41,7 @@ for i, row in enumerate(rows):
     res.append(out)
     if i % 6 == 0 or i == 66:
         print('%2d beta %.4f M %.4f s %.4f ray %.5f | cr*(k=1.32) %.5f at x/X = %.3f (logN %.1f) | cr*(k=7) %.5f at x/X = %.3f' % (i, beta, mass, s, ray, out['cr_1.32'], math.exp(out['u_1.32']), out['logN_1.32'], out['cr_7'], math.exp(out['u_7'])), flush=True)
-json.dump(res, open('.scratch/ceilaudit5/selfcons.json', 'w'), indent=0)
+json.dump(res, open((_paths_os.environ.get('RIEMANN_PATH_8C99E0B167', 'input-8c99e0b167.json')), 'w'), indent=0)
 sys.argv = [sys.argv[0], arc, '/dev/null']
 src = open('Riemann/Deep/DBNHigh/chain.py').read(); src = src[:src.index('t0 = time.time()')]
 exec(src)

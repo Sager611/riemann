@@ -1,8 +1,8 @@
 NO IDEA: the near-optimal spectral-gap proofs get zero-wise positivity of the trace formula for free from self-adjointness (spectrum on ℝ ∪ iℝ) and spend all their randomness on the averaged geodesic side, whereas for Dirichlet characters mod q the averaged prime side is already free where a positivity argument needs it (orthogonality and the sign of the prime term up to length 2 log q), zero-wise positivity of the same kernels for all supports is GRH up to real zeros, and kernels positive on the whole strip resolve no finer than sech(πx) and amplify an off-line zero by at most tan(π/4 + πα/2), so no random-model input transfers (N13).
 
-# Exploration explore10: moduli spaces, Weil–Petersson random surfaces, spectral gaps → RH tree (2026-11-05)
+# Exploration analysis: moduli spaces, Weil–Petersson random surfaces, spectral gaps → RH tree (2026-11-05)
 
-Field: spectral gaps of random hyperbolic surfaces (Weil–Petersson and random covers) and their arithmetic twins. Brief: `.scratch/orca/explore10-brief.md`. Proofs and formulas: [derivations.md](derivations.md). Notation: a zero ρ = 1/2 + α + ix enters the explicit formula as H(x − iα), H(z) = ∫G(u)e^{izu}du, G supported in [−R, R]; R = A log q (or A log g); DH = Davenport–Heilbronn.
+Field: spectral gaps of random hyperbolic surfaces (Weil–Petersson and random covers) and their arithmetic twins. Brief: `[local file]`. Proofs and formulas: [derivations.md](derivations.md). Notation: a zero ρ = 1/2 + α + ix enters the explicit formula as H(x − iα), H(z) = ∫G(u)e^{izu}du, G supported in [−R, R]; R = A log q (or A log g); DH = Davenport–Heilbronn.
 
 ## Survey (state of the art, Nov 2026)
 
@@ -29,7 +29,7 @@ Contrast: on WP surfaces the exceptional count is tangle-limited (≍ (n+1)²/g 
 
 ### T1. Trace-method first moment over characters mod q (best transfer)
 
-E_χ Σ_ρ H(γ_ρ) = Z = arch − (2/(q−2))·D, D = (q−1)S₁ − S₀, with S₁ the prime sum over n ≡ 1 (mod q) and S₀ over q ∤ n, G = (1 − |u|/R)₊ (H ≥ 0 on ℝ ∪ iℝ, the AM class). Unconditional: S₁ ≥ 0, so Z ≤ Z_up = arch + 2S₀/(q−2). Exact sieve to 1.1·10⁹ (`t1_moment.py`, 71 s, 154 MB):
+E_χ Σ_ρ H(γ_ρ) = Z = arch − (2/(q−2))·D, D = (q−1)S₁ − S₀, with S₁ the prime sum over n ≡ 1 (mod q) and S₀ over q ∤ n, G = (1 − |u|/R)₊ (H ≥ 0 on ℝ ∪ iℝ, the AM class). Unconditional: S₁ ≥ 0, so Z ≤ Z_up = arch + 2S₀/(q−2). Exact sieve to 1.1·10⁹ (`t1_moment.py`, 71 s, ):
 
 | q | A | (q−1)S₁/S₀ | D/√q | Z/arch (true) | Z_up/arch (provable) |
 |---|---|---|---|---|---|
@@ -81,14 +81,14 @@ Not attempted. There is no cheap target: the "large genus" thresholds (g_ε, C_�
 
 ## Suggested NOGO line
 
-- explore10 (Orca exploration: random hyperbolic surfaces, Weil–Petersson volumes, random covers, strong convergence → N1, N11, N12, N13) NO IDEA: the trace method's two inputs swap roles. On surfaces positivity is free (self-adjoint, r ∈ ℝ ∪ iℝ) and randomness pays for the averaged geodesic side (Mirzakhani integration, Friedman–Ramanujan cancellation, tangles). For characters mod q the averaged prime side is free up to length 2 log q (orthogonality and sign; with positivity this already gives P(zero near 1/2 + α) ≲ q^{−2α}), and zero-wise positivity of those kernels for all supports is GRH up to real zeros. Strip-positive kernels (exactly k/cosh(u/2), k positive definite) resolve no finer than sech(πx) and amplify an off-line zero by at most tan(π/4 + πα/2) (Harnack; 1.64 against the cap 3.22 at R = 40), so a family first moment never isolates a member (Markov bound ≥ (log q − O(1))/(4π tan(π/4 + πα/2)) for supports R ≤ q); line-positive ones lose to one complex pair (−2756 against +1502). Strong convergence needs a non-amenable limit, and characters converge to the amenable torus (0.55 → 0.89 for q = 10³ → 10⁶ against Kesten's 0.436). Filter: positivity that comes from self-adjointness transfers only with a Hilbert–Pólya operator. [ExploreModuli](Riemann/Deep/ExploreModuli/REPORT.md)
+- analysis NO IDEA: the trace method's two inputs swap roles. On surfaces positivity is free (self-adjoint, r ∈ ℝ ∪ iℝ) and randomness pays for the averaged geodesic side (Mirzakhani integration, Friedman–Ramanujan cancellation, tangles). For characters mod q the averaged prime side is free up to length 2 log q (orthogonality and sign; with positivity this already gives P(zero near 1/2 + α) ≲ q^{−2α}), and zero-wise positivity of those kernels for all supports is GRH up to real zeros. Strip-positive kernels (exactly k/cosh(u/2), k positive definite) resolve no finer than sech(πx) and amplify an off-line zero by at most tan(π/4 + πα/2) (Harnack; 1.64 against the cap 3.22 at R = 40), so a family first moment never isolates a member (Markov bound ≥ (log q − O(1))/(4π tan(π/4 + πα/2)) for supports R ≤ q); line-positive ones lose to one complex pair (−2756 against +1502). Strong convergence needs a non-amenable limit, and characters converge to the amenable torus (0.55 → 0.89 for q = 10³ → 10⁶ against Kesten's 0.436). Filter: positivity that comes from self-adjointness transfers only with a Hilbert–Pólya operator. [ExploreModuli](Riemann/Deep/ExploreModuli/REPORT.md)
 
 ## Files
 
 - `REPORT.md`, `derivations.md` (D1 trace method; D2 family moment and the Markov step; D3 strip-positive kernels: characterisation, resolution, Harnack cap; D4 amenable limit).
-- `t1_moment.py` → `t1_out.txt` (segmented sieve to 1.1·10⁹, primes and prime powers; 71 s, 154 MB); `t1b_markov.py` → `t1b_out.txt` (reads `t1_rows.json`, which `t1_moment.py` writes).
+- `t1_moment.py` → `t1_out.txt` (segmented sieve to 1.1·10⁹, primes and prime powers; 71 s, ); `t1b_markov.py` → `t1b_out.txt` (reads `t1_rows.json`, which `t1_moment.py` writes).
 - `t2_harnack.py` → `t2_out.txt`; `t2b_dh.py` → `t2b_out.txt`; `t2c_resolution.py` → `t2c_out.txt`.
 - `t3_amenable.py` → `t3_out.txt` (FFT over the character group; random Schreier graphs).
-- Run: `OMP_NUM_THREADS=1 uv run --no-project --with numpy --with mpmath python3 t1_moment.py 1.1e9`; the others take < 12 s.
+- Run: ` uv run --no-project --with numpy --with mpmath python3 t1_moment.py 1.1e9`; the others take < 12 s.
 
 RH relevance: N13 (barrier: positivity comes from self-adjointness), with consequences for N11 (families), N12 (Selberg zeta analogue) and N1 (positivity).

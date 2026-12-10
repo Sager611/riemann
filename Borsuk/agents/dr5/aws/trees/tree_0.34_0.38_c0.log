@@ -1,14 +1,14 @@
-/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:67: RuntimeWarning: divide by zero encountered in scalar divide
+Borsuk/agents/dr5/slicetree.py:67: RuntimeWarning: divide by zero encountered in scalar divide
   out.append(quad/(4*Tp) + we/2 - nu @ c + Th + t00)
-/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:68: RuntimeWarning: divide by zero encountered in divide
+Borsuk/agents/dr5/slicetree.py:68: RuntimeWarning: divide by zero encountered in divide
   gw = eps/2 + (2*Ew - 2*tc*eps)/(4*Tp); dT = -quad/(4*Tp*Tp)
-/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:68: RuntimeWarning: divide by zero encountered in scalar divide
+Borsuk/agents/dr5/slicetree.py:68: RuntimeWarning: divide by zero encountered in scalar divide
   gw = eps/2 + (2*Ew - 2*tc*eps)/(4*Tp); dT = -quad/(4*Tp*Tp)
-/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:69: RuntimeWarning: invalid value encountered in add
+Borsuk/agents/dr5/slicetree.py:69: RuntimeWarning: invalid value encountered in add
   J.append(np.r_[gw - c, -2*gw + 1 + dT, 1 + dT, (-2*we + 8*tc*r)/(4*Tp) + dT])
-/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:69: RuntimeWarning: divide by zero encountered in scalar divide
+Borsuk/agents/dr5/slicetree.py:69: RuntimeWarning: divide by zero encountered in scalar divide
   J.append(np.r_[gw - c, -2*gw + 1 + dT, 1 + dT, (-2*we + 8*tc*r)/(4*Tp) + dT])
-/home/ec2-user/riemann/Borsuk/agents/dr5/slicetree.py:69: RuntimeWarning: invalid value encountered in scalar add
+Borsuk/agents/dr5/slicetree.py:69: RuntimeWarning: invalid value encountered in scalar add
   J.append(np.r_[gw - c, -2*gw + 1 + dT, 1 + dT, (-2*we + 8*tc*r)/(4*Tp) + dT])
   leaves 200 fails 0 worst -0.00035 h 0.125
   leaves 400 fails 0 worst -0.00027 h 0.125

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""c_reach.py -- explore15, adversarial test for transfer A/C (N6): the reach of Jensen criteria.
+"""c_reach.py -- analysis, adversarial test for transfer A/C (N6): the reach of Jensen criteria.
 
 Toy 'Davenport-Heilbronn-type' function: Xi with ONE zero pair moved off the line,
     Theta~(w) = Theta(w) (1 - w/w~)(1 - w/conj w~) / (1 + w/a),  a = gamma_k^2,  w~ = (delta + i gamma_k)^2,

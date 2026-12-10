@@ -1,4 +1,4 @@
-# explore44 DERIVATION (functional inequalities / concentration -> RH tree)
+# analysis DERIVATION (functional inequalities / concentration -> RH tree)
 
 ## 1. Choice (15:34-16:25 UTC, measured before choosing)
 Candidates measured: N9 (Bohr lift, Herbst/LSI/Weissler-Bayart), N8 (linear statistics; Theorem U' Lemma M), N3/N5 (heat flow), N12 (LinComb3 7.4 non-concentration).
@@ -32,7 +32,7 @@ S3 (transfer cost, quantified). (a) Tail route: if P_T(log|zeta(sigma+it)| < -r)
  leaves the critical strip for every moment beyond the 4th (prime 2 is the bottleneck); removing p <= P gives s' = log(q/2)/(2 log P)
  at cost prod_{p<=P}(1 - p^{-sigma})^{-1}; on [T,2T] the inequality for zeta^k is Titchmarsh 13.2's mean-value theorem (Lindelof in mean).
 
-## 3. Tests so far (code and logs in .scratch/explore44/, peaks <= 100 MB, single thread)
+## 3. Tests so far (code and logs in [local file], peaks <= , single thread)
 Correction to S1: for F = log|zeta_lift| the sharp per-prime constant is a/(1 - a^2) (a = p^{-sigma}): L_re^2 = sum p^{-2s}/(1 - p^{-2s})^2;
  a/(1 - a) is the constant for arg. c1 (smallest case, one prime p = 2): max|f'| = a/(1 - a^2) to 1e-10; E f = 0; E e^{lam f} = 2F1(lam/2, lam/2; 1; a^2)
  (hyp2f1 = quadrature to 1e-6); Herbst bound holds and is loose (sigma = 0.6, lam = 2: 1.77 vs 15.3); LSI Ent(g^2) <= 2E|g'|^2 holds (0.17 <= 0.32 at lam 1).
@@ -47,7 +47,7 @@ c3 ([1000, 2000], step 0.01, Euler-Maclaurin, checked against mpmath to 4e-13): 
  Herbst bound P(log|.| < -r) <= exp(-r^2/(2 L^2)), L^2 = 2.776 at 0.6: r = 3: 0.198 vs zeta 5e-5 and DH 1.6e-3: BOTH satisfy it at every observed r;
  a Gaussian bound with proxy L^2 is beaten by e^{-2r} only beyond r = 4 L^2 = 11.1 (probability e^{-22}): the Euler-product information
  that LSI/Herbst carries is invisible at accessible levels; what separates zeta from DH in the data is the lift's MEAN and exact tail shape.
-c4 (Littlewood on [sigma, 3] x [10, 420], DH, the 9 known off-line zeros of explore23): LHS 8.07649 vs 2 pi sum(beta - 0.6) = 8.07572;
+c4 (Littlewood on [sigma, 3] x [10, 420], DH, the 9 known off-line zeros of analysis): LHS 8.07649 vs 2 pi sum(beta - 0.6) = 8.07572;
  3.80769 vs 3.80731 at sigma = 0.7. So the mean shift E log|F(sigma+it)| (0.0211 over [10, 420]) is the zero sum (0.0197) plus horizontal
  terms O(1/T): S2 confirmed numerically; for zeta the same mean is 0 to 1e-3.
 
@@ -79,7 +79,7 @@ So the T^inf inequality holds for every theta and q; the whole gap 7/11 -> 1/2 i
  6e' hairpins: 2 theta < kappa independently of Lemma M) can pay for. No functional inequality on T^inf moves Lemma M.
 
 ## 6. More tests (16:08-16:16 UTC)
-c3 at T = 4000 (sigma 0.6, step 0.02, 2e5 points, peak 289 MB: chunks must shrink for larger T): zeta mean -0.00025, var 0.790 (lift 0.796),
+c3 at T = 4000 (sigma 0.6, step 0.02, 2e5 points, peak [measurement omitted]: chunks must shrink for larger T): zeta mean -0.00025, var 0.790 (lift 0.796),
  P(< -2) 0.0067; DH mean 0.0335 (T = 1000: 0.0291; lift phi = 0.0442), P(< -3) 6.7e-4, P(< -4) 1.0e-4. DH's zero sum per unit height grows
  toward the Bohr-Jessen value as T grows: finite-T value distributions see the primes up to ~T only (the Kronecker transfer cost).
 c7 rotation invariance (the precise reason T^inf inequalities cannot bound [T,2T] moments past length T^{1/2}): D_{t0}(t) = sum_{n<=N}

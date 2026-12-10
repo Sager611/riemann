@@ -1,10 +1,11 @@
 # dbarnb_falsify.py : falsification tests for Lemma R'' / R' (dbarnb, 20 Nov 2026)
-# Uses explore59's kernel (dbar_U.Kmat). Modes: dual | clusters | orth
+# Uses analysis's kernel (dbar_U.Kmat). Modes: dual | clusters | orth
+from pathlib import Path as _paths_Path
 import sys, numpy as np, time
 sys.argv = sys.argv[:1] + sys.argv[1:]
 mode = sys.argv[1] if len(sys.argv) > 1 else 'dual'
 import importlib.util
-spec = importlib.util.spec_from_file_location('dU', '/Users/adriansager/playground/riemann/Riemann/Deep/DbarAudit/rerun/dbar_U.py')
+spec = importlib.util.spec_from_file_location('dU', (str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/DbarAudit/rerun/dbar_U.py'))
 dU = importlib.util.module_from_spec(spec); spec.loader.exec_module(dU)
 Kblock, zz = dU.Kblock, dU.zz
 t0 = time.time()

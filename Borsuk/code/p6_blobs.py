@@ -3,6 +3,9 @@
 # diameter < 1, and two blobs of one part are either 'close' (all cross distances < 1) or 'far' (all > 1), and
 # close is transitive inside a part.  Sample-based test: blobs = Voronoi cells of K centres; SAT (kissat) for a
 # 5-colouring with pair conflicts (interval [min-d, max+d] meets 1) and triple conflicts (A~B, B~C close, A,C far).
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import numpy as np, sys, json, time, subprocess
 sys.path.insert(0, 'Borsuk/code')
 from p6_pd import body, interior
@@ -41,8 +44,8 @@ for b in range(K):
         ntri += 1
         for c in range(k): cl.append([-(a * k + c + 1), -(b * k + c + 1), -(cc * k + c + 1)])
 cl.append([1])
-with open('/tmp/blob.cnf', 'w') as f:
+with open((_paths_os.path.join(_paths_tmp(), 'blob.cnf')), 'w') as f:
     f.write('p cnf %d %d\n' % (K * k, len(cl)))
     for c_ in cl: f.write(' '.join(map(str, c_)) + ' 0\n')
-t0 = time.time(); r = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', '/tmp/blob.cnf'], capture_output=True, text=True)
+t0 = time.time(); r = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', (_paths_os.path.join(_paths_tmp(), 'blob.cnf'))], capture_output=True, text=True)
 print(json.dumps({'triples': ntri, 'clauses': len(cl), 'kissat': {10: 'SAT', 20: 'UNSAT'}.get(r.returncode, r.returncode), 'sec': round(time.time() - t0, 1)}), flush=True)

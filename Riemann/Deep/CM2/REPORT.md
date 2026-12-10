@@ -1,7 +1,7 @@
 DISCOVERY: the almost-all threshold for least primes in CM fields drops from 3/2 to (3+√69)/10 = 1.1307: for a fixed totally real field F and every A > (3+√69)/10, all but O(X^{1−c}) CM fields K/F with prime (or δ₀-rough) relative discriminant of norm ≤ X have prime ideals of degree one in every ideal class in every interval (x, x + x·D^{−κ}], x ≥ D^A (D = N𝔡_{K/F}); so every class has a prime of norm ≤ 2d_K^A. Tool: the first family large sieve over pairs (K, χ ∈ Ĉl_K) for CM fields over F at the family size X^{3/2}.
 
 # CM2 report (2026-10-21)
-Proofs: [NOTE.md](NOTE.md). Brief: `.scratch/orca/cm2-brief.md`. Paper proofs, not refereed, no Lean. Unconditional. F fixed, n = [F:Q].
+Proofs: [NOTE.md](NOTE.md). Brief: `[local file]`. Paper proofs, not refereed, no Lean. Unconditional. F fixed, n = [F:Q].
 
 ## Theorems (complete proofs in the NOTE)
 - **Thm 1 (family large sieve).** For the class I sequences b of the F-version of the RCApps3 detector (squarefree ideals of F, mollified, pole killed):
@@ -18,7 +18,7 @@ Proofs: [NOTE.md](NOTE.md). Brief: `.scratch/orca/cm2-brief.md`. Paper proofs, n
 - Secondary terms: the classical large sieve for Hecke characters suffices, because the modulus range shrinks with κ (true for F = Q too:
   Heath-Brown's quadratic large sieve is not needed in RCApps3). Main terms: pole killed by (Z); Jutila-type mean value over F (Lemma 14).
 
-## Checks (.scratch/cm2/, all pass)
+## Checks ([local file], all pass)
 - Dual identity exact: 14 CM fields (over Q(√5), Q(√3), Q(√2), Q(√10), Q(√15); incl. Q(ζ₅), Q(ζ₈), Q(ζ₁₂), class number 2, U⁺ ≠ U²) and 7 non-maximal orders.
 - Lemma 1 (orders, 2-adic criterion) against pari's rnfdisc: 371 prime tests, 249 above 2, no mismatch.
 - Poisson main term against brute force (F = Q(√5)): ratios 0.93, 1.015, 1.001.

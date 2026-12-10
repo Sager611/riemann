@@ -1,4 +1,4 @@
-# explore44 c5: Weissler-Bayart shift needed for H^q <= H^2, with small primes removed; and the [T,2T] failure of hypercontractivity
+# analysis c5: Weissler-Bayart shift needed for H^q <= H^2, with small primes removed; and the [T,2T] failure of hypercontractivity
 # for a resonant Dirichlet polynomial of length N = T^theta (4th moment over [T,2T] vs the T^inf (Haar) 4th moment).
 import numpy as np, time
 t0 = time.time()

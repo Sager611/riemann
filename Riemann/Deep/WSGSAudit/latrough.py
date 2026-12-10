@@ -1,7 +1,9 @@
 # latrough.py (wsgsaudit): the lattice identity (Step 2) in the rough regime the L^2 claim needs: f = phi_0 = L^{-1/2} 1_I (jumps at the
 # endpoints, F(r_k) ~ 1/k). Lattice sum with my own mu(k) to K plus the smooth tail (4 N0^2 L^2/pi^2)(log(K/2L) + 1)/K vs weil_matrix T[0,0].
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys
-sys.path.insert(0, '/tmp/wsgs_copy')
+sys.path.insert(0, (_paths_os.path.join(_paths_tmp(), 'wsgs_copy')))
 import mpmath as mp
 from flint import fmpq, ctx
 from weil_matrix import WeilMat

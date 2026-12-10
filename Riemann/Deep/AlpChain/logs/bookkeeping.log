@@ -11,4 +11,4 @@ Lean: B0 ~ m: log x=20000.0: optimal m = x^0.5000, min relative-error x * (2/m +
 alt: B0 ~ m^2: log x=200.0: optimal m = x^0.3310, min relative-error x * (2/m + cost) = x^0.6745
 alt: B0 ~ m^2: log x=2000.0: optimal m = x^0.3331, min relative-error x * (2/m + cost) = x^0.6674
 alt: B0 ~ m^2: log x=20000.0: optimal m = x^0.3333, min relative-error x * (2/m + cost) = x^0.6667
-memcap: peak 0 MB rc=0
+

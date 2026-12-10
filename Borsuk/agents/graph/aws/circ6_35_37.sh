@@ -1,1 +1,0 @@
-cd Borsuk/agents/graph && $PY code/circ_screen.py 6 3 35 37 aws/circ_d6_35_37.jsonl

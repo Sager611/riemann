@@ -11,9 +11,9 @@ t=1e+30, w=0.03a, margin 1+1: a* = 1.0132, c* = 7.59
 t=1e+50, w=0.03a, margin 1+1: a* = 1.0287, c* = 7.82
 t=1e+100, w=0.03a, margin 1+1: a* = 1.0650, c* = 8.41
 t=1e+300, w=0.03a, margin 1+1: a* = 1.1215, c* = 9.42
-memcap: peak 98 MB rc=0
+
       219.73 real       100.85 user        77.86 sys
-           125157376  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -29,4 +29,4 @@ memcap: peak 98 MB rc=0
               398434  involuntary context switches
            217770595  instructions retired
            239265399  cycles elapsed
-             2244944  peak memory footprint
+

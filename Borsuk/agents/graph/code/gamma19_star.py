@@ -1,3 +1,5 @@
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import json, random
 from pysat.solvers import Cadical153
 def colourable(N, E, k):
@@ -17,4 +19,4 @@ for e in order:
     if not colourable(N, trial, 6): cur = trial
 crit = all(colourable(N, [f for f in cur if f != e], 6) for e in cur)
 print(json.dumps({'edges': len(cur), 'removed': sorted(set(E) - set(cur)), 'edge_critical': crit, 'chi7': not colourable(N, cur, 6)}))
-open('/tmp/gamma19star.jsonl', 'w').write(json.dumps({'nv': N, 'edges': cur, 'name': 'Gamma19*'}) + '\n')
+open((_paths_os.path.join(_paths_tmp(), 'gamma19star.jsonl')), 'w').write(json.dumps({'nv': N, 'edges': cur, 'name': 'Gamma19*'}) + '\n')

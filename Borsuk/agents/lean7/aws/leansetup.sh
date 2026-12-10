@@ -1,1 +1,0 @@
-bash Borsuk/agents/lean7/lk/aws_lean_setup.sh

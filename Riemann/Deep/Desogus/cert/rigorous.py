@@ -11,8 +11,9 @@ We exhibit one explicit odd polynomial v (exact rational coefficients) and enclo
 W(v) = g(0)(-gamma - log pi - log(1-e^{-4a})) + int_0^{2a} [2e^{-2t} g(0) - 2 g(t) e^{-t/2}]/(1-e^{-2t}) dt
        - 2 (int v e^{y/2})^2 - 2 sum_{n<e^{2a}} Lambda(n) n^{-1/2} g(log n),   g(t) = int v(y) v(y-t) dy
 (same convention as Riemann/Deep/Weil/cert/weil.py, checked against zeta zeros to 1e-28)."""
+import os as _paths_os
 import sys, time
-sys.path.insert(0, '/Users/adriansager/playground/riemann/.scratch/weil')
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_6151CC84F7', 'input-6151cc84f7')))
 import flint
 from flint import arb, acb, arb_mat, fmpq, fmpq_poly, acb_poly, ctx
 import weil

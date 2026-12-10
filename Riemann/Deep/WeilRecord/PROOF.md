@@ -77,9 +77,9 @@ The chain then closes: G^{-1} + J_true - alpha - beta D >= T > 0, so M_tau + V >
 | step | wall | CPU (user) | peak RSS |
 |---|---|---|---|
 | schur | 1 s | 1 s | small |
-| grams | 1478 s | 977 s | 493 MB |
-| band | 318 s | 217 s | 438 MB |
-| cert | 323 s | 194 s | 784 MB |
+| grams | 1478 s | 977 s |  |
+| band | 318 s | 217 s |  |
+| cert | 323 s | 194 s |  |
 The cert step re-verifies H1 (Schur) and checks H2 to H7, exiting non-zero if any fails. It prints every quantity above and writes `cert_16_summary.json`.
 Inputs (sha256, first 16 hex digits): grams 31c8af4e83e8a636, band 2f730902e2bc4bb2, weight 37d59ebe68f3ccab. Software: python-flint 0.9.0, Python 3.14.7.
 The margins are identical to the 2026-10-20 cert log in this folder (`cert_mu16_tau1e-76.log`). Smoke test of the new code at mu = 5: certified at >= 1e-20 (`run2/cert_5.log`).

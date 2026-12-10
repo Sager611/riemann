@@ -1,6 +1,6 @@
-# explore37 u5: floors eta_Mc(S)^2 at larger Mc, memory-lean (Gram accumulated over Gauss cylinders in chunks;
+# analysis u5: floors eta_Mc(S)^2 at larger Mc, memory-lean (Gram accumulated over Gauss cylinders in chunks;
 # no full V matrix). Same time-domain construction as u1_exact.py. usage: python3 u5_floors.py M
-# (first version materialised V and fancy-index copies: peak 439 MB > 300 MB cap; replaced by this one.)
+# (first version materialised V and fancy-index copies: peak [measurement omitted] >  cap; replaced by this one.)
 import sys, math, time, resource
 import numpy as np, mpmath as mp
 from scipy.linalg.blas import dsyrk

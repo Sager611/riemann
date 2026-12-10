@@ -1,7 +1,8 @@
-# explore38 s3: memory-lean Burnol/Christoffel lower bound B_K(N) for many N; diagonal tail over zeros > K.
+# analysis s3: memory-lean Burnol/Christoffel lower bound B_K(N) for many N; diagonal tail over zeros > K.
 # Same formulas as s2_burnol.py (verified: H positive definite for N >= 2). Row-block construction keeps temporaries small.
 # usage: uv run --no-project --with numpy --with scipy --with mpmath python3 s3_scan.py K Nspec OUTTAG
 #   Nspec: comma list, or 'all:NMAX' (every N in [2, NMAX]) or 'geo:a:b:m' (m log-spaced N in [a,b])
+import os as _paths_os
 import sys, math, time, resource
 import numpy as np
 import mpmath as mp
@@ -14,7 +15,7 @@ elif spec.startswith('geo:'):
     _, a, b, m = spec.split(':'); NS = sorted(set(int(round(x)) for x in np.geomspace(float(a), float(b), int(m))))
 else:
     NS = [int(x) for x in spec.split(',')]
-OUT = '/Users/adriansager/playground/riemann/.scratch/explore42/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_E1D5BB9236', 'input-e1d5bb9236') + '/')
 EG = 0.57721566490153286061
 C = 2 + EG - math.log(4 * math.pi)
 J = 24

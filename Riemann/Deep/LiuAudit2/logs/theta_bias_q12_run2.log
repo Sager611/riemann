@@ -14,5 +14,5 @@ growth exponent of rms_b |sum g2| between X=30000 and 300000: 0.705
 growth exponent of rms_b |sum Lbg2| between X=30000 and 300000: 0.541
 growth exponent of rms_b |sum Lg2| between X=30000 and 300000: 0.611
 random-walk reference sqrt(n/class): exponent 0.500
-saved /Users/adriansager/playground/riemann/.scratch/liuaudit2/data/bias3e5.npz
+saved [local path]
 elapsed 623.7s

@@ -1,1 +1,0 @@
-mkdir -p Borsuk/agents/dr5/aws/ccB && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; cat Borsuk/agents/dr5/ccB_tasks.txt | sed "s#\$PY#$PY#" | xargs -P 6 -I{} bash -c "{}"; echo ALLDONE

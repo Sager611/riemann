@@ -1,4 +1,4 @@
-# explore61 s12: markdown table of the split for every s1 run (K0 = 5 head), for REPORT.md.
+# analysis s12: markdown table of the split for every s1 run (K0 = 5 head), for REPORT.md.
 import glob, math, re, numpy as np
 from scipy.linalg import eigh
 zf = {}

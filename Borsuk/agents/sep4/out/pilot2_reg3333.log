@@ -4,4 +4,4 @@ pool 1650 typed {'0': 51, '1': 51, '2': 51, '3': 51, '01': 51, '02': 51, '03': 5
 {"round": 20, "stored": 21, "n_X": 153, "mono_pairs": 152, "sec": 10}
 {"round": 40, "stored": 41, "n_X": 158, "mono_pairs": 139, "sec": 20}
 {"round": 47, "stored": 47, "note": "MASTER UNSAT: SEP4 colours every admissible subset of the pool", "sec": 25}
-memcap: peak 270 MB, rc 0, 140 s
+

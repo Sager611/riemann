@@ -2,6 +2,7 @@
 """Colour the WHOLE diameter graph of a D1 orbit at a threshold (all pairs at distance exactly s, exact field arithmetic).
 A proper K-colouring of it colours every compatible subset, so the threshold has no counterexample.
 Usage: d1_orbit_colour.py SET S K ITERS SEEDS"""
+import os as _paths_os
 import sys, json, time, numpy as np
 sys.path.insert(0, 'Borsuk/code')
 import d1
@@ -26,5 +27,5 @@ for sd in range(1, SEEDS + 1):
     print(json.dumps({'seed': sd, 'conf': int(conf), 's': round(time.time() - t0, 1)}), flush=True)
     if best is None or conf < bestc: best, bestc = c, conf
     if conf == 0:
-        assert not np.any(c[U] == c[V]); np.save('Borsuk/.scratch/d1_orbitcol_%s_%d_K%d.npy' % (name.replace(':', ''), int(round(float(vals[k0]))), K), c)
+        assert not np.any(c[U] == c[V]); np.save((_paths_os.environ.get('RIEMANN_PATH_E572CC5929', 'input-e572cc5929-%s-%d-%d')) % (name.replace(':', ''), int(round(float(vals[k0]))), K), c)
         print(json.dumps({'result': 'COLOURED', 'K': K}), flush=True); break

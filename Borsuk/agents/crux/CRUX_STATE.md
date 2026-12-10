@@ -16,8 +16,8 @@ Setting: K ⊂ ℝ⁴, diam K = 1, minimal ball B̄(o, 1/√3), contacts p, q, r
 | Theorem R | finite crux set splits if for some labelling/quarters no edge joins N(p) ∩ Q_j and N(q) ∩ Q_j′ | proved, reviewer |
 | Proposition D3E | D3's chain with bulge excess E = A^iA^j/\|b\|²: shallow shadows (E < √2) cannot all be 90°-dense; finite crux sets with shallow contact neighbours split | proved, reviewer |
 | Proposition N | constant-width K splits into k ⇔ closed k-cover of S^{n−1} with antipodal-free normal-cone saturations (margin-free) | proved, reviewer |
-| Theorem FS | constant-width K with finitely many singular points splits into n+1 ⇔ diameter graph of the singular set is (n+1)-colourable | proved, reviewer; novelty scout: not found |
-| Theorem SR (+ Lemma P) | constant-width K ⊂ ℝⁿ splits into n+1 ⇔ the closure of its singular set does (any n; Hadwiger = smooth case) | proved, 3 reviewers (2 definition gaps repaired, then NO GAPS); novelty scout: not found |
+| Theorem FS | constant-width K with finitely many singular points splits into n+1 ⇔ diameter graph of the singular set is (n+1)-colourable | proved, reviewer; novelty review: not found |
+| Theorem SR (+ Lemma P) | constant-width K ⊂ ℝⁿ splits into n+1 ⇔ the closure of its singular set does (any n; Hadwiger = smooth case) | proved, 3 reviewers (2 definition gaps repaired, then NO GAPS); novelty review: not found |
 | Corollary FS-crux | constant-width crux bodies with finitely many singular points split if the singular contact neighbours are shallow or bulge-free; otherwise ⇔ Lemma X | proved, reviewer |
 
 ## Open, with evidence

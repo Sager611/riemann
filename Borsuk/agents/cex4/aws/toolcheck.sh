@@ -1,1 +1,0 @@
-ls -la Borsuk/.scratch/tools/ Borsuk/.scratch/tools/kissat/build/kissat Borsuk/.scratch/tools/drat-trim/drat-trim > Borsuk/agents/cex4/aws/toolcheck.txt 2>&1; $PY -c "import fractions, numpy, scipy, pysat; print(ok)" >> Borsuk/agents/cex4/aws/toolcheck.txt 2>&1; free -g >> Borsuk/agents/cex4/aws/toolcheck.txt

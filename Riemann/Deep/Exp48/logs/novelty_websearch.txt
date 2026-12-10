@@ -112,7 +112,7 @@ Search provider: arxiv (forced, no fallback) (reuse: approach="arxiv")
 
 1. **Some applications of the quasi-Riemann hypothesis to class groups and small generators of number fields**
    https://arxiv.org/abs/2610.18491v2
-   We prove an effective version of the Chebotarev density theorem, conditional on the quasi-Riemann hypothesis for the Dedekind zeta function. Drawing on recent breakthroughs of OpenAI and Cureton--Thorner, we make unconditional the Ellenberg--Venkatesh bounds on $\ell$-torsion in class groups of number fields and extend an averaged result of Lemke Oliver--Smith to arbitrary families of degree-$d$-fields. Further applications are given to the least prime splitting and to small generators in number
+   We prove an effective version of the Chebotarev density theorem, conditional on the quasi-Riemann hypothesis for the Dedekind zeta function. Drawing on recent breakthroughs of the cited source and Cureton--Thorner, we make unconditional the Ellenberg--Venkatesh bounds on $\ell$-torsion in class groups of number fields and extend an averaged result of Lemke Oliver--Smith to arbitrary families of degree-$d$-fields. Further applications are given to the least prime splitting and to small generators in number
 
 2. **On the smallest non-trivial quotients of mapping class groups**
    https://arxiv.org/abs/1705.10223v3
@@ -176,7 +176,7 @@ Search provider: arxiv (forced, no fallback) (reuse: approach="arxiv")
 
 8. **Improved zero-free half-planes for the quasi-Riemann hypothesis**
    https://arxiv.org/abs/2610.12234v2
-   Recently, a uniform $\frac{7}{8}$ zero-free half-plane for finite-order Hecke $L$-functions over $\mathbb Q(\sqrt{-3})$ and its transfer to Dirichlet $L$-functions was given by OpenAI in [Ope26a]. In its proof, there are several parameters $b=\frac{1}{8}, \ell=\frac{1}{6}$, and $κ$. In this paper, via varying $b$, $\ell$, and $κ$, following the same strategy, we slightly improve the bound $\frac{7}{8}=0.875$ to \[ B_{\mathrm{new}}=\frac{18ξ_{\mathrm{new}}+7}{18ξ_{\mathrm{new}}+9} =0.874957019420
+   Recently, a uniform $\frac{7}{8}$ zero-free half-plane for finite-order Hecke $L$-functions over $\mathbb Q(\sqrt{-3})$ and its transfer to Dirichlet $L$-functions was given by the cited source in [Ope26a]. In its proof, there are several parameters $b=\frac{1}{8}, \ell=\frac{1}{6}$, and $κ$. In this paper, via varying $b$, $\ell$, and $κ$, following the same strategy, we slightly improve the bound $\frac{7}{8}=0.875$ to \[ B_{\mathrm{new}}=\frac{18ξ_{\mathrm{new}}+7}{18ξ_{\mathrm{new}}+9} =0.874957019420
 
 ### Weinberger exponent class group Siegel zero removed
 ERR Error: arxiv: results rejected as irrelevant

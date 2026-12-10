@@ -26,7 +26,7 @@ DH N= 20 Q=   8 M= 153 d2=0.04063260 d2L=0.121724 L(d2L-Cf)=-0.22032  t=15s
 DH N= 20 Q=  16 M= 305 d2=0.04021158 d2L=0.120463 L(d2L-Cf)=-0.22410 | random+rho1 0.070129 (sd 0.011167) E_LC 0.057620  t=15s
 footprint/resident MB (50.266592, 68.07552)
        16.08 real        12.87 user         0.41 sys
-            68075520  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -42,4 +42,4 @@ footprint/resident MB (50.266592, 68.07552)
                32261  involuntary context switches
            461845693  instructions retired
            179975367  cycles elapsed
-            24379920  peak memory footprint
+

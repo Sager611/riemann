@@ -1,1 +1,0 @@
-$PY -c "import sys; print(sys.version)"; $PY -c "import scs, cvxpy; print(\"has scs/cvxpy\", scs.__version__, cvxpy.__version__)" 2>&1 | tail -1; $PY -m pip install --quiet scs clarabel cvxpy 2>&1 | tail -2; $PY -c "import scs, cvxpy, clarabel; print(\"after install\", scs.__version__, cvxpy.__version__)" 2>&1 | tail -1; free -g | head -2; nproc

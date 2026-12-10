@@ -12,9 +12,9 @@ import Mathlib
 | Robin threshold, Zenodo 21869761 | §5 (18)–(19): partial Euler products ⇒ q₁ > ζ(3) | finite → limit (partial_lt_limit) |
 | Q(A) form, Zenodo 18923112 | running-sum identity; GPU checks to 10¹³ | unclear / numerics |
 | Abe, Cambridge Open Engage v25 | text not accessible | unclear |
-| Gershon, Preprints 202604.1513 | Thm 1.1: strict log-concavity (TP2) vs Laguerre–Pólya | TP2 ⇏ real zeros (R038 core); Orca audit running |
+| Gershon, Preprints 202604.1513 | Thm 1.1: strict log-concavity (TP2) vs Laguerre–Pólya | TP2 ⇏ real zeros (R038 core); analysis audit running |
 
-Note: a scout claimed e^{-t⁴} has non-real transform zeros — false (Pólya 1927: all real). Our witness is e^{-t²}(1+t⁴/4).
+Note: a review claimed e^{-t⁴} has non-real transform zeros — false (Pólya 1927: all real). Our witness is e^{-t²}(1+t⁴/4).
 -/
 
 namespace Fayed.R39

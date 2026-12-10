@@ -1,7 +1,7 @@
 DISCOVERY: for every A > 3, all but O(X^{1−c}) fundamental discriminants D with |D| ≤ X, negative or positive, have in every ideal class (narrow if D > 0) primes p with a_E(p) > 0 and primes with a_E(p) < 0 in every interval (x, x + x|D|^{−κ}], x ≥ |D|^A (E/Q any fixed curve without CM; any newform f in place of E). So every primitive binary quadratic form of discriminant D represents primes p, p′ ≤ 2|D|^A with a_E(p) > 0 > a_E(p′). One-sided conditions a_E(p) > −α√p (α > 0) need only A > 9/4. No result of this kind with an explicit power of |D| was found, per D or on average (a per-D bound with an inexplicit power of order 10^10 looks derivable from published inputs but is stated nowhere: [NOVELTY.md](NOVELTY.md)).
 
 # RSFam report (2026-10-21; repaired after review the same day)
-Proofs: [NOTE.md](NOTE.md) (repairs listed in §10). Briefs: `.scratch/orca/rsfam-brief.md`, `.scratch/orca/rsfamfix-brief.md`. Scratch: `.scratch/rsfam/`, `.scratch/rsfamfix/`. Paper proofs, not refereed, no Lean, no 2026 half-planes.
+Proofs: [NOTE.md](NOTE.md) (repairs listed in §10). Briefs: `[local file]`, `[local file]`. Scratch: `[local file]`, `[local file]`. Paper proofs, not refereed, no Lean, no 2026 half-planes.
 
 ## Results (complete proofs in the NOTE)
 - **(a) Lemma A, (b) Lemma B (routine).** The weighted large sieve over primitive ideals carries the base-change coefficients λ_m(𝔞) of Sym^m f to K (written out prime by prime in (R1′); they are not λ_{Sym^m f}(N𝔞)), using only |λ_m(𝔞)| ≤ d_{m+1}(𝔞). Second moment Σ_χ |L(½+iv, Sym^m f ⊗ θ_χ)·M_V|² ≪ |D|^{(m+1)/2+ε}V^{1+ε}(|v|+3)^{m+1+ε}, uniformly in V and v; it saves the family size h over convexity.
@@ -31,7 +31,7 @@ Proofs: [NOTE.md](NOTE.md) (repairs listed in §10). Briefs: `.scratch/orca/rsfa
 - Below 3: needs a family large sieve below X^{7/2} or Lindelöf on average for the degree-6 family (A₀ = 5/3, resp. 1). Subconvexity, Hölder with fourth moments and per-D sieves inside the family detector give nothing.
 
 ## Novelty check
-First audit: 35 arXiv queries, 4 evidence-API claims, TeX of HT, BTZ, LOT, PT. Second audit ([NOVELTY.md](NOVELTY.md), first line NEW): 65 more arXiv queries, OpenAlex (searches and author lists of Thorner, Wong, Zaman, Lemke Oliver), Zenodo, Hexagon (323 works), openai/math (749 preprints), 5 evidence-API claims, TeX of Thorner 2025, Thorner–Zhao 2026, Akbary–Wong 2021. Nothing with an ideal-class or form condition plus a sign or Sato–Tate condition, uniform in D.
+First audit: 35 arXiv queries, 4 evidence-API claims, TeX of HT, BTZ, LOT, PT. Second audit ([NOVELTY.md](NOVELTY.md), first line NEW): 65 more arXiv queries, OpenAlex (searches and author lists of Thorner, Wong, Zaman, Lemke Oliver), Zenodo, Hexagon (323 works), the cited source/math (749 preprints), 5 evidence-API claims, TeX of Thorner 2025, Thorner–Zhao 2026, Akbary–Wong 2021. Nothing with an ideal-class or form condition plus a sign or Sato–Tate condition, uniform in D.
 
 ## Significance (for the reviewer)
 A new theorem: the first explicit power of |D| (3; 9/4 one-sided) for primes in ideal classes with a Sato–Tate condition, for almost all D, in short intervals. A per-D bound with an astronomically large exponent seems assemblable from published pieces (Linnik's method with BTZ and recent exceptional-zero results) but is not stated. Method: RCApps2's per-D large sieve + Humphries–Thorner detector + Markov over D, extended to Rankin–Selberg twists. Theorem C and Proposition F are new statements by a classical method (could go to COROLLARIES.md if judged routine).

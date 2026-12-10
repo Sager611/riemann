@@ -7,7 +7,7 @@ d^{1/2+eps} shape is ineffective.
 ## Sources scanned
 
 - arXiv monthly listings (show=2000), 2026-11 and 2026-10, math.NT, math.CV, math.CA, titles matching
-  'Jensen|hyperbolic|derivatives|Laguerre|Polya' (.scratch/lst.py): 33 title hits, none relevant (2610.38870 is an asymptotic
+  'Jensen|hyperbolic|derivatives|Laguerre|Polya' ([local file]): 33 title hits, none relevant (2610.38870 is an asymptotic
   Jensen–Pólya criterion for GRH at shift 0; 2610.35783 Turán expressions for Stirling-type polynomials; 2610.37931
   generalised hyperbolic polynomials, combinatorial).
 - arXiv API (sorted by date): abs:"nonreal zeros" AND derivatives (4 hits: 2609.37164 heat flow, 1702.00626, 0902.0413

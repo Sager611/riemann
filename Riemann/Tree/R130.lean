@@ -1,10 +1,10 @@
 /-!
-# Round 130 — one record re-verified and 7 more October audits (scouts at concurrency 4; flaws re-checked in the TeX)
+# Round 130 — one record re-verified and 7 more October audits (review at concurrency 4; flaws re-checked in the TeX)
 
 * 2609.29298 Giraudin, λ_SSS ≥ 1.80220 (Schur–Siegel–Smyth): RE-VERIFIED with the 60-digit roots kept, which
   removes the float-rounding gap found in R129. The infimum is 1.802221189…, a margin of 2.1·10⁻⁵ over the
   claimed bound. The record stands.
-* 2610.20010 Lee, almost-prime orders of a CM curve: the scout's "false inequality (W3-primes)" is REJECTED.
+* 2610.20010 Lee, almost-prime orders of a CM curve: the review "false inequality (W3-primes)" is REJECTED.
   It is Chen's switching: π = 1 + ω is a Gaussian prime while ω = bεπ₁π₂π₃ carries the three factors, so
   N(1+ω) prime is exactly right.
 * 2610.21800 (number-field Ramanujan identity): the proof drops 1/(2πi) in one line integral, and the stated

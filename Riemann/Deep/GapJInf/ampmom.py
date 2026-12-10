@@ -1,5 +1,5 @@
 """gapjinf: even moments m_j = <(v-S)^{2j}> kappa^{2j} / <1> of one amplifier from mom.py forms; checks.
-usage: ampmom.py forms.npz amp.json [v] -> prints moments, Hankel eigenvalues, explore53's h_J for the form in amp.json"""
+usage: ampmom.py forms.npz amp.json [v] -> prints moments, Hankel eigenvalues, analysis's h_J for the form in amp.json"""
 import sys, json
 from math import comb
 from fractions import Fraction as Fr
@@ -34,4 +34,4 @@ if __name__ == '__main__':
     print('Hamburger Hankel in xi (order %d): min eig %.3e, max %.3e' % (K // 2, ev[0], ev[-1]))
     a = [float(Fr(x)) for x in am['a']]
     Hs = -sum(a[j] * m[j] for j in range(len(a)))
-    print('explore53 form (J=%d): H/c0 = %.8g, h_J = -a0 m0/sum_{j>=1} a_j m_j = %.8f' % (len(a) - 1, Hs, -a[0] / sum(a[j] * m[j] for j in range(1, len(a)))))
+    print('analysis form (J=%d): H/c0 = %.8g, h_J = -a0 m0/sum_{j>=1} a_j m_j = %.8f' % (len(a) - 1, Hs, -a[0] / sum(a[j] * m[j] for j in range(1, len(a)))))

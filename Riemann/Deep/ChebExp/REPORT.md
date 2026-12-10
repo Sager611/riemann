@@ -2,7 +2,7 @@ RECORD: first numeric polylogarithmic least prime in every Chebotarev class. For
 
 # ChebExp: explicit least prime in Chebotarev classes from a zero-free half-plane (node N11)
 
-Agent chebexp, 2026-11-06, 04:12–06:45 UTC. Brief: `.scratch/orca/chebexp-brief.md`. Full proof: `DERIVATION.md`.
+Agent chebexp, 2026-11-06, 04:12–06:45 UTC. Brief: `[local file]`. Full proof: `DERIVATION.md`.
 
 ## Claim
 L/K is Galois with L ≠ ℚ, G = Gal(L/K), C ⊂ G a conjugacy class, Δ_L = |disc L|. Then there is a prime 𝔭 of K,
@@ -64,7 +64,7 @@ Each table entry replaces the constant 0.484 (respectively 0.62) in that range.
 ```
 cd Riemann/Deep/ChebExp && uv run --no-project --with python-flint python3 cert.py chains.json > logs/cert_output.txt
 ```
-- Ends with `ALL CERTIFIED (104 s)`; one core, peak RSS 38 MB.
+- Ends with `ALL CERTIFIED (104 s)`; one core,  .
 - Covers 10 chains (405 kernels) and both direct ranges (the B range is read from logs/direct_range.txt, made by
   `gp -q direct.gp`). The smallest margin is LHS/Φ(1) ≥ 0.0030.
 - Every constant is an Arb enclosure used in the safe direction. Φ(1) and g(σ_0) enter as lower bounds; every error
@@ -118,7 +118,7 @@ What is new:
   θ(y) < 1.01624y. None of the qualitative estimates contributes a constant.
 - **PARI.** B's direct range trusts the completeness of PARI nflist for degree ≤ 4 and |disc| ≤ 257. The field counts
   match the classical tables.
-- **Review.** Two quick passes by a `reviewer` subagent, each on pasted excerpts (§3.2–4.3; §3.1, §5 and the
+- **Review.** Two quick passes by a `reviewer` review, each on pasted excerpts (§3.2–4.3; §3.1, §5 and the
   cert code), found only presentation gaps, now fixed (DERIVATION §7, end). A full independent review is still
   pending.
 - **Not optimal for large fields.** The kernel family (tilted quadratic B-splines, one Hadamard point) is restricted,

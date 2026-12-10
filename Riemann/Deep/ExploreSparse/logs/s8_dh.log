@@ -13,9 +13,9 @@ chi: L d_N^2 at N=[10, 40, 160, 640, 1000]: 0.1217 0.1374 0.1573 0.1650 0.1669  
 2/7: om^2=0.02134 |A|^2=0.2849  L(pi^2-om^2) at N=[10, 40, 160, 640, 1000]: 0.06532 0.05742 0.05418 0.05973 0.06006 | pred online 0.05519+tail 0.00199 = 0.05717; offline slope 3.25e-05 (x L: 0.00022 at N=1000) | t=21s
 2/9: om^2=0.01291 |A|^2=0.2216  L(pi^2-om^2) at N=[10, 40, 160, 640, 1000]: 0.04201 0.04173 0.03993 0.04034 0.04107 | pred online 0.03598+tail 0.00166 = 0.03764; offline slope 4.59e-05 (x L: 0.00032 at N=1000) | t=22s
 done 22s mem (77.988344, 97.189888)
-memcap: peak 76 MB rc=0
+
        27.54 real        22.78 user        16.22 sys
-            97648640  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -31,4 +31,4 @@ memcap: peak 76 MB rc=0
                44641  involuntary context switches
             90694254  instructions retired
             80075456  cycles elapsed
-             2261328  peak memory footprint
+

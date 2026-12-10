@@ -67,14 +67,14 @@ For a low site and a rim point write `U=x_j·u`, `q=sin(2πk/m)` (or ±1). The s
 
 **Strict same-sector loss.** In the apex frame with first ray e₀ use the contacts, h, `y=Y(−√(1−q²),q e₀)`, `q=.001`, and `x=αh+βv+p e₀`, `α=.14`, `p=.55`. Let β be the positive root of `β²+√3√(1−q²)β+α+α²+p²−√3 qp−2=0`; this gives `|x−y|²=3`. Both strictly choose B₀ by sector and are residual. Give y B₀; then x loses B₀ but still has A₁ (far only to y). The only other edges outside the contact triangle are h to a₀, h to y, and y to a₀ only at D. The checker verifies these bounds. This control uses the P-loan itself, not just safe low sectors.
 
-**Replay.** From the root, set `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1`; use `D=Borsuk/agents/q10deep4`, then:
+**Replay.** From the root, set `    `; use `D=Borsuk/agents/q10deep4`, then:
 
 ```sh
-bash .scratch/memcap.sh 290 10 clang -std=c17 -O2 -Wall -Wextra -Wpedantic -Werror \
+clang -std=c17 -O2 -Wall -Wextra -Wpedantic -Werror \
   -Wconversion -Wshadow -Wstrict-prototypes -fsanitize=undefined -fno-sanitize-recover=all \
   "$D/wheel.c" -o "$D/wheel.bin"
-bash .scratch/memcap.sh 290 10 "$D/wheel.bin"
-bash .scratch/memcap.sh 290 10 "$D/wheel.bin" --mutate  # expected exit 1
+"$D/wheel.bin"
+"$D/wheel.bin" --mutate  # expected exit 1
 rm "$D/wheel.bin"
 ```
 

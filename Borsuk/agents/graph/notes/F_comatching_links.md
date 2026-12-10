@@ -78,7 +78,7 @@ K = {03, 04} (not adjacent: they meet in 0); in N(03) ∩ N(04) lie the triangle
 17–28–16–58–26–17, vertex-disjoint. In ℝ⁵ the 8 points lie on S³_ρ, ρ² = 1 − |p₀₃ − p₀₄|²/4 ≥ 3/4, so Kupavskii's Theorem 2(3)
 is violated. All six certificates: out/cert_critsub_SG92_R5.jsonl; circulants: out/cert_circ_d5_R5.jsonl.
 
-## Novelty (scout 6881b7a5, 2026-12-02 ~04:00 UTC)
+## Novelty
 Not found: the pair/co-matching reduction, Lemma S, or the forbidden graphs 2K₁ ∨ (odd ⊔ odd). Kupavskii (arXiv:1306.3910 §2)
 proves the S³ theorem and applies it to vertex links in ℝ⁴; Kupavskii–Polyanskii (arXiv:1402.3694, Lemma 18, Thm 17) use spheres
 around unit cliques only. arXiv math.MG/math.CO 2026-12 listings: nothing related (2026-11 checked earlier).

@@ -1,4 +1,4 @@
-# Band theorem B(r₁): four contacts, r ≥ r₁, contact-dependent power-diagram rules (agent t4dep)
+# Band theorem B(r₁): four contacts, r ≥ r₁, contact-dependent power-diagram rules (agent a research track)
 
 **Lean (2026-12-03 05:28 UTC): B(0.365) PROVED IN LEAN** — T4P.T4Rule_365 : Settle4.T4Rule (365/1000) and
 Settle4.borsuk4_iff_open_365 : Borsuk4 ↔ Open3 ∧ Open4 (365/1000) ∧ Open5 (3/8) (lean/LEAN.md; reviewer R3: no gaps). The Lean
@@ -16,7 +16,7 @@ no mathematical gap; (G) gaps = missing exact logs (now all 30) and an inexact t
 independent contacts p₁..p₄ ∈ K, |p_a − o|² = r, o = Σ w_a p_a with w_a > 0 and Σ w_a = 1 (o in the interior of the contact
 tetrahedron). Then K is the union of five sets of diameter < 1. No upper bound on r is needed (the cones contain every configuration
 with r ≥ r₁).
-(Certified for r₁ = 0.365; r₁ lower: see STATUS.md.)  With T4 (r ≥ 0.369) this replaces T4Rule(0.369) by T4Rule(r₁), i.e.
+(Certified for r₁ = 0.365; r₁ lower: see [local file].)  With T4 (r ≥ 0.369) this replaces T4Rule(0.369) by T4Rule(r₁), i.e.
 Open4(0.369) ⟸ Open4(r₁).
 
 ## Proof
@@ -50,13 +50,13 @@ No finite-to-compact bridge is needed: the statement is for compact K and each p
 ## Reproduce (B(0.365))
 ```
 uv run --no-project --with numpy --with scipy python Borsuk/agents/t4dep/band.py 0.365 CONE OUTDIR 3 T4PD   # rules (numerical) + certificate, CONE = 0..29
-clang -O2 -o Borsuk/.scratch/t4pd Borsuk/agents/t4dep/t4pd.c -lm
-T4PD_R1=0.365 T4PD_CERT=c.cert Borsuk/.scratch/t4pd Borsuk/agents/t4dep/aws/band0365/c07.in            # ≈ 4 min, "ALL OK"
+clang -O2 -o [local file] Borsuk/agents/t4dep/t4pd.c -lm
+T4PD_R1=0.365 T4PD_CERT=c.cert [local file] Borsuk/agents/t4dep/aws/band0365/c07.in            # ≈ 4 min, "ALL OK"
 uv run --no-project --with gmpy2 python Borsuk/agents/t4dep/exact_check.py Borsuk/agents/t4dep/aws/band0365/c07.in c.cert 0.365   # ≈ 4 min
 uv run --no-project python Borsuk/agents/t4dep/cover_check.py Borsuk/agents/t4dep/aws/band0365 0.365
 ```
 Inputs aws/band0365/c00.in … c29.in hold the cone vertices (hex) and the five contact-frame sites; certificates are regenerated
-(16 MB each, not stored). bash exact_band.sh / aws_exact.sh run all cones.
+( each, not stored). bash exact_band.sh / aws_exact.sh run all cones.
 
 ## Generic reproduction
 - cones (30 face simplices): band.py / band2.py r₁ CONE OUTDIR MAXDEPTH T4PD — rule optimisation (numerical, untrusted) + certificate.

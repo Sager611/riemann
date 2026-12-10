@@ -26,7 +26,7 @@ Try this:
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 3314824
+
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 61
 	Minor (reclaiming a frame) page faults: 104973

@@ -3,6 +3,8 @@ takes the free colour of its nearest allowed contact).  GN gets stuck at x if x'
 every colour of L(x).  Search: x near-diametral exactly to the contacts in F; one outer neighbour y_c per colour c in L = [5] - F with
 nearest contact c; all points pairwise <= 1, in Omega5.  Feasible => explicit set (contacts + x + y's) on which GN is stuck
 (SEP-1 itself may still colour it: the check is reported).  NUMERICAL (SLSQP).  Usage: gn_adv.py NAME T NSTART"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, os, itertools, json
 import numpy as np
 from scipy.optimize import minimize
@@ -38,6 +40,6 @@ for k in range(0, 4):
     if found:
         F, z = found; Xs = np.vstack([P, z[:4], z[4:].reshape(-1, 4)]); rec = analyse('gn_cex', Xs, T)
         print(json.dumps({'conf': NAME, 'r': round(r, 5), 'F': list(F), 'GN_stuck_set_points': len(Xs), 'SEP1_ok_on_it': rec['SEP1_ok']}), flush=True)
-        np.save('/tmp/gn_cex_%s_%d.npy' % (NAME.replace('/', '_'), k), Xs)
+        np.save((_paths_os.path.join(_paths_tmp(), 'gn_cex_%s_%d.npy')) % (NAME.replace('/', '_'), k), Xs)
     else:
         print(json.dumps({'conf': NAME, 'r': round(r, 5), '|F|': k, 'GN_stuck_pattern': 'not found'}), flush=True)

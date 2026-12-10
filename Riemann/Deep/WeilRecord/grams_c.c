@@ -330,7 +330,7 @@ int main(int argc, char **argv) {
     for (int k = 0; k < 4; k++)
         if (act[k % 2]) for (slong i = 0; i < arb_mat_nrows(mats[k]); i++)
             for (slong j = 0; j < arb_mat_ncols(mats[k]); j++) write_arb(f, arb_mat_entry(mats[k], i, j));
-    if (fflush(f) != 0 || ferror(f)) { fclose(f); remove(out); die("write error (disk full?): output removed"); }   /* 2026-10-21: a full disk silently truncated a part */
+    if (fflush(f) != 0 || ferror(f)) { fclose(f); remove(out); die("write error (disk full?): output removed"); }   /* 2026-10-21: an incomplete write silently truncated a part */
     if (fclose(f) != 0) { remove(out); die("write failed: output removed"); }
     double ra = 0, rb = 0;
     for (int p = 0; p < 2; p++) if (act[p]) for (slong i = 0; i < dims[p]; i++) for (slong j = 0; j < dims[p]; j++) {

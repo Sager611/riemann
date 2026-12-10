@@ -1,6 +1,7 @@
-# explore31 s0: double-precision Vasyunin Gram G_M = <rho(1/(hx)), rho(1/(kx))> in L^2(0,inf) (Baez-Duarte), h,k <= M.
-# Copied from Riemann/Deep/NB2nd/t0_gram.py (itself from nbrate s1_double.py); G fill vectorised row-wise; output -> .scratch/explore31/.
+# analysis s0: double-precision Vasyunin Gram G_M = <rho(1/(hx)), rho(1/(kx))> in L^2(0,inf) (Baez-Duarte), h,k <= M.
+# Copied from Riemann/Deep/NB2nd/t0_gram.py (itself from nbrate s1_double.py); G fill vectorised row-wise; output -> [local file]
 # usage: uv run --no-project --with numpy python3 s0_gram.py M
+import os as _paths_os
 import sys, math, time
 import numpy as np
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
@@ -8,7 +9,7 @@ from memcap import check, mem
 t0 = time.time()
 M = int(sys.argv[1]) if len(sys.argv) > 1 else 640
 EG = 0.57721566490153286061
-OUT = '/Users/adriansager/playground/riemann/.scratch/explore31/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_7662F3A402', 'input-7662f3a402') + '/')
 __import__('os').makedirs(OUT, exist_ok=True)
 V = np.zeros((M + 1, M + 1))  # V[a,k] = sum_{m<k/2} (2{am/k}-1) cot(pi m/k) = sum_{m=1}^{k-1} {am/k} cot(pi m/k)
 buf = np.empty(M * M // 2 + M, dtype=np.int64)  # reused: no allocator churn

@@ -9,9 +9,9 @@
 - One real ambiguity: the paper's e_k ("normalized true ground line in the new collar", q_Y = t^{−1/2}, Lemmas 6.4/6.8) is not pinned down. The code takes sgn(y)e^{−|y|/2}; the other reading, sinh(y/2) on the collar, gives ratios within 6% of it. No normalisation constant can close a 10¹⁰ gap.
 
 ## (2) Re-run of `cert/rigorous.py 80 7` (Arb)
-- W(v) ∈ [9.7789091e-29 ± 2.6e-37], ⟨e_7, v⟩ ∈ [9.4217747e-10 ± 4.6e-18]. **Ratio ∈ [1.1016027e-10 ± 2.3e-18]**, identical to rigorous.log. Cost: 84 s, 39 MB.
+- W(v) ∈ [9.7789091e-29 ± 2.6e-37], ⟨e_7, v⟩ ∈ [9.4217747e-10 ± 4.6e-18]. **Ratio ∈ [1.1016027e-10 ± 2.3e-18]**, identical to rigorous.log. Cost: 84 s, .
 
-## (3) New mpmath script `.scratch/desogus-audit/audit_mp.py` (exact-rational correlations, odd monomial basis, 50 digits)
+## (3) New mpmath script `[local file]` (exact-rational correlations, odd monomial basis, 50 digits)
 - Q(e_7) = **1.226339147** (paper: B_7 = 2.513); Q(e_12) = 1.731997 (paper: B_12 = 3.025). min Q(v)/⟨e,v⟩² at k = 7, window log 8:
 
 | degree | e = sgn·e^{−\|y\|/2} | e = sinh | λ_min of Galerkin matrix |

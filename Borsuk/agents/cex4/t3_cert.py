@@ -7,12 +7,14 @@ Steps: orthogonal map M (x1x2-plane -> plane of the p_i, contacts onto contacts)
 shrunk toward 0 until exactly inside Omega_3; far graph at T2 (exact; default T2 = t^2 as a fraction); UNSAT core
 (CaDiCaL, selectors); kissat + DRAT + drat-trim; JSON for cert_check.py (r2 = 1/3, weights 1/3).
 Usage: t3_cert.py S.npy T2 OUT [KISSAT DRATTRIM]     (T2 a fraction, e.g. 1)"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, subprocess, numpy as np
 from fractions import Fraction as Fr
 from pysat.solvers import Cadical153
 S = np.load(sys.argv[1]); T2 = Fr(sys.argv[2]); out = sys.argv[3]
-KIS = sys.argv[4] if len(sys.argv) > 4 else 'Borsuk/.scratch/tools/kissat/build/kissat'
-DT = sys.argv[5] if len(sys.argv) > 5 else 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = sys.argv[4] if len(sys.argv) > 4 else (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat'))
+DT = sys.argv[5] if len(sys.argv) > 5 else (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 Q = [[Fr(0)] * 4, [Fr(1), Fr(0), Fr(0), Fr(0)], [Fr(1, 2)] * 4]; c = [sum(q[k] for q in Q) / 3 for k in range(4)]
 Pq = [[q[k] - c[k] for k in range(4)] for q in Q]; r2 = Fr(1, 3)
 d2 = lambda a, b: sum((x - y) ** 2 for x, y in zip(a, b))

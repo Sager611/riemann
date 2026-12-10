@@ -1,6 +1,6 @@
 39
-Borsuk/agents/kern/aws/peek2.sh: line 1: rg: command not found
-Borsuk/agents/kern/aws/peek2.sh: line 1: rg: command not found
+[local file]: line 1: rg: command not found
+[local file]: line 1: rg: command not found
 module KC_P04_27 rc=0 seconds=222 23:57:40
 module KC_P04_29 rc=0 seconds=219 23:57:41
 module KC_P04_3 rc=0 seconds=214 23:57:54

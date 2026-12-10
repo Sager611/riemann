@@ -1,6 +1,7 @@
 # exploratory (floating point, untrusted): where can RH-to-T and CH help?
+from pathlib import Path as _paths_Path
 import json, math
-R = json.load(open('/Users/adriansager/playground/riemann/Riemann/Deep/Mertens78/results.json'))
+R = json.load(open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/Mertens78/results.json')))
 LN10 = math.log(10)
 def lse(*v):
     m = max(v); return m + math.log(sum(math.exp(x - m) for x in v))

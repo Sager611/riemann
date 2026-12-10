@@ -1,6 +1,6 @@
 # Simplex barrier: Borsuk holds in R^n (3 <= n <= 8) for every set containing a regular simplex of edge = diameter
 
-Agent simplex8, 2026-12-01.  Status: proof + certified computation (scripts below); reviewer 2026-12-01 23:13 UTC: no substantive gaps (one cosmetic: empty minimum, fixed).
+Agent a research track, 2026-12-01.  Status: proof + certified computation (scripts below); reviewer 2026-12-01 23:13 UTC: no substantive gaps (one cosmetic: empty minimum, fixed).
 
 ## Statement
 **Theorem B.** Let 3 <= n <= 8 and let K ⊂ R^n be bounded with diam K = 1, containing the vertices v_0, ..., v_n of a

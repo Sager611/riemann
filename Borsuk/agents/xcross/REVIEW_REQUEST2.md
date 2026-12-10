@@ -39,4 +39,4 @@ Hence one can release the blanket short-edge requirement or let some endpoints u
 
 ## Replay
 
-`bash .scratch/memcap.sh 290 30 uv run --no-project --with numpy python -B -O Borsuk/agents/xcross/wire.py` (single-thread env, UV_OFFLINE=1). A fixed constrained pilot for the two-short wire gave minimum required distance² .999321515 (numerical); inward scaling and rounding produced the table, and are not trusted by the certificate. No SAT solver is needed for the obstruction or either repair.
+`python -B -O Borsuk/agents/xcross/wire.py` (single-thread env, ). A fixed constrained pilot for the two-short wire gave minimum required distance² .999321515 (numerical); inward scaling and rounding produced the table, and are not trusted by the certificate. No SAT solver is needed for the obstruction or either repair.

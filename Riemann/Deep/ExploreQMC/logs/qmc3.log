@@ -23,4 +23,4 @@
   w -> 0: a = 2.131: p = 0.3703, gap = 0.9283
   w -> 0: a = 2.303: p = 0.3854, gap = 0.8383
 # a = 1.925 block at T = 3e12: max|S| 3.465, swing 6.921, max|int(S - mean)| 7.124; Trudgian S_1 bound at 3e12: 3.762
-# maxrss 54 MB, 32s
+# maxrss , 32s

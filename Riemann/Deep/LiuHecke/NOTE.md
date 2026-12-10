@@ -1,11 +1,11 @@
 # Liu, arXiv 2610.26835, general-field step: working notes (2026-10-21)
 
-Brief: `.scratch/orca/liuhecke-brief.md`. Verdict: [REPORT.md](REPORT.md), NO REFUTATION.
+Brief: `[local file]`. Verdict: [REPORT.md](REPORT.md), NO REFUTATION.
 Sources read as TeX or text:
 - Liu `number_fields_v2.tex` (arXiv e-print);
 - Cureton–Thorner `DedekindZeta.tex` (Hexagon 2610.00200v2);
 - Hu `weil_seven_eighths_revised.tex` (Hexagon 2610.00216v1);
-- OpenAI primitive roots, PDF to text (cited as [Artin] in Liu);
+- external primitive roots, PDF to text (cited as [Artin] in Liu);
 - Blomer–Goldmakher–Louvel, arXiv 1112.1650v1 TeX;
 - Goldmakher–Louvel, arXiv 1112.1642v2 TeX.
 
@@ -38,8 +38,8 @@ Key: (a) proved in this paper; (b) in the literature for every F ⊇ μ12; (c) m
 | Orbit Poisson, compact dual support, norm-sheet kernels (Prop v:prop:orbit-poisson l. 3290, Lemma v:lem:compact-dual l. 3394, §v-detail-8) | (a) | Self-dual lattice R ⊂ F_S with covolume 1. The support bound x > C_Φ ⇒ 𝒦 = 0 is correct. The kernel log power d_F = r_F + \|S_f\| − 1 is the dimension of the norm sheet. |
 | Quadratic large sieve (Lemma v:lem:primary-kummer-transport l. 2934) | (b) | GL Thm 1.1: "Let 𝔠 be an integral ideal of a number field k … ≪ (MN)^ε(M+N)". The family conditions of Def. 1 are checked in the lemma. |
 | Cubic large sieve (same lemma) | (b) | BGL Thm 1.3 (thm:thm3): K ⊇ μ_n, n ≥ 3, squarefree ideals prime to S, (MN)^ε(M+N+(MN)^{2/3}). BGL App. II gives the Kummer construction. |
-| Inverse moment M1, unmarked (Thm v:thm:unmarked-inverse l. 4689) → seed β_* ≤ 11/12 (Thm v:thm:unmarked-seed l. 4781); marked (Thm v:thm:marked-inverse-new l. 5197) | (a) | Modelled on OpenAI §17, which is Lean-checked over Q(√−3). Hu has a parallel version (Thm "can-inverse"). CT26 deliberately avoided this general-field Möbius mean square. |
-| Product moment M2 (Thm v:thm:M2-assembled l. 6971): 13/18 ≤ κ ≤ 1, z = 0 at arbitrary bounded lengths, hypothesis β_*(F) ≤ (1+κ)/2 when κ < 1 | (a) | Modelled on Liu 2610.12234 Prop 28.1, which extends OpenAI L18.1 below its printed κ ≥ 3/4. The hypothesis is a uniform zero-free bound for the same F, discharged by the contradiction with κ = 2β_*(F) − 1. |
+| Inverse moment M1, unmarked (Thm v:thm:unmarked-inverse l. 4689) → seed β_* ≤ 11/12 (Thm v:thm:unmarked-seed l. 4781); marked (Thm v:thm:marked-inverse-new l. 5197) | (a) | Modelled on external §17, which is Lean-checked over Q(√−3). Hu has a parallel version (Thm "can-inverse"). CT26 deliberately avoided this general-field Möbius mean square. |
+| Product moment M2 (Thm v:thm:M2-assembled l. 6971): 13/18 ≤ κ ≤ 1, z = 0 at arbitrary bounded lengths, hypothesis β_*(F) ≤ (1+κ)/2 when κ < 1 | (a) | Modelled on Liu 2610.12234 Prop 28.1, which extends external L18.1 below its printed κ ≥ 3/4. The hypothesis is a uniform zero-free bound for the same F, discharged by the contradiction with κ = 2β_*(F) − 1. |
 | Hecke functional equation and AFE, prime ideal theorem in ray classes, log control of L (Lemma v:lem:refined-afe, Lemma vi:lem:mu12(2)) | (b) | Standard (Hecke; Iwaniec–Kowalski Thm 5.3). Γ(s)^{r_F} because F is totally complex. |
 | Detector, row count R_κ, nonzero principal correction (Lemma v:lem:general-field-detector l. 8123; §§v-detail-28/29) | (a) | Small primes are put in S so the principal Euler factor stays nonzero (CT26 does the same). |
 | Averaged numerator (Prop v:prop:refined-numerator l. 9158) | (a) | Hölder plus amplified M2 (Xu–Sang). Lengths m ≤ 1/2 + r_F/100 are covered: H ≤ U^{1/100} because τ_η < d_min/10⁴ with d_min = 1/100 (l. 9576); for m ≥ 1/2, D^{−θ} ≤ U^{−θ/2}. |
@@ -70,7 +70,7 @@ Key: (a) proved in this paper; (b) in the literature for every F ⊇ μ12; (c) m
   - result: 7/8 for all unitary Hecke characters, of finite or infinite order, over every number field; Weil and Artin L-functions follow by Brauer induction;
   - route: F(ζ12) plus abelian descent;
   - App. A tabulates the field-sensitive inputs (generators, Gauss calibration, orbit Poisson, theta reflection, sieve identification, the two inverse transforms, ordinary reflection, fourth-moment recursion). This matches Liu's list;
-  - the recursions of OpenAI §§17–18 are transferred by citing their locations, not reproduced. Not Lean-checked.
+  - the recursions of external §§17–18 are transferred by citing their locations, not reproduced. Not Lean-checked.
 - **Rubinstein–Restrepo Borrero**, Hexagon 2610.00220v1: Q(√−3) only (y² = x³ + d; angular characters ᾱη). Not a general-field result.
 - The brief's "arXiv 2610.00216/00220" are Hexagon identifiers, and Hu is not a special-field paper.
 
@@ -82,7 +82,7 @@ These steps do not depend on F; a failure in them would already break Q(√−3)
 - The general-field M1/M2/count derivations of Part II (~5,000 lines). They were spot-read here (statements, Lemma v:lem:primary-kummer-transport, orbit Poisson, compact dual, the M2 induction outline, Prop v:prop:refined-numerator), not line-checked.
 
 Lean status:
-- OpenAI 7/8 (ζ and Dirichlet L-functions): Lean-checked; our port builds with no sorry (Riemann/Deep/QRH/REPORT.md).
+- external 7/8 (ζ and Dirichlet L-functions): Lean-checked; our port builds with no sorry (Riemann/Deep/QRH/REPORT.md).
 - Liu's Lean: scalar and selected arithmetic lemmas only (Remark v:rem:analytic-inputs).
 - CT26's Lean: descent and KP constructions over F ⊇ μ12.
 

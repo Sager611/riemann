@@ -1,4 +1,4 @@
-# explore6 derivations (Möbius disjointness → RH tree)
+# analysis derivations (Möbius disjointness → RH tree)
 
 Notation: x = 2^λ; s_2(n) = binary digit sum; F_g(α) = Σ_{n<x} g(n) e(α s_2(n)) = Σ_{k=0}^{λ} c_k z^k with z = e(α);
 M(x) = Σ_{n≤x} μ(n); Θ = exponent of M (|M(x)| = x^{Θ+o(1)}); B_2 = (777 − √1081)/852 = 0.8733819666.
@@ -49,7 +49,7 @@ v = (1+ζ)/(1−ζ) (slit ↦ (−∞, 0]), u = √v (Ω ↦ right half-plane), 
 - Triangle route: M(X)² ≤ C(0) + 2Σ_h |C_X(h)|. If |C_X(h)| ≪ X^{1−η+ε} uniformly for h < X then Θ ≤ 1 − η/2;
   square-root Chowla (η = 1/2) gives Θ ≤ 3/4; beating B_2 needs η > 2(1 − B_2) = 0.2532 uniformly up to h ≍ X.
   Measured at X = 2^22: √(C(0) + 2Σ|C|) = X^{0.7355} for μ and for random signs alike, while |M(X)| = X^{0.356}.
-- Fixed-shift theorems (MRT averaged, Tao log, Pilatte, OpenAI ordinary two-point, all log-power) control C_X(h) for h
+- Fixed-shift theorems (MRT averaged, Tao log, Pilatte, the cited source ordinary two-point, all log-power) control C_X(h) for h
   fixed or h ≤ H = o(X); the identity needs signed cancellation over h up to X.
 
 ## D4. Rotations under a zero-free half-plane for all Dirichlet L (T3)

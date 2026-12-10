@@ -1,5 +1,5 @@
---- /Users/adriansager/playground/riemann/Riemann/Deep/Robin2Adic/cert.py	2026-11-12 20:17:11
-+++ /Users/adriansager/playground/riemann/Riemann/Deep/HP141/Robin2Adic/cert.py	2026-11-14 20:20:00
+--- Riemann/Deep/Robin2Adic/cert.py	2026-11-12 20:17:11
++++ Riemann/Deep/HP141/Robin2Adic/cert.py	2026-11-14 20:20:00
 @@ -22,18 +22,19 @@
  PI = arb.pi(); EG = arb.const_euler(); LN2 = arb(2).log(); LN10 = arb(10).log()
  B2 = (arb(777) - arb(1081).sqrt())/852                        # Richey (QuasiRiemannTracker PR 129): no zero with Re s > B2
@@ -32,8 +32,8 @@
      say('tau (HSW) = %s; S_low = 2 + gamma - log 4pi = %s' % (s6(TAU), s6(S_LOW)))
      # (1) reproduction of GL's terminal bound at L = 106
      v = gl_terminal(arb(106)); res['GL_L106'] = s6(v, 10)
---- /Users/adriansager/playground/riemann/Riemann/Deep/Robin2Adic/check.py	2026-11-12 20:17:11
-+++ /Users/adriansager/playground/riemann/Riemann/Deep/HP141/Robin2Adic/check.py	2026-11-14 20:20:00
+--- Riemann/Deep/Robin2Adic/check.py	2026-11-12 20:17:11
++++ Riemann/Deep/HP141/Robin2Adic/check.py	2026-11-14 20:20:00
 @@ -13,7 +13,7 @@
  C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)          # library import (main guarded)
  from flint import arb

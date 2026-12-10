@@ -14,4 +14,4 @@ t=2.677e+11 Δ_tri=5.0 B_tri=4.134 CCM¼=2.012 maxS=1.942 minS=-1.933
 Δ=13 τ=0.941 TB=   17.580 sup|O|ζ=1.345 rand=1.321 rms ζ=0.358 rand=0.361 maxB+=2.115 minB-=-2.287 marg+=0.105 marg-=0.102
 Δ=14 τ=0.874 TB=   24.675 sup|O|ζ=1.381 rand=1.336 rms ζ=0.364 rand=0.366 maxB+=2.116 minB-=-2.255 marg+=0.083 marg-=0.085
 secs 45.4
-memcap: peak 204 MB rc=0
+

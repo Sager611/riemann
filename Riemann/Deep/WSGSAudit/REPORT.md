@@ -4,7 +4,7 @@ AUDIT PASSED: WeilSimple's certificate is a faithful, rigorous proof that QW_λ 
 
 Audited: discoveries/weil-simple-ground-state.md, Riemann/Deep/WeilSimple/ (DERIVATION.md, weil_matrix.py, cert_simple.py, rscan.c, run_windows.py,
 chain.py, table.py, bracket.py, abracket.py, a401172.py, uimprove.py, logs/), against the CCM TeX (arXiv 2511.22755) and the OEIS entry.
-Proof chain with source lines: FULLPROOF.md. Own code and logs: this folder. Nothing in WeilSimple/ was edited; all runs used a /tmp copy.
+Proof chain with source lines: FULLPROOF.md. Own code and logs: this folder. Nothing in WeilSimple/ was edited; all runs used a [local path] copy.
 
 ## 1. Fidelity to CCM's form: correct
 - Pole 2Re(f^(i/2) conj f^(-i/2)) = +2<f,cosh(x/2)>² (even) / -2<f,sinh(x/2)>² (odd); archimedean term ∫|f^|² 2θ'/2π with 2θ' = -log π + Re ψ(1/4+it/2);
@@ -49,13 +49,13 @@ Proof chain with source lines: FULLPROOF.md. Own code and logs: this folder. Not
 
 ## 6. Reruns (FULLPROOF 6)
 c = 2 (rerun.sh), steps 29/4 → 31/4 and 16 → 133/8, c = 9 and 12 from scratch (NG search included), c = 19 (L = 1.472, inside Botha's unaudited
-(1.19, 1.498]), OEIS n = 16: all reproduce the logged U, ε, flags and margins. Peak RSS 268 MB (c = 19). Not rerun (above the 300 MB cap):
-windows 18, 20 and the three steps 37/2 → 20 (312-676 MB); same code path, logs internally consistent, reproduced by the orchestrator on 6 Nov.
+(1.19, 1.498]), OEIS n = 16: all reproduce the logged U, ε, flags and margins.   (c = 19). Not rerun (above the  cap):
+windows 18, 20 and the three steps 37/2 → 20 (312-); same code path, logs internally consistent, reproduced by the review on 6 Nov.
 
 ## 7. Nits (none affects a conclusion)
 - U_up strings are 12-digit roundings of Arb upper endpoints and may sit up to 5e-12 (relative) below them; every comparison has margin ≥ 2.
 - cert_simple.py's own default is still K2 = max(201, ⌈5c²/3⌉) (l. 238); every logged run passes K2 explicitly (401 or more), so it is unused.
-- memcap.sh misses short runs (peak 0 MB); /usr/bin/time -l was used for footprints.
+-  misses short runs; /usr/bin/time -l was used for footprints.
 - Integer rows c = 2-6, 8, 10 ran with K2 = 201 (valid, weaker minorant); the discovery file's "401-node fix" applies to the other rows.
 
 ## 8. What survives

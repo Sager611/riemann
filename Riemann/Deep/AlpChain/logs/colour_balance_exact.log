@@ -21,4 +21,4 @@ control H=Z/2: HostFacts.unram violated at p=5 -> nonzero keys 1
 control H=Z/2: MAIN with +gamma instead of -gamma -> nonzero keys 1
 control H=Z/4: HostFacts.unram violated at p=5 -> nonzero keys 1
 control H=Z/4: MAIN with +gamma instead of -gamma -> nonzero keys 1
-memcap: peak 0 MB rc=0
+

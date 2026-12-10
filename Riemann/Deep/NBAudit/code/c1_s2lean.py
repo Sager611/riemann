@@ -1,4 +1,4 @@
-# nbaudit c1: memory-lean copy of NBRate/code/s2_rig.py (same certificate, same arithmetic per entry): OUT -> /tmp/nbaudit/; reused buffers in the
+# nbaudit c1: memory-lean copy of NBRate/code/s2_rig.py (same certificate, same arithmetic per entry): OUT -> [local path]; reused buffers in the
 # cot-sum stage; int32 Gram limbs; optional mu = 2^argv[2] (skips eigvalsh); lambda_min certificate in row blocks; BCF ramp bounds skipped;
 # exact width tracking and exact lo/hi dump. usage: uv run --no-project --with python-flint --with numpy --with scipy python3 c1_s2lean.py 1280 -21
 # nbrate stage 2: RIGOROUS d_N^2 (Baez-Duarte, L^2(0,inf), unconstrained = V1) for all N <= NMAX.
@@ -7,6 +7,8 @@
 # Certificate: d_N^2 = Q(c) - r^T G_N^{-1} r for any c (r = G_N c - b_N), lambda_min(G_N) >= lambda_min(G_NMAX)
 # (interlacing) >= mu - ||E||_F with G = Lhat Lhat^T + mu I + E (Lhat dyadic, Lhat Lhat^T exact by limbs).
 # usage: uv run --no-project --with python-flint --with numpy --with scipy python3 s2_rig.py NMAX
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, math, time, gc
 import numpy as np
 from math import gcd
@@ -15,12 +17,12 @@ from flint import arb, fmpq, fmpz, ctx
 import scipy.linalg as sla
 t0 = time.time()
 NMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 1280
-OUT = '/tmp/nbaudit/'
+OUT = (_paths_os.path.join(_paths_tmp(), 'nbaudit/'))
 import resource
 import threading, os
-def _wd():   # nbaudit: self-watchdog, abort if peak RSS > 280 MB (memcap may miss the uv child)
+def _wd():   # nbaudit: self-review, abort if peak RSS >  (memcap may miss the uv child)
     while True:
-        if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss > 280 * 2 ** 20: print('WATCHDOG: maxrss > 280 MB, abort', flush=True); os._exit(3)
+        if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss > 280 * 2 ** 20: print('review: maxrss > , abort', flush=True); os._exit(3)
         time.sleep(0.3)
 threading.Thread(target=_wd, daemon=True).start()
 def rss(tag): log(tag, 'maxrss MB', round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20, 1))

@@ -1,1 +1,0 @@
-rm -f Borsuk/agents/p7cert/aws/pw_3795_*; bash Borsuk/agents/p7cert/aws_powcert.sh 759 2000 1 4 813717991676 40 3795 13

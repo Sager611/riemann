@@ -1,4 +1,4 @@
-# p7_dhprime.py (explore57): the zero of DH' (derivative of the Davenport-Heilbronn function) behind phi'_DH(85.70) = -9.50:
+# p7_dhprime.py (analysis): the zero of DH' (derivative of the Davenport-Heilbronn function) behind phi'_DH(85.70) = -9.50:
 # Newton on f'(s) from starts left and right of the line near t = 85.7; reports the zero, its distance delta' = beta' - 1/2, and
 # the Poisson term (beta'-1/2)/((beta'-1/2)^2 + (t - gamma')^2) at t = 85.70 (negative if the zero is left of the line).
 import sys, mpmath as mp

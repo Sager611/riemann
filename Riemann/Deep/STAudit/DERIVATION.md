@@ -1,6 +1,6 @@
 # STAudit — derivations (2026-11-12)
 
-Line numbers: [S] = [STLemP NOTE](../STLemP/NOTE.md), [R3] = [RCApps3 NOTE](../RCApps3/NOTE.md), [CS] = [ChebST NOTE](../ChebST/NOTE.md), [RS] = [RSFam NOTE](../RSFam/NOTE.md). Exponents are powers of X; X^{O(δ)} dropped where marked. Scripts: `.scratch/staudit/` (copied to [checks/](checks/)).
+Line numbers: [S] = [STLemP NOTE](../STLemP/NOTE.md), [R3] = [RCApps3 NOTE](../RCApps3/NOTE.md), [CS] = [ChebST NOTE](../ChebST/NOTE.md), [RS] = [RSFam NOTE](../RSFam/NOTE.md). Exponents are powers of X; X^{O(δ)} dropped where marked. Scripts: `[local file]` (copied to [checks/](checks/)).
 
 ## D1. Theorem 1′ ([S] 72–91) is [R5] Theorem 1 with Lemma 9 replaced by (B2)
 Where [R3] §3.4–§3.8 (at w = 1, the RC5Audit-refereed form) touches b:

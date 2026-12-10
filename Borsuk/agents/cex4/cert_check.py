@@ -7,12 +7,14 @@ Checks (exact integer/rational arithmetic): |p_i|^2 = r2; |p_i - p_j|^2 <= 1; LO
 sum w_i p_i = 0 (the centre lies in the contact hull, so B(0, sqrt r2) is the smallest enclosing ball of the contacts);
 every point in Omega; far graph; CNF; kissat (DRAT) + drat-trim 's VERIFIED'.
 Usage: cert_check.py CERT.json LO HI [KISSAT DRATTRIM]   (LO, HI fractions, e.g. 3/8 48/125)"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, subprocess, time
 from fractions import Fraction as Fr
 from math import lcm
 J = json.load(open(sys.argv[1])); LO, HI = Fr(sys.argv[2]), Fr(sys.argv[3])
-KIS = sys.argv[4] if len(sys.argv) > 4 else 'Borsuk/.scratch/tools/kissat/build/kissat'
-DT = sys.argv[5] if len(sys.argv) > 5 else 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = sys.argv[4] if len(sys.argv) > 4 else (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat'))
+DT = sys.argv[5] if len(sys.argv) > 5 else (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 r2, T2 = Fr(J['r2']), Fr(J['T2']); P = [[Fr(x) for x in p] for p in J['contacts']]; W = [Fr(x) for x in J['weights']]
 X = [[Fr(x) for x in p] for p in J['points']]; k = len(P); t0 = time.time()
 d2 = lambda a, b: sum((x - y) ** 2 for x, y in zip(a, b))

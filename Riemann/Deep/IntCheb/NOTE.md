@@ -38,7 +38,7 @@ G_i = L_i(1-B+c_i d_i) + int U_mu dnu_i - sum_{j!=i} c_j int log|Q_j| dnu_i.
 ## How the new certificate was found
 - Symmetric LP (mu and c invariant under x -> 1-x; 198 library orbits), variables = cell masses, multipliers, V.
   Rows: A(x) >= V at sample points, G_i >= V, B <= 1 - 1e-9, total mass 1.
-- HiGHS (scipy) needed 340-480 MB on this dense LP, so we wrote a dense primal-dual interior-point method
+- HiGHS (scipy) needed 340- on this dense LP, so we wrote a dense primal-dual interior-point method
   (Mehrotra; memory = matrix + n^2). Cutting planes: after each solve, A is scanned on 200 000 points plus
   golden-section refinement of local minima; violated minima are added, slack points pruned.
 - LP optimum on the paper's 947 cells: V = -0.8622082833 (paper: -0.8622084054).

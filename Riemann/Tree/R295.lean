@@ -11,8 +11,8 @@
   c/eps = (4 + 40/log x) sqrt(x/log x) <= 4.92 sqrt(x/log x) for x >= 10^19: that is the 4.92.
 * Computation: with Re rho <= 7/8 above c/eps one may take c = (3/8) log x + 5, so T >= (3 + 40/log x) sqrt(x/log x)
   and the range grows about (4.92/3.69)^2 = 1.78-fold, to about 3.9*10^25 (estimate; the other error terms must be
-  rechecked; one scout kept c and found no gain). Orca agent launched to certify it (routine, COROLLARIES).
-* Adversarial: the Skewes-region recheck (Lehman sum near e^727.95) and the mixed-volume (N6) scout timed out.
+  rechecked; one review kept c and found no gain). Study to certify it (routine, COROLLARIES).
+* Adversarial: the Skewes-region recheck (Lehman sum near e^727.95) and the mixed-volume (N6) review timed out.
 * Exploration: Turan power sums (2606.24823, 2607.17505) keep classical constants, so R_0 and explicit N(sigma,T) do
   not move (N7): none. Proof mining: no application to Siegel zeros, Littlewood oscillation or Linnik's constant found
   (N10/N11): none.

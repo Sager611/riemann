@@ -1,4 +1,4 @@
-# count.py (explore48): exact zero counting for E*(z,s) (argument principle, no Turing/S(T) assumption).
+# count.py (analysis): exact zero counting for E*(z,s) (argument principle, no Turing/S(T) assumption).
 # N(T) = #{zeros rho of E*(z,.) (any Re), 0 < Im rho <= T}
 #      = 1 + (1/pi)[Im lgamma(sR+iT) - T log pi + T log y + Arg Etilde(sR+iT) + D_hor arg G + pi(1/2 - sR)/2] - N_real/2,
 # Etilde = y^{-s} E(z,s) (|Etilde - 1| < 1 on Re s = sR, checked), G = e^{-i pi s/2} E*, D_hor = continuous change of arg G

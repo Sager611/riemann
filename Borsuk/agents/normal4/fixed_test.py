@@ -1,5 +1,7 @@
 # fixed_test.py -- falsify the fixed normal-space family at the crux (FIXED_FAMILY.md)
 # sample points of Omega' , conflict graph via lensconf, 5-colourability via CaDiCaL (pysat)
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, subprocess, sys, os, time
 from pysat.solvers import Cadical153
 r = 1/3; R = np.sqrt(r)
@@ -8,7 +10,7 @@ Ph = P/R
 FRAME = os.environ.get('FRAME','0') == '1'
 PF = np.array([[0,0,0.5,0],[0,0,-0.5,0],[0,0,0,-0.5]])
 PB = np.vstack([P, PF]) if FRAME else P   # centres of the unit balls cutting Omega (frame: K contains +-e3/2, -e4/2)
-BIN = os.environ.get('LENSCONF', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../.scratch/lensconf'))
+BIN = os.environ.get('LENSCONF', os.path.join(os.path.dirname(os.path.abspath(__file__)), (_paths_os.environ.get('RIEMANN_PATH_C3AB2E4F82', 'input-c3ab2e4f82'))))
 rng = np.random.default_rng(int(os.environ.get('SEED','1')))
 def unit(N): d = rng.normal(size=(N,4)); return d/np.linalg.norm(d,axis=1,keepdims=True)
 def in_omega(Y, tol=1e-12):
@@ -57,7 +59,7 @@ def write_pts(fn, X):
         f.write(f"{len(X)}\n")
         for x in X: f.write(' '.join(repr(float(t)) for t in x)+'\n')
 def conflicts(X, tag):
-    fn = f'/tmp/n4_{tag}.pts'; out = f'/tmp/n4_{tag}.edges'
+    fn = f'{_paths_os.path.join(_paths_tmp(), "n4_")}{tag}.pts'; out = f'{_paths_os.path.join(_paths_tmp(), "n4_")}{tag}.edges'
     write_pts(fn, X)
     subprocess.run([BIN,'pairs',fn,out], check=True, stderr=subprocess.DEVNULL)
     if os.path.getsize(out)==0: return np.zeros((0,4))
@@ -83,4 +85,4 @@ if __name__ == '__main__':
     print(f"n={len(X)} edges={len(E)} far={far} parallel={par} conflict time {t1-t0:.1f}s", flush=True)
     ok, col = colour5(len(X), E[:,:2].astype(int)); print('5-colourable' if ok else 'UNSAT', f"{time.time()-t1:.1f}s", flush=True)
     okf, _ = colour5(len(X), E[E[:,3]==1][:,:2].astype(int)); print('far-only:', '5-colourable' if okf else 'UNSAT')
-    np.save('/tmp/n4_X.npy', X)
+    np.save((_paths_os.path.join(_paths_tmp(), 'n4_X.npy')), X)

@@ -2,6 +2,8 @@
 """Is the projector set of CP^2 (Hermitian, R^8) 9-partitionable?  Cells C_j = argmax_j z* A_j z for 9 Hermitian forms A_j.
 Phi = min over orthonormal pairs (z, w) of min_j max(gap_j(z), gap_j(w)), gap_j(z) = max_l z*A_l z - z*A_j z.
 Phi > 0 means no closed cell contains an orthogonal pair (a valid 9-part Borsuk partition).  Start: Hesse SIC (Phi = 0)."""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, sys, json
 rng = np.random.default_rng(int(sys.argv[1])); iters = int(sys.argv[2]); NP = int(sys.argv[3])
 w3 = np.exp(2j * np.pi / 3)
@@ -45,4 +47,4 @@ for start in range(3):
     fr = refine(A)
     print(json.dumps({'start': start, 'sampled_phi': round(float(f), 6), 'refined_phi': round(float(fr), 6)}), flush=True)
     if best is None or fr > best[0]: best = (fr, A)
-np.save('/tmp/cp2_forms.npy', best[1]); print(json.dumps({'best_refined_phi': round(float(best[0]), 6)}))
+np.save((_paths_os.path.join(_paths_tmp(), 'cp2_forms.npy')), best[1]); print(json.dumps({'best_refined_phi': round(float(best[0]), 6)}))

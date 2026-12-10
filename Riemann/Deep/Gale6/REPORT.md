@@ -18,7 +18,7 @@ Previous record: the 64-point set best_known/6d_64p_093696 of arXiv 2610.28828 (
 
 ## Method
 - The old set is a perturbed product of two regular tetrahedra in orthogonal 3-spaces; it was not locally optimal (polishing alone gives 0.93721).
-- Interior refinement (our R³–R⁵ method) stalled at 0.93722. What worked: SAT-screened vertex splitting (a core vertex becomes two twins that share its core edges minus one each; kept if still not 7-colourable), up to 6 splits per round, each round followed by core-SLP polish and pruning. About 3 CPU-hours.
+- Interior refinement (our R³–R⁵ method) stalled at 0.93722. What worked: SAT-screened vertex splitting (a core vertex becomes two twins that share its core edges minus one each; kept if still not 7-colourable), up to 6 splits per round, each round followed by core-SLP polish and pruning. About .
 - Side result: a fully symmetric 56-point counterexample ([points56.txt](points56.txt), 0.9368472 > σ₆, three parameters), below the record but with fewer points.
 - Not converged (last rounds still gained ~10⁻⁵ each). Nothing in Lean.
 

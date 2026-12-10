@@ -130,4 +130,4 @@ It is a theory paper about how lambda(c) decays: the boundary expansion of the l
 - REPORT.md (this file).
 - evidence/: galerkin_x.log, gfast.log (all Galerkin runs), identity13.log, cert_a.log, cert_16.log, cert_16b.log, scan47_a.log. Scripts: theta.py, galerkin_x.py, galerkin_fast.py, identity.py, cert.py, cert2.py, scan47.py.
 - Run any script with: uv run --no-project --with mpmath --with numpy --with python-flint python3 <script>, from the directory that holds the scripts.
-- Downloads (PDFs, data zip) were deleted after use. State: .scratch/chekaudit/STATE.md.
+- Downloads (PDFs, data zip) were deleted after use. State: [local file]

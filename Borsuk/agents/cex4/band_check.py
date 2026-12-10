@@ -3,12 +3,14 @@
 Checks: contacts = (sqrt3/3,0,0,0), (-sqrt3/6,1/2,0,0), (-sqrt3/6,-1/2,0,0) (Q(sqrt3)); every point exactly in
 B(0, sqrt(1/3)) cap_k B(p_k, 1) [cap {|x3| <= 1/2, x4 <= 1/2} if frame = fr]; band edges = all pairs (incl. contacts) with exact
 squared distance in [T2, 1]; CNF; kissat + DRAT + drat-trim.  Usage: band_check.py CERT.json [KISSAT DRATTRIM]"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, subprocess
 from fractions import Fraction as Fr
 from math import lcm
 J = json.load(open(sys.argv[1])); T2 = Fr(J['T2']); FRAME = J['frame']
-KIS = sys.argv[2] if len(sys.argv) > 2 else 'Borsuk/.scratch/tools/kissat/build/kissat'
-DT = sys.argv[3] if len(sys.argv) > 3 else 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = sys.argv[2] if len(sys.argv) > 2 else (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat'))
+DT = sys.argv[3] if len(sys.argv) > 3 else (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 def q3(s): a, b = s.split('+'); return Fr(a), Fr(b.replace('*sqrt3', ''))
 PC = [[q3(c) for c in p] for p in J['contacts']]
 assert PC == [[(0, Fr(1, 3)), (0, 0), (0, 0), (0, 0)], [(0, Fr(-1, 6)), (Fr(1, 2), 0), (0, 0), (0, 0)], [(0, Fr(-1, 6)), (Fr(-1, 2), 0), (0, 0), (0, 0)]]

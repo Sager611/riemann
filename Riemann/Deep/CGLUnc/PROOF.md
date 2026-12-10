@@ -89,7 +89,7 @@ H(c) = H_MT − Σ_j w_j c_j², w_j = (1/2 − 1/(4π²j²))/(2sin²(1/√2)) (|
 normalised Gram matrix G = [[1, c′ᵀ],[c′, c′c′ᵀ]] (G ⪰ 0, G₀₀ = 1): ν − H(c) − e_W(X;c) = tr(M_X G),
 M_X = [[2ν − H_MT − Q₀₀, −qᵀ],[−q, diag(w) − Q′]]. Twelve configurations X_i of density ν = 153/227 and rational λ_i ≥ 0,
 Σλ_i = 1 (exact, verify_cover.py) make M(λ) = Σλ_iM_{X_i} positive definite (Arb LDLᵀ pivots > 0, min 3.85e−4) for
-J = 16, 48, and for J = 96 (orchestrator rerun, min pivot 3.8468e−4, 265 MB); J = 96 contains every J ≤ 96.
+J = 16, 48, and for J = 96; J = 96 contains every J ≤ 96.
 One common configuration. Let X̄_B be the S-periodic concatenation (S = B·227·Σa_i) of a_i blocks of B periods of X_i,
 λ_i = a_i/Σa_j. Since |κ_j(x)| ≤ C_J/(1 + |x|) for the basis kernels (j ≤ J), the pairs straddling a block boundary
 contribute ≤ C_J log(227B)/(227B) per unit length to each entry, so ‖Q_{X̄_B} − Σλ_iQ_{X_i}‖_op ≤ (J+1)C_J log(227B)/(227B)
@@ -105,8 +105,8 @@ intervals, other tapers), estimates proved only for zeta-like configurations (ex
 the explicit-formula data of other windows), deductions outside the scalar affine-defect class (non-affine defect
 bounds, Q-side defects, cross terms). Covered: every certificate shape, block size and weight set that yields the same
 universal affine-defect estimate.
-Repairs (orchestrator referee): (1) class stated as the arena's ActualDefectEstimate for every ZeroConfig, ZeroConfig's
+Repairs: (1) class stated as the arena's ActualDefectEstimate for every ZeroConfig, ZeroConfig's
 fields quoted, Z_X built and checked, O(1) uniform, limit order T → ∞ then δ → 0 (B fixed); (2) tr(MG) > 0 only for
 G ⪰ 0 with G₀₀ = 1 (augmented normalised Gram), certified rational λ_i ≥ 0, Σλ_i = 1; (3) one common configuration via
 operator-norm convergence of Q_{X̄_B} and the PD margin; (4) complex coefficients only via Hermitian G and |k|²;
-(5) family narrowed to J ≤ 96 (J = 96 by the orchestrator) and uncovered freedoms listed. CLOSED re-review (orchestrator, 12 Nov 2026): items (1)–(3), (5) CLOSED; (4) STILL OPEN on the display D∘ = Σ|Γ_ij|², corrected here with the referee's own wording (D∘ = ‖Γ − I‖²_F, H(c) with |c_j|²); SIGNIFICANT as a tight finite-dimensional TEN-method barrier, not an unrestricted TEN ceiling.
+(5) family narrowed to J ≤ 96 (J = 96 by the review) and uncovered freedoms listed. CLOSED re-review: items (1)–(3), (5) CLOSED; (4) STILL OPEN on the display D∘ = Σ|Γ_ij|², corrected here with the referee's own wording (D∘ = ‖Γ − I‖²_F, H(c) with |c_j|²); SIGNIFICANT as a tight finite-dimensional TEN-method barrier, not an unrestricted TEN ceiling.

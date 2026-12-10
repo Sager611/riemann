@@ -1,4 +1,4 @@
-# dh_share.py (explore35): on-line share of DH's Landau sum rule vs T (cumulative), with the located off-line zeros.
+# dh_share.py (analysis): on-line share of DH's Landau sum rule vs T (cumulative), with the located off-line zeros.
 import json, math, sys, numpy as np
 sys.path.insert(0, '.')
 from dh_ft import coeffs

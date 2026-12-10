@@ -71,7 +71,7 @@
 'DPCBLean.m3_first_of_lemmaZ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DPCBLean.hairpin_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
        16.24 real         2.62 user         3.47 sys
-          1407795200  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -87,5 +87,5 @@
                80318  involuntary context switches
          13094066082  instructions retired
          10482620619  cycles elapsed
-           262824800  peak memory footprint
-memcap: peak 242 MB rc=0
+
+

@@ -5,7 +5,7 @@ certify.py -- certificate for explicit Li-coefficient positivity ranges of Diric
 Claim: for every primitive Dirichlet character chi mod q (3 <= q <= 400,000) and 1 <= n <= N(q),
 Re lambda_n(chi) > 0, where lambda_n(chi) = sum_rho [1 - (1 - 1/rho)^n] over the nontrivial zeros of L(s, chi).
 Variants: a = 1/2 (zeros above t0 only known to lie in 0 < beta < 1) and a = 3/8 (7/8 half-plane for every
-Dirichlet L-function, OpenAI 2026, Lean port in Riemann/Deep/QRH; with the functional equation 1/8 <= beta <= 7/8).
+Dirichlet L-function, external 2026, Lean port in Riemann/Deep/QRH; with the functional equation 1/8 <= beta <= 7/8).
 Inputs: Platt (Math. Comp. 85 (2016), arXiv 1305.3087): GRH for |Im rho| <= t0(q);
         Bennett-Martin-O'Bryant-Rechnitzer (Math. Comp. 90 (2021), arXiv 2005.02989, Thm 1.1): zero counting.
 Proof: PROOF.md.  Key inequality  Re lambda_n >= M_n/2 - Q_n/2,
@@ -13,7 +13,7 @@ Proof: PROOF.md.  Key inequality  Re lambda_n >= M_n/2 - Q_n/2,
   Q_n = sum_{|gamma| > t0} q_n(|gamma|),  q_n(t) = 4 sinh^2(n a/(2t^2)) + 4 n a^2/t^3.
 Ball arithmetic (python-flint / Arb); every comparison used as a proof step is a certified sign; floats are used only
 to choose block end points (guidance), never as proof.
-Run:  uv run --no-project --with python-flint --with numpy python3 certify.py <mode>   (one thread, ~40 MB)
+Run:  uv run --no-project --with python-flint --with numpy python3 certify.py <mode>   (one thread, ~[measurement omitted])
   modes: part0 (pair inequality, random tests) | small (q = 3,4,5,7,8) | q1000 [lo hi] (each modulus) |
          blocks [ratio qmin qmax] (blocks of moduli, odd and 0 mod 4 separately)
 Outputs of the runs: results_q1000.txt (q1000 3 1000), results_blocks.txt (blocks 1.02 1000 400000).

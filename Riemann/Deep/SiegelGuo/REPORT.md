@@ -12,7 +12,7 @@ Step verdicts (details in NOTE.md)
    L(1,χ)/ε ≤ H₁(y)+B(y) is used, no lower bound for L(1,χ), no circularity (β ≥ ½ is derived from δ ≤ 1/100).
 4. Final contradiction (y = q⁶, x = q⁷⁰): 46.5 log q − 2 < S₋ ≤ 38.98 log q + 6 impossible since (451/60)log 3 > 8. Exact.
 5. Brief's watch list: no circular β bound, no non-uniform error, no sieve constants, no L(1,χ) lower bound, hyperbola signs right.
-Correction to our triage: the derivative f_k'(q) at l.1164-1168 is CORRECT (sympy); the scouts' "wrong derivative" was a false positive.
+Correction to our triage: the derivative f_k'(q) at l.1164-1168 is CORRECT (sympy); the review' "wrong derivative" was a false positive.
 
 Data (scripts + *.out here)
 - Prelim lemma to 10⁷: ψ(n)/n ≤ 1.039 < log 4; min M(x)−M(y)−log(x/y) = −0.194 > −2 (100 ≤ y ≤ x).
@@ -22,6 +22,6 @@ Data (scripts + *.out here)
   each piece ≤ 0.411 of its bound; Lemma: |R|/bound ≤ 0.029 over 126 (x,y) pairs.
 - Siegel-zero model (all small primes inert, q = 3) breaks the counting bound from p0 ≈ 10⁶; the true χ₋₃ stays far below:
   the arithmetic step is what excludes the pattern, and it holds for real characters through Frobenius.
-Context: same Frobenius mechanism as OpenAI (1 Oct 2026) and Kerr (audited correct in Riemann/Deep/Siegel).
+Context: same Frobenius mechanism as external (1 Oct 2026) and Kerr (audited correct in Riemann/Deep/Siegel).
 If correct, 1/100 beats the stated all-conductor constants of Banks (0.003) and Kimura (5.8·10⁻⁴).
 Action: nothing for DISCOVERIES.md or REFUTATIONS.md (no false step; not our result); log in NOGO.md as audited correct.

@@ -1,4 +1,4 @@
-# ceilaudit9 E62: untwisted inputs vs explore62's dilution witness (zeta data; Riemann-Siegel from ExploreMalliavin/zdil.py).
+# ceilaudit9 E62: untwisted inputs vs analysis's dilution witness (zeta data; Riemann-Siegel from ExploreMalliavin/zdil.py).
 # (a) macroscopic K(alpha) = <F^2(v)F^2(v+x)>/<F^2>^2, alpha fixed in t (x = alpha*theta'/pi): witness (Gaussian or energy-window bulk,
 #     independent placement) has K >= ~1 there; (b) share of one-point moments <|F|^m>, <|F'|^m> carried by the bulk {|F| < b}, b = L^(1/4)/log L
 #     (Thm 3' bulk Phi(Y) has F' ~ 0, so it misses the bulk share of <|F'|^m>); (c) repair: zeta's own humps, signs reassigned in blocks of M humps,

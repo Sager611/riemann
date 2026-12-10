@@ -1,8 +1,0 @@
-# q9strad — Q9 (n = 8): the K₈-straddling case, explicit configurations first
-
-Wave 1, 9 Dec 2026. Orca agent (pi, openai/gpt-6.2-sol, thinking max). Rules: Borsuk/agents/COMMON.md (attached; obey it). Write only in Borsuk/agents/q9strad/. Paths below are relative to Borsuk/ unless they start with Borsuk/.
-
-**Obligation.** TREE Q9. The regular 8-simplex is exactly critical (Theorem A(8)); near-Jung sets split qualitatively (agents/jung8/R8.md). Open: sets containing a unit regular 7-simplex K₈ (8 points) with points on both sides of its hyperplane, deep on both sides (Corollary D; agents/simplex8/k8hard.py).
-**Task (review 2026-12-04_1613 START).** Test explicit straddling configurations before generalising. Build exact admissible straddling sets in ℝ⁸ (K₈ plus points on both sides, all distances ≤ 1) designed to be hard (side rigidity: points near the K₈ axis on opposite sides are within 1 of each other; points within 1 of all K₈ vertices lie in a small region), and decide 9-colourability exactly (kissat + drat-trim, exact distances).
-**Outcomes.** (a) An exact non-9-colourable straddling set ⇒ disproof of n = 8 (independent recheck, then Lean via Borsuk/code/lean_cert.py). (b) All tested sets 9-colourable with a recognisable pattern ⇒ state and prove a straddling-colouring lemma (e.g. the 8 K₈ vertex cells plus one colour for one side) with a uniform margin, reusing Theorem B's proof (agents/simplex8/proof.md).
-**Start.** agents/jung8/{STATUS,R8,straddle,H}.md, agents/simplex8/k8hard.py, agents/simplex8/proof.md, NOGO.md (H3a; crit8 C₇[K₄] transport barrier). **Deliver.** (a) or (b) with checker / REVIEW_REQUEST.md.

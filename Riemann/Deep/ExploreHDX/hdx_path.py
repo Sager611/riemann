@@ -1,4 +1,4 @@
-# hdx_path.py (explore64): "integer-cycle" ceiling. v_x(b) = chi_b(x) are unit vectors of L^2(nu) with <v_x, v_y> = M(x, y); if
+# hdx_path.py (analysis): "integer-cycle" ceiling. v_x(b) = chi_b(x) are unit vectors of L^2(nu) with <v_x, v_y> = M(x, y); if
 # N' in (c', c) is an integer and N' = q_1 ... q_k (prime powers, each an atom), the path x -> x + ln q_1 -> ... -> x + ln N' ends at a point
 # no link of diameter <= ln c' shares with x (M = 0), so by the triangle inequality  sum_i sqrt(1 - M(x_{i-1}, x_i)) >= 1  for every
 # x in I = [-a, a - ln N'].  With u = alpha_i on I + (ln q_1 + ... + ln q_i), the Kronecker test gives

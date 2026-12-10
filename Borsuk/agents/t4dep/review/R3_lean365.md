@@ -1,4 +1,4 @@
-# R3 — Lean proof of T4Rule (365/1000) (fresh reviewer subagent, 2026-12-03 ~05:35 UTC; recorded by t4dep)
+# R3 — Lean proof of T4Rule (365/1000)
 
 Scope: statement faithfulness and hidden hypotheses of lean/T4PFinal.lean, lean/T4PAsm.lean (T4Rule_of_cones), lean/T4PChk.lean
 (ConeGood, cone_sound); forbidden tokens in lean/*.lean. Evidence given inline: #print axioms outputs, build logs (rc=0, no sorry).

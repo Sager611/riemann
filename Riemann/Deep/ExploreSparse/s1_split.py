@@ -1,11 +1,13 @@
-# explore61 s1: integer-dilation penalty split P = R + Q for the head-hybrid optimizer (zeta).
+# analysis s1: integer-dilation penalty split P = R + Q for the head-hybrid optimizer (zeta).
 # W1 = {f in L2(0,inf): f = a_m + b/x on I_m = (1/(m+1), 1/m), f = b/x on (1,inf); one b}  contains every rho_{1/k}
 # (on I_m, {1/(kx)} = (1/k)(1/x) - floor(m/k)).  Hence V_N in W1 and, for the hybrid optimizer h = sum x_i rho_{1/i} + sum e_j rho_{th_j}:
 #   P_hyb = d_N^2 - D_hyb^2 = e^T S e,  S = Gram of P_{V_N}^perp rho_th  (Schur complement)
 #   R_hyb = dist(h, W1)^2 = e^T Om e,   Om = Gram of P_{W1}^perp rho_th   (closed form from the jumps of floor(th/x))
 #   S - Om = Gram of P_{W1 - V_N} rho_th >= 0 (PSD) for every N.
-# Gram: q-design indices k <-> dilation Q/k, <rho_{Q/j}, rho_{Q/k}> = Q G(j,k), G = Vasyunin (code copied from explore31 s3_hybrid.py).
+# Gram: q-design indices k <-> dilation Q/k, <rho_{Q/j}, rho_{Q/k}> = Q G(j,k), G = Vasyunin (code copied from analysis s3_hybrid.py).
 # usage: uv run --no-project --with numpy --with scipy python3 s1_split.py N Q K0 [Mmax]
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import sys, os, math, time
 import numpy as np
 from scipy.linalg import cholesky, solve_triangular, eigh
@@ -14,7 +16,7 @@ from memcap import check, mem
 EG = 0.57721566490153286061
 C = 2 + EG - math.log(4 * math.pi)
 LG = math.log(2 * math.pi) - EG
-GF = '/Users/adriansager/playground/riemann/.scratch/explore61/Gz2000.bin'
+GF = (_paths_os.environ.get('RIEMANN_PATH_77A1663B25', 'input-77a1663b25.bin'))
 NMAXF = 2000
 Vc = {}
 def V(a, k):  # sum_{m=1}^{k-1} {a m/k} cot(pi m/k) (folded form), a coprime to k
@@ -105,5 +107,5 @@ if __name__ == '__main__':
           f'L^2|Te|^2={L*L*Te2:.5f} L^2 powerbound={L*L*pw:.4f} | eig(S-Om) min {ev.min():+.2e} max {ev.max():.2e} '
           f'| diag S/Om: min {np.min(np.diag(S)/np.diag(Omf)):.4f} med {np.median(np.diag(S)/np.diag(Omf)):.4f} '
           f'| Mmax={Mmax} Om-Richardson {np.max(np.abs(OmE-Om))/np.max(np.abs(Om)):.1e} | t={time.time()-t0:.0f}s mem {mem()}', flush=True)
-    np.savez(f'/Users/adriansager/playground/riemann/Riemann/Deep/ExploreSparse/logs/s1_N{N}_Q{Q}_K{K0}.npz',
+    np.savez(f'{str(_paths_Path(__file__).resolve().parents[3]) + "/Riemann/Deep/ExploreSparse/logs/s1_N"}{N}_Q{Q}_K{K0}.npz',
              head=np.array(head), th=th, e=e, S=S, Om=Omf, B=BE, Cp=Cp, P=P, R=R, d2=d2, Te2=Te2)

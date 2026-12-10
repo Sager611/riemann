@@ -15,4 +15,4 @@
 9 D ./Development/AutomorphicArithmetic/ResidueCharacters/TwistedPlaces.lean:48 Formalism.MainNotions.TwistedPlaces.InertK
 9 D ./Formalism/LocalRingCardinality/DataDIVDefs.lean:45 Formalism.BasicNotions.DV.InertK
 10 D ./Formalism/SharpRestriction/GlobalTheoremInputs.lean:97 Formalism.MainNotions.InertK
-memcap: peak 18 MB rc=0
+

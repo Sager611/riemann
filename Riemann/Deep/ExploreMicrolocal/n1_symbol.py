@@ -1,4 +1,4 @@
-# explore47 N1 measurement: Toeplitz multiplier σ_c of Weil's form on [-a,a], a = ln(c)/2: Q(f) = (1/2π)∫|f̂|²σ_c, so λ_min ≥ inf σ_c
+# analysis N1 measurement: Toeplitz multiplier σ_c of Weil's form on [-a,a], a = ln(c)/2: Q(f) = (1/2π)∫|f̂|²σ_c, so λ_min ≥ inf σ_c
 # (plain symbol / anti-Wick-type bound). σ_c = Reψ(1/4+iξ/2) − log π + FT[2cosh(s/2)1_{|s|≤2a}](ξ) − Σ_{n<c} 2Λ(n)n^{-1/2}cos(ξ log n).
 import math, numpy as np
 from scipy.special import psi

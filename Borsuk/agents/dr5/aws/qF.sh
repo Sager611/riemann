@@ -1,1 +1,0 @@
-bash Borsuk/agents/dr5/kill_f.sh; rm -f Borsuk/agents/dr5/aws/treesF/*.pkl; bash Borsuk/agents/dr5/run_queue.sh Borsuk/agents/dr5/treesF_tasks.txt 4; echo ALLDONE

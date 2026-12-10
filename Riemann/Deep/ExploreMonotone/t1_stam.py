@@ -5,7 +5,7 @@ import json, os, time, sys
 import numpy as np, mpmath as mp
 t0 = time.time()
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCR = os.path.join(HERE, "..", "..", "..", ".scratch", "explore7")
+SCR = os.path.join(HERE, "..", "..", "..", ".scratch", 'analysis')
 N = 50
 zf = os.path.join(HERE, "zeros50.json")
 if os.path.exists(zf):

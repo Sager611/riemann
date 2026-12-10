@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: CASES=logs/gridA_cases.json ./run_grid.sh x out.jsonl  (runs falsify.py on every case, single process)
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}" VECLIB_MAXIMUM_THREADS="${VECLIB_MAXIMUM_THREADS:-1}" NUMEXPR_NUM_THREADS=1
 uv run --no-project --with mpmath --with numpy python3 - "$1" > "$2" <<'PY'
 import json, sys, time
 sys.argv = [sys.argv[0]]

@@ -1,6 +1,6 @@
 """Assemble Borsuk/agents/lean6/Route6.lean = lean4's Borsuk4Obligations.lean + obl/pow_route.txt (verbatim) + route_part.txt (agent lean6).
 Usage: uv run --no-project python Borsuk/agents/lean6/build_route.py
-Then (repo root): bash .scratch/lean4/leanrun.sh -- lake env lean Borsuk/agents/lean6/Route6.lean"""
+Then (repo root): bash [local file] -- lake env lean Borsuk/agents/lean6/Route6.lean"""
 import hashlib
 import pathlib
 

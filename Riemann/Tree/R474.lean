@@ -30,7 +30,7 @@
 * Exploration: Tomita–Takesaki modular positivity (no map from Δ ≥ 0 to the Li coefficients; only λ₁ > 0 rechecked), Kazhdan
   property (T) via Zuk's link criterion (no canonical group action or link graph for ζ), max-flow min-cut (no canonical flow
   network for Λ): no transfer.
-* Scouts: 8, all answered.
+* review: 8, all answered.
 -/
 
 namespace Fayed.R474

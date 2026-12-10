@@ -1,4 +1,4 @@
-"""explore51: test model configurations against Raymond's ACTUAL source inequalities (Zenodo 23752103,
+"""analysis: test model configurations against Raymond's ACTUAL source inequalities (Zenodo 23752103,
 verification/arcs/ACTUAL_67_ROW_ARC_INPUTS.json: per row i a time interval, signed translated nodes (height h,
 shift v, weight w), an optional jet overlay, and the certified affine source S_i(t) = a_i + b_i (t - start_i)).
 For a configuration evolved by the exact periodic heat flow, J_i(x, t) = sum_l w_l G_t(x + v_l, h_l)

@@ -1,8 +1,8 @@
-NO IDEA: aerodynamics reduces to the Mellin calculus of the dilation generator (the finite Hilbert transform is i tanh(πH), skew-adjoint, so it adds nothing to Weil's quadratic form; its even partner is the archimedean term itself), and Munk's theorem needs a drag operator that is diagonal in Glauert modes, which Weil's log-order archimedean term is not. The exact Munk restatement of window positivity is the known rank-one pole analysis, and it is DH-blind on every window it can certify. Flutter is the Csordas–Smith–Varga/de Bruijn machinery (explore24).
+NO IDEA: aerodynamics reduces to the Mellin calculus of the dilation generator (the finite Hilbert transform is i tanh(πH), skew-adjoint, so it adds nothing to Weil's quadratic form; its even partner is the archimedean term itself), and Munk's theorem needs a drag operator that is diagonal in Glauert modes, which Weil's log-order archimedean term is not. The exact Munk restatement of window positivity is the known rank-one pole analysis, and it is DH-blind on every window it can certify. Flutter is the Csordas–Smith–Varga/de Bruijn machinery (analysis).
 
-# ExploreAero: aerodynamics and aeroelasticity → RH tree (explore26, Orca, 11 Nov 2026)
+# ExploreAero: aerodynamics and aeroelasticity → RH tree (analysis, analysis, 11 Nov 2026)
 
-Scripts and outputs: [code/](code/). Derivations: [DERIVATIONS.md](DERIVATIONS.md). Every run took under 2 min and under 100 MB, single-threaded; numerics are double precision (orientation only), validated against WeilSimple's Arb matrices.
+Scripts and outputs: [code/](code/). Derivations: [DERIVATIONS.md](DERIVATIONS.md). Every run took under 2 min and under , single-threaded; numerics are double precision (orientation only), validated against WeilSimple's Arb matrices.
 
 ## Survey (arXiv API and keyless arXiv search, 11 Nov 2026; API hits in [code/survey_arxiv.txt](code/survey_arxiv.txt))
 - **No link to ζ.** Zero arXiv hits for airfoil ∧ zeta, induced drag ∧ zeta, Hilbert transform ∧ "Riemann hypothesis", Koppelman ∧ Pincus. "Hilbert transform" ∧ "explicit formula" returns tomography papers only. The keyless search returned noise.
@@ -28,13 +28,13 @@ Scripts and outputs: [code/](code/). Derivations: [DERIVATIONS.md](DERIVATIONS.m
 |---|---|---|---|---|---|
 | T2 | Munk/Glauert: window positivity as minimum drag at unit lift (N1) | Weil form in Legendre and Glauert bases, a ≤ 0.65 | moved pairs pass every window the method can certify | yes: the rank-one pole analysis (Yoshida, Connes–Consani, CCM) | dead (best of three) |
 | T1 | Kutta/airfoil operator as a selection rule for H (N13, N5) | the eigen-relation; spectrum of the Legendre–Galerkin truncation | identical for DH (sees only the gamma factor) | yes: Koppelman–Pincus, Berry–Keating xp, the Hilbert pair of R13.6 | dead |
-| T3 | flutter margin and energy method for H_t (N2); Theodorsen positivity (N8) | Theodorsen C(k) positive-real check; no zeros on the physical sheet | works for moved pairs (explore24: t_e = 0.1507) | yes: CSV 1994, de Bruijn 1950, Lagarias | dead (pre-empted) |
+| T3 | flutter margin and energy method for H_t (N2); Theodorsen positivity (N8) | Theodorsen C(k) positive-real check; no zeros on the physical sheet | works for moved pairs (analysis: t_e = 0.1507) | yes: CSV 1994, de Bruijn 1950, Lagarias | dead (pre-empted) |
 
 | rank | transfer | RH relevance | chance | gain |
 |---|---|---|---|---|
 | 1 | T2 Munk | high (N1 is RH) | ≈ 0: no diagonal structure | engineering only (edge-adapted bases) |
 | 2 | T1 Kutta/xp | medium (N13) | 0: skew-adjoint, linear Weyl law | none |
-| 3 | T3 flutter | medium (N2) | 0: equals CSV and de Bruijn | none (explore24) |
+| 3 | T3 flutter | medium (N2) | 0: equals CSV and de Bruijn | none (analysis) |
 
 ### T2: Munk and Glauert on Weil's window (N1) — best transfer
 - **Reformulation (exact, D2).** On [−a, a] (c = e^{2a}), write Q = 2ℓ² + R with ℓ(f) = ⟨f, cosh(x/2)⟩ and R = archimedean − primes.
@@ -90,14 +90,14 @@ Scripts and outputs: [code/](code/). Derivations: [DERIVATIONS.md](DERIVATIONS.m
 - **Adversarial tests.** Everything here depends only on the gamma factor, so DH and moved-zero ξ behave identically. It only restates known results.
 
 ### T3: flutter, energy method, Theodorsen (N2, N8)
-- **Flutter margin.** Coupled-mode flutter is the collision of two real modes. For H_t, gap² = 8(t − t_c) is the Zimmerman–Weissenburger margin (a discriminant, linear in the parameter). Its extrapolated onset is the CSV Lehmer-pair bound. explore24 computed it: −7.11203·10⁻⁴ (81-zero ODE) against −7.11206·10⁻⁴ (CSV) for Lehmer's pair at 7005. These are lower bounds on Λ only, moot since Λ ≥ 0.
+- **Flutter margin.** Coupled-mode flutter is the collision of two real modes. For H_t, gap² = 8(t − t_c) is the Zimmerman–Weissenburger margin (a discriminant, linear in the parameter). Its extrapolated onset is the CSV Lehmer-pair bound. analysis computed it: −7.11203·10⁻⁴ (81-zero ODE) against −7.11206·10⁻⁴ (CSV) for Lehmer's pair at 7005. These are lower bounds on Λ only, moot since Λ ≥ 0.
 - **Energy method.** Nissim's aerodynamic energy gives d(Im z)²/dt = −2 for an isolated pair, which is de Bruijn's strip theorem (0.2788 with the Lean half-plane, N2). The p-k and V-g sweeps are the argument principle (R404).
-- **Theodorsen.** C(k) = H₁⁽²⁾/(H₁⁽²⁾ + iH₀⁽²⁾) = K₁/(K₀ + K₁)(ik) to 1.3·10⁻¹⁶. On k ∈ (0, 20], 1/2 < Re C ≤ 1, Im C ≤ 0 and |H₀⁽²⁾| < |H₁⁽²⁾|. K₀ + K₁ has 0 zeros on the physical sheet (keyhole winding −3·10⁻¹⁵; [code/t3_out.txt](code/t3_out.txt)). This is a passive, positive-real transfer function; the ξ analogue is Lagarias' Re ξ′/ξ > 0 (explore22).
+- **Theodorsen.** C(k) = H₁⁽²⁾/(H₁⁽²⁾ + iH₀⁽²⁾) = K₁/(K₀ + K₁)(ik) to 1.3·10⁻¹⁶. On k ∈ (0, 20], 1/2 < Re C ≤ 1, Im C ≤ 0 and |H₀⁽²⁾| < |H₁⁽²⁾|. K₀ + K₁ has 0 zeros on the physical sheet (keyhole winding −3·10⁻¹⁵; [code/t3_out.txt](code/t3_out.txt)). This is a passive, positive-real transfer function; the ξ analogue is Lagarias' Re ξ′/ξ > 0 (analysis).
 - **Wagner/Küssner.** 1 − φ is completely monotone (R409, R419).
-- **Adversarial tests.** The method also works for moved pairs (explore24: t_e = 0.1507). It restates CSV and de Bruijn.
+- **Adversarial tests.** The method also works for moved pairs (analysis: t_e = 0.1507). It restates CSV and de Bruijn.
 
 ## Suggested NOGO line
-- explore26 (Orca, exploration: aerodynamics: thin-airfoil finite Hilbert transform, Kutta condition, lifting line/Glauert/Munk, Theodorsen/Wagner, flutter → N1, N13, N2, N8) NO IDEA: the airfoil operator is i tanh(πH) of the dilation generator (12 digits; Kutta mode = the s = 1/2 resonance; Multhopp truncations count N ≈ 0.95 log K·τ, not Riemann–von Mangoldt) and skew, so it adds nothing to Weil's form, whose archimedean term is its even Kramers–Kronig partner; Munk recasts window positivity as minimum drag at unit lift ≥ −2 (odd: lift²/drag efficiency ≤ 1, 0.99999927 at a = 0.65), the known rank-one pole analysis, but the log-order drag is far from diagonal in Glauert modes (normalised off-diagonals up to 1.21), Gershgorin works only at a = 0.1, the optimum's tip load vanishes only logarithmically (CCM's edge-vanishing odd basis converges like 1/N), and moved pairs fail only from a ≈ 0.45 (γ₁): DH-blind; flutter = CSV/de Bruijn (explore24), Theodorsen = positive real (explore22) [ExploreAero](Riemann/Deep/ExploreAero/REPORT.md)
+- analysis (analysis, exploration: aerodynamics: thin-airfoil finite Hilbert transform, Kutta condition, lifting line/Glauert/Munk, Theodorsen/Wagner, flutter → N1, N13, N2, N8) NO IDEA: the airfoil operator is i tanh(πH) of the dilation generator (12 digits; Kutta mode = the s = 1/2 resonance; Multhopp truncations count N ≈ 0.95 log K·τ, not Riemann–von Mangoldt) and skew, so it adds nothing to Weil's form, whose archimedean term is its even Kramers–Kronig partner; Munk recasts window positivity as minimum drag at unit lift ≥ −2 (odd: lift²/drag efficiency ≤ 1, 0.99999927 at a = 0.65), the known rank-one pole analysis, but the log-order drag is far from diagonal in Glauert modes (normalised off-diagonals up to 1.21), Gershgorin works only at a = 0.1, the optimum's tip load vanishes only logarithmically (CCM's edge-vanishing odd basis converges like 1/N), and moved pairs fail only from a ≈ 0.45 (γ₁): DH-blind; flutter = CSV/de Bruijn (analysis), Theodorsen = positive real (analysis) [ExploreAero](Riemann/Deep/ExploreAero/REPORT.md)
 
 ## Files
 - [DERIVATIONS.md](DERIVATIONS.md): D1 airfoil = i tanh(πH), Kutta, L^p index, the causal-kernel pair; D2 Munk/Glauert and the Weil wing; D3 flutter ↔ H_t.

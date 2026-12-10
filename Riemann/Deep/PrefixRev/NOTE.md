@@ -1,6 +1,6 @@
 # Prefix reversals on the boundary m + k = n − 1: a complete answer below the diagonal
 
-Files: [verify.py](verify.py) (machine check, 31 s, 62 MB), [REPORT.md](REPORT.md).
+Files: [verify.py](verify.py) (machine check, 31 s, ), [REPORT.md](REPORT.md).
 Sources: Blanco–Golubyatnikov–Konstantinova–Maslova–Nikiforov, *Generating the symmetric group by
 three prefix reversals*, arXiv 2511.16959v3 (DMTCS 28:1, 2026), Conjecture 4 (TeX l. 884–886);
 Lei–Zhao–Zhu–Wu, arXiv 2610.30892v1, Theorem 3.1, the Lemma at TeX l. 277 and the remark at TeX l. 268.

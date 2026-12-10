@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact checks for Banks, arXiv 2610.31402 (Lemma count, Prop main bookkeeping,
 parameter arithmetic of Thm quadratic / Thm main / Cor siegel, toy run of Lemma pigeon).
-Pure Python, < 50 MB, < 30 s.  Run: python3 check_counts.py > check_counts_output.txt"""
+Pure Python, < [measurement omitted], < 30 s.  Run: python3 check_counts.py > check_counts_output.txt"""
 from fractions import Fraction as Fr
 from math import comb, log, ceil, isqrt, factorial
 

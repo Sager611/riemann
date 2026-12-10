@@ -1,4 +1,4 @@
-# B3Audit — FULLPROOF (b3audit, Orca, 20 Nov 2026, 05:40– UTC): line-by-line referee of B3Cert Theorem E1′
+# B3Audit — FULLPROOF (b3audit, analysis, 20 Nov 2026, 05:40– UTC): line-by-line referee of B3Cert Theorem E1′
 Object: Riemann/Deep/B3Cert/FULLPROOF.md (= B3F, § and line numbers of that file), REPORT.md. SL = Santibáñez-Leal v0.03, main.tex of Zenodo 23135354
 (l. = its lines, the numbering B3Cert and E1Audit use); Wang = arXiv 2609.07918 v2 TeX. Notation as B3F §1: H = T^θ, K = T/H, τ = T/H², X0 = 2√(2π)√(nT/pq),
 N0 = pqT/H², r = n/N0, c_r = X0/K = 2√(2π)√r, d = α + β, z = α − β, |α|, |β| ≤ C0/L.
@@ -93,11 +93,11 @@ N0 = pqT/H², r = n/N0, c_r = X0/K = 2√(2π)√r, d = α + β, z = α − β, 
 
 
 ## 5. Arb certificates (B3F §8, l. 169–) — rerun identical; independent recomputation agrees to 30 digits
-5.1 Rerun of a copy (code/b3c_arb.py, arg SantiAudit/params_exp010.json; uv --with python-flint; peak footprint 15.3 MB): logs/rerun_b3c_arb.log is byte-identical
+5.1 Rerun of a copy (code/b3c_arb.py, arg SantiAudit/params_exp010.json; uv --with python-flint; peak footprint ): logs/rerun_b3c_arb.log is byte-identical
     to B3Cert/logs/b3c_arb.log (diff empty): admissibility P(0) = 0, P(1) = 1, Q(0) = 1, Q(y) + Q(1 − y) ≡ 1, deg Q = 201; κ(3/25, 177/20) = 0.08447790796974840320…;
     κ(121/1000, 44/5) = 0.0850387603917657602445070238217 ± 4.8·10⁻³²; k*(371/750) = 0.084991414349759443096…; κ − k* = 4.7346042006317148·10⁻⁵ > 0;
     h(371/750; κ) = 3.354573606042305490·10⁻⁵ > 0; θ_det = 0.494636567599178 ± 7·10⁻¹⁷ < 371/750.
-5.2 Independent recomputation (code/b3a_kappa.py, logs/b3a_kappa_deg6.log; mpmath 50 digits, peak 17 MB): different method — floating point instead of exact
+5.2 Independent recomputation (code/b3a_kappa.py, logs/b3a_kappa_deg6.log; mpmath 50 digits, peak [measurement omitted]): different method — floating point instead of exact
     rationals; Q, Q′ from cos(nφ), n sin(nφ)/sin φ (u = 1 − 2x = cos φ) instead of polynomial coefficients; Gauss–Legendre (24 × 96 nodes) instead of exact
     antiderivatives; c = Q(0)² + ν^{−1}[CP·∫w_R² + 2ν∫PP′·∫w_Rw_R′ + ν²BP·∫w_R′²] (SL l. 174) with the cross term integrated (Q(1) = 0 not used; it returns
     ∫w_Rw_R′ = −0.5, ∫PP′ = 0.5, Q(1−) = 4·10⁻³⁵): κ(3/25, 177/20) = 0.0844779079697484032032447429603, κ(121/1000, 44/5) = 0.0850387603917657602445070238217,
@@ -105,8 +105,8 @@ N0 = pqT/H², r = n/N0, c_r = X0/K = 2√(2π)√r, d = α + β, z = α − β, 
     θ_det (findroot) = 0.49463656759917793405: all equal to the Arb values in every printed digit ✓. Edge: (3·371/750 − 1)/4 = 121/1000 exactly ✓.
 
 
-## 6. Falsification (own code; single-threaded; memcap 290 MB; peaks in logs/*.err)
-F3 (code/b3a_lemB.py, logs/b3a_lemB.log, peak 149 MB; check run logs/b3a_lemB_check.log). Independent route: A_{−1}(ξ) by direct trapezoid in y on [−6.5, 6.5]
+## 6. Falsification (own code; single-threaded; resource wrapper ; peaks in logs/*.err)
+F3 (code/b3a_lemB.py, logs/b3a_lemB.log, peak [measurement omitted]; check run logs/b3a_lemB_check.log). Independent route: A_{−1}(ξ) by direct trapezoid in y on [−6.5, 6.5]
    with step 2π/(max|φ′| + 30) (Poisson aliasing ≤ e^{−225}), validated against mpmath.quad (400 subintervals, 25 digits) at 10 points: rel. error ≤ 3.9·10⁻¹³;
    𝒯_± by direct trapezoid in δ = 2πξ/T − 1 over |y0| ≤ 6.8 (|A| at the ends ≤ 1.4·10⁻¹³ max|A|), Hankel functions of complex order by their asymptotic
    series (vs mpmath hankel1/2: ≤ 1.3·10⁻¹² at X = 60…2·10⁴). 24 blocks = (T, θ) ∈ {10⁴, 10⁵, 10⁶} × {0.40, 0.45} ∪ {(10⁵, 0.35), (10⁶, 0.33)} (τ = 2.5 … 110)
@@ -115,19 +115,19 @@ F3 (code/b3a_lemB.py, logs/b3a_lemB.log, peak 149 MB; check run logs/b3a_lemB_ch
    (r ≤ 1: to ≤ 10⁻³ relative; r = 4: ≤ 3.6%), e.g. r = 0.003: 0.35189 at every (T, θ), zero shifts. Flat in T (10⁴ → 10⁶) and τ (2.5 → 110): the scaling
    |𝒯| ∝ HX0^{−1/2} holds with constant 1/(2√2) per branch; the explicit C1 ≈ 8.5·10⁴ of B3F F2 is never approached. Rows outside Lemma B(i)'s hypothesis
    (c_r > H/46) obey the same bound (the hypothesis is a proof artefact; (ii) covers them).
-F5 (logs/b3a_lemB_tau251.log, peak 99 MB): T = 10⁶, θ = 0.30, τ = 251, K = 1.6·10⁴ (42437 × 34454 grid, 122–250 s per profile), the three shift sets,
+F5 (logs/b3a_lemB_tau251.log, peak [measurement omitted]): T = 10⁶, θ = 0.30, τ = 251, K = 1.6·10⁴ (42437 × 34454 grid, 122–250 s per profile), the three shift sets,
    r = 0.003 … 8 (24 rows): zero shifts |𝒯_±|/(HX0^{−1/2}) = 0.35189, 0.33728, 0.30216, 0.22070, 0.07350, 0.01529, 0.00066 = prediction to 5 digits; all rows:
    branches within 0.52% of the prediction, max |𝒯| ratio 0.580. τ-uniformity confirmed to τ = 251 (F3 + F5: 27 blocks, 216 rows, no failing case).
-F4 (code/b3a_lemR.py, logs/b3a_lemR.log, peak 132 MB): Lemma R off w = 1 (w ∈ {1.2+0.1i, 0.8−0.15i, 1+0.25i, 1.25}, β ∈ {0, −0.03+0.07i}):
+F4 (code/b3a_lemR.py, logs/b3a_lemR.log, peak [measurement omitted]): Lemma R off w = 1 (w ∈ {1.2+0.1i, 0.8−0.15i, 1+0.25i, 1.25}, β ∈ {0, −0.03+0.07i}):
    |M/M_lead − 1| = 5.9·10⁻⁶, 5.5·10⁻⁷, 5.3·10⁻⁸ at T = 10⁴, 10⁵, 10⁶ (θ = 0.40), 6.5·10⁻⁸ (10⁶, 0.45), 5.0·10⁻⁸ (10⁶, 0.33): ≈ 0.035/T, below the bound
    H/T by 10³–10⁴ (the leading correction is g0′(0)/(g0(0)T) = O(1/T) since e^{−y²} is flat at 0) ✓. At w = 1 exactly M = H/(2√π) to 10⁻¹³ (Fourier inversion).
-F6 (code/b3a_mpT.py, logs/b3a_mpT.log, peak 74 MB): one dual term entirely in mpmath (25 digits; mp.expj trapezoid, mp.hankel1/2), T = 10⁴, θ = 0.40, shifts 0,
+F6 (code/b3a_mpT.py, logs/b3a_mpT.log, peak [measurement omitted]): one dual term entirely in mpmath (25 digits; mp.expj trapezoid, mp.hankel1/2), T = 10⁴, θ = 0.40, shifts 0,
    r = 0.003, 0.3: profile = float profile to 1.9·10⁻¹⁴; |𝒯_±|, |𝒯| ratios 0.35188668, 0.56378897 (r = 0.003), 0.22069143, 0.36443289 (r = 0.3) = float route ✓.
-Rerun of B3Cert's own F1 (copy code/b3c_fals.py, jobs 10⁶:0.45, 10⁶:0.40, logs/rerun_b3c_fals.log, peak 79 MB): all 8 rows identical to B3Cert's logs ✓.
+Rerun of B3Cert's own F1 (copy code/b3c_fals.py, jobs 10⁶:0.45, 10⁶:0.40, logs/rerun_b3c_fals.log, peak [measurement omitted]): all 8 rows identical to B3Cert's logs ✓.
 
 
 ## 7. Review
-- reviewer subagent (20 Nov, 06:03 UTC), Lemma B(i) Steps b–d pasted inline with exact formulas (statement, N_σ/I_σ split, completed square, (c1), (c2),
+- reviewer review (20 Nov, 06:03 UTC), Lemma B(i) Steps b–d pasted inline with exact formulas (statement, N_σ/I_σ split, completed square, (c1), (c2),
   ψ″, Titchmarsh 4.4 with non-vanishing amplitude, gain bookkeeping): "VERDICT: CORRECT … nonstationary derivative bound is valid; compact support eliminates
   the integration-by-parts boundary terms"; it re-derived ∂_ρm = −(1/2ρ)∫b̃E − (σ/2ρ²)∫b̃′E + (i/(4X0ρ²))∫b̃″E (own check: equals B3F (c2) after the two
   partial integrations ✓); "the formula and signs for ψ″ are correct; 46 > 32√2 ensures the positive-sign lower bound"; "the amplitude estimate allows complex,

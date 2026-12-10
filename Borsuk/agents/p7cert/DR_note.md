@@ -1,6 +1,6 @@
-# Deep rest DR(r), 3/8 < r < 0.3795 — prove or falsify (agent p7cert)
+# Deep rest DR(r), 3/8 < r < 0.3795 — prove or falsify (agent a research track)
 
-Task (orchestrator, review 2026-12-02_0820, "Open5"): every five-contact K with 3/8 < r < 0.3795 in
+Task: every five-contact K with 3/8 < r < 0.3795 in
 DR(r) = {λ_min > 183/2000, η_m > H₀(r) ∀m}, H₀(r) = min(9/128, √(r − 25105/67652)) (Corollary M5, R5_reduction.md)
 splits — rigorous lemma — or an admissible exact obstruction in DR(r). No threshold polishing.
 

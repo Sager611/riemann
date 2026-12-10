@@ -2,6 +2,7 @@
 Writes Borsuk/agents/lean7/lk/mods/: L7Box, L7DRChk (copies of src/), L7DRQ (DR5Q data), L7DRT_<j>_<i> (one DR5TREE file
 each, native_decide), L7DRC_<j> (one DR5COVER file each).  Data files: lk/mods/data/ (hard links of dr5's files, gitignored).
 Usage (repo root): uv run --no-project python Borsuk/agents/lean7/lk/gen_dr_mods.py"""
+import os as _paths_os
 import hashlib
 import os
 import pathlib
@@ -21,7 +22,7 @@ def main() -> None:
     for m in ('L7Box', 'L7DRChk', 'L7CovChk', 'L7DRSound', 'L7CovSound', 'L7DRMain', 'L7DRObl', 'L7Final', 'L7DRFinal'):
         if (SRC / (m + '.lean')).exists():
             shutil.copy(SRC / (m + '.lean'), MODS / (m + '.lean'))
-    built = ROOT / 'Borsuk/.scratch/lean7/mods'
+    built = ROOT / (_paths_os.environ.get('RIEMANN_PATH_D3DD273AD5', 'input-d3dd273ad5'))
     for m in ('L7Pow', 'L7Route', 'L7M5', 'L7Delta', 'L7DRRed', 'L7T4', 'L7T4hRed', 'L7T4hChk', 'L7T4hC_P10'):
         for ext in ('.olean', '.ilean'):
             dst = MODS / (m + ext)

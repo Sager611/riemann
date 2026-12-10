@@ -1,4 +1,4 @@
-# rmodel.py (explore60): same spectrum, different phases. Riemann-Siegel main sums on [T, T+L]:
+# rmodel.py (analysis): same spectrum, different phases. Riemann-Siegel main sums on [T, T+L]:
 #   true: 2 sum_{n<=N} n^{-1/2} cos(theta(t) - t log n)              (zeta; DH analogue with its coefficients a_n)
 #   ind : the same with independent uniform phases phi_n added       (spectral data only: Rice/Kac density)
 #   mult: phases phi_n = sum_p v_p(n) phi_p, phi_p uniform            (random Euler product, Bohr-Jessen model)

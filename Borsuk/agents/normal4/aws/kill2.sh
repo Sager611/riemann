@@ -1,1 +1,0 @@
-for p in $(pgrep -f "xadv.py"); do S=$(tr "\0" "\n" < /proc/$p/environ | grep -E "^SEED=" ); echo "$S $p"; if [ "$S" = "SEED=34" ]; then kill $p; echo killed $p; fi; done > Borsuk/agents/normal4/aws/kill2.txt 2>&1; pgrep -fc "normal4|xadv|xang|saturate|e1_net" >> Borsuk/agents/normal4/aws/kill2.txt

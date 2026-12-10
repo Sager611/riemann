@@ -3,9 +3,10 @@
 Telescoping (53): mu_r = mu_1 + sum_{s<r} log Theta_s, so sum_{s<r} |log Theta_s| >= mu_1 - mu_r, and
 mu_r(100) -> mu_inf = 2 log(t_101/t_100) (paper Cor. 11.2; unconditional here: first 101 zeros simple, on the line).
 Hence R(100) >= 1 - mu_inf/mu_1(100)."""
+import os as _paths_os
 import sys
 sys.argv = ['x', '102']
-src = open('/Users/adriansager/playground/riemann/.scratch/gershon/arb_c1.py').read().split('g = [gamma_k')[0]
+src = open((_paths_os.environ.get('RIEMANN_PATH_62EE13B6B6', 'input-62ee13b6b6.py'))).read().split('g = [gamma_k')[0]
 exec(src)
 from flint import acb, arb
 g = {k: gamma_k(k) for k in (99, 100, 101)}

@@ -1,6 +1,6 @@
 # FULLPROOF — Theorem U, line by line: Steps 5c, 6b, 6c, 6d, 6e, 6f; checks of Steps 1, 3, 7
 
-Referee: uaudit (Orca), 12 Nov 2026. Object: Riemann/Deep/DPCUncond/PROOF.md (Theorem U: D(λ) > 0 for λ > 2/3). Notation as there: L = log T, h = 2πφ/L, φ ∈ (2/3, 1), θ ∈ (1/φ − 1, 1/2), f, η, P (deg D), c_n, R_T, R*, G_T, V = V_φ, Z_off, d_ρ = β − ½, S_a, Y_a = (a+1)/L, n_a = |S_a| ≤ σ_aTL. DPC = 2610.28527v2 Gaps_for_Dirichlet.tex, Lz = 2611.14486 SmallGapsPaper.tex.
+Referee: uaudit, 12 Nov 2026. Object: Riemann/Deep/DPCUncond/PROOF.md (Theorem U: D(λ) > 0 for λ > 2/3). Notation as there: L = log T, h = 2πφ/L, φ ∈ (2/3, 1), θ ∈ (1/φ − 1, 1/2), f, η, P (deg D), c_n, R_T, R*, G_T, V = V_φ, Z_off, d_ρ = β − ½, S_a, Y_a = (a+1)/L, n_a = |S_a| ≤ σ_aTL. DPC = 2610.28527v2 Gaps_for_Dirichlet.tex, Lz = 2611.14486 SmallGapsPaper.tex.
 
 **Constants.** A ≪ B means |A| ≤ C·B, C depending only on φ, θ, f, η, P and on the auxiliary exponents named at the place (m, p, q, r, w, δ). C never depends on ε, on T ≥ T₀, or on the zero configuration beyond the unconditional facts F1–F7. Zeros are counted with multiplicity.
 

@@ -1,4 +1,4 @@
-"""explore53: validate a per-gap form sum a_j |f^{(j)}|^2 + sum phi_pq [f^(p) f^(q)]_0^g on a large stable polynomial basis
+"""analysis: validate a per-gap form sum a_j |f^{(j)}|^2 + sum phi_pq [f^(p) f^(q)]_0^g on a large stable polynomial basis
 (float64, Legendre series), for all gaps g in (0, pi] (fine s = g^2 grid).  Reports min over s of the smallest eigenvalue of
 the form relative to the H^J Gram matrix (sum_j G_j at the same scale).  Negative => invalid (counterexample function).
 usage: from validate import minform; minform(a, phi, J, N)"""

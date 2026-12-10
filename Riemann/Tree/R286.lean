@@ -13,7 +13,7 @@
 * Exploration: Maynard-basis prime-tuple constants H_2 <= 31,140 etc. (2610.41113), primes in [x - x^0.52, x] (2610.18923),
   Mobius cancellation in intervals H >= X^{19/35+eps} (2610.09567); idea: feed short-interval Mobius cancellation into an
   explicit Perron zero detector (N10/N11). Proposed computational record: certify Li coefficients lambda_n > 0 up to
-  n = 2*10^5 (doubling Johansson's 10^5; N3) with streamed ball arithmetic: given to Orca "li200k".
+  n = 2*10^5 (doubling Johansson's 10^5; N3) with streamed ball arithmetic: given to analysis "li200k".
 -/
 
 namespace Fayed.R286

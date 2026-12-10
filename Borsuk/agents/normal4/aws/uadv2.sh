@@ -1,1 +1,0 @@
-pkill -f uadv.py; sleep 1; cd Borsuk/agents/normal4/aws && for cfg in "21 5" "22 3" "23 8" "24 5" "25 4" "26 6"; do set -- $cfg; (PYTHONPATH=.. SEED=$1 KP=$2 NPOOL=1000 NTRIAL=60 NTRIALB=60 TL=9000 nohup $PY ../uadv.py > uadv_s$1.out 2>&1 &); done; sleep 1; ps aux | grep -c "[u]adv.py"

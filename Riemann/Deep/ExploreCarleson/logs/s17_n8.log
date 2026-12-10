@@ -16,4 +16,4 @@ a=1.0 T0=14204: zeta median delta=0.8127 min=0.3706 | CUE median=0.8125 q0.5%=0.
 a=2.0 T0=5634: zeta median delta=0.4944 min=0.1245 | CUE median=0.4897 q0.5%=0.1052 | Poisson median=0.2138 q0.5%=2.32e-04 | e^-a=0.1353
 a=2.0 T0=14204: zeta median delta=0.4823 min=0.1446 | CUE median=0.4819 q0.5%=0.0968 | Poisson median=0.2297 q0.5%=7.90e-05 | e^-a=0.1353
 35.0s
-memcap: peak 49 MB rc=0
+

@@ -8,7 +8,7 @@ Per row:  Lnum = L(1/2-theta_0, chi),  Q = P^{-1/2} sum_{P<p<=2P} conj chi(p) w(
 Classes of size K: random; top |Q|; top |c| (smallest |L(0.75)|, 'zero-like'); top |c||Q| (contact-like); top |T|;
 adversarial = quarter-arc (phase-aligned) subset of the contact-like class.
 r = |sum_B T| / sum_B |T|;  sigma_eff = -ln r / ln K  (H(sigma) asks r <= K^{-sigma}; random phases give 1/2).
-Run: uv run --no-project --with numpy python finite_model.py   (single thread, ~15 s, ~230 MB at q = 786433)"""
+Run: uv run --no-project --with numpy python finite_model.py   (single thread, ~15 s, ~[measurement omitted] at q = 786433)"""
 import numpy as np, math, time, resource, sys
 t0 = time.time(); rng = np.random.default_rng(20261105)
 BERN = [1/6, -1/30, 1/42, -1/30, 5/66, -691/2730, 7/6, -3617/510]

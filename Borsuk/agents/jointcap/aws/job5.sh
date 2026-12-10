@@ -1,1 +1,0 @@
-bash Borsuk/agents/jointcap/aws_job5.sh

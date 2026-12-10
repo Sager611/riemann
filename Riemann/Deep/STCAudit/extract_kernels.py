@@ -1,6 +1,8 @@
 
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import re, json
-L = open('/Users/adriansager/playground/riemann/.scratch/r462/txt/23866074.txt').read().split('\n')
+L = open((_paths_os.environ.get('RIEMANN_PATH_F9B8391616', 'input-f9b8391616.txt'))).read().split('\n')
 out = {}
 i = 0
 while i < len(L):
@@ -24,7 +26,7 @@ while i < len(L):
         out[tag] = {'d': d['d'], 'B': d['B'], 'c': d['c'], 'm': d['m'], 'C1': d.get('C1'), 'Cz_est': d.get('Cz_est'), 'z_est': d.get('z_est'), 'A3_est': d.get('A3_est'), 'Lstar': d.get('Lstar')}
         i = j
     i += 1
-json.dump(out, open('/Users/adriansager/playground/riemann/Riemann/Deep/STCAudit/kernels.json','w'), indent=1)
+json.dump(out, open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/STCAudit/kernels.json'),'w'), indent=1)
 import math
 for k,v in out.items():
     cR1 = v['c'][v['B'].index(['R',1])]

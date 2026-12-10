@@ -3,4 +3,4 @@ theta=0.4500  1/(1+theta)=0.68966  phi=0.6697:min eig(ImC)=+1.5439e+02  phi=0.68
 theta=0.5714  1/(1+theta)=0.63636  phi=0.6164:min eig(ImC)=+1.2313e+02  phi=0.6314:min eig(ImC)=+3.3531e+01  phi=0.6414:min eig(ImC)=-2.8277e+01  phi=0.6564:min eig(ImC)=-1.2398e+02  <1,(I+aS)^-1 1>=1.131672 vs tan(a th)/a=1.131674
 theta=1.0000  1/(1+theta)=0.50000  phi=0.4800:min eig(ImC)=+7.0508e+01  phi=0.4950:min eig(ImC)=+1.9351e+01  phi=0.5050:min eig(ImC)=-1.6567e+01  phi=0.5200:min eig(ImC)=-7.3115e+01
 (sign of min eig is the point; the printed scale is eigenvalue/h, arbitrary)
-memcap: peak 18 MB rc=0
+

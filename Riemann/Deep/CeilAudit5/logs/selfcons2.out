@@ -16,7 +16,7 @@ kappa 30 half credit: endpoint 0.10730589263563942 gain 2.450e-04
 kappa 100 mean new credit 0.1046 (min 0.0374 row 1); endpoint 0.1070886501100777 gain 4.622e-04
 kappa 100 half credit: endpoint 0.10731883186795749 gain 2.320e-04
       322.06 real       279.03 user         3.27 sys
-            88981504  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -32,5 +32,5 @@ kappa 100 half credit: endpoint 0.10731883186795749 gain 2.320e-04
               409797  involuntary context switches
            419465013  instructions retired
            166189564  cycles elapsed
-            18760184  peak memory footprint
-memcap: peak 74 MB rc=0
+
+

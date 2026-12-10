@@ -12,4 +12,4 @@ no TY row, Bourgain pairs full range: pair (89/1282, 997/1282) s=2k+l=1175/1282=
 no TY row, Bourgain rows only as pair lines: pair (89/1282, 997/1282) s=2k+l=1175/1282=0.916537: max(env-L)=16795642/78206036377 (2.148e-04) on [0.30648,0.30663] src=Bou AD pair -> NOT SHOWN
 L(1/3) = 1175/3846 = s/3 with s = 1175/1282
 row valid at 1/3: Hux17.1 1175/3846
-memcap: peak 13 MB rc=0
+

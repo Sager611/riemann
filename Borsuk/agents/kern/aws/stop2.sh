@@ -1,1 +1,0 @@
-bash Borsuk/agents/kern/aws_stop.sh

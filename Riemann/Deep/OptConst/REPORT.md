@@ -44,7 +44,7 @@ CERTIFIED: every ambidextrous sofa (Z-shaped hallway, or right and left turn fro
   branch-and-bound"; src/interval_bound.py only checks balls around his optimum) and assume monotone 90° rotation
   paths. They are not upper bounds and are not on the page. Our 1.9 is, as far as we can find, the first certified
   bound below 2.2195.
-- **Caveats.** Computer-assisted and unrefereed; proof and code written by an AI agent (Claude); not yet reviewed
+- **Caveats.** Computer-assisted and unrefereed; proof and code written by an AI agent; not yet reviewed
   by a human.
 - **Next.** Two angles per turn should give about 1.73–1.80 (float search closes 1.80 with 28M leaves; the
   relaxation value is ≥ 1.729): needs a faster exact checker (C with exact integers, or interval arithmetic).
@@ -59,7 +59,7 @@ CERTIFIED: every ambidextrous sofa (Z-shaped hallway, or right and left turn fro
 | 3e single-set sum-difference | lower | 1.27155 (simplex limit) | simplex density λ; single type-class laws near the simplex law | λ = 1/2 is optimal; no gain |
 | 1c Barnard–Steinerberger | lower | 0.4103779774 (Chen–Gu, arXiv:2610.18888) | analysis of the record structure | remaining gain inside that family ≲ 1e-8; skipped |
 
-Table of all constants and current bounds: .scratch/optconst/table.md; open-PR claims: .scratch/optconst/pr_claims.md.
+Table of all constants and current bounds: [local file]; open-PR claims: [local file]
 
 ## Files
 - [verify.py](verify.py): exact checker (stdlib only). [sofa_certificate.json](sofa_certificate.json): data.

@@ -13,4 +13,4 @@
 | 11 | 437/12 → 297/8 | 6.47832192481e-185 | 1.295671e-184 | 2.000 | 1.295671e-185, 1.295671e-185; 1.6e-231 | 9.75519723648e-189 | 400; 7046/6854 | 896 | 154; [None, 44]; [None, 34]; None | 586.8 | bothachain (defl shared: at 227/6, level 1.295671e-184) |
 | 12 | 297/8 → 227/6 | 9.75519723648e-189 | 1.951049e-188 | 2.000 | 1.295671e-185, 1.951049e-189; 4.8e-231 | 1.51634909623e-192 | 400; 7046/7045 | 896 | 154; [None, 44]; [None, 42]; None | 586.8 | bothachain |
 
-covered by the chain: [30, 227/6] = [30, 37.833333]; ok steps 12 (bothaaudit 3), failed attempts 0; max RSS (our runs) 154 MB; re-check failures: none
+covered by the chain: [30, 227/6] = [30, 37.833333]; ok steps 12 (bothaaudit 3), failed attempts 0; max RSS (our runs) ; re-check failures: none

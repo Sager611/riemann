@@ -1,4 +1,4 @@
-== start 19:56:43 cwd=/Users/adriansager/playground/riemann/Riemann/Deep/HP141/Ingham4 cmd: uv run --no-project --with python-flint --with mpmath --with sympy python3 cert.py part cs
+== start 19:56:43 cwd=Riemann/Deep/HP141/Ingham4 cmd: uv run --no-project --with python-flint --with mpmath --with sympy python3 cert.py part cs
 Ingham4 certificate, python-flint 0.9.0 prec 128
 half-plane: B2 = [0.87338196661320751993 +/- 9.74e-22] ; T* = B2 + 2.2e-254 < B = 0.87334585610671858
 kernel: sup_{y>=pi} |sin y|/y <= 0.2173 checked on 8000 subintervals of [pi, 2pi]
@@ -30,10 +30,10 @@ k=6 (A1+CS): every n >= 100: 5448 cells on [27.631, 300] (max R 0.7006 at L=177.
 k=5 (A1+CS): x0 = e^227.84 (n0 = e^45.5680 = 6.1650e+19); 3444 cells on [227.84, 400] all R < 1 (max 0.9996 at L=227.84); tail from L*=400: R <= 0.0524; CERTIFIED  54s
 k=4 (A1+CS): x0 = e^364.56 (n0 = e^91.1400 = 3.8159e+39); 2755 cells on [364.56, 640] all R < 1 (max 1.0000 at L=364.56); tail from L*=640: R <= 0.0237; CERTIFIED  68s
 k=3 (A1+CS): x0 = e^1404.45 (n0 = e^468.1500 = 2.0652e+203); 3983 cells on [1404.45, 2400] all R < 1 (max 0.9999 at L=1404.45); tail from L*=2400: R <= 0.0161; CERTIFIED  106s
-part cs: peak memory 152 MB, 495s
-memcap: peak 148 MB rc=0
+part cs:  , 495s
+
       502.38 real       355.10 user       237.54 sys
-           159006720  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -49,5 +49,5 @@ memcap: peak 148 MB rc=0
              1565546  involuntary context switches
            504220306  instructions retired
            638373951  cycles elapsed
-             2294096  peak memory footprint
+
 == end 20:05:05 rc=0

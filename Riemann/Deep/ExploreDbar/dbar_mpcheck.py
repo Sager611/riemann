@@ -1,4 +1,4 @@
-# explore59 dbar_mpcheck.py : 40-digit cross-check of U for a split pair (eta=1e-4), K=30, L=20 vs double precision
+# analysis dbar_mpcheck.py : 40-digit cross-check of U for a split pair (eta=1e-4), K=30, L=20 vs double precision
 import mpmath as mp, numpy as np
 from dbar_U import U, zz
 mp.mp.dps = 40

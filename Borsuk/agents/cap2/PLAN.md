@@ -1,6 +1,6 @@
 # cap2 — PLAN (predictions and stop triggers written before each run)
 
-Brief: Borsuk/agents/cap2/BRIEF.md. One decision: a global capacity inequality giving E₁ < 1 (or P3) for all compact
+Brief: [local file] One decision: a global capacity inequality giving E₁ < 1 (or P3) for all compact
 diameter-1 sets up to some r₁ well above 0.302 — or a precise counterexample / new barrier.
 
 ## Barrier hypothesis my approach changes (stated before proving)

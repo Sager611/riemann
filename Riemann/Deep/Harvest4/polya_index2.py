@@ -1,4 +1,4 @@
-"""R408 check (orchestrator 21, 6 Nov 2026): imaginary quadratic fields with Polya index 2, unconditionally.
+"""R408 check: imaginary quadratic fields with Polya index 2, unconditionally.
 Exact class numbers h(-d) for every d <= 435,435 by counting reduced forms (a, b, c), |b| <= a <= c, b >= 0 if |b| = a or a = c.
 Index 2 <=> h = 2 * #Cl[2] = 2^t, t = number of primes dividing d (genus theory; Akbary-Maarefparvar 2508.11125 l. 189-192, 381).
 Every such class group is (Z/2)^(t-2) x Z/4, of exponent 4, so it lies in EKN's exponent-4 list (largest |D| = 435,435),

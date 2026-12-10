@@ -8,7 +8,7 @@ N Q M | natural | E_LC | Gaussian sketch mean (sd) | random subset mean | sketch
  160    7  1114 | 0.009346 | 0.015108 | 0.015112 (0.000789) | 0.104091 | 1.000  t=9s
 footprint/resident MB (99.697192, 157.253632)
         9.66 real         8.20 user         0.33 sys
-           157270016  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -24,4 +24,4 @@ footprint/resident MB (99.697192, 157.253632)
                18833  involuntary context switches
            455220730  instructions retired
            184599885  cycles elapsed
-            22217232  peak memory footprint
+

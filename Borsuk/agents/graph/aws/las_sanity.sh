@@ -1,1 +1,0 @@
-for a in "5 1,2 3" "5 1,2 4" "13 1,3,4 3"; do $PY Borsuk/agents/graph/code/p17_lasserre.py $a CLARABEL; done

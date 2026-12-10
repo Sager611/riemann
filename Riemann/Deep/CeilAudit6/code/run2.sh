@@ -1,9 +1,9 @@
 #!/bin/bash
 # ceilaudit6 run2: precision checks (noise on G) + Burnol/Christoffel B(N) for zeta, DH, chi_-4 at large N. One process at a time.
-cd /Users/adriansager/playground/riemann/.scratch/ceilaudit6
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+cd ${RIEMANN_PATH_D5DC491A8E:-input-d5dc491a8e}
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}" VECLIB_MAXIMUM_THREADS="${VECLIB_MAXIMUM_THREADS:-1}" NUMEXPR_NUM_THREADS=1
 KAP=$(cat kap.txt); UV="uv run --no-project --with numpy --with scipy --with mpmath python3"
-run() { /usr/bin/time -l bash ../memcap.sh 290 1500 "$@" 2>&1 | rg -v "^ +[0-9]+  (page|block|vol|invol|signals|messages|instructions|cycles|peak|average|swaps)" ; }
+run() { /usr/bin/time -l "$@" 2>&1 | rg -v "^ +[0-9]+  (page|block|vol|invol|signals|messages|instructions|cycles|peak|average|swaps)" ; }
 echo "== zeta precision"; run ./gram zeta 4000 Gz.bin
 run $UV dN_check.py zeta 4000 Gz.bin d2z4000.npy 1e-13
 run $UV dN_check.py zeta 4000 Gz.bin d2z4000.npy 1e-11

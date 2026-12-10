@@ -25,9 +25,9 @@ t0=1e+08 L=16.58 points=96000 zeros=2999 per unit 0.9997 M4=24.142 <F'^2>=3.824 
   (c) d=0.00: zeros/unit 0.0197 (zeta 0.9997); TV(F,F') vs zeta 0.0346 (vs symmetrized 0.0302); <|Fh'|^m>/<|F'|^m> m=.25,.5,1,2: 0.987,0.977,0.965,0.955; <Fh''^2>/<F''^2> 7.693, on bulk |F|<b: 7.046 (zeta's own 0.353)
   (c) d=0.05: zeros/unit 0.0197 (zeta 0.9997); TV(F,F') vs zeta 0.0868 (vs symmetrized 0.0816); <|Fh'|^m>/<|F'|^m> m=.25,.5,1,2: 0.960,0.929,0.884,0.832; <Fh''^2>/<F''^2> 3.920, on bulk |F|<b: 3.293 (zeta's own 0.353)
   (c) d=0.20: zeros/unit 0.0197 (zeta 0.9997); TV(F,F') vs zeta 0.2787 (vs symmetrized 0.2781); <|Fh'|^m>/<|F'|^m> m=.25,.5,1,2: 0.845,0.739,0.608,0.508; <Fh''^2>/<F''^2> 4.018, on bulk |F|<b: 3.637 (zeta's own 0.353)
-memcap: peak 118 MB rc=0
+
        22.46 real        18.23 user        12.79 sys
-           141606912  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -43,4 +43,4 @@ memcap: peak 118 MB rc=0
                40832  involuntary context switches
             80894629  instructions retired
             70105450  cycles elapsed
-             2261328  peak memory footprint
+

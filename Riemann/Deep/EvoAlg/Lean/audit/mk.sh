@@ -1,18 +1,18 @@
 #!/bin/bash
-# usage: bash .scratch/evolean/mk.sh Module -- compile Riemann/Deep/EvoAlg/Lean/Module.lean with lean -j1 directly
-# (LEAN_PATH = own olean dir + lake's LEAN_PATH, saved in leanpath.txt), under memcap 290 MB; olean to .scratch/evolean/olean
-cd /Users/adriansager/playground/riemann
-O=$PWD/.scratch/evolean/olean
+# usage: bash [local file] Module -- compile Riemann/Deep/EvoAlg/Lean/Module.lean with lean -j1 directly
+# (LEAN_PATH = own olean dir + lake's LEAN_PATH, saved in leanpath.txt), under memcap ; olean to [local file]
+cd $(git rev-parse --show-toplevel)
+O=$${RIEMANN_PATH_8E5E5DE9FE:-input-8e5e5de9fe}
 mkdir -p $O/Riemann/Deep/EvoAlg/Lean
 m=$1
-LOG=.scratch/evolean/build_$m.log
-LP=$(cat .scratch/evolean/leanpath.txt)
-LEANBIN=/Users/adriansager/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean
+LOG=${RIEMANN_PATH_78D5AA38A1:-input-78d5aa38a1-$m}
+LP=$(lake env printenv LEAN_PATH)
+LEANBIN=${LEAN:-lean}
 t0=$(date +%s)
-LEAN_PATH="$O:$LP" bash .scratch/memcap.sh 290 1800 $LEANBIN -j1 -o $O/Riemann/Deep/EvoAlg/Lean/$m.olean Riemann/Deep/EvoAlg/Lean/$m.lean > $LOG 2>&1
+LEAN_PATH="$O:$LP" $LEANBIN -j1 -o $O/Riemann/Deep/EvoAlg/Lean/$m.olean Riemann/Deep/EvoAlg/Lean/$m.lean > $LOG 2>&1
 rc=$?
 echo "rc=$rc" >> $LOG
-echo "$(date -u +%H:%M) $m rc=$rc $(( $(date +%s) - t0 ))s $(rg 'memcap:' $LOG)" >> .scratch/evolean/peaks.log
+echo "$(date -u +%H:%M) $m rc=$rc $(( $(date +%s) - t0 ))s $(rg 'memcap:' $LOG)" >> ${RIEMANN_PATH_AF54175F18:-input-af54175f18.log}
 head -100 $LOG
 echo "mk $m rc=$rc $(( $(date +%s) - t0 ))s"
 exit $rc

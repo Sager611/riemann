@@ -1,4 +1,4 @@
-# ceilaudit9 E30: is explore30's threshold (adversary admissible only for a >= 1.7, c = e^{2a} >= 30 at T = 3e12; a >= 1.925 / c >= 47 at every
+# ceilaudit9 E30: is analysis's threshold (adversary admissible only for a >= 1.7, c = e^{2a} >= 30 at T = 3e12; a >= 1.925 / c >= 47 at every
 # height) a property of its placement family ("full gaps") or of the test-function class? Periodic block of zeros, period P in t; W/(D 2pi||f||^2) per period.
 # (1) single harmonic (pi/a < P <= 2pi/a): |g(y)| <= g(0)/2 for |y| >= a (Cauchy-Schwarz on disjoint supports), so two bumps at +-a' are optimal:
 #     W_norm = 1 + (1/n) sum_rho cosh(2a' d_rho) cos(phi_rho), n = D P; best placement = LP over the phase distribution under |S| <= Smax, |S_1| <= S1max.
@@ -37,7 +37,7 @@ def single(a, wf, D, Smax, S1max, dmax=0.37, J=240):
     r = lp(u, n, D, P, Smax, S1max, J)
     return (1 - (-r.fun)/n) if r.status == 0 else float('nan')
 def single_anchored(a, wf, D, Smax, S1max, dmax=0.37, J=240, npsi=32):
-    # block starts and ends where S = S_1 = 0 (explore30's ends), phase of the kernel at the block start searched over npsi values
+    # block starts and ends where S = S_1 = 0 (analysis's ends), phase of the kernel at the block start searched over npsi values
     ap = a*(1 - wf); P = math.pi/ap; n = D*P; ch = math.cosh(2*ap*dmax); best = float('nan')
     for psi in np.arange(npsi)*2*math.pi/npsi:
         phi = 2*ap*(np.arange(J)*P/J) + psi

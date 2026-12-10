@@ -22,13 +22,13 @@ numerical route, not by his argument.
 | `WLog2` (a₁ = 0.3466) | 1179 (1172 affine) up to R = 23.6 | 24 | 1.1 | 0.0038 |
 | test only: a = 0.3 (L = 0.6) | 742 | 16 | 0.8 | 0.0188 (deleted, superseded) |
 
-The float model (`.scratch/yoshida4/aff.py`) puts the ideal margin at log 2 near 0.0054; rounding and cell
+The float model (`[local file]`) puts the ideal margin at log 2 near 0.0054; rounding and cell
 loss eat 30%. K = 32, s = 1.3 gives 0.0050 if a later change needs headroom.
 
 ## Cost
 `lake build Riemann.Deep.Yoshida.Log2`: `WLog2` alone ≈ 19 min wall standalone (443 s user), 52 min wall when
-the machine was busy; peak footprint ≈ 300 MB, resident ≈ 5–7 GB (mapped Mathlib). Not imported by
-`Riemann.lean`. Generator: `cd .scratch/yoshida4 && python3.11 gen4.py 1733/5000 11/10 24 6 WLog2 150` (2 s).
+the machine was busy; peak footprint ≈ , resident ≈ 5– (mapped Mathlib). Not imported by
+`Riemann.lean`. Generator: `cd [local file] && python3.11 gen4.py 1733/5000 11/10 24 6 WLog2 150` (2 s).
 
 ## Yoshida 1992 / Connes–Consani 2021 (goal 2)
 Not formalized and no longer needed: the full range `L < log 2` now follows from one rational certificate.
@@ -50,7 +50,7 @@ free terms with `|x_k| > 2a` (they integrate to zero against `|F|²`: the autoco
 `weilPos_of_affine3` is the affine moment certificate for `W3`; it covers every `L ≤ 2a₁` at once.
 1. **Free cosines (the key step).** With the bare prime weight the level-set moment bound needs `s ≥ 1.2` and
    deficit bumps up to `r ≈ 64` (Taylor order ≈ 80, ~10⁴ cells). Twelve free terms `x = jℓ/8`, `j = 9..20`,
-   chosen by L-BFGS (`.scratch/yoshida5/opt2.py`), cut the bumps to `r ≈ 29` and keep 72% of the true margin
+   chosen by L-BFGS (`[local file]`), cut the bumps to `r ≈ 29` and keep 72% of the true margin
    (by Krein-type duality such terms make the bound exact in the limit).
 2. **`ℤ` balls** (`BeyondBall.lean`, `BeyondReflect.lean`): the kernel does ~1 ms per `ℚ` operation but ~0.05 ms
    per `ℤ` one, so `2πμ`, `cos`, `sin` and the harmonics `cos(jθ)` (angle addition) are checked in fixed point
@@ -65,17 +65,17 @@ free terms with `|x_k| > 2a` (they integrate to zero against `|F|²`: the autoco
 | 0.80 | 1.8e-4 | ≈ 0.0009 (without free terms) | next rung, tight |
 | 1.0 | 9.3e-7 | — | needs μ to ~1e-7 and a new precision regime |
 
-**Cost.** `lake build Riemann.Deep.Yoshida.Beyond`: 3.7 h wall on a loaded machine (7600 s user), peak RSS 6.9 GB.
+**Cost.** `lake build Riemann.Deep.Yoshida.Beyond`: 3.7 h wall on a loaded machine (7600 s user),  .
 Not imported by `Riemann.lean`. Most kernel time is the moment check `momCheckA`: `(Hi : ℤ) ^ p` unfolds by
 recursion for all 3440 cells up to `p = 82`. Next: `Nat.pow` (GMP in the kernel) and skipping zero cells there;
 then window 0.8 with more free terms and finer cells near `r = 0`.
-Prior art: Mathlib, openai/math, facebookresearch/atlas-lean have no Weil positivity windows (checked 2026-10-20).
+Prior art: Mathlib, external/math, facebookresearch/atlas-lean have no Weil positivity windows (checked 2026-10-20).
 
 ## Beyond log 2, round 6
 
-Status: no new window proved. No Lean file was added or changed and no build was started (the orchestrator stopped the
+Status: no new window proved. No Lean file was added or changed and no build was started (the review stopped the
 round during design). `weilPos_le_75` stays the record. This round measured where the margin is lost and designed a
-sharper certificate; all numbers come from `.scratch/yoshida6/` (`env.py`, `dens.py`, `model6.py`). The prior-art
+sharper certificate; all numbers come from `[local file]` (`env.py`, `dens.py`, `model6.py`). The prior-art
 check of the four repositories was not repeated (nothing was formalized).
 
 **Where the margin is lost.** The round-5 bound uses `W3 ≥ s − t` with `t ≥ 0` and throws away all of `W3 − s` where
@@ -124,7 +124,7 @@ Estimated kernel time with these fixes: 0.85 ≈ 30–40 min, 1.0 ≈ 2–2.5 h;
 **Missing, in order:** (A) γ, log π, log 2 bounds; (B) the new digamma lower bound and its soundness; (C) a grid evaluator
 for J + prime term with the new log 2 ball; (D) signed cells with |t| ≤ T and their checker; (E) the signed Taylor step
 bound ∫ t|F|² ≤ ∫ (t + εT)|P|² + (1 + 1/ε) T ∫_{|r|<R} |E|²; (F) fast moments; (G) the Legendre-coordinate positivity
-check; (H) the certificate theorem; (I) the generator. Formulas and resume plan: `.scratch/yoshida6/NOTES.md`.
+check; (H) the certificate theorem; (I) the generator. Formulas and resume plan: `[local file]`.
 
 ---
 
@@ -135,7 +135,7 @@ axioms = propext, Classical.choice, Quot.sound:
 - `Fayed.Yoshida.weilPos_le_55 : ∀ L ≤ 11/20, WeilPos L` (f supported in [−0.275, 0.275]).
 - `weilPos_le_half` (L ≤ 1/2) and `weilPos_le_third` (now a corollary) in `Windows.lean`.
 - Build: `lake build Riemann.Deep.Yoshida.Windows` ≈ 8 min wall (Half ≈ 2.5 min, W55 ≈ 3.5 min of kernel
-  arithmetic), resident ≈ 6.9 GB (mostly mapped Mathlib). Not imported by Riemann.lean. `Third.lean` still
+  arithmetic), resident ≈  (mostly mapped Mathlib). Not imported by Riemann.lean. `Third.lean` still
   builds on its own but is no longer needed.
 
 ## What changed: the cap is gone
@@ -166,9 +166,9 @@ alternating Taylor bounds, cells on a 1/256 grid with integer moment sums. About
 | `Reflect.lean` | rational checkers + soundness, `weilPos_of_qcert` |
 | `Half.lean`, `W55.lean` | GENERATED certificates: a = 1/4 (950 cells, K = 14, margin 0.090 in 2π·W units); a = 11/40 (1696 cells, K = 16, s = 0.9, margin 0.031) |
 | `Windows.lean` | `weilPos_half`, `weilPos_55`, `weilPos_le_55` |
-| `.scratch/yoshida3/gen3.py` | generator (`python3.11 gen3.py 11/40 9/10 1/128 0 40 16 W55 150`); `qcheck.py` mirrors the Lean checker exactly |
+| `[local file]` | generator (`python3.11 gen3.py 11/40 9/10 1/128 0 40 16 W55 150`); `qcheck.py` mirrors the Lean checker exactly |
 
-## Why it stops at 0.55, and the next rung (numerics in `.scratch/yoshida3/`)
+## Why it stops at 0.55, and the next rung (numerics in `[local file]`)
 At L = 0.6 the certified margin is −0.003 (2π units) with 1/256 cells; the ideal moment bound is +0.020.
 `diag.py` splits the loss: per-cell W lower bound ≈ 0.014 (J via a global Lipschitz constant, μ only at
 the left end of a cell), μ accuracy ≈ 0.005 (M = 20 terms; the h₂ tail term is dropped when r < √2).

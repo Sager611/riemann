@@ -1,4 +1,4 @@
-# explore61 s13: s1_split with continuous freedom beyond the head: extra dilations = head grid Q/k in (1/K0, 1) plus tail midpoints
+# analysis s13: s1_split with continuous freedom beyond the head: extra dilations = head grid Q/k in (1/K0, 1) plus tail midpoints
 # 2/(2k+1), K0 <= k <= K1 (one non-integer dilation in every gap (1/(k+1), 1/k) down to 1/(K1+1)).  General rationals a/b:
 # <rho_{a/b}, rho_{c/d}> = a c G(b c, a d) (G = Vasyunin), jumps of floor((a/b)/x) at x = a/(b n).   usage: s13_tail.py N Q K0 K1 [Mmax]
 import sys, os, math, time

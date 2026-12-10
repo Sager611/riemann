@@ -2,7 +2,7 @@
 # Round 480 — node N4 (Robin/Lagarias), round 13, the unseen Zenodo N4 records (first N4 sweep without a date filter: 93 records for Robin, Nicolas, superabundant and colossally abundant phrases): Chua's two claimed proofs via the Nicolas and Robin criteria break (Lemma 4's unsigned error term cannot give the needed gap; the 2-adic range log log log n ≤ α ≤ log n is never treated), Vega's conditional superabundant route is vacuous (its hypothesis P_n ≥ Q fails for every large superabundant n by its own Proposition 8): three entries in REFUTATIONS; Arneth's signed-Möbius route is conditional as stated; Polak's prime harmonic envelope states no bound; N4 records stand; Garside theory, the polynomial method and condensed mathematics transfer no tool
 
 * Node: N4 (13th round; R427 before). Round type: unseen Zenodo records without a date filter (lesson 227; N4 had none):
-  bash .scratch/zsw.sh n4 with 8 phrases ('"Robin inequality"', '"colossally abundant"', '"superabundant"', '"Nicolas inequality"', …):
+  bash [local file] n4 with 8 phrases ('"Robin inequality"', '"colossally abundant"', '"superabundant"', '"Nicolas inequality"', …):
   93 records, most off-topic or Vega's 2021–2022 series; six on-topic texts pre-extracted (pdftotext).
 * [falsify] Chua, 'Nicolas Criterion and Riemann Hypothesis' (20790544, revised 22 Jun 2026): Lemma 4 needs the factor
   (1 + O(e^{−c√log P_k})) to lift 1 + (2+β)/(√log N_k · log log N_k) above the same expression at ⌊k/2⌋, a gap of about
@@ -13,7 +13,7 @@
   the chain e^γ log log 2n + 2.5/log log 2n < e^γ log log 2^{21}n fails at n = 3 (5.3254 > 4.8993): FLAW → REFUTATIONS.
 * [falsify] Vega, 'Robin's criterion on superabundant numbers' (7294629, 2022): Theorem 1 is conditional on P_n ≥ Q =
   1 + 1.5809·10⁻⁶ for all large superabundant n; his Proposition 8 gives log P_n ≤ (2 + o(1))/q_k → 0; colossally abundant
-  numbers with largest prime 10⁶, 10⁷, 10⁸ give P_n − 1 = 4.5·10⁻⁷, 5.2·10⁻⁸, 7.4·10⁻⁹ < Q − 1 (orchestrator; the scout's
+  numbers with largest prime 10⁶, 10⁷, 10⁸ give P_n − 1 = 4.5·10⁻⁷, 5.2·10⁻⁸, 7.4·10⁻⁹ < Q − 1 (review; the review
   'sign error' misread the proof by contradiction): vacuous → REFUTATIONS.
 * [check] Arneth, 'Signed Möbius Contraction and the RH' (24201597, 13 Nov 2026; RH-58 24201481): no unconditional claim that
   implies RH; Open Hypothesis B is sufficient, not shown equivalent; the finite inversion (2) holds for x ≤ 100: HOLDS.

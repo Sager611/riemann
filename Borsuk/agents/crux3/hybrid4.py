@@ -6,10 +6,12 @@ P_s holds a pair at distance ≥ 1.  We build exact witness quadruples: (a, b) w
 with |c − d| = 1 in one P_− cell (cell membership with a float margin), all points strictly inside the ball, within 1 of every
 contact and of each other — so every superset in the Open4 regime defeats both pole fans.  Writes START JSONs for ub4x.py
 (contacts first, then a, b, c, d; KEEPFIRST=8 protects them from LNS).  Usage: hybrid4.py CONF NSEEDS SEED OUTPREFIX"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, math, numpy as np
 from fractions import Fraction as Fr
 CONF, NS, seed, OUTP = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
-saved = list(sys.argv); sys.argv = ['cert4u.py', '/dev/null', CONF, '1', '1', '/tmp/crux3_hyb']
+saved = list(sys.argv); sys.argv = ['cert4u.py', '/dev/null', CONF, '1', '1', (_paths_os.path.join(_paths_tmp(), 'crux3_hyb'))]
 src = open('Borsuk/agents/crux3/cert4u.py').read().split("Qf = np.array")[0].replace("Y = np.load(sys.argv[1])[:, :4];", "Y = None;")
 g = {}; exec(compile(src, 'cert4u_head', 'exec'), g); sys.argv = saved
 Q, R2 = g['Q'], g['R2']; rng = np.random.default_rng(seed); Rf = math.sqrt(float(R2)); P = np.array([[float(c) for c in q] for q in Q])

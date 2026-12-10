@@ -73,7 +73,7 @@ Integer windows (logs/int.jsonl; "seconds": the two certificates, in brackets in
 | 20 | 4.4721 | 1.657e-96 | 2.497e-94 | 2.841e-92 | 160 | 576 | 246 (315) | 676 | 1.6e-88, 6.6e-92 |
 
 Chain over [2, 20] (logs/chain.jsonl; at c_{i+1} both certificates at L = L_odd = L_2 = 2.00001 U(c_i); U(c_{i+1}) from the defl run;
-margins = smallest eigenvalue of Id - W_up; seconds for both certificates). Chain: 37 records, 37 ok; covered interval: [2, 20] = lambda in [1.4142, 4.4721], 37 steps; chain compute: 1548 s; max RSS 671 MB:
+margins = smallest eigenvalue of Id - W_up; seconds for both certificates). Chain: 37 records, 37 ok; covered interval: [2, 20] = lambda in [1.4142, 4.4721], 37 steps; chain compute: 1548 s; max RSS :
 | c_i -> c_{i+1} | U(c_i) | L(c_{i+1}) = eps | U(c_{i+1}) | margins (defl, odd) | NG | bits | s |
 |---|---|---|---|---|---|---|---|
 | 2 -> 9/4 | 1.34e-3 | 2.67e-3 | 1.45e-4 | 2.2e-1, 2.9e-2 | 30 | 192 | 2.5 |
@@ -165,11 +165,11 @@ even < odd < even < odd with ratios 60-1e4 (c = 2: 1.33e-3, 0.077, 0.66; c = 16:
 From Riemann/Deep/WeilSimple, one single-threaded process:
     sh rerun.sh
 (cc -O2 -ffp-contract=off rscan.c, then run_windows.py on c = 2: prints U = 1.335e-3 < L_odd = 1.026e-2, L_2 = 2.971e-2, even_simple
-true; measured 5.8 s with a fresh scan cache; margins differ in the 4th digit from logs/int.jsonl because the logged row used K2 = 201.) A chain segment: uv run --no-project --with mpmath --with numpy --with python-flint python3 chain.py logs/int.jsonl /tmp/ch.jsonl 2 5
+true; measured 5.8 s with a fresh scan cache; margins differ in the 4th digit from logs/int.jsonl because the logged row used K2 = 201.) A chain segment: uv run --no-project --with mpmath --with numpy --with python-flint python3 chain.py logs/int.jsonl [local path] 2 5
 (about 30 s); python3 table.py re-checks every chain inequality from the logs.
 
 ## 7. Novelty pass (2026-11-05)
-- python3 .scratch/lst.py 'prolate|Weil|spectral triple|Connes' math.NT math.SP math.OA --zenodo '"Weil quadratic form"': 9 arXiv
+- python3 [local file] 'prolate|Weil|spectral triple|Connes' math.NT math.SP math.OA --zenodo '"Weil quadratic form"': 9 arXiv
   title hits (2026-10, 2026-11), none on simplicity (2610.32704 assumes RH; 2610.32082 prolate matrices). Zenodo: see below.
 - arXiv API: all:"Weil quadratic form" 9 papers (newest 2610.41115, 2610.32704), abs:"zeta spectral triples" 0, all:"2511.22755" 0
   (the API has no citation search). Citations of 2511.22755: Semantic Scholar 9, OpenAlex 57 works (titles screened); Zenodo searches
@@ -200,8 +200,8 @@ true; measured 5.8 s with a fresh scan cache; margins differ in the 4th digit fr
   re-checked in Arb); this Python, unchecked by a proof assistant. No row rests on an unproved float budget: g and the Cholesky factors
   are floating point but enter only as exact inputs to enclosed residuals.
 - Closed forms of sec. 2 of DERIVATION.md are our derivation; checked numerically (sec. 5), not formally.
-- Scope: cost grows like the certificates of ../WeilZeta (c = 16: 24 s, 150 MB; c = 20: 4 min, 0.68 GB); about c = 25 is the limit
-  for 1.5 GB in this layout (../WeilZeta: c = 25 at 576 bits used 1.08 GB; c >= 30 does not fit). Nothing here bears on lambda -> infinity (mu_lambda >= 0 for every lambda is equivalent to RH).
+- Scope: cost grows like the certificates of ../WeilZeta (c = 16: 24 s, ; c = 20: 4 min, ); about c = 25 is the limit
+  for  in this layout (../WeilZeta: c = 25 at 576 bits used ; c >= 30 does not fit). Nothing here bears on lambda -> infinity (mu_lambda >= 0 for every lambda is equivalent to RH).
 
 ## 9. Files
 weil_matrix.py (closed-form blocks of QW_lambda^N); cert_simple.py (cert_zeta.py + defl sector; marked WS); rscan.c (copied unchanged
@@ -254,8 +254,8 @@ Open: n = 14, 17, 20. In each case kappa(n) lies within a few percent of a power
 Why the bounds are loose: U(N) converges slowly in N (the cosine basis resolves the ground state's boundary behaviour badly; the
 relative error falls roughly like log(N)/N), and the minorant loses the nodes beyond K2 at a similar rate.
 Rerun of one decision (n = 10, about 15 s; WZ_RSCAN and WZ_SCAN as in rerun.sh): uv run --no-project --with mpmath --with numpy
---with python-flint python3 abracket.py /tmp/a.jsonl 10:1.00001e-43:320:401, then the same with uimprove.py /tmp/u.jsonl 10:240:320.
+--with python-flint python3 abracket.py [local path] 10:1.00001e-43:320:401, then the same with uimprove.py [local path] 10:240:320.
 Files: a401172.py, uimprove.py, abracket.py; logs/uimprove.jsonl, logs/abracket.jsonl, logs/a401172_table.md. All runs: one process,
-nice 19, single thread, at most 300 MB.
+nice 19, single thread, at most .
 
 DONE2

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""explore58: model premise at height 1e8 and 1e11 (ExploreDPP zero windows, offsets from tc).
+"""analysis: model premise at height 1e8 and 1e11 (ExploreDPP zero windows, offsets from tc).
 Periodised windows of 2n consecutive zeros -> real-rooted type-pi trig polynomial; mean d/m1 and spectrum vs flat, vs CUE."""
 import sys, math, json, re
 import numpy as np

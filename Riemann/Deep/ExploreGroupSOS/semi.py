@@ -1,8 +1,9 @@
 # semi.py: even-sector Galerkin lambda_min of semilocal Weil forms Q_S on windows [-L/2, L/2] (L real),
 # S = set of finite primes kept (all their powers n < e^L). Copy of ChekAudit galerkin_fast.build with L real + atom filter.
+from pathlib import Path as _paths_Path
 import sys, math, time
 from flint import arb, acb, arb_mat, ctx
-sys.path.insert(0, '/Users/adriansager/playground/riemann/Riemann/Deep/ChekAudit/evidence')
+sys.path.insert(0, (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ChekAudit/evidence'))
 import galerkin_fast as gf
 
 def ppow(n):

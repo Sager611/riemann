@@ -1,4 +1,4 @@
-# t1_analyze.py — explore6: exponent table for mu(n) f(n) (Test A) and the digit-family transfer T1.
+# t1_analyze.py — analysis: exponent table for mu(n) f(n) (Test A) and the digit-family transfer T1.
 # Input: t1_sieve_out.json (from t1_sieve_twists.py). Output: printed tables (saved as t1_out.txt).
 import json, math, numpy as np
 d = json.load(open('t1_sieve_out.json'))

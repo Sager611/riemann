@@ -36,14 +36,14 @@ From repo root, with one job at a time:
 
 ```sh
 D=Borsuk/agents/q10frame
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1
-bash .scratch/memcap.sh 290 15 clang -std=c17 -O2 -Wall -Wextra -Wpedantic -Werror \
+export
+clang -std=c17 -O2 -Wall -Wextra -Wpedantic -Werror \
   -Wconversion -Wshadow -Wstrict-prototypes -fsanitize=undefined -fno-sanitize-recover=all \
   "$D/theta.c" -o "$D/theta.bin"
-bash .scratch/memcap.sh 290 10 "$D/theta.bin"               # expected 0
-bash .scratch/memcap.sh 290 10 "$D/theta.bin" --mutate      # expected 1
-bash .scratch/memcap.sh 290 10 "$D/theta.bin" --flatten     # expected 1
+"$D/theta.bin"               # expected 0
+"$D/theta.bin" --mutate      # expected 1
+"$D/theta.bin" --flatten     # expected 1
 rm "$D/theta.bin"
 ```
 
-Outward `2^−28` intervals use the reviewed primitives from `q10deep2/replay.c`. Sine reduces to `[0,π/2]`, nine alternating terms with remainder below `2^−28`; the π bracket follows from Machin's identity with eight and three alternating arctangent terms, respectively. Normal: `805/19/332512` near/unit/short pairs; `6/900` high choices blocked. `--mutate` omits one A₁ deletion at `x_0`: 58→34 instead of 56→32, exit 1. `--flatten` changes the middle chart lift from `4/765` to `1/765`: unexpected edge `x_k–b_*`, exit 1. Normal timing: 0.82 s wall incl. memcap, peak binary footprint reported by `/usr/bin/time -lp` about 2.1 MB (max RSS 12.7 MB). No floating classifications, frame sampling, or binary left behind.
+Outward `2^−28` intervals use the reviewed primitives from `q10deep2/replay.c`. Sine reduces to `[0,π/2]`, nine alternating terms with remainder below `2^−28`; the π bracket follows from Machin's identity with eight and three alternating arctangent terms, respectively. Normal: `805/19/332512` near/unit/short pairs; `6/900` high choices blocked. `--mutate` omits one A₁ deletion at `x_0`: 58→34 instead of 56→32, exit 1. `--flatten` changes the middle chart lift from `4/765` to `1/765`: unexpected edge `x_k–b_*`, exit 1. Normal timing: 0.82 s wall incl. resource wrapper, peak binary footprint reported by `/usr/bin/time -lp` about [measurement omitted] (max RSS ). No floating classifications, frame sampling, or binary left behind.

@@ -184,7 +184,7 @@ Reading: RW is P14/crux3's "finite family of fans" reduction made exact. Admissi
   interior, else that piece would contain a longer pair). The obstruction level would then be β(X₀) ∈ [√3/2, √((3 + √3)/6)]
   ⊂ [0.8660, 0.8881], not necessarily 0.888074.
 - Numerical (xstar.py, 16 Nelder–Mead starts, weak search): no fan better than the tetrahedral one found (best 0.897 vs 0.888074).
-  A scout's literature claim that the tetrahedral partition of S² has diameter arccos(−1/3) is false (it ignores side midpoints).
+  A review literature claim that the tetrahedral partition of S² has diameter arccos(−1/3) is false (it ignores side midpoints).
 
 ## Scope: what NW bars and what it does not (for the admissible rows)
 Bars (proved):

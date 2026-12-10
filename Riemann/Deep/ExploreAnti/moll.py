@@ -1,4 +1,4 @@
-# explore55: 1D (complex, CGG) vs 2D (real) second-moment small-ball bounds at zeta zeros. Single-threaded numpy.
+# analysis: 1D (complex, CGG) vs 2D (real) second-moment small-ball bounds at zeta zeros. Single-threaded numpy.
 import numpy as np, sys, json
 from rs import zprime, theta
 def mobius(n):

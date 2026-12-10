@@ -17,7 +17,7 @@ lattice entropic bound c=1.20: sum mu q >= -0.5026 (mu(0) = -0.8035, min mu = -0
 lattice entropic bound c=1.50: sum mu q >= -1.4010 (mu(0) = -1.7103, min mu = -1.7103)
 lattice entropic bound c=2.00: sum mu q >= -2.0610 (mu(0) = -2.3785, min mu = -2.3785)
        47.56 real        30.76 user         1.05 sys
-            88850432  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -33,4 +33,4 @@ lattice entropic bound c=2.00: sum mu q >= -2.0610 (mu(0) = -2.3785, min mu = -2
               139597  involuntary context switches
            465982050  instructions retired
            205090990  cycles elapsed
-            26706448  peak memory footprint
+

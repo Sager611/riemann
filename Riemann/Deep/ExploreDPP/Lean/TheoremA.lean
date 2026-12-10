@@ -1,7 +1,7 @@
 import Riemann.Deep.ExploreDPP.Lean.WeakDuality
 
 /-!
-# Theorem A: the discrete-sine dual (explore34)
+# Theorem A: the discrete-sine dual (analysis)
 
 h = a = 1/(1+θ), k0 = 1, η_k = -sinc²(ka): P(α) = 1 - Σ_m Δ(α - m/a) ≥ |α|·1[|α| ≤ θ],
 so no admissible f has J_θ(f) > 1 when λ ≤ 1/(1+θ), 0 < θ ≤ 1.

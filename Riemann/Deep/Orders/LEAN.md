@@ -182,13 +182,13 @@ Numbers are naturals: every number made in a perfect sequence is 2 or a result i
 
 ## Build
 
-One module at a time, plain `lean` (no lake process, no Mathlib), oleans to .scratch/orderslean/olean (build output, deleted at the end; `bash Riemann/Deep/Orders/Lean/audit/verify.sh` regenerates the data files, checks they are byte-identical, and rebuilds all 26 modules in about 7 min):
+One module at a time, plain `lean` (no lake process, no Mathlib), oleans to [local file] (build output, deleted at the end; `bash Riemann/Deep/Orders/Lean/audit/verify.sh` regenerates the data files, checks they are byte-identical, and rebuilds all 26 modules in about 7 min):
 
     d=Riemann/Deep/Orders/Lean   # per module m, in the order of the table
-    LEAN_PATH=.scratch/orderslean/olean bash .scratch/memcap.sh 290 1800 /usr/bin/time -l \
-      ~/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean -j1 -o .scratch/orderslean/olean/$d/$m.olean $d/$m.lean
+    LEAN_PATH=[local file] /usr/bin/time -l \
+      [local path] -j1 -o [local file] $d/$m.lean
 
-Clean rebuild 12 Nov 17:24–17:31 UTC: the generators reproduced every .lean file byte for byte; 26 modules rc = 0, 433 s in total; peak memory footprint per module (/usr/bin/time -l, the top MEM measure; memcap's 3 s sampling missed short runs), maximum 258 MB (D_dxpm). Check.lean recompiled 17:33 with the sanity examples: 8 s, 86 MB.
+Clean rebuild 12 Nov 17:24–17:31 UTC: the generators reproduced every .lean file byte for byte; 26 modules rc = 0, 433 s in total;  (/usr/bin/time -l, the top MEM measure; resource wrapper's 3 s sampling missed short runs), maximum  (D_dxpm). Check.lean recompiled 17:33 with the sanity examples: 8 s, .
 
 | module | s | MB | module | s | MB |
 |---|---|---|---|---|---|
@@ -228,15 +228,15 @@ and the same for: D_pxmd.works, D_pxdm.works, D_pdxm.works, D_pdmx.works, D_xpmd
 Sanity examples in Check.lean (`decide`): the paper's Table (v2 l. 110–119, N = 9) is accepted by `check`; the same moves with 2 − 8 for 8 − 2, under × + − ÷, or one move short are rejected.
 ## Review
 
-One `reviewer` subagent (12 Nov 17:32 UTC), given the paper's rule lines (v2 l. 70–86, 101, 702), NOTE.md §1 (rules, table, Corollary) and the Lean definitions and main statements verbatim: **FAITHFUL**, no issues. Checked: schedule (`σ.get (i % 4)` gives σ1..σ4 for moves m = i + 1, no shift); IsPerm scope; operands from the prior collection, reuse and a = b allowed; − and ÷ ordered and exact, positivity via 1 ≤ v; naturals lose no perfect sequence; start {2}, newness, coverage; `ms.length + 1 = N` (N = 0 impossible, N = 1 fails, N = 2 exactly for ÷-first orders); all 24 Theorem 1 statements match NOTE.md; the Corollary's ∃ N0 ∀ N ≥ N0 is "works for all large N". Optional remark: the counts (11 working orders; finite sets ∅, {2}, {2, 4, 5}) follow from thm1_* but are not separate lemmas. Prompt and answer: Riemann/Deep/Orders/Lean/audit/review_prompt.txt, review_out.md.
+One `reviewer` review (12 Nov 17:32 UTC), given the paper's rule lines (v2 l. 70–86, 101, 702), NOTE.md §1 (rules, table, Corollary) and the Lean definitions and main statements verbatim: **FAITHFUL**, no issues. Checked: schedule (`σ.get (i % 4)` gives σ1..σ4 for moves m = i + 1, no shift); IsPerm scope; operands from the prior collection, reuse and a = b allowed; − and ÷ ordered and exact, positivity via 1 ≤ v; naturals lose no perfect sequence; start {2}, newness, coverage; `ms.length + 1 = N` (N = 0 impossible, N = 1 fails, N = 2 exactly for ÷-first orders); all 24 Theorem 1 statements match NOTE.md; the Corollary's ∃ N0 ∀ N ≥ N0 is "works for all large N". Optional remark: the counts (11 working orders; finite sets ∅, {2}, {2, 4, 5}) follow from thm1_* but are not separate lemmas. Prompt and answer: Riemann/Deep/Orders/Lean/audit/review_prompt.txt, review_out.md.
 
 ## Entry for FORMALIZATIONS.md
 
-- Operation orders (side result; open question of arXiv 2610.10095): Lean 4 core, sorry-free, standard axioms — the exact perfect-N set of each of the 24 orders of + × − ÷ and the Corollary (exactly 11 orders work); patches, base and small cases kernel-checked by proved-sound checkers → [LEAN.md](Riemann/Deep/Orders/LEAN.md)
+- Operation orders (side result; open question of arXiv 2610.10095): Lean , sorry-free, standard axioms — the exact perfect-N set of each of the 24 orders of + × − ÷ and the Corollary (exactly 11 orders work); patches, base and small cases kernel-checked by proved-sound checkers → [LEAN.md](Riemann/Deep/Orders/LEAN.md)
 
 ## Housekeeping
 
-- The repo-root .lake (Mathlib cache of other agents) was left as it is: no lake command was run and nothing imports Mathlib. The orchestrator restores the placeholder.
-- Deleted at the end: the TeX downloads (/tmp/ops.tgz, /tmp/ops_v1.tgz, extracted sources), the test files, the oleans (.scratch/orderslean/olean; verify.sh rebuilds them), and the `__pycache__` that importing verify.py had created in Riemann/Deep/Orders/ (the generators now set `sys.dont_write_bytecode`).
+- The repo-root .lake (Mathlib cache of other agents) was left as it is: no lake command was run and nothing imports Mathlib. The review restores the placeholder.
+- Deleted at the end: the TeX downloads ([local path], [local path], extracted sources), the test files, the oleans ([local file]; verify.sh rebuilds them), and the `__pycache__` that importing verify.py had created in Riemann/Deep/Orders/ (the generators now set `sys.dont_write_bytecode`).
 - Logs: Riemann/Deep/Orders/Lean/audit/peaks.log (every compile of the session), verify.log, logs/log_<module>.txt, err_<module>.txt, STATE.md.
 

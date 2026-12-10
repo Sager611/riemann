@@ -118,4 +118,4 @@ The lower exact-equilateral case with **one hard triple and two owners of size a
 
 ## Exact replay
 
-From repo root with the single-thread/offline environment in `../COMMON.md` and `PYTHONPATH=Borsuk/agents/x3sel:Borsuk/agents/x3list`, run `bash .scratch/memcap.sh 290 50 uv run --no-project --with numpy python -B -O Borsuk/agents/x3sel2/SCRIPT.py` for `intermediate`, then `bounds`. `intermediate --mutate` deletes one hard vertex (must fail specifically at the all-role span obstruction), and `bounds --mutate` widens the lower two-cluster width (must fail at the variance separation). Exact replays and strict Ruff passed; no Lean or unrestricted row closure.
+From repo root with the single-thread/offline environment in `[local file]` and `PYTHONPATH=Borsuk/agents/x3sel:Borsuk/agents/x3list`, run `python -B -O [local file]` for `intermediate`, then `bounds`. `intermediate --mutate` deletes one hard vertex (must fail specifically at the all-role span obstruction), and `bounds --mutate` widens the lower two-cluster width (must fail at the variance separation). Exact replays and strict Ruff passed; no Lean or unrestricted row closure.

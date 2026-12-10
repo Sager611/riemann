@@ -2,7 +2,7 @@ RESULT: Breuillard–Varjú's Theorem 2 holds without the Riemann hypothesis (Cu
 
 # BV without RH (node N11)
 
-Agent bvirr (Orca), 2026-11-06, 09:58–10:55 UTC. Proofs: DERIVATION.md. Search: NOVELTY.md.
+Agent bvirr, 2026-11-06, 09:58–10:55 UTC. Proofs: DERIVATION.md. Search: NOVELTY.md.
 
 ## Claim
 1. **Prop 9′** (DERIVATION §1–2). For every number field K and X ≥ 2:
@@ -80,7 +80,7 @@ classical zero-free region would need primes of size e^{Cd log d}, beyond the ra
   Eberhard and FJSS). Hokken–Koukoulopoulos 2510.18857 and 2404.13559 only mention BV.
 - **Reviewer**, pass 2 (DERIVATION §4 against BV l.2411–2470): every RH use replaced and every inequality holds; it flagged
   BV's m below the quoted Bochert–Jordan threshold — a misquote: Wielandt's 6 log d, cited by BV, suffices.
-- **Reviewer**, pass 3 (orchestrator's independent review of §3–4): §3(b) used 80 m d² e^{X/10} ≤ d⁴e^{X/10}, false for
+- **Reviewer**, pass 3: §3(b) used 80 m d² e^{X/10} ≤ d⁴e^{X/10}, false for
   m > d²/80; repaired keeping m: |E_2| ≤ 46 m d^{m+1} X e^{−0.9X} ≤ ½e^{−X/40} uniformly in m. Rest confirmed.
 - **Reviewer**, pass 1 (DERIVATION §1–3): no false step in Prop 9′ or §2; it flagged (i) the Dirichlet remark (the sandwich
   needs nonnegative coefficients) — replaced by the quadratic-field identity Λ_{Q(√D)} = Λ(1 + χ_D), which is all §6.3 uses;

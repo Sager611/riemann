@@ -71,9 +71,9 @@ Take the perturbations also sufficiently small that the two nonpath mixed distan
 ## Replay and scope
 
 ```sh
-env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 \
-  UV_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 \
-  bash .scratch/memcap.sh 290 20 uv run --no-project --with numpy python -O Borsuk/agents/n6row4/check2.py
+env     \
+   PYTHONDONTWRITEBYTECODE=1 \
+  python -O Borsuk/agents/n6row4/check2.py
 ```
 
 Checks scalar identities, the 100 prefix coefficients via row minima, and SCC against brute force on 4096 three-vertex formulas. `--mutate` replaces the §1 ray coefficient \(t=1/100\) by \(1/2\) and must reject. Geometry and compactness are paper arguments for fresh review, not supplied by the script.

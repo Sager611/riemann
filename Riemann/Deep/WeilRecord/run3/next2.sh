@@ -1,6 +1,6 @@
 #!/bin/sh
-# Disk-lean follow-up to e3run.sh (scratch kept < 2 GB).  One heavy process at a time, niced.  Log: next2.log
-cd /Users/adriansager/playground/riemann/.scratch/weilrec3
+# Disk-lean follow-up to e3run.sh (scratch kept < [measurement omitted]).  One heavy process at a time, niced.  Log: next2.log
+cd ${RIEMANN_PATH_0D3DCF21E4:-input-0d3dcf21e4}
 PY=../weil/venv/bin/python; T="/usr/bin/time -l"; W2=../weilrec2
 while pgrep -f e3run.sh >/dev/null; do sleep 60; done
 echo "e3run finished $(date): $(rg -o 'RESULT.*' cert_e3.log | head -1)"

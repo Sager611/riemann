@@ -1,4 +1,4 @@
-# glitch_dh.py (explore23, T2/T1 adversarial): glitch spectrum and Duvall/Turing count of Davenport-Heilbronn ordinates,
+# glitch_dh.py (analysis, T2/T1 adversarial): glitch spectrum and Duvall/Turing count of Davenport-Heilbronn ordinates,
 # and the moved-pair test for zeta. Ordinate-only statistics vs explicit-formula residuals.
 import json, numpy as np
 PI = np.pi

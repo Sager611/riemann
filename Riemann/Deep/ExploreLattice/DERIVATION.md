@@ -1,4 +1,4 @@
-# explore48 derivation (appends of <= 60 lines)
+# analysis derivation (appends of <= 60 lines)
 
 ## 1. Setup (23:10 UTC)
 Unimodular rank-2 lattice L_z = (1/sqrt y)(Z + zZ), z = x + iy reduced, y >= sqrt(3)/2. Shortest vector lambda_1 = y^{-1/2};
@@ -10,7 +10,7 @@ Chowla-Selberg = Poisson summation along the shortest vector (1-D smoothing of e
 The k-th Bessel term is the k-th dual frequency of the Gaussian-smoothed line sum: the lattice-crypto 'smoothing error'.
 Binary forms: Lambda_Q(s) = (sqrt|D|/2pi)^s Gamma(s) Z_Q(s) = 2 E*(z,s), z = (-b + i sqrt|D|)/(2a). Checked (t1_validate.py):
 CS vs zeta*L products for D = -20, -15 agree to 1e-15; Potter-Titchmarsh zero of x^2+5y^2 = 0.93296970 + 15.66824953 i
-(t/(2 pi y) = 1.115); explore21's x^2+xy+4y^2 zero 0.80001099 + 12.03859863 i (t/(2 pi y) = 0.989).
+(t/(2 pi y) = 1.115); analysis's x^2+xy+4y^2 zero 0.80001099 + 12.03859863 i (t/(2 pi y) = 0.989).
 
 ## 2. On the line
 s = 1/2 + it: E* = 2 sqrt(y) |zeta*(1+2it)| F(t), F = cos theta_a + beta,

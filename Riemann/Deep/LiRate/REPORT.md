@@ -30,8 +30,8 @@ log(2πθ)/θ² (FT of |x| log|x|), and T² log(T/2π) = (3/5) N ∫φ is optima
 √(N/log N), Schur + Selberg's ∫S² for the rest.
 
 ## Numerical tests (logs/)
-* λ_n, n ≤ 10⁵: ball-arithmetic DFT of log ξ(1/(1−z)) (python-flint, fft_lambda.py) on |z| = 0.999 (M = 2¹⁷, 360 bits, 28 s, 117 MB)
-  and 0.998 (M = 2¹⁸, 300 bits, n ≤ 5·10⁴, 77 s, 198 MB): all printed digits agree (≥ 24 decimals); r = 0.99/0.995 agree for n ≤ 10⁴.
+* λ_n, n ≤ 10⁵: ball-arithmetic DFT of log ξ(1/(1−z)) (python-flint, fft_lambda.py) on |z| = 0.999 (M = 2¹⁷, 360 bits, 28 s, )
+  and 0.998 (M = 2¹⁸, 300 bits, n ≤ 5·10⁴, 77 s, ): all printed digits agree (≥ 24 decimals); r = 0.99/0.995 agree for n ≤ 10⁴.
   λ_100 = 118.603775376791, λ_500 = 991.900092992245 (= R436), λ_1000 = 2326.05316168646 (Maślanka 2326.05316169),
   λ_100000 = 462580.782406902231409416038 (= Johansson 1309.2877 §5, all 27 digits). Zero-sum check with Odlyzko's 10⁵ zeros
   (check_zeros.py): n = 100, 500, 1000, 2000 agree up to the boundary term g_n(H)S(H) (1.8e−6 … 7.3e−4), as Lemma A predicts.
@@ -50,7 +50,7 @@ log(2πθ)/θ² (FT of |x| log|x|), and T² log(T/2π) = (3/5) N ∫φ is optima
   max |λ̃_n|/log n = 4.18 (n = 79302); a = 3 fails from 46992, a = 4 from 79286.
 
 ## Literature and novelty
-Checked (scouts, TeX/PDF): Arias de Reyna 2011 (Funct. Approx. 45; Thm 1/Cor 2/Thm 6: ℓ² criterion only), 2204.01036; Lagarias
+Checked (review, TeX/PDF): Arias de Reyna 2011 (Funct. Approx. 45; Thm 1/Cor 2/Thm 6: ℓ² criterion only), 2204.01036; Lagarias
 math/0404394 Thm 1.1 (O(√n log n); remarks that S_f may be smaller, "remains to be explained"); Mazhouda–Voros 1506.01755 Thm 4.1;
 Voros math/0506326, 1403.4558 (o(n), O(√n log n)); Coffey math-ph/0505052, 0706.0343 (per-term Laguerre cosine asymptotic (120),
 |S_γ(n) + n| = O(n^{1/4}) Cor. 16, conjecture |S_Λ| = O(n^{1/2+ε})); Maślanka math/0402168 (tiny oscillations, no growth law);
@@ -78,5 +78,5 @@ proofs.md (Lemma 0, A, Thms 1–4, Cors 1–4, barrier); derivation.md (H1–H3)
 `uv run --no-project --with python-flint python3 fft_lambda.py 0.999 131072 360 100000 logs/lam_r999.txt [gamma]`);
 analyze.py, tiny.py, check_tau.py, check_zeros.py (needs Odlyzko zeros1, deleted), pred_ms.py; logs/*.txt outputs;
 logs/lam_sample.txt (λ_n, 30 digits, n ≤ 1000 and every 100th n ≤ 10⁵; the full tables are regenerated in 30 s).
-Peak memory (/usr/bin/time -l): fft_lambda.py 117 MB (r = 0.999) / 198 MB (r = 0.998, M = 2¹⁸), analyze.py 120 MB (328 s),
-tiny.py 65 MB, check_tau.py 56 MB, check_zeros.py 54 MB, pred_ms.py 55 MB; all single-threaded. Scout evidence: .scratch/lirate/answers/.
+Peak memory (/usr/bin/time -l): fft_lambda.py  (r = 0.999) /  (r = 0.998, M = 2¹⁸), analyze.py  (328 s),
+tiny.py , check_tau.py , check_zeros.py , pred_ms.py ; all single-threaded. review evidence: [local file]

@@ -1,8 +1,8 @@
 RESULTS: 3 confirmed of 6 A-items (34 ids triaged; 1 A-item fails, 1 gives no gain, 1 not pursued)
 
-# GRHHarv4 — GRH-conditional arXiv papers of 1 Jan – 30 Jun 2026 (grhharv4, Orca, 20 Nov 2026, from 01:58 UTC)
+# GRHHarv4 — GRH-conditional arXiv papers of 1 Jan – 30 Jun 2026 (grhharv4, analysis, 20 Nov 2026, from 01:58 UTC)
 
-Harvest: `.scratch/axq.py` with the brief's query (abs: GRH / generalized / generalised / extended Riemann hypothesis, submittedDate
+Harvest: `[local file]` with the brief's query (abs: GRH / generalized / generalised / extended Riemann hypothesis, submittedDate
 [202601010000 TO 202606300000]) returned 39 ids (< 100, no split). Skipped: 2606.27516 (R353), 2605.27833 (R330), 2605.02426 (COROLLARIES,
 PrimeNSF), and two ids Harvest3 already analysed for a half-plane (2605.19566: U = N^{4/49}, only the exp(log^{2/3+ε} N) factor goes;
 2605.17825 Linnik–Goldbach K: research project). Ids listed in Harvest3/HARVEST.md only as "conditional" were triaged. Classes: A = GRH only
@@ -84,7 +84,7 @@ GRH for L-functions outside our half-planes, or a GRH-conditional machine comput
   For m ≥ 3 the proof (l.1265–1332) uses only G1, so the Dirichlet half-plane θ₁₄₁ alone suffices; the Kummer step G2 serves m ∈ {1, 2}.
   Alternative for G1 inside the paper: zero-free Re s > θ ⇒ L(s, χ) ≪ |qs|^ε on Re s ≥ θ + ε (Borel–Carathéodory, Titchmarsh §14.2),
   so Σ_{n≤x} χ(n) ≪ q^ε x^{θ+ε} ≤ q^ε x^{7/8} (θ₁₄₁ < 7/8): Lemma generalburgess with r = 8, ν(8) = 0, and Prop vin's proof gives α = 0.
-- Reviewer (subagent 846c0074): GAP in my first thresholds (an absolute C₀ with log log(mQ) does not absorb log n_M uniformly in m or ℓ)
+- Reviewer (review 846c0074): GAP in my first thresholds (an absolute C₀ with log log(mQ) does not absorb log n_M uniformly in m or ℓ)
   and in the paper's discriminant identity; group theory, the class C, one prime sufficing for quadchars (with its sign conditions) and
   p → ∞ CORRECT; ROUTINE. Repaired above with its uniform X = [C n log A log(2n log A)]^{32} and Hensel's bound; for fixed m, s, ℓ the
   bounds stay (log Q)^{32+o(1)}, so the conclusion survives.
@@ -111,7 +111,7 @@ GRH for L-functions outside our half-planes, or a GRH-conditional machine comput
   is F(x) > 14, now F(x) > 448, which holds for large x since F(p) = e^{3(log log p)^{1/2+ε}} → ∞. Conclusion: Thm (a), (b) verbatim.
 - Before: unconditionally P(a_f(p) + a_g(p)) > (log p)^{1/14}(log log p)^{3/7−ε} for almost all p (the paper's main theorem, abstract
   l.33; for one form Bilu–Gun–Naik's (log p)^{1/8}(log log p)^{3/8−ε}, l.73–75); the GRH bound above.
-- Reviewer (subagent 7f0125be): CORRECT, ROUTINE (class errors sum to the factor δ(h); η < 1/224, η₁ < 1/448, zero set O(x^{223/224}
+- Reviewer (review 7f0125be): CORRECT, ROUTINE (class errors sum to the factor δ(h); η < 1/224, η₁ < 1/448, zero set O(x^{223/224}
   log x); uniformity over 3 ≤ u ≤ x^{η₀} from expanding the second moment, error O(x^{31/32}u^{14} log² x + x^{223/224}u² log x) = o(π(x));
   fixed η in (ii); 0 < ε < 1/2 gives F = o(log x), y → ∞; no non-abelian Artin GRH needed).
 
@@ -134,7 +134,7 @@ GRH for L-functions outside our half-planes, or a GRH-conditional machine comput
 - Conclusion (given θ₁₄₁): for every fixed integer s ≥ 1 and 2 ≤ h < u ≤ Q, M_{2s}(Q; α, u, h) ≪ h^s(log h)^{s(2s−1)}π(Q) + h^{2s}Q^{θ₁₄₁+o(1)}:
   essentially square-root cancellation in the 2s-th moment for h ≤ Q^{(1−θ₁₄₁)/s−ε} = Q^{0.12665…/s−ε}; for s = 1 it also improves Thm
   M2Quh's Q^{7/8} by Q^{7/8−θ₁₄₁} = Q^{0.0016541438932814232…}.
-- Reviewer (subagent 5529ef74): 'GAP: every fixed s ≥ 1 needs an integer restriction' (my phrasing; the paper's theorem is for integer s,
+- Reviewer (review 5529ef74): 'GAP: every fixed s ≥ 1 needs an integer restriction' (my phrasing; the paper's theorem is for integer s,
   l.700), fixed above; otherwise CORRECT, ROUTINE: Lindelöf in the half-plane uniform in the conductor (Borel–Carathéodory, three circles),
   Perron with small T, Möbius inversion and τ(m) ≪ m^ε, no other GRH input; Burgess gives no saving at the maximal modulus for s ≥ 2.
 
@@ -190,7 +190,7 @@ GRH for L-functions outside our half-planes, or a GRH-conditional machine comput
 
 Files: `harvest.txt` (API output with abstracts), `dl.sh` (e-print download and GRH hit extraction), `hits.py`, `abs.py` (hit and
 abstract filters, run from the download directory), `disc.gp` (the Δ_L check: nfdisc(nfsplitting(x³ − 2)) = −2⁴3⁷, x⁵ − 2: 2^{16}5^{23}).
-TeX sources were in .scratch/grhharv4/ and are deleted.
+TeX sources were in [local file] and are deleted.
 
 RH relevance: N11 (GRH families: removes ERH/GRH from three 2026 statements with the Lean-checked half-planes; no new zero-free input).
 

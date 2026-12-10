@@ -1,6 +1,6 @@
 # Non-separable families of homothetic triangles: covering factor 1.0633023 (explicit, 6003 copies) and λ ≥ 1.0633083 (limit)
 
-Orca record hunt, 2026-10-22. Previous record: arXiv 2609.06558 (Y. Lian, F. Xue, Q. Yuan, "Non-Separable Homothetic Triangles, Part I", v1, 6 Sep 2026), Theorem 1.1: a 303-member family with covering factor 250000000/235141779 = 1.0631883498…
+analysis record hunt, 2026-10-22. Previous record: arXiv 2609.06558 (Y. Lian, F. Xue, Q. Yuan, "Non-Separable Homothetic Triangles, Part I", v1, 6 Sep 2026), Theorem 1.1: a 303-member family with covering factor 250000000/235141779 = 1.0631883498…
 
 ## 1. The problem
 - A finite family of planar convex bodies is **non-separable (NS)** if no line that misses the union has members on both sides.
@@ -13,7 +13,7 @@ Orca record hunt, 2026-10-22. Previous record: arXiv 2609.06558 (Y. Lian, F. Xue
 
   **λ = 500000000000000/470233160167623 = 1.063302298421…**
 
-This is 1.139·10⁻⁴ above the previous record. verify.py (standard library, exact integers, 0.2 s, 25 MB) checks it.
+This is 1.139·10⁻⁴ above the previous record. verify.py (standard library, exact integers, 0.2 s, ) checks it.
 
 **Theorem B (limit).** **λ_simplex ≥ 1.0633083237.** The paper's continuous candidate is a valid lower bound: chains with *equal* steps at the paper's displayed support parameters (c, d) are admissible for all large m and their covering factors converge to 1/S_cont = 1.06330832375…. This answers the paper's question "Do suitably optimized finite chains approach this continuous model and its candidate value?" (yes, even without optimizing the steps). Proof in §4; limit.py does the interval arithmetic.
 
@@ -77,8 +77,8 @@ Not claimed: that 1.0633083… is optimal, or that λ_simplex equals it.
 ## 6. Files and reproduction
 - config.txt: the 6003-member family (integers over 10¹⁵).
 - verify.py: exact check of Theorem A (python3 verify.py; standard library only).
-- gen.py: optimizer and certificate writer (numpy, scipy, mpmath). python3 gen.py 2000 rebuilds config.txt byte for byte (about 7 s CPU, 82 MB).
-- limit.py: interval enclosures (a)–(d) for Theorem B (mpmath; about 4 s CPU, 24 MB).
+- gen.py: optimizer and certificate writer (numpy, scipy, mpmath). python3 gen.py 2000 rebuilds config.txt byte for byte (about 7 s CPU, ).
+- limit.py: interval enclosures (a)–(d) for Theorem B (mpmath; about 4 s CPU, ).
 
 ## 7. Novelty check (partial)
 arXiv API on 2026-10-22: "non-separable" ∧ homothetic, "covering factor" ∧ triangles, Goodman ∧ non-separable. Only 2609.06558 v1 and the Bezdek–Lángi papers (1602.01020, 2512.23651) come up; no Part II yet. A wider online check is still to do.

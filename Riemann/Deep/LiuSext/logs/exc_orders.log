@@ -8,4 +8,4 @@
 (3) n=3, kappa=11/15: need 1/3M, best saving 11/45M (L<1/3M) -> slack -4/45M
 (3) n=3, kappa=1: need 1/3M, best saving 1/3M (L<1/3M) -> slack 0M
  4.04 real 2.84 user 0.26 sys
- 61390848 maximum resident set size
+

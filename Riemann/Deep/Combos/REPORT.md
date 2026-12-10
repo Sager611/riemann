@@ -26,7 +26,7 @@ Proofs: [NOTE.md](NOTE.md). New results assume only Liu's claimed theorem (every
 - Thms 8 and 9 are minor and routine. Do not list items 3–6 in DISCOVERIES.md.
 
 ## Novelty checks (NOTE §8, [NOVELTY.md](NOVELTY.md))
-arXiv API (least prime and quadratic form, ring class, class group zero density, quasi-Riemann, divisor problem, Piltz); Hexagon site search (7 terms); GXL evidence API (2 claims). Read Hexagon 178 §§1, 19, 54 and Thorner–Zaman 2017/2019; grepped FSW, Hu, Liu and the OpenAI preprints (749 titles).
+arXiv API (least prime and quadratic form, ring class, class group zero density, quasi-Riemann, divisor problem, Piltz); Hexagon site search (7 terms); GXL evidence API (2 claims). Read Hexagon 178 §§1, 19, 54 and Thorner–Zaman 2017/2019; grepped FSW, Hu, Liu and the the cited source preprints (749 titles).
 
 ## Leads
 Gaussian primes in narrow sectors (Hu covers Hecke characters of infinite order; needs a Huxley-type density for {λ^m}); indefinite forms.

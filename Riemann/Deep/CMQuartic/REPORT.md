@@ -24,7 +24,7 @@ Proofs: [NOTE.md](NOTE.md). Paper proofs, not refereed, no Lean. F totally real 
 - F varying: Lemma 2 and Theorem A are polynomial in d_F (sketch), but the Humphries–Thorner and Thorner–Zaman constants are per F.
 - A < 3/2: same three-way coincidence at σ = 5/6 as RCApps2 §4. Fields with no quadratic subfield: no involution; Density2's counterexample stands.
 
-## Checks (pari/gp, .scratch/cmquartic/, all pass)
+## Checks (pari/gp, [local file], all pass)
 - Lemma 1: Δ ∈ 𝔇_{K/F} for 1800 random pairs in 6 fields. Lemma 2/3: class counts ≤ 1/175 of the bound; h_K·max/(N + √d_K) ≤ 0.61 (10 fields,
   d_K ≤ 1.5·10⁸, h_K ≤ 408). Least prime per class: worst is the principal class, 1.04–1.97 × d_K/(16d_F²). Parameters: params_cm.py.
 

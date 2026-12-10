@@ -6,12 +6,14 @@ Edges ONLY for pairs at distance in [T, 1] (one-sided unit band): a FIXED rule c
 rule with margin >= 1 - T (exact-able, cert4.py --band).  Samples: NRAY boundary points, NSUP support points, NINT interior points
 of Omega with |x| >= SHELL (interior points matter: shrinking an over-unit pair can put it into the band).
 SAT calls: kissat subprocess with --time.  Usage: band4.py INST NRAY NSUP NINT SEED T1,T2,... OUTPREFIX [TL_total_sec]"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, os, json, time, subprocess, numpy as np
 from scipy.optimize import minimize
 inst = json.load(open(sys.argv[1])); r = inst['r']
 NRAY, NSUP, NINT, seed = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
 thrs = [float(t) for t in sys.argv[6].split(',')]; OUTP = sys.argv[7]; TLTOT = float(sys.argv[8]) if len(sys.argv) > 8 else 7200
-SHELL = float(os.environ.get('SHELL_R', '0.39')); KIS = os.environ.get('KISSAT', 'Borsuk/.scratch/tools/kissat/build/kissat')
+SHELL = float(os.environ.get('SHELL_R', '0.39')); KIS = os.environ.get('KISSAT', (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')))
 R = np.sqrt(r); rng = np.random.default_rng(seed)
 P = np.array(inst['centers'], float)
 cuts = [(np.array(c[:4], float), float(c[4])) for c in inst.get('cuts', [])]

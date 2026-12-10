@@ -1,1 +1,0 @@
-cd Borsuk/agents/normal4 && for S in d3b_sub600 o3b_fanadv2_092 lemmaX435 d3b_sub200; do (COLOUT=aws/xcol_$S.npy $PY xconf.py sets/$S.npy 0.5,2,5,10,15,20,25,30 > aws/xconf_$S.out 2>&1 &); done; sleep 2; echo launched

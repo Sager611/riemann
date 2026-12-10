@@ -3,7 +3,7 @@
 
 * Node: N10 explicit psi, pi - li and Mertens bounds (eighth round; R361 before).
 * [check] state of the art: the Oct-Nov math.NT listings, Zenodo ('"Mertens function"', '"prime number theorem"') and HAL: the
-  scout's 'record' (first Mertens counterexample below exp(3.485e18), Bi-Hou HAL hal-05838582 and Gallego Zenodo 23700212) is
+  review 'record' (first Mertens counterexample below exp(3.485e18), Bi-Hou HAL hal-05838582 and Gallego Zenodo 23700212) is
   already on the N10 line (MertensX); nothing else new: HOLDS.
 * Harvest: Fiori-Jaskari 2609.23222 state their quasi-theorem (TeX l. 196-223) for Re s > 7/8 with constants C(sigma, x0), and
   Chirre-Helfgott 2512.15709 (final remarks, l. 5041-5042) say their use of zero-free regions is not optimal and that T should be
@@ -15,7 +15,7 @@
 * Adversarial: 2608.01498 Thm 1.1(ii), |sum_{p <= x} 1/p - log log x - M| <= 3.69/(log x)^3 for all x >= 2, holds on [2, 1e7]
   including the left limits at primes (664,579 primes; max ratio 0.9999850 at x = 113, left-limit max 0.747, both rerun here),
   so its constant is sharp at x = 113: HOLDS.
-* Wild: the explicit Mobius mean |sum_{n <= x} mu(n)/n| <= 3.17e7 x^{-0.0618} proposed by the scout is already ours (COROLLARIES):
+* Wild: the explicit Mobius mean |sum_{n <= x} mu(n)/n| <= 3.17e7 x^{-0.0618} proposed by the review is already ours (COROLLARIES):
   KNOWN.
 * Exploration: sign uncertainty principles (2003.10771: eventual sign conditions on f and f-hat, not Weil's support and positivity
   constraints), Kuramoto locking (stability is positive semidefiniteness of a Laplacian with nonnegative cos weights; Weil's form

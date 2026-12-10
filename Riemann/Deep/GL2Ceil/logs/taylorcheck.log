@@ -11,4 +11,4 @@ Rc=6.01880 lam=0.4578 d=9.77e-04: direct D >= Taylor lower at -d, +d: True, True
 Rc=6.01880 lam=0.4578 d=3.91e-03: direct D >= Taylor lower at -d, +d: True, True; rel gaps 1.44e-07, 1.59e-07
    quadrature D = 300.717404718324  vs Arb D = [300.717404718324 +/- 2.44e-13]  rel diff 6.7e-18
        17.72 real        16.35 user         0.63 sys
-            94830592  maximum resident set size
+

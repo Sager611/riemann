@@ -1,6 +1,7 @@
 # nbrate: second-order analysis (exploratory, double precision except J which is mpmath).
+import os as _paths_os
 import numpy as np, math, mpmath as mp
-O = '/Users/adriansager/playground/riemann/.scratch/nbrate/'
+O = (_paths_os.environ.get('RIEMANN_PATH_0CAC66040D', 'input-0cac66040d') + '/')
 G = np.load(O + 'G_double.npy'); b = np.load(O + 'b_double.npy'); NMAX = len(b)
 EG = 0.57721566490153286061; C = 2 + EG - math.log(4 * math.pi)
 # (1) J = (zeta'/zeta)'(0) + (1+gamma) log 2pi - sum_{n>=1} (zeta'/zeta)(2n+1)/(2n(2n+1))

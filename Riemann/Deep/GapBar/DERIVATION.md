@@ -1,6 +1,6 @@
 # DERIVATION: complex amplifiers, the midpoint twist, and the corrected ceiling of Bui–Milinovich's criterion
 
-Sources: BM = Bui–Milinovich, arXiv 1410.3635v3 TeX (`.scratch/gapbar/bm/main.tex`, "l." = line); GapCeil =
+Sources: BM = Bui–Milinovich, arXiv 1410.3635v3 TeX (`[local file]`, "l." = line); GapCeil =
 `Riemann/Deep/GapCeil/` (DERIVATION.md §1-7: X, X_i, τ, c = κπ, φ = I^{2r}f, Γ arrays, certificates). Notation as there.
 
 ## 0. Mollifier shifts with real P are admissible as printed
@@ -88,9 +88,9 @@ By §0 this is BM's own kernel for the midpoint mollifier with real P.
 ## 6. Record certificates (`certmid.py`: midpoint, real P; `certc.py`: complex P)
 - `certmid.py` is GapCeil's certr.py with the twisted Γ arrays of gtw.py; real P, no orientation question.
   Results (r = 2, ϑ = 2499/10000; IMCHECK true):
-  - degree 80, v = 1.367258, κ = 831/250: **h1 = 1.00056020750 ± 4.5·10⁻¹⁵**, so **Λ > 3.324** (59 s, 216 MB,
+  - degree 80, v = 1.367258, κ = 831/250: **h1 = 1.00056020750 ± 4.5·10⁻¹⁵**, so **Λ > 3.324** (59 s, ,
     `logs/certmid_r2_d80_k3.324.txt`; float 1.00056049);
-  - degree 64, v = 1.366889, κ = 3323/1000: h1 = 1.00071833023 ± 1.1·10⁻¹² (59 s, 196 MB).
+  - degree 64, v = 1.366889, κ = 3323/1000: h1 = 1.00071833023 ± 1.1·10⁻¹² (59 s, ).
   Midpoint real-P κ_max by degree (r = 2): 3.318217 (32), 3.322267 (48), 3.323885 (64), 3.324691 (80).
 - certr.py with the Hermitian form: Q_L = Σ ReH_ij S_ij − ImH_ij T_ij, S_ij = y_i·W·y_j + z_i·W·z_j,
   T_ij = y_i·W·z_j − z_i·W·y_j (y = I^i Re φ, z = I^i Im φ), (ReH, ImH) the Hermitian part of the Arb Γ arrays.
@@ -100,8 +100,8 @@ By §0 this is BM's own kernel for the midpoint mollifier with real P.
 
 | r | deg P | ϑ | κ | v | h1 (Arb) | time, peak |
 |---|---|---|---|---|---|---|
-| 2 | 32 | 2499/10000 | 663/200 = 3.315 | 1.364289 | 1.00261659841 ± 3.7·10⁻¹² | 24 s, 172 MB |
-| 2 | 64 | 2499/10000 | 1661/500 = 3.322 | 1.366893 | 1.00153083832 ± 4.8·10⁻¹² | 31 s, 168 MB |
+| 2 | 32 | 2499/10000 | 663/200 = 3.315 | 1.364289 | 1.00261659841 ± 3.7·10⁻¹² | 24 s,  |
+| 2 | 64 | 2499/10000 | 1661/500 = 3.322 | 1.366893 | 1.00153083832 ± 4.8·10⁻¹² | 31 s,  |
 
 - Exact coefficients (A_n + iB_n of P in the shifted Legendre basis) are printed in `logs/certc_r2_d*_k*.txt`
   and stored in `logs/copt_r2_d*_k*.json`.
@@ -125,8 +125,8 @@ By §0 this is BM's own kernel for the midpoint mollifier with real P.
   - r = 2: κ ∈ {3.335, 3.34, 3.35, 3.36, 3.38, 3.42, 3.45, 3.5, 4, 5};
   - r = 3: κ ∈ {3.335, 3.35, 3.5, 4, 5}.
 - N = 72, D = 50-56 (r = 1, and r = 2 for κ ≤ 3.5); N = 48 or 40, D = 76 (r = 2, κ = 4, 5); N = 48 or 40,
-  D = 66-84 (r = 3). Max C/δ_D was 0.15 (r = 1), 0.40 (r = 2) and 0.74 (r = 3). Peaks were 114-245 MiB.
-- r = 4 and 5 at κ = 3.335 failed (N = 40, C/δ_D up to 1.28 and 1.77). The r = 5 run peaked at 316 MB, above the cap.
+  D = 66-84 (r = 3). Max C/δ_D was 0.15 (r = 1), 0.40 (r = 2) and 0.74 (r = 3). Peaks were 114-.
+- r = 4 and 5 at κ = 3.335 failed (N = 40, C/δ_D up to 1.28 and 1.77). The r = 5 run peaked at [measurement omitted], above the cap.
 
 ## 8. Float landscape (`cland.py`, `ceil45.py`)
 - Closure ceilings, complex = midpoint (real, GapCeil):

@@ -135,7 +135,7 @@ Line numbers refer to 2302.13444v1 `main.tex`. A block is (a, b] with a < b inte
 ```
 uv run --no-project --with python-flint --with numpy python3 Riemann/Deep/SubWeyl/certify.py 54.6
 ```
-- Expected last line: `ALL PARTS OK: |zeta(1/2+it)| <= 54.6 t^(27/164) for t >= 3`. It runs in 241 s, single thread, max RSS 61 MB (log `run_final.log`).
+- Expected last line: `ALL PARTS OK: |zeta(1/2+it)| <= 54.6 t^(27/164) for t >= 3`. It runs in 241 s, single thread, max RSS  (log `run_final.log`).
 - Part H: [3, e^{75}] by HPY, 53.983.
 - Part C: [e^{75}, e^{2000}] by 325 interval evaluations. Starting widths are 25 below L = 300, then 8, 2 on [500, 950], 8, and 50 above 1300; a failing interval is halved. The maximum is 54.59967, on log t ∈ [648, 650].
 - Part T: t ≥ e^{2000}, 52.358.
@@ -151,7 +151,7 @@ uv run --no-project --with python-flint --with numpy python3 Riemann/Deep/SubWey
 - Cross-checks:
   - `crosscheck_terms.py`: each certificate term times a·t^{27/82} equals the matching Lemma 3.4 term (squared constant over α²). The largest log ratio over 200 random cases is 4.5·10^{-13}.
   - `sanity_paper.py` reproduces the paper's table and the μ₂ correction.
-  - The same code also certifies 54.55 (`certify.py 54.55`, log `run_5455.log`). That run used 475 evaluations, with intervals near the peak halved down to width 0.5; its maximum was 54.54986 on log t ∈ [638, 639]; it took 376 s and 49 MB. We claim 54.6, which passes with the default widths.
+  - The same code also certifies 54.55 (`certify.py 54.55`, log `run_5455.log`). That run used 475 evaluations, with intervals near the peak halved down to width 0.5; its maximum was 54.54986 on log t ∈ [638, 639]; it took 376 s and . We claim 54.6, which passes with the default widths.
 
 ## Where 54.6 binds
 - At log t ∈ [648, 650], t ≈ 10^{282}. Lemma 3.4 blocks give 51.47, 4th-derivative blocks 3.13, the rest below 10^{-10}.
@@ -159,7 +159,7 @@ uv run --no-project --with python-flint --with numpy python3 Riemann/Deep/SubWey
 - Further gains need sharper lemmas. The ABA³B blocks (Weyl differencing, B-process and Yang's 5th-derivative constants A₅, B₅) carry 94 % of the bound. The 2-dimensional processes of Patel–Yang §4 are another route. The improved B-process of 2609.00537 only touches E-terms, which are negligible here.
 
 ## Novelty pass (2026-11-06)
-- `python3 .scratch/lst.py 'zeta.*(explicit|estimate)|explicit.*zeta|sub-?Weyl|subconvex|exponent pair' math.NT math.CA --zenodo '"sub-Weyl"'`: 0 title hits in 2026-10/11. Zenodo returns 3 hits: Ramanujan's inequality, S(T) bounds, a short-window certificate. None improves 66.7.
+- `python3 [local file] 'zeta.*(explicit|estimate)|explicit.*zeta|sub-?Weyl|subconvex|exponent pair' math.NT math.CA --zenodo '"sub-Weyl"'`: 0 title hits in 2026-10/11. Zenodo returns 3 hits: Ramanujan's inequality, S(T) bounds, a short-window certificate. None improves 66.7.
 - arXiv API:
   - `all:"sub-Weyl"` and `abs:"27/164"`: only 2302.13444 is explicit (others are GL(2) or Dirichlet asymptotics). 2302.13444 is still v1.
   - `ti:explicit AND ti:zeta`: the newest relevant paper is 2609.00537 (Dhiman–Kadiri–Quesada-Herrera). It improves the explicit B-process and says it "could refine" Patel–Yang, but gives no new constant.
@@ -174,7 +174,7 @@ uv run --no-project --with python-flint --with numpy python3 Riemann/Deep/SubWey
 - The reviewer checked the argument, not the code line by line. `crosscheck_terms.py` checks the term bookkeeping against Lemma 3.4.
 
 ## Review
-The reviewer subagent ran three rounds, with the evidence pasted inline (`review.log`).
+The reviewer review ran three rounds, with the evidence pasted inline (`review.log`).
 - Round 1: item 1 (the μ₂ error) CORRECT; item 2 (no split, per-block parameters) CORRECT, subject to the hypothesis audit; the derivative-domain repair, the uniformity in t and the tail monotonicity were GAPs.
 - Round 2: the audit (P1) and the enlarged derivative domain (P2) CORRECT. Two GAPs remained: Q must be handled through its lower envelope, and K(t) through its log-affine envelope. Both were already how the code works; the specification was made explicit.
 - Round 3: P3′ and P4′ CORRECT. Overall: **COMPLETE for the conditional 54.6 bound** (max{53.983, 54.59967, 52.358} < 54.6), conditional on the cited lemmas and a correct arb implementation. Two wording fixes were applied: the Q-jump description, and the 54.55 claim now rests on its own run log.
@@ -190,6 +190,6 @@ RH relevance: N9 (explicit subconvexity on the critical line; quantitative recor
 - `feasibility_proto.py`: float point estimates, combined vs split square root (feasibility numbers above).
 - `sanity_paper.py`, `sanity_paper.log`: re-derivation of Patel–Yang's table and of the μ₂ correction.
 
-## Suggested lines (orchestrator)
+## Suggested lines
 - DISCOVERIES: |ζ(1/2+it)| ≤ 54.6 t^{27/164} for all t ≥ 3 (before 66.7, Patel–Yang); block-wise unsplit ABA³B bound, ball-arithmetic certificate.
 - REFUTATIONS: Patel–Yang 2302.13444 Lemma 3.5 drops a factor (2πh)^{17/328} ≈ 1.10 in μ₂, so their parameters give 68.54, not 66.7, on [e^{380}, e^{790}]. Theorem 1.1 is restored by our 54.6.

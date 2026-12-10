@@ -1,4 +1,4 @@
-# explore55: exact (sympy, rational) check of the recipe algebra and of the 2D ceiling 2tQ/(1+2tQ), 7/8 at theta = 1/2.
+# analysis: exact (sympy, rational) check of the recipe algebra and of the 2D ceiling 2tQ/(1+2tQ), 7/8 at theta = 1/2.
 import sympy as sp
 a, b, x, l, lam, t, z1, z2 = sp.symbols('alpha beta x ell lam theta z1 z2')
 g = lambda s: sp.exp(-s*l)*(1 - s*lam)**2

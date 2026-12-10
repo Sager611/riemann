@@ -20,4 +20,4 @@ l 23 tests 277
 l 29 tests 296
   ok l|f: l=29 f=(29,) orders=[28] n=9 PhiM|P mod l=True v_l(Res)=384 phi(M)=384
 tests 352 violations 0
-memcap: peak 23 MB rc=0
+

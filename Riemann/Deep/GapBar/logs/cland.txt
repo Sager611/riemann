@@ -17,41 +17,41 @@ r=2 kappa=5.000: complex 0.4019926 (v=1.3564) | real 0.3956651 (v=1.3414) [119s]
 r=2 kappa=6.000: complex 0.2610179 (v=1.3523) | real 0.2571297 (v=1.3366) [124s]
 r=2 kappa=8.000: complex 0.1390584 (v=1.3380) | real 0.1376884 (v=1.3245) [129s]
 Traceback (most recent call last):
-  File "/Users/adriansager/playground/riemann/.scratch/gapbar/cland.py", line 25, in <module>
+  File "[local path]", line 25, in <module>
     k = brentq(f, 2.8, 3.4, xtol=2e-6)
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/adriansager/.cache/uv/archive-v0/Ec53Tuu8uJSqLn-wm8pje/lib/python3.12/site-packages/scipy/optimize/_zeros_py.py", line 858, in brentq
+  File "[local path]", line 858, in brentq
     r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/adriansager/.cache/uv/archive-v0/Ec53Tuu8uJSqLn-wm8pje/lib/python3.12/site-packages/scipy/optimize/_zeros_py.py", line 107, in f_raise
+  File "[local path]", line 107, in f_raise
     fx = f(x, *args)
          ^^^^^^^^^^^
-  File "/Users/adriansager/playground/riemann/.scratch/gapbar/cland.py", line 24, in <lambda>
+  File "[local path]", line 24, in <lambda>
     f = lambda k: best(*mats(k * np.pi, 0.25, r, N, 36, True)[:3])[0] / k ** 2 - 1
                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/adriansager/playground/riemann/.scratch/gapbar/ctest.py", line 64, in best
+  File "[local path]", line 64, in best
     rr = minimize_scalar(lambda v: -top(M0, MS, MSS, v), bounds=(0.6, 2.2), method='bounded', options={'xatol': 1e-9})
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/adriansager/.cache/uv/archive-v0/Ec53Tuu8uJSqLn-wm8pje/lib/python3.12/site-packages/scipy/optimize/_minimize.py", line 1027, in minimize_scalar
+  File "[local path]", line 1027, in minimize_scalar
     res = _minimize_scalar_bounded(fun, bounds, args, **options)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/adriansager/.cache/uv/archive-v0/Ec53Tuu8uJSqLn-wm8pje/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 2336, in _minimize_scalar_bounded
+  File "[local path]", line 2336, in _minimize_scalar_bounded
     fx = func(x, *args)
          ^^^^^^^^^^^^^^
-  File "/Users/adriansager/playground/riemann/.scratch/gapbar/ctest.py", line 64, in <lambda>
+  File "[local path]", line 64, in <lambda>
     rr = minimize_scalar(lambda v: -top(M0, MS, MSS, v), bounds=(0.6, 2.2), method='bounded', options={'xatol': 1e-9})
                                     ^^^^^^^^^^^^^^^^^^^
-  File "/Users/adriansager/playground/riemann/.scratch/gapbar/ctest.py", line 58, in top
+  File "[local path]", line 58, in top
     L = np.linalg.cholesky(M1)
         ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/adriansager/.cache/uv/archive-v0/Ec53Tuu8uJSqLn-wm8pje/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 887, in cholesky
+  File "[local path]", line 887, in cholesky
     r = gufunc(a, signature=signature)
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/adriansager/.cache/uv/archive-v0/Ec53Tuu8uJSqLn-wm8pje/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 147, in _raise_linalgerror_nonposdef
+  File "[local path]", line 147, in _raise_linalgerror_nonposdef
     raise LinAlgError("Matrix is not positive definite")
 numpy.linalg.LinAlgError: Matrix is not positive definite
       134.41 real        78.17 user         3.36 sys
-           121225216  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -67,4 +67,4 @@ numpy.linalg.LinAlgError: Matrix is not positive definite
               265613  involuntary context switches
            522353097  instructions retired
            279138896  cycles elapsed
-            25707000  peak memory footprint
+

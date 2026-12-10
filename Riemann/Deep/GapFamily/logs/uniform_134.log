@@ -22,4 +22,4 @@ J=4 Lam=1.746875 SDP 0.00698 rounds 10 minvalid 0 -> no
 J=4 Lam=1.739063 SDP -0.001398 rounds 10 minvalid 0 -> OK
 J=4 Lam=1.742969 SDP 0.002794 rounds 9 minvalid 0 -> no
 J=4: crossing in [1.739063, 1.742969]
-memcap: peak 138 MB rc=0
+

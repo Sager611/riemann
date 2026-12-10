@@ -1,4 +1,4 @@
-explore13 numeric results (Riemann/Deep/ExploreHankel), 6 Nov 2026. Single-threaded runs under perl alarm.
+analysis numeric results (Riemann/Deep/ExploreHankel), 6 Nov 2026. Single-threaded runs under perl alarm.
 
 == nbgram.py: Baez-Duarte d_N (unconstrained, L^2(0,inf)) ==
 Gram checks (Vasyunin / digamma vs direct piecewise integration, 60 periods + moment tail):

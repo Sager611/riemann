@@ -1,4 +1,4 @@
-# explore20: xi-like kernel with the first two zeros merged into an off-line quadruple gamma_m +- i delta (numpy, float64)
+# analysis: xi-like kernel with the first two zeros merged into an off-line quadruple gamma_m +- i delta (numpy, float64)
 # Xi_off(z) = Xi(z) N(z^2) / ((z^2 - g1^2)(z^2 - g2^2)),  N(T) = (T - gm^2 + d^2)^2 + 4 gm^2 d^2
 #          = Xi + A Xi/(z^2-g1^2) + B Xi/(z^2-g2^2),  A = N(g1^2)/(g1^2-g2^2), B = N(g2^2)/(g2^2-g1^2)
 # kernel (Xi = 2 int_R Phi e^{izu}):  Phi_off = Phi + A psi1 + B psi2,

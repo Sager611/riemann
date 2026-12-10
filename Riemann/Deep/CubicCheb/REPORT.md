@@ -27,7 +27,7 @@ Date 2026-10-21. Details and proofs: [NOTE.md](./NOTE.md). Paper proofs, not ref
 - Short intervals for almost all cubic fields: not found stated anywhere, but routine from the LOTZ strip. At most a COROLLARIES entry.
 
 ## Checks
-- Dictionary (`.scratch/cubiccheb/dict.gp`): 14 fundamental D (3-rank 1 and 2, both signs), 26 cubic fields, primes 3 ≤ p ≤ 3000, p ∤ D·disc:
+- Dictionary (`[local file]`): 14 fundamental D (3-rank 1 and 2, both signs), 26 cubic fields, primes 3 ≤ p ≤ 3000, p ∤ D·disc:
   splitting type in K equals the prediction from (D/p) and ψ(𝔭); 11,135 tests, 0 mismatches; nfdisc(K) = D always.
 - Least primes (`least.gp`): 2716 D with 3 | h(D), |D| ≤ 20000, 5564 fields; worst log P/log|D|: identity 1.30 (D = −23; median
   0.31), 3-cycles 0.39, transpositions 0.52. Consistent with polylog least primes.

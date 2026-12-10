@@ -3,7 +3,7 @@ Arch(f) (Levy-Khintchine, x-space) = -0.41818252601953043   Arch/||f||^2 = -1.22
 <k,ln|y|k> = 0.0  <k^,ln|eta|k^> = -0.8363644194501542  (1/2)<k,Hk> = -0.4181822097250771
 Beckner: <k,Hk>/||k||^2 = -1.2263683357464907  >= D = -5.3721834192256654
         3.73 real         2.70 user         0.27 sys
-           155238400  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -19,4 +19,4 @@ Beckner: <k,Hk>/||k||^2 = -1.2263683357464907  >= D = -5.3721834192256654
                12897  involuntary context switches
            464758407  instructions retired
            243085203  cycles elapsed
-            22413816  peak memory footprint
+

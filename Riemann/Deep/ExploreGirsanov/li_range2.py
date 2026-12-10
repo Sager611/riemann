@@ -1,4 +1,4 @@
-# li_range2.py (explore56): universal Li range of the change-of-measure method given zeta's first two Esscher cumulants.
+# li_range2.py (analysis): universal Li range of the change-of-measure method given zeta's first two Esscher cumulants.
 # Class: positive symmetric laws <-> probability nu on [0,inf) (atoms v_i, weights w_i): Q-moments (Q = size-biased law of V=log Y)
 #   m_k = sum w_i v_i^k            (k even)
 #   m_k = sum w_i v_i^k tanh(v_i/2) (k odd)

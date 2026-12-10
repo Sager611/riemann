@@ -1,4 +1,5 @@
 # Degradation test: best sampled fan of B(0,sqrt rho) ∩ ⋂ B(P_i,1) (i<=3) ∩ ⋂ B(Q_k, 1 + r) ∩ {x4 <= 1/2} for growing r.
+import os as _paths_os
 import numpy as np, sys, json, time, ctypes
 sys.path.insert(0, 'Borsuk/code')
 from p5_T import H_params
@@ -16,7 +17,7 @@ def sample(balls, N):   # balls: list of (c, R); body = B(0, sqrt rho) ∩ balls
     for c, R in balls: ok &= ((X - c) ** 2).sum(1) <= R * R
     ok &= X[:, 3] <= 0.5
     return np.concatenate([B, X[ok][:N // 5]]).astype(np.float32)
-lib_c = ctypes.CDLL('Borsuk/.scratch/libwt.dylib'); lib_c.worst.restype = ctypes.c_long
+lib_c = ctypes.CDLL((_paths_os.environ.get('RIEMANN_PATH_D7B91EE370', 'input-d7b91ee370.dylib'))); lib_c.worst.restype = ctypes.c_long
 P_ = lambda a: a.ctypes.data_as(ctypes.c_void_p)
 def bestfan(S, starts=3, lo=0.85):
     n = len(S); I, J, DD = [], [], []

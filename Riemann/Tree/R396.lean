@@ -8,7 +8,7 @@
   (l. 927-933); Theorem 1 states 66.7 t^{27/164} for t >= 3 (l. 60-64), as recorded in REFUTATIONS: HOLDS.
 * 2602.05614: Lemmas 2.5, 2.7 and 2.9 allow per-block K, r, c and a per-interval L (TeX l. 400-417, 455-470, 570-589), as our
   0.568 uses (Explicit611 REPORT l. 22-25, 46-50); Theorem 1's 0.611 and 0.566 at l. 155-161: HOLDS.
-* Computation (orchestrator; the scout timed out): mpmath scan of |zeta(1/2+it)| for 3 <= t <= 600, step 0.05: max of
+* Computation: mpmath scan of |zeta(1/2+it)| for 3 <= t <= 600, step 0.05: max of
   |zeta|/(t^{1/6} log t) is 0.5074 at t = 45.60 (bound 0.568), max of |zeta|/t^{27/164} is 2.985 at t = 480.40 (bound 54.6): HOLDS.
 * Harvest (candidates, not started): optimise de Faveri-Pandey's savings delta_k and range nu for the sixth and twelfth moments
   (2610.01035, TeX l. 74; a finite parameter search over their proof); rerun the exponent-database polytope closure of Tao-Trudgian-

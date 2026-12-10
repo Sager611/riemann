@@ -1,6 +1,7 @@
 # P15 configuration tree (sampled simulation) for one u: feasible (P4,P5) configs (d0 = 4, ABPR chain) by rejection +
 # random walk; node = subset of configs; body = H(u) ∩ B(c4, 1 + r4) ∩ B(c5, 1 + r5) (enclosing balls of the node's P4, P5);
 # leaf if the best sampled fan < 1 - margin; else split along the principal axis of the node's configs.
+import os as _paths_os
 import numpy as np, sys, json, time, ctypes
 sys.path.insert(0, 'Borsuk/code')
 from p5_T import H_params
@@ -56,7 +57,7 @@ def sample(balls, N):
     for c, Rb in balls: o &= ((X - c) ** 2).sum(1) <= Rb * Rb
     o &= X[:, 3] <= 0.5
     return np.concatenate([B, X[o][:N // 5]]).astype(np.float32)
-lib_c = ctypes.CDLL('Borsuk/.scratch/libwt.dylib'); lib_c.worst.restype = ctypes.c_long
+lib_c = ctypes.CDLL((_paths_os.environ.get('RIEMANN_PATH_D7B91EE370', 'input-d7b91ee370.dylib'))); lib_c.worst.restype = ctypes.c_long
 P_ = lambda a: a.ctypes.data_as(ctypes.c_void_p)
 fanlib = []
 def bestfan(S, lo=0.85):

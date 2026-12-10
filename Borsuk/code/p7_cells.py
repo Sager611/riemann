@@ -4,6 +4,7 @@ outer body Omega = B(0, sqrt rho) cap_j B(p_j, 1), contact cones C_i = {x : <x, 
 max_i diam(Omega cap C_i) by multistart SLSQP (a lower bound for the true maximum).  If > 1 for some admissible configuration,
 the 7-point set {p_1..p_5, x, y} is a diameter-1 set (circumball B(0, sqrt rho)) on which contact cones fail.
 Usage: p7_cells.py RHO NCONF NSTART SEED [PERTURB]"""
+import os as _paths_os
 import sys, json, numpy as np
 from scipy.optimize import minimize
 rho, NC, NS, seed = float(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
@@ -46,5 +47,5 @@ for c in range(NC):
     print(json.dumps(rec), flush=True)
     if m > worst[0]:
         k = int(np.argmax([d for d, _ in ds])); worst = (m, {'P': P.tolist(), 'i': k, 'xy': ds[k][1].tolist()})
-json.dump(worst[1], open('Borsuk/.scratch/p7_worst_%s_%d.json' % (rho, seed), 'w'))
+json.dump(worst[1], open((_paths_os.environ.get('RIEMANN_PATH_263DD5945D', 'input-263dd5945d-%s-%d')) % (rho, seed), 'w'))
 print(json.dumps({'rho': rho, 'worst_maxcell': round(float(worst[0]), 5)}))

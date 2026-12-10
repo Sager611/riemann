@@ -3,7 +3,7 @@
 
 * Ramanujan audit (Padhi, Zenodo 23440770): reviewer NOT YET CONFIRMED: the ordered-vs-unordered counting objection is valid in
   principle, but our NOTE omits the full original summation; the repair inequality |X^w − Y^w| ≤ (1 + (Y/X)^{2ν})X^{Re w} is
-  correct; one audit script has a bug (scanmod.py). Passed to Orca ramrepair.
+  correct; one audit script has a bug (scanmod.py). Passed to analysis ramrepair.
 * Bellotti, arXiv 2405.12545 (explicit zero density for ζ), read independently: (a) REAL FLAW at l. 855–872: the rectangles
   (l. 648–658) are one-sided, so the far off-diagonal sum needs a factor 2 (c₄ → 2c₄); (b) REAL FLAW at l. 933:
   |G(½ + it)| ≤ Σ θ_j θ_k [j,k]^{−1/2} drops signs. Both feed c₅, C₁, C₂, J and the table constants (l. 1060–1115), which are

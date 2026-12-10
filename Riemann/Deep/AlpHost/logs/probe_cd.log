@@ -33,4 +33,4 @@
   y=1e+05: G(y)=3.671  G/y=3.67e-05  G/sqrt(y)=0.012
   y=1e+06: G(y)=11.040  G/y=1.10e-05  G/sqrt(y)=0.011
   y=1e+07: G(y)=27.864  G/y=2.79e-06  G/sqrt(y)=0.009
-memcap: peak 0 MB rc=0
+

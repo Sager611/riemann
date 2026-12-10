@@ -58,4 +58,4 @@ Proof of sufficiency: compactness of the product of finite lists gives a colouri
 
 If the lemma holds, Theorem B handles the pole cases, so every compatible compact set containing the normalized \(V\) splits. These sets form a compact Hausdorff family inside \(W\), and optimal margin is 2-Lipschitz (`../jung8/R8.md`, Lemma T); its positive minimum gives the requested uniform margin. Adjoin \(V\) and take closures for bounded inputs lacking the anchors. An exact unit-graph colouring on finite sets alone would not justify this conclusion.
 
-**Replay:** for each of `witness.py`, `prism_block.py`, run `bash .scratch/memcap.sh 290 20 uv run --no-project --with numpy python -O Borsuk/agents/q9res/<file>` with the common environment. Both are exact and reject their `--mutate` regressions.
+**Replay:** for each of `witness.py`, `prism_block.py`, run `python -O Borsuk/agents/q9res/<file>` with the checker dependencies installed. Both are exact and reject their `--mutate` regressions.

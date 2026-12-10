@@ -1,11 +1,12 @@
 # Greedy maximal spherical sets T (angular diameter <= 120 deg) on the sphere of radius 1/sqrt3 containing the unit
 # triangle; fail fraction of random apex-0 regular simplex fans on T (pairs at distance >= 1 - tol in one cone).
+import os as _paths_os
 import numpy as np, json, sys, ctypes
 sys.path.insert(0, 'Borsuk/code')
 from p6_survey import d2
 from p6_cones import SIMP
 rng = np.random.default_rng(int(sys.argv[1])); R = 1 / np.sqrt(3); tol = 0.003
-lib_c = ctypes.CDLL('Borsuk/.scratch/libwt.dylib'); lib_c.worst.restype = ctypes.c_long
+lib_c = ctypes.CDLL((_paths_os.environ.get('RIEMANN_PATH_D7B91EE370', 'input-d7b91ee370.dylib'))); lib_c.worst.restype = ctypes.c_long
 P_ = lambda a: a.ctypes.data_as(ctypes.c_void_p)
 def rand_rot4():
     Q, Rr = np.linalg.qr(rng.normal(size=(4, 4))); Q = Q @ np.diag(np.sign(np.diag(Rr)))

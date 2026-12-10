@@ -1,4 +1,4 @@
-# lowcert_dbg_patch.py: run in .scratch/intchebaudit with copy/lowcert.c present; writes bin/lowcert_dbg.c (prints leaves with lb < V + 3e-9).
+# lowcert_dbg_patch.py: run in [local file] with copy/lowcert.c present; writes bin/lowcert_dbg.c (prints leaves with lb < V + 3e-9).
 src = open('copy/lowcert.c').read()
 old = '    if (b >= Vt) { if (b < minleaf) minleaf = b; return; }'
 assert src.count(old) == 1

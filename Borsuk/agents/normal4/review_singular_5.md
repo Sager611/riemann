@@ -1,4 +1,4 @@
-# Review 5: Lemma NB (fresh reviewer subagent, 2026-12-02 ~15:22 UTC; report returned inline, saved by normal4)
+# Review 5: Lemma NB
 
 Bijection N(K) → ∂(K + B̄) — NO GAPS. Lipschitz constants √2, √5 — NO GAPS. Surface-area monotonicity — NO GAPS. Eilenberg's inequality
 (projection 1-Lipschitz, fibre ≅ N(y), k + m = n − 1, Chebyshev on the outer integral) — NO GAPS. Arc constant: ω₁ω₂/ω₃ = 3/2, numerator

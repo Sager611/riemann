@@ -1,4 +1,4 @@
-# explore18 derivations: topological phases of matter -> RH tree
+# analysis derivations: topological phases of matter -> RH tree
 
 Notation. F entire (or meromorphic in a strip) with F(s) = F(1-s) and F(conj s) = conj F(s); then A(t) := F(1/2+it) is real.
 Zeros come in quadruples {rho, conj rho, 1-rho, 1-conj rho}; on-line zeros = real zeros of A. Test functions: xi, mv
@@ -64,7 +64,7 @@ Davenport-Heilbronn Lambda_f(s) = (5/pi)^{(s+1)/2} Gamma((s+1)/2) f(s).
   Re s > 1/2 with positive density (nonzero mean motion of arg B; Bohr-Jessen), each removing two units of winding.
 - For zeta itself (X = infinity) the product diverges in the strip; 'B zero-free on Re s > 1/2 with bounded arg on the
   line' is RH plus S(t) = O(1), which is false (S(t) is unbounded). Circular, and the limit is exactly where it fails.
-- Fredholm view (explore13 T3): Toeplitz operators with symbol zeta(sigma + it), 1/2 < sigma <= 1, are not Fredholm
+- Fredholm view (analysis T3): Toeplitz operators with symbol zeta(sigma + it), 1/2 < sigma <= 1, are not Fredholm
   (zeta is unbounded above and below on such lines); the regularised Witten index (2501.15436) of non-Fredholm Toeplitz
   operators counts boundary zeros with weight 1/2, i.e. the argument principle with half residues.
 

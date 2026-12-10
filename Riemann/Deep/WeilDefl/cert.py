@@ -54,7 +54,7 @@ class SymDH(cz.SymZeta):
 FORM = os.environ.get('WD_FORM', 'zeta')
 if FORM == 'dh': cz.SymZeta = SymDH      # cz.rscan and the 96-bit re-check build their symbol through cz.SymZeta
 
-def rss_mb(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20   # macOS: bytes
+def rss_mb(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20   # : bytes
 
 class MatGen:
     """Matrix-free access to X, Y, S (lean mode, WD_LEAN=1): entries from the closed forms on demand, products in row blocks of bs rows,

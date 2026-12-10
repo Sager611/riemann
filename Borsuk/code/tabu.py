@@ -1,4 +1,4 @@
-# Build first: clang -O2 -o Borsuk/.scratch/tabucol Borsuk/code/tabucol.c; clang -O2 -o Borsuk/.scratch/tabucol2 Borsuk/code/tabucol2.c
+# Build first: clang -O2 -o [local file] Borsuk/code/tabucol.c; clang -O2 -o [local file] Borsuk/code/tabucol2.c
 import numpy as np, subprocess, os
 BIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.scratch', 'tabucol')
 def colour_tabu(n, U, V, k=5, iters=300000, seed=0, init=None, frozen=None):

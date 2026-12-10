@@ -1,4 +1,4 @@
-# run7.py (explore17): deflation test at c = 20 (N = 60) with a high-precision orthonormalised Phi-ladder basis.
+# run7.py (analysis): deflation test at c = 20 (N = 60) with a high-precision orthonormalised Phi-ladder basis.
 import sys, os, time, math, numpy as np, mpmath as mp
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', '..', 'WeilSimple'))

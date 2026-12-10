@@ -1,6 +1,6 @@
 THEOREM: unconditionally D(λ) > 0 for every λ > 7/11 = 0.6364 (was 2/3): Durkan–Pearce-Crump's two-line method runs at every mollifier length θ < κ/2 = 4/7, because the fourth moment can be replaced by a pointwise bound of R_T through the zeros (Lemma Z) plus Conrey's density slope κ = 8/7.
 
-# REPORT — dpcbeyond (Orca, N8): beyond 2/3 in the unconditional two-line method
+# REPORT — dpcbeyond: beyond 2/3 in the unconditional two-line method
 
 ## Short answer
 - Yes for θ ∈ (½, 4/7): an unconditional substitute for the fourth moment exists, and it is not a mean value theorem. **Lemma Z** (PROOF.md): for t ∈ [T/2, 3T], 0 ≤ y ≤ ½,
@@ -23,7 +23,7 @@ THEOREM: unconditionally D(λ) > 0 for every λ > 7/11 = 0.6364 (was 2/3): Durka
 - Mean value routes for θ > ½ (what the brief proposed first) are blocked independently: R_T² has length T^{2θ} > T, and ∫|R_T²|² ≪ T is equivalent to a Selberg-type variance of almost-primes in intervals (x, x + x/T], x ≤ T^{2θ}, with square-root cancellation — out of reach unconditionally; Huxley's large values cover only V ≥ T^{θ/4}, MV's fourth moment only V ≥ T^{θ−½}; the range 1 ≪ V ≤ T^{θ−½} is exactly where Lemma Z (zeros) is needed.
 
 
-## Numerics (logs/, all under memcap 290 MB, single thread; peaks 0–146 MB)
+## Numerics (logs/, all under resource wrapper , single thread; peaks 0–)
 - N1 n1_mechanism.py: planted zero, depth a/L, j copies at t = γ (θ = 0.55, η = 0.1): I_j/e^{θa} decays polynomially (a = 40: I_2 = 2.5·10⁶, I_1² = 3.5·10¹², e^{θa} = 3.6·10⁹). The cutoff keeps X^{max d}.
 - N2 n2_tails.py: DPC's R_T at T = 10⁴, 10⁶, θ = 0.45, 0.55, 0.65, 2·10⁵ random t: E|R|²/Σ|c|² = 1.000, E|R|⁴/(E|R|²)² = 1.4–1.8, max |R|²/Σ|c|² ≤ 10.8, L²-tail mass above 8Σ|c|² ≤ 0.0008. No concentration at θ > ½ (at these heights all zeros are on the line, the on-line regime of Lemma Z).
 - N3 n3_identity.py: the j = 1, 2 multivariate explicit formula behind Lemma Z with 482 zeta zeros (mpmath) near t = 1000: |LHS − RHS| ≤ 4.5·10⁻¹² (j = 1), 9.8·10⁻¹³ (j = 2).
@@ -33,7 +33,7 @@ THEOREM: unconditionally D(λ) > 0 for every λ > 7/11 = 0.6364 (was 2/3): Durka
 - Review 2 (logs/review2.txt): Lemma Z GAP (prime-power packets carry ρ_η(h log q/L)/h), repaired as proposed, 'no further obstruction in (i)–(iv)'; adversarial reviewer: NO FLAW FOUND (mechanism sound; no contradiction with known theorems — the direction is density ⇒ moments; asked to confirm that the fourth moment was Theorem U's only θ < ½ input: PROOF.md for Theorem U says so at Step 5a, and a text search finds θ < ½ only in Steps 0, 5a, 6e–6f, 7 and in Step 8's discussion).
 - Review 3 (logs/review3.txt): Step 6e′ including the all-zero discrete moments CORRECT (wording repairs applied); audit of Theorem U's Steps 0, 3, 7 at θ ∈ [½, 4/7): NO OTHER θ<1/2 USE.
 - Review 4 (logs/review4.txt): third pass on the repaired Lemma Z: CORRECT (notation fix applied).
-- Independent referees (orchestrator, 12 Nov 2026): A (Lemma Z) CORRECT, SIGNIFICANT; B (Lemma M, 6e′) GAP repairable, SIGNIFICANT — M4 radius (m+1)/L → (|m|+1)/L, repaired; C (Step 7′, order of choices, assembly) GAP repairable, SIGNIFICANT — range now φ ∈ (max{2/(2+κ), ½}, 1), θ < min{κ/2, 1} (unchanged for κ = 8/7), and the sharpness claim weakened to a heuristic; both repaired in PROOF.md (Status lists them); CLOSED re-reviews B′ and C′: both CLOSED (orchestrator, 12 Nov 2026).
+- Independent referees: A (Lemma Z) CORRECT, SIGNIFICANT; B (Lemma M, 6e′) GAP repairable, SIGNIFICANT — M4 radius (m+1)/L → (|m|+1)/L, repaired; C (Step 7′, order of choices, assembly) GAP repairable, SIGNIFICANT — range now φ ∈ (max{2/(2+κ), ½}, 1), θ < min{κ/2, 1} (unchanged for κ = 8/7), and the sharpness claim weakened to a heuristic; both repaired in PROOF.md (Status lists them); CLOSED re-reviews B′ and C′: both CLOSED.
 - Not done: line-by-line referee of the whole chain at θ ∈ (½, 4/7); Lean (excluded by the brief, mandatory for a discovery).
 
 ## Novelty (logs/novelty_axq.txt)
@@ -44,7 +44,7 @@ THEOREM: unconditionally D(λ) > 0 for every λ > 7/11 = 0.6364 (was 2/3): Durka
 Riemann/Deep/DPCBeyond/: REPORT.md, PROOF.md (Theorem U′: Lemma Z, Lemma M, Steps 6e′, 7′), DERIVATION.md (D1–D6), n1_mechanism.py, n2_tails.py, n3_identity.py, logs/ (n1, n2, n3, review1, review2, novelty_axq).
 
 ## Suggested NOGO line
-- dpcbeyond (Orca, N8 small gaps, 12 Nov 2026): the fourth-moment cap θ < ½ of the unconditional two-line method is removable (Lemma Z: R_T bounded through the zeros, cost X^{max d} not X^{kd}); the new wall is θ < min{κ/2, 1}, λ > max{2/(2+κ), ½} = 7/11 with Conrey: heuristically one isolated off-line zero of depth d costs X^{2d} in its hairpin and X^{qd} in the q-th moment (sufficiency proved, necessity not); past 7/11 needs a uniform density slope κ > 8/7 near σ = ½ or cancellation between hairpins.
+- dpcbeyond: the fourth-moment cap θ < ½ of the unconditional two-line method is removable (Lemma Z: R_T bounded through the zeros, cost X^{max d} not X^{kd}); the new wall is θ < min{κ/2, 1}, λ > max{2/(2+κ), ½} = 7/11 with Conrey: heuristically one isolated off-line zero of depth d costs X^{2d} in its hairpin and X^{qd} in the q-th moment (sufficiency proved, necessity not); past 7/11 needs a uniform density slope κ > 8/7 near σ = ½ or cancellation between hairpins.
 
 RH relevance: N8
 

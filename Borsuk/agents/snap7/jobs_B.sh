@@ -1,6 +1,6 @@
 #!/bin/bash
 # snap7 batch B: restart row-3 runs at a lower start (t0 = 0.78); longer runs at the tops of rows 4..7.
-cd ~/riemann
+cd $(git rev-parse --show-toplevel)
 pkill -f "A_tri_s1 " ; pkill -f "A_tri_s3 " ; pkill -f "A_tri_s4 " ; pkill -f "A_tri_s5 "
 O=Borsuk/agents/snap7/aws
 C=Borsuk/agents/snap7/cegar8.py

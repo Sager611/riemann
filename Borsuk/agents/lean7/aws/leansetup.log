@@ -1,19 +1,19 @@
-+ LK=/home/ec2-user/riemann/Borsuk/agents/lean7/lk
-+ '[' '!' -x /home/ec2-user/.elan/bin/lake ']'
-+ curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
-+ bash /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.35.0-rc2 --no-modify-path
++ LK=Borsuk/agents/lean7/lk
++ '[' '!' -x [local path] ']'
++ curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o [local path]
++ bash [local path] -y --default-toolchain leanprover/lean4:v4.35.0-rc2 --no-modify-path
 info: downloading installer
 info: default toolchain set to 'leanprover/lean4:v4.35.0-rc2'
-+ export PATH=/home/ec2-user/.elan/bin:/home/ec2-user/.local/bin:/home/ec2-user/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
-+ PATH=/home/ec2-user/.elan/bin:/home/ec2-user/.local/bin:/home/ec2-user/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
-+ mkdir -p /home/ec2-user/l7lean/mods
-+ cd /home/ec2-user/l7lean
-+ cp /home/ec2-user/riemann/Borsuk/agents/lean7/lk/lakefile.toml /home/ec2-user/riemann/Borsuk/agents/lean7/lk/lean-toolchain /home/ec2-user/riemann/Borsuk/agents/lean7/lk/lake-manifest.json .
++ export PATH=[local path]:[local path]:[local path]:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
++ PATH=[local path]:[local path]:[local path]:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
++ mkdir -p [local path]
++ cd [local path]
++ cp Borsuk/agents/lean7/lk/lakefile.toml Borsuk/agents/lean7/lk/lean-toolchain Borsuk/agents/lean7/lk/lake-manifest.json .
 + mkdir -p Riemann
 + echo 'import Mathlib.Tactic.Ring'
 + lake exe cache get
 info: downloading https://releases.lean-lang.org/lean4/v4.35.0-rc2/lean-4.35.0-rc2-linux.tar.zst
-info: installing /home/ec2-user/.elan/toolchains/leanprover--lean4---v4.35.0-rc2
+info: installing [local path]
 info: mathlib: materializing new dependency
 info: mathlib: fetching revision '065356127b1dc0016f66b7283ce0ce2c4055aa55' from https://github.com/leanprover-community/mathlib4
 info: mathlib: checking out revision '065356127b1dc0016f66b7283ce0ce2c4055aa55'
@@ -85,12 +85,12 @@ Attempting to download 8915 file(s) from leanprover-community/mathlib4 cache at 
 Decompressed 8915 file(s)
 Already decompressed 8915 file(s)
 + printf 'import Mathlib.Analysis.InnerProductSpace.PiL2\nexample : (2:ℚ) + 2 = 4 := by norm_num\n'
-+ lake env lean /tmp/l7t.lean
++ lake env lean [local path]
 
 real	0m3.144s
 user	0m2.070s
 sys	0m1.105s
-+ du -sh /home/ec2-user/l7lean/.lake
-7.5G	/home/ec2-user/l7lean/.lake
++ du -sh [local path]
+7.5G	[local path]
 + echo SETUP_OK
 SETUP_OK

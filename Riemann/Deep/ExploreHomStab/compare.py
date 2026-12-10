@@ -1,4 +1,4 @@
-# explore9: compare sum* L(1/2,chi_8d)^k (d odd squarefree <= X) with the CFKRS recipe polynomial sum.
+# analysis: compare sum* L(1/2,chi_8d)^k (d odd squarefree <= X) with the CFKRS recipe polynomial sum.
 # Usage: python3 compare.py L1e6.npz Q1.json Q2.json Q3.json
 import sys, json
 import numpy as np, mpmath as mp

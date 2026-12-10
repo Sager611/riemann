@@ -1,4 +1,4 @@
-# Hedge n = 5–7: the quadratic-residue (Paley) counting mechanism (orchestrator review 0820)
+# Hedge n = 5–7: the quadratic-residue (Paley) counting mechanism
 
 ## Mechanism
 P_q = Cay(ℤ_q, QR), q ≡ 1 (mod 4) prime: α(P_q) ≪ ϑ(P_q) = √q. Lemma V+ (vector colouring) admits P_q in ℝ^d iff
@@ -74,11 +74,11 @@ P61/ℝ¹¹ 0.902 (1,611); realised instantly: P29/ℝ⁷, P37/ℝ⁹ (= χ − 
   same verifier with structural assertions for P61): Paley(29) ∉ ℝ⁵, Paley(37) ∉ ℝ⁶, Paley(41) ∉ ℝ⁶, Paley(53) ∉ ℝ⁷,
   Paley(61) ∉ ℝ⁷ (as diameter subgraphs, coincidences allowed). With Theorem P: Paley(17) ∉ ℝ⁴. n = 8 extra: Paley(73)
   (χ = 15) ∉ ℝ⁸ — CERTIFIED by both verifiers (κ = 731187/1698934; 3,651,753 monomials; out/p73_symcert_R8.json.gz).
-- Novelty: scouts af099258 (Paley realisation dimension, SOS non-realisability): nothing found; Musin (arXiv:2511.03668)
+- Novelty: review af099258 (Paley realisation dimension, SOS non-realisability): nothing found; Musin (arXiv:2511.03668)
   treats two-distance embeddings, not minimum diameter-graph dimension.
 - The quadratic-residue counting mechanism survives level 2 only at (29, 6), (37, 7), (41, 7) — the three explicit open targets
   (all χ ≥ d + 2, all non-topological in the tested sense, all numerically far from realisable: best penalties 0.882 for
-  P29/ℝ⁶ (792 + AWS starts), 4.08 for P37/ℝ⁷ (1,643 starts)).
+  P29/ℝ⁶ (792 + remote starts), 4.08 for P37/ℝ⁷ (1,643 starts)).
 - Rank screen (Lemma R, code/iota.py): ι(P29) = 5, ι(P37) = 7, ι(P41) = 6 — the survivors pass it too.
 - Level-2 barrier (exact statement): for these three pairs no degree-4 certificate of this shape exists (the relaxation is
   feasible), so excluding them needs degree ≥ 6 (level 3) or a non-SOS argument.

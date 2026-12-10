@@ -1,4 +1,4 @@
-"""Executable check of the 'table' construction in OpenAI, Deterministic Polynomial Factorization over Prime
+"""Executable check of the 'table' construction in external, Deterministic Polynomial Factorization over Prime
 Fields (4 Oct 2026), section 'Auxiliary primes and primary generators' (01-table.tex), for q = 2 and q = 3,
 plus one F_{p^2} example (p = 2 mod 3: K_3 = F_{p^2}, where no element of F_p is a cubic non-residue).
 Pure Python (no packages).  Run: python3 table.py

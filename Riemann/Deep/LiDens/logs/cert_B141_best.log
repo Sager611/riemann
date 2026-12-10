@@ -10,9 +10,9 @@ chain 1 (Li200k bound, a = a_B): lambda_n > 0 for 89 <= n <= 9564134989416531240
 chain 2 (density bound) from 956413498941653124095410176: lambda_n > 0 for all n <= N = 994397608026097376944979968  (N/T0^2 = 110.475709; 9 steps, 132 evaluations, 136.1 s)
 at N: M_lo(N,N) = [2.9783957e+28 +/- 4.89e+20], Q = [2.9783857e+28 +/- 1.77e+20] (Qall(a*) [5.0545e+25 +/- 3.54e+20], density [2.9733e+28 +/- 3.12e+23], tail [2.67e+17 +/- 2.55e+14])
 total runtime 159.5 s
-memcap: peak 48 MB rc=0
+
       161.94 real       153.92 user        98.16 sys
-            66240512  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -28,4 +28,4 @@ memcap: peak 48 MB rc=0
               304155  involuntary context switches
            227515349  instructions retired
            238137965  cycles elapsed
-             2326864  peak memory footprint
+

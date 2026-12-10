@@ -1,6 +1,6 @@
-NO RECORD: Bi–Hou (HAL hal-05838582, 26 Oct 2026) already lowered exp(1.96·10¹⁹) to exp(3.485·10¹⁸), with Gallego (Zenodo 23700212, 27 Oct) reaching the same bound, by the very parameter re-optimisation proposed here (Gaussian width k 3·10⁻⁹ → 1.5·10⁻¹⁰, 2.3·10⁶ zeros). Every candidate below 3.485·10¹⁸ published by KN or Bi–Hou falls short: the best is |K2| = 0.990 at y = 2.79·10¹⁸. Gallego's best point is the same as Bi–Hou's. A new point needs a lattice search stronger than theirs, plus more than 10⁶ certified zeros with ζ′(ρ) (about 13 core-hours in their setup). That is far beyond 2 h on one core.
+NO RECORD: Bi–Hou (HAL hal-05838582, 26 Oct 2026) already lowered exp(1.96·10¹⁹) to exp(3.485·10¹⁸), with Gallego (Zenodo 23700212, 27 Oct) reaching the same bound, by the very parameter re-optimisation proposed here (Gaussian width k 3·10⁻⁹ → 1.5·10⁻¹⁰, 2.3·10⁶ zeros). Every candidate below 3.485·10¹⁸ published by KN or Bi–Hou falls short: the best is |K2| = 0.990 at y = 2.79·10¹⁸. Gallego's best point is the same as Bi–Hou's. A new point needs a lattice search stronger than theirs, plus more than 10⁶ certified zeros with ζ′(ρ) (about [measurement omitted]-hours in their setup). That is far beyond 2 h on one core.
 
-Node: N10 (explicit Mertens bounds). Agent: mertensx (Orca), 2026-11-05, 21:27–21:50 UTC. No Lean, no commits.
+Node: N10 (explicit Mertens bounds). Agent: mertensx, 2026-11-05, 21:27–21:50 UTC. No Lean, no commits.
 
 ## 1. How exp(1.96·10¹⁹) arises (Kim–Nguyen, arXiv 2502.21021)
 - **Criterion** (Pintz 1987, refined by Saouter–te Riele 2014): let h(y) = 2 Σ_{0<γ<T0} α e^{−kγ²} cos(γy − ψ), where α = 1/|ρζ′(ρ)| and ψ = arg ρζ′(ρ). If |h(y)| > 1 + E, then the first counterexample satisfies x < exp(y + 2√(ky)); KN quote the weaker exp(y + √y).
@@ -31,7 +31,7 @@ Node: N10 (explicit Mertens bounds). Agent: mertensx (Orca), 2026-11-05, 21:27�
    - Scoring candidates at small k needs about 6·10⁵–2·10⁶ zeros with ζ′(ρ). Bi–Hou's zero cache takes ~50 min on 16 workers.
    - Here python-flint takes 0.09 s per zero (`acb.zeta_zero`, height 7.4·10⁴) plus 0.025 s per ζ′(ρ). That is about 3 h for the first 98,625 zeros alone.
 
-## 3. Own verification (`check.py` → `check.log`, 125 s, 322 MB, one core)
+## 3. Own verification (`check.py` → `check.log`, 125 s, , one core)
 - N(74000) = 98625 (Arb `zeta_nzeros`). KN's data matches Arb at 40 indices (1–20 plus 20 spread to 98,625) to 4·10⁻⁵⁶ in γ and 4·10⁻⁵⁵ in α and ψ.
 - h_StR(19571878850562201959.215107) = −1.00745157222 ± 2·10⁻¹², in Arb ball arithmetic on KN's data. This matches KN (−1.007) and Bi–Hou (−1.0074515722).
 - Our polished values reproduce Bi–Hou's k = 3·10⁻⁹ column to 6 digits: 0.995703, 0.986321, 0.982871, 0.981097, 0.980674.
@@ -42,14 +42,14 @@ Node: N10 (explicit Mertens bounds). Agent: mertensx (Orca), 2026-11-05, 21:27�
 - Bi–Hou: `search/results/subrecord_peaks_summary.csv` and `certification/k2_certificate.json` (github.com/bzyzz/mertens_bound, HEAD on 2026-11-05).
 - Tools: python-flint 0.9.0 (FLINT/Arb) and numpy via uv. RH height used: none beyond 74,000 (Arb-certified zero indices).
 
-## 5. Rerun (≈2.5 min including the 91 MB download)
-`OMP_NUM_THREADS=1 uv run --no-project --with python-flint==0.9.0 --with numpy python3 Riemann/Deep/MertensX/check.py /tmp/mertensx-data`, then delete `/tmp/mertensx-data`.
+## 5. Rerun (≈2.5 min including the  download)
+` uv run --no-project --with python-flint==0.9.0 --with numpy python3 Riemann/Deep/MertensX/check.py [local path]`, then delete `[local path]`.
 
 ## 6. Novelty pass (2026-11-05)
 - `lst.py 'Mertens' math.NT --zenodo 'Mertens conjecture'`: 0 arXiv title hits for 2026-10/11. Its Zenodo branch listed unrelated recent records, so the Zenodo API was queried directly.
 - arXiv API (2025–26: `all:"Mertens conjecture"`, `abs:Mertens AND abs:counterexample`, `ti:Mertens`, `abs:"Mertens function"`): the only counterexample bound is 2502.21021 (KN). Also 2607.07566 (M(10²⁵)), already in TREE.
 - HAL hal-05838582 (Bi–Hou, 26 Oct 2026): x < exp(3.485·10¹⁸). **TREE N10 is stale here.**
-- Zenodo 23700212 (Gallego, 27 Oct 2026): the same bound, independently deposited, with 833 MB of data.
+- Zenodo 23700212 (Gallego, 27 Oct 2026): the same bound, independently deposited, with  of data.
 - Zenodo 23651459 (Weisz, 25 Oct 2026; unrefereed, AI-produced, two verifiers): lim sup M(x)/√x > 2.06175 and lim inf < −2.06471. This beats Hurst's 1.826054 / −1.837625, which TREE N10 still lists. **Stale too.**
 - Zenodo 23405928 (Gaur, 15 Oct 2026): the naive Mertens analogue fails for Q(√−3) and Q(√5). This is a side result for L-function analogues.
 - HAL hal-05675375 (Yarman et al., Jun 2026) says the 1985 disproof does not replicate (their LLL search reaches only 0.53). Check (3) above and Bi–Hou's certified K2 contradict that claim. It is a candidate for REFUTATIONS.md.

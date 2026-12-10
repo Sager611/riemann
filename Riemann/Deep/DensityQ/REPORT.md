@@ -3,7 +3,7 @@ RECORD: Σ_{χ mod q} N(σ, T, χ) ≪ (qT)^{4(1−σ)/(6σ−3)+ε} and Σ_{q�
 # DensityQ report (2026-11-05)
 
 Proofs: [PROOF.md](PROOF.md). Certificate: [verify.py](verify.py) (exact rationals, standard library, ALL PASS, 19 s,
-29 MB). Paper proofs, not refereed, no Lean.
+). Paper proofs, not refereed, no Lean.
 
 ## In words
 - Zeros of Dirichlet L-functions in families are counted by large values of Dirichlet polynomials. Two kinds of
@@ -45,7 +45,7 @@ Theorem D at σ = 0.86, 0.87, B−: 1.73490, 1.69226, 1.67832 (routine compariso
   that for zeta; here the large-value part is corrected for families too (Theorem A), while the family analogue of
   R304's density claim holds for the uniform exponents (class-II barrier, Proposition B).
 
-## verify.py output (uv run --no-project python3 verify.py; 19 s, max RSS 29 MB, one process)
+## verify.py output (uv run --no-project python3 verify.py; 19 s, max RSS , one process)
 ```
 B = 0.8733819666132075  s* = 0.8560920118872971
 PASS A1 gB(tauB(s)) = 2s - 1 (HM threshold), exact at 3 points of an affine identity

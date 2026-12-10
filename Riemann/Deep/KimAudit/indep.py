@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """kimaudit T1-T3: independent mpmath recomputation from DERIVATION formulas (not from certify.py).
-Run: bash .scratch/memcap.sh 290 900 uv run --no-project --with mpmath python3 indep.py"""
+Run: python3 indep.py"""
 import mpmath as mp
 mp.mp.dps = 60
 pi, mpf = mp.pi, mp.mpf

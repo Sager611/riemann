@@ -47,7 +47,7 @@ TABLE
 (640, '[0.00701705935293 +/- 4.77e-15]', '[0.04534050570 +/- 5.74e-13]', '[-0.0008509 +/- 1.23e-8]', 1.1393506760171241e-24, 0.9794782386976696, 141.9134460227667, 1.1393506455011446e-24)
 [   17.9s] done
        20.16 real        11.47 user         0.57 sys
-           118751232  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -63,5 +63,5 @@ TABLE
                26376  involuntary context switches
            436199323  instructions retired
            218970013  cycles elapsed
-            27017744  peak memory footprint
-memcap: peak 26 MB rc=0
+
+

@@ -1,4 +1,4 @@
-# hdx_count.py (explore64): rigorous lower bounds on N_c'(theta) = #{k : e_k(c') < theta} for Weil's form on [-(ln c')/2, (ln c')/2],
+# hdx_count.py (analysis): rigorous lower bounds on N_c'(theta) = #{k : e_k(c') < theta} for Weil's form on [-(ln c')/2, (ln c')/2],
 # both parities, from the arb Galerkin matrix in CCM's Fourier basis (../ExploreFunctional/code/wmat.py) and the inertia of A - theta I
 # (symmetric LDL^T in arb, no pivoting; Sylvester).  Galerkin eigenvalues are upper bounds (min-max), so
 #   #negative pivots of (A_N - theta I) <= N_c'(theta),  and e_k(c') < theta for every k <= that count.

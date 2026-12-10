@@ -1,1 +1,0 @@
-bash Borsuk/agents/snap7/jobs_E.sh

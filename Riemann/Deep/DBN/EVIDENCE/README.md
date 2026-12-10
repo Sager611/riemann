@@ -19,8 +19,8 @@ COMPLETE: Λ ≤ 0.148408913066829 is backed by Planat's unchanged producer and 
 
 ## Exact commands (repo root; Python ≥ 3.10; standard library only except the last step)
 ```
-mkdir -p .scratch/dbn4v/dl
-curl -sSL -o .scratch/dbn4v/dl/e-print_2610.18214v1 https://arxiv.org/e-print/2610.18214v1
+mkdir -p [local file]
+curl -sSL -o [local file] https://arxiv.org/e-print/2610.18214v1
 cd Riemann/Deep/DBN/EVIDENCE/scripts && export PYTHONDONTWRITEBYTECODE=1
 nice -n 10 python3 s1_inputs.py          # verify + extract Planat's source (5 s)
 nice -n 10 python3 s2_floor_identity.py  # rebuild the two evidence sources, byte diff (2 min)
@@ -30,7 +30,7 @@ nice -n 10 python3 s5_mix_certs.py       # 345 mixture certificates (2.5 min)
 nice -n 10 python3 s6_superset_run.py    # superset auditor on 3 histories, 44 controls (1.5 min)
 <python with sympy> derive_identities.py # symbolic identities (15 s)
 ```
-Each script sets its own hard time limit (SIGALRM) and writes its EVIDENCE file. Scratch goes to `.scratch/dbn4v` (about 70 MB, mostly the unpacked arXiv source). Measured here: about 10 CPU-minutes in total, one niced process at a time; peak memory 60 MB for the steps above, except 375 MB for `s6`, which holds three histories at once.
+Each script sets its own hard time limit (SIGALRM) and writes its EVIDENCE file. Scratch goes to `[local file]` (about [measurement omitted], mostly the unpacked arXiv source). Measured here: about 10 CPU-minutes in total, one niced process at a time;   for the steps above, except  for `s6`, which holds three histories at once.
 
 ## Not covered here
 The premises A1–A3 themselves: Raymond's source floors, the wall and first contact. REPORT4 judged them proved, but they are computer-assisted and unrefereed. Planat's native Arb runs that produced his refined floors are also not re-done; we only show his files are used unchanged. Both bounds are conditional implications in exactly his sense.

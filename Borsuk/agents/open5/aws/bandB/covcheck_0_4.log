@@ -16,6 +16,6 @@ slice 4 cover OK
 | 13 | [0.74, 0.78] | - / - / - / - / - | parts 0/7 done |
 | 14 | [0.78, 0.92] | - / - / - / - / - | parts 0/7 done |
 
-Trees: 51766 leaves, 139 MB, worst exact piece bound -1.42e-07.  **INCOMPLETE**
+Trees: 51766 leaves, , worst exact piece bound -1.42e-07.  **INCOMPLETE**
 
-memcap: peak 93 MB, rc 0, 383 s
+

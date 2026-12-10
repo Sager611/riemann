@@ -10,7 +10,7 @@
   k=12: formula 0.80126429897263230597  quad 0.80126429897263230597; 7s
   k=40: formula 1.4585611378918381759  quad 1.4585611378918381759; 58s
        59.15 real        40.16 user         0.75 sys
-            35897344  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -26,5 +26,5 @@
                98347  involuntary context switches
            416074308  instructions retired
            194003930  cycles elapsed
-            14549520  peak memory footprint
-memcap: peak 24 MB rc=0
+
+

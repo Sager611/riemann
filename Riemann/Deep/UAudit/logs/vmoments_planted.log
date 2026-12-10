@@ -5,4 +5,4 @@ p=0.05 d=0.450 n=206 m=2: |ReV|^m=0.3098 ImVhat^m=0.5883 ImV^m=0.6500  m=4: |ReV
 p=0.30 d=0.132 n=1184 m=2: |ReV|^m=0.3837 ImVhat^m=0.8167 ImV^m=1.1011  m=4: |ReV|^m=0.4815 ImVhat^m=1.4569 ImV^m=3.9763  m=6: |ReV|^m=1.2763 ImVhat^m=3.7331 ImV^m=23.1984  (439s)
 p=0.30 d=0.450 n=1154 m=2: |ReV|^m=0.3009 ImVhat^m=0.7009 ImV^m=1.0268  m=4: |ReV|^m=0.3793 ImVhat^m=1.0113 ImV^m=3.3004  m=6: |ReV|^m=1.1517 ImVhat^m=1.9975 ImV^m=15.2749  (515s)
 time 514.7 s
-memcap: peak 50 MB rc=0
+

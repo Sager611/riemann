@@ -1,11 +1,12 @@
-# z3_dh.py — explore66 adversarial test: Davenport–Heilbronn's off-line pair 0.808517 + 85.699348 i under DH's own heat flow.
-# H^DH_0(z) = Lambda_f(1/2 + i z/2)/8, Lambda_f(s) = (5/pi)^{(s+1)/2} Gamma((s+1)/2) [c1 L(s,chi) + c2 L(s,chibar)] (as explore7).
+# z3_dh.py — analysis adversarial test: Davenport–Heilbronn's off-line pair 0.808517 + 85.699348 i under DH's own heat flow.
+# H^DH_0(z) = Lambda_f(1/2 + i z/2)/8, Lambda_f(s) = (5/pi)^{(s+1)/2} Gamma((s+1)/2) [c1 L(s,chi) + c2 L(s,chibar)] (as analysis).
 # Same exact Taylor-coefficient heat flow as z1/z2: landing time t* (double real zero), du/dt at t*, and the Conley data of a
 # symmetric block D = {|w| <= r0} for t in [0, 0.2]: zero counts of H_t, H_t', exit set of grad-descent |H_t|^2, 1D signs.
+from pathlib import Path as _paths_Path
 import mpmath as mp, json, time
 mp.mp.dps = 40
 T0 = time.time()
-LOG = '/Users/adriansager/playground/riemann/Riemann/Deep/ExploreConley/logs/'
+LOG = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreConley/logs/')
 kap = (mp.sqrt(10 - 2*mp.sqrt(5)) - 2)/(mp.sqrt(5) - 1)
 c1 = (1 - 1j*kap)/2; c2 = mp.conj(c1)
 chi = [0, 1, 1j, -1j, -1]; chib = [0, 1, -1j, 1j, -1]

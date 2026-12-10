@@ -9,7 +9,7 @@
 (3) Level 3, b0 = 1: Nicolas on [1e7, 6.30e47]: PASS (419 boxes, min 9.35e-06, k <= 57); Robin on CA with largest prime in [1e10, 6.46e46]: PASS (1171 boxes, min 2.03e-06, k <= 57) => Robin for 5041 <= n <= 10^(10^46.4480); 368s
 ALL PASS total 368s
       369.59 real       248.08 user         5.76 sys
-            87556096  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -25,5 +25,5 @@ ALL PASS total 368s
               691588  involuntary context switches
            436340273  instructions retired
            206039613  cycles elapsed
-            20414968  peak memory footprint
-memcap: peak 67 MB rc=0
+
+

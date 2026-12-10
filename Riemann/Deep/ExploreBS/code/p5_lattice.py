@@ -1,4 +1,4 @@
-# p5_lattice.py (explore57): Birman-Schwinger rank of the lattice-minorant certificate vs the phase-space (Weyl/Bohr-Jessen) count.
+# p5_lattice.py (analysis): Birman-Schwinger rank of the lattice-minorant certificate vs the phase-space (Weyl/Bohr-Jessen) count.
 # Record method (Chekmachev, Zenodo 23848597, audited ChekAudit/WeilZeta): positivity of Q on the window of length l = ln c is
 # reduced to a dual check lam_max(B^T P^-1 B) <= 1 (his Thm 5.1 = Birman-Schwinger for a finite-rank attractive part) whose
 # order is |K-| + bad even nodes (the lattice nodes where his lattice symbol is negative).  Here: (i) Bohr-Jessen phase-space

@@ -25,7 +25,7 @@ GAPS on wording only (monotonicity in |z| needs d >= R; strictness; ties; z = 0)
 | spread adversaries adv740 / adv1281 | 0.310 / 0.334 | 0.163 / 0.182 |
 | C15* / tstar_r333 (certified T* set) | 0.092 / 0.085 | 0.061 / 0.057 |
 The extremal structure changes: the contact star drops ×4; spread adversaries ×1.9.  The decisive question is an adversary
-re-optimised against adapted frames (P-ADAPT in STATUS.md, AWS ad201–ad204).
+re-optimised against adapted frames (P-ADAPT in [local file], remote ad201–ad204).
 
 ## Outcome P-ADAPT (2026-12-03 01:08 UTC): HOLDS
 Cell-targeting adversary re-optimised against adapted frames (ubinc_ad.py, ADAPT=2, T = 0.999, 3,000 training frames, fresh 5,000
@@ -46,7 +46,7 @@ factors ×10–25 (ub/MACHINERY.md), more than ×5.6.  Recorded as data for a fu
 (cells can hold both kinds; the columns overlap.)  Reading: adaptation removes the contact star (the extremal structure of the
 spherical tube capacity, where cap's capacity is tight) and leaves an OFF-SPHERE-dominated remainder — exactly the stratum where no
 capacity is known (cap §7).  So adaptation raises the room (×5.6) but moves the difficulty to the trigger's second clause ('an
-off-sphere capacity'); it does not supply either clause.  Decision for the orchestrator: not a reopening trigger by itself; if UB is
+off-sphere capacity'); it does not supply either clause.  Decision for the review: not a reopening trigger by itself; if UB is
 reopened for another reason, use μ_M (it removes the spherical extremal term for free).
 
 ## Side check: FIXED contact-dependent fans above r = 0.3 (fixfan2.py, 2026-12-03 01:08 UTC)

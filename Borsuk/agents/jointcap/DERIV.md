@@ -106,7 +106,7 @@ K_★: h(u) = ½ + φ(u), φ = P/16, P = Re z₁³ + Re z₂³ (z₁ = u₁ + iu
   the tube capacity ≈ 1425δ² ≈ 0.21 at 0.3121. Both are LOCAL kinematic statements about one K's 3-dim chord family.
 
 
-## 10. One coupled inequality for balanced AND vertex–facet (orchestrator review 2026-12-04_1212)
+## 10. One coupled inequality for balanced AND vertex–facet
 Theorem L* holds verbatim for the VF family (capture2 §1–3: for r < 0.3125 every unit chord of C₀ is balanced or a σ₁-type chord of one
 vertex; d_v = VF rigid direction, 𝓕_vf(r) = ∪ lenses of σ₁-admissible unit chords about d_v; 4 vertices per cell, 20 events). Since both
 integrands are functions of the SAME completion data (φ_K(d), |m_K(d)|) at a uniform d ∈ S³:
@@ -141,7 +141,7 @@ adding the Hermite reachable-set constraint (fset_h.py, 16 support directions) l
 gives 0.62, an E₁ = 0 set), i.e. an area bound ≈ 2.2× below the two-sided-ball tube capacity on the ψ-relevant layer.
 
 
-**Per-K evidence (NUMERICAL, local_capture2.py on AWS, r = r_vf, N = 1000 frames each; exact Lemma-J capture test over the local
+**Per-K evidence (NUMERICAL, local_capture2.py on remote, r = r_vf, N = 1000 frames each; exact Lemma-J capture test over the local
 K-chord family, grid + Nelder–Mead).** P(capture | d*) for local constant-width fields vs Theorem L*'s ψ at the same data:
 | field (κ = (|m|²−s₀²)/δ) | s = φ(d*) | |m(d*)| | P(capture | d*) | ψ_r(s,|m|) | ratio |
 |---|---|---|---|---|---|
@@ -182,7 +182,7 @@ UB(1) at r ≥ 0.316 (same boxes and witnesses work for larger r). The same witn
 max endpoint |x|² < 0.31599993, rows end below b), so the ceiling is strict: r_𝓡 < 0.316. Scope (review_2): this excludes every method
 that upper-bounds the summed universal region fractions; it does not exclude per-body or correlated-event estimates.
 Verifier outputs (downward-rounded, exact comparison with 1): cert_r316.txt ≥ 1.084057, cert_r317.txt ≥ 1.751750.
-**Certificate.** cert_barrier.py (float search, untrusted; AWS, 20 s-rows × 24 × 16 cells of n = cos t v₀ + sin t(cos p e₁ + sin p e₂),
+**Certificate.** cert_barrier.py (float search, untrusted; remote, 20 s-rows × 24 × 16 cells of n = cos t v₀ + sin t(cos p e₁ + sin p e₂),
 2 bisection levels) writes one rational chord (A s_w, A t_w) per cell; cert_verify.py (trusted, independent: Fractions + mpmath intervals)
 checks exactly s_w, t_w ≥ 0, |x|², |y|² ≤ R², σ ⊙ (s_w − t_w) ≥ 0, |x − y| ≥ 1, and by intervals |w ± d_σ/2 − z|² ≤ 1 (z = x, y) on the whole
 cell, plus ranges and disjointness. Then w ∈ Lens(x, y′), y′ = x + (y − x)/|y − x| (convexity). Symmetries: coordinate swaps (12), (34)
@@ -221,7 +221,7 @@ region rule proves UB(1) at r = 0.3145, even restricted to circumcentred sets; f
 triangle; explicit multiplications instead of NumPy powers); D5 FAIL as stated (up-rounded print, strict ceiling) → fixed: outputs
 rounded down (cert_kstar_0.315.txt ≥ 1.239810, cert_kstar_0.3145.txt ≥ 1.016899), ceiling stated as ≤ 0.3145.
 **Certificate.** cert_kstar.py plan (S³ cells → (|φ|,|m|) boxes of size 1/400 × 1/200 hit by forced cells) → cert_box.py (untrusted
-search, AWS, 24 × 16 angular cells, 2 bisection levels per box) → cert_verify2.py (trusted, as cert_verify.py with |m| intervals:
+search, remote, 24 × 16 angular cells, 2 bisection levels per box) → cert_verify2.py (trusted, as cert_verify.py with |m| intervals:
 r = 0.315: 50151/50151 cells, 171 boxes with ψ_low > 0; r = 0.3145: cert_verify2_0.3145.txt, 159 boxes; aws/kstar/table_*.json) → cert_kstar.py cert (trusted: coordinates
 z₁ = cos η e^{iξ₁}, z₂ = sin η e^{iξ₂}; P = cos³η cos3ξ₁ + sin³η cos3ξ₂, φ = P/16, |m|² = (9(cos⁴η + sin⁴η) − 8P²)/256 (§8); reduced
 domain η ∈ [0,π/2], ξ₁, ξ₂ ∈ [0,π/3] (36 copies), cell weight (sin²η_hi − sin²η_lo)/N_ξ², 300 × 120 × 120 cells; endpoint cos/sin from

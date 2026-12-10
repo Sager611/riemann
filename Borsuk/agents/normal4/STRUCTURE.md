@@ -1,4 +1,4 @@
-# Structure of big normal cones (agent normal4)
+# Structure of big normal cones (agent a research track)
 
 Labels: PROVED (proof here), NUMERICAL. Setting: K ⊂ ℝ⁴ of constant width 1, N(y) ⊂ S³ the normal cone (cell) of y ∈ ∂K,
 ρ(y) its angular circumradius, partners of y: y − N(y) (FS_note.md K1–K4). Circumball B̄(0, R), r = R².

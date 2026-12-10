@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Part 2: stage map, side constraints and sensitivities of B_flat (Liu arXiv 2610.26835).
-Run: python3 bflat_sens.py  (sympy+mpmath+numpy; ~30 s, <200 MB)"""
+Run: python3 bflat_sens.py  (sympy+mpmath+numpy; ~30 s, <[measurement omitted])"""
 import sympy as sp, mpmath as mm, numpy as np
 mm.mp.dps = 30
 d, x, b, l, k, r, t = sp.symbols('delta x b ell kappa r t', real=True)

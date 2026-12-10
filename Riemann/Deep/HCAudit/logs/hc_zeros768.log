@@ -10,7 +10,7 @@ K = 13 index distances cover |u| < 14; S_w = 9284.4492, S_w/N(T) = 0.41283, S_w/
     beta-term 2 beta (x_{N0-1} - x_1 - N0) = 19345.01 ; #E_lambda = 5886 ; TL/2pi - N(T) = 9031.6 ; 3N/L = 6812.8
     N0 (f^(0) + 2c) = 5070.47 ; per N(T): S_w/N = 0.4128, hard-core ceiling f^(0)+2c = 0.3054, J = 0.30684
         3.29 real         2.47 user         0.19 sys
-            42205184  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -26,5 +26,5 @@ K = 13 index distances cover |u| < 14; S_w = 9284.4492, S_w/N(T) = 0.41283, S_w/
                 7336  involuntary context switches
            423210877  instructions retired
            206267735  cycles elapsed
-            19841552  peak memory footprint
-memcap: peak 0 MB rc=0
+
+

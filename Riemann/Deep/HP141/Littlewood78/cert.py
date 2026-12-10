@@ -1,6 +1,6 @@
 # Certificate for the explicit Littlewood-type bound under the zero-free half-plane Re s > B.
-# Run: uv run --no-project --with python-flint python3 cert.py cert_output.txt   (single-threaded, ~3 min, < 100 MB)
-# Fallback with OpenAI's 7/8:  LW78_B=7/8 LW78_CA=0.105 LW78_CB=0.11 LW78_CB2=0.114 uv run ... cert.py cert_output_7_8.txt
+# Run: uv run --no-project --with python-flint python3 cert.py cert_output.txt   (single-threaded, ~3 min, < [measurement omitted])
+# Fallback with external's 7/8:  LW78_B=7/8 LW78_CA=0.105 LW78_CB=0.11 LW78_CB2=0.114 uv run ... cert.py cert_output_7_8.txt
 # Every claim printed as PASS is checked with arb ball arithmetic (python-flint); floats only choose parameters.
 import math, sys
 from flint import arb, ctx

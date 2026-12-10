@@ -1,4 +1,4 @@
-# run1.py (explore17, T1): JSW / Kahane "positive piece + remainder" certificates for Weil windows.
+# run1.py (analysis, T1): JSW / Kahane "positive piece + remainder" certificates for Weil windows.
 import os, sys, time, math, numpy as np, mpmath as mp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gw import *

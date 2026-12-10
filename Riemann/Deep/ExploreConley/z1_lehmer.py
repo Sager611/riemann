@@ -1,11 +1,12 @@
-# z1_lehmer.py — explore66: heat flow of H_t near the first Lehmer pair (zeros 6709, 6710 of zeta), via the EXACT
+# z1_lehmer.py — analysis: heat flow of H_t near the first Lehmer pair (zeros 6709, 6710 of zeta), via the EXACT
 # linear action of e^{-t d^2} on Taylor coefficients: H_0(c+w) = sum a_k w^k  =>  H_t(c+w) = sum_m b_m(t) w^m,
 # b_m(t) = sum_j a_{m+2j} (-t)^j (m+2j)!/(j! m!).  a_k from M samples of H_0 on |w| = R (trapezoid = DFT).
 # H_0(z) = xi(1/2 + i z/2)/8, xi(s) = s(s-1)/2 pi^{-s/2} Gamma(s/2) zeta(s).  Zeros of H_0: z = 2 gamma.
+from pathlib import Path as _paths_Path
 import mpmath as mp, json, time, sys
 mp.mp.dps = 40
 T0 = time.time()
-LOG = '/Users/adriansager/playground/riemann/Riemann/Deep/ExploreConley/logs/'
+LOG = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreConley/logs/')
 zs = json.load(open(LOG + 'zeros_6700_6720.json')); g = {n: mp.mpf(s) for n, s in zs}
 c = g[6709] + g[6710]          # midpoint in z = 2 gamma units
 def H0(z):

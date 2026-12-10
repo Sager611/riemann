@@ -7,7 +7,7 @@ NO DISCOVERY: Stenger's §4 step (Lemmas 4.2/4.3) is a false complex Rolle theor
 ## Chain
 1. (1.2)/(2.1) G(z) = ∫₀^∞ y^{z−1}/(1+e^y) dy = (1−2^{1−z})Γ(z)ζ(z). **Correct** (checked with mpmath to 8 digits).
 2. Lemma 2.6(i): G and ζ have the same zeros in D. **Correct.** Slips: the (−1)^n in (2.9) should not be there; the (ii) argument uses "G(z) = G(1−z)" but the functional equation has the factor K. Harmless, since the zeros are isolated anyway.
-3. Lemmas 2.9 and 2.10: κ(σ,x) = e^{σx}/(1+exp eˣ) > 0, so ∂_σ^{2m}G(σ) = ∫x^{2m}κ > 0 on (0,1), and ∂_σ^{2m+1}G(σ) = −∫₀^∞x^{2m+1}Δ < 0 on (0,1/2]. **Correct.** The garbled Taylor line (2.15) is fixable: δ(1/2,y) = Σ_{n≥1}(y^{1−2n} − y^{2n−1})/n! > 0. Numbers for m ≤ 4: `.scratch/stenger/num.py`.
+3. Lemmas 2.9 and 2.10: κ(σ,x) = e^{σx}/(1+exp eˣ) > 0, so ∂_σ^{2m}G(σ) = ∫x^{2m}κ > 0 on (0,1), and ∂_σ^{2m+1}G(σ) = −∫₀^∞x^{2m+1}Δ < 0 on (0,1/2]. **Correct.** The garbled Taylor line (2.15) is fixable: δ(1/2,y) = Σ_{n≥1}(y^{1−2n} − y^{2n−1})/n! > 0. Numbers for m ≤ 4: `[local file]`.
 4. **§4 (fails).** Quote, Lemma 4.3 I.1: "each of G(s ± iτ₁) vanishes with multiplicity ν₁+1 … G vanishes on ℓ[s+iτ₁, s−iτ₁] with total multiplicity 2ν₁+2. Equivalently, G^{(2ν₁+2)}(s) vanishes with multiplicity one, but which is not allowed by Lemma 2.10." Lemma 4.2 uses the same sentence at s = 1/2.
 
 ## Why step 4 is false

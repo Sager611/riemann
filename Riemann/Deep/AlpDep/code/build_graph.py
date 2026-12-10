@@ -3,11 +3,12 @@
 # pass1: parse every file (namespaces, sections, opens, decls, aliases) -> names.tsv + hash arrays
 # pass2: re-parse, tokenize each decl body (statement+proof), resolve tokens through namespace/open
 #        prefixes (+ dot-field fallback over the decl's resolved type-like names) -> edge files.
+import os as _paths_os
 import sys, os, re, time, array
 import numpy as np
 SRC, OUT, MODE = sys.argv[1], sys.argv[2], sys.argv[3]
 LIM = int(sys.argv[4]) if len(sys.argv) > 4 else 0
-FILES = '/Users/adriansager/playground/riemann/.scratch/alpcore/files.txt'
+FILES = (_paths_os.environ.get('RIEMANN_PATH_75B4C97CA1', 'input-75b4c97ca1.txt'))
 MASK = (1 << 64) - 1; MUL = 1000003
 def hc(c): return hash(c) & MASK
 def fold(h, comps):

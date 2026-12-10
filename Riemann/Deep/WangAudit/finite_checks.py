@@ -40,7 +40,7 @@ for l in (0.3, 0.55, 0.8, 1.0):
         fe = chi(u)**2*fl; fe = fe/((fe*(u[1]-u[0])).sum())
         print(f'    eps={eps:.4f}: C(f_eps)={Cfun(fe,u)[0]:.8f}  (C_l={Cl(l):.8f})')
 # --- lem:coeff sums
-N = 2_000_000  # was 4e6: first run's max RSS 309 MB (footprint unmeasured) -> halved for the 300 MB cap
+N = 2_000_000  # was 4e6: first run's max RSS  (footprint unmeasured) -> halved for the  cap
 spf = np.zeros(N+1, dtype=np.int32)
 for p in range(2, int(N**0.5)+1):
     if spf[p] == 0:

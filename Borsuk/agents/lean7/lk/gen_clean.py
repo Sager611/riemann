@@ -1,6 +1,7 @@
-"""Clean from-source rebuild of every lean7 module on the AWS box (agent lean7): writes lk/mods/Makefile.clean.
+"""Clean from-source rebuild of every lean7 module on the remote box (agent lean7): writes lk/mods/Makefile.clean.
 Sources: lk/mods/*.lean (gen_dr_mods.py output + base modules copied here). Usage (repo root):
 uv run --no-project python Borsuk/agents/lean7/lk/gen_clean.py"""
+import os as _paths_os
 import pathlib
 import re
 import shutil
@@ -8,7 +9,7 @@ import shutil
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 LK = ROOT / 'Borsuk/agents/lean7/lk'
 MODS = LK / 'mods'
-SCR = ROOT / 'Borsuk/.scratch/lean7/mods'
+SCR = ROOT / (_paths_os.environ.get('RIEMANN_PATH_D3DD273AD5', 'input-d3dd273ad5'))
 SRC = ROOT / 'Borsuk/agents/lean7/src'
 BASE_SCR = ['L7Pow', 'L7Route', 'L7T4', 'L7T4hC_P10']
 BASE_SRC = ['L7M5', 'L7Delta', 'L7DRRed', 'L7T4hRed', 'L7T4hChk', 'L7Final']

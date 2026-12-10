@@ -1,4 +1,4 @@
-reviewer subagent ab9c4745 (gpt-6-astra, thinking xhigh), 2026-11-19 23:52–23:58 UTC, on pasted R1–R6 (exact formulas, no files):
+reviewer review ab9c4745 (analysis, analysis), 2026-11-19 23:52–23:58 UTC, on pasted R1–R6 (exact formulas, no files):
 R1 CORRECT — Taking the supremum handles downward jumps; both envelope thresholds are valid.
 R2 CORRECT — Odd valuations force ramification, and the discriminant estimates combine to exactly the stated R.
 R3 GAP — General bound works, but K = Q gives b = 246.903698…, not an outward-rounded 246.9; use 246.904, or justify additional slack.

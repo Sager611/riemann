@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """H4 (order 14400) as 4x4 float matrices: reflections in the 120 roots of d1.icosians(), closed by BFS.
-Saves Borsuk/.scratch/h4_group.npy and checks that every cached H4 orbit (orb_H4_*.npy) is invariant."""
+Saves [local file] and checks that every cached H4 orbit (orb_H4_*.npy) is invariant."""
+import os as _paths_os
 import sys, glob, numpy as np
 sys.path.insert(0, 'Borsuk/code')
 import d1
@@ -19,8 +20,8 @@ while frontier:
     frontier = nf
     if len(G) > 20000: break
 Gm = np.array(list(G.values())); print('order', len(Gm))
-np.save('Borsuk/.scratch/h4_group.npy', Gm)
-for fn in sorted(glob.glob('Borsuk/.scratch/orb_H4_*.npy')):
+np.save((_paths_os.environ.get('RIEMANN_PATH_660F83CFA0', 'input-660f83cfa0.npy')), Gm)
+for fn in sorted(glob.glob((_paths_os.environ.get('RIEMANN_PATH_F39A52063E', 'input-f39a52063e.npy')))):
     X = np.load(fn); S = {tuple(np.round(x, 6)) for x in X}
     ok = all(tuple(np.round(g @ X[0], 6)) in S for g in Gm[::97])
     print(fn, len(X), 'invariant(sample)', ok)

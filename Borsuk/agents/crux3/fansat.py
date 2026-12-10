@@ -5,6 +5,8 @@ contacts, have all distances ≤ 1 (binary clauses), and for every sampled rotat
 variables y_ij ⇒ x_i ∧ x_j; one clause per rotation).  SAT ⇒ candidate X; its best fan value t_CF(X) (20,000 Haar + Nelder–Mead); if
 t_CF(X) < t the best rotations for X are added to the sample; UNSAT ⇒ no subset of this pool defeats the sample.  Numerical.
 Usage: fansat.py BODY.json t NROT0 ITERS NRAND SEED SET1 [SET2 ...]"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, numpy as np
 from fractions import Fraction as Fr
 from scipy.optimize import minimize
@@ -62,9 +64,9 @@ for it in range(ITERS):
     mdl = S.get_model(); chosen = [i for i in range(M) if mdl[i] > 0]; Y = X[chosen]
     br = best_rots(Y); rec['n_X'] = len(chosen); rec['t_CF_X'] = round(br[0][0], 4)
     if br[0][0] >= t: rec['verdict'] = 'FOUND: an admissible set defeating every fan found at t (CF0₄ margin < 1 − t)'; log['iters'].append(rec); print(json.dumps(rec), flush=True)
-    np.save('/tmp/crux3_fansat_X_%s_%d.npy' % (t, seed), Y)
+    np.save((_paths_os.path.join(_paths_tmp(), 'crux3_fansat_X_%s_%d.npy')) % (t, seed), Y)
     if br[0][0] >= t: break
     new = [h for v, h in br if v < t]; rots += new
     for h in new: add_rot(h)
     log['iters'].append(rec); print(json.dumps(rec), flush=True)
-json.dump(log, open('/tmp/crux3_fansat_%s_%d.json' % (t, seed), 'w'))
+json.dump(log, open((_paths_os.path.join(_paths_tmp(), 'crux3_fansat_%s_%d.json')) % (t, seed), 'w'))

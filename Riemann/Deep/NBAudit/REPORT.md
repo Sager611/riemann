@@ -20,12 +20,12 @@ Audited claim (RECORDS.md l.31): "d_N² for every N ≤ 1280 (Vasyunin's Gram su
 | 11 | every N ≤ 1280, no gaps | holds | loop N = 1..NMAX, no undecided N; our exact interval file has all 1280 N (c2) |
 | 12 | "was" clause | imprecise | Zenodo 24088197 is withdrawn by its author ("SUPERSEDED & WITHDRAWN", files restricted): unverifiable. Zenodo 21898513 and 2611.03924 compute the CONSTRAINED distance (Σc_k/k = 0, L²(0,1), = NBRate's V2 ≥ V1), not V1: their values agree with our V2 (below) but are not the same quantity |
 
-## Falsification runs (all under 300 MB at the end; logs/)
+## Falsification runs (all under  at the end; logs/)
 | Run | What | Result |
 |---|---|---|
-| a1 + a2 | verbatim s1/s2 copies, OUT → /tmp, NMAX 640 (lesson 148); a2 adds exact-width tracking and an exact lo/hi dump | all 16 logged rows identical to NBRate's 1280 log to every printed digit; same 16 sign runs on [2,640] (15 changes); peak 114 MB top, 142 MB RSS |
-| c1 | memory-lean copy of s2 (reused buffers, int32 limbs, μ = 2⁻²¹ given, blockwise λ certificate, ramp skipped); byte-identical lo/hi to a2 at 640 | full certified N ≤ 1280: λ_min ≥ 4.768371·10⁻⁷ (‖E‖_F ≤ 5.487·10⁻¹⁴, as logged), the 18 logged widths reproduce exactly, no undecided N, same 16 runs; 276 MB RSS, 242 MB top |
-| a3 | verbatim s3_v2 copy (certified V2), NMAX 640 | V2 at n = 40, 80, 160, 320, 640 identical to NBRate's certified values (e.g. 0.007023264380134277 at 640); 106 MB RSS |
+| a1 + a2 | verbatim s1/s2 copies, OUT → /tmp, NMAX 640 (lesson 148); a2 adds exact-width tracking and an exact lo/hi dump | all 16 logged rows identical to NBRate's 1280 log to every printed digit; same 16 sign runs on [2,640] (15 changes); peak [measurement omitted] top,  RSS |
+| c1 | memory-lean copy of s2 (reused buffers, int32 limbs, μ = 2⁻²¹ given, blockwise λ certificate, ramp skipped); byte-identical lo/hi to a2 at 640 | full certified N ≤ 1280: λ_min ≥ 4.768371·10⁻⁷ (‖E‖_F ≤ 5.487·10⁻¹⁴, as logged), the 18 logged widths reproduce exactly, no undecided N, same 16 runs;  RSS,  top |
+| a3 | verbatim s3_v2 copy (certified V2), NMAX 640 | V2 at n = 40, 80, 160, 320, 640 identical to NBRate's certified values (e.g. 0.007023264380134277 at 640);  RSS |
 | b1 | own mpmath code from Vasyunin's formula (full cot sums, no symmetry trick, 60 digits), N ≤ 100 | 100/100 values inside the certified intervals; 2 sign changes on [2,100] (41, 49); V2 at n = 40, 80 equals NBRate's certified V2 to all 16 printed digits |
 | b2 | Gram by direct exact integration ∫{u/h}{u/k}u⁻²du (pieces + Hurwitz-ζ tail), no Vasyunin | entries = Vasyunin to 2.3·10⁻³⁹ (pairs ≤ 20), 3.5·10⁻³⁹ (24 pairs ≤ 640), = s1's double Gram to 1.4·10⁻¹⁷; d_N², N ≤ 20, inside the certified intervals |
 | b3 | own double sweep, all N ≤ 1280 (not rigorous) | same 16 runs; max deviation from certified midpoints 5.9·10⁻¹⁴; d_N² non-increasing; |Δ²(d_N² log N)| ≤ 6.1·10⁻⁵ on (640,1280] (smooth) |
@@ -48,18 +48,18 @@ Zenodo 21898513's Gram cache (n = 2..300) equals our V2 Gram TᵀGT to 8.6·10�
 - IEEE semantics of the BLAS/LAPACK used (exact integer products < 2⁵³ assumed of numpy matmul): checked indirectly (b1 containment at N ≤ 100, b3 agreement).
 
 ## Process notes
-- MEMORY: my first b3 attempt was killed by memcap at 543 MB (top); its debug rerun reached 711 MB ru_maxrss while memcap reported 20 MB (memcap under-measures some uv-launched runs; /usr/bin/time and in-script maxrss are reliable). c1's first 1280 attempt hit my 280 MB in-process watchdog (323 MB RSS, 241 MB top). Cause in all cases (and of NBRate's 567 MB): per-iteration O(N²) temporaries (outer products, solve_triangular's slice copy) retained by macOS malloc; reused buffers fix it with byte-identical output.
+- MEMORY: my first b3 attempt was killed by resource wrapper at [measurement omitted] (top); its debug rerun reached   (resource wrapper under-measures some uv-launched runs; /usr/bin/time and in-script maxrss are reliable). c1's first 1280 attempt hit my  in-process review ( RSS,  top). Cause in all cases (and of NBRate's ): per-iteration O(N²) temporaries (outer products, solve_triangular's slice copy) retained by  malloc; reused buffers fix it with byte-identical output.
 - Reviewer (λ_min float-error step, pasted inline with exact formulas): first run timed out at 170 s with recap CORRECT (coefficients ≈ 3u on |G_f| + μ, 9u/(1−8u) on ‖Y_i‖‖Y_j‖; Y exact); shorter rerun: **CORRECT** (conservative 10u/(1−9u) < 12u; underflow absorbed by 12uμ). Robustness: ‖E‖_F = 5.5·10⁻¹⁴ ≪ μ = 4.8·10⁻⁷, so even a 10⁶-fold error in it leaves λ_min ≥ 4.2·10⁻⁷ and every sign unchanged.
 
 ## What survives, dependents (rg -n -i 'nbrate|NBRate|d_N²|1280' TREE.md COROLLARIES.md RECORDS.md DISCOVERIES.md NOGO.md discoveries/)
 - Survives: every d_N² digit, the certified sign of d_N² log N − C at every N ∈ [2,1280], 15 changes, first below at 41, below on [584,1280], 981/1279 below; width bound corrected to < 3.2·10⁻²³ (immaterial: tightest sign margin 2·10⁻⁶).
-- RECORDS.md l.31 (N5): erratum "ball width < 10⁻²³" → "< 3.2·10⁻²³"; the "was" clause should say the earlier results are for the constrained distance (V2) and that Zenodo 24088197 is withdrawn (orchestrator: we do not edit RECORDS).
+- RECORDS.md l.31 (N5): erratum "ball width < 10⁻²³" → "< 3.2·10⁻²³"; the "was" clause should say the earlier results are for the constrained distance (V2) and that Zenodo 24088197 is withdrawn.
 - NBRate REPORT "Resulting ball widths: ≤ 6.4·10⁻²⁴ for every N ≤ 1280 (V1)": false, max 3.14·10⁻²³ (V2's ≤ 8.7·10⁻²⁴ covers only its 6 n).
 - TREE.md l.9 (N5: 15 changes, 41, [584,1280], d_640² log 640 = 0.0453405057), TREE.md l.497 + Riemann/Tree/R461.lean l.10 (d_100² = 0.0101887625, d_320², d_640²), ExploreChristoffel REPORT l.31 (12-digit agreement): hold.
 - COROLLARIES.md l.51 ("certified Gram values give 3.5478 on [800, 1280]"): Gram confirmed; the three window means reproduce (b4, double; certified ramp agreement to N ≤ 640). NB2nd, NOGO l.603/628: own computations, no use of the width.
-- New artefact: logs/dN2_certified_1280.txt, the certified enclosure of d_N² for every N ≤ 1280 (NBRate's rig_V1.npz is gone with .scratch/nbrate).
+- New artefact: logs/dN2_certified_1280.txt, the certified enclosure of d_N² for every N ≤ 1280 (NBRate's rig_V1.npz is gone with [local file]).
 
 ## Files
-Riemann/Deep/NBAudit/: REPORT.md; FULLPROOF.md (chain with source line numbers); code/ a1_s1copy.py, a2_s2copy.py, a3_s3copy.py (verbatim copies, paths → /tmp/nbaudit), c1_s2lean.py (lean certified copy), b1_vas_mp.py, b2_direct.py, b3_dbl.py, b4_ramp.py, c2_check.py, c3_table.py; logs/ (run logs with /usr/bin/time and memcap peaks; dN2_certified_1280.txt). Run order: a1 640 → a2 640 → a3 640 → b1 100 → b2 → b3 1280 → c1 1280 −21 → c2 → c3 → b4 1280 (uv run --no-project --with python-flint --with numpy --with scipy --with mpmath).
+Riemann/Deep/NBAudit/: REPORT.md; FULLPROOF.md (chain with source line numbers); code/ a1_s1copy.py, a2_s2copy.py, a3_s3copy.py (verbatim copies, paths → [local path]), c1_s2lean.py (lean certified copy), b1_vas_mp.py, b2_direct.py, b3_dbl.py, b4_ramp.py, c2_check.py, c3_table.py; logs/ (run logs with /usr/bin/time and resource wrapper peaks; dN2_certified_1280.txt). Run order: a1 640 → a2 640 → a3 640 → b1 100 → b2 → b3 1280 → c1 1280 −21 → c2 → c3 → b4 1280 (uv run --no-project --with python-flint --with numpy --with scipy --with mpmath).
 
 RH relevance: N5

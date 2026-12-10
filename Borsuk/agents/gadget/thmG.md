@@ -47,7 +47,7 @@ Proof. Γ is linear on each simplex and odd under the swap. A zero needs |λ| = 
 (G2)) excludes it. On the slice, the same argument shows c_{2λ} − c_{2μ} ≠ 0. ∎
 
 Remarks.
-- With w ≡ 0 this is Lemma T (agent n8) for finite sets, without Jung (case (G1)).
+- With w ≡ 0 this is Lemma T (agent a research track) for finite sets, without Jung (case (G1)).
 - (G1) is sharp: the square of diagonal 1 in ℝ² places K₄ with every vertex of total deficiency exactly 1 towards
   the opposite diagonal; there c_p = c_q (centre). ind B₀(K₄) = 3 > 2.
 - K_{d+2}: ind B₀(K_{d+2}) = d + 1, so Theorem G says: among any d + 2 points of diameter ≤ 1 in ℝ^d there is a Radon

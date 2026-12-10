@@ -21,7 +21,7 @@ def run(c_mult_pi):
     out = {'c_over_pi': c_mult_pi, 'digits': digits, 'kmax': kmax}
     import numpy as np
     from scipy.linalg import eigh_tridiagonal
-    # only the 3 lowest eigenvectors (all of them at c = 1000 pi took 644 MB: memory cap 300 MB)
+    # only the 3 lowest eigenvectors (all of them at c = 1000 pi took :  )
     if c_mult_pi > 400: raise SystemExit('c/pi > 400 exceeds the memory/time budget')
     w, V = eigh_tridiagonal(np.array([float(x) for x in D]), np.array([float(x) for x in E]), select='i', select_range=(0, 2))
     for n, idx in ((0, 0), (4, 2)):

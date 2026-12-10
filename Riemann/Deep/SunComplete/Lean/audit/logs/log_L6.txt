@@ -2,7 +2,7 @@
 'SunLean.csa_noSieve_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SunLean.lemma6A_of_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
        29.76 real        10.61 user         4.42 sys
-          1775370240  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -18,5 +18,5 @@
                84832  involuntary context switches
          35174313928  instructions retired
          28179271322  cycles elapsed
-           309594024  peak memory footprint
-memcap: peak 277 MB rc=0
+
+

@@ -1,6 +1,6 @@
-r=1 kappa=10 N=16 D=75: sup_v lam = 7.633760 at v=1.27636 ; lam/k^2 = 0.0763376 [47s, peak 215 MB]
+r=1 kappa=10 N=16 D=75: sup_v lam = 7.633760 at v=1.27636 ; lam/k^2 = 0.0763376 [47s, peak [measurement omitted]]
        48.97 real        45.67 user         0.85 sys
-           225460224  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -16,4 +16,4 @@ r=1 kappa=10 N=16 D=75: sup_v lam = 7.633760 at v=1.27636 ; lam/k^2 = 0.0763376 
                39068  involuntary context switches
            430956402  instructions retired
            176046414  cycles elapsed
-            26198520  peak memory footprint
+

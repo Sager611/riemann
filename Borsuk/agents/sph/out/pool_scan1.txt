@@ -1,6 +1,6 @@
 {"pool": "orb_H4_0.npy", "theta": 120.0, "subsets": 30, "n": [15, 24], "E": [39, 66], "mindeg_max": 6, "ok_min": 30, "ok_zero_count": 0, "bad": 0, "fail": {"special": 1368, "gap": 53}}
 {"pool": "orb_H4_0.npy", "theta": 108.0, "subsets": 30, "n": [7, 20], "E": [15, 18], "mindeg_max": 4, "ok_min": 30, "ok_zero_count": 0, "bad": 0, "fail": {"gap": 41}}
-memcap: peak 36 MB, rc 0, 2 s
+
 {"pool": "orb_H4_1.npy", "theta": 130.882, "subsets": 6, "n": [52, 70], "E": [64, 104], "mindeg_max": 0, "ok_min": 128, "ok_zero_count": 0, "bad": 0, "fail": {"gap": 4}}
 {"pool": "orb_H4_1.npy", "theta": 123.988, "subsets": 6, "n": [31, 48], "E": [40, 56], "mindeg_max": 0, "ok_min": 79, "ok_zero_count": 0, "bad": 0, "fail": {"gap": 18}}
 {"pool": "orb_H4_1.npy", "theta": 120.0, "subsets": 6, "n": [18, 47], "E": [35, 64], "mindeg_max": 2, "ok_min": 51, "ok_zero_count": 0, "bad": 0, "fail": {"special": 174, "gap": 25}}
@@ -10,4 +10,4 @@ memcap: peak 36 MB, rc 0, 2 s
 {"pool": "orb_H4_1.npy", "theta": 104.478, "subsets": 6, "n": [5, 79], "E": [10, 28], "mindeg_max": 4, "ok_min": 20, "ok_zero_count": 0, "bad": 0, "fail": {}}
 {"pool": "orb_H4_1.npy", "theta": 98.888, "subsets": 6, "n": [73, 85], "E": [17, 38], "mindeg_max": 0, "ok_min": 34, "ok_zero_count": 0, "bad": 0, "fail": {}}
 {"pool": "orb_H4_1.npy", "theta": 95.48, "subsets": 6, "n": [64, 73], "E": [12, 19], "mindeg_max": 0, "ok_min": 24, "ok_zero_count": 0, "bad": 0, "fail": {}}
-memcap: peak 41 MB, rc 0, 2 s
+

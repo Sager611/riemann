@@ -23,7 +23,7 @@ Zenodo cache_gram_300 shape (299, 299) Z[0,0] 0.17328679513998635 Z[0,1] 0.10630
   offset 1: max |A - Z| = 2.598e-02
 [13.5s] done
        14.98 real         8.70 user         0.43 sys
-           189939712  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -39,5 +39,5 @@ Zenodo cache_gram_300 shape (299, 299) Z[0,0] 0.17328679513998635 Z[0,1] 0.10630
                20280  involuntary context switches
            432706990  instructions retired
            204613787  cycles elapsed
-            21348880  peak memory footprint
-memcap: peak 20 MB rc=0
+
+

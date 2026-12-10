@@ -140,7 +140,7 @@ N= 1440 q=    2 M= 2879 d2=0.005704586952 d2*L=0.04148603 L(d2L-C)=-0.034219  t=
 N= 2880 q=    1 M= 2880 d2=0.005719417100 d2*L=0.04555828 L(d2L-C)=-0.005043  t=5s
 footprint/resident MB (166.855184, 182.501376)
         5.76 real         4.55 user         0.29 sys
-           182566912  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -156,4 +156,4 @@ footprint/resident MB (166.855184, 182.501376)
                12003  involuntary context switches
            453687711  instructions retired
            216169052  cycles elapsed
-            25739792  peak memory footprint
+

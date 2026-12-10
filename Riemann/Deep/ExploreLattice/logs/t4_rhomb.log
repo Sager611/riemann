@@ -11,4 +11,4 @@ SUM rhomb              x= 0.50 y= 20.0000 Ts= 125.664 T1/Ts=1.0298  Toff=0.55734
 SUM rhomb              x= 0.50 y= 25.0000 Ts= 157.080 T1/Ts=1.0234  Toff=0.539497+161.225319i  Toff/Ts=1.0264  max|beta|<Toff=1.188  scanned 3.06 Ts  [107s]
 SUM rhomb              x= 0.50 y= 30.0000 Ts= 188.496 T1/Ts=1.0209  Toff=0.561859+192.785318i  Toff/Ts=1.0228  max|beta|<Toff=1.146  scanned 3.02 Ts  [149s]
 SUM rhomb              x= 0.50 y= 40.0000 Ts= 251.327 T1/Ts=2.0402  Toff=none  Toff/Ts=-  max|beta|<Toff=1.008  scanned 2.58 Ts  [127s]
-memcap: peak 17 MB rc=0
+

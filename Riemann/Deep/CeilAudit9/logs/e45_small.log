@@ -8,9 +8,9 @@ T0=1e+04 H=400.0 dt=0.02 L=7.392 a=0.3314 y=100: U(Psi_y)=0.30763, m=0.13496, co
   split cos(t log 5 + phi0) > 0: best U_split=0.30492, gain +0.00272 = 1.574% of J
   split two halves in t: gain +0.000055 = 0.032% of J
   coefficient of 2^-s in V*Psi: c2 = 0.1474 (-> 0 as T -> infinity at fixed theta: twisted first-order gain -> 0)
-memcap: peak 68 MB rc=0
+
       112.70 real       105.02 user        66.01 sys
-            93667328  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -26,4 +26,4 @@ memcap: peak 68 MB rc=0
               196122  involuntary context switches
            198238406  instructions retired
            221089630  cycles elapsed
-             2212176  peak memory footprint
+

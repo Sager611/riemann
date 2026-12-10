@@ -6,14 +6,16 @@ shrink by (1 - eps) so that all contact distances are <= 1 exactly; exact baryce
 to rationals and shrunk toward 0 until exactly inside Omega_5(P''); far graph at the rational threshold T (exact);
 UNSAT core by assumptions (CaDiCaL), then kissat + DRAT + drat-trim on the core.  Writes OUT.json (P'', r'', T, points).
 Usage: r5_cert.py EDGES S.npy t OUT [KISSAT DRATTRIM]"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, subprocess, os, numpy as np
 from fractions import Fraction as Fr
 sys.path.insert(0, 'Borsuk/agents/cex4')
 from r5lib import embed
 from pysat.solvers import Cadical153
 e = [float(x) for x in sys.argv[1].split(',')]; S = np.load(sys.argv[2]); t = float(sys.argv[3]); out = sys.argv[4]
-KIS = sys.argv[5] if len(sys.argv) > 5 else 'Borsuk/.scratch/tools/kissat/build/kissat'
-DT = sys.argv[6] if len(sys.argv) > 6 else 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = sys.argv[5] if len(sys.argv) > 5 else (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat'))
+DT = sys.argv[6] if len(sys.argv) > 6 else (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 P, r = embed(e)
 # the UNSAT set was computed for this P: its first 5 rows are P (r5_cegar starts with P) -> align by nearest
 Rf = Fr(int(np.sqrt(r) * 10 ** 7), 10 ** 7)            # rational radius slightly below sqrt(r)

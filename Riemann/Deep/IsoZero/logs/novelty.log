@@ -1,6 +1,6 @@
 # novelty scan, 2026-11-06
 
-$ python3 .scratch/lst.py <isolated|gaps between|moderate gap|simple zeros|critical line|zero density|zeros of the Riemann|mollifi|Littlewood|off the critical|near the critical> math.NT math.CA --zenodo "isolated zeros"
+$ python3 [local file] <isolated|gaps between|moderate gap|simple zeros|critical line|zero density|zeros of the Riemann|mollifi|Littlewood|off the critical|near the critical> math.NT math.CA --zenodo "isolated zeros"
 2611.01905  [math.NT 2026-11]  Convergence in law of the maximum of the Riemann zeta function on expanding intervals near the critical line
 2610.02709  [math.NT 2026-10]  Extreme values of Dirichlet $L$-functions on the critical line with a growing prime modulus
 2610.03787  [math.NT 2026-10]  Gaps, isolated points, and the origin of the ray in the one-dimensional Dirichlet spectrum
@@ -18,7 +18,7 @@ $ python3 .scratch/lst.py <isolated|gaps between|moderate gap|simple zeros|criti
 2610.26841  [math.NT 2026-10]  Isolated zeros of the Riemann zeta function and zeros of linear combinations of Dirichlet $L$-functions
 2610.27591  [math.NT 2026-10]  Small values of the Riemann zeta-function near the critical line
 2610.28527  [math.NT 2026-10]  Small and large gaps between zeros of Dirichlet $L$-functions
-2610.30797  [math.NT 2026-10]  OpenAI partially disproves Littlewood's 1961 $L^α$-flat theorem
+2610.30797  [math.NT 2026-10]  the cited source partially disproves Littlewood's 1961 $L^α$-flat theorem
 2610.31744  [math.NT 2026-10]  Biases in gaps between zeros of Dirichlet L-functions
 2610.32242  [math.NT 2026-10]  Value-distribution of Euler--Zagier type multiple zeta-functions with identical arguments on the critical line
 2610.32672  [math.NT 2026-10]  The Hardy-Littlewood asymptotic for prime pairs of fixed even difference from a uniform zeta-ratios conjecture

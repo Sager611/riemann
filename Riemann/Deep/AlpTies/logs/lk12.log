@@ -26,4 +26,4 @@
 11 T ./Formalism/SharpRestriction/GrowthBounds/AevalValuation.lean:13 Formalism.MainNotions.TraceSpectra.stmtE
 ## system_of_local_data$ 1 hits; 0 on cone
 -1 T ./Formalism/LocalToGlobal/GroupLattices/AdmissibleFamilyNoKernel.lean:92 Formalism.L2.G.system_of_local_data
-memcap: peak 18 MB rc=0
+

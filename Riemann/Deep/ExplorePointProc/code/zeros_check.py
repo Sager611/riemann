@@ -1,8 +1,10 @@
 
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import numpy as np, json
 from fractions import Fraction as Fr
-z=np.load('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy'); z=np.sort(z[z>100])
-dh=json.load(open('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreHelio/results/dh_zeros.json'))
+z=np.load((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy')); z=np.sort(z[z>100])
+dh=json.load(open((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/ExploreHelio/results/dh_zeros.json')))
 def unfold(g): return g/(2*np.pi)*np.log(g/(2*np.pi*np.e))
 x=unfold(z); gaps=np.diff(x)
 print('zeta: %d zeros in [%.0f, %.0f]; mean unfolded gap %.4f'%(len(z),z[0],z[-1],gaps.mean()))
@@ -22,7 +24,7 @@ try:
     for lam in [0.768,0.7851]: print('  D(%.4f) DH on-line = %.4f'%(lam,np.mean(gd<=lam)))
 except Exception as e: print('DH parse failed',repr(e)[:200])
 # certificate f-hat on real zeros
-d=json.load(open('/Users/adriansager/playground/riemann/.scratch/explore40/logs/cert768.json')); B=[float(Fr(b)) for b in d['B']]; B[0]+=1e-3; s=1.1; k=np.sqrt(2*np.pi); D=d['D']
+d=json.load(open((_paths_os.environ.get('RIEMANN_PATH_690A315E97', 'input-690a315e97.json')))); B=[float(Fr(b)) for b in d['B']]; B[0]+=1e-3; s=1.1; k=np.sqrt(2*np.pi); D=d['D']
 def fh(u):
     v=k*s*np.asarray(u,float); H=[np.ones_like(v),2*v]
     for m in range(1,2*D): H.append(2*v*H[-1]-2*m*H[-2])

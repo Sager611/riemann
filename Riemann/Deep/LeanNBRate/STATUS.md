@@ -3,7 +3,7 @@ UTC: 2026-11-22 23:31
 sorry count: 0 (rg 'sorry|admit|native_decide|axiom|implemented_by|extern|unsafe': one hit, Main.lean:37 '#print axioms nb_rate', the check command itself)
 main theorem: Riemann.Deep.LeanNBRate.nb_rate (Main.lean) : NBInputs → (hRH : RiemannHypothesis) →
   Summable (m_ρ²/|ρ|² over NTZ) ∧ L·D(λ)² → zeroSum (λ → 0⁺) ∧ (all m_ρ = 1 → zeroSum = 2 + γ − log 4π) ∧ L·D_c(λ)² → zeroSum
-build: bash .scratch/lean4/leanrun.sh -- lake build Riemann.Deep.LeanNBRate.Main → "Build completed successfully (3768 jobs)", peak 3118 MB
+build: bash [local file] -- lake build Riemann.Deep.LeanNBRate.Main → "Build completed successfully (3768 jobs)", peak [measurement omitted]
 #print axioms nb_rate: [propext, Classical.choice, Quot.sound]
 literature inputs (structure NBInputs, Main.lean; statements and verbatim sources in LitInputs.lean, LitInputsU1.lean):
   Burnol2002_Thm (Adv. Math. 170 (2002), arXiv:math/0103058, Thm, TeX l.169–206); Nazarov1993_Turan (as in Friedland–Yomdin,

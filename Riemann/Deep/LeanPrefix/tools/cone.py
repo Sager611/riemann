@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Import cone of one or more modules: module count and .olean bytes (public part).
 usage (repo root): python3 Riemann/Deep/LeanPrefix/tools/cone.py Mod1 [Mod2 ...]"""
+import os as _paths_os
 import os, re, sys
 roots = {'Mathlib': '.lake/packages/mathlib', 'Batteries': '.lake/packages/batteries', 'Aesop': '.lake/packages/aesop',
          'Qq': '.lake/packages/Qq', 'ProofWidgets': '.lake/packages/proofwidgets', 'Plausible': '.lake/packages/plausible',
          'LeanSearchClient': '.lake/packages/LeanSearchClient', 'ImportGraph': '.lake/packages/importGraph'}
-prefix = os.path.expanduser('~/.elan/toolchains/leanprover--lean4---v4.35.0-rc2')
+prefix = os.path.expanduser((_paths_os.environ.get('RIEMANN_PATH_F5A785F289', 'input-f5a785f289')))
 def locate(mod):
     parts = mod.split('.')
     if parts[0] in roots:

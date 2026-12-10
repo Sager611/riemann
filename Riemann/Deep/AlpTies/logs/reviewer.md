@@ -1,9 +1,9 @@
-# Reviewer (independent subagent), 20 Nov 2026
+# Reviewer (independent review), 20 Nov 2026
 
 ## Task (verbatim evidence pack)
 
 You are an independent REVIEWER. Verdict only; do NOT explore broadly. Budget: under 2 minutes, at most 4 spot-check reads.
-Context: Lean 4 archive (L. Alpöge, claimed RH proof), READ-ONLY at /Users/adriansager/playground/riemann/.scratch/alp/lean/src/ (1.3 GB; never search the whole tree; never run lean/lake; never write anything). The kernels accept the archive (standard axioms), so theorems are true; the question is what they SAY. You may spot-check at most 4 of the quoted lines below with the read tool (offset/limit, limit <= 30) at the given file:line (paths relative to the src root above).
+Context: Lean 4 archive (L. Alpöge, claimed RH proof), READ-ONLY at [local path] (; never search the whole tree; never run lean/lake; never write anything). The kernels accept the archive (standard axioms), so theorems are true; the question is what they SAY. You may spot-check at most 4 of the quoted lines below with the read tool (offset/limit, limit <= 30) at the given file:line (paths relative to the src root above).
 
 EVIDENCE (definitions, quoted/paraphrased):
 E1 Built.Split (Development/AbelianVarietyTheory/Definitions/GlobalTwisting/KerIsTerm.lean:23-37) is a structure with fields incl. T_mem : ∀ P ∈ ST, (T : O_E) ∈ P; T_nsq : ∀ P ∈ ST, T ∉ P^2; nonconj : ∀ P ∈ ST, ∀ Q ∈ ST, Q ≠ conjPrime₂ P.
@@ -38,7 +38,7 @@ C5 **CANNOT JUDGE** — These are plausible locations of substantive obligations
 
 Concrete fixes:
 1. **@reviewer:** Replace “no inert-prime gain” with “the displayed bounds concern level‑T places, not explicitly inert places.”
-2. **@scout:** Exhibit one actual route instance satisfying all joint hypotheses; check ST nonemptiness, relevant ambient dimensions and whether valuation-domain quantifiers impose nontrivial conditions.
-3. **@scout:** Evaluate the built Kmap/thAt jets at a concrete input; distinguish nonzero kernels from genuinely restrictive bounds.
-4. **@scout:** Trace BkLaw’s construction and discharge of RationalMapValues; separate an assumed compatibility law from definitional descent.
-5. **@scout:** Open the existence theorem and complete admitted-supply trace; audit their hypotheses for circularity. Call results “in-archive,” not “NEW,” until novelty is independently established.
+2. **@review:** Exhibit one actual route instance satisfying all joint hypotheses; check ST nonemptiness, relevant ambient dimensions and whether valuation-domain quantifiers impose nontrivial conditions.
+3. **@review:** Evaluate the built Kmap/thAt jets at a concrete input; distinguish nonzero kernels from genuinely restrictive bounds.
+4. **@review:** Trace BkLaw’s construction and discharge of RationalMapValues; separate an assumed compatibility law from definitional descent.
+5. **@review:** Open the existence theorem and complete admitted-supply trace; audit their hypotheses for circularity. Call results “in-archive,” not “NEW,” until novelty is independently established.

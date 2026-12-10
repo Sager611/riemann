@@ -4,10 +4,11 @@
 # heights sigma_j - B' are identical to the old sigma_j - 7/8 and (C1), (C2) are unchanged (DERIVATION.md section 4).
 # Only kappa = (1 + eta - B')/2, A = log(3 zeta(1+eta)) + kappa log(1/(1+B')), C_inf (zeta at the new lines) and J0 change.
 # Run: uv run --no-project --with python-flint python3 bprime.py
+from pathlib import Path as _paths_Path
 import json, math, os, sys, time
 from decimal import Decimal
 from flint import arb, ctx
-M78 = '/Users/adriansager/playground/riemann/Riemann/Deep/Mertens78'
+M78 = (str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/Mertens78')
 sys.path.insert(0, M78)
 import cert as C78
 ctx.prec = 200  # hp141 spot-check

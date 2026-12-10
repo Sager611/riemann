@@ -8,4 +8,4 @@ w = 6: kappa(L >= log 1e7) = 72.3, margin 0.022868, c = 0.652885
 w = 7: kappa(L >= log 1e7) = 103.0, margin 0.2633, c = 0.734632
 w = 8: kappa(L >= log 1e7) = 140.0, margin 0.17597, c = 0.813767
 max c over w <= 8 at L_m = log 1e7: 0.813767 (w = 8); claimed 0.814
-memcap: peak 84 MB rc=0
+

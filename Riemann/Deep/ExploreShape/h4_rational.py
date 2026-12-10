@@ -1,4 +1,4 @@
-"""explore53: h4 of the Arb-validated rational J = 4 form (logs/cert4_k3.34.json) on the degree-64 data at kappa = 3.34
+"""analysis: h4 of the Arb-validated rational J = 4 form (logs/cert4_k3.34.json) on the degree-64 data at kappa = 3.34
 (float mean values; phi terms telescope and do not enter).  usage: h4_rational.py"""
 import sys, os, json
 from fractions import Fraction as Fr

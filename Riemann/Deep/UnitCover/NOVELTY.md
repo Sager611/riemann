@@ -20,7 +20,7 @@ statement.
 - Zenodo 23599288 (Na, products of distinct integers, Ang's conjecture): different problem.
 
 ## Searches
-- arXiv listings 2026-10 and 2026-11, math.NT and math.CO (.scratch/lst.py, regexes 'unit group|subset product|small primes|cover|
+- arXiv listings 2026-10 and 2026-11, math.NT and math.CO ([local file], regexes 'unit group|subset product|small primes|cover|
   Boolean|Regev|generat' and 'unit group|subset product|small primes|cover|Boolean|Regev|generat|multiplicative group|quasi-Riemann|
   zero-free half|half-plane'): relevant hits only 2610.04678 (Hughes), 2610.18491 (FSW), and half-plane papers 2610.12234,
   2610.15291, 2610.26835, 2611.00924 (abstracts read: zero-free regions only, no covering application); 2610.25228 (covering

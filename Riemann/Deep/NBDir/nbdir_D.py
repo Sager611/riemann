@@ -8,6 +8,7 @@ K(r) = r sum_n chi(n) W(rn), W(a) = int_a^inf A y^-2 dy = A(a)/a + T(floor(a)+1)
      = c0 L(1) + r^-1 sum_n chi(n) V(rn)/n^2,  V(a) = a(A(a)-c0) + a^2 T(floor(a)+1)  (c0 = mean of A = L(0,chi)).
 Usage: python3 nbdir_D.py <chi: m4|5|8> <N_terms> <h_min> <L_max> [check]
 """
+import os as _paths_os
 import sys, time, json
 import numpy as np
 from scipy.linalg import cho_factor, cho_solve, eigvalsh, solve_toeplitz
@@ -74,7 +75,7 @@ for k in range(1, kmax + 1):
     v = k * hmin
     G[k] = np.exp(-v / 2) * K_of_r(np.exp(v))
 print(f"chi={name} q={q} a={par} c0={c0} L(1)={L1:.15f} K(1)={K1:.15f} NT={NT} hmin={hmin} Lmax={Lmax} Ghat time {time.time()-t0:.1f}s", flush=True)
-np.save(f"/Users/adriansager/playground/riemann/.scratch/nbdir/G_{name}_{NT}_{hmin}_{Lmax}.npy", G)
+np.save(f"{_paths_os.environ.get('RIEMANN_PATH_67243EDEF3', 'input-67243edef3')}{name}_{NT}_{hmin}_{Lmax}.npy", G)
 
 res = []
 hm = 1
@@ -102,5 +103,5 @@ for h_mult in mults[::-1]:
             print(f"h={h:.4f} L={L:5.1f} m={m:5d} D2={D2:.10f} L*D2={L*D2:.8f} eig[{ev[0]:.2e},{ev[-1]:.2e}] |c|={np.linalg.norm(L1*x):.3e}", flush=True)
         except Exception as ex:
             print(f"h={h} L={L} failed {ex}", flush=True)
-json.dump(res, open(f"/Users/adriansager/playground/riemann/.scratch/nbdir/D_{name}_{NT}_{hmin}_{Lmax}.json", "w"))
+json.dump(res, open(f"{_paths_os.environ.get('RIEMANN_PATH_13672B66A5', 'input-13672b66a5')}{name}_{NT}_{hmin}_{Lmax}.json", "w"))
 print(f"total {time.time()-t0:.1f}s")

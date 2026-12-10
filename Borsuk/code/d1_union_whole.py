@@ -3,12 +3,14 @@
 squared distance s (tolerance 1e-7, float coordinates from exact Q(sqrt5) orbits); X itself may have larger diameter.
 Tabu (several seeds), then kissat with K = 5 and a fixed-colour clique.  COLOURED = every subset of X with diameter
 sqrt(s) is 5-colourable (dead threshold).  Usage: d1_union_whole.py O1 O2 t s TL"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, os, subprocess, tempfile, time, numpy as np
 from fractions import Fraction
 sys.path.insert(0, 'Borsuk/code')
 from tabu import colour_tabu
 O1, O2, t, s, TL = sys.argv[1], sys.argv[2], float(Fraction(sys.argv[3])), float(sys.argv[4]), int(sys.argv[5]); K = 5; t0 = time.time()
-A = np.load('Borsuk/.scratch/orb_%s.npy' % O1.replace(':', '_')); B = np.load('Borsuk/.scratch/orb_%s.npy' % O2.replace(':', '_')) * t
+A = np.load((_paths_os.environ.get('RIEMANN_PATH_248014B78E', 'input-248014b78e-%s')) % O1.replace(':', '_')); B = np.load((_paths_os.environ.get('RIEMANN_PATH_248014B78E', 'input-248014b78e-%s')) % O2.replace(':', '_')) * t
 X = np.vstack([A, B]); n = len(X); nr = (X * X).sum(1); U, V = [], []; dmax = 0.0
 sn = None   # exact (float) value nearest to the rounded s
 for a in range(0, n, 500):
@@ -38,7 +40,7 @@ if best:
         for a, b in zip(U.tolist(), V.tolist()):
             for c in range(K): f.write('-%d -%d 0\n' % (a * K + c + 1, b * K + c + 1))
         for i, v in enumerate(cl[:K]): f.write('%d 0\n' % (v * K + i + 1))
-    r = subprocess.run(['bash', '.scratch/memcap.sh', '290', str(TL), 'Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True)
+    r = subprocess.run(['bash', (_paths_os.environ.get('RIEMANN_PATH_800FC4CD4A', 'input-800fc4cd4a.sh')), '290', str(TL), (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True, text=True)
     rc = r.returncode
     if rc == 10:
         lits = [int(x) for l in r.stdout.split('\n') if l.startswith('v') for x in l.split()[1:]]

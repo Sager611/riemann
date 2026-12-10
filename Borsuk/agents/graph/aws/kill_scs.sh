@@ -1,1 +1,0 @@
-pkill -f "Borsuk/agents/graph/code/sos_dual_scs.py" ; pkill -f "code/sos_dual_scs.py"; sleep 2; ps aux | grep sos_dual_scs | grep -v grep | wc -l

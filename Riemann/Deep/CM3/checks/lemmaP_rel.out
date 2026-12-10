@@ -146,7 +146,7 @@ Q(sqrt10) A=1: |supp| = 17, Nmax = 500
   beta=[7, 1] h_K=24 f=[1, 1] N=39: OK total 254=254 off-bad=0 stepb-bad=0 e0:80=80(w2,q1,|G|624) e2:70=70(w2,q1,|G|312) e8:78=78(w2,q1,|G|48) e10:26=26(w2,q1,|G|24)
 SUMMARY: 141 (K,f) tests, 0 failed; 372 blocks (360 nonzero, 226 nonzero with e != 1); 12073 off-diagonal pairs (all must be 0); 22085 step-(b) comparisons; ring class number formula 372/372
        54.92 real        18.76 user         1.77 sys
-            21807104  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -162,4 +162,4 @@ SUMMARY: 141 (K,f) tests, 0 failed; 372 blocks (360 nonzero, 226 nonzero with e 
               171306  involuntary context switches
         161631684017  instructions retired
          47665874250  cycles elapsed
-            18792856  peak memory footprint
+

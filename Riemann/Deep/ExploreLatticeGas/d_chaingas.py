@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""d_chaingas.py -- explore15, transfer B (N7, N10, N12): hard-core gases at negative fugacity over the integers.
+"""d_chaingas.py -- analysis, transfer B (N7, N10, N12): hard-core gases at negative fugacity over the integers.
 
 B1 (local lemma over primes).  Events A_p = {p | n} for n <= x: A_p, A_q exclusive when pq > x, so the
     dependency graph G_x on primes p <= x has an edge p ~ q iff pq > x (a threshold graph).  Shearer/Scott-Sokal:
@@ -9,7 +9,7 @@ B2 (chain gas, Knill/Bjorner).  H_n = incomparability graph of the squarefree in
     divisibility; independent sets = divisor chains, so Z_{H_n}(lam) = sum_{m <= n} mu^2(m) F_{omega(m)}(lam),
     F_j(lam) = sum_k k! S(j,k) lam^k (Fubini).  Philip Hall: Z_{H_n}(-1) = M(n).  We check the identity, locate
     the Shearer point lam_s(n) (first zero of Z(-lam)), and the zeros of Z_{H_n}.
-Run: uv run --no-project --with numpy --with mpmath python3 -u d_chaingas.py   (about 1 min, < 300 MB)
+Run: uv run --no-project --with numpy --with mpmath python3 -u d_chaingas.py   (about 1 min, < [measurement omitted])
 """
 import math, time
 import numpy as np

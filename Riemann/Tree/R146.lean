@@ -16,7 +16,7 @@
   201–203) misses the k = 1 AFE block when s₀ ≥ 2P (N ≤ 1/2 makes log(2N) ≤ 0); fix by bounding k = 1 trivially or
   N = max(1, 2^⌈log₂(P/s₀)⌉). Lemma L, the class-𝔅 checks, the Theorem MS bookkeeping and the thresholds 1,
   (23 − 3√5)/8 and 3 check. Also NOTE l. 365 (an extra h) and the REPORT's hypotheses (weight ≥ 2, trivial
-  nebentypus, minorant with positive Sato–Tate mean). → Orca repair.
+  nebentypus, minorant with positive Sato–Tate mean). → analysis repair.
 -/
 
 namespace Fayed.R146

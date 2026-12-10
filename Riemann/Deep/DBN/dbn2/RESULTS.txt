@@ -27,4 +27,4 @@ continuation (bohr_cont*.log), last t with Phi<0 found -> Lambda:
 At (0.147, 0.002) [Lambda 0.148]: min Phi ~ 0.21-0.22 (5 starts + continuation)
 
 ## footprint
-floor_arb P11 8 s / 103 MB RSS; P23 100 s; bohr 30 MB, ~10 s per 300 iters; total CPU ~45 min, one niced process.
+floor_arb P11 8 s /  RSS; P23 100 s; bohr , ~10 s per 300 iters; total CPU ~45 min, one niced process.

@@ -4,7 +4,7 @@
 
   𝒩(T) := #{n : T ≤ γ_n ≤ γ_{n+1} ≤ 2T, γ_{n+1} − γ_n < 2πφ/log T} ≥ c(φ) T log T.
 
-Hence D(λ) > 0 for every λ > 2/3 (D as in 2611.14486 l.183): choose 2/3 < φ < min(λ, 1) and apply Theorem U on [T/2, T]; for large T, 2πφ/log(T/2) < 2πλ/log T, so #{0 < γ_n ≤ T : γ_{n+1} − γ_n ≤ 2πλ/log T} ≥ 𝒩(T/2) ≥ c(φ)(T/2)log(T/2) ≫ N(T). Before: λ ≥ 0.768 (ours, explore40), 0.7851 (ours), 0.7892 (Lamzouri). Under RH: λ > 1/2 (DPC Thm B). The method's exact limit at polynomial length T^θ is 1/(1+θ) (Step 8); θ < 1/2 is forced by the unconditional fourth moment of R_T, not by off-line zeros.
+Hence D(λ) > 0 for every λ > 2/3 (D as in 2611.14486 l.183): choose 2/3 < φ < min(λ, 1) and apply Theorem U on [T/2, T]; for large T, 2πφ/log(T/2) < 2πλ/log T, so #{0 < γ_n ≤ T : γ_{n+1} − γ_n ≤ 2πλ/log T} ≥ 𝒩(T/2) ≥ c(φ)(T/2)log(T/2) ≫ N(T). Before: λ ≥ 0.768 (ours, analysis), 0.7851 (ours), 0.7892 (Lamzouri). Under RH: λ > 1/2 (DPC Thm B). The method's exact limit at polynomial length T^θ is 1/(1+θ) (Step 8); θ < 1/2 is forced by the unconditional fourth moment of R_T, not by off-line zeros.
 
 TeX line numbers: DPC = 2610.28527v2 Gaps_for_Dirichlet.tex; Lz = 2611.14486 SmallGapsPaper.tex.
 
@@ -90,9 +90,9 @@ Re ∫G_T|R_T|²P(V) ≤ −3δ₀(T/2)Σ|c_n|²·(1 + o(1)) + Φ(ε)T + o(T) �
 | Density N(σ,T) ≪ T^{1−κ(σ−½)}log T uniformly, κ = 1 − δ (Jutila) or 8/7 − δ (Conrey/Baluyot) | Lz l.223–225 | 6a, 6f (5c needs only κ > 0) |
 | Poisson/strip representations, Jensen | standard | 6b, 6c |
 
-No step is left open. Steps 5c and 6b–6d are written at the level of detail above, not line by line. Self-review (three reviewers, 12 Nov 2026, one each on Steps 1–4, 5 and 6–7): GAP-repairable, no fatal defect. Repairs made: cuts merged with their total signed jump (Step 3; extended to oppositely signed coincident cuts in the orchestrator repairs below); the Step 4 weight is only heuristic and is made rigorous at the zero-sampled points by Step 6; Poisson tails in 5c via Young's inequality, with m ≥ 2 for M. Riesz; ξ̂ localised to heights [T/2, 5T/2], plus box harmonic measure; the R*_Y tail keeps its growth factor; q, w > 1; order of choices (δ, w, r) → ε → T.
+No step is left open. Steps 5c and 6b–6d are written at the level of detail above, not line by line. Self-review (three reviewers, 12 Nov 2026, one each on Steps 1–4, 5 and 6–7): GAP-repairable, no fatal defect. Repairs made: cuts merged with their total signed jump (Step 3; extended to oppositely signed coincident cuts in the review repairs below); the Step 4 weight is only heuristic and is made rigorous at the zero-sampled points by Step 6; Poisson tails in 5c via Young's inequality, with m ≥ 2 for M. Riesz; ξ̂ localised to heights [T/2, 5T/2], plus box harmonic measure; the R*_Y tail keeps its growth factor; q, w > 1; order of choices (δ, w, r) → ε → T.
 
-## Repairs (orchestrator 33 review)
+## Repairs
 
 Three reviewers: A (Steps 0–3, 7) GAP, repairable; B (Step 5) CORRECT; C (Steps 4, 6) GAP, repairable. All three: SIGNIFICANT if the repairs close. No fatal error.
 

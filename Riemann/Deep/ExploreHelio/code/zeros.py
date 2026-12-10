@@ -1,4 +1,4 @@
-# zeros.py (explore23): zeta zeros 0 < gamma <= TMAX by numpy Riemann-Siegel (C0..C4), validated against mpmath.
+# zeros.py (analysis): zeta zeros 0 < gamma <= TMAX by numpy Riemann-Siegel (C0..C4), validated against mpmath.
 import sys, time, json, numpy as np, mpmath as mp
 mp.mp.dps = 50
 PI = np.pi

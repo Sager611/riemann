@@ -65,26 +65,26 @@ None. The brief allowed one named hypothesis for the root (∀ N ≥ 1, ∃ d �
 
 ## Build
 
-Each module separately, one at a time, lean directly (no lake process, no lake build), oleans to .scratch/fasilean/olean (build output, deleted at the end); LEAN_PATH = lake's (as in Riemann/Deep/DPCUncond/Lean/audit/leanpath.txt). Per module m in the order Defs Core KeyIneq Bound Root PS Main MainPS Quant Quant2 (d = Riemann/Deep/FasiHigham/Lean), then Check without -o:
+Each module separately, one at a time, lean directly (no lake process, no lake build), oleans to [local file] (build output, deleted at the end); LEAN_PATH = lake's (as in [local file]). Per module m in the order Defs Core KeyIneq Bound Root PS Main MainPS Quant Quant2 (d = Riemann/Deep/FasiHigham/Lean), then Check without -o:
 
-    LEAN_PATH=.scratch/fasilean/olean:$(cat Riemann/Deep/DPCUncond/Lean/audit/leanpath.txt) bash .scratch/memcap.sh 290 1800 \
-      /usr/bin/time -l ~/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean -j1 -o .scratch/fasilean/olean/$d/$m.olean $d/$m.lean
+    LEAN_PATH=[local file]:$(cat [local file]) \
+      /usr/bin/time -l [local path] -j1 -o [local file] $d/$m.lean
 
-Clean rebuild of all 11 modules (Riemann/Deep/FasiHigham/Lean/audit/verify.sh, 12 Nov 2026 17:15–17:22 UTC), all rc = 0; peak memory footprint (/usr/bin/time -l) and memcap's sampled top-mem peak:
+Clean rebuild of all 11 modules (Riemann/Deep/FasiHigham/Lean/audit/verify.sh, 12 Nov 2026 17:15–17:22 UTC), all rc = 0;  (/usr/bin/time -l) and resource wrapper's sampled top-mem peak:
 
-| module | imports (Mathlib) | time | footprint | memcap |
+| module | imports (Mathlib) | time | footprint | resource wrapper |
 |---|---|---|---|---|
-| Defs | Algebra.Order.Field.Rat, Data.Nat.Choose.Basic, BigOperators.Group.Finset.Basic, tactics | 49 s | 252 MiB | 228 MB |
-| Core | Algebra.Order.Archimedean.Real.Basic, tactics | 25 s | 260 MiB | 248 MB |
-| KeyIneq | same | 23 s | 262 MiB | 245 MB |
-| Bound | Core, KeyIneq | 29 s | 268 MiB | 254 MB |
-| Root | Algebra.Order.Archimedean.Real.Basic, tactics | 34 s | 279 MiB | 268 MB |
-| PS | Defs, RingTheory.MvPowerSeries.Inverse, RingTheory.PowerSeries.Basic | 46 s | 282 MiB | 271 MB |
-| Main | Defs, Bound, Root | 39 s | 252 MiB | 240 MB |
-| MainPS | Main, PS | 26 s | 280 MiB | 215 MB |
-| Quant | Main | 30 s | 274 MiB | 244 MB |
-| Quant2 | Quant | 59 s | 273 MiB | 244 MB |
-| Check | MainPS, Quant2 | 83 s | 273 MiB | 263 MB |
+| Defs | Algebra.Order.Field.Rat, Data.Nat.Choose.Basic, BigOperators.Group.Finset.Basic, tactics | 49 s |  |  |
+| Core | Algebra.Order.Archimedean.Real.Basic, tactics | 25 s |  |  |
+| KeyIneq | same | 23 s |  |  |
+| Bound | Core, KeyIneq | 29 s |  |  |
+| Root | Algebra.Order.Archimedean.Real.Basic, tactics | 34 s |  |  |
+| PS | Defs, RingTheory.MvPowerSeries.Inverse, RingTheory.PowerSeries.Basic | 46 s |  |  |
+| Main | Defs, Bound, Root | 39 s |  |  |
+| MainPS | Main, PS | 26 s |  |  |
+| Quant | Main | 30 s |  |  |
+| Quant2 | Quant | 59 s |  |  |
+| Check | MainPS, Quant2 | 83 s |  |  |
 
 No Mathlib import beyond these (never import Mathlib; no topology, rpow, log, ℂ or IVT); nlinarith only once (Core.sq_le_Gf, one hint). Logs: Riemann/Deep/FasiHigham/Lean/audit/peaks.log (every compile of the session), logs/log_<module>.txt, review_prompt.txt, review_out.md, STATE.md.
 
@@ -132,7 +132,7 @@ Source: Scardino, arXiv 2610.39051, e-print TeX conjecture_higham_arxiv.tex (fet
 | last clause of c_quant | NOTE §1.1: c_n ≥ (R₀ − 2\|R₊\|) z₀^{−n}, R₀ − 2\|R₊\| > 0 | with r = √K = 2\|R₊\| (0 ≤ r < R₀) it is exactly this bound; sqrt-free equivalent form; the clause before it is the stronger \|c_n − R₀z₀^{−n}\| ≤ 2\|R₊\| z₀^{−n} |
 | normalisation | brief: z^{−n} vs z^{−n−1} | re-derived: P/((z₀ − z)S(z)) has the term P/(S(z₀)(z₀ − z)) = Σ_n P/(S(z₀)z₀) (z/z₀)^n, so the coefficient is R₀ z₀^{−n} with R₀ = P/(z₀ S(z₀)) = −1/(z₀ q'(z₀)) (q'(z₀) = −S(z₀)/P, S(z₀) = 3(d² + N)); decomp's base case C 2 = 1 = R₀ + f_2 checks it |
 
-Reviewer (statement fidelity; reviewer subagent, 12 Nov 2026; prompt Riemann/Deep/FasiHigham/Lean/audit/review_prompt.txt with the Lean statements, the TeX definition and NOTE §2 inline; output review_out.md): VERDICT FAITHFUL — qcoef incl. the j > m cut-off and ℕ-subtraction; Taylor identification incl. n = 0 and the z^n normalisation; scope exactly m = 3, all k, n; qR' at j = 0 vanishes by its factor 0; R₀ = −1/(z₀q'(z₀)) is the coefficient of 1/(1 − z/z₀); c_quant's last clause with r = √K is exactly c_n ≥ (R₀ − 2|R₊|)z₀^{−n} with positive margin; no hidden hypothesis or vacuity.
+Reviewer (statement fidelity; reviewer review, 12 Nov 2026; prompt Riemann/Deep/FasiHigham/Lean/audit/review_prompt.txt with the Lean statements, the TeX definition and NOTE §2 inline; output review_out.md): VERDICT FAITHFUL — qcoef incl. the j > m cut-off and ℕ-subtraction; Taylor identification incl. n = 0 and the z^n normalisation; scope exactly m = 3, all k, n; qR' at j = 0 vanishes by its factor 0; R₀ = −1/(z₀q'(z₀)) is the coefficient of 1/(1 − z/z₀); c_quant's last clause with r = √K is exactly c_n ≥ (R₀ − 2|R₊|)z₀^{−n} with positive margin; no hidden hypothesis or vacuity.
 
 ## FORMALIZATIONS.md entry
 
@@ -140,4 +140,4 @@ Reviewer (statement fidelity; reviewer subagent, 12 Nov 2026; prompt Riemann/Dee
 
 ## .lake
 
-Left as it is: the repo-root .lake is the real Mathlib cache shared with the other Lean agents; not deleted, no lake exe cache get, no lake build, placeholder not restored. The orchestrator restores the placeholder.
+Left as it is: the repo-root .lake is the real Mathlib cache shared with the other Lean agents; not deleted, no lake exe cache get, no lake build, placeholder not restored. The review restores the placeholder.

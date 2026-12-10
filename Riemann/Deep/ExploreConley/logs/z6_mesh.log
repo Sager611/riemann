@@ -5,4 +5,4 @@ DH real zeros with gamma < 140: 79  time 479.8
 DH, first 77 gaps: min gap at k=16: g=1.0407486, S=0.13885218, gdot=3.5543668, S g^2/2=0.0751994
 DH: #gdot<0: 42 ; max S g^2/2 = 3.86386 ; min = -2.26948
 time 480.0
-memcap: peak 20 MB rc=0
+

@@ -2,7 +2,7 @@ NEW: (1) 1208.2683 Conj. 2.1; (2) 1208.2683 Conj. 3.1 (Lucas part); (3) 1211.158
 
 # Adversarial novelty check of the sunaudit counterexamples (sunnov4, 2026-11-05)
 
-Verification: `python3 Riemann/Deep/SunAudit/verify.py` gives ALL PASS (1.1 s, 17 MB). `python3 Riemann/Deep/SunCx/verify_2607.py` passes (3.3 s, 16 MB). `verify.py` has no row for the F_7 instance of item (6); I checked it by hand: in F_7 the sums a+2b over distinct a, b in {0,1,2,4} give {1,...,6}, so 6 < min{7, 8} = 7.
+Verification: `python3 Riemann/Deep/SunAudit/verify.py` gives ALL PASS (1.1 s, ). `python3 Riemann/Deep/SunCx/verify_2607.py` passes (3.3 s, ). `verify.py` has no row for the F_7 instance of item (6); I checked it by hand: in F_7 the sums a+2b over distinct a, b in {0,1,2,4} give {1,...,6}, so 6 < min{7, 8} = 7.
 
 "Print" below means Sun's own homepage copy of the journal version (maths.nju.edu.cn/~zwsun, PDF with the journal header). Every printed statement is identical to the final arXiv TeX, so nothing was corrected in print.
 
@@ -18,7 +18,7 @@ Verification: `python3 Riemann/Deep/SunAudit/verify.py` gives ALL PASS (1.1 s, 1
 - MathOverflow through the Stack Exchange API: Sun's questions by topic, a global search, and questions 497120, 368072, 316142, 316143, 315702 and 337896 with their answers and comments.
 - The Number Theory List archive (NMBRTHRY): subject lists for Aug-Dec 2012, Feb-Mar 2014, Aug-Sep 2015, Sep-Dec 2018, Jul 2025 and Jul 2026.
 - Zenodo API (about 23 queries).
-- GitHub code and issue search (about 50 queries). This covers trureturing, openai/math (`CONTENTS.md` and `overview.tex`: no Sun), atlas-lean, formal-conjectures, and the other AI-math repositories that the search returned.
+- GitHub code and issue search (about 50 queries). This covers trureturing, external/math (`CONTENTS.md` and `overview.tex`: no Sun), atlas-lean, formal-conjectures, and the other AI-math repositories that the search returned.
 - The arXiv API, plus the math.NT and math.CO listings for Oct and Nov 2026.
 - Sun's homepage: recent publications and 11 talk slide sets (Sequence, ObservPrime, IntroLucasSeq, Representation, PrimeProblems, QuadraticResidue, DetJacobiSymbol, DetPer-Problem, Permutation, CNT-talk6, ConjDet).
 - Not reachable: Google Scholar; the web_search arXiv engine (timed out); the full text of Kalita and Chaliha, Finite Fields Appl. 2026, 10.1016/j.ffa.2026.102905 (no abstract, no arXiv copy); the content of Sun's 2021 book.

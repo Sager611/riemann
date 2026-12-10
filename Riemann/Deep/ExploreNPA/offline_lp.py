@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""explore52: off-line pairs in the exact finite-N CUE analogue of the simple-on-line LP (unconditional world).
-Adapted from Riemann/Deep/ExploreSchurWeyl/cue_lp.py (explore50; on-line multisets only = RH world).
+"""analysis: off-line pairs in the exact finite-N CUE analogue of the simple-on-line LP (unconditional world).
+Adapted from Riemann/Deep/ExploreSchurWeyl/cue_lp.py (analysis; on-line multisets only = RH world).
 A configuration has N zeros: on-line points z = w^x (w = e^{2 pi i/M}, count 1) and off-line pairs
 {e^{s} w^x, e^{-s} w^x} (count 2; reflection rho -> 1 - conj rho), so p_k = sum z^k gets 2cosh(ks) w^{kx} from a pair
 and p_{-k} = conj p_k (holomorphic moments = zeta23's bilinear Gabor traces; 2cosh(ks) = the huge entries of off-line zeros).
@@ -72,7 +72,7 @@ def zlam(lam):
     return z
 
 def constraints(P, N, sets):
-    """Haar (Diaconis-Shahshahani) moments E p_lam conj p_mu = delta z_lam, |lam| = |mu| <= N (as in explore50's cue_lp.py).
+    """Haar (Diaconis-Shahshahani) moments E p_lam conj p_mu = delta z_lam, |lam| = |mu| <= N (as in analysis's cue_lp.py).
     P: len(lam) = len(mu) = 1; P3: len(lam)+len(mu) <= 3; L4: <= 4; DS: all."""
     rows, targ, lab = [], [], []
     for n in range(1, N + 1):

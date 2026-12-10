@@ -13,7 +13,7 @@ Proof: REPORT.md.  Key inequality  lambda_n >= M_n - Q_n  with
 Inputs used numerically: Hasanalizade-Shen-Wong 2022 Cor 1.2, |N(t) - t/(2pi) log(t/(2pi e)) - 7/8| <= E(t),
   E(t) = 0.1038 log t + 0.2573 log log t + 9.4926 + 7/8  (t >= e; HSW print 9.3675, a misprint for 9.4925, Bellotti-Wong fn.)  [Trudgian 2014 replaced in R333: reported error].
 All arithmetic is ball arithmetic (python-flint / Arb); every comparison is a certified sign.
-Needs: pip install python-flint (tested 0.9.0, FLINT 3.6).  Runtime about 1 min, peak memory about 40 MB, one thread.
+Needs: pip install python-flint (tested 0.9.0, FLINT 3.6).  Runtime about 1 min, peak memory about [measurement omitted], one thread.
 Option --conditional adds two conditional half-plane variants (D, E).
 """
 import sys, time

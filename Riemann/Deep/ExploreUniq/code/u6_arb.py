@@ -1,4 +1,4 @@
-# explore37 u6: rigorous (Arb, python-flint) floors eta_M(S)^2 for the thinned Baez-Duarte criterion.
+# analysis u6: rigorous (Arb, python-flint) floors eta_M(S)^2 for the thinned Baez-Duarte criterion.
 # Same construction as u1_exact.py: cylinders I_j = (1/(j+1),1/j], local Gram of {1, log x} (exact moments), upper Cholesky R_j,
 # rows R_j (alpha, beta); f(kx) = n(1+log k+log x)+log n!, n = floor(j/k); e = 1 + log x. eta^2 = y.y - r^T G^{-1} r, G = A^T A.
 # Every arithmetic step is a ball operation; the printed interval contains the exact floor. usage: python3 u6_arb.py

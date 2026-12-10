@@ -1,6 +1,8 @@
 # RobinHeight record claims only (from check_all.py parts (2) and (4)), with the patched certify.py (9.4926) in this folder.
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, time, math
-sys.path.insert(0, '/tmp/stc2/RobinHeight')
+sys.path.insert(0, (_paths_os.path.join(_paths_tmp(), 'stc2/RobinHeight')))
 from flint import arb, ctx
 ctx.prec = 192
 import certify as C

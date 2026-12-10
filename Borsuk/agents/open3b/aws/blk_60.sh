@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/blockopt.py 60 0.999 6 20 0.01

@@ -2,7 +2,7 @@ AUDIT PASSED: every step of the RH-free Breuillard–Varjú chain (Prop 9′, Pr
 
 # BVIrrAudit: referee audit of discoveries/random-polynomials-without-rh.md (node N11), 14 Nov 2026
 
-Agent bvirraudit (Orca), 20:47–21:15 UTC. Chain with source lines: FULLPROOF.md. Code: code/; outputs and memory peaks: logs/.
+Agent bvirraudit, 20:47–21:15 UTC. Chain with source lines: FULLPROOF.md. Code: code/; outputs and memory peaks: logs/.
 Sources read in TeX (.scratch, deleted after): BV 1810.13360, Eberhard 2008.01223, FJSS 2106.04049, VX 2511.04240, BGS 2502.17218,
 BBK 2609.40123, BSHKP 2308.04878. Inputs as audited before: CT statement (HPAudit D), R409 (statement authentication).
 
@@ -58,8 +58,8 @@ Not audited (outside the brief, as the page says): 2304.12075's G(n, p) transfer
   the narrowed size hypotheses; at τ = (C/d)^{1/4} BV's X leaves the window (BV's own understatement, RH-independent); with BV's
   constants set to 1 and τ = ½, part 1's margin is positive from d = 10^{15} and part 2's window opens at d ≈ 10^{50}
   (logs/params_rerun.txt): "d ≥ 10^{26}" is sufficient, not necessary.
-- Reruns (copies, memcap 290 MB, single thread): params.py identical to params_output.txt; littlewood.gp n = 2..15 counts identical
-  (peaks ≤ 7 MB footprint, logs/peaks.txt); kernel_check.py checks Steps 2, 3, 5, 7 numerically (80,000 samples, 0 violations).
+- Reruns (copies, resource wrapper , single thread): params.py identical to params_output.txt; littlewood.gp n = 2..15 counts identical
+  (peaks ≤ [measurement omitted] footprint, logs/peaks.txt); kernel_check.py checks Steps 2, 3, 5, 7 numerically (80,000 samples, 0 violations).
 
 ## (4) What holds
 - Holds as written: the main claim (both parts, narrowed ranges, same rates), Littlewood, Eberhard, FJSS, VX Thm 1.1 and Cor 1.3
@@ -69,11 +69,11 @@ Not audited (outside the brief, as the page says): 2304.12075's G(n, p) transfer
 - Fails: nothing.
 
 ## Reviewer
-One reviewer subagent on the decisive step (Prop 9′ with exact formulas, its insertion into Prop 19 uniformly in m up to
+One reviewer review on the decisive step (Prop 9′ with exact formulas, its insertion into Prop 19 uniformly in m up to
 ⌈30(log d)²⌉, hidden n_K or exceptional-zero dependence): VERDICT CORRECT (absolute C₂ uniform in K; uniformity in m via
 2m log d ≤ 2X log d/d^{1/10} ≤ X/320; no extra term from a real zero under CT).
 
-## For the orchestrator
+## For the review
 - discoveries/random-polynomials-without-rh.md, consequences bullet 1: replace "a root in the roots of unity of order ≤ N" by
   "a root that is 0 or a root of unity of degree < N".
 - Riemann/Deep/HPAudit/REPORT.md dependency table, row "Random polynomials …": "the Legendre corollary survives with HB" is wrong

@@ -1,4 +1,4 @@
-# hdx_shortcert.py (explore64): rigorous grid argument for short links, window c >= 10.
+# hdx_shortcert.py (analysis): rigorous grid argument for short links, window c >= 10.
 # For c' in [g_j, g_{j+1}]:  e_k(c') <= e_k(g_j) < L_{j+1} <= Lam*(10, g_{j+1}) <= Lam*(10, c') <= Lam*(c, c')   (domain monotonicity of e_k;
 # Lam* nonincreasing in c' and nondecreasing in c).  e_k(g_j) < L_{j+1} is certified by >= k negative pivots of A_N - L_{j+1} I (arb).
 import sys, math

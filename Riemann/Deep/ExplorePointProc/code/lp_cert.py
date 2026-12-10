@@ -1,5 +1,5 @@
 
-# explore40: LP with safety margins for the augmented criterion at one lambda; writes rational certificate data.
+# analysis: LP with safety margins for the augmented criterion at one lambda; writes rational certificate data.
 # f(a) = sum_n B_n H_{2n}(sqrt(2pi) a/s) e^{-pi a^2/s^2}  (physicists' Hermite, B_n rational), fhat(u) = s sum_n (-1)^n B_n H_{2n}(sqrt(2pi) s u) e^{-pi s^2 u^2}
 import numpy as np, sys, time, threading, os, resource, json
 from fractions import Fraction as Fr

@@ -2,7 +2,7 @@ AUDIT PASSED: Λ > 3.324 holds as written — Bui–Milinovich's Lemma main admi
 
 # gapaudit: line-by-line referee of our record Λ > 3.324 (node N8, falsification first)
 
-Sources: BM = Bui–Milinovich arXiv 1410.3635v3 (latest; TeX `.scratch/gapaudit/bm/main.tex`, "l." = line, deleted after use);
+Sources: BM = Bui–Milinovich arXiv 1410.3635v3 (latest; TeX `[local file]`, "l." = line, deleted after use);
 BBLR = Bettin–Bui–Li–Radziwiłł arXiv 1609.02539v1 (TeX l.103-136, Thm 1.1; both TeX files deleted after use). Λ = limsup (t_{n+1}−t_n)·log t_n/(2π) over
 ordinates of zeros ON the critical line (BM l.53, l.63-66): unconditional (lesson 127), not the RH quantity λ.
 
@@ -15,7 +15,7 @@ ordinates of zeros ON the critical line (BM l.53, l.63-66): unconditional (lesso
 | Midpoint factor = e^{−iκπϑ(x1+x2−x3−x4)/2} = e^{ic(r2−r1)/2}; c_1 keeps (v−S)² | holds | l.377 factor y^{−(α3+β3)x−α3(x1+x2)−β3(x3+x4)}; l.422-433 Σ∂ gives −S independent of the evaluation point |
 | GapBar identity e^{ic(r2−r1)/2}U_L conj U_R = 4 sin(c(X1−X2+σ)/2) sin(c(X3−X4+σ)/2) | holds (exact) | algebra checked; 2000 random points at 50 digits: max error 1.9·10⁻⁵⁰ (`logs/idmaj.txt`) |
 | Code computes BM's functional for real P, r = 2, κ, v, ϑ | holds | independent 7-D integral (`indep7.py`, BM TeX only) = certmid's Arb h1 to 10 digits at degrees 8 and 16 |
-| Certified run certmid_r2_d80_k3.324 | holds, rerun identical | h1 = 1.00056020750 ± 4.5·10⁻¹⁵, H = 6.5058025·10⁻³⁷ ± 5.6·10⁻⁴⁷ (47 s, 207 MB) |
+| Certified run certmid_r2_d80_k3.324 | holds, rerun identical | h1 = 1.00056020750 ± 4.5·10⁻¹⁵, H = 6.5058025·10⁻³⁷ ± 5.6·10⁻⁴⁷ (47 s, ) |
 | Strict inequality decided by Arb | holds | `ok = H > 0 and Q1b > 0 and theta < 1/4` on Arb balls with tail radii added (certr.py l.89-104) |
 | Float ceiling 3.32658 (r = 2) not claimed as proved | holds | RECORDS.md l.24 "Method ceiling (float, not proved)"; GapBar REPORT "3.32658 (r = 2, float)" |
 
@@ -65,21 +65,21 @@ ordinates of zeros ON the critical line (BM l.53, l.63-66): unconditional (lesso
 - **Decision.** `ok = bool(H > 0 and Q1b > 0 and theta < fmpq(1, 4))` (certr.py l.104): Arb comparisons are True only if the
   whole ball is positive; H > 0 and Q1 > 0 give h1 > 1 and c_0 > 0.
 
-## (3) Falsification runs (all under memcap 290 MB, one process at a time)
+## (3) Falsification runs (all under resource wrapper , one process at a time)
 | Run | Result | Peak |
 |---|---|---|
-| indep7.py, BM's own data (r = 1, ϑ = 1/4, v = 1.26, κ = 3.18, P = 1−5.8x+6.4x², no shift), n = 12 | h1 = 1.0021778143 (BM: > 1.0002; GapCeil/GapLambda 1.00217781433) | < 45 MB |
-| indep7.py, midpoint μ = c/2, r = 2, deg 8 (optmid_r2_d8_k3.25.json), n = 12/16/20 | 1.0177219 / 1.01560266 / **1.0156026615** | 85 MB |
+| indep7.py, BM's own data (r = 1, ϑ = 1/4, v = 1.26, κ = 3.18, P = 1−5.8x+6.4x², no shift), n = 12 | h1 = 1.0021778143 (BM: > 1.0002; GapCeil/GapLambda 1.00217781433) | < [measurement omitted] |
+| indep7.py, midpoint μ = c/2, r = 2, deg 8 (optmid_r2_d8_k3.25.json), n = 12/16/20 | 1.0177219 / 1.01560266 / **1.0156026615** |  |
 | GapBar float (h1_float of that JSON) | 1.015602661541 | — |
-| certmid.py, same JSON, κ = 3.25, D = 60 (Arb) | **1.01560266154 ± 4.5·10⁻¹³**, certified | 86 MB |
-| certmid.py, d80 P reconstructed from the log (0 mismatches), κ = 3.324, D = 80 | Q0, Q1, h1 = 1.00056020750 ± 4.5·10⁻¹⁵, H, tail: identical to `GapBar/logs/certmid_r2_d80_k3.324.txt`; CERTIFIED True | 207 MB |
-| certmid.py, same P, κ = 3.3266 (above the float ceiling 3.32658) | h1 = 0.998453611563, H < 0, CERTIFIED False (consistent) | 185 MB |
+| certmid.py, same JSON, κ = 3.25, D = 60 (Arb) | **1.01560266154 ± 4.5·10⁻¹³**, certified |  |
+| certmid.py, d80 P reconstructed from the log (0 mismatches), κ = 3.324, D = 80 | Q0, Q1, h1 = 1.00056020750 ± 4.5·10⁻¹⁵, H, tail: identical to `GapBar/logs/certmid_r2_d80_k3.324.txt`; CERTIFIED True |  |
+| certmid.py, same P, κ = 3.3266 (above the float ceiling 3.32658) | h1 = 0.998453611563, H < 0, CERTIFIED False (consistent) |  |
 | identity at 2000 random (X1..X4, σ, c), 50 digits | max error 1.9·10⁻⁵⁰ | — |
-| test P = the d80 Legendre series cut at degree 16 (not optimal), κ = 3.324: certmid D = 80 / indep7 n = 24, 28 | 0.450910418099 ± 1.9·10⁻¹³ / 0.4509104178, **0.4509104181** | 209 / 272 MB top (RSS 298 MB) |
-| symmetry c_j(μ) = c_j(c − μ) (DERIVATION §4), indep7, deg 8, μ/c = 0.2 and 0.8, n = 16 | c0, c1 equal to 13 digits; h1 = 1.0065489444 both | 45 MB |
+| test P = the d80 Legendre series cut at degree 16 (not optimal), κ = 3.324: certmid D = 80 / indep7 n = 24, 28 | 0.450910418099 ± 1.9·10⁻¹³ / 0.4509104178, **0.4509104181** | 209 /  top |
+| symmetry c_j(μ) = c_j(c − μ) (DERIVATION §4), indep7, deg 8, μ/c = 0.2 and 0.8, n = 16 | c0, c1 equal to 13 digits; h1 = 1.0065489444 both |  |
 - The degree-8 agreement tests the whole Γ-array/Legendre chain (every array entry i, j < D enters through I^iφ), the twist and
   the r = 2 weights against a computation that uses only BM's TeX; the degree-16 test repeats this with certmid's exact D = 80,
-  κ = 3.324, v settings. Degree 80 itself is out of reach of 7-D quadrature (the n = 28 run already peaked at 272 MB); it uses the same code.
+  κ = 3.324, v settings. Degree 80 itself is out of reach of 7-D quadrature (the n = 28 run already peaked at [measurement omitted]); it uses the same code.
 
 ## (4) What holds, minor findings, dependents
 - **Holds as written:** Λ > 3.324 unconditionally; the identity; the certified run; the float ceiling 3.32658 is correctly labelled
@@ -88,7 +88,7 @@ ordinates of zeros ON the critical line (BM l.53, l.63-66): unconditional (lesso
   (b) BM Lemma 4.2's proof (l.488) quotes Σ_{n≤y}d_r(n) = y(log y)^{r−1}/(r−1)! + O((log y)^{r−2}); the error should carry a factor y.
   (c) BM's numerics use ϑ = 1/4, outside "ϑ < 1/4"; our runs use 2499/10000. (d) BM's quote of BBLR omits the coefficient
   hypotheses; the original has them and they hold. (e) The d80 input JSON is not in GapBar/logs (only the log's A_n list); the
-  exact reconstruction is `logs/optmid_r2_d80_k3.324_reconstructed.json` (orchestrator may copy it there).
+  exact reconstruction is `logs/optmid_r2_d80_k3.324_reconstructed.json`.
   (f) DERIVATION §1 (complex P) is an extension of BM's proof, not the printed lemma: Lemma main has M, not M̄, on the right
   (l.366), so for complex P it is not the mean square; BBLR's bilinear form makes the extension routine. Not load-bearing for 3.324
   (real P), only for "complex P is equivalent" in RECORDS.md l.24 and the barrier certificates of DERIVATION §7.
@@ -96,7 +96,7 @@ ordinates of zeros ON the critical line (BM l.53, l.63-66): unconditional (lesso
   Riemann/Tree/R447.lean (round 17 input check). None needs a change.
 
 ## Review
-- reviewer subagent, inline (BM reduction l.164-210, Lemma main l.364-384 and its proof, BBLR Thm 1.1, derivative step):
+- reviewer review, inline (BM reduction l.164-210, Lemma main l.364-384 and its proof, BBLR Thm 1.1, derivative step):
   **CORRECT** — Lemma main permits complex α3, β3 = O(1/L); κπ/2 is a fixed constant inside the uniform range together with the
   Cauchy circles; real P gives the conjugation; the twisted coefficients have modulus |d_r(h)P[h]|; differentiate the exact uniform
   formula before replacing log y/L by ϑ; c_0, c_1 are real; needs c_1 > 0 (certified).

@@ -12,9 +12,9 @@ L150  Cz <= 2.2538693927 (small 1.7300331016 med 0.4827680553 tail 0.0410682358 
 C400  Cz <= 4.4600754491 (small 2.0140343513 med 1.9951408811 tail 0.4509002168 [Imain 0.43100777 Ifar 2.52e-52 gN0-term 3.156e-03], g decreasing from L = 18.42, nu-intervals 2246) printed 4.46374163 margin 3.666e-03 | float est. of the paper (4.11) with own tail: 4.46217251
 D6000 Cz <= 4.5857010925 (small 2.0264935182 med 2.0722696066 tail 0.4869379676 [Imain 0.46548256 Ifar 2.58e-52 gN0-term 3.381e-03], g decreasing from L = 18.42, nu-intervals 3134) printed 4.58951035 margin 3.809e-03 | float est. of the paper (4.11) with own tail: 4.58781240
 done 289 s
-memcap: peak 31 MB rc=0
+
       292.73 real       256.62 user       166.34 sys
-            49217536  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -30,4 +30,4 @@ memcap: peak 31 MB rc=0
               678052  involuntary context switches
            353417076  instructions retired
            411400355  cycles elapsed
-             2277712  peak memory footprint
+

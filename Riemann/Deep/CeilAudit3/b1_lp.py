@@ -1,4 +1,6 @@
 
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, math, sys, time, json
 from scipy.optimize import linprog
 from scipy import sparse
@@ -6,7 +8,7 @@ from numpy.polynomial import chebyshev as C
 x=6e12; L=math.log(x/(4*math.pi)); pr=L/4; us=L/2
 th=0.8733458561067185768; y0=2*th-1
 ROW=2*pr*math.cosh(pr*y0)   # row fundamental amplitude per unit v(u*)
-d=np.load("/tmp/ceil3_lambda.npz"); u=d["u"]; mu=d["mu"]
+d=np.load((_paths_os.path.join(_paths_tmp(), 'ceil3_lambda.npz'))); u=d["u"]; mu=d["mu"]
 UEX=math.log(1e7)
 def points(U_max, ucut=math.log(3000.), bw=0.002, du=0.01):
     m1=u<ucut

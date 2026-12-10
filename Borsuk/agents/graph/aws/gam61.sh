@@ -1,1 +1,0 @@
-cd Borsuk/agents/graph && ( ulimit -v 30000000; $PY code/circ_sos_gamma.py 61 1,3,4,5,9,12,13,14,15,16,19,20,22,25,27 7 1e-4 SCS aws/cert/gam_p61_d7_scs.npz > aws/gam_p61_d7_scs.out 2>&1 ) & ( ulimit -v 30000000; $PY code/circ_sos_gamma.py 61 1,3,4,5,9,12,13,14,15,16,19,20,22,25,27 7 1e-4 CLARABEL2 aws/cert/gam_p61_d7.npz > aws/gam_p61_d7_c2.out 2>&1 ) & wait

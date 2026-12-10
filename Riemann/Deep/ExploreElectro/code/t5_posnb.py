@@ -1,5 +1,5 @@
-# t5_posnb.py (explore22): positivity-constrained ('DRT-style', c_k >= 0) Baez-Duarte distance vs the unconstrained one.
-# d_N^2 = min_c || chi_(0,1) - sum_{k<=N} c_k {1/(k t)} ||^2_{L^2(0,inf)} = 1 - 2 b.c + c.G c  (Vasyunin Gram, as explore13 nbgram.py).
+# t5_posnb.py (analysis): positivity-constrained ('DRT-style', c_k >= 0) Baez-Duarte distance vs the unconstrained one.
+# d_N^2 = min_c || chi_(0,1) - sum_{k<=N} c_k {1/(k t)} ||^2_{L^2(0,inf)} = 1 - 2 b.c + c.G c  (Vasyunin Gram, as analysis nbgram.py).
 # Elementary bound for c >= 0: on t > 1 the error is S/t, S = sum c_k/k; on (1/2,1) it is 1 + c_1 - S/t; hence
 # d^2 >= min_{S, A>=1} [S^2 + A^2/2 - 2 ln2 A S + S^2] = (1 - ln^2 2)/2 = 0.259775 for every N.
 import sys, math
@@ -36,7 +36,7 @@ def nnls_cd(G, b, sweeps=20000, tol=1e-15, lo=None, hi=None):
                 Gc += d * G[:, i]; c[i] = new; delta = max(delta, abs(d))
         if delta < tol: break
     return c, 1 - 2 * b @ c + c @ G @ c, it + 1
-# DH dictionary (explore13): F(x) = A(x) = sum_{n<=x} a_n, A = 0 on [0,1): no 1/t tail (no pole), so the bound above does not apply.
+# DH dictionary (analysis): F(x) = A(x) = sum_{n<=x} a_n, A = 0 on [0,1): no 1/t tail (no pole), so the bound above does not apply.
 kap = (math.sqrt(10 - 2 * math.sqrt(5)) - 2) / (math.sqrt(5) - 1)
 S5 = [0.0, 1.0, 1.0 + kap, 1.0, 0.0]
 def gdh_coprime(h, k):

@@ -16,7 +16,7 @@ L*=90 x0=1.0e+60 a0=66.407284: delta(x0)=(-9.426e-59 + 0.0j) (1st-order Laplace 
    max|G(z)-G(x0)| on edge (12 pts) 0.052283479 at theta=2pi*6/12 <= etaG 0.0532866: True (margin 0.001); max|u0(z)-a0| 0.0522864 <= beta 0.0533475: True; ray tail exponent <= -796.1
 time 432.8 s
       433.51 real       377.54 user         4.50 sys
-            69419008  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -32,5 +32,5 @@ time 432.8 s
               533666  involuntary context switches
            422615807  instructions retired
            188785266  cycles elapsed
-            14664160  peak memory footprint
-memcap: peak 69 MB rc=0
+
+

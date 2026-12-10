@@ -1,13 +1,13 @@
 (a) NEW: no source states Σ_{|D|~X}Σ_{χ∈Ĝ(D)}|L(½+δ+it, f⊗θ_χ)|² ≪ X^{3/2+O(δ)} (or X^{9/4} for Sym²f) unconditionally; only a GRH, per-D form is known (Blomer–Brumley, JEMS 26 (2024), arXiv 2009.07093, Lemma 13, m = 1). (b) NEW: Lemma L as a sieve tool and Theorem 2₁ (average-over-D density for f⊗θ_χ) found nowhere. (c) NEW: no external statement of the thresholds 1, (23−3√5)/8, 3, or of any explicit power of |D|, for these Frobenius conditions in every class.
 
 # STLemP novelty audit (adversarial, 2026-10-22)
-Brief `.scratch/orca/stlnov-brief.md`; scratch `.scratch/stlnov/` (deleted after the run). Earlier checks: ../ChebST/NOVELTY.md, NOVELTY2.md, ../RSFam/NOVELTY.md, ../RCApps5/NOVELTY2.md (family sieve, m = 0).
+Brief `[local file]`; scratch `[local file]` (deleted after the run). Earlier checks: ../ChebST/NOVELTY.md, NOVELTY2.md, ../RSFam/NOVELTY.md, ../RCApps5/NOVELTY2.md (family sieve, m = 0).
 
 ## Searched
 - arXiv math.NT monthly listings 2024-01 … 2026-10: 34 pages, 11,712 entries. Title keyword scan (class group, ideal/ring class, Heegner, CM point, toric, Waldspurger, theta, dihedral; Sato–Tate, Hecke eigenvalue, Fourier coefficient × primes/forms; large sieve, zero density, Lindelöf, moments × Rankin/quadratic/class/family): 393 titles checked, 14 abstracts read on arxiv.org/abs. API id_list: 897 abstracts (2024-01 … 03), then "Rate exceeded" (batch 7 of 30): stopped, no retry. Instead 87 arXiv full-search phrase queries (all years, abstract level; 0–14 hits each, 64 papers).
 - zbMATH Open API (with reviews): 36 reference-text searches = forward citations of Blomer 2004, Michel–Venkatesh 2007, Templier 2008/2011, Liu–Masri–Young 2013/2015, Feigon–Whitehouse 2009, Sugiyama–Tsuzuki, Duke–Friedlander–Iwaniec 1995, Duke–Kowalski 2000, Michel 2004, Harcos–Michel 2006, Fouvry–Iwaniec 2003, Blomer–Harcos 2008/2010, Blomer–Brumley, Blomer–Brumley–Khayutin, Khayutin 2019, Ditchen, Nordentoft, Masri 2007, Michel–Ramakrishnan, Rodriguez-Villegas–Yang, Huang–Lester, Vatsal 2002, BTZ, Humphries–Thorner, Pascadi–Thorner, Thorner 2021, Lemke Oliver–Thorner, Kowalski–Michel 2002, Thorner–Zaman, Heath-Brown–Pierce, Wong 2019, Young; 59 review-text searches. 1,909 documents, keyword-filtered, about 30 reviews read.
 - TeX read (rg): Templier 0902.2496, Nordentoft 2105.09130, Blomer–Brumley 2009.07093, Blomer–Brumley–Khayutin 2212.06280 (Van Order 1903.06722: source not served, abstract only).
-- Semantic Scholar: citations of 17 arXiv seeds (146 works, 16 keyword hits, none relevant). OpenAlex: refused (IP daily budget exhausted, HTTP 429), not used. Zenodo: 15 phrase queries, nothing. openai/math: 749 preprints, CONTENTS.md (372 entries): only torus packets in degree ≥ 4 fields.
+- Semantic Scholar: citations of 17 arXiv seeds (146 works, 16 keyword hits, none relevant). OpenAlex: refused (IP [redacted] exhausted, HTTP 429), not used. Zenodo: 15 phrase queries, nothing. the cited source/math: 749 preprints, CONTENTS.md (372 entries): only torus packets in degree ≥ 4 fields.
 
 ## Closest results (statements read)
 | Work | Proves | Relation to (a)–(c) |

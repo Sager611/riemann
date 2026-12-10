@@ -38,7 +38,7 @@ Notation: S_χ(y) = Σ_{n≤y} χ(n); κ_χ as above (for q = 1, κ(y) = {y}); r
 * **Theorem B_χ (open range).** If L(s,χ) ≠ 0 on Re s > θ ≥ 1/2 and p < 1/θ: ‖1 + Σ_{k≤N} μ(k)χ(k)(1 − k/N)λ_k‖_p ≪ N^{−η}
   for every η < 1/p − θ.
 * **Necessity** holds for all 1 < p < ∞; so for p > 2 the criterion fails for every χ (unconditionally).
-* **Corollaries.** Unconditional for every χ and 1 < p ≤ 8/7 (OpenAI's 7/8 half-plane for all Dirichlet L, Lean port
+* **Corollaries.** Unconditional for every χ and 1 < p ≤ 8/7 (the cited source's 7/8 half-plane for all Dirichlet L, Lean port
   `OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re` in Riemann/Deep/QRH, sorry-free) and for 1 < p ≤ 1/0.87338196661320752
   = 1.1449744 (Bebel, QuasiRiemannTracker, 31 Oct 2026: ζ and every Dirichlet L; Lean-kernel-checked per the tracker,
   axiom list not inspected by us). GRH for χ ⟺ the criterion for all p ∈ (1,2). For principal χ mod q the criterion is
@@ -141,7 +141,7 @@ Limits of the search: OpenAlex and the arXiv API throttled (HTTP 429) part-way; 
 
 Assessment: new to our search, but a routine extension of our own NBLp theorem (one genuinely new step, A4 for
 non-principal χ). It belongs in COROLLARIES.md (or as a generalisation line on the NBLp discovery page), not as a separate
-DISCOVERIES entry; the orchestrator decides.
+DISCOVERIES entry; the review decides.
 
 ## 7. Files
 

@@ -2,6 +2,7 @@
 # normal margin m(X): largest eps with a 5-colouring s.t. monochromatic pairs have pessimistic cells L_X >= eps from antipodal.
 # angles: sample screen (NS points per cell) then SLSQP (xang-style) for screened pairs; only SLSQP-verified edges are used.
 # env: SEED, START (npy path or 'tri'), TL (s), NC (candidates/round), NS, SLACK (deg), TAG, OUTDIR
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, os, sys, time, json
 from scipy.optimize import minimize, nnls
 from pysat.solvers import Cadical153
@@ -9,7 +10,7 @@ import xconf_lib as xl
 r = 1/3; R = np.sqrt(r)
 SEED = int(os.environ.get('SEED', '1')); rng = np.random.default_rng(SEED)
 TL = float(os.environ.get('TL', '600')); NC = int(os.environ.get('NC', '200')); NS = int(os.environ.get('NS', '64'))
-SLACK = float(os.environ.get('SLACK', '8')); TAG = os.environ.get('TAG', 'xadv'); OUTD = os.environ.get('OUTDIR', '/tmp')
+SLACK = float(os.environ.get('SLACK', '8')); TAG = os.environ.get('TAG', 'xadv'); OUTD = os.environ.get('OUTDIR', (_paths_tmp()))
 P = np.array([[1/np.sqrt(3), 0, 0, 0], [-1/(2*np.sqrt(3)), 0.5, 0, 0], [-1/(2*np.sqrt(3)), -0.5, 0, 0]])
 st = os.environ.get('START', 'tri')
 X = P.copy() if st == 'tri' else np.load(st)

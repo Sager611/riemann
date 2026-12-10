@@ -1,4 +1,4 @@
-"""explore53 CERTIFICATE: Arb values of BM's main-term moments <S^m>, m <= K (= 2J), for ONE amplifier, midpoint mollifier,
+"""analysis CERTIFICATE: Arb values of BM's main-term moments <S^m>, m <= K (= 2J), for ONE amplifier, midpoint mollifier,
 and the J-th order criterion H = -sum_j a_j kappa^{2j} c_j(v) > 0  (c_j(v) = <(v - S)^{2j}>, CERT.md).
 Reduction as GapBar certr.py/gtw.py (read-only import of gcert for Legendre operators and utilities):
   Q[(.)] = sum_{M,N} Gam_MN <I^M phi, X^{r^2-1} (.) I^N phi>,  phi = I^{2r} f,  f(U) = sum_n A_n P_n(2U/theta - 1);

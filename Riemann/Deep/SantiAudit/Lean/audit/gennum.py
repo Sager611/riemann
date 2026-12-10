@@ -1,4 +1,5 @@
 
+import os as _paths_os
 from fractions import Fraction as Fr
 import math
 D=10**20
@@ -63,7 +64,7 @@ o.append('  have h2 : %s / F.sqrt 2 ≤ %s / (141421356237 / 100000000000) :='%(
 o.append('    div_le_div_of_nonneg_left (by norm_num) (by norm_num) hsl')
 o.append('  have h3 : %s ≤ 2 - 1 / 2 / 2 - %s / (141421356237 / 100000000000) := by norm_num'%(L(CLO),L(U)))
 o.append('  linarith')
-open('/Users/adriansager/playground/riemann/.scratch/e1lean/numB.lean','w').write('\n'.join(o)+'\n')
-open('/Users/adriansager/playground/riemann/.scratch/e1lean/CLO.txt','w').write(L(CLO)+'\n'+L(U)+'\n')
+open((_paths_os.environ.get('RIEMANN_PATH_D7828F451D', 'input-d7828f451d.lean')),'w').write('\n'.join(o)+'\n')
+open((_paths_os.environ.get('RIEMANN_PATH_8E3A92EC32', 'input-8e3a92ec32.txt')),'w').write(L(CLO)+'\n'+L(U)+'\n')
 print(len(o), max(len(x) for x in o))
 

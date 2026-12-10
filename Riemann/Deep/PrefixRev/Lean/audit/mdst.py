@@ -1,11 +1,12 @@
+import os as _paths_os
 import re
-blocks = open(".scratch/prefixlean/statements.txt").read().split("\n\n-- ")
+blocks = open((_paths_os.environ.get('RIEMANN_PATH_3E46F33BCE', 'input-3e46f33bce.txt'))).read().split("\n\n-- ")
 byname = {}
 for b in blocks:
     b = b if b.startswith("-- ") else "-- " + b
     m = re.search(r"^(theorem|def) (\S+)", b, re.M)
     if m: byname[m.group(2)] = b.strip()
-sig = open(".scratch/prefixlean/signatures.txt").read()
+sig = open((_paths_os.environ.get('RIEMANN_PATH_60A4CCBB7C', 'input-60a4ccbb7c.txt'))).read()
 def sigof(name):
     m = re.search(r"(@PrefixRev\." + name + r" :.*?)(?=\n@PrefixRev\.|\ndef PrefixRev\.|\nmemcap)", sig, re.S)
     return m.group(1).strip() if m else None
@@ -29,5 +30,5 @@ for title, names in order:
             out.append("\n".join(lines))
         out.append("")
     out.append("~~~"); out.append("")
-open(".scratch/prefixlean/md_statements.txt", "w").write("\n".join(out))
+open((_paths_os.environ.get('RIEMANN_PATH_4BC7E4B8F7', 'input-4bc7e4b8f7.txt')), "w").write("\n".join(out))
 print(len(out), sum(1 for l in out if "missing" in l))

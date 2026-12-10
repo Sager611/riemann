@@ -1,5 +1,6 @@
+import os as _paths_os
 import re, collections
-D = '/Users/adriansager/playground/riemann/.scratch/alpaudit/'
+D = (_paths_os.environ.get('RIEMANN_PATH_C9E6B0F05D', 'input-c9e6b0f05d') + '/')
 q = collections.Counter()
 for l in open(D + 'cls_bad.tsv'):
     p = l.rstrip('\n').split('\t')

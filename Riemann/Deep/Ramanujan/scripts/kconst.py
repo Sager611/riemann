@@ -1,5 +1,6 @@
+import os as _paths_os
 import os
-BASE = os.path.abspath(os.environ.get('RAMAUDIT', '.scratch/ramaudit')) + '/'
+BASE = os.path.abspath(os.environ.get('RAMAUDIT', (_paths_os.environ.get('RIEMANN_PATH_4E7CCFCFAD', 'input-4e7ccfcfad')))) + '/'
 import mpmath as mp, numpy as np, time
 mp.mp.dps = 20
 t0 = time.time()

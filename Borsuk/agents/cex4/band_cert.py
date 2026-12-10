@@ -6,13 +6,15 @@ Edges: pairs at exact distance in [sqrt(T2), 1].  Not 5-colourable => every cove
 containing a pair at distance in [sqrt(T2), 1] (Lemma B fails for every eps >= 1 - sqrt(T2)).
 Points: the CEGAR set (first 3 rows = contacts, floats), non-contacts rounded to 1e-12 and shrunk toward 0 until exactly inside.
 Usage: band_cert.py S.npy T2 OUT FRAME [KISSAT DRATTRIM]   (T2 a fraction)"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, subprocess, numpy as np
 from fractions import Fraction as Fr
 from math import lcm
 from pysat.solvers import Cadical153
 S = np.load(sys.argv[1]); T2 = Fr(sys.argv[2]); out = sys.argv[3]; FRAME = sys.argv[4]
-KIS = sys.argv[5] if len(sys.argv) > 5 else 'Borsuk/.scratch/tools/kissat/build/kissat'
-DT = sys.argv[6] if len(sys.argv) > 6 else 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = sys.argv[5] if len(sys.argv) > 5 else (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat'))
+DT = sys.argv[6] if len(sys.argv) > 6 else (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 # Q(sqrt3) numbers as (a, b) = a + b sqrt3
 def sgn(a, b):
     if b == 0: return (a > 0) - (a < 0)

@@ -1,6 +1,6 @@
-# Audit of Theorem P7 (agent p7cert), computer part included
+# Audit of Theorem P7 (agent a research track), computer part included
 
-Auditor: simplex8, 2026-12-02. Brief: orchestrator, ~00:45 UTC.
+Auditor: simplex8, 2026-12-02. Brief: review, ~00:45 UTC.
 
 **Scope.** Five items:
 1. reduction;
@@ -12,7 +12,7 @@ Auditor: simplex8, 2026-12-02. Brief: orchestrator, ~00:45 UTC.
 **Read in full** (Borsuk/agents/p7cert/):
 - P7_note.md, p7cert.c (sha256 6b7293105d973440…), p7drive.py, verify_p7.py, aws_drv.sh, aws_verify.sh;
 - leaf files drv_0.3914.jsonl and aws/drv_0.38{8,6,5}.jsonl, with their .out files;
-- AWS verify outputs;
+- remote verify outputs;
 - falsifier.py, falsifier_points.json.
 
 **Own code.** Borsuk/agents/simplex8/:
@@ -132,7 +132,7 @@ Re-derived:
 - FMA contraction only affects heuristic code. My clang -ffp-contract=off build reproduces all 61 decisions at 0.3914.
   Patch counts agree on 60/61 boxes and worst values on 12/61, which is heuristic floating-point noise. The flags of
   the recorded local build are not recorded; clang's default contracts to FMA on arm64.
-- Builds: gcc -O2 on x86-64 (AWS) and clang (local). Neither uses fast-math.
+- Builds: gcc -O2 on x86-64 (remote) and clang (local). Neither uses fast-math.
 
 **Slip 1** (line 206, lip block). mk(Td·EK·Td) wraps a round-to-nearest product of two non-exact doubles as if exact.
 
@@ -158,12 +158,12 @@ guard). Replays of every cert leaf with the fixed build are in the table below.
 
 | r₀ | certified | decisions vs record | all fields (decision, patches, worst) vs record | worst bound | platform |
 |---|---|---|---|---|---|
-| 0.3914 | 61/61 | identical | 12/61 identical (heuristic floating-point noise; recorded build flags unknown) | −4.6·10⁻⁷ | macOS arm64, clang -ffp-contract=off |
-| 0.388 | 444/444 | identical | identical | −5.1·10⁻⁸ | AWS x86-64, gcc 11.5 |
-| 0.386 | 1,347/1,347 | identical | identical | −5.7·10⁻⁸ | AWS |
-| 0.385 | 2,721/2,721 | identical | identical | −4.4·10⁻⁸ | AWS |
+| 0.3914 | 61/61 | identical | 12/61 identical (heuristic floating-point noise; recorded build flags unknown) | −4.6·10⁻⁷ |  arm64, clang -ffp-contract=off |
+| 0.388 | 444/444 | identical | identical | −5.1·10⁻⁸ | remote x86-64, gcc 11.5 |
+| 0.386 | 1,347/1,347 | identical | identical | −5.7·10⁻⁸ | remote |
+| 0.385 | 2,721/2,721 | identical | identical | −4.4·10⁻⁸ | remote |
 
-The fixes did not change any decision. On AWS they did not change a single patch count or bound. The certification by
+The fixes did not change any decision. On remote they did not change a single patch count or bound. The certification by
 icert does not depend on p7cert.c.
 
 **Provenance.** The recorded 0.3914 verify (23:55 UTC) predates the 00:14 UTC source change (Rx from the double below r₀;
@@ -172,7 +172,7 @@ effect ≤ 10⁻¹⁶). My replays and icert use the current inputs.
 ## 4. Independence (REWORD; independent verification supplied)
 **What p7cert's verify does.**
 - Steps 1–4 are exact checks, written by the same agent.
-- Step 5 re-runs the same certifier, also on AWS (same source, gcc). That shows reproducibility, not correctness.
+- Step 5 re-runs the same certifier, also on remote (same source, gcc). That shows reproducibility, not correctness.
 
 **Independent verification by this audit.**
 
@@ -203,10 +203,10 @@ icert v2 results:
 
 | r₀ | cert leaves | icert-certified | splits | patches (icert / p7cert) | worst bound | platform |
 |---|---|---|---|---|---|---|
-| 0.3914 | 61 | 61 | 0 | 1.37·10⁶ / 1.04·10⁶ | −1.5·10⁻⁶ | macOS arm64, clang |
-| 0.388 | 444 | 444 | 0 | 7.89·10⁶ / 5.95·10⁶ | −5.1·10⁻⁷ | AWS x86-64, gcc 11.5 |
-| 0.386 | 1,347 | 1,347 | 0 | 1.66·10⁷ / 1.35·10⁷ | −2.5·10⁻⁷ | AWS |
-| 0.385 | 2,721 | 2,721 | 0 | 2.97·10⁷ / 2.47·10⁷ | −5.1·10⁻⁸ | AWS |
+| 0.3914 | 61 | 61 | 0 | 1.37·10⁶ / 1.04·10⁶ | −1.5·10⁻⁶ |  arm64, clang |
+| 0.388 | 444 | 444 | 0 | 7.89·10⁶ / 5.95·10⁶ | −5.1·10⁻⁷ | remote x86-64, gcc 11.5 |
+| 0.386 | 1,347 | 1,347 | 0 | 1.66·10⁷ / 1.35·10⁷ | −2.5·10⁻⁷ | remote |
+| 0.385 | 2,721 | 2,721 | 0 | 2.97·10⁷ / 2.47·10⁷ | −5.1·10⁻⁸ | remote |
 
 v1 (before the review fixes) gave the same results and the same patch counts at 0.3914, 0.388 and 0.386; its 0.385 run
 was stopped. All numbers above are v2.
@@ -227,7 +227,7 @@ was stopped. All numbers above are v2.
   - 0.385: 57 configurations, max diameter 0.9595.
   - None ≥ 1; Φ ≤ the leaf's worst bound always.
 
-**Wording.** Replace "CERTIFIED (AWS, independently re-verified)" with "certified: p7cert.c with the audit's 3-line fix
+**Wording.** Replace "CERTIFIED (remote, independently re-verified)" with "certified: p7cert.c with the audit's 3-line fix
 (p7audit/p7cert_fixed.c; the unfixed p7cert.c gives the same decisions), plus an independent re-certification of every
 leaf by simplex8 (icert.c + audit_p7_indep.py)".
 
@@ -254,9 +254,9 @@ The falsifier refutes the full-range nearest-contact partition claim (P7 for r�
 | r₀ | leaves fund / r / cert | p7cert verify (replay, unfixed) | fixed p7cert replay | own exact checks | icert v2 | status |
 |---|---|---|---|---|---|---|
 | 0.3914 | 17 / 236 / 61 | passed (local, pre-fix source) | 61/61 | passed | 61/61 | certified, 2 implementations |
-| 0.388 | 160 / 1,375 / 444 | passed (AWS) | 444/444 | passed | 444/444 | certified, 2 implementations |
-| 0.386 | 366 / 3,852 / 1,347 | passed (AWS) | 1,347/1,347 | passed | 1,347/1,347 | certified, 2 implementations |
-| 0.385 | 629 / 7,542 / 2,721 | passed (AWS, 01:07 UTC) | 2,721/2,721 | passed | 2,721/2,721 | certified, 2 implementations |
+| 0.388 | 160 / 1,375 / 444 | passed (remote) | 444/444 | passed | 444/444 | certified, 2 implementations |
+| 0.386 | 366 / 3,852 / 1,347 | passed (remote) | 1,347/1,347 | passed | 1,347/1,347 | certified, 2 implementations |
+| 0.385 | 629 / 7,542 / 2,721 | passed (remote, 01:07 UTC) | 2,721/2,721 | passed | 2,721/2,721 | certified, 2 implementations |
 | 0.384 | running: 135,213 nodes, 13,194 cert at 01:50 UTC | — | — | — | — | not certified |
 
 At all four levels, both the independent certification (own exact checks plus icert) and the fixed p7cert replay are
@@ -291,15 +291,15 @@ Finishing the run alone is not enough.
 B=Borsuk/agents/simplex8; L=Borsuk/agents/p7cert/aws   # 0.3914: Borsuk/agents/p7cert/drv_0.3914.jsonl
 cc -O2 -ffp-contract=off -o $B/p7audit/icert $B/p7audit/icert.c -lm
 $B/p7audit/icert < $B/p7audit/smoke_icert.in                                  # smoke test (p7audit_smoke.py writes the input)
-python3 $B/p7audit_icert.py R0 $L/drv_R0.jsonl OUT.jsonl 1 0                   # icert on every cert leaf (AWS: p7audit/aws_icert.sh)
+python3 $B/p7audit_icert.py R0 $L/drv_R0.jsonl OUT.jsonl 1 0                   # icert on every cert leaf (remote: [local file])
 uv run --no-project --with numpy python $B/audit_p7_indep.py R0 $L/drv_R0.jsonl   # exact cover / fund / r checks
 python3 $B/audit_p7_falsifier.py                                               # exact falsifier check
 python3 $B/p7audit_patch.py && cc -O2 -ffp-contract=off -o $B/p7audit/p7cert_fixed $B/p7audit/p7cert_fixed.c -lm
-python3 $B/p7audit_replay.py R0 $L/drv_R0.jsonl $B/p7audit/p7cert_fixed OUT.jsonl  # fixed p7cert replay (AWS: p7audit/aws_p7fix.sh)
+python3 $B/p7audit_replay.py R0 $L/drv_R0.jsonl $B/p7audit/p7cert_fixed OUT.jsonl  # fixed p7cert replay (remote: [local file])
 python3 $B/p7audit_collect.py                                                  # summary of all runs
 ```
 Leaf files are p7cert's drv_0.3914.jsonl and aws/drv_0.38{8,6,5}.jsonl. The audit ran on byte-identical copies, checked
-against the AWS originals (sha256 prefixes):
+against the remote originals (sha256 prefixes):
 - 0.3914: 596b5b18626ce8da
 - 0.388: 745d1c132463649f
 - 0.386: 4b5b771264b689fc
@@ -309,10 +309,10 @@ Sources:
 - icert.c sha256 245147686485622b…
 - p7cert_fixed.c a9a78bc2be130833…
 
-AWS builds use gcc 11.5 -O2 -ffp-contract=off. Outputs are in aws/icert2/ and aws/p7fix/.
+remote builds use gcc 11.5 -O2 -ffp-contract=off. Outputs are in aws/icert2/ and aws/p7fix/.
 
 ## 9. Review record
-| what | reviewer verdict (fresh subagent) | UTC |
+| what | reviewer verdict (fresh review) | UTC |
 |---|---|---|
 | icert method note v1 | GAPS: exact K, subnormal exactness, mask convention | ~02:00 |
 | icert.c v1 | BUGS: exact K, subdivision below ulp, NaN | ~02:00 |

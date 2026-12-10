@@ -13,4 +13,4 @@ Ex. 2 (R = Z[i], hermitian): L = Z[i]^2, H_L = [[2,1+i],[1-i,3]]; M = Z[i]^2, H_
  P=[[(1+0j), 1j], [(1+0j), (-0-1j)]]: C=1.9264 logC=0.6557 | L: deg=-1.3863 muMax=-0.3466 muMin=-0.3466 | M: muMax=-0.0000 | im: muMin=-0.5199
    (b) -0.3466 <= 0.6557 True; (a) -0.3466 <= 0.6557 True; image: -1.0022 <= -0.5199 True
 Sharpness: L = Z^2 standard into Z^3 standard isometrically: muMax L = -0.0  muMax M + log C = 0.0
-memcap: peak 0 MB rc=0
+

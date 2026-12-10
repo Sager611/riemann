@@ -1,4 +1,4 @@
-# explore55 control: Milinovich-Ng J_{-1} >= |sum M(1-rho)/zeta'(rho)|^2 / sum|M(rho)|^2 (features M(rho)); does adding conj features help?
+# analysis control: Milinovich-Ng J_{-1} >= |sum M(1-rho)/zeta'(rho)|^2 / sum|M(rho)|^2 (features M(rho)); does adding conj features help?
 import numpy as np, sys
 from moll import feats
 from rs import zprime

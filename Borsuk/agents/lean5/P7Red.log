@@ -4,4 +4,4 @@
 'P7Red.dirGoodB_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P7Red.Tmat_example_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P7Red.P7Cell_1957_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
-memcap: peak 2676 MB, rc 0, 64 s
+

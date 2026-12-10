@@ -1,4 +1,4 @@
-# ExplorePotential (explore35): derivations
+# ExplorePotential (analysis): derivations
 
 Zeros ρ = β + iγ of ζ (or of the Davenport–Heilbronn function f), counted with multiplicity; δ = β − 1/2; 0 < γ ≤ T.
 S(x, T) = Σ_{0<γ≤T} x^{iγ} (ordinates only), L(x, T) = Σ_{0<γ≤T} x^ρ, x > 1; e(u) = e^{2πiu}; x_k = e^{2πkα}, so Σ_γ e(kαγ) = S(x_k, T).

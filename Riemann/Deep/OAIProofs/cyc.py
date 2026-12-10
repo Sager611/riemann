@@ -31,7 +31,7 @@ def class_sums(layers, N, batch=4000):
     """layers: list of term lists. returns dict mu -> exact int A(mu)"""
     arrs = [layer_arrays(t, N) for t in layers]
     tmax = max(len(t) for t in layers)
-    batch = max(20, min(batch, 6_000_000 // (tmax * N)))   # keeps the (T,B,N) int64 array under ~50 MB
+    batch = max(20, min(batch, 6_000_000 // (tmax * N)))   # keeps the (T,B,N) int64 array under ~[measurement omitted]
     P = list(mn.partitions(N))
     idx = {mu: k for k, mu in enumerate(P)}
     A = np.zeros(len(P), dtype=np.int64)

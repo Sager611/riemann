@@ -1,1 +1,0 @@
-export EQTOP_MAX_CLAUSES=200000000; timeout 21600 $PY Borsuk/agents/eqtop/shapes_sat.py --shapes 0,2,3,4 --modes T --out Borsuk/agents/eqtop/aws/hs_0_2_3_4.jsonl

@@ -3,6 +3,8 @@
 # 1. rationalise the points in xi-coordinates (xi1 = sqrt3*x1), denominator D, strictly inside Omega (except exact contacts)
 # 2. recompute every conflict exactly: far (|y-y'|^2 >= 1) or a rational u (denominator E) with A u >= b, |u|^2 <= 1
 # 3. write the CNF (5-colouring, contacts fixed to colours 1,2,3) and a JSON with points, edges, witnesses
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, sys, json, subprocess, os
 from fractions import Fraction as Fr
 import fixed_test as ft
@@ -50,8 +52,8 @@ def check_u(Y1, Y2, U):
     return True
 # float data for witnesses
 X = np.array([[p[0]/D/S3, p[1]/D, p[2]/D, p[3]/D] for p in pts])
-fn = f'/tmp/{os.path.basename(pref)}_exact.pts'; ft.write_pts(fn, X)
-eo = f'/tmp/{os.path.basename(pref)}_exact.edges'
+fn = f'{_paths_os.path.join(_paths_tmp(), "")}{os.path.basename(pref)}_exact.pts'; ft.write_pts(fn, X)
+eo = f'{_paths_os.path.join(_paths_tmp(), "")}{os.path.basename(pref)}_exact.edges'
 subprocess.run([ft.BIN, 'pairs', fn, eo], check=True, stderr=subprocess.DEVNULL)
 Ef = np.loadtxt(eo, ndmin=2)
 edges = []; wit = {}; dropped = 0

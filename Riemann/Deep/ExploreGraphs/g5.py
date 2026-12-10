@@ -1,4 +1,4 @@
-# explore12 g5: frozen Riemann-Siegel cosine polynomial g_N(tau)=sum_{n<=N} n^-1/2 cos(tau log(N/n)):
+# analysis g5: frozen Riemann-Siegel cosine polynomial g_N(tau)=sum_{n<=N} n^-1/2 cos(tau log(N/n)):
 # real-rootedness (graph RS-lookalikes are real-rooted by unitarity) vs the flat-density positivity barrier
 import numpy as np, math
 from g1 import vonmangoldt

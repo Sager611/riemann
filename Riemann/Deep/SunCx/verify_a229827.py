@@ -3,7 +3,7 @@
 P(a_1)+a_2, ..., P(a_q)+a_1 pairwise distinct.  Earlier monomial form (OEIS revisions #16-#36; NMBRTHRY list, 2013-10-01):
 P = x^k, 0 <= k <= q-2, except 2 | q and k = 1.
 
-Certified here (stdlib only; about 1 minute, < 200 MB):
+Certified here (stdlib only; about 1 minute, < [measurement omitted]):
  [1] Reduction.  For bijective P, an order works iff u o P is a q-cycle for some complete mapping u of (F_q,+)
      (u and u + id bijective; take u = pi o P^-1, pi: a_i -> a_{i+1}).  A q-cycle has sign (-1)^(q-1).
  [2] q = 4:  all 8 complete mappings are even (they are w x + c, w^2 x + c), a 4-cycle is odd, so every even P fails:

@@ -7,4 +7,4 @@ theta=0.610 c=0.15861 | E1 nu=0.2075 kappa=0.149438 LB=0.158606 | kept nu=0.2371
 theta=0.620 c=0.18178 | E1 nu=0.2150 kappa=0.154985 LB=0.181779 | kept nu=0.2457 kappa=0.177814 LB=0.181779
 theta=0.630 c=0.20411 | E1 nu=0.2225 kappa=0.160541 LB=0.204114 | kept nu=0.2543 kappa=0.184223 LB=0.204114
 kappa((2/7)(3t-1)) = c(t) at theta = 0.6176
-memcap: peak 46 MB rc=0
+

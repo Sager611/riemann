@@ -1,4 +1,4 @@
-# Class 3 — deformations of ℂP² ⊂ ℝ⁸ (agent n8, 2026-12-01)
+# Class 3 — deformations of ℂP² ⊂ ℝ⁸ (agent a research track, 2026-12-01)
 
 ι(z) = zz* − I/3 ∈ Herm₃⁰ ≅ ℝ⁸, |ιz − ιw|² = 2 − 2|⟨z, w⟩|², diametral pairs = orthogonal pairs O; b(ℂP²) = 9 (≤ 9 R045; ≥ 9 by the spectral map σ: S⁸ → M(ℂP²) and Lemma T(a)).
 For b ≥ 10 a deformation must change the closed relation, not just the metric: b of a compact set depends only on (X, diametral relation).
@@ -22,7 +22,7 @@ Computation: η = polynomial of degree ≤ DEG in the coordinates of ι(z) (all 
 |---|---|---|---|---|---|
 | ℂP² ⊂ ℝ⁸ | 2, 3, 4 | 91–92, 252, 604 | 29, 29, 29 | 29 | 0 |
 | ℝP² ⊂ ℝ⁵ | 2, 3, 4, 5 | 28, 48, 76, 112 | 13 | 13 | 0 |
-| ℝP³ ⊂ ℝ⁹ (OpenAI) | 2, 3 | 85, 179 | 40, 40 | 40 | 0 |
+| ℝP³ ⊂ ℝ⁹ (external) | 2, 3 | 85, 179 | 40, 40 | 40 | 0 |
 (singular-value gaps ≥ 10¹⁴.) So the projector sets are infinitesimally rigid: a smooth deformation that keeps the whole orthogonality relation diametral is, to first order, a similarity plus a reparametrisation; every other deformation loses most of the relation at first order, which can only help a 9-cover.
 
 ## Thickening is impossible

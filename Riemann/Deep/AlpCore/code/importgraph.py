@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # Build the import graph of the Alpoge archive (streamed; header lines only).
+import os as _paths_os
 import os, sys, array, re
-SRC = "/Users/adriansager/playground/riemann/.scratch/alp/lean/src"
-OUT = "/Users/adriansager/playground/riemann/.scratch/alpcore"
+SRC = (_paths_os.environ.get('RIEMANN_PATH_3D7293B722', 'input-3d7293b722'))
+OUT = (_paths_os.environ.get('RIEMANN_PATH_786A9589C1', 'input-786a9589c1'))
 files = [l.strip()[2:] for l in open(OUT + "/files.txt") if l.strip()]
 mods = [f[:-5].replace("/", ".") for f in files]
 idx = {m: i for i, m in enumerate(mods)}

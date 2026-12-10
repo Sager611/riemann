@@ -1,5 +1,5 @@
 --- verify_arcs_fresh.py	2026-10-29 04:03:04
-+++ /Users/adriansager/playground/riemann/Riemann/Deep/HP141/DBNB2/verify_arcs_141.py	2026-11-14 21:05:17
++++ Riemann/Deep/HP141/DBNB2/verify_arcs_141.py	2026-11-14 21:05:17
 @@ -31,10 +31,46 @@
  BOUND={
   'plan':('lambda_round14/material/m8_late/M8_LATE_PLAN.json','ec346b7c1136eda38021eb6323033b3b48ed21e6f7458eeeac7cc9579db2497a'),

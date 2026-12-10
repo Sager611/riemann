@@ -14,7 +14,7 @@
   corrects "under RH"), L^4-Wirtinger Lambda > 2.64 (Bui-Hall-Subira-Jorge 2511.14415, Thm gapthm, P = 1); no 2025-2026 paper or Zenodo item beats them (our gaplambda agent's target is not pre-empted): HOLDS.
 * Harvest: 2611.14486's remark (l.199) 'no serious attempt to obtain the best constant': the Selberg minorant of [-1, 1] was chosen for
   easy verification, a degree-162 Gaussian polynomial already gives below 0.7864; mu <= 1/2 and lambda below 0.7892 stay open:
-  candidate (Orca): optimise the minorant and substitute the 2026 inputs (simple zeros on the line).
+  candidate: optimise the minorant and substitute the 2026 inputs (simple zeros on the line).
 * Refutation: arXiv 2611.12438 (Yin, Zhao, Hao, Sun, 9 Nov 2026) claims RH (l.157-160); its Prop. 3.1 (l.1218-1232) infers
   |zeta(a+ib)| != |zeta(1-a-ib)| from |chi(a+ib)| != 1, which fails when both vanish, as at every zero: REFUTATIONS.
 * Exploration: population genetics (Ewens, Poisson-Dirichlet: value distribution only, already R370), array signal processing

@@ -1,7 +1,7 @@
   ***   Warning: new maximum stack size = 120012800 (114.453 Mbytes).
-memcap: peak 4 MB rc=0
+
        60.30 real        48.59 user        31.86 sys
-            11272192  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -17,4 +17,4 @@ memcap: peak 4 MB rc=0
               160697  involuntary context switches
            108336742  instructions retired
            115589558  cycles elapsed
-             2277712  peak memory footprint
+

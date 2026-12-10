@@ -2,7 +2,7 @@ KNOWN: PairEx and ThinH are formalized classical analytic number theory with mat
 
 # AlpHost: the hosts of L. Alpöge's Lean archive (PairEx, pair_share, ThinH) — known averaging, new, or false? (alphost, 20 Nov 2026, 21:00–22:10 UTC)
 
-Archive src = .scratch/alp/lean/src (READ-ONLY; no Lean, no lake); AA = src/Development/AutomorphicArithmetic; JCS = src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums. Statements in standard notation and the full proof tree with file:line: HOSTS.md; numerics: PROBES.md. BFS distance to riemannHypothesis from .scratch/o66_q.py: every declaration below is on the cone (T = theorem).
+Archive src = [local file] (READ-ONLY; no Lean, no lake); AA = src/Development/AutomorphicArithmetic; JCS = src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums. Statements in standard notation and the full proof tree with file:line: HOSTS.md; numerics: PROBES.md. BFS distance to riemannHypothesis from [local file]: every declaration below is on the cone (T = theorem).
 
 ## Short answer
 - The average-to-individual step is classical and harmless: PairGood asks GRH-size bounds |Gchi(χ, y)| ≤ y^{1/2+ε/2} only for y ∈ [Y, Y^A] while the conductor is ≈ e^{Y^{ε/5}log²Y}, i.e. for character sums of length (log q)^{O(1)}; for such short sums 'square-root cancellation for all but a vanishing share of the family' follows from orthogonality over the family (the sums are shorter than √q), not from any GRH-type input. GRH itself would give these bounds for every pair (margin y^{ε/10}).
@@ -46,7 +46,7 @@ Archive src = .scratch/alp/lean/src (READ-ONLY; no Lean, no lake); AA = src/Deve
 | (b2) j = 1 height vs density | Montgomery count e^{0.015 log Q}, archive C Q^{1/4}, family ≥ e^{0.9 log Q (1 − o(1))}: the height beyond d is free |
 | (c) ThinH | classical saving x^{2ε/15}/log²x vs x^{ε/8}: holds from log x ≈ 1.7·10^5 (ε = 1/52); a Siegel zero would kill it, so RealBox is necessary for q- or d-divisible real characters and is supplied by PairGood.boxes; others have conductor ≤ 8B; G(y)/√y = 0.048 → 0.009 for y = 10³ → 10^7 (principal case well defined) |
 
-## Reviewer (logs/reviewer.md; 4 rounds, briefs .scratch/alphost/reviewer_task*.md)
+## Reviewer (logs/reviewer.md; 4 rounds, briefs [local file])
 - Round 1 GAP(1, 7): my summary had dropped meanSqK's Y0(ε, K) and the principal-character definition of gChi; both RESOLVED in round 2 by the exact Lean statements. Round 2 asked for a classical derivation of MeanSq (now HOSTS.md §8). Round 3 GAP(5): normalization of the PNT error by |P| when an exceptional character of conductor | m0 thins P. Round 4: RESOLVED by the relative form of PNTAPRelW (Σ_b main ≤ 2|P|), PNTAPRelW CLASSICAL (quantitative Deuring–Heilbronn + log-free density give the factor min{1, (1 − β1) log X}); the single n* needs a common cutoff m0Z² and quantitative absorption, not per-modulus uniqueness (wording adopted). Final: KNOWN-CONFIRMED.
 
 ## What is and is not shown
@@ -54,7 +54,7 @@ Archive src = .scratch/alp/lean/src (READ-ONLY; no Lean, no lake); AA = src/Deve
 - Not shown: that the Lean bodies are correct (kernel check not run, per Adrian's order); exact theorem numbers of the relative PNT form and of Granville–Soundararajan's moment computation [not re-read]; anything about (I1) VWin or (I3) the lattice data, where alpchain located the possible new mathematics.
 
 ## Discoveries
-None. Nothing for DISCOVERIES.md, RECORDS.md or REFUTATIONS.md: (I2) is classical. Tree consequence (for the orchestrator): close the 'hosts' branch of the Alpöge audit as KNOWN; the audit's remaining load is (I3) LinkDIV_at/DIVinN and (I1) VWin.
+None. Nothing for DISCOVERIES.md, RECORDS.md or REFUTATIONS.md: (I2) is classical. Tree consequence (for the review): close the 'hosts' branch of the Alpöge audit as KNOWN; the audit's remaining load is (I3) LinkDIV_at/DIVinN and (I1) VWin.
 
 ## Next checks (ranked)
 1. (I3): open closed_linkDIVt_of_closed_bridge_kernel and DivisionKernelConstantBounds (alpchain next check 1).
@@ -65,8 +65,8 @@ None. Nothing for DISCOVERIES.md, RECORDS.md or REFUTATIONS.md: (I2) is classica
 - Riemann/Deep/AlpHost/REPORT.md — this report.
 - Riemann/Deep/AlpHost/HOSTS.md — the host statements in standard notation (§1–5), PairEx proof tree with file:line and status (§6), target entry (§7), classical derivation of MeanSq (§8).
 - Riemann/Deep/AlpHost/PROBES.md — probes (a) twist distributions and the mean-square mechanism, (b) certified zero-free boxes and the j = 1 density count, (c) ThinH exponents and the principal case, (d) scale and uniformity of Y1.
-- Riemann/Deep/AlpHost/code/stmts.py — statement extractor (declaration headers up to ':=') for a Lean directory; outputs .scratch/alphost/msb_stmts.txt, jcs_stmts.txt.
+- Riemann/Deep/AlpHost/code/stmts.py — statement extractor (declaration headers up to ':=') for a Lean directory; outputs [local file], jcs_stmts.txt.
 - Riemann/Deep/AlpHost/code/probe_a.py (numpy; modes win, sample), probe_a2.py (numpy; Z² < d regime), probe_b.py (python-flint; argument principle; args D-list, T cap, σ0), probe_cd.py (numpy; exponent tables, Y1 scale, G(y)).
-- Riemann/Deep/AlpHost/logs/probe_a_win.log, probe_a_sample.log, probe_a2.log, probe_b_control.log, probe_b.log, probe_b2.log, probe_cd.log (memcap peaks ≤ 41 MB), reviewer.md (4 rounds), reviewer_round1_raw.md.
-- .scratch/alphost/STATE.md, reviewer_task.md … reviewer_task4.md (reviewer briefs), msb_stmts.txt, jcs_stmts.txt (extracted statements), flint_api.py, fix_tables.py (helpers).
+- Riemann/Deep/AlpHost/logs/probe_a_win.log, probe_a_sample.log, probe_a2.log, probe_b_control.log, probe_b.log, probe_b2.log, probe_cd.log (resource wrapper peaks ≤ [measurement omitted]), reviewer.md (4 rounds), reviewer_round1_raw.md.
+- [local file], reviewer_task.md … reviewer_task4.md, msb_stmts.txt, jcs_stmts.txt (extracted statements), flint_api.py, fix_tables.py (helpers).
 

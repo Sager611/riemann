@@ -1,5 +1,6 @@
+import os as _paths_os
 import sys, collections
-src = "/Users/adriansager/playground/riemann/.scratch/alp/lean/src/"
+src = (_paths_os.environ.get('RIEMANN_PATH_49AB2E8759', 'input-49ab2e8759') + '/')
 ids = {}; names = []
 def gid(m):
     i = ids.get(m)
@@ -7,7 +8,7 @@ def gid(m):
         i = len(names); ids[m] = i; names.append(m); adj.append([])
     return i
 adj = []
-with open("/Users/adriansager/playground/riemann/.scratch/alpmath/imports.txt", encoding="utf-8", errors="replace") as f:
+with open((_paths_os.environ.get('RIEMANN_PATH_B8339EDD4B', 'input-b8339edd4b.txt')), encoding="utf-8", errors="replace") as f:
     for line in f:
         p, _, rest = line.partition(":import ")
         if not rest: continue
@@ -32,7 +33,7 @@ for root in ["Main", "Supplements.Kernels.MainTheorems", "Development.Automorphi
     tops = collections.Counter(names[i].split(".")[0] for i in range(len(names)) if s[i])
     print(root, "cone files:", tot, "non-Mathlib:", local, dict(tops.most_common(10)))
     if root == "Supplements.Kernels.MainTheorems":
-        with open("/Users/adriansager/playground/riemann/.scratch/alpmath/cone_MT.txt", "w") as g:
+        with open((_paths_os.environ.get('RIEMANN_PATH_96AE28C9E6', 'input-96ae28c9e6.txt')), "w") as g:
             for i in range(len(names)):
                 if s[i] and not names[i].startswith("Mathlib"): g.write(names[i] + "\n")
 print("modules seen:", len(names))

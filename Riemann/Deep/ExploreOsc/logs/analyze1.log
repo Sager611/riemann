@@ -33,4 +33,4 @@ E4 Kedem higher-order crossings: D_k = sign changes of the k-th difference on [2
   chi8  [20,236.6]: D_0..D_6 = [170, 170, 170, 171, 170, 171, 170] ; (theta(hi)-theta(lo))/pi = 170.2
   chim8 [20,2000]: D_0..D_6 = [2171, 2171, 2171, 2171, 2171, 2171, 2171] ; (theta(hi)-theta(lo))/pi = 2170.9
   chim8 [20,236.6]: D_0..D_6 = [170, 170, 170, 170, 170, 170, 170] ; (theta(hi)-theta(lo))/pi = 170.2
-memcap: peak 0 MB rc=0
+

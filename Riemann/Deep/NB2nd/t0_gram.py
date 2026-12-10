@@ -1,12 +1,13 @@
 # nb2nd t0: double-precision Vasyunin Gram G (L^2(0,inf), V1) and b for N <= NMAX (copied from nbrate s1_double.py, trimmed).
-# usage: uv run --no-project --with numpy python3 t0_gram.py NMAX   -> .scratch/nb2nd/G{NMAX}.npz
+# usage: uv run --no-project --with numpy python3 t0_gram.py NMAX   -> [local file]{NMAX}.npz
+import os as _paths_os
 import sys, math, time
 import numpy as np
 from math import gcd
 t0 = time.time()
 NMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 640
 EG = 0.57721566490153286061
-OUT = '/Users/adriansager/playground/riemann/.scratch/nb2nd/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_9CCB7ACB62', 'input-9ccb7acb62') + '/')
 V = np.zeros((NMAX + 1, NMAX + 1))
 for k in range(2, NMAX + 1):
     h = (k - 1) // 2

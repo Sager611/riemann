@@ -1,9 +1,10 @@
 """rlib: rigorous node bodies for constant-width support trees (P16/P17).  All constraint data are exact doubles; every derived
 constraint is a valid outer bound (Fractions + outward rounding); bounds come from Borsuk/code/cert4.c (interval arithmetic).
 See Borsuk/notes/p17_tree_soundness.md (T1-T4)."""
+import os as _paths_os
 import numpy as np, json, subprocess, os, math
 from fractions import Fraction as Fr
-CERT = os.environ.get('RT_CERT', 'Borsuk/.scratch/cert4')
+CERT = os.environ.get('RT_CERT', (_paths_os.environ.get('RIEMANN_PATH_F3E49FEF76', 'input-f3e49fef76')))
 def fup(F):     # smallest double >= F
     x = float(F)
     return x if Fr(x) >= F else math.nextafter(x, math.inf)
@@ -135,7 +136,7 @@ def bestfan(S, rng, margin, fanlib, lo=0.95):
     from p6_survey import d2
     from p6_cones import rot, SIMP
     if 'c' not in _lib:
-        _lib['c'] = ctypes.CDLL('Borsuk/.scratch/libwt.dylib'); _lib['c'].worst.restype = ctypes.c_long
+        _lib['c'] = ctypes.CDLL((_paths_os.environ.get('RIEMANN_PATH_D7B91EE370', 'input-d7b91ee370.dylib'))); _lib['c'].worst.restype = ctypes.c_long
     lib_c = _lib['c']; P_ = lambda a: a.ctypes.data_as(ctypes.c_void_p)
     S = np.ascontiguousarray(S); n = len(S); I, J, DD = [], [], []
     for i0 in range(0, n, 500):

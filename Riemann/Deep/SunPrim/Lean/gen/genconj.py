@@ -49,38 +49,7 @@ def block(name, q, e, Pdesc):
     L.append("  exact %s.no_order_zero %s" % (name, " ".join(args)))
     return "\n".join(L)
 
-hdr = '''import Riemann.Deep.SunPrim.Lean.F8Top
-import Riemann.Deep.SunPrim.Lean.F9Top
-import Riemann.Deep.SunPrim.Lean.CircAux
-import Mathlib.Algebra.Polynomial.Degree.Defs
-import Mathlib.Algebra.Polynomial.Eval.Defs
-
-/-!
-# Sun, OEIS A229827, Conjecture (i), general part (finite fields)
-
-Stated for every finite field ¤F¤ and every polynomial ¤P ∈ F[X]¤ (Mathlib ¤Polynomial¤) of degree
-¤< q - 1¤ not of the form ¤c - x¤; refuted in ¤F₈¤ with ¤P = x²¤ and in ¤F₉¤ with ¤P = x³¤. ¤F₈¤, ¤F₉¤ are
-explicit tables on ¤Fin 8¤, ¤Fin 9¤ whose field axioms are checked by ¤decide¤ (¤F8.lean¤, ¤F9.lean¤;
-every field with ¤q¤ elements is isomorphic to these). ¤GaloisField 2 3¤ is not used: its import does
-not fit the 290 MB cap and its elements are not computable. A circular order is rotated to start
-at 0 (¤CircAux.lean¤); the search below 0 is ¤F8Top.lean¤, ¤F9Top.lean¤.
--/
-
-namespace SunLean
-
-open Polynomial
-
-/-- Z.-W. Sun, OEIS A229827, comment "Conjecture: (i) …" (text format l. 9-11): for any finite field
-¤F(q)¤ with ¤q¤ elements and a polynomial ¤P(x)¤ over ¤F(q)¤ of degree smaller than ¤q - 1¤, if ¤P(x)¤
-is not of the form ¤c - x¤, then there is a circular permutation ¤a_1, …, a_q¤ of all the elements of
-¤F(q)¤ with ¤{P(a_1) + a_2, …, P(a_(q-1)) + a_q, P(a_q) + a_1}¤ equal to ¤F(q)¤. -/
-def Conj_A229827_i : Prop :=
-  ∀ (F : Type) [Field F] [Fintype F] (P : F[X]),
-    P.degree < ((Fintype.card F - 1 : ℕ) : WithBot ℕ) → (∀ c : F, P ≠ C c - X) →
-    ∃ a : List F, a.Nodup ∧ (∀ x, x ∈ a) ∧
-      ∀ y : F, y ∈ List.zipWith (fun x z => P.eval x + z) a (a.rotate 1)
-
-'''.replace("¤", BT)
+hdr = 'import Riemann.Deep.SunPrim.Lean.F8Top\nimport Riemann.Deep.SunPrim.Lean.F9Top\nimport Riemann.Deep.SunPrim.Lean.CircAux\nimport Mathlib.Algebra.Polynomial.Degree.Defs\nimport Mathlib.Algebra.Polynomial.Eval.Defs\n\n/-!\n# Sun, OEIS A229827, Conjecture (i), general part (finite fields)\n\nStated for every finite field ¤F¤ and every polynomial ¤P ∈ F[X]¤ (Mathlib ¤Polynomial¤) of degree\n¤< q - 1¤ not of the form ¤c - x¤; refuted in ¤F₈¤ with ¤P = x²¤ and in ¤F₉¤ with ¤P = x³¤. ¤F₈¤, ¤F₉¤ are\nexplicit tables on ¤Fin 8¤, ¤Fin 9¤ whose field axioms are checked by ¤decide¤ (¤F8.lean¤, ¤F9.lean¤;\nevery field with ¤q¤ elements is isomorphic to these). ¤GaloisField 2 3¤ is not used: its import does\nnot fit the  cap and its elements are not computable. A circular order is rotated to start\nat 0 (¤CircAux.lean¤); the search below 0 is ¤F8Top.lean¤, ¤F9Top.lean¤.\n-/\n\nnamespace SunLean\n\nopen Polynomial\n\n/-- Z.-W. Sun, OEIS A229827, comment "Conjecture: (i) …" (text format l. 9-11): for any finite field\n¤F(q)¤ with ¤q¤ elements and a polynomial ¤P(x)¤ over ¤F(q)¤ of degree smaller than ¤q - 1¤, if ¤P(x)¤\nis not of the form ¤c - x¤, then there is a circular permutation ¤a_1, …, a_q¤ of all the elements of\n¤F(q)¤ with ¤{P(a_1) + a_2, …, P(a_(q-1)) + a_q, P(a_q) + a_1}¤ equal to ¤F(q)¤. -/\ndef Conj_A229827_i : Prop :=\n  ∀ (F : Type) [Field F] [Fintype F] (P : F[X]),\n    P.degree < ((Fintype.card F - 1 : ℕ) : WithBot ℕ) → (∀ c : F, P ≠ C c - X) →\n    ∃ a : List F, a.Nodup ∧ (∀ x, x ∈ a) ∧\n      ∀ y : F, y ∈ List.zipWith (fun x z => P.eval x + z) a (a.rotate 1)\n\n'.replace("¤", BT)
 txt = hdr + block("F8", 8, 2, "Frobenius") + "\n\n" + block("F9", 9, 3, "Frobenius") + "\n\ntheorem not_conj_A229827_i : ¬ Conj_A229827_i := not_conj_A229827_i_F8\n\nend SunLean\n\n#print axioms SunLean.not_conj_A229827_i_F8\n#print axioms SunLean.not_conj_A229827_i_F9\n"
 open("Riemann/Deep/SunPrim/Lean/A229827.lean","w").write(txt)
 print("ok")

@@ -1,4 +1,4 @@
-# ROUTE — set-dependent central fans for GENERAL four-contact configurations, 0.301 < r < 0.365 (agent crux3)
+# ROUTE — set-dependent central fans for GENERAL four-contact configurations, 0.301 < r < 0.365 (agent a research track)
 
 ## 0. Review 1113 (prove PCF or falsify it with an exact blocking set; T = 1, no threshold tuning) — ANSWER (2026-12-03 11:38 UTC; reviewer
 ## fixes applied)

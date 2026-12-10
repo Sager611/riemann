@@ -1,4 +1,4 @@
-# Novelty scout, Theorem FS, 2026-12-02 07:27 UTC
+# Novelty review, Theorem FS, 2026-12-02 07:27 UTC
 
 **Verdict: NOT FOUND** for the stated finite-singular-points equivalence or the normal-cone saturation reformulation; **PARTLY KNOWN** through broader/special Borsuk results.
 

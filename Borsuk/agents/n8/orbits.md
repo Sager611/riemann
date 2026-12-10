@@ -1,4 +1,4 @@
-# Class 2 — orbits of compact groups in 8-dimensional representations (agent n8, 2026-12-01)
+# Class 2 — orbits of compact groups in 8-dimensional representations (agent a research track, 2026-12-01)
 
 Setting: G compact, acting orthogonally on ℝ⁸, X = G·v (v ≠ 0), D = diam X, partner set P(x) = {y ∈ X : |x − y| = D}.
 
@@ -21,4 +21,4 @@ Proof. ι(x) = the unique y with |x − y| = D; continuity by compactness and un
 
 So no orbit of the brief's list (SU(3) adjoint, Spin(7), SU(2) spin-3/2, SO(4)×SO(2)) is a counterexample; status: **proved** (review R6 gaps fixed: D > 0, SO(4)×SO(2) dimension 6, central character, c = 0 case, ℂP² lower bound; fresh review R6′: O1, O2 and all table bounds check out, one remark corrected as prescribed).
 
-Remaining (not classified; remark, not a theorem): orbits with non-unique partners and −v ∉ G·v. By the normal-cone bound (boundary points of a convex body in ℝ⁸ with normal cones of dimension ≥ k form a set of Hausdorff dimension ≤ 8 − k), an r-dimensional orbit with p-dimensional partner sets has r + p ≤ 7, so codimension 1 forces r ≤ 4. For SO(3) (irreducible representations of real type), a nonconstant matrix coefficient that is a class function needs some irreducible of dimension d with multiplicity ≥ d, hence ≥ 9 real dimensions, the minimum being three copies of spin 1 — M₃(ℝ) ⊃ SO(3), OpenAI's ℝP³ (review R6′); for quaternionic-type representations this count fails (SU(2) on ℍ: Re(g), multiplicity 1), but those contain −1 and fall under O2.
+Remaining (not classified; remark, not a theorem): orbits with non-unique partners and −v ∉ G·v. By the normal-cone bound (boundary points of a convex body in ℝ⁸ with normal cones of dimension ≥ k form a set of Hausdorff dimension ≤ 8 − k), an r-dimensional orbit with p-dimensional partner sets has r + p ≤ 7, so codimension 1 forces r ≤ 4. For SO(3) (irreducible representations of real type), a nonconstant matrix coefficient that is a class function needs some irreducible of dimension d with multiplicity ≥ d, hence ≥ 9 real dimensions, the minimum being three copies of spin 1 — M₃(ℝ) ⊃ SO(3), the cited source's ℝP³ (review R6′); for quaternionic-type representations this count fails (SU(2) on ℍ: Re(g), multiplicity 1), but those contain −1 and fall under O2.

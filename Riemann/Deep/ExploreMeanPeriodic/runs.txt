@@ -1,6 +1,6 @@
-# explore14 run logs (verbatim stdout; one process at a time, single-threaded)
-# command pattern: OMP_NUM_THREADS=1 perl -e 'alarm N; exec @ARGV' uv run --no-project --with mpmath python3 <script>
-# machine: Apple Silicon laptop, mpmath 1.4.1; times as printed
+# analysis run logs (verbatim stdout; one process at a time, single-threaded)
+# command pattern:  perl -e 'alarm N; exec @ARGV' uv run --no-project --with mpmath python3 <script>
+# machine:  laptop, mpmath 1.4.1; times as printed
 
 ## frs_zeta.py  (FRS Z(s) = Λ(2s)Λ(2s-1)/Λ(s), K = Q; 259 s)
 Lambda(1/2) = -3.97696622550651

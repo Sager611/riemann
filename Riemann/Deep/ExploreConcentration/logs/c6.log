@@ -19,4 +19,4 @@ sigma 0.8
   R=4: zeta lift 0.0e+00 T 0.0e+00 Herbst<=4.5e-04 | DH lift 5.9e-06 T 3.0e-06
   W1(log|zeta| on [T,2T], lift) ~ 0.0076 ; mean difference 0.0040
   W1(log|DH| on [T,2T], lift) ~ 0.0121 ; mean difference -0.0023
-memcap: peak 0 MB rc=0
+

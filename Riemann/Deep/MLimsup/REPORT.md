@@ -2,7 +2,7 @@ RECORD: lim sup_{x→∞} M(x)/√x > 2.0739001417 and lim inf_{x→∞} M(x)/�
 
 How: Weisz's own two points y± and his zero data, with a better kernel. (i) The Jurkat–Peyerimhoff kernel is replaced by the best positive-definite kernel for the given phases (largest eigenvalue of a Toeplitz matrix). (ii) The kernel's support is widened from T = γ₁₄₄₀₀ = 13550.64 to T₁ = 18292.5. This brings in the 5,911 zeros 14401–20311, whose phases at y± are unknown (their ordinates are known only to ~25 digits, the phases need ~9,650), so each enters with its worst case −2|k(γ)||c|. Net gain: +0.0121 (lim sup) and +0.0117 (lim inf). A new point y (a stronger lattice search) is out of reach in 2 hours on one core (§3).
 
-Node N10. Agent mlimsup (Orca), 2026-11-05/06, 23:38–00:40 CET. No Lean, no commits.
+Node N10. Agent mlimsup, 2026-11-05/06, 23:38–00:40 CET. No Lean, no commits.
 
 ## 1. Statement and certificate
 **Theorem used** (Odlyzko–te Riele 1985, p. 144, read from the scan; Ingham 1942). Let K ∈ C²(ℝ), K ≥ 0, K(−y) = K(y), K(y) = O((1+y²)⁻¹), and k(t) = ∫K(y)e^{−ity}dy with k(0) = 1 and k(t) = 0 for |t| ≥ T. If the zeros with |γ| < T are on the critical line and simple, then for every y₀:
@@ -15,7 +15,7 @@ lim inf M(x)/√x ≤ h_K(y₀) ≤ lim sup M(x)/√x, with h_K(y) = Σ_ρ k(γ)
 - k(0) = 1 and k vanishes for |t| ≥ T₁. So every hypothesis holds.
 - Best–Trudgian (arXiv 1209.3843, §3.2) state the same admissibility rule: a nonnegative Fourier transform and support in [−T, T].
 
-**Certified values** (`certify.py`, FLINT/Arb, 282 s, 0.9 GB; `certify.log`):
+**Certified values** (`certify.py`, FLINT/Arb, 282 s, ; `certify.log`):
 
 | Point | Zeros 1–14400, exact phases | Zeros 14401–20311, worst case | Certified bound |
 |---|---|---|---|
@@ -77,11 +77,11 @@ The record is conditional on Weisz's published balls for zeros 1–14400: γ to 
     - Result: 50/50 on all three checks.
   - Earlier, zeros 7213 and 14400 passed N(B) ⊂ B (`spotcheck.log`).
   - Our pipeline reproduces Weisz's certified Jurkat–Peyerimhoff sums to 10⁻⁴⁰. This checks the arithmetic, not the data.
-- **Not done:** a full-precision recheck of the other 14,350 zeros and their c balls. It costs 24–50 s per zero here (heights 14–13,550), about 6 core-days in total, and was out of scope.
+- **Not done:** a full-precision recheck of the other 14,350 zeros and their c balls. It costs 24–50 s per zero here (heights 14–13,550), about [measurement omitted]-days in total, and was out of scope.
 
-## 5. Rerun (one command, about 6 min including the 89 MB download; one core; 0.9 GB)
-`OMP_NUM_THREADS=1 uv run --no-project --with numpy --with python-flint==0.9.0 python3 Riemann/Deep/MLimsup/certify.py /tmp/mlimsup-data`
-- It ends with "ALL CLAIMS VERIFIED". Then delete `/tmp/mlimsup-data`.
+## 5. Rerun (one command, about 6 min including the  download; one core; )
+` uv run --no-project --with numpy --with python-flint==0.9.0 python3 Riemann/Deep/MLimsup/certify.py [local path]`
+- It ends with "ALL CLAIMS VERIFIED". Then delete `[local path]`.
 - **Rebuild the kernels** (the integer files come out identical; checked):
   1. `certify.py <dir> --phases p.npz`
   2. `ext_zeros.py 18300 e.npz` (about 4.5 min)
@@ -108,7 +108,7 @@ The record is conditional on Weisz's published balls for zeros 1–14400: γ to 
 - `spotcheck.py`: the data check.
 - `kernel_plus.txt`, `kernel_minus.txt`: the kernels (1,350 integers each).
 - `certify.log`, `spotcheck.log`, `spotcheck2.log`.
-- Scratch analysis (Weisz's structure, random model, polishing): `.scratch/mlimsup/{analyze,kernopt,polish,cplx,extend_est}.py`.
+- Scratch analysis (Weisz's structure, random model, polishing): `[local file]{analyze,kernopt,polish,cplx,extend_est}.py`.
 
 RH relevance: N10 (explicit oscillations of the Mertens function; quantitative zero records).
 

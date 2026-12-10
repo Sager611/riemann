@@ -8,7 +8,7 @@
   stationary, strongly-mixing process ... By the ergodic theorem for mixing sequences'; l. 3888–3897 read Cov_T(S′(t), S′(t+u)) = O(1/log T)
   as strong mixing; l. 4016–4024 bound the neighbours of a zero within 2πR/log N by O(R) from the average spacing (under RH the count is
   R + O(log N/log log N)). Covariance decay of a deterministic sequence gives neither stationarity nor mixing, so the transfer from the
-  randomized model to ζ is unproved: FLAW (lines read by the orchestrator; reviewer CORRECT, SIGNIFICANT; OpenAlex: cited only by the
+  randomized model to ζ is unproved: FLAW (lines read by the review; reviewer CORRECT, SIGNIFICANT; OpenAlex: cited only by the
   author's two later papers) → REFUTATIONS.
 * [falsify] 2406.06548, Theorem B (mainthm:B2, l. 452–456: for any n, RH ⟺ (−1)^n Δ_n(1̄) > 0 with Δ_n(ā) := Z_{N(g_n)}(g_n(ā); ā)): the proof
   (l. 458–465) uses Theorem ESHO (RH ⟺ non-colliding paths from 0̄ to 1̄) and Δ_n(0̄) = (−1)^n, so it argues only RH ⇒ the corrected law;

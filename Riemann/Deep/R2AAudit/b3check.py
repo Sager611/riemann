@@ -17,7 +17,7 @@ mu[0] = 0
 print('mu sieve to %d: %.1f s' % (N, time.time() - t0), flush=True)
 for X in [10**4, 3*10**4, 10**5, 3*10**5, 10**6, 2*10**6, 4*10**6]:
     S = 0.0
-    for a in range(X + 1, 5*X, 500000):                 # chunks of 5e5 (memory cap: every array <= 4 MB)
+    for a in range(X + 1, 5*X, 500000):                 # chunks of 5e5 (memory cap: every array <= )
         n = np.arange(a, min(a + 500000, 5*X), dtype=np.int64)
         lam = -mu[n].astype(np.int64)
         for e in (2, 3, 4):

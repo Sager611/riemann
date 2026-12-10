@@ -1,4 +1,4 @@
-# explore14: F_q sanity test of the single-sign criterion. Coefficient sequences [u^n] of rational functions.
+# analysis: F_q sanity test of the single-sign criterion. Coefficient sequences [u^n] of rational functions.
 import mpmath as mp
 mp.mp.dps = 60
 q = mp.mpf(5); sq = mp.sqrt(q)

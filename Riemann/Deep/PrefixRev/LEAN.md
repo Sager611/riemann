@@ -3,7 +3,7 @@ PARTIAL: proved sorry-free (standard axioms only): Lemma 1 (P = r_k r_n r_m expl
 # Lean formalization of the prefix-reversal classification (side result)
 
 Sources: discoveries/prefix-reversals.md, NOTE.md (Lemmas 1-7, Prop 5, Prop 8, Theorems A, B), REPORT.md, NOVELTY.md, verify.py.
-Agent: prefixlean (Orca), 2026-11-12, 17:02-19:10 UTC. Lean 4 v4.35.0-rc2, Mathlib v4.35.0-rc2.
+Agent: prefixlean, 2026-11-12, 17:02-19:10 UTC. Lean 4 v4.35.0-rc2, Mathlib v4.35.0-rc2.
 
 ## Files (Riemann/Deep/PrefixRev/Lean/, 17 files)
 
@@ -316,7 +316,7 @@ def Prop5Core : Prop :=
 
 ### JonesK0
 
-Source: G. A. Jones, Primitive permutation groups containing a cycle, Bull. Aust. Math. Soc. 89 (2014) 159-165, Theorem 1.2, case k = 0 (arXiv 1209.5169, TeX l. 54-72; rests on Jones, J. Group Theory 5 (2002) and CFSG). Stated with weakenings that Jones implies: (a) C_p <= G <= AGL_1(p) replaced by its consequence nfix <= 1 for nonidentity elements; (b) through the abstract predicate Coll q d H, intended meaning PGL_d(q) <= H <= PΓL_d(q) on the points of PG(d-1,q) (Mathlib: Projectivization; not instantiated: too heavy for the 290 MB cap); (c) G = L_2(11), M_11, M_23 replaced by the fixed-point bounds 3 (degree 11, M_11 sharply 4-transitive) and 7 (M_23 on 23 points).
+Source: G. A. Jones, Primitive permutation groups containing a cycle, Bull. Aust. Math. Soc. 89 (2014) 159-165, Theorem 1.2, case k = 0 (arXiv 1209.5169, TeX l. 54-72; rests on Jones, J. Group Theory 5 (2002) and CFSG). Stated with weakenings that Jones implies: (a) C_p <= G <= AGL_1(p) replaced by its consequence nfix <= 1 for nonidentity elements; (b) through the abstract predicate Coll q d H, intended meaning PGL_d(q) <= H <= PΓL_d(q) on the points of PG(d-1,q) (Mathlib: Projectivization; not instantiated: too heavy for the  cap); (c) G = L_2(11), M_11, M_23 replaced by the fixed-point bounds 3 (degree 11, M_11 sharply 4-transitive) and 7 (M_23 on 23 points).
 
 ~~~lean
 /-- Named hypothesis: Jones 2014, Theorem 1.2, case k = 0 (see the module doc). -/
@@ -371,35 +371,35 @@ Main entry point: theoremA_jones (hOff : OffLineLZZW) (hC : Prop5Core) (hJ : Jon
 
 ## Build
 
-Clean rebuild 2026-11-12 18:18-18:57 UTC (Riemann/Deep/PrefixRev/Lean/audit/verify.sh; Main's 1650 s wall time is a host stall, 4.5 s user). One module at a time, no lake process, oleans to .scratch/prefixlean/olean (build output, deleted at the end):
+Clean rebuild 2026-11-12 18:18-18:57 UTC (Riemann/Deep/PrefixRev/Lean/audit/verify.sh; Main's 1650 s wall time is a host stall, 4.5 s user). One module at a time, no lake process, oleans to [local file] (build output, deleted at the end):
 
-    cp Riemann/Deep/DPCUncond/Lean/audit/leanpath.txt Riemann/Deep/PrefixRev/Lean/audit/leanpath.txt   # lake's LEAN_PATH
+    cp [local file] [local file]   # lake's LEAN_PATH
     # for m in Defs CycleA CycleB CycleC Parity IsCycleP Small BlocksA BlocksB Main PrimA PrimB1 PrimB2 Jones Orbits CheckA CheckB:
-    LEAN_PATH=.scratch/prefixlean/olean:$(cat Riemann/Deep/PrefixRev/Lean/audit/leanpath.txt) bash .scratch/memcap.sh 290 1800 \
-      /usr/bin/time -l ~/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean -j1 \
-      -o .scratch/prefixlean/olean/Riemann/Deep/PrefixRev/Lean/$m.olean Riemann/Deep/PrefixRev/Lean/$m.lean
+    LEAN_PATH=[local file]:$(cat [local file]) \
+      /usr/bin/time -l [local path] -j1 \
+      -o [local file] Riemann/Deep/PrefixRev/Lean/$m.lean
 
-| Module | rc | peak footprint (time -l) | memcap peak | wall |
+| Module | rc | peak footprint (time -l) | resource wrapper peak | wall |
 |---|---|---|---|---|
-| Defs | 0 | 246 MB | 217 MB | 27.58 s |
-| CycleA | 0 | 275 MB | 230 MB | 60.16 s |
-| CycleB | 0 | 263 MB | 180 MB | 47.67 s |
-| CycleC | 0 | 253 MB | 232 MB | 8.92 s |
-| Parity | 0 | 279 MB | 231 MB | 177.34 s |
-| IsCycleP | 0 | 267 MB | 243 MB | 7.85 s |
-| Small | 0 | 281 MB | 252 MB | 62.03 s |
-| BlocksA | 0 | 261 MB | 181 MB | 18.54 s |
-| BlocksB | 0 | 272 MB | 235 MB | 9.79 s |
-| Main | 0 | 269 MB | 244 MB | 1650.64 s |
-| PrimA | 0 | 252 MB | 199 MB | 34.49 s |
-| PrimB1 | 0 | 253 MB | 222 MB | 24.28 s |
-| PrimB2 | 0 | 270 MB | 199 MB | 33.83 s |
-| Jones | 0 | 274 MB | 253 MB | 28.26 s |
-| Orbits | 0 | 256 MB | 230 MB | 28.37 s |
-| CheckA | 0 | 241 MB | 183 MB | 25.76 s |
-| CheckB | 0 | 264 MB | 231 MB | 28.47 s |
+| Defs | 0 |  |  | 27.58 s |
+| CycleA | 0 |  |  | 60.16 s |
+| CycleB | 0 |  |  | 47.67 s |
+| CycleC | 0 |  |  | 8.92 s |
+| Parity | 0 |  |  | 177.34 s |
+| IsCycleP | 0 |  |  | 7.85 s |
+| Small | 0 |  |  | 62.03 s |
+| BlocksA | 0 |  |  | 18.54 s |
+| BlocksB | 0 |  |  | 9.79 s |
+| Main | 0 |  |  | 1650.64 s |
+| PrimA | 0 |  |  | 34.49 s |
+| PrimB1 | 0 |  |  | 24.28 s |
+| PrimB2 | 0 |  |  | 33.83 s |
+| Jones | 0 |  |  | 28.26 s |
+| Orbits | 0 |  |  | 28.37 s |
+| CheckA | 0 |  |  | 25.76 s |
+| CheckB | 0 |  |  | 28.47 s |
 
-All 17 modules rc = 0; maximum footprint 281 MB (Small). Kernel checks: decide +kernel on Bool evaluations (Small.lean).
+All 17 modules rc = 0; maximum footprint  (Small). Kernel checks: decide +kernel on Bool evaluations (Small.lean).
 
 ## Static scan
 
@@ -491,16 +491,16 @@ Theorems against NOTE.md:
 
 ## Memory cap and incidents
 
-Every compile ran alone, single-threaded (lean -j1), under bash .scratch/memcap.sh 290 (kills the tree above 290 MB, samples about every 3 s) wrapping /usr/bin/time -l (exact peak footprint). The import floor is the problem: Mathlib.GroupTheory.Perm.Sign alone is 232 MB, Perm.Closure 255 MB, Data.ZMod.Basic 251 MB (5-line test files), so files were kept small and ZMod was avoided (all modular arithmetic is on ℕ).
+Every compile ran alone, single-threaded (lean -j1), under bash [local file] 290 (kills the tree above , samples about every 3 s) wrapping /usr/bin/time -l (exact peak footprint). The import floor is the problem: Mathlib.GroupTheory.Perm.Sign alone is , Perm.Closure , Data.ZMod.Basic  (5-line test files), so files were kept small and ZMod was avoided (all modular arithmetic is on ℕ).
 
-- A first one-file Cycle.lean reached 287.6 MB (time -l): split into CycleA/B/C.
-- A first PrimB.lean was killed by memcap at 303 MB: split into PrimB1/PrimB2, the key step isolated in small arithmetic lemmas.
-- Small23.lean (kernel words for the n = 23 triples, case (c) of Jones): the first version was killed by memcap at 402 MB; a chunked version finished (rc 0) but /usr/bin/time reported a 466 MB peak footprint that the 3-s sampling missed, i.e. a short cap breach. The file was deleted and is not part of the deliverable; case (c) is handled through fixed-point bounds in JonesK0 instead. The deliverable's compiles all stay below 290 MB (table below).
-- lean's "maximum resident set size" (1.0-1.7 GB) counts mapped olean pages; the cap's measure is top's MEM = the physical footprint.
+- A first one-file Cycle.lean reached  (time -l): split into CycleA/B/C.
+- A first PrimB.lean was killed by resource wrapper at [measurement omitted]: split into PrimB1/PrimB2, the key step isolated in small arithmetic lemmas.
+- Small23.lean (kernel words for the n = 23 triples, case (c) of Jones): the first version was killed by resource wrapper at [measurement omitted]; a chunked version finished (rc 0) but /usr/bin/time reported a  peak footprint that the 3-s sampling missed, i.e. a short cap breach. The file was deleted and is not part of the deliverable; case (c) is handled through fixed-point bounds in JonesK0 instead. The deliverable's compiles all stay below  (table below).
+- lean's "" (1.0-) counts mapped olean pages; the cap's measure is top's MEM = the physical footprint.
 
 ## Review
 
-reviewer subagent on statement fidelity (definitions, main statements and the published statements pasted inline). Round 1: ISSUES; blocking only as an evidence gap (the extracted excerpts hid the section hypotheses of phi_P, phi_rn, phi_rk, block_classes, star_of_block), minor: line_B4_jones's docstring said "exactly when" but it proves only the A_n branch; supply fibreFix/fibreStab. Everything else faithful: rev/G, P, Conjecture4Literal, OffLineLZZW (n-1 harmless), JonesK0 (all three weakenings implied by Jones; the bounds 3 and 7 hold for all nonidentity elements of L_2(11), M_11, M_23), Lemma7, StarD/Prop5Core (faithful restricted form), IsPrimitive, theoremA*; no vacuity found. Fix: docstring rewritten; Lean's elaborated #check signatures and #print definitions supplied. Round 2: VERDICT: FAITHFUL (Lemma 2 signatures carry the line, order and inverse hypotheses; Lemma 3 is stated for every nonempty block without the unneeded converse; star_of_block assumes n odd; fibreFix is a setwise fibre fixer, fibreStab a partition stabilizer).
+reviewer review on statement fidelity (definitions, main statements and the published statements pasted inline). Round 1: ISSUES; blocking only as an evidence gap (the extracted excerpts hid the section hypotheses of phi_P, phi_rn, phi_rk, block_classes, star_of_block), minor: line_B4_jones's docstring said "exactly when" but it proves only the A_n branch; supply fibreFix/fibreStab. Everything else faithful: rev/G, P, Conjecture4Literal, OffLineLZZW (n-1 harmless), JonesK0 (all three weakenings implied by Jones; the bounds 3 and 7 hold for all nonidentity elements of L_2(11), M_11, M_23), Lemma7, StarD/Prop5Core (faithful restricted form), IsPrimitive, theoremA*; no vacuity found. Fix: docstring rewritten; Lean's elaborated #check signatures and #print definitions supplied. Round 2: VERDICT: FAITHFUL (Lemma 2 signatures carry the line, order and inverse hypotheses; Lemma 3 is stated for every nonempty block without the unneeded converse; star_of_block assumes n odd; fibreFix is a setwise fibre fixer, fibreStab a partition stabilizer).
 
 ## Not done
 
@@ -509,7 +509,7 @@ reviewer subagent on statement fidelity (definitions, main statements and the pu
 - Exact orbits (transitivity on each O_c for g > 1), the wreath-product isomorphism, |G| and the block sizes of B.3.
 - A bridge from IsPrimitive to Mathlib's MulAction.IsPreprimitive.
 
-The repo-root .lake (a real Mathlib cache directory, 7.4 GB) was left as it is: no lake build, no cache get, no placeholder restored (the orchestrator restores it).
+The repo-root .lake (a real Mathlib cache directory, ) was left as it is: no lake build, no cache get, no placeholder restored (the review restores it).
 
 ## FORMALIZATIONS.md entry
 

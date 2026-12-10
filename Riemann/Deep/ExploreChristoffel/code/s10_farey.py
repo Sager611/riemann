@@ -1,5 +1,5 @@
-# explore38 s10: Farey relaxation (all dilations a/b in [1/N,1], b <= Bd) = upper estimate of the continuous NB distance D(1/N)^2,
-# for zeta (Vasyunin, double + mpmath check) and DH (digamma). Gram <A(al/t),A(be/t)> = a c g(b c, a d) (homogeneity, as explore13's farey.py).
+# analysis s10: Farey relaxation (all dilations a/b in [1/N,1], b <= Bd) = upper estimate of the continuous NB distance D(1/N)^2,
+# for zeta (Vasyunin, double + mpmath check) and DH (digamma). Gram <A(al/t),A(be/t)> = a c g(b c, a d) (homogeneity, as analysis's farey.py).
 # usage: uv run --no-project --with numpy --with scipy --with mpmath python3 s10_farey.py which N Bd [dps]
 import sys, math, time
 import numpy as np

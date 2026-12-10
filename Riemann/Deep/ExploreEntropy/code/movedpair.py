@@ -1,4 +1,4 @@
-# movedpair.py (explore19): xi-like function with the zeros gamma_k, gamma_{k+1} merged into a pair m +- i delta (off the line).
+# movedpair.py (analysis): xi-like function with the zeros gamma_k, gamma_{k+1} merged into a pair m +- i delta (off the line).
 # Q_mod(f) = Q_zeta(f) + sum_{+-} [2 Re F(+-m + i delta)^2 - F(+-gamma_k)^2 - F(+-gamma_{k+1})^2]  (real even or odd f).
 # For each (k, delta): smallest eigenvalue of the Galerkin matrix of Q_mod on window c (even and odd blocks), bisection for the first
 # c where it is negative (lambda_min is non-increasing in c: windows nest).  Usage: movedpair.py k delta cmin cmax [steps]

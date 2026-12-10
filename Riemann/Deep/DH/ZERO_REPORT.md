@@ -18,8 +18,8 @@
 | ZeroEM.lean | J_EM8, DH_sub_Gem_le, Gem_eval |
 | ZeroNewton.lean | deriv2_le, diff_quot_le, newton_zero (pure Mathlib) |
 | ZeroLib.lean / ZeroBounds.lean | log/exp/cis/W/Gmain balls; κ enclosure, Gem_ball, Ebd_le, crude bounds, Gem analytic |
-| ZeroCertLog/A/B.lean | generated (.scratch/dhzero/gen.py full); ~10 s each |
-| ZeroFinal.lean | assembly (.scratch/dhzero/final.py + genfinal.py) |
+| ZeroCertLog/A/B.lean | generated ([local file] full); ~10 s each |
+| ZeroFinal.lean | assembly ([local file] + genfinal.py) |
 
 ## Notes
 - Not imported from Riemann.lean (outside edit scope): add `import Riemann.Deep.DH.ZeroFinal`. Not committed. Whole chain builds in about 3 min.

@@ -1,15 +1,16 @@
-# explore37 u1: time-domain picture of Baez-Duarte (V1, L^2(0,inf)) after the unitary Mellin multiplier (s-1)/s:
+# analysis u1: time-domain picture of Baez-Duarte (V1, L^2(0,inf)) after the unitary Mellin multiplier (s-1)/s:
 #   chi_(0,1] -> e(x) = 1 + log x on (0,1];  rho_{1/k} -> -f(kx), f(x) = sum_{i<=1/x} (1 + log(i x)), supp f = (0,1].
 #   d_N^2 = min_a || e - sum_{k<=N} a_k f(k.) ||^2_{L^2(0,1)}.
 # On I_j = (1/(j+1), 1/j]: f(kx) = n(1 + log k + log x) + log n!, n = floor(j/k) (0 for j<k): 2-dim local space span{1, log x}.
 # Lower bound (unconditional): for S not containing m, d_N(S)^2 >= eta_M(S)^2 := dist^2_{L^2(1/(M+1),1]}(e, span{f(k.): k in S, k<=M}), any M.
 # usage: uv run --no-project --with mpmath --with numpy python3 u1_exact.py M
+import os as _paths_os
 import sys, math, time, resource
 import numpy as np, mpmath as mp
 t0 = time.time()
 M = int(sys.argv[1]) if len(sys.argv) > 1 else 1000
 mp.mp.dps = 40
-def rss(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20  # MB on macOS (bytes)
+def rss(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20  # MB on  (bytes)
 # local orthonormalisation: variable l = log(x j) on I_j; Gram of {1, l}; upper Cholesky R_j
 R00 = np.zeros(M + 1); R01 = np.zeros(M + 1); R11 = np.zeros(M + 1); LEN = np.zeros(M + 1)
 for j in range(1, M + 1):
@@ -33,8 +34,8 @@ for k in range(1, M + 1):
     alpha = n * (1 + math.log(k) - np.log(jj.astype(float))) + lgam[n]; beta = n.astype(float)
     col = np.zeros(2 * M); col[2 * (k - 1):] = block(alpha, beta, jj); V[:, k - 1] = col
 print(f'V built {V.shape} {time.time()-t0:.1f}s rss {rss():.0f} MB', flush=True)
-np.save('/Users/adriansager/playground/riemann/.scratch/explore37/out/V_%d.npy' % M, V)
-np.save('/Users/adriansager/playground/riemann/.scratch/explore37/out/e_%d.npy' % M, evec)
+np.save((_paths_os.environ.get('RIEMANN_PATH_B16CC088AF', 'input-b16cc088af-%d')) % M, V)
+np.save((_paths_os.environ.get('RIEMANN_PATH_D09A64ED9C', 'input-d09a64ed9c-%d')) % M, evec)
 mu = np.ones(M + 1, dtype=np.int64); mu[0] = 0
 for p in range(2, M + 1):
     if all(p % q for q in range(2, int(p ** 0.5) + 1)):
@@ -66,7 +67,7 @@ for m0 in [m for m in sqf if m <= lim] + [m for m in (437, 501, 1001, 1499, 1999
     v = eta2(S, m0); tab.append((m0, v))
     if m0 <= 30 or m0 in (47, 97, 101, 199, 211, 299, 293, 437, 501, 1001, 1499, 1999) or m0 == lim:
         print(f'{m0:5d} {v:.6e}  {m0**2*v:.5f}  {m0**3*v:.4f}', flush=True)
-np.save('/Users/adriansager/playground/riemann/.scratch/explore37/out/eta_single_%d.npy' % M, np.array(tab))
+np.save((_paths_os.environ.get('RIEMANN_PATH_8F71FE3780', 'input-8f71fe3780-%d')) % M, np.array(tab))
 # fit log eta2 vs log m0 for m0 in [20, lim]
 arr = np.array([t for t in tab if 20 <= t[0] <= lim]); pfit = np.polyfit(np.log(arr[:, 0]), np.log(arr[:, 1]), 1)
 print(f'fit eta2 ~ {math.exp(pfit[1]):.4f} m0^{pfit[0]:.4f} on [20,{lim}]', flush=True)
@@ -84,6 +85,6 @@ for nm, S in fam.items():
     print(f'{nm:14s} ' + ' '.join(f'{v:.5e}' for v in vals), flush=True)
     out.append((nm, vals))
 import json
-json.dump({'fam': out, 'single': tab}, open('/Users/adriansager/playground/riemann/.scratch/explore37/out/u1_%d.json' % M, 'w'))
-json.dump({k: v for k, v in fam.items()}, open('/Users/adriansager/playground/riemann/.scratch/explore37/out/fam_%d.json' % M, 'w'))
+json.dump({'fam': out, 'single': tab}, open((_paths_os.environ.get('RIEMANN_PATH_7CCCC0848A', 'input-7cccc0848a-%d')) % M, 'w'))
+json.dump({k: v for k, v in fam.items()}, open((_paths_os.environ.get('RIEMANN_PATH_6EB76B6649', 'input-6eb76b6649-%d')) % M, 'w'))
 print(f'done {time.time()-t0:.1f}s peak rss {rss():.0f} MB', flush=True)

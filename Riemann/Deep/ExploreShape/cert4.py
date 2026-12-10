@@ -1,4 +1,4 @@
-"""explore53: Arb certificate of per-gap validity (Lemma 2, REPORT.md) for the J = 4 witness at kappa = 3.34 (degree 64).
+"""analysis: Arb certificate of per-gap validity (Lemma 2, REPORT.md) for the J = 4 witness at kappa = 3.34 (degree 64).
 Exact rationals: a0 is raised by DELTA (monotone: d rho/d a0 = beta^2/(4p^2) >= 0), phi32 := -a3 exactly.
 Checks (python-flint, 128 bits):
  (1) p(x) = sum a_j x^j > 0 on [1, inf): p(1) > 0 and no root of p with real part >= 1 on the real axis;

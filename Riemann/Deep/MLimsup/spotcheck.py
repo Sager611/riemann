@@ -13,6 +13,7 @@
 Selection: --high i,j,... (explicit), --heavy K (union over the two kernels kernel_plus/minus.txt of the K largest
 2 k(gamma)|c| among zeros 1..14400), --random R (R further random indices, seed 20261106). --dry prints the list only.
 Usage: python3 spotcheck.py [datadir] [--high list] [--heavy K] [--random R] [--dry]"""
+import os as _paths_os
 import sys, os, io, time, zipfile, random
 import numpy as np
 from flint import arb, acb, acb_series, ctx
@@ -25,7 +26,7 @@ for key in ('--high', '--heavy', '--random'):
         i = args.index(key); opt[key] = args[i + 1]; args = args[:i] + args[i + 2:]
 dry = '--dry' in args
 args = [a for a in args if a != '--dry']
-D = args[0] if args else '.scratch/mlimsup/data'
+D = args[0] if args else (_paths_os.environ.get('RIEMANN_PATH_05EA2DE9D6', 'input-05ea2de9d6'))
 t0 = time.time()
 zf = zipfile.ZipFile(os.path.join(D, 'weisz.zip')); root = zf.namelist()[0].split('/')[0]
 z = np.load(io.BytesIO(zf.read(root + '/data/zeta_zeros_14400.npz')), allow_pickle=False)

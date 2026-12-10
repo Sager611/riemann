@@ -27,4 +27,4 @@ Toy A c=0.9: theta=0.6 C=4: windows 43 (Y=2^4..23170); first failing Y = 256; al
 Toy B c=0.9 (real zero at c): min T/y^c (y>=1e5) = 11.0911 > 0 (real-zero term y^c/(c(1-c)) = 11.111 y^c)
 Toy B c=0.9: theta=0.6 C=1: windows 43 (Y=2^4..23170); first failing Y = 16; all later fail: True; first violating y = 16; max G/y^theta over all = 1022.971
 Toy B c=0.9: theta=0.6 C=4: windows 43 (Y=2^4..23170); first failing Y = 16; all later fail: True; first violating y = 16; max G/y^theta over all = 1022.971
-memcap: peak 18 MB rc=0
+

@@ -6,9 +6,9 @@ L60   small(p<=1000, phase max)=1.65306409  med=0.44267771  tail=0.00680765 (int
 L150  small(p<=1000, phase max)=1.73003310  med=0.48276806  tail=0.04106824 (int 0.03938224, g nonincr from N0: True)  Cz_est=2.25386939  Table2 Cz<2.25578346  diff=1.91e-03
 C400  small(p<=1000, phase max)=2.01403435  med=1.99514088  tail=0.45090022 (int 0.43100777, g nonincr from N0: True)  Cz_est=4.46007545  Table2 Cz<4.46374163  diff=3.67e-03
 D6000 small(p<=1000, phase max)=2.02649352  med=2.07226961  tail=0.48693797 (int 0.46548256, g nonincr from N0: True)  Cz_est=4.58570109  Table2 Cz<4.58951035  diff=3.81e-03
-memcap: peak 214 MB rc=0
+
        47.07 real        18.82 user        18.56 sys
-           226770944  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -24,4 +24,4 @@ memcap: peak 214 MB rc=0
               129180  involuntary context switches
             86168519  instructions retired
             83440750  cycles elapsed
-             2244944  peak memory footprint
+

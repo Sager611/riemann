@@ -1,4 +1,4 @@
-/Users/adriansager/playground/riemann/.scratch/santiaudit/../lst.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[local path]:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   now = datetime.datetime.utcnow()
 2611.05000  [math.NT 2026-11]  Almost primes in short intervals and averages of long Dirichlet polynomial approximations to $(ζ'/ζ)^{k}$
 2611.13767  [math.NT 2026-11]  Diophantine approximation with prime denominators in short intervals
@@ -30,4 +30,4 @@ zenodo 23070760  2026-09-30  Simple zeros on the critical line for a weighted fa
 zenodo 23067094  2026-10-01  Nonvanishing and Growth of Least Prime Denominators for Decimal Powers
 zenodo 23056732  2026-09-30  Saturation and Growth of Reachable Prime Quotients
 -- zenodo total 299
-memcap: peak 22 MB rc=0
+

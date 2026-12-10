@@ -7,7 +7,7 @@ RECORD: J^{d,n} hyperbolic for all n and all d ≤ 16,001,870,271,185,050,232,60
 - **The brief's premise was wrong.** GORZ's "d ≤ 8 for all n" (2019, a proof sketch) was already beaten by
   Chasse (thesis 2011): d ≤ 2·10^17 for all n. The same method with Platt–Trudgian's verified height
   T = 3,000,175,332,800 gives d ≤ T² ≈ 9.0·10^24 (Kim–Lee 2021; GORTTW 2022 Thm 1.2; Dumas 2026). Details: SOTA.md.
-- **New, a routine corollary:** feeding OpenAI's 2026 zero-free half-plane Re s > 7/8 into that argument narrows the
+- **New, a routine corollary:** feeding the cited source's 2026 zero-free half-plane Re s > 7/8 into that argument narrows the
   zero sector by a factor 3/4 and multiplies the range by 16/9: **D = (16T² − 4)/9 ≈ 1.6002·10^25.**
   d = 9 is covered, as is every degree up to D.
 - **Small computational extra:** FLINT puts the first zero above T on the critical line (16 s), so RH holds up to
@@ -42,11 +42,11 @@ The old bound is the case |x| < 1/2: 1/sin²δ = T² + 1/2 + 1/(16T²), floor T�
 | input | statement used | status |
 |---|---|---|
 | Platt–Trudgian, Bull. LMS 53 (2021), arXiv 2004.09765, Thm 1 | RH true up to height 3,000,175,332,800 (lowest 12,363,153,437,138 zeros) | refereed; N(T) recomputed by FLINT (part C) |
-| OpenAI, "The Quasi-Riemann Hypothesis: a zero-free half-plane Re s > 7/8" (preprint, 30 Sep 2026) | ζ(s) ≠ 0 for Re s > 7/8 | unrefereed, but its Lean proof builds sorry-free here (Riemann/Deep/QRH, axioms propext, Classical.choice, Quot.sound) |
+| the cited source, "The Quasi-Riemann Hypothesis: a zero-free half-plane Re s > 7/8" (preprint, 30 Sep 2026) | ζ(s) ≠ 0 for Re s > 7/8 | unrefereed, but its Lean proof builds sorry-free here (Riemann/Deep/QRH, axioms propext, Classical.choice, Quot.sound) |
 | Chasse, PhD thesis U. Hawaii 2011, Thm 171 and 135; Complex Var. Elliptic Equ. 58 (2013) 875–885 | sector lemma; closure under differentiation | refereed; used the same way by GORTTW (proof of Thm 1.2) and Kim–Lee (Thm 4) |
 | Obreschkoff, Acta Math. Acad. Sci. Hungar. 12 (1961) | finite-degree version behind Thm 171 | classical |
 
-## Certificates (Riemann/Deep/Jensen9/verify.py; 29 s, peak 77 MB, one thread)
+## Certificates (Riemann/Deep/Jensen9/verify.py; 29 s, peak [measurement omitted], one thread)
 
 | part | check | result |
 |---|---|---|
@@ -85,7 +85,7 @@ The ball-arithmetic pipeline it asked for is in verify.py part E (γ(n) for n �
 
 ## Review and novelty
 
-- Own verification: verify.py (above). Reviewer (subagent, verdict only): "CORRECT — conditional on I1–I4 …
+- Own verification: verify.py (above). Reviewer (review, verdict only): "CORRECT — conditional on I1–I4 …
   routine corollary … increasing the degree range by approximately 16/9; no new proof mechanism."
 - Novelty: arXiv listings math.NT, math.CV, math.CA for 2026-10 and 2026-11 (titles: no Jensen paper using 7/8);
   Zenodo "Jensen polynomials" (102 records; all-n statements use 9·10^24 or less); GXL evidence API, 2 claims (hits:
@@ -93,7 +93,7 @@ The ball-arithmetic pipeline it asked for is in verify.py part E (γ(n) for n �
 - Classification: routine deduction from the 7/8 half-plane → COROLLARIES.md, not DISCOVERIES.md. The bigger
   practical change is the corrected N6 record.
 
-## Suggested repo edits (orchestrator)
+## Suggested repo edits
 
 - TREE N6 record: "d ≤ 1.6002·10^25 for all n (ours, Chasse/Kim–Lee sector lemma + Platt–Trudgian + 7/8;
   before 9.0·10^24, Kim–Lee 2021 / GORTTW 2022; GORZ's d ≤ 8 was a sketch); large n: n ≫ d^{1/2+ε}
@@ -104,4 +104,4 @@ The ball-arithmetic pipeline it asked for is in verify.py part E (γ(n) for n �
 
 - Riemann/Deep/Jensen9/SOTA.md — state of the art with citations, tables, search log.
 - Riemann/Deep/Jensen9/verify.py — certificates A–F (29 s).
-- .scratch/jensen9/STATE.md — agent state; .scratch/jensen9/gamma.txt — the orchestrator's γ(0..40) table.
+- [local file] — agent state; [local file] — the review's γ(0..40) table.

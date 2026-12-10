@@ -1,4 +1,4 @@
-| log | memcap peak MB (top MEM) | max RSS MB (time -l) | wall s | rc |
+| log | resource wrapper peak MB (top MEM) | max RSS MB (time -l) | wall s | rc |
 |---|---|---|---|---|
 | DBNB2/logs/float_check.log | 9 rc=0 | 17 | 24.38 | 0 |
 | DBNB2/logs/make_flow_theta141.log | 23 rc=0 | 39 | 143.30 | 0 |

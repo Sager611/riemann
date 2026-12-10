@@ -1,5 +1,6 @@
 # checks_misc.py -- (i) kernels.json vs a fresh extraction of Appendix D (sol.json blocks) from the PDF text;
 # (ii) G(N0) = g(N0) >= gt(400) (so G(N0) = max(g(N0), gt(400)) = g(N0) in cz_arb.py); (iii) the sign of nu near L = 653 for l150.
+import os as _paths_os
 import re, json, math, sys
 from fractions import Fraction as Fr
 from math import factorial
@@ -7,7 +8,7 @@ from flint import arb, ctx
 import mpmath as mp
 ctx.prec = 80
 K = json.load(open('Riemann/Deep/STC2/kernels.json'))
-L = open('.scratch/stc2/cg_raw.txt').read().split('\n')
+L = open((_paths_os.environ.get('RIEMANN_PATH_0C68B7ADD3', 'input-0c68b7add3.txt'))).read().split('\n')
 found = {}
 i = 0
 while i < len(L):

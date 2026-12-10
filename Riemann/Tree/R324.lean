@@ -8,15 +8,15 @@
 * Corollary (routine, COROLLARIES; TREE N2 updated): the half-plane Re s > B = 0.87338196661320752, Lean-checked for every
   Dirichlet L-function, puts the zeros of H_0^chi in |Im z| <= D = 2(B - 1/2); de Bruijn's strip theorem (1950, Thm 13; Phi_chi
   even and superexponentially decaying, as 2610.27343 checks for both parities) gives Lambda_chi <= D^2/2 = 0.278828186 for every
-  primitive real chi of any conductor (9/32 from 7/8), against 953/3200 = 0.2978 for q <= 400. Orchestrator recomputed exactly.
+  primitive real chi of any conductor (9/32 from 7/8), against 953/3200 = 0.2978 for q <= 400. review recomputed exactly.
 * Adversarial: the strip theorem's hypotheses hold for odd chi (full kernel e^{izu}; TeX 157-178): HOLDS.
 * Scoping: Hakimoglu-Brown's chain (2610.12803) needs zeros verified to height about 3.0*10^10; Platt's GRH data reach 10^8/q
   (2.5*10^5 at q = 400): NOT FEASIBLE per character without new zero computations.
-* Harvest scout timed out (shell quoting).
+* Harvest review timed out (shell quoting).
 * Exploration: methods behind Selberg's eigenvalue bounds (2011.09054, 2505.00653) use automorphic Euler and trace structure
   with no zeta analogue beyond pole-anchored positivity: no idea; random-polynomial hyperbolicity (2008.07206: random
   perturbations keep degree-2 hyperbolicity only 65.5%, no all-degree mechanism; R304): no idea; Mahler measure / Lehmer
-  scout timed out.
+  review timed out.
 -/
 
 namespace Fayed.R324

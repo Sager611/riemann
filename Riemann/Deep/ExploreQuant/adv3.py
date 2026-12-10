@@ -1,4 +1,4 @@
-# explore29 adv3: Lloyd-Max uniqueness for k = 2..4 points (Lloyd iteration from many starts) on the merged interval of the
+# analysis adv3: Lloyd-Max uniqueness for k = 2..4 points (Lloyd iteration from many starts) on the merged interval of the
 # off-line-pair model (cached |Z| grids from adv2.py) and on DH's merged interval at 85.70; compared with log-concavity.
 # usage: uv run --no-project --with mpmath --with numpy python3 -u adv3.py <dl dir> <cache dir> <dh json>
 import sys, gzip, math, time, json, os

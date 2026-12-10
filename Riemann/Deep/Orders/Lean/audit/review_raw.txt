@@ -18,4 +18,4 @@ FAITHFUL
 
 9. **Corollary:** The quantified left side means “perfect sequences for every sufficiently large N”; the right side matches the stated criterion. There are 6+6−1=11 qualifying permutations. The remaining 13 have sets ∅ (10 orders), {2} (2), or {2,4,5} (1), by the classification. Counts and finite-set conclusions follow from the supplied statements but are not explicit conjuncts of `corollary`. **Fix:** none for fidelity; optional separate lemmas for those consequences.
 
-Output saved to: /Users/adriansager/playground/riemann/.scratch/orderslean/review_out.md (2.3 KB, 19 lines). Read this file if needed.
+Output saved to: [local path] (2.3 KB, 19 lines). Read this file if needed.

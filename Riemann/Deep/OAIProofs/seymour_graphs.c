@@ -1,4 +1,4 @@
-/* Exhaustive small-graph checks for OpenAI's Seymour second-neighbourhood paper.
+/* Exhaustive small-graph checks for the cited source's Seymour second-neighbourhood paper.
    Reads oriented graphs in nauty directg -T format (n ne v1 w1 ...) on stdin.
    For every graph:
      (a) Seymour's statement: some v with |N1+(v)| <= |N2+(v)|;

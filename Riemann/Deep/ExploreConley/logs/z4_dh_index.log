@@ -85,4 +85,4 @@ t=0.2          zeros(H)=2 zeros(H')=1 real pair      z=(0.03040078 + 0.0j), (0.0
 CERT no zero of H_t on dD, all t in [0,0.2]: True 2.3093 > 0.049933
 CERT no zero of H_t' on dD, all t in [0,0.2]: True 1.2997 > 0.057957
 CERT exit set empty (Re conj(H) H_r > 0 on dD), all t in [0,0.2]: True 3.0013 > 1.5244
-memcap: peak 22 MB rc=0
+

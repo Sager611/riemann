@@ -23,4 +23,4 @@ b= 1.00 off: lmin=1.4176e-01 lmax=1.8817 | on(gap 2b): lmin=nan lmax=nan | b*lmi
 b= 2.00 off: lmin=8.2789e-02 lmax=1.9173 | on(gap 2b): lmin=nan lmax=nan | b*lmin_off=0.1656
 b= 4.00 off: lmin=1.3238e-01 lmax=1.8676 | on(gap 2b): lmin=nan lmax=nan | b*lmin_off=0.5295
 b= 8.00 off: lmin=9.4006e-02 lmax=1.9060 | on(gap 2b): lmin=nan lmax=nan | b*lmin_off=0.7520
-memcap: peak 0 MB rc=0
+

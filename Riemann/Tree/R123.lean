@@ -1,12 +1,12 @@
 /-!
-# Round 123 — quick audits of 8 more brand-new arXiv papers (scouts at concurrency 4; TeX sources checked)
+# Round 123 — quick audits of 8 more brand-new arXiv papers (review at concurrency 4; TeX sources checked)
 
 No confirmed false step that matters.
 * 2610.26835 Liu, quasi-RH half-plane Re s > B♭ = 0.874886647 for EVERY finite-order Hecke L over EVERY number
-  field (Codex + Claude assisted). The transfer to arbitrary F ⊃ μ₁₂ is asserted to "apply verbatim"; the
+  field. The transfer to arbitrary F ⊃ μ₁₂ is asserted to "apply verbatim"; the
   moment / metaplectic part is an audit-style checklist, not a proof. Possible gap (not a false step).
-  → queued for an Orca audit.
-* 2610.26038 Bondarenko–Heap, half-sized gaps (μ ≤ 1/2 under RH, ChatGPT-assisted). The scout's flaw
+  → queued for an analysis audit.
+* 2610.26038 Bondarenko–Heap, half-sized gaps (μ ≤ 1/2 under RH, ChatGPT-assisted). The review flaw
   ("log ζ holomorphic up to Re s = 1/2") is REJECTED: the text means the open half-plane, and the proof
   handles the boundary correctly (F is meromorphic across the line and bounded from the right, so any
   singularities there are removable).

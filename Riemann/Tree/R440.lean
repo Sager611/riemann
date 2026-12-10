@@ -11,7 +11,7 @@
   residual power exponent 1/6 vs 1/3). Quoted exactly: the statement is as our audit cited; its proof is the unrefereed prose family construction.
 * [check] cubic state of the art: Blomer–Goldmakher–Louvel 2014, Thm 1.3, M + N + (MN)^{2/3} gives U^{4/3+ε} at X = U^{1/2}: a
   Lindelöf-on-average fourth moment is open for cubic characters, so Remark 12.18 is a large-sieve-strength sextic estimate if correct.
-* [check] OpenAI's Q(√−3) model, Lemma 18.1 (Lean-checked), is stated for 3/4 ≤ κ ≤ 1 with n1 + n2 + 6κz ≤ M when z > 0
+* [check] external's Q(√−3) model, Lemma 18.1 (Lean-checked), is stated for 3/4 ≤ κ ≤ 1 with n1 + n2 + 6κz ≤ M when z > 0
   (Riemann/Deep/Kappa/NOTE.md l. 14); whether its z = 0 case contains the balanced fourth moment is not settled here.
 * [check] versions: 2610.26835 is still v2 ('Comments are welcome'), Chang–Wang 2611.00924 v1; QuasiRiemannTracker PR 117 (0.9672) does not
   improve Liu, PR 114 pending; issues 128–136 report no problem with Liu's bounds. Dependents: 2611.00924 and 2610.24900 (both seen);

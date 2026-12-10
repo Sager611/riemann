@@ -1,6 +1,8 @@
 
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import os, re, json, sys
-ROOT = "/Users/adriansager/playground/riemann"
+ROOT = (str(_paths_Path(__file__).resolve().parents[4]))
 def path_of(mod):
     return os.path.join(ROOT, *mod.split(".")) + ".lean"
 imp_re = re.compile(r'^\s*(?:public\s+|meta\s+|private\s+)*import\s+(\S+)', re.M)
@@ -61,7 +63,7 @@ print("upstream (to build):", len(up))
 frontier = sorted({i for m in down for i in imports(m) if i in up})
 print("frontier size:", len(frontier))
 # frontier maximal elements: those in up not imported by any other in up? we just need set of imports from down into up
-json.dump({"closure":sorted(closure),"down":sorted(down),"up":sorted(up),"frontier":frontier,"external":sorted(external)}, open("/Users/adriansager/playground/riemann/.scratch/oaisext/closure.json","w"), indent=0)
+json.dump({"closure":sorted(closure),"down":sorted(down),"up":sorted(up),"frontier":frontier,"external":sorted(external)}, open((_paths_os.environ.get('RIEMANN_PATH_C444ECC483', 'input-c444ecc483.json')),"w"), indent=0)
 # minimal set of targets covering up: elements of up not imported by any other element of up
 imported_by_up = {i for m in up for i in imports(m)}
 tops = sorted(m for m in up if m not in imported_by_up)

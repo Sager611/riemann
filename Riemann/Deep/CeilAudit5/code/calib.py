@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # ceilaudit5 calib.py: actual running sup of row i's head polynomial (primes <= PMAX, prime powers <= 4096) over x in [X0, X0 + w]
 # vs the Cramer/LDP level of the same truncated polynomial; base phases (X0/2) log p mod 2pi in mpmath.
+import os as _paths_os
 import sys, math, json, time
 import numpy as np, mpmath as mp
-sys.path.insert(0, 'Riemann/Deep/DBNHigh'); sys.path.insert(0, '.scratch/ceilaudit5')
+sys.path.insert(0, 'Riemann/Deep/DBNHigh'); sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_D6054E865F', 'input-d6054e865f')))
 import model as M, torus as T
 mp.mp.dps = 40
 row_i = int(sys.argv[2]); PMAX = int(sys.argv[3]); X0s = [mp.mpf(s) for s in sys.argv[4].split(',')]; WMAX = float(sys.argv[5]); STEP = 0.03

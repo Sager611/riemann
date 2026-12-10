@@ -1,1 +1,0 @@
-cd ~/riemann/Borsuk/agents/graph && for i in 0 2 3; do ( $PY code/circ_sos_cert.py aws/cert/symd6_$i.npz aws/cert/symcert_d6_$i.json > aws/cert_symd6_$i.out 2>&1 && $PY code/circ_sos_verify.py aws/cert/symcert_d6_$i.json > aws/verify_symd6_$i.out 2>&1 ) & done; ( $PY code/p17_real.py 23 1,2,3,4,8,11 6 1200 31 aws/real_c23b_d6.json 2> aws/real_c23b_d6.err ) & wait

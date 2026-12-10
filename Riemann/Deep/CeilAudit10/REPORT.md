@@ -1,11 +1,11 @@
-OPEN: e1rate, freedom 'keep the Bessel phase on the Deshouillers–Iwaniec type-II terms' (exponent bookkeeping in e1rate's own exponents.py, conditional on a phase-kept Kuznetsov bound nobody has): ν < (2/7)(3θ−1) = (8/7)·E1 for θ ≤ 0.8, a loss up to X0^{1/8} tolerated at θ = 0.6, short-window LB 0.1408 → 0.1550 at θ = 0.6 (gain only for θ < 0.6176). ROBUST: explore63 — C1 fails for every λ tested (floats to 10⁵), every damping is capped by a sharp Newton budget (Lemma D), the continuous-Hahn route dies the same way, and Jensen's optimality extends to every preserver faithful on one exponential (Lemma M′); gl2ceil — the certified one-piece cap covers optimiser, degree, R and Feng's first piece (μ_f∗Λ_f = −μ_f·log); skipped: the Feng k = 2 two-piece float test (no implementable GL(2) main term).
+OPEN: e1rate, freedom 'keep the Bessel phase on the Deshouillers–Iwaniec type-II terms' (exponent bookkeeping in e1rate's own exponents.py, conditional on a phase-kept Kuznetsov bound nobody has): ν < (2/7)(3θ−1) = (8/7)·E1 for θ ≤ 0.8, a loss up to X0^{1/8} tolerated at θ = 0.6, short-window LB 0.1408 → 0.1550 at θ = 0.6 (gain only for θ < 0.6176). ROBUST: analysis — C1 fails for every λ tested (floats to 10⁵), every damping is capped by a sharp Newton budget (Lemma D), the continuous-Hahn route dies the same way, and Jensen's optimality extends to every preserver faithful on one exponential (Lemma M′); gl2ceil — the certified one-piece cap covers optimiser, degree, R and Feng's first piece (μ_f∗Λ_f = −μ_f·log); skipped: the Feng k = 2 two-piece float test (no implementable GL(2) main term).
 
-# ceilaudit10 — falsification of OUR barriers explore63 (N6), e1rate (N8), gl2ceil (N8/N12)
+# ceilaudit10 — falsification of OUR barriers analysis (N6), e1rate (N8), gl2ceil (N8/N12)
 
-Status: started 20 Nov 2026 15:32 UTC; order of work: explore63 (best chance) → e1rate (exponent bookkeeping) → gl2ceil.
-Logs: Riemann/Deep/CeilAudit10/code/ (scripts and logs); every run under bash .scratch/memcap.sh 290 <s>.
+Status: started 20 Nov 2026 15:32 UTC; order of work: analysis (best chance) → e1rate (exponent bookkeeping) → gl2ceil.
+Logs: Riemann/Deep/CeilAudit10/code/ (scripts and logs); every run under bash [local file] 290 <s>.
 
-## 1. explore63 (N6) — orthogonal-basis Pólya–Turán transfers; Lemma M
+## 1. analysis (N6) — orthogonal-basis Pólya–Turán transfers; Lemma M
 ### 1.1 Steps fixed and input classes
 - C1 fixes the pre-image test: G_N(z) = Σ_{n≤N} (−1)^n r^{2n} c_{2n}^{(λ)} β_n^{(λ)} z^{2n}, β_n = (2λ)_{2n}/(2n)!, must be real-rooted (Romik's lemma
   for MP_λ); Newton at k = 1 needs R(λ) := c₂²/(c₀c₄) ≥ ν(λ)·2N/(N−1), ν = (2λ+2)(2λ+3)/(12λ(2λ+1)). Class: every positive Φ, fixed λ, dilation,
@@ -18,11 +18,11 @@ Logs: Riemann/Deep/CeilAudit10/code/ (scripts and logs); every run under bash .s
 - F2 λ = λ(N) growing with N (C1 is per fixed λ; the gaps (1.1514, 1.25) and (30, ∞) are not certified for ζ).
 - F3 damped truncations of the approximant (Fejér, Jackson) — C3 tested only undamped ones.
 - F4 non-diagonal real-rootedness preservers (Borcea–Brändén symbols), translation of the centre, the t-variable vs the x = −t² variable.
-### 1.3 Tests (scripts and logs in Riemann/Deep/CeilAudit10/code/; peaks ≤ 59 MB)
+### 1.3 Tests (scripts and logs in Riemann/Deep/CeilAudit10/code/; peaks ≤ [measurement omitted])
 - T1 λ-gaps of C1 (lam_gap.py/.log; ζ, mpmath dps 30, adaptive Gauss–Legendre). R(λ) < 2ν(λ) everywhere tested:
   [1.10, 1.30], 26 points: R = 0.3842…0.3832 against 2ν = 1.034…0.917 (relative margin ≥ 58 %; the "gap" (1.1514, 1.25) is not tight).
   [25, 10⁵], 60 points (ratio 1.15): λ(2ν − R) = 0.344, 0.325 (min, λ ≈ 58), 0.326, 0.329, …, 0.33332 → 1/3 (the λ → ∞ law); min relative
-  margin 1.05·10⁻⁵ at λ = 9.5·10⁴ (that is (1/3)/λ ÷ 1/3, as predicted). Reproduces explore63 at λ = 1.25 (0.383437) and 30 (0.344524).
+  margin 1.05·10⁻⁵ at λ = 9.5·10⁴ (that is (1/3)/λ ÷ 1/3, as predicted). Reproduces analysis at λ = 1.25 (0.383437) and 30 (0.344524).
   Consequence: Newton k = 1 fails for every λ on the grid, every N ≥ 2, undamped AND Jensen-damped (the damped test needs R ≥ 2ν exactly).
 - Lemma D (proof; every positive Φ, every λ > 0, N, r, dilation): if a damping μ ∈ (0,∞)^{N+1} makes the MP_λ pre-image
   Σ_{n≤N} (−1)^n μ_n c_{2n}β_n z^{2n} real-rooted, then for 2 ≤ m ≤ N
@@ -33,14 +33,14 @@ Logs: Riemann/Deep/CeilAudit10/code/ (scripts and logs); every run under bash .s
   (λ = 3/4, μ₀ = μ₁: μ₃ ≤ 0.375, μ₅ ≤ 0.0522, μ₁₀ ≤ 2.9·10⁻⁵, every N), while seeing γ₁ needs ≈ 0.049·14.13² ≈ 10 MP terms: damping (Fejér, Jackson, Jensen, any) cannot rescue the route at fixed λ.
   λ = λ(N) needs λ ≳ √(N/2); the undamped MP_λ terms do not decay for n ≲ λ (Gaussian regime: c_{2n}|P_{2n}| ≍ n^{−1/2}) and decay as
   e^{−4√(πn)} beyond, so the best case is N ≍ max(λ², 0.049t²): a tie with the T² law, never better (heuristic exponent count).
-- T2a damped MP truncations of Ξ itself (damped_mp.py/.log; Arb, λ = 3/4, c_{2n} from explore63): non-real zeros
+- T2a damped MP truncations of Ξ itself (damped_mp.py/.log; Arb, λ = 3/4, c_{2n} from analysis): non-real zeros
   none: from N = 2 (4/4); Fejér: from N = 2; Jackson: N = 2, 5 real, from N = 10 (6/20; 22/80 at N = 40); Jensen μ = (N)_n/N^n: real for
   N = 2, 5, 10, non-real from N = 20 (4/40; N = 40: 4/80); Gaussian e^{−n²/N}: from N = 5. Damping also shifts the real zeros (Jensen N = 40:
   13.565, 21.087 for 14.135, 21.022). No damping keeps the approximants real-rooted, and none is certified by a preserver.
 - T2b NEW FREEDOM — a Pólya–Turán–Romik lemma for the continuous-Hahn basis (hahn_lemma.py, hahn_lemma2.py/.log): z^k ↦ κ_k g_k, with
-  explore63's g_n ((2n+3)g_{n+1} = 8x g_n − (2n+1)g_{n−1}), maps real-rooted p (degree 2–10, random roots, scales 0.1–30, 300 trials each,
+  analysis's g_n ((2n+3)g_{n+1} = 8x g_n − (2n+1)g_{n−1}), maps real-rooted p (degree 2–10, random roots, scales 0.1–30, 300 trials each,
   all-sign and negative roots) to real-rooted images for κ_k = 1 (Romik's normalisation), k!^{1/4}, k!^{1/2}, (3/2)_k^{1/2}; it fails for
-  κ_k = k!^{3/4} (6/300, 35/300), k! (54, 73), (3/2)_k = monic (11, 42). explore63 covered Hahn only by C3; its C1 (MP) did not reach this basis.
+  κ_k = k!^{3/4} (6/300, 35/300), k! (54, 73), (3/2)_k = monic (11, 42). analysis covered Hahn only by C3; its C1 (MP) did not reach this basis.
 - T2c the Hahn pre-image (hahn_pre.py/.log): Romik's d_{2n} (n ≤ 100) are log-convex (d²/(d₋d₊) = 0.522, 0.715, 0.801, …, 0.975 (n = 20),
   0.9968 (n = 99) < 1), so with κ = 1 Newton k = 1 reads 0.522 ≥ 2N/(N−1): false; Arb: the pre-images q_N(w) have only non-real roots for
   N = 2…40 under all four κ (1, k!/(3/2)_k, 4^k k!/(3/2)_k², 1/(3/2)_k). With the largest passing κ ≈ (3/2)_k^{1/2} the basis supplies
@@ -65,10 +65,10 @@ Logs: Riemann/Deep/CeilAudit10/code/ (scripts and logs); every run under bash .s
   The factor (N−m+1)/N is Jensen's (N)_m/N^m; the 1/m must be paid by the basis. Taylor basis (Pólya–Jensen): Ξ's γ(k) are log-concave (Turán
   inequalities), only Jensen's factor remains (√N faithful terms). MP_λ: b supplies ≈ 1 + (2λ−1)/m, so ≲ e·λ(2λ+1) terms; Hahn: ≲ 3 terms.
   Reviewer's GAP was rounding only: μ₅ ≤ 0.0521924 (not 0.052) at λ = 3/4; corrected above.
-- Verdict explore63: ROBUST, class extended. C1 holds for every tested λ (floats on [1.10, 1.30] ∪ [25, 10⁵], λ(2ν − R) → 1/3), undamped and
+- Verdict analysis: ROBUST, class extended. C1 holds for every tested λ (floats on [1.10, 1.30] ∪ [25, 10⁵], λ(2ν − R) → 1/3), undamped and
   Jensen-damped; every damping is capped by Lemma D (proof, every positive Φ); the continuous-Hahn route (new Pólya lemma in floats) dies the same
   way (log-convex d_{2n}); damped truncations are non-real from N ≤ 20; Lemma M′ extends "Jensen is optimal" from diagonal multipliers to every
-  preserver ε-faithful on one exponential. Stated too strongly in explore63: "so N6's T² law stands" was an inference from coefficient
+  preserver ε-faithful on one exponential. Stated too strongly in analysis: "so N6's T² law stands" was an inference from coefficient
   domination; it is now a theorem only for the ε-faithful class (Lemma M′). Not covered: preservers not close to the identity on exponentials,
   bases (other than Taylor) in which Ξ's coefficients are log-concave.
 
@@ -82,7 +82,7 @@ Logs: Riemann/Deep/CeilAudit10/code/ (scripts and logs); every run under bash .s
   and the second mollifier variable (Lemma I numerics: |S| ≈ √D); (c) smoother or band-limited window: X0 at N ≍ N0 is fixed by H (uncertainty),
   smoothness only shortens N > N0 (E1 Step 4 already uses (N0/N)^{K/2}) — no exponent moves; (d) stationary phase/Poisson in n inside the
   Kloosterman sum: dual length ≍ p²X0²/N0 ≍ TP/Q, the pre-Voronoi shifted convolution (involutive) — no exponent moves; (e) lift SL's cap ν < 1/2.
-### 2.3 Test: exponent bookkeeping against h(θ) (e1_book.py → e1_book.log, e1_book2.log; e1_book_exact.py/.log; peaks ≤ 46 MB)
+### 2.3 Test: exponent bookkeeping against h(θ) (e1_book.py → e1_book.log, e1_book2.log; e1_book_exact.py/.log; peaks ≤ [measurement omitted])
 - Exact criterion (reviewer CORRECT): h(θ;κ) = (3+κ−√((1−κ)(9−κ−8c)))/4 has h(θ; c) = c and ∂h/∂κ > 0, so for c(θ) ≥ 0
   LB = max{0, c, (c+2κ)/3, h} > c(θ) ⟺ κ(ν) > c(θ). e1rate's dominance check (numeric, κ = 0.409) is an identity.
 - κ(ν) (one-piece SL class; kappa_opt.opt deg 4 = lower bounds; = e1rate's deg 8 within 10⁻⁵ for ν ≥ 0.36, up to 0.009 below for ν ≤ 0.25):
@@ -135,7 +135,7 @@ Logs: Riemann/Deep/CeilAudit10/code/ (scripts and logs); every run under bash .s
   k ≥ 2 Feng pieces (needs their GL(2) main term) and complex (P, Q) (needs a mean value for complex P).
 
 ## Suggested NOGO lines
-- explore63 (append, ceilaudit10): class extended — R(λ) < 2ν(λ) in floats on [1.10, 1.30] ∪ [25, 10⁵] (λ(2ν − R) → 1/3), so undamped and Jensen-damped
+- analysis (append, ceilaudit10): class extended — R(λ) < 2ν(λ) in floats on [1.10, 1.30] ∪ [25, 10⁵] (λ(2ν − R) → 1/3), so undamped and Jensen-damped
   MP_λ pre-images fail Newton k = 1 for every λ; any damping μ of a real-rooted pre-image in a basis with log-convex expansion coefficients obeys
   μ_m/μ_{m−1} ≤ (μ₁/μ₀)(b₁/b₀)(b_{m−1}/b_m)(N−m+1)/(Nm) (Lemma D, sharp; MP_λ every positive Φ: μ₅ ≤ 0.0522 at λ = 3/4); continuous Hahn has a Pólya
   lemma in floats (κ_k ≤ k!^{1/2}) but log-convex d_{2n} (μ₅ ≤ 0.0166); Fejér/Jackson/Jensen/Gaussian-damped MP approximants non-real from N ≤ 20;
@@ -156,7 +156,7 @@ preserver), N8 (short-window and GL(2) critical-line proportions), N12 (GL(2) ze
 - Reviewer 1 (inline formulas): Lemma D symbolic CORRECT (sharp; one rounding fixed: μ₅ ≤ 0.0522), Lemma M′ CORRECT, the h(θ; c) = c identity CORRECT.
 - Reviewer 2 (e1rate route (a)): monkeypatch CORRECT (only eII changed; Bdec reads module globals); the conditional reading is legitimate; heuristic (a)
   is invalid as a ceiling; GAP: the closed form (2/7)(3θ−1) and δ < 1/8 are grid-model predictions, LB values float only — stated so above.
-- Novelty (OPEN item): python3 .scratch/lst.py on math.NT 2026-10/11 titles (short window|mollif × Kloosterman|Bessel|zeros, Levinson short): 0 hits;
+- Novelty (OPEN item): python3 [local file] on math.NT 2026-10/11 titles (short window|mollif × Kloosterman|Bessel|zeros, Levinson short): 0 hits;
   Zenodo '"short intervals" mollifier Kloosterman': nothing relevant (478 scanned); rg over our .md: only e1rate DERIVATION l. 153 (escape route).
 - Lemma M′ and Lemma D are short Cauchy–Schwarz/Newton arguments (likely folklore); the continuous-Hahn Pólya lemma is a float observation only
   (300 random tests per normalisation), not checked against the literature.
@@ -164,6 +164,6 @@ preserver), N8 (short-window and GL(2) critical-line proportions), N12 (GL(2) ze
 ## Files (Riemann/Deep/CeilAudit10/code/)
 - lam_gap.py/.log (T1), damped_mp.py/.log (T2a), hahn_lemma.py/.log, hahn_lemma2.py/.log (T2b), hahn_pre.py/.log (T2c), budget.py/.log (Lemma D caps);
   e1_book.py → e1_book.log (κ table, ν*), e1_book2.log (superseded heuristic routes), e1_book_exact.py/.log; e1_routes.py → e1_routes_a.log (route a),
-  e1_delta.py/.log (X0^δ scan), e1_lb.py/.log (LB with full keeping); gl2_xcheck.py/.log; STATE.md. Peaks ≤ 59 MB (memcap lines); compute ≈ 38 min in total, one process at a time.
+  e1_delta.py/.log (X0^δ scan), e1_lb.py/.log (LB with full keeping); gl2_xcheck.py/.log; STATE.md. Peaks ≤ [measurement omitted] (resource wrapper lines); compute ≈ 38 min in total, one process at a time.
 - Read-only imports: Riemann/Deep/ExplorePositivity/mp_core.py and logs/c2n_zeta.txt, d2n_zeta.txt; Riemann/Deep/E1Rate/kappa_opt.py (__pycache__ removed).
 

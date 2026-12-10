@@ -1,4 +1,4 @@
-# ecommon.py (explore22): completed functions with F(s) = F(1-s), real on the critical line (copied from explore18's topo_common).
+# ecommon.py (analysis): completed functions with F(s) = F(1-s), real on the critical line (copied from analysis's topo_common).
 #   xi : Riemann xi.  mv : xi with zeros 6, 7 replaced by 1/2 +- 0.15 + i*39.2524 (FE kept, no Euler product).
 #   dh : Davenport-Heilbronn Lambda(s) = (5/pi)^{(s+1)/2} Gamma((s+1)/2) f(s), f = sum a_n n^-s, a = (1, k, -k, -1, 0) mod 5.
 import mpmath as mp
@@ -41,5 +41,5 @@ def dhlogd(s):
     return mp.log(5 / mp.pi) / 2 + mp.digamma((s + 1) / 2) / 2 + dh_fp(s) / dh_f(s)
 
 LOGD = {'xi': xilogd, 'mv': mvlogd, 'dh': dhlogd}
-# Known DH off-line zeros (Spira 1994; Balanzario-Sanchez-Ortiz 2007), re-checked by explore18/19.
+# Known DH off-line zeros (Spira 1994; Balanzario-Sanchez-Ortiz 2007), re-checked by analysis/19.
 DH_OFF = [(0.808517, 85.699348), (0.650830, 114.163343), (0.574356, 166.479306), (0.724258, 176.702461)]

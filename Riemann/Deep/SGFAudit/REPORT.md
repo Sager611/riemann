@@ -55,12 +55,12 @@ certified twice by different methods), the floor intervals [0.775, 0.7851] and [
 ## Dependents (rg -n 'small-gap-floor', plus 0.775 mentions)
 DISCOVERIES.md l.14; RECORDS.md l.25 ("Method floor"); TREE.md l.12 (N8 Barriers); discoveries/small-gap-hardcore.md l.5;
 Riemann/Tree/R442.lean (the round), R448.lean l.4 (escape routes); Riemann/Deep/DPCAudit/REPORT.md l.56; Riemann/Deep/DPCUncond/
-REPORT.md l.25; NOGO.md l.615 (explore34), l.633 (explore40). None needs a change beyond corrections 1–3 where they repeat the wording.
+REPORT.md l.25; NOGO.md l.615 (analysis), l.633 (analysis). None needs a change beyond corrections 1–3 where they repeat the wording.
 
 ## Files (Riemann/Deep/SGFAudit/)
 FULLPROOF.md (chain with source lines); indep_verify.py + indep_verify.log (CertB, CertB1 at 256 bits); cmp_cert.py + cmp_cert.log
-(Lean lists = JSON); falsify.py + falsify.log (F1–F6); smallgap_sanity.py + smallgap_sanity.log. Runs under .scratch/memcap.sh 290:
-peaks 15 MB (indep_verify, footprint 14.8 MB, 61 s), 21 MB (falsify; first attempt killed at 382 MB by numpy's leggauss(4000)
-eigenproblem, rewritten with a 120-node composite rule), 14 MB (smallgap_sanity). One process at a time, single-threaded.
+(Lean lists = JSON); falsify.py + falsify.log (F1–F6); smallgap_sanity.py + smallgap_sanity.log. Runs under [local file] 290:
+peaks  (indep_verify, footprint , 61 s),  (falsify; first attempt killed at [measurement omitted] by numpy's leggauss(4000)
+eigenproblem, rewritten with a 120-node composite rule),  (smallgap_sanity). One process at a time, single-threaded.
 
 RH relevance: N8

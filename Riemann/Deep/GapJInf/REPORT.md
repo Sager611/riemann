@@ -40,9 +40,9 @@ m_j(ν_κ) := ∫ξ^{2j}dν_κ = κ^{2j}c_j(v). Only even moments enter, so ν_�
 
 ## Method
 - **Moments** (`mom.py`, `ampmom.py`): ExploreShape's central_forms with a vectorised Gm (agrees with joint.central_forms to
-  3·10⁻¹³, d = 12, K = 4), d = 80, K = 24, κ ∈ {3.358, 3.40, 3.45}; amplifier = explore53's J = 5 record amplifier
+  3·10⁻¹³, d = 12, K = 4), d = 80, K = 24, κ ∈ {3.358, 3.40, 3.45}; amplifier = analysis's J = 5 record amplifier
   (`../ExploreShape/logs/amp_d80_k3.358_J5.json`, v = 1.361505). Check: its rational J = 5 form gives H/c0 = 7.5895·10⁻⁴
-  (explore53: 7.5895·10⁻⁴). Uncentred moments fail the Stieltjes Hankel test at m_10 (m_12 < 0: cancellation in
+  (analysis: 7.5895·10⁻⁴). Uncentred moments fail the Stieltjes Hankel test at m_10 (m_12 < 0: cancellation in
   Σ binom·(X − v0)^i·(τ-moments), `logs/hankchk_k3.358.log`). `moments_c.py` centres the τ-moments ((τ1+τ2−1.2)^m by a
   shifted recursion, weight (X − v0 + 1.2)^i): Hankel tests then pass to m_14 with smoothly decaying eigenvalue ratios
   and the order-14 Hamburger Hankel is PD (`logs/hankchk_c_k3.358.log`); m_0..m_5 agree with the uncentred values to
@@ -57,16 +57,16 @@ m_j(ν_κ) := ∫ξ^{2j}dν_κ = κ^{2j}c_j(v). Only even moments enter, so ν_�
   and R_odd, R_even ⪰ 0 ∀g ≤ π** (reviewer: singular modes need the generalised Schur complement; the
   infinite-dimensional completion is asserted, not proved here).
   Checks: all ‖f^{(j)}‖², [f^{(p)}f^{(q)}] of a degree-5 polynomial piece reproduced to 8 digits (`logs/pgq_test.log`);
-  for J = 4, R = (2/g)·(S_odd, S_even + (a3+φ32)/2) of explore53's exact4 (Lemma 2), ratio 0.63662 = 2/π at g = π
+  for J = 4, R = (2/g)·(S_odd, S_even + (a3+φ32)/2) of analysis's exact4 (Lemma 2), ratio 0.63662 = 2/π at g = π
   (`logs/pgschur_test.log`): an independent re-derivation of Lemma 2 extended to every J.
 - **Optimiser** (`pgcut.py`, `runpg.py`): LP max −a0m0 s.t. Σ_{j≥1}a_jm_j = 1 and ⟨(a, φ), w(piece)⟩ ≥ 0 over cut pieces
   (w = (‖f^{(j)}‖², [f^{(p)}f^{(q)}])); separation = bottom eigenvector of R on 43 gap lengths, plus p ≥ 0 on [1, ∞).
-  h_J > 1 ⟺ order J proves Λ > κ (explore53's normalisation). The LP dual is a balanced mixture of the cut pieces.
+  h_J > 1 ⟺ order J proves Λ > κ (analysis's normalisation). The LP dual is a balanced mixture of the cut pieces.
 - **Genuine-function dictionary** (`dictlp.py`, `rundictlp.py`): cuts from Lemma C (Bloch fibres of 12–156 periodic
   zero patterns), an upper bound h_dict ≥ h_J.
 
 ## Evidence (logs in `logs/`)
-- **Lemma B is far from the true class** (`logs/dictlp_sep_k3.358.log`, `.scratch/gapjinf/j3test.py` output below):
+- **Lemma B is far from the true class** (`logs/dictlp_sep_k3.358.log`, `[local file]` output below):
   single-gap-length atoms alone (12 values ω ∈ [1, 2]) allow h = 1.0868 at J = 3 (κ = 3.358, J5 amplifier), against the
   true h_3 = 0.97689. The sep-optimal J = 3 symbol (−0.8126, 1, −0.2173, 0.02987) is valid at each gap length with its
   own φ12 (valid ranges: g = π [0.061, 0.40]; 0.99π [0.064, 0.074]; 0.9π [0.070, 0.203]; 0.2π [0.196, 0.40]) but the
@@ -79,13 +79,13 @@ m_j(ν_κ) := ∫ξ^{2j}dν_κ = κ^{2j}c_j(v). Only even moments enter, so ν_�
 - **Small gaps bind.** Cutting planes on gaps ≥ 0.05π only gave forms that are invalid at small g (degree-d polynomial
   pieces on tiny gaps need, e.g., a2 + φ12 ≥ 0 at J = 3, a_d + φ_{d−1,d} ≥ 0 in general): h = 0.99013, 1.00222, 1.00762,
   1.01031 (J = 4..7), each ≈ 0.0014 too high (`logs/pgS3_k3.358_J3-5.log`, `logs/pgS_k3.358_J6-7.log`,
-  `logs/valform_k3.358.log`). Fixed by a second oracle (explore53's Legendre bubble basis, degree 30, gaps 10⁻⁴π..0.3π,
+  `logs/valform_k3.358.log`). Fixed by a second oracle (analysis's Legendre bubble basis, degree 30, gaps 10⁻⁴π..0.3π,
   basis function of degree d scaled by g^{min(d,J)−1/2}, which keeps every entry O(1) as g → 0; unscaled, the J = 7
   check returns a spurious −0.51 at g = 10⁻⁴π: this is the "float conditioning of 7th derivatives" that stopped
-  explore53 at J = 7).
+  analysis at J = 7).
 
 ## Results (float): h_J of the whole order-J per-gap class, one amplifier
-explore53's J = 5 record amplifier (r = 2, ϑ = 0.2499, midpoint mollifier, degree 80, v = 1.361505), its moments at
+analysis's J = 5 record amplifier (r = 2, ϑ = 0.2499, midpoint mollifier, degree 80, v = 1.361505), its moments at
 κ = 3.358 (`logs/pgU_k3.358.log`, forms `logs/form_k3.3580_J*.json`, checks `logs/valformU_k3.358.log`):
 
 | J | 1 (Wirtinger) | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
@@ -98,34 +98,34 @@ explore53's J = 5 record amplifier (r = 2, ϑ = 0.2499, midpoint mollifier, degr
 J ≤ 7 from uncentred moments (m_≤7 accurate to 2·10⁻⁵), J = 8, 9, 10 from centred moments (`logs/pgC_k3.358.log`, forms
 `logs/formC_k3.3580_J*.json`; the uncentred J8, J9 runs gave 1.0103548, 1.0103551: the 0.1% error in m_9 had hidden the
 J = 9 gain). κ_J: h at κ = 3.40 for J = 5, 7 (0.9720452, 0.9799693, `logs/pgU_k3.40.log`) gives dh/dκ = −0.686, −0.692;
-κ_J = 3.358 + (h_J − 1)/0.69 (J = 5: 3.3592 = explore53's 3.3592 at degree 80). Same amplifier at every κ.
+κ_J = 3.358 + (h_J − 1)/0.69 (J = 5: 3.3592 = analysis's 3.3592 at degree 80). Same amplifier at every κ.
 *Linear extrapolation over 0.04 with an amplifier tuned for J = 5; GapBar's Wirtinger ceiling with its own optimal
 amplifier is 3.32658.
 
 - The LP is a relaxation (finitely many cut pieces), so each h_J above is an upper bound for the order-J class up to the
   separation accuracy, and the validated form gives the matching lower bound up to the residual: h_J is bracketed to
-  ~10⁻⁸ in floats. J = 5: our optimum 1.0008557 vs explore53's form 1.00083 (independent code: agreement 3·10⁻⁵).
+  ~10⁻⁸ in floats. J = 5: our optimum 1.0008557 vs analysis's form 1.00083 (independent code: agreement 3·10⁻⁵).
 - From J = 5 on the increments halve (0.0054, 0.0027, 0.0013), then J = 9 adds 0.00012 and J = 10 at most 0.0007.
 - **Amplifier step** (`reopt.py`, form fixed, top eigenvector of (C0, Σ a_j C_2j(v)), v re-optimised): J = 8: 1.0103483 →
   1.0107946; J = 9: 1.0104648 → 1.0109566 (v = 1.360455), i.e. κ_9 ≥ 3.3739 (`logs/reopt_J8.log`, `logs/reopt_J9.log`).
 - **J → ∞ (float, extrapolated): κ_∞ ≈ 3.375 (between 3.3739 and ≈ 3.377)** for this amplifier class: about +0.016 over
   the order-5 record (3.358 certified, 3.3592 float) and +0.007 over order 6. Trade-off for a record: J = 8 (three
   boundary jets f'', f⁗, f⁽⁶⁾, as J = 7) reaches ≈ 3.373–3.374, 95% of the remaining gain; J ≥ 9 adds < 0.001.
-  explore53 owns the records; nothing here is certified.
+  analysis owns the records; nothing here is certified.
 
 ## Checks
-- Moments: fast Gm = ExploreShape joint.central_forms (3·10⁻¹³); explore53's rational J = 5 form on our moments
+- Moments: fast Gm = ExploreShape joint.central_forms (3·10⁻¹³); analysis's rational J = 5 form on our moments
   H/c0 = 7.5895·10⁻⁴ (theirs 7.5895·10⁻⁴); Stieltjes Hankel test passes to m_9 (`logs/hankchk_k3.358.log`).
-- Exact reduction: polynomial piece reproduced (`logs/pgq_test.log`); J = 4 R-matrices = (2/g)× explore53's exact4
+- Exact reduction: polynomial piece reproduced (`logs/pgq_test.log`); J = 4 R-matrices = (2/g)× analysis's exact4
   S_odd, S_even + (a3+φ32)/2 (`logs/pgschur_test.log`); our first (unfixed) J = 4 LP form fails exact4 by S_odd(π) =
   −5.6·10⁻⁴ (mode truncation, found and fixed: all modes ≤ 3000 eliminated exactly, `chk4.py`).
-- Two independent optimisers agree: our J = 5 optimum for the J5 record amplifier, h5 = 1.0008557, against explore53's
+- Two independent optimisers agree: our J = 5 optimum for the J5 record amplifier, h5 = 1.0008557, against analysis's
   own J = 5 form (polynomial-basis SDP, different code) 1.00083 on the same moments; J = 3: h3 − h1 = 0.0016
-  (explore53: ≈ 0.0015–0.0018); J = 2 = Wirtinger to 5·10⁻⁶ (Lemma 0).
-- Every reported form passes an independent check on explore53's polynomial basis (degree 30, 700 gaps in
+  (analysis: ≈ 0.0015–0.0018); J = 2 = Wirtinger to 5·10⁻⁶ (Lemma 0).
+- Every reported form passes an independent check on analysis's polynomial basis (degree 30, 700 gaps in
   [10⁻⁶π, π], degree-adapted scaling): min relative eigenvalue ≥ −10⁻⁸ (`logs/valformU_*.log`). Not a certificate.
 
-## Review (reviewer subagent, verdict on the formulas pasted inline; `.scratch/gapjinf/review1.md` not written, verdict quoted)
+## Review
 - (1) u-representation CORRECT. (2) reduction to R_odd, R_even: GAP — singular modes (p(ω_k²) = 0, e.g. Wirtinger at
   k = 1, g = π) need B_k = 0 and the generalised Schur complement; the infinite-dimensional completion (mode-wise
   minimisation = infimum over H^J) is not proved. (3) Lemma A CORRECT (necessary conditions only). (4) Lemma B CORRECT at
@@ -136,19 +136,19 @@ amplifier is 3.32658.
 ## Novelty
 - arXiv listings (lst.py, math.NT/math.CA, this and last month), arXiv API (abs:zeros AND "spectral measure" AND gap;
   Wirtinger AND zeta AND gaps), Zenodo "Wirtinger": no source on per-gap inequalities of order ≥ 3, their J → ∞ limit, or
-  spectral measures of functions with bounded zero gaps (`.scratch/gapjinf/nov_lst.md`, `nov_api.md`; hits: 2610.22927,
-  2610.26038, 2611.14486, 0906.5458 — gap results by other methods). In repo: only explore53 (NOGO.md:694, TREE.md:530).
-- Uncertainty-principle gap literature (orchestrator's pointer) does not decide the limit: Eremenko–Novikov (math/0301060)
+  spectral measures of functions with bounded zero gaps (`[local file]`, `nov_api.md`; hits: 2610.22927,
+  2610.26038, 2611.14486, 0906.5458 — gap results by other methods). In repo: only analysis (NOGO.md:694, TREE.md:530).
+- Uncertainty-principle gap literature does not decide the limit: Eremenko–Novikov (math/0301060)
   prove the reverse implication ("Suppose that Fourier transform of a function f is zero on the interval [-a,a]. We prove
   that the lower density of sign changes of f is at least a/pi ..."); Mitkovski–Poltoratski (0903.4499) and Poltoratski
   (0908.2079) determine G_X = sup{a : ∃ μ ≢ 0, supp μ ⊂ X, μ̂ = 0 on [0, a]} = 2πD_*(Λ) for separated Λ: gaps in the
-  Fourier support of measures on a set, not mean values of functions vanishing on a set (`.scratch/gapjinf/lit_report.md`).
+  Fourier support of measures on a set, not mean values of functions vanishing on a set (`[local file]`).
   Beurling–Malliavin only forces the spectrum of F beyond |ξ| = 1, weaker than Wirtinger.
 
 ## Caveat
 - Nothing here is certified. h_J are float LP/eigenvalue computations; validity of the forms is sampled (gap grids,
   degree-30 polynomial basis), not proved; moments are float (reliable to m_9; J ≤ 9 only).
-- One amplifier (explore53's J = 5 record amplifier at κ = 3.358), not re-optimised per J; the brief's "amplifier
+- One amplifier (analysis's J = 5 record amplifier at κ = 3.358), not re-optimised per J; the brief's "amplifier
   re-optimised at each κ" is not done beyond one eigenvector step (see below). Re-optimisation can only raise κ_J.
 - No ceiling for the whole class: the dual of the per-gap class consists of balanced mixtures of single-gap pieces
   (Lemma A cone C_J); genuine functions with periodic zero sets (Lemma C) are far from it (h_dict(3) ≥ 1.017 against
@@ -163,7 +163,7 @@ phase coupling between gaps, or other mean values than ∫|F^{(j)}|²).
 
 ## Files (Riemann/Deep/GapJInf/)
 - `mom.py` (moments, vectorised Gm; CSH env = centring), `moments_c.py` (copy of ExploreShape/moments.py with centred
-  τ-moments), `ampmom.py` (moments of one amplifier, explore53 check), `hankchk.py`.
+  τ-moments), `ampmom.py` (moments of one amplifier, analysis check), `hankchk.py`.
 - `pgq.py` (u-representation, Hurwitz tails, polynomial-piece test), `pgschur.py` (mode elimination, R_odd/R_even),
   `pgcut.py` + `runpg.py` (cutting-plane LP for the true order-J class; second oracle on small gaps), `valform.py`,
   `valform2.py` (independent polynomial-basis checks; `validate53.py` = copy of ExploreShape/validate.py), `chk4.py`,
@@ -172,10 +172,10 @@ phase coupling between gaps, or other mean values than ∫|F^{(j)}|²).
 - Logs: `logs/pgU_k3.358.log`, `logs/pgC_k3.358.log`, `logs/pgU_k3.40.log`, `logs/valform*.log`, `logs/form*_k*_J*.json`
   (all forms, full precision, with their moments), `logs/dictlp_*.log`, `logs/mom*_*.log`, `logs/hankchk*.log`,
   `logs/ampmom*.log`, `logs/pgq_test.log`, `logs/pgschur_test.log`; superseded (invalid at small gaps):
-  `logs/pg_k3.358_J1-5.log`, `logs/pgS*_k3.358_*.log`, `logs/valform_k3.358.log`. Peak memory ≤ 200 MB (memcap).
+  `logs/pg_k3.358_J1-5.log`, `logs/pgS*_k3.358_*.log`, `logs/valform_k3.358.log`. Peak memory ≤ [measurement omitted] (resource wrapper).
 
 ## Suggested NOGO line
-- gapjinf (Orca, J → ∞ of explore53's per-gap method) NOT A BARRIER (uncertified): exact all-order per-gap optimiser
+- gapjinf NOT A BARRIER (uncertified): exact all-order per-gap optimiser
   (mode elimination + cutting planes, small-gap oracle, centred moments) gives κ_J ≈ 3.341, 3.359, 3.367, 3.371, 3.373,
   3.373 (J = 4..9, record amplifier), so the per-gap class tops out near 3.375; genuine-function (periodic zero set)
   witnesses are far from its dual, so no certified ceiling [GapJInf](Riemann/Deep/GapJInf/REPORT.md)

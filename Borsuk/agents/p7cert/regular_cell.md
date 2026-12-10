@@ -18,7 +18,7 @@ Put the circumcentre at 0, so |p_i|² = r = 2/5 and Σ p_i = 0. Fix i = 1 (symme
 ## Check
 regular_check.py: exact rational expansion and discriminant; numerical identities of steps 1–2 on 16k random cell points; the extremal vertex pair a = s(1,0,1,0), b = s(0,1,0,1), s = (√5 − 1)/4, gives √(3 − √5) = 0.87403.
 
-## Lean-ready certificate (for agent lean4; identities checked exactly by regular_identities.py, sympy)
+## Lean-ready certificate (for agent a research track; identities checked exactly by regular_identities.py, sympy)
 Coordinate-free set-up: e_j = v_j − v_1 (j = 2..5) is a basis (Gram G = ½(I + J), det G = 5/16). For x write x − v_1 = Σ c_k e_k and
 a_j := (|x − v_j|² − |x − v_1|²)/2 = ½ − ⟨x − v_1, e_j⟩ = ½ − (Gc)_j,   σ := Σ_j a_j.
 - (G1) x ∈ C_1 ⟺ a ≥ 0;  |x − v_j| ≤ 1 ⟺ C_j := 3/5 − 2|a|² + (2/5)σ² + (2/5)σ − 2a_j ≥ 0  (uses (G2)).

@@ -6,9 +6,9 @@ count bound at T0+1e10: U_0=[4.2001e+10 +/- 1.11e+5] U_J-1=[1.7252e+10 +/- 5.81e
 test c=106.2557: M_lo=[2.86276e+28 +/- 2.94e+22] Q=[6.44848e+27 +/- 4.66e+21] (Qall(a*)=[3.255e+26 +/- 6.2e+19], dens=[6.123e+27 +/- 2.48e+22], tail=[1.80e+17 +/- 2.40e+14]) gap>0: True  [0.32 s]
 test c=110: M_lo=[2.96536e+28 +/- 2.89e+22] Q=[2.51842e+28 +/- 3.60e+22] (Qall(a*)=[1.080e+27 +/- 1.15e+22], dens=[2.410e+28 +/- 4.25e+24], tail=[2.56e+17 +/- 3.54e+14]) gap>0: True  [0.30 s]
 test c=110.4: M_lo=[2.97632e+28 +/- 5.83e+21] Q=[2.91337e+28 +/- 3.25e+22] (Qall(a*)=[1.228e+27 +/- 2.89e+23], dens=[2.791e+28 +/- 4.05e+24], tail=[2.65e+17 +/- 3.73e+14]) gap>0: True  [0.29 s]
-memcap: peak 0 MB rc=0
+
         8.28 real         2.85 user         5.04 sys
-            39665664  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -24,4 +24,4 @@ memcap: peak 0 MB rc=0
                14130  involuntary context switches
             61303154  instructions retired
             37819630  cycles elapsed
-             2228560  peak memory footprint
+

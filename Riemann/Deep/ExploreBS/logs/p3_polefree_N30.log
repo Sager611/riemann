@@ -23,7 +23,7 @@ c = 47, N = 30:
   zeta odd: Q eig[0:3] = -1.002e-15, -8.110e-16, -5.294e-16 | B = Q - pole eig[0:3] = -5.330e-16, -2.024e-16, -1.246e-16 | sum neg(B) = 0.0000, #neg(B) = 5
   dh even: Q eig[0:3] = -5.887e-16, -7.543e-17, 9.435e-16
   dh odd: Q eig[0:3] = -7.862e-16, -2.634e-16, 1.871e-17
-memcap: peak 0 MB rc=0
+
 
 real	0m8.648s
 user	0m3.185s

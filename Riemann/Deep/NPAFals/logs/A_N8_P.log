@@ -10,10 +10,10 @@ it=  7 minSimple=0.757088 slack=0.00e+00 maxred=6.295e-05 lb~0.757025 cols=5347 
 it=  8 minSimple=0.757068 slack=0.00e+00 maxred=1.770e-04 lb~0.756891 cols=5411 t=14s
 it=  9 minSimple=0.757061 slack=0.00e+00 maxred=5.782e-05 lb~0.757003 cols=5451 t=15s
 it= 10 minSimple=0.757058 slack=0.00e+00 maxred=1.263e-05 lb~0.757045 cols=5505 t=16s
-FINAL N=8 S=P minSimple=0.757058 lb~0.757045 slack=0.0e+00 features=8 maxrss=109MB t=16s
-memcap: peak 85 MB rc=0
+FINAL N=8 S=P minSimple=0.757058 lb~0.757045 slack=0.0e+00 features=8 maxrss= t=16s
+
        26.92 real        15.14 user        14.76 sys
-           114262016  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -29,4 +29,4 @@ memcap: peak 85 MB rc=0
                56773  involuntary context switches
             77437108  instructions retired
             69549121  cycles elapsed
-             2244944  peak memory footprint
+

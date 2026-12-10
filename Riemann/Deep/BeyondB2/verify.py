@@ -13,7 +13,7 @@ Source: B. Liu, Hexagon 2611.00082v1 (number_field_new_v2-1.tex, "l."), and its 
      direct-estimate) and the principal box; a saving Z^{-lam} in that Cauchy pairing gives B_2 - lam exactly.
   C  signed large sieve (the one provable signed tool): exact deficits at the contact; it cannot move B_2.
   D  finite model: exact L-values of all Dirichlet characters mod a prime q (Hurwitz zeta + FFT).
-Run: uv run --no-project --with numpy --with sympy --with mpmath python verify.py   (single thread, ~30 s, <250 MB)
+Run: uv run --no-project --with numpy --with sympy --with mpmath python verify.py   (single thread, ~30 s, <[measurement omitted])
 """
 import math, time, resource, sys
 import numpy as np

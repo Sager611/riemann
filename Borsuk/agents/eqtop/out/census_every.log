@@ -112,4 +112,4 @@
 {"shape": [0, 3, 3], "note": "not a GSS shape (schema.md Lemma 2); run anyway"}
 {"shape": [0, 3, 3], "m": 9, "d": 8, "mode": "T", "C_levels": [3], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 7484, "clauses": 33875, "time_s": 0.11, "result": "SAT", "fvector": [9, 36, 84, 126]}
 {"shape": [0, 7], "m": 9, "d": 8, "mode": "T", "C_levels": [], "S_levels": [], "X_levels": [], "T3_levels": [], "T4_levels": [], "vars": 566, "clauses": 3535, "time_s": 0.01, "result": "SAT", "fvector": [9, 36, 84, 126, 126, 84, 36, 9]}
-memcap: peak 143 MB, rc 0, 13 s
+

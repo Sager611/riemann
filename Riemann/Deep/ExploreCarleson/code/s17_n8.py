@@ -1,13 +1,14 @@
-# explore42 s17 (N8 bridge): Carleson separation constant of the shifted zeros z = rho + eps in Re s > 1/2.
+# analysis s17 (N8 bridge): Carleson separation constant of the shifted zeros z = rho + eps in Re s > 1/2.
 # Identity (RH zeros, simple; unconditional for eps > B - 1/2 with (2 beta + 2 eps - 1)): B(s) = prod b_{rho+eps}(s) = xi(s - eps)/xi(s + eps), so
 #   delta_n(eps) = prod_{m != n} |z_n - z_m|/|z_n + conj(z_m) - 1| = 2 eps |xi'(rho_n)| / |xi(rho_n + 2 eps)|.
 # Test: truncated product over 22,491 zeros (+ conjugates, + density tail) vs mpmath; then delta at eps = a/log T (unfolded) for zeta, CUE, Poisson.
+import os as _paths_os
 import math, time
 import numpy as np
 import mpmath as mp
 mp.mp.dps = 30
 t0 = time.time()
-zc = np.load('/Users/adriansager/playground/riemann/.scratch/explore42/zeros_cache.npz'); g = zc['g']
+zc = np.load((_paths_os.environ.get('RIEMANN_PATH_5AA673F7D2', 'input-5aa673f7d2.npz'))); g = zc['g']
 allg = np.concatenate([g, -g])
 def prod_delta(n, eps):
     d = g[n] - allg

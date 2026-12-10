@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/ubinc_r.py 0.99999 3000 4 40000 55 Borsuk/agents/open3b/out/cx/tstar_r333.npy Borsuk/agents/open3b/out/cx/star0.npy 3000 && cp Borsuk/agents/open3b/out/ubincr_r0.3333_T0.99999_s55.npy Borsuk/agents/open3b/aws/

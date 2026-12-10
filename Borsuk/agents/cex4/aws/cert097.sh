@@ -1,1 +1,0 @@
-(timeout 20000 $PY Borsuk/agents/cex4/r5_cert.py 1,1,1,1,1,1,1,1,1,0.05 Borsuk/agents/cex4/aws/f2s05_0.97_s41_S.npy 0.97 Borsuk/agents/cex4/aws/cert_f2s05_097 > Borsuk/agents/cex4/aws/cert_f2s05_097.out 2>&1 &); sleep 1; echo ok

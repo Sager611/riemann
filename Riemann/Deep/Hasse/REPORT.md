@@ -4,7 +4,7 @@ NO DISCOVERY: Hasse's theorem is already formalized in Lean 4 (Meta's ATLAS libr
 
 Build: `lake build Riemann.Deep.Hasse.Hasse` (green, no warnings). Axioms of every main theorem:
 propext, Classical.choice, Quot.sound only. No native_decide. 1187 lines in 5 files.
-Each file compiles in about 6 s with peak memory about 2.6 GB. Nothing runs at idle.
+Each file compiles in about 6 s with peak memory about [measurement omitted]. Nothing runs at idle.
 
 ## What is proved (namespace Hasse)
 - Rung 3, general case, odd characteristic (F finite, ringChar F ≠ 2):
@@ -36,5 +36,5 @@ argument. That is why singular cubics come for free. A small simplification, not
 - Exact CM count a_p = ±2a with p = a²+b², p ≡ 1 mod 4 (needs quartic Jacobi sums). Hasse–Weil zeta / F_{q^n}.
 
 ## Files
-Riemann/Deep/Hasse/{Height,Twist,Count,Main,Hasse}.lean; scratch copies in .scratch/hasse/.
-Not imported from Riemann.lean; TREE.md, NOGO.md, DISCOVERIES.md untouched; no commits (orchestrator's call).
+Riemann/Deep/Hasse/{Height,Twist,Count,Main,Hasse}.lean; scratch copies in [local file]
+Not imported from Riemann.lean; TREE.md, NOGO.md, DISCOVERIES.md untouched; no commits.

@@ -1,8 +1,8 @@
 RECORD: θ > 4939/10000 = 0.49390 (inner pair Tao–Trudgian–Yang (89/1282, 997/1282), outer A(·) = (89/2742, 1184/1371); reviewer A on Lemma C′: CORRECT (pass 3); reviewer B on the range table: CORRECT (pass 3); inherits TTY's pair, i.e. Bourgain's Thm 6 (via Sargos's D-process) and Trudgian–Yang's pair for GK's class; Arb 4000 = 3000 bits identical, κ − k* = 2.635·10⁻⁷ > 0)
 
 # B3Pair — Lemma C with model-phase exponent pairs (Bourgain; Tao–Trudgian–Yang): the short-window simple-zero threshold (node N8)
-b3pair (Orca), 20 Nov 2026, 12:27– UTC. Notation: B3Nu REPORT (= B3N) §§3–5, B3Cert FULLPROOF (= B3F) §1. H = T^θ (window), y = T^ν, (p, q) = 1, gp, gq ≤ y, N0 = pqT/H², ε > 0 small.
-Sources (read today, TeX): TTY = arXiv 2501.16779 v2 (Tao_Trudgian_Yang_v2.tex), Bou = arXiv 1408.5794 (zeta1.tex). Code code/, logs logs/ (memcap peaks in the logs).
+b3pair, 20 Nov 2026, 12:27– UTC. Notation: B3Nu REPORT (= B3N) §§3–5, B3Cert FULLPROOF (= B3F) §1. H = T^θ (window), y = T^ν, (p, q) = 1, gp, gq ≤ y, N0 = pqT/H², ε > 0 small.
+Sources (read today, TeX): TTY = arXiv 2501.16779 v2 (Tao_Trudgian_Yang_v2.tex), Bou = arXiv 1408.5794 (zeta1.tex). Code code/, logs logs/ (resource wrapper peaks in the logs).
 To avoid clashes: Lemma S's sign σ ∈ {±1}; TTY's model exponent is written ρ; the Weyl differencing length is Q (B3N's "H ≤ ..." in the brief), h its variable.
 
 ## 1. Falsification first (task 1): the phases of Lemma C and their class
@@ -74,14 +74,14 @@ Arb (code/b3p_arb.py = copy of b3nu_arb.py, construction executed verbatim from 
 | A(89/1282 + 10⁻⁶, 997/1282 + 10⁻⁶) = (44500641/1371001282, 592000641/685500641) | 4939/10000 | 0.1231212 | 2.10405·10⁻⁷ | 1.49214·10⁻⁷ | b3p_arb_ttyd_4000.log, _3000.log |
 | fallback A²(Huxley + 10⁻⁶) = (6400041/202400246, 175500205/202400246) | 3087/6250 = 0.49392 | 0.1230623 | 8.14791·10⁻⁸ | 5.77817·10⁻⁸ | b3p_arb_huxd_4000.log, _3000.log |
 Exact checks printed: ν0 − (3θ_c − 1)/4 = (1 − θ_c)(1 − l − 3k)/(4(1 + l − k)), ν0 < θ_c/2. Control: Cor B′'s range at θ_c gives κ − k* = −1.48·10⁻³ < 0. Float bisection (b3p_thr.log)
-reproduces B3N's 0.493970073 and R515's 0.493908737; R515's 0.493908812 is the outer pair + 10⁻⁶ (reproduced, logs/b3p_thr_r515.log), the inner + 10⁻⁶ gives 0.493908745. Footprint: max RSS 35 MB (/usr/bin/time -l, logs/b3p_arb_footprint.log, b3p_thr.log); memcap peaks ≤ 20 MB.
+reproduces B3N's 0.493970073 and R515's 0.493908737; R515's 0.493908812 is the outer pair + 10⁻⁶ (reproduced, logs/b3p_thr_r515.log), the inner + 10⁻⁶ gives 0.493908745. Footprint: max RSS  (/usr/bin/time -l, logs/b3p_arb_footprint.log, b3p_thr.log); resource wrapper peaks ≤ [measurement omitted].
 
 
 ## 5. Ranges (task 4): LEMMA.md "Imported estimates and their ranges" (16 rows; reviewer B passes, §6)
 Every ν/θ hypothesis of the B3N/B3F chain (B3F, B3A, E1, E1A, B3N §§3–5) re-checked in exact rationals at (θ_c, ν0) and for θ′ ∈ (θ_c, θ): LEMMA.md section 'Range check at
 the new ν0', rows R1–R18 (logs/b3p_rangecheck.log; independent-referee repair: 'only three rows depend on the pair' did not establish the extension). All hold; no number changes.
 
-## 6. Reviews (reviewer subagents; texts pasted inline; session logs under the pi-subagents run dirs)
+## 6. Reviews
 - Reviewer A (Lemma C′, REPORT §1). Pass 1 GAP: (1) "every ε > 0" must be ε ∈ (0, θ − 2ν) (else Λ_u < 1, t ≍ 1: θ = ½, ν = 1/5, ε = 1, N = T); (2) the inner pair's (T_h/V)^ε loss was dropped;
   (3) §1.3 claimed model phases for bounded V. Pass 2 GAP: real Q = Q0 ∈ (1, 2) breaks Σ_{h<Q}1/h ≪ log Q (integer Q needed). All repaired (marked in the text). Pass 3: **VERDICT: CORRECT**
   ("the pass-2 repairs close the remaining gap; the proof is complete within the stipulated scope"). Confirmed throughout: expansion, (∗), constants and signs, the three S_h cases, Q0 ≤ V^{2/3},
@@ -92,7 +92,7 @@ the new ν0', rows R1–R18 (logs/b3p_rangecheck.log; independent-referee repair
   TTY's Lemma D-process and TY's use of Sargos Thm 7.1 verbatim, checks D(13/84, 55/84) = (18/199, 593/796) and the max on the load-bearing range (logs/b3p_dcheck.log). Pass 3: **VERDICT: CORRECT** ("no remaining gap identified within this audit's stated inheritance scope").
 
 ## 7. Novelty (adversarial) and class
-arXiv listings math.NT, math.CA 2026-10, 2026-11 (.scratch/lst.py, regex exponent pair|exponential sum|van der Corput|Bombieri–Iwaniec|decoupling|short interval|simple zero|Levinson|mollif;
+arXiv listings math.NT, math.CA 2026-10, 2026-11 ([local file], regex exponent pair|exponential sum|van der Corput|Bombieri–Iwaniec|decoupling|short interval|simple zero|Levinson|mollif;
 logs/novelty.log, 24 titles) and Zenodo ("exponent pair" zeta): no new exponent pair, no short-window mollified moment; ANTEDB (teorth/expdb main, beta.tex, exponent_pairs.tex) lists the same
 best row (89 + 908α)/1282 at α = 1/3 and the same four TTY pairs. B3N's same-day scan covers the short-window theorem. Known ingredients: A-process in the model class (TTY/ANTEDB, Ivić),
 TTY's pair. New here: the model-phase verification of Lemma C's dual phases (twist removed, uniform in g, p, q, u, N, σ, shifts), the provenance audit of TTY's pair (Bourgain/TY rows load-bearing,
@@ -110,6 +110,6 @@ TREE N8: exponent-pair route of the short-window dual saturates at β(1/3) (EPC 
 ## Files
 REPORT.md (this), LEMMA.md (Lemma C′, range table). code/: b3p_ttycheck.py (exact re-run of TTY's table check, Bourgain/TY dependence), b3p_gain.py (gain LP), b3p_thr.py (copy of
 b3nu_thr.py, pair list replaced), b3p_arb.py (copy of b3nu_arb.py), b3c_arb_copy.py (copy of B3Nu/code/b3c_arb_copy.py). logs/: b3p_ttycheck.log, b3p_gain.log, b3p_thr.log, b3p_thr_hux.log,
-b3p_thr_stake.log, b3p_arb_tty_{4000,3000}.log, b3p_arb_ttyd_{4000,3000}.log, b3p_arb_huxd_{4000,3000}.log, b3p_arb_footprint.log (max RSS 35 MB), b3p_thr_r515.log, b3p_dcheck.log, novelty.log.
+b3p_thr_stake.log, b3p_arb_tty_{4000,3000}.log, b3p_arb_ttyd_{4000,3000}.log, b3p_arb_huxd_{4000,3000}.log, b3p_arb_footprint.log (max RSS ), b3p_thr_r515.log, b3p_dcheck.log, novelty.log.
 
 RH relevance: N8

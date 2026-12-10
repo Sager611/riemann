@@ -1,4 +1,4 @@
-"""explore53: EXACT per-gap validity for J = 5 even forms (Lemma 3), exact rational numerators, float/Arb evaluation.
+"""analysis: EXACT per-gap validity for J = 5 even forms (Lemma 3), exact rational numerators, float/Arb evaluation.
 Q(f) = sum_{j<=5} a_j|f^(j)|^2 + phi12[f'f''] + phi14[f'f''''] + phi32[f'''f''] + phi34[f'''f''''] on [0,g], f(0)=f(g)=0.
 Free boundary values A = (f''(0), f''(g)), B = (f''''(0), f''''(g)); d_k = (2/g)((-1)^k A1 - A0), e_k likewise with B.
 Per mode (x = w^2): p b^2 + w qd b d + w qe b e + gdd d^2 + gde d e + gee e^2 with

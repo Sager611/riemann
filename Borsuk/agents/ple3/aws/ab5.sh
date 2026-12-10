@@ -1,1 +1,0 @@
-bash Borsuk/agents/ple3/abs_batch.sh 119.5 '75 90' '10 12 14' 4 4000

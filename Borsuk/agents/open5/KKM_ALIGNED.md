@@ -1,4 +1,4 @@
-# Frame-selection decision for R5 (agent open5; orchestrator review 0413, START 2)
+# Frame-selection decision for R5 (agent a research track; review review 0413, START 2)
 
 **Decision: EXHIBITED (rule refuted on R5).** The frame-selection rule FS_al — *per configuration select the Procrustes-aligned regular
 simplex fan of the contacts; after seeing K choose its apex (offsets)* — has exact simultaneous blockers (Theorem KKM witnesses: one offset,
@@ -81,12 +81,12 @@ regular-fan selection with apex chosen per K fails on R5** (at each of the three
   feasible at T = 1 where τ = 0.936, kkm_sdp.py).
 
 ## Review
-- 2026-12-03 ≈04:53 UTC, fresh pi reviewer (Lemma AL, theorem, verifier, R5 membership, decision): A OK (state the positivity hypothesis in
+- 2026-12-03 ≈04:53 UTC, fresh review reviewer (Lemma AL, theorem, verifier, R5 membership, decision): A OK (state the positivity hypothesis in
   (iii) — done), B OK (offset ↔ apex in H: c = −(b − b̄𝟙)), C OK (5 VERIFIED rerun; independent spot check of cert_al_m2: Σx = Σy = 0,
   |x₀ − y₀|² = 1, a cell gap 136659421505/274877906944 > 0), D OK (exact radii 7587/25000 … 829783/2500000 strictly inside (0.301, 77/208)),
   E GAP: the certificates do not prove that the rotation must depend on K (another contact-chosen rotation might work) — wording fixed above.
   The four h-certificates (added after the review) use the same verifier (9 VERIFIED).
-- 2026-12-03 ≈05:10 UTC, fresh pi reviewer on Lemma EQ / Theorem EQ / verifier update: (1) Lemma EQ OK (unique ρ-fixed orbit representative,
+- 2026-12-03 ≈05:10 UTC, fresh review reviewer on Lemma EQ / Theorem EQ / verifier update: (1) Lemma EQ OK (unique ρ-fixed orbit representative,
   A = B, identities for U_0, F_0; exactly four unordered frames up to scale), (2) equivariance OK (Procrustes fit unique for affinely independent
   contacts), (3) verifier and √5 offset scaling OK, (4) 12 VERIFIED rerun + independent check of cert_eq_p2_p1m1 (cell gap
   1406154382091/1099511627776 > 0, |x₀ − y₀|² = 1), (5) scope OK (symmetry-breaking and K-dependent rotations not excluded). **OVERALL: NO GAPS.**

@@ -1,14 +1,16 @@
 # pang.py S.npy EM_DEG : (approximately exact) margin of the FIXED-rule graph G_eps (SINGULAR.md s8) on a point set S of Omega_3:
 # pairs flagged by lensconf_p at PEPS = EM (sound superset), then theta = min angle(u, -w), u in L_z(y), w in L_y(z), by SLSQP (2 starts);
 # margin = largest eps with {theta < eps} 5-colourable (contacts pre-coloured). FRAME env as in fixed_test.
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, sys, os, json, subprocess, time
 from scipy.optimize import minimize, nnls
 from pysat.solvers import Cadical153
-os.environ.setdefault('LENSCONF', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../.scratch/lensconf_p'))
+os.environ.setdefault('LENSCONF', os.path.join(os.path.dirname(os.path.abspath(__file__)), (_paths_os.environ.get('RIEMANN_PATH_A02216B963', 'input-a02216b963'))))
 import fixed_test as ft
 S = np.load(sys.argv[1]); n = len(S); EM = float(sys.argv[2]); t0 = time.time()
 r = 1/3; R = np.sqrt(r); C = ft.PB
-fn = '/tmp/pang_%d.pts' % os.getpid(); fe = '/tmp/pang_%d.edges' % os.getpid()
+fn = (_paths_os.path.join(_paths_tmp(), 'pang_%d.pts')) % os.getpid(); fe = (_paths_os.path.join(_paths_tmp(), 'pang_%d.edges')) % os.getpid()
 ft.write_pts(fn, S); env = dict(os.environ); env['PEPS'] = str(EM)
 subprocess.run([ft.BIN, 'pairs', fn, fe], check=True, env=env, stderr=subprocess.DEVNULL)
 E = np.fromfile(fe, sep=' ').reshape(-1, 4)[:, :2].astype(int)
@@ -55,6 +57,6 @@ else:
         mid = (lo + hi) / 2
         if sat(mid): lo = mid
         else: hi = mid
-np.save(os.environ.get('OUT', '/tmp/pang') + '_ang.npy', np.c_[E, ang])
+np.save(os.environ.get('OUT', (_paths_os.path.join(_paths_tmp(), 'pang'))) + '_ang.npy', np.c_[E, ang])
 print(json.dumps({'set': sys.argv[1], 'n': n, 'flagged': int(len(E)), 'exact0': int((ang < 1e-6).sum()), 'below1': int((ang < 1).sum()),
                   'below2': int((ang < 2).sum()), 'margin_deg': round(lo, 4), 'unsat_at': (round(hi, 4) if hi else None), 'sec': round(time.time() - t0, 1)}))

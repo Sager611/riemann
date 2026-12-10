@@ -1,8 +1,9 @@
 
 # Ismail rows 7-9 (Patel-Yang sub-Weyl input) re-evaluated with k1 = 66.7 (as published), 68.54 (what Patel-Yang's own
 # parameters give, REFUTATIONS.md) and 54.6 (our sub-Weyl constant, discoveries/sub-weyl-constant.md); Ismail's sbound.py.
+import os as _paths_os
 import sys, json
-sys.path.insert(0, '.scratch/stcaudit/ism')
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_014FA64BC5', 'input-014fa64bc5')))
 import mpmath as mp
 from sbound import Params, c1_of_Q0
 ROWS = [(1e40, 1.0660270, 1.215723, 0.066026), (1e60, 1.0677880, 1.135577, 0.067787), (1e100, 1.0428930, 1.085787, 0.042892)]

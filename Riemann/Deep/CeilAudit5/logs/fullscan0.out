@@ -11,7 +11,7 @@ row 0: triangle 0.838902; scanned W = 1e+08 at step 0.05 in 344 s; overall sup 0
   w 1e+07: sup 0.75375  gap to pp torus max 0.08270 (9.89%) | LDP gap at kappa 1.32: 0.08491, kappa 7: 0.07669
   w 1e+08: sup 0.76787  gap to pp torus max 0.06859 (8.20%) | LDP gap at kappa 1.32: 0.07395, kappa 7: 0.06759
       348.69 real       288.79 user         3.44 sys
-           265797632  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -27,5 +27,5 @@ row 0: triangle 0.838902; scanned W = 1e+08 at step 0.05 in 344 s; overall sup 0
               440735  involuntary context switches
            425881462  instructions retired
            176843980  cycles elapsed
-            24281592  peak memory footprint
-memcap: peak 241 MB rc=0
+
+

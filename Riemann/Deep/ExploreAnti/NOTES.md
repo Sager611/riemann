@@ -1,7 +1,7 @@
-# explore55 working notes (anti-concentration -> N8)
+# analysis working notes (anti-concentration -> N8)
 
 ## Choice (02:05 UTC)
-- Taken routes (do not repeat): triples/RS n-level (explore50/52, npafals); T^inf concentration (ExploreConcentration); Nevanlinna (explore54).
+- Taken routes (do not repeat): triples/RS n-level (analysis/52, npafals); T^inf concentration (ExploreConcentration); Nevanlinna (analysis).
 - Tool: second-moment small-ball bound (Paley–Zygmund / Christoffel–Markov–Stieltjes) in its REAL 2D form:
   for a random vector W in R^d, P(W != 0) >= m^T E[WW^T]^{-1} m, m = E W (sharp given first and second moments).
   CGG (Conrey–Ghosh–Gonek 1998, Bui–Heath-Brown 1302.5018: 19/27 under RH) use the complex 1D form
@@ -44,5 +44,5 @@ Var A - u^2 = 0.177, 0.203, 0.228 (theta 1/2, pred 0.25), 0.283, 0.323, 0.363 (t
 CUE / function-field model (L(u) = prod(1 - a_j u), Haar U(N), mollifier from h_k(a), K = theta N; 60,000 zeros per row), theta = 1/2:
 u = 0.7505-0.7529, A = 0.804-0.816, B = 0.462-0.485, B - u^2 = -0.082 +- 0.002 (N = 10..200), CGG(P=x) 0.68-0.70 (pred 0.6923), 2D 0.862-0.872 (pred 0.871), par 0.334-0.340 (pred 1/3);
 theta = 1/4: u 0.598-0.628 (0.625), A 0.805-0.857 (0.807), B - u^2 = -0.079..-0.084, 2D 0.63-0.71 (0.702), par 0.400-0.416 (0.4). Recipe confirmed in the model.
-Memory: fit.py on zeros6 hit 436 MB max RSS once (rs.zprime chunk 4000; memcap sampled 18 MB); fixed chunk = 500 (35 MB); see logs/MEMORY_NOTE.txt.
+Memory: fit.py on zeros6 hit  max RSS once (rs.zprime chunk 4000; resource wrapper sampled ); fixed chunk = 500 (); see logs/MEMORY_NOTE.txt.
 - 02:50 hi_cross (10^12, theta .35/.45): all 15 pairwise B_ij - u_i u_j in [-0.0865,-0.0828]: bilinear H supported.

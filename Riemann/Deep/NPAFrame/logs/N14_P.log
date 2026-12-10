@@ -19,4 +19,4 @@ it= 16 minSimple=0.726795 slack=0.00e+00 maxred=3.813e-05 lb~0.726757 cols=5996 
 it= 17 minSimple=0.726791 slack=0.00e+00 maxred=6.579e-05 lb~0.726725 cols=6009 t=118s
 it= 18 minSimple=0.726791 slack=0.00e+00 maxred=1.693e-04 lb~0.726622 cols=6022 t=124s
 it= 19 minSimple=0.726777 slack=0.00e+00 maxred=1.648e-05 lb~0.726760 cols=6033 t=131s
-FINAL N=14 S=P minSimple=0.726777 lb~0.726760 slack=0.0e+00 features=14 maxrss=119MB t=131s
+FINAL N=14 S=P minSimple=0.726777 lb~0.726760 slack=0.0e+00 features=14 maxrss= t=131s

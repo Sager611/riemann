@@ -67,4 +67,4 @@ Not done: Lean build (forbidden), re-running the 3 searches (authors report C++/
 
 ## Scripts
 scripts/*.py expect the e-print unpacked in ./src (curl -s -L -o e.tgz https://arxiv.org/e-print/2610.08965;
-mkdir src; tar xzf e.tgz -C src). Run with nice, single thread; each < 5 min, < 60 MB.
+mkdir src; tar xzf e.tgz -C src). Run with nice, single thread; each < 5 min, < [measurement omitted].

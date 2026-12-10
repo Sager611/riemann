@@ -6,6 +6,7 @@ orthogonality graph; chi >= n + 2 is a Borsuk counterexample in R^n, and two cop
 orthogonal pair inside S).  Level 2: K-colour G(S); a colouring (extended greedily to V) is added.  Exact integer Gram.
 Usage: nonobtuse_cegar.py POOL K MAXIT [SEED] [FREE]   POOL: z<n>_<m> (Z^n, entries |x| <= m), d<n> (D_n roots).
 FREE = m forbids orthogonal m-cliques in S (sound when an m-clique forces chi <= K, e.g. m = n - 1: lemma in R046)."""
+import os as _paths_os
 import numpy as np, sys, json, time, itertools, os
 from pysat.solvers import Cadical153
 sys.path.insert(0, 'Borsuk/code')
@@ -261,7 +262,7 @@ for it in range(MAXIT):
     ok, col, ne = kcolour(S)
     if not ok:
         print(json.dumps({'result': 'FOUND', 'iters': it, 'S_size': len(S), 'edges': ne, 's': round(time.time() - t0, 1)}), flush=True)
-        np.save('Borsuk/.scratch/nonobtuse_%s_K%d_T%d.npy' % (pool.replace(':', '_').replace(',', ''), K, THR), V[S]); break
+        np.save((_paths_os.environ.get('RIEMANN_PATH_4D32C5281F', 'input-4d32c5281f-%s-%d-%d')) % (pool.replace(':', '_').replace(',', ''), K, THR), V[S]); break
     best = max(best, len(S)); add_colouring(tabu_extend(col, S))
     if it % 200 == 0: print(json.dumps({'it': it, 'S': len(S), 'edges': ne, 's': round(time.time() - t0, 1)}), flush=True)
 else:

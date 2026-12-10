@@ -1,5 +1,5 @@
 # zcheck.py: fraction of c-isolated zeros among Odlyzko's first 100,000 zeros (zeros1), definition of [La] Thm 1.1 with T = gamma_100000.
-# Run: uv run --no-project --with numpy python3 zcheck.py ../../../.scratch/isoaudit/zeros1
+# Run: uv run --no-project --with numpy python3 zcheck.py [local file]
 import numpy as np, sys
 g = np.loadtxt(sys.argv[1]); n = len(g); T = g[-1]; L = np.log(T)
 d = np.diff(g)

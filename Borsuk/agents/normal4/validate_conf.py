@@ -1,9 +1,11 @@
 # validate lensconf minnorm against scipy on random pairs
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, subprocess, os
 from scipy.optimize import minimize
 import fixed_test as ft
-X = np.load('/tmp/n4_X.npy')
-E = np.loadtxt('/tmp/n4_a.edges', ndmin=2)
+X = np.load((_paths_os.path.join(_paths_tmp(), 'n4_X.npy')))
+E = np.loadtxt((_paths_os.path.join(_paths_tmp(), 'n4_a.edges')), ndmin=2)
 conf = set((int(a),int(b)) for a,b in E[:,:2])
 rng = np.random.default_rng(5)
 r=ft.r; P=ft.P

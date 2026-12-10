@@ -39,7 +39,7 @@ h ≤ N (N ≤ 10000) are exactly those with h ≤ N in the Mosunov–Jacobson t
 Rows N ≤ 5000 are identical (count, largest d, SHA-256) to ImqClass/lists_sha256.txt (so N = 1000, 2000 also to the lists
 of 2610.21511). Every h ≤ 10000 occurs. Per-h table (h, number of fields, largest d) for every h ≤ 10^4: perh_h10000.txt
 The full list for N = 10^4 is not stored
-(about 6.6 GB); rerun.md recomputes it.
+(about [measurement omitted]); rerun.md recomputes it.
 
 ## Proof (three ranges)
 
@@ -79,7 +79,7 @@ The ranges cover every d (2.8·10^10 < 29,796,335,616; the sieve reaches 762,700
 - Tier 3 (exact M(d) capped at N + 1, depth-first) takes the Kronecker symbols from the bit tables (checked against
   Jacobi symbols at 400,000 random (d, p) at the start of every run, and every tier-3 value is recomputed with Jacobi
   symbols in test mode); tier 4 (fundamental d with M(d) ≤ N) as in ImqClass (t4.gp = classno_upto of 2610.21511).
-- Speed at N = 10^4 (one Apple M4 efficiency core, machine shared with other agents): isieve.c needed 215 ns per
+- Speed at N = 10^4 (one  efficiency core, machine shared with other agents): isieve.c needed 215 ns per
   candidate at 6·10^10 and at 10^11 (windows of 5·10^8 in d), isieve2 97 ns at 6·10^10 and 40–55 ns above 10^11 (run log
   below). On ImqClass's production-size window W1 (1.53·10^10) the new bound leaves 586 lanes for tier 3 where isieve.c
   left 52,585; on its N = 2·10^4 window at 2·10^10, 25,886 where isieve.c left 133,555.
@@ -176,7 +176,7 @@ Totals: 275,512,500,000 candidates = 8,209,629,919 (F_c alone) + 267,302,869,904
 
 ## Novelty pass (2026-11-06)
 
-- arXiv math.NT listings 2026-10 and 2026-11, fetched fresh (python3 .scratch/lst.py 'class number|imaginary quadratic'
+- arXiv math.NT listings 2026-10 and 2026-11, fetched fresh (python3 [local file] 'class number|imaginary quadratic'
   math.NT --zenodo '"imaginary quadratic"'): 13 title hits; the only classification paper is 2610.21511 (h ≤ 2000).
   Zenodo ("imaginary quadratic", 151 records, newest 15 read): nothing relevant. arXiv search (three queries): nothing.
   novelty.txt.
@@ -205,7 +205,7 @@ Totals: 275,512,500,000 candidates = 8,209,629,919 (F_c alone) + 267,302,869,904
 
 ## Costs and limits
 
-- Download: 111 slabs (444 files, about 53 GB) at 1.9–7 MB/s from beta.lmfdb.org (02:38–05:29, two connections from
+- Download: 111 slabs (444 files, about [measurement omitted]) at 1.9–/s from beta.lmfdb.org (02:38–05:29, two connections from
   slab 31; the server cut most transfers after about 40 s, resumed with HTTP ranges). When the server slowed down, the
   sieve was extended from the planned 4.72·10^10 down to 2.8·10^10 (chunks x1–x5, 11 min) instead of downloading slabs
   111–175 (1.5–3 h at the observed rates).

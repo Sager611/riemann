@@ -1,4 +1,4 @@
-# explore12 g2: least-squares fit of a one-petal-per-prime flower (S in O(12)) to zeta / DH weights on N<=16
+# analysis g2: least-squares fit of a one-petal-per-prime flower (S in O(12)) to zeta / DH weights on N<=16
 import numpy as np, math, time, sys, json
 from scipy.linalg import expm
 from scipy.optimize import least_squares

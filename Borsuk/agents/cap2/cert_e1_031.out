@@ -65,4 +65,4 @@ r = 31/100 (0.310000); chord angle th_r = 127.799722 deg; mode e1
     fail leaf z in [-0.9479,-0.9453] phi in [4.9742,5.0069]
   cell 4: certified area 2.780425, fraction >= 0.221259  (LPs 19175, 498 s)
 CERTIFIED LOWER BOUND: E_1(Hopf at r = 31/100) >= 1.106533  > 1
-memcap: peak 83 MB, rc 0, 502 s
+

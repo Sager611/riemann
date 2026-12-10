@@ -19,4 +19,4 @@
 13 T ./Development/AutomorphicSpectrum/Proofs/GlobalProofs/LocallyPrincipalOfConormalRankOne.lean:44 GlobalTheory.CompanionTheory.Hypotheses₂.CentreOver.locPrincipal_of_rankAtStalk_eq_one
 ## [Ff]initeSumNonzeroLargeDepth 1 hits; 1 on cone
 11 D ./Formalism/LocalToGlobal/Columns/FiniteSumNonzeroLargeDepth.lean:988 Formalism.L2.Col.FiniteSumNonzeroLargeDepth
-memcap: peak 17 MB rc=0
+

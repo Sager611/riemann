@@ -1,7 +1,7 @@
 /-!
 # Round 137 — audits of 4 papers, the Gauss–Fourier passages, listing scans, all discriminants
 
-Scouts (8/8 ran):
+review (8/8 ran):
 * 2609.23822 (Blaschke conjecture for manifolds with an adapted complex structure on all of TM, cases
   (a, n) = (4, n), (8, 2)): candidate gap at l. 735–736: a continuous section of the finite étale cover
   parametrizing components of 𝒦_z does not make 𝒦_z connected or give 𝒞_z = Z_p; no argument removes extra

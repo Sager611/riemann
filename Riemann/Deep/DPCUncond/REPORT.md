@@ -20,7 +20,7 @@ Full argument: PROOF.md (Steps 0–8, inputs table).
 | λ such that D(λ) > 0 | Hypothesis | Source |
 |---|---|---|
 | **> 2/3 = 0.6667** | **none** | **this (θ < 1/2)** |
-| ≥ 0.768 | none | explore40 (Lamzouri + hard-core inequality), record before |
+| ≥ 0.768 | none | analysis (Lamzouri + hard-core inequality), record before |
 | ≥ 0.7851 / 0.7892 | none | smallgap / Lamzouri 2611.14486 |
 | 0.775 | none | floor of Lamzouri's criterion (small-gap-floor) |
 | 7/11 = 0.6364 | none, heuristic | R448 heuristic for θ < 4/7. Here it would need θ ∈ (1/2, 4/7), which the fourth moment blocks |
@@ -39,9 +39,9 @@ So the unconditional bound now beats Soundararajan's RH bound and lies 0.0114 ab
 
 | Test | Setup | Outcome |
 |---|---|---|
-| Identity (H), toy_identity.py → toy_identity.json | F(s) = planted off-line pairs × ∏(s − ½ − iγ_k) × ζ(s+1); Q ∈ {1, 12}; j = 1, 2, 3; one zero and a cluster of three (d = 0.25, 0.1, 0.4) | residual 1e−7 to 1.6e−4 with hairpins (quadrature noise); 0.03 to 38 without them; peak 22 MB, 783 s |
-| Weight, toy_weight.py → toy_weight.json | Möbius R of length Q = 100, 1000, 5000; 4000 random x; a = y log Q ∈ [0, 3] | E\|RR*\|/√(S₊S₋) = 0.86–1.03 and E\|RR*\|/S(0) ≈ sinh(a)/a, so the weight is T^{θ(β−½)}; E\|RR*\|/S₊ falls like e^{−a}, which rules out T^{2θ(β−½)}; peak 18 MB, 8 s |
-| Threshold, threshold.py → threshold.json | discretised Im e^{πA_φ} on [0, θ], θ = 0.45, 0.5, 4/7, 1 | λ_min changes sign at 1/(1+θ) (sign only; the printed scale is arbitrary); tan(aθ)/a identity to 1e−6; peak 18 MB |
+| Identity (H), toy_identity.py → toy_identity.json | F(s) = planted off-line pairs × ∏(s − ½ − iγ_k) × ζ(s+1); Q ∈ {1, 12}; j = 1, 2, 3; one zero and a cluster of three (d = 0.25, 0.1, 0.4) | residual 1e−7 to 1.6e−4 with hairpins (quadrature noise); 0.03 to 38 without them; peak [measurement omitted], 783 s |
+| Weight, toy_weight.py → toy_weight.json | Möbius R of length Q = 100, 1000, 5000; 4000 random x; a = y log Q ∈ [0, 3] | E\|RR*\|/√(S₊S₋) = 0.86–1.03 and E\|RR*\|/S(0) ≈ sinh(a)/a, so the weight is T^{θ(β−½)}; E\|RR*\|/S₊ falls like e^{−a}, which rules out T^{2θ(β−½)}; peak [measurement omitted], 8 s |
+| Threshold, threshold.py → threshold.json | discretised Im e^{πA_φ} on [0, θ], θ = 0.45, 0.5, 4/7, 1 | λ_min changes sign at 1/(1+θ) (sign only; the printed scale is arbitrary); tan(aθ)/a identity to 1e−6; peak [measurement omitted] |
 
 ## Novelty
 
@@ -59,7 +59,7 @@ Self-review: one full-proof reviewer timed out with no output. Three parallel re
 
 All points are folded in.
 
-**Orchestrator review (orchestrator 33).** Three reviewers and five falsification scouts found no fatal error.
+**review review.** Three reviewers and five falsification review found no fatal error.
 
 | Reviewer | Scope | Verdict |
 |---|---|---|
@@ -67,7 +67,7 @@ All points are folded in.
 | B | Step 5 | CORRECT; SIGNIFICANT |
 | C | Steps 4, 6 | GAP, repairable; SIGNIFICANT if closed |
 
-The scouts confirmed four things:
+The review confirmed four things:
 - Lz l.221–230: Conrey's and Jutila's density estimates are uniform for σ ≥ ½.
 - Lz l.240–284: Fujii's bound counts all zeros, for h ≤ 100/log T.
 - DPC uses RH only at l.57, 59–62, 140, 607, 610 and 629, never inside Prop 1 (l.262–388) or Lemma 6 (l.686–741) after the shift.
@@ -75,7 +75,7 @@ The scouts confirmed four things:
 
 A numerical test of the hairpin weight at points sampled at actual zeros (Q = 500, 10,000 zeros) matches the random-point weight.
 
-All eight repairs are applied and listed at the end of PROOF.md ("Repairs (orchestrator 33 review)"):
+All eight repairs are applied and listed at the end of PROOF.md ("Repairs"):
 
 | # | Step | Repair |
 |---|---|---|
@@ -90,6 +90,6 @@ All eight repairs are applied and listed at the end of PROOF.md ("Repairs (orche
 
 ## Resources
 
-One process at a time, single-threaded, all under memcap.sh 290. Peaks: 22, 18, 18, 0 MB. No worktrees, no commits, no Lean. Downloads deleted at the end.
+One process at a time, single-threaded, all under  290. Peaks: 22, 18, 18, . No worktrees, no commits, no Lean. Downloads deleted at the end.
 
 RH relevance: N8 (zero spacing).

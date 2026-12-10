@@ -1,7 +1,7 @@
 /-!
 # Round 133 — quick audits of 8 new arXiv papers (2610.28685–2610.29963)
 
-Scouts (8/8 ran). Findings below are scout claims, NOT yet verified (verification: R134).
+review (8/8 ran). Findings below are review claims, NOT yet verified (verification: R134).
 * 2610.28688 (counterexample to the Eventual Stability Conjecture): the counterexample (z^6, −1) checks
   out (z^(6^n) + 1 = ∏ Φ_(2^(n+1)·3^j), SymPy for n ≤ 3). Possible slip: classification (i) says
   a_n(K,d,0) = d^n, but z^(d^n) has one irreducible factor (unless a_n counts multiplicity).

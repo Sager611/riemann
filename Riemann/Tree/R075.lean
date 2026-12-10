@@ -1,9 +1,9 @@
 /-!
-# Round 75 — pin the false statement of 8 claims (scout level)
+# Round 75 — pin the false statement of 8 claims
 
 | target | false / unproved statement | confidence |
 |--------|----------------------------|------------|
-| Ryazanov, arXiv 1808.10774 (rev. 2026) | eq. (4.1): φ*_n claimed n!-periodic "because each a_k is", and vanishing on every [n!k, n!k+1) | high → Orca audit |
+| Ryazanov, arXiv 1808.10774 (rev. 2026) | eq. (4.1): φ*_n claimed n!-periodic "because each a_k is", and vanishing on every [n!k, n!k+1) | high → analysis audit |
 | arXiv 2605.30767 "Musings on RH" | §2: neighbouring Re = 0 / Im = 0 contours cannot cross since a mixed Dirichlet/Neumann problem forces f ≡ 0 | high |
 | Velez, Zenodo 21173721 | (not pinned in time) | — |
 | Li-criterion Zenodo 16900110 | (not pinned in time) | — |

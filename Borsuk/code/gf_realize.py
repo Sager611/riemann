@@ -3,6 +3,7 @@
 distance <= 1?  (Then H is a subgraph of a diameter graph; chi(H) >= d + 2 would give a Borsuk counterexample.)
 Minimises P(X) = sum_E (|x_u-x_v|^2 - 1)^2 + sum_nonE max(0, |x_u-x_v|^2 - 1)^2 by L-BFGS from random starts.
 Usage: gf_realize.py GRAPH d STARTS SEED   GRAPH: SG:m:k | KG:m:k | MYC:K5 | HAJ:6"""
+import os as _paths_os
 import sys, itertools, json, numpy as np
 from scipy.optimize import minimize
 spec, d, NS, seed = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
@@ -39,4 +40,4 @@ for s_ in range(NS):
 X = best[1].reshape(N, d); Dm = np.sqrt(((X[:, None] - X[None]) ** 2).sum(-1))
 ed = np.array([Dm[i, j] for i, j in E]); ne = np.array([Dm[i, j] for i, j in NE]) if NE else np.zeros(1)
 print(json.dumps({'graph': spec, 'N': N, 'E': len(E), 'd': d, 'starts': NS, 'min_penalty': float(best[0]), 'edge_len_range': [round(float(ed.min()), 5), round(float(ed.max()), 5)], 'max_nonedge': round(float(ne.max()), 5)}))
-np.save('Borsuk/.scratch/gf_%s_d%d.npy' % (spec.replace(':', '_'), d), X)
+np.save((_paths_os.environ.get('RIEMANN_PATH_34036968A4', 'input-34036968a4-%s-%d')) % (spec.replace(':', '_'), d), X)

@@ -18,4 +18,4 @@ detector 10(1/2-.996)+3/2                     -173/50 = -3.460000000
 density 11*(2-2*.996)                         11/125 = 0.088000000
 final saving 1/6000-1e-5 > 1/20000            True
 nonprincipal slack after 1e-4 loss vs .0004   227/300000 = 0.000756667
-memcap: peak 0 MB rc=0
+

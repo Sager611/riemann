@@ -1,4 +1,4 @@
-# DERIVATION (explore28): Chekmachev's matrix stage as an N-body problem
+# DERIVATION (analysis): Chekmachev's matrix stage as an N-body problem
 
 Notation as in ../WeilZeta/DERIVATION.md sec. 4-5. Columns c_a: U = {e_k : k in K+} (+ v, even f), B = {phi_j : dl_j <= 0} u {e_k : k in K-} (+ v, odd f).
 P0 = deff Id + sum_{j in G} (dl_j - deff) phi_j phi_j^T, G = {j in E : dl_j > 0}; weights D_a (U: w_k, pole 2), s_a (B: deff - dl_j, -w_k, pole 2).

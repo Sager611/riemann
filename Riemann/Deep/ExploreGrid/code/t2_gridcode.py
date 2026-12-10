@@ -1,4 +1,4 @@
-# t2_gridcode.py (explore21): the Euler-product phases t*log p mod 2pi read as a grid code (module p, period 2pi/log p).
+# t2_gridcode.py (analysis): the Euler-product phases t*log p mod 2pi read as a grid code (module p, period 2pi/log p).
 # a) capacity: first alias tau_N(delta) > 0 with ||tau log p/2pi|| <= delta for the first N primes (exact interval sieve);
 #    grid-code theory (Dirichlet/Kronecker) predicts log tau_N ~ (N-1) log(1/(2 delta)) + C.
 # b) random-torus (Bohr-Jessen) model vs t-averages: small-value probabilities P(|F(sigma+it)| < eps), F = zeta and the

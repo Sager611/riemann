@@ -1,5 +1,5 @@
-# explore42 s12: lean Farey relaxation of the continuous Nyman-Beurling distance D(1/N)^2 (zeta), Bd large.
-# Dilations theta = a/b in [1/N, 1], b <= Bd, plus 1/k (k <= N). Gram <A(al/t),A(be/t)> = a c g(b c, a d) (explore38 s10 / explore13 farey.py,
+# analysis s12: lean Farey relaxation of the continuous Nyman-Beurling distance D(1/N)^2 (zeta), Bd large.
+# Dilations theta = a/b in [1/N, 1], b <= Bd, plus 1/k (k <= N). Gram <A(al/t),A(be/t)> = a c g(b c, a d) (analysis s10 / analysis farey.py,
 # Vasyunin's formula). Unique reduced keys computed once (grouped by modulus, cot table per modulus); row-block assembly; Cholesky solve.
 # usage: uv run --no-project --with numpy --with scipy python3 s12_farey.py N Bd1,Bd2,...
 import sys, math, time, resource

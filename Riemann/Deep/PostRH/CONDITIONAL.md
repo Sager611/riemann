@@ -1,7 +1,7 @@
 # CONDITIONAL — RH- and GRH-conditional results on our files and node lines, after the Lean statements L1–L5
 
-Given (CONSEQUENCES.md): L1–L5 = RH for ζ and GRH for every Dirichlet L (D1), hence GRH for ζ_K of abelian K (D2), GLH for Dirichlet L (D3), no Siegel zeros (D4). Verdicts: **UNC** = the conditional result follows in full; **UNC?** = follows if the bracketed check holds; **MOOT** = an unconditional record or entry of ours is superseded; **STAYS** = a hypothesis remains (named). Quotes are verbatim from the cited line; "our file" quotes are from the entry, TeX quotes from the arXiv e-print (copies in .scratch/postrh/tex/).
-Method: rg of the brief's pattern over COROLLARIES.md (56 lines), RECORDS.md + DISCOVERIES.md (7), discoveries/ (125 lines, 37 files), TREE.md l.5–17 (11 lines); 13 scouts classified the windows (.scratch/postrh/s_chunk00–12.md); every UNC below re-checked by me against the quoted line; scout errors are listed in §F.
+Given (CONSEQUENCES.md): L1–L5 = RH for ζ and GRH for every Dirichlet L (D1), hence GRH for ζ_K of abelian K (D2), GLH for Dirichlet L (D3), no Siegel zeros (D4). Verdicts: **UNC** = the conditional result follows in full; **UNC?** = follows if the bracketed check holds; **MOOT** = an unconditional record or entry of ours is superseded; **STAYS** = a hypothesis remains (named). Quotes are verbatim from the cited line; "our file" quotes are from the entry, TeX quotes from the arXiv e-print (copies in [local file]).
+Method: rg of the brief's pattern over COROLLARIES.md (56 lines), RECORDS.md + DISCOVERIES.md (7), discoveries/ (125 lines, 37 files), TREE.md l.5–17 (11 lines); 13 review classified the windows ([local file]); every UNC below re-checked by me against the quoted line; review errors are listed in §F.
 
 ## A. Our files: UNCONDITIONAL (the hypothesis concerns only ζ or Dirichlet L)
 | # | id | result | hypothesis, quoted | why it follows |
@@ -126,7 +126,7 @@ Method: rg of the brief's pattern over COROLLARIES.md (56 lines), RECORDS.md + D
 | D27 | TREE.md:16, RECORDS.md:29, :35, DISCOVERIES.md:17 | degree-2 Selberg class, GL(2) gaps and critical-line proportions | GRH for GL(2) L-functions | not discharged: non-CM GL(2); CM and weight-one subcases discharged |
 
 
-Masullo flags (orchestrator 64, 19:20 UTC): A. M. Masullo's unverified claim (18:18 UTC, 940 pp.) of GRH for the Hecke L-functions of every number field gives GRH for every ζ_K and, by Brauer induction (integer powers of Hecke L, all holomorphic and nonzero in Re s > 1/2), no zero of any Artin L in Re s > 1/2; not Artin holomorphy, not GL(n) automorphic (n ≥ 2, non-CM), not non-CM elliptic curves. Tally: D 16 discharged (5 with a [check]), D26 only if its family is Hecke-type, D25 partly, 8 not (D4, D8, D13, D20, D22, D23, D24, D27); E 6 discharged (E1–E3, E5–E7), 4 not (E4, E8–E10). Results that also need Artin holomorphy (e.g. Murty–Murty–Saradha's effective Chebotarev) stay; the [check] flags name where that matters.
+Masullo flags: A. M. Masullo's unverified claim (18:18 UTC, 940 pp.) of GRH for the Hecke L-functions of every number field gives GRH for every ζ_K and, by Brauer induction (integer powers of Hecke L, all holomorphic and nonzero in Re s > 1/2), no zero of any Artin L in Re s > 1/2; not Artin holomorphy, not GL(n) automorphic (n ≥ 2, non-CM), not non-CM elliptic curves. Tally: D 16 discharged (5 with a [check]), D26 only if its family is Hecke-type, D25 partly, 8 not (D4, D8, D13, D20, D22, D23, D24, D27); E 6 discharged (E1–E3, E5–E7), 4 not (E4, E8–E10). Results that also need Artin holomorphy (e.g. Murty–Murty–Saradha's effective Chebotarev) stay; the [check] flags name where that matters.
 
 ## E. Traps checked explicitly (each STAYS, with the hypothesis line)
 | # | trap | hypothesis, quoted | why L1–L5 do not give it | Masullo (if his Hecke GRH holds) |
@@ -142,7 +142,7 @@ Masullo flags (orchestrator 64, 19:20 UTC): A. M. Masullo's unverified claim (18
 | E9 | Legendre's conjecture | (n+1)² − n² = 2n + 1 ≍ 2√x, but B10 needs (22/25)√x log x | RH-strength intervals are too long by log x | not discharged: not a GRH question |
 | E10 | Montgomery's pair-correlation conjecture | Montgomery 1973 proves F(α) only for \|α\| ≤ 1 under RH | the conjecture (F = 1 for \|α\| ≥ 1) is beyond RH | not discharged: beyond any GRH |
 
-## F. Falsification log (scout verdicts corrected)
+## F. Falsification log
 - COROLLARIES.md:9, :20, :22 were "UNC" (finite-range records): MOOT, the full statements follow (C exactly; Re λ_n(χ) > 0 for all n; J^{d,n} for all d).
 - TREE.md:15 Littlewood was "MOOT, superseded by the unconditional 0.11/max(3, log log q)": reversed; ours is superseded for q ≥ 10^10 by LLS l.243–248 (≈ 0.4618/(log log q + …)).
 - discoveries/small-gap-*.md (chunk10) and li-remainder.md l.12, 46, 48 (chunk07) were "STAYS?(check), unclear": UNC, the pages say "Under RH" (ζ only), DPC TeX l.62.

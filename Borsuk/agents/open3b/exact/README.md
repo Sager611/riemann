@@ -1,4 +1,4 @@
-# open3b exact adversaries for UB (for agent ub; 2026-12-02 18:46 UTC)
+# a research track exact adversaries for UB (for agent ub; 2026-12-02 18:46 UTC)
 
 Format (exact3b.py): JSON {r (rational string), SCALE = 2^28, n, contacts_first3, source, E_est, points}; point = integer 4-vector / SCALE.
 EXACT (verified in integers): every point has |x|^2 <= r and every pair |x − y|^2 <= 1 — so each file is a set of diameter <= 1 in the

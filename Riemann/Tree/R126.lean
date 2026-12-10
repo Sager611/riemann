@@ -1,5 +1,5 @@
 /-!
-# Round 126 — quick audits of 8 September math.NT papers on zeros and explicit bounds (scouts at concurrency 4)
+# Round 126 — quick audits of 8 September math.NT papers on zeros and explicit bounds (review at concurrency 4)
 
 * 2609.00537 (explicit approximate functional equation for ζ): the statement of Theorem AFE1 sums over
   1 < n ≤ ct, but the proof and the corollary use 1 ≤ n.

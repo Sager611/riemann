@@ -1,4 +1,4 @@
-# explore62 (a): exact CUE fourth-order data vs the squared-chaos (MNPP) and hypercontractivity bounds.
+# analysis (a): exact CUE fourth-order data vs the squared-chaos (MNPP) and hypercontractivity bounds.
 # K_N(phi) = E|Lambda(1)|^2|Lambda(e^{i phi})|^2 / (E|Lambda|^2)^2 = D_N(|1-e^{it}|^2 |1-e^{i(t-phi)}|^2)/(N+1)^2 (Heine), G_N = K_N/K_N(0).
 import numpy as np
 from fractions import Fraction

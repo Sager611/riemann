@@ -62,7 +62,7 @@ Tradeoffs:
 | input | statement | source (theorem) |
 |---|---|---|
 | RH to T | every zero with 0 < γ ≤ 3·10^12 has β = 1/2 | Platt–Trudgian, Bull. LMS 53 (2021), arXiv 2004.09765, main theorem |
-| half-plane | no zero with Re s > 7/8 (so, by symmetry, none with Re s < 1/8) | OpenAI 2026, Lean-checked port in Riemann/Deep/QRH; variant 0.87338… (Bebel, axioms unchecked) |
+| half-plane | no zero with Re s > 7/8 (so, by symmetry, none with Re s < 1/8) | external 2026, Lean-checked port in Riemann/Deep/QRH; variant 0.87338… (Bebel, axioms unchecked) |
 | N(T) | abs(N(t) − (t/2π) log(t/2πe)) ≤ 0.1038 log t + 0.2573 log log t + 9.3675 for t ≥ e | Hasanalizade–Shen–Wong, JNT 235 (2022), arXiv 2107.06506, Cor. 1.2 |
 | Σ 1/(ρ(1−ρ)) | = 2 + γ − log 4π = 0.0461914… | classical (Davenport Ch. 12) |
 | ψ_1 formula | ψ_1(x) = x²/2 − Σ x^(ρ+1)/(ρ(ρ+1)) − x log 2π + c − Σ_r x^(1−2r)/(2r(2r−1)) | Ingham 1932, Thm 28 |
@@ -125,7 +125,7 @@ At Level 2, with Re ρ ≤ 7/8, the certified normalised margins at x = 10^35 ar
 
 ## 6. Self-review
 
-1. **Independent reviewers** (read-only subagents, two runs):
+1. **Independent reviewers** (read-only review, two runs):
    - Sections 1–4: every step was OK except one wrong constant. Lemma 5 stated abs(w′) ≤ 3/(t³ log t), which is false near t = 2; the correct bound is 11/(t³ log t). The constant appears only in the dominated-convergence step and changes no number. Fixed.
    - Section 5 (Lemmas 11 and 10_k): VERDICT SOUND. The reviewer rechecked both integrations by parts, the jump terms, the bound ∫abs(G″) ≤ 3abs(H′), and the kernel's mass and mean.
    - A third pass compared the code with the formulas. Items 1–7 matched. It found two edge cases in certify2.py, both fixed:
@@ -164,7 +164,7 @@ At Level 2, with Re ρ ≤ 7/8, the certified normalised margins at x = 10^35 ar
   - New: the first use of the 2026 half-plane for Robin or Nicolas, the first height-tied Nicolas range, and the smoothed-cutoff method (Level 2).
   - Not new: Level 1 without the half-plane, which is essentially Polak (our 2.45·10^23 against his 1.65·10^23).
 
-Suggested lines for the orchestrator:
+Suggested lines for the review:
 - TREE.md N4 record: "Robin verified for 5041 ≤ n ≤ 10^(10^38.60), Nicolas for p_k ≤ 1.04·10^40 (RH to 3·10^12 + Re ρ ≤ 7/8; smoothed tail cutoff; robinh); without the half-plane 10^(10^32.98) and 1.42·10^34; before: Polak (Zenodo 21808589, 2026) 10^(7.1·10^22), Morrill–Platt 10^(10^13.11485)".
 - DISCOVERIES.md: "Robin's inequality verified to 10^(10^38.6) and Nicolas' to p_k ≤ 10^40 from RH to 3·10^12 and the 7/8 half-plane (N4)."
 - NOGO.md: none. The R294 and R316 dead-end lines are superseded for this method.

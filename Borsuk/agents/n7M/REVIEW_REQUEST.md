@@ -19,10 +19,10 @@ Write y=(x₁,…,x₆,−Σxᵢ), so |xᵢ|≤1. The exact nonnegative affine s
 ## Replay (root)
 
 ```sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1
+export
 p=Borsuk/agents/n7M
-bash .scratch/memcap.sh 290 60 uv run --no-project --python 3.11 --with numpy python -O "$p/check_restricted.py" "$p/jointpairs_free.json" --faces 2345 --centres 2
-bash .scratch/memcap.sh 290 20 uv run --no-project --python 3.11 --with numpy python -O "$p/check_extension.py"
+python 3.11 --with numpy python -O "$p/check_restricted.py" "$p/jointpairs_free.json" --faces 2345 --centres 2
+python 3.11 --with numpy python -O "$p/check_extension.py"
 ```
 
 **Frontier.** Adding all 35 missing antipodal pairs numerically stalled (pair miss .02318, squared hull miss .02461 against c−.0001; recurring conflict four triples in one tetrahedral face). This does not exclude them. A universal obstruction must use some three-/four-label z centre, and must rule out bases beyond the certified neighbourhood. No star colouring, compact-transfer or Lean settlement follows from the restricted fit.

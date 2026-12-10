@@ -1,12 +1,12 @@
-You are a statement-fidelity reviewer. Verdict-only task: do NOT run tools, do NOT read files, do NOT spawn subagents; everything needed is pasted below. Answer in <= 40 lines.
+You are a statement-fidelity reviewer. Verdict-only task: do NOT run tools, do NOT read files, do NOT spawn review; everything needed is pasted below. Answer in <= 40 lines.
 Question: do the Lean definitions, named hypotheses and main theorem statements below faithfully formalize Theorem E1' as stated in REPORT.md (pasted), with the analytic inputs as named hypotheses matching FULLPROOF.md section 5 (pasted) and the SL / Wang statements as quoted? Check: ranges of theta and nu in each hypothesis vs the sources; whether any hypothesis is vacuous, contradictory or stronger than its source in a way not disclosed below; whether the conclusion matches the Theorem (liminf form, constants, direction of inequalities); the H4' interval vs the Arb ball; the compact-window step H1G/HCW and the eta arithmetic. Give verdict FAITHFUL or ISSUES (numbered, each with the exact fix).
 Disclosed design choices (judge whether acceptable): (a) conditional architecture: analytic inputs are hypotheses by design; (b) Fns: abstract elementary functions whose fields are Mathlib theorems (instance in an uncompiled file, as in the earlier E1Lean which a reviewer passed FAITHFUL); (c) Inputs.Moment and Inputs.cdet are opaque predicates/functions, meaning in docstrings; (d) H2' is applied wherever Thm 1.2's conclusion holds (MomentRange), not only in SL's printed nu-range (5): this is the audited content of SL section 4, as in E1Lean; (e) LiminfGe f a := forall eps>0, eventually a - eps <= f T.
 === REPORT.md lines 1-17 (Theorem, Moment form, Inputs) ===
 THEOREM: a positive proportion of simple critical zeros in every (T, T + T^θ], θ > 371/750 = 0.494666… (< 1/2)
 
 # B3Cert — certificate below √T (node N8)
-b3cert (Orca), 20 Nov 2026, 04:23–05:25 UTC. Derivations FULLPROOF.md (§ numbers below); scripts code/, logs logs/; every run single-threaded under
-.scratch/memcap.sh 290 (peaks: float 139 MB, Λ-route 272/233 MB, Arb 18.6 MB; one float run killed at 309 MB, fixed, nothing from it used).
+b3cert, 20 Nov 2026, 04:23–05:25 UTC. Derivations FULLPROOF.md (§ numbers below); scripts code/, logs logs/; every run single-threaded under
+[local file] 290 (peaks: float [measurement omitted], Λ-route 272/, Arb ; one float run killed at [measurement omitted], fixed, nothing from it used).
 
 ## Theorem
 For every fixed θ ∈ (371/750, 1):  liminf_{T→∞} S(T, T^θ)/N(T, T^θ) ≥ h(θ; κ) ≥ h(371/750; κ) = 3.3546·10⁻⁵ > 0,

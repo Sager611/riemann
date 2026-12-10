@@ -1,7 +1,9 @@
 # tcheck.py (wsgsaudit): CCM's archimedean term itself, (1/2pi) int phi(t) |F(t)|^2 dt with 2 theta'(t) = phi(t) = -log pi + Re psi(1/4+it/2)
 # (CCM eq. (3.10), l. 535-538, 455-461), by t-quadrature for phi_0 = L^{-1/2} on I, vs weil_matrix's closed form arch_diag(0) (Gauss/digamma route).
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys
-sys.path.insert(0, '/tmp/wsgs_copy')
+sys.path.insert(0, (_paths_os.path.join(_paths_tmp(), 'wsgs_copy')))
 import mpmath as mp
 from flint import fmpq, ctx
 from weil_matrix import WeilMat

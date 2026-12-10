@@ -67,6 +67,6 @@
   "theta=0.855: FAILS at the cell starting at log x = 187.74 (R = 1.0018)  17s",
   "hp141: theta=0.855 ok = False",
   "theta=0.855, cells of width 0.004 on [184, 198]: max R 1.1475 at log x = 190.608 (exceeds 1)  33s",
-  "part main: peak memory 104 MB, 106s"
+  "part main:  , 106s"
  ]
 }

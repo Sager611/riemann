@@ -2,7 +2,7 @@ AUDIT PASSED: RCApps5 NOTE §2–5 are correct as stated (Lemma P; Corollary P; 
 
 # RC5Audit: referee of RCApps5 (Lemma P, family large sieve, density on average over D, least primes for A > 1), 2026-11-12
 
-Brief: `.scratch/orca/rc5audit-brief.md`. Long derivations: [DERIVATION.md](DERIVATION.md). Scripts and outputs: [checks/](checks/). Line numbers refer to [RCApps5 NOTE](../RCApps5/NOTE.md); [R3] = [RCApps3 NOTE](../RCApps3/NOTE.md), [R] = [RCApps NOTE](../RCApps/NOTE.md).
+Brief: `[local file]`. Long derivations: [DERIVATION.md](DERIVATION.md). Scripts and outputs: [checks/](checks/). Line numbers refer to [RCApps5 NOTE](../RCApps5/NOTE.md); [R3] = [RCApps3 NOTE](../RCApps3/NOTE.md), [R] = [RCApps NOTE](../RCApps/NOTE.md).
 
 ## Verdict table
 
@@ -41,7 +41,7 @@ Brief: `.scratch/orca/rc5audit-brief.md`. Long derivations: [DERIVATION.md](DERI
 
 ## Numerical falsification tests (all passed)
 
-Own code ([checks/fam.c](checks/fam.c)): fundamental D < 0, X/2 < |D| ≤ X, classes = reduced forms, v_C(n) = r_F(n)/2, b on admissible n (prime factors ≥ 19), Parseval Σ_χ|Σbλ_χ|² = hΣ_C|S_C|², genus characters from assigned characters. Checks: Σ_D h(D) = 5444 at X = 2000 matches PARI qfbclassno; Σ_C v_C(n) = Π_{p|n}(1+(D/p)) on 2000 random (D, n) per run, 0 failures; genus orthogonality on every D. Max memory 259 MB; all runs single-threaded under alarms.
+Own code ([checks/fam.c](checks/fam.c)): fundamental D < 0, X/2 < |D| ≤ X, classes = reduced forms, v_C(n) = r_F(n)/2, b on admissible n (prime factors ≥ 19), Parseval Σ_χ|Σbλ_χ|² = hΣ_C|S_C|², genus characters from assigned characters. Checks: Σ_D h(D) = 5444 at X = 2000 matches PARI qfbclassno; Σ_C v_C(n) = Π_{p|n}(1+(D/p)) on 2000 random (D, n) per run, 0 failures; genus orthogonality on every D. Max memory ; all runs single-threaded under alarms.
 
 - **Lemma P** ([checks/lemmaP_mine.py](checks/lemmaP_mine.py)): direct (T, y) counts against reduced primitive forms of every Δ/e². 231 orders Δ ∈ [−2600, −7], all non-maximal, all with a nonzero e > 1 block, 14 with Δ_e ∈ {−3, −4}. Max relative deviation 2.7·10⁻¹⁵; no negative block.
 - **Theorem 1 on its own sequences** (X = 2000, 4000, …, 64000; N = 2^j from 32 up to ≈ X; σ ∈ {0.51, 0.55, 5/6}; V ∈ {2, √X/2}; t′ ∈ [0, 40], including 14.1347 and 21.022; b and ∂_{t′}b). Normalised by the family size, R1 := LHS/(Σ_D h(D)·Σ|b|²):

@@ -1,4 +1,4 @@
-# p3b_interlace.py (explore57): high-precision Galerkin check of the rank-one pole interlacing (Cauchy / Aronszajn) for zeta:
+# p3b_interlace.py (analysis): high-precision Galerkin check of the rank-one pole interlacing (Cauchy / Aronszajn) for zeta:
 # Q^ev = B^ev + 2cc*, Q^odd = B^odd - 2ss*  (B = pole-free form), CCM Fourier basis N (wmat.py), mpmath eigsy at dps.
 # Prints the 3 lowest eigenvalues of Q and B per sector and the Weinstein-Aronszajn scalars w_ev(0) = 1 + 2<c,(B^ev)^-1 c>,
 # w_odd(0) = 1 - 2<s,(B^odd)^-1 s> (Q^ev >= 0 <=> N(B^ev) <= 1 and w_ev(0) <= 0;  Q^odd >= 0 <=> B^odd >= 0 and w_odd(0) >= 0).

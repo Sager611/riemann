@@ -18,12 +18,12 @@ NO DISCOVERY: the Polymath criterion at the Platt–Trudgian height cannot plaus
 5. **Planat's collective contraction** adds at most about 0.001–0.002 at y0 ≈ 0.18, and nothing at small y0. It cannot close the gap.
 
 ## Cost (laptop, one niced process)
-- **This run:** about 45 min CPU; peak 103 MB (Arb), 31 MB (torus optimiser); scratch 2 MB.
+- **This run:** about 45 min CPU; peak [measurement omitted] (Arb),  (torus optimiser); scratch .
 - **Full certificate for 0.174362 (relative to Gomila's barrier):**
   - grouped Arb floors on the bottom edge y = y0 for N0…N1, with the improved weight;
   - left, top and right edges via the argument principle, as in Polymath claim (b);
   - an all-N tail bound (Polymath's large-N lemma or Gomila's tail lemma);
-  - estimate: 2–4 CPU-hours plus about a day of code and audit.
+  - estimate: 2– plus about a day of code and audit.
   - Not run: it is not a record, since 0.172422 and lower bounds are posted.
 - **0.1707 row:** additionally needs a new barrier (Gomila's used 883 time prisms). Estimate: tens of CPU-hours.
 - **Below 0.148612:** unrealistic now.
@@ -32,4 +32,4 @@ NO DISCOVERY: the Polymath criterion at the Platt–Trudgian height cannot plaus
 - A branch-and-bound over small-prime phases, plus grouping by the large prime factor, could approach the torus limit. This is the only route toward a record in this framework.
 - The 0.148612–0.172422 lanes were not audited here. If they fell, rows 0.1707 and 0.1744 would be the best bounds in the classical framework.
 
-**Files** (`Riemann/Deep/DBN/dbn2/`): `floor.c` float64 explorer, `floor_arb.c` Arb certifier, `bohr.c` torus optimiser, `scan*.py` and `bohr_cont*.py` drivers (run next to the compiled binaries), `RESULTS.txt` all numbers, `arb_rows.log` Arb output. Scratch: `.scratch/dbn2/`.
+**Files** (`Riemann/Deep/DBN/dbn2/`): `floor.c` float64 explorer, `floor_arb.c` Arb certifier, `bohr.c` torus optimiser, `scan*.py` and `bohr_cont*.py` drivers (run next to the compiled binaries), `RESULTS.txt` all numbers, `arb_rows.log` Arb output. Scratch: `[local file]`.

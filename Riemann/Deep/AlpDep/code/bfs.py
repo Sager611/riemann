@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # alpdep: forward BFS over the name-level graph from the archive roots; shortest paths to targets;
 # per-target "path cone" (= forward-reachable nodes that can reach the target).
+import os as _paths_os
 import sys, re, numpy as np
 OUT = sys.argv[1]; roots = sys.argv[2].split(','); targets = sys.argv[3].split(',')
 cnt = np.fromfile(OUT + '/ecount.bin', dtype=np.int32)
@@ -49,7 +50,7 @@ with open(OUT + '/names.tsv') as fh:
         if int(p[0]) in need: info[int(p[0])] = p
 files = {}
 needf = set(int(info[i][3]) for i in info)
-with open('/Users/adriansager/playground/riemann/.scratch/alpcore/files.txt') as fh:
+with open((_paths_os.environ.get('RIEMANN_PATH_75B4C97CA1', 'input-75b4c97ca1.txt'))) as fh:
     for k, ln in enumerate(fh):
         if k in needf: files[k] = ln.strip()[2:]
 for t in targets:

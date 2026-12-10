@@ -1,6 +1,6 @@
-AUDIT PASSED — every step of the chain (dual form, grouping, Lemmas A, B, Λ, D, E, Theorems R″, R′, Corollary, §6 tilings and (3v), explore59's (3i), (3ii), §7, Claim F, Burnol's liminf) re-derived line by line with its inputs stated from the sources; no false step, no counterexample in RH-allowed worst cases; a fresh reviewer on the most delicate step (Lemma Λ + Lemma D): CORRECT.
+AUDIT PASSED — every step of the chain (dual form, grouping, Lemmas A, B, Λ, D, E, Theorems R″, R′, Corollary, §6 tilings and (3v), analysis's (3i), (3ii), §7, Claim F, Burnol's liminf) re-derived line by line with its inputs stated from the sources; no false step, no counterexample in RH-allowed worst cases; a fresh reviewer on the most delicate step (Lemma Λ + Lemma D): CORRECT.
 
-# DbarAudit — dbaraudit (Orca, 20 Nov 2026, 11:08–11:42 UTC)
+# DbarAudit — dbaraudit
 
 ## Claim audited
 RH ⇒ lim_{λ→0} D(λ)² log(1/λ) = Σ_ρ m_ρ²/|ρ|², D(λ) = dist_{L²(0,∞)}(1_{(0,1)}, span{{θ/x} : λ ≤ θ ≤ 1}) (Riemann/Deep/DbarNB/,
@@ -30,7 +30,7 @@ built on Riemann/Deep/ExploreDbar/). Chain with line numbers and my checks: FULL
 - audit_num.py B, D (mpmath Newton–Hermite bases, double QR, composite Gauss quadrature, h-converged to 1e-14), audit_chain.py
   (s₀-chains m = 6, 8; dense 4-clusters at every 2nd zero): L·U bounded, cost/decoupled-sum → 1. dbarnb_falsify.py dual and clusters
   (m = 5, h = 0.3) rerun from a copy (rerun/): identical to DbarNB's logs. audit_mpcheck.py: mpmath (dps 30) = double to 12 digits
-  for cost ratios near 1 (0.99966, 0.99986: real, groups help slightly). Peaks ≤ 227 MB (one D run killed at 520 MB by memcap:
+  for cost ratios near 1 (0.99966, 0.99986: real, groups help slightly). Peaks ≤ [measurement omitted] (one D run killed at [measurement omitted] by resource wrapper:
   leggauss(4800) companion matrix; redone with 48-node panels).
 - Lemma D is invisible at computable L: for 4-fold and 8-fold jets the groups are numerically dependent (K3 ≥ 1e10) until s₀ℓ ≈ 30–100,
   i.e. L ≈ 10⁶–10⁸. No contradiction (the lemma is for L ≥ L₀); it quantifies the source's "ineffective" caveat.
@@ -40,8 +40,8 @@ built on Riemann/Deep/ExploreDbar/). Chain with line numbers and my checks: FULL
   sequence-space criterion d²(1, E_n) in ℓ²(ℕ*, 1/(k²+k)) (discrete), the conjecture d² ~ (2+γ−log 4π)/log n, an exact constant A for
   (I−S), and a limit in another space. No continuous D(λ), no RH upper bound: "Before" unchanged.
 - Also Zbl 1008.11032 (BBLS, Notes III: liminf D√log(1/λ) > 0 and the conjectured value) and Zbl 1173.11343 (BBLS 2005, A(λ) only).
-  GXL (1 call): 0 supports among 254 retrieved. Note: scout bs4b asserted that Notes 4 proves D(λ) = O((log 1/λ)^{−1/2}) under RH but
-  found no citing sentence; the zbMATH review refutes it (scout claim discarded).
+  GXL (1 call): 0 supports among 254 retrieved. Note: review bs4b asserted that Notes 4 proves D(λ) = O((log 1/λ)^{−1/2}) under RH but
+  found no citing sentence; the zbMATH review refutes it.
 - With the theorem, RH + simple zeros ⇒ the BBLS conjecture for D(λ) (lim D²log(1/λ) = 2 + γ − log 4π); with Burnol's m² bound,
   that conjecture ⇔ RH + all zeros simple.
 
@@ -57,7 +57,7 @@ proof of the liminf (Adv. Math. 170 (2002)); Paley–Wiener–Schwartz. Ineffect
 ## Files (Riemann/Deep/DbarAudit/)
 REPORT.md; FULLPROOF.md (chain with source line numbers, §12 numerics, §13 remarks); audit_num.py (modes B, D); audit_chain.py; audit_mpcheck.py;
 rerun/ (copies of dbarnb_falsify.py, dbar_U.py, import path pointed at the copy); logs/ (B, B_v1_singlepanel, B_v1_vs_v2, D,
-D_killed520MB, chain, mpcheck, rerun_dual, rerun_clusters_m5_h0.3, with memcap and /usr/bin/time footprints); evidence/ (zbMATH reviews of
+D_killed520MB, chain, mpcheck, rerun_dual, rerun_clusters_m5_h0.3, with resource wrapper and /usr/bin/time footprints); evidence/ (zbMATH reviews of
 Notes III, IV, BBLS 2005, Balazard–Saias 2000; Burnol and Friedland–Yomdin TeX extracts with line numbers; reviewer verdict on Λ + D).
 
 RH relevance: N5

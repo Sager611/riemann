@@ -1,4 +1,4 @@
-# glitch.py (explore23, T2): acoustic-glitch analysis of zeta zero ordinates.
+# glitch.py (analysis, T2): acoustic-glitch analysis of zeta zero ordinates.
 # Direct glitches (Landau): G(lam) = sum_n w_n exp(i lam g_n) / sum_n w_n  ~ -Lambda(e^lam) e^{-lam/2} / Lbar at lam = log n.
 # Dual glitches (Gonek's lemma, functional equation): C_m = sum_n w_n exp(2i theta(g_n)) m^{-i g_n} / sum w_n ~ -m^{-1/2} / Lbar for EVERY m.
 import sys, json, numpy as np

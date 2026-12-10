@@ -10,11 +10,11 @@
   for every quadratic χ: one wrong derivative (l. 1164–1168, harmless); every displayed numerical certificate
   recomputes. Deep audit running.
 * 2610.31402 (Banks, v1 22 Oct 2026) claims an effective exclusion of Landau–Siegel zeros over every fixed base field,
-  resting on an "OpenAI argument" and a Masser-type zero estimate (l. 183–214, 271–280). Deep audit running.
+  resting on an "external argument" and a Masser-type zero estimate (l. 183–214, 271–280). Deep audit running.
 * Correct as tested: 2610.12816 (Robin's criterion via reciprocal LCM powers; κ = 10⁵, 5041 ≤ n ≤ 10⁶, max ratio
   0.98547 at n = 10080); Zenodo 23583993 (the N = 64 rule is primitive, period 2⁶⁴ − 1). 2609.18414 is a valid but
   weaker bounded-intervals result, not a record.
-* Refuted (Orca audit): the claimed proof in 2609.25120 v2 that D₄ is an optimal packing in R⁴ (REFUTATIONS.md).
+* Refuted: the claimed proof in 2609.25120 v2 that D₄ is an optimal packing in R⁴ (REFUTATIONS.md).
 -/
 
 namespace Fayed.R177

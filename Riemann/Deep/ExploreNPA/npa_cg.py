@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""explore52 — column generation for the off-line-pair CUE(N) analogue (see offline_lp.py for the model).
+"""analysis — column generation for the off-line-pair CUE(N) analogue (see offline_lp.py for the model).
 Exact enumeration of all configurations on Z_M (on-line points + off-line pairs with depths from a grid), priced in
 numpy blocks against the LP duals, so memory stays O(block) instead of O(#configs).
 usage: npa_cg.py N M s1,s2,... SETS [world]   world: on (RH world: no pairs) | off (default)

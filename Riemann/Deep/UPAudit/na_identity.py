@@ -3,9 +3,10 @@
 # A: Newton power sums (collision packets q^h, coefficient rho^h q^{-hs}).
 # B: free primes -> (nu - nu_pp)^{(x)m}; prime-power packets q^h with rho(h log q/L)/h (q down to T^{eta/h}); G_r direct.
 # C: as B with G_r from the zeros: G_r(c) = int f((c+v)/L) g^{*r}(v) dv, g = -phi(u) sum_rho e^{(rho-s)u}, |gamma-t| <= Gam.
+from pathlib import Path as _paths_Path
 import numpy as np, math, sys, json, itertools
 from math import log
-ZEROS = np.load('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy')
+ZEROS = np.load((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy'))
 def S(x):
     x = np.clip(np.asarray(x, float), 0.0, 1.0)
     g = lambda y: np.where(y > 0, np.exp(-1/np.maximum(y, 1e-300)), 0.0)
@@ -123,4 +124,4 @@ if __name__ == '__main__':
                     zg = ZeroG(c, s, Gam, 0.004)
                     C = expansion(c, s, zg.G, 'binom'); res[f'errC_G{Gam}'] = abs(C-Md); res['nz'] = zg.nz
                 out.append(res); print(json.dumps({k: (f"{v:.3e}" if isinstance(v, float) else v) for k, v in res.items()}), flush=True)
-    json.dump(out, open('/Users/adriansager/playground/riemann/Riemann/Deep/UPAudit/logs/na_identity.json', 'w'), indent=1)
+    json.dump(out, open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/UPAudit/logs/na_identity.json'), 'w'), indent=1)

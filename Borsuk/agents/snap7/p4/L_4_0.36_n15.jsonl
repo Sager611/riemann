@@ -1,4 +1,4 @@
-/Users/adriansager/playground/riemann/Borsuk/agents/snap7/plus_socp.py:46: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+Borsuk/agents/snap7/plus_socp.py:46: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
   prob.solve(solver=cp.CLARABEL)
 {"m": 4, "r": 0.36, "it": 0, "lam_min_weight": 0.2261, "min_edge": 0.929, "facets": [[0.17426, 0.87438, 0.93069, true], [0.19358, 0.86041, 0.92621, true]], "lam_plus": 0.93069, "sec": 0.4}
 {"m": 4, "r": 0.36, "it": 1, "lam_min_weight": 0.239, "min_edge": 0.9567, "facets": [[0.18827, 0.86425, 0.92787, true], [0.19392, 0.86016, 0.92654, true]], "lam_plus": 0.92787, "sec": 0.6}
@@ -401,4 +401,4 @@
 {"m": 4, "r": 0.36, "it": 398, "lam_min_weight": 0.2375, "min_edge": 0.9558, "facets": [[0.18673, 0.86537, 0.92823, true], [0.20045, 0.85545, 0.92542, true]], "lam_plus": 0.92823, "sec": 138.4}
 {"m": 4, "r": 0.36, "it": 399, "lam_min_weight": 0.237, "min_edge": 0.9568, "facets": [[0.18621, 0.86574, 0.92833, true], [0.19869, 0.85672, 0.92583, true]], "lam_plus": 0.92833, "sec": 138.7}
 {"summary": true, "m": 4, "r": 0.36, "n": 400, "min_lam_plus": 0.92593}
-memcap: peak 85 MB, rc 0, 141 s
+

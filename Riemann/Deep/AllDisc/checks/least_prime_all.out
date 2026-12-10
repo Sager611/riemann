@@ -31,7 +31,7 @@ Delta > 0, non-fundamental n=3753  median e=0.444  max e=0.891 at Delta=2889 (h=
 largest P/|Delta| among non-fundamental: [(-236, 9, 317), (-575, 18, 719), (-1143, 20, 1399), (-13775, 104, 16691), (-3020, 36, 3461), (-4671, 54, 5347), (-2943, 36, 3343), (-1175, 30, 1319)]
 discriminants tested: 19857 (non-fundamental 7699)
        89.79 real        59.70 user         0.47 sys
-            38731776  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -47,4 +47,4 @@ discriminants tested: 19857 (non-fundamental 7699)
               109468  involuntary context switches
         648170687881  instructions retired
         124610355478  cycles elapsed
-            30392752  peak memory footprint
+

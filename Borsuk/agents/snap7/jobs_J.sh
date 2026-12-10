@@ -1,6 +1,6 @@
 #!/bin/bash
 # snap7 batch J: SNAP+ barrier screening, random fat configurations of row 4 (and row 5), upper bounds lam_ub. Numerical.
-cd ~/riemann
+cd $(git rev-parse --show-toplevel)
 O=Borsuk/agents/snap7/aws
 S=Borsuk/agents/snap7/plus_rand.py
 $PY $S 4 0.29 40 0.15 1 > $O/J_4_029.jsonl 2>&1 &

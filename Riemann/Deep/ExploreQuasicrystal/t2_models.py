@@ -1,13 +1,14 @@
-# t2_models.py -- explore5 T-B: finite-X Euler-product models with the true Gamma factor ("Kronecker-torus" models),
+# t2_models.py -- analysis T-B: finite-X Euler-product models with the true Gamma factor ("Kronecker-torus" models),
 # zeta vs Davenport-Heilbronn: where do their zeros sit?
 #   zeta model (analytic, = Gonek's "wrong AFE"):  G_X(s) = E(s) + E(1-s),  E(s) = Gamma_R(s) P_X(s),  P_X = exp(sum_{n<=X} Lambda(n) n^-s / log n)
 #   DH model:  H_X(s) = Phi_X(s) + conj(Phi_X(1-conj s)),  Phi_X = (5/pi)^{s/2} Gamma((s+1)/2) [c1 P_X(s,chi) + c2 P_X(s,chibar)]
 # On Re s = 1/2 both are 2 Re E (resp. 2 Re Phi_X); their real zeros coincide with Gonek's non-analytic model (0704.3448).
 # Counts: real zeros on [T,T+W] (phase crossings / sign changes) vs all zeros in the strip 0.02<=sigma<=0.98 (argument principle).
-# run: OMP_NUM_THREADS=1 uv run --no-project --with numpy --with scipy python3 t2_models.py
+# run:  uv run --no-project --with numpy --with scipy python3 t2_models.py
+import os as _paths_os
 import numpy as np, math, sys, time
 from scipy.special import loggamma
-ZER = '/Users/adriansager/playground/riemann/.scratch/explore5/dl/zeros1'
+ZER = (_paths_os.environ.get('RIEMANN_PATH_F8DC1C6941', 'input-f8dc1c6941'))
 zz = np.loadtxt(ZER)
 def prime_powers(X):
     out = []

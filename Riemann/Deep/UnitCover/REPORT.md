@@ -59,7 +59,7 @@ DERIVATION.md has every step and constant. In short:
   every printed constant is a ball upper end rounded up.
 
 ## Certificate
-One command (about 50 s, 35 MB peak, one thread; python-flint Arb at 200 bits; every inequality a certified ball sign, else abort):
+One command (about 50 s,  peak, one thread; python-flint Arb at 200 bits; every inequality a certified ball sign, else abort):
 
     cd Riemann/Deep/UnitCover && uv run --no-project --with python-flint --with mpmath python3 cert.py all
 

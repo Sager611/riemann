@@ -1,6 +1,7 @@
 # Crux sets: greedy near-complete diameter-1 subsets X of an outer body (default Omega_3) containing the contact triangle;
 # candidates are boundary/interior samples; a candidate is added if within distance 1 of all points of X (random order,
 # far-first bias).  Report the best sampled fan of X (max same-cone distance among points of X).
+import os as _paths_os
 import numpy as np, sys, json, time, ctypes
 sys.path.insert(0, 'Borsuk/code')
 from p6_pd import body, interior
@@ -9,7 +10,7 @@ from p6_cones import rot, SIMP
 specarg, nsets, ncand, seed = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
 spec = json.loads(open(specarg).read()) if specarg.endswith('.json') else json.loads(specarg)
 rng = np.random.default_rng(seed); rho, P, cuts = body(spec)
-lib_c = ctypes.CDLL('Borsuk/.scratch/libwt.dylib'); lib_c.worst.restype = ctypes.c_long
+lib_c = ctypes.CDLL((_paths_os.environ.get('RIEMANN_PATH_D7B91EE370', 'input-d7b91ee370.dylib'))); lib_c.worst.restype = ctypes.c_long
 P_ = lambda a: a.ctypes.data_as(ctypes.c_void_p)
 def bestfan(S, lo=0.7, starts=4):
     S = S.astype(np.float32); n = len(S); I, J, DD = [], [], []

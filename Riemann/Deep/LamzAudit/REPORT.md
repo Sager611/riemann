@@ -81,4 +81,4 @@ Review: an independent `reviewer` read the TeX lines and returned PASS on (R1) t
 ## Files
 
 Riemann/Deep/LamzAudit/: REPORT.md; num_pairs.py (pair sums on Odlyzko zeros, kernels, model); synth_checks.py (N1, N7, N8); adversarial_E.py (N5); fallback_theta.py (Jutila fallback); offset_fit.py; logs/: num_pairs_zeros1.log, num_pairs_zeros6.log, synth_checks.log, adversarial_E.log, fallback_theta.log, offset_fit.log.
-Rerun: `uv run --no-project --with numpy python3 num_pairs.py <zeros.gz> 300000,1000000,2001052` (zeros6.gz from Odlyzko's tables; 3 min, peak RSS 110 MB); `uv run --no-project --with numpy python3 synth_checks.py` (5 s).
+Rerun: `uv run --no-project --with numpy python3 num_pairs.py <zeros.gz> 300000,1000000,2001052` (zeros6.gz from Odlyzko's tables; 3 min,  ); `uv run --no-project --with numpy python3 synth_checks.py` (5 s).

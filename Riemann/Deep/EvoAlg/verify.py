@@ -2,7 +2,7 @@
 """verify.py -- computer checks for NOTE.md (evolution algebras A(G) and A_RW(G)).
 
 Default run: about 25 s (python3 verify.py; hard alarm 60 s).  python3 verify.py --full adds the slow checks (6-8 min).
-Needs: python3, sympy, networkx.  Memory < 150 MB.
+Needs: python3, sympy, networkx.  Memory < [measurement omitted].
 
 [N] Theorem N over finite fields: every natural basis of A(G) and of A_RW(G) is enumerated by brute force
     (up to order and scaling); the number equals the product over twin classes predicted by Theorem N.

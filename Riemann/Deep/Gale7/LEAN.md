@@ -6,16 +6,16 @@ Lean v4.35.0-rc2, Mathlib v4.35.0-rc2 (repo lakefile). 13 files, 1,314 lines, [L
 
 | file | content (NOTE) | true peak |
 |---|---|---|
-| Lemma | `Vx p q` (vertices P, Q, A, B, C of H(p, q)), `Adj` (edges), colouring lemma `card_le`, `not_colourable`, `lemma_H` (§3, all p, q) | 276 MB |
-| Desc | `ix1`, `ix2`, orbits `Orb`, rational class value `clsQ`, edge descriptors `adjD` (17 classes), `adj_adjD`, `neD`, `ne_neD` | 264 MB |
-| Fam | `sqd`, `IsUnitSimplex`, `famPt` (Vₙ, §2), class formula `sqd_famPt`, rational form `sqd_famPt_cls` | 251 MB |
-| Defs | `eucl`, `diam`, `sigma`, `GaleSplit`, `galeSplit_iff` (§1) | 286 MB |
-| Crit | `long_pair`, `diam_image_le`, `not_galeSplit_of_H` (§3 Theorem) | 283 MB |
-| Simplex3, Simplex4 | unit regular simplices in ℝ³, ℝ⁴: u_i(k) = c_ik √ρ_k; Gram by `decide +kernel` on integers | 286, 288 MB |
-| Q7, Q8 | parameters, t, D²; all 100 descriptors: class ≤ D², edge classes ≥ t, distinct-vertex classes > 0 (`decide +kernel`) | 258, 261 MB |
-| N7, N8 | `pt7`, `X7`, `hD7`, `hH7`, `hσ7`, `not_galeSplit_X7`, `X7_long`, `diam_X7`, `sigma7_lt`, `ratio7_gt` (same for 8) | 288, 286 MB |
-| Main | `card_X7` = 69, `card_X8` = 85, `gale_false_7`, `gale_false_8`, `beta7_gt`, `beta8_gt` | 288 MB |
-| Check | `#print axioms` | 280 MB |
+| Lemma | `Vx p q` (vertices P, Q, A, B, C of H(p, q)), `Adj` (edges), colouring lemma `card_le`, `not_colourable`, `lemma_H` (§3, all p, q) |  |
+| Desc | `ix1`, `ix2`, orbits `Orb`, rational class value `clsQ`, edge descriptors `adjD` (17 classes), `adj_adjD`, `neD`, `ne_neD` |  |
+| Fam | `sqd`, `IsUnitSimplex`, `famPt` (Vₙ, §2), class formula `sqd_famPt`, rational form `sqd_famPt_cls` |  |
+| Defs | `eucl`, `diam`, `sigma`, `GaleSplit`, `galeSplit_iff` (§1) |  |
+| Crit | `long_pair`, `diam_image_le`, `not_galeSplit_of_H` (§3 Theorem) |  |
+| Simplex3, Simplex4 | unit regular simplices in ℝ³, ℝ⁴: u_i(k) = c_ik √ρ_k; Gram by `decide +kernel` on integers | 286,  |
+| Q7, Q8 | parameters, t, D²; all 100 descriptors: class ≤ D², edge classes ≥ t, distinct-vertex classes > 0 (`decide +kernel`) | 258,  |
+| N7, N8 | `pt7`, `X7`, `hD7`, `hH7`, `hσ7`, `not_galeSplit_X7`, `X7_long`, `diam_X7`, `sigma7_lt`, `ratio7_gt` (same for 8) | 288,  |
+| Main | `card_X7` = 69, `card_X8` = 85, `gale_false_7`, `gale_false_8`, `beta7_gt`, `beta8_gt` |  |
+| Check | `#print axioms` |  |
 
 ## Main statements (Lean; constructor and edge lists compressed)
 
@@ -77,20 +77,20 @@ Lean v4.35.0-rc2, Mathlib v4.35.0-rc2 (repo lakefile). 13 files, 1,314 lines, [L
 
 No named hypotheses; the colouring lemma, the class formula, the Gram matrices, all class values and all σ comparisons are proved. σₙ: NOTE §1 and verify.py `above_ball`; Voronov, arXiv 2610.28828, main_en.tex l. 96–105 (σₙ defined by exactly this closed form, with β_{n+1}(Bⁿ) ≤ σₙ from the regular-simplex partition), Gale's conjecture l. 90–92 ("for every n ≥ 2 the ball is extremal, β_{n,n+1} = β_{n+1}(Bⁿ)"), citing D. Gale, Proc. AMS 4 (1953) 222–225. The step β_{n+1}(Bⁿ) ≤ σₙ is not formalized: GaleSplit is the brief's σₙ-form of Gale's property, so the theorems refute Gale's conjecture through that classical bound (as NOTE §1 does).
 
-## Build (one module at a time, each under the 290 MB watchdog)
+## Build (one module at a time, each under the  review)
 
     bash Riemann/Deep/Gale7/Lean/audit/buildall.sh   # clean rebuild; per module (audit/mk.sh):
-    # LEAN_PATH=.scratch/galelean/olean:<lake env LEAN_PATH> bash .scratch/memcap.sh 290 1800 /usr/bin/time -l lean -j1 -o <olean> M.lean
+    # LEAN_PATH=[local file]:<lake env LEAN_PATH> /usr/bin/time -l lean -j1 -o <olean> M.lean
     # order: Lemma Desc Fam Defs Crit Simplex3 Simplex4 Q7 Q8 N7 N8 Main Check
 
-Clean rebuild 13:19–13:26 UTC (audit/buildall.sh), all rc = 0, 17–71 s per module; true peaks (column above, max 288 MB) from `/usr/bin/time -l` "peak memory footprint" (audit/footprints.txt; the watchdog's 3-s samples read 163–276 MB). Only deprecation and linter warnings (`if_pos`, `push_neg`, unused `done`). rg over Lean/*.lean: no `sorry`, `admit`, `axiom`, `native_decide`, `skipKernelTC`, `implemented_by`. Check.lean (audit/Check.log), identical for all 24:
+Clean rebuild 13:19–13:26 UTC (audit/buildall.sh), all rc = 0, 17–71 s per module; true peaks (column above, max ) from `/usr/bin/time -l` "" (audit/footprints.txt; the review's 3-s samples read 163–). Only deprecation and linter warnings (`if_pos`, `push_neg`, unused `done`). rg over Lean/*.lean: no `sorry`, `admit`, `axiom`, `native_decide`, `skipKernelTC`, `implemented_by`. Check.lean (audit/Check.log), identical for all 24:
 
     'Gale7.gale_false_7' depends on axioms: [propext, Classical.choice, Quot.sound]
     ... (gale_false_8, beta7_gt, beta8_gt, not_galeSplit_X7, not_galeSplit_X8, X7_long, X8_long, diam_X7, diam_X8,
     sigma7_lt, ratio7_gt, sigma8_lt, ratio8_gt, Vx.lemma_H, Vx.card_le, Vx.not_colourable, not_galeSplit_of_H,
     sqd_famPt, galeSplit_iff, card_X7, card_X8, U3_simplex, U4_simplex): [propext, Classical.choice, Quot.sound]
 
-Watchdog kills along the way: one Simplex file with `fin_cases` + `norm_num` over both Gram matrices (297 MB), Simplex4 by `fin_cases` rows (291 MB) → integer Gram by `decide +kernel`; an EuclideanSpace bridge (import `Mathlib.Analysis.InnerProductSpace.PiL2`, 310 and 311 MB) → dropped. The first layout (Family/Classes/N7 with the `decide` checks inside) passed the watchdog but had true peaks up to 304 MB → split into Desc/Fam/Q7/Q8 (no `Real.sqrt` import: its import alone is 270 MB).
+review kills along the way: one Simplex file with `fin_cases` + `norm_num` over both Gram matrices (), Simplex4 by `fin_cases` rows () → integer Gram by `decide +kernel`; an EuclideanSpace bridge (import `Mathlib.Analysis.InnerProductSpace.PiL2`, 310 and ) → dropped. The first layout (Family/Classes/N7 with the `decide` checks inside) passed the review but had true peaks up to  → split into Desc/Fam/Q7/Q8 (no `Real.sqrt` import: its import alone is ).
 
 ## Proof route
 
@@ -122,10 +122,10 @@ One pass ([audit/review_prompt.txt](Lean/audit/review_prompt.txt), verdict [audi
 
 ## .lake
 
-Left as it is: the real directory (another agent's Mathlib, 7.4 GB) was only read (no `lake build`, no `lake exe cache get`, nothing written there); my oleans went to .scratch/galelean/olean (deleted after the final build; audit/buildall.sh rebuilds them in 2–7 min). The orchestrator restores the placeholder.
+Left as it is: the real directory (another agent's Mathlib, ) was only read (no `lake build`, no `lake exe cache get`, nothing written there); my oleans went to [local file] (deleted after the final build; audit/buildall.sh rebuilds them in 2–7 min). The review restores the placeholder.
 
 ## FORMALIZATIONS.md entry
 
 - Gale's conjecture fails in ℝ⁷ and ℝ⁸ (our discovery [gale-r7-r8](discoveries/gale-r7-r8.md)) machine-checked in Lean 4 + Mathlib: Gale7.gale_false_7/8 — the explicit 69- and 85-point family members V₇ ⊂ ℝ³ ⊕ ℝ⁴, V₈ ⊂ ℝ⁴ ⊕ ℝ⁴ (exact family_params.txt parameters) admit no partition into n + 1 parts of diameter ≤ σₙ·diam; β₈(V₇) > 0.9433983·D, β₉(V₈) > 0.949947·D; the NOTE §3 colouring lemma for all p, q; no named hypotheses, sorry-free, standard axioms, no native_decide (class checks by `decide +kernel`), 1,314 lines; σₙ ≥ β_{n+1}(Bⁿ) cited; points7.txt (84 points) not covered. [LEAN.md](Riemann/Deep/Gale7/LEAN.md)
 
-Orchestrator (12 Nov 2026, 13:4x UTC): accepted from the build logs (copied from .scratch/galelean, now deleted, to [Lean/audit/logs/](Lean/audit/logs/): all 13 modules rc = 0, true peaks 251–288 MiB, watchdog peaks ≤ 276 MB) and a static scan (no sorry, admit, native_decide, skipKernelTC or axiom declarations; Check.log: standard axioms only).
+review (12 Nov 2026, 13:4x UTC): accepted from the build logs (copied from [local file], now deleted, to [Lean/audit/logs/](Lean/audit/logs/): all 13 modules rc = 0, true peaks 251–, review peaks ≤ [measurement omitted]) and a static scan (no sorry, admit, native_decide, skipKernelTC or axiom declarations; Check.log: standard axioms only).

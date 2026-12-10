@@ -5,10 +5,11 @@
 #   S_j = max(thr_j - s u0_j, max_C [UB_C - s log((x'_c - r - eps_loc - pi t+/4)/X)]); a_j = S_j + D_j, b_j = S_j.
 # Far range x >= X e^{uF}: a_F = tri-(last shell) - s uF, b_F = tri+(last shell) - s uF (chord mags decrease in L_lo).
 # A' = max a, B' = max b, rounded up to the 2^-96 grid.  usage: certify.py ROW tag1 tag2 ...   (prints JSON)
+import os as _paths_os
 import sys, json, math
 from flint import arb, fmpq, fmpz, ctx
 ctx.prec = 128
-L = 'Riemann/Deep/DBNRec3/logs/'; S_ = '.scratch/dbnrec3/'
+L = 'Riemann/Deep/DBNRec3/logs/'; S_ = (_paths_os.environ.get('RIEMANN_PATH_38182B4664', 'input-38182b4664') + '/')
 row = int(sys.argv[1]); tags = sys.argv[2:]
 src = json.load(open(S_ + 'ws/lambda_round15/flow_main_v2/MAIN_CLOCK_SOURCE.json'))['records'][row]
 assert int(src['row']) == row and src['mode'] == 'retained'

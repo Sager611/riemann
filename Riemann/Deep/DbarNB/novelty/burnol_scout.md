@@ -1,4 +1,4 @@
-Burnol D(lambda) scout (six requested arXiv sources)
+Burnol D(lambda) review (six requested arXiv sources)
 
 Bottom line: none proves the requested upper bound or asymptotic. Burnol records a lower bound, strengthens it by zero multiplicities, and reports equality as conjectural.
 

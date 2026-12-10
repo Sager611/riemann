@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/ru2_test.py 0.999 0.35 10 Borsuk/agents/open3b/out/stars3_s1.npy Borsuk/agents/open3b/out/stars3_s2.npy Borsuk/agents/open3b/exact/free_r031.json Borsuk/agents/open3b/exact/free_r032.json

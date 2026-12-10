@@ -1,14 +1,14 @@
 NEW: no source states Theorem C, Proposition F or Theorems D, D⁺, D_M, or any bound with an explicit power of |D| (per D or for almost all D) for primes in ideal classes, or represented by a form of discriminant D, with a sign or Sato–Tate condition on a_E(p) or λ_f(p). Caveat: a per-D bound |D|^C with an inexplicit C of order 10^10 looks derivable from published inputs (see below) but is stated nowhere.
 
 # RSFam novelty audit 2 (2026-10-21, after review)
-Scripts and raw outputs: `.scratch/rsfamfix/` (`axq.py` → `axq.out`, `axq2.out`, `other.py` → `other.out`, `oa_auth.out`, `oa_more.out`, `zenrec.py`, `gxl.out`, TeX in `src/`). First audit: [NOTE](NOTE.md) §8.
+Scripts and raw outputs: `[local file]` (`axq.py` → `axq.out`, `axq2.out`, `other.py` → `other.out`, `oa_auth.out`, `oa_more.out`, `zenrec.py`, `gxl.out`, TeX in `src/`). First audit: [NOTE](NOTE.md) §8.
 
 ## What was searched
 - arXiv API: 65 new queries (Sato–Tate × arithmetic progressions / Linnik / imaginary quadratic / ideal class / Hecke characters / binary quadratic / dihedral / Chebotarev / short intervals / almost all / base change; sign changes × quadratic forms; least prime × elliptic curve / Hecke eigenvalue; log-free × Rankin–Selberg / Hecke characters; author lists of Zaman and Zywina; 2 failed) and the author lists of Lemke Oliver and Wong (`axq2.out`). The remaining 18 queries (Thorner's author list and phrase variants) hit the API rate limit and then timed out; they were replaced by 15 OpenAlex searches (`oa_more.out`) and Thorner's OpenAlex work list.
 - OpenAlex (journals outside arXiv): 10 + 15 searches (`other.out`, `oa_more.out`), and the full work lists of Thorner, Wong, Zaman and Lemke Oliver (`oa_auth.out`).
 - Zenodo: 15 queries (2025–2026) and the 6 closest records read (Lee 23452649, 22168461, 21743631, 22907575, 23118170, 22112048).
 - Hexagon (hexagonmath.org API): all 323 works (none new since the RCApps2 audit), keyword scan of titles and abstracts.
-- openai/math preprints: 749 (none new), keyword scan.
+- the cited source/math preprints: 749 (none new), keyword scan.
 - GXL evidence API: 5 claims (least prime represented by a form with a_E(p) > 0 polynomial in |D|; effective joint Chebotarev–Sato–Tate polynomial in the discriminant; Sato–Tate Linnik in progressions; almost-all imaginary quadratic fields with positive-λ_f prime ideals in every class; zero density for f ⊗ θ_χ over class group characters).
 - TeX read: Thorner 2404.06482 (IMRN 2025), Thorner–Zhao 2601.04189, Akbary–Wong 2103.15713; first audit: BTZ 1804.06402, Lemke Oliver–Thorner 1505.03122, Humphries–Thorner 2103.05634, Pascadi–Thorner 2508.14888.
 

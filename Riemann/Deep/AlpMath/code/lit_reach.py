@@ -1,5 +1,6 @@
+import os as _paths_os
 import re, collections
-f = "/Users/adriansager/playground/riemann/.scratch/alp/lean/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean"
+f = (_paths_os.environ.get('RIEMANN_PATH_46BC192620', 'input-46bc192620.lean'))
 L = open(f, encoding="utf-8").read().split("\n")
 decls = collections.OrderedDict(); cur = None; types = {}
 for i, line in enumerate(L, 1):

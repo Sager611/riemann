@@ -23,7 +23,7 @@ Labels: proved / numerical. Proofs in lemmas.md (L1–L10).
    the natural ones (contact pair: radial normal + partner direction already 2α_R ≥ 60° apart at r ≥ 1/3).
    Rules found so far (crux, numerical): type 4 cap + 4 contact cylinders for r ≥ 0.368; type 5 below 3/8 open.
 
-Recommendations (for TREE/NOGO, orchestrator's call):
+Recommendations (for TREE/NOGO, review's call):
 - NOGO (numerical): P9/P12 simplex fans with rotation and/or apex: blocked by one set at r ≈ 0.306; spherical sets suffice.
 - TREE: Mid4-low depends on D13; D13 (sph) should be reopened as the Mid4-low node, not parked.
 - TREE: Theorem L + L9 as the framework for K-dependent rules: only big–big pairs need rule design.

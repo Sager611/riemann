@@ -1,4 +1,4 @@
-# Fresh review 3 of CAPTURE2.md — fix check of review 2 (reviewer subagent, Thu Dec  3 19:28:24 UTC 2026)
+# Fresh review 3 of CAPTURE2.md — fix check of review 2
 
 | Fix | Verdict | Finding |
 |---|---|---|

@@ -1,4 +1,4 @@
-# gw.py (explore17): float64 Galerkin pieces of the Weil form on W = [-L/2, L/2], L = ln c (same basis/conventions as
+# gw.py (analysis): float64 Galerkin pieces of the Weil form on W = [-L/2, L/2], L = ln c (same basis/conventions as
 # Riemann/Deep/WeilSimple/weil_matrix.py: even phi_j = N_j cos(w_j x), j = 0..N; odd psi_j = sqrt(2/L) sin(w_j x), j = 1..N; w_j = 2 pi j/L).
 #   Q(f) = V(L)||f||^2 + int_0^L (C_f(0) - C_f(x)) k(x) dx + 2<f,cosh(x/2)>^2 - 2<f,sinh(x/2)>^2 - 2 sum_{n<c} w_n C_f(log n),
 #   k(x) = e^{x/2}/sinh x, V(L) = psi(1/4) - log pi + int_L^inf k,  w_n = Lambda(n)/sqrt n,  C_f(x) = int f(y) f(y - x) dy.

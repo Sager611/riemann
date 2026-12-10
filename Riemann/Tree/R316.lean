@@ -11,15 +11,15 @@
   (abstract search; 2509.11182 only discusses the sign of the Mertens remainder). Buthe's |theta(x) - x| < sqrt(x) log^2 x/(8 pi)
   up to B = 2.169*10^25 does not by itself give Nicolas at p_k <= B, because the Mertens-product remainder at x depends on
   theta(t) - t for all t > x. With RH to T and Re rho <= 0.87338 above T a smoothed explicit formula might reach x ~ T^{8/3}
-  (heuristic, R294): Orca candidate (enlarge Buthe's B with the half-plane; feeds Nicolas, Axler's t-free family and N10).
+  (heuristic, R294): analysis candidate (enlarge Buthe's B with the half-plane; feeds Nicolas, Axler's t-free family and N10).
 * Open questions: 2510.23889 and 2602.15905 contain only RH-equivalent ones (a least colossally abundant counterexample).
-* Wild: the sigma_{-a} analogue of Robin's criterion (zeros with Re s > a) is still unchecked (two scouts timed out).
+* Wild: the sigma_{-a} analogue of Robin's criterion (zeros with Re s > a) is still unchecked (two review timed out).
 * Exploration: (N1, computation) off-diagonal blocks of the smooth archimedean Weil kernel have numerical rank 4-14 at
   tolerance 1e-12 (n = 300, L = 1.6), so hierarchical-matrix compression could cut the memory of Weil certificates (idea; prime
   terms and rigorous multiprecision errors not addressed). (N1) KYP/IQC certificates need a rational symbol; Weil's symbol
   (digamma term, infinitely many delays) is not rational: no idea. (N6) GORTTW 1910.01227 Thm 1: J^{d,n} is hyperbolic for
   n >= c e^{d/2} with an inexplicit c (checked in the TeX); tracking its constants would give the first explicit large-n
-  threshold (Orca candidate). Six of twelve scouts timed out.
+  threshold. Six of twelve review timed out.
 -/
 
 namespace Fayed.R316

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""explore36 / lecam_dh: Le Cam distance for the 9 real off-line pairs of Davenport-Heilbronn (conductor 5) below 420,
+"""analysis / lecam_dh: Le Cam distance for the 9 real off-line pairs of Davenport-Heilbronn (conductor 5) below 420,
 against on-line alternatives (pair replaced by two on-line zeros one mean spacing apart + moved neighbours);
 and for zeta pairs moved off the line by the same delta at the same heights.  usage: lecam_dh.py M fracs"""
 import sys, os, json, math

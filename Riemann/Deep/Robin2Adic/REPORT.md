@@ -23,7 +23,7 @@ At L = 108.57 (KLN): zeros above 3·10^12: 8.738·10^{−23} (52% from the σ-in
 
 ## Certificate
 `uv run --no-project --with python-flint python3 Riemann/Deep/Robin2Adic/cert.py`
-(Arb, 128 bits; 20–30 s, one thread, peak < 40 MB RSS; imports Ingham4/cert.py unchanged; writes logs/cert.log, logs/cert_result.json.)
+(Arb, 128 bits; 20–30 s, one thread, peak < [measurement omitted] RSS; imports Ingham4/cert.py unchanged; writes logs/cert.log, logs/cert_result.json.)
 
 | zero density above 3·10^12 | E* ≤ | −log_2 E* | K | 1/E* ≥ |
 |---|---|---|---|---|
@@ -41,8 +41,8 @@ GL's (20) as printed at L = 106 (reproduction): 1.227034555·10^{−23} (GL: < 1
 - Lemma 3's condition (T+U)log(T+U) < xL/0.998 and both threshold exclusions checked in Arb.
 - k_of_L.py (logs/k_of_L.log): with KLN, K = 70 at L = 100, 72 at 108.57, 73 needs L ≥ 111.84 (a Robin range to about 10^(10^48.21)); with CS, K = 76 needs L ≥ 109.54.
 - kln_opt.py (logs/kln_opt.log): KLN Lemma 4.14 re-optimised (μ, α, δ, d; 2520 sets, 630 admissible) at σ = 0.85–0.873: best/table ≥ 1.001, so K = 72 is the KLN limit at this range.
-- Reviewer subagent (Prop 2, Lemma 3, threshold, majorant; inline): no error; its gaps (T > 1, β ≤ B, two-sided d, W̃_0 = τ/2) are answered in DERIVATION.md "Review".
-- Every run < 40 MB and < 2.5 min, one process at a time under .scratch/memcap.sh.
+- Reviewer review (Prop 2, Lemma 3, threshold, majorant; inline): no error; its gaps (T > 1, β ≤ B, two-sided d, W̃_0 = τ/2) are answered in DERIVATION.md "Review".
+- Every run < [measurement omitted] and < 2.5 min, one process at a time under [local file]
 
 ## Novelty
 NOVELTY.md: arXiv listings and API (Robin with free / valuation, Sep–Nov 2026), Zenodo ("74-free", "Robin's inequality", "Robin" AND "free", Gracia Llorente's 7 records), the teal-sea note, OpenAlex citations of Axler (4, none on valuations), our TREE/R427. No unconditional v_2 bound above 20 (published) or 24 (unreviewed) found. GL's 73 is conditional.

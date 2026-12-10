@@ -1,4 +1,4 @@
-# explore14: Davenport-Heilbronn adversary in the FRS template Z_f(s) = s(1-s) Λ(2s)Λ(2s-1)/Λ_f(s)
+# analysis: Davenport-Heilbronn adversary in the FRS template Z_f(s) = s(1-s) Λ(2s)Λ(2s-1)/Λ_f(s)
 import mpmath as mp, time
 mp.mp.dps = 40
 pi = mp.pi; t0 = time.time()

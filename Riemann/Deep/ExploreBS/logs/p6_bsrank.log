@@ -35,4 +35,4 @@ c >= 10: ratio min 0.869 max 1.553 geometric mean 1.159; log-log slope of order 
 prediction c=100: W_BJ = 1.11e+05
 prediction c=150: W_BJ = 9.56e+05
 prediction c=200: W_BJ = 5.64e+06
-memcap: peak 0 MB rc=0
+

@@ -7,6 +7,8 @@ CNF: x_i = point i chosen (contacts forced); ¬x_i ∨ ¬x_j when |p_i − p_j|�
 pair variables y_ij ⇒ x_i, x_j for pairs with t² ≤ |p_i − p_j|² ≤ 1; for each fan f the clause ∨ y_ij over pairs lying in one CLOSED
 cone of f.  UNSAT ⇒ every admissible subset S of the pool is split by one of the NF fans with every part of diameter < t (margin > 1 − t).
 kissat + drat-trim.  Usage: sepcert.py BAND.json t_num t_den NF SEED OUTPREFIX"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, hashlib, subprocess, numpy as np
 from fractions import Fraction as Fr
 J = json.load(open(sys.argv[1])); tn, td, NF, seed, OUT = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
@@ -39,7 +41,7 @@ for p, (i, j) in enumerate(far): cl += [[-y(p), x(i)], [-y(p), x(j)]]
 for b in blocks: cl.append([y(int(p)) for p in b] if len(b) else [-x(0)])
 txt = 'p cnf %d %d\n' % (n + len(far), len(cl)) + ''.join(' '.join(map(str, c_)) + ' 0\n' for c_ in cl)
 open(OUT + '.cnf', 'w').write(txt); json.dump({'fans_rational_directions_den_1e9': FANS, 'seed': seed}, open(OUT + '_fans.json', 'w'))
-KIS = 'Borsuk/.scratch/tools/kissat/build/kissat'; DT = 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')); DT = (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 rk = subprocess.run([KIS, '-q', OUT + '.cnf', OUT + '.drat', '--no-binary'], capture_output=True, text=True).returncode
 dt = subprocess.run([DT, OUT + '.cnf', OUT + '.drat'], capture_output=True, text=True).stdout if rk == 20 else ''
 res = {'claim': 'every admissible subset (diameter <= 1, contacts included) of the pool is split by one of the NF rational fans into parts of diameter < t',

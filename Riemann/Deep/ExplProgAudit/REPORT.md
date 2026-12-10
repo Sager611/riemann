@@ -2,7 +2,7 @@ AUDIT PASSED: every step of DERIVATION.md and cert.py checks out, and independen
 
 # ExplProgAudit — referee report on discovery linnik-numeric (Riemann/Deep/ExplProg), 14 Nov 2026
 
-Agent explaudit (Orca). Read-only web (arXiv e-prints only); nobody contacted; no Lean; Riemann/Deep/ExplProg/ and discoveries/ untouched. Line-by-line chain with D:/C: line numbers: FULLPROOF.md. Every process ≤ 95 MB (memcap).
+Agent explaudit. Read-only web (arXiv e-prints only); nobody contacted; no Lean; Riemann/Deep/ExplProg/ and discoveries/ untouched. Line-by-line chain with D:/C: line numbers: FULLPROOF.md. Every process ≤ [measurement omitted] (resource wrapper).
 
 ## Verdict per item (assume H: no zeros of ζ or any L(s,χ) with Re s > B = 0.8733819666132076)
 
@@ -38,6 +38,6 @@ Exponent: 1/(1 − B) = 7.8977691664599; rounding up to 7.8978 is safe because e
 - H itself (HPAudit PASSED; Lean-checked, unrefereed: the page's caveat stands). Proofs of BMOR, Rosser 1941 Thm 19, RS62 Thms 9/12/15, Dusart, Davenport's Σ Re(1/ρ) (refereed; statements checked: BMOR and Dusart in TeX, the others as standard citations). Arb/python-flint correctness (trusted). Independent recomputation covers 133 of the 7307 cells (all extremes and boundaries), not every cell.
 
 ## Files
-FULLPROOF.md (chain, D:/C: line numbers, per-step OK/NOTE); indep.py (modes const lemz linnik nonres pnt ptail lprime small); kcheck.py; falsify.py; certcells.py (cert's own per-cell values); logs/ (indep_*.txt, kcheck_output.txt, falsify_output.txt, sanity_small_output.txt). Commands: cd Riemann/Deep/ExplProgAudit && uv run --no-project --with mpmath python3 indep.py <mode> (each ≤ 4 min, ≤ 100 MB); uv run --no-project --with numpy --with mpmath python3 falsify.py.
+FULLPROOF.md (chain, D:/C: line numbers, per-step OK/NOTE); indep.py (modes const lemz linnik nonres pnt ptail lprime small); kcheck.py; falsify.py; certcells.py (cert's own per-cell values); logs/ (indep_*.txt, kcheck_output.txt, falsify_output.txt, sanity_small_output.txt). Commands: cd Riemann/Deep/ExplProgAudit && uv run --no-project --with mpmath python3 indep.py <mode> (each ≤ 4 min, ≤ [measurement omitted]); uv run --no-project --with numpy --with mpmath python3 falsify.py.
 
 RH relevance: N10, N11

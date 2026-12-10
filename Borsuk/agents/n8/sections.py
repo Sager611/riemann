@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Robust K-colouring test for hyperplane sections Y_B = {[x] in RP^3 : x^T B x = 0} of OpenAI's RP^3 (agent n8, class 1).
+"""Robust K-colouring test for hyperplane sections Y_B = {[x] in RP^3 : x^T B x = 0} of external's RP^3 (agent n8, class 1).
 Y_B lies in the 8-dim affine hyperplane {A : tr(AB) = 0} of trace-one Sym_4.  Diameter sqrt2 iff Y_B contains an orthogonal pair.
 Net p_1..p_N (farthest point, angle metric th(x,y) = arccos|x.y|), Voronoi radii rho_p from a test pool (x INFL),
 edge (p,q) iff th(p,q) + rho_p + rho_q >= pi/2.  A proper K-colouring = closed K-cover of Y_B by Voronoi unions

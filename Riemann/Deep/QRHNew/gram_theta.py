@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Value of a smaller sixth-power loss in the additive Gram bound (low side of the quasi-RH probe).
 
-OpenAI 7/8 Prop. 15.2: sum_m |A_m|^2 << (Q/Y')(1 + P_a^{1/6} + P_a^2/Y'); the P_a^{1/6} term comes from the
+external 7/8 Prop. 15.2: sum_m |A_m|^2 << (Q/Y')(1 + P_a^{1/6} + P_a^2/Y'); the P_a^{1/6} term comes from the
 exceptional frequencies k = a^6 e. Suppose it were P_a^theta (theta in [0,1/6]). Then the direct bound is
 Z^{lx/2 + theta*b/2}, so matching C_b(B) = B - (4+b)/6 gives
     B_low = 11/12 - l/4 - b*(1/12 - theta/2)          (balanced lengths lx=(1-b-l)/2, ly=(1+b-l)/2)
 and the Gram side condition P_a^2/Y' <= P_a^theta needs ly - l >= (2-theta) b.
 High side (unchanged): Liu arXiv 2610.26835 (14.8) relative to C_b(B):
     B_high = 11/12 - l/4 + max_{delta,x} E(delta,x,b,l,kappa),  kappa = 2B-1 (licensing fixed point).
-Output: min over (b,l) of max(B_low, B_high).   Run: python3 gram_theta.py  (numpy; ~30 s, <30 MB)
+Output: min over (b,l) of max(B_low, B_high).   Run: python3 gram_theta.py  (numpy; ~30 s, <[measurement omitted])
 """
 import numpy as np
 

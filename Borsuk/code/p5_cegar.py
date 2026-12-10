@@ -1,5 +1,6 @@
 # P5 barrier search (CEGAR): is there a finite Y ⊂ H(u) whose far graph (pairs at distance >= 1) is not 5-colourable?
 # Y grows by candidate boundary points that have a far neighbour in every colour class of the current colouring.
+import os as _paths_os
 import numpy as np, sys, time, json
 from pysat.solvers import Solver
 from tabu import colour_tabu
@@ -14,7 +15,7 @@ def d2(A, B):
     return (A * A).sum(1)[:, None] + (B * B).sum(1)[None] - 2 * dot(A, B)
 
 PREV = {}
-NOSAT = False; SAVE = 'Borsuk/.scratch/p5_hardY.npy'
+NOSAT = False; SAVE = (_paths_os.environ.get('RIEMANN_PATH_3ED351AB30', 'input-3ed351ab30.npy'))
 def colour(X, k=5):
     N = len(X); UU = []; VV = []
     for i0 in range(0, N, 64):
@@ -52,7 +53,7 @@ def run(u, M, seed, B):
         if time.time() - t0 > TL: print(json.dumps({'u': u, 'result': 'time limit', 'Y': len(Y)}), flush=True); return
         X = C[Y]; col = colour(X)
         if col is None:
-            print(json.dumps({'u': u, 'it': it, 'Y': len(Y), 'result': 'NOT 5-colourable'}), flush=True); np.save('Borsuk/.scratch/p5_barrier_%s.npy' % '_'.join(map(str, u)), X); return
+            print(json.dumps({'u': u, 'it': it, 'Y': len(Y), 'result': 'NOT 5-colourable'}), flush=True); np.save((_paths_os.environ.get('RIEMANN_PATH_84EBC8103C', 'input-84ebc8103c-%s')) % '_'.join(map(str, u)), X); return
         worst = np.full(M, np.inf)
         for j in range(5):
             Yj = X[col == j]
@@ -68,7 +69,7 @@ def run(u, M, seed, B):
             Zbuf = np.zeros((M + len(X), 4)); Zbuf[:len(X)] = X; nz = len(X)
             zc = np.full(M + len(X), -1); zc[:nz] = col; fail = []
             Zn = np.zeros(M + len(X)); Zn[:nz] = (X * X).sum(1)
-            order = rng.permutation(M); Dfix = np.empty((20, M + len(X))); ZT = Zbuf.T  # fixed shapes: macOS malloc keeps growing-size blocks
+            order = rng.permutation(M); Dfix = np.empty((20, M + len(X))); ZT = Zbuf.T  # fixed shapes:  malloc keeps growing-size blocks
             for b0 in range(0, M, 20):
                 idx = order[b0:b0 + 20]; Cb = C[idx]
                 Dfix[:len(idx)] = Zn[None, :]

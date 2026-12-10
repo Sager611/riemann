@@ -1,4 +1,4 @@
-# Riemann-Siegel Z'(t) at zeros (vectorized) + validation against mpmath. explore55.
+# Riemann-Siegel Z'(t) at zeros (vectorized) + validation against mpmath. analysis.
 import numpy as np, sys
 TWOPI = 2*np.pi
 def theta(t):

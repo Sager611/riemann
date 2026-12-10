@@ -1,7 +1,7 @@
 DISCOVERY: A > 1 (was (3+√69)/10 ≈ 1.1307; 1 is what GRH gives by the same method): for every A > 1, all but O(X^{1−c}) fundamental discriminants D with |D| ≤ X, negative or positive, have prime ideals in every (narrow) ideal class in every interval (x, x + x|D|^{−κ}] with x ≥ |D|^A, also in prescribed sectors for D < 0; so every primitive binary quadratic form of discriminant D, definite or indefinite, represents a prime ≤ 2|D|^A.
 
 # RCApps5 report (2026-10-21)
-Proofs: [NOTE.md](NOTE.md). Checks: [checks/](checks/). Brief: `.scratch/orca/rcapps5-brief.md`. Paper proofs, not refereed, no Lean. Unconditional (no 2026 half-plane, no Kerr).
+Proofs: [NOTE.md](NOTE.md). Checks: [checks/](checks/). Brief: `[local file]`. Paper proofs, not refereed, no Lean. Unconditional (no 2026 half-plane, no Kerr).
 
 ## What fixed 1.1307 (task 1)
 - Markov over D needs Σ_D N_D(σ) < X^{1+A(1−σ)}. RCApps3's bound X^{(13−8σ)/(7−2σ)} needs A > 6/(7−2σ); RCApps's X^{10(1−σ)/(3−2σ)} needs A > 10/(3−2σ) − 1/(1−σ). They cross at σ = 5 − √69/2 = 0.8467.
@@ -37,5 +37,5 @@ Proofs: [NOTE.md](NOTE.md). Checks: [checks/](checks/). Brief: `.scratch/orca/rc
 
 ## Review (2026-10-22)
 - Reviewer: correct as proved. Theorem 1 holds for the detector sequences only; for arbitrary coefficients it is false (b = 1 on primes: the trivial characters give ≫ Xπ(N)²).
-- 8 independent scout checks passed (Lemma P tests, Poisson check, §4/§5 arithmetic, D > 0, sectors).
+- 8 independent review checks passed (Lemma P tests, Poisson check, §4/§5 arithmetic, D > 0, sectors).
 - Wording fix for NOTE.md l. 74–76: read "a principal ideal of norm M prime to f_e is (γ)"; principal ideals form the identity-class part, r_{Δ_e}(M) = (w_e/2)·[1](T_M).

@@ -1,1 +1,0 @@
-pkill -f aws/treesB.sh; pkill -f aws/treesF.sh; pkill -f aggB_; pkill -f slice_run.py

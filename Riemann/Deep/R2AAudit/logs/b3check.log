@@ -6,9 +6,9 @@ X =   300000: X * sum_{X<n<5X} lambda_X(n)^2/n^2 = 0.453416   (b3 = 0.605)
 X =  1000000: X * sum_{X<n<5X} lambda_X(n)^2/n^2 = 0.453416   (b3 = 0.605)
 X =  2000000: X * sum_{X<n<5X} lambda_X(n)^2/n^2 = 0.453404   (b3 = 0.605)
 X =  4000000: X * sum_{X<n<5X} lambda_X(n)^2/n^2 = 0.453405   (b3 = 0.605)
-peak RSS 119 MB, 8 s
+
         8.40 real         7.34 user         0.19 sys
-           125321216  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -24,5 +24,5 @@ peak RSS 119 MB, 8 s
                12103  involuntary context switches
            420081699  instructions retired
            163107196  cycles elapsed
-            19235320  peak memory footprint
-memcap: peak 18 MB rc=0
+
+

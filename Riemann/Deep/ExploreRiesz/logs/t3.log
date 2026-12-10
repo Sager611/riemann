@@ -33,4 +33,4 @@ Avdonin block means (real parts, all zeros): N | DH max, sd | DH on-line only (c
  16 DH 0.030 0.0127 | DH-on 8.494 5.2909 | zeta 0.032 0.0165
  32 DH 0.015 0.0061 | DH-on 8.365 5.0156 | zeta 0.017 0.0110
  64 DH 0.007 0.0043 | DH-on 7.616 4.1882 | zeta 0.006 0.0046
-memcap: peak 0 MB rc=0
+

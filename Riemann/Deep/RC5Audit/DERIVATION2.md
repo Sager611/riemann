@@ -1,4 +1,4 @@
-# RC5Audit follow-up derivations (2026-11-12, orchestrator 31)
+# RC5Audit follow-up derivations (2026-11-12, review 31)
 
 Scope: (a) [R2] = [RCApps2 NOTE](../RCApps2/NOTE.md) Propositions 1–2 and their use in RCApps5; (b) the Humphries–Thorner input (I3) of [R] = [RCApps NOTE](../RCApps/NOTE.md); (c) [R4] = [RCApps4 NOTE](../RCApps4/NOTE.md) as RCApps5 §6 and `discoveries/least-primes-forms.md` use it. [C] = Combos NOTE, [D2] = Density2 NOTE, [R3] = RCApps3 NOTE, [R5] = RCApps5 NOTE. Line numbers are those of each NOTE.
 
@@ -71,4 +71,4 @@ Family 𝔇⁺(X) (fundamental D ∈ (X/2, X]), classes from bnrisprincipal of o
 
 - Theorem 1⁺'s normalisation: the pole-killed R_X stays at 0.009–0.021 for N from 2.9√X to X/2 (at N = X/8: 0.016, 0.017, 0.016, 0.016 for X = 1000 … 8000; at N = X/2 it falls, 0.020 → 0.009). The pole-present R_X grows almost linearly in N (0.15 → 1.33, ×9 for N ×16, at X = 8000) and with X at fixed N/X = ½ (0.57, 0.80, 0.99, 1.33, slope ≈ 0.41).
 - Family-size normalisation: the pole-killed sum is 1.1–2.1 times Σh⁺·Σ|b|² for N ≥ 2.9√X, the family size of the narrow class characters, far below Theorem 1⁺'s X^{3/2} (Σ_D h⁺ = 0.45–0.66X here). Its slow rise at N = X/8 (1.13 → 2.10) is the trivial character, about half of the sum. With a mollifier of length V = √X/2 that term can reach X·V·Σ|b|² ≍ X^{3/2}Σ|b|², which Theorem 1⁺ allows. At N ≤ 2√X it is 3–8 (χ = 1 carries 75–90 %, as for D < 0).
-- Memory 24 MB, 241 s for X = 8000; gp under a perl fork-and-kill timer.
+- Memory , 241 s for X = 8000; gp under a perl fork-and-kill timer.

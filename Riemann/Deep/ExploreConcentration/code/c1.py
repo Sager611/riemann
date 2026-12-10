@@ -1,4 +1,5 @@
-# explore44 c1/c2: smallest case (one prime) exact MGF vs Herbst; Lipschitz constants L(sigma); Bohr-lift Monte Carlo for zeta and DH.
+# analysis c1/c2: smallest case (one prime) exact MGF vs Herbst; Lipschitz constants L(sigma); Bohr-lift Monte Carlo for zeta and DH.
+import os as _paths_os
 import numpy as np, mpmath as mp, json, time, sys
 t0 = time.time()
 def primes_upto(n):
@@ -41,5 +42,5 @@ for sig in [0.55, 0.6, 0.7, 0.75, 0.8, 0.9, 1.0]:
     Ls[sig] = dict(Lre2=Lre2 + tail, Lim2=Lim2 + tail, var=var)
     print(' sigma %.2f  L_re^2 %.5f  L_arg^2 %.5f  Var log|zeta_lift| %.5f  ratio L^2/var %.3f  tail(p>1e7) %.5f' % (sig, Lre2 + tail, Lim2 + tail, var, (Lre2 + tail)/var, tail))
 out['L'] = {str(k): v for k, v in Ls.items()}
-json.dump(out, open('/Users/adriansager/playground/riemann/.scratch/explore44/c1.json', 'w'), default=float)
+json.dump(out, open((_paths_os.environ.get('RIEMANN_PATH_D8323BE3AE', 'input-d8323be3ae.json')), 'w'), default=float)
 print('done', round(time.time() - t0, 1))

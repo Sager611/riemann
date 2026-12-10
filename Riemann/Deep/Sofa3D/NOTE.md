@@ -71,7 +71,7 @@ float(Fraction) and sqrt (CPython, IEEE).
 
 **Verification.** python3 verify.py w5_night2_path.json certificate_w5_night2.npz -> 195,220 / 195,220 prisms
 pass every check, 7 components, largest >= 1.8755015382 (all prisms 1.8755016314), CERTIFIED V*(K_4) >= 1.8755015;
-90 s, 168 MB, one background-throttled core. Negative controls: 1,500 prisms pushed out by 0.01 in x -> 1,497
+90 s, , one background-throttled core. Negative controls: 1,500 prisms pushed out by 0.01 in x -> 1,497
 rejected; a duplicated prism -> rejected (not disjoint); margin ETA = 1e-15 -> rejected by the error-bound check.
 Monte Carlo of the true continuous motion (2,500 random points, half on prism faces, 17 time samples per step,
 7,351 steps): 0 points leave K.
@@ -85,11 +85,11 @@ Monte Carlo of the true continuous motion (2,500 random points, half on prism fa
 - Remaining gap for this path: about 0.006 (true volume ~1.881). Headroom: polish a path against an unbiased
   objective (random line offsets) and certify it the same way.
 
-**Files.** w5_night2_path.json (path), certificate_w5_night2.npz (6.7 MB, sha256 da63fdad...1212b: planes = 6
+**Files.** w5_night2_path.json (path), certificate_w5_night2.npz (, sha256 da63fdad...1212b: planes = 6
 coefficients per prism; cells = level, j, k; meta = base grid, levels, offset, tolerances; T, Q = pose table),
 verify.py + verify_core.c (verifier), build/ (construction: carve2.c, sofa2.py, adapt2.py, adapt4.py,
 run_adapt4.py, mkcert.py, mctest.py).
 
-**Rebuild** (about 9 min, < 250 MB): cd build && cc -O3 -o carve2 carve2.c -lm && mkdir -p tmp &&
-python3 run_adapt4.py --path ../w5_night2_path.json --nc0 100 --L 5 --tau_rel 0.01 --chunks 3 --minvol 1e-8
---save tmp/out.npz && python3 mkcert.py tmp/out.npz ../w5_night2_path.json ../certificate_new.npz
+**Rebuild** (about 9 min, < [measurement omitted]): cd build && cc -O3 -o carve2 carve2.c -lm && mkdir -p tmp &&
+python3 run_adapt4.py --path [local file] --nc0 100 --L 5 --tau_rel 0.01 --chunks 3 --minvol 1e-8
+--save tmp/out.npz && python3 mkcert.py tmp/out.npz [local file] ../certificate_new.npz

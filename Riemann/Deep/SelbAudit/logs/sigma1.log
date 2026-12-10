@@ -17,4 +17,4 @@ theta=0.05: bound Sigma1*log(xi) <= 1.3173 (P1eff), 15.205 (P1)
   q=13 xi=300   Sigma1*log(xi) = 0.89782   ratio to P1eff-bound 0.629, to P1-bound 0.0545   (15s)
   q=13 xi=1000  Sigma1*log(xi) = 0.91223   ratio to P1eff-bound 0.639, to P1-bound 0.0554   (16s)
   q=13 xi=2000  Sigma1*log(xi) = 0.91787   ratio to P1eff-bound 0.643, to P1-bound 0.0557   (19s)
-memcap: peak 156 MB rc=0
+

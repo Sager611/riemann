@@ -1,4 +1,4 @@
-"""gen_mods.py (agent t4dep): build inputs for the Lean proof of T4Rule (365/1000) on the AWS box (or locally).
+"""gen_mods.py (agent t4dep): build inputs for the Lean proof of T4Rule (365/1000) on the remote box (or locally).
 For each cone c00..c29: convert the t4pd certificate (Lean-semantics build, T4PD_CERT) with lean_cert.py into
 OUT/data/T4P_cXX.txt and write the module OUT/T4PC_XX.lean (include_str + native_decide of coneOK for the cone's chain).
 Also copies T4PRed.lean, T4PChk.lean, T4PAsm.lean, T4PFinal.lean to OUT and writes OUT/DATA_SHA256.txt.

@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/sdp_wit.py Borsuk/agents/open3b/aws/sdpcegar_s202.json Borsuk/agents/open3b/aws/sdpcegar_s206.json

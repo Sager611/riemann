@@ -1,4 +1,4 @@
-# explore61 s10: measured kappa(theta) = L (pi_N^2 - om^2) (s3_rate.npz) vs zero-formula prediction (logs/s5_zero_3000_40k.log).
+# analysis s10: measured kappa(theta) = L (pi_N^2 - om^2) (s3_rate.npz) vs zero-formula prediction (logs/s5_zero_3000_40k.log).
 import re, math, numpy as np
 z = np.load('logs/s3_rate.npz'); om2 = z['om2']
 TH = ['2/3','3/4','3/5','4/5','5/6','4/7','5/7','5/8','2/5','3/7','3/8','2/7','2/9','3/10']

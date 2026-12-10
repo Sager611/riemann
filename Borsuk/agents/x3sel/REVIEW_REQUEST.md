@@ -59,9 +59,9 @@ The proof attempt through arbitrary reserve-compatible first pairs stops at §2:
 All obstructions are finite, hence already compact, and concern subrules only. If the uniform selector holds at this T, the reviewed loan reduction and C1 give finite five-colourings with the exterior frozen. Fix exterior ties globally, adjoin the contacts to each finite subset, and use colouring compactness (diameters \(\le T<1\)); the low-radius result covers below the row. Neither this bridge nor the local reductions settle Open3.
 
 ```sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1
+export
 export PYTHONPATH=Borsuk/agents/x3list
 for f in packed third; do
-  bash .scratch/memcap.sh 290 100 uv run --no-project --with numpy python -B -O "Borsuk/agents/x3sel/$f.py" || exit
+  python -B -O "Borsuk/agents/x3sel/$f.py" || exit
 done
 ```

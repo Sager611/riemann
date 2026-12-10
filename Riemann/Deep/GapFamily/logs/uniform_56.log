@@ -14,4 +14,4 @@ J=6 Lam=1.745156 SDP -0.0002683 rounds 9 minvalid 0 -> OK
 J=6 Lam=1.746172 SDP 0.0007682 rounds 5 minvalid 0 -> no
 J=6 Lam=1.745664 SDP 0.00025 rounds 4 minvalid 0 -> no
 J=6: crossing in [1.745156, 1.745664]
-memcap: peak 176 MB rc=0
+

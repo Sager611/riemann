@@ -1,4 +1,4 @@
-# Novelty scout (2026-12-04)
+# Novelty review (2026-12-04)
 
 **C4 — NOT FOUND.** No prior theorem found proving the stated 15-point bound under \(\alpha(G)\le3\) and no \(K_5\). Closest direct source says: “For \(k=4\) no counterexample is known, and we show that \(f_4(E^d)=3d+3\) would follow from the inequality \(\sum_{i\ne j}(1-|x_i-x_j|^2)^2\le2n\) for 4-diametral configurations of diameter 1, which we conjecture.” [Yi, *Bounds for k-diametral point configurations in Euclidean space*](https://doi.org/10.5281/zenodo.23645265)
 

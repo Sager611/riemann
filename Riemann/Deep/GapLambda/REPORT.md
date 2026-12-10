@@ -42,7 +42,7 @@ for all zeros, but there the record is 3.638 (Durkan-Pearce-Crump 2026).
      h1 = 0.9975 (float said 1.0024). Every reported value is from the certificate.
 
 ## Certificate
-`cd Riemann/Deep/GapLambda && uv run --no-project --with python-flint python3 cert_bm.py` (≈ 2.5 min, ≈ 32 MB;
+`cd Riemann/Deep/GapLambda && uv run --no-project --with python-flint python3 cert_bm.py` (≈ 2.5 min, ≈ ;
 output `logs/cert_bm.txt`):
 - (a) BM's published numerics (ϑ = 1/4, κ = 3.18, v = 1.26, P = 1 − 5.8x + 6.4x²): h1 = 1.0021778 > 1.0002 (l.337).
 - (b) The same P at ϑ = 2499/10000: h1 = 1.00201577199 > 1, a rigorous Λ > 3.18 with ϑ strictly inside BBLR's
@@ -73,7 +73,7 @@ output `logs/cert_bm.txt`):
   (DERIVATION_BM.md), not those mean-value theorems.
 - The certificate proves the main-term inequality h1 > 1 rigorously; the passage to Λ > κ is BM's argument
   (o(1) terms as T → ∞).
-- Not yet reviewed by a referee-style reviewer; the orchestrator should run one (DERIVATION_BM.md §3 is the core).
+- Not yet reviewed by a referee-style reviewer; the review should run one (DERIVATION_BM.md §3 is the core).
 - The ceiling of the method is near 3.266-3.27 (degree steps 0.0017, 0.0013, then about 0.001 per degree).
   Larger r showed no gain (r = 2, degree 8: h1(3.25) = 0.9986).
 - Repo flag (kept): Riemann/Tree/R421.lean l.13 mislabels 3.18 as RH-conditional.

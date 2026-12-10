@@ -3,10 +3,11 @@
 #   + white nugget s0^2.  c, C3 flat (GLS). Hyperparameters by REML. Data linearly interpolated onto a uniform u grid (step d).
 # Shapes: A: s_ab = 1/(gamma_a gamma_b);  B: s_ab = (gamma_2-gamma_1)/(gamma_a gamma_b |gamma_b-gamma_a|) (close pairs enhanced). s_k = 1/(gamma_k^2|zeta'(rho_k)|).
 # Outputs: c_hat +- posterior sd; REML; out-of-sample z-scores; posterior sd of c for longer (hypothetical) windows (data-free).
+import os as _paths_os
 import sys, math, numpy as np
 from scipy.linalg import cho_factor, cho_solve, toeplitz
 from scipy.optimize import minimize
-O = '/Users/adriansager/playground/riemann/.scratch/nb2fals/'
+O = (_paths_os.environ.get('RIEMANN_PATH_BCD22A87FC', 'input-bcd22a87fc') + '/')
 import os; NMX = int(os.environ.get('NB2F_NMAX', '4000')); P = np.load(O + f'perN{NMX}.npz')['perN']; Z = np.load(O + 'zeros100.npz'); gam = Z['gam']; zp = np.abs(Z['zp'])
 Nall, uall = P[:, 0], P[:, 1]; Y = {'C2': P[:, 2], 'Q': P[:, 2] - P[:, 4]}
 def lines(K, shape):

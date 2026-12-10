@@ -1,1 +1,0 @@
-cd Borsuk/agents/low5 && bash run_jobs.sh jobs_bestfan.txt aws/bestfan_ub.jsonl 4 bestfan_set.py

@@ -1,4 +1,4 @@
-== start 19:36:22 cwd=/Users/adriansager/playground/riemann/Riemann/Deep/HP141/DensityB2 cmd: uv run --no-project python3 verify.py
+== start 19:36:22 cwd=Riemann/Deep/HP141/DensityB2 cmd: uv run --no-project python3 verify.py
 PASS sigma* = (5-4B)/(7-6B) solves tauB = 3 sigma - 1
    sigma* = 0.8560686918741528
 PASS A1 m=2: 3/tau0_m equals the table formula (two points)
@@ -95,9 +95,9 @@ sigma     record     DensityB-channel 3/(tauB+1-s)   tauB     3s-1    5s-3
 
 runtime 0.006 s
 ALL PASS
-memcap: peak 0 MB rc=0
+
         7.53 real         0.54 user         4.45 sys
-            28868608  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -113,5 +113,5 @@ memcap: peak 0 MB rc=0
                 7068  involuntary context switches
             60426752  instructions retired
             38850816  cycles elapsed
-             2244944  peak memory footprint
+
 == end 19:36:29 rc=0

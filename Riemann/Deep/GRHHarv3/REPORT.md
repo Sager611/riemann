@@ -1,8 +1,8 @@
 RESULTS: 3 confirmed of 8 A-items (21 ids triaged; 3 A-items fail, 2 not pursued)
 
-# GRHHarv3 — GRH-conditional arXiv papers of 1 Jul – 15 Sep 2026 (grhharv3, Orca, 20 Nov 2026, from 00:47 UTC)
+# GRHHarv3 — GRH-conditional arXiv papers of 1 Jul – 15 Sep 2026 (grhharv3, analysis, 20 Nov 2026, from 00:47 UTC)
 
-Harvest: `.scratch/axq.py` with the brief's query (abs: GRH / generalized / generalised / extended Riemann hypothesis, submittedDate
+Harvest: `[local file]` with the brief's query (abs: GRH / generalized / generalised / extended Riemann hypothesis, submittedDate
 [202607010000 TO 202609150000]) returned 25 ids (< 100, no split). Skipped as already in our files: 2609.14471 (R126), 2607.14515 (R330),
 2609.27808 and 2608.16034 (N8Fam REPORT). Ids listed only in Harvest2/HARVEST.md (as "conditional", no substitution analysis) were triaged.
 Classes: A = GRH only through a power-saving prime/Chebotarev count, least prime, character-sum or short-Euler-product bound; B = needs the
@@ -43,7 +43,7 @@ critical line; C = applies a half-plane itself; 0 = no GRH-conditional result of
   Re s > θ, every Dirichlet χ). For log z ≥ 2/(1 − θ) = 15.79, σ₁ = θ + 1/log z and the error is O(log|D| (log z)² e z^{θ−1}) =
   O((log Y)^{1−8(1−θ)} (log log Y)²), 1 − 8(1 − θ) = −0.0132331511…, uniformly in |D| ≤ Y: the lemma holds with the same z (8 > 1/(1 − θ) =
   7.8955174…; z = (log Y)^9 also works, exponent −0.1398872950…). The rest of (ii) is unconditional.
-- Reviewer (subagent 7825853c): CORRECT, ROUTINE (checked σ₀ ≥ 1/2, |t| ≤ 2q, rectangle, absolute constant, H ≥ z^4 and the exceptional
+- Reviewer (review 7825853c): CORRECT, ROUTINE (checked σ₀ ≥ 1/2, |t| ≤ 2q, rectangle, absolute constant, H ≥ z^4 and the exceptional
   k-range O_p((log 2z)²) = o(log q)).
 
 ## A2 — 2607.21259 (fractional parts of x^m/p): CONFIRMED (relative to Hexagon 2610.00256v3)
@@ -55,7 +55,7 @@ critical line; C = applies a half-plane itself; 0 = no GRH-conditional result of
 - Replacement: Hexagon 2610.00256v3 Thm every (Bhattacharjee–Bhattacharya; Harvest1 row 7): from the Dirichlet half-plane,
   M(χ) ≤ C_θ √q log log q for every primitive χ; mod a prime every χ ≠ χ₀ is primitive and Σ_{y∈J} χ(y) = −Σ_{n≤(p−1)/2} χ(n).
   So |f_m(p) − p/4| ≤ 1/4 + ((d − 1)/2) C_θ √p log log p, d = gcd(m, p − 1), unconditionally; sharp in order for m = 2.
-- Reviewer (subagent 81d4c73d): CORRECT, ROUTINE (character expansion, interval reduction, primitivity; no other GRH use).
+- Reviewer (review 81d4c73d): CORRECT, ROUTINE (character expansion, interval reduction, primitivity; no other GRH use).
 
 ## A items that fail or were not pursued
 
@@ -111,10 +111,10 @@ critical line; C = applies a half-plane itself; 0 = no GRH-conditional result of
   2 log log X, l.1703): relative error O((log X)^{b} log f/f^{1/32}), b = 8g² log 2 + 1, so its hypothesis f(X) ≫ (log X)^{16g² log 2 + 3}
   becomes f(X) ≥ (log X)^{256g² log 2 + 48} (relative error O((log X)^{−1/2} log log X)); the fan threshold T = (log X)^A allows any A > 1
   (Remark parametrize_fan, l.925–945). Conclusion: Thms intro, intro_superelliptic, intro_hyperelliptic hold given the Lean-checked 31/32.
-- Reviewer (subagent e1be53c5): GAP in (2) — log Nm 𝔡 must be (log X)^{O(1)} uniformly; otherwise CORRECT, ROUTINE (ratio bound from (b),
+- Reviewer (review e1be53c5): GAP in (2) — log Nm 𝔡 must be (log X)^{O(1)} uniformly; otherwise CORRECT, ROUTINE (ratio bound from (b),
   (1) with ε < 1/32, (3) with A = 32b + 16). Repair: Prop Yu+GRH is used only inside Prop crucial1 (rg: l.1716), whose hypothesis is
   Nm 𝔡 ≤ X (l.1703), so log Nm 𝔡 ≤ log X; the paper's own discriminant bound |Disc F| ≤ (Nm 𝔡)^{[K:Q]B₃2^{4g²ω(𝔡)}} (l.1685–1688) then gives
-  log Δ_F ≪ (log X)^{8g² log 2 + 1}. Gap closed (orchestrator re-check of this step advised).
+  log Δ_F ≪ (log X)^{8g² log 2 + 1}. Gap closed.
 - Ready line: Selmer ranks in prime cyclic extensions without ERH (N11; GRHHarv3, 20 Nov 2026; routine; reviewer CORRECT, ROUTINE after
   one repaired step): the KMR-type Selmer/rank distributions of 2607.01126 (Thms intro l.64, intro_superelliptic l.158 — average #C_d(K) ≤
   B(p, K) over cyclic p-twists of y^p = cubic —, intro_hyperelliptic l.167) hold given the Lean-checked 31/32 (Cureton–Thorner). Method:

@@ -1,4 +1,4 @@
-# Class 1 — hyperplane sections of OpenAI's ℝP³ (agent n8, 2026-12-01/02)
+# Class 1 — hyperplane sections of the cited source's ℝP³ (agent a research track, 2026-12-01/02)
 
 ## Setting
 X₄ = {xxᵀ : |x| = 1} ⊂ E = {A ∈ Sym₄ : tr A = 1} ≅ ℝ⁹, |xxᵀ − yyᵀ|² = 2 − 2(x·y)². An affine hyperplane of E is {A : tr(AB) = 0} with B symmetric, B ∉ ℝI (the offset is absorbed by B ↦ B − cI). Its section is
@@ -14,7 +14,7 @@ Every subset of X₄ lying in an affine hyperplane lies in some Y_B, so the Y_B 
 With orthogonal pairs, diam Y_B = √2 and the diametral pairs are exactly the orthogonal pairs; each point's partners form the conic Y_B ∩ P(x^⊥): a **codimension-1 diametral relation**.
 
 ## Results
-**C1.0 (topology, proved modulo a semialgebraic dimension count).** ind M(Y_B) ≤ 7 for every B, so no box-complex/OpenAI-type index argument gives more than 8 parts for any section (Lemma T gives ≤ 9 for all of ℝ⁸).
+**C1.0 (topology, proved modulo a semialgebraic dimension count).** ind M(Y_B) ≤ 7 for every B, so no box-complex/external-type index argument gives more than 8 parts for any section (Lemma T gives ≤ 9 for all of ℝ⁸).
 Proof sketch (Lemma D, `lemma_T.md`): it suffices that the directions of V = ⋃ (conv S − conv T) over complete bipartite diametral pairs (S, T) miss an antipodal pair of S⁷; then M′(Y) → S⁷ ∖ {±n} ≃ S⁶ and ind M ≤ ind M′ + 1 ≤ 7. If |S| = 1, S = {x}: conv T ⊆ conv of the Veronese image of the conic Y ∩ P(x^⊥), which lies in a 4-dim affine space (a conic of ℝP² goes into a hyperplane section of the Veronese ℝ⁵); a degenerate conic (two lines through a common point) also spans ≤ 4 dims; the exceptional x with P(x^⊥) ⊆ Y (two perpendicular planes: x = n₁) are finitely many. So these pieces have dimension ≤ 2 + 4 = 6. If |S|, |T| ≥ 2: S ⊆ Y ∩ P(span(T)^⊥) is ≤ 2 points or an isotropic line (ruling) and likewise T; the configurations (≤ 2 points, ≤ 2 points) form a ≤ 4-dim family (+ 2 weights), (ruling, ≤ 2 points) ≤ 1 + 2 + 1, (ruling, ruling) ≤ 1 + 2 + 2. Hence dim V ≤ 6 < 7.
 
 **C1.1 (3,1) spheres (proved; review R3′ no gaps): b ≤ 8.** B = diag(b₁, b₂, b₃, −b₄), D = diag(b₁, b₂, b₃), all bᵢ > 0. On Y, x₄ ≠ 0; write x = (p, x₄), pᵀDp = b₄x₄², and put w = p/x₄ ∈ ℝ³, so wᵀDw = b₄: w runs over a centrally symmetric ellipsoid E (a homeomorphism Y → E), x ∝ (w, 1) and
@@ -42,4 +42,4 @@ No section needed more than 8 at any resolution tried.
 **C1.5 Cross-lane (n = 7): hyperplane sections of ℂP² ⊂ ℝ⁸ (sets in ℝ⁷; numerical + sketch).** Y_B = {z : z*Bz = 0}, B Hermitian. Robust colourings (`cp2_sections.py`, N = 800, out/cp2sec.jsonl): signature (2,1) ellipsoidal S³'s 3 parts, the round S³ 5 (true value 5: antipodal S³), (1,1,0) sections {|z₁|² = c|z₂|²} 4–7 (7 near c = 1, coarse net). Partner sets are circles in ℂP¹(x^⊥) (codimension 2), conv of their image is 2-dimensional, so by Lemma D the index is ≤ 6 and topology gives at most 7 parts. No n = 7 candidate here.
 
 ## Verdict for the brief (class 1)
-No hyperplane section of OpenAI's ℝP³ is a counterexample in ℝ⁸: proved for the (3,1), two-plane, line, plane and isotropic-torus types (incl. the Clifford torus, b = 7), numerical (≤ 7–8) for general tori and cones; and by C1.0 no section can be proved to need more than 8 parts by any index argument.
+No hyperplane section of the cited source's ℝP³ is a counterexample in ℝ⁸: proved for the (3,1), two-plane, line, plane and isotropic-torus types (incl. the Clifford torus, b = 7), numerical (≤ 7–8) for general tori and cones; and by C1.0 no section can be proved to need more than 8 parts by any index argument.

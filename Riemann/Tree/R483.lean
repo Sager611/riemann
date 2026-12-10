@@ -9,16 +9,16 @@
 * [falsify] Proposition quartet-preserver (TeX l.1800–1860): q_ρ(D)x^d = x^{d−4}(x⁴ − 2(d)₂Re(ρ^{−2})x² + (d)₄|ρ|^{−4}) is real-rooted iff
   sin²(2 arg ρ) ≤ (4d − 6)/(d(d − 1)) (the discriminant, re-derived); preservation on all real polynomials of degree ≤ d is Borcea–Brändén's
   finite-degree symbol test (q(D)(z + w)^d = (q(D)x^d)(z + w)); numerically the critical angle matches for d = 4–30 and 1,800 random
-  real-rooted inputs (double roots, clusters) at 0.999 of it stay real-rooted: HOLDS (orchestrator; the scout returned nothing).
+  real-rooted inputs (double roots, clusters) at 0.999 of it stay real-rooted: HOLDS.
 * [check] transfer (Proposition ba-wall-transfer, l.1925–2000): Q_{n,t} controls the unshifted J^{d,0} only (d = 2n); θ_j = arg z_j² = 2 arg z_j;
-  the walls give B_j/A_j < 1/55000 and the reserved real factors keep strictness: HOLDS, shift 0 only (scout transfer).
+  the walls give B_j/A_j < 1/55000 and the reserved real factors keep strictness: HOLDS, shift 0 only.
 * [check] the finite-degree proof (l.2373–2445): (1 + 1/15000000)^{10^9} > 2^{60} > 32U (log gap 25.08), the moment bound
-  (log ratio −0.108), 2(3199·10^22)ϑ² = 719775095970003199/180000000000000000 < 4 − 2/99999, 4/ϑ² = 6.3999991·10^25: HOLDS (scout finite).
+  (log ratio −0.108), 2(3199·10^22)ϑ² = 719775095970003199/180000000000000000 < 4 − 2/99999, 4/ϑ² = 6.3999991·10^25: HOLDS.
 * [check] our R463 route (Kim–Lee Thm 3 / Chasse sector: dδ² ≤ 1, δ = 2a√(R + a²)/R) loses the asymptotic factor 4 against the quartet
-  criterion; the quartet transfer does not directly cover every shift (scout ours463: IMPROVABLE at shift 0 only).
+  criterion; the quartet transfer does not directly cover every shift.
 * Consequence (routine, COROLLARIES): with the Lean θ₁₄₁ strip, every zero above U has θ_j < 2a/U, a = θ₁₄₁ − 1/2, so J^{d,0}(Ξ) is
   hyperbolic for d ≤ (U/a)² − 1 ≈ 6.4568·10^25; Spark's 6.398·10^25 holds for every t ≥ 0; all shifts stay at 1.6144·10^25.
-  Prior art of the quartet criterion not settled (scout prior6 timed out).
+  Prior art of the quartet criterion not settled.
 * Exploration: optimal transport (no canonical zero measure without explicit-formula density input; R459 had Kantorovich–Rubinstein),
   minimal Riesz energy (zero triples are not s = 1 energy minimisers: 3.62466 > 3.46410), Meyer sets (finite gaps cannot prove uniform
   discreteness of Z − Z; R2.6 had Fourier quasicrystals): no transfer.

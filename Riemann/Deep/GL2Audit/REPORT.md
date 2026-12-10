@@ -2,7 +2,7 @@ AUDIT PASSED — every reduction from Bernard's theorem to the certified functio
 
 # REPORT — gl2audit: referee of discoveries/gl2-levinson-ceiling.md (one-piece Levinson–Conrey ceiling for GL(2))
 
-Agent gl2audit, 12 Nov 2026, 17:40–18:16 UTC (all runs single-threaded under memcap 290 MB; peaks ≤ 62 MB). Full proofs: FULLPROOF.md (§0 input, §1 reductions, §2 Lemma D, §3 cells, §4 tails,
+Agent gl2audit, 12 Nov 2026, 17:40–18:16 UTC (all runs single-threaded under resource wrapper ; peaks ≤ [measurement omitted]). Full proofs: FULLPROOF.md (§0 input, §1 reductions, §2 Lemma D, §3 cells, §4 tails,
 §5 code audit, §6 falsification). No step failed. Two clarifications of the claim's scope, one error found in the input papers
 (it does not change their numbers), and two minor code remarks (below).
 
@@ -19,7 +19,7 @@ Agent gl2audit, 12 Nov 2026, 17:40–18:16 UTC (all runs single-threaded under m
 | cell bound: λ-subcells, F₀, G₁, K₁″, concave-vs-convex endpoint test | derivatives recomputed; reviewer CORRECT | §3 |
 | tails R ≤ 0.5367, λ ≥ 3 (R ≤ 0.6045 + strip), R ≥ 28 with C = 1, λ = 0 | proved, numbers recomputed by hand | §4 |
 | replay.py, covcheck.py vs DERIVATION | read line by line, no error | §5 |
-| reruns on /tmp copies (memcap 290 MB) | 25/256: REPLAY OK 1257+19 cells, 250 s, peak 59 MB; 1/8: REPLAY OK 1014+3, 214 s, 58 MB; ζ 4/7: REPLAY OK 429+97, 79 s, 56 MB; covcheck COVER OK ×3 | §6.6 |
+| reruns on [local path] copies (resource wrapper ) | 25/256: REPLAY OK 1257+19 cells, 250 s, peak [measurement omitted]; 1/8: REPLAY OK 1014+3, 214 s, ; ζ 4/7: REPLAY OK 429+97, 79 s, ; covcheck COVER OK ×3 | §6.6 |
 
 ## Independent numbers (own code, not gl2ceil's)
 

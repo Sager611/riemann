@@ -1,8 +1,9 @@
-# explore38 s8: DH vs zeta: deficit delta(N) = L^2 (d_N^2 - B(N)) vs L, detrended oscillation correlation.
+# analysis s8: DH vs zeta: deficit delta(N) = L^2 (d_N^2 - B(N)) vs L, detrended oscillation correlation.
+import os as _paths_os
 import numpy as np, math, sys
-OUT = '/Users/adriansager/playground/riemann/.scratch/explore38/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_75C836D3B0', 'input-75c836d3b0') + '/')
 EG = 0.57721566490153286061; C = 2 + EG - math.log(4 * math.pi)
-Cf = 0.19527  # explore13 DH constant sum 1/(rho(1-rho))
+Cf = 0.19527  # analysis DH constant sum 1/(rho(1-rho))
 fn = sys.argv[1] if len(sys.argv) > 1 else 'dh_compare.npy'
 R = np.load(OUT + fn); N = R[:, 0]; L = R[:, 1]; d2 = R[:, 2]; Bon = R[:, 3]; B = R[:, 4]
 dl = L * L * (d2 - B)

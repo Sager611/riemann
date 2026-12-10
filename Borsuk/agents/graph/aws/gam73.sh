@@ -1,1 +1,0 @@
-cd ~/riemann/Borsuk/agents/graph && ulimit -v 40000000 && $PY code/circ_sos_gamma.py 73 1,2,3,4,6,8,9,12,16,18,19,23,24,25,27,32,35,36 8 1e-4 CLARABEL aws/cert/gam_p73_d8.npz > aws/gam_p73_d8.out 2>&1

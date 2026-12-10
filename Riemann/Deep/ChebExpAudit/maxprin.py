@@ -2,8 +2,9 @@
 """chebaudit: numerical check of the maximum principle (DERIVATION 3.4) on a dense 2-D grid of the strip
 delta <= beta <= 1 - delta, 0 <= gamma <= 60, for 5 kernels at their certificate x: interior max of R must not exceed
 the boundary max M_x = max(A1, x^(2 delta - 1) A2)."""
+from pathlib import Path as _paths_Path
 import json, math, cmath
-D = '/Users/adriansager/playground/riemann/Riemann/Deep/ChebExp/'
+D = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ChebExp/')
 ch = {c['name']: c for c in json.load(open(D + 'chains.json'))}
 B2 = (777 - math.sqrt(1081)) / 852
 DEL = {'1/32': 1 / 32, '1-(777-1081**0.5)/852': 1 - B2}

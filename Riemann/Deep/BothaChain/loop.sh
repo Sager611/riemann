@@ -1,8 +1,8 @@
 #!/bin/bash
-# loop.sh (bothachain): call chain.sh (one memcap'd step, <= 1800 s) until the file .scratch/bothachain/STOP exists, the next step
-# would end after the stop time (arg 1, epoch s; estimate = last record's seconds), the target c1 (file .scratch/bothachain/c1) is reached,
+# loop.sh (bothachain): call chain.sh (one memcap'd step, <= 1800 s) until the file [local file] exists, the next step
+# would end after the stop time (arg 1, epoch s; estimate = last record's seconds), the target c1 (file [local file]) is reached,
 # or chain.sh fails.   usage: loop.sh <stop_epoch>
-cd "$(dirname "$0")"; S=../../../.scratch/bothachain
+cd "$(dirname "$0")"; S=${RIEMANN_PATH_3AE957FECB:-input-3ae957fecb}
 while true; do
   [ -e $S/STOP ] && { echo "loop: STOP file $(date -u +%T)" >> logs/chain.err; break; }
   c1=$(cat $S/c1)

@@ -200,7 +200,7 @@
 {"iter": 199, "edges": 61, "sec": 22.0}
 {"iter": 200, "edges": 62, "sec": 22.1}
 {"status": "MAXITER", "iter": 200, "sec": 22.1}
-	Command being timed: "/home/ec2-user/venv/bin/python code/k4_sat2.py 16 200 aws/k4sat2_16.jsonl"
+	Command being timed: "[local path] code/k4_sat2.py 16 200 aws/k4sat2_16.jsonl"
 	User time (seconds): 22.42
 	System time (seconds): 0.59
 	Percent of CPU this job got: 99%
@@ -209,7 +209,7 @@
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 871024
+
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 1
 	Minor (reclaiming a frame) page faults: 224099

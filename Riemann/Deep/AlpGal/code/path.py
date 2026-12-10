@@ -1,6 +1,7 @@
 # path.py: shortest BFS path (alpdep's par.npy) from the roots to each target full name. usage: path.py NAME1,NAME2,...
+import os as _paths_os
 import sys, numpy as np
-R = '/Users/adriansager/playground/riemann/.scratch/'
+R = (_paths_os.environ.get('RIEMANN_PATH_D80BA37B6A', 'input-d80ba37b6a') + '/')
 targets = sys.argv[1].split(',')
 dist = np.load(R + 'alpdep/dist.npy', mmap_mode='r'); par = np.load(R + 'alpdep/par.npy', mmap_mode='r')
 tid = {}

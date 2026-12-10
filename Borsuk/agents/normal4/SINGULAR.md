@@ -1,4 +1,4 @@
-# Infinite singular closures (tree node P2): normal margins, finite reduction, finite diametral cores (agent normal4)
+# Infinite singular closures (tree node P2): normal margins, finite reduction, finite diametral cores (agent a research track)
 
 Status: §§1–6 PROVED — fresh reviewers: review_singular_1.md (GAP as written: compactness in NM(c), conditional remark, completion
 qualifier, unit-distance convention; all repaired), review_singular_2.md (all theorem proofs stand; Summary item 3 overstated QN — repaired),
@@ -189,8 +189,8 @@ below 90°. Contacts pre-coloured 1, 2, 3.
 | open3b o3b_fanadv2_092 (315; 59) | fan-adversary set | ≥ 20° / 25° | 56.8° |
 | open3 lemmaX435 (435; 435) | Lemma X counterexample | ≥ 30° (largest tested) | (running) |
 
-("active": nonempty pessimistic cell; the other points are interior to every completion and impose nothing.) Prediction P-NM (STATUS.md,
-13:17 UTC: 5-colourable at ε = 0 on all, margins ≥ 2°) holds. AWS logs aws/xconf_*.out, aws/xang_*.out.
+("active": nonempty pessimistic cell; the other points are interior to every completion and impose nothing.) Prediction P-NM ([local file],
+13:17 UTC: 5-colourable at ε = 0 on all, margins ≥ 2°) holds. remote logs aws/xconf_*.out, aws/xang_*.out.
 Reading: the sets that pin position margins at ≤ 0.097 (T* ≥ 0.9028: some monochromatic pair is ≥ 0.9028 apart in every colouring) have
 normal margins ≈ 45–57°: their near-diametral monochromatic pairs have pessimistic cells far from antipodal. By NFR, a uniform normal margin
 for finite crux sets (Conjecture NM3 below) implies Open3; the normal formulation has far more room than the position one.
@@ -202,7 +202,7 @@ Three equivalent bridges for a compact row (tradeoffs):
 | normal (NFR, this file) | finite crux sets, pessimistic cells | angle ε > 0 | ≈ 45–57° (adversary: see STATUS) | a colouring per set with uniform ε; no rule known |
 | per body (NM) | every body | none | — | a splitting of each body (e.g. a Proposition N fitting per body) |
 
-**Adversary (xadv.py; P-NM2, STATUS.md 13:38 UTC: margin stays ≥ 30°).** 11 AWS chains (add / delete / move moves, random and
+**Adversary (xadv.py; P-NM2, [local file] 13:38 UTC: margin stays ≥ 30°).** 11 remote chains (add / delete / move moves, random and
 partner-face candidates, SLSQP-verified edges). Sparse sets win: the lowest margins are 6-point sets (3 contacts + 3 points) whose 15 pairs
 all conflict below the margin — K6 configurations: 30.79° (s32), 31.01° (s23, 7 points), 31.29° (s21), 31.67° (s31). Chains from the T* sets
 or with many points stay at 41.8–46.8°. P-NM2 holds (barely). A K6 needs pessimistic cells far larger than any body's cells (only 6 points
@@ -213,7 +213,7 @@ i.e. ε < 19.47°; then ⟨y, y′⟩ < 0 for every edge (|y|, |y′| ≤ R), an
 **Saturation reverses it.** saturate.py adds, one at a time, the sampled point of Ω_X farthest from X (diameter stays ≤ 1) until Ω_X lies
 in the η-neighbourhood of X. The 6-point K6 set (30.80°) completed to η = 0.25 (84 points, 54 active) has margin 48.96°. A 163-point net of
 the body K_E1 (§6) has margin 55.83°. So for NFR the relevant statement is the saturated one:
-Saturated completions (AWS sat1, saturate.py + xang.py with sampled-cell screening; aws/sat_*):
+Saturated completions (remote sat1, saturate.py + xang.py with sampled-cell screening; aws/sat_*):
 
 | start set (margin) | η = 0.25: points (active), margin | η = 0.18: points (active), margin |
 |---|---|---|
@@ -234,7 +234,7 @@ lows (≈ 31°) disappear on saturation (+18–22°). Dense trend (tstar15 compl
 margins exceed the smooth-body value α = 48.19° of the simplex tuple; as η → 0 the cells of nets of a body K tend to cover S³ and the margin
 tends to ε(K) (≤ the best separation of a closed 5-cover of S³). The dense limit is the real test (runs at η = 0.12 and denser nets: STATUS).
 **Conjecture NM3(ε₀) (open; for any ε₀ > 0 it implies Open3 at r = 1/3 by NFR):** every finite crux set has a 5-colouring whose classes have pessimistic cells
-pairwise ≥ ε₀ from antipodal (tested at ε₀ = 30°). Adversary test (xadv.py; add/delete/move moves, SLSQP-verified edges): see STATUS.md (prediction P-NM2).
+pairwise ≥ ε₀ from antipodal (tested at ε₀ = 30°). Adversary test (xadv.py; add/delete/move moves, SLSQP-verified edges): see [local file] (prediction P-NM2).
 
 ## 8. Fixed position rules with a normal margin (Theorem FPN)
 Class 𝒦 = {K : A ⊂ K ⊂ Ω} as in §4 (crux: Ω = Ω₃, A = contacts; frame variant: Ω₃^fr). Pair-lens: L_z(y) := {u ∈ S³ : y − u ∈ Ω ∩ B̄(z, 1)}
@@ -280,14 +280,14 @@ DRAT) at ε = 1.146° (= band [0.98, 1]; 64,975 aligned edges of 81,759 band pai
 at 2.3° (2,203-point set) — but with SLSQP angles (pang.py, PBAND) the 2,203-point set is 5-colourable at 2.3° = band [0.96, 1]
 (38,815 exact conflicts, 74,595 aligned pairs below 2.3°). So Lemma B is dead for widths ≥ 0.0201, while its aligned relaxation survives
 on the same certified set up to width ≥ 0.040 (and ≥ 0.07 on cex4's set).
-CEGAR tests: G_ε without band cut (P-FPN) and G*_ε (P-FPN*), STATUS.md.
+CEGAR tests: G_ε without band cut (P-FPN) and G*_ε (P-FPN*), [local file].
 **On the circumsphere G_ε is a thin band — PROVED.** For |y| = |z| = R: L_z(y) ⊂ cap(ŷ, 30°) and L_y(z) ⊂ cap(ẑ, 30°) (circumball row), so an
 ε-conflict needs ∠(ŷ, ẑ) ≥ 120° − ε, i.e. |y − z| ≥ 2R sin(60° − ε/2) (0.9898 at ε = 2°), and an exact conflict needs |y − z| = 1. So on spherical
 points a G_ε-colouring is a fixed rule with a position margin of order ε² (band [2R sin(60° − ε/2), 1]); at r = 1/3 the diametral angle is 120°,
 inside the range (117.25°, 131.81°) where agent sph reports the spherical subcase open even for adapted colourings. Assessment: FPN is a
 sharper fixed-rule criterion (pairs > 1 and misaligned near-unit pairs are free), not an easy route; it sits with cex4's undecided band /
 far-graph questions at 0.99–1.0. Adapted colourings (§7) have ≈ 45° of normal room; fixed ones only ≈ ε of order a few degrees.
-NUMERICAL (P-FPN, AWS fpn1, cegar_fixed.py + lensconf_p, no frame): ε = 4°: superset-UNSAT at 843 / 783 points within 40 s — but with SLSQP
+NUMERICAL (P-FPN, remote fpn1, cegar_fixed.py + lensconf_p, no frame): ε = 4°: superset-UNSAT at 843 / 783 points within 40 s — but with SLSQP
 angles (pang.py) the 843-point set is 5-colourable at 4° (11,651 exact conflicts, 14,362 below 1°): the superset test is too loose there;
 ε = 2°: superset-UNSAT at 2,103 / 2,163 points (27–34 min) — but with SLSQP angles both sets are 5-colourable at 2° (64,540 / 65,859 exact
 conflicts, 99,916 / 103,307 pairs below 2°): artifacts again; ε = 1°: 5,043 points, kill rate ≈ 1 %, no UNSAT at 42 min. So no verified

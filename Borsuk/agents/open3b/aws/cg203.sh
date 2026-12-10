@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/cert_batch.py Borsuk/agents/open3b/aws/sdpcegar_s203.json

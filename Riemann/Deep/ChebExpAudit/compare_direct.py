@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """chebaudit: compare ChebExp/logs/direct_range.txt (PARI idealprimedec/idealfrobenius/rnfidealprimedec) with
 (a) own Kronecker-symbol least primes for the 471 C2 rows, (b) own factormod/coset witnesses logs/direct_check.txt (92 rows)."""
+from pathlib import Path as _paths_Path
 import collections
-F = '/Users/adriansager/playground/riemann/Riemann/Deep/ChebExp/logs/direct_range.txt'
+F = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ChebExp/logs/direct_range.txt')
 rows = [l.split() for l in open(F) if l.strip()]
 def kron(d, p):
     if p == 2: return 0 if d % 2 == 0 else (1 if d % 8 in (1, 7) else -1)

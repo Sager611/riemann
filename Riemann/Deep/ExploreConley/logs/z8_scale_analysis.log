@@ -14,4 +14,4 @@ first    50% of pairs (gamma <= 9876): max t_c = -7.1120e-04; min normalised gap
 first   100% of pairs (gamma <= 17571): max t_c = -6.2416e-04; min normalised gap = 0.04210
 minimal z-gap pair: zeros 18859-18860, g=0.07061, gdot=56.4899 (P4: >= 0 expected only for a global minimum)
 #gdot<0: 10006 of 18798; time 2.8 s
-memcap: peak 0 MB rc=0
+

@@ -1,6 +1,7 @@
+import os as _paths_os
 import json, unicodedata, collections
-A = '/Users/adriansager/playground/riemann/.scratch/alp/lean/'
-W = '/Users/adriansager/playground/riemann/.scratch/alpaudit/web/'
+A = (_paths_os.environ.get('RIEMANN_PATH_FF4CDE2894', 'input-ff4cde2894') + '/')
+W = (_paths_os.environ.get('RIEMANN_PATH_F3E15B884E', 'input-f3e15b884e') + '/')
 p = {x['name']: (x['url'], x['rev']) for x in json.load(open(A + 'lake-manifest.json'))['packages']}
 m = {x['name']: (x['url'], x['rev']) for x in json.load(open(W + 'M_lake-manifest.json'))['packages']}
 for k in sorted(set(p) | set(m)):

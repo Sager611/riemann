@@ -12,4 +12,4 @@
     R =  170: block length  340.22, K =  421: W/(D 2pi||f||^2) = -0.4770, dev 3.0
     R =  220: block length  440.97, K =  546: W/(D 2pi||f||^2) = -0.4900, dev 3.0
     R =  300: block length  600.71, K =  743: W/(D 2pi||f||^2) = -0.4653, dev 3.0
-# maxrss 56 MB, 5s
+# maxrss , 5s

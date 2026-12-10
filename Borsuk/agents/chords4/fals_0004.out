@@ -3,4 +3,4 @@
 [test2] delta=0.004 |c|^2=0.05000: 3000 rotations, E1 ≈ 0.00000 (= 0.0 delta^2); max|phi(d*)| = 0 (eps 0.014296, violations 0); max|m*-c| = 0 (rho1 0.14164, violations 0)
 [test2] delta=0.004 |c|^2=0.05100: 3000 rotations, E1 ≈ 0.00033 (= 20.8 delta^2); max|phi(d*)| = 0.001419 (eps 0.014296, violations 0); max|m*-c| = 0.019158 (rho1 0.14164, violations 0)
 [test2] delta=0.004 |c|^2=0.05200: 3000 rotations, E1 ≈ 0.00100 (= 62.5 delta^2); max|phi(d*)| = 0.0045195 (eps 0.014296, violations 0); max|m*-c| = 0.042686 (rho1 0.14164, violations 0)
-memcap: peak 67 MB, rc 0, 143 s
+

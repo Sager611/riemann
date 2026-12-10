@@ -1,4 +1,4 @@
-# explore55: empirical 1D (CGG) vs 2D bounds with the asymptotically optimal polynomials, vs the recipe predictions.
+# analysis: empirical 1D (CGG) vs 2D bounds with the asymptotically optimal polynomials, vs the recipe predictions.
 import numpy as np, sys, json, re
 from moll import mobius, bound_complex, bound_real
 from rs import zprime, theta as rstheta

@@ -1,5 +1,5 @@
-# lake env lean Borsuk/agents/lean6/T4Cell_0369.lean (2026-12-02 06:51-07:21 UTC), 1807 s, peak 2.86 GB; 0 errors, no sorry
-# certificate: Borsuk/.scratch/t4cert_0369.txt (t4cert.c run, 20,526 leaves), converted by build_t4chk.py; exact re-check t4cert_check.py OK
+# lake env lean Borsuk/agents/lean6/T4Cell_0369.lean (2026-12-02 06:51-07:21 UTC), 1807 s, peak [measurement omitted]; 0 errors, no sorry
+# certificate: [local file] (t4cert.c run, 20,526 leaves), converted by build_t4chk.py; exact re-check t4cert_check.py OK
 'T4Red.T4Cell_of_dirGood' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T4Red.dirGood4_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T4Red.T4Cell_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -11,6 +11,6 @@ Borsuk/agents/lean6/T4Cell_0369.lean:1321:8: warning: `if_neg` has been deprecat
  Quot.sound,
  T4Chk.cert_ok._native.native_decide.ax_1_1]
 'T4Cell_0369' depends on axioms: [propext, Classical.choice, Quot.sound, T4Chk.cert_ok._native.native_decide.ax_1_1]
-memcap: peak 2856 MB, rc 0, 1807 s
+
 
 real	30m6.958s

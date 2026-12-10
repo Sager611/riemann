@@ -1,9 +1,10 @@
-# explore61 s5: zero formula for the in-W1 rate.  Test  kappa(theta) := lim L dist(P_W1 rho_theta, V_N)^2  against
+# analysis s5: zero formula for the in-W1 rate.  Test  kappa(theta) := lim L dist(P_W1 rho_theta, V_N)^2  against
 #   K0(theta) := sum_rho |M[P_W1perp rho_theta](rho)|^2   (M = Mellin transform  int_0^inf f(x) x^{s-1} dx; for chi: sum 1/|rho|^2 = C),
 # using M[P_W1 rho_theta](rho) = M[rho_theta](rho) - M[P_perp rho_theta](rho) = -M[P_perp rho_theta](rho) (zeta(rho) = 0).
 # P_perp rho_theta = (on I_m) -sum_jumps (1[x<x_j] - q_j) - beta (1/x - avg_m 1/x);  (on (1,inf)) -beta/x;  beta = B/C' (s1_split).
 # Zeros: Riemann/Deep/ExploreHelio/results/zeta_zeros.npy (22491 ordinates < 20000).
 # usage: uv run --no-project --with numpy --with scipy python3 s5_zero.py NZ MMAX
+from pathlib import Path as _paths_Path
 import sys, os, math, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -11,7 +12,7 @@ from memcap import check, mem
 from s1_split import w1_perp_gram
 t0 = time.time()
 NZ = int(sys.argv[1]); MMAX = int(sys.argv[2])
-gam = np.load('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy')[:NZ]
+gam = np.load((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy'))[:NZ]
 s = 0.5 + 1j * gam
 C = 2 + 0.57721566490153286061 - math.log(4 * math.pi)
 print(f'check: 2 sum_{{n<={NZ}}} 1/|rho|^2 = {2*np.sum(1/np.abs(s)**2):.6f} (C = {C:.6f})', flush=True)

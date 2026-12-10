@@ -8,9 +8,9 @@ t = 3e12 + 0.0 sigma 0.85 |1/zeta| = 0.496877 bound (RH strip, C_L t^a_L) = 1.00
 t = 3e12 + 0.37 sigma 0.85 |1/zeta| = 0.602294 bound (RH strip, C_L t^a_L) = 1.0003e+08 ratio 6.021e-09 29.1 s
 t = 3e12 + 0.0 sigma 0.918345856106719 |1/zeta| = 0.48619 bound (final cert line, C_inf(T') t^a) = 4.4914e+10 ratio 1.082e-11 35.2 s
 t = 3e12 + 0.37 sigma 0.918345856106719 |1/zeta| = 0.59873 bound (final cert line, C_inf(T') t^a) = 4.4914e+10 ratio 1.333e-11 31.6 s
-memcap: peak 16 MB rc=0
+
       124.80 real        79.98 user        54.69 sys
-            34701312  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -26,4 +26,4 @@ memcap: peak 16 MB rc=0
               294212  involuntary context switches
            150724109  instructions retired
            197222057  cycles elapsed
-             2310480  peak memory footprint
+

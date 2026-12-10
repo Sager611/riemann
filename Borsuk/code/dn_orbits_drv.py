@@ -2,6 +2,7 @@
 """D1 for n = 5..8: run nonobtuse_cegar over Weyl orbits and every inner-product threshold (angle > 90 deg),
 target chi >= n + 2 (K = n + 1), K_n cliques forbidden (Lemma K in the lift).  Appends results to OUT.
 Usage: dn_orbits_drv.py N OUT W NW"""
+import os as _paths_os
 import sys, json, subprocess, itertools, numpy as np, os
 n, out, W, NW = int(sys.argv[1]), sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
 def orbit(v, signs):
@@ -41,7 +42,7 @@ if os.path.exists(out):
         except Exception: pass
 for i, (pool, t, sz) in enumerate(jobs):
     if i % NW != W or (pool, t) in done: continue
-    r = subprocess.run(['bash', '.scratch/memcap.sh', '260', '20000', 'uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python', 'Borsuk/code/nonobtuse_cegar.py', pool, str(n + 1), '200000', '1', str(n), str(t)], capture_output=True, text=True, timeout=20000)
+    r = subprocess.run(['bash', (_paths_os.environ.get('RIEMANN_PATH_800FC4CD4A', 'input-800fc4cd4a.sh')), '260', '20000', 'uv', 'run', '--no-project', '--with', 'numpy', '--with', 'python-sat', 'python', 'Borsuk/code/nonobtuse_cegar.py', pool, str(n + 1), '200000', '1', str(n), str(t)], capture_output=True, text=True, timeout=20000)
     lines = [json.loads(l) for l in r.stdout.split('\n') if l.startswith('{')]
     res = next((l for l in lines if 'result' in l), {'result': 'ERR', 'err': r.stderr[-300:]})
     with open(out, 'a') as f: f.write(json.dumps({'pool': pool, 'THR': t, 'size': sz} | res) + '\n')

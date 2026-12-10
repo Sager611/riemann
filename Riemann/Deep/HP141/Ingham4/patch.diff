@@ -1,5 +1,5 @@
---- /Users/adriansager/playground/riemann/Riemann/Deep/Ingham4/cert.py	2026-11-06 12:15:57
-+++ /Users/adriansager/playground/riemann/Riemann/Deep/HP141/Ingham4/cert.py	2026-11-14 20:52:10
+--- Riemann/Deep/Ingham4/cert.py	2026-11-06 12:15:57
++++ Riemann/Deep/HP141/Ingham4/cert.py	2026-11-14 20:52:10
 @@ -34,10 +34,11 @@
  # ------------------------------------------------------------------ inputs (DERIVATION.md sec. 1)
  B2 = (arb(777) - arb(1081).sqrt())/852                 # Liu's contact B_2
@@ -16,7 +16,7 @@
  H0 = arb('3.0610046e10'); HH = H0 - 1
  b1, b2, b3, b4 = arb('0.62'), arb('1.048'), arb('0.605'), arb('0.529')
 @@ -619,10 +620,10 @@
-     """build only the kernels a part needs (memory: each process stays well below 300 MB)."""
+     """build only the kernels a part needs (memory: each process stays well below )."""
      global KERNELS, KERNELS_T, PGRID
      say('Ingham4 certificate, python-flint', __import__('flint').__version__, 'prec', ctx.prec)
 -    assert B > TSTAR
@@ -38,7 +38,7 @@
      elif name == 'a0':
          main_setup(('tri',), ('1e-9', '0.025'))
 @@ -671,7 +672,7 @@
-         for c_ in S1c.cells[::12] + [S1c.cells[-1]]:
+         for c_ in S1c.cells[[redacted]] + [S1c.cells[-1]]:
              say('  sigma-cell [%.4f, %.4f]: KLN row %s, CS rows %s, B1 %s, B2 %s' % (float(c_[0].mid()), float(c_[1].mid()), c_[2].name, c_[3]['rows'], c_[3]['B1'].str(6, radius=False), c_[3]['B2'].str(6, radius=False)))
          res['cs'] = run_theta(S1c, '0.842', tag=' (A1+CS)'); assert res['cs']['ok']
 -        res['cs_minus'] = run_theta(S1c, '0.841', tag=' (A1+CS)'); assert not res['cs_minus']['ok']

@@ -1,16 +1,16 @@
 # Smale's mean value constant, arXiv 2610.21472 (Jatar–Ng): audit and hunt for an explicit counterexample
 
-Date 2026-10-22. Brief: `.scratch/orca/smale-brief.md`. Verdict: **NO DISCOVERY** (see REPORT.md).
+Date 2026-10-22. Brief: `[local file]`. Verdict: **NO DISCOVERY** (see REPORT.md).
 Notation as in the paper: P(0) = 0, P'(0) = 1, S(P) = min_{P'(c)=0} |P(c)/c|, 𝓜 = sup S, 𝓑 = sup 1/B(0) over admissible
 univalent Blaschke pairs (W, B), 𝓐 = sup inf_{∂Ω} |f(w)/w| over admissible (f, Ω).
 Scripts (this folder): `smale_exact.py` (sympy, 4 s), `smale_numerics.py` (numpy + scipy; modes dieudonne, cshape, nmin,
-slp, sym; each < 4 s and < 120 MB).
+slp, sym; each < 4 s and < [measurement omitted]).
 
 ## 0. The earlier disproof ("a new disproof")
 
 The paper's reference [Lean] is github.com/tadamcz/mean-value-problem (created 2026-09-03): a Lean 4 / Mathlib proof of
 `MeanValueProblem.mean_value_problem.disproof` (negation of the Formal Conjectures statement, constant 1), written by a
-pre-release GPT-6 Astra in Epoch AI's LeanOpenProblems run `wikipedia-vega-1000usd`, checked by Comparator (only standard
+pre-release analysis analysis in Epoch AI's LeanOpenProblems run `wikipedia-vega-1000usd`, checked by Comparator (only standard
 axioms). With z = 0 and p'(0) = 1 the negation says exactly: some p has |p(c)/c| > 1 at every critical point, i.e. 𝓜 > 1.
 
 Construction (file `MeanValueProblem/Resolutions/MeanValueProblem.lean`): q = (z⁴ + 64i)/√4097, K = {|q| ≤ 1} (star-convex
@@ -24,7 +24,7 @@ F = (z − z₀)·B_r(W z)/B_r(W z₀) (`modelF`), then P = (X − z₀)g + ∫q
   Bernstein–Walsh rate is e^{−3.05·10⁻⁵ N}: about 10⁵ degrees for three digits in g alone.
 
 Other sources searched: the arXiv API ("mean value conjecture", 2025–26) finds only Jatar–Ng 2608.27047 (a survey) and
-2510.16875 (dual conjecture, odd polynomials). github.com/openai/math: 749 preprint folders and CONTENTS.md, none on
+2510.16875 (dual conjecture, odd polynomials). github.com/the cited source/math: 749 preprint folders and CONTENTS.md, none on
 Smale's mean value problem. Zenodo: a non-Archimedean variant (10.5281/zenodo.22226153) and a degree-6 computational
 record (10.5281/zenodo.23068020). None of these is a disproof, and none gives an explicit polynomial.
 
@@ -98,7 +98,7 @@ So nothing beats (d−1)/d. The mode is `smale_numerics.py slp D TRIALS`.
 - Best value 1.000 (f = w), checked on 4·10⁵ circle points, from 10 starts each for k = 4, 6, 8, 10, 12, 16.
 - An earlier apparent 1.0035 was undersampling near w = 0 and is discarded.
 
-(d) **Astra-type lemniscates** K = {|zⁿ − 1| < ρ}, using the exact conformal map V(s) = s((ρ²−1)/(ρ − sⁿ))^{1/n}.
+(d) **analysis-type lemniscates** K = {|zⁿ − 1| < ρ}, using the exact conformal map V(s) = s((ρ²−1)/(ρ − sⁿ))^{1/n}.
 For n = 2, ..., 6 and ρ ∈ [1.02, 1.3], 6000 random (ζ₀, α) plus hill climbing found no admissible pair with A ≥ 1.003.
 Zeros were counted by an adaptive argument principle. Earlier "A = 1.047" hits came from aliasing in a fixed-grid
 winding count.
@@ -135,7 +135,7 @@ zero-mass single layer reproducing log|f'| and ω is the equilibrium density. Po
 The paper's base point sits at the centre of a large spiral (Ω = H(D)/N has diameter about 60, while dist(0, ∂Ω) is
 about 0.5). The construction additionally needs the collar error |p'(b)||q(b)|/|q(b) + m b q'(b)| ≈ |f'|/(2πnω|w|) to
 be below the margin min_Γ|f/w| − A. That pushes n higher still, so every explicit instance from the known pairs has
-degree ≳ 10⁴. It also needs polynomial approximants p of models with singularities near the fjord, as with Astra's
+degree ≳ 10⁴. It also needs polynomial approximants p of models with singularities near the fjord, as with analysis's
 3·10⁻⁵ in §0.
 
 **Answer to (3):** the indirect argument does yield polynomials, for all large degrees, and the Lean proof confirms

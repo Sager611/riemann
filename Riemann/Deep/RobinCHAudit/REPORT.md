@@ -33,13 +33,13 @@ The chain uses RH only below T0 = 3·10^12 (and CH's proof only to 3·10^12 + 1 
 - Code vs formulas (margins3/margins4, robin_pos, Mlow3/Mup3, box, run3, choose4): term by term identical (table in
   FULLPROOF §G); Lemmas 10/10_k not called (rg); λ ≤ 9·10^−4, k ≥ 1, exact binary λ.
 
-## (2) Reruns and independent recomputation (one process at a time, memcap 290 MB, /usr/bin/time -l)
+## (2) Reruns and independent recomputation (one process at a time, resource wrapper , /usr/bin/time -l)
 
 | run | result | max RSS |
 |---|---|---|
-| check_all2.py (unmodified copy, .scratch/robinchaudit/run) | ALL PASS; every line = RobinCH REPORT §4 (counts, minima, k ≤ 40/57, exponents 40.5656, 40.4896, 35.3789, 46.7931, 46.7900, 46.4480); 370 s | 87.6 MB |
-| dump.py (RobinCH's own Level-3 search, every box recorded; 3,513 boxes) + cover.py | 0 frontier gaps; first box at 10^7 / 10^10; last box ≥ claimed end; probes fail at 10^48.252447, 10^47.156207, 10^47.799393, 10^46.810759 (= RobinCH's search ends ±1 in the 6th decimal) | 38 MB |
-| indep.py (own code from the formulas, 256 bits, no RobinCH import), 30 boxes with RobinCH's (k, λ) | every RobinCH PASS passes, every probe FAIL fails | 42 MB |
+| check_all2.py (unmodified copy, [local file]) | ALL PASS; every line = RobinCH REPORT §4 (counts, minima, k ≤ 40/57, exponents 40.5656, 40.4896, 35.3789, 46.7931, 46.7900, 46.4480); 370 s |  |
+| dump.py (RobinCH's own Level-3 search, every box recorded; 3,513 boxes) + cover.py | 0 frontier gaps; first box at 10^7 / 10^10; last box ≥ claimed end; probes fail at 10^48.252447, 10^47.156207, 10^47.799393, 10^46.810759 (= RobinCH's search ends ±1 in the 6th decimal) |  |
+| indep.py (own code from the formulas, 256 bits, no RobinCH import), 30 boxes with RobinCH's (k, λ) | every RobinCH PASS passes, every probe FAIL fails |  |
 
 Selected independent margins (normalised by √x log x; ours ≥ RobinCH's because monotone terms are taken at box ends):
 

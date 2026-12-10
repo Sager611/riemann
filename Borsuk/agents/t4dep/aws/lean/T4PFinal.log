@@ -166,7 +166,7 @@
  T4P.cone_ok_27._native.native_decide.ax_1_1,
  T4P.cone_ok_28._native.native_decide.ax_1_1,
  T4P.cone_ok_29._native.native_decide.ax_1_1]
-	Command being timed: "lake env lean -o /home/ec2-user/l7lean/t4p/T4PFinal.olean -i /home/ec2-user/l7lean/t4p/T4PFinal.ilean /home/ec2-user/l7lean/t4p/T4PFinal.lean"
+	Command being timed: "lake env lean -o [local path] -i [local path] [local path]"
 	User time (seconds): 1.89
 	System time (seconds): 1.21
 	Percent of CPU this job got: 102%
@@ -175,7 +175,7 @@
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 3055556
+
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 1
 	Minor (reclaiming a frame) page faults: 93868

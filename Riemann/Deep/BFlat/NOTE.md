@@ -1,6 +1,6 @@
 # B♭ = 0.874886647: the stage map, what binds, and attempts to lower it (2026-10-22)
 
-Brief: .scratch/orca/bflat-brief.md. Verdict: [REPORT.md](REPORT.md), NO DISCOVERY.
+Brief: [local file] Verdict: [REPORT.md](REPORT.md), NO DISCOVERY.
 
 ## 0. Records scan (22 Oct 2026, 03:10 UTC)
 - **arXiv.** Listings: math.NT 2026-10 (625 entries with cross-lists), math.NT new (54), math.CV and math.GM 2026-10. The 2026-11 listing is not open yet. API searches of abstracts: "quasi-Riemann" (12), "zero-free half-plane" (7). Quasi-RH constants found: Liu 2610.12234 (0.874957019), Xu–Sang 2610.15291 (0.8748867), Liu 2610.26835 v1 (B♭). Nothing lower.
@@ -9,7 +9,7 @@ Brief: .scratch/orca/bflat-brief.md. Verdict: [REPORT.md](REPORT.md), NO DISCOVE
   - Newton 0.87488664962, with a barrier of 0.874886649617 inside his fixed κ-range (23414581). Liu cites it;
   - Daugherty–Ryan–Ward, hypothetical 0.87494137 (23462320).
 - **Hexagon** (hexagonmath.org API, all 342 works): only 7/8 (Hu 2610.00216), 31/32 (Cureton–Thorner 2610.00200), the CM curves paper (2610.00220) and an implications paper (2610.00178).
-- **openai/math:** 749 preprint folders, last commit 12 Oct. Quasi-RH preprints of 30 Sep (7/8) and 5 Oct only.
+- **the cited source/math:** 749 preprint folders, last commit 12 Oct. Quasi-RH preprints of 30 Sep (7/8) and 5 Oct only.
 
 ## 1. The stage map (Liu 2610.26835, TeX l. 8832–10003)
 **Setup.** Balanced lengths l_x = (1−b−ℓ)/2, l_y = (1+b−ℓ)/2, h = (1+b+3ℓ)/2; C0 = −1/4 + b/6 + 5ℓ/4. The direct bound matched at B(ℓ) = 11/12 − ℓ/4. A row class has norm U = Z^d, zero class δ = 2a−1 ∈ [1/8, 5/6], and amplitude x = g/δ ∈ [0, 1/2].
@@ -64,20 +64,20 @@ The iteration stops where this almost constant curve crosses (1+κ)/2.
 
 | constant (source) | published | dB♭/d(constant) | example |
 |---|---|---|---|
-| amplification exponent (OpenAI Lemma 17.6) | 5/6 | +0.00737 | 4/5 → 0.8746276; 2/3 → 0.8732353 |
+| amplification exponent (external Lemma 17.6) | 5/6 | +0.00737 | 4/5 → 0.8746276; 2/3 → 0.8732353 |
 | M1 prime cost (Lemma 17.1: r + 2z ≤ 1) | 2 | +0.00208 | 7/4 → 0.8742420; 3/2 → 0.8731969 |
 | M2 prime cost (Lemma 18.1: n1 + n2 + 6κz ≤ M) | 6 | +0.000189 | 5 → 0.8746582; 3 → 0.8736975 |
 | numerator moment order (Hölder) | 4 | −0.00349 | sixth moment: 0.869351 (QRHImprove) |
 | amplitude cap x ≤ | 1/2 | +0.00747 | a theorem, not a choice |
 | licensing κ = 2B − 1 | — | Φ′ = 0.003 | κ = 1/2: 0.874312 (formal) |
 
-**Slack at B♭.** Exact rational slacks were computed at a rational point within 10⁻²⁰ of the tangent point. All are positive except OpenAI's 2/27 bound, which applies only for κ ≥ 3/4 and is not used by the refinements.
+**Slack at B♭.** Exact rational slacks were computed at a rational point within 10⁻²⁰ of the tangent point. All are positive except the cited source's 2/27 bound, which applies only for κ ≥ 3/4 and is not used by the refinements.
 
 | constraint | value | bound | slack |
 |---|---|---|---|
 | row count c/12: selected plain length z_S ≤ 1/(18κ) | 0.03634 | 0.07410 | 0.0378 |
 | Xu–Sang: 1/(18κ) ≤ 1/13 | 0.07410 | 0.07692 | 0.0028 |
-| OpenAI plain capacity 2/27 (κ ≥ 3/4 only; unused here) | 0.07410 | 0.07407 | −2.2e-5 |
+| external plain capacity 2/27 (κ ≥ 3/4 only; unused here) | 0.07410 | 0.07407 | −2.2e-5 |
 | prime supply ℓ/h against the worst class need (δ = 1/8) | 0.17734 | 0.21049 | 0.033 |
 | 13/15 floor: ℓ ≤ 1/5, κ ≥ 11/15 | 0.16712, 0.74977 | 0.2, 0.73333 | 0.033, 0.016 |
 | Lemmas 18.2/18.3 | needed (M2 in its centred range: 2m* + z_S = 0.8728 > 5/6) | no constant | — |
@@ -101,8 +101,8 @@ The iteration stops where this almost constant curve crosses (1+κ)/2.
    - Halász–Montgomery with prime polynomials: needs length ≥ U^{R/(1−β_*)} = U^{4.7}.
 4. **Constants inside the lemmas.**
    - **5/6.** The multipliers a with q_a ≤ (H/U)^{1/6} are all the sixth powers there are, and H = max(U, D^{1+c}) is the best choice. Other multipliers (u ↦ uc², uc³) change the character.
-   - **6κ.** It is the pointwise slot bound |Q|² ≤ Z^{κz} (OpenAI (3.5)) set against the budget M/6. That budget is left by the uncentred threshold 5M/6, which comes from the sixth-power form of the Θ-rows ((3.6); greedy children κd_z ≤ F_act/6). Daugherty–Ryan–Ward (Zenodo 23462320) certify the 6 as optimal for this accounting. Even κ → 1/2 gives only 0.874312.
-   - **The M1 cost 2.** Slots enter OpenAI's §17 recursion as arbitrary bounded mark coefficients, through the invariants F−M−Q−z0 ≥ c and 4F−3M−6z0 ≥ c (l. 9296–9338, 9808, 12208). No step bounds a prime sum pointwise, so β_* cannot enter. A lower cost needs a new M1.
+   - **6κ.** It is the pointwise slot bound |Q|² ≤ Z^{κz} (external (3.5)) set against the budget M/6. That budget is left by the uncentred threshold 5M/6, which comes from the sixth-power form of the Θ-rows ((3.6); greedy children κd_z ≤ F_act/6). Daugherty–Ryan–Ward (Zenodo 23462320) certify the 6 as optimal for this accounting. Even κ → 1/2 gives only 0.874312.
+   - **The M1 cost 2.** Slots enter the cited source's §17 recursion as arbitrary bounded mark coefficients, through the invariants F−M−Q−z0 ≥ c and 4F−3M−6z0 ≥ c (l. 9296–9338, 9808, 12208). No step bounds a prime sum pointwise, so β_* cannot enter. A lower cost needs a new M1.
    - **Lemmas 18.2/18.3.** They are κ-free Poisson identities with no exponent to tune.
 5. **Unequal lengths, smaller θ, other detectors, and the 13/15 floor.** No gain; see QRHImprove REPORT.md §2 and REPORT3.md. The floor binds only for ℓ > 1/5.
 
@@ -115,9 +115,9 @@ Any one of these would lower B♭; each is a new theorem for the thin sextic fam
 None is in the literature (REPORT2 checked de Faveri–Pandey, Guth–Maynard, Chen–Gupta–Li and Heath-Brown). After any such gain, the next constraint to tighten is Liu's coarse small-δ range (A4a). It is only a convenience bound: with the exact count its margin is 0.0157.
 
 ## Sources, scripts, cost
-- **Sources.** Liu arXiv 2610.26835 (number_fields_v2.tex: §v:sec:refined, l. 1360–1560 and 8832–10003); Liu 2610.12234 (combine_v2-2.tex: §§19–20, l. 1416–2437, and §29); Xu–Sang 2610.15291; OpenAI 7/8 paper.tex (§17 l. 9209–12476, §18 l. 12477–14984); Zenodo 23462320 and 23414581.
+- **Sources.** Liu arXiv 2610.26835 (number_fields_v2.tex: §v:sec:refined, l. 1360–1560 and 8832–10003); Liu 2610.12234 (combine_v2-2.tex: §§19–20, l. 1416–2437, and §29); Xu–Sang 2610.15291; the cited source 7/8 paper.tex (§17 l. 9209–12476, §18 l. 12477–14984); Zenodo 23462320 and 23414581.
 - **Scripts:**
-  - bflat_exact.py: symbolic count, critical class, resultant, fixed point. 2 s, 56 MB.
-  - bflat_sens.py: stage map and sensitivities. 4 s CPU, 96 MB.
-  - bflat_checks.py: slacks (exact rationals) and the attempts. 3 s, 41 MB.
-- **Cost.** No Lean builds, no commits. All downloads were in .scratch/bflat/, which is now deleted.
+  - bflat_exact.py: symbolic count, critical class, resultant, fixed point. 2 s, .
+  - bflat_sens.py: stage map and sensitivities. 4 s CPU, .
+  - bflat_checks.py: slacks (exact rationals) and the attempts. 3 s, .
+- **Cost.** No Lean builds, no commits. All downloads were in [local file], which is now deleted.

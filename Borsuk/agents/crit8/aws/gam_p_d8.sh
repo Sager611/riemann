@@ -1,1 +1,0 @@
-cd Borsuk/agents/crit8 && for job in 37 53 61; do q=$job; case $q in 37) S=1,3,4,7,9,10,11,12,16;; 53) S=1,4,6,7,9,10,11,13,15,16,17,24,25;; 61) S=1,3,4,5,9,12,13,14,15,16,19,20,22,25,27;; esac; ( ulimit -v 30000000; $PY code/circ_sos_gamma.py $q $S 8 1e-4 CLARABEL aws/gam_p${q}_d8.npz > aws/gam_p${q}_d8.out 2>&1 ) & done; wait

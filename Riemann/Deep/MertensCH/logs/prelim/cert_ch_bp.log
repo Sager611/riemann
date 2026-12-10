@@ -1,5 +1,5 @@
 RH strip: Lam_L [1.9714 +/- 2.86e-5] a_L [0.29143 +/- 1.43e-6] log C_L [10.048 +/- 3.73e-4] J_L0 [19.596 +/- 2.42e-4] log RHP [20.347 +/- 1.17e-4] secs 0.2
-/Users/adriansager/playground/riemann/.scratch/mertensch/cert_ch.py:114: RuntimeWarning: divide by zero encountered in log
+[local path]:114: RuntimeWarning: divide by zero encountered in log
   lq = (s + a*(1 - th) - th)*lx + s*lr + a*np.log(2*np.exp(-lch) + np.exp((th - 1)*lx))
 theta 0.9409  log10 c = 4.1875  (float plan 4.1849)  X0 1e240.35  X1 1e327.20  ranges 1737  final ML092g8_e05_Bp  [34s]
 theta 0.9400  log10 c = 4.4533  (float plan 4.4519)  X0 1e241.15  X1 1e329.20  ranges 1761  final ML092g8_e05_Bp  [66s]
@@ -20,12 +20,12 @@ theta 0.9092  log10 c = 24.0294  (float plan 24.0284)  X0 1e374.95  X1 1e1963.20
 theta 0.9050  log10 c = 102.8344  (float plan 102.8339)  X0 1e1187.90  X1 1e3000.00  ranges 36242  final S089g400_e005  [518s]
 theta 0.9024  log10 c = 110.6345  (float plan 110.6339)  X0 1e1236.20  X1 1e3000.00  ranges 35276  final S089g400_e005  [544s]
 Traceback (most recent call last):
-  File "/Users/adriansager/playground/riemann/.scratch/mertensch/cert_ch.py", line 235, in <module>
+  File "[local path]", line 235, in <module>
     main()
-  File "/Users/adriansager/playground/riemann/.scratch/mertensch/cert_ch.py", line 75, in main
+  File "[local path]", line 75, in main
     res = certify(th, plan, certs, RHP)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/adriansager/playground/riemann/.scratch/mertensch/cert_ch.py", line 230, in certify
+  File "[local path]", line 230, in certify
     for q in [cCH, cCH1, rmax, cfin]: assert C >= q.upper(), "rounding check"
                                              ^^^^^^^^^^^^^^
 AssertionError: rounding check

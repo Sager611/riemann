@@ -1,4 +1,4 @@
-== start 19:36:07 cwd=/Users/adriansager/playground/riemann/Riemann/Deep/HP141/KimEff cmd: uv run --no-project --with python-flint python3 certify.py
+== start 19:36:07 cwd=Riemann/Deep/HP141/KimEff cmd: uv run --no-project --with python-flint python3 certify.py
 a = 0.3733458561067185768011848 | theta = 9/10, thetaU = 49/50, delta_R = 1, Delta = 17/25, K = 4, eps_eta = 1/1000, u_* = 12
 eps0 <= 0.0021760612
 PASS Q2 left bracket (n-independent): 1-e^{-2Delta} - theta/4 - theta^2/(16(1-theta)): >= 0.012089223
@@ -50,9 +50,9 @@ self-contained: for every d > 1.04710E+8 the two-thirds region at d lies inside 
    c = 1: J^{d,n} hyperbolic for every d >= 1 and every n >= max(n_*, C d^c) with C = 1.1853E-10 (sup of f at log n = 27.630)
 
 ALL CHECKS PASS
-memcap: peak 0 MB rc=0
+
         6.72 real         0.94 user         3.88 sys
-            34947072  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -68,5 +68,5 @@ memcap: peak 0 MB rc=0
                 6698  involuntary context switches
             60536724  instructions retired
             31647610  cycles elapsed
-             2146640  peak memory footprint
+
 == end 19:36:14 rc=0

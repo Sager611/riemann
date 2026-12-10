@@ -1,4 +1,4 @@
-# explore18 test T3: bulk symbol B, companion E = G*B, symmetrized model F = G(s)B(s) + G(1-s)B(1-s)
+# analysis test T3: bulk symbol B, companion E = G*B, symmetrized model F = G(s)B(s) + G(1-s)B(1-s)
 #   (functional equation F(s) = F(1-s), F = 2 Re(G B) on the critical line).
 #   Index (edge) bound: N_0(F) >= W - 1, W = (1/pi) * change of arg(G B) along the line.
 #   Bulk: zeros of B in Re s > 1/2 (kappa_B) are the defects. Euler products (finite X) have kappa_B = 0 and

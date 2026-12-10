@@ -1,7 +1,9 @@
-# nbaudit: verbatim copy of NBRate/code/s1_double.py, OUT -> /tmp/nbaudit/
+# nbaudit: verbatim copy of NBRate/code/s1_double.py, OUT -> [local path]
 # nbrate stage 1 (double, exploratory): Vasyunin Gram G (L^2(0,inf)), d_N^2 for all N (unconstrained V1 and
 # constrained V2 = 2611.03924's d_n(1/2)^2), eigenvalues, BCF choice c_k = mu(k)(1 - log k/log N).
 # usage: uv run --no-project --with numpy python3 s1_double.py NMAX
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, math, time
 import numpy as np
 from math import gcd
@@ -9,7 +11,7 @@ t0 = time.time()
 NMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 1280
 EG = 0.57721566490153286061
 C = 2 + EG - math.log(4 * math.pi)
-OUT = '/tmp/nbaudit/'
+OUT = (_paths_os.path.join(_paths_tmp(), 'nbaudit/'))
 # V(a,k) = sum_{m=1}^{k-1} {ma/k} cot(pi m/k) = (1/k) sum_{m<=(k-1)/2} (2(ma mod k) - k) cot(pi m/k), gcd(a,k)=1
 V = np.zeros((NMAX + 1, NMAX + 1))
 for k in range(2, NMAX + 1):

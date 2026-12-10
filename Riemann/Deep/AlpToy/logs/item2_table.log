@@ -33,4 +33,4 @@ Q(sqrt-23) t     17  1000  0.05902  0.05903  0.00347 |   1.000   1.014   0.341 |
 Q(sqrt-23) t     19  1000  0.05276  0.05278  0.00278 |   1.000   0.208   0.329 |   0.050  49.261 |  0.95  True
 t (formal exponential, 18 cases): max (gam a - v) = 1.000 ; max (v - gam a) = 6.500 ; max C_ln = 1.082 ; max w* = 0.966 ; |slope/gam - 1| <= 5.98e-04
 sigma (14 cases): max (rho a - v) = 2.625 ; max (v - rho a) = 5.125 ; max (gam a - v) = 250.9 ; |slope/rho - 1| <= 0.059
-memcap: peak 0 MB rc=0
+

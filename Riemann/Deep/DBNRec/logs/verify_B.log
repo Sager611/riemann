@@ -24,9 +24,9 @@ CHECKED 220000 row 65 elapsed 273.71
   },
   "seconds": 274.4007884999737
 }
-memcap: peak 44 MB rc=0
+
       279.12 real       266.87 user       165.47 sys
-            62619648  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -42,4 +42,4 @@ memcap: peak 44 MB rc=0
               389825  involuntary context switches
            459870478  instructions retired
            523318980  cycles elapsed
-             2277712  peak memory footprint
+

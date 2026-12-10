@@ -4,7 +4,7 @@
 * Node: N8 critical-line proportion (fourth round; R318 before; n8fam processed this stretch).
 * [check] No Nov 2026 claim beyond 2610.08965; its Theorem thm:line (TeX l.176) states 1669159/2478195 = 0.67353820...,
   so 'at least 67.353%' is the correct rounding (TREE fixed earlier today): HOLDS.
-* Adversarial: Johns's Zenodo 23070760 Lean archive (2.2 MB; Families/Headline.lean l.53-164, thmMain and glue theorems)
+* Adversarial: Johns's Zenodo 23070760 Lean archive (; Families/Headline.lean l.53-164, thmMain and glue theorems)
   contains no sorry, user axiom or native_decide declaration (matches are prose only): HOLDS at source level.
 * Related records: 'simple or on the line' > 8/9 (Cobeli-Zaharescu 2610.23467; computer lemma rechecked here, NOGO R287/R300)
   added to TREE N8; no record for zeros of zeta' or xi^(k) on the line was added (not checked).

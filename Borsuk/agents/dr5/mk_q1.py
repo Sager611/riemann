@@ -1,4 +1,4 @@
-"""Build the AWS queue q1.txt (agent dr5).  Order: band-A slice [0, 0.26] cell 0 facet trees; band-B trees, each followed by its exact
+"""Build the remote queue q1.txt (agent dr5).  Order: band-A slice [0, 0.26] cell 0 facet trees; band-B trees, each followed by its exact
 check, interleaved 1:8 with the remaining band-B cover boxes (cover_check3.py); then the remaining band-C float-cover boxes.
 Every line is idempotent (guards), so the queue can be killed and rebuilt.  Usage: mk_q1.py ROUND"""
 import glob, json, re, collections, os, sys

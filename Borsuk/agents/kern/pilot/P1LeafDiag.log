@@ -44,4 +44,4 @@
     [kernel] Int.neg ↦ 568
   use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
 'KernPilot.leaf_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
-memcap: peak 2551 MB, rc 0, 17 s
+

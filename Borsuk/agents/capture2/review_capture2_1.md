@@ -1,4 +1,4 @@
-# Fresh review 1 of CAPTURE2.md (reviewer subagent, Thu Dec  3 19:19:50 UTC 2026)
+# Fresh review 1 of CAPTURE2.md
 
 **The two-family argument survives.** Proposition C0, the VF capture bounds, and the four final VF probability ceilings are supported. Several *intermediate* “certified” numbers are wrong, and the balanced-family condition is sufficient, not necessary. There is also a short exact witness for the specific balanced Lipschitz-cap obstruction, so that conclusion need not rest on SLSQP.
 

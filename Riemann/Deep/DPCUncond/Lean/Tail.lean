@@ -12,8 +12,8 @@ import Mathlib.Tactic.Positivity
 # dpcuncond Step 6f, part 1 (new step (d)): abstract exp/log and the polynomial-times-geometric tail
 
 ExpLog ex lg: an abstract exponential and logarithm with exactly the four Mathlib facts used (Real.exp_add,
-Real.exp_pos, Real.exp_strictMono, Real.exp_log); Mathlib's Real.log is not importable under the 290 MB cap
-(OddRobin/LEAN.md: Log.Basic alone 326 MB). polygeom: (a + 2)^C t^a ≤ K s^a with s < 1 (Bernoulli twice).
+Real.exp_pos, Real.exp_strictMono, Real.exp_log); Mathlib's Real.log is not importable under the  cap
+(OddRobin/LEAN.md: Log.Basic alone ). polygeom: (a + 2)^C t^a ≤ K s^a with s < 1 (Bernoulli twice).
 tail_small: Σ_{A<a≤M} (a + 2)^C q ρ^a ≤ τ for all A ≥ N and all M, for abstract q ≥ 0, 0 ≤ ρ < 1 (the
 summability fact of 6f, proved, uniform in the truncation M).
 -/

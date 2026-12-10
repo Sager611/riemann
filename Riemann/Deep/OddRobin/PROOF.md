@@ -72,7 +72,7 @@ RobinCH's Level 3 certificate (Riemann/Deep/RobinCH, certify3.margins4, "R") giv
 
 ## 5. Theorem
 
-(a) With no analytic input (§§1–3: arithmetic and arb only): every odd n with N < n ≤ e^{500016054} ≈ 10^(2.17·10^8) satisfies (OR). With RobinCH's inputs (RH to height 3·10^12 (Platt–Trudgian), Chirre–Helfgott's |ψ(x) − x| ≤ πx/(3·10^12) + 113.67√x (preprint arXiv 2512.15709), Büthe's θ bounds below 10^19) and no zero-free half-plane: every odd n with N < n ≤ 10^(10^46.44). Conditional on the half-plane Re ρ ≤ 7/8 (OpenAI 2026, Lean port) or Re ρ ≤ 0.87338196661320752 (Lean-checked per QuasiRiemannTracker, axioms unchecked) for zeros above height 3·10^12: every odd n with N < n ≤ 10^(10^46.79).
+(a) With no analytic input (§§1–3: arithmetic and arb only): every odd n with N < n ≤ e^{500016054} ≈ 10^(2.17·10^8) satisfies (OR). With RobinCH's inputs (RH to height 3·10^12 (Platt–Trudgian), Chirre–Helfgott's |ψ(x) − x| ≤ πx/(3·10^12) + 113.67√x (preprint arXiv 2512.15709), Büthe's θ bounds below 10^19) and no zero-free half-plane: every odd n with N < n ≤ 10^(10^46.44). Conditional on the half-plane Re ρ ≤ 7/8 (the cited source 2026, Lean port) or Re ρ ≤ 0.87338196661320752 (Lean-checked per QuasiRiemannTracker, axioms unchecked) for zeros above height 3·10^12: every odd n with N < n ≤ 10^(10^46.79).
 Proof: N < n < c0 by §1; c0 ≤ n ≤ N* by §2 applied to consecutive odd CA numbers, all of which satisfy (OR) by §3 (x_1 ≤ 5·10^8) and §4 (5·10^8 ≤ x_1 ≤ X_R). ∎
 
 (b) RH ⟺ (OR) holds for every odd n > N = 277093800961598968947975375. The bound is sharp: N violates (OR).

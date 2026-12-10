@@ -2,20 +2,20 @@ FORMALIZED: Theorem U (DPCLean.theoremU_fine; for every φ ∈ (2/3, 1) there is
 
 # DPCUncond (Theorem U) in Lean 4 + Mathlib (dpclean, 2026-11-12)
 
-Lean v4.35.0-rc2, Mathlib v4.35.0-rc2 (repo lakefile). Riemann/Deep/DPCUncond/Lean/, 10 files, 1,459 lines, namespace DPCLean; not imported by Riemann.lean. Imports pplean's zero model and liminf D unchanged (Riemann/Deep/ExplorePointProc/Lean/Model.lean, Liminf.lean, FinSum.lean: PPLean.Zeros, Zeros.Ordered, smallGaps, DPos, Dlam, dpos_iff, ScaleToInf). No Mathlib zeta, Fourier, LSeries, complex analysis, measure theory, Real.log, Real.rpow or π (290 MB cap): integrals are abstract real functions of T, exp/log are abstract (ExpLog), every analytic input is a named hypothesis.
+Lean v4.35.0-rc2, Mathlib v4.35.0-rc2 (repo lakefile). Riemann/Deep/DPCUncond/Lean/, 10 files, 1,459 lines, namespace DPCLean; not imported by Riemann.lean. Imports pplean's zero model and liminf D unchanged (Riemann/Deep/ExplorePointProc/Lean/Model.lean, Liminf.lean, FinSum.lean: PPLean.Zeros, Zeros.Ordered, smallGaps, DPos, Dlam, dpos_iff, ScaleToInf). No Mathlib zeta, Fourier, LSeries, complex analysis, measure theory, Real.log, Real.rpow or π ( cap): integrals are abstract real functions of T, exp/log are abstract (ExpLog), every analytic input is a named hypothesis.
 
-| file | content | lines | footprint (time -l) | memcap reading |
+| file | content | lines | footprint (time -l) | resource wrapper reading |
 |---|---|---|---|---|
-| Gaps | (a) shared, zeroGaps, card_shared_le; Reflect, Exc, excSet, offSet, gapSet (𝒩), card_exc_le, card_off_le, card_gapSet_le | 151 | 254 MiB | 245 MB |
-| Params | (b) step0_nonempty, step0_signs, step8_empty, step0_iff, step8_threshold, step8_above; (c) Eexp, exp_mean, holder_bookkeeping, exists_params | 145 | 266 MiB | 248 MB |
-| Tail | ExpLog (+ zero, nat_mul, lg_mul, lg_one, lg_inv, le_lg, lt_one), pow_mul_le_one, polygeom, geom_Ioc, geom_tail_le, (d) tail_small | 195 | 279 MiB | 268 MB |
-| Phi | (d) Aeps, Phi, first_small, Phi_small | 115 | 265 MiB | 251 MB |
-| Hairpin | lg_ex, hairpin_sum (6f's class sum) | 144 | 271 MiB | 0 (between samples) |
-| Step7 | (e) step7_bad, step7_holder, step7 | 161 | 272 MiB | 241 MB |
-| TheoremU | TheoremU, Data, Step3, MainTerm, Step6, Step1Pos, Holder7, Step5, Covering, Inputs, DPCInputs, theoremU | 166 | 265 MiB | 244 MB |
-| DLam | (f) ScaleHalf, RvMUp, scaleToInf_of, scaleHalf_of, gapSet_half_sub, dpos_of_U, nToInf_of_U, dlam_pos_of_U, D_pos_two_thirds | 156 | 279 MiB | 257 MB |
-| Fine | deepSet, classSet, Density, Step6Classes, step6_of_classes, MV5a, Step5c, step5_of, InputsFine, DPCInputsFine, inputs_of_fine, theoremU_fine, D_pos_two_thirds_fine, theoremU_seq | 194 | 270 MiB | 208 MB |
-| Check | #print axioms (28 theorems) | 32 | 248 MiB | 204 MB |
+| Gaps | (a) shared, zeroGaps, card_shared_le; Reflect, Exc, excSet, offSet, gapSet (𝒩), card_exc_le, card_off_le, card_gapSet_le | 151 |  |  |
+| Params | (b) step0_nonempty, step0_signs, step8_empty, step0_iff, step8_threshold, step8_above; (c) Eexp, exp_mean, holder_bookkeeping, exists_params | 145 |  |  |
+| Tail | ExpLog (+ zero, nat_mul, lg_mul, lg_one, lg_inv, le_lg, lt_one), pow_mul_le_one, polygeom, geom_Ioc, geom_tail_le, (d) tail_small | 195 |  |  |
+| Phi | (d) Aeps, Phi, first_small, Phi_small | 115 |  |  |
+| Hairpin | lg_ex, hairpin_sum (6f's class sum) | 144 |  | 0 (between samples) |
+| Step7 | (e) step7_bad, step7_holder, step7 | 161 |  |  |
+| TheoremU | TheoremU, Data, Step3, MainTerm, Step6, Step1Pos, Holder7, Step5, Covering, Inputs, DPCInputs, theoremU | 166 |  |  |
+| DLam | (f) ScaleHalf, RvMUp, scaleToInf_of, scaleHalf_of, gapSet_half_sub, dpos_of_U, nToInf_of_U, dlam_pos_of_U, D_pos_two_thirds | 156 |  |  |
+| Fine | deepSet, classSet, Density, Step6Classes, step6_of_classes, MV5a, Step5c, step5_of, InputsFine, DPCInputsFine, inputs_of_fine, theoremU_fine, D_pos_two_thirds_fine, theoremU_seq | 194 |  |  |
+| Check | #print axioms (28 theorems) | 32 |  |  |
 
 ## Main statements (verbatim; proofs omitted)
 
@@ -146,15 +146,15 @@ DPC = Durkan–Pearce-Crump 2610.28527v2, Gaps_for_Dirichlet.tex (curl of https:
 
 ## Build
 
-Each module separately, one at a time, lean directly (no lake process), oleans to .scratch/dpclean/olean (build output, deleted at the end):
+Each module separately, one at a time, lean directly (no lake process), oleans to [local file] (build output, deleted at the end):
 
-    cp Riemann/Deep/ExplorePointProc/Lean/audit/leanpath.txt .scratch/dpclean/leanpath.txt        # lake's LEAN_PATH
+    cp [local file] [local file]        # lake's LEAN_PATH
     # per module m (dir d): pplean's FinSum Model Liminf (d = Riemann/Deep/ExplorePointProc/Lean), then
     # Params Gaps Tail Phi Step7 TheoremU DLam Hairpin Fine Check (d = Riemann/Deep/DPCUncond/Lean):
-    LEAN_PATH=.scratch/dpclean/olean:$(cat .scratch/dpclean/leanpath.txt) bash .scratch/memcap.sh 290 1800 \
-      /usr/bin/time -l ~/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean -j1 -o .scratch/dpclean/olean/$d/$m.olean $d/$m.lean
+    LEAN_PATH=[local file]:$(cat [local file]) \
+      /usr/bin/time -l [local path] -j1 -o [local file] $d/$m.lean
 
-Final run (Lean/audit/verify.sh, 14:01–14:06 UTC): all 13 rc = 0, 0 errors, 0 warnings; peak memory footprint (/usr/bin/time -l) 248–279 MiB (table above; pplean's FinSum 255, Model 264, Liminf 251 MiB), 9–27 s each; no watchdog kill in the whole run. During development the first single-proof Step7 reached 286 MiB and was split (step7_bad, step7_holder: 272 MiB). By lake instead: lake build Riemann.Deep.DPCUncond.Lean.Check (not run: lake's own process adds to the cap). rg over the 10 files: no sorry, admit, axiom, native_decide, decide, skipKernelTC. Check.lean:
+Final run (Lean/audit/verify.sh, 14:01–14:06 UTC): all 13 rc = 0, 0 errors, 0 warnings;  (/usr/bin/time -l) 248– (table above; pplean's FinSum 255, Model 264, Liminf ), 9–27 s each; no review kill in the whole run. During development the first single-proof Step7 reached  and was split (step7_bad, step7_holder: ). By lake instead: lake build Riemann.Deep.DPCUncond.Lean.Check (not run: lake's own process adds to the cap). rg over the 10 files: no sorry, admit, axiom, native_decide, decide, skipKernelTC. Check.lean:
 
     'DPCLean.card_shared_le' depends on axioms: [propext, Classical.choice, Quot.sound]
     (same line for card_exc_le, card_off_le, step0_nonempty, step0_signs, step8_empty, step0_iff, step8_threshold,
@@ -187,7 +187,7 @@ Final run (Lean/audit/verify.sh, 14:01–14:06 UTC): all 13 rc = 0, 0 errors, 0 
 | step8_threshold, step8_above | Step 8 first bullet | the sign condition φ(1 + θ) > 1 ⟺ φ > 1/(1 + θ) and 1/(1 + θ) > 2/3 for θ < 1/2; the operator identity ⟨1, (I + aS)⁻¹1⟩ = tan(aθ)/a is not formalized |
 | Eexp, exp_mean, holder_bookkeeping | 6e: A₁ ≪ Tσ^{(1−1/w)/4}, A₂ ≪ Te^{3θ(a+1)}σ^{(1−1/w)/4}, A₃ ≪ Tσ^{(1−1/w)(1−1/r)}, 𝓗_{T,a} ≤ (A₁A₂A₃)^{1/3} ≪ T(a+2)^C e^{θ(a+1)}σ^E | exact exponent arithmetic; σ^e abstract (any s with s(x + y) = s x s y ≥ 0; ex(lg σ · e) in Fine); one constant K and B = (a+2)^C for all three (PROOF's (a+2), (a+2), (a+2)^C are ≤ (a+2)^C); 𝓗³ ≤ A₁A₂A₃ replaces the cube root |
 | exists_params | 6f: "fix w, r so that κE > θ, possible since θ < 1/2 and E ↑ 1/2", κ = 1 − δ | explicit δ, w, r for every θ < 1/2 |
-| ExpLog | Real.exp, Real.log | the four Mathlib facts; the instance (Real.exp, Real.log, tp = 2π) is not compiled (Mathlib.Analysis.SpecialFunctions.Log.Basic alone is 326 MB, OddRobin/LEAN.md) |
+| ExpLog | Real.exp, Real.log | the four Mathlib facts; the instance (Real.exp, Real.log, tp = 2π) is not compiled (Mathlib.Analysis.SpecialFunctions.Log.Basic alone is , OddRobin/LEAN.md) |
 | Aeps, Phi | Repair 6: A = c log(1/ε), 0 < c < E/θ; 6f: Φ(ε) = (A+2)^C e^{θ(A+1)}(3ε)^E + Σ_{a>A}(a+2)^C e^{θ(a+1)−κEa} | exact terms: q = e^θ, ρ = e^{θ−κE}, e^{θ(a+1)−κEa} = qρ^a, (3ε)^E = e^{log(3ε)·E} (Real.rpow_def_of_pos); A = ⌊c log(1/ε)⌋ (an integer split point); the a-sum truncated at M (the hairpin sum at height T is finite, depths < 1/2) |
 | tail_small, first_small, Phi_small | 6f: first term ≪ (log(1/ε) + 2)^C e^θ ε^{E−cθ} → 0, tail ≪ (A+2)^C e^{−(κE−θ)A} → 0 | proved, uniformly in M (equivalent to the series statement); the summability of (a+2)^C ρ^a is proved (Bernoulli), not assumed |
 | hairpin_sum | 6f first display, Σ_a 𝓗_{T,a} ≪ T[…] =: Φ(ε)T | proved from per-class bounds and σ_a ≤ min(3ε, C_d e^{−κa}) (6a's σ_a = min(2ε + o(1), Ce^{−κa})) |
@@ -207,13 +207,13 @@ Reviewer (verdict-only, statement fidelity; all Lean statements, pplean's zero m
 
 ## Not done
 
-- The named hypotheses are not proved in Lean: DPC's construction, Prop 1 and Lemma 6, the slit identity (H), Step 1's positivity, Hölder and the covering bound (measure theory), Montgomery–Vaughan, M. Riesz, Fujii, the density theorem, the 6a–6e class bounds, Riemann–von Mangoldt. They are analytic and need Mathlib's complex analysis, measure theory and Real.log, which exceed the 290 MB cap.
+- The named hypotheses are not proved in Lean: DPC's construction, Prop 1 and Lemma 6, the slit identity (H), Step 1's positivity, Hölder and the covering bound (measure theory), Montgomery–Vaughan, M. Riesz, Fujii, the density theorem, the 6a–6e class bounds, Riemann–von Mangoldt. They are analytic and need Mathlib's complex analysis, measure theory and Real.log, which exceed the  cap.
 - ExpLog's instance with Mathlib's Real.exp, Real.log (and tp = 2 * Real.pi) is not written as a compiled file (cap); it is four lemma applications.
 - Step 8's operator identity (tan(aθ)/a, the exactness of 1/(1 + θ)) and Step 0's polynomial algebra (q, b₀, the two-line signs of P) are not formalized; they sit inside MainTerm and Step1Pos.
-- .lake: left as it is (real directory, another agent's Mathlib cache); no lake command was run and find shows no file under .lake newer than this run's brief. My oleans went to .scratch/dpclean/olean (deleted at the end).
+- .lake: left as it is (real directory, another agent's Mathlib cache); no lake command was run and find shows no file under .lake newer than this run's brief. My oleans went to [local file] (deleted at the end).
 
 ## FORMALIZATIONS.md entry
 
-- Theorem U of our discovery [small-gap-two-thirds](discoveries/small-gap-two-thirds.md) (Durkan–Pearce-Crump's small-gap method without RH) in Lean 4 + Mathlib: DPCLean.theoremU_fine (𝒩(T) ≥ c(φ)T log T for φ ∈ (2/3, 1)) and DPCLean.D_pos_two_thirds_fine (0 < D(λ) for every λ > 2/3, Lamzouri's liminf D) from named inputs (DPC's construction, Prop 1 and Lemma 6; the slit identity; Step 1's positivity; Hölder; the covering bound; Montgomery–Vaughan; M. Riesz and Fujii; the Jutila/Conrey density theorem; the 6a–6e class bounds; Riemann–von Mangoldt; Mathlib's exp/log facts), with Step 2 (#off-line or multiple zeros ≤ 2𝒩(T)), Steps 0 and 8, 6e's Hölder bookkeeping, 6f's class sum and Φ(ε) → 0, 5a's θ ≤ 1/2 step, Step 7's contradiction and Theorem U ⇒ D(λ) > 0 proved; sorry-free, standard axioms, 1,459 lines, every compile under the 290 MB watchdog (≤ 286 MiB; final run ≤ 279 MiB). Reviewer: FAITHFUL. [LEAN.md](Riemann/Deep/DPCUncond/LEAN.md)
+- Theorem U of our discovery [small-gap-two-thirds](discoveries/small-gap-two-thirds.md) (Durkan–Pearce-Crump's small-gap method without RH) in Lean 4 + Mathlib: DPCLean.theoremU_fine (𝒩(T) ≥ c(φ)T log T for φ ∈ (2/3, 1)) and DPCLean.D_pos_two_thirds_fine (0 < D(λ) for every λ > 2/3, Lamzouri's liminf D) from named inputs (DPC's construction, Prop 1 and Lemma 6; the slit identity; Step 1's positivity; Hölder; the covering bound; Montgomery–Vaughan; M. Riesz and Fujii; the Jutila/Conrey density theorem; the 6a–6e class bounds; Riemann–von Mangoldt; Mathlib's exp/log facts), with Step 2 (#off-line or multiple zeros ≤ 2𝒩(T)), Steps 0 and 8, 6e's Hölder bookkeeping, 6f's class sum and Φ(ε) → 0, 5a's θ ≤ 1/2 step, Step 7's contradiction and Theorem U ⇒ D(λ) > 0 proved; sorry-free, standard axioms, 1,459 lines, every compile under the  review (≤ [measurement omitted]; final run ≤ [measurement omitted]). Reviewer: FAITHFUL. [LEAN.md](Riemann/Deep/DPCUncond/LEAN.md)
 
-Orchestrator (12 Nov 2026): accepted from the build logs (copied from .scratch/dpclean, now deleted, to [Lean/audit/](Lean/audit/): verify.sh, verify.log/out, per-module logs in audit/logs/, the reviewer prompt and verdict; all 13 modules rc = 0, true peaks ≤ 279 MiB, watchdog peaks ≤ 268 MB) and a static scan (no sorry, admit, native_decide, skipKernelTC or axiom declarations; 28 #print axioms lines, standard axioms only). The oleans in .scratch/dpclean/olean were build output (deleted); audit/verify.sh rebuilds them.
+review (12 Nov 2026): accepted from the build logs (copied from [local file], now deleted, to [Lean/audit/](Lean/audit/): verify.sh, verify.log/out, per-module logs in audit/logs/, the reviewer prompt and verdict; all 13 modules rc = 0, true peaks ≤ [measurement omitted], review peaks ≤ [measurement omitted]) and a static scan (no sorry, admit, native_decide, skipKernelTC or axiom declarations; 28 #print axioms lines, standard axioms only). The oleans in [local file] were build output (deleted); audit/verify.sh rebuilds them.

@@ -36,4 +36,4 @@ row34:22: SyntaxWarning: invalid escape sequence '\c'
 row35:22: SyntaxWarning: invalid escape sequence '\c'
 row36:22: SyntaxWarning: invalid escape sequence '\c'
 row37:22: SyntaxWarning: invalid escape sequence '\c'
-memcap: peak 0 MB rc=0
+

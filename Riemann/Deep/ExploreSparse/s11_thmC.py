@@ -1,4 +1,4 @@
-# explore61 s11: Theorem C numbers.  d_N <= |chi - h| + sum_j |e_j| dist(P_W1 rho_j, V_N)  (in-W1 power function), h = hybrid optimizer:
+# analysis s11: Theorem C numbers.  d_N <= |chi - h| + sum_j |e_j| dist(P_W1 rho_j, V_N)  (in-W1 power function), h = hybrid optimizer:
 #   bound on P:  P_C = 2 D sqrt(Q_pw) + Q_pw,  Q_pw = (sum |e_j| sqrt((S-Om)_jj))^2  >= Q = e'(S-Om)e;
 #   full-space power bound (no W1 projection): P_full = 2 D sqrt(F) + F,  F = (sum |e_j| sqrt(S_jj))^2  >= P.
 import glob, math, numpy as np

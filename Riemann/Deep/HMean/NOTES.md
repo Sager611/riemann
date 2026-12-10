@@ -2,7 +2,7 @@
 
 ## 0. Setup (03:25 UTC)
 - S_B = Σ_{0<γ≤T} ζ′(ρ)²B(ρ)², B = Σ_{k≤y} μ(k)P(log(y/k)/log y)k^{-s}, y = T^θ. H: S_B ~ (TL³/2π)(u² − 1/12), u = ½ + θ∫P.
-- Literature (scouts, .scratch/hmean/scout_k2.md, scout_lit.md): θ = 0 case Σζ′(ρ)² is CONJECTURED (RH) by Hughes–Pearce-Crump,
+- Literature (review, [local file], scout_lit.md): θ = 0 case Σζ′(ρ)² is CONJECTURED (RH) by Hughes–Pearce-Crump,
   arXiv 2509.07792 conj:secmom, leading term (1/2π)∫(L³/6 + …)dt; = our recipe at θ = 0 (1/6). No paper proves any k ≥ 2 holomorphic moment.
 - Tools: Durkan–Hughes–Pearce-Crump 2601.18025: Σ_{T<γ≤2T} χ(ρ)X^ρ for all X ≥ 1 (three ranges, error O(T^{1/2}log²T) + edge terms); χ only, not χ².
   BHB 1302.5018: θ < ½ forced by Lemma 2, M_{ν,3} ≪ y^{1/3}T^{5/6+ε} (large moduli q ≤ y), via Heath-Brown's generalised Vaughan identity.
@@ -35,7 +35,7 @@
   Checks: f(1) = u² − 1/12 (H); f(0) = ½ + 2μ + μ² = recipe for ℓΣζ′(ρ)B(ρ)² (θ=0: Fujii's ½); the same recipe gives BHB's S₁ ~ (TL²/2π)(½ + θ∫P).
 - Meaning: moduli n ∈ (τ^κ, τ] of the length-T twist carry μ(1−κ)² + (1−κ)³/3 (units ℓ² per zero); at κ = ½: μ/4 + 1/24, i.e. 25 % (θ = 0)
   to 22 % (θ = ½) of H's main term. The twist Ẽ_K B² has length τ^κ y²: BHB's first-moment range (length < T^{1/2}) is κ + 2θ < ½.
-- Numerics, zeros 50001–10⁵ (L_rms = 9.11; logs/kappa_low.log; 59 s, memcap peak 70 MB): F(1) = exact S_B to 4 digits (ζ′(ρ) ≈ Ẽ_τ(ρ)).
+- Numerics, zeros 50001–10⁵ (L_rms = 9.11; logs/kappa_low.log; 59 s, resource wrapper peak [measurement omitted]): F(1) = exact S_B to 4 digits (ζ′(ρ) ≈ Ẽ_τ(ρ)).
   Tail F(κ) − F(1) vs prediction: θ = 0: κ = .5: .0436/.0417, .6: .0223/.0213, .7: .0096/.0090, .8: .0028/.0027;
   θ = ½ (μ = .257): κ = .5: .1103/.1060, .6: .0644/.0625, .7: .0318/.0322. Small κ deviates by O(1/L) (κ=0, θ=0: .562 vs .5).
 

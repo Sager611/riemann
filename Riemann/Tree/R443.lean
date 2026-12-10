@@ -17,7 +17,7 @@
   ∫|u|²x^{2σ−1}dx, called by the authors the Hilbert counterpart of Beurling's L^p scale; it does not imply our natural-number L^p
   criterion (discoveries/nyman-beurling-lp.md): DIFFERENT.
 * [check] Thm C (l. 76) and Prop 5.7 (l. 1090): changing λ on a prime set with π_S(x) ≍ x^β breaks the exponent 2Θ when β > Θ and
-  x^{1/2+o(1)} changes preserve it; liminf_{u↓0} u^{2m−1}J(β + u/2) ≥ |a_ρ|² per pole; no flaw; explore33's planted Beurling zero
+  x^{1/2+o(1)} changes preserve it; liminf_{u↓0} u^{2m−1}J(β + u/2) ≥ |a_ρ|² per pole; no flaw; analysis's planted Beurling zero
   is a different model.
 * Exploration (tool transfers, tested): Johnson–Lindenstrauss (preserves distances of sampled zero vectors, controls neither Re ρ
   nor d_N), Simes/Benjamini–Hochberg (zero deviations are no calibrated p-values), Störmer–Verlet backward error analysis

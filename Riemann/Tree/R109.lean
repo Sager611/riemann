@@ -1,5 +1,5 @@
 /-!
-# Round 109 — ideas to break the 13/15 floor of the OpenAI/Liu positivity system
+# Round 109 — ideas to break the 13/15 floor of the external/Liu positivity system
 
 Floor (Riemann/Deep/QRHImprove/REPORT.md): the upper-bound side forces B ≥ 13/15 ≈ 0.8667 via the
 reflected-energy term (5ℓ − 1)₊/4 once the detector length ℓ > 1/5.

@@ -17,4 +17,4 @@ start 13: sampled 1.00000  fine 1.00000
 start 14: sampled 1.00000  fine 1.00000
 start 15: sampled 0.99998  fine 1.00000
 BEST X_0 fan (fine sample): 0.8969787582472525
-memcap: peak 100 MB, rc 0, 86 s
+

@@ -1,5 +1,5 @@
 {"m": 4, "r": 0.31, "it": 0, "lam_min_weight": 0.24, "facets": [[0.17572, 0.8709, 0.93297], [0.17872, 0.86867, 0.93128]], "lam_lb": 0.93297, "sec": 0.2}
-/home/ec2-user/venv/lib/python3.12/site-packages/scipy/optimize/_numdiff.py:710: RuntimeWarning: invalid value encountered in subtract
+[local path]:710: RuntimeWarning: invalid value encountered in subtract
   df = [f_eval - f0 for f_eval in f_evals]
 {"m": 4, "r": 0.31, "it": 1, "lam_min_weight": 0.1353, "facets": [[0.08251, 0.93986, 0.96023], [0.15935, 0.88307, 0.88307]], "lam_lb": 0.96023, "sec": 0.3}
 {"m": 4, "r": 0.31, "it": 2, "lam_min_weight": 0.1977, "facets": [[0.13656, 0.89997, 0.94035], [0.15556, 0.88588, 0.9362]], "lam_lb": 0.94035, "sec": 0.5}

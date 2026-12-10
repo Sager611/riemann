@@ -1,5 +1,5 @@
 
-# explore40: small-gap dual LP (explore34 / Lamzouri Thm Main2) + EXACT local realizability:
+# analysis: small-gap dual LP (analysis / Lamzouri Thm Main2) + EXACT local realizability:
 # the Palm weights mu_k (k < R) must be the pair statistics of a stationary hard-core 0/1 lattice process,
 # encoded by a shift-consistent probability vector p on hard-core words of length R (1D: consistent R-marginals
 # extend to a stationary (R-1)-Markov process, so this is necessary and sufficient for the range-(R-1) pair data).

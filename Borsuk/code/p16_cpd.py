@@ -1,5 +1,6 @@
 # Coloured power diagrams vs SAT colouring: fit m = 5k Voronoi cells to a sampled 5-colouring (kissat at threshold t),
 # then hill-climb sites/offsets to minimise the max same-colour sample distance.
+import os as _paths_os
 import numpy as np, sys, json, time, ctypes
 sys.path.insert(0, 'Borsuk/code')
 from p6_pd import body, interior
@@ -19,7 +20,7 @@ lo = 0.85; I, J, DD = [], [], []
 for i0 in range(0, n, 500):
     d = d2(S[i0:i0 + 500], S); a, b = np.nonzero(d >= lo * lo); m_ = (i0 + a) < b; I.append((i0 + a[m_]).astype(np.int32)); J.append(b[m_].astype(np.int32)); DD.append(np.sqrt(d[a[m_], b[m_]]))
 I, J, DD = np.concatenate(I), np.concatenate(J), np.concatenate(DD); o = np.argsort(-DD); I, J, DD = np.ascontiguousarray(I[o]), np.ascontiguousarray(J[o]), DD[o]
-lib_c = ctypes.CDLL('Borsuk/.scratch/libwt.dylib'); lib_c.worst_pd.restype = ctypes.c_long
+lib_c = ctypes.CDLL((_paths_os.environ.get('RIEMANN_PATH_D7B91EE370', 'input-d7b91ee370.dylib'))); lib_c.worst_pd.restype = ctypes.c_long
 P_ = lambda a: a.ctypes.data_as(ctypes.c_void_p); S = np.ascontiguousarray(S); alive = np.ones(n, np.uint8); lab = np.zeros(n, np.uint8)
 def val(G, c, cl):
     G = np.ascontiguousarray(G, dtype=np.float64); c = np.ascontiguousarray(c, dtype=np.float64); cl = np.ascontiguousarray(cl, dtype=np.int32)

@@ -4,7 +4,7 @@
 // sums P(a_i)+a_{i+1} distinct.  Build: cc -O2 -o classify_a229827 classify_a229827.c ; run: ./classify_a229827 p k
 // Expected (2026-11-05):  q=2: 1 orbit, 0 failing | q=3: 3, only c-x | q=4: 6, c-x + 1 orbit (8 fns: w x + c, w^2 x + c)
 //   q=5: 16, only c-x | q=7: 477, only c-x | q=8: 312, c-x + 10 orbits (20152 fns = the even permutations except x+c)
-//   q=9: 11520 orbits (10.5 s, 50 MB), c-x + 5 orbits (648 odd permutations; sizes 108, 216, 216, 54, 54), max 7 distinct sums.
+//   q=9: 11520 orbits (10.5 s, ), c-x + 5 orbits (648 odd permutations; sizes 108, 216, 216, 54, 54), max 7 distinct sums.
 // Classify all P: F_q -> F_q with sum_x P(x) = 0 (i.e. deg P < q-1), q = p^k <= 9,
 // up to P -> g P g^{-1} + c (g in AGL(k,p) acting on the additive group F_p^k), and decide whether some
 // circular permutation (a_1..a_q) of F_q has all q sums P(a_i) + a_{i+1} distinct.

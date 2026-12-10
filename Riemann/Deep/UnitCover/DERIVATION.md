@@ -174,7 +174,7 @@ python-flint Arb at 200 bits; every proof inequality is a certified ball sign (p
 r, s, α, a₀, b₀, c' and cell boundaries; the chosen values are then certified. Roundings: all upper bounds are ball upper ends;
 input constants as stated (1.01624, BMOR's 0.22737 and 1.567 inside explprog) or rounded up (B). Integers (closed sets, Smith
 divisors, closures) are exact. Printed statement constants are ball upper ends rounded up (ceil_str). One command, about 50 s,
-35 MB peak (measured), one thread:
+ peak (measured), one thread:
 `uv run --no-project --with python-flint --with mpmath python3 cert.py all` → logs/cert_output.txt.
 
 ## 8. Adversarial checklist

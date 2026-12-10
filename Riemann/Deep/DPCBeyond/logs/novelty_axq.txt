@@ -37,8 +37,8 @@ NEW  2601.06292 2026-01-09 The discrete second moment of mixed derivatives of th
 
 
 ### abstracts
-SEEN 2610.24612 2026-10-17 Human Exposition of Claude's 2/3 Theorem on the zeros of zeta
-   We expose Claude's proof that $N_0(T)\ge 0.6725 N(T)$ where $N(T)$ is the number of zeros of zeta satisfying $0<\mathop{\mathrm{Re}}ρ\le T$, and $N_0(T)$ the number of those zeros that are simple and on the critical line. Unconditionally it was only known that $N_0(T)\ge 0.4166 N(T)$. This proof is simpler than the previous ones and takes a different approach.
+SEEN 2610.24612 2026-10-17 Human Exposition of analysis's 2/3 Theorem on the zeros of zeta
+   We expose analysis's proof that $N_0(T)\ge 0.6725 N(T)$ where $N(T)$ is the number of zeros of zeta satisfying $0<\mathop{\mathrm{Re}}ρ\le T$, and $N_0(T)$ the number of those zeros that are simple and on the critical line. Unconditionally it was only known that $N_0(T)\ge 0.4166 N(T)$. This proof is simpler than the previous ones and takes a different approach.
 SEEN 2610.15989 2026-10-11 Zero density in short strips and short-interval bounds toward Hypothesis S
    We deduce zero-density estimates in short vertical strips from short-interval moments of globally tempered automorphic $L$-functions, by adapting the large-value estimate of Guth and Maynard and the Type II zero argument of Maynard and Pratt to the framework of Ye and Zhang. For the Riemann zeta function, we obtain $N_ζ(σ;T,T+T^a)\ll T^{15a(1-σ)/(3+5σ)+\varepsilon}$ for $2/3\le a\le1$ and $7/10\leσ\le4/5$, improving Ye--Zhang's exponent in the interior of this range. Combining the localized density bound with the recent quasi-Riemann theorems, we estimate smoothed prime-power sums with phase $\exp(2πiαn^β)$ on intervals of length $K^δ$. For $0<β<13/20$, we obtain a power saving whenever $\max\{17/30,1-β\}<δ<1$; in particular the square-root phase admits every $δ>17/30$. A revised transform estimate retains both the stationary spread and the Fourier width $K/L$. For example, the bound
 SEEN 2610.18923 2026-10-12 Large value estimates for Dirichlet polynomials and trilinear sums over short intervals

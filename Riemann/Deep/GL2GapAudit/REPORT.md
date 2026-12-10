@@ -48,19 +48,19 @@ TeX: arXiv 1410.7765 (single file; line numbers as GapFamily's).
   Re/Im and exact telescoping (the boundary products combine to Re(g^{(p)}conj g^{(q)})), end terms O(T^{1−2δ}). Clarification
   (straddling gap, B < A) adopted.
 
-## Runs (from Riemann/Deep/GL2GapAudit; OMP etc. = 1; each under bash ../../../.scratch/memcap.sh 290 <s>)
+## Runs (from Riemann/Deep/GL2GapAudit; OMP etc. = 1; each under bash [local file] 290 <s>)
 | command | time | peak |
 |---|---|---|
-| cd run; JJ=6 SRC=logs/gl2_J6_1.744m.json uv run --no-project --with python-flint --with numpy python3 cert5.py gl2J6_1.744m 0 0 0 61 | 10 s | < memcap sampling (GapFamily: 22 MB) |
+| cd run; JJ=6 SRC=logs/gl2_J6_1.744m.json uv run --no-project --with python-flint --with numpy python3 cert5.py gl2J6_1.744m 0 0 0 61 | 10 s | < resource wrapper sampling (GapFamily: ) |
 | cd run; uv run --no-project python3 gl2crit.py gl2J6_1.744m 218/125 | < 1 s | — |
-| uv run --no-project --with mpmath python3 indep.py run/logs/gl2_J6_1.744m.json run/logs/cert5_gl2J6_1.744m.json 22 (also 8) | 18 s | 14 MB |
-| gp -q -s 120000000 run_T200.gp, run_T400.gp (read meanval.gp; laurent.gp alone: 11 s, 74 MB) | 36 s, 149 s | 78 MB (RSS 87 MB) |
-| gp -q -s 64000000 zeros.gp (zero count, T = 200) | 31 s | 12 MB |
-| T = 1000 attempt: killed at the 900 s limit (lfun cost grows with height); not retried | — | 78 MB |
+| uv run --no-project --with mpmath python3 indep.py run/logs/gl2_J6_1.744m.json run/logs/cert5_gl2J6_1.744m.json 22 (also 8) | 18 s |  |
+| gp -q -s 120000000 run_T200.gp, run_T400.gp (read meanval.gp; laurent.gp alone: 11 s, ) | 36 s, 149 s |  |
+| gp -q -s 64000000 zeros.gp (zero count, T = 200) | 31 s |  |
+| T = 1000 attempt: killed at the 900 s limit (lfun cost grows with height); not retried | — |  |
 
 ## Files
 - Riemann/Deep/GL2GapAudit/: REPORT.md, FULLPROOF.md, indep.py, meanval.gp, laurent.gp, zeros.gp, run_T200.gp, run_T400.gp; run/ (copies of
   cert5.py, exact5.py, exact6.py, gl2crit.py; run/logs: float form, cert JSON, criterion JSON and logs); logs/ (indep_M22.log,
-  laurent.log, meanval_T200.log, meanval_T400.log, zeros_T200.log). .scratch/gl2gapaudit/STATE.md.
+  laurent.log, meanval_T200.log, meanval_T400.log, zeros_T200.log). [local file]
 
 RH relevance: N8, N12

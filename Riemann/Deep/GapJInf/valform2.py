@@ -1,4 +1,4 @@
-"""gapjinf: independent validity check of a saved form on explore53's Legendre bubble basis (validate53.basis), with the
+"""gapjinf: independent validity check of a saved form on analysis's Legendre bubble basis (validate53.basis), with the
 degree-adapted scaling g^(min(deg, J) - 1/2) of the basis (well conditioned as g -> 0; same eigenvalues in exact arithmetic).
 min over gaps g in [1e-6 pi, pi] of the smallest eigenvalue of the form relative to the H^J Gram matrix.
 usage: valform2.py form.json [N]"""

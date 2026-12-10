@@ -9,7 +9,7 @@
 * No counterexample: 2610.32798 (Schrijver–Seymour-type matroid labelling conjecture, G = Z₂³, uniform matroids,
   n ≤ 6: 1,492,616 cases), 2610.34643 (underspecified), 2610.35779 (authors already to p = 14). math.AC timed out;
   math.FA had no open testable conjecture.
-* Fasi–Higham (Orca, partial): exact first failures k_min(m) for odd m ≤ 41 grow like 2m + 13 (m = 41: 95), so
+* Fasi–Higham: exact first failures k_min(m) for odd m ≤ 41 grow like 2m + 13 (m = 41: 95), so
   failures stay far above the diagonal.
 -/
 

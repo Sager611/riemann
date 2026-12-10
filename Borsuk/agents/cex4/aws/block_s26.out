@@ -1,9 +1,9 @@
 {"pairs": ["01", "03"], "numin": 0.001, "starts": 300, "best_margin": 44.993}
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/cex4/block12.py", line 41, in <module>
-    if best[1] is not None: np.save('/tmp/bc/block12_best.npy', best[1])
+  File "Borsuk/agents/cex4/block12.py", line 41, in <module>
+    if best[1] is not None: np.save('[local path]', best[1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ec2-user/venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 568, in save
+  File "[local path]", line 568, in save
     file_ctx = open(file, "wb")
                ^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/tmp/bc/block12_best.npy'
+FileNotFoundError: [Errno 2] No such file or directory: '[local path]'

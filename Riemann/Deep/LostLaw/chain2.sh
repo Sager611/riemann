@@ -1,7 +1,7 @@
 #!/bin/bash
-# sequential chain, one compute process at a time; alarm 1500 s; external RSS watchdog (kill > 290 MB)
-cd /Users/adriansager/playground/riemann/.scratch/lostlaw
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+# sequential chain, one compute process at a time; alarm 1500 s; external RSS review (kill > )
+cd ${RIEMANN_PATH_3B88DA9331:-input-3b88da9331}
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}" VECLIB_MAXIMUM_THREADS="${VECLIB_MAXIMUM_THREADS:-1}" NUMEXPR_NUM_THREADS=1
 watch() { # tp pattern tag
   while kill -0 $1 2>/dev/null; do
     for pid in $(pgrep -f "$2"); do

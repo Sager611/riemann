@@ -24,7 +24,7 @@ cell CAP face ax 2 sg +1: ok, patches 2840, fails 0, worst -2.10988e-06
 cell CAP face ax 3 sg -1: ok, patches 72, fails 0, worst -2.10988e-06
 cell CAP face ax 3 sg +1: ok, patches 72, fails 0, worst -2.10988e-06
 ALL OK  total patches 23440
-memcap: peak 6 MB, rc 0, 221 s
+
 
 real	3m40.704s
 user	2m38.930s

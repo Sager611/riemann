@@ -2,7 +2,7 @@ VERDICT: MECHANISM — PR 137 lowers only the class count R_d at the contact, by
 
 # B2Below: how QuasiRiemannTracker PR 137 goes below B_2, and how far its mechanism reaches (node N7, b2below, 12–14 Nov 2026)
 
-Sources: PR 137 head 9d81a4c0 (521 files, `.scratch/b2below/src`; paths below relative to `Submissions/marked_anchor_induction/Qrh/`); audited scalar model [Hexagon2](../Hexagon2/REPORT.md); levers [BeyondB2](../BeyondB2/REPORT.md). Details: [MECHANISM.md](MECHANISM.md). Session paused 12 Nov 22:36 → 14 Nov 17:23 UTC (machine/API); the tracker state below is from 14 Nov 17:25 UTC.
+Sources: PR 137 head 9d81a4c0 (521 files, `[local file]`; paths below relative to `Submissions/marked_anchor_induction/Qrh/`); audited scalar model [Hexagon2](../Hexagon2/REPORT.md); levers [BeyondB2](../BeyondB2/REPORT.md). Details: [MECHANISM.md](MECHANISM.md). Session paused 12 Nov 22:36 → 14 Nov 17:23 UTC (machine/API); the tracker state below is from 14 Nov 17:25 UTC.
 
 ## Short answer
 1. **Mechanism.** One inequality changes: the slot capacity of the two moments that the count window of the PR103 return consumes. The count R_d at the contact falls from 0.6265692817 to 0.6262976997, and nothing else in the scalar system moves.
@@ -120,11 +120,11 @@ Feed any minorant of the resulting gains to PR 137's improved count window of th
 - **Count:** the three-way count balance (short_balance, long_balance).
 - The balance reads δ = (5w/4 − 5/6)/(w − 1/2 − ideal(w)) = thr(w, ideal(w)): the contact amplitude equals the HIGH threshold at the crossing width.
 
-**Where the degree-9 polynomial comes from** (poly143.py; exact sympy, 8 s, 16 MB):
+**Where the degree-9 polynomial comes from** (poly143.py; exact sympy, 8 s, ):
 - **KKT contact:** δ = (45w − 14)/(6(9w + 1)) (PR 141's density). The balance then forces ideal(w) = −(45w² − 2w − 24)/(2(45w − 14)). The zero margin gives θ = (99w − 14)/(12(9w − 1)), a Möbius map with inverse w = 2(6θ − 7)/(9(12θ − 11)). Equivalently θ = (14 + 25δ)/(18 + 24δ) (theta_density_relation).
 - **Fifth power:** the closed form satisfies (P(w) − ideal(w))⁵ = (5/16)⁵·7·w⁴(w − 2/3) (PR 141 ideal_gap_pow_five). Here P − ideal = (95/48)(27w² − 12w − 4)/(45w − 14), which is where 19⁵ comes from.
 - **Substitution** gives −48600000·(15θ − 13)·Q₉(θ) = 0. Q₉ has exactly the coefficients of PR 143's root([−274959111914881, …, 487371101862528]), and θ = 13/15 is a spurious factor. PR 143's form 3888·19⁵(15t−13)⁴(1−t)⁵ − 7(7−6t)⁴(9t−7)⁵ equals −Q₉.
-- **Values:** θ_∞ = 0.873345856106718576801184796065 (mpmath 40 digits, theta_inf.py; it equals the orchestrator's value), w* = 0.752322053814, δ* = 0.425830047445, R_d = 0.626527230130.
+- **Values:** θ_∞ = 0.873345856106718576801184796065 (mpmath 40 digits, theta_inf.py; it equals the review's value), w* = 0.752322053814, δ* = 0.425830047445, R_d = 0.626527230130.
 
 **Ceiling verdict.**
 - θ_∞ is the ceiling of the marked-anchor mechanism in the sense of §4. Every admissible finite chain has gain ≤ ideal (our comparison lemma, repaired after the second review), and the count and the margin are monotone in the gain.
@@ -144,7 +144,7 @@ Feed any minorant of the resulting gains to PR 137's improved count window of th
 The corrected wordings in §2 already cite θ_∞ (PR 141/143) as the exhausted limit.
 
 
-## 7. Uniform obstruction: referee gap A closed (obstruction.py, 23 exact or interval checks, 0 failed; sympy + mpmath.iv, 5 s, 15 MB)
+## 7. Uniform obstruction: referee gap A closed (obstruction.py, 23 exact or interval checks, 0 failed; sympy + mpmath.iv, 5 s, )
 **Theorem.** Take θ ∈ [17/25, θ_∞) and any h > 0. Pay the return's count by any certificate of the class 𝒞 below, with every improved capacity coming from anchors of PR 137's stage lemma. Then the return's top-edge margin fails at the single point (δ*, x) = (0.4258300474448933…, 1/2), whatever h is. So no θ < θ_∞ is certified. Below 17/25 the count-free 13/15 floor of the same system (R109) applies instead.
 - **Witness.** w* = 2(6θ_∞ − 7)/(9(12θ_∞ − 11)) = 0.752322053813543, δ* = (45w* − 14)/(6(9w* + 1)), R* = 5/9 + δ*/6 = 0.6265272301297044.
   - All three are enclosed through PR 141's rational isolation of θ_∞ (width 10⁻²⁴; E1).
@@ -203,7 +203,7 @@ So this lever is exhausted: no admissible choice of chain, h or window certifies
 | poly143.py, theta_inf.py | exact derivation of PR 143's degree-9 polynomial; θ_∞ and levers to 30 digits |
 | obstruction.py | §7: uniform obstruction and chain invariants, 23 exact or interval checks |
 | check_identity.py | the reviewer's w-identity |
-| run_all.sh | reruns everything into run.log, with peak footprints of 8–21 MB (memcap ≤ 51 MB, single thread) |
+| run_all.sh | reruns everything into run.log, with peak footprints of 8– (resource wrapper ≤ [measurement omitted], single thread) |
 
 Run: `bash Riemann/Deep/B2Below/run_all.sh` (about 2 min; uv with mpmath and numpy).
 

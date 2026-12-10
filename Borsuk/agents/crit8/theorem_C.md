@@ -1,11 +1,11 @@
-# Theorem C — C7[K4] is not a diameter subgraph of R^8 (agent crit8, 2026-12-02)
+# Theorem C — C7[K4] is not a diameter subgraph of R^8 (agent a research track, 2026-12-02)
 
 Status: PROVED. Reviewer 1 (fresh, 2026-12-02 ~22:25 UTC): Theorem C no gap; GAPS only in a corollary (chi_f parenthetical, removed).
 Reviewer 2 (fresh, ~22:33 UTC): Theorem C sound; GAPS only in wording ((B) equality, family chromatic formula, scope of the SOS claim), fixed.
-Novelty (scout, arXiv only, ~22:33 UTC): NOT FOUND for C7[K4] in R^8 or for Lemma K (closest: arXiv:2005.04542, arXiv:1507.04230).
+Novelty: NOT FOUND for C7[K4] in R^8 or for Lemma K (closest: arXiv:2005.04542, arXiv:1507.04230).
 Earlier: proof written (elementary); sanity checks code/thmC_check.py (out/thmC_check.json: sin(pi/14) > 2/15 in interval arithmetic;
 random block-bound worst 0.1185 <= 2/15; Lemma Z identity) and code/kneser_robust.py (numerical min-max of Lemma K = 0.222523 for
-(m, D) = (4, 9), (3, 6), (2, 4): the constant sin(pi/14) is attained); fresh reviewer: pending (STATUS.md).
+(m, D) = (4, 9), (3, 6), (2, 4): the constant sin(pi/14) is attained); fresh reviewer: pending ([local file]).
 
 ## Statement
 **Theorem C.** Let G = C7[K4]: vertex set B_0 ∪ ... ∪ B_6 (indices mod 7), |B_i| = 4, uv an edge iff u, v lie in the same

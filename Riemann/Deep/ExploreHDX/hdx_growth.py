@@ -1,4 +1,4 @@
-# hdx_growth.py (explore64): growth of the ceiling with the window. Lam*(c, sqrt c) lower bounds (arb, hdx_ceiling long-range part,
+# hdx_growth.py (analysis): growth of the ceiling with the window. Lam*(c, sqrt c) lower bounds (arb, hdx_ceiling long-range part,
 # optimized envelope, N = 4000 cells) against the constant-envelope sum S(c) = sum_{sqrt c <= n < c} 2 w_n (1 - ln n/ln c) (exact) and the
 # PNT asymptotic 8 sqrt(c)/ln c of S(c).
 import sys, math

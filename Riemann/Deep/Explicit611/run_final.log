@@ -26,7 +26,7 @@ PART E ok: for t >= 1e10: |zeta| <= 0.450013 t^(1/6) log t + 2.588394 t^(1/6) + 
 PART F: for t >= 8.97e17: |zeta| <= 0.409120 t^(1/6) log t + 3.017555 t^(1/6) + -2.920152 (upper ends); sup ratio <= 0.482045 (r1=80, c_tail=1.76) (14s)
 ALL PARTS OK
       387.92 real       332.17 user         5.56 sys
-            49250304  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -42,4 +42,4 @@ ALL PARTS OK
               505546  involuntary context switches
            423838238  instructions retired
            179752561  cycles elapsed
-            19972624  peak memory footprint
+

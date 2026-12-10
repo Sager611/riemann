@@ -1,15 +1,16 @@
-# z5_arb.py — explore66: Arb (python-flint) certification of the Lehmer-pair block (z1/z2), rigorous ball arithmetic.
+# z5_arb.py — analysis: Arb (python-flint) certification of the Lehmer-pair block (z1/z2), rigorous ball arithmetic.
 # (1) Taylor coefficients A_k of H_0(c+w)/scale from M rigorous samples on |w| = R, plus a rigorous aliasing bound from
 #     M5 = max_{|w|=5} |H_0(c+w)| (cover of the circle by boxes); (2) truncation bound for k >= K under e^{-t d^2}, |t| <= smax, |w| <= r0;
 # (3) rigorous: no zero of H_t, H_t' on |w| = r0 and empty exit set for all t in [-2e-3, 0]; zero counts 2 and 1 at t = 0;
 # (4) collision window: H_{t1} takes a negative value on R and is positive at w = +-0.3 (real pair, t1 = t_c + 1e-9);
 #     H_{t2} > 0 on [-0.3, 0.3] (t2 = t_c - 1e-9) => the pair is non-real at t2; hence t_c in (t2, t1).
+from pathlib import Path as _paths_Path
 import json, time, sys
 from math import factorial
 from flint import arb, acb, ctx
 ctx.prec = 200
 T0 = time.time()
-LOG = '/Users/adriansager/playground/riemann/Riemann/Deep/ExploreConley/logs/'
+LOG = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreConley/logs/')
 zs = dict((n, s) for n, s in json.load(open(LOG + 'zeros_6700_6720.json')))
 c = arb(zs[6709]) + arb(zs[6710])          # exact centre (a fixed ball of radius ~1e-60)
 PI = acb(arb.pi()); I = acb(0, 1)

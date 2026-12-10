@@ -34,7 +34,7 @@ Example: cell 500, r = 3/5 goes from 5.9044 to 5.9997. Early cells keep the high
 
 **Novelty.** A record only inside this conditional framework; no external result below 0.1486 is known (REPORT5 search). The certificates are computer-generated; the analytic premises are unrefereed.
 
-**Cost.** About 1.6 CPU-hours (3 niced processes, at most 0.25 GB each). Scratch peaked under 10 MB.
+**Cost.** About  (3 niced processes, at most  each). Scratch peaked under .
 
 **Files** (EVIDENCE2/):
 - floors_dbn5.json and certs_dbn5.json.gz: the floors and their certificate parameters.

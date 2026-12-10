@@ -1,6 +1,6 @@
 # A counterexample to Sun's circular-permutation conjecture for primitive elements (q = 11, a₀ = 2)
 
-Date 2026-10-22. Found by a counterexample-hunting scout (Riemann/Tree/R145.lean); proof and script below.
+Date 2026-10-22. Found by a counterexample-hunting review (Riemann/Tree/R145.lean); proof and script below.
 
 Numbering: conjectures of arXiv 1309.1679 are cited by their printed numbers (arXiv v9 = Nanjing Univ. J. Math. Biquarterly 36 (2019) 134–155). The TeX labels differ: printed 3.k is the k-th conjecture of Section 3, so label Conj3.3 → 3.2, Conj3.4 → 3.3, Conj3.5 → 3.4, Conj3.7 → 3.5 (Sun–Hou), Conj3.8 → 3.6, Conj3.9 → 3.7, Conj3.10 → 3.8, Conj3.11 → 3.9, Conj3.12 → 3.10, Conj3.13–Conj3.18 → 3.11–3.16. Our logs R146–R150 used the labels.
 
@@ -17,7 +17,7 @@ A Hamilton cycle must use both edges at every vertex of degree 2, so it contains
 Full neighbourhoods: 1: {4,5,6}, 2: {3,8}, 3: {2,5,9}, 4: {1,7}, 5: {1,3,10}, 6: {1,8,10}, 7: {4,10}, 8: {2,6,9}, 9: {3,8}, 10: {5,6,7}.
 
 ## Verification
-`python3 verify.py` (< 1 s): recomputes the primitive roots and the neighbourhoods and confirms by exhaustive search that no Hamilton cycle exists. A scout also searched every prime q ≤ 61 and every a₀: (11, 2) is the only failure with q > 7 among primes up to 61.
+`python3 verify.py` (< 1 s): recomputes the primitive roots and the neighbourhoods and confirms by exhaustive search that no Hamilton cycle exists. A review also searched every prime q ≤ 61 and every a₀: (11, 2) is the only failure with q > 7 among primes up to 61.
 
 ## Status (2026-10-22)
 - Original: Z.-W. Sun, arXiv 1309.1679, Conjecture 3.8 (TeX label Conj3.10, l. 629–633): every q > 7, every a₀, no exceptions; arXiv 2610.06289 cites it correctly as Conjecture 3.8. Neither source reports small-q checks.
@@ -27,7 +27,7 @@ Full neighbourhoods: 1: {4,5,6}, 2: {3,8}, 3: {2,5,9}, 4: {1,7}, 5: {1,3,10}, 6:
 - Novelty check (2026-10-22, see NOVELTY.md): KNOWN. Anonymous, "Sun's circular primitive-permutation conjecture: one exception and a complete classification", Zenodo 10.5281/zenodo.23307915 (2026-10-12), gives the same proof that G_{11,2} is not Hamiltonian and claims (11, 2) is the only exception. `census.py` confirms that (11, 2) is the only failure among all 2388 pairs (q, a₀) with 7 < q ≤ 128.
 
 ## More counterexamples in the same paper (arXiv 1309.1679 v9, Section 3)
-Found by a scout (Riemann/Tree/R148.lean), checked exhaustively by `python3 verify2.py` (< 1 s). Statements quoted from the TeX (l. 512–516, 525–534, 541–555).
+Found by a review (Riemann/Tree/R148.lean), checked exhaustively by `python3 verify2.py` (< 1 s). Statements quoted from the TeX (l. 512–516, 525–534, 541–555).
 
 - **Conjecture 3.2** (label Conj3.3; 2013-09-02): *a₁, …, a_n distinct in a finite abelian group G; n ∤ |G|, or n even with cyclic Sylow 2-subgroup. Then some permutation (b₁, …, b_n) with b₁ = a₁ has the n − 1 differences b_i − b_{i+1} pairwise distinct.* Fails for G = Z/6Z, (a₁, …, a₄) = (0, 1, 3, 5) (4 ∤ 6, and the Sylow 2-subgroup is cyclic): after b₁ = 0 the last three entries are the coset 1 + {0, 2, 4}, whose two consecutive differences d, d′ lie in {2, 4} with d + d′ = b₂ − b₄ ≠ 0, forcing d = d′. Same in Z/9Z with (0, 1, 4, 7).
 - **Conjecture 3.3(ii)** (label Conj3.4; 2013-09-03): *n > 2, A an n-subset of G with |G| odd and n ∤ |G|. Then some numbering has the n circular differences a₁ − a₂, …, a_n − a₁ pairwise distinct.* Fails for every 3-term progression {x, x + d, x + 2d} when 3 ∤ |G|: up to rotation the differences are (−d, −d, 2d) or (−2d, d, d). Smallest: G = Z/5Z, A = {0, 1, 2}.
@@ -58,7 +58,7 @@ Checked by `python3 verify3.py` (< 2 s).
   - Known in substance: A229827(ii), refuted by Sun's own Remark 1.3 of v9.
   - New: 3.2, 3.4(i), A228766, 3.10(ii), A228728 (a conjecture silently dropped from v9), 1811.10503 Conj. 4.9 (= MO 316142, unanswered), MO 316143.
 - Version caveat: the homepage journal copy differs from arXiv v9 in exactly one place, 3.3(ii) ("If n ∤ |G|" in v9 becomes "If n = |G| − 1").
-- `python3 census.py` (45 s, 21 MB; `--ext` adds Z/13–Z/16; `--primes 17` checks Z/17 for 3.3(ii) and 3.4(i)) checks all abelian groups of order ≤ 12 exhaustively, up to translations and automorphisms.
+- `python3 census.py` (45 s, ; `--ext` adds Z/13–Z/16; `--primes 17` checks Z/17 for 3.3(ii) and 3.4(i)) checks all abelian groups of order ≤ 12 exhaustively, up to translations and automorphisms.
   - 3.2: a permutation with b₁ = a₁ exists iff neither A nor A∖{a₁} is a coset of a subgroup H with |H| ≥ 3 and Σ_{h∈H} h = 0. This is asserted for every subset and every a₁ (also Z/13–Z/16).
   - 3.3(ii): failures of the v9 version; the n = |G| − 1 version never fails.
   - 3.4(i) and the A228766 general form: failures tabulated.

@@ -1,3 +1,3 @@
-# lake env lean Borsuk/agents/lean4/BorsukREG.lean (2026-12-02 00:33 UTC, Lean v4.35.0-rc2, Mathlib 065356127b), 109 s, peak 2.5 GB
+# lake env lean Borsuk/agents/lean4/BorsukREG.lean (2026-12-02 00:33 UTC, Lean v4.35.0-rc2, Mathlib 065356127b), 109 s, peak [measurement omitted]
 'BorsukREG.cell_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BorsukREG.reg_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]

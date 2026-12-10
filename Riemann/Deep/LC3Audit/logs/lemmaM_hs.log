@@ -87,4 +87,4 @@ second kap=0.3 planted=False N=800 comps=785 merged=15 |Y*|=770 |L|=0 comb_ok=Tr
    ||A'-A||/(kap sqrt N)=5.1526e-02  bound sqrt(2 sum Psi1)/sqrt N=2.5598e+01 | endpoint ||A'-A||/(sqrt(kap) sqrt N)=1.2550e-01
    trA^2/N=1.338304 trA'^2/N=1.342705 triangle_ok=True | |L|=0 <= 4 sqrt(kap) pairs(d<=1)=3636.9: True | pairs(d<=1)/N=2.075
 time 91.4s
-memcap: peak 189 MB rc=0
+

@@ -1,4 +1,4 @@
-# N5END proofs (agent rows58): statements and full proofs of the proved items of N5END.md
+# N5END proofs (agent a research track): statements and full proofs of the proved items of N5END.md
 
 Setting. n ≥ 4. ℝⁿ = W ⊕ Π, W = span(p₀, p₁, p₂) where p₀, p₁, p₂ is a unit equilateral triangle centred at 0
 (|p_i|² = 1/3, |p_i − p_j| = 1, p₀ + p₁ + p₂ = 0), Π = W^⊥ ≅ ℝ^{n−2}; x = (w, b). R² = 1/3.

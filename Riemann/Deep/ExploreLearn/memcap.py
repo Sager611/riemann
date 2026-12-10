@@ -1,4 +1,4 @@
-# explore31: macOS physical footprint (what `top -stats mem` shows) and resident size of this process, in MB.
+# analysis:  physical footprint (what `top -stats mem` shows) and resident size of this process, in MB.
 import ctypes, os
 _lib = ctypes.CDLL('/usr/lib/libproc.dylib')
 class _RI(ctypes.Structure):

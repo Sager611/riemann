@@ -1,7 +1,7 @@
 # AllDisc: the A > 1 least-prime theorem for all discriminants (every quadratic order, both signs)
 
-Date 2026-10-22. Brief: `.scratch/orca/alldisc-brief.md`. Check scripts and outputs: [checks/](checks/) (§9); the scratch directory
-`.scratch/alldisc/` (arXiv listings, abstracts) was deleted. References: [C] = [Combos NOTE](../Combos/NOTE.md),
+Date 2026-10-22. Brief: `[local file]`. Check scripts and outputs: [checks/](checks/) (§9); the scratch directory
+`[local file]` (arXiv listings, abstracts) was deleted. References: [C] = [Combos NOTE](../Combos/NOTE.md),
 [D2] = [Density2 NOTE](../Density2/NOTE.md), [R] = [RCApps NOTE](../RCApps/NOTE.md), [R2] = [RCApps2 NOTE](../RCApps2/NOTE.md),
 [R3] = [RCApps3 NOTE](../RCApps3/NOTE.md), [R4] = [RCApps4 NOTE](../RCApps4/NOTE.md), [R5] = [RCApps5 NOTE](../RCApps5/NOTE.md).
 Paper proofs, not refereed, no Lean. Unconditional (no 2026 half-plane, no Kerr). The inputs are those of [R5]. New here: Lemma M
@@ -383,11 +383,11 @@ squarefree k) remain stronger.
 | [R] §2.4(b), (c), [R5] step 3 | h(D) ≪ \|D\|^{1/2+o(1)} zeros per window | h(Δ) ≤ 5\|Δ\|^{1/2}log²(3\|Δ\|) for every order |
 | [R] §3, [R2] Corollary 5 | forms ↔ ideal classes | Cox Prop 7.20, 7.22, Thm 7.7 (every order); narrow version for Δ > 0 |
 
-The extension therefore holds; no step fails. The scout's worry (the family count and Theorem 3 written for fundamental D; the zero
+The extension therefore holds; no step fails. The review worry (the family count and Theorem 3 written for fundamental D; the zero
 detector counting Ĝ(D) for fundamental D; Siegel zeros through ν_D) is answered by Lemma M with Proposition 1^o, Lemma D with
 Theorem 2^o, and Lemma G with E₂^o and ν_Δ respectively.
 
-## 9. Numerical checks ([checks/](checks/); every script under a hard alarm, all processes < 40 MB)
+## 9. Numerical checks ([checks/](checks/); every script under a hard alarm, all processes < [measurement omitted])
 
 **`genus_orders.py` (Lemma G).** Scope: every non-square discriminant with 3 ≤ |Δ| ≤ 1500, both signs: 1462 discriminants, 550 of them
 non-fundamental. Method: for each fundamental d with |d| ≤ 2|Δ| (d = 1 included), test whether χ_d(n) = 1 for the first 600 values

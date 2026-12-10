@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Support complexes for a hypothetical admissible map CP^2 -> Delta^8 (9 labels), complex analogue of OpenAI #156 Thm 4.3:
+"""Support complexes for a hypothetical admissible map CP^2 -> Delta^8 (9 labels), complex analogue of external #156 Thm 4.3:
 facets are 5-sets; every triple is a face; no two facets meet in exactly one label (a common perpendicular line would have no
 label); every 4-set lies in an even number of facets (mod-2 cycle).  SAT search over the 126 candidate facets."""
 import itertools, json, sys

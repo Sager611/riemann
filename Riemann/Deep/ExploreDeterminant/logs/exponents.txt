@@ -13,4 +13,4 @@ V-route at a = 1/2 (Huxley resonance curves, V = N/Q): theta_V(s); 13/84 = 0.154
   s= 3/4  n*=  31/154  theta_V=   13/84 = 0.154762
   s=   1  n*=     1/5  theta_V=  37/240 = 0.154167
   s=   2  n*=    9/46  theta_V=    7/46 = 0.152174
-memcap: peak 0 MB rc=0
+

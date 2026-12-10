@@ -3,15 +3,15 @@ import Riemann.Deep.QRH.Bridge
 /-!
 # Dirichlet L-functions right of 7/8: no Siegel zeros (rung 2)
 
-Corollaries of OpenAI's `OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re`
+Corollaries of external's `OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re`
 (ported in Riemann/Deep/QRH/, Apache 2.0): every Dirichlet L-function has no zero with
 Re s > 7/8, apart from the pole of the principal character at s = 1.
 
 * `LFunction_real_ne_zero`: no real zero β > 7/8 (so no Siegel zeros at all).
 * `zeroFree_region_log`: L(s, χ) ≠ 0 for Re s ≥ 1 - 1/(8 log q), q ≥ 3: the classical
   zero-free region, uniform in t and with no exceptional zero.
-* `exists_absolute_real_zero_gap`: the exact statement of OpenAI's `SiegelZeros` comparator
-  challenge (which OpenAI proved by a separate argument), here with c = log 3 / 8 and a
+* `exists_absolute_real_zero_gap`: the exact statement of external's `SiegelZeros` comparator
+  challenge (which external proved by a separate argument), here with c = log 3 / 8 and a
   two-line proof from the 7/8 theorem.
 -/
 
@@ -54,7 +54,7 @@ theorem zeroFree_region_log {q : ℕ} [NeZero q] (hq : 3 ≤ q) (χ : DirichletC
     linarith
   exact LFunction_ne_zero_of_seven_eighths_lt_re χ (by linarith) hpole
 
-/-- OpenAI's `SiegelZeros` comparator statement (`OAI.SiegelZeros.WeightedTorusJets.
+/-- external's `SiegelZeros` comparator statement (`OAI.SiegelZeros.WeightedTorusJets.
 exists_absolute_real_zero_gap`), derived from the 7/8 theorem with c = log 3 / 8. The hypotheses
 "primitive" and "real" are not needed. -/
 theorem exists_absolute_real_zero_gap :

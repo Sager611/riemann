@@ -1,8 +1,8 @@
 NO IDEA: Fourier-quasicrystal / Lee–Yang theory classifies constant-density zero sets of polynomials on a finite torus, and ζ's zero measure is outside that class on every count (density log(T/2π)/2π, Fourier masses growing like e^{X/2}, a continuous archimedean part, and a prime-power spectrum that on any finite prime torus forces arithmetic progressions); the Lee–Yang / Hermite–Biehler mechanisms that do reach ζ-type functions are either crystalline toys (Euler-product torus models are real-rooted only for small X, where from height 10⁴ on their zeros are measurably more rigid than ζ's) or exactly as strong as the zero-free half-plane (Lagarias' differenced ξ, threshold h = sup Re ρ − 1/2).
 
-# Exploration explore5: Fourier quasicrystals, crystalline measures, Lee–Yang varieties → RH tree (2026-11-05)
+# Exploration analysis: Fourier quasicrystals, crystalline measures, Lee–Yang varieties → RH tree (2026-11-05)
 
-Brief: `.scratch/orca/explore5-brief.md`. Sources: arXiv abs pages and e-prints (export API throttled, HTTP 429, from 12:45), arXiv listings 2026-10 and 2026-11 for math.CA, math.NT, math.CV, math.SP, math.MP, and our NOGO/TREE/ExploreStatMech. Not repeated: NOGO R2.5, R2.6, R7.9, R34, R13.7, explore1 transfer B (Lee–Yang lift of the Riemann–Siegel main term). Derivations: `derivations.md`.
+Brief: `[local file]`. Sources: arXiv abs pages and e-prints (export API throttled, HTTP 429, from 12:45), arXiv listings 2026-10 and 2026-11 for math.CA, math.NT, math.CV, math.SP, math.MP, and our NOGO/TREE/ExploreStatMech. Not repeated: NOGO R2.5, R2.6, R7.9, R34, R13.7, analysis transfer B (Lee–Yang lift of the Riemann–Siegel main term). Derivations: `derivations.md`.
 
 ## Survey (one page)
 - **Classification (Dyson's "classify 1-D quasicrystals" is solved for integer masses, and ζ is not in the class).**
@@ -43,7 +43,7 @@ Under RH, the explicit formula says the Fourier transform of μ = Σδ_γ consis
 
 **Rigidity lemma (ours, elementary; `derivations.md` D1).** In KS the coefficient of μ̂_P at ⟨m,ℓ⟩ is ∝ ⟨m,ℓ⟩c_m, where log P = Σc_m z^m on 𝔻ⁿ. If the spectrum lies on prime powers {k log p} (as in ζ's explicit formula), then P = c·Π_j Q_j(z_j). LY then forces unimodular roots, so the zero set is a finite union of arithmetic progressions.
 - On any finite prime torus, ζ's prime-power-only spectrum therefore gives periodic zero sets.
-- Non-periodic structure needs composite or reflected lines, which ζ does not have, or the archimedean factor, whose phase θ(t) is not a torus flow. Linearising θ is explore1's dead Riemann–Siegel model.
+- Non-periodic structure needs composite or reflected lines, which ζ does not have, or the archimedean factor, whose phase θ(t) is not a torus flow. Linearising θ is analysis's dead Riemann–Siegel model.
 
 **Toy (argued, not computed; D2).** A finite Euler product with exact conductor, F_P = (P#)^{s/2}/ζ_P(s) + (s ↔ 1−s), is Lee–Yang for every P. It satisfies RH by Hermite–Biehler, since each factor |p^{s/2} − p^{−s/2}| grows across the line.
 - Its prime lines carry the 1/ζ sign, +Λ(n)/(2π√n). ζ has −Λ(n)/(2π√n).
@@ -119,15 +119,15 @@ The mechanism transfers to DH with DH's own half-plane, so on its own it is DH-b
 | 2 | T-B: Euler-product torus models with the Γ-factor | N13, N12 | medium | ≈ 0 (real-rooted only in the crystalline phase; X → ∞ is the wrong AFE) | DH-filter illustration | dies; known in kind (Gonek) |
 | 3 | T-A: FQ hypotheses audit + prime-power rigidity lemma | N13, N1 | medium | 0 | NOGO line | dies |
 
-## Suggested NOGO line (orchestrator)
-- explore5 (Orca exploration: Fourier quasicrystals / Lee–Yang) NO IDEA. ζ's zero measure fails every FQ hypothesis: density log(T/2π)/2π, Fourier masses ~ e^{X/2} cancelled only by the pole (that is RH), a continuous Γ-part, and a prime-power spectrum, which on any finite prime torus forces arithmetic progressions (lemma). Euler-product torus models with the Γ-factor are real-rooted only for small X (from T ≈ 10⁴ on with zeros measurably more rigid than ζ's), while the DH model is off-line from X = 10 at every height. Lagarias' differenced ξ has a Lee–Yang threshold equal to the zero-free half-plane (now h > 0.37338; DH numerically 0.2981 against 0.3085). [ExploreQuasicrystal](Riemann/Deep/ExploreQuasicrystal/REPORT.md)
+## Suggested NOGO line
+- analysis NO IDEA. ζ's zero measure fails every FQ hypothesis: density log(T/2π)/2π, Fourier masses ~ e^{X/2} cancelled only by the pole (that is RH), a continuous Γ-part, and a prime-power spectrum, which on any finite prime torus forces arithmetic progressions (lemma). Euler-product torus models with the Γ-factor are real-rooted only for small X (from T ≈ 10⁴ on with zeros measurably more rigid than ζ's), while the DH model is off-line from X = 10 at every height. Lagarias' differenced ξ has a Lee–Yang threshold equal to the zero-free half-plane (now h > 0.37338; DH numerically 0.2981 against 0.3085). [ExploreQuasicrystal](Riemann/Deep/ExploreQuasicrystal/REPORT.md)
 
 ## Files
 | file | content | run time |
 |---|---|---|
 | `derivations.md` | lemma D1, toy D2, threshold D3 | — |
 | `t1_audit.py`, `t1_out.txt` | hypotheses audit | 14 s |
-| `t2_models.py`, `t2_out.txt` | ζ and DH torus models; needs Odlyzko's `zeros1` (re-download to `.scratch/explore5/dl/`) | 1034 s |
+| `t2_models.py`, `t2_out.txt` | ζ and DH torus models; needs Odlyzko's `zeros1` (re-download to `[local file]`) | 1034 s |
 | `t2b_euler_part.py`, `t2b_out.txt` | zeros of the DH Euler part (imports t2, so it also needs `zeros1`) | 400 s |
 | `t3_lagarias.py`, `t3_out.txt` | A_h counts for DH and ξ; numpy Hurwitz–Euler–Maclaurin checked against mpmath to 5·10⁻¹² | 79 s |
 | `t3b_bisect.py`, `t3b_out.txt` | DH threshold bisection | 217 s |

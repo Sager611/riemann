@@ -11,8 +11,8 @@ NO RECORD (2026-11-04): our certified V*(K_M) ≤ 3.1 (M > 2.09) is beaten for M
   any certificate of this kind can reach is about 3.073. Ours (3.1, at u = 2.09) is within 0.03 of that limit.
 - Rigor: interval arithmetic in double precision with outward widening after every operation (rigorous enclosures),
   rotations parametrized rationally (no trigonometry), exact breakpoint handling. Not just a written error bound.
-- Certificate: branch-and-bound tree with 16.1 million leaf boxes (1.5 MB compressed). verify.py replays it
-  (6 min, 89 MB, one core) and cross-checks sampled leaves with exact fractions, Monte Carlo and an exact
+- Certificate: branch-and-bound tree with 16.1 million leaf boxes ( compressed). verify.py replays it
+  (6 min, , one core) and cross-checks sampled leaves with exact fractions, Monte Carlo and an exact
   coverage proof. All pass.
 - Reproduced the paper's own certificate from its archived files: 3.408292 exactly (needs a numpy-2 shim).
 - Novelty: no newer upper bound in arXiv Oct-Nov 2026 listings or Zenodo.

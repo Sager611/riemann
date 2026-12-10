@@ -21,4 +21,4 @@ Sigma2(s) itself (GUE theory (1/pi^2)(log 2pi s + 1.5772 - pi^2/8) for s>=1):
   s=  4.0  theory 0.361  zeta ( 0.394  DH on- 0.566  GUE bu 0.483  Poisso 4.088  lattic 0.000
   s=  8.0  theory 0.432  zeta ( 0.331  DH on- 0.934  GUE bu 0.559  Poisso 8.387  lattic 0.000
   s= 16.0  theory 0.502  zeta ( 0.381  DH on- 1.568  GUE bu 0.624  Poisso 17.105  lattic 0.000
-memcap: peak 26 MB rc=0
+

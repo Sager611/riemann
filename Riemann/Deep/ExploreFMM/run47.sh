@@ -1,7 +1,7 @@
 #!/bin/bash
 # c = 47, one sector (run47.sh even|odd eps bits nu...; needs ./slt, ./rscan and scan/scan_zeta_47_3683_rig.json from ../WeilZeta/logs): lean prep (Python), Cauchy sums in 3 chunks, structured LDL; one process at a time, each < 1790 s
 cd "$(dirname "$0")"
-export WZ_RSCAN=$PWD/rscan WZ_SCAN=$PWD/scan OMP_NUM_THREADS=1 LEAN=1
+export WZ_RSCAN=$PWD/rscan WZ_SCAN=$PWD/scan OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" LEAN=1
 SEC=$1; EPS=$2; P=$3; shift 3
 b=runs/c47$SEC
 log=runs/c47$SEC.log

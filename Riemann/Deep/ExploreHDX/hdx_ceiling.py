@@ -1,4 +1,4 @@
-# hdx_ceiling.py (explore64): rigorous lower bounds (python-flint arb) for the Kronecker ceiling of local-to-global certificates.
+# hdx_ceiling.py (analysis): rigorous lower bounds (python-flint arb) for the Kronecker ceiling of local-to-global certificates.
 #  Lam_univ(c, c') = sup_{u>=0} sum_{n<c} 2 w_n max(0, <u, T_{ln n} u>/|u|^2 - cos(pi/(ceil(ln c'/ln n)+1)))   (any links of diameter <= ln c')
 #  Lam_long(c, c') = sup_u sum_{c'<=n<c} 2 w_n <u, T_{ln n} u>/|u|^2                                            (atoms no link can see)
 #  T_s = truncated shift on L^2[-a,a]; u piecewise constant on N cells (exact band formula, two diagonals per atom).

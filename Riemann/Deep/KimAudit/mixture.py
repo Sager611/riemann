@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """kimaudit T9: the mixture identity of D Sec. 4 at moderate n, Theta^{(n)}(w)/gamma(n) = int p_n(t) 0F1(; n+1/2; t^2 w/4) dt,
 against the Taylor series sum_m gamma(n+m) w^m/(gamma(n) m!) (moments of phi by Gauss-Legendre), at points of W_{R_n}.
-Run: bash .scratch/memcap.sh 290 900 uv run --no-project --with mpmath python3 mixture.py"""
+Run: python3 mixture.py"""
 import time
 import mpmath as mp
 from mpmath.calculus.quadrature import GaussLegendre

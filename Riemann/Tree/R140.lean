@@ -3,7 +3,7 @@
 
 * 2609.23822 (Blaschke conjecture): reviewer: MISSING SENTENCE ONLY. 𝒦 is a minimal rational component, hence
   irreducible, so the Stein-factorization cover X̃° is connected and the continuous section s_X forces degree 1;
-  the leafwise extension of the section is rigorous. No refutation (two scouts had flagged a gap).
+  the leafwise extension of the section is rigorous. No refutation (two review had flagged a gap).
 * 2610.30050 (a new proof of the Nagata conjecture, all r ≥ 10): none found.
 * 2610.28208 (MDS conjecture for even q: n ≤ q+1 except k = 3, q−1): none found; 6-arcs (q = 4) and 10-arcs
   (q = 8) confirmed by hyperovals.
@@ -18,7 +18,7 @@
   not auditable as linked.
 * Zenodo 10.5281/zenodo.23440383 (an "unconditional" RH proof, with Lean): conditional; the bridge theorem takes
   its physical premises (h_read, h_realize, …) as hypotheses, as the file itself admits (l. 10084–10093).
-* Orca bflat: no record below B♭ = 0.874886647; one tight inequality pins it (the critical row class endpoint:
+* analysis bflat: no record below B♭ = 0.874886647; one tight inequality pins it (the critical row class endpoint:
   Möbius second moment, plain fourth moment, sixth-power amplification 5/6); κ hardly matters (F♭(1/2) = 0.874312).
 -/
 

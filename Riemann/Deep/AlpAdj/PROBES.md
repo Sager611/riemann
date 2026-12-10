@@ -1,8 +1,8 @@
 # AlpAdj PROBES.md
 
-All runs single-threaded under `bash .scratch/memcap.sh 290 <s>` (PARI via `uv run --no-project --with cypari2`); code/probes.py; peaks: memcap 14 MB, /usr/bin/time max RSS 64 MB (logs/P1_rerun.log).
+All runs single-threaded under `bash [local file] 290 <s>` (PARI via `uv run --no-project --with cypari2`); code/probes.py; peaks: resource wrapper , /usr/bin/time max RSS  (logs/P1_rerun.log).
 
-## P0 Literature (TeX of arXiv:2207.04925, code: .scratch/alpadj/tex.py, texl.py, thmno.py)
+## P0 Literature (TeX of arXiv:2207.04925, code: [local file], texl.py, thmno.py)
 - Thorne, Theorem 5.1 (label thm_vanishing_over_CM_field, TeX l.1008-1010; intro theorem l.393-394): CM F, n ≥ 2, (π, χ) regular algebraic cuspidal polarized, r_{π,ι}|G_{F(ζ_{p^∞})} irreducible ⇒ H¹_f(F+, ad r_{π,ι}) = 0. l.400: no condition on the residual representation, 'which might even be trivial'. l.392: Newton–Thorne [New19a] needed r(G_{F(ζ_{p^∞})}) 'enormous' (p-adic image with enough regular semisimple elements), again not residual.
 - Allen (arXiv:1411.7661) abstract: 'under an assumption on the residual image'. arXiv:2607.11769 (July 2026): non-polarized version, conditions only on the p-adic representation.
 

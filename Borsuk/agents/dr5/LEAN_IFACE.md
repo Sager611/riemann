@@ -1,4 +1,4 @@
-# LEAN_IFACE v2 — upper Open5 (3/8 ≤ r < 759/2000) in Lean: Lemma Δ, dr5 certificates, M5 chain (agent dr5, for lean7)
+# LEAN_IFACE v2 — upper a research track (3/8 ≤ r < 759/2000) in Lean: Lemma Δ, a research track certificates, M5 chain (agent a research track, for a research track)
 
 Status: **FROZEN v3 (2026-12-02 17:30 UTC)** (v2 16:37 UTC; v3 = DR5TREE format 2, per-corner pieces; dated entries under "Changes").  Changes only by dated entries under "Changes".  v1 (13:05 UTC) is superseded (LEAN_IFACE_v1.md).
 Mathematics: COVERAGE.md (case split), METHOD.md (§1 Lemma Δ, §2 relations, §3 cover, §4 trees), p7cert R5_reduction.md (Lemmas R, P, S4, T4h′).
@@ -150,18 +150,18 @@ END
   export_dr5q.py → DR5Q.txt (committed); export_tree.py → aws/cert/DR5TREE_<j>_c<i>.txt; export_cover.py → aws/cert/DR5COVER_<j>.part<I0>.txt
   (box chunks; concatenating the parts of slice j in I0 order gives DR5COVER_<j>.txt).  **ref_check.py** (reads only DR5Q + these files,
   exact rationals, no LP solver, independent of the generators) is the executable specification of §3–§5: if this text and ref_check.py
-  differ, ref_check.py wins.  aws/cert/*.txt are gitignored (regenerate: mk_qE.py → AWS queue); *.ok files hold ref_check's OK lines.
-- **Full certificate (band A, D″), 2026-12-02 19:08 UTC: ALL VERIFIED** (CERT_SUMMARY.md): aws/cert/DR5TREE_<j>_c<i>.txt (75 files, 56,615 leaves, 86 MB)
-  and aws/cert/DR5COVER_<j>.txt (15 files, 99 MB; assembled from the chunks and pruned by prune_cover.py: cuts that no certificate
+  differ, ref_check.py wins.  aws/cert/*.txt are gitignored (regenerate: mk_qE.py → remote queue); *.ok files hold ref_check's OK lines.
+- **Full certificate (band A, D″), 2026-12-02 19:08 UTC: ALL VERIFIED** (CERT_SUMMARY.md): aws/cert/DR5TREE_<j>_c<i>.txt (75 files, 56,615 leaves, )
+  and aws/cert/DR5COVER_<j>.txt (15 files, ; assembled from the chunks and pruned by prune_cover.py: cuts that no certificate
   references are dropped and the cut rows renumbered, ≈ 1% of the cuts remain); every file passes ref_check.py with DR5Q.txt;
   worst exact piece bound −1.33e-7.  These files are on this machine (gitignored); regenerate with mk_qE.py + cert_final.py.
 - **Samples for the Lean pilot (committed):** cert_sample/DR5TREE_14_c0.txt and cert_sample/DR5COVER_14.txt (slice 14 = [0.78, 0.92]; both
   pass ref_check.py with DR5Q.txt).
 - Measured (slice j = 14 = [0.78, 0.92]): DR5TREE 2 cell 0: 697 leaves, 5,576 corners, K = 1 for 5,485 corners (2: 67, 3: 12, 6: 12),
-  5,727 piece certificates (5,713 U, 14 Z), 0.97 MB, ref_check 31 s (Python); DR5COVER: 1,911 boxes (8 inside, 1,903 empty), 0.8 MB, 6 s.
-  (Format 1 with 6 pieces everywhere: 33,456 certificates, 3.1 MB.)  All 75 trees: ≈ 55,000 leaves.
-- Status of the data (D″ variant): trees aws/treesD2 + aws/tchkD2, cover aws/ccD (+ re-checks); see STATUS.md / CERT_SUMMARY.
-- Expected size: ~55,000 leaves × 8 corners × (18 + 2 + 6 pieces × ≤ 12 duals) numbers; measured per tree by the exporter (STATUS.md).
+  5,727 piece certificates (5,713 U, 14 Z), , ref_check 31 s (Python); DR5COVER: 1,911 boxes (8 inside, 1,903 empty), , 6 s.
+  (Format 1 with 6 pieces everywhere: 33,456 certificates, .)  All 75 trees: ≈ 55,000 leaves.
+- Status of the data (D″ variant): trees aws/treesD2 + aws/tchkD2, cover aws/ccD (+ re-checks); see [local file] / CERT_SUMMARY.
+- Expected size: ~55,000 leaves × 8 corners × (18 + 2 + 6 pieces × ≤ 12 duals) numbers; measured per tree by the exporter ([local file]).
 
 ## 7. M5 chain (cases (a), (b)) — what lean7 proves (paper: R5_reduction.md, LEAN_CERT.md §6; all reviewed)
 - **T4h′(D, [h₀, h₁])** (certified by crux's t4vert.c, binary64 interval arithmetic): four affinely independent points p_a of K

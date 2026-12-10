@@ -10,4 +10,4 @@ noO 221 ellipticMainTheoremCM' :: PositivityTheory.Prw.ellipticMainTheoremCM_hol
 noO 223 heckeTateFunctionalEquation' :: GlobalTheory.Top.heckeTateFE
 noO 225 hilbertClassFieldJ' :: GlobalTheory.Laid.hcfj_holds
 noO 227 partial_zeta_functional_equation_of_literature :: PositivityTheory.Prw.partialZetaFunctionalEquation_holds
-memcap: peak 0 MB rc=0
+

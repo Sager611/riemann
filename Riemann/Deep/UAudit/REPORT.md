@@ -40,10 +40,10 @@ The proof is correct. FULLPROOF.md gives every inequality of Steps 5c and 6b–6
 
 | Test | Setup | Outcome |
 |---|---|---|
-| (H): slit_identity.py | X = e^{αs}∏(s − ρ)^m, complex cubic P, Möbius-type R (length 30), Gaussian weight. 9 configurations: single zero; γ₂ − γ₁ = h with equal depths (J ≡ 0) and unequal depths; two off-line zeros at one ordinate; a double off-line zero; an on-line zero at the off-line ordinate; an on-line shifted ordinate at a slit top; a mixed cluster of 6; deep zeros near the sides | residual 2.5·10⁻¹³–1.5·10⁻¹¹; corner cases 5.6·10⁻⁹ and 1.0·10⁻⁹ (tanh-sinh); 3·10⁻⁴–50 without hairpins; separate increments 0.16, 10.6, 6.6 on the coincident cuts. Peak 50 MB (138 MB mpmath) |
-| Lemma C on actual zeros: sparse_kernel.py | zeros in [2000, 4000] (1960); subsets of 5% and 30% (random, tightest local clusters, contiguous block); a = 0, 2, 5; mixed or full depths; q = 2, 4 (72 runs) | ‖K‖_q^q/((a+2)^qσT) ≤ 0.113 even with σ instead of σ^{1−1/w}; ‖K‖_q^q ≤ 1.01× the near-part bound; max N_ρ ≤ 5. Peak 50 MB |
+| (H): slit_identity.py | X = e^{αs}∏(s − ρ)^m, complex cubic P, Möbius-type R (length 30), Gaussian weight. 9 configurations: single zero; γ₂ − γ₁ = h with equal depths (J ≡ 0) and unequal depths; two off-line zeros at one ordinate; a double off-line zero; an on-line zero at the off-line ordinate; an on-line shifted ordinate at a slit top; a mixed cluster of 6; deep zeros near the sides | residual 2.5·10⁻¹³–1.5·10⁻¹¹; corner cases 5.6·10⁻⁹ and 1.0·10⁻⁹ (tanh-sinh); 3·10⁻⁴–50 without hairpins; separate increments 0.16, 10.6, 6.6 on the coincident cuts. Peak  ( mpmath) |
+| Lemma C on actual zeros: sparse_kernel.py | zeros in [2000, 4000] (1960); subsets of 5% and 30% (random, tightest local clusters, contiguous block); a = 0, 2, 5; mixed or full depths; q = 2, 4 (72 runs) | ‖K‖_q^q/((a+2)^qσT) ≤ 0.113 even with σ instead of σ^{1−1/w}; ‖K‖_q^q ≤ 1.01× the near-part bound; max N_ρ ≤ 5. Peak  |
 | 5c on actual zeros: vmoments.py | T = 2000, φ = 0.7: the far part Re V_exact − H[F̃] (mpmath log\|ξ\|, 120 points), and moments over [T, 2T] | far part: mean −0.106, sd 0.114, max 0.315 (O(1) as claimed). ∫\|Re V\|^m/T = 0.295, 0.384 (m = 2, 4); ∫\|Im V\|^m/T = 0.601, 0.811, 1.652 (m = 2, 4, 6); M. Riesz ratio ‖Re V‖_m/‖F̃‖_m = 0.50, 0.70, below Pichorides' cot(π/2m) = 1, 2.41 |
-| 5c with planted off-line pairs: vmoments_planted.py | J = [T, T + 400]; 5% or 30% of zeros replaced by pairs at d = 1/L, 3/L, 0.45 | per unit length, m = 2/4/6: \|Re V\| 0.31/0.41/1.28 unplanted, 0.30–0.38/0.38–0.48/1.15–1.28 planted. Smeared Im V̂ 0.57/0.72/1.35 → at most 0.82/1.46/3.73. Sharp Im V (pairs twice) at most 1.10/3.98/23.2. All stay O(1) per unit length. Peak 50 MB |
+| 5c with planted off-line pairs: vmoments_planted.py | J = [T, T + 400]; 5% or 30% of zeros replaced by pairs at d = 1/L, 3/L, 0.45 | per unit length, m = 2/4/6: \|Re V\| 0.31/0.41/1.28 unplanted, 0.30–0.38/0.38–0.48/1.15–1.28 planted. Smeared Im V̂ 0.57/0.72/1.35 → at most 0.82/1.46/3.73. Sharp Im V (pairs twice) at most 1.10/3.98/23.2. All stay O(1) per unit length. Peak  |
 
 Numerics test identities and constants at T ≤ 4000, not asymptotics. No test came close to breaking a claimed inequality.
 
@@ -56,7 +56,7 @@ Numerics test identities and constants at T ≤ 4000, not asymptotics. No test c
 
 ## Review
 
-Reviewer (gpt-6-astra, no tools, chain pasted inline): **CORRECT** on 6b–6d and A₃. It checked the analyticity window of ξ̂ against the boxes, the Poisson representation with top-edge log singularities, the harmonic-measure bounds, the far and near Δ bounds (the slit owner is among the near ρ', and its endpoint log is integrable), the Ψ chain (TLe^{−κa'/4}) and the Jensen–Hölder assembly. Its one remark — use min(σ_a, C) — is already in the definition of σ_a (FULLPROOF §5, 6f).
+Reviewer (analysis, no tools, chain pasted inline): **CORRECT** on 6b–6d and A₃. It checked the analyticity window of ξ̂ against the boxes, the Poisson representation with top-edge log singularities, the harmonic-measure bounds, the far and near Δ bounds (the slit owner is among the near ρ', and its endpoint log is integrable), the Ψ chain (TLe^{−κa'/4}) and the Jensen–Hölder assembly. Its one remark — use min(σ_a, C) — is already in the definition of σ_a (FULLPROOF §5, 6f).
 
 ## Residual risks
 
@@ -70,6 +70,6 @@ Riemann/Deep/UAudit/: REPORT.md, FULLPROOF.md, slit_identity.py, sparse_kernel.p
 
 ## Resources
 
-One compute process at a time, single-threaded, all under memcap.sh 290. Peaks: 50, 138, 50 and 50 MB; vmoments.py was killed by me after m = 6 (see its log). No worktrees, no commits, no Lean. Downloads deleted.
+One compute process at a time, single-threaded, all under  290. Peaks: 50, 138, 50 and ; vmoments.py was killed by me after m = 6 (see its log). No worktrees, no commits, no Lean. Downloads deleted.
 
 RH relevance: N8

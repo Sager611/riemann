@@ -399,4 +399,4 @@ step 3970: n=167 B=1 E[#bad cells](train)=0.2760 P_good=0.7500  67s
 step 3980: n=168 B=1 E[#bad cells](train)=0.2773 P_good=0.7487  67s
 step 3990: n=168 B=1 E[#bad cells](train)=0.2773 P_good=0.7487  67s
 final n=168 E[#bad cells] train 0.2773 fresh 0.1826; P_good fresh 0.8316; admissible True
-memcap: peak 130 MB, rc 0, 70 s
+

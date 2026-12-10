@@ -37,4 +37,4 @@ delta = 102/10000 = 0.010200; delta_vf in [0.010102051443, 0.010102051443]; d' =
   DISPLAY mlow >= 0.233974
   DISPLAY p2 >= 0.437749
   eps/d' = 5.1082  rho^2/d' = 5.2658  E_vf/d'^2 = 33314.3
-memcap: peak 32 MB, rc 0, 36 s
+

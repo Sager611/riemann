@@ -8,7 +8,7 @@ t= 320.876 delta=0.3195  DH: L*=2.771 X*= 15.98 rho_op 3.2e-05 3.3e-02 2.5e-01 5
 t= 331.050 delta=0.2682  DH: L*=2.787 X*= 16.23 rho_op 8.1e-06 2.4e-02 9.7e-02 5.3e-01 6.5e-01 8.8e-01  | zeta moved pair (t=329.95): L*=1.982 X*= 7.26 rho_op 4.4e-05 4.3e-02 2.6e-01 4.5e-01 5.6e-01 8.7e-01
 t= 366.641 delta=0.1285  DH: L*=2.838 X*= 17.08 rho_op 7.8e-06 3.5e-03 8.5e-02 4.7e-01 6.8e-01 9.6e-01  | zeta moved pair (t=366.21): L*=2.033 X*= 7.64 rho_op 2.2e-05 2.9e-02 2.5e-01 5.9e-01 7.0e-01 8.8e-01
 t= 411.797 delta=0.3159  DH: L*=2.896 X*= 18.10 rho_op 1.2e-03 4.7e-02 1.4e-01 4.7e-01 7.0e-01 8.4e-01  | zeta moved pair (t=410.51): L*=2.091 X*= 8.10 rho_op 1.0e-05 7.9e-03 1.4e-01 4.6e-01 6.5e-01 9.5e-01
-rss=35MB
+
        61.57 real        47.72 user         1.12 sys
-            45809664  maximum resident set size
-            23314960  peak memory footprint
+
+

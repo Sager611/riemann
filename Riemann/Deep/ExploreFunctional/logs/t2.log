@@ -12,9 +12,9 @@
 {"c": 1.5, "sec": "odd", "n": 20, "galerkin": 0.6211651, "barta_lp": 0.6209093, "t": 12.2}
 {"c": 2.0, "sec": "odd", "n": 12, "galerkin": 0.0731231, "barta_lp": 0.072315, "t": 13.0}
 {"c": 2.0, "sec": "odd", "n": 20, "galerkin": 0.0731092, "barta_lp": 0.0728451, "t": 14.2}
-memcap: peak 55 MB rc=0
+
        19.67 real        14.25 user        11.49 sys
-            81625088  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -30,4 +30,4 @@ memcap: peak 55 MB rc=0
                53214  involuntary context switches
             77488671  instructions retired
             58404220  cycles elapsed
-             2261328  peak memory footprint
+

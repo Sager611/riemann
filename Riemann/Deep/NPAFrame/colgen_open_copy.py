@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Column generation, continuous positions, for the finite-N CUE multiplicity LP (explore50; copied by explore52, which adds the
+"""Column generation, continuous positions, for the finite-N CUE multiplicity LP (analysis; copied by analysis, which adds the
 open-top sets P3o / L4o: words of length >= 3 only strictly inside the RS range, |lam| <= N - 1; all pair words kept).
 max E[sum m^2]/N over laws of N-multisets on the circle with Haar (Diaconis-Shahshahani) moments for a constraint set:
  P (E|p_k|^2 = k, k<=N), P3 (+ E p_a p_b conj p_{a+b} = 0, a+b<=N), L4 (+ all len(lam)+len(mu)=4, |lam|<=N).

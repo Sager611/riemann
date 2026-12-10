@@ -1,4 +1,4 @@
-# witness.py (explore60): deterministic members of the class S (flat spectral measure on [-pi, pi], unfolded units: maximal
+# witness.py (analysis): deterministic members of the class S (flat spectral measure on [-pi, pi], unfolded units: maximal
 # zero density 1 per unit) with few zeros. Amplitude-modulated chirp: instantaneous frequency w(u) spends time density
 # tau(w) ~ 1/(w + delta) at w, amplitude a(w) = sqrt(w + delta) so that a^2 tau is flat; zeros = zeros of cos(phase).
 # Up-sweep then mirrored down-sweep, repeated. Prints the power fraction below a*pi (flat: a) and zeros per unit length.

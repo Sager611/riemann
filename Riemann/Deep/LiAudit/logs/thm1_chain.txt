@@ -28,4 +28,4 @@ N=10000 delta=0.10 T=50.00 N(T)=10 int(phi)=0.9193 Phi(0)/N=0.9193 u_eff=0.564
   CS: <R,W>^2/||W||^2 = 1.0233e+05 <= ||R||^2 = 2.2585e+05;  <R,W> = -6.8732e+04, -(2||W||^2 - tau') = -6.8308e+04
   trend: max_g |tau - log(2pi th)/th^2| = 30.978 (log N = 9.21) at th=0.0201 (N^-1/2=0.0100); tau'/tau_T = 1.00408; tau'/(Phi0 N(T)) = 0.2613
   bound Phi0 N(T)(1-tau'/(Phi0 N(T)))^2 = 5.0162e+04;  sum_{n<=N} R^2 = 3.3147e+05 (ratio 6.608);  c1-asymptotic 1.6931e+05
-memcap: peak 0 MB rc=0
+

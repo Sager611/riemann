@@ -1,4 +1,4 @@
-# Review 2 of SINGULAR.md §1–6 (fresh reviewer subagent, 2026-12-02 ~13:45 UTC; report returned inline, saved by normal4)
+# Review 2 of SINGULAR.md §1–6
 
 - L1, L2, ND, CS, NM(a), NM(b), NM(c), NM(d), NM remarks (ii)–(iii), QN(i), QN(ii), P1, P2, NFR, NFR remarks (i)–(iii) — NO GAPS
   (previous gaps repaired: compact class in NM(c), conditional remark (i), extendible sets in NFR remark (iii), unit-distance convention in E1).

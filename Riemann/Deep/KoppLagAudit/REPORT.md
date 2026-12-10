@@ -2,7 +2,7 @@ AUDIT PASSED: every item of unit-generated-orders holds as written; the chain (L
 
 # KoppLagAudit: line-by-line referee of unit-generated-orders (Kopp–Lagarias Problem 1.7), 19 Nov 2026
 
-Agent ugoaudit (Orca), N7 → N11. Read-only web access (arXiv e-print 2512.11311 v3, the latest version). Nobody contacted. No Lean, no commits.
+Agent ugoaudit, N7 → N11. Read-only web access (arXiv e-print 2512.11311 v3, the latest version). Nobody contacted. No Lean, no commits.
 Riemann/Deep/KoppLag/ and discoveries/ untouched (cert.py was rerun on a copy in .scratch). Chain with source line numbers: FULLPROOF.md.
 
 ## Verdict per item
@@ -24,7 +24,7 @@ Riemann/Deep/KoppLag/ and discoveries/ untouched (cert.py was rerun on a copy in
 ## Refereed steps (details in FULLPROOF §1–§3)
 
 - Lemma A (DERIVATION l.46–68): normalisation, (A1)–(A3), parity, concavity, both endpoint constants (1.5639, 3.1440 at Δ = 100) and their
-  monotonicity rederived. Reviewer subagent (verdict-only, Lemma A + Corollary B pasted inline): **CORRECT**, recomputing F(10) = 3.8 − √5 =
+  monotonicity rederived. Reviewer review (verdict-only, Lemma A + Corollary B pasted inline): **CORRECT**, recomputing F(10) = 3.8 − √5 =
   1.5639…, G(10) = 8.6 − 2.44√5 = 3.1440… and both derivatives positive.
 - Corollary B (l.71–79): splitting, primitivity of 𝔭², norm p² ✓.
 - D₀ (l.81–101): R(O) ≤ log ε_n < ½ log(Δ + 4) for both signs, (L) at q = Δ₀ ≥ 5 with Δ₀ ≤ Δ, ∏(1 − χ(p)/p) ≥ 1/P_{ω(Δ)}, g increasing on [16, ∞),
@@ -37,10 +37,10 @@ Riemann/Deep/KoppLag/ and discoveries/ untouched (cert.py was rerun on a copy in
   re-tested with all primes 4p⁴ < Δ; lesson 277 ✓); primitive reduced forms by exact integer tests; ρ-cycles asserted closed and disjoint;
   composition test and composition-free inverse test asserted to agree; the KL table transcription in cert.py equals our TeX parse.
 - sievecheck.c ✓ (same range, 128-bit). checks.py and the PARI scripts read; cross-checks only, not load-bearing.
-- cert.py rerun on a copy (.scratch/ugoaudit/certcopy): logs/cert_output.txt identical line by line after masking timings (130 lines,
-  logs/cert_rerun_output.txt), survivors.txt identical; 137 s, memcap peak 149 MB.
+- cert.py rerun on a copy ([local file]): logs/cert_output.txt identical line by line after masking timings (130 lines,
+  logs/cert_rerun_output.txt), survivors.txt identical; 137 s, resource wrapper peak [measurement omitted].
 
-## Independent recomputation (own code; logs/, footprints in logs/footprints.txt, all < 40 MB except the cert.py rerun)
+## Independent recomputation (own code; logs/, footprints in logs/footprints.txt, all < [measurement omitted] except the cert.py rerun)
 
 - d0check.py (mpmath interval arithmetic, not flint): D₀ = 20485358601780401 exactly, worst k = 14, base k = 15, step 3.02206 > 2.03846;
   c = 0.037: D₀ = 9.6959·10¹⁷ (base 16); c = 0.036: 1.0279·10¹⁸ > 10¹⁸.

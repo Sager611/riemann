@@ -2,7 +2,7 @@
 # Exact exponential sums in Arb balls (python-flint), 128 bits; a case FAILS only if the LHS lower end exceeds the RHS upper end;
 # a case is SUSPECT if the balls overlap (never happened = reported). Single thread, fixed seed.
 # Run: uv run --no-project --with python-flint --with mpmath --with numpy python3 falsify.py [tests] [ncases] [nscan]
-# (logs/falsify.log: tests 28,24,25,29,29x,27,27x,26,P,b,bind,RS, ncases 3000, nscan 80; about 3 min, < 60 MB)
+# (logs/falsify.log: tests 28,24,25,29,29x,27,27x,26,P,b,bind,RS, ncases 3000, nscan 80; about 3 min, < [measurement omitted])
 import sys, math, random, time
 import numpy as np
 from flint import arb, acb, ctx

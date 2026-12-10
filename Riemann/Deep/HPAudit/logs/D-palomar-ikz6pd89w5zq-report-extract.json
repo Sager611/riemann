@@ -56,18 +56,18 @@
   ]
  },
  "comparator_log_tail": "Running con-ron kernel on solution\ncon-ron: accepted 206506 declarations (--verified)\ncon-ron kernel accepts the solution\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution\nLean default kernel accepts the solution\nYour solution is okay!\n\ncon-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)",
- "protected_config": "{\n  \"challenge_module\": \"PalomarCanonical506b73db59541e226d4d4347.Challenge\",\n  \"definition_names\": [],\n  \"external_kernels\": {\n    \"con-ron\": [\n      \"/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/con-ron\",\n      \"--jobs=2\"\n    ],\n    \"nanoda\": [\n      \"/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin\"\n    ]\n  },\n  \"permitted_axioms\": [\n    \"propext\",\n    \"Quot.sound\",\n    \"Classical.choice\"\n  ],\n  \"solution_module\": \"DedekindZetaSolution\",\n  \"theorem_names\": [\n    \"DedekindZetaZeroFree.main\",\n    \"DedekindZetaZeroFree.heckeCorollary\"\n  ]\n}\n",
+ "protected_config": "{\n  \"challenge_module\": \"PalomarCanonical506b73db59541e226d4d4347.Challenge\",\n  \"definition_names\": [],\n  \"external_kernels\": {\n    \"con-ron\": [\n      \"[local path]\",\n      \"--jobs=2\"\n    ],\n    \"nanoda\": [\n      \"[local path]\"\n    ]\n  },\n  \"permitted_axioms\": [\n    \"propext\",\n    \"Quot.sound\",\n    \"Classical.choice\"\n  ],\n  \"solution_module\": \"DedekindZetaSolution\",\n  \"theorem_names\": [\n    \"DedekindZetaZeroFree.main\",\n    \"DedekindZetaZeroFree.heckeCorollary\"\n  ]\n}\n",
  "protected_config_sha256": "f47c5bcfa1b3743f87f64bef68d0e505c7ca1746180779f18ea8d0eb4a81b504",
  "kernels": [
   {
    "argv": [
-    "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+    "[local path]"
    ],
    "name": "nanoda"
   },
   {
    "argv": [
-    "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/con-ron",
+    "[local path]",
     "--jobs=2"
    ],
    "name": "con-ron"

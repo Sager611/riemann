@@ -8,7 +8,7 @@ H: S_B = (TL³/2π)(u² − 1/12) + o(TL³) for 0 < θ < ½.
 A1. ζ(s) = χ(s)ζ(1−s) and χ(s)χ(1−s) = 1 give ζ′(s) = χ′(s)ζ(1−s) − χ(s)ζ′(1−s) and (χ′/χ)(s) = (χ′/χ)(1−s).
 A2. At every nontrivial zero ζ(1−ρ) = 0, so ζ′(ρ) = −χ(ρ)ζ′(1−ρ); hence S_B = −Σ_γ χ(ρ)ζ′(ρ)ζ′(1−ρ)B(ρ)².
     Under RH ζ′(1−ρ) = conj ζ′(ρ), so S_B = −Σ_γ χ(ρ)|ζ′(ρ)|²B(ρ)²: a second moment twisted by χ(ρ)B(ρ)².
-A3. Under RH, Re(ζ′(ρ)B(ρ)) = ½ζ′(ρ)ψ(ρ), ψ(s) = B(s) − χ(1−s)B(1−s), and Σ(Re Y)² = ½S₂ + ½Re S_B (explore55).
+A3. Under RH, Re(ζ′(ρ)B(ρ)) = ½ζ′(ρ)ψ(ρ), ψ(s) = B(s) − χ(1−s)B(1−s), and Σ(Re Y)² = ½S₂ + ½Re S_B (analysis).
 
 ## B. Main term of H by the ratios recipe (re-derived; sympy: recipe_check.py, logs/recipe_check.log)
 B1. Σ_γ G(ρ) = (1/2πi)∮(ζ′/ζ)G; right edge ≈ 0 (no n = 1 coefficient); on the left edge (ζ′/ζ)(s) = (χ′/χ)(s) − (ζ′/ζ)(1−s).
@@ -78,12 +78,12 @@ D8. Dead end, heuristic (avoid H by a lower bound): Σ(Im Y)² ≥ (Σ_γ Im Y_�
     loss 3(1+θ)^{-4}κ ≈ 0.59κ from shortening θ to ½ − κ: no gain over 19/27 (heuristic; any c containing ζ′ or χ brings back S_B).
 
 ## E. Numerics (kappa.py; P = x, ∫P = ½; means over zeros of ζ′(ρ)·X·B(ρ)²/ℓ²; ζ′ by Riemann–Siegel)
-E1. Zeros 50001–10⁵ (ℓ_rms = 9.11, 59 s, memcap peak 70 MB, logs/kappa_low.log): F(1) = exact S_B to 4 digits; F(κ) − F(1) vs f(κ) − f(1):
+E1. Zeros 50001–10⁵ (ℓ_rms = 9.11, 59 s, resource wrapper peak [measurement omitted], logs/kappa_low.log): F(1) = exact S_B to 4 digits; F(κ) − F(1) vs f(κ) − f(1):
     θ = 0: κ = .5 .0436/.0417, .6 .0223/.0213, .7 .0096/.0090, .8 .0028/.0027; θ = ½ (μ = .257): .5 .1103/.1060, .6 .0644/.0625, .7 .0318/.0322.
-E1b. Zeros 1981053–2001052 (Odlyzko zeros6 tail, ℓ_rms = 12.10, 320 s, peak 161 MB, logs/kappa_z6.log): F(κ) − F(1) vs f(κ) − f(1):
+E1b. Zeros 1981053–2001052 (Odlyzko zeros6 tail, ℓ_rms = 12.10, 320 s, peak [measurement omitted], logs/kappa_z6.log): F(κ) − F(1) vs f(κ) − f(1):
     θ = ½: κ = .3 .2390/.2369, .4 .1676/.1620, .5 .1069/.1042, .6 .0612/.0613, .7 .0289/.0315, .8 .0115/.0127; θ = ¼: .5 .0764/.0729, .6 .0437/.0413,
     .7 .0200/.0203; θ = 0: .5 .0439/.0417, .6 .0273/.0213; exact S_B/ℓ²: .5062 (θ = ½), .3350 (θ = ¼), .2047 (θ = 0).
-E2. Zero indices 10¹²+1…+10⁴ (ℓ = 24.475, N_RS = 206393, 151 s, peak 242 MB, logs/kappa_hi2.log; κ ≤ ½ direct, κ ≥ ½ via the χ²-tail of C1/D6;
+E2. Zero indices 10¹²+1…+10⁴ (ℓ = 24.475, N_RS = 206393, 151 s, peak [measurement omitted], logs/kappa_hi2.log; κ ≤ ½ direct, κ ≥ ½ via the χ²-tail of C1/D6;
     log column 4 of tails_chi2 is the predicted F − S_B, the measured tail is S_B − F):
     | θ | exact S_B (f(1)) | F − S_B at κ = .1 .2 .3 .4 .5 (pred) | S_B − F at κ = .5 .6 .7 .8 .9 (pred, negated) |
     | ½ | .4847 (.4792) | .443 .341 .244 .162 .100 (.446 .331 .237 .162 .104) | −.1004 −.0673 −.0277 −.0115 −.0022 (−.1042 −.0613 −.0315 −.0127 −.0028) |

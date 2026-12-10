@@ -1,1 +1,0 @@
-TARGET=good $PY Borsuk/agents/open3b/ubinc_sym.py 0.999 2000 4 20000 82 Borsuk/agents/open3b/out/cx/tstar_r333.npy Borsuk/agents/open3b/out/cx/blk36.npy 2000 a0 && cp Borsuk/agents/open3b/out/ubsym_a0_T0.999_s82.npy Borsuk/agents/open3b/aws/

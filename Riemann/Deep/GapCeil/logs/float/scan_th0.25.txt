@@ -14,9 +14,9 @@ L2(phi) N= 6: kappa_max = 3.272097 (v=1.31446)  [163s]
 L2(phi) N= 8: kappa_max = 3.272097 (v=1.31446)  [177s]
 L2(phi) N=12: kappa_max = 3.272097 (v=1.31446)  [191s]
 L2(phi) N=16: kappa_max = 3.272097 (v=1.31446)  [191s]
-peak 125 MB
+peak [measurement omitted]
       192.93 real       183.81 user         2.12 sys
-           131072000  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -32,4 +32,4 @@ peak 125 MB
               137531  involuntary context switches
            435291493  instructions retired
            188963187  cycles elapsed
-            27361760  peak memory footprint
+

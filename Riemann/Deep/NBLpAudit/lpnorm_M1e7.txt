@@ -26,7 +26,7 @@ N=10000 M=10000000 p=1.1 norm_lo=0.0048154242 norm_hi=0.0058541084 norm_heur=0.0
 N=10000 M=10000000 p=1.3 norm_lo=0.0129764703 norm_hi=0.0217305065 norm_heur=0.0129801593
 N=10000 M=10000000 p=2.0 norm_lo=0.1228846810 norm_hi=0.9678877867 norm_heur=0.1229129492
 N=10000 Vmax_bound=3035.9615 Vmax_obs=39.7246 directcheck n=101 maxdev=2.46e-08
-memcap: peak 1 MB rc=0
+
 
 real	0m8.940s
 user	0m7.962s

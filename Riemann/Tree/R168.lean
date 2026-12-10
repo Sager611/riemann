@@ -12,7 +12,7 @@
   - 2610.25080 (CAT(0) monotone operators, Approach C; tripod toy cases) and 2610.10095 (orders of the four operations,
     open question l. 922–925; 14 of 24 orders have a perfect case for some N ≤ 18).
 * Audit clean: 2610.25229 (examples and the midpoint determinant bound recomputed).
-* Flag (recheck next round): Zenodo 23555113, a claimed RH proof; a scout finds its positivity certificate fails
+* Flag (recheck next round): Zenodo 23555113, a claimed RH proof; a review finds its positivity certificate fails
   (stated Fourier coefficient evaluates to −5.4587). Zenodo 23444674 is an engineering proposal (out of scope).
 * Timed out: Chen's LIS log-concavity 2610.18235.
 -/

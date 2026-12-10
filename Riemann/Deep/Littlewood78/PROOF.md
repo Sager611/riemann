@@ -5,7 +5,7 @@ of L(s, χ) with multiplicity, γ_E = 0.5772… is Euler's constant, ψ = Γ'/Γ
 constant, E = −1.3325822757… = −γ_E − Σ_{n≥2} Σ_p (log p)/p^n.
 
 Hypothesis H(B): L(s, χ) ≠ 0 for Re s > B, for every Dirichlet character χ. It is a theorem for
-B = 0.87338196661320752 (Lean-checked, Bebel, 31 Oct 2026; B = 7/8 by OpenAI's quasi-Riemann-hypothesis theorem, Lean
+B = 0.87338196661320752 (Lean-checked, Bebel, 31 Oct 2026; B = 7/8 by the cited source's quasi-Riemann-hypothesis theorem, Lean
 port in `Riemann/Deep/QRH`). Throughout B is this number and b := 1 − B = 0.12661803338679248.
 
 ## Results
@@ -26,7 +26,7 @@ h(−d) > 100, 1000, 2000, 10⁴, 10⁵ as soon as d ≥ 6.973·10⁷, 7.292·10
 14.0746 for ≥ 1000). This beats the classical |L(1, χ)| ≤ ½ log q + O(1) from about log q = 110 on
 (certified 59.35 < 74.2 = ½ log q at log q = e⁵).
 
-With B = 7/8 instead (OpenAI's theorem) the certificate (`cert_output_7_8.txt`) gives 0.105/max(3, log log q),
+With B = 7/8 instead (the cited source's theorem) the certificate (`cert_output_7_8.txt`) gives 0.105/max(3, log log q),
 0.11/log log q for log log q ≥ 3, 0.114/log log q for log log q ≥ 4 (limit (π²/6)e^{−γ_E}/8 = 0.11545), and
 h(−d) > 2000, 10⁵ for d ≥ 3.047·10¹⁰, 8.137·10¹³.
 

@@ -29,4 +29,4 @@ Q none B K=50 window [1000,4000]: c = -0.04359 +- 0.00184; hp 0.657 27.6 1.37e-0
    projection (hp of [100,4000]): window [log 100, 12.00] (N <= 1.63e+05): sd(c) = 0.00014
    projection (hp of [100,4000]): window [log 100, 15.00] (N <= 3.27e+06): sd(c) = 0.00004
    projection (hp of [100,4000]): window [log 100, 20.00] (N <= 4.85e+08): sd(c) = 0.00001
-memcap: peak 115 MB rc=0
+

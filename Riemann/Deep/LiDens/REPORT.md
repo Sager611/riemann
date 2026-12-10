@@ -67,7 +67,7 @@ Notation: ρ = β + iγ zeros with multiplicity, T = T0 = 3000175332800, δ = |�
 
 ## 3. Reviewer (brief step 4)
 
-Verdict-only reviewer subagent, steps 1.3–1.8 pasted inline with exact formulas (slab caps, factor 2, Stieltjes with C_j(T) = 0, min of
+Verdict-only reviewer review, steps 1.3–1.8 pasted inline with exact formulas (slab caps, factor 2, Stieltjes with C_j(T) = 0, min of
 the two counts, blocks): "GAP: (b)–(e) require a_0 ≥ 0. Otherwise (d)'s factor-two identity fails, and f_j need not be nonnegative or
 decreasing, invalidating (e). With a_0 ≥ 0, (b)–(g) are valid under the supplied counting bounds; endpoints, reflections, and
 multiplicities are handled correctly." All runs have a_0 = s* − ½ ∈ {0.30, 0.33, 0.345} > 0 (asserted in cert.py): **CORRECT** for the
@@ -78,19 +78,19 @@ certificate as run.
 
 | run (log) | B | count | slabs s* … B | t-grid (to 2T) | N (λ_n > 0 for all n ≤ N) | N/T² | time, peak |
 |---|---|---|---|---|---|---|---|
-| **B141_best** | θ₁₄₁⁺ | min(2·KLN_log, N⁺) | 0.80 (h 0.002) / 0.84 (h 10⁻⁴), J = 354 | K = 388 | **994,397,608,026,097,376,944,979,968** | **110.475709** | 175 s, 66 MB RSS |
-| B144_best | 436666397/5·10⁸ | same | same | same | 994,414,124,818,031,229,790,060,544 | 110.477544 | 196 s, 66 MB |
-| B141 | θ₁₄₁⁺ | min(2·KLN_log, N⁺) | 0.83, J = 176 | K = 172 | 994,258,122,450,992,374,040,494,080 | 110.460213 | 70 s, 40 MB |
-| B144 | 436666397/5·10⁸ | same | same | same | 994,274,622,515,645,990,570,033,152 | 110.462046 | 77 s, 39 MB |
-| B141_plain (brief's literal step 2) | θ₁₄₁⁺ | 2·KLN_simplified | 0.845, J = 189 | K = 172 | 989,642,813,205,584,442,678,050,816 | 109.947461 | 80 s, 40 MB |
-| B141_delta1 (δ = 1 in every row) | θ₁₄₁⁺ | min(2·KLN_log, N⁺) | 0.83, J = 176 | K = 172 | 980,381,729,997,521,889,848,721,408 | 108.918572 | 60 s, 39 MB |
+| **B141_best** | θ₁₄₁⁺ | min(2·KLN_log, N⁺) | 0.80 (h 0.002) / 0.84 (h 10⁻⁴), J = 354 | K = 388 | **994,397,608,026,097,376,944,979,968** | **110.475709** | 175 s,  RSS |
+| B144_best | 436666397/5·10⁸ | same | same | same | 994,414,124,818,031,229,790,060,544 | 110.477544 | 196 s,  |
+| B141 | θ₁₄₁⁺ | min(2·KLN_log, N⁺) | 0.83, J = 176 | K = 172 | 994,258,122,450,992,374,040,494,080 | 110.460213 | 70 s,  |
+| B144 | 436666397/5·10⁸ | same | same | same | 994,274,622,515,645,990,570,033,152 | 110.462046 | 77 s,  |
+| B141_plain (brief's literal step 2) | θ₁₄₁⁺ | 2·KLN_simplified | 0.845, J = 189 | K = 172 | 989,642,813,205,584,442,678,050,816 | 109.947461 | 80 s,  |
+| B141_delta1 (δ = 1 in every row) | θ₁₄₁⁺ | min(2·KLN_log, N⁺) | 0.83, J = 176 | K = 172 | 980,381,729,997,521,889,848,721,408 | 108.918572 | 60 s,  |
 | Li200k baseline (chain 1) | θ₁₄₁⁺ / PR 144 | all zeros at a_B | — | — | 956,413,498,941,653,124,095,410,176 / 956,447,831,274,852,956,086,730,752 | 106.255746 / 106.259560 | 17 s |
 
 θ₁₄₁⁺ = ⌈0.873345856106718576801184797·2⁶⁴⌉/2⁶⁴ (QRH decimal 0.873345856106718576801184796…). Each run: chain 1 (Li200k's own blocks
 from 89 with a = a_B), then chain 2 (blocks with the new bound; 9–13 blocks, 132–196 bound evaluations), at the final N:
 M_lo = 2.9783957·10²⁸ > Q = 2.9783857·10²⁸ (Qall(a_0) 5.05·10²⁵, slabs 2.9733·10²⁸, tail 2.7·10¹⁷). Float model (code/model.py,
 code/scan.py, logs/scan.log; not a certificate) predicted 110.49 (refined, s* 0.80–0.83) and 109.95 (literal, s* 0.845); the grids lose
-≈ 0.015 T². KLN rows: logs/kln_rows.log. Rerun: bash Riemann/Deep/LiDens/code/runs.sh all (≈ 11 min; peak 66 MB).
+≈ 0.015 T². KLN rows: logs/kln_rows.log. Rerun: bash Riemann/Deep/LiDens/code/runs.sh all (≈ 11 min; peak [measurement omitted]).
 The final code was rerun end to end (runs.sh all, 07:10–07:21 UTC): all six logs identical up to run times.
 
 ## 5. Limits

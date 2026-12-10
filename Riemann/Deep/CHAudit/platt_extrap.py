@@ -1,7 +1,8 @@
 
 # platt_extrap.py: plausibility of Platt's values (lem:platt109) above 1e6 from exact data to 1.13e6 + HKO-type density.
+import os as _paths_os
 import numpy as np, mpmath as mp
-d=np.load('/Users/adriansager/playground/riemann/.scratch/chaudit/zp.npy'); g=d[0]; zp=d[1]
+d=np.load((_paths_os.environ.get('RIEMANN_PATH_353712CEF7', 'input-353712cef7.npy'))); g=d[0]; zp=d[1]
 J=np.cumsum(1/zp)
 def Lg(t): return np.log(t/(2*np.pi))
 for t in [1e4,1e5,3e5,1e6,1.13e6]:

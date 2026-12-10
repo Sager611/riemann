@@ -1,1 +1,0 @@
-($PY -m ensurepip --upgrade 2>&1 | tail -2) ; (curl -sS -m 60 https://bootstrap.pypa.io/get-pip.py -o /tmp/get-pip.py && $PY /tmp/get-pip.py 2>&1 | tail -2); $PY -m pip install --quiet cvxpy clarabel scs 2>&1 | tail -3; $PY -c "import cvxpy, clarabel, scs; print(\"OK\", cvxpy.__version__, scs.__version__)" 2>&1 | tail -1

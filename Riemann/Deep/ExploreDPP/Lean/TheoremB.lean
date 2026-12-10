@@ -1,7 +1,7 @@
 import Riemann.Deep.ExploreDPP.Lean.WeakDuality
 
 /-!
-# Theorem B: the certified lattice duals (explore34)
+# Theorem B: the certified lattice duals (analysis)
 
 From the named hypotheses CertB (θ = 4/7, λ = 0.775) and CertB1 (θ = 1, λ = 0.595), the
 Arb-checked inequalities of verify_dual.py, Lemma 1 gives: no admissible f has J_θ(f) > 1 for
@@ -67,7 +67,7 @@ lemma etaOf_core {L : List ℤ} {k0 : ℕ} (hL : ∀ i < k0 - 1, L.getD i 0 = -1
 
 /-! ## Theorem B: the certified lattice dual at θ = 4/7, λ = 0.775 -/
 
-/-- explore34's certificate (logs/dual_t47_k7X26.json, rounded to denominator 10^12 exactly as in
+/-- analysis's certificate (logs/dual_t47_k7X26.json, rounded to denominator 10^12 exactly as in
 verify_dual.py): θ = 4/7, λ = 31/40, h = 31/280, k0 = 7, K = 235. η_k = certB[k-1] / 10^12. -/
 def certB : List ℤ := [
   -1000000000000, -1000000000000, -1000000000000, -1000000000000, -1000000000000, -1000000000000,
@@ -147,7 +147,7 @@ theorem no_main2Kernel (hcert : CertB) {θ lam : ℝ} (hθ0 : 0 ≤ θ) (hθ : �
 
 /-! ## Theorem B (ii): θ = 1 (RH case), λ = 0.595 -/
 
-/-- explore34's θ = 1 certificate (logs/cert_t1k3_X40_lam0.595.json, same rounding):
+/-- analysis's θ = 1 certificate (logs/cert_t1k3_X40_lam0.595.json, same rounding):
 λ = 119/200, h = 119/600, k0 = 3, K = 202. -/
 def certB1 : List ℤ := [
   -1000000000000, -1000000000000, 1272370273010, -1000000000000, -1000000000000, 1120823939175,

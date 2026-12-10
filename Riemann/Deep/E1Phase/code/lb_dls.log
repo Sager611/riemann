@@ -6,4 +6,4 @@ theta=0.608 c=0.15387 | E1 nu=0.2060 kappa=0.148329 LB=0.153868 | DLS nu=0.2160 
 theta=0.610 c=0.15861 | E1 nu=0.2075 kappa=0.149438 LB=0.158606 | DLS nu=0.2200 kappa=0.158688 LB=0.158660
 theta=0.615 c=0.17030 | E1 nu=0.2112 kappa=0.152210 LB=0.170300 | DLS nu=0.2300 kappa=0.166108 LB=0.170300
 kappa(2t-1) = c(t) at theta = 0.6101
-memcap: peak 46 MB rc=0
+

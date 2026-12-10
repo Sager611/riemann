@@ -1,5 +1,6 @@
 # Spherical set-cover adversary: grow D ⊂ S^3 (angular diameter <= theta, seeded so that 0 ∈ conv D) by pairs at angle
 # in [theta - tol, theta] lying in one cone, to block as many of K random fan rotations as possible.  Then optimise the fan.
+import os as _paths_os
 import numpy as np, sys, json, time
 sys.path.insert(0, 'Borsuk/code')
 from p6_cones import rot, SIMP
@@ -63,4 +64,4 @@ for rs in range(6):
         else: sig *= 0.92
         if sig < 1e-3: break
     bestf = min(bestf, f); print(json.dumps({'restart': rs, 'fan_maxang': round(f, 3), 'best': round(bestf, 3), 'theta': theta}), flush=True)
-np.save('Borsuk/.scratch/sphadv_%s_%d.npy' % (kind, seed), D)
+np.save((_paths_os.environ.get('RIEMANN_PATH_24FCBBB54E', 'input-24fcbbb54e-%s-%d')) % (kind, seed), D)

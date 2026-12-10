@@ -1,6 +1,8 @@
 
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import json
-d=json.load(open('/Users/adriansager/playground/riemann/Riemann/Deep/SantiAudit/params_exp010.json'))
+d=json.load(open((str(_paths_Path(__file__).resolve().parents[5]) + '/Riemann/Deep/SantiAudit/params_exp010.json')))
 ps=[p for p in d['parameter_sets'] if p['nu']=='999/10000'][0]
 assert ps['r_P']=='7707/10000' and ps['K']==100 and len(ps['x_j'])==100
 out=[]
@@ -27,6 +29,6 @@ out.append('    ∀ y, Q₁ y + Q₁ (1 - y) = 1 :=')
 out.append('  ⟨isPoly_Pfam _, isPoly_Qfam _, Pfam_zero _, Pfam_one (by norm_num), Qfam_zero _, Qfam_one _, Qfam_symm _⟩')
 out.append('')
 out.append('end E1Lean')
-open('/Users/adriansager/playground/riemann/.scratch/e1lean/detdata.lean','w').write('\n'.join(out)+'\n')
+open((_paths_os.environ.get('RIEMANN_PATH_2BCA5B286D', 'input-2bca5b286d.lean')),'w').write('\n'.join(out)+'\n')
 print(len(out), max(len(l) for l in out))
 

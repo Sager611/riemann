@@ -1,4 +1,4 @@
-# extra.py (explore23, T2): (1) direct glitch peaks far above the 'Nyquist' prime sqrt(T/2pi); (2) local second-difference statistics
+# extra.py (analysis, T2): (1) direct glitch peaks far above the 'Nyquist' prime sqrt(T/2pi); (2) local second-difference statistics
 import json, numpy as np
 from math import isqrt
 PI = np.pi

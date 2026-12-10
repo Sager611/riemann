@@ -1,4 +1,4 @@
-# cert_simple_b.py (explore67): WeilSimple's cert_simple.py + env WE_NOPOLE=1 (lines marked EW): drop the pole column, i.e. certify
+# cert_simple_b.py (analysis): WeilSimple's cert_simple.py + env WE_NOPOLE=1 (lines marked EW): drop the pole column, i.e. certify
 # the Markov part B = Q - pole; in sector defl the vector g is then B^ev's Perron vector (shifted inverse iteration).
 # cert_simple.py (weilsimple): cert_zeta.py of ../WeilZeta (copied unchanged except the parts marked WS) plus a deflated
 # even certificate: sector 'defl' proves Q(f) - eps ||f||^2 + M <f, g>^2 >= 0 for all even f in L^2(-L/2, L/2), with g the

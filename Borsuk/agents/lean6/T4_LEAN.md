@@ -1,6 +1,6 @@
-# Theorem T4 in Lean (agent lean6)
+# Theorem T4 in Lean (agent a research track)
 
-**Result (Lean, native_decide for the certificate run).** `T4Cell_0369 : T4Red.T4Cell (369/1000) (-7/32)` (T4Cell_0369.lean; 1807 s, 2.86 GB; 0 errors, no sorry). Axioms: propext, Classical.choice, Quot.sound, `T4Chk.cert_ok._native.native_decide.ax_1_1`. Statement = crux's Theorem T4 on the outer bodies (T4_note.md): four contacts p : Fin 4 → E, |p_a − o|² = r ≥ 0.369, |p_a − p_b| ≤ 1, o = Σ w_a p_a (w > 0, Σ w = 1), n unit with ⟨p_a − o, n⟩ = 0 ⇒ diam capBody < 1 ∧ ∀ i, diam cylBody i < 1. Reviewer: FAITHFUL (REVIEW.md R1).
+**Result (Lean, native_decide for the certificate run).** `T4Cell_0369 : T4Red.T4Cell (369/1000) (-7/32)` (T4Cell_0369.lean; 1807 s, ; 0 errors, no sorry). Axioms: propext, Classical.choice, Quot.sound, `T4Chk.cert_ok._native.native_decide.ax_1_1`. Statement = crux's Theorem T4 on the outer bodies (T4_note.md): four contacts p : Fin 4 → E, |p_a − o|² = r ≥ 0.369, |p_a − p_b| ≤ 1, o = Σ w_a p_a (w > 0, Σ w = 1), n unit with ⟨p_a − o, n⟩ = 0 ⇒ diam capBody < 1 ∧ ∀ i, diam cylBody i < 1. Reviewer: FAITHFUL (REVIEW.md R1).
 
 ## Proof structure
 | part | content | file | axioms |
@@ -21,9 +21,9 @@ t4cert.c = crux's t4vert.c (make_t4cert.py patches it): same search and interval
 
 ## Reproduce (repo root)
 ```
-uv run --no-project python Borsuk/agents/lean6/make_t4cert.py && clang -O2 -o Borsuk/.scratch/t4cert Borsuk/agents/lean6/t4cert.c -lm
-T4CERT=Borsuk/.scratch/t4cert_0369.txt Borsuk/.scratch/t4cert < Borsuk/agents/lean6/cert/t4_0369.in      # 4 min
-uv run --no-project --with gmpy2 python Borsuk/agents/lean6/t4cert_check.py Borsuk/.scratch/t4cert_0369.txt   # 2 min
-uv run --no-project python Borsuk/agents/lean6/build_t4red.py && uv run --no-project python Borsuk/agents/lean6/build_t4chk.py Borsuk/.scratch/t4cert_0369.txt T4Cell_0369.lean
-bash .scratch/lean4/leanrun.sh -- lake env lean Borsuk/agents/lean6/T4Cell_0369.lean                      # 30 min
+uv run --no-project python Borsuk/agents/lean6/make_t4cert.py && clang -O2 -o [local file] Borsuk/agents/lean6/t4cert.c -lm
+T4CERT=[local file] [local file] < Borsuk/agents/lean6/cert/t4_0369.in      # 4 min
+uv run --no-project --with gmpy2 python Borsuk/agents/lean6/t4cert_check.py [local file]   # 2 min
+uv run --no-project python Borsuk/agents/lean6/build_t4red.py && uv run --no-project python Borsuk/agents/lean6/build_t4chk.py [local file] T4Cell_0369.lean
+bash [local file] -- lake env lean Borsuk/agents/lean6/T4Cell_0369.lean                      # 30 min
 ```

@@ -1,1 +1,0 @@
-$PY -m pip install --quiet scs sympy 2>&1 | tail -1; cd Borsuk/agents/graph && /usr/bin/time -v $PY code/sos_dual_scs.py circ:17:1,2,4,8 4 1e-4 aws/cert/p17_scs.npz 1e-7 2>&1 | grep -E "status|built|saved|nvar|Maximum resident|Elapsed"

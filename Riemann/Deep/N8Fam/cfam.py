@@ -1,5 +1,5 @@
 # C_fam(f) for dilated windows under several family form-factor models; plain and certified bounds.
-# Run: OMP_NUM_THREADS=1 uv run --no-project --with numpy python3 cfam.py
+# Run:  uv run --no-project --with numpy python3 cfam.py
 # Window f: even probability density on I=[-1/2,1/2]; f_lam(u) = f(u/lam)/lam on [-lam/2, lam/2].
 # Energy constant C(f_lam) = int f_lam^2 + iint phi(|s-t|) f_lam(s) f_lam(t)
 #                          = (1/lam) int f^2 + int_{-1}^{1} phi(lam |d|) R(d) dd,  R = f*f (autocorrelation).

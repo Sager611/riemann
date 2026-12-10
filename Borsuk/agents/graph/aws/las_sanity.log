@@ -1,4 +1,4 @@
-/home/ec2-user/riemann/Borsuk/agents/graph/code/p17_lasserre.py:25: FutureWarning: 
+Borsuk/agents/graph/code/p17_lasserre.py:25: FutureWarning:
     You didn't specify the order of the reshape expression. The default order
     used in CVXPY is Fortran ('F') order. This default will change to match NumPy's
     default order ('C') in a future version of CVXPY.
@@ -7,7 +7,7 @@
   T = cp.bmat([[np.ones((1, 1)), cp.reshape(y, (1, m))], [cp.reshape(y, (m, 1)), Z]])
 {"built_sec": 0.0, "pairs": 10, "nonedges": 0}
 {"status": "infeasible", "sec": 0.2}
-/home/ec2-user/riemann/Borsuk/agents/graph/code/p17_lasserre.py:25: FutureWarning: 
+Borsuk/agents/graph/code/p17_lasserre.py:25: FutureWarning:
     You didn't specify the order of the reshape expression. The default order
     used in CVXPY is Fortran ('F') order. This default will change to match NumPy's
     default order ('C') in a future version of CVXPY.
@@ -16,20 +16,20 @@
   T = cp.bmat([[np.ones((1, 1)), cp.reshape(y, (1, m))], [cp.reshape(y, (m, 1)), Z]])
 {"built_sec": 0.0, "pairs": 10, "nonedges": 0}
 {"status": "optimal", "sec": 0.2}
-/home/ec2-user/riemann/Borsuk/agents/graph/code/p17_lasserre.py:25: FutureWarning: 
+Borsuk/agents/graph/code/p17_lasserre.py:25: FutureWarning:
     You didn't specify the order of the reshape expression. The default order
     used in CVXPY is Fortran ('F') order. This default will change to match NumPy's
     default order ('C') in a future version of CVXPY.
     To suppress this warning, please specify the order explicitly.
     
   T = cp.bmat([[np.ones((1, 1)), cp.reshape(y, (1, m))], [cp.reshape(y, (m, 1)), Z]])
-/home/ec2-user/riemann/Borsuk/agents/graph/code/p17_lasserre.py:55: UserWarning: Constraint #2 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+Borsuk/agents/graph/code/p17_lasserre.py:55: UserWarning: Constraint #2 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
   prob = cp.Problem(cp.Minimize(0), cons)
-/home/ec2-user/riemann/Borsuk/agents/graph/code/p17_lasserre.py:55: UserWarning: Constraint #3 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+Borsuk/agents/graph/code/p17_lasserre.py:55: UserWarning: Constraint #3 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
   prob = cp.Problem(cp.Minimize(0), cons)
 {"built_sec": 2.6, "pairs": 78, "nonedges": 39}
-/home/ec2-user/riemann/Borsuk/agents/graph/code/p17_lasserre.py:58: UserWarning: Constraint #2 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+Borsuk/agents/graph/code/p17_lasserre.py:58: UserWarning: Constraint #2 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
   prob.solve(solver=SOLVER, verbose=False)
-/home/ec2-user/riemann/Borsuk/agents/graph/code/p17_lasserre.py:58: UserWarning: Constraint #3 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+Borsuk/agents/graph/code/p17_lasserre.py:58: UserWarning: Constraint #3 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
   prob.solve(solver=SOLVER, verbose=False)
 {"error": "Solver 'CLARABEL' failed. Try another solver, or solve with verbose=True for more information."}

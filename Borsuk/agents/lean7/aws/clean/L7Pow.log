@@ -1,103 +1,103 @@
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:921:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+[local path]:921:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1602:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+[local path]:1602:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1602:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+[local path]:1602:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1689:60: warning: Unused tactic linter: `exact abs_nonneg _` does nothing
+[local path]:1689:60: warning: Unused tactic linter: `exact abs_nonneg _` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1689:60: warning: this tactic is never executed
+[local path]:1689:60: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1689:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+[local path]:1689:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1845:65: warning: Unused tactic linter: `ring` does nothing
+[local path]:1845:65: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1848:65: warning: Unused tactic linter: `ring` does nothing
+[local path]:1848:65: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1852:80: warning: Unused tactic linter: `ring` does nothing
+[local path]:1852:80: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1855:80: warning: Unused tactic linter: `ring` does nothing
+[local path]:1855:80: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1859:95: warning: Unused tactic linter: `ring` does nothing
+[local path]:1859:95: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1862:95: warning: Unused tactic linter: `ring` does nothing
+[local path]:1862:95: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1845:65: warning: this tactic is never executed
+[local path]:1845:65: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1848:65: warning: this tactic is never executed
+[local path]:1848:65: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1852:80: warning: this tactic is never executed
+[local path]:1852:80: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1855:80: warning: this tactic is never executed
+[local path]:1855:80: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1859:95: warning: this tactic is never executed
+[local path]:1859:95: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:1862:95: warning: this tactic is never executed
+[local path]:1862:95: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:2036:60: warning: Unused tactic linter: `exact abs_nonneg _` does nothing
+[local path]:2036:60: warning: Unused tactic linter: `exact abs_nonneg _` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:2036:60: warning: this tactic is never executed
+[local path]:2036:60: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:2036:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+[local path]:2036:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:2124:65: warning: Unused tactic linter: `ring` does nothing
+[local path]:2124:65: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:2127:65: warning: Unused tactic linter: `ring` does nothing
+[local path]:2127:65: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:2131:80: warning: Unused tactic linter: `ring` does nothing
+[local path]:2131:80: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:2134:80: warning: Unused tactic linter: `ring` does nothing
+[local path]:2134:80: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:2138:95: warning: Unused tactic linter: `ring` does nothing
+[local path]:2138:95: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:2141:95: warning: Unused tactic linter: `ring` does nothing
+[local path]:2141:95: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:2124:65: warning: this tactic is never executed
+[local path]:2124:65: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:2127:65: warning: this tactic is never executed
+[local path]:2127:65: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:2131:80: warning: this tactic is never executed
+[local path]:2131:80: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:2134:80: warning: this tactic is never executed
+[local path]:2134:80: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:2138:95: warning: this tactic is never executed
+[local path]:2138:95: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-/home/ec2-user/l7lean/clean/mods/L7Pow.lean:2141:95: warning: this tactic is never executed
+[local path]:2141:95: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
 'P7Chk.coverP_3795' depends on axioms: [propext,

@@ -104,7 +104,7 @@ for r, Nexp, dmax in ((1, 11, "2.01e11"), (2, 24, "2.38e34"), (3, 58, "3.17e110"
 for r in (1, 2, 3):
     print("     with Chen's constant 1/(7.732 pi) instead: N_%d = %d" % (2**r, ekn_N(r, CCHEN)))
 
-print("== (5) fallback: OpenAI's 7/8 half-plane instead of B (Littlewood78 cert_output_7_8: |L(1,chi)| >= 0.105/max(3, log log q))")
+print("== (5) fallback: external's 7/8 half-plane instead of B (Littlewood78 cert_output_7_8: |L(1,chi)| >= 0.105/max(3, log log q))")
 C7 = arb("0.0334")
 check("(5a) 0.105/pi >= 0.0334", arb("0.105") / PI > C7)
 check("(5b) 0.0334 log 41 > 3/(7.732 pi) and 0.0334 e^3/3 > 1/(7.732 pi): L78-fallback > Chen1 for d >= 41", C7 * arb(41).log() > 3 * CCHEN and C7 * u / 3 > CCHEN)

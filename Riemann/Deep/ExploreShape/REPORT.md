@@ -8,11 +8,11 @@ Earlier first line (exploration, 19 Nov): IDEA: per-gap Wirtinger inequalities o
   reduction with the free curvatures f''(0), f''(g), f''''(0), f''''(g)); BM's Lemma main differentiated in the shifts (BM's own
   Cauchy argument, l.417, valid for any fixed order); main terms c_0..c_6 in Arb with GapBar's Γ-arrays extended to τ-moments
   ≤ 12 and the truncation majorant Lemma T'.
-- Suggested TREE N8 line: "large gaps Λ > 3.367 unconditionally (ours, explore53, 20 Nov 2026: Bui–Milinovich criterion with an
+- Suggested TREE N8 line: "large gaps Λ > 3.367 unconditionally (ours, analysis, 20 Nov 2026: Bui–Milinovich criterion with an
   order-6 per-gap inequality and BM mean values of |F^{(j)}|², j ≤ 6; Arb; reviewers CORRECT; [CERT](Riemann/Deep/ExploreShape/CERT.md);
   before 3.324)".
 
-# explore53: spectral shape optimisation → N8 large gaps (Bui–Milinovich criterion beyond Wirtinger)
+# analysis: spectral shape optimisation → N8 large gaps (Bui–Milinovich criterion beyond Wirtinger)
 
 ## Transfer
 - Tool: the extremal (Dirichlet-spectral) problem for a string/beam on one gap: which quadratic forms
@@ -198,11 +198,11 @@ Every function below has all zero gaps ≤ π, so a valid form must give Σ_j a_
   values c_j, j ≥ 2, float only, so no certified Λ yet. Not conditional on RH.
 - (iv) The per-gap step is function-generic; ζ enters only through BM's mean values, as in BM.
 - (v) No prior use found.
-- Next step (one Orca agent): Arb certificate along the path in "Status" (target Λ > 3.34), plus an exact J = 5
+- Next step (one analysis agent): Arb certificate along the path in "Status" (target Λ > 3.34), plus an exact J = 5
   criterion (four boundary values f''(0), f''(g), f''''(0), f''''(g)) and r ∈ {1, 3}, degree 80.
 
 ## Suggested NOGO line
-- explore53 (Orca, exploration: spectral shape optimization → N8 large gaps) NOT A BARRIER: GapCeil/GapBar's ceilings fix BM's Wirtinger step; per-gap inequalities with derivatives ≤ 2 provably add nothing (Markov–Lukács + Cauchy–Schwarz), but order-4/5 inequalities with BM's mean values of |F''|², …, |F⁽⁵⁾|² reach κ ≈ 3.342/3.358 in floats (degree 64; Wirtinger 3.3235), order-4 per-gap inequality Arb-certified at κ = 3.34, mean values c_j (j ≥ 2) float and to audit [ExploreShape](Riemann/Deep/ExploreShape/REPORT.md)
+- analysis NOT A BARRIER: GapCeil/GapBar's ceilings fix BM's Wirtinger step; per-gap inequalities with derivatives ≤ 2 provably add nothing (Markov–Lukács + Cauchy–Schwarz), but order-4/5 inequalities with BM's mean values of |F''|², …, |F⁽⁵⁾|² reach κ ≈ 3.342/3.358 in floats (degree 64; Wirtinger 3.3235), order-4 per-gap inequality Arb-certified at κ = 3.34, mean values c_j (j ≥ 2) float and to audit [ExploreShape](Riemann/Deep/ExploreShape/REPORT.md)
 
 RH relevance: N8 (large gaps between critical zeros, the Λ → ∞ direction). It reopens the Λ record route that
 GapCeil/GapBar had closed at ≈ 3.33 and shows their ceilings cover only the first-derivative step.
@@ -214,4 +214,4 @@ GapCeil/GapBar had closed at ≈ 3.33 and shows their ceilings cover only the fi
   `falsify.py`, `falsify2.py`, `cert4.py` (Arb), `h4_rational.py`, `crosscheck.py`, drivers `ex4_test.py`, `ex4_d80.py`, `val_scan.py`, `val_J5.py`, `cut_test.py`.
 - Logs: `logs/scanJcut_d24.log`, `logs/scanJcut_d64.log`, `logs/scanJ67_d24.log`, `logs/scanJ_r2_d{24,64}.json`,
   `logs/ex4_test.log`, `logs/falsify*_*.log`, `logs/mom_*.json`, `logs/crit3_r2_d24_k3.32.json`. Peak memory
-  ≤ 263 MB (memcap), single-threaded.
+  ≤ [measurement omitted] (resource wrapper), single-threaded.

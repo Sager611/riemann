@@ -1,10 +1,10 @@
-# AUDIT — Borsuk(4) by contact type with Theorem T4 and the five-contact rule (agent lean6, 2026-12-02)
+# AUDIT — Borsuk(4) by contact type with Theorem T4 and the five-contact rule (agent a research track, 2026-12-02)
 
 ## Result
 | file | r₅ | statement | compile | axioms beyond propext, Classical.choice, Quot.sound |
 |---|---|---|---|---|
-| Borsuk4_Types.lean (4,622 lines, 4.1 MB) | 7661/20000 (P7Cell) | `Settle4.borsuk4_iff_open_final : Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 (7661/20000)` | 0 errors, 3058 s, 3.26 GB | P7Chk.cert_ok._native.native_decide.ax_1_1, T4Chk.cert_ok._native.native_decide.ax_1_1 |
-| Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean (10.3 MB, gitignored; regenerate: `assemble_final.py pow ../../.scratch/lean6/Borsuk4_Types_pow.lean`) | 759/2000 (P7Pow, β = 1/4) | `… ∧ Open5 (759/2000)` | 0 errors, 5622 s, 3.05 GB | P7Chk.certP_ok._native.native_decide.ax_1_1, T4Chk.cert_ok._native.native_decide.ax_1_1 |
+| Borsuk4_Types.lean (4,622 lines, ) | 7661/20000 (P7Cell) | `Settle4.borsuk4_iff_open_final : Borsuk4 ↔ Open3 ∧ Open4 (369/1000) ∧ Open5 (7661/20000)` | 0 errors, 3058 s,  | P7Chk.cert_ok._native.native_decide.ax_1_1, T4Chk.cert_ok._native.native_decide.ax_1_1 |
+| [local file] (, gitignored; regenerate: `assemble_final.py pow [local file]`) | 759/2000 (P7Pow, β = 1/4) | `… ∧ Open5 (759/2000)` | 0 errors, 5622 s,  | P7Chk.certP_ok._native.native_decide.ax_1_1, T4Chk.cert_ok._native.native_decide.ax_1_1 |
 
 Elaborated (logs): Settle4.T4Cell_369 : Settle4.T4Cell (369 / 1000) (-7 / 32); Settle4.T4Rule_final : Settle4.T4Rule (369 / 1000); Settle4.P7Rule_final : Settle4.P7Rule (7661 / 20000), resp. Settle4.P7Rule (759 / 2000); Settle4.borsuk4_iff_open_final : Settle4.Borsuk4 ↔ Settle4.Open3 ∧ Settle4.Open4 (369 / 1000) ∧ Settle4.Open5 (759 / 2000) (pow file) and … Open5 (7661 / 20000) (cell file). Remaining hypotheses: none; the open mathematics is exactly Open3 ∧ Open4 (369/1000) ∧ Open5 r₅.
 
@@ -30,8 +30,8 @@ The two native_decide axioms (certificate runs, compiler-trusted, not kernel-che
 ```
 uv run --no-project python Borsuk/agents/lean6/build_route.py
 uv run --no-project python Borsuk/agents/lean6/build_t4red.py
-uv run --no-project python Borsuk/agents/lean6/build_t4chk.py Borsuk/.scratch/t4cert_0369.txt T4Cell_0369.lean   # certificate: T4_LEAN.md
+uv run --no-project python Borsuk/agents/lean6/build_t4chk.py [local file] T4Cell_0369.lean   # certificate: T4_LEAN.md
 uv run --no-project python Borsuk/agents/lean6/assemble_final.py cell
-bash .scratch/lean4/leanrun.sh -- lake env lean Borsuk/agents/lean6/Borsuk4_Types.lean > Borsuk/agents/lean6/Borsuk4_Types.log 2>&1
+bash [local file] -- lake env lean Borsuk/agents/lean6/Borsuk4_Types.lean > Borsuk/agents/lean6/Borsuk4_Types.log 2>&1
 uv run --no-project python Borsuk/agents/lean6/audit6.py Borsuk/agents/lean6/Borsuk4_Types.lean Borsuk/agents/lean6/Borsuk4_Types.log
 ```

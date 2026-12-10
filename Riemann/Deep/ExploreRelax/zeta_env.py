@@ -1,4 +1,4 @@
-"""explore51: 400 consecutive zeta zeros (n = 1001..1400, mpmath.zetazero), unfolded by theta(t)/pi + 1 and
+"""analysis: 400 consecutive zeta zeros (n = 1001..1400, mpmath.zetazero), unfolded by theta(t)/pi + 1 and
 rescaled to the spacing s = 1/rho(X) of row_exact.py: a real environment with zeta's own local statistics."""
 import mpmath as mp, json, math
 X = 6000000185827.0

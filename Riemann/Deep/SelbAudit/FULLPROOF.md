@@ -149,7 +149,7 @@ replacing W/2 by w̄ is monotone, and expanding gives Sa = ∫w̄, Sb = −∫Xw
 bound, so −aS1 in Lb is legitimate. κ_F's bound 2π(1/A − N(√C1+√C2)²/A³) is decreasing in C1, C2, so upper bounds suffice; Kb ≤ 0 (asserted) gives C1 ≤ KaA and the large-N
 statement N·κ_F ≥ 2π[1/α − (√(Kaα) + √(C2/N))²/α³] (A = αN), increasing in N. CORRECT.
 
-## Code audit (selbergn4.py Part 2 against §4–§11; rerun on a copy in /tmp: identical cert.log up to timings, identical result.json; 262 s, peak 95 MB; logs/cert_rerun.log)
+## Code audit (selbergn4.py Part 2 against §4–§11; rerun on a copy in /tmp: identical cert.log up to timings, identical result.json; 262 s, peak [measurement omitted]; logs/cert_rerun.log)
 - Eser/IEser: 40-term series, tail ≤ ymax⁴⁰/40!·2/(40² − 1/4) added to both Re and Im (ratio ≤ 3/41 < 1/2 justifies the factor 2). psi_cf/D2_cf: closed forms (4.1). selfcheck: series = closed form
   (< 1e−30), = defining double integral (1e−8), F4 formula = Im(e^{−iXu}W)/X (< 1e−30).
 - R0max = max(box sups on [0,50], √π + 4/√50) = 2.338139 (the tail bound dominates; mpmath sup on (0,50] is 2.042); DA, Emax, DAp, Psimax: box sups + valid tails; mpmath values below the

@@ -1,1 +1,0 @@
-TLIM=10800 $PY Borsuk/agents/open3b/cert_inv7.py 3.0 60 30 35 v8g6

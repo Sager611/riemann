@@ -1,6 +1,6 @@
 #!/bin/sh
 # dbnb2: replay Raymond's Lambda chain (Zenodo 23752103) restarted from Re s > 0.87338196661320752.
-# Needs: uv, curl, ~1.5 GB scratch, ~45 min of one core. Run from an empty scratch directory.
+# Needs: uv, curl, ~[measurement omitted] scratch, ~45 min of one core. Run from an empty scratch directory.
 # EV = path of Riemann/Deep/DBNB2/evidence (this directory).
 set -eu
 EV=${EV:?set EV to Riemann/Deep/DBNB2/evidence}

@@ -26,4 +26,4 @@ Fejer F(t)=(sin(t log2/2)/(t log2/2))^2, Fhat supp [-log2,log2]: int F^k = {1: 9
   comb spacing L=20.0: (period mass of comb^k)/int F^k = k1:1.0002, k2:1.0982, k3:1.1257
   comb spacing L=50.0: (period mass of comb^k)/int F^k = k1:1.0002, k2:1.0165, k3:1.0227
   comb spacing L=200.0: (period mass of comb^k)/int F^k = k1:1.0002, k2:1.0010, k3:1.0010
-memcap: peak 0 MB rc=0
+

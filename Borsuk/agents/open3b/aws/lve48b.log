@@ -1,5 +1,5 @@
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/open3b/lvfar_exact.py", line 9, in <module>
+  File "Borsuk/agents/open3b/lvfar_exact.py", line 9, in <module>
     exec(open('Borsuk/agents/open3/exact_cex.py').read().split('def build(')[0])        # Q3, helpers, P2, param, halfangle, ...
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 FileNotFoundError: [Errno 2] No such file or directory: 'Borsuk/agents/open3/exact_cex.py'

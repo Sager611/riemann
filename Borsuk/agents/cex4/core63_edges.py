@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the orthogonality graph of the 63-vector H4:01 core (R043) as an edge list for gf2.py FILE:."""
+"""Write the orthogonality graph of the 63-vector H4: (R043) as an edge list for gf2.py FILE:."""
 V = []
 for line in open('Borsuk/certs/d1_orth/h4_01_core63.txt'):
     if line.startswith('#'): continue

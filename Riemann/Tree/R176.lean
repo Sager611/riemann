@@ -13,7 +13,7 @@
 * New leads (math.NT): 2610.08965 (claims 83.9% of the zeta zeros are distinct and 67.35% are simple and on the
   critical line), 2610.30476 (claims an elementary proof that there are no Landau–Siegel zeros), 2610.31402,
   2610.12816 (Robin's criterion), 2610.03707, 2609.18414.
-* Orca: the Orders classification (an answer to the open question of 2610.10095) passes its checks and a review;
+* analysis: the Orders classification (an answer to the open question of 2610.10095) passes its checks and a review;
   novelty check running.
 -/
 

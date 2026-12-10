@@ -1,4 +1,4 @@
-# ExploreQuant — derivations (explore29)
+# ExploreQuant — derivations (analysis)
 
 Setting. I = [A, B], p >= 0 continuous on I, positive mass on every cell. MSE quantizer y_1 < ... < y_N in I, thresholds
 m_n = (y_n + y_{n+1})/2, cells V_1 = [A, m_1], V_n = [m_{n-1}, m_n], V_N = [m_{N-1}, B]. Lloyd–Max necessary conditions (stationarity of

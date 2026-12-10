@@ -65,4 +65,4 @@ The geometric exclusions hold on any such set, not just finite inputs. For the s
 
 ## Exact replay
 
-With COMMON's single-thread/offline environment, use `bash .scratch/memcap.sh 290 75 uv run --no-project --with numpy python -B -O Borsuk/agents/x3sel3/SCRIPT.py` for `onegap`, `near_match`. The `onegap --mutate` uses a 113° comparison and must reject at the polynomial margin. `near_match.py` checks all permitted fan permutations, every edge/vertex deletion of the abstract cores, and their moderate-neighbour conditions. No external data or computations.
+With COMMON's single-thread/offline environment, use `python -B -O [local file]` for `onegap`, `near_match`. The `onegap --mutate` uses a 113° comparison and must reject at the polynomial margin. `near_match.py` checks all permitted fan permutations, every edge/vertex deletion of the abstract cores, and their moderate-neighbour conditions. No external data or computations.

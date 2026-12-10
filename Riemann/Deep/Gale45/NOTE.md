@@ -1,4 +1,4 @@
-# Gale's conjecture in R⁴ and R⁵: stronger counterexamples (Orca record hunt, 2026-10-23)
+# Gale's conjecture in R⁴ and R⁵: stronger counterexamples
 
 Previous records: the 61-point set in R⁴ and the 87-point set in R⁵ of arXiv 2610.28828 (Voronov, v1, 20 Oct 2026, Table 2) and its repository github.com/vsvor/Gale-conjecture (`best_known/`). This note gives a 126-point set V₄ ⊂ R⁴ and a 149-point set V₅ ⊂ R⁵ with exact rational coordinates and
 

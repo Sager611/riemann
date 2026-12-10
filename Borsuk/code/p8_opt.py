@@ -1,5 +1,7 @@
 # P8: rotated-cone optimisation against (nearly) true piece diameters: sampled max pair per piece refined by SLSQP
 # local maximisation over the piece (balls, cuts, cone halfspaces); evolution strategy; then cert2 on all 5 cells.
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, sys, json, subprocess
 from scipy.optimize import minimize
 sys.path.insert(0, 'Borsuk/code')
@@ -46,6 +48,6 @@ for j in range(5):
     for p in P: txt += ' '.join('%.18f' % x for x in p) + ' 1\n'
     for a, b in hs: txt += ' '.join('%.18f' % x for x in a) + ' %.18f\n' % b
 txt += '5\n' + ''.join('%d %d 1.0 %.6f 3000000\n' % (j, j, R + 1e-9) for j in range(5))
-open('/tmp/p8opt_%d_%d.txt' % (typ, seed), 'w').write(txt)
-out = subprocess.run(['bash', '-c', 'Borsuk/.scratch/cert2 < /tmp/p8opt_%d_%d.txt' % (typ, seed)], capture_output=True, text=True).stdout
+open((_paths_os.path.join(_paths_tmp(), 'p8opt_%d_%d.txt')) % (typ, seed), 'w').write(txt)
+out = subprocess.run(['bash', '-c', (_paths_os.environ.get('RIEMANN_PATH_91A21C8DBD', 'input-91a21c8dbd') + ' < ' + _paths_os.path.join(_paths_tmp(), 'p8opt_%d_%d.txt')) % (typ, seed)], capture_output=True, text=True).stdout
 print(json.dumps({'type': typ, 'seed': seed, 'rho': round(rho, 4), 'best_true': round(best[0], 5), 'cert2': out.split('\n')[:5]}), flush=True)

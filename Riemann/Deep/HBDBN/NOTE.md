@@ -32,7 +32,7 @@ Sources read: the paper's TeX (main.tex, 1789 lines, every line), Polymath arXiv
 
 ## Numeric certificates (evidence/)
 - partA.py (system python3 + sympy, about 13 s): exact fractions from the printed tables give ε₀, C^cert, G^cert, k_i and the E₂₀ gates. Bernstein: Φ → Ψ by compactification, 8 pieces in U, 25 coefficients each. All 4800 coefficients exceed 13/10000. The minimum equals the printed fraction exactly: row 21, piece 4, (a,b) = (3,4).
-- partB.py (python-flint 0.9.0, Arb at 128 bits, about 17 s, 33 MB): recomputes Z_*, ψ_*, ψ_{2,*}, δ_j (sum to 65536 plus the integral tail at u₈) and ρ_j for all 24 rows. Same for the triangle table (U_Z, U_J) and the Euler table (U_Z, U_ψ, U_0, U_1). Every printed entry is a strict upper bound; the entries are clearly upward roundings of the true values.
+- partB.py (python-flint 0.9.0, Arb at 128 bits, about 17 s, ): recomputes Z_*, ψ_*, ψ_{2,*}, δ_j (sum to 65536 plus the integral tail at u₈) and ρ_j for all 24 rows. Same for the triangle table (U_Z, U_J) and the Euler table (U_Z, U_ψ, U_0, U_1). Every printed entry is a strict upper bound; the entries are clearly upward roundings of the true values.
 - partD.py: every scalar inequality in §§9–9.2, the threshold brackets, the Gaussian checks, the tail allowances, and the gates and margins of the older tables.
 - sanity.py (mpmath, 30 digits, prime powers up to 10⁶): exact t = 0 values. At x = X it gives S = 5.339 and ∂_pS = 0.147. X sits near the worst case for S because Polymath chose it where the Euler product is large.
 

@@ -11,22 +11,22 @@ COVERED: λ² ∈ [2, 227/6 = 37.8333] ∪ {40} independently certified (QW_λ h
 | 40 | CCMFMM | CCMFMM | independently certified (single window) |
 | (37.8333, e⁴] \ {40} | Botha's Theorem V μ (imported) | ours (../BothaAudit point.py) | conditional on his μ only |
 - In Botha's L = log λ: the new stretch is L ∈ [1.7341, 1.8167]; it contains 8 of his 31 windows in (1.7006, 2] (L = 1.73505 … 1.81525).
-- Every step passed at its first attempt; every process ≤ 154 MB (memcap peaks ≤ 120 MB); every step re-checked from its records (table_chain.py).
+- Every step passed at its first attempt; every process ≤ [measurement omitted] (resource wrapper peaks ≤ [measurement omitted]); every step re-checked from its records (table_chain.py).
 - No contradiction with Botha's records or our float scan (sec. 5): our certified levels ε stay ≥ 28× below the rigorous Galerkin upper bounds at
   every window below each step end; his μ exceed our U(c_i) by ≥ 21.5 at the next window.
-- Stopped by the time limit (and a 5-day stall of this session), not by a failure; e⁴ needs ≈ 24 more steps, ≈ 40–50 CPU hours on this route (sec. 6).
+- Stopped by the time limit (and a 5-day stall of this session), not by a failure; e⁴ needs ≈ 24 more steps, ≈ 40– on this route (sec. 6).
 
 ## 2. Setup (what was copied, what changed)
 - ccm/: ../BothaAudit/ccm (= ../CCMFMM's scripts) copied; certificate code unchanged: gstate.py (U = Q(g)/‖g‖², Lemma G with one vector),
   prep_ccm.py, slt.c, weil_matrix.py, o1fix.py, rscan.c (md5 bd77d55f0a0bff7e7955e6c734aab9a9 = WeilZeta's).
-- Driver changes only (ccm/chain_ccm.py header): one ok step per call (CCM_MAXSTEPS=1, so every call fits memcap 290 MB / 1800 s); the scan
+- Driver changes only (ccm/chain_ccm.py header): one ok step per call (CCM_MAXSTEPS=1, so every call fits resource wrapper  / 1800 s); the scan
   premise by ../WeilZeta/scan_zeta.py + rscan2.c (proved early exit, ../WeilZeta/RIGOR.md; CCMFMM's own route at c = 35, 40) before prep, written
   to the same cache file prep reads; a failed (c_i, c_{i+1}) pair is not retried; Lemma G's non-degeneracy checked on every U (finite Arb ball,
   mid > 0, radius < 10⁻³·mid, so ‖g‖² > 0 and g ≠ 0; record field lemmaG); run_ccm.py caches a finished LDL run (resume after a kill).
 - Step heuristics (logs/chain_int.jsonl, mkint.py): bothaaudit's rows c = 30..35 unchanged; rows 36..56: o1 := 0.6 × the float-scan odd value at
   Botha's windows (log-interpolated), bits := bitsrule of the scan e1. No rigour (they place c_{i+1} and the precision only).
 - Validation before the run: (i) a chain step 20 → 165/8 from CCMFMM's U(20) with the new driver: ok, ν = 3.314883e-94 (defl), 3.314883e-96 (odd),
-  n = 987/986, lemmaG true, 56 s, 54 MB; (ii) rscan2 against CCMFMM's rscan caches at c = 715/24 (K2 = 1481) and 30 (K2 = 1501): identical
+  n = 987/986, lemmaG true, 56 s, ; (ii) rscan2 against CCMFMM's rscan caches at c = 715/24 (K2 = 1481) and 30 (K2 = 1501): identical
   k-ranges and identical selected odd/even node sets (1129/537, 719/1029), 7 s each instead of minutes.
 - Binaries: cc -O2 slt.c -lflint -lgmp -lmpfr -lm (Homebrew FLINT 3), cc -O2 -ffp-contract=off rscan.c, rscan2.c; python-flint 0.9.0.
 
@@ -49,7 +49,7 @@ COVERED: λ² ∈ [2, 227/6 = 37.8333] ∪ {40} independently certified (QW_λ h
   overlap point c = 35 against CCMFMM's certified window (val35.sh, logs/val35.jsonl): rscan2's node sets = CCMFMM's cache (664 odd, 1531 even);
   U(35) at 832 bits = [3.35474138011541e-177 ± 1.10e-192], identical to CCMFMM's 1024-bit value in every printed digit; the odd certificate at CCMFMM's
   level 8.972773e-175 passes at 832 bits with ν = 8.972773e-176, κη = 2.2e-211 (κ = 3.4e20; at 1024 bits κη was 3.6e-269), n = 5499 as there;
-  peak 92 MB; 446 s on a machine at load 15–19 (slt 330 s wall, 122 s CPU).
+  peak [measurement omitted]; 446 s on a machine at load 15–19 (slt 330 s wall, 122 s CPU).
 
 ## 4. The chain (logs/chain.jsonl; table_chain.py → logs/chain_table.md)
 Rows 1–3 bothaaudit's, 4–12 this round (8 computed steps, row 8 the splice). ε/U(c_i) = 2.000 by the rule (95.2 at the splice); ν = ε/10 is the LDL
@@ -69,7 +69,7 @@ margin and κη its proved error bound; n = particles of (D)/(O); for a shared (
 | 11 | 437/12 → 297/8 | 6.47832192481e-185 | 1.295671e-184 | 2.000 | 1.295671e-185, 1.295671e-185; 1.6e-231 | 9.75519723648e-189 | 400; 7046/6854 | 896 | 154; [None, 44]; [None, 34]; None | 586.8 | bothachain (defl shared: at 227/6, level 1.295671e-184) |
 | 12 | 297/8 → 227/6 | 9.75519723648e-189 | 1.951049e-188 | 2.000 | 1.295671e-185, 1.951049e-189; 4.8e-231 | 1.51634909623e-192 | 400; 7046/7045 | 896 | 154; [None, 44]; [None, 42]; None | 586.8 | bothachain |
 
-covered by the chain: [30, 227/6] = [30, 37.833333]; ok steps 12 (bothaaudit 3), failed attempts 0; max RSS (our runs) 154 MB; re-check failures: none
+covered by the chain: [30, 227/6] = [30, 37.833333]; ok steps 12 (bothaaudit 3), failed attempts 0; max RSS (our runs) ; re-check failures: none
 
 ## 5. Against Botha's μ and the float scan, every 5 steps (compare.py → logs/compare.out; run after the splice and at the end)
 Uo, U2 = our rigorous Galerkin upper bounds (../BothaAudit point.py) at his windows c_B; his μ from his records (../BothaAudit/logs/compare2.out).
@@ -93,23 +93,23 @@ same order. Float scan at the windows: o₁/e₁ = 5.9–8.3·10⁴, e₂/e₁ =
 
 violations: 0 (windows checked: all c_B <= c_{i+1} for each of 12 steps)
 
-## 6. Cost, memory and what e⁴ needs (cost.py; one process at a time, background QoS, machine load 4–19 on 10 cores)
+## 6. Cost, memory and what e⁴ needs (cost.py; one process at a time, background QoS, machine load 4–19 on )
 - Per step (CPU s, wall s; peak RSS): 787/24: 671, 836; 67/2: 672, 920 (960–1024 bits, standard steps, ≈ 0.7 in c each); pair 67/2 → 821/24 → 419/12:
   1101 CPU s, 1587 wall s for 1.42 in c; pair 35 → 857/24 → 437/12 at 832/896 bits: 939 CPU s, 1329 wall s. Pairs + the precision rule cut the CPU
-  per unit of c by ≈ 30 % although n grows (4814 → 5096 particles, G ≈ 0.9–1.3·10⁵ sources). Max RSS 154 MB (gstate at NG = 400); prep ≤ 112 MB,
-  LDL ≤ 37 MB, rscan2 ≤ 75 MB; memcap peaks ≤ 120 MB.
-- The next pair 437/12 → 297/8 → 227/6 needed > 1800 s wall at load ≈ 14 (killed by memcap at 22:27 UTC, 14 Nov, during its shared (D) LDL; every
+  per unit of c by ≈ 30 % although n grows (4814 → 5096 particles, G ≈ 0.9–1.3·10⁵ sources). Max RSS  (gstate at NG = 400); prep ≤ [measurement omitted],
+  LDL ≤ [measurement omitted], rscan2 ≤ [measurement omitted]; resource wrapper peaks ≤ [measurement omitted].
+- The next pair 437/12 → 297/8 → 227/6 needed > 1800 s wall at load ≈ 14 (killed by resource wrapper at 22:27 UTC, 14 Nov, during its shared (D) LDL; every
   other piece cached); it was resumed on 19 Nov after a 5-day stall of this session (sec. 4).
 - Step length is fixed by the method, not by cost: ε_i = 2.00001·U(c_i) must stay below λ₁ᵒᵈᵈ(c_{i+1}), and o₁/e₁ ≈ 6–7·10⁴ against a decay
   of ≈ 10^5.4 per unit of c allows ≈ 0.71 per step (all 8 computed steps passed at their first attempt: the 0.6 × scan heuristic is conservative).
 - Outlook to e⁴ = 54.59815 from 227/6: ≈ 24 more steps (12 pairs). The cost is the Cauchy sum n·G (≈ 5·10⁸ at c ≈ 36; ≈ 7·10⁸ at 40, CCMFMM;
-  ≈ 5·10⁹ at 47 and ≈ 10¹⁰ at 53, ExploreFMM's counts) times (bits/64)²: ≈ 0.3 CPU h per pair at c ≈ 36, ≈ 3 at 47, ≈ 6–7 at 53, in total
-  ≈ 40–50 CPU h on one core (wall ≈ 1.2–2.7× that here). Memory stays under the cap on this route as far as we can predict: gstate ≈ 157 MB at
-  832 bits grows ∝ bits to ≈ 240 MB at 1280 bits (c ≈ 54.6; with CCMFMM's factor 1.6, 1664 bits, it would exceed 290 MB, so the precision rule
+  ≈ 5·10⁹ at 47 and ≈ 10¹⁰ at 53, ExploreFMM's counts) times (bits/64)²: ≈  per pair at c ≈ 36, ≈ 3 at 47, ≈ 6–7 at 53, in total
+  ≈ 40– on one core (wall ≈ 1.2–2.7× that here). Memory stays under the cap on this route as far as we can predict: gstate ≈  at
+  832 bits grows ∝ bits to ≈  at 1280 bits (c ≈ 54.6; with CCMFMM's factor 1.6, 1664 bits, it would exceed , so the precision rule
   matters there), the scan at c ≈ 53 is ≈ 10¹¹ nodes (≈ 30 min with rscan2, chunked); prep's growth with G (3–4× at c ≥ 47) is unmeasured: check first.
   The wall is time, not memory; nothing failed.
 
-## 7. Reviewer (one reviewer subagent, 20:40 UTC; values pasted inline, no code run)
+## 7. Reviewer (one reviewer review, 20:40 UTC; values pasted inline, no code run)
 Step 385/12 → 787/24 (U(c_i) = [1.72477599361988e-161 ± 1.83e-176], ε = 3.449569e-161, (D) and (O) at 787/24 with ν = 3.449569e-162, κη = 4.8e-261 /
 1.1e-250, inertia n_U + 1 / n_U, U(787/24) = [2.40770250625287e-165 ± 6.59e-182]) and the splice rule at c = 35: **CORRECT**. Its notes: monotonicity
 directions right at both ends; the certified level is ε, ν only the margin; 2.00001·U_up = 3.44956923…e-161 rounds down to ε, harmless since ε > U_up;
@@ -129,16 +129,16 @@ no (D) at c_b is needed"; note: printed upper ends are 12-digit roundings (9.755
 - Novelty: none claimed. Botha (Zenodo 23852617) claims all of λ² ∈ (1, e⁴]; ACLG (arXiv 2611.13129) report the same ordering numerically up to
   λ² = 300. An audit result: our independent coverage of his imported-trust Piece IV is now L ∈ (1.4035, 1.8167] and L = 1.8444. No DISCOVERIES entry.
 - Suggested TREE N13 clause: "… and for λ² ∈ [385/12, 227/6 = 37.8333] (bothachain, 19 Nov 2026: the chain continued in 9 steps, one deflated
-  certificate per pair of steps, spliced at λ² = 35, ≤ 154 MB; independent coverage λ² ∈ [2, 37.8333] ∪ {40}; Botha's μ imported only on
-  (37.8333, e⁴] \ {40}; e⁴ ≈ 24 more steps, ≈ 40–50 CPU h; [BothaChain](Riemann/Deep/BothaChain/REPORT.md))".
+  certificate per pair of steps, spliced at λ² = 35, ≤ [measurement omitted]; independent coverage λ² ∈ [2, 37.8333] ∪ {40}; Botha's μ imported only on
+  (37.8333, e⁴] \ {40}; e⁴ ≈ 24 more steps, ≈ 40–; [BothaChain](Riemann/Deep/BothaChain/REPORT.md))".
 
 ## 9. Files (Riemann/Deep/BothaChain/)
 - ccm/: certificate scripts (gstate.py, prep_ccm.py, slt.c, weil_matrix.py, rscan.c, o1fix.py: unchanged copies), run_ccm.py (+ LDL-run cache),
   chain_ccm.py (driver changes in its header), chain_pair.py (pairs), scan_zeta.py and rscan2.c (copies of ../WeilZeta's).
-- chain.sh (one memcap'd call), loop.sh, loop2.sh (call loops with stop time), splice.py, mkint.py (step heuristics), val35.py / val35.sh (precision
+- chain.sh (one resource wrapper'd call), loop.sh, loop2.sh (call loops with stop time), splice.py, mkint.py (step heuristics), val35.py / val35.sh (precision
   validation), table_chain.py, compare.py, cost.py.
 - logs/: chain.jsonl (all records, bothaaudit's 3 first), chain_table.md, compare.out, cost.md, val35.jsonl, chain_int.jsonl, chain.out, chain.err;
   runs/ (every prep and LDL JSON line and /usr/bin/time record, gstate outputs and vectors), scan/ (rigorous scan caches of the chain points).
-- Replay (binaries as in sec. 2, into .scratch/bothachain/ccm): PAIR=1 bash chain.sh 55 1800 continues from the last record (U(227/6) = 1.51634909623e-192).
+- Replay (binaries as in sec. 2, into [local file]): PAIR=1 bash chain.sh 55 1800 continues from the last record (U(227/6) = 1.51634909623e-192).
 
 RH relevance: N13

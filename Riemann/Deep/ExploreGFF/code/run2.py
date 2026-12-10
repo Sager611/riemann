@@ -1,4 +1,4 @@
-# run2.py (explore17, T2): Beurling-Deny (Markov) structure of W - pole; Perron-Frobenius check; sign changes of the true ground state.
+# run2.py (analysis, T2): Beurling-Deny (Markov) structure of W - pole; Perron-Frobenius check; sign changes of the true ground state.
 import os, sys, time, math, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'WeilSimple'))

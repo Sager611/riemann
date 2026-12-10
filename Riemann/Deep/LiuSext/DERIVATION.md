@@ -1,14 +1,14 @@
 # DERIVATION — the z = 0 clause of Liu's M2 (Thm 12.16) as used in Remark 12.18
 
-Sources: Liu 2610.26835v2 e-print number_fields_v4.tex ("l."); OpenAI 7/8 paper.tex at openai/math 1581d4cb ("o.l."); our Lean port Riemann/Deep/QRH/OAI/NumberTheory/DirichletL ("Lean"). Script: exc_orders.py (log: logs/exc_orders.log).
+Sources: Liu 2610.26835v2 e-print number_fields_v4.tex ("l."); the cited source 7/8 paper.tex at the cited source/math 1581d4cb ("o.l."); our Lean port Riemann/Deep/QRH/OAI/NumberTheory/DirichletL ("Lean"). Script: exc_orders.py (log: logs/exc_orders.log).
 
 ## 0. Claim and its M2 coordinates
 - Remark 12.18 (l. 7836–7848): F ⊃ μ12 cyclotomic, ψ_k(n) = ν(n)χ_n(k), q_k ≤ U, ψ_k nonprincipal, X = U^{1/2}: Σ_k |X^{-1/2} Σ_n ψ_k(n) W(q_n/X)|^4 ≪ U^{1+ε}.
 - In M2 coordinates: Z = U, m = 1, q = 0, M = m + q = 1, n1 = n2 = 1/2, A = n1 + n2 = M. Since A > 5M/6 this is a *centered* input.
-- The proof is a transcription of OpenAI §18 (o.l. 12477–14984) to F: same threshold A ≤ 5M/6 (o.l. 12594–12599), L = M/4 (o.l. 12941–12944), v_p(h') ≡ 4 mod 6 (o.l. 14356–14357), maximum A − M at v = L (o.l. 14765–14767).
+- The proof is a transcription of the cited source §18 (o.l. 12477–14984) to F: same threshold A ≤ 5M/6 (o.l. 12594–12599), L = M/4 (o.l. 12941–12944), v_p(h') ≡ 4 mod 6 (o.l. 14356–14357), maximum A − M at v = L (o.l. 14765–14767).
 
 ## 1. Path of the z = 0 induction
-- Rank R = 2{2(N+1)t + 2b(M) + c} + p (l. 7622–7640): t = 0 (no prime sums) precedes t = 1, so a plain input only calls plain inputs; no amplifier (w = w_o = ℓ = 0, l. 6774–6776), no prime sum, no zero-free hypothesis. OpenAI's paper has the same order ("all zero-slot bands completed before the positive-slot bands", o.l. 12592). The Lean port does not: Energy/NaturalZeroStage.lean:26 actual_zero_stage takes PositiveAt at the child width and hbeta.
+- Rank R = 2{2(N+1)t + 2b(M) + c} + p (l. 7622–7640): t = 0 (no prime sums) precedes t = 1, so a plain input only calls plain inputs; no amplifier (w = w_o = ℓ = 0, l. 6774–6776), no prime sum, no zero-free hypothesis. the cited source's paper has the same order ("all zero-slot bands completed before the positive-slot bands", o.l. 12592). The Lean port does not: Energy/NaturalZeroStage.lean:26 actual_zero_stage takes PositiveAt at the child width and hbeta.
 - Reflection (Lemma 12.6, l. 6149): a plain of length n > M/2 is replaced by length M − n + ξ.
 - Centering (l. 7650–7660, o.l. 12941–12971): P = S(X1)S(X2), P_comp = S(Y1)S(Y2) with Y1 = Z^{L}, Y2 = Z^{A−L}, Y1Y2 = X1X2, L = M/4; |P|² ≤ 2|P − P_comp|² + 2|P_comp|². After reflecting its longer factor P_comp has total length L + M − (A − L) < 2M/3 + ξ < 5M/6: uncentered, same width, smaller rank. P − P_comp goes through the transforms.
 

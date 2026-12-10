@@ -1,7 +1,7 @@
 NO DISCOVERY: our ring class density theorem plus Linnik's machinery gives no explicit unconditional p(Q) ≪ |D|^A below the record 455; the exponent is set by an explicit count of zeros within about 0.6/log|D| of s = 1, and the density theorem says nothing there.
 
 # Least prime represented by a form: report (2026-10-20)
-Proofs and audit: [NOTE.md](NOTE.md). Brief: `.scratch/orca/lpqf-brief.md`.
+Proofs and audit: [NOTE.md](NOTE.md). Brief: `[local file]`.
 
 ## Main question (all D): no
 - Record: |D|^455 (Zaman, PhD thesis 2017, Thm 7.4.1); |D|^694 (Thorner–Zaman 2017). The arXiv and GXL sweep found nothing newer. Thorner–Zhang (arXiv 2412.01802) improve Weiss only group-theoretically, with unspecified exponents.

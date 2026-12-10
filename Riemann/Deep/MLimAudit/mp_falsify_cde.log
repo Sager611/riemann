@@ -17,7 +17,7 @@
  "e_max_|c_mp - c_weisz|": "4.82e-62"
 }
         7.14 real         5.33 user         0.31 sys
-            45449216  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -33,5 +33,5 @@
                11219  involuntary context switches
            445222123  instructions retired
            191000965  cycles elapsed
-            22675984  peak memory footprint
-memcap: peak 21 MB rc=0
+
+

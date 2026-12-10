@@ -31,7 +31,7 @@ Arb (python-flint 0.9.0, 2048 bits): C_P, B_P exact rationals; ∫₀¹e^{2Rv}F 
 balls only for e^{2R}, log, sqrt, cot. No quadrature, no float input to the certified value.
   c(P,Q,R,ν) = 713.274514253319486067643369964 ± 5e−28;  κ = 0.0950785514937877112672558915643 ± 2e−32
   c(51/100) = −0.1300381157880715855894510;  h(51/100; κ) = 0.0237842773156573537489249864635 ± 4e−32
-  **CERTIFIED: κ > 0.0950785514, h(51/100; κ) > 0.0237842773** (Arb comparisons of the balls against the rationals; peak footprint 15 MB).
+  **CERTIFIED: κ > 0.0950785514, h(51/100; κ) > 0.0237842773** (Arb comparisons of the balls against the rationals; peak footprint ).
 Control (same code, par_control.json = EXP-010 detector, ν = 3/25, R = 177/20, deg Q = 201, 4000 bits): c = 3302.28692320442756563901243594,
 κ1 = 0.0844779079697484032032447429603, h(0.51; κ1) = 0.0163521461332344899947500 — E1 §4 / e1_constants.log reproduced to all printed digits.
 Gain at θ = 0.51: 0.0237843 vs E1 §4 0.0163521 (+45 %), vs E1's ν = 1249/10000 row 0.0182315 (e1_constants.log), vs E1Rate float 0.0234738.
@@ -48,7 +48,7 @@ Lower bound max{0, c, (c+2κ)/3, h} = h here ((c+2κ)/3 = 0.0200397, c < 0).
 0.140866. Converged in deg Q: κ changes by < 3·10⁻¹⁰ from deg 49 to 65 at every θ (opt_sweep.log, opt_051.log).
 At θ = 0.60 the margin of h over (c+2κ)/3 is only 7.7·10⁻⁶ and over Wang's c(θ) 0.0063; both are certified separately (cert_060.log balls).
 
-## 4. Falsification (falsify.py, falsify.log; peak footprint 16 MB)
+## 4. Falsification (falsify.py, falsify.log; peak footprint )
 - F1 independent quadrature (mpmath tanh-sinh, 90 digits, from the exact coefficients) of C_P, B_P, W2, W2': agrees with the Arb closed form to
   ≤ 1.3e−35 relative. (At 40 digits it disagreed at 1e−13: Horner on the monomial Q, coefficients ~5.6e29 — a quadrature artefact, not Arb.)
 - F2 exact identities: ∫e^{2Rv}Q(RQ+Q') = 0·e^{2R} − 1/2 and ∫PP' = 1/2 as rationals; Conrey's form |P(1)Q(0)|² + (1/ν)∫∫e^{2Rv}|QP'+ν(RQ+Q')P|²
@@ -67,7 +67,7 @@ h increases in θ (c'(θ) = ½cot²(θ/√2) > 0), hence liminf S/N ≥ h(θ;κ)
   κ = 0.0896858962562198102871552399633 ± 5e−32,  **h(1/2; κ) > 0.0092120308** (was 0.0055353 with κ1, 0.0074291 with E1's ν = 1249/10⁴ detector).
 
 ## 6. Review
-Reviewer subagent (14 Nov 2026, constraints (a)–(e), the exact parameters and checks of §1–§2 pasted inline): **CORRECT.**
+Reviewer review (14 Nov 2026, constraints (a)–(e), the exact parameters and checks of §1–§2 pasted inline): **CORRECT.**
 (1) fixed degrees 49/23, R > 0, ν < 1/2, exact endpoint and symmetry conditions are admissible; no degree or R bound in the argument; the auxiliary
 moments (Q = 1, 1+x^j) need no symmetry; κ < 1, c(θ) < 1 hold. (2) any fixed ν < (3θ−1)/4 is legitimate: e.g. η = 10⁻⁶ gives θ−η = 0.509999,
 window threshold 0.13249925 > ν; J fixed large; equality at the endpoint is not. (3) ∂h/∂κ = [1 + (5−κ−4c)/√((1−κ)(9−κ−8c))]/4 > 0 for κ, c < 1;
@@ -83,7 +83,7 @@ evaluate at the certified κ ball with outward rounding (done: h is computed as 
   zeta'): 19 title hits, none on proportions in short windows (2611.12438: survey of ζ and ζ' zeros, abstract read); Zenodo '"simple zeros"
   "short intervals"': only SL's records 23134787, 23135354 relevant; newest (24227401, 14 Nov) is conditional and off-topic.
 
-## 8. Draft RECORDS.md row (orchestrator; RECORDS.md not edited)
+## 8. Draft RECORDS.md row
 - (N8) Record: explicit proportion of simple critical zeros in every window (T, T + T^θ]: liminf S/N > 0.0092120 uniformly for θ ∈ (1/2, 1)
   (was 0.0074291, E1), and > 0.0237843, 0.0380040, 0.0787095, 0.1408716 at θ = 0.51, 0.52, 0.55, 0.60 (was 0.0182315, 0.0287282, 0.0585144, E1;
   and Wang's c(0.6) = 0.1345543); E1 with an Arb-certified optimised Levinson–Conrey detector (deg Q = 49, ν = (3θ−1)/4 − 10⁻⁶).
@@ -93,6 +93,6 @@ Caveat: inherits E1's inputs (SL Zenodo 23134787 v0.03 audited, Wang 2609.07918 
 ## 9. Files (Riemann/Deep/E1Arb/)
 opt.py (float optimiser; opt_0.1325.json = reproduction of kappa_opt.py at the inadmissible endpoint; opt_<ν>.json; opt_051.log, opt_sweep.log,
 opt_uniform.log); mkpar.py (float → exact rationals); cert.py (certificate; cert_<θ>.log, par_<θ>.json exact parameters, par_<θ>.cert.json balls;
-cert_control.log = E1 §4 reproduced); falsify.py/.log (F1–F9). Peaks: ≤ 28 MB footprint (/usr/bin/time -l; memcap ≤ 23 MB). Runtime: seconds each.
+cert_control.log = E1 §4 reproduced); falsify.py/.log (F1–F9). Peaks: ≤ [measurement omitted] footprint (/usr/bin/time -l; resource wrapper ≤ [measurement omitted]). Runtime: seconds each.
 
 RH relevance: N8

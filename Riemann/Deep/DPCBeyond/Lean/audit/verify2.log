@@ -1,29 +1,29 @@
-16:04:07 FinSum rc=0 8s footprint=255MiB memcap: peak 242 MB rc=0
-16:04:16 Model rc=0 9s footprint=265MiB memcap: peak 244 MB rc=0
-16:04:24 Liminf rc=0 8s footprint=250MiB memcap: peak 0 MB rc=0
-16:04:40 Params rc=0 16s footprint=268MiB memcap: peak 239 MB rc=0
-16:04:48 Gaps rc=0 8s footprint=255MiB memcap: peak 245 MB rc=0
-16:05:05 Tail rc=0 17s footprint=278MiB memcap: peak 247 MB rc=0
-16:05:22 Phi rc=0 17s footprint=267MiB memcap: peak 247 MB rc=0
-16:05:37 Step7 rc=0 15s footprint=273MiB memcap: peak 228 MB rc=0
-16:05:54 TheoremU rc=0 17s footprint=265MiB memcap: peak 223 MB rc=0
-16:06:11 DLam rc=0 17s footprint=279MiB memcap: peak 243 MB rc=0
-16:06:27 Hairpin rc=0 16s footprint=271MiB memcap: peak 211 MB rc=0
-16:06:54 Fine rc=0 27s footprint=269MiB memcap: peak 232 MB rc=0
-16:07:19 ParamsB rc=0 25s footprint=275MiB memcap: peak 246 MB rc=0
-16:07:36 Rpow rc=0 17s footprint=253MiB memcap: peak 197 MB rc=0
-16:08:01 Step7B rc=0 25s footprint=277MiB memcap: peak 241 MB rc=0
-16:08:18 HairpinB rc=0 16s footprint=282MiB memcap: peak 248 MB rc=0
-16:08:51 SumB rc=0 33s footprint=272MiB memcap: peak 240 MB rc=0
-16:09:08 DLamB rc=0 17s footprint=272MiB memcap: peak 265 MB rc=0
-16:09:33 TheoremUB rc=0 25s footprint=264MiB memcap: peak 251 MB rc=0
-16:10:37 FinalB rc=0 64s footprint=253MiB memcap: peak 241 MB rc=0
-16:11:19 LemmaZ rc=0 42s footprint=271MiB memcap: peak 240 MB rc=0
-16:12:08 LemmaM rc=0 49s footprint=264MiB memcap: peak 241 MB rc=0
-16:12:56 LemmaM4 rc=0 48s footprint=278MiB memcap: peak 239 MB rc=0
-16:14:37 LemmaM3 rc=0 101s footprint=274MiB memcap: peak 254 MB rc=0
-16:16:09 FineB rc=0 92s footprint=251MiB memcap: peak 205 MB rc=0
-16:16:49 CheckB rc=0 40s footprint=250MiB memcap: peak 197 MB rc=0
+16:04:07 FinSum rc=0 8s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:04:16 Model rc=0 9s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:04:24 Liminf rc=0 8s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:04:40 Params rc=0 16s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:04:48 Gaps rc=0 8s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:05:05 Tail rc=0 17s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:05:22 Phi rc=0 17s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:05:37 Step7 rc=0 15s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:05:54 TheoremU rc=0 17s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:06:11 DLam rc=0 17s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:06:27 Hairpin rc=0 16s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:06:54 Fine rc=0 27s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:07:19 ParamsB rc=0 25s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:07:36 Rpow rc=0 17s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:08:01 Step7B rc=0 25s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:08:18 HairpinB rc=0 16s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:08:51 SumB rc=0 33s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:09:08 DLamB rc=0 17s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:09:33 TheoremUB rc=0 25s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:10:37 FinalB rc=0 64s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:11:19 LemmaZ rc=0 42s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:12:08 LemmaM rc=0 49s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:12:56 LemmaM4 rc=0 48s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:14:37 LemmaM3 rc=0 101s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:16:09 FineB rc=0 92s footprint= resource wrapper: peak [measurement omitted] rc=0
+16:16:49 CheckB rc=0 40s footprint= resource wrapper: peak [measurement omitted] rc=0
 'DPCBLean.step0B_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DPCBLean.step0B_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DPCBLean.step8B_empty' depends on axioms: [propext, Classical.choice, Quot.sound]

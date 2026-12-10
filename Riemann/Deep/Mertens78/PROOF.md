@@ -5,7 +5,7 @@ Notation: s = σ + it; M(x) = Σ_{n≤x} μ(n); B = 7/8; H = {s : Re s > B}; P_x
 
 ## 0. Inputs
 
-- (I1) ζ(s) ≠ 0 for Re s > 7/8 (OpenAI 2026; sorry-free Lean port in Riemann/Deep/QRH, theorem Fayed.QRH.zeta_ne_zero_of_seven_eighths_lt_re). Nothing else about zeros is used.
+- (I1) ζ(s) ≠ 0 for Re s > 7/8 (the cited source 2026; sorry-free Lean port in Riemann/Deep/QRH, theorem Fayed.QRH.zeta_ne_zero_of_seven_eighths_lt_re). Nothing else about zeros is used.
 - (I2) Rademacher, Math. Z. 72 (1959) 192–204, Theorem 4 (as quoted in Kadiri–Lumley–Ng, arXiv 2101.12263, Lemma "bndLschi"; checked in their TeX): for 0 < η ≤ 1/2 and −η ≤ σ ≤ 1 + η,
   |ζ(s)| ≤ 3 |1+s|/|1−s| · (|1+s|/2π)^{(1+η−σ)/2} · ζ(1+η).
 - (I3) For σ > 1: |ζ(s)| ≤ ζ(σ) and |1/ζ(s)| = |Σ μ(n) n^{−s}| ≤ ζ(σ)/ζ(2σ).
@@ -85,7 +85,7 @@ Optimisation used (not part of the proof): the limit of the bound as x → ∞ a
 
 ## 3. Certificates (what the scripts check)
 
-Scripts in Riemann/Deep/Mertens78/ (copied from .scratch/mertens78/): cert.py (Arb), run.py (assembly), lp.py/mkcert.py (LP search for λ; floating point, untrusted), chk.py.
+Scripts in Riemann/Deep/Mertens78/ (copied from [local file]): cert.py (Arb), run.py (assembly), lp.py/mkcert.py (LP search for λ; floating point, untrusted), chk.py.
 For each parameter set the following are computed or checked in ball arithmetic (precision 120 bits):
 1. (C1), (C2). Harnack: analytic (above). LP certificates (finitely many decimal masses): (C2) directly; (C1) on |w| ≥ Y by the bracket (Y = the first of 2 max c_j + 50, 10³, …, 10⁷ where the bracket is positive)
    w²·π·[LHS − RHS] ≥ Σ_{λ_j>0} λ_j x_j w²/((|w| + c_j)² + x_j²) + Σ_{λ_j<0} λ_j x_j w²/(|w| − c_j)² − x₁,

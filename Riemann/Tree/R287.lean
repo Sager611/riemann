@@ -11,7 +11,7 @@
   rounding).
 * Exploration ideas: H^1-regularised KKT optimisation of multi-piece coefficients (toy: objective 12.29 -> 11.16); Kac-Rice
   CLTs for real-zero counts applied to randomised Jensen ensembles (N6/N8); Polya-Schur diagonal multipliers mapping simple
-  hyperbolic polynomials to Jensen polynomials, certified by symbol/LP criteria (N6). One scout returned nothing.
+  hyperbolic polynomials to Jensen polynomials, certified by symbol/LP criteria (N6). One review returned nothing.
 -/
 
 namespace Fayed.R287

@@ -12,7 +12,7 @@ Files: `STATEMENTS.md` (every statement and input, with TeX lines), `DERIVATION.
 | B: under RH, at least c_ε T log T normalised gaps < ½+ε in [T,2T] | 61–67; proof 603–788 | A's inputs, plus RH, Rodgers 2017 Thm 1.1 (tail bounds for zero counts), the L^p bound for the Hilbert transform, and the explicit formula | **Correct.** One cosmetic slip at L665: the bound should read ⌊2θ/η⌋ prime factors above T^{η/2}, which is harmless. This gives D(λ) > 0 for every λ > ½, up from Chirre–Gonçalves–de Laat's 0.6039 |
 | C: under RH for L(s,χ), λ > 3.63846723 | 75–77; proof 790–969 | Prop 1 on reduced fractions, Selberg–Delange, Poisson–Dirichlet(ℓ²) moments, and a 1638-dimensional quadratic-form optimisation | **Correct.** The reduction to the finite problem was re-derived. The finite problem was then solved and certified independently of the authors' coefficients, which are not published and turn out not to be needed |
 
-Reviewer: one reviewer subagent was given the decisive chain of A with exact TeX quotes. Verdict: "GAP — ROUTINE". Its only objection is that uniformity in c requires coefficients coprime to Q, and the TeX already requires this at L241 ("integers q≤N with (q,Q)=1, or reduced fractions m/n … (mn,Q)=1"), so there is no gap. The reviewer explicitly confirmed the Prop 1 estimates, Lemma 4 (two-line-limit) and Lemma 3 (two-lines).
+Reviewer: one reviewer review was given the decisive chain of A with exact TeX quotes. Verdict: "GAP — ROUTINE". Its only objection is that uniformity in c requires coefficients coprime to Q, and the TeX already requires this at L241 ("integers q≤N with (q,Q)=1, or reduced fractions m/n … (mn,Q)=1"), so there is no gap. The reviewer explicitly confirmed the Prop 1 estimates, Lemma 4 (two-line-limit) and Lemma 3 (two-lines).
 
 ## Decisive steps (details in DERIVATION.md)
 
@@ -51,11 +51,11 @@ Setup: ℓ = 39327/20000 and φ = 3.63846723. I = A_v ⊗ A_t, where A_t holds t
 - Inoue 2604.05733: μ < 0.50895 under RH. This is superseded and consistent.
 - L83 attributes to [IKT] a large-gap restriction of 3.022 for the Montgomery–Odlyzko criterion with polynomials of length ≤ T. C does not contradict it: DPC's weight is R², with R = Σ_d μ(d)|A_d|² over reduced fractions, which is not |A|² for an integer polynomial A of length ≤ T. Not checked: the bibliography entry for [IKT] is "Explicit extreme values of the argument of the Riemann zeta-function", so the 3.022 attribution may be a mis-citation.
 
-## For the orchestrator
+## For the review
 
 - The TREE.md N8 line and `discoveries/small-gap-floor.md` ("DPC prove D(λ) > 0 for every λ > ½ under RH") are supported. R123's open concern, the unpublished 1638-coefficient computation, is resolved: it was reproduced and certified.
 - NOGO candidate: the Möbius-coefficient two-line moment method gives positive limit measures for every f exactly when Im e^{πA_φ} ⪰ 0, i.e. φ ≤ ½. So it cannot go below ½, in line with the Alternative Hypothesis (D7).
 - C is a constant record (λ > 3.63846723 under RH), so it belongs in RECORDS.md.
-- Resources: one single-threaded job at a time, longest run 225 s. **Memory-cap breach:** the first, unchunked zfinite.py run reached a max RSS of 503 MB (9 s), above the 300 MB cap. The kept script is chunked and aborts itself above 280 MB; its runs peaked at 156–281 MB. All other runs stayed under 300 MB (largegap.py 267 MB, cert.py 174 MB, models.py 213 MB). No worktrees, no commits, no Lean.
+- Resources: one single-threaded job at a time, longest run 225 s. **Memory-cap breach:** the first, unchunked zfinite.py run reached a max RSS of  (9 s), above the  cap. The kept script is chunked and aborts itself above ; its runs peaked at 156–. All other runs stayed under  (largegap.py , cert.py , models.py ). No worktrees, no commits, no Lean.
 
 RH relevance: N8.

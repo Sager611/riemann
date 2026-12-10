@@ -34,4 +34,4 @@ Why all stay above 0.1164: Hakimoglu-Brown compares at height p = 61/20, because
 
 **Novelty scan:** arXiv math.NT, CV, GM and CA for 2026-09 and 2026-10 (evidence/novelty.txt). The Zenodo API returned 403 today; this morning's cached search shows nothing after 23272725.
 
-**Resources:** one nice'd process at a time, about 20 CPU-minutes in total, peak RSS 139 MB, scratch up to 50 MB (deleted).
+**Resources:** one nice'd process at a time, about 20 CPU-minutes in total,  , scratch up to  (deleted).

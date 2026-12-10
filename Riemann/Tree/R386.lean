@@ -9,7 +9,7 @@
   pi^-1 log D + 2.6 in that coefficient; the paper says it could refine Patel-Yang but computes no constant. Our sub-Weyl
   certificate (Riemann/Deep/SubWeyl/REPORT.md, 'Further gains') already found that this B-process only touches E-terms,
   which are negligible at the binding range log t in [648, 650]; the ABA^3B blocks (Weyl differencing, Patel-Yang's B-process
-  inside them, Yang's A_5, B_5) carry 94% of the bound: no gain from the substitution (the scout's candidate was ours, seen).
+  inside them, Yang's A_5, B_5) carry 94% of the bound: no gain from the substitution (the review candidate was ours, seen).
 * Adversarial: de Faveri-Pandey 2610.01035 (v1 only, no comment): 37/30 = 5/4 - 1/60 (TeX l. 1050-1052) and the twelfth-moment
   exponent 2 - 520/445121 (l. 1011, 1027-1032) follow exactly from the paper's own endpoint parameters: HOLDS.
 * Harvest: 2606.12376 (TeX l. 162-178, 258-263: A_0, eta, the implied constants and t_0 unspecified) and 2609.15862 (l. 1216:

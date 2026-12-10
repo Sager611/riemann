@@ -4,7 +4,7 @@ import Riemann.Deep.WeilEF.Z23.FromPNTPlus.StrongPNTPrefix
 /-!
 # L(1, χ) ≥ e^{-101} / log q for every nonprincipal Dirichlet character (rung 3)
 
-From OpenAI's zero-free half-plane Re s > 7/8 for all Dirichlet L-functions
+From the cited source's zero-free half-plane Re s > 7/8 for all Dirichlet L-functions
 (`OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re`, Riemann/Deep/QRH/) we get the
 effective lower bound ‖L(1, χ)‖ ≥ e^{-101}/log q for every χ ≠ 1 mod q ≥ 3
 (`norm_LFunction_one_ge`). For a real character χ ≠ 1, L(1, χ) is real and positive, so
@@ -299,7 +299,7 @@ theorem norm_LFunction_ge_of_one_lt (χ : DirichletCharacter ℂ q) {σ : ℝ} (
 end Partial
 
 /-- **Rung 3: effective lower bound at s = 1.** For every nonprincipal Dirichlet character χ
-mod q ≥ 3, ‖L(1, χ)‖ ≥ e^{-101}/log q. (Uses OpenAI's 7/8 zero-free half-plane.) -/
+mod q ≥ 3, ‖L(1, χ)‖ ≥ e^{-101}/log q. (Uses the cited source's 7/8 zero-free half-plane.)-/
 theorem norm_LFunction_one_ge {q : ℕ} [NeZero q] (hq : 3 ≤ q) {χ : DirichletCharacter ℂ q}
     (hχ : χ ≠ 1) : Real.exp (-101) / Real.log q ≤ ‖χ.LFunction 1‖ := by
   set L := Real.log q with hLdef
@@ -522,7 +522,7 @@ theorem LFunction_one_re_ge {q : ℕ} [NeZero q] (hq : 3 ≤ q) {χ : DirichletC
   exact norm_LFunction_one_ge hq hχ
 
 /-- The brief's rung 3 verbatim (real primitive χ, real part): ∃ c > 0 (c = e^{-101}) with
-c/log q ≤ L(1, χ). Compare OpenAI's siegel_LFunction_one_lower_bound: c_ε q^{-ε} ≤ L(1, χ). -/
+c/log q ≤ L(1, χ). Compare the cited source's siegel_LFunction_one_lower_bound: c_ε q^{-ε} ≤ L(1, χ).-/
 theorem LFunction_one_lower_real_primitive_re :
     ∃ c : ℝ, 0 < c ∧ ∀ (q : ℕ) [NeZero q], 3 ≤ q → ∀ χ : DirichletCharacter ℂ q,
       χ.IsPrimitive → χ ≠ 1 → (∀ a : ZMod q, (χ a).im = 0) →

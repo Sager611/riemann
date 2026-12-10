@@ -13,23 +13,23 @@
   first kernel lies in (1/2) log 2 < b < 9/5 with a constrained witness q/‖u‖² < −6.16·10⁻⁹ (Thm 3.2); different support and
   constraint from our c = 5 bracket [8.2734, 9.2810]·10⁻¹⁸ (R468): CONSISTENT, not comparable.
 * [check] N. Berzai, Zenodo 23873904 (1 Nov 2026), multiplicativity defect M(m, n) = a(mn) − a(m)a(n): for Davenport–Heilbronn
-  M = −(1 + κ²) Im χ(m) Im χ(n) exactly (orchestrator, 60×60 block, κ = 0.284079043840412; singular values 25.94, 1.7·10⁻¹⁵),
+  M = −(1 + κ²) Im χ(m) Im χ(n) exactly,
   rank one; rank ≤ k − 1 for k-term combinations is the identity M = V(D − cc^T)V^T with (D − cc^T)1 = 0: HOLDS (elementary).
 * [check] T. Missiaen, Zenodo 24141094 (11 Nov 2026), paper 13 (second-order de Branges kernels E = F − iαF′ − βF″, Lehmer
   lifting, Hurwitz chains): his verification script reproduces every identity it reached at 60 digits (kernel splitting 1.2·10⁻⁵⁹,
-  Cauchy–Pick Gram 1.1·10⁻⁶⁰, Hurwitz chains m = 3, 4, Wigner forms; stopped by our 190 s limit, 59 MB); identities for any
+  Cauchy–Pick Gram 1.1·10⁻⁶⁰, Hurwitz chains m = 3, 4, Wigner forms; stopped by our 190 s limit, ); identities for any
   real-entire F, no zero-location claim: HOLDS.
 * [check] L. James, Zenodo 23731793 (28 Oct 2026), Paley graphs P(q) Ramanujan (classical); Lean certificates for q = 37, 41, 97,
   101, 109 use native_decide (compiler trust, not kernel-only as the abstract says); the 'Riemann boundary' is a logic identity
   ¬(Facts → RH) ↔ ¬RH: KNOWN.
 * [check] Stenberg–Balashov, Zenodo 22849507 (19 Sep 2026), degree-8 Artin L-function of conductor 21¹⁰ (Γ_C(s)⁴): 153 certified
   zeros with γ ≤ 27.911 against θ(T)/π = 152.70 at T = 27.911 (θ(T) = (T/2) log q + 4(Im log Γ(1/2 + iT) − T log 2π);
-  orchestrator): CONSISTENT.
+  review): CONSISTENT.
 * Not read beyond titles: Ihara limits of digit-generated graphs 23493673, Berzai's programme overview 23812161, Bost–Connes over
   function fields 22370757, a-points in the Selberg class 10580952, frameworks and claimed GRH/BSD proofs. N12 records stand.
 * Exploration: Kneser/Kemperman (zero ordinates carry no small-doubling structure), Kronecker coefficients (semigroup property,
   noted R355; no parameter-preserving map), Kiefer–Wolfowitz (the D-optimal design on two zeros is tautological): no transfer.
-* Scouts: 8, 6 answered (dh timed out and missiaen returned nothing; the orchestrator ran both checks).
+* review: 8, 6 answered (dh timed out and missiaen returned nothing; the review ran both checks).
 -/
 
 namespace Fayed.R473

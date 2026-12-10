@@ -1,6 +1,7 @@
+from pathlib import Path as _paths_Path
 import re
 mx={}
-for l in open('/Users/adriansager/playground/riemann/Riemann/Deep/OAISext/logs/samples.log'):
+for l in open((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/OAISext/logs/samples.log')):
     m=re.match(r'(\S+) (\d+) lean (\d+) mem (\d+)M(?: faults (\d*))?',l.strip())
     if not m: continue
     c=m.group(2); mem=int(m.group(4)); f=m.group(5)

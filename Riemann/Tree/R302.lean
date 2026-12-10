@@ -7,10 +7,10 @@
   self-adjoint. Connes-Consani-Moscovici 2511.22755 Thm finmain: finite self-adjoint operators approximate low zeros,
   convergence unproved; 2310.18423 stays semilocal. Bender-Brody-Muller 2211.01899: self-adjointness missing. No
   candidate has a new proved property.
-* Adversarial: a scout reports that Yakaboylu's similarity lemma (v17) uses omega(t) = t e^t/(1 + e^t)^2, so
+* Adversarial: a review reports that Yakaboylu's similarity lemma (v17) uses omega(t) = t e^t/(1 + e^t)^2, so
   omega(T)^{-1} and V = omega(T)^{-2} are unbounded and not boundedly invertible on L^2(dt), hence the similarity does
   not give self-adjointness on the stated space (the first-zero eigenfunction is in L^2). Not verified by us and the
-  paper makes no unconditional RH claim: recorded as a possible gap only. The Zenodo/arXiv claim scout timed out.
+  paper makes no unconditional RH claim: recorded as a possible gap only. The Zenodo/arXiv claim review timed out.
 * Wild: the trace-formula sign obstruction is known (Connes 9811068 absorption spectrum; Berry-Keating/Sierra
   0805.4079; Bolte-Keating 0912.3183): positive orbit amplitudes cannot give Weil's negative prime terms; 2511.18309
   (spectral-shift jumps) is formal beyond finite truncations. Inverse spectral theory: Wu-Sprung-type potentials match

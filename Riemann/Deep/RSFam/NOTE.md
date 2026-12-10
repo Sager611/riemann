@@ -1,12 +1,12 @@
 # RSFam: Rankin–Selberg twists by class group characters: large sieve, zero density, and Hecke-eigenvalue conditions on primes in ideal classes (proofs)
 
-Date 2026-10-21. Brief: `.scratch/orca/rsfam-brief.md`. Scratch: `.scratch/rsfam/` (`params.py` → `params.out`: every parameter
+Date 2026-10-21. Brief: `[local file]`. Scratch: `[local file]` (`params.py` → `params.out`: every parameter
 inequality of §5 at sample A, and the minorants of Corollary D1; `thresh.py`, `thresh2.py`, `hyp.py` → `hyp.out`: thresholds; `axq*.py`
 → `axq1.out`…`axq4.out`: 35 arXiv API queries; `gxl.py` → `gxl.out`, `gxl_*.json`: 4 evidence-API claims; `src_*`: TeX of HT, BTZ, LOT, PT).
 References: [C] = [Combos NOTE](../Combos/NOTE.md) (Lemmas 2–5), [R] = [RCApps NOTE](../RCApps/NOTE.md) (§0 notation, (I1)–(I6),
 §2), [R2] = [RCApps2 NOTE](../RCApps2/NOTE.md) (Proposition 1, Theorems 2′, 4), [D2] = [Density2 NOTE](../Density2/NOTE.md) (Lemma 5).
 Nothing here uses the 2026 half-planes. Paper proofs, not refereed, no Lean.
-Repaired 2026-10-21 after review (brief `.scratch/orca/rsfamfix-brief.md`, scratch `.scratch/rsfamfix/`): five items, listed in
+Repaired 2026-10-21 after review (brief `[local file]`, scratch `[local file]`): five items, listed in
 §10 with the places changed; `params2.py` → `params2.out` re-checks §5 with the corrected margins and the minorant constants.
 Second novelty audit: [NOVELTY.md](NOVELTY.md).
 
@@ -463,10 +463,10 @@ where A(1−σ) > min{½, a(1−σ)/(3−2σ)}, and Markov needs φ(σ) = (b/(3�
 - Conclusion: Theorem C, Proposition F and Theorems D, D⁺ were not found. Per D, the joint (class, Sato–Tate) least-prime
   problem has, as far as found, no stated polynomial bound at all; fixed-field Chebotarev–Sato–Tate results are exponential in
   h(D) when applied to ring class fields.
-- Second audit after the review (2026-10-21, [NOVELTY.md](NOVELTY.md), `.scratch/rsfamfix/`): 65 more arXiv API queries and 2 author lists, OpenAlex
+- Second audit after the review (2026-10-21, [NOVELTY.md](NOVELTY.md), `[local file]`): 65 more arXiv API queries and 2 author lists, OpenAlex
   (25 searches, 15 of them replacing arXiv queries refused by the API rate limit, and the work lists of Thorner, Wong, Zaman,
   Lemke Oliver), Zenodo (15 queries, 2025–2026), Hexagon (all 323
-  works), openai/math (749 preprints), 5 GXL claims, and the TeX of Thorner 2404.06482, Thorner–Zhao 2601.04189, Akbary–Wong
+  works), the cited source/math (749 preprints), 5 GXL claims, and the TeX of Thorner 2404.06482, Thorner–Zhao 2601.04189, Akbary–Wong
   2103.15713. Still nothing with an ideal-class (or form) condition and a sign or Sato–Tate condition, uniform in D. One caveat:
   a per-D bound |D|^{C} with C of order 10^{10} looks derivable from published results (BTZ Theorems 1.2 and 1.4 for the dihedral
   family; Ramakrishnan–Wang, Luo, Thorner–Zhao, Hoffstein–Ramakrishnan, Banks and Thorner 2025 for exceptional zeros;

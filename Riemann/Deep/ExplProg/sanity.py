@@ -5,7 +5,7 @@
   2. exact psi(x;q,a) for q <= 100, all a, at 400 geometric points x in [2, 10^8], against 1.5 x^B log^2(qx)
      and the x >= 64 constant 0.174;
   3. exact max_chi n_chi (least N such that {n <= N, (n,q)=1} generates (Z/q)^*) for 3 <= q <= 10^4.
-Run: OMP_NUM_THREADS=1 uv run --no-project --with numpy python3 sanity.py   (~1 GB peak at most, one thread)
+Run:  uv run --no-project --with numpy python3 sanity.py   (~[measurement omitted] peak at most, one thread)
 """
 import math, time, sys
 import numpy as np

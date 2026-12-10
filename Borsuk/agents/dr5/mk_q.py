@@ -1,4 +1,4 @@
-"""Build the AWS queue q<R>.txt (agent dr5); every line idempotent (guards / missing boxes only).
+"""Build the remote queue q<R>.txt (agent dr5); every line idempotent (guards / missing boxes only).
 Sections (in the given order): Atree = band-A trees rebased to D'' + exact checks; Acov = band-A exact cover with D'';
 Xfloat = float cover of band X (B, C) on the full box list; Xtree = band-X trees + exact checks; Xcov = band-X exact cover (cover_check3.py).
 Usage: mk_q.py R SECTION[,SECTION...]     e.g. mk_q.py 4 Atree,Acov,Bfloat,Cfloat"""

@@ -1,7 +1,7 @@
 /-!
 # Round 256 — Sun's OEIS conjecture A229827 (ii) fails for A = {0,1,2}, P(x) = 2x (candidate); other hunts clean
 
-* Counterexample candidate (two scouts independently; orchestrator re-check): Z.-W. Sun, OEIS A229827 Conjecture (ii) (2013):
+* Counterexample candidate (two review independently; review re-check): Z.-W. Sun, OEIS A229827 Conjecture (ii) (2013):
   for any field F with |F| > 7, finite A in F with |A| = n > 2 and P(x) not of the form c - x (deg P < p - 1 in characteristic
   p), some circular ordering of A has all n sums P(a_i) + a_{i+1} distinct. Over Q (or F_p, p >= 11) take A = {0,1,2},
   P(x) = 2x: the order (0,1,2) gives sums 1, 4, 4 and (0,2,1) gives 2, 5, 2. Also F_11, A = {0,3,6}, P(x) = x^2.

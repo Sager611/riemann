@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/c15_arcs.py 1 1 30

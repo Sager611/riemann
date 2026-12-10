@@ -1,1 +1,0 @@
-timeout 20000 $PY Borsuk/agents/cex4/ub_max2.py 150 60 2000 400 1 Borsuk/agents/cex4/aws/ubm2_a > Borsuk/agents/cex4/aws/ubm2_a.out 2>&1 & timeout 20000 $PY Borsuk/agents/cex4/ub_max2.py 300 40 1000 400 2 Borsuk/agents/cex4/aws/ubm2_b > Borsuk/agents/cex4/aws/ubm2_b.out 2>&1 & wait

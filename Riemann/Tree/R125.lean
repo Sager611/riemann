@@ -1,5 +1,5 @@
 /-!
-# Round 125 — quick audits of 8 October math.NT papers (scouts at concurrency 4; the one flaw re-checked in the TeX)
+# Round 125 — quick audits of 8 October math.NT papers (review at concurrency 4; the one flaw re-checked in the TeX)
 
 * 2610.27343 Salinas et al., unconditional Λ_χ ≤ 953/3200 = 0.2978125 for all 242 primitive real characters
   with 3 ≤ |d| ≤ 400 (AI-assisted). The decisive Arb zero-free-region checks are asserted but no code or

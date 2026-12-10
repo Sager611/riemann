@@ -3,7 +3,7 @@ kappa=3.3200 m=(1.000000, 1.005359, 2.215188, 6.918582)  Wirtinger value m2-m0 =
 N=12 nsig=30 smax=40 status=optimal  J=3 min value = 0.00335874
   a = [-0.98165148  1.         -0.01335433  0.00133457] phi = 0.012856024131374095
        33.19 real         6.73 user         1.65 sys
-           157089792  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -19,5 +19,5 @@ N=12 nsig=30 smax=40 status=optimal  J=3 min value = 0.00335874
                15081  involuntary context switches
           1380228539  instructions retired
            760573299  cycles elapsed
-            46236272  peak memory footprint
-memcap: peak 103 MB rc=0
+
+

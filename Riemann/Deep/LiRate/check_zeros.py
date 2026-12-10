@@ -1,7 +1,8 @@
 # Independent check of the FFT lambda_n via the zero sum (Odlyzko's first 10^5 zeros, |err| <= 3e-9):
 # lambda_n = sum_{gamma<=H} g_n(gamma) + int_H^inf g_n A' dt - g_n(H) S(H) - int_H^inf S g_n'  (last two O(n^2/H^2))
+import os as _paths_os
 import math, numpy as np, mpmath as mp
-z = np.loadtxt('../../../.scratch/lirate/zeros1')
+z = np.loadtxt((_paths_os.environ.get('RIEMANN_PATH_79AF85D5C6', 'input-79af85d5c6')))
 H = (z[-1] + z[-2]) / 2
 def theta(t): return 2 * np.arctan(1 / (2 * t))
 lam = {}

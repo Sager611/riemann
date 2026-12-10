@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""explore58 certificate (Arb, python-flint): exact cone membership in the period-N model.
+"""analysis certificate (Arb, python-flint): exact cone membership in the period-N model.
 1. numpy: CUE samples -> hard-core gaps >= delta+margin -> zeros rounded to rationals p/10^6 (gaps rechecked exactly in Fractions)
 2. LP (HiGHS) picks a basic feasible mixture (<= rows columns)
 3. Arb (prec 256): spectra |e_j(zeta)|^2 2^{-4n} (acb product), slopes, d; square solve; all weights > 0 certified.

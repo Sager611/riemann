@@ -3,7 +3,7 @@
 
 * Node: N8 (18th round; R447 before). Round type: escape routes from a fresh barrier of ours (discoveries/small-gap-floor.md:
   Lamzouri 2611.14486 Thm Main2 cannot prove D(λ) > 0 for λ ≤ 0.775 with θ < 4/7; record λ ≥ 0.7851, ours).
-* [check] Where θ < 4/7 enters Lamzouri's method (TeX l.377-389, read by the orchestrator): removing the exceptional multiset E
+* [check] Where θ < 4/7 enters Lamzouri's method (TeX l.377-389, read by the review): removing the exceptional multiset E
   needs Σ_{ρ∈E, β≥1/2} T^{θ(2β−1)} ≪ δ^{1/q}N(T), bounded by Hölder and Lemma ZeroDensity (Σ x^{β−1/2} ≪ N(T) for x ≤ T^{θ'},
   θ' < 8/7, from Conrey's N(σ, T) ≪ T^{1−(8/7−ε)(σ−1/2)} log T); the square forces 2θ < 8/7. BGST's Lemma 5 itself holds for
   supp f ⊂ [−1, 1], so the support cap is the density slope's, not the pair correlation's.
@@ -16,7 +16,7 @@
   1/φ − 1 < θ < 1, sign of p₀(0) = sin(πφθ)sin(πφ(1+θ))/(⋯) < 0 (l.750-753), i.e. φ > 1/(1 + θ); at θ = 4/7 − 10⁻⁹,
   φ > 0.636363636769 (7/11).
 * [escape] An off-line zero would carry the weight T^{θ(2β−1)} against |R_T|², as in Lamzouri's removal, so slope a needs
-  2θ < a: Conrey's 8/7 would allow θ < 4/7 and λ > 7/11 = 0.6364, exactly explore34's Theorem A floor 1/(1 + θ) for the
+  2θ < a: Conrey's 8/7 would allow θ < 4/7 and λ > 7/11 = 0.6364, exactly analysis's Theorem A floor 1/(1 + θ) for the
   LP at the same support; but unconditional weighted moments of complex log-differences are unavailable (closest: Fujii's
   unweighted moments of S(t + h) − S(t), 2611.14486 Lem Fujii), so this route is open, not a theorem (candidate dpcuncond).
 * [known] No 2025-2026 unconditional positive proportion of gaps below 0.7851 and no unconditional version of DPC's or

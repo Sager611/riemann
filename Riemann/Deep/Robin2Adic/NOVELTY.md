@@ -11,7 +11,7 @@ Verdict: no unconditional v_2(n) result beyond Axler's v_2(n) ≤ 20 (published)
 | ν_2(n) ≤ 24, 25-free, valuation list (Cor. 2) | unreviewed, "awaiting outside review" | zeta.teal-sea.com/read/hunts/robin_tfree/RESULTS.html (10 Oct 2026) |
 | v_2(n) ≤ 73 | conditional (Re s > 7/8 zero-free; CS Table 1 with b_4 = 0.54) | Gracia Llorente, Zenodo 24044336 (7 Nov 2026), authenticated in our R427 |
 
-## Searches (scripts .scratch/robin2adic/nov.py, oa.py; deleted after use; outputs summarized here)
+## Searches (scripts [local file], oa.py; deleted after use; outputs summarized here)
 - Zenodo 24044336: one version only (concept 24044335; zver.py).
 - arXiv monthly listings math.NT Oct–Nov 2026, title /Robin/ (lst.py): 2611.13606 (threshold-crossing condition for the least CA counterexample), 2610.12816 (reciprocal LCM powers and Robin's criterion), 2611.02058 (unrelated). None states a valuation range.
 - arXiv API since 1 Sep 2026: abs:Robin AND abs:free (13, all off-topic except 2609.26787, a finite arithmetic equivalent of Robin); abs:Robin AND abs:valuation (2611.13606 only); abs:"Robin inequality" / "Robin's inequality" (2611.13606, 2610.12816, 2609.33794 higher-order CA numbers, 2609.26787).

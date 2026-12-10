@@ -1,6 +1,6 @@
 BARRIER: Lloyd–Max/Zador quantizer conditions see zeros only through their gaps (an off-line pair is one merged gap: 2.65–3.24 mean gaps at all 9 Davenport–Heilbronn pairs below height 420, below ζ's own unconditional Λ > 3.2648) or through log-concavity of |Ξ| between zeros (Fleischer's hypothesis = the first Laguerre inequality, N6), and quantizer uniqueness is weaker than that (node N8).
 
-# ExploreQuant — vector quantization and rate–distortion → N8 (explore29, 11 Nov 2026)
+# ExploreQuant — vector quantization and rate–distortion → N8 (analysis, 11 Nov 2026)
 
 ## Transfer
 - Tool: Lloyd–Max necessary conditions for MSE quantizers (Voronoi cells, centroid condition); Fleischer's uniqueness for log-concave densities (Fleischer 1964, Trushkin 1982, Kieffer 1983); Zador / Fejes Tóth 1-D optimum D_N ≈ N⁻²(∫p^{1/3})³/12 with point density λ ∝ p^{1/3}.
@@ -56,7 +56,7 @@ Verdict. L1–L3 and Z read only gaps: blind to (a); they see (b) and (c) as a d
 ## Where it breaks
 1. Continuity. An off-line pair is born in a collision: (t − g0)² + δ² with δ² passing from < 0 (two real zeros) through 0 to > 0. Quantizer distortions, Zador ratios, Lloyd residuals and Gaussian rate–distortion functions are continuous in δ² except through the number of real points; the only discontinuous ingredients are the zero count (Turing, Backlund) and the sign of (log|Ξ|)'' at g0 (−2/|δ²| − O(ḡ⁻²) for δ² < 0, a pole at δ² = 0, +2/δ² − O(ḡ⁻²) for δ² > 0), i.e. Laguerre.
 2. No density. By L2–L3 the zeros are Lloyd–Max stationary for no explicit density, and asymptotically D/D_opt → 1.5779, not 1.
-3. Direction. The mechanisms that make zeros quantizer-optimal (κ → 1) are forward flows: repeated differentiation (Farmer–Rhoades 2005) and the de Bruijn–Newman heat flow at t > 0, under which zeros relax to arithmetic progressions; Rodgers–Tao's proof of Λ ≥ 0 is this mechanism (Λ < 0 would make ζ's zeros the relaxed zeros of H_Λ, locally an arithmetic progression, against Montgomery's pair correlation, valid since Λ < 0 implies RH). Quantizer optimality therefore bounds Λ only from below (explore7's filter).
+3. Direction. The mechanisms that make zeros quantizer-optimal (κ → 1) are forward flows: repeated differentiation (Farmer–Rhoades 2005) and the de Bruijn–Newman heat flow at t > 0, under which zeros relax to arithmetic progressions; Rodgers–Tao's proof of Λ ≥ 0 is this mechanism (Λ < 0 would make ζ's zeros the relaxed zeros of H_Λ, locally an arithmetic progression, against Montgomery's pair correlation, valid since Λ < 0 implies RH). Quantizer optimality therefore bounds Λ only from below (analysis's filter).
 
 ## Other tools screened
 - Rate–distortion (reverse water-filling, Shannon lower bound) → N5, N1: R(D) and D(R) depend only on the distribution function of the spectral density S, exist for every S ≥ 0 and move smoothly with δ (table: R from 1.7954 to 1.7987 when the Lehmer pair moves 0.02 ḡ off the line). N5: Nyman–Beurling is the log-scale process with S = |ζ(1/2+it)|²/|s|²; RH ⟺ ζ(s)/s outer in H²(Re s > 1/2), a phase statement, and the Kolmogorov–Szegő/Jensen defect of S is the Balazard–Saias–Yor sum Σ_{Re ρ > 1/2} log|ρ/(1−ρ)| (1999): re-encoding. N1: a Gaussian source with Weil's covariance exists iff Weil positivity, so rate–distortion presupposes it.
@@ -66,16 +66,16 @@ Verdict. L1–L3 and Z read only gaps: blind to (a); they see (b) and (c) as a d
 Reviewer (math only, inline brief): L1, L2, F and the smallest case OK; L3 needed the closed form ε(o) = 4 artanh o = 2|log(g_n/g_{n−1})| and the p > 0 caveat (fixed). Every table number re-checked against the logs by rg (rounding only). L1–L3 are elementary (L1 is folklore for monotone densities); the DH merged gaps and the Lloyd-versus-Laguerre comparison are tests, not discoveries. Nothing for DISCOVERIES.
 
 ## Suggested NOGO line
-- explore29 (Orca, exploration: vector quantization and rate–distortion — Lloyd–Max/Fleischer, Zador/Fejes Tóth, reverse water-filling, lattice quantizers → N8, N6, N5, N12) BARRIER: quantizer conditions see zeros only through gaps, which match the sine kernel (⟨δ³⟩ = 1.564 at 10²² vs 1.5779; strict gap peaks at 35 %, so a density with Lloyd–Max-stationary zeros needs a dip every 2.8 zeros), and an off-line pair is one merged gap (2.65–3.24 mean gaps at all 9 Davenport–Heilbronn pairs below 420, below ζ's unconditional Λ > 3.2648); the RH-sensitive part, log-concavity of |Ξ| between zeros, is Fleischer's hypothesis = the first Laguerre inequality, and quantizer uniqueness is weaker (a ζ pair moved 0.35–0.5 mean gaps off the line keeps unique quantizers for k ≤ 4 while Laguerre fails); Gaussian rate–distortion is phase-blind, its RH trace is Balazard–Saias–Yor [ExploreQuant](Riemann/Deep/ExploreQuant/REPORT.md)
+- analysis (analysis, exploration: vector quantization and rate–distortion — Lloyd–Max/Fleischer, Zador/Fejes Tóth, reverse water-filling, lattice quantizers → N8, N6, N5, N12) BARRIER: quantizer conditions see zeros only through gaps, which match the sine kernel (⟨δ³⟩ = 1.564 at 10²² vs 1.5779; strict gap peaks at 35 %, so a density with Lloyd–Max-stationary zeros needs a dip every 2.8 zeros), and an off-line pair is one merged gap (2.65–3.24 mean gaps at all 9 Davenport–Heilbronn pairs below 420, below ζ's unconditional Λ > 3.2648); the RH-sensitive part, log-concavity of |Ξ| between zeros, is Fleischer's hypothesis = the first Laguerre inequality, and quantizer uniqueness is weaker (a ζ pair moved 0.35–0.5 mean gaps off the line keeps unique quantizers for k ≤ 4 while Laguerre fails); Gaussian rate–distortion is phase-blind, its RH trace is Balazard–Saias–Yor [ExploreQuant](Riemann/Deep/ExploreQuant/REPORT.md)
 
 RH relevance: N8 (gap-based certificates), N6 (Fleischer = Laguerre), N5 (rate–distortion = Balazard–Saias–Yor).
 
 ## Files
-- quant_stats.py: smallest case, κ_r, gap peaks, Lloyd tilts by height (logs/quant_stats.log; 6 s, 87 MB).
-- baselines.py: exact sine-kernel moments, CUE N = 200 × 1000, Poisson, L3 bound (logs/baselines.log; 141 s, 52 MB).
-- adv.py: DH merged gaps, DH Laguerre and 2-point uniqueness (logs/adv.log, DH section; its ζ section is void: |Γ(1/4 + it/2)| underflows at t ≈ 7000, redone in adv2.py; 546 s, 49 MB).
-- adv2.py: ζ off-line-pair model, Laguerre, 2-point uniqueness on 72 sub-intervals, water-filling (logs/adv2.log; 336 s, 50 MB).
-- adv3.py: Lloyd limits for k = 2, 3, 4 (logs/adv3.log; 65 s with the cache, 55 MB).
+- quant_stats.py: smallest case, κ_r, gap peaks, Lloyd tilts by height (logs/quant_stats.log; 6 s, ).
+- baselines.py: exact sine-kernel moments, CUE N = 200 × 1000, Poisson, L3 bound (logs/baselines.log; 141 s, ).
+- adv.py: DH merged gaps, DH Laguerre and 2-point uniqueness (logs/adv.log, DH section; its ζ section is void: |Γ(1/4 + it/2)| underflows at t ≈ 7000, redone in adv2.py; 546 s, ).
+- adv2.py: ζ off-line-pair model, Laguerre, 2-point uniqueness on 72 sub-intervals, water-filling (logs/adv2.log; 336 s, ).
+- adv3.py: Lloyd limits for k = 2, 3, 4 (logs/adv3.log; 65 s with the cache, ).
 - DERIVATION.md: proofs of L1–L3, Z, F and the rate–distortion screen.
 - Rerun: put Odlyzko's zeros1.gz, zeros3, zeros4, zeros5 (https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) in DIR, then
   `uv run --no-project --with numpy --with scipy python3 quant_stats.py DIR` (same for baselines.py),

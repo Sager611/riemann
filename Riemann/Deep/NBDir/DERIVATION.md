@@ -130,6 +130,6 @@ the same bound for each half: |1/L| ≤ (qt)^A on the sides of Q_n^±, |Φ(w)| �
 |G(s)| ≤ C_L(1+|s|)^C e^{(L−½)max(0,−σ)}, and PWS gives supp ⊂ [0, L − ½]. No cancellation between R_n and R̄_n is used for ζ either, and the high part enters (v) only as an
 O(e^{−c′L²}) error: the constant Σm²/|ρ|² comes from U_{Z_χ(T₂)} alone (§§1–5 of DbarNB, any real node set). Lemma E's reflection p ↦ conj p(ℓ − ·) keeps each real frequency (no symmetry used). Claim F, R′, D: any real
 node set. GRH for χ ⟺ GRH for χ̄. Theorem and Corollary hold for every primitive χ (q ≥ 3) with C_χ = 2Re L′/L(1,χ) + log(q/π) + ψ((1+a)/2).
-Repair (orchestrator's §8 referee, 20 Nov: (iv) at height ±t kept only that half's contour sum): R_high = R_high^+ + R_high^−, so G = F₀ − R_high − R_tr
+Repair (review's §8 referee, 20 Nov: (iv) at height ±t kept only that half's contour sum): R_high = R_high^+ + R_high^−, so G = F₀ − R_high − R_tr
 at ±t > T₂ + 4 equals −Σ_m I^{w,±}_m − Σ_m I^{w,∓}_m − R_tr; the opposite-half terms obey the same estimates with separation |t| + t_m, so the
 growth bound and PWS stand. ROUTINE; no (χ, χ̄)-pairing obstruction.

@@ -6,9 +6,9 @@ ML093g5_e10_Bp R2 |1/z|/(C t^a) (t>=1000) sigma 0.928346 {'grid_max': 4.69370164
 R3 |1/z(0.85+it)|/(C_L t^a_L) (t>=1000) sigma 0.85 {'grid_max': 2.649960956294085e-05, 'grid_tmax': 1083.2, 'refined_max': np.float64(2.6508487474286544e-05), 'refined_t': np.float64(1083.2099412893967), 'n': 180001} 598 s
 R4 J_L0 trapezoid (step 0.05) 17.483098375181108 vs certified upper 19.5963 max|1/z| on [0,1000] 4.50043144203243
 R5 max over 160 t of v(s1) - sum lam_j v(s_j) (must be <= 0): -4.050663048888707 608 s
-memcap: peak 44 MB rc=0
+
       610.85 real       403.14 user       273.10 sys
-            56328192  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -24,4 +24,4 @@ memcap: peak 44 MB rc=0
              1488457  involuntary context switches
            526033245  instructions retired
            730343443  cycles elapsed
-             2294096  peak memory footprint
+

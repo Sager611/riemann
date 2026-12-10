@@ -1,8 +1,8 @@
-# explore9: central values L(1/2, chi_{8d}) for odd squarefree d <= X (Soundararajan's family).
+# analysis: central values L(1/2, chi_{8d}) for odd squarefree d <= X (Soundararajan's family).
 # Approximate functional equation (even real primitive chi mod q = 8d, root number 1):
 #   L(1/2, chi) = 2 * sum_{n odd} chi(n) n^{-1/2} Q(1/4, pi n^2 / q),  Q = regularized upper incomplete gamma.
 # chi_{8d}(p) = (2/p) (d/p) for odd primes p; chi(n) by complete multiplicativity; chi(even) = 0.
-# Run: OMP_NUM_THREADS=1 uv run --no-project --with numpy --with scipy python3 lvals.py X out.npz
+# Run:  uv run --no-project --with numpy --with scipy python3 lvals.py X out.npz
 import sys, time
 import numpy as np
 from scipy.special import gammaincc

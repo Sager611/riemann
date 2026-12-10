@@ -11,8 +11,8 @@ import Mathlib.Tactic.Ring
 /-!
 # Abstract logarithm (light file: no Mathlib analysis imported)
 
-Under the 290 MB memory cap no file importing Mathlib's Real.log (Mathlib.Analysis.SpecialFunctions.Log.Basic,
-peak footprint ≥ 326 MB alone) can be compiled. The light files therefore work with a function L : ℝ → ℝ
+Under the  memory cap no file importing Mathlib's Real.log (Mathlib.Analysis.SpecialFunctions.Log.Basic,
+peak footprint ≥  alone) can be compiled. The light files therefore work with a function L : ℝ → ℝ
 satisfying LogLike L: exactly the properties of Real.log used, each a Mathlib theorem
 (Real.log_mul, Real.log_le_log, Real.one_sub_inv_le_log_of_pos, and the two series bounds proved from
 Real.hasSum_log_one_add in LogSeries.lean). RealLog.lean proves LogLike Real.log.

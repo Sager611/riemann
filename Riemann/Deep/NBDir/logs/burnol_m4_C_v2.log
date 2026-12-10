@@ -1,7 +1,7 @@
 C: s=(0.5+3j) int=(0.1411851589 - 0.4657395385j) +tail~(0.0003664 - 0.0001721j) -> (0.1415515728 - 0.4659115979j) ; L(s)/s=(0.1415515731 - 0.465911599j)
-memcap: peak 0 MB rc=0
+
         7.21 real         4.49 user         4.37 sys
-            41222144  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -17,4 +17,4 @@ memcap: peak 0 MB rc=0
                 8708  involuntary context switches
             61634176  instructions retired
             37995176  cycles elapsed
-             2244944  peak memory footprint
+

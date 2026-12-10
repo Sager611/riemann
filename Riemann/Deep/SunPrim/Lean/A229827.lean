@@ -11,7 +11,7 @@ Stated for every finite field `F` and every polynomial `P ∈ F[X]` (Mathlib `Po
 `< q - 1` not of the form `c - x`; refuted in `F₈` with `P = x²` and in `F₉` with `P = x³`. `F₈`, `F₉` are
 explicit tables on `Fin 8`, `Fin 9` whose field axioms are checked by `decide` (`F8.lean`, `F9.lean`;
 every field with `q` elements is isomorphic to these). `GaloisField 2 3` is not used: its import does
-not fit the 290 MB cap and its elements are not computable. A circular order is rotated to start
+not fit the  cap and its elements are not computable. A circular order is rotated to start
 at 0 (`CircAux.lean`); the search below 0 is `F8Top.lean`, `F9Top.lean`.
 -/
 

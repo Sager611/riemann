@@ -1,4 +1,4 @@
-# explore10 derivations (2026-11-05)
+# analysis derivations (2026-11-05)
 
 Notation. Zero ρ = 1/2 + α + i x enters every explicit formula as H(x − iα), with H(z) = ∫ G(u) e^{izu} du,
 G even, real, supported in [−R, R]. Its mirror 1 − ρ̄ enters as H(x + iα) = conj H(x − iα), so a pair weighs

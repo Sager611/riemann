@@ -3,6 +3,8 @@ five-contact configurations with contacts pairwise >= DMIN apart (no clustering)
 distance of a pair x, y in the type region Omega_F (F = {0,1,2}: both near-diametral to p0, p1, p2), with |x - y| <= 1.  If the maximum
 reaches T, 2-list parity gadgets for SEP-1c become possible there.  Joint SLSQP over (contacts, r, x, y), multistart.
 Usage: cfgadv.py T DMIN LMIN NSTART SEED [K]  (K = |F|, default 3)"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, os, json
 import numpy as np
 from scipy.optimize import minimize
@@ -39,4 +41,4 @@ for st in range(NST):
 P, r, x, y = unpack(best[1]); D = np.sqrt(((P[:, None] - P[None]) ** 2).sum(2))
 print(json.dumps({'T': T, 'SAME_SIDE': SAME, 'DMIN': DMIN, 'LMIN': LMIN, '|F|': K, 'max_pair_distance_in_Omega_F': round(float(best[0]), 5), 'reaches_T': bool(best[0] >= T),
                   'r': round(float(r), 5), 'weights': np.round(lam(P), 4).tolist(), 'contact_dists': np.round(D[np.triu_indices(5, 1)], 4).tolist()}))
-json.dump({'P': P.tolist(), 'r': float(r), 'lam': lam(P).tolist(), 'dmin': float(D[np.triu_indices(5, 1)].min())}, open('/tmp/cfgadv_%s_%s_%d.json' % (DMIN, K, SEED), 'w'))
+json.dump({'P': P.tolist(), 'r': float(r), 'lam': lam(P).tolist(), 'dmin': float(D[np.triu_indices(5, 1)].min())}, open((_paths_os.path.join(_paths_tmp(), 'cfgadv_%s_%s_%d.json')) % (DMIN, K, SEED), 'w'))

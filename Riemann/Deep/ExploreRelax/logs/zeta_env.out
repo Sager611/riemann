@@ -1,7 +1,7 @@
 gamma range 1420.4165263237512 1871.416043098407 unfolded span 399.4511342792298 min gap 0.22116938371436845 max gap 2.1767903780096276
-memcap: peak 15 MB rc=0
+
       279.66 real       221.35 user       143.55 sys
-            34537472  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -17,4 +17,4 @@ memcap: peak 15 MB rc=0
               745537  involuntary context switches
            329099582  instructions retired
            414362426  cycles elapsed
-             2326864  peak memory footprint
+

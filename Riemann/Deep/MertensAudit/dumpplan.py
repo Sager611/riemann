@@ -1,6 +1,7 @@
 # dumpplan.py -- run cert_ch.py's (untrusted, float) planner for the two record thetas and dump the plan; no certify, no writes in the repo.
+from pathlib import Path as _paths_Path
 import sys, os, json, math, time
-HP = '/Users/adriansager/playground/riemann/Riemann/Deep/HP141/MertensCH'
+HP = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/HP141/MertensCH')
 sys.path.insert(0, HP)
 import cert_ch as CC
 from flint import arb
@@ -24,4 +25,4 @@ for th in [0.9409, 0.9382]:
     used = sorted(set(r[2] for r in p['ranges']))
     print(th, 'plan log10c', round(p['log10c'], 4), 'L0', p['L0'], 'L1', p['L1'], 'ranges', len(p['ranges']), 'fin', p['fin'][0],
           'used', [(certs[i]['name'], sum(1 for r in p['ranges'] if r[2] == i)) for i in used], round(time.time() - t0, 1), 's', flush=True)
-json.dump(out, open('/Users/adriansager/playground/riemann/Riemann/Deep/MertensAudit/logs/plans.json', 'w'))
+json.dump(out, open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/MertensAudit/logs/plans.json'), 'w'))

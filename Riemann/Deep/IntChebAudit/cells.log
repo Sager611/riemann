@@ -24,4 +24,4 @@ per interval (start, end, paper cells, our cells inside):
    (0.399001, 0.401335, 5, 10)
    (0.402031, 0.428402, 30, 60)
 exactly doubled: 23 of 23
-memcap: peak 0 MB rc=0
+

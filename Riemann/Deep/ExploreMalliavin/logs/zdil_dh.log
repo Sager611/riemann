@@ -8,9 +8,9 @@ dh t0=1e+04: points=24000 zeros=1357 (per unit 0.9047) <F^2>=0.5721 M4=4.516 M1=
   tau=0.7rms: zeros kept 0.4348; |E| 0.4217; E carries 0.9149 of <F^2>, 0.9947 of <F^4>; L2 err 0.1969; max|C_f-C_F|/<F^2> 0.4446; M4 -0.1614 rel; max|G_f-G_F| 0.0556; M1 0.8200
   tau=1.0rms: zeros kept 0.2535; |E| 0.2637; E carries 0.8021 of <F^2>, 0.9761 of <F^4>; L2 err 0.5774; max|C_f-C_F|/<F^2> 0.9282; M4 -0.3777 rel; max|G_f-G_F| 0.1683; M1 0.8705
   tau=1.5rms: zeros kept 0.1061; |E| 0.1135; E carries 0.5776 of <F^2>, 0.8976 of <F^4>; L2 err 1.6047; max|C_f-C_F|/<F^2> 1.9531; M4 -0.6060 rel; max|G_f-G_F| 0.4719; M1 0.9086
-memcap: peak 44 MB rc=0
+
        36.56 real        30.19 user        21.46 sys
-            64372736  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -26,4 +26,4 @@ memcap: peak 44 MB rc=0
                58960  involuntary context switches
             99671666  instructions retired
             80254631  cycles elapsed
-             2163024  peak memory footprint
+

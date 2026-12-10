@@ -1,10 +1,11 @@
+import os as _paths_os
 import sys, subprocess, collections
 imp = collections.defaultdict(list)
-for line in open("/Users/adriansager/playground/riemann/.scratch/alpmath/imports.txt", encoding="utf-8", errors="replace"):
+for line in open((_paths_os.environ.get('RIEMANN_PATH_B8339EDD4B', 'input-b8339edd4b.txt')), encoding="utf-8", errors="replace"):
     p, _, rest = line.partition(":import ")
     if not rest: continue
     imp[rest.strip()].append(p[2:] if p.startswith("./") else p)
-base = "/Users/adriansager/playground/riemann/.scratch/alp/lean/src/"
+base = (_paths_os.environ.get('RIEMANN_PATH_49AB2E8759', 'input-49ab2e8759') + '/')
 for mod, name in [(a.split("@")[0], a.split("@")[1]) for a in sys.argv[1:]]:
     users = imp.get(mod, [])
     hits = []

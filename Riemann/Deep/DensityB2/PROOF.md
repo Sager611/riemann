@@ -1,6 +1,6 @@
 # PROOF: the half-plane does not lower the 0.856 threshold (nor any A(σ) entry on [3/4, σ*))
 
-Node N7. Companion files: verify.py (exact rationals, standard library, 0.01 s), explore2.py (numerical
+Node N7. Companion files: verify.py (exact rationals, standard library, 0.01 s), analysis.py (numerical
 cross-check, about 10 s per σ). Paper arguments, not refereed, no Lean. The result is negative (a no-go for the
 channels listed in §2); it does not exclude a genuinely new averaging argument (§8).
 
@@ -154,7 +154,7 @@ For Guth–Maynard (row 1) we did not re-derive Props. 6.1–11.1 of their paper
 inequalities in ANTEDB's proof are their S_3 bound (Prop. 10.1) with the energy bound E_1(W) ≪ |W|N^{4−4σ} + …
 (Prop. 11.1); ANTEDB states these as inequalities in |W|, E_1(W), N, T with no zeta-sum exponent, and their
 double-zeta input (second Guth–Maynard relation with Heath-Brown) is diagonal-optimal (Prop. 5). So the GM row
-rests on this reading and on explore2.py, not on a full proof.
+rests on this reading and on analysis.py, not on a full proof.
 
 The binding inputs, in a form that names what a new argument must supply:
 1. k = 2 (cap 3σ − 1): a bound for Σ_{t≠t'∈W} |D(t − t')| (D the dual zeta sum of length X = T/N) that does not
@@ -167,7 +167,7 @@ The binding inputs, in a form that names what a new argument must supply:
 3. hl-improv: LV_ζ(σ'', τ'') < 2(2 − 2σ'') for zeta sums of length T^{1/τ''} (τ'' ≈ 2.5–3.5) at levels just
    below B, i.e. better than the squared Montgomery bound for short zeta sums near the half-plane level.
 
-## 9. Numerical cross-check (explore2.py)
+## 9. Numerical cross-check (analysis.py)
 
 Own pipeline (DensityB's explore.py plus: Ivić's zeta-from-exp corrected to a maximum, the fourth moment,
 Ivić (11.74) with m = 2…6 and four classical pairs; new mode adds the zeta pair and DensityB's inputs).

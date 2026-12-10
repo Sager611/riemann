@@ -24,7 +24,7 @@ N=640 Q=64: natural d2L=0.045341 C2=-0.00550 (n=640)
    head theta in [1/5,1]: d2L=0.036299 C2=-0.06392 gain L^2(d2_nat-d2)=0.05842 (n=892)  t=47s
 footprint/resident MB (136.806976, 59.932672) cache 129949
        47.86 real        40.34 user         1.18 sys
-           119734272  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -40,4 +40,4 @@ footprint/resident MB (136.806976, 59.932672) cache 129949
               101985  involuntary context switches
            466581393  instructions retired
            186818311  cycles elapsed
-            27329016  peak memory footprint
+

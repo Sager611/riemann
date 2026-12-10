@@ -1,4 +1,4 @@
-# t3b_thresholds.py (explore32): thresholds of the Beckner-type bounds and of the exact window minima; entropic (Hirschman-Beckner) bounds.
+# t3b_thresholds.py (analysis): thresholds of the Beckner-type bounds and of the exact window minima; entropic (Hirschman-Beckner) bounds.
 import sys, numpy as np, mpmath as mp
 from scipy.optimize import brentq
 from scipy.special import digamma

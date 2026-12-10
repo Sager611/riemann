@@ -1,6 +1,6 @@
 IDEA: Hörmander-type pole removal (explicit Mittag-Leffler corrections with a band-limited kernel; ∂̄ as heuristic) reduces the continuous Nyman–Beurling rate to an interpolation cost free of 1/ζ′(ρ): under RH, D(λ)² ≤ (1 + o(1))·U_{Z(L⁶)}(L − √L) + O(L^{−3/2}), so RH + Lemma R′ (open tail domination) + the standard contour Lemma C give lim D(λ)² log(1/λ) = Σ_ρ m_ρ²/|ρ|²; referee GAP, repaired 6 of 7 points (REPAIR.md) (node N5)
 
-# ExploreDbar — explore59 (Orca exploration, 20 Nov 2026)
+# ExploreDbar — analysis
 
 ## 1. Transfer
 - Tool: Hörmander's weighted L² estimate for ∂̄ in one variable, used to remove poles: E = 1 − ζG must equal 1 on the zero
@@ -13,7 +13,7 @@ IDEA: Hörmander-type pole removal (explicit Mittag-Leffler corrections with a b
 - Node: N5, the continuous distance D(λ) of Báez-Duarte–Balazard–Landreau–Saias (dilations θ ∈ [λ,1]; d_N ≥ D(1/N)).
   TREE N5: Burnol's liminf L·D² ≥ Σ m²/|ρ|² (unconditional); upper bounds only under RH + a moment hypothesis on 1/ζ′(ρ)
   (BCF 1211.5191, weakened in Zenodo 22647730, 22650745), or under RH alone with the weak rate (log L)^{5/2+ε}/√L
-  (Balazard–de Roton, quoted BCF l.61–64), L = log(1/λ). explore42 found that its zero-evaluator route to an RH rate for D(λ)
+  (Balazard–de Roton, quoted BCF l.61–64), L = log(1/λ). analysis found that its zero-evaluator route to an RH rate for D(λ)
   "needs BCF's arithmetic control"; the ∂̄ route below does not.
 
 ## 2. Statement (exact status after the referee's GAP verdict; arguments in REPAIR.md, which supersedes DERIVATION §1/§3)
@@ -47,7 +47,7 @@ Smallest case and scale (zeros from WangAudit/zeros1250.txt, both signs ±γ; C 
 | 400 | 0.04559 | 0.04373 | 0.04397 | 0.04352 | 0.04353 | 4.68 |
 | 1000 | 0.04706 | 0.04505 | 0.04521 | 0.04473 | 0.04475 | 5.42 |
 (entries L·U_Z(L)). Below the Nyquist threshold the interpolation is impossible (cond ≥ 10¹⁷); above it cond ≤ 2·10⁴ and
-L·U → C_K with cross-terms of ±1 % at L = 7–20 (dbar_U.py, peak 272 MB).
+L·U → C_K with cross-terms of ±1 % at L = 7–20 (dbar_U.py, peak [measurement omitted]).
 - J_{−1}-freeness (dbar_pair.py (a)): split γ₁ = 14.1347 into γ₁ ± η/2. L·U stays bounded for η = 2 … 10⁻⁴ (J_{−1}-type proxy
   |F′(ρ)|⁻² ~ η⁻² → 10⁸): at L = 20, 0.0539 (η = 2) → 0.07358 (η ≤ 10⁻³); at L = 80, 0.0538 → 0.07348. Predicted: two resolved
   zeros 0.053530, one double zero (m² = 4) 0.073526. The crossover is at η ≈ 1/L, as the band-edge law says.
@@ -59,7 +59,7 @@ L·U → C_K with cross-terms of ±1 % at L = 7–20 (dbar_U.py, peak 272 MB).
   = 1.0011, 0.9978, 0.9999 at L = 20, 40, 80 (h = 10⁻²: 1.0005, 0.9955, 0.9909, resolving as Lh → 1).
 - Evidence for Lemma R′, not a proof (dbar_riesz.py, 800 zeros, no clusters): Riesz bounds of the normalised evaluators [0.072, 2.006] at
   L = 7.155, [0.611, 1.371] at 20, [0.923, 1.081] at 80, closing as density/Nyquist → 0 (Schur bound O((log L)²/L), DERIVATION §5).
-- Finite-L efficiency: at L = 7.155 (N = 1280) explore38's lower bound has L·B = 0.0360 ≤ L·D, against L·U ≈ 0.047: V_L ignores
+- Finite-L efficiency: at L = 7.155 (N = 1280) analysis's lower bound has L·B = 0.0360 ≤ L·D, against L·U ≈ 0.047: V_L ignores
   ζ's phase e^{−iθ(t)}, which adds local band log(γ/2π). Both sides tend to C; the second-order term is not touched here.
 
 ## 4. Adversarial
@@ -71,7 +71,7 @@ L·U → C_K with cross-terms of ±1 % at L = 7–20 (dbar_U.py, peak 272 MB).
   zero moved to β = ½ + b): same floors (b = 0.3085 at γ = 14.13: L·U = 0.525 at L = 80).
 - Verdict: the mechanism (band-edge m², J_{−1}-free) is RH-blind; it holds verbatim for DH's on-line zeros and for any zero set on
   the line. ζ is told apart from DH only by the zeros' location, i.e. by RH itself. The result is a conditional rate, not a step
-  toward RH; it does not touch the integer-dilation penalty d_N² − D(1/N)² (explore38), the one place where ζ and DH differ.
+  toward RH; it does not touch the integer-dilation penalty d_N² − D(1/N)² (analysis), the one place where ζ and DH differ.
 
 ## 5. Novelty (adversarial)
 - arXiv API: Ohsawa–Takegoshi, Hörmander, ∂̄, "L2 estimates", Suita, corona × zeta / RH / Nyman: no hits. Monthly listings
@@ -85,7 +85,7 @@ L·U → C_K with cross-terms of ±1 % at L = 7–20 (dbar_U.py, peak 272 MB).
 - Classics read: BBLS 2000 conjecture (via Burnol), Burnol 2002, BCF 2012 TeX, Burnol's arXiv abstracts. Not read: BBLS 2005
   (Ramanujan J.), Balazard–Saias "Notes IV", Burnol's Sonine papers (math/0105120, 0208121, 0203120, 0407443) beyond abstracts:
   residual risk that the continuous RH-alone asymptotic is there. Repo: no RH upper bound for D(λ) in TREE/NOGO/COROLLARIES;
-  explore42 expected the opposite.
+  analysis expected the opposite.
 
 ## 6. What it gives, and limits
 - Gives (conditional on RH, sketch): lim L·D(λ)² = Σ m²/|ρ|², the exact constant, replacing (log L)^{5/2+ε}/√L, with no
@@ -93,18 +93,18 @@ L·U → C_K with cross-terms of ±1 % at L = 7–20 (dbar_U.py, peak 272 MB).
   artefact of approximants that copy the poles of 1/ζ (BCF's V_N). Unconditional by-product (sketch): D(λ)² is bounded above, up
   to 1 + o(1) and O(L⁻²), by the interpolation cost of the zeros below L⁶.
 - Does not give: anything on RH (RH-blind mechanism, §4); the discrete d_N: the correction is not a Dirichlet polynomial, so
-  RH ⇒ d_N² ~ C/log N becomes exactly the bound P(N) = d_N² − D(1/N)² = o(1/log N) on explore38's integer-dilation penalty
+  RH ⇒ d_N² ~ C/log N becomes exactly the bound P(N) = d_N² − D(1/N)² = o(1/log N) on analysis's integer-dilation penalty
   (≈ 0.064/log²N for ζ, 0.020/log N for DH): the arithmetic left after the ∂̄ step; the second-order term (V_L misses the θ-phase).
 - Open before COROLLARIES/DISCOVERIES: Lemma R′ (tail domination, REPAIR (4)); a written check of the standard contour Lemma C
-  (REPAIR §C); then a second referee pass on REPAIR.md and the unread French sources. Suggested next: one Orca agent on Lemma R′
+  (REPAIR §C); then a second referee pass on REPAIR.md and the unread French sources. Suggested next: one Study Lemma R′
   (candidate dbarnb: multi-scale blocking of RH-allowed clusters, or a counterexample configuration), one reviewer.
 
 ## 7. Files (Riemann/Deep/ExploreDbar/)
-REPAIR.md (point-by-point answer to the referee, the repaired construction, Lemmas R′ and C); DERIVATION.md (setup, kernel, first construction, consistency checks); dbar_U.py (kernel, reproducing check, U tables; peak 272 MB);
-dbar_pair.py (split pair, ν_k, off-line models; 89 MB); dbar_dh.py (DH zeros and U_DH; 23 MB); dbar_mpcheck.py (40-digit check); dbar_riesz.py (Riesz bounds; 246 MB); dbar_cluster.py (m = 2, 3 clusters);
+REPAIR.md (point-by-point answer to the referee, the repaired construction, Lemmas R′ and C); DERIVATION.md (setup, kernel, first construction, consistency checks); dbar_U.py (kernel, reproducing check, U tables; peak [measurement omitted]);
+dbar_pair.py (split pair, ν_k, off-line models; ); dbar_dh.py (DH zeros and U_DH; ); dbar_mpcheck.py (40-digit check); dbar_riesz.py (Riesz bounds; ); dbar_cluster.py (m = 2, 3 clusters);
 logs/ (all outputs, dh_zeros_on.npy, dh_zeros_off.npy).
 
 ## Suggested NOGO line
-- explore59 (Orca, exploration: complex analysis: Hörmander's L² method for ∂̄ — pole removal, realised as explicit Mittag-Leffler corrections with a band-limited kernel → N5, continuous Nyman–Beurling distance D(λ)) IDEA, conditional and incomplete: the low part is an explicit Ornstein–Uhlenbeck interpolation (K(γ,γ) = (¼+γ²)L + 1) whose fixed-zero-set limit is m²/(L|ρ|²) (shifted Legendre at the spectral endpoint; split pair η = 2…10⁻⁴: L·U 0.0539 → 0.07358 = the m² = 4 value, J_{−1} proxy 10⁸); under RH (+ standard contour Lemma C) D(λ)² ≤ (1 + L^{−1/2})U_{Z(L⁶)}(L − √L) + O(L^{−3/2}) with no condition on ζ′(ρ) (trivial zeros force the band margin √L: ν_k = O(1) at margin 0); the limit Σ m_ρ²/|ρ|² (BBLS–Burnol, continuous case; was (log L)^{5/2}/√L) still needs the open tail-domination Lemma R′ (referee GAP; 6 of 7 points repaired, REPAIR.md); RH-blind (DH on-line part identical, 0.1836; off-line floor 2.5·10⁻⁴), no effect on d_N (remaining step: explore38's integer-dilation penalty = o(1/log N)) [ExploreDbar](Riemann/Deep/ExploreDbar/REPORT.md)
+- analysis (analysis, exploration: complex analysis: Hörmander's L² method for ∂̄ — pole removal, realised as explicit Mittag-Leffler corrections with a band-limited kernel → N5, continuous Nyman–Beurling distance D(λ)) IDEA, conditional and incomplete: the low part is an explicit Ornstein–Uhlenbeck interpolation (K(γ,γ) = (¼+γ²)L + 1) whose fixed-zero-set limit is m²/(L|ρ|²) (shifted Legendre at the spectral endpoint; split pair η = 2…10⁻⁴: L·U 0.0539 → 0.07358 = the m² = 4 value, J_{−1} proxy 10⁸); under RH (+ standard contour Lemma C) D(λ)² ≤ (1 + L^{−1/2})U_{Z(L⁶)}(L − √L) + O(L^{−3/2}) with no condition on ζ′(ρ) (trivial zeros force the band margin √L: ν_k = O(1) at margin 0); the limit Σ m_ρ²/|ρ|² (BBLS–Burnol, continuous case; was (log L)^{5/2}/√L) still needs the open tail-domination Lemma R′ (referee GAP; 6 of 7 points repaired, REPAIR.md); RH-blind (DH on-line part identical, 0.1836; off-line floor 2.5·10⁻⁴), no effect on d_N (remaining step: analysis's integer-dilation penalty = o(1/log N)) [ExploreDbar](Riemann/Deep/ExploreDbar/REPORT.md)
 
 RH relevance: N5 (conditional rate for the continuous Nyman–Beurling distance under RH; no move toward RH itself).

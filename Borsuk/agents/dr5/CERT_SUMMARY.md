@@ -1,4 +1,4 @@
-# CERT_SUMMARY — band A, variant D″ (agent dr5; cert_final.py)
+# CERT_SUMMARY — band A, variant D″ (agent a research track; cert_final.py)
 
 Certificate text files (LEAN_IFACE.md §3–§5) in aws/cert/, each verified by ref_check.py (exact, reads only the files) against DR5Q.txt.
 
@@ -20,4 +20,4 @@ Certificate text files (LEAN_IFACE.md §3–§5) in aws/cert/, each verified by 
 | 13 | [0.74, 0.78] | 977 / 928 / 1117 / 1117 / 1061 | 40 inside, 1871 empty, 0 split |
 | 14 | [0.78, 0.92] | 697 / 739 / 956 / 956 / 928 | 8 inside, 1903 empty, 0 split |
 
-Trees: 56615 leaves, 86 MB, worst exact piece bound -1.33e-07.  **ALL VERIFIED**
+Trees: 56615 leaves, , worst exact piece bound -1.33e-07.  **ALL VERIFIED**

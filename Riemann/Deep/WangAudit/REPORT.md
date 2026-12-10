@@ -1,7 +1,7 @@
 AUDIT PASSED — Wang's local pair theorem (arXiv 2609.07918 v2, thm:local-pair l.229–240), its weight removal (eq:unweighted) and prop:optimal hold as written, unconditionally, every step re-derived and falsification-tested; c(θ) is a proved lower bound, and Santibáñez-Leal's Thm 5.1 uses them only inside the proved range, so Theorem E1 and the e1arb rows stand.
 
 # WangAudit — line-by-line referee of Wang's local pair theorem (load-bearing input of E1 and e1arb, N8)
-wangaudit (Orca), 19 Nov 2026, 18:55–19:25Z. Sources: Wang v2 TeX (zeros_short_intervals.tex, 1441 l.) and v1 TeX; Baluyot–Goldston–Suriajaya–Turnage-Butterbaugh
+wangaudit, 19 Nov 2026, 18:55–19:25Z. Sources: Wang v2 TeX (zeros_short_intervals.tex, 1441 l.) and v1 TeX; Baluyot–Goldston–Suriajaya–Turnage-Butterbaugh
 (BGST) arXiv 2306.04799 v1 TeX (= Acta Arith. 214; its equation numbers (2.7), (2.14) are the ones Wang cites); Santibáñez-Leal (SL) Zenodo 23134787 v0.03 PDF.
 The chain with TeX line numbers: [FULLPROOF.md](FULLPROOF.md) (§ numbers below).
 
@@ -59,6 +59,6 @@ The chain with TeX line numbers: [FULLPROOF.md](FULLPROOF.md) (§ numbers below)
 
 ## Files
 FULLPROOF.md (chain, §1–13); zeros.py, zeros.log, zeros1250.txt (first 1250 ordinates; scripts take its path); lemnorm_test.py/.log, int27_recheck.py/.log, bgst_lemma1.py/.log, localization_num.py/.log,
-localpair_num.py/.log, finite_checks.py/.log (+ finite_checks_run1_N4e6.log). All runs single-threaded under memcap 290 MB; footprints 29–153 MB.
+localpair_num.py/.log, finite_checks.py/.log (+ finite_checks_run1_N4e6.log). All runs single-threaded under resource wrapper ; footprints 29–.
 
 RH relevance: N8

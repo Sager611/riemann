@@ -9,4 +9,4 @@ distinct True
 V as exact double = -0.8622084054094424354630632
 exp(V/M) = 0.422228600019153255444679  exp(V) = 0.4222286000191532629045613
 largest active root count (sum deg active) = 127
-memcap: peak 0 MB rc=0
+

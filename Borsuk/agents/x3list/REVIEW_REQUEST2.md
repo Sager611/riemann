@@ -31,9 +31,9 @@ Use the same equilateral endpoint. Put t in {j/20: 0≤j≤20} ∪ {4141/10000,4
 Find a triangle in the tripartite compatibility graph of owner patterns (vertices: own reserve sectors independent; edges: both cross reserve joins independent) with some choice of halves having nonempty domains and no opposing pin path. A sufficient sharper target: find such a triangle and a packed choice from §2 with no empty domain and no opposing pin path of length at most two. The converse for packed choices is **not** proved. §3 rules out testing only domain nonemptiness; §4 rules out reducing reserve selection to one shared axis. Reopen with a rotation-selection principle controlling both reserves and pins, or a geometric obstruction to the full independent-axis search.
 
 ```sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1
+export
 for f in phase_pilot lens_pilot; do
-  bash .scratch/memcap.sh 290 30 uv run --no-project --with numpy python -B -O "Borsuk/agents/x3list/$f.py" || exit
+  python -B -O "Borsuk/agents/x3list/$f.py" || exit
 done
 ```
 

@@ -20,8 +20,8 @@ zeros to 19000 441.0 s
 zeros to 20000 500.5 s
 N = 20000  max gamma = 18046.464296239203
 Traceback (most recent call last):
-  File "/Users/adriansager/playground/riemann/Riemann/Deep/ExploreConley/z8_scale.py", line 31, in <module>
+  File "Riemann/Deep/ExploreConley/z8_scale.py", line 31, in <module>
     S += rho(x[lo])/(c - x[lo]) + rho(x[hi])/(x[hi] - c) if lo > 0 else rho(x[hi])/(x[hi] - c)
                                       ~^^^^
 IndexError: index 20000 is out of bounds for axis 0 with size 20000
-memcap: peak 22 MB rc=1
+

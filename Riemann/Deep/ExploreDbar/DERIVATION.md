@@ -1,4 +1,4 @@
-# ExploreDbar — derivation notes (explore59, 20 Nov 2026)
+# ExploreDbar — derivation notes (analysis, 20 Nov 2026)
 
 > Referee verdict GAP (20 Nov ~09:40 UTC). REPAIR.md supersedes §1 (∂̄ step → explicit Mittag-Leffler corrections), §3 (window,
 > trivial-zero kernels, growth, closure) and replaces Lemma R by the open Lemma R′; §2, §4, §6, §7 stand.
@@ -10,7 +10,7 @@
 - Known: liminf L·D² ≥ Σ_ρ m_ρ²/|ρ|² (Burnol math/0103058, unconditional). BBLS conjectured lim = Σ m_ρ/|ρ|²;
   Burnol (math/0112254 §5) noted that this forces RH + simple zeros. Upper bounds: BCF 1211.5191 (RH + Σ_{γ≤T}|ζ′(ρ)|⁻² ≪ T^{3/2−δ})
   gives d_N² ~ C/log N, hence lim L·D² = C; under RH alone only Balazard–de Roton d_N² ≪ (log log N)^{5/2+ε}/√log N (quoted BCF l.61–64),
-  so D² ≪ (log L)^{5/2+ε}/√L. explore42 (ExploreCarleson §5): "an RH rate for D(λ) this way [zero evaluators] needs BCF's arithmetic control".
+  so D² ≪ (log L)^{5/2+ε}/√L. analysis (ExploreCarleson §5): "an RH rate for D(λ) this way [zero evaluators] needs BCF's arithmetic control".
 
 ## 1. The ∂̄ transfer (Hörmander, one variable)
 - Write E = 1 − ζG. G entire ⇔ E = 1 at every zero of ζ (with multiplicity), trivial zeros included.
@@ -68,8 +68,8 @@ margin εL·5/4 does not beat it, so the polynomial choice is needed.)
   trivial zeros pin the band; they are why V_{L+Δ} cannot be used.
 - Off-line zeros. A zero right of the line has z₀ = γ − ib, K(z₀,z₀) → ((1/4 + γ² − b²)/(2b) + 1/2 + b) (bounded), so U ≥ floor
   ≈ 2b/|ρ|²: the construction fails exactly at off-line zeros (the Hardy-space evaluator bound), as it must.
-- Finite-L efficiency. V_L ignores ζ's phase e^{−iθ(t)}, which adds local band log(γ/2π) (explore38's diagonal L + log(γ/2π)):
-  L·U ≈ 0.047 at L = 7.155 (1000 zeros) against explore38's L·B = 0.0360 ≤ L·D. Both tend to C; a sharp finite-L
+- Finite-L efficiency. V_L ignores ζ's phase e^{−iθ(t)}, which adds local band log(γ/2π) (analysis's diagonal L + log(γ/2π)):
+  L·U ≈ 0.047 at L = 7.155 (1000 zeros) against analysis's L·B = 0.0360 ≤ L·D. Both tend to C; a sharp finite-L
   construction needs Sonine-type spaces e^{−iθ}V_L.
 
 ## 5. Lemma R — proof idea (not written in full)
@@ -89,8 +89,8 @@ margin εL·5/4 does not beat it, so the polynomial choice is needed.)
 - Clusters (dbar_cluster.py): triple at γ₁, pair at γ₅, spacing 10⁻³: L·U equals Σ m²/|ρ|² (0.129046) to 0.1 % at L = 20–80.
 
 ## 6. What remains arithmetic (discrete d_N)
-- d_N² = D(1/N)² + P(N) with P the integer-dilation penalty (explore38). With §3, RH ⇒ d_N² ~ C/log N ⇔ P(N) = o(1/log N);
-  explore38 measured P ≈ 0.064/log²N for ζ (second order, N ≤ 1280) and 0.020/log N for Davenport–Heilbronn (first order).
+- d_N² = D(1/N)² + P(N) with P the integer-dilation penalty (analysis). With §3, RH ⇒ d_N² ~ C/log N ⇔ P(N) = o(1/log N);
+  analysis measured P ≈ 0.064/log²N for ζ (second order, N ≤ 1280) and 0.020/log N for Davenport–Heilbronn (first order).
   So after the ∂̄ step the open RH-alone question for d_N (22647730 remark (ii), 22650745 §Open problems) is exactly an
   estimate of P, which is where the Euler product must enter.
 

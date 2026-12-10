@@ -1,8 +1,8 @@
 # PROBES — finite checks of the HypsAlt rows (alprows, 20 Nov 2026)
 
-All code in code/, logs in logs/; exact rationals (fractions/sympy) unless stated; memcap peaks in the logs. Archive paths relative to .scratch/alp/lean/src/.
+All code in code/, logs in logs/; exact rationals (fractions/sympy) unless stated; resource wrapper peaks in the logs. Archive paths relative to [local file]
 
-## P1. hP = StandardLattice.SiegelMassRatioCM: normalization of the right side (code/p1_mass.py, logs/p1_mass.log, peak 14 MB)
+## P1. hP = StandardLattice.SiegelMassRatioCM: normalization of the right side (code/p1_mass.py, logs/p1_mass.log, peak [measurement omitted])
 - Row (StandardLattice.lean:281-285; RHS StatementMass.lean:21-43): mass(I_M)/mass(I_{M−1}) = massRatioRightSide K M for IsCMUnram K, M ≥ 3.
 - Instances: IsCMUnram biquadratic fields (P3): K = Q(ζ12) (F = Q(√3)), Q(√−3,√−7) (Q(√21)), Q(√−2,√−3) (Q(√6)), Q(i,√−7) (Q(√7)), Q(√−3,√−5) (Q(√15)); M = 3..8. (First run had 3 fields; the reviewer noted Q(i,√−7) is smaller than Q(√−3,√−5); rerun with 5.)
 - Lean side computed literally: Euler product over the prime ideals P of O_K (splitting type from the three quadratic subcharacters; P̄ = P iff complex conjugation ∈ decomposition group), eulerFac as defined, primes < 2·10⁵ (M = 3) or < 2·10⁴, vInv = |disc K|^{1/4}/2, d = 2.

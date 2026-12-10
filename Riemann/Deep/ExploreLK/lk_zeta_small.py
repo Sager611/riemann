@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""explore58 smallest case on zeta: first M zeros.
+"""analysis smallest case on zeta: first M zeros.
 (a) Gonek ratio at finite height: R = sum_{T1<g<T2} Z'(g)^2 / int_{T1}^{T2} Z'(t)^2 rho(t) dt, rho = log(t/2pi)/(2pi) (-> 1).
 (b) model premise: periodised windows of 2n consecutive unfolded zeros -> real-rooted type-pi trig polynomial; mean d/m1 and spectrum flatness
     vs CUE (same n), and min gaps.

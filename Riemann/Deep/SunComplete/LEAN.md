@@ -1,4 +1,4 @@
-FORMALIZED: Theorem A (Sun–Hou Conjecture 3.5(i): every finite field with q > 7 elements has a numbering a_1, …, a_q whose cyclic adjacent sums are all primitive) as `SunLean.theoremA_of` and `SunLean.theoremA_of_mid2`, from the named hypotheses `ChvatalErdos` (Chvátal–Erdős 1972), `Lemma3A` (NOTE Lemma 3, Cohen's sieve with Gauss sums) and `Lemma6Amid2` (NOTE Lemma 6 only for 30,140 ≤ q < 118,380,036,096 with ω(q − 1) ≤ 11 and φ(q − 1) < 7·2^ω(q−1)·(⌊√q⌋ + 1); Lemma 6 itself is proved for every larger q, every q with ω(q − 1) ≥ 12 and every q with φ(q − 1) ≥ 7·2^ω(q−1)·(⌊√q⌋ + 1): `lemma6A_big2`, `csa_noSieve_phi`), the certificate hypotheses `Prop7A` (verify.py per-q sieve data, 7 < q < 30,140) and `CertA` (certA.json, q ∈ E_A), and `FFacts F` (three Mathlib finite-field facts: `card_prim`, in raw form, compiled in FFCoreC.lean; `primePow`, `two_eq_zero` and the repackaging as `FFacts F` are proved in FFInst.lean, which does not compile under the 300 MB cap); Proposition 4 and Lemma 5 are proved in full; kernel-checked by `decide`: q = 3, 5, 7 fail for every field, q = 11, 13 work for every field, q = 4, 9 work in explicit models.
+FORMALIZED: Theorem A (Sun–Hou Conjecture 3.5(i): every finite field with q > 7 elements has a numbering a_1, …, a_q whose cyclic adjacent sums are all primitive) as `SunLean.theoremA_of` and `SunLean.theoremA_of_mid2`, from the named hypotheses `ChvatalErdos` (Chvátal–Erdős 1972), `Lemma3A` (NOTE Lemma 3, Cohen's sieve with Gauss sums) and `Lemma6Amid2` (NOTE Lemma 6 only for 30,140 ≤ q < 118,380,036,096 with ω(q − 1) ≤ 11 and φ(q − 1) < 7·2^ω(q−1)·(⌊√q⌋ + 1); Lemma 6 itself is proved for every larger q, every q with ω(q − 1) ≥ 12 and every q with φ(q − 1) ≥ 7·2^ω(q−1)·(⌊√q⌋ + 1): `lemma6A_big2`, `csa_noSieve_phi`), the certificate hypotheses `Prop7A` (verify.py per-q sieve data, 7 < q < 30,140) and `CertA` (certA.json, q ∈ E_A), and `FFacts F` (three Mathlib finite-field facts: `card_prim`, in raw form, compiled in FFCoreC.lean; `primePow`, `two_eq_zero` and the repackaging as `FFacts F` are proved in FFInst.lean, which does not compile under the  cap); Proposition 4 and Lemma 5 are proved in full; kernel-checked by `decide`: q = 3, 5, 7 fail for every field, q = 11, 13 work for every field, q = 4, 9 work in explicit models.
 
 # sunlean — Lean 4 formalization of Theorem A (Sun–Hou Conjecture 3.5(i))
 
@@ -6,7 +6,7 @@ FORMALIZED: Theorem A (Sun–Hou Conjecture 3.5(i): every finite field with q > 
 
 ## Files (`Riemann/Deep/SunComplete/Lean/`)
 
-| file | content | compiled (memcap peak) |
+| file | content | compiled (resource wrapper peak) |
 |---|---|---|
 | Graph.lean | `HasHamCycle`, `IndepSet`, `ConnDel` (G − S nonempty and connected), `ChvatalErdos` (statement), `finRotate` lemmas | yes |
 | Defs.lean | `IsPrim`, `SunHou`, `sumGraph` (= H_q), `sunHou_iff`, `not_isPrim_zero`, `two_nbrs`, `primSet` | yes |
@@ -25,8 +25,8 @@ FORMALIZED: Theorem A (Sun–Hou Conjecture 3.5(i): every finite field with q > 
 | Cycles9.lean | the field `F9` = F_3[x]/(x² + x + 2), **`sunHou_F9`** (certA.json cycle) | yes |
 | CheckA.lean, CheckS.lean | `#print axioms` | yes |
 | FFCoreC.lean | `card_prim` from Mathlib (light imports) | yes |
-| FFCoreP.lean | `primePow`, `two_eq_zero` from `Mathlib.FieldTheory.Finite.Basic` | no: killed at 309 MB |
-| FFInst.lean | `ffacts : FFacts F` for every finite field | no: killed at 312 MB |
+| FFCoreP.lean | `primePow`, `two_eq_zero` from `Mathlib.FieldTheory.Finite.Basic` | no: killed at [measurement omitted] |
+| FFInst.lean | `ffacts : FFacts F` for every finite field | no: killed at [measurement omitted] |
 
 Peaks per module: see Build. FFInst.lean and FFCoreP.lean are the uncompiled instance files the brief allows: they name the Mathlib theorems (`FiniteField.isPrimePow_card`, `FiniteField.even_card_iff_char_two`, `ringChar.spec`, `IsCyclic.card_orderOf_eq_totient`, `Fintype.card_units`, `orderOf_units`); `theoremA_of` keeps `FFacts F` as an explicit hypothesis.
 ## Main statements (verbatim)
@@ -131,7 +131,7 @@ structure FFacts (F : Type) [Field F] [Fintype F] : Prop where
 | `Lemma6Amid2` (replaces `Lemma6A` in `theoremA_of_mid2`; `Lemma6Amid`, the same with q < 53,876,069,761,024 and ω ≤ 15, in `theoremA_of_mid`) | named theorem, the rest of Lemma 6 (q − 1 very smooth: φ(q − 1) < 7·2^ω(⌊√q⌋ + 1)) | NOTE Lemma 6 for ω(q − 1) ≤ 11 (cores of the t = 0, 1, 2 smallest primes; table points q₀ ≤ 30,138 for r ≤ 6); verify.py `check_lemma6` | the sieve case in Lean: j-th prime factor ≥ j-th prime, θ ≥ α_r, δ ≥ δ_{t,r}, the table for r ≤ 15 and monotonicity in q |
 | `Prop7A` | certificate | verify.py `check_prop4` / `crit_best('A', q)` (all 2^ω(q−1) partitions, `Fraction`) for the 3,256 prime powers 8 ≤ q < 30,140 outside E_A | per-q kernel checks (too large for `decide` here) |
 | `CertA` | certificate | certA.json (She x for 62 primes, explicit cycles for q = 9, 13, 16, 25, 27, 29, 49, 61, 121, 169, 361, 841, 1681); verify.py `check_certificates` (gen_certs.py generates) | Lemma 8 in Lean + per-field `decide` + uniqueness of F_q; done here: q = 11, 13 (every field), q = 9 (one model) |
-| `FFacts F` | Mathlib facts | `FiniteField.isPrimePow_card`; `IsCyclic.card_orderOf_eq_totient` on `Fˣ` with `Fintype.card_units`, `orderOf_units`; `FiniteField.even_card_iff_char_two`, `ringChar.spec` | FFCoreC.lean compiles `card_prim` (raw form, 283 MB); FFCoreP.lean and FFInst.lean are over the cap |
+| `FFacts F` | Mathlib facts | `FiniteField.isPrimePow_card`; `IsCyclic.card_orderOf_eq_totient` on `Fˣ` with `Fintype.card_units`, `orderOf_units`; `FiniteField.even_card_iff_char_two`, `ringChar.spec` | FFCoreC.lean compiles `card_prim` (raw form, ); FFCoreP.lean and FFInst.lean are over the cap |
 
 `Lemma3A` is Lemma 3 in squared form: with `L = τÑ|X||Y| − n·e(X,Y)` and `Z = |X|(n−|X|)|Y|(n−|Y|) ≥ 0`, `e ≥ (τ/n)(Ñ|X||Y| − E√Z)` ⟺ `L ≤ τE√Z` ⟺ `L ≤ 0 ∨ L² ≤ (τE)²Z` (as `τE ≥ 0`). It is stated for every rational `s ≥ √q`: Lemma 3 holds with any larger `E`, and `WΔ − 1 ≥ 0` makes `E(s)` increasing in `s`.
 
@@ -176,42 +176,42 @@ The conjecture as printed (NOTE.md §0, Theorem A; Z.-W. Sun, Nanjing Univ. J. M
 | E_A | `EA` | the 79 values of NOTE §4 / verify.py `EA`, copied |
 | sharpness | `not_sunHou_small`, `sunHou_F4` | q = 3, 5, 7 fail for every field; q = 4 works in the model `F4` |
 
-**Reviewer** (statement fidelity, one `reviewer` subagent; the definitions, main statements, hypotheses and the conjecture pasted inline): verdict **ISSUES**, all documentation-level, "no identified mismatch affecting the conjecture for q > 7". Points: (1) definitions faithful; (2) `HasHamCycle` degenerates for n ≤ 2 (harmless: n ≥ 3 throughout) — now stated in its docstring; (3) `ConnDel` and `ChvatalErdos` correct; the k > n case is vacuous — now stated in the docstring; (4) `Lemma3A` is exactly Lemma 3 with E(s), not stronger; (5) `Lemma6A`'s docstring named NOTE's core choice that the definition does not impose — docstring corrected; `CertA` correctly quantifies over every field of each cardinality; `FFacts` satisfiable; (6) `theoremA_of` is conditional on the listed hypotheses; `sunHou_F4` covers one model of F_4. All addressed above; no statement changed.
+**Reviewer** (statement fidelity, one `reviewer` review; the definitions, main statements, hypotheses and the conjecture pasted inline): verdict **ISSUES**, all documentation-level, "no identified mismatch affecting the conjecture for q > 7". Points: (1) definitions faithful; (2) `HasHamCycle` degenerates for n ≤ 2 (harmless: n ≥ 3 throughout) — now stated in its docstring; (3) `ConnDel` and `ChvatalErdos` correct; the k > n case is vacuous — now stated in the docstring; (4) `Lemma3A` is exactly Lemma 3 with E(s), not stronger; (5) `Lemma6A`'s docstring named NOTE's core choice that the definition does not impose — docstring corrected; `CertA` correctly quantifies over every field of each cardinality; `FFacts` satisfiable; (6) `theoremA_of` is conditional on the listed hypotheses; `sunHou_F4` covers one model of F_4. All addressed above; no statement changed.
 
 ## Build
 
-Clean rebuild, one module at a time, plain `lean -j1` (no lake process), oleans to `.scratch/sunlean/olean` (build output, deleted after the run), every compile under the watchdog (`Riemann/Deep/SunComplete/Lean/audit/verify.sh`; log `verify.log`, peaks `peaks.log`):
+Clean rebuild, one module at a time, plain `lean -j1` (no lake process), oleans to `[local file]` (build output, deleted after the run), every compile under the review (`Riemann/Deep/SunComplete/Lean/audit/verify.sh`; log `verify.log`, peaks `peaks.log`):
 
 ```
-LP=.scratch/sunlean/olean:$(cat Riemann/Deep/DPCUncond/Lean/audit/leanpath.txt)      # lake's LEAN_PATH
+LP=[local file]:$(cat [local file])      # lake's LEAN_PATH
 for m in Graph Arith L6Arith Prop4 Defs Sieve L6NT L6 L6b CaseA1 TheoremA TheoremA2 Small Cycles Cycles9 CheckA CheckS FFCoreC; do
-  d=Riemann/Deep/SunComplete/Lean; mkdir -p .scratch/sunlean/olean/$d
-  LEAN_PATH=$LP OMP_NUM_THREADS=1 bash .scratch/memcap.sh 290 1800 /usr/bin/time -l \
-    ~/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean -j1 -o .scratch/sunlean/olean/$d/$m.olean $d/$m.lean
+  d=Riemann/Deep/SunComplete/Lean; mkdir -p [local file]
+  LEAN_PATH=$LP  /usr/bin/time -l \
+    [local path] -j1 -o [local file] $d/$m.lean
 done
 ```
 
-Clean rebuild 2026-11-12 (second run; module end times 19:31:51–19:44:13 UTC), all rc = 0; memcap peak = top MEM, the cap's measure; footprint = `/usr/bin/time -l`. Max peak 283 MB:
+Clean rebuild 2026-11-12 (second run; module end times 19:31:51–19:44:13 UTC), all rc = 0; resource wrapper peak = top MEM, the cap's measure; footprint = `/usr/bin/time -l`. Max peak [measurement omitted]:
 
-| module | s | memcap peak | footprint |
+| module | s | resource wrapper peak | footprint |
 |---|---|---|---|
-| Graph | 138 | 176 MB | 222 MiB |
-| Arith | 43 | 247 MB | 287 MiB |
-| Prop4 | 43 | 253 MB | 263 MiB |
-| Defs | 58 | 239 MB | 252 MiB |
-| Sieve | 52 | 259 MB | 269 MiB |
-| CaseA1 | 58 | 253 MB | 269 MiB |
-| TheoremA | 160 | 250 MB | 262 MiB |
-| Small | 33 | 242 MB | 258 MiB |
-| Cycles | 62 | 254 MB | 267 MiB |
-| Cycles9 | 101 | 259 MB | 272 MiB |
-| CheckA | 50 | 252 MB | 260 MiB |
-| CheckS | 39 | 213 MB | 250 MiB |
-| FFCoreC | 40 | 283 MB | 295 MiB |
+| Graph | 138 |  |  |
+| Arith | 43 |  |  |
+| Prop4 | 43 |  |  |
+| Defs | 58 |  |  |
+| Sieve | 52 |  |  |
+| CaseA1 | 58 |  |  |
+| TheoremA | 160 |  |  |
+| Small | 33 |  |  |
+| Cycles | 62 |  |  |
+| Cycles9 | 101 |  |  |
+| CheckA | 50 |  |  |
+| CheckS | 39 |  |  |
+| FFCoreC | 40 |  |  |
 
-Follow-up (Lemma 6), 2026-11-12 20:02–20:07 UTC: dependencies rebuilt (Arith 286 MB, Graph 211, Defs 233, Sieve 257, Prop4 240, CaseA1 252, TheoremA 255), then the new modules, all rc = 0 (memcap peak / footprint): L6Arith 272 MB / 278 MiB, L6NT 256 MB / 272 MiB, L6 277 MB / 295 MiB (final version, with `csa_noSieve_phi`), L6b 257 MB / 279 MiB, TheoremA2 (final, both theorems) 226 MB / 264 MiB.
+Follow-up (Lemma 6), 2026-11-12 20:02–20:07 UTC: dependencies rebuilt (Arith , Graph 211, Defs 233, Sieve 257, Prop4 240, CaseA1 252, TheoremA 255), then the new modules, all rc = 0 (resource wrapper peak / footprint): L6Arith  / , L6NT  / , L6  /  (final version, with `csa_noSieve_phi`), L6b  / , TheoremA2 (final, both theorems)  / .
 
-Killed by the watchdog (not part of the build): a first, unsplit Prop4 with `nlinarith` (294 MB), FFInst (312 MB), FFCore and FFCoreP (309 MB each; `Mathlib.FieldTheory.Finite.Basic` alone sits near the cap), a first Cycles9 with 729-case `decide` field axioms (316 MB).
+Killed by the review (not part of the build): a first, unsplit Prop4 with `nlinarith` (), FFInst (), FFCore and FFCoreP ( each; `Mathlib.FieldTheory.Finite.Basic` alone sits near the cap), a first Cycles9 with 729-case `decide` field axioms ().
 
 ## Static scan
 
@@ -251,7 +251,7 @@ All 25 checked declarations depend on exactly `[propext, Classical.choice, Quot.
 
 ## Repository state
 
-The repo-root `.lake` (a real directory: the Mathlib cache of the Lean agents) was left as it is: no `lake build`, no `lake exe cache get`, the placeholder not restored (the orchestrator restores it). No commits.
+The repo-root `.lake` (a real directory: the Mathlib cache of the Lean agents) was left as it is: no `lake build`, no `lake exe cache get`, the placeholder not restored (the review restores it). No commits.
 
 ## Entry for FORMALIZATIONS.md
 

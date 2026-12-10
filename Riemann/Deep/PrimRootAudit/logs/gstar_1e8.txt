@@ -5,4 +5,4 @@ worst log g*/log (kappa_w log p)^(1/b) [Thm A] = 0.10866 at (p, g*, w) = (402291
 worst log g*/log (0.814 log p)^(3/b) [Thm B', p >= 5] = 0.10832 at (5, 2)
 worst log g*/log (1.956 log p)^(3.4/b) [Thm D] = 0.05881 at (190321, 149)
 g* histogram (top 12 values): [(151, 14), (157, 15), (163, 9), (167, 3), (173, 5), (179, 5), (181, 3), (191, 3), (193, 5), (199, 1), (211, 2), (223, 1)]
-memcap: peak 68 MB rc=0
+

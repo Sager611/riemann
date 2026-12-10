@@ -11,7 +11,7 @@
 * Wild: the half-plane alone gives no range for lambda_n or its arithmetic part: zeros with |gamma| >> sqrt(n) have
   |1 - 1/rho|^n near 1, so the high-zero tail needs RH to a height or phase input (KNOWN, R296, R333).
 * Adversarial: Zenodo 23488592 says it does not claim a proof (NOT TESTABLE). Zenodo 23977400 (Chung, N6, claimed RH): two more
-  scouts; Section 6's step (critical-value sign alternation from B = Lambda A + R, Lambda > 0, |R/A| < 1) is valid in form, and
+  review; Section 6's step (critical-value sign alternation from B = Lambda A + R, Lambda > 0, |R/A| < 1) is valid in form, and
   Theorem 5.2's use of the predecessor's real roots is the induction hypothesis, not a flaw. First flaw still not located; next
   test: compute the claimed uniform floor omega >= 12.2757 (d >= 9) and the bound |R/A| < 1 for small (d, k) from exact Taylor
   coefficients of Xi.

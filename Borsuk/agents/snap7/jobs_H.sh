@@ -1,6 +1,6 @@
 #!/bin/bash
 # snap7 batch H: best homothety (SNAP+) ratio lam+ for regular contact simplices, several (m, k, r). Numerical.
-cd ~/riemann
+cd $(git rev-parse --show-toplevel)
 pkill -f "D_s5r395_s1 " ; pkill -f "D_s5r390_s1 " ; pkill -f "E8_s7 " ; pkill -f "E8_s8 " ; pkill -f "D_s5_s4 "
 O=Borsuk/agents/snap7/aws
 S=Borsuk/agents/snap7/snapplus3.py

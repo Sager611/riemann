@@ -3,6 +3,7 @@
 # unresolved-cell count (bb DONE line) = lines of the dump; thr/K of bb = prep.json; CERT present, no ABORT; shells contiguous from 0;
 # cert tags = logged shells; DBNRec2 row-4 shells 00-05 = DBNRec copies; rebuild chain F's source from Raymond's file + cert strings
 # (mkrec.py logic re-implemented) and compare its sha256 with the pinned 6321ae69...; same for chain B (04f16da4...).
+import os as _paths_os
 import json, re, glob, hashlib, copy, os
 from fractions import Fraction as Fr
 R = 'Riemann/Deep/'; out = []
@@ -34,7 +35,7 @@ for j in range(6):
         a = open(R + 'DBNRec/logs/r4_%02d' % j + ext, 'rb').read(); b = open(R + 'DBNRec2/logs/r4_%02d' % j + ext, 'rb').read()
         if a != b: bad.append(('r4 copy differs', j, ext))
 # rebuild chain sources (mkrec.py 'source' logic) from Raymond's source and the cert strings
-src_raw = open('.scratch/dbnrecaudit/dl/Proof_and_Replay__Lambda_Peer_Review__inputs__workspace__lambda_round15__flow_main_v2__MAIN_CLOCK_SOURCE.json', 'rb').read()
+src_raw = open((_paths_os.environ.get('RIEMANN_PATH_F3159A8442', 'input-f3159a8442.json')), 'rb').read()
 assert hashlib.sha256(src_raw).hexdigest().startswith('b59905d7')
 chains = {}
 for name, certs in (('B', [('DBNRec', r) for r in (1, 2, 3, 4)]), ('F', [('DBNRec', 1), ('DBNRec', 2), ('DBNRec', 3)] + [('DBNRec2', r) for r in (4, 5, 6, 7, 8)])):

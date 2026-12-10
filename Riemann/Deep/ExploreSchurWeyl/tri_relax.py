@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scalable 3-point relaxation (explore50): pair measure nu2 on Z_M and all-index triple measure nu3 on Z_M^2 of an N-multiset
+"""Scalable 3-point relaxation (analysis): pair measure nu2 on Z_M and all-index triple measure nu3 on Z_M^2 of an N-multiset
 with multiplicities in {1,2}.  max nu2(0)/N = E[sum m^2]/N subject to
  nu2, nu3 >= 0; nu2hat(0)=N^2, nu2hat(k)=k (1<=k<=N), nu2hat(k)>=0 (k>N);
  marginal sum_y nu3(x,y) = N nu2(x);

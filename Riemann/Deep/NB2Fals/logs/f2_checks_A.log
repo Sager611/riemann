@@ -16,4 +16,4 @@ C2 C3/L A K=50 window [1000,4000]: c = -0.02449 +- 0.00969, C3 = +0.1623 +- 0.07
    projection (hp of [100,4000]): window [log 100, 20.00] (N <= 4.85e+08): sd(c) = 0.00002
    projection (hp of [100,4000]): window [log 100, 25.00] (N <= 7.20e+10): sd(c) = 0.00001
 C2 C3/L B K=50 window [100,640]: c = -0.02883 +- 0.02088, C3 = +0.1619 +- 0.1140; hp 0.695 6.68 1.75e-04
-memcap: peak 355 MB KILLED MEM>290MB rc=137
+

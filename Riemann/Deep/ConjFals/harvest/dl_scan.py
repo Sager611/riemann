@@ -1,6 +1,7 @@
+import os as _paths_os
 import sys, os, re, json, time, gzip, tarfile, io, subprocess
 # usage: python3 dl_scan.py ids.txt   -> downloads e-prints (3.2 s apart) into tex/<id>/, scans, writes scan.json
-D='/Users/adriansager/playground/riemann/.scratch/conjfals'
+D=(_paths_os.environ.get('RIEMANN_PATH_ECD9E194FC', 'input-ecd9e194fc'))
 T=D+'/tex'; os.makedirs(T,exist_ok=True)
 ids=[l.split()[0] for l in open(sys.argv[1]) if l.strip() and not l.startswith('#')]
 def fetch(i):

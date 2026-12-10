@@ -2,7 +2,7 @@ NO FLAW FOUND: every step of Banks, arXiv 2610.31402v1, checked against its TeX,
 # Audit: W. D. Banks, "Landau–Siegel zeros over a base field and effective Brauer–Siegel" (22 Oct 2026)
 TeX lines: thm:quadratic 249, cor:siegel 271, thm:bs 288, thm:main 358, thm:precise 380, lem:generator 598, lem:bias 724,
 lem:stark 837, thm:masser 1085, prop:mu 1100, lem:frob 1260, lem:pigeon 1426, prop:main 1548. Details: NOTE.md; scripts check_*.
-1. The "OpenAI argument" is OpenAI, "Uniform exclusion of Landau–Siegel zeros" (1 Oct 2026, github.com/openai/math preprints),
+1. The "the cited source argument" is the cited source, "Uniform exclusion of Landau–Siegel zeros" (1 Oct 2026, github.com/the cited source/math preprints),
    Thm 1: an absolute c > 0 with (1−β) log q ≥ c. Banks never uses this theorem. He re-runs Kerr's form of it (2610.21099:
    pigeonhole + Masser), which we already audited as correct (Riemann/Deep/Siegel). OAI, Green, Barreto, Kominers: background and remarks only.
 2. The zero estimate is Masser, Invent. Math. 63 (1981), Thm 1, p. 82: "For real N ≥ 0, D ≥ 1 let P be a non-zero polynomial

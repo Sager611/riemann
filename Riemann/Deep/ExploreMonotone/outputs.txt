@@ -1,6 +1,6 @@
-# explore7 outputs (2026-11-05, macOS arm64, single-threaded, nice/alarm-limited, one process at a time)
+# analysis outputs (2026-11-05,  arm64, single-threaded, nice/alarm-limited, one process at a time)
 
-## t1_stam.py  (6.7 s wall, 40 MB RSS)
+## t1_stam.py  (6.7 s wall,  RSS)
 n=100  Phi(He_n)=1.010101e-02 (theory 1/(n-1)=1.010101e-02)  chi(He_n)=2.096641
 (a) truncated Xi, N=50: Phi_n(p0)=7.0535e-05, chi_n(p0)=4.9599, min gap 1.6902 at x=-223.749
     true first backward collision: t_c = -0.383093 (collision) at x = -222.781; isolated-pair estimate -g^2/8 = -0.357117
@@ -13,7 +13,7 @@ n=100  Phi(He_n)=1.010101e-02 (theory 1/(n-1)=1.010101e-02)  chi(He_n)=2.096641
 (c) planted pair at m=181.30, Y=0.75: V,S monotone=True; landing t*=0.26899 (de Bruijn Y^2/2=0.28125); at t1=0.289: Phi=1.645e-04 vs Stam threshold 1.748e-02 (ratio 9.42e-03); N=2.038e+04 vs EPI threshold 3.829e+01 (ratio 5.32e+02)
 (c) planted pair at m=109.42, Y=0.75: V,S monotone=True; landing t*=0.27350 (de Bruijn Y^2/2=0.28125); at t1=0.294: Phi=1.658e-04 vs Stam threshold 1.721e-02 (ratio 9.63e-03); N=2.037e+04 vs EPI threshold 3.888e+01 (ratio 5.24e+02)
 
-## t2_harnack.py  (108 s wall, 40 MB RSS)
+## t2_harnack.py  (108 s wall,  RSS)
 kappa = 0.284079043840412  a(1..10) = ['1.0', '0.284079', '-0.284079', '-1.0', '0.0', '1.0', '0.284079', '-0.284079', '-1.0', '0.0']
 DH kernel evenness Phi(v)/Phi(-v): ['1.0', '1.0', '1.0']
 zeta kernel evenness: ['1.0', '1.0', '1.0']
@@ -35,7 +35,7 @@ zeta kernel evenness: ['1.0', '1.0', '1.0']
 (c) k=1: dL_k/dt = 76731456.2324, (k+1)(2k+1)L_(k+1) - L_k''/2 = 76731456.2324
 (c) k=2: dL_k/dt = 1552032367.31, (k+1)(2k+1)L_(k+1) - L_k''/2 = 1552032367.31
 
-## t3_complexside.py  (886 s wall, 45 MB RSS)
+## t3_complexside.py  (886 s wall,  RSS)
 (A) planted polynomial n=100: S true = 0.600000; Littlewood S = nY/2 - I/2pi = 0.60000896  (n*Y/2 = 50.0, I/2pi = 49.39999104)
 (B) DH off-line zero at t=0: z = (171.39869697076 + 0.61703436491327j)  (s = (0.80851718245664 + 85.699348485378j)), |H0DH(z0)|/|H0DH(z0+1)| = 3.3e-22
     GH check t=0.1: rel diff 28 vs 40 nodes = 3.36e-16
@@ -43,7 +43,7 @@ zeta kernel evenness: ['1.0', '1.0', '1.0']
     zeta planted pair: y(0)=0.617034, de Bruijn y0^2/2 = 0.190366, landing t* = 0.21140 (gain -11.1%), x drift -0.0148; y(t): 0.00:0.6170, 0.03:0.5627, 0.06:0.5033, 0.09:0.4367, 0.12:0.3590, 0.15:0.2602, 0.18:0.0853
     DH: S(t)=y(t) monotone decreasing: True -> Lambda_DH >= 0.2492 > 0
     CORRECTION: the two "landing t*" values above came from a quadratic fit that included a post-landing point (y = 0).
-    The script now fits y^2 linearly on the last 3 pre-landing points. Re-run (17:06-17:27 UTC, 1258 s wall, 45 MB RSS, nice 19):
+    The script now fits y^2 linearly on the last 3 pre-landing points. Re-run (17:06-17:27 UTC, 1258 s wall,  RSS, nice 19):
 (A) planted polynomial n=100: S true = 0.600000; Littlewood S = nY/2 - I/2pi = 0.60000896  (n*Y/2 = 50.0, I/2pi = 49.39999104)
 (B) DH off-line zero at t=0: z = (171.39869697076 + 0.61703436491327j)  (s = (0.80851718245664 + 85.699348485378j)), |H0DH(z0)|/|H0DH(z0+1)| = 3.3e-22
     GH check t=0.1: rel diff 28 vs 40 nodes = 3.36e-16

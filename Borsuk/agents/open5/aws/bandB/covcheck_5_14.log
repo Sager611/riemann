@@ -19,6 +19,6 @@ slice 14 cover OK
 | 13 | [0.74, 0.78] | 1341 / 1229 / 1754 / 1768 / 1089 | 108 inside, 2083 empty, 7 split |
 | 14 | [0.78, 0.92] | 900 / 914 / 1068 / 1061 / 1026 | 21 inside, 2126 empty, 4 split |
 
-Trees: 72099 leaves, 184 MB, worst exact piece bound -9.28e-08.  **ALL VERIFIED**
+Trees: 72099 leaves, , worst exact piece bound -9.28e-08.  **ALL VERIFIED**
 
-memcap: peak 85 MB, rc 0, 512 s
+

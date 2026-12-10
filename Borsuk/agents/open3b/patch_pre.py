@@ -1,4 +1,4 @@
-r"""patch_pre.py - forced-patch PRECOLOURING extension (open3b, orchestrator 0413): colour every point within RHO of contact p_k with colour k
+r"""patch_pre.py - forced-patch PRECOLOURING extension (open3b, review 0413): colour every point within RHO of contact p_k with colour k
 (the contacts are mutually diametral, so they need three colours; a zone of radius RHO < T/2 has no internal far pair) and test whether
 G_T(X) (pairs at distance >= T) has a 5-colouring extending it; also the minimal T for which the precoloured extension exists (bisection).
 Usage: patch_pre.py RHO files..."""

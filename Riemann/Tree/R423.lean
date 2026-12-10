@@ -9,7 +9,7 @@
   N(f; d) = O(d^(c/2)) for every c > rho, ineffective; for xi (rho = 1) this is our quoted 'n >> d^(1/2+eps)': HOLDS.
 * Riemann's integral xi(1/2 + z) = 4 int_0^oo phi(t) cosh(z t) dt, phi(t) = sum_k pi k^2 e^(5t/2) (2 pi k^2 e^(2t) - 3) exp(-pi k^2 e^(2t)),
   and gamma(m) = 32 m! Mt(m)/(2m)!: independent mpmath check (dps 30) at z = 0, 0.5, 2 and m = 0..3, relative errors <= 1.8e-31: HOLDS.
-* DLMF (page text read by the orchestrator; the scout timed out): 10.21.15 the product formula for J_nu with nu >= 0; 10.16.9
+* DLMF (page text read by the review; the review timed out): 10.21.15 the product formula for J_nu with nu >= 0; 10.16.9
   J_nu(z) = (z/2)^nu 0F1(-; nu+1; -z^2/4)/Gamma(nu+1); 10.21.3 nu <= j'_(nu,1) < y_(nu,1) < y'_(nu,1) < j_(nu,1) < ...: as quoted: HOLDS.
 * Half-plane: a = 0.37338196661320752 is Bebel's Lean-checked Re rho <= 0.87338196661320752 (QuasiRiemannTracker, standard axioms)
   with rho -> 1 - conj(rho); the exact B_2 = (777 - sqrt 1081)/852 is smaller by 7.1e-20 (no visible change); the parabola step
@@ -21,7 +21,7 @@
   zeros (RH only to pass to all zeros); R421 and the N8 line said 'under RH': corrected. Under RH: lambda > 3.63846723
   (Durkan–Pearce–Crump 2610.28527).
 * Exploration: volcanology (eruption-repose renewal, chamber passivity), sediment transport (Exner nonlocal bedload as a positive
-  jump generator with jumps log p) and crystal growth (Wulff convexity gamma + gamma'' >= 0): each scout 'IDEA' only re-encodes
+  jump generator with jumps log p) and crystal growth (Wulff convexity gamma + gamma'' >= 0): each review 'IDEA' only re-encodes
   Weil's explicit formula as the field's positivity condition; nothing in the field proves it, and the dissipation of a positive
   jump generator is positive for every jump law and has no archimedean term: no route.
 -/

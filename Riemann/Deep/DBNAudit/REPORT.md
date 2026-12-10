@@ -1,10 +1,10 @@
 23752103: SOUND; 23272725: SOUND - no false or unjustified step found; both author replays pass on new hardware, and every independent check (kernels, all 221,010 arcs, finite heads, clock credits, a direct physical test at t=0) agrees, so Raymond's Lambda <= 0.107964910079 is the N2 record (unrefereed, computer-assisted, resting on the 7/8 theorem).
 
 # Audit of D. J. Raymond's Zenodo bounds Lambda <= 0.107964910079 (23752103) and Lambda <= 0.116397726408291 (23272725)
-Orca agent dbnaudit, 2026-11-05, 11:14-13:45 UTC. Scripts and outputs: evidence/ (144 KB).
+Study, 2026-11-05, 11:14-13:45 UTC. Scripts and outputs: evidence/ (144 KB).
 
 ## Short answer
-- **23752103 is sound as written.** It is a 63-page analytic argument plus 15 finite certificate stages. I re-derived every analytic step on the path from the 7/8 theorem to the terminal strip (table in section 2). The fifteen-stage replay passes on macOS arm64 with a separately installed arithmetic library. My own exact recheck of all 221,010 comparison arcs passes. Kernel, head and physical spot checks agree.
+- **23752103 is sound as written.** It is a 63-page analytic argument plus 15 finite certificate stages. I re-derived every analytic step on the path from the 7/8 theorem to the terminal strip (table in section 2). The fifteen-stage replay passes on  arm64 with a separately installed arithmetic library. My own exact recheck of all 221,010 comparison arcs passes. Kernel, head and physical spot checks agree.
 - **The gain from 0.1164 to 0.1080 comes almost entirely (98.7%) from a new kind of probe functional.** It is a signed combination of up to 26 translated probes at heights 1.36 to 6. Its kernel inequality is proved only on the boundary b = y and then extended to every other-zero height by a positive harmonic (Poisson) extension. Arithmetic credits give 1.3%. Derivative ("jet") rows, the finer time grid, the seed and the stopping rule together give less than 0.02%.
 - **The most delicate ingredient is load-bearing.** After the common-clock and Gram relation credits, the charged finite-head cost is 0.0009-0.0108 below the head's unconstrained phase supremum (rows tested). The head estimate is therefore valid only because the relation constraints exclude those phase vectors. These credits use exact prime relations such as 3^4*5*11*19^2*23*47*71 / (2^4*7^5*13*17*31*67) = 1 + 8.1e-12. They hold because near X these relations pin combinations of prime phases near odd multiples of pi; far from X the growth of the main term pays instead. I re-derived the argument and could not falsify it numerically (section 4). Even if every arithmetic credit were dropped, the model bound would be 0.108077.
 - **23272725 is sound under 7/8.** Its 44 new kernels, self caps, seed 9/16 + 1e-6 and the 8 stored histories all check. It is superseded by 23752103.
@@ -116,7 +116,7 @@ Every step below was re-derived from the TeX. **First false or unjustified step:
   - Source horizon: 19/125 > T.
   - Polymath Prop 6.1: any real sigma (used on [-3,4]).
   - Thm 1.5(i): 0 < t <= 1/2.
-  - The 7/8 statement: the Lean declaration OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re at openai/math fd4aeeb; it is a theorem in our QRH port.
+  - The 7/8 statement: the Lean declaration OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re at the cited source/math fd4aeeb; it is a theorem in our QRH port.
 
 **Tightest points** (all hold, none is a gap)
 1. The relation credits are load-bearing (section 4, C3/C3b).
@@ -155,7 +155,7 @@ Every step below was re-derived from the TeX. **First false or unjustified step:
   - Not done: the optional native regeneration of the 608 retuned cells. This is the same boundary as REPORT4.
 
 ## 4. Replay and independent checks (question 4)
-**Author replay, 23752103.** Run with python 3.12.12 and uv python-flint 0.8.0 / FLINT 3.3.1 on macOS arm64 (not the bundled Linux runtime): **all 15 stages PASS**, 2,109 s, one job.
+**Author replay, 23752103.** Run with python 3.12.12 and uv python-flint 0.8.0 / FLINT 3.3.1 on  arm64 (not the bundled Linux runtime): **all 15 stages PASS**, 2,109 s, one job.
 
 | Stage | s | Re-derives or re-hashes |
 |---|---|---|
@@ -188,7 +188,7 @@ Integrity: Verify_Deposit.py PASS; verify_bundle.py --endpoint PASS (3,388 files
 | C4 phys_t0_check.py | row 0 at t = 0, straight from xi'/xi (digamma + von Mangoldt sum, 34k prime powers, tail <= 1.6e-4); 5.4M centres in [X0, X0+2e6] | minimum J = 7.7303 > floor 7.6401; J(X0) = 7.8164; main term at X0 8.478318463 >= main_lo 8.47831818 |
 | C5 kernels116_check.py | 23272725 kernels, self caps, seed | see section 3 |
 
-Resources: one compute process at a time, nice 19, single thread. Peak memory 645 MB (arcs). About 2 CPU-hours, including an over-long first head run that I killed.
+Resources: one compute process at a time, nice 19, single thread.   (arcs). About , including an over-long first head run that I killed.
 
 ## 5. Consequences
 - **N2 record:**
@@ -203,4 +203,4 @@ Resources: one compute process at a time, nice 19, single thread. Peak memory 64
 - evidence/: arcs_check.py, kernel_check.py, head_check.py, clock_check.py, phys_t0_check.py, decompose.py and kernels116_check.py, each with its .out file.
 - replay_23752103_RECEIPT.json and replay_23752103_log_tails.txt.
 - replay_23272725_audit.log and integrity_23752103.log.
-- Downloads and replay work directories were in .scratch/dbnaudit (deleted after the run).
+- Downloads and replay work directories were in [local file] (deleted after the run).

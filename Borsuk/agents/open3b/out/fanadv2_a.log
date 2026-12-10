@@ -59,4 +59,4 @@ round 285 n=300 best fan 0.8654 elite<T 30
 round 290 n=305 best fan 0.8654 elite<T 30
 round 295 n=310 best fan 0.8654 elite<T 30
 final n 315 best fan 0.8654412643348656 admissible True
-memcap: peak 89 MB, rc 0, 336 s
+

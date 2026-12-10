@@ -1,5 +1,6 @@
+from pathlib import Path as _paths_Path
 import re,statistics
-base='/Users/adriansager/playground/riemann/Riemann/Deep/OAISext/logs/'
+base=(str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/OAISext/logs/')
 def secs(s):
     m=re.match(r'(?:(\d+)m)?\s*([\d.]+)(ms|s)',s)
     if not m: return None

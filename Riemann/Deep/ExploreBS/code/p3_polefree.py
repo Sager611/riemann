@@ -1,5 +1,5 @@
-# p3_polefree.py (explore57): Galerkin spectra of Weil's form Q and its pole-free part B = Q - pole (zeta), and of DH's form,
-# in CCM's Fourier basis (wmat.py from explore19/39), to compare with the Berezin-Lieb / Weyl phase-space bounds (p2_berezin.py)
+# p3_polefree.py (analysis): Galerkin spectra of Weil's form Q and its pole-free part B = Q - pole (zeta), and of DH's form,
+# in CCM's Fourier basis (wmat.py from analysis/39), to compare with the Berezin-Lieb / Weyl phase-space bounds (p2_berezin.py)
 # and to check the rank-one (Weinstein-Aronszajn / Cauchy) interlacing of the pole: lam_k(Q^ev) in [mu_k(B^ev), mu_{k+1}(B^ev)],
 # lam_k(Q^odd) in [mu_{k-1}(B^odd), mu_k(B^odd)].  Exploration numerics (float eigvalsh of arb midpoints), not a certificate.
 import sys, os, math

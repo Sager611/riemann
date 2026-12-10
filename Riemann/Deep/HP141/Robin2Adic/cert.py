@@ -137,7 +137,7 @@ def gl_terminal(L, smax=None):
     G0 = arb(13)/25*arb('2.794e-12')**2
     return (1 + arb('1e-12'))*f*TJ + arb('2.134')*f*(-L/2).exp() + 2*(-L).exp()/L + G0/L
 # ------------------------------------------------------------------ main
-def rss(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20     # macOS: bytes
+def rss(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20     # : bytes
 if __name__ == '__main__':
     res = {}
     say('Robin2Adic cert.py, prec %d bits%s' % (ctx.prec, ' (QUICK grid)' if QUICK else ''))

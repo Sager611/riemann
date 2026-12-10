@@ -1,9 +1,9 @@
 NO IDEA: transfer operators reach ζ only through the modular surface's scattering poles s = ρ/2, which sit behind the cusp-form line Re s = 1/2; positivity and Dolgopyat/Baladi–Vallée cancellation give contraction only in front of that line (Re s > 1/2, i.e. ζ(w) ≠ 0 for Re w > 1, already known), while on Re s = 1/4 the Mayer operator is expanding (at heights 30 and 40, 14 of its 15 non-negligible eigenvalues have modulus 1.06–2.07); a flow whose closed orbits are the primes would need the conclusion as input.
 
-# Exploration explore3: transfer operators and Dolgopyat cancellation → RH tree (2026-11-05)
+# Exploration analysis: transfer operators and Dolgopyat cancellation → RH tree (2026-11-05)
 
 Field: thermodynamic formalism; Ruelle–Pollicott resonances; Dolgopyat's oscillatory cancellation; Baladi–Vallée (Euclidean algorithms); Mayer's operator for PSL(2,Z) and its twists (Chang–Mayer, Fraczek, Pohl); Naud, Oh–Winter, Bourgain–Kontorovich/Zaremba; fractal uncertainty (Dyatlov–Zahl, Bourgain–Dyatlov).
-Sources: arxiv.org site search and abs pages (the export API returned HTTP 429), one TeX e-print (2511.06513, theorem statements only), listing scans of math.DS 2026-10 and math.NT 2026-10/11. No Evidence-API call (explore2 reported today's quota exhausted). Our TREE/NOGO (R7.8, R48, R58, R302).
+Sources: arxiv.org site search and abs pages (the export API returned HTTP 429), one TeX e-print (2511.06513, theorem statements only), listing scans of math.DS 2026-10 and math.NT 2026-10/11. No Evidence-API call (analysis reported today's quota exhausted). Our TREE/NOGO (R7.8, R48, R58, R302).
 Three transfers; T1 and T2 tested numerically (Arb via python-flint, mpmath), T3 argued. None survives.
 
 ## Survey (2015–2026)
@@ -97,8 +97,8 @@ Three transfers; T1 and T2 tested numerically (Arb via python-flint, mpmath), T3
 | FUP strip (R7.8) | N7 | high | 0 for lattices (δ = 1) | — | known |
 | Bettin–Drappeau–Lee laws | N9, N5 | low | — | distributions only | DEAD |
 
-## Barrier (proposed NOGO line, not written by explore3)
-- explore3 transfer operators (Mayer, Dolgopyat, Baladi–Vallée, twists, prime-orbit flows): ζ enters only at s = ρ/2 behind the cusp-form line; contraction only for Re s > 1/2 (= Re w > 1); on Re s = 1/4 the Mayer operator is expanding (14 of 15 non-negligible eigenvalues of modulus 1.06–2.07 at t = 30, 40). [report](Riemann/Deep/ExploreTransfer/REPORT.md)
+## Barrier (proposed NOGO line, not written by analysis)
+- analysis transfer operators (Mayer, Dolgopyat, Baladi–Vallée, twists, prime-orbit flows): ζ enters only at s = ρ/2 behind the cusp-form line; contraction only for Re s > 1/2 (= Re w > 1); on Re s = 1/4 the Mayer operator is expanding (14 of 15 non-negligible eigenvalues of modulus 1.06–2.07 at t = 30, 40). [report](Riemann/Deep/ExploreTransfer/REPORT.md)
 
 ## Files (Riemann/Deep/ExploreTransfer/)
 Run any script with `uv run --no-project --with python-flint --with numpy python <file>`. t1_mayer.py and t2_twist.py need mpmath instead of python-flint (`--with mpmath --with numpy`). All runs were single-threaded under alarms of 1800 s or less.
@@ -109,6 +109,6 @@ Run any script with `uv run --no-project --with python-flint --with numpy python
 - t1d_bulk.py, t1d_out.txt: eigenvalue cloud at t = 5–25.
 - t1e_highprec.py, t1e_out.txt: multiprecision QR check at t = 25 and the bulk at t = 30 and 40.
 - t2_twist.py, t2_out.txt: identities A, B, C; the pole of (C) at the first zero of L(·, χ₋₄).
-- Working notes: .scratch/explore3/STATE.md, .scratch/explore3/survey.md.
+- Working notes: [local file], [local file]
 
 RH relevance: N7, N12, N13 — no advance; barrier recorded (transfer-operator contraction is capped at Re w > 1).

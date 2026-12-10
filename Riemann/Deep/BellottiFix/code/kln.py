@@ -1,13 +1,15 @@
 
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import json, re, math
-L = open('/Users/adriansager/playground/riemann/.scratch/bellotti2/tex/final.tex').read().split('\n')
+L = open((_paths_os.environ.get('RIEMANN_PATH_F2C55F0D91', 'input-f2c55f0d91.tex'))).read().split('\n')
 rows = []
 for ln in L[140:170]:
     if '&' in ln and '%' in ln:
         c = [x.strip().strip('$').replace('\\','') for x in ln.replace('\\\\','').split('&')]
         rows.append(c)
-ind = json.load(open('/Users/adriansager/playground/riemann/Riemann/Deep/BellottiFix/logs/indep_all.json'))
-tab = json.load(open('/Users/adriansager/playground/riemann/Riemann/Deep/BellottiFix/code/tables.json'))
+ind = json.load(open((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/BellottiFix/logs/indep_all.json')))
+tab = json.load(open((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/BellottiFix/code/tables.json')))
 def lT(s):
     s = s.strip(); return math.log(3e12) if s.startswith('3') else float(s[5:-1])
 bounds = [(lT(r[0]), lT(r[1])) for r in tab['CB']]

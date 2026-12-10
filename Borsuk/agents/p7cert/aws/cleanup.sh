@@ -1,1 +1,0 @@
-pkill -f "p7drive.py 0.384"; pkill -f aws_drv.sh; pkill -f "p7cert 0.384"; cd Borsuk/agents/p7cert/aws && rm -f drv_0.384.jsonl drv_0.384.fail.jsonl drv_0.385.jsonl drv_0.386.jsonl drv_0.388.jsonl drv_0.385.fail.jsonl pw_3795_*.txt powcert_3795.txt pm_3795_[0-9].txt pm_c3914_[0-9].txt pm_c38302_[0-9].txt pm_*_-1.txt pmcert_*.txt lean_cert_0.38302.txt; ls | wc -l; du -sh .

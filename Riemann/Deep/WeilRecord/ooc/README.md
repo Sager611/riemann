@@ -1,7 +1,7 @@
 # ooc/ -- memory-lean (out-of-core) Weil-positivity certificate (weilooc, 2026-11-05)
 
 Same theorem and proof chain as ../PROOF.md; the changes are proved in DERIVATION.md.  Every process stays far below
-1 GB (blocks of <= 480 x 480 fixed-point entries, primes processed in groups, files read by explicit seek/read), runs
+ (blocks of <= 480 x 480 fixed-point entries, primes processed in groups, files read by explicit seek/read), runs
 single-threaded, and stops cleanly at a time budget; chain.sh restarts it (exit 3 = resume) under a hard alarm.
 
 | file | role |

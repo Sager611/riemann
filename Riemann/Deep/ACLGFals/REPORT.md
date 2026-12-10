@@ -91,7 +91,7 @@ C_S(z) = sum_n gamma(n) cos(2 pi n z); for S = {inf, 2}, C_S = (1/2) sum_{k>=0} 
   still fall with nmax, so these are overestimates. The first ten pairs carry 1.46 (R = 5) and 3.87 (R = 20), bounded as Lemma
   localization proves. Possible tool (novelty against CCqi/CCsel unchecked): the semilocal pair at t = 1 is the symmetric kernel
   2 C_S(uw) on L^2(0,1), C_S the lacunary cosine series of the local factors.
-- Two primes, S = {inf, 2, 3} (window 3 <= lambda^2 < 4; 37-52 Laurent terms, nmax = 128, 256, 512, peak 198 MB): kappa_n is larger
+- Two primes, S = {inf, 2, 3} (window 3 <= lambda^2 < 4; 37-52 Laurent terms, nmax = 128, 256, 512, peak [measurement omitted]): kappa_n is larger
   (kappa_n sqrt(n) = 1.24 at n = 50, nmax = 512, still rising) and the low-frequency content reaches much higher index. Window sums at
   nmax = 128 / 256 / 512: R = 20: (10,20] 1.18 / 1.21 / 1.25, (20,50] 0.51 / 0.96 / 0.98 (one prime: 0.0022), (50,100] 0.54 / 0.18 /
   0.058 (edge passing); R = 5: (10,20] 0.05 / 0.14 / 0.16, (20,50] 0.009 / 0.018 / 0.019. So the index n0 beyond which T(n0, R) is small
@@ -131,10 +131,10 @@ plunge: 1.67-2.3 here (lambda^2 = 5...20), 1.40, 1.36, 1.23 at lambda^2 = 50, 10
 it, but a lower bound uniform in the index (what (R2) and Prop. reduction use near the transition block) would fail first if the
 drift continues.
 
-Process note: five runs broke the 300 MB cap: semi_pair.py first version (879 MB, 4 s), nmax = 256 by SVD (459 MB, 9 s),
-nmax = 512 (313 MB, 34 s), a first nmax = 1024 attempt (killed at 517 MB) and the kept nmax = 1024 run (427 MB peak per
+Process note: five runs broke the  cap: semi_pair.py first version (, 4 s), nmax = 256 by SVD (, 9 s),
+nmax = 512 (, 34 s), a first nmax = 1024 attempt (killed at [measurement omitted]) and the kept nmax = 1024 run ( peak per
 /usr/bin/time, missed by the 2 s RSS polling; 59 s). The code was then fixed (row-block kernel, Fortran-order in-place eigensolver,
-real matrix products); its nmax = 256 rerun peaks at 160 MB. All other runs stayed below 270 MB.
+real matrix products); its nmax = 256 rerun peaks at [measurement omitted]. All other runs stayed below .
 
 RH relevance: N13 (hypotheses of a conditional RH theorem)
 

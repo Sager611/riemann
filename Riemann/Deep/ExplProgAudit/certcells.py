@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """certcells.py (explaudit): run cert.py's own pnt_cell over its own cell loop and write every cell value to a file.
-Run in a scratch dir: cp Riemann/Deep/ExplProg/cert.py cert_copy.py; uv run --no-project --with python-flint --with mpmath python3 certcells.py cells.txt (17 s, 15 MB).
+Run in a scratch dir: cp Riemann/Deep/ExplProg/cert.py cert_copy.py; uv run --no-project --with python-flint --with mpmath python3 certcells.py cells.txt (17 s, ).
 Then: indep.py pnt cells.txt [n_random] (INDEP_PREC=64 for a fast run)."""
 import sys
 sys.path.insert(0, ".")

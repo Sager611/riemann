@@ -1,6 +1,6 @@
 # TABLE — trust-boundary audit of the Alpöge Lean archive (lean.tar.gz sha256 9631b4f0…)
 
-All file:line refer to `.scratch/alp/lean/src/` (archive, not redistributed). Scans: `code/` scripts, raw hits in `logs/`. The textual import cone of `src/Main.lean` is **all 175,187 modules** (logs/cone.log), so every row below is on the cone.
+All file:line refer to `[local file]` (archive, not redistributed). Scans: `code/` scripts, raw hits in `logs/`. The textual import cone of `src/Main.lean` is **all 175,187 modules** (logs/cone.log), so every row below is on the cone.
 
 ## (a) Syntax, macro, elab and unif_hint declarations (93 = 91 macro/elab + 2 unif_hint)
 
@@ -133,9 +133,9 @@ Global notation/infix: none (1,789 notation-family lines are all `local` (1,787)
 | d13 | `open private … from M` | 220 clauses / 157 files; M roots: Development 209, Formalism 7, Mathlib 3 (`Mathlib.LinearAlgebra.SymplecticGroup` private lemmas), PositivityTheory 1; Lean/Init/Std/Batteries: 0 | name access to private (kernel-checked) theorems | no: no private Lean-core API (`Kernel.Environment.add`, `Environment.addDeclWithoutChecking`, `setCheckedSync`, `Environment.mk`) is opened | no |
 | d14 | `import Batteries.Tactic.OpenPrivate` | 3 files | provides `open private` | no | no |
 
-## (b) Lean v4.33.1 core APIs that add or replace declarations or environment state without the kernel (safe-callable directly, or via `open private`), and archive hits
+## (b) Lean v4.33. APIs that add or replace declarations or environment state without the kernel (safe-callable directly, or via `open private`), and archive hits
 
-Sources: raw.githubusercontent.com/leanprover/lean4/v4.33.1/src/Lean/{Environment,AddDecl,CoreM,Replay}.lean (copies in .scratch/alpaudit/web/). Archive hit counts from scan2/scan4/scan6 over all 175,187 files (ASCII-mode rg; comments not excluded, so counts are upper bounds).
+Sources: raw.githubusercontent.com/leanprover/lean4/v4.33.1/src/Lean/{Environment,AddDecl,CoreM,Replay}.lean (copies in [local file]). Archive hit counts from scan2/scan4/scan6 over all 175,187 files (ASCII-mode rg; comments not excluded, so counts are upper bounds).
 
 | # | API (v4.33.1 file:line) | visibility | what it does without the kernel | archive hits |
 |---|---|---|---|---|

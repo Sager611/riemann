@@ -2,7 +2,7 @@ FAITHFUL-KNOWN: the formal AdZero is the Bloch–Kato adjoint Selmer group H¹_f
 
 # AlpAdj: the in-archive AdjointLiftingTheorem (DTC/AutomorphicPointGalois.lean:35-39): faithful and new, known, or a discrepancy?
 
-Archive .scratch/alp/lean/src/ (READ-ONLY; no Lean, no lake). AV = Development/AutomorphicArithmetic/AutomorphicVarieties; DTC = AV/ModularityArgument/ThresholdArguments/DenseThresholdCases; OZ = AV/TheoremsMuLinked/OrdZero.lean; UODR = AV/WeilGroupCharacters/UniversalOrdinaryDeterminantRing.lean. Details and quotes: ADJ.md; numerics: PROBES.md.
+Archive [local file] (READ-ONLY; no Lean, no lake). AV = Development/AutomorphicArithmetic/AutomorphicVarieties; DTC = AV/ModularityArgument/ThresholdArguments/DenseThresholdCases; OZ = AV/TheoremsMuLinked/OrdZero.lean; UODR = AV/WeilGroupCharacters/UniversalOrdinaryDeterminantRing.lean. Details and quotes: ADJ.md; numerics: PROBES.md.
 
 ## Short answer
 - AdZero V ρ (OZ:68-72) = every cocycle of G_{L+,S} in the Clozel–Harris–Taylor adjoint ad~ρ (R(c)X = −P⁻¹XᵀP, AV/WeakShimuraTheory/EigenbasisLifts/IsTanZero.lean:31-34) that satisfies IsBK (unramified at w ∤ l; trivial in V ⊗ B_cris at w | l; AV/AutomorphicForms/BlochKatoSelmerVanishes.lean:135-140, AV/PadicHodgeTheory/FiniteCohomology.lean:112-114) is a coboundary: H¹_f(L+, ad r) = 0. B is Fontaine's B_cris via LocTied (Formalism/LocalRingCardinality/AdicCompletionLocal/LocTied.lean:11-30).
@@ -42,13 +42,13 @@ Archive .scratch/alp/lean/src/ (READ-ONLY; no Lean, no lake). AV = Development/A
 - Inputs (projections found in the 23,970 theorem files of its proof cone, logs/ordvan_projections.log, an over-approximation): hH.litN with aut.{art, berger, gk, js, gal, chA, bc, chW, mw, fin}, coh.{lt, lf, le, pt, gw, gf, ge, uo, bk}, loc.{bz, zel, geo, llc, conv, ...}; quat, smoR, gkR, admR, galR, conjC, ssR, descU. All are classical foundations (local Langlands and Bernstein–Zelevinsky, Jacquet–Shalika, Galois representations of polarized pairs, Berger, Poitou–Tate, Greenberg–Wiles, Bloch–Kato local); aut.car, aut.ctemp, aut.pur do not occur. None is an adjoint-vanishing, R = T or automorphy-lifting statement, so no 'literature' Prop can have dropped an adequacy or big-image hypothesis: the vanishing is re-proved in the archive. Marks: KNOWN (foundations). Leaf bodies not opened.
 
 ## 4. Probes (PROBES.md)
-- P0 TeX of 2207.04925: Theorem 5.1 and l.400 quoted; P1 weight one; P2 exceptional zero; P3 trace part (ray class groups); P4 Euler characteristic. Peaks ≤ 64 MB RSS.
+- P0 TeX of 2207.04925: Theorem 5.1 and l.400 quoted; P1 weight one; P2 exceptional zero; P3 trace part (ray class groups); P4 Euler characteristic. Peaks ≤ [measurement omitted] RSS.
 
 ## 5. Review (logs/reviewer.md)
 - Pass 1 (inline E1-E9): INCOMPLETE, blocking 'B-trivial = crystalline not shown'; also Schur for the quantifier over P and the Frobenius normalization. Fixed: LocTied gives an equivariant, Frobenius-compatible ring isomorphism B ≅ Per.Bcris (Fontaine's construction from A_inf); Schur and the Harris–Taylor normalization added (ADJ.md §8). Pass 2: AGREE.
 
 ## 6. Consequences
-- AlpAut's input (A) (AUT.md §6-§7: 'adjoint-Selmer vanishing at every automorphic point of a residually diagonal family, n ≤ 4, over CM fields' marked as beyond the literature) is KNOWN: Thorne 2022 Theorem 5.1 for H¹_f; OrdZero as a corollary. The archive's novelty on that route must sit in (B) promodularity through residually reducible deformation spaces (PMExAlt, DTC/PotentialModularityTower.lean:38-66) and (C) the seeds. Not a discovery; candidate COROLLARIES/NOGO wording is for the orchestrator.
+- AlpAut's input (A) (AUT.md §6-§7: 'adjoint-Selmer vanishing at every automorphic point of a residually diagonal family, n ≤ 4, over CM fields' marked as beyond the literature) is KNOWN: Thorne 2022 Theorem 5.1 for H¹_f; OrdZero as a corollary. The archive's novelty on that route must sit in (B) promodularity through residually reducible deformation spaces (PMExAlt, DTC/PotentialModularityTower.lean:38-66) and (C) the seeds. Not a discovery; candidate COROLLARIES/NOGO wording is for the review.
 - No interpretation discrepancy: AdZero and OrdZero are standard objects; only the commissioning description (H¹_ord for AdZero; residual-image requirement of NT) was wrong.
 
 ## 7. Limits
@@ -59,5 +59,5 @@ Archive .scratch/alp/lean/src/ (READ-ONLY; no Lean, no lake). AV = Development/A
 - Riemann/Deep/AlpAdj/REPORT.md (this file), ADJ.md (definitions, literature match, proof, test points, review fixes), PROBES.md (P0-P4).
 - code/probes.py (PARI probes P1-P4), code/reach_lit.py (reachable literature Props), code/reach_files.py (theorem files of a proof cone).
 - logs/P1.log, logs/P1_rerun.log (with /usr/bin/time), logs/P2.log, logs/P3.log, logs/P4.log, logs/reach_ordvan2.log, logs/ordvan_projections.log, logs/reach_files.err, logs/reviewer.md.
-- Scratch (not for the repo): .scratch/alpadj/ (STATE.md, tex.py, texl.py, thmno.py, 2207.04925.src, ordvan_files.txt).
+- Scratch (not for the repo): [local file] (STATE.md, tex.py, texl.py, thmno.py, 2207.04925.src, ordvan_files.txt).
 

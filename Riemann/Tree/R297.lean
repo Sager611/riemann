@@ -13,7 +13,7 @@
   Liu's audited-conditional region Re s > 0.874058504 (a = 0.374058504) D = 1.6081*10^25 (conditional on Liu's
   2610.26835v2, not a record).
 * Adversarial (claims): no Oct/Nov 2026 all-degree hyperbolicity or RH claim via Jensen/Turan found. The Hankel-moment
-  scout timed out.
+  review timed out.
 * Exploration: interval-alpha certification of clustered real roots (2405.04842) could certify individual J^{d,n} by
   Sturm/Descartes counts (N6, known approach, weak); finite inverse heat flow preserves ordered real zeros (2312.02685;
   N2, overlaps R293's finite-free idea); Thouless formula: Jensen's formula is the zeta analogue, but Avila's

@@ -2,6 +2,9 @@
 """Long 5-colouring runs on dumped D1 lens graphs (d1_lens_dump.py npz): tabu (several seeds), then kissat with a time limit,
 with symmetry breaking on a greedy clique through root and y.  Appends one JSON line per lens to OUT.
 Usage: d1_lens_long.py OUT TL W NW NPZ...   (worker W of NW takes every NW-th file)"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import sys, json, os, time, subprocess, tempfile, numpy as np
 sys.path.insert(0, 'Borsuk/code')
 from tabu import colour_tabu
@@ -27,13 +30,13 @@ for fn in files:
         while cand:
             v = max(cand, key=lambda w: len(adj[w] & cand)); cl.append(v); cand &= adj[v]
         cl = cl[:K]
-        fd, cnf = tempfile.mkstemp(suffix='.cnf', dir='/tmp'); os.close(fd)
+        fd, cnf = tempfile.mkstemp(suffix='.cnf', dir=(_paths_tmp())); os.close(fd)
         with open(cnf, 'w') as f:
             f.write('p cnf %d %d\n' % (K * n, n + K * len(U) + len(cl)))
             base = (K * np.arange(n))[:, None] + np.arange(1, K + 1)[None, :]; np.savetxt(f, np.c_[base, np.zeros(n, np.int64)], fmt='%d')
             for c_ in range(K): np.savetxt(f, np.c_[-(K * U + c_ + 1), -(K * V + c_ + 1), np.zeros(len(U), np.int64)], fmt='%d')
             for i, v in enumerate(cl): f.write('%d 0\n' % (K * v + i + 1))
-        try: rc = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', cnf], capture_output=True, text=True, timeout=TL).returncode
+        try: rc = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', cnf], capture_output=True, text=True, timeout=TL).returncode
         except subprocess.TimeoutExpired: rc = -1
         (os.path.exists(cnf) and os.remove(cnf))
         res = {10: 'SAT', 20: 'UNSAT', -1: 'TIME'}.get(rc, 'ERR%d' % rc)

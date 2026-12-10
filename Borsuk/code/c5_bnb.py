@@ -5,6 +5,7 @@ with chi(orthogonality graph) > K?  Symmetry B_n (signed permutations) acts on t
 sorted entries on each block of equal positive x0 entries, sorted |entries| on the zero block).  Each lens
 {z : <z, x0> >= 0, <z, y> >= 0} goes to bnb_colour.py (s = 2 on the unit sphere) with forced edge (x0, y).
 Usage: c5_bnb.py n m K OUT"""
+import os as _paths_os
 import sys, json, os, subprocess, itertools, numpy as np
 from math import gcd
 from functools import reduce
@@ -27,7 +28,7 @@ for r0 in reps0:
     for key, j in reps.items():
         if (tuple(int(x) for x in x0), tuple(int(x) for x in P[j])) in done: continue
         L = np.flatnonzero((Gi[i0] >= 0) & (Gi[j] >= 0)); Ll = L.tolist()
-        Vn = P[L] / np.linalg.norm(P[L], axis=1)[:, None]; fn = 'Borsuk/.scratch/c5l_%d_%d_%d_%d.npy' % (n, m, i0, j); np.save(fn, Vn)
+        Vn = P[L] / np.linalg.norm(P[L], axis=1)[:, None]; fn = (_paths_os.environ.get('RIEMANN_PATH_60D466F2D8', 'input-60d466f2d8-%d-%d-%d-%d')) % (n, m, i0, j); np.save(fn, Vn)
         jobs.append({'fn': fn, 's': 2.0, 'K': K, 'F': '%d,%d' % (Ll.index(i0), Ll.index(j)), 'TL': 36000, 'tag': 'c%d_%d_%d_%d' % (n, m, i0, j), 'meta': {'n': n, 'm': m, 'x0': [int(x) for x in x0], 'y': [int(x) for x in P[j]], 'lens': len(L)}})
 sys.path.insert(0, 'Borsuk/code')
 from bnbpool import run_bnb

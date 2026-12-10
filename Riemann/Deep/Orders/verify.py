@@ -17,7 +17,7 @@ Checks (all exact):
   E  the recursive construction (Theorem 2 of NOTE.md) yields a checked perfect
      sequence for every N0 <= N <= 60, for every N <= 400, and for some large N;
   F  the early dead ends used in the impossibility proofs (Proposition 1 of NOTE.md).
-Usage: python3 verify.py   (about 6 s, peak memory about 100 MB)
+Usage: python3 verify.py   (about 6 s, peak memory about [measurement omitted])
 """
 import itertools, json, os, sys, time
 

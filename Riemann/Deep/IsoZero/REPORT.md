@@ -21,7 +21,7 @@ Key new lemma (DERIVATION §3.7): for every fixed ρ > 0, Σ_{0<γ≤T, β>1/2} 
 
 ## Certificate
 cd Riemann/Deep/IsoZero && uv run --no-project --with python-flint --with mpmath python3 cert.py
-(Arb, 160 bits, one thread, about 6 minutes, under 100 MB; output logs/cert.log. Every bound is rounded in the safe direction, including α_0 ∈ [0.214612853119, 0.214612853122] (the paper's Mathematica step) and C_MT = 1.3274992963… (closed form and Arb quadrature).)
+(Arb, 160 bits, one thread, about 6 minutes, under ; output logs/cert.log. Every bound is rounded in the safe direction, including α_0 ∈ [0.214612853119, 0.214612853122] (the paper's Mathematica step) and C_MT = 1.3274992963… (closed form and Arb quadrature).)
 Independent float check of the headline (mpmath, kernel by quadrature): uv run --no-project --with mpmath python3 sanity_mp.py → ρ_max 1.22365, α_ρ 0.6701238, B 1.40382e-5, p 0.6724873 (logs/sanity.log).
 
 ## Table (liminf B_0(T,c)/N(T) ≥)

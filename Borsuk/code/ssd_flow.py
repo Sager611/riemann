@@ -6,6 +6,8 @@ LP on tangent moves (facet distances and pair inner products linearised; facets 
 the diameter graph (pairs within TOL of the minimum) is coloured: Lovasz proved chi >= n for ssd sets in R^n... here
 chi >= n + 1 on S^{n-1}; chi >= n + 2 would be a Borsuk counterexample.
 Usage: ssd_flow.py n N SEED ITERS K [TOL]"""
+import os as _paths_os
+from shutil import which as _paths_which
 import numpy as np, sys, json, time, os, subprocess, tempfile
 from scipy.optimize import linprog
 from scipy.spatial import ConvexHull
@@ -75,7 +77,7 @@ if E:
             for v in range(N): f.write(' '.join(str(v * K + cl + 1) for cl in range(K)) + ' 0\n')
             for i, j in E:
                 for cl in range(K): f.write('-%d -%d 0\n' % (i * K + cl + 1, j * K + cl + 1))
-        rc = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True).returncode
+        rc = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True).returncode
         os.remove(fn); out['kissat'] = {10: 'SAT', 20: 'UNSAT'}.get(rc, rc)
-    if out['phi'] < 1e-9: np.save('Borsuk/.scratch/ssd_%d_%d_%d.npy' % (n, N, seed), X)
+    if out['phi'] < 1e-9: np.save((_paths_os.environ.get('RIEMANN_PATH_05725082DB', 'input-05725082db-%d-%d-%d')) % (n, N, seed), X)
 print(json.dumps(out), flush=True)

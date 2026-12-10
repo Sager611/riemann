@@ -3,6 +3,8 @@
 5-colouring by kissat; (2) else H4-reduced lenses (x0 over H4-orbit representatives of the pool, y over Stab(x0)-orbit
 representatives of its s-neighbours; the pool is checked invariant under all 14,400 elements) with bnb_colour.py.
 Usage: ico_bnb.py R Rs p q OUT"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, os, subprocess, tempfile, numpy as np
 sys.path.insert(0, 'Borsuk/code')
 import d1
@@ -34,7 +36,7 @@ with open(fn, 'w') as f:
     for v in range(n): f.write(' '.join(str(v * K + c + 1) for c in range(K)) + ' 0\n')
     for a, b in zip(U.tolist(), V.tolist()):
         for c in range(K): f.write('-%d -%d 0\n' % (a * K + c + 1, b * K + c + 1))
-r = subprocess.run(['bash', '.scratch/memcap.sh', '200', '300', 'Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True); os.remove(fn)
+r = subprocess.run(['bash', (_paths_os.environ.get('RIEMANN_PATH_800FC4CD4A', 'input-800fc4cd4a.sh')), '200', '300', (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True, text=True); os.remove(fn)
 if r.returncode == 10:
     col = np.full(n, -1)
     for L in (int(x) for l in r.stdout.split('\n') if l.startswith('v') for x in l.split()[1:]):
@@ -43,7 +45,7 @@ if r.returncode == 10:
     with open(out, 'a') as f: f.write(json.dumps(rec) + '\n')
     print(json.dumps(rec)); sys.exit()
 rec['whole'] = {20: 'UNSAT'}.get(r.returncode, 'TIME'); print('stage: whole done', rec['whole'], r.stderr[-120:], file=sys.stderr, flush=True)
-GR = np.load('Borsuk/.scratch/h4_group.npy')
+GR = np.load((_paths_os.environ.get('RIEMANN_PATH_660F83CFA0', 'input-660f83cfa0.npy')))
 # vectorised exact matching (no Python tuples: object churn grew the driver past the memory cap)
 def keys(Y): return np.ascontiguousarray(np.round(Y * 1e6).astype(np.int64)).view(np.dtype((np.void, 32))).ravel()
 KX = keys(X); order = np.argsort(KX); KS = KX[order]
@@ -64,7 +66,7 @@ for x0 in range(n):
         cov |= set(st[:, y].tolist())
         dx = np.sqrt(((X - X[x0]) ** 2).sum(1)); dy = np.sqrt(((X - X[y]) ** 2).sum(1))
         L = np.flatnonzero((dx ** 2 <= s + 1e-7) & (dy ** 2 <= s + 1e-7)); Ll = L.tolist()
-        f2 = 'Borsuk/.scratch/icol_%s_%s_%d_%d_%d_%d.npy' % (R, Rs, p0, q0, x0, y); np.save(f2, X[L])
+        f2 = (_paths_os.environ.get('RIEMANN_PATH_FD770653F3', 'input-fd770653f3-%s-%s-%d-%d-%d-%d')) % (R, Rs, p0, q0, x0, y); np.save(f2, X[L])
         jobs.append({'fn': f2, 's': s, 'K': 5, 'F': '%d,%d' % (Ll.index(x0), Ll.index(y)), 'TL': 36000, 'tag': 'ico_%s_%s_%d_%d_%d_%d' % (R, Rs, p0, q0, x0, y)})
 from bnbpool import run_bnb
 res = [r['result'] for r in run_bnb(jobs)]

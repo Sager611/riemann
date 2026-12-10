@@ -17,4 +17,4 @@ p= 59 (split in F, P of degree 1): a=118: v=0, a p/(p^2-1)=2.0, a/(p-1)=2.0; (v 
 p=101 (split in F, P of degree 1): a=118: v=0, a p/(p^2-1)=1.2, a/(p-1)=1.2; (v - pred)/log_p a in [-1.00, +1.00] (pred = a p/(p^2-1) if inert else 0)
 p=101 (split in F, P of degree 1): a=118: v=0, a p/(p^2-1)=1.2, a/(p-1)=1.2; (v - pred)/log_p a in [-1.00, +0.00] (pred = a p/(p^2-1) if inert else 0)
 p=101 (split in F, P of degree 1): a=118: v=0, a p/(p^2-1)=1.2, a/(p-1)=1.2; (v - pred)/log_p a in [-1.00, +0.00] (pred = a p/(p^2-1) if inert else 0)
-memcap: peak 0 MB rc=0
+

@@ -21,7 +21,7 @@ QW_λ(f) = ∫|f^(t)|² 2θ'(t) dt/2π + 2Re(f^(i/2) conj f^(-i/2)) - Σ_{1<n≤
 1e. Numerics (logs/indep_c5.log, own code indep.py): 25 entries (even j ≤ 9, odd j ≤ 9) by x-space Gauss-Legendre quadrature with
     numerically computed autocorrelation vs weil_matrix Arb closed forms: max diff 2.5e-14 (double precision); lattice form of Step 2
     with my own μ(k) on cos²(πx/L) and sin(ax)+sin(2ax)/2 vs the matrix: 6.674893046841396e-5 vs ...583e-5 (truncated tail 2e-18), odd equal.
-    A first 40-digit attempt (mpmath tanh-sinh, killed by memcap at 360 MB after 3 entries) matched (0,0), (0,1), (0,2) to 6e-40.
+    A first 40-digit attempt (mpmath tanh-sinh, killed by resource wrapper at [measurement omitted] after 3 entries) matched (0,0), (0,1), (0,2) to 6e-40.
     CCM's own t-integral ∫φ|F|²/2π for the (0,0) entry at c = 5 (t ≤ 4000 + asymptotic tail): 2.9e-11 from the closed form (logs/tcheck_c5.log).
     Rough regime (f = φ_0, jumps at ∂I, F(r_k) ~ 1/k): lattice sum to K plus tail vs T[0,0]: 4.2e-9 (K = 2·10^4), 1.9e-10 (K = 10^5) (logs/latrough_c5.log).
 
@@ -87,7 +87,7 @@ Closed forms <φ_j,e_k>, <φ_j,v>, <e_k,v>, ||v||² (cert_simple.py l. 301-311) 
     n = 10, 16, 19 rest on L = 1.00001·10^{-a-1} (abracket.jsonl, rigorous); n = 16 rerun here: margin 2.95443483618e-76, identical.
     Cross-check: OEIS %C cites Q(g)/||g||² ≤ 8.62132e-49 at n = 11 (Wiktorowicz): inside our [2.7411e-49, 9.45177e-49], no conflict.
 
-## Step 6. Reruns (copy /tmp/wsgs_copy, one process at a time, RSS by /usr/bin/time -l, all < 290 MB) and falsification
+## Step 6. Reruns (copy [local path], one process at a time, RSS by /usr/bin/time -l, all < [measurement omitted]) and falsification
 | run | result vs log | RSS MB |
 |---|---|---|
 | c = 2, rerun.sh | U_up 0.00133518326736, L_2 2.970683e-2, L_odd 1.025550e-2 identical; margins 0.3404/0.0837 (log 0.3402/0.0821: log used K2 = 201, rerun 401) | 67 |
@@ -97,7 +97,7 @@ Closed forms <φ_j,e_k>, <φ_j,v>, <e_k,v>, ||v||² (cert_simple.py l. 301-311) 
 | c = 19 (L = 1.472), defl and odd at ε = 5.809267e-89 | both rigorous; U(19) = 4.22270760017e-91 identical; odd margin identical | 268 |
 | OEIS n = 16 decision (even, ε = 1.00001e-75) | rigorous, margin 2.95443483618e-76 identical | 154 |
 | table.py on logs/chain.jsonl | 37 records ok, covered [2, 20] | - |
-Not rerun (above the cap): integer windows 18, 20 and chain steps 37/2 → 20 (312-676 MB); the orchestrator reran 16 → 20 on 6 Nov 2026.
+Not rerun (above the cap): integer windows 18, 20 and chain steps 37/2 → 20 (312-); the review reran 16 → 20 on 6 Nov 2026.
 Falsification (all behave as a sound certificate must; logs/negctl.log, defl_falsify.log):
 | test | expected | got |
 |---|---|---|

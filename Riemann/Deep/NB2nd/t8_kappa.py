@@ -1,8 +1,9 @@
 # nb2nd t8: (a) kappa(N) = S_N - Sigma_N for every N in [100,640] and the end gain beyond the fixed head (K=60) vs L;
 # (b) A_th = sum_rho |a_rho|^2/|rho|^2, a_rho = zeta''/(2 zeta')(rho): candidate constant of the slow convergence Sigma_K ~ Sigma_inf - A/log K.
+import os as _paths_os
 import math, numpy as np, mpmath as mp
 from scipy.linalg import solve_triangular
-O = '/Users/adriansager/playground/riemann/.scratch/nb2nd/'
+O = (_paths_os.environ.get('RIEMANN_PATH_9CCB7ACB62', 'input-9ccb7acb62') + '/')
 Z = np.load(O + 'G640.npz'); G = Z['G']; b = Z['b']; mu = Z['mu'].astype(float); NMAX = len(b)
 EG = 0.57721566490153286061; C = 2 + EG - math.log(4 * math.pi); J = 3.5626634565363677
 Sig = np.load(O + 't5_sigma.npy'); A2 = np.load(O + 't2_allN.npz'); NsA = A2['N']; V1 = A2['V1']; RA = A2['R']

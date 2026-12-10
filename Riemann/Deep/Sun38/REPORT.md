@@ -2,7 +2,7 @@ COUNTEREXAMPLE: Sun's conjecture fails exactly for (q, a0) ∈ {(11, 2)} among q
 
 # Sun38: circular permutations with primitive values, plus three more Sun conjectures
 
-Orca agent sun38, 2026-11-05. arXiv 1309.1679 v9 (2 Mar 2020) is the journal paper (Nanjing Univ. J. Math. Biquarterly 36 (2019) 134–155). Its TeX labels Conj3.3, Conj3.4, Conj3.5 and Conj3.10 are printed as Conjectures 3.2, 3.3, 3.4 and 3.8.
+Study, 2026-11-05. arXiv 1309.1679 v9 (2 Mar 2020) is the journal paper (Nanjing Univ. J. Math. Biquarterly 36 (2019) 134–155). Its TeX labels Conj3.3, Conj3.4, Conj3.5 and Conj3.10 are printed as Conjectures 3.2, 3.3, 3.4 and 3.8.
 
 ## 1. Conj3.10 (printed 3.8): evidence
 - **Statement** (v6 of 24 Sep 2013 to v9, and the journal copy on Sun's homepage, 196a.pdf of 8 May 2020): for q > 7 and any a0 ∈ F_q, some circular permutation (a_1, …, a_{q−1}) of F_q^* has every a0 + a_i a_{i+1} primitive. In graph terms, G_{q,a0} on F_q^* (x ~ y iff x ≠ y and a0 + xy is primitive) is Hamiltonian. v5 (19 Sep 2013) had only a0 = ±1, and that case never fails here.
@@ -24,7 +24,7 @@ Orca agent sun38, 2026-11-05. arXiv 1309.1679 v9 (2 Mar 2020) is the journal pap
   - `python3 verify.py` (stdlib only, 90 s) rebuilds every field from the stored modulus and generator. The generator must have order q − 1, which also proves the modulus irreducible.
   - It then checks every stored certificate and writes out and edge-checks the full permutation for all 82,631 pairs with q ≤ 1000. It also re-proves (11, 2) by exhaustive search, checks the extension summaries, and recomputes one random extension prime.
   - `--recompute-pp` re-derives all 78 extension prime powers (191 s; done, OK). `--recompute LO HI` re-derives any range.
-  - Run times: ext.c 730 s single-threaded in 1.8 MB; gen.py for q ≤ 2000 takes 6 s.
+  - Run times: ext.c 730 s single-threaded in ; gen.py for q ≤ 2000 takes 6 s.
 
 ## 2. Novelty of (11, 2): KNOWN
 - **Zenodo 10.5281/zenodo.23307915**, "Sun's circular primitive-permutation conjecture: one exception and a complete classification" (Anonymous, 2026-10-12, v1.1.0-candidate, unrefereed; code at github.com/ipitchford/sun-circular-primitive-permutation). Its Prop. 3 is our 4-cycle proof. Its Thm 2 says G_{q,a0} is Hamiltonian iff (q, a0) ≠ (11, 2), for all q > 7: a sieve leaves 510 fields up to 92,821, which are closed by heuristic search, and the cycles are not kept. Our run covers every field up to 100,000 with a different construction and stored or recheckable certificates, so it confirms their finite part on its own.

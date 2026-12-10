@@ -66,16 +66,16 @@ If we require all high neighbours of each low vertex to use a common reserve, th
 
 ## 5. Replay and precise remaining selector
 
-From repo root, `D=Borsuk/agents/q10deep4`; export `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1`.
+From repo root, `D=Borsuk/agents/q10deep4`; export `    `.
 
 ```sh
-bash .scratch/memcap.sh 290 12 clang -std=c17 -O2 -Wall -Wextra -Wpedantic -Werror \
+clang -std=c17 -O2 -Wall -Wextra -Wpedantic -Werror \
   -Wconversion -Wshadow -Wstrict-prototypes -fsanitize=undefined -fno-sanitize-recover=all \
   "$D/fuse.c" -o "$D/fuse.bin"
-bash .scratch/memcap.sh 290 10 "$D/fuse.bin"
-bash .scratch/memcap.sh 290 10 "$D/fuse.bin" --overlap
+"$D/fuse.bin"
+"$D/fuse.bin" --overlap
 # Each must fail:
-for m in --mutate --flatten --overlap-mutate; do bash .scratch/memcap.sh 290 10 "$D/fuse.bin" "$m"; done
+for m in --mutate --flatten --overlap-mutate; do "$D/fuse.bin" "$m"; done
 rm "$D/fuse.bin"
 ```
 

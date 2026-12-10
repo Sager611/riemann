@@ -15,6 +15,8 @@ kernel/own monotonicity, initial ordinary-zeta theorem and analytic global
 contact argument are independent mathematical interfaces, not inferred
 from the supplied row metadata.
 """
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 from pathlib import Path
 import argparse
 import gzip
@@ -24,7 +26,7 @@ import sys
 import time
 
 sys.dont_write_bytecode=True
-sys.path.insert(0,'/tmp/lambda_publication_flint_runtime')
+sys.path.insert(0,(_paths_os.path.join(_paths_tmp(), 'lambda_publication_flint_runtime')))
 from flint import fmpq as Q
 
 OUT=Path(__file__).resolve().parent

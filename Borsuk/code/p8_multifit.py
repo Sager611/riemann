@@ -1,6 +1,7 @@
 # Fit a multi-cell power diagram (k affine functions per colour class, cell = argmax, class = union of its cells) to a
 # sampled 5-colouring; evaluate class diameters on a dense sample.  LP: each point's sub-cluster function beats every
 # function of the other classes by a margin (same-class functions compete freely).
+import os as _paths_os
 import numpy as np, sys, json
 from scipy.optimize import linprog
 from scipy.sparse import coo_matrix
@@ -42,4 +43,4 @@ for j in range(5):
     for i0 in range(0, len(Y), 400): m = max(m, float(d2(Y[i0:i0 + 400], Y).max()))
     diam.append(round(np.sqrt(m), 4))
 print(json.dumps({'kper': kper, 'K': K, 'misfit': int((sl > 1e-7).sum()), 'n': n, 'class_diam_dense': diam}), flush=True)
-np.save('Borsuk/.scratch/multifit_%d.npy' % kper, np.c_[G, c, lab_of])
+np.save((_paths_os.environ.get('RIEMANN_PATH_52F2AC96A1', 'input-52f2ac96a1-%d')) % kper, np.c_[G, c, lab_of])

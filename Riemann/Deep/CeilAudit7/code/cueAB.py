@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""ceilaudit7 A2: explore58's cone test (hard-core CUE columns, gaps >= delta) with OFF-DIAGONAL shifted means added:
-D(a,b) = <sum_g Z(g+a)Z(g+b)>/<Z^2> = sinc(a-b) - sinc(a)sinc(b) (CUE limit, dab.py). Rows: m_0..m_J, d, D(al,al) (explore58's), D(a,b) pairs.
+"""ceilaudit7 A2: analysis's cone test (hard-core CUE columns, gaps >= delta) with OFF-DIAGONAL shifted means added:
+D(a,b) = <sum_g Z(g+a)Z(g+b)>/<Z^2> = sinc(a-b) - sinc(a)sinc(b) (CUE limit, dab.py). Rows: m_0..m_J, d, D(al,al) (analysis's), D(a,b) pairs.
 usage: cueAB.py N S delta J alphas pairs(a:b;a:b) [scales]
 """
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import sys, math, json
 import numpy as np
 from scipy.optimize import linprog
-sys.path.insert(0, '/Users/adriansager/playground/riemann/Riemann/Deep/ExploreLK')
+sys.path.insert(0, (str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/ExploreLK'))
 from lk_cue import cue_angles, hardcore
 PI = math.pi
 def fvals(xs, P, pts):
@@ -65,4 +67,4 @@ if __name__ == '__main__':
     print(f'N={N} S={S} delta={delta} J={J} alphas={alphas} pairs={pairs} scales={scales} min gap={mg:.4f}')
     print(f'  target={np.round(t,4).tolist()}')
     print(f'  mean|rel resid|={val:.3e} cols used={int(np.sum(x>1e-10))}; resid per row={np.round(r,5).tolist()}', flush=True)
-    np.save(f'/Users/adriansager/playground/riemann/.scratch/ceilaudit7/V_N{N}_S{S}_d{delta}.npy', V)
+    np.save(f'{_paths_os.environ.get("RIEMANN_PATH_F752FD5C6B", "input-f752fd5c6b")}{N}_S{S}_d{delta}.npy', V)

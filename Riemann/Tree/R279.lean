@@ -2,7 +2,7 @@
 # Round 279 — node N7 (zero-free regions, zero density): two newer records found; Liu's constant reproduced
 
 * Node: N7 zero-free regions and zero-density constants.
-* State of the art (scouts, orchestrator read the abstracts): the classical-shape record is R_0 = 4.896 for t >= 3
+* State of the art (review, review read the abstracts): the classical-shape record is R_0 = 4.896 for t >= 3
   (Bellotti-Trudgian-Yang, arXiv 2603.21490: zeta(sigma + it) != 0 for sigma >= 1 - 1/(4.896 log t)); our [check] value
   5.558691 (Mossinghoff-Trudgian-Yang) was outdated; TREE.md N7 updated. Chang-Wang (arXiv 2611.00924, Nov 2026) claim
   the zero-free half-plane boundary B = B* - 1/160000 = 0.87446205769353 (Liu's B* = 0.874886647040), stating that the
@@ -13,7 +13,7 @@
   but a_1/a_0 is not the objective that sets R_0; no improved zero-free constant follows.
 * Exploration idea (decoupling / large values): use the short-strip density bound of 2610.15989
   (N(sigma; T, T + T^a) << T^{15a(1-sigma)/(3+5 sigma)+eps}) in the dyadic bookkeeping of explicit density-to-zero-free
-  arguments (N7). Homogeneous-dynamics and Boolean-analysis scouts and the N(T) computation timed out.
+  arguments (N7). Homogeneous-dynamics and Boolean-analysis review and the N(T) computation timed out.
 -/
 
 namespace Fayed.R279

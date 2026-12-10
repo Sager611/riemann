@@ -10,4 +10,4 @@ Formalism.MainNotions.GappedMultiplicityBounds.explicit_bound_family [T] dist=10
 Formalism.MainNotions.LinkGLOBAL7 [D] dist=-1 Formalism/SharpRestriction/GlobalSchurBounds/LossesSmallShares.lean:464-467
 Formalism.MainNotions.Pk.admissible_tops_mertens [T] dist=9 Formalism/SharpRestriction/SmoothDesignExistence/AdmissibleTopsMertens.lean:73-143
 Formalism.MainNotions.linkGLOBAL7_min [T] dist=-1 Formalism/SharpRestriction/GlobalSchurBounds/LinkMin.lean:723-738
-memcap: peak 0 MB rc=0
+

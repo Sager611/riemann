@@ -1,6 +1,6 @@
 THEOREM: Under RH alone, lim_{λ→0} D(λ)² log(1/λ) = Σ_ρ m_ρ²/|ρ|² for BBLS's continuous Nyman–Beurling distance (dilations θ ∈ [λ,1]): Lemmas R″, R′ proved, reduction (3v) written out without RH, no hypothesis on ζ′(ρ); reviewers CORRECT after fixes, SIGNIFICANT (node N5)
 
-# DbarNB — dbarnb (Orca, 20 Nov 2026, 10:02–10:55 UTC)
+# DbarNB — dbarnb
 
 ## Statement
 - D(λ) = dist_{L²(0,∞)}(1_(0,1), span{ {θ/x} : λ ≤ θ ≤ 1 }), L = log(1/λ). Theorem: RH ⇒ L·D(λ)² → Σ_ρ m_ρ²/|ρ|²
@@ -21,15 +21,15 @@ THEOREM: Under RH alone, lim_{λ→0} D(λ)² log(1/λ) = Σ_ρ m_ρ²/|ρ|² fo
 4. Almost orthogonality (Lemma D): Σ_g‖p_g′‖²_χ ≤ (1 + e^{−cL^{1/8}})‖p′‖²_χ, from Lemma Λ: a group's χ-windowed spectrum leaks
    only e^{o(log²L) − c(dℓ)^{1/2}} at distance d (Newton–Hermite expansion + Gevrey-2 decay), and gaps are ≥ s₀ (s₀ℓ ≍ L^{1/4}).
 5. R″ by Cauchy–Schwarz over groups: L·U ≤ (1+o(1))Σ_g e^{O(M_g)}/γ_g² < ∞. R′: fixed low part vs high groups, cross terms
-   in the OU norm O(L^{−3/4+o(1)}) (Lemma E); with Claim F (explore59) the Corollary lim L·U_{Z(L⁶)}(L−√L) = Σ m²/|ρ|².
+   in the OU norm O(L^{−3/4+o(1)}) (Lemma E); with Claim F (analysis) the Corollary lim L·U_{Z(L⁶)}(L−√L) = Σ m²/|ρ|².
 6. Lemma C = Titchmarsh Thm 9.7 only (Cartan curves dropped): rectangles between good heights tile the zeros above T₂ with no
    omission or double count; on the line ζR_n = (2πi)⁻¹∮H(w)B(s−w)ζ[s,w]/ζ(w)dw (divided difference, the referee's repair),
    so ‖ζR_high‖² ≤ e^{−cL²}; R_high is a limit of rectangle partial sums, the same for four tilings (two widths × two height
    families; finite contour sums, no bound on 1/ζ′(ρ)), which give the growth of G; (3v) follows, without RH (complex nodes below T₂).
 7. Theorem = 6(v) + Corollary + Burnol's liminf.
 
-## Evidence (numerics are falsification only; logs/ in this folder; double precision, peaks via memcap)
-- Dual form (dbarnb_falsify.py dual; logs/dual.log): the OU-RKHS Gram ⟨e^{iγ_k u}, e^{iγ_j u}⟩_N equals explore59's kernel matrix
+## Evidence (numerics are falsification only; logs/ in this folder; double precision, peaks via resource wrapper)
+- Dual form (dbarnb_falsify.py dual; logs/dual.log): the OU-RKHS Gram ⟨e^{iγ_k u}, e^{iγ_j u}⟩_N equals analysis's kernel matrix
   K(γ_j, γ_k) to 1e-16 (80 zeros + two triple clusters), so L·U agrees to 10 digits: 0.0403698458 (L = 5), 0.0382192552 (20), 0.0377548398 (80).
 - RH-allowed worst-case clusters (orth/clusters modes; first 300 zeros ±γ, every 8th zero above n = 20 replaced by an m-cluster of
   spacing h/L, i.e. unresolved at every L): ratio U_all/Σ_g U_g (cost vs decoupled sum) for L = 10, 20, 40, 80, 160:
@@ -38,19 +38,19 @@ THEOREM: Under RH alone, lim_{λ→0} D(λ)² log(1/λ) = Σ_ρ m_ρ²/|ρ|² fo
   m=6, h=0.1: 1.057, 1.008, 0.988, 1.0002, 0.998 (roundoff-limited: single-cluster Gram condition ~1e14; not used).
 - Block almost-orthogonality in the OU norm, sup_p Σ_g N(p_g)/N(p) (generalized eigenvalue): m=4,h=0.3: 524, 4.63, 1.43, 1.16, 1.08;
   m=6,h=1.0: (not PD at L=10), 1145, 1.92, 1.32, 1.13 → 1, as Lemma D predicts for the χ-windowed norm; the cost ratio is ≈ 1 even
-  where this block constant is large (L = 10, 20): the proof bounds the cost, not a Riesz constant (orchestrator's R508 point (3)).
-- Orchestrator's R508 checks (40 digits): single coalescent jet is the worst m-cluster, C/m² ≤ 1 (m ≤ 6); pairs decouple.
-- Memory: peaks ≤ 120 MB RSS (/usr/bin/time -l), memcap ≤ 100 MB.
+  where this block constant is large (L = 10, 20): the proof bounds the cost, not a Riesz constant (review's R508 point (3)).
+- review's R508 checks (40 digits): single coalescent jet is the worst m-cluster, C/m² ≤ 1 (m ≤ 6); pairs decouple.
+- Memory: peaks ≤ [measurement omitted] RSS (/usr/bin/time -l), resource wrapper ≤ [measurement omitted].
 
 ## Checks
 - Turán–Nazarov statement (absolute c, exponent = #terms − 1, factor e^{|I|max|Re λ|} = 1 for real frequencies) as quoted in
-  Friedland–Yomdin arXiv:1107.0039 Thm 1.1 (scout). Erdélyi arXiv:1602.02315 abstract: |f(0)| ≤ (1+ε_n)3n‖f e^{−9nt/2}‖_{L²[0,1]}
+  Friedland–Yomdin arXiv:1107.0039 Thm 1.1. Erdélyi arXiv:1602.02315 abstract: |f(0)| ≤ (1+ε_n)3n‖f e^{−9nt/2}‖_{L²[0,1]}
   for n real frequencies — a polynomial local constant (not needed; consistent with R508).
 - RH inputs: S(t) ≪ log t/log log t (Titchmarsh 14.13) and real ordinates. Unconditional inputs: Titchmarsh 9.7, convexity bounds,
-  functional equation, Gevrey-2 Fourier decay, Paley–Wiener–Schwartz, Burnol's liminf, explore59 (3i), (3ii), §7, Claim F.
+  functional equation, Gevrey-2 Fourier decay, Paley–Wiener–Schwartz, Burnol's liminf, analysis (3i), (3ii), §7, Claim F.
 
 
-## Review (three reviewers, one per decisive block, formulas inline; gpt-6-astra, xhigh)
+## Review (three reviewers, one per decisive block, formulas inline; analysis, analysis)
 - Block 1, interpolant and cost bound (§1 dual form, §3 grouping, Lemmas A, B, Theorem R″ given Lemma D): CORRECT, ROUTINE.
   Wording points adopted: jet-target vector in the duality; minimum attained (finite-measure representer ν_p); explicit counting
   in §3(iii) (reflect, start at the smallest |γ|, t₀ off the ordinates); charge each group to its largest-|γ| ordinate.
@@ -65,14 +65,14 @@ THEOREM: Under RH alone, lim_{λ→0} D(λ)² log(1/λ) = Σ_ρ m_ρ²/|ρ|² fo
   RH-only sharp continuous asymptotic; contour repairs routine.
 - Second pass on the fixes (O1–O6 incl. block 1 wording): all CLOSED, no new error; verdict CORRECT for revised §3, Lemma D, §6.
 
-## Novelty (adversarial; scouts' reports in novelty/*_scout.md)
+## Novelty (adversarial; review' reports in novelty/*_scout.md)
 - arXiv listings this and last month (lst.py 'Nyman|Beurling|B.ez-Duarte|Burnol|Balazard', math.NT, math.CA) and Zenodo
   "Nyman-Beurling": no RH-alone upper bound for D(λ) or d_N of order 1/log. GXL (2 calls): 0 supports; hits are Burnol's lower
   bound (math/0103058), BCF 1211.5191 (RH + moment condition on 1/ζ′(ρ), discrete d_N), Dimitrov–Oliveira 1608.07887
   ((log log n)^{5/2+ε}/√log n, quoting Balazard–de Roton), and a structural preprint (preprints.org 202506.0772, abstract only).
 - Balazard–de Roton arXiv:0812.1689 introduction (TeX): under RH only d_N² ≪ (log log N)^{−2/3} (Báez-Duarte) and their
   (log log N)^{5/2+δ}(log N)^{−1/2}; Burnol's d_N² ≥ (C+o(1))/log N; nothing on the continuous D(λ).
-- Repo: TREE/NOGO list the limit and the 1/log order as explore59/R506 IDEA with open Lemmas R′, R″.
+- Repo: TREE/NOGO list the limit and the 1/log order as analysis/R506 IDEA with open Lemmas R′, R″.
 - Burnol (TeX of math/0103058, 0112254, 0105120, 0203120, 0208121, 0407443): only the liminf lower bound; 0112254 calls the
   matching lim "conjecture" ("The authors of [Bal3] conjecture that equality holds (also with lim in place of liminf) when one
   counts the zeros with their multiplicities"); no upper bound, no O(1/log(1/λ)) anywhere.
@@ -82,18 +82,18 @@ THEOREM: Under RH alone, lim_{λ→0} D(λ)² log(1/λ) = Σ_ρ m_ρ²/|ρ|² fo
 
 ## Caveat
 - Ineffective: L₀ is astronomically large (Turán constants e^{O(M)} against L^{3/4}); no rate for L·D² − Σ m²/|ρ|².
-- Black boxes: Nazarov's lemma (absolute constant), Titchmarsh 9.7 and 14.13, Burnol's liminf; explore59's accepted parts
+- Black boxes: Nazarov's lemma (absolute constant), Titchmarsh 9.7 and 14.13, Burnol's liminf; analysis's accepted parts
   (3i) window, (3ii) trivial zeros, §7 closure, Claim F (referee: correct). Identification of Burnol's D(λ) with the
-  unconstrained distance used here is explore59's (REPAIR (3i), accepted); for Nyman's constrained variant the upper bound holds
+  unconstrained distance used here is analysis's (REPAIR (3i), accepted); for Nyman's constrained variant the upper bound holds
   too (subtract G(1)·1, REPAIR (3i)), the lower bound then follows since constrained ≥ unconstrained.
 - R′ is proved for fixed H (enough for the limit), not uniformly in H ≤ L⁶ as the brief's form asks.
-- RH-blind mechanism (explore59 §4): the same proof gives the analogous limit for any function whose zeros are real in z with
-  S-type cluster bounds; it does not touch d_N (explore38's integer-dilation penalty) or RH itself.
+- RH-blind mechanism (analysis §4): the same proof gives the analogous limit for any function whose zeros are real in z with
+  S-type cluster bounds; it does not touch d_N (analysis's integer-dilation penalty) or RH itself.
 
 RH relevance: N5 (continuous Nyman–Beurling rate: exact constant under RH alone, replacing (log L)^{5/2+ε}/√L; no move toward RH).
 
 ## Files (Riemann/Deep/DbarNB/)
 DERIVATION.md (§1 dual form, §2 inputs, §3 grouping, §4 Lemmas A, B, Λ, §5 Lemma D, R″, Lemma E, R′, Corollary, §6 Lemma C
 and (3v), §7 theorem); dbarnb_falsify.py (modes dual, clusters, orth); logs/ (dual, orth_m4_h0.3, orth_m6_h1.0, clusters_m5_h0.3,
-clusters_m6_h0.1 and .err with memcap peaks); dbar_*.py (explore59's scripts, copied, unchanged); REPORT.md.
+clusters_m6_h0.1 and .err with resource wrapper peaks); dbar_*.py (analysis's scripts, copied, unchanged); REPORT.md.
 

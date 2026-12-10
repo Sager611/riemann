@@ -50,4 +50,4 @@ depth 48 frontier 22 reached 801592 files 148483 edges 9528575 secs 1489
 depth 49 frontier 18 reached 801610 files 148483 edges 9528575 secs 1489
 depth 50 frontier 0 reached 801610 files 148484 edges 9528575 secs 1490
 DONE reached 801610 of 1066193 files processed 148484 of 175187 secs 1490
-memcap: peak 171 MB rc=0
+

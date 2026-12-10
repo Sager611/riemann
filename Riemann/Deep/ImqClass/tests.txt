@@ -1,4 +1,4 @@
-# Sieve tests (isieve.c), 2026-11-06. Commands as run from .scratch/imqclass.
+# Sieve tests (isieve.c), 2026-11-06. Commands as run from [local file]
 
 ## (a) positive cases, N = 2000 on [2^28, 2^28 + 2^24): ./isieve 2000 268435456 285212671 runs/reg2000
 DONE N=2000 [268435456,285212671]: lanes 6291456 = certF 271095 + cert1 5115203 + t3 905158 (t3pass 765051, nonfund 14037, t4 126070); tested 0 bad 0; 136.9 s

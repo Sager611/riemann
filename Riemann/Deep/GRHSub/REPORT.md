@@ -9,7 +9,7 @@ Chebotarev tool (H), citable: Frei–Sofos–Widmer, arXiv 2610.18491, Thm gener
 Re s > 1 − δ, δ ∈ (0, 1/2], then |π_C(x, L/K) − (#C/#G) Li(x)| ≤ c₁ (#C/#G) x^{1−δ} log(Δ_L^{1/δ} x^{n_L}) for every Galois L/K,
 class C, x > 2 (c₁ absolute; LO77's GRH proof with |x^ρ| ≤ x^{1−δ}, |ρ| ≥ δ); Cor. quantitative_splitting_qrh: a prime of every class
 with N𝔭 ≤ c(δ)(log Δ_L)^{1/δ}(log log Δ_L)^{2/δ}. With δ = 1/32 both follow from Q1 for ζ_L alone. Working notes: NOTES.md.
-Reviewers: one 'reviewer' subagent per item, statement, GRH lemma and replaced steps pasted inline; verdicts quoted below.
+Reviewers: one 'reviewer' review per item, statement, GRH lemma and replaced steps pasted inline; verdicts quoted below.
 
 ## Ready COROLLARIES.md lines
 
@@ -34,7 +34,7 @@ Reviewers: one 'reviewer' subagent per item, statement, GRH lemma and replaced s
 - 2610.23660: l.379–398 (one use: θ(x,χ) bound), l.400–510 (Thm grh); l.294 is the classical zero-free region (unconditional Thm thm).
 - 2611.10489: l.1111 (hypotheses), l.2616 (LO77), l.2634 (Serre §7.2), l.2643–2655 (Sato–Tate, I ≠ [0, π] only); l.249, 302 are comments.
 
-## Reviewer verdicts (one 'reviewer' subagent per item, inputs inline)
+## Reviewer verdicts (one 'reviewer' review per item, inputs inline)
 
 1: CORRECT, ROUTINE; no missed GRH use. 2: 'GAP as written' (64 log log log d is not O(1): fixed to 128 log M + 96 log log M + O_E(1);
 the constant 0.484 needs chebotarev-numeric's own proof, (H)'s corollary suffices), conclusion CORRECT, ROUTINE. 3: obstruction (A) correct

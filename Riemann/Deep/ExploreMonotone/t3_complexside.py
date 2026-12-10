@@ -5,7 +5,7 @@
 import json, os, time
 import numpy as np, mpmath as mp
 t00 = time.time()
-HERE = os.path.dirname(os.path.abspath(__file__)); SCR = os.path.join(HERE, "..", "..", "..", ".scratch", "explore7")
+HERE = os.path.dirname(os.path.abspath(__file__)); SCR = os.path.join(HERE, "..", "..", "..", ".scratch", 'analysis')
 gam = json.load(open(os.path.join(HERE, "zeros50.json"))); xs = 2 * np.array(gam)   # zeros50.json is written by t1_stam.py
 # ---------- (A) Littlewood check on the planted truncated-Xi polynomial ----------
 mp.mp.dps = 20

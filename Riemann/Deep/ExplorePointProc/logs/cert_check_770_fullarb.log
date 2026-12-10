@@ -8,9 +8,9 @@ EPS added to B_0: 1/1000
 (4) delta=1/250 N=385: R1 = corners -0.3496209155 + rem 2.728e-05 = -0.3495936313 ; R2 (incl. rem 9.095e-06) = -0.3497135694 ; R3 = -0.5688739698 ; c_cert = max(R1,R2,R3) + 1e-12 = -0.3495936313
 (5) margin J - fhat(0) - 2 c_cert = [0.005142294469 +/- 3.85e-13]  -> PASS
 time 5.0s
-memcap: peak 0 MB rc=0
+
         8.47 real         5.11 user         5.22 sys
-            40386560  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -26,4 +26,4 @@ memcap: peak 0 MB rc=0
                20994  involuntary context switches
             73287931  instructions retired
             57929303  cycles elapsed
-             2228560  peak memory footprint
+

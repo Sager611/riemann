@@ -131,12 +131,12 @@ So the diametral directions of a counterexample meet every closed double cap {u 
 within 70.5° of a diametral direction): weak, recorded for completeness.
 
 ## Status
-Reviewer 1 (2026-12-01, fresh reviewer subagent, full text inline): B1, B2, B5 NO GAPS; B3, B4 gaps in the scope of the
+Reviewer 1 (2026-12-01, fresh reviewer review, full text inline): B1, B2, B5 NO GAPS; B3, B4 gaps in the scope of the
 stated consequences (B3: realisation dimension only ≤ χ − 1; B4: only certificates bounded by χ_f), not in the proofs.
 Fixed above. Reviewer 2 (re-review of B3, B4): proofs valid; scope fixes requested (B3: high-dimensional counterexamples
 realise below χ − 1, and the KG/SG conclusion needs the [lit] index bound; B4: state d = 4). Fixed above.
-Reviewer 3 (B3, B4, B6, fresh subagent, full text inline): B3 NO GAPS, B4 NO GAPS, B6 NO GAPS; OVERALL COMPLETE
+Reviewer 3 (B3, B4, B6, fresh review, full text inline): B3 NO GAPS, B4 NO GAPS, B6 NO GAPS; OVERALL COMPLETE
 (polish: Schultz 2011 citation, decimals as approximations — applied).
-**Verdict: B1–B6 proved** (B1, B2, B5 by reviewer 1; B3, B4, B6 by reviewer 3). Reviewer 4 (B7, B6′, fresh subagent, full text inline): B7 NO GAPS (Woodall 1971: straight-line thrackles have at most
+**Verdict: B1–B6 proved** (B1, B2, B5 by reviewer 1; B3, B4, B6 by reviewer 3). Reviewer 4 (B7, B6′, fresh review, full text inline): B7 NO GAPS (Woodall 1971: straight-line thrackles have at most
 one cycle, odd); B6′: the exact implication is valid, the "Reading" overstated — restricted above to heuristic evidence.
 **Verdict: B7 and the exact part of B6′ proved; φ*₄ values and verdicts numerical/heuristic.**

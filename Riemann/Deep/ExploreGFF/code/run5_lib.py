@@ -1,4 +1,4 @@
-# run5.py (explore17): deflation test. V_K = span{Phi^{(j)} 1_W} (even j for the even block, odd j for the odd block),
+# run5.py (analysis): deflation test. V_K = span{Phi^{(j)} 1_W} (even j for the even block, odd j for the odd block),
 # j exact via the recursion (2 z d/dz) on z^a e^{-b z}, z = e^{2u}. Report lambda_min of Q restricted to the L2-complement of V_K
 # inside E_N (Q from WeilMat Arb closed forms, rounded to float64 after assembly).
 import os, sys, time, math, numpy as np, mpmath as mp

@@ -1,6 +1,6 @@
-# COVERAGE_B — five contacts just below 3/8: r_B ≤ r ≤ 3/8 (agent dr5)
+# COVERAGE_B — five contacts just below 3/8: r_B ≤ r ≤ 3/8 (agent a research track)
 
-Status: **proved given certified inputs; the band-B certificates are being exported (STATUS.md)**.  r_B := 50351/135868 + 1/256 =
+Status: **proved given certified inputs; the band-B certificates are being exported ([local file])**.  r_B := 50351/135868 + 1/256 =
 3256431/8695552 ≈ 0.3744939.  Same setting and notation as COVERAGE.md (five affinely independent contacts with positive weights λ).
 
 ## Statement

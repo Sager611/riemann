@@ -1,4 +1,4 @@
-# ExploreDPP: derivations (explore34, 12 Nov 2026)
+# ExploreDPP: derivations (analysis, 12 Nov 2026)
 
 Notation: f^(u) = ∫ f(α) e^{−2πiαu} dα; Δ(α) = (1 − |α|)_+; sinc x = sin(πx)/(πx); J_θ(f) = f(0) + 2∫_0^θ f(α) α dα.
 Lamzouri 2611.14486 Thm Main2 (l. 392-400; SmallGap/DERIVATION.md §1): if 1/2 < θ < 4/7, f ∈ C_c²(R) even, f ≥ 0, f^(0) = 1,
@@ -58,7 +58,7 @@ ball and only its lower endpoint is used):
   acb at z = e^{2πiαh} (360 bits absorb the rectangular-ball growth (|Re z| + |Im z|)^K).
 - PASS iff the minimum lower endpoint over all cells is > 0.
 - θ = 4/7 (covers every θ < 4/7, hence Thm Main2's whole range), λ = 0.775, h = 31/280, k0 = 7, K = 235 (η on (0, 26]):
-  min lower bound of G on [0, 1/(2h)] = 0.000204 > 0 (90,324 cells, δ = 1/20000, M2 = 217,389; 34 s, 78 MB).
+  min lower bound of G on [0, 1/(2h)] = 0.000204 > 0 (90,324 cells, δ = 1/20000, M2 = 217,389; 34 s, ).
 - θ = 4/7, λ = 0.77, h = 77/1000, k0 = 10, K = 234: min ≥ 0.00193 (64,937 cells, M2 = 74,094).
 - θ = 4/7 and θ = 399993/700000, λ = 0.76, h = 19/375, k0 = 15, K = 197: min ≥ 0.0031679 (49,344 cells, M2 = 17,370.8).
 - θ = 1, λ = 0.595, h = 119/600, k0 = 3, K = 202 (η on (0, 40]): min ≥ 0.000239 (100,841 cells, δ = 1/40000, M2 = 480,797).

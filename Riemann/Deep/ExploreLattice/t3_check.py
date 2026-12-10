@@ -1,4 +1,4 @@
-# t3_check.py (explore48): validate count.py: N(T) integer, N(T) - N0(T) = 0 below and 2 just above known off-line zeros.
+# t3_check.py (analysis): validate count.py: N(T) integer, N(T) - N0(T) = 0 below and 2 just above known off-line zeros.
 import math, sys, time
 sys.path.insert(0, '.')
 from count import NE, N0_scan, Etilde_real_excess

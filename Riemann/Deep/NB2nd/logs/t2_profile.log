@@ -22,7 +22,7 @@
 (d) N in [200,400]: L^2 d^2 - CL mean -0.00149 sd 0.00181 | ramp R=L^2 I - CL - J mean -0.01465 sd 0.01319
 (d) N in [400,640]: L^2 d^2 - CL mean -0.00150 sd 0.00234 | ramp R=L^2 I - CL - J mean -0.01150 sd 0.01295
         1.37 real         0.36 user         0.17 sys
-            56492032  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -38,4 +38,4 @@
                 3587  involuntary context switches
            555510375  instructions retired
            348120216  cycles elapsed
-            19890704  peak memory footprint
+

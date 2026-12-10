@@ -4,4 +4,4 @@
 (d) Q+C3/L+C4/L^2 K=50 shape B: c = -0.04387 +- 0.04355, C3 = -0.0517 +- 0.5492, C4 = +0.3854 +- 1.6864; REML 6160.8
 (d) Q+C3/L+C4/L^2 K=50 shape fitted: c = -0.04226 +- 0.02385, C3 = -0.0710 +- 0.3020, C4 = +0.4411 +- 0.9332; REML 6164.8; alpha 1.05 beta 0.79
 (d) Q: ML 2 Delta logL (1/L + 1/L^2 vs 1/L) = 0.05
-memcap: peak 78 MB rc=0
+

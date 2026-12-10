@@ -1,4 +1,4 @@
-# Sieve tests (isieve2.c), 2026-11-06. Commands as run from .scratch/imqclass2 (build: cc -O3 -mcpu=apple-m4).
+# Sieve tests (isieve2.c), 2026-11-06. Commands as run from [local file] (build: cc -O3 -mcpu=apple-m4).
 
 ## T1 soundness at production size, N = 10^4 near the bottom of the range (-T 3000: every 3000th certified lane by hash)
 ./isieve2 10000 60000000000 60199999999 runs/T1 -T 3000

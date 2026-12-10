@@ -1,5 +1,5 @@
 
-# explore40: explore34's lattice dual LP for Lamzouri's Thm Main2 + realizability (hypermetric) rows.
+# analysis: analysis's lattice dual LP for Lamzouri's Thm Main2 + realizability (hypermetric) rows.
 # Dual: mu = delta_0 + sum_{k!=0} h(1+eta_|k|) delta_{kh}, eta_k=-1 (k<k0), P(al) >= |al| 1_theta + t on [0,1/(2h)].
 # Added (valid for any simple point set with hard core lam): triangle  mu_p+mu_q-mu_{p+q}<=1, mu_p+mu_q-mu_{|q-p|}<=1,
 # packing sum_{k=p}^{p+k0-1} mu_k <= 1.   t*>0: augmented method cannot prove D(lam)>0 (on this lattice).

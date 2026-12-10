@@ -14,7 +14,7 @@ cert3: mu=e3 L=1.500000000 N=3000 Omega=1216.0000 c=1824.00 gamma=5.1500000 s=4.
   parity 1: proved margins  lambda_min(H) >= 1.199e-94;  ||W||_2 <= 3.468;  lambda_min(W^-1 + Z) >= 9.965e-96 > 0
 RESULT mu=e3: CERTIFIED  Q(f) >= 1.00000e-100 ||f||^2 for every f supported in [-L, L], L = 1.500000000
      1258.05 real       954.23 user        99.29 sys
-          2308898816  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -30,4 +30,4 @@ RESULT mu=e3: CERTIFIED  Q(f) >= 1.00000e-100 ||f||^2 for every f supported in [
              6563512  involuntary context switches
        9264882446865  instructions retired
        2373953874425  cycles elapsed
-          4504867280  peak memory footprint
+

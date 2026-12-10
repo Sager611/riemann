@@ -11,4 +11,4 @@ cluster Q=12 j=1 I_real=-4.140006447+19.60068244i hairpins=-4.64763-0.0327325i r
 cluster Q=12 j=2 I_real=-22.61860458-8.859073342i hairpins=-7.76476-8.13049i resid=3.90e-05 resid_without_hairpins=1.12e+01
 cluster Q=12 j=3 I_real=27.36614183-39.18311362i hairpins=21.8037-31.2256i resid=1.59e-04 resid_without_hairpins=3.81e+01
 time 782.6 s
-memcap: peak 22 MB rc=0
+

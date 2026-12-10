@@ -1,4 +1,4 @@
-# Review 1 of LEMMA_X_FALSE.md + exact_cex.py (fresh pi reviewer subagent, 2026-12-02 ~09:05 UTC)
+# Review 1 of LEMMA_X_FALSE.md + exact_cex.py (fresh review reviewer review, 2026-12-02 ~09:05 UTC)
 
 1. **L2, G⁺/G⁻ = sin θ⁺/sin θ⁻: missing boundary restriction.** For the spherical point y = (0, −√3/6, 1/2, 0) ∈ C_p both angles are zero
    and G⁺ = G⁻ = 1: the asserted equality reads 1 = 0/0. Restrict it to positive angles, or use G⁺ sin θ⁻ = G⁻ sin θ⁺.

@@ -24,4 +24,4 @@ R=23.75 lam=2.375: (D-t)/t=0.781 (M-D)/M=0.00174 ok
 R=23.5 lam=2.5: (D-t)/t=0.641 (M-D)/M=0.081 ok
 R=24.0 lam=2.25: (D-t)/t=0.694 (M-D)/M=0.0513 ok
 min (D-t)/t over samples 3.021e-7
-memcap: peak 62 MB rc=0
+

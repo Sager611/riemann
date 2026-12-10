@@ -1,4 +1,4 @@
-== start 19:49:59 cwd=/Users/adriansager/playground/riemann/Riemann/Deep/HP141/PrimRootNum cmd: uv run --no-project --with python-flint --with mpmath --with numpy python3 cert.py all
+== start 19:49:59 cwd=Riemann/Deep/HP141/PrimRootNum cmd: uv run --no-project --with python-flint --with mpmath --with numpy python3 cert.py all
 [core] B_2 = [0.87338196661320751993 +/- 9.74e-22], B = [0.87334585610671858 +/- 3.20e-18] (= theta141, PR 141), 1/(1-B) = [7.89551742454 +/- 3.16e-12]
 [core] ZETA: sum_rho 1/gamma^2 <= [0.046371172 +/- 4.05e-10]
 [core] BMOR at conductor 9: R(5/7;9) = [1.5520999 +/- 2.54e-8] > 0
@@ -32,9 +32,9 @@
 [cor] g*(p) < p for every prime p with log p >= [94.4782 +/- 4.00e-5] (binding w = 27); sufficient: p >= 10^41.032
 [cor] g*(p) < sqrt(p) - 2 for every prime p with log p >= [224.609 +/- 2.90e-4] (binding w = 52); sufficient: p >= 10^97.547
 runtime 310.1 s
-memcap: peak 148 MB rc=0
+
       320.01 real       203.97 user       141.48 sys
-           167231488  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -50,5 +50,5 @@ memcap: peak 148 MB rc=0
               876284  involuntary context switches
            319312417  instructions retired
            366814371  cycles elapsed
-             2195792  peak memory footprint
+
 == end 19:55:19 rc=0

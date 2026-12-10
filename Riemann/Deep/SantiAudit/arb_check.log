@@ -11,6 +11,6 @@ h(theta;kappa) = [0.000594754200102962239441085630670 +/- 2.77e-34]  h > 0.00059
 (c+2k)/3 = [-0.00026194949597974140752 +/- 1.37e-24]
 nuA(theta) = min(1/2, 2th-1, (5th-2)/6) = 27/500  nu < nuA: True
         1.87 real         0.45 user         0.13 sys
-            38043648  maximum resident set size
-            15335928  peak memory footprint
-memcap: peak 0 MB rc=0
+
+
+

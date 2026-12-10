@@ -3,11 +3,12 @@
 Own code (not imported from Riemann/Deep/Odlyzko31). Usage:
   uv run --no-project --with mpmath python3 consts_mp.py [nrandom] > logs/consts_mp.log
 """
+from pathlib import Path as _paths_Path
 import json, random, sys, time
 import mpmath as mp
 mp.mp.prec = 256
 pi, EG = mp.pi, mp.euler
-SRC = '/Users/adriansager/playground/riemann/Riemann/Deep/Odlyzko31/'
+SRC = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/Odlyzko31/')
 
 def SG(t): return (1 - t / 2) * mp.cos(pi * t / 2) + mp.sin(pi * t / 2) / pi
 def SH(t): return (2 - t) * (1 + mp.cos(pi * t) / 2) / 3 + mp.sin(pi * t) / (2 * pi)

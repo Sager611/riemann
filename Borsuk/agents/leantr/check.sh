@@ -4,12 +4,12 @@ set -euo pipefail
 d=Borsuk/agents/leantr
 s="$d/.scratch"
 mkdir -p "$s"
-export LEAN_PATH="$s" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1
+export LEAN_PATH="$s" OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" VECLIB_MAXIMUM_THREADS="${VECLIB_MAXIMUM_THREADS:-1}" MallocLargeCache="${MallocLargeCache:-0}" UV_OFFLINE="${UV_OFFLINE:-1}"
 run() {
-  printf '+ bash .scratch/lean4/leanrun.sh -- lake env lean'
+  printf '+ bash ${RIEMANN_PATH_E3929359E8:-input-e3929359e8.sh} -- lake env lean'
   printf ' %q' "$@"
   printf '\n'
-  bash .scratch/lean4/leanrun.sh -- lake env lean "$@"
+  bash ${RIEMANN_PATH_E3929359E8:-input-e3929359e8.sh} -- lake env lean "$@"
 }
 {
   date -u '+%Y-%m-%d %H:%M:%S UTC'

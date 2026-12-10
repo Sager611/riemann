@@ -16,4 +16,4 @@ gen done: nodes 491 {'fund': 17, 'r': 168, 'cert': 16, 'split_proxy': 290, 'spli
 gen done: nodes 581 {'fund': 17, 'r': 213, 'cert': 38, 'split_proxy': 313, 'split_fail': 0} patches 772720 next 46 elapsed 145
 gen done: nodes 627 {'fund': 17, 'r': 236, 'cert': 61, 'split_proxy': 313, 'split_fail': 0} patches 1035264 next 0 elapsed 190
 FINISHED r0 0.3914 DMAX 0.2468433380126953 nodes 627 {'fund': 17, 'r': 236, 'cert': 61, 'split_proxy': 313, 'split_fail': 0} patches 1035264 elapsed 190
-memcap: peak 36 MB, rc 0, 192 s
+

@@ -2,14 +2,15 @@
 # both blocks, then RIGOROUS Galerkin upper bounds from deig's vectors with the Arb generator balls (min-max on E_N):
 #   U   = y1^T T y1/y1^T y1 >= lambda_1^even,  U2 = lambda_max of the 2x2 Rayleigh-Ritz pencil on span(y1, y2) >= lambda_2^even,
 #   Uo  = z1^T T z1/z1^T z1 >= lambda_1^odd.   (T = the exact Weil matrix of the orthonormal basis; ../CCMFMM/weil_matrix.py closed forms.)
-# Floats e1, e2, e3, o1, o2 from deig's Rayleigh-Ritz matrices (orientation). Run the whole script under memcap.sh (it watches children). Usage: point.py out.jsonl c N prec [L_botha]
+# Floats e1, e2, e3, o1, o2 from deig's Rayleigh-Ritz matrices (orientation). Run the whole script under  (it watches children). Usage: point.py out.jsonl c N prec [L_botha]
+from tempfile import gettempdir as _paths_tmp
 import sys, os, json, time, subprocess, re
 from flint import arb, ctx, fmpz
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from scan import FastWeilMat, parse_c
 from gen import gens, hx
-X = os.path.abspath(os.path.join(HERE, '..', '..', '..', '.scratch', 'bothaaudit'))
-MC = ['bash', os.path.join(HERE, '..', '..', '..', '.scratch', 'memcap.sh'), '290', '1700']
+X = os.environ.get("BOTHAAUDIT_WORK_DIR", _paths_tmp())
+MC: list[str] = []
 
 def readvec(fn):
     L = open(fn).read().split('\n'); n, k = map(int, L[0].split()); V = [[None]*n for _ in range(k)]

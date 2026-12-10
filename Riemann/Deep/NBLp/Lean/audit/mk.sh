@@ -1,11 +1,11 @@
 #!/bin/bash
-# usage: mk.sh <Module>  (compiles Riemann/Deep/NBLp/Lean/<Module>.lean; oleans to .scratch/nblplean/olean)
-cd /Users/adriansager/playground/riemann
-O=$PWD/.scratch/nblplean/olean
+# usage: mk.sh <Module>  (compiles Riemann/Deep/NBLp/Lean/<Module>.lean; oleans to [local file])
+cd $(git rev-parse --show-toplevel)
+O=$${RIEMANN_PATH_49BCF41E29:-input-49bcf41e29}
 mkdir -p $O/Riemann/Deep/NBLp/Lean
 n=$1
-L=.scratch/nblplean/log_$n.txt
-M=.scratch/nblplean/mem_$n.txt
+L=${RIEMANN_PATH_E85B78ED62:-input-e85b78ed62-$n}
+M=${RIEMANN_PATH_CB49CBED4D:-input-cb49cbed4d-$n}
 : > $M
 perl -e 'alarm 1500; exec @ARGV' lake env sh -c "LEAN_PATH=\"$O:\$LEAN_PATH\" exec lean -o $O/Riemann/Deep/NBLp/Lean/$n.olean Riemann/Deep/NBLp/Lean/$n.lean" > $L 2>&1 &
 P=$!

@@ -1,4 +1,4 @@
-# t1b_branches.py -- explore3 transfer 1, diagnostics:
+# t1b_branches.py -- analysis transfer 1, diagnostics:
 # (a) Eisenstein matrix element F(b) = <(1-L_b)^{-1} 1, delta_0> versus 2 zeta(2b-1)/zeta(2b);
 # (b) eigenvalue branches through 1 at b = rho/2 and through +-1 at cusp forms, along horizontal lines;
 # (c) the branch through rho_1/2 followed along Re b = 1/4.

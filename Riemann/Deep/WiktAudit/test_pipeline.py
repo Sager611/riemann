@@ -2,6 +2,8 @@
 # their core.py (congruence + certified solves), pipeline.full_postcore (rational transfer (5.1)-(5.6), moment branch
 # (6.2)-(6.3) for q >= 1024), pipeline.assemble (distant convolutions (7.2)-(7.4), binary64 output) are compared with
 # DENSE direct Schur complements computed here from the (independently verified) source matrix.
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, time, struct
 from flint import arb, arb_mat, ctx
 KOD = sys.argv[1]; par = int(sys.argv[2]); K, N, M = 24, 512, 4096
@@ -42,7 +44,7 @@ print('post-core generators/diagonal: worst rel %.2e' % worst, flush=True)
 # assembly with a fake (positive) distant diagonal t_q = dfree(q) + 10 ; the algebra does not depend on t's values
 ctx.prec = 192
 far = {'N': N, 'M': M, 'rho': arb(0), 'reserve': arb(-10), 'vM': arb(1), 'aM': arb(1), 'bM': arb(1), 'J2M': arb(1), 'J4M': arb(1), 'tM': arb(1)}
-out = '/tmp/wiktaudit_test_%d.bin' % par
+out = (_paths_os.path.join(_paths_tmp(), 'wiktaudit_test_%d.bin')) % par
 rec = assemble(core, far, U, V, D, out)
 raw = open(out, 'rb').read(); n = N-K
 assert len(raw) == n*40

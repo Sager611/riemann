@@ -1,4 +1,4 @@
-# lake env lean Borsuk/agents/lean5/Borsuk4_P7.lean (Lean v4.35.0-rc2, Mathlib 065356127b): 0 errors; memcap: peak 3260 MB, rc 0, 274 s
+# lake env lean Borsuk/agents/lean5/Borsuk4_P7.lean (Lean v4.35.0-rc2, Mathlib 065356127b): 0 errors; resource wrapper: peak [measurement omitted], rc 0, 274 s
 'Settle4.borsuk4_of_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Settle4.exists_minBall' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Settle4.five_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]

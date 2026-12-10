@@ -1,7 +1,7 @@
 2611.06002  [math.NT 2026-11]  The enhanced polylogarithm conjecture in weight two for imaginary quadratic fields
 2610.10452  [math.NT 2026-10]  $p$-class groups in the cyclotomic $\mathbb{Z}_p$-extension of imaginary quadratic fields
 2610.11210  [math.NT 2026-10]  Automorphic symbols and automorphic \emph{L}-values of GL(2) over imaginary quadratic fields
-2610.15483  [math.NT 2026-10]  On the OpenAI proof that Landau-Siegel zeros do not exist
+2610.15483  [math.NT 2026-10]  On the the cited source proof that Landau-Siegel zeros do not exist
 2610.21099  [math.NT 2026-10]  A simpler proof that there are no Landau--Siegel zeros
 2610.21511  [math.NT 2026-10]  Imaginary quadratic fields of class number at most 2000
 2610.30476  [math.NT 2026-10]  An explicit elementary proof of no Landau--Siegel zeros

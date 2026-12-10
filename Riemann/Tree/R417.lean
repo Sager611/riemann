@@ -12,7 +12,7 @@
   Hasanalizade-Shen-Wong count gives 2 sum_{gamma > T} 1/(gamma^2 - 1/4) <= 5.70628683501e-12 < 6e-12 (two quadratures agree), so
   0.046191417926 stands: HOLDS.
 * Harvest: 2611.03924's open remarks (TeX l.168-170, 552-556, 1002-1008) were already harvested in R340: NONE.
-* Routine corollary (scout check plus orchestrator): for abelian K, zeta_K is a product of Dirichlet L-functions of primitive
+* Routine corollary: for abelian K, zeta_K is a product of Dirichlet L-functions of primitive
   characters (NBLpK PROOF.md l.305-306), and NBLpK's Theorem A_K needs only zero-freeness on Re s > 1/p (REPORT.md l.18-26), so
   Bebel's half-plane makes the L^p criterion unconditional for 1 < p <= 1/B = 1.14497441 (was 32/31): COROLLARIES.
 * Exploration: radiative transfer (Chandrasekhar's H-function: a positive characteristic function gives a zero-free dispersion

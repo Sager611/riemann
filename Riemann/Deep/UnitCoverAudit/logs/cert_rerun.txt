@@ -77,7 +77,7 @@
 [small] done in 3.0 s
 [cert] ALL CERTIFIED (all) in 51.1 s
        52.13 real        39.74 user         0.82 sys
-            38387712  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -93,5 +93,5 @@
                81228  involuntary context switches
            538852459  instructions retired
            310242499  cycles elapsed
-            15778296  peak memory footprint
-memcap: peak 23 MB rc=0
+
+

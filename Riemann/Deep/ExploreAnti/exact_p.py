@@ -1,4 +1,4 @@
-# explore55 follow-up: general p = P(1) recipe algebra (referee's g(x) = e^{-x l}(p - x lam)^2, u = p/2 + theta int P).
+# analysis follow-up: general p = P(1) recipe algebra (referee's g(x) = e^{-x l}(p - x lam)^2, u = p/2 + theta int P).
 import sympy as sp
 a, b, l, lam, p, t, I, Jp = sp.symbols('alpha beta ell lam p theta I Jp')
 g = lambda s: sp.exp(-s*l)*(p - s*lam)**2

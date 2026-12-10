@@ -26,4 +26,4 @@ Table2 k=1.0e-10 T0=1566567: E(T0)=9.99899e-7 E(T0-1)=1.00021e-6
   E = 1.08283e-49   K2low - 1 - E = 0.0020694979
   u - 2sqrt(ku) = 3484971332733123482.653315   u + 2sqrt(ku) = 3484971332733141310.423382   ceil = 3484971332733141311
   slack in M (B3 alone, other terms negligible): 106.572
-memcap: peak 0 MB rc=0
+

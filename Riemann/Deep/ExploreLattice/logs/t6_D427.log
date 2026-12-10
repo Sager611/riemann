@@ -10,4 +10,4 @@ JUMP D-427 y=10.332  T/Ts in (3.903, 3.949]  offline 20 -> 22
 JUMP D-427 y=10.332  T/Ts in (3.999, 4.040]  offline 22 -> 24
 JUMP D-427 y=10.332  T/Ts in (4.254, 4.303]  offline 24 -> 26
 DIST D-427 y=10.3320: final offline count 26 up to 324.5 (5.00 T_s); total zeros 617  [75s]
-memcap: peak 14 MB rc=0
+

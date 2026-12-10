@@ -1,7 +1,7 @@
 NEW: no source found proves or states, for singular graphs, any criterion for A(G) ≅ A_RW(G). That includes Theorem A (char 0: regular, or biregular with d₁/d₂ ∈ (𝕜^×)³), the failure over Q (P₃, K_{1,3}, …), Theorem P (char p) and Proposition H. The CRR conjecture (over R, 1710.10516 l. 963) is still called open by CRRV (J. Algebra Appl., online 9 May 2026) and by the survey 2610.22248 (15 Oct 2026). No source treats the question over a field other than R or C.
 
 # EvoAlg novelty check (adversarial, 2026-10-22)
-Scratch `.scratch/evonov/` was deleted after the run. Claims are as in [REPORT](REPORT.md) and [NOTE](NOTE.md).
+Scratch `[local file]` was deleted after the run. Claims are as in [REPORT](REPORT.md) and [NOTE](NOTE.md).
 
 ## Verdicts, main results
 - **Theorem A / Corollary A: NEW.** Closest work: CRR21, Theorem 2.3 (non-singular graphs, over R); CRR20 (regular graphs and K_{m,n}, with real cube roots); CRRV (caterpillars, tadpoles T_{4,m}, the bull graph). Cadavid–Rodriguez, Proc. CNMAC 7 (2020) 010423, and CRRV l. 237 only *suggest* using the twin partition.
@@ -26,7 +26,7 @@ Scratch `.scratch/evonov/` was deleted after the run. Claims are as in [REPORT](
 - **Other sources.**
   - zbMATH Open: 156 "evolution algebra(s)" documents plus 65 with MSC 17D92 (2023–26); 32 cite CRR20, CRR21, BCS22 or 2111.07399 (Sib. Math. J. version); reviews scanned.
   - Crossref: no "updates" (errata) for BCS22, CRR20, CRR21, CRRV or 2111.07399 (Sib. Math. J. version). Posted content 2023–26: 3 unrelated Preprints.org items.
-  - Zenodo: 14 queries, nothing relevant. HAL: 3 records. Hexagon: all 381 works. openai/math CONTENTS.md. Nothing relevant in any of them.
+  - Zenodo: 14 queries, nothing relevant. HAL: 3 records. Hexagon: all 381 works. external/math CONTENTS.md. Nothing relevant in any of them.
   - UdeA repository: Henao Acevedo's 2020 thesis (abstract only).
 
 ## Residual risk

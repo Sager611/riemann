@@ -6,6 +6,8 @@ degree >= K = n + 1: whole-pool K-colouring (tabu, then kissat 120 s); otherwise
 sorted |values| on the zero block, plus the parity of minus signs there for D_n when that block of y has no zero))
 go to bnb_colour.py (bnbpool, PAR workers).  NONE = no subset of X with diameter sqrt(s) needs n + 2 parts.
 Usage: un_bnb.py KIND v1 v2 p q OUT   (KIND b or d; v1, v2 comma lists of n integers)"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, os, subprocess, tempfile, itertools, numpy as np
 sys.path.insert(0, 'Borsuk/code')
 from tabu import colour_tabu
@@ -33,7 +35,7 @@ def colourable(U, V):
         for v in range(N): f.write(' '.join(str(v * K + c + 1) for c in range(K)) + ' 0' + chr(10))
         for a, b in zip(U.tolist(), V.tolist()):
             for c in range(K): f.write('-%d -%d 0' % (a * K + c + 1, b * K + c + 1) + chr(10))
-    r = subprocess.run(['bash', '.scratch/memcap.sh', '250', '120', 'Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True); os.remove(fn)
+    r = subprocess.run(['bash', (_paths_os.environ.get('RIEMANN_PATH_800FC4CD4A', 'input-800fc4cd4a.sh')), '250', '120', (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True, text=True); os.remove(fn)
     if r.returncode == 10:
         col = np.full(N, -1)
         for L in (int(x) for l in r.stdout.split(chr(10)) if l.startswith('v') for x in l.split()[1:]):
@@ -74,7 +76,7 @@ for s in sorted(set(dv.tolist()), reverse=True):
             for y in nb.tolist(): reps.setdefault(canon(X[x0], X[y]), y)
             for y in reps.values():
                 L = np.flatnonzero((D[x0] <= s) & (D[y] <= s)); Ll = L.tolist()
-                fn = 'Borsuk/.scratch/unl_%s_%s_%s_%d_%d_%d_%d_%d.npy' % (kind, sys.argv[2].replace(',', ''), sys.argv[3].replace(',', ''), p, q, s, x0, y)
+                fn = (_paths_os.environ.get('RIEMANN_PATH_3D9460E021', 'input-3d9460e021-%s-%s-%s-%d-%d-%d-%d-%d')) % (kind, sys.argv[2].replace(',', ''), sys.argv[3].replace(',', ''), p, q, s, x0, y)
                 np.save(fn, X[L].astype(float))
                 jobs.append({'fn': fn, 's': float(s), 'K': K, 'F': '%d,%d' % (Ll.index(x0), Ll.index(y)), 'TL': 36000, 'tag': os.path.basename(fn)[:-4]})
         import os as _os; _os.environ.setdefault('BNB_SYM', kind.upper())   # orbital branching (bnb_colour.py); '' disables

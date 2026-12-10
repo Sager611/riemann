@@ -1,4 +1,4 @@
-# Riemann-Siegel Z'(t) at zeros (copied unchanged from explore55, Riemann/Deep/ExploreAnti/rs.py).
+# Riemann-Siegel Z'(t) at zeros (copied unchanged from analysis, Riemann/Deep/ExploreAnti/rs.py).
 import numpy as np, sys
 TWOPI = 2*np.pi
 def theta(t):

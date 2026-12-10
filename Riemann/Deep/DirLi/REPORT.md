@@ -76,17 +76,17 @@ results_q1000.txt (q ≤ 1000) and results_blocks.txt (q > 1000; one value per b
 | Platt, Math. Comp. 85 (2016), arXiv 1305.3087, final theorem | GRH for all zeros of height at most t0(q) (both signs), every primitive χ mod q ≤ 400,000; t0 = max(10^8/q, 7.5·10^7/q + 200) (q even), max(10^8/q, 3.75·10^7/q + 200) (q odd) | refereed |
 | BMOR, "Counting zeros of Dirichlet L-functions", Math. Comp. 90 (2021), **arXiv 2005.02989** | N(t, χ) error | refereed |
 | classical 0 < β < 1 | a = 1/2 | classical |
-| OpenAI 7/8 half-plane for every Dirichlet L-function (Lean port Riemann/Deep/QRH; QRHCor/Dirichlet.lean) + functional equation | a = 3/8 | unrefereed, Lean-checked |
+| external 7/8 half-plane for every Dirichlet L-function (Lean port Riemann/Deep/QRH; QRHCor/Dirichlet.lean) + functional equation | a = 3/8 | unrefereed, Lean-checked |
 
-Note: the orchestrator's id arXiv 1812.11592 is "A Geometric Theory of Higher-Order Automatic Differentiation"; BMOR is
+Note: the review's id arXiv 1812.11592 is "A Geometric Theory of Higher-Order Automatic Differentiation"; BMOR is
 2005.02989. Trudgian's 2015 Dirichlet zero count (reported error, Hasanalizade–Shen–Wong 2022 fn. 2) is not used.
-Li200k's zeta certificate used Trudgian 2014 for zeta (same reported error); per the orchestrator it should be re-run
+Li200k's zeta certificate used Trudgian 2014 for zeta (same reported error); per the review it should be re-run
 with HSW 2022 Cor. 1.2 (outside this brief).
 
 ## Certificate (Riemann/Deep/DirLi/certify.py; python-flint 0.9.0, 128-bit balls, one thread)
 
 - part0: the pair inequality on 4000 random off-line zeros (both signs of γ, |γ| ∈ [10, 10^4], a ∈ {1/8,…,1/2}); min slack 9.9·10^−6.
-- small: q = 3, 4, 5, 7, 8, both variants, 3.6 s, 41 MB peak.
+- small: q = 3, 4, 5, 7, 8, both variants, 3.6 s,  peak.
 - q1000: all 749 moduli 3 ≤ q ≤ 1000, both variants, ≈ 8 min CPU (one process; wall time longer because the machine slept).
 - blocks: moduli 1000 < q ≤ 400,000, 604 blocks of ratio ≤ 1.02 per parity class, both variants, 291 s; coverage of all
   199,500 odd and 99,750 even moduli checked. Consistency: blocks on (900, 1000] give N_block ≤ min per-q N in every block
@@ -122,11 +122,11 @@ GXL evidence API: daily quota exhausted (HTTP 429), not run. Not found elsewhere
 
 Self-review twice (PROOF.md §2–§7: pair inequality, absolute convergence, multiplicities and negative ordinates, Lemma 2
 both directions, the factor 2 in g = 2(1 − cos) against the halving, piece count, monotonicity in n and in q).
-Reviewer subagent (verdict only, proof text inline): "VERDICT: CORRECT" for (1) pair inequality, (2) Re λ_n ≥ ½M_n − ½Q_n,
+Reviewer review (verdict only, proof text inline): "VERDICT: CORRECT" for (1) pair inequality, (2) Re λ_n ≥ ½M_n − ½Q_n,
 (3) Stieltjes lemma and parity cancellation, (4) gains A, B, C, (5) loss and q-block worst cases; remarks: state Lemma 2
 with the measure −dH for general monotone H (all uses are smooth), and the asymptotic sharpness of B holds for n1 ~ m.
 
-## Classification and suggested repo edits (orchestrator)
+## Classification and suggested repo edits
 
 - Method routine (Fabbian/Li200k transferred to Dirichlet L with BMOR); numbers new. Suggested: DISCOVERIES side result or
   COROLLARIES, "explicit Li positivity for all primitive Dirichlet L mod q ≤ 400,000; q ≤ 1000: n ≤ 41·10^16/q²

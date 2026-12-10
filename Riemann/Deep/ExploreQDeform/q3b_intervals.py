@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""q3b_intervals.py -- explore16: the q-set where Cherednik's RH holds for T(6,7) and T(7,8) (q3_daha.py found it is not an
+"""q3b_intervals.py -- analysis: the q-set where Cherednik's RH holds for T(6,7) and T(7,8) (q3_daha.py found it is not an
 interval). Prints the maximal q-intervals in (0, 5] (grid step 0.005) on which all 2 delta zeros of P_q lie on |u| = 1.
 Run: uv run --no-project --with numpy python3 -u q3b_intervals.py
 """

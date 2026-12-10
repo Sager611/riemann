@@ -1,4 +1,4 @@
-# Novelty scout: Theorem U
+# Novelty review: Theorem U
 
 **Verdict: NOT FOUND as a stated theorem; FOUND for its main geometric input.** I found no paper stating that the union of all (d)-cliques of a diameter graph in ℝ^d is ((d+1))-colourable, nor the claimed blow-up/cycle-power obstruction.
 

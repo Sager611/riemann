@@ -7,7 +7,7 @@ import Mathlib
 |------|-------|----------|----------|
 | Weil positivity | S. Velez, Zenodo 21173721 (Jul 2026) | positivity of a "completed arithmetic Weil kernel" | yes (kernel eigenvalues) |
 | Li coefficients | Zenodo 16900110 (Aug 2025) | phase alignment forces λ_n ≥ 0 | yes (λ_n from zeros) |
-| de Bruijn–Newman | A. Gershon, Preprints 202604.1513 (Apr 2026) | strict log-concavity of the kernel + finite Jensen checks | yes → Orca audit |
+| de Bruijn–Newman | A. Gershon, Preprints 202604.1513 (Apr 2026) | strict log-concavity of the kernel + finite Jensen checks | yes → analysis audit |
 | Hilbert–Pólya | E. Yakaboylu, arXiv 2408.15135v11 | self-adjoint H with spectrum i(1/2 - ρ) | yes (truncations) |
 | Nyman–Beurling | Bhattacharjee–Nandi–Frederick, Preprints 202506.0772 | partition/denseness argument | yes (d_N) |
 | Robin | Zenodo 21869761 (Aug 2026) | Robin above a threshold | yes |

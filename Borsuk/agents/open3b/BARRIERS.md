@@ -1,4 +1,4 @@
-# Exact barriers at the type-3 crux (r = 1/3): fat contacts and quarter rules (agent open3b, 2026-12-02)
+# Exact barriers at the type-3 crux (r = 1/3): fat contacts and quarter rules (agent a research track, 2026-12-02)
 
 Status: PROVED (short proofs below) + CERTIFIED (exact Q(sqrt3) arithmetic, crown_exact.py, < 1 s; SAT re-checks of (B), (C)).
 Review: fresh reviewer 2026-12-02 ~12:10 UTC — statements (A), (B), (C) and the distance table correct (recomputed by hand, script
@@ -60,7 +60,7 @@ q_0, q_1, q_2; the three pairwise diametral contacts would need three distinct c
 - Rigid X-dependent families (numerical, NOTES.md): Pi-rotation of a fixed join partition (RJ) blocked at 0.97 by 44 points;
   contact-aligned regular simplex fans (apex + Pi-rotation) give 1.0 on C15* (exact diametral pairs in a cell).
 - Not ruled out: general simplex fans / power diagrams (10-25 parameters) reach the optimum sqrt(2/3) on C15* and 0.82-0.90 on
-  every hard instance found (conjecture CF, STATUS.md).
+  every hard instance found (conjecture CF, [local file]).
 
 ## Files
 crown_exact.py (exact checks, SAT re-checks), t_c15.py (beta5 numerics), out/C15star.npy (float copy).

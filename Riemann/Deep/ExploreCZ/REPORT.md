@@ -1,6 +1,6 @@
 NO IDEA: real-variable harmonic analysis (Calderón–Zygmund, maximal, Carleson embedding, sparse, stopping time) sees a Dirichlet polynomial only through positivity and local masses of |D|^{2k}; that class is exactly the mean-value (operator-norm + power) method. Explicit band-limited profiles attain its bound (Theorem P), and its zero-density output is exactly Ingham's 3/(2 − σ). That is already the record on [1/2, 7/10]; every gain beyond 7/10 uses the phase of Σ n^{iu}, whose spikes break the CZ size condition by factors up to 6·10³ at N = 1000 (node N7).
 
-# explore46: Calderón–Zygmund, maximal functions and sparse domination → N7 (Orca exploration, 12 Nov 2026, 19:18–20:20 UTC)
+# analysis: Calderón–Zygmund, maximal functions and sparse domination → N7
 
 ## Transfer
 Tool: (a) CZ decomposition of |D|² at height V² and the weak-(1,1) maximal inequality, plus (b)–(d), run on the large-values step of zero density (N7, through the zero detector).
@@ -15,7 +15,7 @@ D(t) = Σ_{N<n≤2N} a_n n^{−it}, |a_n| ≤ 1, G_k = coefficient norm of D^k (
   - (b) Through the GM §13 / Ingham zero detector, the class gives A(σ) = 3/(2−σ) exactly.
   - (c) The Halász–Montgomery kernel S(u) = Σ n^{iu} is a modulated Hilbert (CZ) kernel only for |u| < 2πN, where Montgomery–Vaughan is already lossless. Beyond 2πN it is a √N-size almost-periodic kernel, so no CZ or sparse theory applies.
 
-## Tests (scripts and outputs in this directory; all runs under memcap 290 MB, peaks 220/129/<10 MB)
+## Tests (scripts and outputs in this directory; all runs under resource wrapper , peaks 220/129/<[measurement omitted])
 **T1 kernel** (t1_kernel.py):
 - On [1, 0.9·2πN], |S(u)| ≤ 12N/u (11.6 at N = 300, 11.95 at N = 1000).
 - In the bands u ≈ 2πNm, m ≤ 12: max|S|/√N rises from 1.26 to 2.52, and rms|S|/√N = 0.79 (m = 1), then 0.96–1.08.
@@ -86,7 +86,7 @@ D(t) = Σ_{N<n≤2N} a_n n^{−it}, |a_n| ≤ 1, G_k = coefficient norm of D^k (
 | B₂ → Lacey–Mousavi–Rahimi t = 1 | off-tree (N11 harvest) | medium: needs repaired arcs and thresholds (reviewer) | GRH removed from a sharp harmonic-analysis bound | candidate, not filed |
 
 ## Suggested NOGO line
-- explore46 (Orca, exploration: Calderón–Zygmund, maximal functions and sparse domination → N7, N8, N10) NO IDEA: these tools see |D|² only through positivity and local L^{2k} masses. Admissible Fejér-spike profiles attain the k-th power MVT bound (Theorem P), so the class yields at most Ingham's 3/(2−σ) (class density 2.3067 at σ = 0.7), the record already on [1/2, 7/10]. The HM kernel is CZ only for |u| < 2πN, where Montgomery–Vaughan is already lossless (λ_max/N 6.27 against the large sieve's 6.65); beyond, spikes of size 2.5√N break the size condition by factors up to 6·10³. Upper-tail tools cannot repair Levinson's Jensen step. Side: Lacey–Mousavi–Rahimi's GRH-conditional t = 1 plausibly follows from B₂, but only after repairs that their GRH proof needs too (reviewer). [ExploreCZ](Riemann/Deep/ExploreCZ/REPORT.md)
+- analysis NO IDEA: these tools see |D|² only through positivity and local L^{2k} masses. Admissible Fejér-spike profiles attain the k-th power MVT bound (Theorem P), so the class yields at most Ingham's 3/(2−σ) (class density 2.3067 at σ = 0.7), the record already on [1/2, 7/10]. The HM kernel is CZ only for |u| < 2πN, where Montgomery–Vaughan is already lossless (λ_max/N 6.27 against the large sieve's 6.65); beyond, spikes of size 2.5√N break the size condition by factors up to 6·10³. Upper-tail tools cannot repair Levinson's Jensen step. Side: Lacey–Mousavi–Rahimi's GRH-conditional t = 1 plausibly follows from B₂, but only after repairs that their GRH proof needs too. [ExploreCZ](Riemann/Deep/ExploreCZ/REPORT.md)
 
 RH relevance: N7 (zero density via large values); side lines N8, N10, N11.
 

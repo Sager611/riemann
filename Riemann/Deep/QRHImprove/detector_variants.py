@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Detector variants of the refined quasi-RH system (Liu 2610.26835 (14.7), averaged numerator).
 
-Local factors from OpenAI 7/8 Lemma 7.1 (table (7.16)); exponents relative to C(B):
+Local factors from external 7/8 Lemma 7.1 (table (7.16)); exponents relative to C(B):
   standard slot (marks p | c, Z -> Zq_p, minus rescaled term): row factor q^(z-1)chi_p(u), h = 1-lx+l.
   v-marked slot (p | Gauss modulus s, Y -> Yq_p; t=0,k>=1 rows give W/(1-W)): row factor chi_p(u)/q_p,
      no z-coupling; direct side = standard with ly -> ly + l2; E_V = E_std(lx, ly, l1) + l2(g - 1/2).
   marked-only slot (no rescaled term): leftover scalar q^(z-1-w) gives E += l2(delta/2 - g) >= 0.
   mollified detector = Mellin/shape sum of standard products; shape of length ls < l costs
      E_std(ls) - (l - ls)/6 against the full principal.
-Run: python3 detector_variants.py  (numpy only, ~170 s, 53 MB)
+Run: python3 detector_variants.py  (numpy only, ~170 s, )
 """
 import numpy as np
 from refined_system import E_end, DD, XX, golden_min

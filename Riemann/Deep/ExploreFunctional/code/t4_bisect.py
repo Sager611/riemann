@@ -1,6 +1,7 @@
-# t4_bisect.py (explore39): flip-certified ranges c_flip per parity (Galerkin crossing = upper end, Barta-LP crossing = lower end).
+# t4_bisect.py (analysis): flip-certified ranges c_flip per parity (Galerkin crossing = upper end, Barta-LP crossing = lower end).
+import os as _paths_os
 import sys, numpy as np, math, json, time
-sys.path.insert(0, '.scratch/explore39'); from xform import Form, barta_lp
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_FE3DD36D99', 'input-fe3dd36d99'))); from xform import Form, barta_lp
 kind = sys.argv[1]; sec = sys.argv[2]; lo, hi = float(sys.argv[3]), float(sys.argv[4]); n = 20
 def gal(c):
     F = Form(c, kind); Qm, p = F.Q(n, sec); Fm, _ = F.flip(n, sec); e, V = np.linalg.eigh(Qm - Fm); return float(e[0]), F, V[:, 0]

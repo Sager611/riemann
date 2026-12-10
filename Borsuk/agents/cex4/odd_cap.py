@@ -6,6 +6,8 @@ all points in B(0, sqrt r), minimising t = max_{i,k} angle(v_ik, p^_k).  Lemma (
 with rho > t (k = 1,2,3) and all O_k open antipodal-free, no crux body containing the configuration fits — each pole's cell contains
 -v_ik whose antipode v_ik lies in O_k, so poles avoid O_1..O_3, and an odd cycle of mutually diametral poles cannot be 2-coloured by
 O_4, O_5.  SLSQP multistart.  Usage: odd_cap.py r M NSTART SEED"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, numpy as np
 from scipy.optimize import minimize
 r_, M, NST, SEED = float(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]); rng = np.random.default_rng(SEED)
@@ -45,6 +47,6 @@ for st in range(NST):
     if viol < 1e-7 and eqv < 1e-7 and tdeg < best[0]: best = (tdeg, res.x)
     print('start %d: t = %.3f deg  ineq-viol %.1e  eq-viol %.1e  success %s' % (st, tdeg, viol, eqv, res.success), flush=True)
 if best[1] is not None:
-    np.save('/tmp/odd_cap_%s_%d.npy' % (r_, M), best[1]); Y, Vn, C = pts(best[1])
+    np.save((_paths_os.path.join(_paths_tmp(), 'odd_cap_%s_%d.npy')) % (r_, M), best[1]); Y, Vn, C = pts(best[1])
     print('BEST r %.4f M %d: t = %.4f deg ; pole norms %s' % (r_, M, best[0], np.round(np.linalg.norm(Y, axis=1), 4)))
 else: print('no feasible start')

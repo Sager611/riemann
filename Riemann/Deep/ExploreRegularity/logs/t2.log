@@ -4,4 +4,4 @@ t~1e8 T=6.67e+07 windows=34 terms=2342 k=2 A=2: points 4080  max 0.905  99.9% 0.
 t~1e8 T=6.67e+07 windows=34 terms=2342 k=2 A=4: points 4080  max 1.134  99.9% 1.123  99% 1.071  max|R_T| 1.264
 t~9.8e10 T=6.52e+10 windows=34 terms=68573 k=2 A=2: points 4080  max 0.898  99.9% 0.871  99% 0.819  max|R_T| 1.360
 t~9.8e10 T=6.52e+10 windows=34 terms=68573 k=2 A=4: points 4080  max 1.163  99.9% 1.131  99% 1.080  max|R_T| 1.360
-memcap: peak 122 MB rc=0
+

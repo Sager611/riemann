@@ -1,13 +1,13 @@
 ROBUST: B1 (θ_∞ = 0.8733458561 is the ceiling of PR 137/141's own lemmas: the HIGH line, thresholds and windows cannot enter the binding class; the barrier's excluded constant, the Gauss extension cost 4 behind "radius 1 − 6u", is ~40× more potent than B2Below stated, and a V14-type twist of it, outside the class, gives 0.8733350 in floats); B2 (B♭ is pinned in NF3's class, and the record that passed it changed one listed input only: BFlat's own map with M2 prime cost 2 is B_2 exactly, with δ_2 and b_2, to 40 digits); B3 (13/15 = direct line at the count-free generic-row edge, robust to every row-wise input up to GRH and to signed full-family sums, which equal their diagonal in a finite model); B4 (BeyondB2's signed large sieve: a Vaughan Type II split with any large-sieve constant ≥ U loses Z^0.089, worse than LS1's Z^0.033).
 
-(ceilaudit2, Orca, 20 Nov 2026, 03:24–04:05 UTC)
+(ceilaudit2, analysis, 20 Nov 2026, 03:24–04:05 UTC)
 
 # CeilAudit2 — falsification of our own N7 barriers (zero-free regions)
 
 Scope: B1 b2below (marked-anchor ceiling θ_∞), B2 bflat (B♭ = 0.874886647), B3 the 13/15 floor (R109, QRHImprove REPORT3, R291),
 B4 BeyondB2's signed-large-sieve loss (TREE N7 "phase levers σ, λ remain unproved"). Lessons 191/235/309: a barrier must cover every
 freedom the method's own lemmas admit, name the step it fixes and its exact input class. All runs single-threaded under
-bash .scratch/memcap.sh 290 <s>; footprints from /usr/bin/time -l in logs/ (memcap samples every 2–3 s and prints 0 for short runs).
+bash [local file] 290 <s>; footprints from /usr/bin/time -l in logs/ (resource wrapper samples every 2–3 s and prints 0 for short runs).
 Tracker read through raw.githubusercontent.com (PR 137 = submissions/2026-11-12-marked-anchor-induction; PR 141 = 2026-11-13-continuum-anchor).
 
 ## Notes (written as I go)
@@ -22,14 +22,14 @@ Tracker read through raw.githubusercontent.com (PR 137 = submissions/2026-11-12-
   still closes, and z_r = Hz + u(1/k − 2 + ρ/2), u = (1−H)/(6−ρ). B2Below's "radius 1 − 5u" row kept (1/k − 2) and so understated it.
 - Nearest proved source of such a ρ: Liu V14 (Hexagon 2610.00655v3) Thm tw:thm:norm, origin A_max + 4W < 1 → A_max + (4−ρ)W < 1,
   ρ < ρ_max(p) = 6(p−6)(2p−3)/(p²−193p+198), paid by moving radicals in returned sums; B_2's chain does not use V14 (Hexagon2 §1).
-- B1 float test (code/b1_twist.py, logs/b1_twist.log, peak 37 MB, 36 s): continuum ODE r z' = z − T_ρ, T_ρ = (1/thr − 2 + ρ/2)/(6 − ρ),
+- B1 float test (code/b1_twist.py, logs/b1_twist.log, peak [measurement omitted], 36 s): continuum ODE r z' = z − T_ρ, T_ρ = (1/thr − 2 + ρ/2)/(6 − ρ),
   start where T_ρ(r0, 0) = 0, count window + return as B2Below/ode.py. ρ = 0 reproduces θ_∞ (−5e−15); 'udiv' mode reproduces B2Below's
   radius-1−5u row (0.8733383543). Consistent bookkeeping: ρ = 0.0830 (V14's ρ_max(6κ)) 0.8733349830 (−1.09e−5); ρ = 0.1304 (ρ_max(2))
   0.8733279269 (−1.79e−5); ρ = 0.1452 (ρ_max(3)) 0.8733256007 (−2.03e−5); ρ = 1 (radius 1 − 5u) 0.8730268822 (−3.19e−4; B2Below: −7.5e−6).
   Start moves to r0 = 0.7818–0.7849 (gain ρu/2 > 0 even at the native anchor). So the radius constant is ~40× more sensitive than
   B2Below's table says; still outside PR 137's lemma class (a twisted child with a moving radical is not covered by ChildBound, which is
   uniform only over ray characters mod 4).
-- B1 cross-check (code/b1_chain.py, logs/b1_chain.log, 34 MB, 94 s): zero-pad Euler chain (step 1/40000, k = thr, wb = R) with the
+- B1 cross-check (code/b1_chain.py, logs/b1_chain.log, , 94 s): zero-pad Euler chain (step 1/40000, k = thr, wb = R) with the
   twisted bookkeeping agrees with the ODE (B* +4e−8 above it at every ρ, the usual finite-step bias): ρ = 0 0.873345895 vs 0.873345856;
   ρ = 24/289 0.873335027 vs 0.873334983; ρ = 0.14516 0.873325649 vs 0.873325601. θ = 0.873 needs ρ = 1.042 (cost 2.96 instead of 4).
 - Where the 4 lives (Select/Scale.lean selection_exponents, l.29 and l.323–339): K' = 2(N+V) − 1 + κ + 4u', because the selected slot product
@@ -37,7 +37,7 @@ Tracker read through raw.githubusercontent.com (PR 137 = submissions/2026-11-12-
   K' − N' − V + Hc' = N + V − u' + κP. With 4 → 4 − ρ the payment is unchanged (the ρ terms cancel), child widths (Pmax/H, (Smax−u)/H) keep
   their form, so S_r = H S_R + u/k + u holds with H = 1 − (6−ρ)u. This is exactly V14's "extension into the Gauss frequency costs 4 per unit
   width" (Hexagon REPORT l.5), which V14 Thm tw:thm:norm relaxes to 4 − ρ for p = 6κ ∈ [112/25, 9/2], ρ_max ∈ [24/289, 5662/67351].
-- B2 float test (code/b2_bflat.py, logs/b2_bflat.log, 8 s, 21 MB footprint): BFlat's own stage-map pipeline (bflat_sens.py definitions,
+- B2 float test (code/b2_bflat.py, logs/b2_bflat.log, 8 s,  footprint): BFlat's own stage-map pipeline (bflat_sens.py definitions,
   executed read-only), ONLY the M2 prime cost 6κ replaced by a constant c: c = 9/2 0.8748869894 (= B♭ up to 3e−7), 4 0.8747451, 3 0.8743125,
   5/2 0.8739542, **c = 2: 0.8733819666132, δ_c = 0.426082 = B_2 = (777 − √1081)/852 and δ_2 = (61 − √1081)/66 to all printed digits**;
   7/4 0.8729322 (valid, rectmax −3e−9); 3/2 0.87224 but another class binds (rectmax +4.8e−4 at (0.291, 0.21)); 1 → 13/15 (invalid).
@@ -45,14 +45,14 @@ Tracker read through raw.githubusercontent.com (PR 137 = submissions/2026-11-12-
   So B♭ was passed by exactly ONE of BFlat's five listed needs (an M2 prime cost below 6κ: 2611.00082's second induction n1+n2+2z ≤ M,
   Hexagon2 §1), not by the amplification exponent its NOGO line names; BFlat's per-unit sensitivity (+0.00019) misranked it because the
   cost moved 2.5 units.
-- B3 float test (code/b3_family.py, logs/b3_family.log, 19 MB, 8 s): BeyondB2's finite model (characters mod q, exact L by FFT), FULL family
+- B3 float test (code/b3_family.py, logs/b3_family.log, , 8 s): BeyondB2's finite model (characters mod q, exact L by FFT), FULL family
   (R = 1, g = 0: the generic-row end), T = L(1/2 − θ, χ)/L(0.75, ηχ̄). Signed sum / diagonal (#rows)/L(1.25 − θ, η) = 0.987–1.025 for
   q = 12289 … 163841, θ ∈ {0, 0.047}, η ∈ {χ_7, 1}: the family first moment IS its diagonal; r_full = |ΣT|/Σ|T| = 0.11–0.18 (η = 1, flat
   in q: no power saving); after removing the diagonal r_off = 1.8e−4 … 6e−3, r_off·√q = 0.07–0.68 (square-root cancellation).
   So the signed-sum freedom at the generic-row end reduces C0's sum to its family diagonal, which has the same exponent as the absolute
   bound; it moves the floor only if the actual (14.7) summand's diagonal vanishes (e.g. by the detector's probe subtraction) — not
   decidable from our files; and the direct side's reflected energy (5ℓ − 1)₊/4 forces 13/15 independently (REPORT3), so both would be needed.
-- B4 test (code/b4_typeII.py, logs/b4_typeII.log, 19 MB): BeyondB2's "LS1 loses Z^0.0333". Freedom: Vaughan/Heath-Brown split of μ
+- B4 test (code/b4_typeII.py, logs/b4_typeII.log, ): BeyondB2's "LS1 loses Z^0.0333". Freedom: Vaughan/Heath-Brown split of μ
   into Type II pieces, Cauchy–Schwarz and a family mean value with ANY large-sieve constant Δ(N) ≥ max(U, N) (even the conjectural diagonal
   sextic one). Exponents in Z at the contact (δ_2, a = (1+δ_2)/2 = 0.713041, h = 0.809686, R = 0.626569): absolute a + hR = 1.220366;
   LS1 1 + hR/2 = 1.253662 (loss 0.0332965, = BeyondB2 C1); Type II ≥ 1/2 + h = 1.309686 (loss 0.0893: needs h(1 − R) < δ/2, here
@@ -76,7 +76,7 @@ the count envelope 𝒞 of §7; any finite chain, pads ≥ 0, lines, h, window.
 | amplification power (5/6, 5/4 = (3/2)(5/6)) | forced | sixth-power cofactor cores (BFlat §3.4) |
 | exact evaluation for a bound | already exact | second Poisson exact (Grouping.lean); limit ODE exact (PR 141 Curve.lean, PR 143 root) |
 | Gauss extension cost 4 (k ↦ k(∏p_i)⁴, K′ = … + 4u′) | named outside | the barrier lists "Poisson radius 1 − 6u" as excluded; tested below |
-**Test** (code/b1_twist.py, b1_chain.py; logs/b1_twist.log, b1_chain.log; 20–24 MB footprint, 36 s + 94 s). With K′ = 2(N+V) − 1 + κ + (4 − ρ)u′:
+**Test** (code/b1_twist.py, b1_chain.py; logs/b1_twist.log, b1_chain.log; 20– footprint, 36 s + 94 s). With K′ = 2(N+V) − 1 + κ + (4 − ρ)u′:
 Hc′ = 1 − (6 − ρ)u′ − κ + κP, payment K′ − N′ − V + Hc′ = N + V − u′ + κP unchanged, S_r = H·S_R + u/k + u, so
 Y = Hz + u(1/k − 2 + ρ/2), u = (1 − H)/(6 − ρ); limit r z′ = z − (1/thr − 2 + ρ/2)/(6 − ρ), start r0 = (28 − 10ρ)/(36 − 15ρ); thr unchanged.
 | ρ | r0 | z(0.7523) | θ (ODE) | θ − θ_∞ | finite chain (step 1/40000) |
@@ -87,7 +87,7 @@ Y = Hz + u(1/k − 2 + ρ/2), u = (1 − H)/(6 − ρ); limit r z′ = z − (1/
 | 0.1452 (formula at p = 3) | 0.784931 | 1.356e−3 | 0.8733256007 | −2.03e−5 | 0.873325649 |
 | 1 (radius 1 − 5u) | 0.857143 | 7.737e−3 | 0.8730268822 | −3.19e−4 | — |
 | 1.042 | | | 0.873 | | |
-Gates (code/b1_gates.py, logs/b1_gates.log; 7 MB): PR 137's 14 stage gates (chain.py = ChainData) along the zero-pad twisted chain at
+Gates (code/b1_gates.py, logs/b1_gates.log; ): PR 137's 14 stage gates (chain.py = ChainData) along the zero-pad twisted chain at
 PR 137's step 1/4000: ρ = 24/289 all hold (min 2.3e−4, gate 2 at the left end 0.7335; gates 12, 14 8.2e−3 at the new top 0.7815);
 ρ = 0.1452 only gate 2 fails, by 1.1e−5 at r = 0.7337, far from the count crossing 0.752.
 **Correction to B2Below.** Its row "radius 1 − 5u → 0.8733384" kept the coefficient 1/k − 2 (chain_limit.py udiv); the consistent coefficient
@@ -116,7 +116,7 @@ with M2 ((3R+1)/4 − θ/2, θ = g/(6κ)); stage map Φ(B) = F♭(2B − 1) with
 cutoffs, Hölder mixtures, a trivial second factor, Heath-Brown splits, the 2/27 capacity (κ ≥ 3/4; equals 1/(18κ) at κ = 3/4), κ
 licensing (F♭ flat: 0.874312 even at κ = 1/2), M1's side condition 2r + 8z ≤ 3, twisted M2 (prime product Q inside the fourth moment;
 already used as the shift θ): all in class and none better (BFlat NOTE §3; QRHImprove REPORT3). No unused own-lemma freedom found.
-**Test** (code/b2_bflat.py, logs/b2_bflat.log; 8 s, 21 MB): BFlat's own pipeline (bflat_sens.py definitions, executed read-only), only
+**Test** (code/b2_bflat.py, logs/b2_bflat.log; 8 s, ): BFlat's own pipeline (bflat_sens.py definitions, executed read-only), only
 M2's prime cost 6κ replaced by a constant c:
 | c | 6κ (NF3) | 9/2 | 4 | 3 | 5/2 | **2** | 7/4 | 3/2 |
 |---|---|---|---|---|---|---|---|---|
@@ -136,7 +136,7 @@ M2 prime cost, whose per-unit sensitivity (+0.00019) looked smallest but which m
 δ → 0: a = 1/2, R = 1, K = 1, g = 0), which caps ℓ < 1/5 − 2b/15, against the direct line B = 11/12 − ℓ/4; so B > 13/15 + b/30.
 For ℓ > 1/5 the direct side's reflected-energy excess (5ℓ − 1)₊/4 (LP-attained over Lemma 14.3, REPORT3) forces 13/15 again.
 **Input class.** Rows summed in absolute value; any row-wise input up to GRH/Lindelöf for every row L-function; counts and moments of
-any strength; product, two-piece and mollified detectors; NF3/OpenAI Lemmas 14.2–14.3 on the direct side.
+any strength; product, two-piece and mollified detectors; NF3/external Lemmas 14.2–14.3 on the direct side.
 **Freedoms.**
 | freedom | verdict | reason |
 |---|---|---|
@@ -146,7 +146,7 @@ any strength; product, two-piece and mollified detectors; NF3/OpenAI Lemmas 14.2
 | direct-pairing phase saving λ (BeyondB2 S7) | would move it one-for-one | floor 13/15 + b/30 − λ, since C0 involves only (b, ℓ); no input gives λ > 0 |
 | trilinear step on the direct side (REPORT3 sketch, 28/33) | not alone | (G) still caps ℓ at 1/5 |
 | signed full-family sum at the generic-row end | tested | would relax (G); the original excess still forces 13/15, the trilinear one 28/33 |
-**Test** (code/b3_family.py, logs/b3_family.log; 8 s, 19 MB): BeyondB2's finite model (all characters mod prime q, exact L by FFT),
+**Test** (code/b3_family.py, logs/b3_family.log; 8 s, ): BeyondB2's finite model (all characters mod prime q, exact L by FFT),
 full family, T = L(1/2 − θ, χ)/L(0.75, ηχ̄). For q = 12289, 40961, 65537, 163841, θ ∈ {0, 0.047}, η ∈ {χ_7, 1}: ΣT / diagonal
 ((#rows)/L(1.25 − θ, η)) = 0.987–1.025; r_full = |ΣT|/Σ|T| = 0.11–0.18 for η = 1, flat in q; after removing the diagonal r_off =
 1.8e−4 … 6.1e−3 with r_off·√q = 0.07–0.68. The family first moment is its diagonal: signs buy no exponent at R = 1 unless the actual
@@ -160,7 +160,7 @@ LS1 = duality plus the large sieve in m: |Σ b_u F_u| ≤ Z‖b‖₂, against t
 **Freedom tested** (a different inequality in the same step): Vaughan/Heath-Brown split of μ into Type II pieces Σ α_a β_b χ_u(ab),
 Cauchy–Schwarz and a family mean value with ANY constant Δ(N) ≥ max(U, N) (even the conjectural diagonal sextic large sieve), or a
 subset large sieve Δ = N + #𝓑·U^{1/2}.
-**Test** (code/b4_typeII.py, logs/b4_typeII.log; 19 MB). Z-exponents at the contact (a = 0.713041, h = 0.809686, R = 0.626569):
+**Test** (code/b4_typeII.py, logs/b4_typeII.log; ). Z-exponents at the contact (a = 0.713041, h = 0.809686, R = 0.626569):
 absolute a + hR = 1.220366; LS1 1 + hR/2 = 1.253662 (loss 0.0332965 = BeyondB2 C1); Type II ≥ 1/2 + h = 1.309686 (loss 0.0893);
 subset large sieve 1.412168 (loss 0.1918). On the whole class domain [1/8, 5/6] × [0, 1/2] (native count) Type II never beats the
 absolute route (min loss 0.0085 at δ = 1/8, x = 0); it would need h(1 − R) < δ/2 (contact: 0.302 > 0.213).
@@ -182,9 +182,9 @@ not a mean square (BeyondB2 §3: phase-aligned subclasses carry the same magnitu
 - beyondb2 signed tools (N7): at the B_2 contact every mean-value signed tool loses to the absolute route: LS1 Z^0.0333, Vaughan Type II with
   any large-sieve constant ≥ U Z^0.0893, subset large sieve Z^0.1918 (family size U = Z^0.81 > Z^{1/2}) [CeilAudit2](Riemann/Deep/CeilAudit2/REPORT.md)
 
-## For the orchestrator
+## For the review
 - Tracker: PR 143 (exact continuum contact, θ_∞ itself) was merged 15 Nov 22:38 UTC; TREE N7 still calls it open. Newest PR is 143.
-- Not a discovery (corrections and identifications inside our audits); no Lean; nothing edited outside this folder and .scratch/ceilaudit2/.
+- Not a discovery (corrections and identifications inside our audits); no Lean; nothing edited outside this folder and [local file]
 
 RH relevance: N7
 
@@ -197,5 +197,5 @@ RH relevance: N7
 | code/b2_bflat.py | B2: BFlat's stage map (bflat_sens.py definitions, read-only) with constant M2 costs; lever map at cost 2 |
 | code/b3_family.py | B3: full-family signed sum vs diagonal in BeyondB2's finite model (finite_model.py rows, read-only) |
 | code/b4_typeII.py | B4: LS1, Type II and subset-LS exponents at the contact and on the class domain |
-| logs/*.log, *.err | outputs; /usr/bin/time -l footprints 7–24 MB (all < 300 MB); reviewer_b1.txt |
+| logs/*.log, *.err | outputs; /usr/bin/time -l footprints 7– (all < [measurement omitted]); reviewer_b1.txt |
 Run: uv run --no-project --with mpmath --with numpy [--with sympy] python3 code/<file> (each < 2 min, single thread).

@@ -61,7 +61,7 @@ Hint: Replace the deprecated name:
 'T4Red.T4Cell_of_dirGood' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T4Red.dirGood4_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T4Red.T4Cell_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
-memcap: peak 2558 MB, rc 0, 120 s
+
 
 real	2m0.719s
 user	1m43.034s

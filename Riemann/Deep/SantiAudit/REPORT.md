@@ -1,6 +1,6 @@
 AUDIT PASSED — Santibáñez-Leal's Thm 1.1 (Zenodo 23134787 v0.03: positive proportion of simple critical zeros in (T, T+T^θ] for every θ ∈ [0.527,1), h(0.527;κ) > 0.0005947542001) holds as written, unconditionally, given its exact attributed sources (Wang arXiv 2609.07918, Estermann FE, Young's main-term evaluation); no error found; its new off-diagonal estimate is correct but lossy.
 
-# SantiAudit — report (orca agent santiaudit, 12 Nov 2026)
+# SantiAudit — report
 
 ## Short answer
 - Chain: Thm 1.2 (short-window mollified moment, ν < νA = min{1/2, 2θ−1, (5θ−2)/6}) → Thm 1.3 (Levinson count, O/N ≥ κ = 1 − R⁻¹log c) → Thm 5.1 (parity product (Q−S)(N−O) ≥ 2(N−S)² + Wang's pair sum S_K/N → C(f)) → S/N ≥ h(θ;κ) = (3+κ−√((1−κ)(9−κ−8c(θ))))/4.
@@ -39,10 +39,10 @@ Everything: Thm 1.1 exactly as written. Range by moment route (honest tradeoffs)
 | Sec. 3 νA (paper) | 0.5264286 (stated 0.527) | proved (paper, audited) |
 | absolute Hankel bound, ν < (3θ−1)/4 | every θ > 1/2 | Lead E1: sketch + reviewer CORRECT on the key bound; needs full write-up, second check, novelty gate |
 
-## Lead E1 (for the orchestrator)
-Only §3.5 changes: per (g,p,q) the dual is ≪ T^ε g⁻¹(T/H)^{1/2} (X ≍ √(nT/pq), integration by parts against the width-H bump), total relative error T^{1/2+2ν−3θ/2+ε}. Steuding (2002) had this line only with linear Q (θ ≥ 0.552); combined with the degree-201 detector and the parity transfer it reaches every θ > 1/2, the natural barrier of the method. Constants: nu12.log, lead_h.log. Candidate N8 threshold result: run the AGENTS.md gate (own proof write-up, reviewer, arXiv/Zenodo novelty) before any DISCOVERIES entry.
+## Lead E1 (for the review)
+Only §3.5 changes: per (g,p,q) the dual is ≪ T^ε g⁻¹(T/H)^{1/2} (X ≍ √(nT/pq), integration by parts against the width-H bump), total relative error T^{1/2+2ν−3θ/2+ε}. Steuding (2002) had this line only with linear Q (θ ≥ 0.552); combined with the degree-201 detector and the parity transfer it reaches every θ > 1/2, the natural barrier of the method. Constants: nu12.log, lead_h.log. Candidate N8 threshold result: run the [local file] gate (own proof write-up, reviewer, arXiv/Zenodo novelty) before any DISCOVERIES entry.
 
 ## Files
-FULLPROOF.md (referee notes); arb_check.py/.log, arb_all.log (detector constants); onsets.py/.log; parity_fals.py/.log; check10.py/.log; nu12.py/.log, lead_h.py/.log; params_exp010.json (two frozen detector sets, CC BY 4.0, Zenodo 23135354). Peaks ≤ 25 MB.
+FULLPROOF.md (referee notes); arb_check.py/.log, arb_all.log (detector constants); onsets.py/.log; parity_fals.py/.log; check10.py/.log; nu12.py/.log, lead_h.py/.log; params_exp010.json (two frozen detector sets, CC BY 4.0, Zenodo 23135354). Peaks ≤ [measurement omitted].
 
 RH relevance: N8

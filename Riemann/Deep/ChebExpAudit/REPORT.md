@@ -8,7 +8,7 @@ Scope: discoveries/chebotarev-numeric.md and Riemann/Deep/ChebExp/ (DERIVATION.m
 
 | Item (page) | Verdict | Evidence (this audit) |
 |---|---|---|
-| (A) N𝔭 ≤ (0.49·log 3Δ_L)^32, every Galois L/K, L ≠ ℚ, every C; 𝔭 unramified, degree one | holds | implied by the certified 0.484 (monotone in c); cert rerun on a copy: ALL CERTIFIED, output identical to logs/cert_output.txt (95 s, 38 MB) |
+| (A) N𝔭 ≤ (0.49·log 3Δ_L)^32, every Galois L/K, L ≠ ℚ, every C; 𝔭 unramified, degree one | holds | implied by the certified 0.484 (monotone in c); cert rerun on a copy: ALL CERTIFIED, output identical to logs/cert_output.txt (95 s, ) |
 | (A) 0.29 / 0.151 / 0.108 / 0.094 for log Δ_L ≥ 10 / 100 / 1000 / 10⁴ | holds | chains start exactly at 10, 100, 1000, 10⁴ (coverage.py, exact rationals); 0.094 certified as a decimal only after the fix (cert_dec.py, logs/cert_dec_output.txt) |
 | (B) N𝔭 ≤ (0.73·log 3Δ_L)^{7.8978} given Liu's B_2; 0.595 / 0.426 / 0.366 / 0.344 | holds (input as audited) | implied by certified (0.62·log 3Δ_L)^{1/δ_2}: 1/δ_2 = 7.897769… < 7.8978 and c·log 3Δ_L ≥ 0.62·log 9 > 1 |
 | A uses only H(1/32) and classical inputs; B adds only H(δ_2) (and PARI nflist for Δ_L ≤ 257) | holds | δ enters cert.py only via DELTAS; CT chains never touch B2; A's direct range is 8 Kronecker computations |
@@ -22,7 +22,7 @@ Scope: discoveries/chebotarev-numeric.md and Riemann/Deep/ChebExp/ (DERIVATION.m
 | n_L ≤ log Δ_L/log(π/2), affine in n_L, both ends checked | holds | Minkowski induction re-derived; negative-B endpoint harmless (reviewer CORRECT) |
 | Ten chains, 405 kernels, monotone tails | holds | contiguity exact (no gap, no overlap); 46 entries (all first/last/min-margin/tail + 15 random) recomputed at 256 bits with own code: 0 flags, own margin = cert's + 0.6–1.4·10⁻³; tails positive by direct evaluation at Λ_N·f, f up to 10¹⁵ |
 | Direct ranges: A Δ_L ≤ 12 (8 fields), B Δ_L ≤ 257 (563 cases) | holds | 471 C2 rows identical to own Kronecker values; 92 others re-witnessed without idealprimedec/idealfrobenius/rnfidealprimedec, all ≤ B bound; the 27 rows where the file's prime is smaller all have p \| poldisc(f) (diffcheck.gp) |
-| Certificate paragraph (104 s, 38 MB, margin ≥ 0.0030, safe rounding) | holds | rerun 95 s, RSS 38 MB, min margin 0.00300; rounding directions checked line by line |
+| Certificate paragraph (104 s, , margin ≥ 0.0030, safe rounding) | holds | rerun 95 s, RSS , min margin 0.00300; rounding directions checked line by line |
 | Checks paragraph (1 013 926 cyclotomic classes, 0.4837; 508 S3 closures, 1524 classes, 0.108) | holds | Σφ(q), 3 ≤ q ≤ 2000, q ≢ 2 (4) = 1 013 926; s3_closure.gp: 508, 1524, 0.1081 |
 | Before paragraph (Δ_L^{310}, 12577, ≪ Δ_L^{40}, ≪ Δ_L^{16}, FSW Cor. 1.2 non-numeric c(δ)) | holds | arXiv TeX of 2105.14181, 1508.00287, 1902.08640, 2610.18491 read (FULLPROOF S7) |
 
@@ -57,9 +57,9 @@ Scope: discoveries/chebotarev-numeric.md and Riemann/Deep/ChebExp/ (DERIVATION.m
 DISCOVERIES.md l.11 (half-plane consequences line); TREE.md l.15 (N11 record and serrenum/koiran mentions); COROLLARIES.md l.41 (detfactor: ℓ ≤ (1.96q² log(12q²p))^{32}), l.42 (serrenum, Riemann/Deep/SerreNum), l.43 (koiran, Riemann/Deep/KoiranAM: x₀ via chebexp's certified kernel, its own constants not checked here), l.44 (harvest4: split prime ≤ (0.49 log 3|d|)^{32}, Riemann/Deep/Harvest4); Riemann/Deep/Harvest2/HARVEST.md; Riemann/Deep/LiuAudit/REPORT.md; Riemann/Tree/R399.lean.
 
 ## Review
-One reviewer subagent, given the Hadamard step (3.3), the maximum principle (3.4) and the affine endpoint logic of §5.2 inline with exact formulas: (i) subharmonicity and boundary sup CORRECT; (ii) Γ-factor signs, dropping ζ'/ζ, g CORRECT; (iii) endpoint logic and upper-rounded q with possibly negative artificial-endpoint B CORRECT. Its one flag, L = ℚ (Λ = 0, n_L = 1), is excluded by the hypothesis L ≠ ℚ (D l.18) and by Λ_a ≥ 2.5649 in every interval: verdict CORRECT.
+One reviewer review, given the Hadamard step (3.3), the maximum principle (3.4) and the affine endpoint logic of §5.2 inline with exact formulas: (i) subharmonicity and boundary sup CORRECT; (ii) Γ-factor signs, dropping ζ'/ζ, g CORRECT; (iii) endpoint logic and upper-rounded q with possibly negative artificial-endpoint B CORRECT. Its one flag, L = ℚ (Λ = 0, n_L = 1), is excluded by the hypothesis L ≠ ℚ (D l.18) and by Λ_a ≥ 2.5649 in every interval: verdict CORRECT.
 
 ## Files
-coverage.py, indep.py, gcheck.py, maxprin.py, falsify.py, compare_direct.py, direct_check.gp, diffcheck.gp, s3_closure.gp, d4_quartic.gp, hadamard.gp, cert_dec.py; logs/ (coverage, indep, gcheck, maxprin, falsify, compare_direct, direct_check, diffcheck, s3_closure, d4_quartic, hadamard, cert_rerun_output, cert_dec_output). Footprints (memcap peaks / RSS): cert rerun 38 MB RSS, cert_dec 22 MB, falsify 109 MB RSS (94 MB memcap), indep 34 MB, gcheck 14 MB, gp scripts parisize ≤ 128 MB, each < 40 s. Rerun: `uv run --no-project --with mpmath python3 indep.py 15` (≈ 2 min), falsify.py 600 (≈ 90 s); gp via a perl fork-and-kill timer.
+coverage.py, indep.py, gcheck.py, maxprin.py, falsify.py, compare_direct.py, direct_check.gp, diffcheck.gp, s3_closure.gp, d4_quartic.gp, hadamard.gp, cert_dec.py; logs/ (coverage, indep, gcheck, maxprin, falsify, compare_direct, direct_check, diffcheck, s3_closure, d4_quartic, hadamard, cert_rerun_output, cert_dec_output). Footprints (resource wrapper peaks / RSS): cert rerun  RSS, cert_dec , falsify  RSS ( resource wrapper), indep , gcheck , gp scripts parisize ≤ [measurement omitted], each < 40 s. Rerun: `uv run --no-project --with mpmath python3 indep.py 15` (≈ 2 min), falsify.py 600 (≈ 90 s); gp via a perl fork-and-kill timer.
 
 RH relevance: N7, N11

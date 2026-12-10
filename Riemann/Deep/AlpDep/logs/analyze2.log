@@ -376,4 +376,4 @@ TARGET GlobalTheory.Top.link_brest_alt dist 8 path:
     UpperTheory.Top.shape_closed_link_n_of_green [T] Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopShape.lean:33
     GlobalTheory.Top.link_brest_alt [T] Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/LinkBrest.lean:18
 TARGET Formalism.L2.DIV.linkDIVt_of_rowsK ids [927381] NOT REACHED
-memcap: peak 0 MB rc=0
+

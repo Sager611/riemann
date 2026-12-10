@@ -17,7 +17,7 @@ mu1 again, larger X': M0 = 66671 = [11, 19, 29], #t = 1847
    X'/sqrt(M0) = 80.0: brute 410.8349  main 412.2981  ratio 0.9965  (4 y-terms)
    X'/sqrt(M0) = 160.0: brute 557.4712  main 557.0238  ratio 1.0008  (3 y-terms)
       215.12 real       178.72 user         2.66 sys
-            13287424  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -33,4 +33,4 @@ mu1 again, larger X': M0 = 66671 = [11, 19, 29], #t = 1847
               638095  involuntary context switches
        1918331013594  instructions retired
         396242400542  cycles elapsed
-            12206440  peak memory footprint
+

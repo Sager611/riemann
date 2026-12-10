@@ -1,6 +1,6 @@
 {"q": 53, "d": 7, "g": 4, "n0": 2, "neq": 19360, "ncol": 169709, "sec": 0.5}
 {"nz": 3824, "forced_zero_orbits": 0, "eq_orbits": 790, "sec": 1.2}
-/home/ec2-user/riemann/Borsuk/agents/graph/code/circ_sos_gamma.py:204: FutureWarning: 
+Borsuk/agents/graph/code/circ_sos_gamma.py:204: FutureWarning:
     You didn't specify the order of the reshape expression. The default order
     used in CVXPY is Fortran ('F') order. This default will change to match NumPy's
     default order ('C') in a future version of CVXPY.
@@ -8,10 +8,10 @@
     
   B0 = cp.bmat([[cp.reshape(w00, (1, 1)), math.sqrt(q) * cp.reshape(w0, (1, k2 + 1))], [math.sqrt(q) * cp.reshape(w0, (k2 + 1, 1)), Re0]])
 {"built_sec": 1.5}
-/home/ec2-user/riemann/Borsuk/agents/graph/code/circ_sos_gamma.py:216: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+Borsuk/agents/graph/code/circ_sos_gamma.py:216: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
   prob.solve(solver=SOLVER, verbose=False)
 {"status": "optimal_inaccurate", "kappa": 0.20457853595270548, "max_eq_residual_all_rows": 0.00017601152483922612, "sec": 120.8}
-	Command being timed: "/home/ec2-user/venv/bin/python code/circ_sos_gamma.py 53 1,4,6,7,9,10,11,13,15,16,17,24,25 7 1e-4 CLARABEL aws/cert/gam_p53_d7.npz"
+	Command being timed: "[local path] code/circ_sos_gamma.py 53 1,4,6,7,9,10,11,13,15,16,17,24,25 7 1e-4 CLARABEL aws/cert/gam_p53_d7.npz"
 	User time (seconds): 867.09
 	System time (seconds): 185.02
 	Percent of CPU this job got: 865%
@@ -20,7 +20,7 @@
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 2464104
+
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
 	Minor (reclaiming a frame) page faults: 1008895

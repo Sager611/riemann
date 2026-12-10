@@ -1,8 +1,9 @@
-# t5_pinning.py (explore39): interlacing of the Weil form Q with its Markov part M = Q - pole (wmat, CCM basis, mpmath).
+# t5_pinning.py (analysis): interlacing of the Weil form Q with its Markov part M = Q - pole (wmat, CCM basis, mpmath).
 # Even: Q = M + 2 C C^T  => mu_k <= lam_k <= mu_{k+1};  odd: Q = M - 2 s s^T => lam_k <= mu_k <= lam_{k+1}.
 # S(c) = 2 sum_{n<c} Lambda(n)/sqrt(n) - (psi(1/4) - ln pi); E = M + S is the sub-Markov (killed jump) form; lambda_k(E) = mu_k + S.
+import os as _paths_os
 import sys, math, json, time, mpmath as mp
-sys.path.insert(0, '.scratch/explore39'); import wmat
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_FE3DD36D99', 'input-fe3dd36d99'))); import wmat
 from flint import ctx, fmpq
 cs = [float(x) for x in sys.argv[1:]]
 for c in cs:

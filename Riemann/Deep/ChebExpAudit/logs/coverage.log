@@ -10,4 +10,4 @@ L1000 c= 0.366 L0= 1000.0 first a= 1000.0 n= 59 last= tail tailstart= 5072.99978
 L10000 c= 0.344 L0= 10000.0 first a= 10000.0 n= 250 last= tail tailstart= 118876.65488861265 strict overlaps= 0 issues= [] h range 16.033 19.463 s0 range 1.0779 1.1024
 total kernels 405
 log13=2.564949357462 log258=5.552959584922
-memcap: peak 0 MB rc=0
+

@@ -1,8 +1,9 @@
 # nb2nd t7: fixed (N-independent) head corrections. For B*_K = argmax of the N-free head problem (support 1..K), check
 # L^2 I(V_N + B*_K/L) - C L - [J - Sigma_K] - R(N) -> 0 (claim: = -2<E, zeta B>-type coupling = O(N^-eps)), and the
 # second-order values of these constructions vs the optimum.
+import os as _paths_os
 import math, numpy as np, mpmath as mp
-O = '/Users/adriansager/playground/riemann/.scratch/nb2nd/'
+O = (_paths_os.environ.get('RIEMANN_PATH_9CCB7ACB62', 'input-9ccb7acb62') + '/')
 Z = np.load(O + 'G640.npz'); G = Z['G']; b = Z['b']; mu = Z['mu'].astype(float); NMAX = len(b)
 EG = 0.57721566490153286061; C = 2 + EG - math.log(4 * math.pi); J = 3.5626634565363677
 mp.mp.dps = 20

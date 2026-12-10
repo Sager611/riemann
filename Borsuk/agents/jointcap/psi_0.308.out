@@ -82,4 +82,4 @@ r=0.308 s=0.040 ell=0.2500: hits 0/150 psi=0.0000 maxang=0.0
 r=0.308 s=0.040 ell=0.2800: hits 0/150 psi=0.0000 maxang=0.0
 r=0.308 s=0.040 ell=0.3100: hits 0/150 psi=0.0000 maxang=0.0
 r=0.308 s=0.040 ell=0.3400: hits 0/150 psi=0.0000 maxang=0.0
-memcap: peak 68 MB, rc 0, 2903 s
+

@@ -1,7 +1,7 @@
 /-!
 # Round 430 — node N3 (Li/Keiper), round 10, falsification and rate questions: Fabbian's range authenticated (Zenodo 22839423, latest version 19 Sep 2026, Theorem 1: λ_n > 0 for n ≤ 693,318,936,098,417,738,514,687,162 = 77.03 T²); under RH the error of the trend is O(√n log n) (arXiv 1506.01755 Thm 4.1) and no oscillatory main term is proved; no new explicit Li claim to falsify; the Polson–Sokolov Thorin-measure restatement of RH (Zenodo 24086101/2, unseen) noted as a falsification candidate; archaeological seriation, paleoclimatology and cryo-EM transfer no tool
 
-* Node: N3 Li/Keiper (tenth round; R400 before). Round type: falsification and rate questions (AGENTS.md, 11 Nov).
+* Node: N3 Li/Keiper (tenth round; R400 before). Round type: falsification and rate questions ([local file], 11 Nov).
 * [check] Fabbian, Zenodo 22839423: latest version 19 Sep 2026 (no newer one), Theorem 1: λ_n > 0 for every
   n ≤ 693,318,936,098,417,738,514,687,162 ≈ 6.93·10^26 ≈ 77.03 T² from RH to height T ≈ 3·10^12: HOLDS ([check] removed).
 * Rate: under RH λ_n = (n/2)(log n − 1 − log 2π + γ) + R(n) with R(n) = O(√n log n) (arXiv 1506.01755, Thm 4.1);
@@ -9,7 +9,7 @@
   Keiper's trend; Maślanka's and Coffey's oscillation formulas were never tested against the n ≤ 10^5 data (a computable
   falsification target).
 * Falsify: no new explicit claim on Li/Keiper coefficients in the October–November listings (0 title hits) or on Zenodo
-  beyond known items (the orchestrator ran lst.py after the scout returned nothing); Dirichlet: 1507.03431 Prop. 1 is
+  beyond known items (the review ran lst.py after the review returned nothing); Dirichlet: 1507.03431 Prop. 1 is
   conditional on RH to height T (already R296); λ_1(χ_{−3}) = 0.0566149849 and λ_1(χ_{−4}) = 0.0777839900 recomputed
   from L′/L(1, χ): positive.
 * Harvest: 2204.01036 l.581–582 (better-conditioned variants of its Li-type determinant) and 2206.03682 l.522–527 (extension

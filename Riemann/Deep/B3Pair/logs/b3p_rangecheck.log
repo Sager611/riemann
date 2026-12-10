@@ -1,4 +1,4 @@
-# source: .scratch/b3pair/rangecheck.py (verbatim below), run 2026-11-20T13:13Z
+# source: [local file] (verbatim below), run 2026-11-20T13:13Z
 #> # b3pair range check at the new nu0 (referee request, 20 Nov 2026): every nu/theta hypothesis of the B3N/B3F chain, exact rationals.
 #> # Moment hypotheses at (theta', nu0) for every theta' in (theta_c, 1); counting/transfer at theta in (theta_c, 1). Linear in theta' => endpoints decide.
 #> from fractions import Fraction as F
@@ -61,4 +61,4 @@ R16 [B3F l.113, 177; E1 l.83] 0 < theta < 1 (c(theta), c'(theta) = cot^2(theta/s
 R17 [B3F l.114, 179-180; logs/b3p_arb_tty_4000.log] kappa(nu0, 44/5) - k*(theta_c) = 2.6350934196464372870e-7 +/- 7.35e-28 > 0 (Arb); k* decreasing => kappa > k*(theta) for theta > theta_c: OK
 R18 not used (B3F l.110; B3A l.74-80, 136-137): SL l.199 nu < theta - 1/2; SL l.536-538 theta > 1/2; SL l.731-732 theta - eta > 1/2; Taylor J > (1+nu-theta+delta)/(2theta-1) (E1 l.53; E1A l.60, 75): exact profile, no Taylor step
 ALL linear rows OK: True
-memcap: peak 0 MB rc=0
+

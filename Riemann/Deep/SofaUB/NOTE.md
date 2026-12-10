@@ -51,9 +51,9 @@ the near-vertical bound (never happened: 0 degenerate leaves). The split heurist
 Root grid 16 x 8 x 4 x 4 x 4 = 8,192 boxes: kx in [-K,K], kz in [0,K], t in [0,1], X(ya) in the range forced by
 both windows (slice half-extent <= s/sqrt2). Depth-first tree, one byte per node (0 leaf, d+1 split dim d at the
 midpoint): 32,247,596 nodes, 16,127,894 leaves = 7,434,183 infeasible + 579 near-vertical + 8,693,132 slice
-integral; max leaf bound 3.099999998842. codes.bin.gz 1.5 MB, sha256(raw) 3f888cf6...10017fd835.
+integral; max leaf bound 3.099999998842. codes.bin.gz , sha256(raw) 3f888cf6...10017fd835.
 python3 verify.py (stdlib only + cc): [1] exact constants (fractions); [2] compile, replay every leaf: PASS,
-372 s, 89 MB, one background core; [3a] 120 sampled leaves re-integrated exactly in rational arithmetic by an
+372 s, , one background core; [3a] 120 sampled leaves re-integrated exactly in rational arithmetic by an
 independent algorithm (all breakpoints, Simpson): C bound - exact >= 1.4e-12; [3b] Monte Carlo: random admissible
 tubes in sampled boxes lie below the leaf bound, 536 samples in infeasible boxes are all non-admissible;
 [3c] root coverage proved in exact rational arithmetic. Development tests: 2e5 area enclosures vs float clipping,

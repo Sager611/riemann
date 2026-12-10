@@ -1,9 +1,10 @@
-# explore44 c8: Prop TL at scale. 2-D W1 between mu_T (zeta(sigma+it), DH(sigma+it), t uniform in [1000, 2000]) and the Bohr lift, by exact
+# analysis c8: Prop TL at scale. 2-D W1 between mu_T (zeta(sigma+it), DH(sigma+it), t uniform in [1000, 2000]) and the Bohr lift, by exact
 # assignment on n-point samples, with same-law noise floors; then the TL bound min_R e^R W1 + A(R) vs the actual zero sum.
+import os as _paths_os
 import numpy as np, math, sys, time
 from scipy.optimize import linear_sum_assignment
 from scipy.spatial.distance import cdist
-sys.path.insert(0, '/Users/adriansager/playground/riemann/.scratch/explore44')
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_B80713A11D', 'input-b80713a11d')))
 from dhlib import hurwitz, f as fdh
 t0 = time.time(); rng = np.random.default_rng(4444)
 def primes_upto(n):

@@ -8,6 +8,8 @@ contact star).  Diametral pairs: (p, S_p(r)) and the antipodal pairs of dCap; no
 E_1 = q*(theta_r) + s*(theta_r),  q*(t) = P(cell of a random u reaches angle >= t from u),  s*(t) = P(cell of a random c contains
 c cos(t/2) +- e sin(t/2) for some unit e ⊥ c)  <=>  max |e| over {e ⊥ c : |<e, w_j>| <= <c, w_j>} >= tan(t/2)  (w_j = u_k - u_j).
 Fixed closed-form fan, uniform random u (Haar-equivalent).  Usage: star_family.py N SEED"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, itertools, numpy as np
 from scipy.optimize import nnls
 N, SEED = int(sys.argv[1]), int(sys.argv[2]); rng = np.random.default_rng(SEED)
@@ -30,7 +32,7 @@ for i in range(N):
     k = int(np.argmax(V5 @ u)); ecc[i] = np.degrees(np.arccos(np.clip(min_over_cell(-np.delete(V5, k, 0), u), -1, 1)))
     c = -u; kc = int(np.argmax(V5 @ c)); W = V5[kc] - np.delete(V5, kc, 0)
     B = np.linalg.svd(c[None])[2][1:]; M[i] = slab_max(W @ B.T, W @ c)
-np.save('/tmp/bc/star_family_%d.npy' % SEED, np.c_[ecc, M])
+np.save((_paths_os.path.join(_paths_tmp(), 'bc/star_family_%d.npy')) % SEED, np.c_[ecc, M])
 print('N', N, 'max ecc %.3f deg (cell diameter 131.810)' % ecc.max())
 for r in [0.3, 0.305, 0.31, 0.315, 0.32, 0.325, 0.33, 1 / 3]:
     th = 2 * np.degrees(np.arcsin(1 / (2 * np.sqrt(r)))); q = (ecc >= th - 1e-9).mean(); s = (M >= np.tan(np.radians(th / 2)) * (1 - 1e-12)).mean()

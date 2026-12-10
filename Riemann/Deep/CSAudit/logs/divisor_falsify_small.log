@@ -9,4 +9,4 @@ L5.5b sum_{n>x} d^2/n^s              max LHS/RHS = 1.000000  at (10000.0, 1.001,
 L5.6 d^2/n sum                       max LHS/RHS = 0.702476  at (10000.0, 'x=m', 10080.0)
 L5.7                                 max LHS/RHS = 0.435281  at (100, -1, 103.0)
 L5.8                                 max LHS/RHS = 0.401190  at (100, 2, 100.0)
-memcap: peak 18 MB rc=0
+

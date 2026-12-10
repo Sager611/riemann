@@ -19,9 +19,9 @@
 (d) g = 157/50       exact LDL: all pivots > 0: True (min pivot 8.023e-14); min eig of form/||f||^2 = 0.0013862476
 (d) g = 392699/125000 exact LDL: all pivots > 0: True (min pivot 7.978e-14); min eig of form/||f||^2 = 0.00047724867
 (d) g = 15707963/5000000 exact LDL: all pivots > 0: True (min pivot 7.978e-14); min eig of form/||f||^2 = 0.0004769063
-memcap: peak 14 MB rc=0
+
        17.91 real        12.42 user         9.48 sys
-            34504704  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -37,4 +37,4 @@ memcap: peak 14 MB rc=0
                42158  involuntary context switches
             68905630  instructions retired
             62539806  cycles elapsed
-             2179408  peak memory footprint
+

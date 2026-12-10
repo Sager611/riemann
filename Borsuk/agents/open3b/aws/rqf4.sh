@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/rqe_fast.py 0.999 0.22 -0.1 3 Borsuk/agents/open3b/exact/open3_adv1281_r0333_T99999.json Borsuk/agents/open3b/aws/ubincr_r0.3333_T0.999_s206_ad2.npy Borsuk/agents/open3b/aws/rqadv_T0.999_b0.25_s4.npy

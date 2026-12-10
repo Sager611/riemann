@@ -3,9 +3,10 @@
 # phases theta_p = (x/2) log p, p <= 4096, ~ independent uniform over a long window (Kronecker-Weyl);
 # sup over the window ~ level y* with P(Q >= y*) = 1/N_eff (Cramer large deviations of a sum of independent f_p(theta_p)),
 # N_eff = W * (max frequency log(4096)/2)/pi.  Also: head mass by prime.
+import os as _paths_os
 import sys, math, json
 import numpy as np
-sys.path.insert(0, 'Riemann/Deep/DBNHigh'); sys.path.insert(0, '.scratch/ceilaudit5')
+sys.path.insert(0, 'Riemann/Deep/DBNHigh'); sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_D6054E865F', 'input-d6054e865f')))
 import model as M, torus as T
 rows = M.load_rows(sys.argv[1]); out = {}
 for i in [int(x) for x in sys.argv[2].split(',')]:

@@ -1,6 +1,7 @@
 # P6/P8: convex 5-cell partitions (power diagrams) of an outer body, found by minimising a softmax surrogate of
 # "far pairs in a common cell"; evaluated exactly on samples (hard argmax).  Usage:
 #   python p6_pd.py BODY_JSON NSAMPLE THR SEED   with BODY_JSON = {"u": [...]} (Tolmachev H(u)) or {"rho":..,"P":[[..]],"cuts":[[n,c],..]}
+import os as _paths_os
 import numpy as np, sys, json, time
 sys.path.insert(0, 'Borsuk/code')
 from p5_T import H_params
@@ -73,4 +74,4 @@ if __name__ == '__main__':
         if f < best[0]: best = (f, np.concatenate([G, c[:, None]], 1))
         print(json.dumps({'restart': rs, 'phi_valid': round(f, 4), 'sec': round(time.time() - t0, 1)}), flush=True)
     print(json.dumps({'spec': spec, 'best_phi': round(best[0], 4)}), flush=True)
-    np.save('Borsuk/.scratch/pd_best.npy', best[1])
+    np.save((_paths_os.environ.get('RIEMANN_PATH_41E887EF8C', 'input-41e887ef8c.npy')), best[1])

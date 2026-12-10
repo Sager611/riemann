@@ -1,6 +1,6 @@
 #!/bin/bash
 # snap7 batch I: SNAP+ ratios at the row tops onto lower faces (k < m - 1). Numerical.
-cd ~/riemann
+cd $(git rev-parse --show-toplevel)
 O=Borsuk/agents/snap7/aws
 S=Borsuk/agents/snap7/snapplus3.py
 $PY $S 5 3 2/5 > $O/I_5_3_top.json 2>&1 &

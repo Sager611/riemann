@@ -1,4 +1,4 @@
-# Nov 2026 arXiv papers near Theorems U / C4 / A3 (edm6, fetched 2026-12-04 ~15:30 UTC; scout returned empty, fetched directly)
+# Nov 2026 arXiv papers near Theorems U / C4 / A3 (edm6, fetched 2026-12-04 ~15:30 UTC; review returned empty, fetched directly)
 
 - arXiv:2611.05631 (Lopez-Campos), "On Diameter Graphs Problems: A proof of Brass's Conjecture": abstract — "is there a constant
   c = c(k,d) such that from every finite point set S ⊂ R^d one can remove at most c points so that the subgraph of the diameter
@@ -10,4 +10,4 @@
   "The theorem is formalised in Lean." Method: six cones at small circumradius, five balls meeting every diametral pair at large
   circumradius, rational-polytope diameter bounds at intermediate radii (three contact points), improving Arman–Bondarenko–
   Prymak–Radchenko's seven balls. Overlap with U / C4 / A3: none. Relevant to the n = 4 proof side (contact-point reduction,
-  rational polytopes, Lean) — for the orchestrator.
+  rational polytopes, Lean) — for the review.

@@ -1,1 +1,0 @@
-cd Borsuk/agents/low5 && bash run_jobs.sh jobs_multifan.txt aws/multifan.jsonl 4 multifan.py

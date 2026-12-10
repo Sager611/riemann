@@ -16,5 +16,5 @@ box log x in [60, +0.01]: RobinCH m >= 0.71833, odd corr <= 1.739e-11
 box log x in [100, +0.01]: RobinCH m >= 0.71392, odd corr <= 5.92e-20
 box log x in [107.5, +0.01]: RobinCH m >= 0.066509, odd corr <= 1.495e-21
         0.74 real         0.56 user         0.08 sys
-            43859968  maximum resident set size
-memcap: peak 0 MB rc=0
+
+

@@ -14,7 +14,7 @@ cert: mu=16 L=1.3862944 N=1400 Omega=640.0 c=887.23 gamma=4.500000 s=3.642100 m_
   parity 1: proved margins  lambda_min(H) >= 5.660e-73;  ||W||_2 <= 2.986;  lambda_min(W^-1 + Z) >= 6.346e-74 > 0
 RESULT mu=16: CERTIFIED  Q(f) >= 1.00000e-76 ||f||^2 for every f supported in [-L, L], L = 1.386294361
       322.91 real       193.50 user        17.90 sys
-           783892480  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -30,4 +30,4 @@ RESULT mu=16: CERTIFIED  Q(f) >= 1.00000e-76 ||f||^2 for every f supported in [-
              1333122  involuntary context switches
        1808493096135  instructions retired
         494436370797  cycles elapsed
-          2187774064  peak memory footprint
+

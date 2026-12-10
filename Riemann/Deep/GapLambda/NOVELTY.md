@@ -8,7 +8,7 @@ the unconditional Λ > 3.18? Answer: no follow-up found; nothing beats 3.18 unco
 | arXiv API | id_list 2511.14415 | v1 only (2025-11-18), no journal ref |
 | OpenAlex | works citing W7106101550 (= 2511.14415) | 0 |
 | Semantic Scholar | citations of arXiv:2511.14415 | 0 |
-| arXiv listings 2026-10, 2026-11 (math.NT, math.CA, math.CV), `.scratch/lst.py` | titles `gaps? between\|large gaps\|consecutive zeros` (also `Wirtinger\|amplif` on 6 Nov) | 2610.14127, 2610.15291, 2610.22927, 2610.26038, 2610.28527, 2610.31744, 2610.36293: none unconditional large gaps for ζ |
+| arXiv listings 2026-10, 2026-11 (math.NT, math.CA, math.CV), `[local file]` | titles `gaps? between\|large gaps\|consecutive zeros` (also `Wirtinger\|amplif` on 6 Nov) | 2610.14127, 2610.15291, 2610.22927, 2610.26038, 2610.28527, 2610.31744, 2610.36293: none unconditional large gaps for ζ |
 | arXiv API | abs "amplified" AND "fourth moment" | 2606.27323 (Durkan-Page, two-piece amplified moments): cites BHSJ (main.tex l.355) for the amplifier, uses it for moment lower bounds only (no "gap" hit); 2610.15291 unrelated |
 | arXiv API | ("gaps between consecutive zeros" OR Wirtinger) AND zeta, 2024-2026 | 2610.26038 (RH, small gaps), 2604.05733 (small gaps) |
 | arXiv API | au:Milinovich AND ti:gaps | 1410.3635 (3.18), 0910.2052 (RH, 2.69), 2208.02359, 2610.31744: no newer unconditional value |

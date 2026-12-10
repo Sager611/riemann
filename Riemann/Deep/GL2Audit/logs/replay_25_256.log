@@ -8,7 +8,7 @@ tails: R_tail=[0.5367228742 +/- 3.69e-11] (core starts 0.5), R_tail(lam>=3.0)=[0
   1200/1276 replayed, 0 failures, 239s
 REPLAY 0.07005633 xi=25/256: 1257 dual + 19 crude cells, 0 failures; tails True, strip True -> REPLAY OK (250s)
       253.64 real       183.40 user         4.43 sys
-            87851008  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -24,5 +24,5 @@ REPLAY 0.07005633 xi=25/256: 1257 dual + 19 crude cells, 0 failures; tails True,
               447841  involuntary context switches
            528366701  instructions retired
            280197419  cycles elapsed
-            25772536  peak memory footprint
-memcap: peak 59 MB rc=0
+
+

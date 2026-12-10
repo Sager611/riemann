@@ -6,4 +6,4 @@
 (e) C2+C3/L K=50 alpha=1 beta=1.2: c = -0.01981 +- 0.01225; REML 6136.1
 (e) C2+C3/L K=50 alpha=1 beta=1.5: c = -0.02148 +- 0.03612; REML 6113.7
 (e) REML-weighted mixture over beta: c = -0.01916 +- 0.00349; weights [0.0, 0.022, 0.74, 0.229, 0.009, 0.0, 0.0]
-memcap: peak 78 MB rc=0
+

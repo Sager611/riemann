@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""q4_qlp.py -- explore16, transfer T2' (N6): Dimitrov-Shapiro's weak q-Laguerre-Polya class (arXiv 2606.17864) for Xi and DH.
+"""q4_qlp.py -- analysis, transfer T2' (N6): Dimitrov-Shapiro's weak q-Laguerre-Polya class (arXiv 2606.17864) for Xi and DH.
 
 B_q(sum a_k z^k/k!) = sum a_k q^{k(k-1)/2} (1-q)^k/(q;q)_k z^k maps LP into LP (their Thm), B_q f -> f as q -> 1, so
 RH <=> B_q F_Xi in LP for every q < 1 (Hurwitz), with F(w) = sum gamma(k) w^k/k! (GORZ normalisation).

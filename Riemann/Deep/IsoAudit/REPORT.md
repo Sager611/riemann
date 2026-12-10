@@ -1,6 +1,6 @@
 AUDIT PASSED: every item of the isolated-zeros claim holds as written — the chain (Lamzouri's Hilbert-space inequality with explicit errors, plus the new hinge lemma from Conrey's published mean value) re-derived step by step against the TeX, all constants recomputed independently, the certified values at every stated threshold reproduced, and no counterexample found.
 
-Auditor: isoaudit (Orca), 19 Nov 2026, 21:49–22:16 UTC. Target: discoveries/isolated-zeros.md, Riemann/Deep/IsoZero/ (DERIVATION.md, cert.py). Proof chain with source lines: [FULLPROOF.md](FULLPROOF.md) §A–H.
+Auditor: isoaudit, 19 Nov 2026, 21:49–22:16 UTC. Target: discoveries/isolated-zeros.md, Riemann/Deep/IsoZero/ (DERIVATION.md, cert.py). Proof chain with source lines: [FULLPROOF.md](FULLPROOF.md) §A–H.
 
 ## Items (verbatim from the page) and status
 | item | status | evidence |
@@ -35,6 +35,6 @@ Auditor: isoaudit (Orca), 19 Nov 2026, 21:49–22:16 UTC. Target: discoveries/is
 RECORDS.md l.23 (N8 record); TREE.md l.12 (N8 node: isolated zeros and the linear-combination result); discoveries/isolated-zeros.md; discoveries/linear-combinations-line.md (2p − 1 ≥ 0.344982508 uses this p(c) at c = 10⁻⁴; its transfer to L(s,χ) via Wu's Prop. 3.1, [D] §8, is outside this audit); discoveries/linear-combinations-three.md (imports the hinge bound); Riemann/Tree/R392, R395, R406.
 
 ## Files
-FULLPROOF.md (chain, source lines, all checks); indep_lib.py, indep.py (mpmath recomputation, logs/indep.log, 331 s, peak 49 MB); certvals.py (exact certified values via the unmodified cert.py, logs/certvals.log, 11 s, 15.8 MB footprint); fintest_lib.py, fintest.py, fintest2.py (finite-inequality falsification, logs/fintest.log, logs/fintest2.log); zcheck.py (real zeros, logs/zcheck.log; Odlyzko zeros1, 1.8 MB, downloaded to .scratch and deleted; ran 2 s, below memcap's first sample); logs/review.log (reviewer verdict and resolution).
+FULLPROOF.md (chain, source lines, all checks); indep_lib.py, indep.py (mpmath recomputation, logs/indep.log, 331 s, peak [measurement omitted]); certvals.py (exact certified values via the unmodified cert.py, logs/certvals.log, 11 s,  footprint); fintest_lib.py, fintest.py, fintest2.py (finite-inequality falsification, logs/fintest.log, logs/fintest2.log); zcheck.py (real zeros, logs/zcheck.log; Odlyzko zeros1, , downloaded to .scratch and deleted; ran 2 s, below resource wrapper's first sample); logs/review.log.
 
 RH relevance: N8

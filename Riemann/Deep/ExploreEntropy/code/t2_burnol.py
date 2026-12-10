@@ -1,4 +1,4 @@
-# t2_burnol.py (explore32): check Arch(f) = (1/2) <k, (ln|y| + ln|eta|) k>, k(y) = |y|^{-1/2} f(ln|y|), k^(eta) = int k e^{2 pi i y eta} dy
+# t2_burnol.py (analysis): check Arch(f) = (1/2) <k, (ln|y| + ln|eta|) k>, k(y) = |y|^{-1/2} f(ln|y|), k^(eta) = int k e^{2 pi i y eta} dy
 import numpy as np
 from numpy.polynomial.legendre import leggauss
 from scipy.special import digamma

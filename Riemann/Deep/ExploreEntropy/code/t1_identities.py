@@ -1,4 +1,4 @@
-# t1_identities.py (explore32): Beckner's constant vs the Weil archimedean symbol; Levy-Khintchine form; Burnol normalisation.
+# t1_identities.py (analysis): Beckner's constant vs the Weil archimedean symbol; Levy-Khintchine form; Burnol normalisation.
 import mpmath as mp, numpy as np
 mp.mp.dps = 30
 D = mp.digamma(mp.mpf(1)/4) - mp.log(mp.pi)

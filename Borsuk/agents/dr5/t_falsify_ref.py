@@ -1,4 +1,6 @@
 """Falsification of ref_check.py (agent dr5): corrupted copies of the sample certificates must FAIL.  Usage: t_falsify_ref.py"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import subprocess, sys, random
 random.seed(1)
 D = 'Borsuk/agents/dr5'
@@ -24,5 +26,5 @@ for how in ('tree_mult', 'tree_M', 'tree_R', 'cover_beta', 'cover_cut'):
     src = D + ('/cert_sample/DR5TREE_14_c0.txt' if how.startswith('tree') else '/cert_sample/DR5COVER_14.txt')
     res = []
     for k in range(3):
-        dst = '/tmp/dr5t/falsify_%s_%d.txt' % (how, k); corrupt(src, dst, how); res.append(run(dst))
+        dst = (_paths_os.path.join(_paths_tmp(), 'dr5t/falsify_%s_%d.txt')) % (how, k); corrupt(src, dst, how); res.append(run(dst))
     print(how, 'corrupted copies passing (should be 0 of 3; a harmless change may pass):', sum(res))

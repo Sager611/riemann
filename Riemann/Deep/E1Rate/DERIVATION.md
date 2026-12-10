@@ -109,7 +109,7 @@ Smallest gain case θ = 0.82 (just above 9/11), ν = 0.3657 < (4/7)(0.64) = 0.36
 exponents.py scans every block, N ≤ N0, both moduli, both orders, U on a grid: worst exactly at this block (exponents.log θ = 0.8182, 0.85).
 θ just above 1/2 (θ = 0.51, ν = (3θ−1)/4 = 0.1325, E1's limit): DI T2 exponent (1−2θ)/2 + 7ν/8 = +0.106 > 0 and type I 1 − 2θ + 7ν/4 = +0.212:
   the Kloosterman bounds are far worse than E1's absolute bound (exponent −0.0000 at ν → 0.1325); ν_C(0.51) = 0.0114. No gain; E1 unchanged.
-Numerics (falsify.py/.log, peak < 50 MB):
+Numerics (falsify.py/.log, peak < [measurement omitted]):
 - F1 (separation cost): Φ = e^{iX0√x}·bump on x ∈ (1,2): (∫|Φ̃(it)|dt/2π)/sup|Φ| over √(1+X0) = 1.25, 0.38, 0.20, 0.12, 0.097, 0.092 at X0 = 0, 10, 40, 160, 640, 2560:
   → constant: Λ ≍ √X0 confirmed (not smaller).
 - F2 (Lemma I): p ∈ {1009, 4001}, D ∈ {p^{3/4}, p, 4p}, X0 ∈ {0, 30, 300, 3000}, 12 random c each: max|S|/(D/p + √(p(1+X0))) ≤ 0.19 in all 24 cases ✓.
@@ -164,8 +164,8 @@ where h(θ;κ) is the maximum (θ ≲ 0.6), no Kloosterman gain exists.
   Their Cor 5 (k = 0): ν < min{a − 1/2, 1/4} (elementary diagonal range).
 - SL v0.03 (latest; versions 0.01–0.03 checked on Zenodo): ν_A, ν_B = min{1/2,(17/33)(2θ−1)} (BC), E1: (3θ−1)/4 (Steuding's line).
 - Tang arXiv 2608.14852: reciprocity for one twisted pair (p, q primes) on windows T^δ, H²/max{p,q} > T^{1+ε}; no mollifier average.
-- arXiv monthly listings math.NT 2026-10, 2026-11 (.scratch/lst.py, 28 title hits; none on short-window mollified moments); arXiv API:
+- arXiv monthly listings math.NT 2026-10, 2026-11 ([local file], 28 title hits; none on short-window mollified moments); arXiv API:
   abs:"short intervals" AND abs:mollifier; Kloosterman AND "short interval" AND zeta AND moment; "twisted second moment" AND short;
-  "mean square" AND "Dirichlet polynomial" AND "short interval"; scout's 8 arXiv queries (BCR 1411.7764, 1609.02539, 2508.11108, 1403.5786: θ = 1 only);
+  "mean square" AND "Dirichlet polynomial" AND "short interval"; review 8 arXiv queries (BCR 1411.7764, 1609.02539, 2508.11108, 1403.5786: θ = 1 only);
   Zenodo '"short intervals" mollifier Kloosterman': only SL's records. (4/7)(2θ−1) in windows T^θ not found.
 

@@ -1,4 +1,4 @@
-# hdx_garland.py (explore64): Garland/IMS localization of Weil's form on I = [-a, a], a = (ln c)/2, into links of half-width a'.
+# hdx_garland.py (analysis): Garland/IMS localization of Weil's form on I = [-a, a], a = (ln c)/2, into links of half-width a'.
 # Identity (exact, translation-invariant links chi_b = chi(. - b), int chi^2 = 1, m = chi*chi~):
 #   Q_a(f) = int_R Q(chi_b f) db + R(f),  R(f) = 2 int_0^{2a} (1-m(z)) (2cosh(z/2) - kappa(z)) C_f(z) dz - 2 sum_n w_n (1-m(ln n)) C_f(ln n).
 # Hard links chi = 1_[-a',a']/sqrt(2a'): 1 - m(z) = min(z/(2a'), 1).  Garland bound: Q_a >= e1(c') + lambda_min(R).

@@ -22,4 +22,4 @@ GlobalTheory.T.bk_law_entries_alt [T] dist=8 Development/AutomorphicArithmetic/T
 GlobalTheory.T.hServ_of_linkR [T] dist=8 Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/RowHServOfLinkStatement.lean:14-15
 GlobalTheory.T.large_unramified_exponent_bundles_exist_alt [T] dist=7 Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/MemberBundlesLargeUnramifiedExponents.lean:69-70
 GlobalTheory.row_hInstR_of_hU [T] dist=8 Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/RowHInstROfHU.lean:8-12
-memcap: peak 18 MB rc=0
+

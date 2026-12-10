@@ -1,13 +1,14 @@
 
+import os as _paths_os
 import re, itertools, collections, sys
-B='/Users/adriansager/playground/riemann/.scratch/oaicx/pp/A-counterexample-to-Sidorenkos-conjecture-September-23-2026/build/sections/complex.tex'
+B=(_paths_os.environ.get('RIEMANN_PATH_CB2A985253', 'input-cb2a985253.tex'))
 t=open(B).read()
 # Table 1 rows: j & i1&i2&i3 & j12&j13&j23 & bits
 rows=re.findall(r'^(\d+)\s*&(\d+)&(\d+)&(\d+)\s*&(\d+)&(\d+)&(\d+)\s*&([01]{3})\\\\',t,re.M)
 assert len(rows)==22, len(rows)
 faces=[tuple(map(int,r[1:4])) for r in rows]; opp=[tuple(map(int,r[4:7])) for r in rows]; bits=[r[7] for r in rows]
 # Lean faces
-L=open('/Users/adriansager/playground/riemann/.scratch/oaicx/files/lean/ComparatorChallenges/SidorenkoCounterexample.lean').read()
+L=open((_paths_os.environ.get('RIEMANN_PATH_39700A3A37', 'input-39700a3a37.lean'))).read()
 lf=[tuple(map(int,x.split(','))) for x in re.findall(r'\{(\d+,\d+,\d+)\}',L)]
 print('lean faces == table faces:', lf==faces)
 # (1) pair in exactly two faces, |E|=33, neighbour columns correct, connected

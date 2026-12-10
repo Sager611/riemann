@@ -127,7 +127,7 @@ q(w0) < 0 & no root in (w0, ∞), w0 = 2·3.14159265·s²U² < 2πs²U² ⇒ f^ 
 J_θ(f) = p(0) + (s²/π)Σ_k p_k2^k k!(1 − e^{−X}Σ_{j≤k}X^j/j!), X = πθ²/s² (substitute v = πα²/s²). f^(0) = s·q(0).
 
 
-## 5. Certificate re-verification (cert768; all runs on copies in /tmp, memcap 290 MB; logs in logs/)
+## 5. Certificate re-verification (cert768; all runs on copies in /tmp, resource wrapper ; logs in logs/)
 | check | method | result |
 |---|---|---|
 | rerun cert_aug.py (float corners) | as shipped, EPS = 1/1000 | identical: c_cert = −0.3478616532, margin [0.001462588425 ± 3.53e-13] PASS (rerun_cert768.log) |
@@ -148,8 +148,8 @@ interpolation; δ = dg/5 aligned with the nodes), R2 (A(y) = A(U) = A[77] for y 
 of A ~10⁻¹⁶ is covered by the final +10⁻¹² and by the FULLARB pass). Page erratum: discoveries/small-gap-hardcore.md displays
 "c_cert ≈ −0.3478618", a mis-rounding of −0.3478616532 (to 7 decimals −0.3478617); it understates the certified bound by 1.5·10⁻⁷.
 The statement is still true (sup Φ ≈ −0.3478846) but not what the checker certifies; the margin uses the full value.
-Memory: xcheck_aug.py peaks at 266 MiB RSS (ru_maxrss; its last line builds 43 Hermite arrays of 400,001 floats); memcap's ~3 s
-sampling reported 23 MB and reports 0 MB for runs shorter than one sample. Under the cap, but the watchdog misses short bursts.
+Memory: xcheck_aug.py peaks at [measurement omitted] RSS (; its last line builds 43 Hermite arrays of 400,001 floats); resource wrapper's ~3 s
+sampling reported  and reports  for runs shorter than one sample. Under the cap, but the review misses short bursts.
 
 
 ## 6. Falsification attempts (none succeeded)

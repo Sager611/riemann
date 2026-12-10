@@ -6,9 +6,9 @@ t->inf: Smax/D=0.5944 S1max/D=0.3707
   single harmonic, LP placement, w = 0.0a: a=1.30(c=13.5):-0.208 a=1.40(c=16.4):-0.337 a=1.50(c=20.1):-0.472 a=1.60(c=24.5):-0.614 a=1.70(c=30.0):-0.763 a=1.78(c=35.2):-0.888 a=1.93(c=47.0):-1.125
   t=1e+20 (D=7.04, Smax=7.73, S1max=3.78), w=0.03a: a=1.30:-0.464 a=1.40:-0.548 a=1.50:-0.638 a=1.60:-0.735 a=1.70:-0.842 a=1.80:-0.957
   t=1e+100 (D=36.35, Smax=26.53, S1max=14.65), w=0.03a: a=1.30:-0.306 a=1.40:-0.425 a=1.50:-0.548 a=1.60:-0.673 a=1.70:-0.802 a=1.80:-0.935
-memcap: peak 23 MB rc=0
+
        15.46 real        11.29 user         9.01 sys
-           126255104  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -24,4 +24,4 @@ memcap: peak 23 MB rc=0
                31485  involuntary context switches
             71383295  instructions retired
             51602727  cycles elapsed
-             2163024  peak memory footprint
+

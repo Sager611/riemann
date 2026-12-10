@@ -111,4 +111,4 @@ p  class  a_p(A)  a_p(B)  alpha(brute)  alpha(Cornacchia)  alpha+conj  check
 53 F_p2 trace 90 expected 90 ok
 59 F_p2 trace -118 expected -118 ok
 SUMMARY split=44 inert=50 Fp2=16 mismatches=0
-memcap: peak 0 MB rc=0
+

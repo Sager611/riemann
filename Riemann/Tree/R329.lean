@@ -5,7 +5,7 @@
 * [check] Selberg class: no 2025-2026 classification beyond 2503.02492 (degree 2, conductor 1); density hypothesis for
   degree <= 2 in Re s >= 0.9 (2408.00617) not improved (2605.03665 is about extreme values): HOLDS.
 * Computation (the repo's adversarial object): the Davenport-Heilbronn function with chi mod 5, chi(2) = i, has the zero
-  0.808517182457 + 85.699348485378 i (mpmath findroot, residual 1.2e-32; |f| = 5.2e-12 at explore5's rounded value;
+  0.808517182457 + 85.699348485378 i (mpmath findroot, residual 1.2e-32; |f| = 5.2e-12 at analysis's rounded value;
   independent Hurwitz-zeta evaluation agrees): HOLDS.
 * Harvest: 2503.02492 leaves open (unnumbered remarks) the degree-2 classification of S-sharp for conductors q = 2, 3, 4
   (TeX l.165), a conductor / root-number / H_n characterization (l.219) and a pattern for d_F(l) (l.489).

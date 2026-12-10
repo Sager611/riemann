@@ -1,4 +1,4 @@
-/* Independent test of the Pruning Lemma (Lemma 2.1) of OpenAI's
+/* Independent test of the Pruning Lemma (Lemma 2.1) of external's
    "A proof of Seymour's second-neighborhood conjecture" (Sep 23 2026).
    For a finite set X, ANY binary relation ->, and families R, C of ordered
    pairs, the lemma claims subfamilies R', C' with no conflicts, keeping every

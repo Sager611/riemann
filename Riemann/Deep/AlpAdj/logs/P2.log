@@ -8,4 +8,4 @@ l = 5 (Tate normal form E(t), 5-torsion point), v_5(N) = 1, a_5 = +1 (split):
   t = -20 N = 6190 j = -17853458131388881/1980800000
 check first l = 3 curve: CM? 0  v_3(j) = -3 (< 0: multiplicative)
   Tate curve at 3: rho|G_3 = (chi * ; 0 1) with unramified parts a_1 = a_2 = 1 (a_3 = +1) => psi_1/psi_2 = chi_cyc exactly => FreeRatios fails on G_3 cap G'
-memcap: peak 0 MB rc=0
+

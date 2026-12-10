@@ -256,8 +256,8 @@ at most 9.3% of the bound.
 python-flint 0.9 Arb balls at 200 bits; every inequality is a certified sign (`pos`), otherwise the run aborts. Floats only choose δ
 (converted to exact rationals) and cell boundaries. Upward roundings: all bounds are upper bounds of balls; constants of the inputs
 are used as stated (0.22737, 1.567, 0.137, 0.443, 1.588, 1.01624, 1.03883, 2.50637) or rounded up (B). One command:
-`uv run --no-project --with python-flint --with mpmath python3 cert.py all` (14 s, ~50 MB). The sieve part of Theorem 2 (q < 100) and the
-sanity checks: `uv run --no-project --with numpy python3 sanity.py` (7 min, ~0.5 GB).
+`uv run --no-project --with python-flint --with mpmath python3 cert.py all` (14 s, ~[measurement omitted]). The sieve part of Theorem 2 (q < 100) and the
+sanity checks: `uv run --no-project --with numpy python3 sanity.py` (7 min, ~[measurement omitted]).
 
 **Independent float checks (not part of the proof).** xcheck.py recomputes the zero sums Z of Lemma Z and Lemma Zζ' by fine upper
 Stieltjes sums with the undecomposed BMOR and Rosser bounds: the closed forms are larger (safe) by 0.02–1.6% for L ≥ 9.2 and by 27% at

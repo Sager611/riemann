@@ -2,9 +2,10 @@
 # ceilaudit5 fullscan.py: actual running sup of row i's FULL head polynomial (all 4095 labels n <= 4096, composites included)
 # Q(x) = sum_n c_n cos((x/2) log n) over x in [X, X + W], grid step h, via type-1 NUFFT (finufft) in chunks of J samples;
 # compared with the Cramer levels of the prime-power part (independent phases).
+import os as _paths_os
 import sys, math, json, time
 import numpy as np, mpmath as mp, finufft
-sys.path.insert(0, 'Riemann/Deep/DBNHigh'); sys.path.insert(0, '.scratch/ceilaudit5')
+sys.path.insert(0, 'Riemann/Deep/DBNHigh'); sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_D6054E865F', 'input-d6054e865f')))
 import model as M, torus as T
 mp.mp.dps = 40
 row_i = int(sys.argv[2]); W = float(sys.argv[3]); h = float(sys.argv[4]); J = int(sys.argv[5])

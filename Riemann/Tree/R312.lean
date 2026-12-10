@@ -7,7 +7,7 @@
   {kappa_{chi,p}(1/(kx))} (principal chi: sum b_k k^{-alpha} = 0) iff L(s, chi) != 0 on Re s > 1/p. nblp's proof should
   adapt (mu(k) -> mu(k) chi(k), completed xi_chi with gamma factor Gamma((s + alpha_chi)/2), principal pole,
   q-dependent constants), giving it unconditionally for p <= 1/0.87338196661320752 = 1.14497 by the Lean-checked
-  half-plane for all Dirichlet L-functions: next Orca target (IDEA, routine extension).
+  half-plane for all Dirichlet L-functions: next analysis target (IDEA, routine extension).
 * Noor's Hardy-space model (Ghosh-Kremnizer-Noor-Santos 2206.00434, Theorem 'Half-plane 1 < p < 2'): the open converse
   (zeta != 0 on Re s > 1/p implies 1 in the H^p-closure of span{h_k}, h_k(z) = log((1 + ... + z^{k-1})/k)/(k(1 - z)))
   does not follow from our theorem: their L^2 identification H^2 = l^2_omega = M in L^2(0,1) has no L^p analogue

@@ -288,4 +288,4 @@ it 15 hasV 1 1; rules: Q 9 15038519 0 0 3374697 0 5659519 9568667 0 V 6 9 800889
   corner 0 vertex 0: L 2.6727 n 3.8117 m 3.8116  L*sqrt(n) 5.218 vs m
 fail patch v -1.000000 0.984497 0.992798 -0.812378 ax 0 s 0.00012207
 p7lean r0 7661/20000 D 624764401301/2^40 ok 0 nodes 238 leaves 201
-memcap: peak 1 MB, rc 2, 4 s
+

@@ -38,9 +38,9 @@ zeta t0=1e+08 L=16.58: points=48000 zeros=2999 (per unit 0.9997) <F^2>=1.0384 M4
   tau=0.7rms: zeros kept 0.1864; |E| 0.2305; E carries 0.9318 of <F^2>, 0.9993 of <F^4>; L2 err 0.2937; max|C_f-C_F|/<F^2> 0.4425; M4 -0.2956 rel; max|G_f-G_F| 0.0194; M1 0.7220
   tau=1.0rms: zeros kept 0.1244; |E| 0.1502; E carries 0.8748 of <F^2>, 0.9976 of <F^4>; L2 err 0.6296; max|C_f-C_F|/<F^2> 0.8284; M4 -0.5059 rel; max|G_f-G_F| 0.0523; M1 0.7834
   tau=1.5rms: zeros kept 0.0637; |E| 0.0847; E carries 0.7767 of <F^2>, 0.9911 of <F^4>; L2 err 1.6043; max|C_f-C_F|/<F^2> 1.8619; M4 -0.7793 rel; max|G_f-G_F| 0.1794; M1 0.8707
-memcap: peak 74 MB rc=0
+
        15.83 real        12.93 user         8.52 sys
-            94945280  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -56,4 +56,4 @@ memcap: peak 74 MB rc=0
                35356  involuntary context switches
             73825005  instructions retired
             62746931  cycles elapsed
-             2244944  peak memory footprint
+

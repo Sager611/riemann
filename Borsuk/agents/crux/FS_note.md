@@ -1,6 +1,6 @@
 # Theorem FS — normal-cone partitions of constant-width bodies; finitely many singular points; the crux (agent crux)
 
-Status: PROVED — fresh reviewer NO GAPS (review/FS_review_1.md; its elementary extension argument is used below). Novelty scout:
+Status: PROVED — fresh reviewer NO GAPS (review/FS_review_1.md; its elementary extension argument is used below). Novelty review:
 not found (closest: Hadwiger 1945/46 smooth bodies; Dekster 1988 blunt bodies, 1993 'belt of regular points'; review/FS_novelty_scout_1.md).
 Not crux-specific except the corollary.
 

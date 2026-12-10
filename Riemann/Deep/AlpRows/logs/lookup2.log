@@ -17,4 +17,4 @@ GlobalTheory.SquareSt.LocalMatching [D] dist=7 Development/AbelianVarietyTheory/
 GlobalTheory.SquareSt.ThetaIntegralsAgree [D] dist=7 Development/AbelianVarietyTheory/Statements/HeckeThetaIntegrals/ThetaIntegralsAgree.lean:36-44
 UpperTheory.N.boundAtTwoThree_linked_of_recT [T] dist=5 Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/At23OfAll.lean:24-26
 UpperTheory.Zero.LLC.RecTExists [D] dist=4 Development/AutomorphicArithmetic/Foundations/LocalLanglands/IsRecTOfIsRec.lean:78-81
-memcap: peak 0 MB rc=0
+

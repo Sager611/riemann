@@ -1,8 +1,8 @@
                total        used        free      shared  buff/cache   available
 Mem:          126076       48284       73391          11        4400       76720
 USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
-ec2-user  764143  512 20.3 31854900 26229644 ?   Rl   07:30  21:57 /home/ec2-user/venv/bin/python Borsuk/agents/graph/code/p17_dual.py 19 1,2,3,5,7 5 
-ec2-user  764763  396  5.2 11467884 6738632 ?    Rl   07:32   7:08 /home/ec2-user/venv/bin/python code/sos_dual.py json:out/r44_16.jsonl:1 4 1e-4 CLAR
-ec2-user  764622  374  5.2 11479700 6736128 ?    Sl   07:32   7:37 /home/ec2-user/venv/bin/python code/sos_dual.py json:out/r44_16.jsonl:0 4 1e-4 CLAR
-ec2-user  758666  0.6  1.0 1648632 1332368 ?     S    07:04   0:12 /home/ec2-user/venv/bin/python Borsuk/agents/crux3/symcert.py Borsuk/agents/crux3/a
-ec2-user  737038  100  0.7 1604860 1025696 ?     Rl   05:04 150:34 /home/ec2-user/venv/bin/python Borsuk/agents/crux3/beta5.py Borsuk/agents/crux3/out
+ec2-user  764143  512 20.3 31854900 26229644 ?   Rl   07:30  21:57 [local path] Borsuk/agents/graph/code/p17_dual.py 19 1,2,3,5,7 5
+ec2-user  764763  396  5.2 11467884 6738632 ?    Rl   07:32   7:08 [local path] code/sos_dual.py json:out/r44_16.jsonl:1 4 1e-4 CLAR
+ec2-user  764622  374  5.2 11479700 6736128 ?    Sl   07:32   7:37 [local path] code/sos_dual.py json:out/r44_16.jsonl:0 4 1e-4 CLAR
+ec2-user  758666  0.6  1.0 1648632 1332368 ?     S    07:04   0:12 [local path] Borsuk/agents/crux3/symcert.py Borsuk/agents/crux3/a
+ec2-user  737038  100  0.7 1604860 1025696 ?     Rl   05:04 150:34 [local path] Borsuk/agents/crux3/beta5.py Borsuk/agents/crux3/out

@@ -1,4 +1,4 @@
-# t1c_unitarity.py -- explore3: are eigenvalue branches unimodular along Re b = 1/2 (cusp-form branches) and along
+# t1c_unitarity.py -- analysis: are eigenvalue branches unimodular along Re b = 1/2 (cusp-form branches) and along
 # Re b = 1/4 (zeta-zero branch)?  Track the eigenvalue through +-1 at a cusp form / through 1 at rho_1/2 along the
 # vertical line, print |lambda| and arg.
 import sys, time

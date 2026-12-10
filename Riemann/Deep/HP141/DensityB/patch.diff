@@ -1,5 +1,5 @@
---- /Users/adriansager/playground/riemann/Riemann/Deep/DensityB/verify.py	2026-11-05 20:43:07
-+++ /Users/adriansager/playground/riemann/Riemann/Deep/HP141/DensityB/verify.py	2026-11-14 20:25:44
+--- Riemann/Deep/DensityB/verify.py	2026-11-05 20:43:07
++++ Riemann/Deep/HP141/DensityB/verify.py	2026-11-14 20:25:44
 @@ -16,14 +16,14 @@
          fr *= 10; dgt = fr.numerator // fr.denominator; digs += str(dgt); fr -= dgt
      return f"{s}{ip}.{digs}"

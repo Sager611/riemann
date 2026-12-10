@@ -1,6 +1,6 @@
 # AlpKato: falsification probes
 
-Code: code/; logs: logs/. Each script ran alone under .scratch/memcap.sh 290 (peaks in the logs' last line).
+Code: code/; logs: logs/. Each script ran alone under [local file] 290 (peaks in the logs' last line).
 
 ## P1 (KatoTwoW, probe a): CM forms of level 7 — the integral reading would fail, the rational one cannot
 - f_e = θ(ψ^{2e}) = ½ Σ_{α ∈ O_K} α^{2e} q^{Nα}, K = Q(√−7), weight 2e+1, level 7, nebentypus (−7/·), CM by K (ψ((α)) = (α/√−7)·α; ψ^{2e} is unramified). For e = 1 this is η(z)³η(7z)³: code/p1_cm7.py checks the η-product against the θ-series for n ≤ 400 (exact integers: True), a_p = 0 at inert p ≤ 400, θ(1/t) = t³θ(t) (ε = +1), L(f,1) = 0.19673558706889585504…, L(f,2) = 0.46721176888437312394… (both ≠ 0, as Kato's theorem needs), L(f,1) = √7/(2π)·L(f,2) (functional equation, difference 0 at 40 digits), and L(f,2) = Ω²/8, Ω = 1.93331170561681154673… the real period of 49a1 (logs/p1_cm7.log).

@@ -20,7 +20,7 @@ group Z/7xZ/7, k=3: ok (110592 tuples, 27 distinct R, max count/bound 0.980)
 |G_q[d]| <= 2 d^omega(q) for 3 <= q <= 1200, d in {2,3,4,6,8,12,16}: violations 0, max ratio 1.000
 done 158.6 s
       159.28 real       124.03 user         1.89 sys
-            40337408  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -36,5 +36,5 @@ done 158.6 s
               242247  involuntary context switches
            517916852  instructions retired
            322351442  cycles elapsed
-            15811088  peak memory footprint
-memcap: peak 24 MB rc=0
+
+

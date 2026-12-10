@@ -5,4 +5,4 @@ T=  200.0  int|f|^2=   598.572 recipe=   600.381 rel=-0.0030 | int|L(psi)|^2=   
 T=  400.0  int|f|^2=  1321.358 recipe=  1320.616 rel=+0.0006 | int|L(psi)|^2=  2134.967 formula=  2151.096 rel=-0.0075
 T=  800.0  int|f|^2=  2890.167 recipe=  2880.938 rel=+0.0032 | int|L(psi)|^2=  4757.212 formula=  4745.807 rel=+0.0024
 T= 1200.0  int|f|^2=  4533.578 recipe=  4531.737 rel=+0.0004 | int|L(psi)|^2=  7541.746 formula=  7507.956 rel=+0.0045
-(run stopped by explore9 after T = 1200; T = 1600 would exceed the 1700 s alarm)
+(run stopped by analysis after T = 1200; T = 1600 would exceed the 1700 s alarm)

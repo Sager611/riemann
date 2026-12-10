@@ -1,4 +1,4 @@
-# run6.py (explore17): adversarial tests for the Phi-ladder deflation.
+# run6.py (analysis): adversarial tests for the Phi-ladder deflation.
 # (a) perturbed prime weight w_2 -> (1+eps) w_2: first-order shift of the ladder eigenvalues and the deflated complement;
 # (b) "moved zeros" form Q_test = Q_zeta + 4 Re F(z)^2 (even block; an off-line quartet +-z, +-conj z added; functional-equation
 #     symmetric, no Euler product), its own radical Phi_test = P(iD) Phi with P(t) = (t^2 - z^2)(t^2 - conj z^2).

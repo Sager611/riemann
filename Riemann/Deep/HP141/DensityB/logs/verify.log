@@ -1,4 +1,4 @@
-== start 19:36:14 cwd=/Users/adriansager/playground/riemann/Riemann/Deep/HP141/DensityB cmd: uv run --no-project python3 verify.py
+== start 19:36:14 cwd=Riemann/Deep/HP141/DensityB cmd: uv run --no-project python3 verify.py
 PASS hp141: B = theta141 lies below Liu's contact B2 = (777-sqrt1081)/852 (PR 141): (777-852B)^2 > 1081
 PASS B < 7/8
 PASS gB(1) = 1/2
@@ -40,9 +40,9 @@ PASS A(B-) closed form
 
 runtime 0.337 s
 ALL PASS
-memcap: peak 0 MB rc=0
+
         7.54 real         0.82 user         4.39 sys
-            28868608  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -58,5 +58,5 @@ memcap: peak 0 MB rc=0
                 7158  involuntary context switches
             60856030  instructions retired
             41820995  cycles elapsed
-             2228560  peak memory footprint
+
 == end 19:36:22 rc=0

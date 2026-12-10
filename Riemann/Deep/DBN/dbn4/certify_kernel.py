@@ -9,6 +9,7 @@ So the claim <=> P >= 0 on D>=0, 0<=B<=v<=rho^2.  Substitute D=z/(1-z), v=rho^2 
 Pt(z,p,u) = (1-z)^5 P  (degree <= 5 in each variable), and prove Pt >= 0 on [0,1]^3 by exact
 integer Bernstein coefficients with de Casteljau subdivision.
 """
+import os as _paths_os
 import sympy as sp, json, sys, time
 from fractions import Fraction as F
 from math import comb
@@ -94,7 +95,7 @@ def certify(r,rho,lam,M=None,maxnodes=200000):
                 geometry=ok,cap=cap,leaves=leaves,nodes=nodes,maxdepth=md,seconds=round(time.time()-t,3))
 if __name__=='__main__':
     print('degrees',DEGS)
-    base='/Users/adriansager/playground/riemann/.scratch/dbn3/src/anc/certificate/'
+    base=(_paths_os.environ.get('RIEMANN_PATH_2D2DAACEC0', 'input-2d2daacec0') + '/')
     S=json.load(open(base+'inputs/refined/SOURCE_RETUNED.json'))
     tot=0;t0=time.time()
     for idx,k in enumerate(S['kernels']):

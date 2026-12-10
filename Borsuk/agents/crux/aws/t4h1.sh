@@ -1,1 +1,0 @@
-bash Borsuk/agents/crux/aws_t4h.sh Borsuk/agents/crux/jobs_t4h1.txt t4h1 4

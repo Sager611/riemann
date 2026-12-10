@@ -1,5 +1,6 @@
+from pathlib import Path as _paths_Path
 import os,json,datetime,time
-ROOT='/Users/adriansager/playground/riemann'
+ROOT=(str(_paths_Path(__file__).resolve().parents[4]))
 d=json.load(open(ROOT+'/.scratch/oaisext/closure.json'))
 lib=os.path.join(ROOT,'.lake/build/lib/lean')
 def lines(m):

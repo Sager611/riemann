@@ -1,6 +1,7 @@
 # lp_ext.py: Krein/Bochner dual certificate test. Find an even extension E of W|(-L,L) on the gap L<=|x|<=P/2
 # of the circle R/PZ such that every Fourier weight m(r_k)+E^(r_k) >= t (r_k = 2 pi k/P). t>0 => Q >= t ||f||^2.
 # Usage: lp_ext.py c s basis(pt|hat) M B
+import os as _paths_os
 import sys, math, numpy as np, time
 from scipy.optimize import linprog
 from weil_lat import *
@@ -53,4 +54,4 @@ act = int(np.sum(w - t < 1e-7 * max(1, abs(t))))
 print(f'c={c:g} L={L:.4f} P={P:.4f} (s={s}) basis={basis} M={M} B={B}: K={K} nodes (r_K={rK:.1f}), '
       f'negative m(r_k) without E: {nneg0}; LP t* = {t:.4e}; min weight = {w.min():.4e}; '
       f'active nodes ~ {act}; sum|e| = {np.abs(e).sum():.3f}; LP {dt:.1f}s')
-np.save(f'/Users/adriansager/playground/riemann/.scratch/explore8/ext_c{c:g}_s{s}_{basis}{M}.npy', np.concatenate([[c, s, P, t], xs, e]))
+np.save(f'{_paths_os.environ.get("RIEMANN_PATH_EE93EF69C5", "input-ee93ef69c5")}{c:g}_s{s}_{basis}{M}.npy', np.concatenate([[c, s, P, t], xs, e]))

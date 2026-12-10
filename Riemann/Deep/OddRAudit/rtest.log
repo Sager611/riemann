@@ -16,6 +16,6 @@ b0=7/8 x_1 = 502965721: alpha_2 = 32, true (sqrt x log x) R(M) = [0.75541409 +/-
 b0=7/8 x_1 = 503976953: alpha_2 = 32, true (sqrt x log x) R(M) = [0.75541342 +/- 2.75e-9], RobinCH m on log x +- 0.001 = [0.50 +/- 5.52e-3], m < true: True
 b0=7/8 x_1 = 504995089: alpha_2 = 32, true (sqrt x log x) R(M) = [0.75545576 +/- 1.24e-9], RobinCH m on log x +- 0.001 = [0.50 +/- 5.42e-3], m < true: True
       165.98 real        93.73 user         1.76 sys
-           179339264  maximum resident set size
-memcap: peak 150 MB rc=0
+
+
 end 19:48:22

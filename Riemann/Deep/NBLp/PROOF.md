@@ -1,6 +1,6 @@
 # Natural-number Nyman–Beurling (Báez-Duarte) criterion in L^p(0,1), 1 < p < 2
 
-Node N5. Author: Orca agent `nblp`, 2026-11-05. Paper proof (no Lean). Every analytic input is either proved
+Node N5. Author: Study`, 2026-11-05. Paper proof (no Lean). Every analytic input is either proved
 here or quoted with its exact statement in §2.
 
 ## 0. Notation
@@ -78,7 +78,7 @@ with `A_p := K_p^{1/2} (2/r)^{1/r}`, `K_p := 4p/(2−p) + C_Γ/(2π)`,
 * **[C8]** (Elementary, `σ > 1`.) `ζ(s) = Π_p (1 − p^{−s})^{−1}`, `log ζ(s) = Σ_p Σ_{m≥1} p^{−ms}/m`,
   `|ζ(s)| ≤ ζ(σ)`, `|1/ζ(s)| = |Σ μ(n) n^{−s}| ≤ ζ(σ)`, `|log ζ(s)| ≤ log ζ(σ)`,
   `1/(σ−1) ≤ ζ(σ) ≤ σ/(σ−1)`; `ζ` is decreasing on `(1, ∞)`; `ζ(s̄) = conj ζ(s)`.
-* **[C9]** (OpenAI 2026; Lean-checked in `Riemann/Deep/QRH`.) `ζ(s) ≠ 0` for `Re s > 7/8`.
+* **[C9]** (external 2026; Lean-checked in `Riemann/Deep/QRH`.) `ζ(s) ≠ 0` for `Re s > 7/8`.
 * **[C10]** (Báez-Duarte, Rend. Mat. Acc. Lincei 2003, arXiv math/0202141.) RH `⟺` `χ ∈ W_2`.
 
 ## 3. Structure: proof of Proposition C

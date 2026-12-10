@@ -1,5 +1,5 @@
 {"q": 28, "d": 9, "TH": 0.0, "SA": false, "neq": 3181, "ncol": 21473, "nnz": 41338, "sec": 0.0}
 {"built_sec": 0.1}
-/home/ec2-user/riemann/Borsuk/agents/crit8/code/vc_sos_sym.py:156: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+Borsuk/agents/crit8/code/vc_sos_sym.py:156: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
   prob.solve(solver=SOLVER, verbose=False)
 {"status": "optimal_inaccurate", "kappa": -0.006144343871100784, "sec": 83.4}

@@ -1,10 +1,11 @@
 # evalind.py -- independent re-evaluation (mpmath, 40 digits; no flint, no import of the audited code) of the MertensCH/HP141
 # record constants from the DERIVATION.md formulas (Lemmas H1, H3-H5, CH piece) on the dumped float plan (parameters only).
+from pathlib import Path as _paths_Path
 import json, math, sys
 from mpmath import mp, mpf, zeta, log, exp, pi, sqrt
 mp.dps = 40
-M78 = '/Users/adriansager/playground/riemann/Riemann/Deep/Mertens78/'
-P = json.load(open('/Users/adriansager/playground/riemann/Riemann/Deep/MertensAudit/logs/plans.json'))
+M78 = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/Mertens78/')
+P = json.load(open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/MertensAudit/logs/plans.json')))
 BP = mpf('0.87334585610671858'); D = mpf('0.875') - BP
 TP = mpf(3000000000000); TPT = mpf(3000175332800); T1 = mpf(1000)
 assert TP + mpf('0.52') < TPT

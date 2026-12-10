@@ -3,7 +3,7 @@ sanity: L(1,(./5)) = 0.430408940964 (2 log((1+sqrt5)/2)/sqrt5 = 0.430408940964);
 min |L(1,chi)| complex chi: 0.251667 at (q, k) = (19543, 9615);  real chi: 0.246069 at (163, 81);  bound 0.11/3 = 0.036667: OK
 max |L(1,chi)|: 4.9614 at (18191, 9095) (side result (e) needs loglog q >= 3: not testable here)
        21.24 real        14.13 user         0.36 sys
-            61259776  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -19,5 +19,5 @@ max |L(1,chi)|: 4.9614 at (18191, 9095) (side result (e) needs loglog q >= 3: no
                32870  involuntary context switches
            434957674  instructions retired
            196418846  cycles elapsed
-            27066896  peak memory footprint
-memcap: peak 41 MB rc=0
+
+

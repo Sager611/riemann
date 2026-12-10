@@ -2,9 +2,11 @@
 """farcegar.py (agent crux3): is the far graph G_t(Y) (pairs at distance >= t) of a GIVEN finite point set Y 5-colourable?
 CEGAR: SAT (kissat) on a working subset, greedy extension to all of Y, add the failures.  UNSAT = a sub-set of Y whose far graph at t
 is not 5-colourable (exact-able with cert4.py far).  Usage: farcegar.py Y.npy T1,T2,... OUTPREFIX [TL_sec]"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, os, json, time, subprocess, numpy as np
 Y = np.load(sys.argv[1])[:, :4]; Ts = [float(t) for t in sys.argv[2].split(',')]; OUTP = sys.argv[3]
-TL = float(sys.argv[4]) if len(sys.argv) > 4 else 7200; KIS = os.environ.get('KISSAT', 'Borsuk/.scratch/tools/kissat/build/kissat')
+TL = float(sys.argv[4]) if len(sys.argv) > 4 else 7200; KIS = os.environ.get('KISSAT', (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')))
 M = len(Y); rng = np.random.default_rng(5); nnY = (Y * Y).sum(1)
 def far_edges(X, T):
     nn = (X * X).sum(1); D2 = nn[:, None] + nn[None] - 2 * X @ X.T; iu = np.triu_indices(len(X), 1); m = D2[iu] >= T * T

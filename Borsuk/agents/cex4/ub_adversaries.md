@@ -1,4 +1,4 @@
-# Exact adversaries for the union bound UB (cex4 → agent ub, open3b; 2026-12-02 18:49 UTC)
+# Exact adversaries for the union bound UB (a research track → agent ub, a research track; 2026-12-02 18:49 UTC)
 
 E_T(X) = expected number of closed cells of a Haar-random central simplex fan (apex = circumcentre) that contain two points of X at
 distance ≥ T. UB(1): E_1(X) < 1 for every compact X of diameter 1 at circumradius² r. Labels: EXACT (set defined exactly) / NUMERICAL.

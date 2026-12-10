@@ -1,4 +1,4 @@
-06:02:41 Riemann/Deep/B3Cert/Lean/Check rc=0 11s footprint=239MiB memcap: peak 199 MB rc=0
+06:02:41 Riemann/Deep/B3Cert/Lean/Check rc=0 11s footprint= resource wrapper: peak [measurement omitted] rc=0
 'E1PLean.theoremE1P' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E1PLean.theoremE1P_gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E1PLean.theoremE1P_parity' depends on axioms: [propext, Classical.choice, Quot.sound]

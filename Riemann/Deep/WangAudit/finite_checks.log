@@ -26,7 +26,7 @@ x=10000: sum a_n^2 - log x = -0.0299;  sum n a_n^2/(x log^2 2x) = 0.1455
 x=100000: sum a_n^2 - log x = -0.0119;  sum n a_n^2/(x log^2 2x) = 0.1848
 Lamzouri (eq:finite): min over 20000 random sets of LHS-RHS = -0.000000 (case |Z|, N_s, S_re, |S_im| = (2, 0, np.float64(4.0), np.float64(0.0)))
        23.06 real        16.65 user         0.40 sys
-           167559168  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -42,5 +42,5 @@ Lamzouri (eq:finite): min over 20000 random sets of LHS-RHS = -0.000000 (case |Z
                34268  involuntary context switches
          36356547224  instructions retired
          29286810946  cycles elapsed
-           152961552  peak memory footprint
-memcap: peak 58 MB rc=0
+
+

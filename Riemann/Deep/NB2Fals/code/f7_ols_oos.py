@@ -1,7 +1,8 @@
 # nb2fals f7: identifiable free-amplitude OLS fits (K = 0, 5; C2 + C3/L; weights 1/N) on N <= 5500 and their out-of-sample tests.
+from pathlib import Path as _paths_Path
 import os, sys, math, numpy as np
 os.environ['NB2F_NMAX'] = '5500'
-src = open('/Users/adriansager/playground/riemann/Riemann/Deep/NB2Fals/code/f1_fits.py').read().split("b20 = lambda m")[0].replace("NMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 4000", "NMAX = 5500")
+src = open((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/NB2Fals/code/f1_fits.py')).read().split("b20 = lambda m")[0].replace("NMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 4000", "NMAX = 5500")
 exec(src)
 for (lo, hi) in ((100, 640), (100, 5500)):
     m = sel(lo, hi); uu, NN, y = uall[m], Nall[m], Yall['C2'][m]

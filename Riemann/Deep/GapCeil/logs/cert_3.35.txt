@@ -17,10 +17,10 @@ kappa=67/20 N=24 D=50 gam=25 Nw=128 prec=292 (Gamma 7s, setup 8s)
   cell [1.40356,1.56490] -1                    True deltaD=[3.3704 +/- 2.26e-5] C=[0.15049 +/- 6.75e-7] deltaW=[3.2199 +/- 1.33e-5] chol=OK (24s)
   cell [1.56490,1.91994] +1                    True deltaD=[2.8239 +/- 4.02e-5] C=[0.14544 +/- 4.24e-6] deltaW=[2.6784 +/- 2.41e-5] chol=OK (24s)
   cell [1.56490,1.91994] -1                    True deltaD=[10.466 +/- 1.22e-4] C=[0.28968 +/- 2.32e-6] deltaW=[10.176 +/- 2.01e-4] chol=OK (24s)
-RESULT kappa=67/20: ALL_OK=True covered=True ; peak 129 MB, 24s
+RESULT kappa=67/20: ALL_OK=True covered=True ; peak [measurement omitted], 24s
 JSON logs/cert_3.35.json
        24.55 real        23.46 user         0.43 sys
-           135413760  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -36,4 +36,4 @@ JSON logs/cert_3.35.json
                14870  involuntary context switches
            429633263  instructions retired
            164107190  cycles elapsed
-            25280992  peak memory footprint
+

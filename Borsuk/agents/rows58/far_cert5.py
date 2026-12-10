@@ -7,13 +7,15 @@ LAM = 1 - 1e-9 and rounded to the grid 1e-12 (rationals); contacts exact in Q(sq
 Exact checks: |x|^2 <= 1/3, all pairwise |x - y|^2 <= 1 (admissible: X with the contacts has diameter 1 and smallest ball
 B(0, sqrt(1/3))), far edges |x - y|^2 >= T2.  Core by CaDiCaL assumptions (contacts fixed to colours 0, 1, 2: valid by colour
 symmetry); kissat + DRAT + drat-trim on the core CNF.  Usage: far_cert5.py X.npy T2 OUT [K] [CORE_ROUNDS]"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, subprocess, time, numpy as np
 from fractions import Fraction as F
 from math import lcm
 from pysat.solvers import Cadical153
 X = np.load(sys.argv[1]); T2 = F(sys.argv[2]); OUT = sys.argv[3]; K = int(sys.argv[4]) if len(sys.argv) > 4 else 6
 ROUNDS = int(sys.argv[5]) if len(sys.argv) > 5 else 4
-KIS = 'Borsuk/.scratch/tools/kissat/build/kissat'; DT = 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')); DT = (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 n, D = X.shape; LAM = 1 - 1e-9; G = 10 ** 12; R2 = F(1, 3)
 ang = np.radians([90, 210, 330]); CT = np.c_[np.sqrt(1 / 3) * np.cos(ang), np.sqrt(1 / 3) * np.sin(ang)]
 assert np.allclose(X[:3, :2], CT, atol=1e-12) and np.allclose(X[:3, 2:], 0, atol=1e-12), 'contacts'

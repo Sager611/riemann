@@ -1,4 +1,4 @@
-# sola.py (explore23, T3): SOLA/OLA kernels as Weil test functions. Q(f) = sum_rho F(g_rho) F(-g_rho), F(z) = int_W f(x) e^{izx} dx.
+# sola.py (analysis, T3): SOLA/OLA kernels as Weil test functions. Q(f) = sum_rho F(g_rho) F(-g_rho), F(z) = int_W f(x) e^{izx} dx.
 # An off-line pair (gbar, delta) contributes 2 Re A(gbar - i delta) = 2A(gbar) - delta^2 A''(gbar) + O(delta^4), A = F F*.
 import json, numpy as np
 PI = np.pi

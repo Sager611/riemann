@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""explore36 / fpb_check: exact global Le Cam pair F_{p,b}(s) = zeta(s) (1 + b p^{-s} + p^{1-2s}).
+"""analysis / fpb_check: exact global Le Cam pair F_{p,b}(s) = zeta(s) (1 + b p^{-s} + p^{1-2s}).
 A(s) = 1 + b p^{-s} + p^{1-2s} = (1 - al p^{-s})(1 - be p^{-s}), al + be = -b, al be = p.  p^s A(s) is symmetric
 under s -> 1 - s, so F has zeta's gamma factor, conductor p^2, root number +1, Euler product, a_n = 1 and
 Lambda_F(n) = Lambda(n) for n < p.  Zeros of A: p^{s-1/2} = w, w + 1/w = -b/sqrt(p).

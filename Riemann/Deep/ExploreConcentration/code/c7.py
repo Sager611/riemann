@@ -1,4 +1,4 @@
-# explore44 c7: rotation invariance. D_{t0}(t) = sum_{n<=N} n^{-1/2 - i(t - t0)}: every t0 gives the SAME law on T^inf (z_p -> p^{i t0} z_p is
+# analysis c7: rotation invariance. D_{t0}(t) = sum_{n<=N} n^{-1/2 - i(t - t0)}: every t0 gives the SAME law on T^inf (z_p -> p^{i t0} z_p is
 # a Haar-preserving rotation), so every T^inf functional inequality treats them alike; on [T,2T] their 4th moments differ once N > T^{1/2}.
 import numpy as np, time
 t0c = time.time()

@@ -3,5 +3,5 @@
 {"status": "solved", "kappa": 0.004642855251607635, "iters": 7675, "sec": 162.6}
 {"saved": "aws/cert/p17_scs.npz", "sec": 162.6}
 	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:43.13
-	Maximum resident set size (kbytes): 268508
+
 	Exit status: 0

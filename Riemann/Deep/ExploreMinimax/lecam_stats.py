@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""explore36 / lecam_stats: median Le Cam distance (relative operator norm) over many pairs, per L/L*.
+"""analysis / lecam_stats: median Le Cam distance (relative operator norm) over many pairs, per L/L*.
 usage: lecam_stats.py <set> <npairs> <M> <fracs> [delta|rel] [cap_spacings]"""
 import sys, os, math
 import numpy as np

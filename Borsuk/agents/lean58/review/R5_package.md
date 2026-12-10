@@ -1,6 +1,6 @@
 # Review package R5 (lean58: LNTop — top point of each row), 2026-12-04T15:27:45.601Z
 ## Module doc
-/-! # The top point of each row ⇐ splitting of sets containing a unit regular simplex (agent lean58)
+/-! # The top point of each row ⇐ splitting of sets containing a unit regular simplex (agent a research track)
 
 RegSplitK n k: every compact K ⊂ ℝⁿ of diameter 1 containing k + 1 points pairwise at distance 1 splits
 (RegSplit n = RegSplitK n n is Theorem B). At the top R² = (m-1)/(2m) of row m, the m contacts of an m-contact
@@ -52,5 +52,5 @@ theorem borsuk8_iff_rowsK8 (hK8 : RegSplitK 8 7) : BorsukN 8 ↔
  Classical.choice,
  Quot.sound,
  Borsuk58.ThmA.bbo8._native.native_decide.ax_1_1]
-memcap: peak 2383 MB, rc 0, 53 s
+resource wrapper: peak [measurement omitted], rc 0, 53 s
 

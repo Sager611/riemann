@@ -1,1 +1,0 @@
-/usr/bin/time -f 'wall %e s, maxrss %M KB' $PY Borsuk/agents/open3b/cegar4d.py 8 2 0.999 20 200 1

@@ -1,7 +1,7 @@
 DISCOVERY: Sato–Tate in every ideal class, for almost all discriminants. Fix a newform f without CM (e.g. f = f_E, E/Q without CM) and an interval J ⊂ [−1,1] with nonempty interior. For every A > A(J) := 𝒜(M*(J)) — M*(J) the least degree of a polynomial minorant of 1_J with positive Sato–Tate mean, 𝒜(M) = 3, 10/3, 11/3, (M+3)/3 for M = 2, 3, 4–8, ≥ 8 (𝒜(1) = 9/4), so A(J) ≤ max{11/3, 25.2/L + 1.7} with L the length of the θ-interval — all but O(X^{1−c}) fundamental D with |D| ≤ X, negative or positive, have in every (narrow) ideal class of Q(√D) and in every (x, x + x|D|^{−κ}] with x ≥ |D|^A degree-one primes 𝔭 with cos θ_p ∈ J; and inside every class the angles θ_p of these primes are Sato–Tate distributed up to discrepancy 10/(3A−3) (A > 11/3, smooth weights). With published inputs only (without the Pascadi–Thorner 2025 preprint) 11/3 becomes 5.
 
 # ChebST report (2026-10-21)
-Proofs: [NOTE.md](NOTE.md). Novelty: [NOVELTY.md](NOVELTY.md) (first line NEW). Brief: `.scratch/orca/chebst-brief.md`. Paper proofs, not refereed, no Lean.
+Proofs: [NOTE.md](NOTE.md). Novelty: [NOVELTY.md](NOVELTY.md) (first line NEW). Brief: `[local file]`. Paper proofs, not refereed, no Lean.
 
 ## Results (complete proofs in the NOTE)
 - **Minorants (§1).** Chebyshev–Markov–Stieltjes polynomials for the Sato–Tate measure, written out: for every interval J and n ≥ 1, P⁻ ≤ 1_J ≤ P⁺ of degree 2n with means μ_ST(J) ∓ (λ_n(α) + λ_n(β)), λ_n(cos θ) = 4sin³θ/((2n+3)sin θ − sin(2n+3)θ) ≤ 2/(n+1). Positive mean once n ≥ ⌈37.7/L⌉, so M*(J) ≤ 75.4/L + 2; asymptotically degree ≈ 4π/L (centred) to 6π/L (at an end); quadrature certificates show M* ≳ 2π/L, so A(J) ≍ 1/L is the true order.
@@ -29,4 +29,4 @@ RSFam §7 already stated Theorem D_M (any degree-M minorant, A > (M+7)/3) with a
 - Theorem C (per-D density, all m, already in RSFam) never helps for m ≥ 2. Per-D (every D) statements need a log-free per-D density.
 
 ## Novelty
-arXiv (34 phrase queries; 4 bulk listings, 378 records scanned), the 400 arXiv ids 2610.00001–00400, Hexagon (all 342 works), Zenodo (20 queries), OpenAlex (8), Semantic Scholar, openai/math (749), TeX of Humphries–Thorner, Pascadi–Thorner, Thorner 2021 (arXiv 2002.10450) and Thorner 2025 (arXiv 2404.06482, the source of (J5)). Nothing states a Sato–Tate condition on primes in ideal classes of varying quadratic fields with any power of |D|. GXL evidence API unavailable (HTTP 429).
+arXiv (34 phrase queries; 4 bulk listings, 378 records scanned), the 400 arXiv ids 2610.00001–00400, Hexagon (all 342 works), Zenodo (20 queries), OpenAlex (8), Semantic Scholar, external/math (749), TeX of Humphries–Thorner, Pascadi–Thorner, Thorner 2021 (arXiv 2002.10450) and Thorner 2025 (arXiv 2404.06482, the source of (J5)). Nothing states a Sato–Tate condition on primes in ideal classes of varying quadratic fields with any power of |D|. GXL evidence API unavailable (HTTP 429).

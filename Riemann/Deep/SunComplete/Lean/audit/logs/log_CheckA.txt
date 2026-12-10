@@ -8,7 +8,7 @@
 'SunLean.deg_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SunLean.pairCount_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
        47.06 real         2.78 user         8.84 sys
-           982204416  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -24,5 +24,5 @@
               190460  involuntary context switches
          23372731639  instructions retired
          18977769070  cycles elapsed
-           272857160  peak memory footprint
-memcap: peak 252 MB rc=0
+
+

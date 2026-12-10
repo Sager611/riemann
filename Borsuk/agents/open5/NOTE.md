@@ -1,4 +1,4 @@
-# Open5 below 3/8 — the residual five-contact row R5 (agent open5)
+# a research track below 3/8 — the residual five-contact row R5 (agent a research track)
 
 Labels: **proved** (proof + fresh reviewer), **certified** (exact computation, named verifier), **numerical** (floating point, local search;
 values are lower or upper bounds as stated). Setting as in low5/NOTE.md: K compact, diam K = 1, smallest ball B(0, √r), five affinely
@@ -73,7 +73,7 @@ Fixed-frame room by r (numerical): none at r ≤ 0.345 on adversarial configurat
 tested configuration including the light DRq ones where every per-K power diagram fails (certified) and contact-determined fans fail (1.031).
 Light configurations (small d) need SNAP with proved Open3/Open4 margins (low5 SHAPEMAP.md); they are not Open5-specific.
 
-## Reading for the orchestrator
+## Reading for the review
 - Every contact-level rule family tested so far is either dead in the core (power diagrams: certified, even per K) or numerically dead near
   r = 0.31 (fixed frames with per-K apex). Only families whose ROTATION depends on K survive there. The only rigorous tool for those is the
   union bound (UB, parked); the free apex is a 3–7× better union-bound target than UB(1) on the worst known sets (point 4).

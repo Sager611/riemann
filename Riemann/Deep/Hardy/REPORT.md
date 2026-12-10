@@ -29,6 +29,6 @@ Route (Hardy 1914 / Titchmarsh §10.2, kernel normalisation Hk(u) = e^{-u/4}θ(e
 
 Module names differ from the brief's plan (Xi/Fourier/Limit/Hardy): Xi ↔ Repr (Lam_conj, Lam_neg),
 Fourier ↔ Repr+Shift+Moments. No Mathlib infrastructure was missing.
-Not touched: Riemann.lean (orchestrator may add import Riemann.Deep.Hardy.Hardy), TREE.md, git.
+Not touched: Riemann.lean, TREE.md, git.
 Lint noise only: push_neg deprecation, one unused variable warning.
 Significance: known theorem (Hardy 1914); formal infrastructure, not a discovery.

@@ -4,6 +4,7 @@
 # Certificate: d_N^2 = Q(c) - r^T G_N^{-1} r for any c (r = G_N c - b_N), lambda_min(G_N) >= lambda_min(G_NMAX)
 # (interlacing) >= mu - ||E||_F with G = Lhat Lhat^T + mu I + E (Lhat dyadic, Lhat Lhat^T exact by limbs).
 # usage: uv run --no-project --with python-flint --with numpy --with scipy python3 s2_rig.py NMAX
+import os as _paths_os
 import sys, math, time, gc
 import numpy as np
 from math import gcd
@@ -12,7 +13,7 @@ from flint import arb, fmpq, fmpz, ctx
 import scipy.linalg as sla
 t0 = time.time()
 NMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 1280
-OUT = '/Users/adriansager/playground/riemann/.scratch/nbrate/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_0CAC66040D', 'input-0cac66040d') + '/')
 P, PC, Q = 120, 140, 60
 ctx.prec = 220
 u = 2.0 ** -53

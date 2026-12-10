@@ -3,11 +3,13 @@
 nc_block.py).  Precomputes the full unit conflict graph (some pair of unit points > 1 apart), then RC2 maximises the number of
 covered grid β.  Reports the optimum fraction (a barrier number for the candidate pool, evidence only).
 Usage: nc_maxcov.py NCAND M NGRID SEED OUT"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, time, numpy as np
 from pysat.examples.rc2 import RC2
 from pysat.formula import WCNF
 NC_, MP_, NG, SEED, OUT = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
-sys.argv = ['nc_block.py', str(NC_), str(MP_), str(NG), '0', str(SEED), '/tmp/nc_maxcov_dummy']
+sys.argv = ['nc_block.py', str(NC_), str(MP_), str(NG), '0', str(SEED), (_paths_os.path.join(_paths_tmp(), 'nc_maxcov_dummy'))]
 src = open('Borsuk/agents/cex4/nc_block.py').read().split('grid = list(')[0]
 exec(src)
 t0 = time.time(); betas = np.linspace(0, 2 * np.pi, NG, endpoint=False)

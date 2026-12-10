@@ -1,4 +1,4 @@
-# CAPTURE2.md — two-family capture beyond r_vf (agent capture2, 3 Dec 2026)
+# CAPTURE2.md — two-family capture beyond r_vf (agent a research track, 3 Dec 2026)
 
 **Answer (the distinguishing test).** For r_vf < r ≤ 0.3121, r_vf = (4 − √6)/5 ≈ 0.310102, vertex–facet (VF) chords leave a
 positive budget for the union bound. What fails is the balanced family's decoupled step D4, the Lipschitz cap.

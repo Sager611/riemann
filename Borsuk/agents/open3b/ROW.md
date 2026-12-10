@@ -1,4 +1,4 @@
-# ROW.md — central fans on the whole Open3 row 0.3 <= r <= 1/3 (agent open3b; review 2026-12-02_1617 START 1)
+# ROW.md — central fans on the whole a research track row 0.3 <= r <= 1/3 (agent a research track; review 2026-12-02_1617 START 1)
 
 Labels: PROVED / NUMERICAL.  Setting: X compact, diam X <= 1, minimal ball B(0, sqrt r) (any three-contact triangle, or none);
 central fans F_Q (closed cells C_k(Q), apex at the circumcentre 0, Q Haar in O(4)); for T <= 1,

@@ -1,14 +1,14 @@
 AUDIT PASSED + BARRIER (model-based) + PARTIAL (ii′): no flaw in the checked parts of Mori's unconditional e^{−4πμ} bound; RH with zero counting and known multiplicity or pair statistics cannot give lim (−log λ_min)/μ = 4π — in RH-consistent models each zero lost below 4πμ (a multiple zero, or a pair closer than δ* ≈ e^{−3.2μ}) multiplies λ_min by (y/(2+√(4−y²)))⁴, y = γ/2πμ; this lost-sample law is now proved two-sided for Mori's extremal proxy (explicit balayage measure, error O(1/log μ)) and certified two-sided for λ_min at μ = 5, 10 (|log(λ/λ′) − 4g₂| ≤ 0.34, 0.68), but its transfer to λ_min as μ → ∞ is open.
 
-# MoriRate — Mori's e^{−4πμ} law for windowed Weil forms: audit, rate, constant (morirate, Orca, 11 Nov 2026)
+# MoriRate — Mori's e^{−4πμ} law for windowed Weil forms: audit, rate, constant (morirate, analysis, 11 Nov 2026)
 
 Sources: R. Mori, Zenodo 24116425 v4 (11 Nov 2026, "sharp-4π") and 24047156 v4 (8 Nov 2026, "paper III": endpoint-smoothed prolate vector,
 Thm F/G), both unrefereed. Window [λ⁻¹, λ], a = log λ, μ = λ², s = log μ; our window [−(ln c)/2, (ln c)/2] has c = μ. Under RH,
-W(u) = Σ_ρ m_ρ|û(γ_ρ)|² over both signs (Mori Lemma 2.1). Galerkin: explore19's wmat.py (CCM Fourier basis, closed forms, Arb
-entries), eigenvalues by mpmath at 4πμ/ln 2 + 190–260 bits; every kept run single-threaded, peak ≤ 83 MB where measured (logs/peak_rss.txt; the unmeasured lostsample μ ≤ 14 and
-pairtest runs are smaller instances, ps ≤ 45 MB). One
-discarded run broke the 300 MB cap: prolate.py at c = 1000π reached 644 MB (scipy returned all 6000 eigenvectors) and was killed
-after 3 min; fixed (3 eigenvectors, c/π ≤ 400 guard; rerun at c = 10π: 55 MB).
+W(u) = Σ_ρ m_ρ|û(γ_ρ)|² over both signs (Mori Lemma 2.1). Galerkin: analysis's wmat.py (CCM Fourier basis, closed forms, Arb
+entries), eigenvalues by mpmath at 4πμ/ln 2 + 190–260 bits; every kept run single-threaded, peak ≤ [measurement omitted] where measured (logs/peak_rss.txt; the unmeasured lostsample μ ≤ 14 and
+pairtest runs are smaller instances, ps ≤ [measurement omitted]). One
+discarded run broke the  cap: prolate.py at c = 1000π reached  (scipy returned all 6000 eigenvectors) and was killed
+after 3 min; fixed (3 eigenvectors, c/π ≤ 400 guard; rerun at c = 10π: ).
 
 ## Short answer
 1. (i) Audit: inputs ([4]'s prolate defect bound, [5, L3.3], III L3.1–L3.2), Trudgian-derived constants, the conversion 237522697 and the
@@ -67,11 +67,11 @@ N×1.5 at μ = 6 moves the log-ratios by ≤ 0.03. Mechanism (DERIVATION.md): fi
 The deficit is μ(−log|y|)₊dy, −log λ_min ≈ 2μP with P = 2π, and the dual certificate is the harmonic measure ω₂ of ℂ∖((−∞,−2]∪[2,∞))
 at 0, with Green function g₂ (∫g₂(−log|y|)dy = 2π to 15 digits). A lost sample adds unit masses at ±y₀, so P grows by 2g₂(y₀)/μ and
 −log λ_min by 4g₂(y₀); zeros above 4πμ cost nothing singly (supp ω₂). Example: at μ = 47 the first zero is worth (0.0479/4.00)⁴ ≈ 2·10⁻⁸
-of λ_min. This is the quantitative form of explore19's "visible region γ ≲ 4.4πc" (ExploreAntenna).
+of λ_min. This is the quantitative form of analysis's "visible region γ ≲ 4.4πc" (ExploreAntenna).
 Certified instance (certdel.py, Arb; the first zero enclosed by a certified sign change of Z): an explicit even f has
 (W − 2|û(γ₁)|²)(f) ≤ 2.2375·10⁻²¹‖f‖² at μ = 5 and ≤ 2.2668·10⁻⁴⁸‖f‖² at μ = 10, while W ≥ ε₅ = 7.447·10⁻¹⁸ and ≥ ε₁₀ = 9.134·10⁻⁴⁴
 on even f (certified; ChekAudit): removing the first zero lowers the bottom by ≥ 3.3·10³ and ≥ 4.0·10⁴ (law: e^{8.69} = 5.9·10³,
-e^{11.50} = 9.9·10⁴; converged λ_min/X = 4.1·10³ at μ = 5, Galerkin 8.7·10⁴ at μ = 10). Rigour rests on wmat.py's closed forms (checked against quadrature in explore19).
+e^{11.50} = 9.9·10⁴; converged λ_min/X = 4.1·10³ at μ = 5, Galerkin 8.7·10⁴ at μ = 10). Rigour rests on wmat.py's closed forms (checked against quadrature in analysis).
 
 T2. Close pair (pairtest.py, μ = 8, γ₆ moved to γ₅ + δ, y = 0.75): λ(δ) = λ_merged + Kδ² for δ ≤ 10⁻¹² (K = 2.30·10⁻¹³, quadratic to 6
 digits over 8 decades), crossover near 10⁻¹⁰, and λ(δ) = 1.00–1.78 λ_orig for 10⁻⁸ ≤ δ ≤ gap: a resolved close pair helps.
@@ -105,7 +105,7 @@ Necessary vs Mori: the harmful scale is δ* ≈ e^{−πμ}, not 2π/s³ or exp(
 count o(μ/log log μ) is of the right order (o(μ) is necessary).
 
 Known about close pairs, and whether Mori's hypotheses follow: unconditionally > 67.25 % of zeros are simple and on the line and ≥ 83.62 %
-distinct (Lamzouri, arXiv 2609.02882 v2, after a Claude-produced proof); under RH ≥ 19/27 simple (Bui–Heath-Brown, arXiv 1302.5018;
+distinct (Lamzouri, arXiv 2609.02882 v2, after a analysis-produced proof); under RH ≥ 19/27 simple (Bui–Heath-Brown, arXiv 1302.5018;
 Montgomery 2/3; Cheer–Goldston 0.6727); RH ⇒ multiplicity ≤ (1/2 + o(1))log T/log log T; small-gap theorems only show that close pairs
 exist; no lower bound for |γ − γ′| is known; Montgomery's pair correlation conjecture gives o(N(T)) = o(T log T) multiple zeros, not
 o(T). All zeros below 3·10¹² are simple (sign changes, Platt–Trudgian), so for μ ≤ 2·10¹¹ the central range has no lost samples: the
@@ -122,7 +122,7 @@ its finite range (it would cross e^{15.9}μ⁵ near μ ≈ 10^40). Under Mori's 
 c₂(A_μ + s³)log s, a second-order term ≈ +8πμ/s instead of −5 log μ.
 
 ## Review
-reviewer (subagent, 11 Nov 2026): INCOMPLETE. (1) GAP: the dual certificate gives only a lower bound for the perturbed extremal value
+reviewer (review, 11 Nov 2026): INCOMPLETE. (1) GAP: the dual certificate gives only a lower bound for the perturbed extremal value
 (rigorous: p(σ) ≥ 2π + ∫g₂ dΔ for every admissible σ, so in Mori's multiplier problem lost samples cost at least Σ2g₂/μ), no matching
 upper bound, and no proof that the multiplier value fixes the spectral shift to o(1): the law is a conjecture. (2) GAP: model multisets are
 not zeta zero sets, so this is an obstruction for proofs using positivity, counting and pair statistics, not non-implication from RH;
@@ -143,7 +143,7 @@ even without deletion), and zero-adaptive test vectors for the lower half.
 ## Novelty
 Lost-sample law, crossover δ* ≈ e^{−πμ}, exterior collapse: not in 24116425/24047156 (Thm 4 gives the extremal problem and certificate,
 no perturbation law; Remark 6.3 charges ≈ 20 log s per central pair; [19, Prop. 8.1] concerns the method), not in our files (rg on
-TREE.md, NOGO.md, Riemann/Deep/*/REPORT.md), no hits in arXiv listings 2026-10/11 (NT, CA, CV, SP, PR, FA, CO; .scratch/lst.py) or
+TREE.md, NOGO.md, Riemann/Deep/*/REPORT.md), no hits in arXiv listings 2026-10/11 (NT, CA, CV, SP, PR, FA, CO; [local file]) or
 Zenodo ("Weil quadratic form"), nor in arXiv searches (Weil form, zeros, sampling, slit-plane Green function). Candidate for
 DISCOVERIES only after a proof of the first-order law (two-sided, uniform spectral comparison); for now a conjecture with evidence.
 
@@ -158,6 +158,6 @@ RH relevance: N1 (rate of Weil positivity; quantifies why window records are fin
 lostsample.py (T1), certdel.py (certified instance), pairtest.py (T2, T3), kstar.py (δ*), exttest.py (T4, T5), prolate.py (inputs),
 testvec.py (Table 3), normk.py ([5, Thm D]), mr_numbers.py (Table 1, constants, ∫g₂), stats_ls.py, table_ls.py, DERIVATION.md; logs/.
 (ii′): certlow.py (certificate for the deleted form; self-contained copy of ChekAudit's cert.py plus the extra column), ubfull.py (Arb upper bound for λ),
-certdel.py N-multiplier, balayage_check.py (U_{β_y} = log|· − y| on the slits); peaks ≤ 118 MB.
+certdel.py N-multiplier, balayage_check.py (U_{β_y} = log|· − y| on the slits); peaks ≤ [measurement omitted].
 Rerun: uv run --no-project --with mpmath --with python-flint python3 lostsample.py 10 3 (≈ 1 min); prolate.py/testvec.py/normk.py need
 --with numpy --with scipy.

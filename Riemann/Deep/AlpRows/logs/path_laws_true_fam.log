@@ -19,4 +19,4 @@ TARGET GlobalTheory.LvT.Built.TrueLaws.laws_true_fam dist 17 path:
     GlobalTheory.LvT.Built.TrueCols.trueColumns_chain_last_step_sharp_bound [T] Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TrueColumnsRowSharpBounds.lean:17
     GlobalTheory.T.fivePointLaws_trueChains [T] Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/FivePointLawsTrueChainsStatement.lean:8
     GlobalTheory.LvT.Built.TrueLaws.laws_true_fam [T] Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/FivePointLawsTrueChains.lean:46
-memcap: peak 0 MB rc=0
+

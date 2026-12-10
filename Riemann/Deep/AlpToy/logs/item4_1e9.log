@@ -20,4 +20,4 @@ Gz(1e+06) = 11.040436   (Gz-log2pi)/sqrtX = 0.009203
 Gz(1e+07) = 27.863771   (Gz-log2pi)/sqrtX = 0.008230
 Gz(1e+08) = -109.729763   (Gz-log2pi)/sqrtX = -0.011157
 Gz(1e+09) = -403.472697   (Gz-log2pi)/sqrtX = -0.012817
-memcap: peak 176 MB rc=0
+

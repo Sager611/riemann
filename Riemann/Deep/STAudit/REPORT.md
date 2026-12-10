@@ -2,7 +2,7 @@ AUDIT PASSED: the Sato–Tate-in-every-ideal-class chain (STLemP Theorem 1′, L
 
 # STAudit: referee of STLemP, ChebST and RSFam as used by [discoveries/sato-tate-classes.md](../../../discoveries/sato-tate-classes.md) (2026-11-12)
 
-Brief: `.scratch/orca/staudit-brief.md`. Derivations: [DERIVATION.md](DERIVATION.md) (D1–D8). Scripts, outputs, reviewer briefs: [checks/](checks/). Line numbers: [S] = [STLemP NOTE](../STLemP/NOTE.md), [CS] = [ChebST NOTE](../ChebST/NOTE.md), [RS] = [RSFam NOTE](../RSFam/NOTE.md), [R3] = [RCApps3 NOTE](../RCApps3/NOTE.md). Refereed inputs taken as given: [RC5Audit REPORT](../RC5Audit/REPORT.md), [REPORT2](../RC5Audit/REPORT2.md) (Lemma P, Corollary P, [R5] Theorem 1 at w = 1, Lemma P⁺, Theorem 1⁺, [R4]).
+Brief: `[local file]`. Derivations: [DERIVATION.md](DERIVATION.md) (D1–D8). Scripts, outputs, reviewer briefs: [checks/](checks/). Line numbers: [S] = [STLemP NOTE](../STLemP/NOTE.md), [CS] = [ChebST NOTE](../ChebST/NOTE.md), [RS] = [RSFam NOTE](../RSFam/NOTE.md), [R3] = [RCApps3 NOTE](../RCApps3/NOTE.md). Refereed inputs taken as given: [RC5Audit REPORT](../RC5Audit/REPORT.md), [REPORT2](../RC5Audit/REPORT2.md) (Lemma P, Corollary P, [R5] Theorem 1 at w = 1, Lemma P⁺, Theorem 1⁺, [R4]).
 
 ## Verdict table
 
@@ -37,7 +37,7 @@ Brief: `.scratch/orca/staudit-brief.md`. Derivations: [DERIVATION.md](DERIVATION
 3. **A(J) bound is loose, not wrong.** For 4812 intervals (`minor.py`) the least n with μ_ST(J) > λ_n(α) + λ_n(β) has nL ≤ 10.0 (≈ 3π, at an end of [0, π]), against the 37.7 used; M*(J) ≲ 20/L + 2.
 4. **Uniformity.** Every constant depends only on (f, m, δ, A, J); D enters only through 𝔇(X). X₀ is astronomical (Lemma 6 needs X′^{3δ} ≥ 256, δ ≤ (A−1)/8000 or smaller): no numerical bound follows (as for RCApps5).
 
-## Numerical tests (E = 11a1, f = f_E; every process < 290 MB under `memcap.sh`, single-threaded)
+## Numerical tests (E = 11a1, f = f_E; every process < [measurement omitted] under ``, single-threaded)
 
 **(a) L-values** ([checks/msq.gp](checks/msq.gp), [msq2.gp](checks/msq2.gp); PARI 2.19 lfun from the Euler product of E/K ⊗ χ, conductor 121D², root number −(D/11); lfuncheckfeq ≤ −51 bits on every L-function; trivial χ equals L(E,s)L(E^D,s); 11 ∤ D; 170 discriminants, 1259 L-functions, |D| ≤ 600, s = ½ + δ + it analytic). S := Σ_DΣ_χ\|L\|² per dyadic window, divided by the family size Σh:
 

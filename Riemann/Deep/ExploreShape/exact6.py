@@ -1,4 +1,4 @@
-"""explore53: EXACT per-gap validity for J = 6 even forms (Lemma 4). Same boundary data as Lemma 3 (A = f''(0), f''(g);
+"""analysis: EXACT per-gap validity for J = 6 even forms (Lemma 4). Same boundary data as Lemma 3 (A = f''(0), f''(g);
 B = f''''(0), f''''(g)); new terms a6|f^(6)|^2 (sine coeff of f^(6): -(w e + w^6 b - w^3 d)), phi52[f^(5) f''], phi54[f^(5) f''''],
 f^(5)(x) = (B1-B0)/g + sum (e + w^5 b - w^2 d) cos(w x).  Per mode (x = w^2):
   qd = phi12 - (2a3+phi32) x + (phi52 - 2a4) x^2 - 2a5 x^3 - 2a6 x^4,  qe = phi14 - phi34 x + (2a5 + phi54) x^2 + 2a6 x^3,

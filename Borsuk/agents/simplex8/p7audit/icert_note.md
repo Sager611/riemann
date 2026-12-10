@@ -2,7 +2,7 @@
 
 Code: p7audit/icert.c, v2 (sha256 245147686485622b…; own code, it shares no source with p7cert.c). v2 fixes three
 findings of the code review of v1 (02:00 UTC): exact K in the residual, NaN fail-closed, minsig guard. All results quoted
-are from v2. Driver: p7audit_icert.py. AWS job: p7audit/aws_icert.sh.
+are from v2. Driver: p7audit_icert.py. remote job: [local file].
 
 ## Claim per box B ⊂ [0, DMAX]¹⁰
 s_ab = 1 − |p_a − p_b|² for labels 0..4; label 0 is the cell.
@@ -92,7 +92,7 @@ was never needed: 0 splits.
 - sqrt is IEEE correctly rounded, then one ulp outward.
 - Fail-closed: squp(NaN) = +∞, idv returns (−∞, ∞) on a NaN quotient, magnitudes of NaN intervals are +∞, and combine
   returns +∞ for non-finite n, a_n, b_n or totals. A patch is accepted only if its bound is < 0.
-- Builds: clang -O2 -ffp-contract=off (macOS arm64) and gcc -O2 -ffp-contract=off (Linux x86-64, SSE2). No fast-math.
+- Builds: clang -O2 -ffp-contract=off ( arm64) and gcc -O2 -ffp-contract=off (Linux x86-64, SSE2). No fast-math.
 
 ## Validation
 **Smoke test** (p7audit_smoke.py; tiny boxes, half-width 2⁻²⁴; r₀ = 0.38). Both certifiers agree:

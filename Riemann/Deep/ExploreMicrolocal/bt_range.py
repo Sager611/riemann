@@ -1,4 +1,4 @@
-# explore47: optimized triangle (Bérard/CCM) bound B_tri(t) = min_Δ[log(t/2π)/(2Δ) + TB(Δ)] vs unconditional explicit S-bounds
+# analysis: optimized triangle (Bérard/CCM) bound B_tri(t) = min_Δ[log(t/2π)/(2Δ) + TB(Δ)] vs unconditional explicit S-bounds
 import sys, os, math
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

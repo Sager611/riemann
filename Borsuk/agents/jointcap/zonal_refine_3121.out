@@ -2,4 +2,4 @@ start: 0.5301 viol 3.14e-16
 iter 0: 15 P(N_F) forced = 0.3371 viol 9.21e-08 zeros [90.] slopes [0.127]
 iter 1: 15 P(N_F) forced = 0.3371 viol 4.71e-06 zeros [90.] slopes [0.127]
 iter 2: 15 P(N_F) forced = 0.3375 viol 2.22e-05 zeros [90.] slopes [0.127]
-memcap: peak 69 MB, rc 0, 24 s
+

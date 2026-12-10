@@ -1,4 +1,4 @@
-# t4_pf.py (explore32): Perron-Frobenius structure. Q0 = Weil form minus its pole part = Dirichlet form (jump kernel k(|x|) + prime atoms) + const.
+# t4_pf.py (analysis): Perron-Frobenius structure. Q0 = Weil form minus its pole part = Dirichlet form (jump kernel k(|x|) + prime atoms) + const.
 # (A) zeta Q0: ground state simple, even, positive?  (B) full Q (CCM's QW_lambda): ground state sign structure, overlap with Q0's Perron vector.
 # (C) L(s, chi_5) control and Davenport-Heilbronn (no pole; atoms of both signs): ground state sign structure.
 import sys, math, json, time, numpy as np, mpmath as mp

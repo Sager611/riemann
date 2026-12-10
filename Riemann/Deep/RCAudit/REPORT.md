@@ -2,7 +2,7 @@ AUDIT PASSED: Combos/NOTE.md §1 is correct as stated — Theorem 1 (Σ_χ N(σ;
 
 # RCAudit: referee of the ring class zero-density theorem (Combos NOTE §0–1), 2026-11-12
 
-Brief: .scratch/orca/rcaudit-brief.md. Long derivations: [DERIVATION.md](DERIVATION.md). Scripts and outputs: [checks/](checks/).
+Brief: [local file] Long derivations: [DERIVATION.md](DERIVATION.md). Scripts and outputs: [checks/](checks/).
 
 ## Verdict table
 
@@ -37,7 +37,7 @@ Brief: .scratch/orca/rcaudit-brief.md. Long derivations: [DERIVATION.md](DERIVAT
 - **Lemma 1.** Every reduced form of every D ∈ [−10⁴, −3] (5000 D; h(D) = qfbclassno(D) for all) at N ∈ {⌊|D|^{1/2}⌋, |D|, 4|D|}, plus 1244 (D,N) with N up to |D|² (|D| ≤ 400) and |D|^{1.5} (141 D ≤ 10⁴): max P_Q(N)/bound = 0.62 (D = −3, N = 1).
 - **Lemma 2, exact sharp constant.** The best constant is K = h·max_C Σ_{a∈C, Na≤N, (a,f)=1} m(a)^{−1−2ε} (equality in Cauchy–Schwarz at c_a = m(a)^{−1−2ε} on the extremal class), computed exactly from primitive representations by each reduced form (norms prime to f, divided by |O^*|, all m prime to f). Same 5000 D × 3 N and 1244 (D,N): max K/claim = 1.5·10⁻³ (ε = ½), 3.1·10⁻⁴ (ε = 0.1), 3.2·10⁻⁵ (ε = 0.01). Growth: K/((N+|D|^{1/2})log(3|D|)) ≤ 0.33, 0.354, 0.363 (ε = ½, 0.1, 0.01; max at D = −479, −311) in every test; K/(N+|D|^{1/2}) rises 0.67 → 1.8 → 2.6 → 3.3 over the decades of |D| (one log, from h ≍ |D|^{1/2}L(1,χ)), so log² in the claim is generous. The Remark (weight needed) is confirmed: the unweighted constant at N = |D|^{1/2} has median 0.45 → 0.64 → 1.12 over the decades 10–10⁴ (≈ |D|^{1/4} growth).
 - **Lemma 4.** S := Σ_{χ≠1}|L(½+iu,χ)M_X(½+iu,χ)|² with PARI 2.19 (primitive Hecke L-functions via bnrinit/bnrconductor/bnrmap, E_χ restored, ring class characters = ray class characters mod f trivial on (Z/f)^*, counts checked against qfbclassno): 123 fundamental and 85 non-fundamental D (f ≤ 60, |D| ≤ 10⁴), X ∈ {1,5,20}, u ∈ {0,10,30}. R := S/(|D|^{1/2}X(|u|+3)): max 3.72 (X = 1, u = 0, D = −9455), 2.0 non-fundamental (D = −5831), 0.12 at X = 20, 0.25 at u = 30. The X = 1, u = 0 case was recomputed exactly by Chowla–Selberg, S = hΣ_C ζ(½,C)² − ζ_K(½)², ζ(½,C) = (1/2)a^{−1/2}[2γ + 2log(√|D|/(8πa)) + 8Σ d(n)cos(πnb/a)K₀(πn√|D|/a)]; it matches PARI to 14 digits (D = −23, −119, −1031, −9455, −9719). Over 182 fundamental D up to 10⁹, R/(L(1,χ_D)²log³|D|) rises to 0.0025 at 10⁴ and stays in 0.0029–0.0050 on 10⁵–10⁹ (a 20% drift over 10⁶–10⁹, the size of a lower-order log term): the excess over |D|^{1/2} is L(1,χ)²log³|D|, no detectable power of |D|. The formula also proves it: |ζ(½,C)| ≤ a^{−1/2}(γ + |log(√|D|/(8πa))| + 0.02) and Σ_C a_C^{−1} ≪ log²|D|.
-- Max process memory 76 MB (l12.py), 57 MB (epstein.py), 14 MB (gp); all single-threaded under alarms.
+- Max process memory  (l12.py),  (epstein.py),  (gp); all single-threaded under alarms.
 
 ## Literature check
 

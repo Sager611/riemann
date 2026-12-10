@@ -1,1 +1,0 @@
-for spec in "0.98 31" "0.99 32" "1.0 33" "1.0 34"; do set -- $spec; (timeout 14400 $PY Borsuk/agents/cex4/r5_cegar.py 1,1,1,1,1,1,1,1,1,0.05 $1 6000 $2 Borsuk/agents/cex4/aws/f2s05_$1_s$2 20000 500 > Borsuk/agents/cex4/aws/f2s05_$1_s$2.out 2>&1 &); done; sleep 1; echo launched

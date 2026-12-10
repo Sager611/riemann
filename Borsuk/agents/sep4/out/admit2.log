@@ -75,4 +75,4 @@
 {"name": "ub_exact/hybrid_rest/hbg_sc367_3", "r": 0.367, "n": 176, "w": [0.247, 0.2562, 0.251, 0.2458], "dmin_cc": 0.9799, "diam": 1.0, "SEP4_1@0.99": true, "SEP4c@0.99": true, "SEP4_1@0.97": true, "SEP4c@0.97": true, "SEP4_1@0.95": true, "SEP4c@0.95": true, "val_COL": 0.84, "val_SEP4_1": 0.84, "val_SEP4c": 0.84, "sec": 0.2}
 {"name": "ub_exact/hybrid_rest/hbg_sc367_4", "r": 0.367, "n": 163, "w": [0.247, 0.2562, 0.251, 0.2458], "dmin_cc": 0.9799, "diam": 1.0, "SEP4_1@0.99": true, "SEP4c@0.99": true, "SEP4_1@0.97": true, "SEP4c@0.97": true, "SEP4_1@0.95": true, "SEP4c@0.95": true, "val_COL": 0.84, "val_SEP4_1": 0.84, "val_SEP4c": 0.84, "sec": 0.2}
 {"name": "ub_exact/hybrid_rest/hbg_sc367_5", "r": 0.367, "n": 166, "w": [0.247, 0.2562, 0.251, 0.2458], "dmin_cc": 0.9799, "diam": 1.0, "SEP4_1@0.99": true, "SEP4c@0.99": true, "SEP4_1@0.97": true, "SEP4c@0.97": true, "SEP4_1@0.95": true, "SEP4c@0.95": true, "val_COL": 0.84, "val_SEP4_1": 0.84, "val_SEP4c": 0.84, "sec": 0.2}
-memcap: peak 223 MB, rc 0, 59 s
+

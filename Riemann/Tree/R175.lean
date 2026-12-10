@@ -12,7 +12,7 @@
   Aldous–Lyons; plausible, a compressed step at TeX l. 823–826).
 * OEIS A401145: the comment "for n ≥ 7, a(n) > max(a(n−1), a(n+1))" is false as written at n = 8 (a(7), a(8), a(9) =
   3, 1, 3) and cannot hold for two consecutive n, so it is probably a typo; "a(n) > 0 for n ≠ 2" holds for n ≤ 112.
-* Orca result under review: RamRepair claims Ramanujan's inequality π(x)² < (ex/log x) π(x/e) for every x ≥
+* analysis result under review: RamRepair claims Ramanujan's inequality π(x)² < (ex/log x) π(x/e) for every x ≥
   38,358,837,683, unconditionally. Four reviewers: the logic and coverage are correct; the certification has gaps
   (outward rounding of float conversions, the E2 bound for small arguments, smoothing constants for c = 75, 95, 105,
   upstream scripts not included). A fix pass and a clean rerun are running, with a novelty check.

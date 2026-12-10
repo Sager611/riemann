@@ -6,7 +6,7 @@ Planat refined file bytes 603614 sha256 f047655ac110ab34767aa0db61cd3802888158ca
 Planat file is already canonical json (sorted keys, compact): True
 rebuilt evidence bytes 703275 sha256 235c34ae1c0efb03458a39687685451f9b2e0febbaab3d2d6ef38cf9d9cad714
   == hash in classical_dbn4 header: True ; == hash in classical_dbn4_mix header: True ; == recorded EVIDENCE_SHA256: True
-  == the file used in the original dbn4 run (.scratch/dbn4/evidence): True
+  == the file used in the original dbn4 run ([local file]): True
 byte diff: common prefix 7465 bytes, common suffix 596149 bytes, prefix+suffix == whole original: True
   => evidence = original[:7465] + insertion(99661 bytes) + original[7465:]; no original byte removed or changed
   "kernels" array of the original closes at byte 7465 ; insertion offset 7465 ; equal: True
@@ -28,7 +28,7 @@ Planat refined file bytes 603824 sha256 0ee511e46d6125450e63b932b3369a44995ce386
 Planat file is already canonical json (sorted keys, compact): True
 rebuilt evidence bytes 703485 sha256 29840261b1fee53867a61ab32c4ab1f4b81ecc588c93463b0ef28d02fcb76058
   == hash in classical_dbn4 header: True ; == hash in classical_dbn4_mix header: True ; == recorded EVIDENCE_SHA256: True
-  == the file used in the original dbn4 run (.scratch/dbn4/evidence): True
+  == the file used in the original dbn4 run ([local file]): True
 byte diff: common prefix 7465 bytes, common suffix 596359 bytes, prefix+suffix == whole original: True
   => evidence = original[:7465] + insertion(99661 bytes) + original[7465:]; no original byte removed or changed
   "kernels" array of the original closes at byte 7465 ; insertion offset 7465 ; equal: True

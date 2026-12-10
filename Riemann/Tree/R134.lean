@@ -1,7 +1,7 @@
 /-!
 # Round 134 — verification of R133's candidate flaws, second audit of the sphere record, listing scans
 
-Scouts (8/8 ran):
+review (8/8 ran):
 * 2610.28768 (Schäffer's conjecture for even k ≤ 42): real, but only a statement slip. The theorem
   (l. 481–485: even 2 ≤ k ≤ 42, x, y, n ≥ 2, no solutions) is false as written: 1² + … + 24² = 4900 = 70²,
   an exception the paper itself lists (l. 447–449); nothing excludes it. Fix: exclude (k,x,y,n) = (2,24,70,2).

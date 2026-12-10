@@ -7,4 +7,4 @@
 (ii) Q K=50 shape fitted: Qbar = -0.04229 +- 0.00039 (alpha 0.87 beta 0.90) => C2 <= -0.00390 +- 0.00039 (-10.1 sigma); with J - S_inf from 1/log K fit: -0.00794
 (ii) Q + C3/L K=50 shape B: Qbar = -0.05373 +- 0.00599 => C2 <= -0.01534 +- 0.00599 (-2.6 sigma); with J - S_inf from 1/log K fit: -0.01938
 (ii) Q + C3/L K=50 shape fitted: Qbar = -0.05342 +- 0.00280 (alpha 1.07 beta 0.78) => C2 <= -0.01503 +- 0.00280 (-5.4 sigma); with J - S_inf from 1/log K fit: -0.01907
-memcap: peak 26 MB rc=0
+

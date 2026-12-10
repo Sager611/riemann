@@ -40,7 +40,7 @@ Clique number: a clique contains ≤ 2 points of C (C₅ is triangle-free) and n
 E_i ∪ C; so the maximal cliques are E ∪ (edge of C) (size 8) and w_i ∪ E_i ∪ (edge of C) (size 5); ω = 8.
 (The script asserts that the unit pairs are exactly the designed ones and that ω = 8.)
 
-## Certificate (gadget_cert.py; < 3 s, 17 MB)
+## Certificate (gadget_cert.py; < 3 s, )
 Independent re-implementation of ℚ(√5) and of the model inner product; recomputes all 91 squared distances, checks
 them against the stored values, that all are ≤ 1 and > 0, that the unit pairs are exactly the designed 71, the exact
 non-edge bound 873/1000, the rank-8 structure, and (n, |E|, ω) = (14, 71, 8) (Bron–Kerbosch). kissat (exactly-one-colour

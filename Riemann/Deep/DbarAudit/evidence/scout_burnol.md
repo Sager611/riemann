@@ -1,6 +1,6 @@
 # Burnol math/0103058 audit
 
-Source: `/tmp/dbaraudit_burnol/paper.tex`, made from `https://arxiv.org/e-print/math/0103058` (gzip single TeX; read-only fetch).
+Source: `[local path]`, made from `https://arxiv.org/e-print/math/0103058` (gzip single TeX; read-only fetch).
 
 ## (1) D(lambda), space, dilations, constraints
 - Exact setup: `paper.tex:169-175`: “Let $K = L^2(]0,\infty[,dt)$ (over the complex numbers), let $\chi$ be the indicator function of the interval $]0,1]$... Let $0<\lambda<1$ and let $\cB_\lambda$ be the sub-vector space of $K$ consisting of the finite linear combinations of the functions $t\mapsto \rho({\theta\over:t})$, for $\lambda\leq\theta\leq1$.”

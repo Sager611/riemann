@@ -92,7 +92,7 @@ So any correction of Bellotti's Table 2 or Theorem 1.1, and their deletion, leav
   certified d*, λ* and d₄ computations (his code, reproduced only where rerun here), and, for N_R = 38,358,837,683 itself, the
   range (e^{3159}, e^{3160.3}) where Axler 2022 needs the faulty case of Dudek–Platt Lemma 2.1. The claim N_R = 38,358,837,683
   is therefore not yet established by Padhi's paper alone; liqsweep (14 Oct 2026) claims it by another route.
-- Reviewer (reviewer subagent, two passes, logs/reviewer1.md, reviewer2.md): pass 1 GAP (heights below log T = 28
+- Reviewer: pass 1 GAP (heights below log T = 28
   not addressed); closed (N3 needs log T > 28.7297; the scan evaluates only log t ∈ (log 3·10¹², 36.2152]); pass 2 CORRECT.
 
 ## Draft replacement for the Padhi line of REFUTATIONS.md (do not paste blindly: the entry is no longer a refutation)
@@ -108,18 +108,18 @@ So any correction of Bellotti's Table 2 or Theorem 1.1, and their deletion, leav
 - Consequence for Riemann/Deep/Ramanujan/REPORT.md: its first line (REFUTATION, far term ×2, q > 1) is wrong; its §5 repair
   numbers (q 0.8957) doubled the far term too and are conservative. RamRepair is unaffected (it doubled, so it has more slack).
 
-## Files and runs (one process at a time, single-threaded; every run under .scratch/memcap.sh 290 and /usr/bin/time -l)
+## Files and runs (one process at a time, single-threaded; every run under [local file] 290 and /usr/bin/time -l)
 - code/common.py (imports Padhi's certify/arb/scan_arb.py from PADHI_REPO; variants published | both | all | none | kln2 | nokln;
   CELLS_OVERRIDE swaps in recomputed cells), code/qlab.py (rerun with argmin labels), code/qvar.py (plain rerun), code/n3bind.py
   (cellwise N3 vs N4, zero-free check, max log T₁, per-row ranges), code/cells_g.py (d₅·wL), code/dstar0.py (cells with d* = 0),
-  code/ext3161.py (cover past 3159), code/runhalf.sh (d* halved), code/run.sh (watchdog wrapper), code/runvars*.sh (queues). NOTE.md: working notes.
+  code/ext3161.py (cover past 3159), code/runhalf.sh (d* halved), code/run.sh (review wrapper), code/runvars*.sh (queues). NOTE.md: working notes.
 - Follow-up (Thm 5.2): code/repcert_cells.py, code/m2corner.py, code/runcert.sh; logs/repcert_*.log, m2corner*.log, m2grid.log;
-  NOTE_THM52.md. Inputs re-downloaded to .scratch/padhi2 (Zenodo source, GitHub tarball, arXiv 2603.21490 e-print), deleted after.
+  NOTE_THM52.md. Inputs re-downloaded to [local file] (Zenodo source, GitHub tarball, arXiv 2603.21490 e-print), deleted after.
 - logs/: qlab_pub_lo, qv_{both,all,none,norep}_797, qv_{kln2,nokln}_867, qv_none_hi, qv_dhalf_847, ext3161, n3bind, cells_g, dstar0_lo
-  (+ norep_lo.json), dstar_half (+ dhalf_lo.json), q_pub_872, reviewer_brief{1,2}.md, reviewer1.md, reviewer2.md; .err files hold the memcap and /usr/bin/time peaks (max RSS ≤ 102 MB; memcap peaks ≤ 70 MB).
-- Inputs (downloaded to .scratch/padhi2, deleted after the run): Zenodo 23440770 v2 (main.pdf, source tar with main.tex),
+  (+ norep_lo.json), dstar_half (+ dhalf_lo.json), q_pub_872, reviewer_brief{1,2}.md, reviewer1.md, reviewer2.md; .err files hold the resource wrapper and /usr/bin/time peaks (max RSS ≤ [measurement omitted]; resource wrapper peaks ≤ [measurement omitted]).
+- Inputs (downloaded to [local file], deleted after the run): Zenodo 23440770 v2 (main.pdf, source tar with main.tex),
   github.com/jaideepsaipadhi/ramanujans-inequality main (codeload tarball, last push 2026-10-17), arXiv 2405.12545v2 e-print.
-  To rerun: unpack the repo tarball to .scratch/padhi2/repo/ and run bash code/run.sh 1800 <name> code/qlab.py published 0 1100.
+  To rerun: unpack the repo tarball to [local file] and run bash code/run.sh 1800 <name> code/qlab.py published 0 1100.
 
 ## Thm 5.2 audit (follow-up)
 
@@ -173,7 +173,7 @@ TeX e-print). Working notes: NOTE_THM52.md. Code: code/repcert_cells.py (his cer
 | (31, 71) | 0.056284 | yes (l_k = 31) | certified | 7833 | 110 s |
 | (30, 72) | 0.092150 | yes | not finished in 420 s (killed by our time cap) | – | – |
 | (31, 69) | 0.129986 | yes (largest NO_REP effect) | not finished in 10 min (killed) | – | – |
-(logs/repcert_*.log; memcap peaks ≤ 33 MB.) The two unfinished cells have the largest d* (wide d-range, margin ~10⁻³ at the
+(logs/repcert_*.log; resource wrapper peaks ≤ [measurement omitted].) The two unfinished cells have the largest d* (wide d-range, margin ~10⁻³ at the
 corner) and need far more boxes; his run certified them (repcert_run.py, Pool(2)); we did not reproduce those two.
 - Binding cells near log x = 872–877 (T₁ ≈ e^{31.1}) use d*(l_k, k) for l_k = ⌈lk⌉ ∈ {29, 30, 31, 32} and k from the zero-free
   edge up to ~140 (k ≤ 120/121 have d* > 0). Every such entry equals the certified value of his run (dcert_29…37.json, 14/13/14/14

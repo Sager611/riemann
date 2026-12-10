@@ -1,4 +1,4 @@
-# explore29: GUE (sine-kernel) and CUE / Poisson baselines for the quantizer statistics; rigorous TV(log p) lower bound.
+# analysis: GUE (sine-kernel) and CUE / Poisson baselines for the quantizer statistics; rigorous TV(log p) lower bound.
 # usage: uv run --no-project --with numpy --with scipy python3 baselines.py <dl dir>
 import sys, gzip, math, time
 import numpy as np

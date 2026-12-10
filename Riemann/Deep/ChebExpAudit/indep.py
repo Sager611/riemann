@@ -3,10 +3,11 @@
 ChebExp DERIVATION (5.1)/(5.3) for extreme and random kernels of chains.json. Sups A1, A2 by dense float grid +
 256-bit golden-section refinement (heuristic, so values should sit just below cert's rigorous upper bounds).
 Also: direct evaluation of the tail inequality at many Lambda >= Lambda_N (no monotonicity argument used)."""
+from pathlib import Path as _paths_Path
 import json, math, random, re, cmath, sys, time
 import mpmath as mp
 mp.mp.prec = 256
-D = '/Users/adriansager/playground/riemann/Riemann/Deep/ChebExp/'
+D = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ChebExp/')
 chains = json.load(open(D + 'chains.json'))
 cert = {}; cur = None; idx = 0
 for line in open(D + 'logs/cert_output.txt'):

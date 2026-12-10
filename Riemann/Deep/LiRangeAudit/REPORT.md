@@ -44,7 +44,7 @@ Scope: Riemann/Deep/Li200k (REPORT l. 23–72, verify.py) and Riemann/Deep/DirLi
 ## Dependents (rg -n -i 'li200k|dirli|106\.25|105\.77' discoveries/ TREE.md COROLLARIES.md RECORDS.md DISCOVERIES.md)
 
 - TREE.md l. 7 (N3 record line: 105.77 T², 106.2557 T², Dirichlet 26.12·t0(q)²), l. 369 (R333), l. 419 (R383), l. 436 (R400); COROLLARIES.md l. 8 (105.77 T²), l. 20 (DirLi 26.12·t0(q)², 41.30·10¹⁶/q², 35.73·t0(q)²); RECORDS.md l. 44 (9.3675 → 9.4926 audit note). discoveries/ and DISCOVERIES.md: no entry. Every one stands.
-- Suggested edits (orchestrator; this audit edits neither Li200k nor DirLi): patch Li200k/verify.py C3 to 9.4926 (or link COROLLARIES l. 8 to HP141/Li200k/verify.py) and refresh Li200k/REPORT l. 40, 52; TREE l. 7 "every primitive χ mod q ≤ 400,000" → "mod q, 3 ≤ q ≤ 400,000" (as COROLLARIES l. 20).
+- Suggested edits: patch Li200k/verify.py C3 to 9.4926 (or link COROLLARIES l. 8 to HP141/Li200k/verify.py) and refresh Li200k/REPORT l. 40, 52; TREE l. 7 "every primitive χ mod q ≤ 400,000" → "mod q, 3 ≤ q ≤ 400,000" (as COROLLARIES l. 20).
 
 ## What survives
 
@@ -55,18 +55,18 @@ Everything: all printed N of Li200k (A, B, C; F = 106.245188 T² and G = 106.255
 At T = 100 and 1000 an admissible configuration (true ordinates above T, quartets at the strip edge) already makes λ_n < 0 at 1.2–1.5 N_T, so ranges of this type are within a small factor of what "RH to T + strip a" can give (consistent with TREE R400 and Fabbian's Prop. 8.1); nothing about zeros above T.
 
 
-## Own reruns (this audit; one process at a time, memcap 290 MB)
+## Own reruns (this audit; one process at a time, resource wrapper )
 
 | run | result | wall, peak |
 |---|---|---|
-| HP141/Li200k/verify.py (= Li200k with C3 = 9.4926, variant G) | E(T0) = 14.213738; part 0, 1, 3 pass; N = 708,505,587,700,793,981,366,435,840 (78.713642 T²), 717,734,280,405,823,147,676,270,592 (79.738933), 952,080,909,647,480,761,027,133,440 (105.774404), 956,413,498,941,653,124,095,410,176 (106.255746): identical to the claims | 84 s, 20 MB |
+| HP141/Li200k/verify.py (= Li200k with C3 = 9.4926, variant G) | E(T0) = 14.213738; part 0, 1, 3 pass; N = 708,505,587,700,793,981,366,435,840 (78.713642 T²), 717,734,280,405,823,147,676,270,592 (79.738933), 952,080,909,647,480,761,027,133,440 (105.774404), 956,413,498,941,653,124,095,410,176 (106.255746): identical to the claims | 84 s,  |
 | DirLi/certify.py small | q = 3, 4, 5, 7, 8, both a: all ten N identical to the REPORT table | 5 s |
 | DirLi/certify.py blocks 1.02 301948 307985 | the minimising block odd [301949, 307985]: N = 2,865,676 / 3,919,034 = 26.1273 / 35.7311 t0(q1)², identical to results_blocks.txt l. 289 | 2 s |
-| fals_zeta.py, fals_dirli.py, indep_check.py, indep_g.py, parse_dirli.py | §Falsification above; all pass | 534 s / 218 MB, 87 s / 29 MB, 558 s / 32 MB, 93 s / 19 MB, < 1 s |
+| fals_zeta.py, fals_dirli.py, indep_check.py, indep_g.py, parse_dirli.py | §Falsification above; all pass | 534 s / , 87 s / , 558 s / , 93 s / , < 1 s |
 
 ## Review
 
-Reviewer subagent (verdict only, the per-zero inequality, both bookkeepings, the Stieltjes loss and the gain pasted inline): CORRECT on all four; its two "GAP as stated" remarks concerned hypotheses my paste omitted (GRH for |γ| ≤ t0 including γ = 0; the zero count valid on [t_n, ∞)), both present in the sources (Platt l. 306; HSW for t ≥ e). Its threshold for the 0.13 constant, T ≥ exp(2573/262) ≈ 1.841·10⁴, matches defect 3.
+Reviewer review (verdict only, the per-zero inequality, both bookkeepings, the Stieltjes loss and the gain pasted inline): CORRECT on all four; its two "GAP as stated" remarks concerned hypotheses my paste omitted (GRH for |γ| ≤ t0 including γ = 0; the zero count valid on [t_n, ∞)), both present in the sources (Platt l. 306; HSW for t ≥ e). Its threshold for the 0.13 constant, T ≥ exp(2573/262) ≈ 1.841·10⁴, matches defect 3.
 
 ## Files (Riemann/Deep/LiRangeAudit/)
 

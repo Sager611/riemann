@@ -1,4 +1,4 @@
-# The three-contact crux after Lemma X (agent open3, 2026-12-02)
+# The three-contact crux after Lemma X (agent a research track, 2026-12-02)
 
 Supersedes the "Open" part of crux/CRUX_STATE.md for m = 3, r = 1/3. Labels: PROVED (proof here or cited note), CERTIFIED
 (exact computation, script), NUMERICAL.

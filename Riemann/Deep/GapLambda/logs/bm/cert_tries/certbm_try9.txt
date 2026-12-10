@@ -3,4 +3,4 @@
    c0 = [4.31834948711e-5 +/- 4.62e-17] + [+/- 3.69e-19]j
    c1 = [4.05116472346e-6 +/- 5.42e-18] + [+/- 5.64e-19]j
    h1 = c0/(kappa^2 c1) in [1.00005692466 +/- 2.46e-12] ; H = c0 - kappa^2 c1 in [2.4580659e-9 +/- 4.48e-17]
-   checks: Im c0, Im c1 contain 0: True ; c0, c1 > 0: True ; H > 0: True   (62s, peak RSS 31 MB)
+   checks: Im c0, Im c1 contain 0: True ; c0, c1 > 0: True ; H > 0: True   (62s,  )

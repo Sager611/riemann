@@ -1,32 +1,32 @@
-      1 -v /home/ec2-user/venv/bin/python code/sos_dual_scs.py circ:22:1,2,3,4,10,11
-      1 -v /home/ec2-user/venv/bin/python code/sos_dual_scs.py circ:22:1,2,3,4,6,10
-      1 -v /home/ec2-user/venv/bin/python code/sos_dual_scs.py circ:22:1,2,3,4,6,10,11
-      1 -v /home/ec2-user/venv/bin/python code/sos_dual_scs.py circ:22:1,2,3,4,7,11
-      1 -v /home/ec2-user/venv/bin/python code/sos_dual_scs.py circ:22:1,2,3,5,10,11
-      1 -v /home/ec2-user/venv/bin/python code/sos_dual_scs.py circ:23:1,2,3,4,6,10
-      1 -v /home/ec2-user/venv/bin/python code/sos_dual_scs.py circ:23:1,2,3,4,8,11
-      1 -v /home/ec2-user/venv/bin/python code/sos_dual_scs.py circ:23:1,2,3,5,6,8
-      1 -v /home/ec2-user/venv/bin/python code/sos_dual_scs.py circ:25:1,2,3,4,6,10,12
-      1 86400 bash Borsuk/agents/graph/aws/kill3.sh 
-      1 86400 bash Borsuk/agents/graph/aws/scs2_d6_0.sh 
-      1 86400 bash Borsuk/agents/graph/aws/scs2_d6_1.sh 
-      1 86400 bash Borsuk/agents/graph/aws/scs2_d6_2.sh 
-      1 86400 bash Borsuk/agents/graph/aws/scs2_d6_3.sh 
-      1 86400 bash Borsuk/agents/graph/aws/scs2_d6_4.sh 
-      1 86400 bash Borsuk/agents/graph/aws/scs2_d6_5.sh 
-      1 86400 bash Borsuk/agents/graph/aws/scs2_d6_6.sh 
-      1 86400 bash Borsuk/agents/graph/aws/scs2_d6_7.sh 
-      1 86400 bash Borsuk/agents/graph/aws/scs2_d6_8.sh 
-      1 Borsuk/agents/graph/aws/kill3.sh   
-      1 Borsuk/agents/graph/aws/scs2_d6_0.sh   
-      1 Borsuk/agents/graph/aws/scs2_d6_1.sh   
-      1 Borsuk/agents/graph/aws/scs2_d6_2.sh   
-      1 Borsuk/agents/graph/aws/scs2_d6_3.sh   
-      1 Borsuk/agents/graph/aws/scs2_d6_4.sh   
-      1 Borsuk/agents/graph/aws/scs2_d6_5.sh   
-      1 Borsuk/agents/graph/aws/scs2_d6_6.sh   
-      1 Borsuk/agents/graph/aws/scs2_d6_7.sh   
-      1 Borsuk/agents/graph/aws/scs2_d6_8.sh   
+      1 -v [local path] code/sos_dual_scs.py circ:22:1,2,3,4,10,11
+      1 -v [local path] code/sos_dual_scs.py circ:22:1,2,3,4,6,10
+      1 -v [local path] code/sos_dual_scs.py circ:22:1,2,3,4,6,10,11
+      1 -v [local path] code/sos_dual_scs.py circ:22:1,2,3,4,7,11
+      1 -v [local path] code/sos_dual_scs.py circ:22:1,2,3,5,10,11
+      1 -v [local path] code/sos_dual_scs.py circ:23:1,2,3,4,6,10
+      1 -v [local path] code/sos_dual_scs.py circ:23:1,2,3,4,8,11
+      1 -v [local path] code/sos_dual_scs.py circ:23:1,2,3,5,6,8
+      1 -v [local path] code/sos_dual_scs.py circ:25:1,2,3,4,6,10,12
+      1 86400 bash [local file]
+      1 86400 bash [local file]
+      1 86400 bash [local file]
+      1 86400 bash [local file]
+      1 86400 bash [local file]
+      1 86400 bash [local file]
+      1 86400 bash [local file]
+      1 86400 bash [local file]
+      1 86400 bash [local file]
+      1 86400 bash [local file]
+      1 [local file]
+      1 [local file]
+      1 [local file]
+      1 [local file]
+      1 [local file]
+      1 [local file]
+      1 [local file]
+      1 [local file]
+      1 [local file]
+      1 [local file]
       1 code/sos_dual_scs.py circ:22:1,2,3,4,10,11 6 1e-4
       1 code/sos_dual_scs.py circ:22:1,2,3,4,6,10 6 1e-4
       1 code/sos_dual_scs.py circ:22:1,2,3,4,6,10,11 6 1e-4

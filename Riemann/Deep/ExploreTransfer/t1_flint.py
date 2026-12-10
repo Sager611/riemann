@@ -1,4 +1,4 @@
-# t1_flint.py -- explore3 transfer 1: Mayer operator via python-flint (Arb), fast version of t1_mayer.py
+# t1_flint.py -- analysis transfer 1: Mayer operator via python-flint (Arb), fast version of t1_mayer.py
 # Same matrix: M[n,k] = (-1)^(n+k) sum_j C(k,j) (-1)^j (2b+j)_n/n! zeta(2b+j+n, 2)  (basis (z-1)^k, disc |z-1|<3/2)
 # Run: uv run --no-project --with python-flint --with numpy python t1_flint.py <mode>
 import sys, time

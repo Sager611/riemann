@@ -1,5 +1,5 @@
 /-
-E1Lean.Inst — UNCOMPILED (its imports exceed the 300 MB compile cap; do not import from Riemann.lean).
+E1Lean.Inst — UNCOMPILED (its imports exceed the  compile cap; do not import from Riemann.lean).
 The intended instance of `Fns`: Mathlib's real functions; every field is the named Mathlib theorem
 (names and binders checked against the Mathlib source of this toolchain, tag v4.35.0-rc2).
 -/

@@ -1,6 +1,6 @@
 {"q": 53, "d": 8, "g": 4, "n0": 2, "neq": 19360, "ncol": 171087, "sec": 0.4}
 {"nz": 3824, "forced_zero_orbits": 0, "eq_orbits": 790, "sec": 1.1}
-/home/ec2-user/riemann/Borsuk/agents/crit8/code/geoj_sos_gamma.py:233: FutureWarning: 
+Borsuk/agents/crit8/code/geoj_sos_gamma.py:233: FutureWarning:
     You didn't specify the order of the reshape expression. The default order
     used in CVXPY is Fortran ('F') order. This default will change to match NumPy's
     default order ('C') in a future version of CVXPY.
@@ -8,6 +8,6 @@
     
   B0 = cp.bmat([[cp.reshape(w00, (1, 1)), math.sqrt(q) * cp.reshape(w0, (1, k2 + 1))], [math.sqrt(q) * cp.reshape(w0, (k2 + 1, 1)), Re0]])
 {"built_sec": 1.3}
-/home/ec2-user/riemann/Borsuk/agents/crit8/code/geoj_sos_gamma.py:254: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+Borsuk/agents/crit8/code/geoj_sos_gamma.py:254: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
   prob.solve(solver='CLARABEL', max_iter=1000, tol_gap_abs=1e-10, tol_gap_rel=1e-10, tol_feas=1e-10, static_regularization_constant=1e-7, verbose=False)
 {"status": "optimal_inaccurate", "kappa": -0.005456176431141694, "max_eq_residual_all_rows": 1.0720510506973283e-09, "sec": 114.1}

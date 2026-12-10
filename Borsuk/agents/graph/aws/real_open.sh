@@ -1,1 +1,0 @@
-cd Borsuk/agents/graph && ( $PY code/p17_real.py 37 1,3,4,7,9,10,11,12,16 7 900 11 aws/real_p37_d7.json 2> aws/real_p37_d7.err ) & ( $PY code/p17_real.py 41 1,2,4,5,8,9,10,16,18,20 7 900 12 aws/real_p41_d7.json 2> aws/real_p41_d7.err ) & ( $PY code/p17_real.py 29 1,4,5,6,7,9,13 6 900 13 aws/real_p29_d6.json 2> aws/real_p29_d6.err ) & wait

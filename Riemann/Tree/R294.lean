@@ -9,7 +9,7 @@
   t-free families. The 21-free family is Axler (arXiv 2110.13478; Morrill-Platt had 20-free). TREE.md N4 corrected.
 * Computation: at p = 29,996,208,012,611 the Fiori-Jaskari bound from the 7/8 half-plane has relative error 0.0208
   (Buthe's bound: about 7*10^-6), so it extends neither the range nor the t-free family (Q_21 = 1.00067891,
-  Q_22 = 1.00067915; t = 22 not reached). Open: whether Re rho <= 7/8 for |gamma| > T enlarges Buthe's B (a scout's
+  Q_22 = 1.00067915; t = 22 not reached). Open: whether Re rho <= 7/8 for |gamma| > T enlarges Buthe's B (a review
   heuristic B ~ T^{8/3} is unverified; next round, node N10).
 * Wild: Nicolas' primorial criterion has a direct-arithmetic verified range (ours k ~ 10^7, R119), not height-tied.
 * Adversarial: 2609.26787 (Mishra-Sarkar, finite-truncation Robin) strong-tail lemma rechecked (R_21 = 6.358*10^-15 <

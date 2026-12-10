@@ -1,1 +1,0 @@
-cd Borsuk/agents/graph && $PY -m pip install --quiet python-flint mpmath 2>&1 | tail -1; for t in p37_d6 p41_d6 p53_d7; do ( $PY code/circ_sos_cert.py aws/cert/gam_$t.npz aws/cert/gamcert_$t.json > aws/cert_gam_$t.out 2>&1; [ -f aws/cert/gamcert_$t.json ] && $PY code/circ_sos_verify.py aws/cert/gamcert_$t.json > aws/verify_gam_$t.out 2>&1 ) & done; wait

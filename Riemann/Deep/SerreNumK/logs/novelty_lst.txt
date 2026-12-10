@@ -1,4 +1,4 @@
-/Users/adriansager/playground/riemann/.scratch/lst.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[local path]:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   now = datetime.datetime.utcnow()
 2611.01464  [math.NT 2026-11]  Adelic Galois representations are maximal for almost all Drinfeld modules
 2611.03606  [math.NT 2026-11]  Isogeny rigidity under algebraic group actions and finite translation orbits
@@ -34,4 +34,4 @@ zenodo 7586950  2023-01-04  Guest Editorial Large-Scale Medical Image and Video 
 zenodo 7271768  2022-11-01  Building a high-quality annotated image library to improve object detection
 zenodo 7064324  2022-09-09  SUTO-Solar through-turbulence open image dataset
 -- zenodo total 34
-memcap: peak 0 MB rc=0
+

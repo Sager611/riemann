@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""explore58: closed-form Duffin–Schaeffer pair dictionary. g_{a,s}(x) = cos(s*pi*x) - a, 0<=a<1, 0<s<=1, plus constants.
+"""analysis: closed-form Duffin–Schaeffer pair dictionary. g_{a,s}(x) = cos(s*pi*x) - a, 0<=a<1, 0<s<=1, plus constants.
 Exact: m0 = a^2 + 1/2, m_j = (s pi)^{2j}/2 (j>=1), d = s^3 pi^2 (1 - a^2), min gap = 2 arccos(a)/(s pi).
 LP: is v_Z(J) = (pi^{2j}/(2j+1))_{j<=J}, d = pi^2/3 in the cone of columns with min gap >= delta?  -> delta_0(J) for this dictionary.
 """

@@ -7,6 +7,7 @@
 - every floor (608 cells x 10 shifts x 2 providers) and height is identical;
 - every floor and height CONSUMED by the two dbn4 histories equals Planat's original value.
 Output: EVIDENCE/02_floor_identity.txt"""
+import os as _paths_os
 from fractions import Fraction as F
 from common import *
 
@@ -35,9 +36,9 @@ for pi, n in enumerate(NAMES):
     log('  == hash in classical_dbn4 header:', he == H1['source_hashes'][pi], '; == hash in classical_dbn4_mix header:',
         he == H2['source_hashes'][pi], '; == recorded EVIDENCE_SHA256:', he == EVIDENCE_SHA256[pi])
     assert he == H1['source_hashes'][pi] == H2['source_hashes'][pi] == EVIDENCE_SHA256[pi]
-    old = REPO / '.scratch/dbn4/evidence' / n
+    old = REPO / (_paths_os.environ.get('RIEMANN_PATH_3534E656F4', 'input-3534e656f4')) / n
     if old.exists():
-        log('  == the file used in the original dbn4 run (.scratch/dbn4/evidence):', sha(old) == he)
+        log(('  == the file used in the original dbn4 run (' + _paths_os.environ.get('RIEMANN_PATH_3534E656F4', 'input-3534e656f4') + '):'), sha(old) == he)
     a = 0
     while a < len(ob) and ob[a] == eb[a]:
         a += 1

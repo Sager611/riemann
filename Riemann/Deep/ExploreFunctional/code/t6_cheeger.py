@@ -1,4 +1,4 @@
-# t6_cheeger.py (explore39): Cheeger and nearest-neighbour (Muckenhoupt) Markov minorants in the smallest Markov case,
+# t6_cheeger.py (analysis): Cheeger and nearest-neighbour (Muckenhoupt) Markov minorants in the smallest Markov case,
 # piecewise-constant cell basis on [-a, a], c <= rho (full form Markov). Z-matrix H; killing k_i = row sums (signed).
 import sys, numpy as np, math, json
 from scipy.integrate import quad

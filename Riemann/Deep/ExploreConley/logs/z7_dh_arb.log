@@ -9,4 +9,4 @@ winding validity (arg change per arc <= arc*max|f'|/min|f|): H: [0.03031 +/- 1.7
 Arb winding on |w| = 1.2 at t = 0: H -> [2.0000 +/- 3e-9]   H' -> [1.0000 +/- 3e-10]
 t* + 1e-12: H(w*) = [-6.5795e-12 +/- 3.07e-17]  H(w*-0.05) = [0.0084137 +/- 3.62e-8]  H(w*+0.05) = [0.0080350 +/- 4.52e-8]  => real pair: True
 t* - 1e-12: H > 0 on [-1.2, 1.2]: True ( 105 intervals) => conjugate pair; CERT t* in ( [0.176505378207507 +/- 4.80e-16] , [0.176505378209507 +/- 4.80e-16] )  => Lambda_DH > [0.176505378208 +/- 4.94e-13]  time 19.4
-memcap: peak 15 MB rc=0
+

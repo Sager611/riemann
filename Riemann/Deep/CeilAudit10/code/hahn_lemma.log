@@ -10,4 +10,4 @@ monic*k!/(3/2)_k^2   roots any:   0/150 images with non-real zeros (max|Im| 0, e
 monic*k!/(3/2)_k^2   roots neg:   0/150 images with non-real zeros (max|Im| 0, e.g. deg,scale None)
 MP-like k!/(3/2)_k   roots any:   0/150 images with non-real zeros (max|Im| 0, e.g. deg,scale None)
 MP-like k!/(3/2)_k   roots neg:   0/150 images with non-real zeros (max|Im| 0, e.g. deg,scale None)
-memcap: peak 14 MB rc=0
+

@@ -1,4 +1,4 @@
-# explore59 dbar_cluster.py : clusters of size m=3 (at gamma_1) and m=2 (at gamma_5), internal spacing h -> cost -> m^2/|rho|^2
+# analysis dbar_cluster.py : clusters of size m=3 (at gamma_1) and m=2 (at gamma_5), internal spacing h -> cost -> m^2/|rho|^2
 import numpy as np
 from dbar_U import U, zz
 g = zz[:400].copy()

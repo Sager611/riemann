@@ -14,4 +14,4 @@ N=15  pre-image p_N: real 2 nonreal 28 (min|Im| 2.78)   Hermite approximant: rea
 N=20  pre-image p_N: real 4 nonreal 36 (min|Im| 4.07)   Hermite approximant: real 4 nonreal 36 (min|Im| 1.86) first real t>0 ['14.1347', '19.7972']
 N=30  pre-image p_N: real 4 nonreal 56 (min|Im| 1.53)   Hermite approximant: real 4 nonreal 56 (min|Im| 0.517) first real t>0 ['14.1347', '21.0220']
 N=40  pre-image p_N: real 8 nonreal 72 (min|Im| 3.07)   Hermite approximant: real 8 nonreal 72 (min|Im| 1.3) first real t>0 ['14.1347', '21.0220', '25.0109', '29.9454']
-memcap: peak 21 MB rc=0
+

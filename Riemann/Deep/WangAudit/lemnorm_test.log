@@ -6,9 +6,9 @@ sym=True x=25.0: 2piF = (286.20906703 - 6.19569906137e-31j)  int|A_I|^2 = 286.20
 sym=False x=1.0: 2piF = (325.466506236 + 1.29567294265j)  int|A_I|^2 = 326.53712229  rel diff 0.00515
 sym=False x=3.7: 2piF = (95.4634606081 + 5.00562545514j)  int|A_I|^2 = 118.841112451  rel diff 0.201
 sym=False x=25.0: 2piF = (197.806602751 + 34.0494805602j)  int|A_I|^2 = 302.835829742  rel diff 0.365
-memcap: peak 18 MB rc=0
+
        53.81 real        16.26 user        14.47 sys
-            34603008  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -24,4 +24,4 @@ memcap: peak 18 MB rc=0
                94371  involuntary context switches
             79067790  instructions retired
             73746778  cycles elapsed
-             2261328  peak memory footprint
+

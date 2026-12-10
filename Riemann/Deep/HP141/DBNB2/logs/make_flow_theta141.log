@@ -1,4 +1,4 @@
-== start 19:46:09 cwd=/Users/adriansager/playground/riemann/Riemann/Deep/HP141/DBNB2 cmd: uv run --no-project --python 3.12 --with python-flint==0.8.0 python3 make_flow_b2.py --workspace /Users/adriansager/playground/riemann/.scratch/hp141/dbnb2/Proof_and_Replay/Lambda_Peer_Review/inputs/workspace --out /Users/adriansager/playground/riemann/.scratch/hp141/dbnb2/out/FLOW_THETA141.json.gz
+== start 19:46:09 cwd=Riemann/Deep/HP141/DBNB2 cmd: uv run --no-project --python 3.12 --with python-flint==0.8.0 python3 make_flow_b2.py --workspace [local path] --out [local path]
 ARCS 20000 row 3 t 0.009765625 q 0.4744188306570766 el 8.2
 ARCS 40000 row 7 t 0.01953125 q 0.3983317483196855 el 15.8
 ARCS 60000 row 11 t 0.029296875 q 0.3291507951205104 el 25.4
@@ -21,9 +21,9 @@ ARCS 220000 row 65 t 0.107421875 q 0.0002583093741558514 el 133.4
   "first_rate_decimal": 12.38344631564245,
   "seconds": 141.7632414996624
 }
-memcap: peak 23 MB rc=0
+
       143.30 real        88.91 user        59.39 sys
-            41271296  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -39,5 +39,5 @@ memcap: peak 23 MB rc=0
               363401  involuntary context switches
            166538237  instructions retired
            172162112  cycles elapsed
-             2294096  peak memory footprint
+
 == end 19:48:32 rc=0

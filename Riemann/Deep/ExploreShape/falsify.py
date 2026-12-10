@@ -1,4 +1,4 @@
-"""explore53 falsification: every F = sin(x) H(x) (H smooth, period 2 pi M) vanishes at k pi, so all its zero gaps are <= pi.
+"""analysis falsification: every F = sin(x) H(x) (H smooth, period 2 pi M) vanishes at k pi, so all its zero gaps are <= pi.
 A valid per-gap form with symbol p(w) = sum_j a_j w^{2j} must give  sum_w p(w) |F^(w)|^2 >= 0 (gaps sum + telescoping).
 F^(w) = (h(w-1) - h(w+1)) / 2i  on the frequency grid w in Z/M.  min over h of Q/N = smallest generalized eigenvalue.
 Negative => the form is NOT valid (explicit counterexample H).  Also scans |sin|-like F = sin x tanh(sin x / eps)."""

@@ -20,7 +20,7 @@ but nothing at t = ½ (the worst case), so a frame-dependent cap height does not
 Bottleneck: rim points near the circumsphere at the six edge-midpoint directions ±m̂_ij (lens vertices: distance 1 from the two
 opposite contacts). They carry both the cap's worst pair (antipodal rims, 1.037) and the cylinders' worst pair (rim to top, 1.034).
 
-## B. Symmetric rules are dead; good rules single out one contact (numerical, beta5sym.py; AWS sym1, sym2)
+## B. Symmetric rules are dead; good rules single out one contact (numerical, beta5sym.py; remote sym1, sym2)
 Sampled β₅ restricted to colourings equivariant under a group G of symmetries of the regular configuration, natural action
 (one invariant class, the other four permuted like the contacts), CEGAR + CaDiCaL, 7k representatives (orbit-closed):
 
@@ -39,7 +39,7 @@ CNF 1,580 variables / 181,648 clauses: no colouring with c_a ≠ σ_g(c_b) on fa
 the contacts). Hence **every closed cover C_0..C_4 of Ω₄ with gC_0 = C_0, gC_{1+i} = C_{1+π_g(i)} (g ∈ T_d) has a part of diameter
 ≥ 1.009.** Proof of the reduction: pick c_a with x_a ∈ C_{c_a}; then g x_a ∈ C_{σ_g(c_a)}, so a far pair in one part is excluded only
 if c_a ≠ σ_g(c_b) for every far triple. Files: symcert.py, symcert_check.py, cert/sym_third_1009.{json,cnf,drat}
-(core from beta5sym.py on AWS, aws/symcore_third_unsat_1.01.npy). Consequence: a contacts-only rule defined intrinsically (equivariant
+(core from beta5sym.py on remote, aws/symcore_third_unsat_1.01.npy). Consequence: a contacts-only rule defined intrinsically (equivariant
 under isometries AND relabelling of the contacts, like T4's deep cap + Voronoi cylinders) is T_d-equivariant at this configuration,
 so it has a part of diameter > 1; a connected part then contains a unit pair x, y, and {q_1..q_4, x, y} is a diameter-1 set with
 smallest enclosing ball B(0,R) (¼Σ|q_i − z|² = R² + |z|²) and max x_4 ≤ ½ on which the rule (applied with these contacts) fails.
@@ -92,7 +92,7 @@ of y w.r.t. the q_j; Σ_j w_j = ⅔). Since Σ s_j = 0 and Σ s_j s_jᵀ = 4I:
   T = 0.979) — see STATUS.
 - certified: T_d-equivariant covers ≥ 1.009 (C1 above); numerical: C₃ face covers ≤ 0.99.
 So m = 4 has its own near-critical point at r = 1/3, far from degeneracy: the band near 1/3 is hard for every contact type.
-Sampled β₅ across the four-contact configurations at r = 1/3 exactly (mk_third.py; AWS b5third):
+Sampled β₅ across the four-contact configurations at r = 1/3 exactly (mk_third.py; remote b5third):
 
 | configuration at r = 1/3 | β₅ (sampled) |
 |---|---|
@@ -160,7 +160,7 @@ a uniform margin by compactness; Open4 alone does not).
   [1 − η, 1]. Pairs > 1 are free: C1 (T_d covers have a part of diameter ≥ 1.009) does not exclude fixed band rules, even T_d ones.
   A finite S ⊂ Ω₄ whose band graph [T, 1] is not 5-colourable excludes every fixed rule with margin ≥ 1 − T.
 - CERTIFIED (cert4.py + independent cert4_check.py, kissat + drat-trim VERIFIED twice): 492 exact points, band [0.8999, 1] ⇒ no
-  fixed rule at crux4 has margin ≥ 10.01 %. Sharper band CEGAR running (AWS band4, T = 0.95–0.99).
+  fixed rule at crux4 has margin ≥ 10.01 %. Sharper band CEGAR running (remote band4, T = 0.95–0.99).
 - UM (uniform margin, the compact-bridge form; proved bridge, reviewer CORRECT): ∃ η > 0, every finite admissible crux4 set has a
   5-colouring with monochromatic distances ≤ 1 − η ⟹ every compact admissible set splits (ε-net, ε < η/2). numerical support:
   greedy near-complete bodies (≈ 34k points) 5-colourable at 0.95–0.995; diameter-constrained CEGAR STALLs at 0.99 (5/5).
@@ -191,7 +191,7 @@ a uniform margin by compactness; Open4 alone does not).
   obstruction is global, not a small gadget; it has more over-unit pairs than band edges (64,717 vs 54,515), and moving its points
   until it is admissible (repair.py, L-BFGS penalty) fails at T = 0.95 (min band edge collapses to 0.31).
 
-## I. Uniform margins over the FULL Open4 parameter space (orchestrator review 1218)
+## I. Uniform margins over the FULL Open4 parameter space
 Target (Lean, lean/FiniteMargin.lean): Open4 r₄ ⟸ Open4Fin r₄ η for any η > 0, where Open4Fin quantifies over finite sets in the Open4
 regime (all configurations, degenerations and endpoints included). Upper bounds on a uniform margin are decided by ONE finite set in
 the regime; lower bounds need the whole space.

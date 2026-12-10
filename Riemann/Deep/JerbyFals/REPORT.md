@@ -2,7 +2,7 @@ COUNTEREXAMPLE: n = 1,565,734,083, t = g_n = 568,009,639.698978187581685, μ = 3
 
 # JerbyFals — Jerby's Gram-point repulsion conjecture is false
 
-Orca agent jerbyfals, 11 Nov 2026, 3 h. Every computation single-threaded, ≤ 62 MB (/usr/bin/time -l), one at a time.
+Study, 11 Nov 2026, 3 h. Every computation single-threaded, ≤ [measurement omitted] (/usr/bin/time -l), one at a time.
 
 **Statement** (TeX re-read). 2406.06548 (Nonlinearity 2024) conj:rep, l. 313 and l. 777: "Assume g_n is a bad Gram point with good consecutive neighbours g_{n±1}. Then |Z'(g_n)| > 4|Z(g_n)|". Gram's law (−1)^n Z(g_n) > 0, θ(g_n) = nπ (l. 164); isolated = middle point of a Gram block with N = 2 (l. 769). Same bound: 2310.14415 "Repulsion G-B-G", l. 266 (μ(g_n) = |Z'/Z| > 4), Conjecture G-B-G l. 753 ("corrupt" points never isolated); restated in 2610.21952 l. 323 as holding "to height of up to g_n of index n ~ 2.5·10^7".
 
@@ -42,7 +42,7 @@ Over all runs (distinct n): every isolated bad point with μ < 4.8 (872 points) 
 
 ## 3. Method and validation
 
-**Scanner** (gram_win.c). Riemann–Siegel main sum + C₀ (truncation ≈ |C₁|(t/2π)^{−3/4} < 10⁻⁶ at t ≥ 10^8); Z' from the differentiated main sum plus R'(t). Precision: at t ~ 5·10^11 the phases θ(t)/2π − t log k/2π are ~10^12 turns, so plain double (ConjFals gram_fast2.c) loses ~10⁻⁴ turns per term. gram_win.c forms every phase relative to a block centre t_c (one block = 1024 Gram points): θ(t_c)/2π and frac(t_c log k/2π) in double-double (log k and log t_c by a double-double exp/Newton), the offset δ = t − t_c (|δ| < 400) and the Taylor terms of θ in double; Gram points from θ(t_c + δ) = nπ by Newton in δ. Phase error ~10⁻¹³ turns. cos/sin(2πy) by a degree-16/17 polynomial on |y| ≤ 1/4 (error < 10⁻¹²). Throughput 2.5–3.4·10^8 terms/s single-threaded (11 MB).
+**Scanner** (gram_win.c). Riemann–Siegel main sum + C₀ (truncation ≈ |C₁|(t/2π)^{−3/4} < 10⁻⁶ at t ≥ 10^8); Z' from the differentiated main sum plus R'(t). Precision: at t ~ 5·10^11 the phases θ(t)/2π − t log k/2π are ~10^12 turns, so plain double (ConjFals gram_fast2.c) loses ~10⁻⁴ turns per term. gram_win.c forms every phase relative to a block centre t_c (one block = 1024 Gram points): θ(t_c)/2π and frac(t_c log k/2π) in double-double (log k and log t_c by a double-double exp/Newton), the offset δ = t − t_c (|δ| < 400) and the Taylor terms of θ in double; Gram points from θ(t_c + δ) = nπ by Newton in δ. Phase error ~10⁻¹³ turns. cos/sin(2πy) by a degree-16/17 polynomial on |y| ≤ 1/4 (error < 10⁻¹²). Throughput 2.5–3.4·10^8 terms/s single-threaded ().
 
 **Validation** (validate.py, logs/validate.log): 20 random Gram points per decade against mpmath siegelz (30 digits; derivative=1 for Z'):
 
@@ -183,7 +183,7 @@ All 64 window minima certified in Arb as well (SKIP_MPMATH=1, logs/certify_win.l
 
 ## 7. Novelty
 
-- arXiv monthly listings Oct–Nov 2026, 7 math categories (.scratch/lst.py '\bGram\b|Jerby|viscosity|Rosser|repulsion|Hardy function'): Gram-titled papers 2610.21952 (Jerby; restates the conjecture as open, data n ≤ 250,000), 2610.22107, 2610.39856 (moments at Gram points); none tests or refutes the bound. arXiv API (web_search approach arxiv, after two HTTP 429): top hit 2610.21952.
+- arXiv monthly listings Oct–Nov 2026, 7 math categories ([local file] '\bGram\b|Jerby|viscosity|Rosser|repulsion|Hardy function'): Gram-titled papers 2610.21952 (Jerby; restates the conjecture as open, data n ≤ 250,000), 2610.22107, 2610.39856 (moments at Gram points); none tests or refutes the bound. arXiv API (web_search approach arxiv, after two HTTP 429): top hit 2610.21952.
 - Zenodo "Gram points", "Jerby OR bad Gram OR Gram point repulsion": only Jerby's dataset 23390338 (15 Oct 2026, 250,000 Gram points).
 - GXL evidence API, one claim ("at every isolated bad Gram point μ > 4"): 5 supporting and 6 "refuting" passages, all from Jerby's own 2310.14415, 2406.06548, 2610.21952 (statements of the bound; small μ only for non-isolated points or the Davenport–Heilbronn function).
 - Our files: RECORDS.md and ConjFals/REPORT.md (bound holds for n < 2.54·10^8); no NOVELTY file on Gram points.
@@ -193,4 +193,4 @@ RH relevance: N8 (Gram/Rosser counting), N13 (Jerby's proposed mechanism). N8: t
 
 ## Files
 
-gram_win.c (scanner: windows, -check, -reso), validate.py, make_windows.py, reso.c and reso_test.py (proxy calibration), capture.py, analyze.py, cert_list.py, certify_gram.py (copied from ConjFals), certify_cx.py, certify_zerofree.py; logs/: validate.log, windows_*.txt, run_L1.log, run_L2a.log, run_L2b.log, analysis_L.txt, reso_R1.log, reso_R2a.log, reso_R2b.log, reso_R3.log, reso_test_L24.log, certify_R1.log, certify_R2a.log, certify_R2b.log, certify_R3.log, certify_win.log, certify_cx.log, certify_cx2.log, certify_cx3.log, certify_zerofree.log, certify_zerofree2.log, certify_zerofree3.log (+ *.time: /usr/bin/time -l, max RSS ≤ 62 MB).
+gram_win.c (scanner: windows, -check, -reso), validate.py, make_windows.py, reso.c and reso_test.py (proxy calibration), capture.py, analyze.py, cert_list.py, certify_gram.py (copied from ConjFals), certify_cx.py, certify_zerofree.py; logs/: validate.log, windows_*.txt, run_L1.log, run_L2a.log, run_L2b.log, analysis_L.txt, reso_R1.log, reso_R2a.log, reso_R2b.log, reso_R3.log, reso_test_L24.log, certify_R1.log, certify_R2a.log, certify_R2b.log, certify_R3.log, certify_win.log, certify_cx.log, certify_cx2.log, certify_cx3.log, certify_zerofree.log, certify_zerofree2.log, certify_zerofree3.log (+ *.time: /usr/bin/time -l, max RSS ≤ [measurement omitted]).

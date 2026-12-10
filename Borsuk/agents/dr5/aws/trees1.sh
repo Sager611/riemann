@@ -1,1 +1,0 @@
-mkdir -p Borsuk/agents/dr5/aws/trees && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; cat Borsuk/agents/dr5/trees_tasks.txt | sed "s#\$PY#$PY#" | xargs -P 20 -I{} bash -c "{}"; echo ALLDONE

@@ -1,4 +1,4 @@
-# ExploreMinimax — derivations (explore36)
+# ExploreMinimax — derivations (analysis)
 
 ## D1. Prime data = zero symbol on |y| < L
 Weil's explicit formula, g ∈ C_c^∞(−L, L), ĝ(z) = ∫ g(y) e^{izy} dy, ordinates γ_ρ = (ρ − ½)/i (complex off the line):
@@ -25,7 +25,7 @@ indistinguishability needs infinitely many changed zeros (Beurling/DH-type); eve
 Moving ordinate γ_k by ε adds ε·iy e^{iγ_k y} to ΔG. The M neighbours of γ̄ (density D = log(t/2π)/2π) span a band of
 width W = M/D; functions on (−L, L) with spectrum in that band have ≈ WL/π degrees of freedom (Landau). The count is
 overdetermined when M > ML/(πD), i.e. L < πD = ½ log(t/2π) = L*. This is a heuristic for approximate cancellation (finite M
-never cancels exactly, D3); the sharp threshold is a conjecture supported by the numerics, not a theorem. Lattice case exactly (explore30): an off-line pair lattice of step Δ is
+never cancels exactly, D3); the sharp threshold is a conjecture supported by the numerics, not a theorem. Lattice case exactly (analysis): an off-line pair lattice of step Δ is
 invisible on |y| < 2π/Δ; with the zero density 2/Δ = D this is L < πD = L*. X* = e^{L*} = √(t/2π) = the Riemann–Siegel
 main-sum length (Z(t) = 2Σ_{n ≤ √(t/2π)} n^{−1/2} cos(θ(t) − t log n) + R).
 Bounded moves add a second condition: the merged-pair signal 2cosh(δy) − e^{iθ₁y} − e^{iθ₂y} grows like e^{δL}; with

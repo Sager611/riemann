@@ -1,5 +1,5 @@
-# dh.py (explore23): Davenport-Heilbronn zeros up to TMAX: on-line by sign changes of Z_DH, off-line located from the count deficit.
-# DH: Lambda(s) = (5/pi)^{(s+1)/2} Gamma((s+1)/2) f(s), f = 5^{-s} sum_r a_r zeta(s, r/5), a = (1, k, -k, -1), k = kappa (as explore22 ecommon.py).
+# dh.py (analysis): Davenport-Heilbronn zeros up to TMAX: on-line by sign changes of Z_DH, off-line located from the count deficit.
+# DH: Lambda(s) = (5/pi)^{(s+1)/2} Gamma((s+1)/2) f(s), f = 5^{-s} sum_r a_r zeta(s, r/5), a = (1, k, -k, -1), k = kappa (as analysis ecommon.py).
 import sys, json, time, numpy as np, mpmath as mp
 PI = np.pi
 k = (np.sqrt(10 - 2*np.sqrt(5)) - 2)/(np.sqrt(5) - 1)

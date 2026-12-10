@@ -1,12 +1,12 @@
-/home/ec2-user/l7lean/clean/mods/L7DRSound.lean:105:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+[local path]:105:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-/home/ec2-user/l7lean/clean/mods/L7DRSound.lean:105:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+[local path]:105:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-/home/ec2-user/l7lean/clean/mods/L7DRSound.lean:120:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+[local path]:120:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲

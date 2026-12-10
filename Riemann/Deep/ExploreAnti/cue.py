@@ -1,4 +1,4 @@
-# explore55: CUE / function-field model of the CGG statistic. L(u) = prod(1 - a_j u), zeros u_j = conj(a_j),
+# analysis: CUE / function-field model of the CGG statistic. L(u) = prod(1 - a_j u), zeros u_j = conj(a_j),
 # "zeta'(rho)" <-> u L'(u) at u_j, mollifier M(u) = sum_{k<=K} ((K-k)/K)^i h_k(a) u^k (1/L = sum h_k u^k), K = theta*N.
 import numpy as np, sys, json
 from moll import bound_complex, bound_real

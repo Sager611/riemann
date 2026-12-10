@@ -1,4 +1,4 @@
-# t2_cauer.py (explore22): Cauer-II RC ladder of the 'zero network' Z(p) = sum_rho 1/(w_rho + p), w_rho = z_rho^2,
+# t2_cauer.py (analysis): Cauer-II RC ladder of the 'zero network' Z(p) = sum_rho 1/(w_rho + p), w_rho = z_rho^2,
 # built ONLY from Taylor data at the centre s = 1/2 (no zeros used), for xi, mv (xi with one moved pair) and dh.
 # Z is a passive RC impedance (Stieltjes) iff every w_rho > 0 iff RH for that function (Grommer 1914).
 # Its Stieltjes continued fraction c1/(1+c2 p/(1+c3 p/(...))) has c_{2n} = p1_n/p0_n, c_{2n+1} = p0_{n+1}/p1_n,

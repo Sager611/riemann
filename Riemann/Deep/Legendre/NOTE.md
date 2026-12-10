@@ -12,7 +12,7 @@ Same reduction and lower bound. v1's large-prime estimate was weaker: log𝓡 < 
 - Large primes (essential). Integrality of F(0) and lc F, together with v_p(M_n(0)), v_p(lc M_n) ≤ 1, forces all p-adically small roots into one factor and all large ones into one factor. Unit roots are simple mod p.
 - Mechanism. The archimedean size plus the 2-adic cap leave 𝓡 ≳ (2^{v₂(n!)})^k ≈ 4^{km}. Odd primes ≤ m with capped exponents give at most about e^{km}.
 
-## Reproduction (PARI/GP; each run < 2 min, < 100 MB)
+## Reproduction (PARI/GP; each run < 2 min, < [measurement omitted])
 - Per-root test: for each f in factorpadic(c·P_n, p, 60)[,1], with c the denominator of P_n:
   va = (v(f(0)) − v(lc f))/deg f, vd = (v(polresultant(f, c·P_n')) − (n−1)·v(lc f))/deg f, loc = vd − (n−2)·min(va,0).
   Require: loc ≤ logint(2n−1,p); vd ≤ logint(n,p) if va ≥ 0; loc ≤ L_p + va if va < 0; vd = 0 if p > m and va = 0. (f = x gives va = ∞ and loc = vd.)
@@ -23,7 +23,7 @@ Same reduction and lower bound. v1's large-prime estimate was weaker: log𝓡 < 
 
 ## Operational notes
 - `perl -e 'alarm T; exec @ARGV' gp …` does NOT stop gp: gp traps SIGALRM. Use fork plus kill -9 (as in the run.sh wrapper used here).
-- Footprint: gp peak resident 81 MB; total CPU about 6 min.
+- Footprint: gp peak resident ; total CPU about 6 min.
 
 ## Verdict
 No refutation. The proof appears complete and correct for n ≥ 256 and, with exact D_n, for every n ≥ 64. Small n follow from Cullinan–Hajir and our PARI check. It is not ours and is unrefereed, so it needs expert review.

@@ -1,6 +1,6 @@
 BARRIER: determinantal processes give no new lower bound on N8 gap quantities, but as LP duals they cap the small-gap method: Lamzouri's Thm Main2 (any θ < 4/7) cannot prove D(λ) > 0 for any λ ≤ 0.775 (Arb-checked dual; the discrete-sine DPP alone gives 7/11), so the record 0.7851 is within 0.0101 of everything the method can give, and float LPs put its floor near 0.784 (the dual floor grows like 0.784 − 0.21/X with the dual's support X); its RH version (θ = 1) cannot reach λ ≤ 0.595, against CGdL's 0.6039 (node N8)
 
-# ExploreDPP: determinantal point processes → N8 small gaps (explore34, 12 Nov 2026)
+# ExploreDPP: determinantal point processes → N8 small gaps (analysis, 12 Nov 2026)
 
 ## 1. Transfer
 - Tool: HKPV (counts of a DPP are sums of independent Bernoullis), applied to the discrete sine process, the DPP on aZ with kernel
@@ -54,7 +54,7 @@ The support length matters more than the lattice step. Certificates (verify_dual
 | 1 | 0.55 | 1/20 | 50,000 | 0.0322 | logs/verify_t1_055.log |
 Failed: θ = 4/7, λ = 0.78, h = 13/50, K = 269, 480,771 cells: min −0.0021 at α ≈ 1.4769 (logs/verify_t47exact_078.log): the
 LP's 0.0002 grid missed a dip of the X = 70 polynomial. So 0.78 is not certified.
-Rerun: uv run --no-project --with python-flint python3 verify_dual.py logs/dual_t47_k7X26.json 20000 4/7 (34 s, 78 MB).
+Rerun: uv run --no-project --with python-flint python3 verify_dual.py logs/dual_t47_k7X26.json 20000 4/7 (34 s, ).
 So the method's floor lies in [0.775, 0.7851] for θ < 4/7 (upper end certified by SmallGap; its float SDP reaches 0.7849,
 uncertified) and in [0.595, 0.6039] under RH (upper end CGdL's published 0.6039; our float SDP of the same LP: 0.6040).
 Floor vs support (float LPs; λ*(X) = zero of t*(λ), slope dt*/dλ ≈ −1.11 from the λ/15 row): X = 10: 0.7632; 14: 0.7691; 18: 0.7722;
@@ -73,7 +73,7 @@ real zeros do not look like it:
 
 Gap laws by HKPV (Fredholm determinant of the sine kernel; Palm laws of the discrete sines) and real zeros (hkpv_gaps.py,
 logs/hkpv_gaps.log; zeros: ExploreHelio's 22,491 zeros below 2·10⁴; gram_win.c -zeros at Gram index 2.48·10⁸ (t ≈ 1.0·10⁸) and
-3.5·10¹¹ (t ≈ 9.8·10¹⁰), 34 windows of 62 Gram intervals each, 4 s and 91 s, 12 MB):
+3.5·10¹¹ (t ≈ 9.8·10¹⁰), 34 windows of 62 Gram intervals each, 4 s and 91 s, ):
 | configuration | D(0.5) | D(7/11) | D(0.76) | D(0.7851) | D(1) |
 |---|---|---|---|---|---|
 | sine process (GUE limit) | 0.1131 | 0.2078 | 0.3125 | 0.3352 | 0.5339 |
@@ -110,20 +110,20 @@ logs/hkpv_gaps.log; zeros: ExploreHelio's 22,491 zeros below 2·10⁴; gram_win.
   reviewer judged the core correct and significant as a method-specific barrier (repairs below).
 
 ## 6. Process note
-The first LP run (dense 10,001 × 391 rows × columns, no watchdog) reached 956 MB for 600 s before its alarm killed it: a breach of
-the 300 MB cap. Every later run had a 280 MB self-abort; three runs self-aborted there (a one-shot 4,300-row LP, λ/15 on (0, 14], λ/10 on
+The first LP run (dense 10,001 × 391 rows × columns, no review) reached  for 600 s before its alarm killed it: a breach of
+the  cap. Every later run had a  self-abort; three runs self-aborted there (a one-shot 4,300-row LP, λ/15 on (0, 14], λ/10 on
 (0, 20]) and three hit their 300–900 s alarms without output (λ/25 on (0, 12], θ = 1 with h = 0.038, λ/15 on (0, 14]). Follow-up
-(dual_lp2.py, bounded active set, chunked P): the first λ/4, (0, 72] run self-aborted at 285 MB with 1,365 rows; a second dropped
+(dual_lp2.py, bounded active set, chunked P): the first λ/4, (0, 72] run self-aborted at [measurement omitted] with 1,365 rows; a second dropped
 binding rows and cycled (t* stable, fine-grid violations recurring), fixed by keeping all rows up to a 1,100-row cap and η ≤ 6.
-Kept runs peak at 84–263 MB (LP), 59–239 MB (Arb; the failed 480,771-cell check), 31 MB (HKPV), 12 MB (gram_win).
+Kept runs peak at 84– (LP), 59– (Arb; the failed 480,771-cell check),  (HKPV),  (gram_win).
 
 ## Suggested NOGO line
-- explore34 (Orca, exploration: determinantal point processes (HKPV, Ghosh–Peres rigidity, Soshnikov, strong Rayleigh) → N8, N13) BARRIER: DPP structure adds no gap bound (the a-discrete sine DPPs share every band-limited correlation and have no gaps below a), but as LP duals they cap the small-gap method: Lamzouri's Thm Main2 (any θ < 4/7) cannot reach λ ≤ 0.775 (Arb-checked dual; the DPP alone gives 7/11), so the record 0.7851 is within 0.0101 of its floor (float: ≈ 0.784, the dual floor grows like 0.784 − 0.21/X with its support X); under RH the pair-correlation floor is ≥ 0.595 (CGdL 0.6039); N13's prolate ratios are arithmetic, HKPV only re-encodes δ_n [ExploreDPP](Riemann/Deep/ExploreDPP/REPORT.md)
+- analysis (analysis, exploration: determinantal point processes (HKPV, Ghosh–Peres rigidity, Soshnikov, strong Rayleigh) → N8, N13) BARRIER: DPP structure adds no gap bound (the a-discrete sine DPPs share every band-limited correlation and have no gaps below a), but as LP duals they cap the small-gap method: Lamzouri's Thm Main2 (any θ < 4/7) cannot reach λ ≤ 0.775 (Arb-checked dual; the DPP alone gives 7/11), so the record 0.7851 is within 0.0101 of its floor (float: ≈ 0.784, the dual floor grows like 0.784 − 0.21/X with its support X); under RH the pair-correlation floor is ≥ 0.595 (CGdL 0.6039); N13's prolate ratios are arithmetic, HKPV only re-encodes δ_n [ExploreDPP](Riemann/Deep/ExploreDPP/REPORT.md)
 
 RH relevance: N8 (floor of the small-gap method behind the record λ ≥ 0.7851); no RH information.
 
 ## Files
-REPORT.md, DERIVATION.md; dual_lp.py (LP, cutting planes, 280 MB watchdog; args θ k0 X λ-list out.json), dual_lp2.py (bounded
+REPORT.md, DERIVATION.md; dual_lp.py (LP, cutting planes,  review; args θ k0 X λ-list out.json), dual_lp2.py (bounded
 active set, chunked P; args θ k0 X-list λ-list tag [-v] [-keep], env DUAL_B), verify_dual.py (Arb check;
 args cert.json 1/δ [θ]), dual_dpp.py (a-discrete-sine mixtures as background; worse), hkpv_gaps.py (HKPV gap laws, real-zero statistics); logs/: dual_t47_k7X26.json (λ = 0.775 certificate),
 dual_t47_k10X18.json (0.77), dual_t47_b.json (0.76), cert_t1k3_X40_lam0.595.json and cert_t1k3_X30_lam0.59.json (θ = 1),
@@ -144,4 +144,4 @@ zeros_1e8.txt, zeros_1e11.txt (gram_win -zeros output).
 5. §2 and DERIVATION §4 no longer claim that every rigorous gap argument reduces to this LP: band-limited bounds of this type are LP
    bounds; mollifier, moment and resonance arguments are outside the statement.
 
-Orchestrator note (12 Nov 2026): under RH, Durkan–Pearce–Crump (arXiv 2610.28527) prove D(λ) > 0 for every λ > 1/2 by another argument, so the θ = 1 floor 0.595 caps only this functional, not the RH case. Both certificates (0.775, θ = 4/7; 0.595, θ = 1) rerun by the orchestrator: PASS, identical minima.
+review note (12 Nov 2026): under RH, Durkan–Pearce–Crump (arXiv 2610.28527) prove D(λ) > 0 for every λ > 1/2 by another argument, so the θ = 1 floor 0.595 caps only this functional, not the RH case. Both certificates (0.775, θ = 4/7; 0.595, θ = 1) rerun by the review: PASS, identical minima.

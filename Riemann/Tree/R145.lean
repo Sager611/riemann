@@ -1,7 +1,7 @@
 /-!
 # Round 145 — counterexample hunts in freshly posed conjectures
 
-Scouts (8 launched, 7 finished):
+review (8 launched, 7 finished):
 * FOUND: Sun's circular-permutation conjecture for primitive elements (as stated in arXiv 2610.06289, Conj. 1.1;
   Z.-W. Sun 2013, Conj. 3.8) fails for q = 11, a₀ = 2. In G_(11,2) (x ∼ y iff x ≠ y and 2 + xy is a primitive root
   mod 11, i.e. in {2, 6, 7, 8}) the vertices 2 and 9 both have neighbourhood {3, 8}, forcing the 4-cycle 2–3–9–8 in any

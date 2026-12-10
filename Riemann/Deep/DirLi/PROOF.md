@@ -38,7 +38,7 @@ t0(q) = max(10^8/q, 7.5·10^7/q + 200) for even q and max(10^8/q, 3.75·10^7/q +
 for conductor q > 1, T ≥ 5/7, ℓ(T) = log(q(T+2)/(2π)): if ℓ ≤ 1.567 then N(T, χ) = 0; if ℓ > 1.567 then
 |N(T, χ) − Ñ(T)| ≤ E(T), Ñ(T) = (T/π) log(qT/(2πe)) − χ(−1)/4, E(T) = 0.22737 ℓ + 2 log(1 + ℓ) − 0.5.
 (I3a) Classical: 0 < β < 1, i.e. |β − ½| < a with a = ½.
-(I3b) Zero-free half-plane Re s > 7/8 for every Dirichlet L-function (OpenAI, Sep 2026, unrefereed; Lean port
+(I3b) Zero-free half-plane Re s > 7/8 for every Dirichlet L-function (external, Sep 2026, unrefereed; Lean port
 Riemann/Deep/QRH, theorem OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re, used in
 Riemann/Deep/QRHCor/Dirichlet.lean). With ρ ↦ 1 − ρ̄: 1/8 ≤ β ≤ 7/8, i.e. |β − ½| ≤ a with a = 3/8.
 
@@ -130,5 +130,5 @@ N⁺ uses q2. So one chain certifies all moduli of the block.
 ## 8. What is not used / caveats
 
 No zeros are computed in the proof. Neither Trudgian's 2015 Dirichlet zero-count bound (reported error, see
-Hasanalizade–Shen–Wong 2022 fn. 2, following BMOR) nor any zeta input enters. Variant a = 3/8 rests on OpenAI's unrefereed
+Hasanalizade–Shen–Wong 2022 fn. 2, following BMOR) nor any zeta input enters. Variant a = 3/8 rests on the cited source's unrefereed
 7/8 theorem (Lean-checked port in this repo); variant a = 1/2 uses refereed inputs only (I1, I2, I3a).

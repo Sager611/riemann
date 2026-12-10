@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact check of a cyclic non-separable (NS) family of positive homothetic triangles.
 
-Standard library only, integer arithmetic only, about 0.2 s and 25 MB for config.txt.
+Standard library only, integer arithmetic only, about 0.2 s and  for config.txt.
 Usage: python3 verify.py [config.txt]
 
 Model (arXiv 2609.06558, Sections 2 and 5).  Work in the simplex

@@ -12,7 +12,7 @@ def dco(t):
         m = np.arange(2, K//r + 1); d[r*m] -= d[r][None, :]*b[m]
     return d
 neg, negd = np.inf, np.inf
-for c in range(0, len(ts) - 1, 200):   # chunks of 201 t values (overlapping by one), < 30 MB per array
+for c in range(0, len(ts) - 1, 200):   # chunks of 201 t values (overlapping by one), < [measurement omitted] per array
     tc = ts[c:c + 201]; d = dco(tc)
     scale = np.log(np.arange(2, K + 1))[:, None]*np.exp(np.outer(ln[2:]**2/4, tc))
     neg = min(neg, float((d[2:]/scale).min()))

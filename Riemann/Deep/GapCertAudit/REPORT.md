@@ -30,7 +30,7 @@ Full chain with line numbers: FULLPROOF.md. Code and logs: this folder (runs on 
 | sdp: SDP witness rationalised (a0, φ12 unshifted) | −7.8·10⁻¹⁰ | +1.2·10⁻⁹ | −7.3·10⁻¹⁶ | +1.92·10⁻⁹ | no: fails for gaps g ≲ 10⁻³ (ρ ~ n3/(4a4x) < 0 for x ≳ n2/|n3| ≈ 10⁷) |
 | noshift: φ12 + 2·10⁻⁶ only | +1.98·10⁻⁸ | −1.15·10⁻⁶ | +2.5·10⁻¹³ | −1.829137·10⁻⁶ | no: fails at g = π |
 | cert: φ12 + 2·10⁻⁶, a0 + 2·10⁻⁵ (certified) | +1.98·10⁻⁸ | +1.14·10⁻⁵ | +2.5·10⁻¹³ | +1.817086·10⁻⁵ | yes (cert4.py, Arb) |
-- λ_min(cert) − λ_min(noshift) = 2·10⁻⁵ exactly (a0 shifts the Rayleigh quotient by a constant): the orchestrator's 1.82·10⁻⁵
+- λ_min(cert) − λ_min(noshift) = 2·10⁻⁵ exactly (a0 shifts the Rayleigh quotient by a constant): the review's 1.82·10⁻⁵
   is this λ_min. So the a0 shift is not a mere safety margin: the φ12 raise needed for small gaps (n3 > 0) breaks g = π by
   1.83·10⁻⁶, and the a0 raise repairs it with margin 1.82·10⁻⁵. CERT.md/REPORT.md describe each shift correctly
   ("only helps", "makes n3 > 0") but not that both are necessary. Cost: H/c0 drops by exactly 2·10⁻⁵ (0.001383 → 0.001363).
@@ -59,7 +59,7 @@ Full chain with line numbers: FULLPROOF.md. Code and logs: this folder (runs on 
 
 ## Scope
 - Audited code = git HEAD: my run copies of cert4.py and certJ.py are byte-identical to the committed files (git show
-  HEAD:… | diff). explore53 has since edited certJ.py in the working tree (uncommitted "Lemma T′": base 3c/2, factors
+  HEAD:… | diff). analysis has since edited certJ.py in the working tree (uncommitted "Lemma T′": base 3c/2, factors
   T_k, V_n, (2r+M)^n) for its J = 5 work: NOT audited, not used by the J = 4 certificate; it needs its own audit (and
   the J = 4 logs must keep pointing to the HEAD version) before any J = 5 certificate is built on it.
 
@@ -69,8 +69,8 @@ Everything claimed: Λ > 3.34 unconditionally; (V) for all g ∈ (0, π] (Arb); 
 
 ## Files
 FULLPROOF.md (chain, source lines); indep8.py (BM-TeX-only ⟨S^m⟩, m ≤ 8); vbasis.py (λ_min of (V), sines + polynomials);
-shifts.py (the two shifts); majcheck.py (entrywise Lemma T); hiprec.py (certJ with extra bits); logs/ (all runs, memcap peaks). Commands: in a copy of ExploreShape (.scratch/gapcertaudit/run/ES,
-../GapBar symlinked; deleted after use), bash memcap.sh 290 1200 uv run --no-project --with python-flint python3 certJ.py logs/amp_d64_k3.34.json;
+shifts.py (the two shifts); majcheck.py (entrywise Lemma T); hiprec.py (certJ with extra bits); logs/ (all runs, resource wrapper peaks). Commands: in a copy of ExploreShape ([local file],
+../GapBar symlinked; deleted after use), python-flint python3 certJ.py logs/amp_d64_k3.34.json;
 same with logs/amp_d64_k3.34_D64.json (D = 64) and logs/amp_test_J4_D72.json; indep8.py 2 0.2499 3.25 0.5
 logs/amp_test_J4_D60.json 20; vbasis.py pi 20,30 8; shifts.py.
 

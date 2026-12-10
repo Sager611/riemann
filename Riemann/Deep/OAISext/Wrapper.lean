@@ -1,4 +1,4 @@
--- oaisext (Riemann/Deep/OAISext/REPORT.md): OpenAI's Lemma 18.1, z = 0 clause (ZeroAt), at κ = 1,
+-- oaisext (Riemann/Deep/OAISext/REPORT.md): external's Lemma 18.1, z = 0 clause (ZeroAt), at κ = 1,
 -- without the hypothesis 51/100 ≤ β_*, from the betaEff fork of the port. UNBUILT (see REPORT.md).
 import Riemann.Deep.OAISext.OAI.NumberTheory.DirichletL.Energy.CertifiedExistence
 

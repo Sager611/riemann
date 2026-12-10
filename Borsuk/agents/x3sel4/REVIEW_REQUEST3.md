@@ -76,4 +76,4 @@ If \(d\ge45\), RR1 §2's four-point cap excludes the two middle edges, because t
 
 ## Replay
 
-With COMMON's environment: `bash .scratch/memcap.sh 290 40 uv run --no-project --with numpy python -B -O Borsuk/agents/x3sel4/SCRIPT.py` for `turn_check`, `wide_check`. Their `--mutate` runs fail at the widened turn bound and widened three-gap envelope, respectively. `chain_check.py` defaults to the reviewed near-edge test (83,963 boxes). `mixed_check.py --controls` checks the additional exact abstract controls and all edge-deletion repairs. All interval operations use outward dyadic arithmetic.
+With COMMON's environment: `python -B -O [local file]` for `turn_check`, `wide_check`. Their `--mutate` runs fail at the widened turn bound and widened three-gap envelope, respectively. `chain_check.py` defaults to the reviewed near-edge test (83,963 boxes). `mixed_check.py --controls` checks the additional exact abstract controls and all edge-deletion repairs. All interval operations use outward dyadic arithmetic.

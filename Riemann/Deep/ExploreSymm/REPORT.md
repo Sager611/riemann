@@ -1,6 +1,6 @@
 BARRIER: Baernstein's star function, Steiner/circular symmetrisation, Pólya–Szegő, Essén/Hayman–Kennedy and harmonic-measure comparison hold for every subharmonic function, and the t-independent convex u*(σ) = s*·L·max(0, ½ − σ) satisfies all of them together with the line second moments of VΨ while meeting Levinson's bound with equality, so none of them can beat the concavity step (node N8); the only extra structure, zeros as 2π-atoms, buys at most 17% of the bound at T = 10⁴ (an explicit analytic competitor with the same 42 line second moments has right-zero fraction 0.200 against the smeared optimum 0.2407).
 
-# explore45 — symmetrisation and the star function → N8 (Levinson's concavity step)
+# analysis — symmetrisation and the star function → N8 (Levinson's concavity step)
 
 ## Transfer
 - Field: potential theory/geometric function theory. Tool: Baernstein's star function u*(σ, θ) = sup_{|E|=θ} ∫_E u(σ+it) dt, subharmonic for subharmonic u; its integral-means inequalities ∫Φ(u) ≤ ∫Φ(v) (Φ convex increasing, v the symmetrised comparison), and the other rearrangement/harmonic-measure inequalities.
@@ -12,9 +12,9 @@ Theorem B (routine, proof in DERIVATION D1). Constraints: Littlewood (m convex, 
 attained by m*(x) = s*·max(0, −x). The function u*(x, t) := m*(x) is subharmonic (convex in x), has mean m* and mean e^{2u*} = e^{2m*} ≤ C on every line, and its Riesz measure is (s*/2π) dt on x = 0. Every inequality valid for all subharmonic functions in the strip (star function, symmetrisation, Pólya–Szegő, Essén/Hayman–Kennedy, Carleman, harmonic measure, Hadamard–Doetsch three lines) therefore holds for u*, so no combination of them with line second moments beats Levinson. Rearrangement in t also preserves every line mean (the only quantity Littlewood reads), and the star function bounds integral means of convex Φ(u) from above, i.e. moments from zero data, the reverse of the direction the method needs.
 What separates log|f| from u*: the Riesz measure of log|f| is a sum of 2π-atoms (zeros) of bounded total density. Test of how much that is worth: T3.
 
-## Tests (all single-threaded, memcap 290 MB; peaks below)
+## Tests (all single-threaded, resource wrapper ; peaks below)
 T1 (smallest case). Conrey's formula, P(x) = x, Q(x) = 1 − bx: θ = ½: b = 1.03217, R = 1.24618, κ = 0.347439 (Levinson's 0.3474); θ = 4/7: κ = 0.391130 (conrey_c.py).
-T2 (actual VΨ, these parameters, θ = ½, y = 100, T ∈ [10⁴, 1.4·10⁴], dt = 0.01, 4806 zeros, Euler–Maclaurin checked against Arb to 10⁻¹⁰; levin.py, ana.py; peak 207 MB):
+T2 (actual VΨ, these parameters, θ = ½, y = 100, T ∈ [10⁴, 1.4·10⁴], dt = 0.01, 4806 zeros, Euler–Maclaurin checked against Arb to 10⁻¹⁰; levin.py, ana.py; peak [measurement omitted]):
 | quantity | ζ | DH |
 |---|---|---|
 | zeros of V right of ½ (winding on [½, 3]) | 0 | 275 (0.057) |
@@ -32,7 +32,7 @@ T3 (quantised inverse problem; invlev.py). Competitor f(z) = p(e^{−z/P_z}), p 
 | 23 lines | 60 | 12 (0.200) | 14: +0.024 | 14.5 |
 | 42 lines, x ∈ [−12, 18.9] | 60 | 8, 10, 12 (0.200) | 13: +0.0049, 14: +0.028 | 14.4 (0.2407) |
 | 42 lines | 100 | — | 21: +0.0011 (unconverged), 22: +0.0092, 23: +0.023 | 24.1 |
-Peaks ≤ 84 MB. Feasible competitors put all M right zeros on the line and a screening layer at x ≈ −2.7 (distance 1.7 from the tight line x = −1).
+Peaks ≤ [measurement omitted]. Feasible competitors put all M right zeros on the line and a screening layer at x ≈ −2.7 (distance 1.7 from the tight line x = −1).
 T4 (independent check, verify.py): the P_z = 60, M = 12 competitor rebuilt by np.poly, 12 roots of np.roots in |w| ≤ 1, max(h_comp − h) = −1.5·10⁻⁴ on all 42 lines; m_comp = 0.200|x| on [−1.4, 0]; Jensen gap 0.030 at x = −1 (true VΨ 0.164), 0.087 at x = 0.
 Reading: rigorous, no argument from these 42 line second moments + analyticity + leading coefficient 1 + bandwidth 1.61 proves ν < 0.200 (κ-equivalent > 0.600 at this T; Levinson 0.519); potential-theoretic inequalities stop at 0.2407. Numerical, not proved: the quantised optimum lies in [0.200, ~0.21], strictly below 0.2407.
 
@@ -50,6 +50,6 @@ arXiv (axq.py): Levinson+concavity, Levinson+arithmetic-geometric, Baernstein+ze
 code/ (conrey_c.py, levin.py, check.py, ana.py, mkprof.py, invlev.py, verify.py, speed.py; the .npz intermediates were not kept), logs/ip100.log; derivations Riemann/Deep/ExploreSymm/DERIVATION.md (D1–D3).
 
 ## Suggested NOGO line
-- explore45 (Orca, exploration: symmetrization and the star function — Baernstein, Steiner/Pólya–Szegő, Essén/Hayman–Kennedy, harmonic measure → N8, N7) BARRIER: these inequalities hold for every subharmonic function and the t-independent convex u* = s*·max(0, −x) meets Levinson's bound with the same line second moments, so they cannot beat the concavity step; at T = 10⁴ (θ = ½) the concavity step is 0.144 of Levinson's 0.249 (ζ; DH 0.197), and an analytic competitor with the same 42 line mean squares has right-zero fraction 0.200 (smeared LP 0.2407), so zero-atomicity buys ≤ 17% [ExploreSymm](Riemann/Deep/ExploreSymm/REPORT.md)
+- analysis BARRIER: these inequalities hold for every subharmonic function and the t-independent convex u* = s*·max(0, −x) meets Levinson's bound with the same line second moments, so they cannot beat the concavity step; at T = 10⁴ (θ = ½) the concavity step is 0.144 of Levinson's 0.249 (ζ; DH 0.197), and an analytic competitor with the same 42 line mean squares has right-zero fraction 0.200 (smeared LP 0.2407), so zero-atomicity buys ≤ 17% [ExploreSymm](Riemann/Deep/ExploreSymm/REPORT.md)
 
 RH relevance: N8 (Levinson concavity step; side: N7 zero-density detection uses the same Littlewood + Jensen step).

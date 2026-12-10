@@ -1,7 +1,8 @@
 
+import os as _paths_os
 import json, sys, time
 from fractions import Fraction as F
-sys.path.insert(0,'/Users/adriansager/playground/riemann/.scratch/dbn3/src/anc/certificate/code')
+sys.path.insert(0,(_paths_os.environ.get('RIEMANN_PATH_6966BE7562', 'input-6966be7562')))
 import check_geometry as cg
 cat=json.load(open('catalogue.json'))['kernels']
 t=time.time(); ok=0; leaves=0; bad=[]

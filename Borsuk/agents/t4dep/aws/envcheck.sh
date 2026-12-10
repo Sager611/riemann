@@ -1,1 +1,0 @@
-ls ~/l7lean | head; ls ~/l7lean/mods | wc -l; ls ~/l7lean/mods/L7T4* ~/l7lean/mods/L7Route* ~/l7lean/mods/L7DRFinal* 2>&1 | head; cat ~/l7lean/lean-toolchain; ls ~/.elan/bin | head -3; free -g | head -3; nproc; ps -eo user,etimes,args | awk "/lean/ && !/awk/" | wc -l

@@ -19,7 +19,7 @@ N Q M | natural | E_LC(N-1 | rho_1) | random+rho_1 mean (sd) | pool | natural/E_
       x logN: natural 0.04588  E_LC 0.05710  random 0.54180  pool 0.03784   (C = 0.04619); rho_1 alone 0.85821
 footprint/resident MB (246.203016, 328.679424)
        14.08 real        12.46 user         0.34 sys
-           328695808  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -35,4 +35,4 @@ footprint/resident MB (246.203016, 328.679424)
                22704  involuntary context switches
            463169923  instructions retired
            191481068  cycles elapsed
-            27263480  peak memory footprint
+

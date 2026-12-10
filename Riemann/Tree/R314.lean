@@ -14,7 +14,7 @@
   58s + 40w = 69 and 26s + 20w = 33 at w = 1/2 give 49/58 and 23/26: HOLDS.
 * Exploration: Bohr-Jessen discrepancy for sigma > 7/8 (2607.20041 Thms 1.4/1.6: (log gamma(T))^{-sigma}) could feed
   moment tails (N9, weak); strong recurrence on B < Re s < 1 follows routinely from universality (2610.41600) (none);
-  the almost-periodicity scout returned nothing.
+  the almost-periodicity review returned nothing.
 -/
 
 namespace Fayed.R314

@@ -1,1 +1,0 @@
-cd Borsuk/agents/graph && /usr/bin/time -v $PY code/circ_sos_sym.py 29 1,4,5,6,7,9,13 5 1e-4 CLARABEL aws/cert/sym_p29_d5.npz > aws/sym_p29_d5.out 2>&1

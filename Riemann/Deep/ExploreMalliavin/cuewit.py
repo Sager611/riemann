@@ -1,4 +1,4 @@
-# explore62 (d): Theorem 3's witness at bounded scale: Gaussian background (flat spectrum on [-pi,pi], FFT synthesis) + K independent CUE(N) windows
+# analysis (d): Theorem 3's witness at bounded scale: Gaussian background (flat spectrum on [-pi,pi], FFT synthesis) + K independent CUE(N) windows
 # (real char. poly, normalised <W^2>=1, amplitude lambda = eta^-1/2, length fraction p = eta^2, C^1 cosine junctions of 1 unit).
 # Measures zeros per unit, second-order means vs sinc, G(x) vs the exact CUE G_N (Toeplitz), kurtosis vs M4_CUE(N).
 import numpy as np, sys

@@ -1,4 +1,4 @@
-# rclean2 reviewer verdict (restricted-Y class I/II, per_D, thm1'a; RCApps2 NOTE l.28–61 inline; brief: .scratch/rclean2/review_task.md)
+# rclean2 reviewer verdict (restricted-Y class I/II, per_D, thm1'a; RCApps2 NOTE l.28–61 inline; brief: [local file])
 
 (1) FAITHFUL — Both fields now use exactly Q = 9|D|, T = |t|+3, V = Q^{1/2}, Y = (QT)^{1/(3−2σ)}; classI uses Z = 2Y log²Y and Q ≥ Q0(ε₀). Arbitrary qualifying S is appropriate: the displayed estimates use sums over the full family and do not require a particular complementary class.
 

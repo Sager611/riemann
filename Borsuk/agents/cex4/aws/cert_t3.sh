@@ -1,1 +1,0 @@
-timeout 30000 $PY Borsuk/agents/cex4/t3_cert.py Borsuk/agents/cex4/aws/t3F_0.99_s55_S.npy 98008/100000 Borsuk/agents/cex4/aws/cert_t3F_099 > Borsuk/agents/cex4/aws/cert_t3F_099.out 2>&1

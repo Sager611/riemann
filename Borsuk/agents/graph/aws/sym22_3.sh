@@ -1,1 +1,0 @@
-cd ~/riemann/Borsuk/agents/graph && ulimit -v 30000000 && $PY code/circ_sos_sym.py 22 1,2,3,4,10,11 6 1e-4 CLARABEL aws/cert/sym22_3.npz > aws/sym22_3.out 2>&1 && $PY code/circ_sos_cert.py aws/cert/sym22_3.npz aws/cert/symcert22_3.json > aws/cert_sym22_3.out 2>&1 && $PY code/circ_sos_verify.py aws/cert/symcert22_3.json > aws/verify_sym22_3.out 2>&1

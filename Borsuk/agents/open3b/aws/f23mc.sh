@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/f23_maxcov2.py 600 300 5 1.0,0.8,0.6,0.4 40 && cp Borsuk/agents/open3b/out/f23_maxcov_B.npy Borsuk/agents/open3b/out/f23_maxcov_C.npy Borsuk/agents/open3b/aws/

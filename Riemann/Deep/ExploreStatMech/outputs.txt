@@ -1,4 +1,4 @@
-# Raw outputs (2026-11-05, explore1). Scripts in this directory; all single-threaded, nice 19, perl alarm.
+# Raw outputs (2026-11-05, analysis). Scripts in this directory; all single-threaded, nice 19, perl alarm.
 
 ## b_lehmer.py (mpmath dps 30), Lehmer pair t ~ 7005.06-7005.10, N = 33
 true Z sign changes: [7005.063, 7005.101]

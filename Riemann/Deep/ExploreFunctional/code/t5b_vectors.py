@@ -1,7 +1,8 @@
-# t5b_vectors.py (explore39): even eigenvectors of Q (CCM basis, wmat, mpmath) -> upper bound on the Poincare margin
+# t5b_vectors.py (analysis): even eigenvectors of Q (CCM basis, wmat, mpmath) -> upper bound on the Poincare margin
 # P - R <= (lam1 - lam0)/W(phi1) (t8 notation), and the relative margin (P - R)/R, at c where float64 cannot resolve the cluster.
+import os as _paths_os
 import sys, math, json, time, mpmath as mp, numpy as np
-sys.path.insert(0, '.scratch/explore39'); import wmat
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_FE3DD36D99', 'input-fe3dd36d99'))); import wmat
 from flint import ctx, fmpq
 for c in [float(x) for x in sys.argv[1:]]:
     bits = int(4*math.pi*c*1.4427) + 128; ctx.prec = bits; mp.mp.prec = bits

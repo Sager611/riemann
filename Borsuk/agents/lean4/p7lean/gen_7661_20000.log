@@ -1,3 +1,3 @@
 facet 0 leaves 2462 solves 2945 fails 0 time 115
 total {'leaves': 2462, 'solves': 2945, 'fail': 0, 'exact_rej': 0} allok True time 115 s
-memcap: peak 88 MB, rc 0, 118 s
+

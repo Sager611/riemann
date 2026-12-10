@@ -8,7 +8,7 @@ root, valid for every prime, already published or posted? Answer: no. Details:
   conflict-avoiding codes; Artin–Springer, Artin–Davenport, Artin L at s = 1, Artin characters, Artin–Schreier). math.NT + math.CO,
   'primitive root|Vinogradov|nonresidue|non-residue': 3 hits, none relevant (2610.05515 Vinogradov subsystem).
 - **Zenodo** (lst.py --zenodo): '"least prime primitive root"' 7 records, '"prime primitive root"' 11 records, 'primitive root explicit bound'
-  (noise). The relevant ones are the October notes by "dr vengy", all conditional on OpenAI's 7/8 half-plane (QRH), all read (description
+  (noise). The relevant ones are the October notes by "dr vengy", all conditional on the cited source's 7/8 half-plane (QRH), all read (description
   + pdftotext, rg for constants; PDFs deleted):
   - 23341593 (13 Oct): Martin Prop. 3 ⇒ g*(p) ≪ (log p)^{24}; "No numerical value of C is asserted."
   - 23352868 (14 Oct): character sums ⇒ g*(p) ≪_ε p^ε; Martin route ⇒ (log p)^{24}; no constants.
@@ -34,7 +34,7 @@ root, valid for every prime, already published or posted? Answer: no. Details:
   for g(p)); not treated as prior art.
 - **Hexagon** (hexagonmath.org search 'primitive root', 'primitive roots', 'Vinogradov', 'Artin'): Artin-type positive lower density
   (every nonsquare a ≠ −1, elliptic curves with cyclic reduction), Pólya–Vinogradov with log log q (2610.00256); nothing on g*(p).
-- **OpenAI** "Primitive roots for every admissible integer base" (4 Oct; our audit Riemann/Deep/PrimRoot/REPORT.md): Artin-type
+- **external** "Primitive roots for every admissible integer base" (4 Oct; our audit Riemann/Deep/PrimRoot/REPORT.md): Artin-type
   (a fixed base is a primitive root for infinitely many p), a different question. Riemann/Deep/ArtinHalfPlane/REPORT.md: Linnik 7/3,
   Chebotarev; no g*(p).
 - **Our repo** (rg 'primitive root' over *.md; DISCOVERIES, COROLLARIES, TREE, NOGO; ExplProg/UnitCover NOVELTY files): no numeric

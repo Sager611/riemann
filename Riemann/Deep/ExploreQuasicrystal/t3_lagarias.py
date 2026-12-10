@@ -1,9 +1,9 @@
-# t3_lagarias.py -- explore5 T-C: Hermite-Biehler / Lee-Yang threshold of the differenced functions
+# t3_lagarias.py -- analysis T-C: Hermite-Biehler / Lee-Yang threshold of the differenced functions
 #   A_h(s) = F(s+h) + F(s-h)  (Taylor 1945 for h = 1/2; Lagarias math/0601653: all zeros on Re s = 1/2 for |h| >= 1/2)
 # Claim tested: A_h has an off-line zero near an off-line zero rho0 of F exactly when h < Re(rho0) - 1/2
 # (HB threshold = zero-free half-plane). F = completed Davenport-Heilbronn function (rho0 = 0.80851718246 + 85.69934848538 i);
 # control F = xi. L(s,chi) mod 5 via Hurwitz zeta by Euler-Maclaurin in numpy (checked against mpmath below).
-# run: OMP_NUM_THREADS=1 uv run --no-project --with mpmath --with numpy --with scipy python3 t3_lagarias.py
+# run:  uv run --no-project --with mpmath --with numpy --with scipy python3 t3_lagarias.py
 import numpy as np, math, time, sys
 import mpmath as mp
 from scipy.special import loggamma

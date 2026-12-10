@@ -3,6 +3,8 @@
 for w in NQR, y_w (= x_w/2): <y_w, x_q> = |y_w|^2 for q in T_w, >= |y_w|^2 otherwise, |y_w|^2 <= 1/4.
 FULL = 1 adds the 16 NQR edges |2y_w - 2y_w'|^2 = 1 and the 12 NQR non-edges <= 1.  Vectorised penalty with gradient.
 Usage: p17_q8.py STARTS SEED FULL"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, numpy as np
 from scipy.optimize import minimize
 ST, seed, FULL = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
@@ -40,4 +42,4 @@ for t in range(ST):
     r = minimize(f, np.concatenate([X0.ravel(), Y0.ravel()]), jac=True, method='L-BFGS-B', options={'maxiter': 30000, 'gtol': 1e-14, 'ftol': 1e-16})
     if r.fun < best[0]: best = (r.fun, r.x)
 print(json.dumps({'full': FULL, 'starts': ST, 'min_penalty': best[0]}))
-np.save('/tmp/p17_q8_best_%d.npy' % FULL, best[1])
+np.save((_paths_os.path.join(_paths_tmp(), 'p17_q8_best_%d.npy')) % FULL, best[1])

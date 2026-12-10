@@ -2,10 +2,11 @@
 #  (a) fitted shape s_ab = (gamma_1 gamma_2/(gamma_a gamma_b))^alpha (g_12/g_ab)^beta (alpha, beta by REML), K = 50, 100;
 #  (b) extra 1/u-modulated copies of the pair lines (next-order AP term C3(N)/L), scale tau_m by REML;
 #  (c) trend vs no trend by ML (likelihood ratio), Q and C2.
+import os as _paths_os
 import sys, math, numpy as np
 from scipy.linalg import cho_factor, cho_solve, toeplitz
 from scipy.optimize import minimize
-O = '/Users/adriansager/playground/riemann/.scratch/nb2fals/'
+O = (_paths_os.environ.get('RIEMANN_PATH_BCD22A87FC', 'input-bcd22a87fc') + '/')
 import os; NMX = int(os.environ.get('NB2F_NMAX', '4000')); P = np.load(O + f'perN{NMX}.npz')['perN']; Z = np.load(O + 'zeros100.npz'); gam = Z['gam']; zp = np.abs(Z['zp'])
 Nall, uall = P[:, 0], P[:, 1]; Y = {'C2': P[:, 2], 'Q': P[:, 2] - P[:, 4]}
 d = 0.005

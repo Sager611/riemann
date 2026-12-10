@@ -13,7 +13,7 @@
 * Prior art: Biro 2003 (Yokoi n^2 + 4, Chowla 4n^2 + 1) and Byeon-Kim-Lee 1508.05644 (n^2 - 4) settle class number one only (KL
   Thms 4.1, 4.4, 4.6); Louboutin-Mollin-Williams 1993 give the exponent-two list for maximal orders of extended Richaud-Degert type
   'with one possible exceptional value ruled out by the GRH' (the GXL passage in NOVELTY.md; KL l.1711: complete under GRH; the
-  scout's attribution of the exception to the class-number-one paper is contradicted by that passage): no unconditional
+  review attribution of the exception to the class-number-one paper is contradicted by that passage): no unconditional
   exponent-two classification, maximal or not: NOT KNOWN.
 * [check] Pre-emption (arXiv 'unit-generated', au:Kopp AND au:Lagarias, OpenAlex citations 0, Zenodo, HAL 0): no settlement and
   no part II: HOLDS.

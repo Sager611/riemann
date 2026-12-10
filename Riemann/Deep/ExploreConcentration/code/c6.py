@@ -1,7 +1,8 @@
-# explore44 c6: the small-ball term of the transport form of Littlewood's lemma, A(eps) = E log+(eps/|F|), lift vs [1000,2000], zeta vs DH,
+# analysis c6: the small-ball term of the transport form of Littlewood's lemma, A(eps) = E log+(eps/|F|), lift vs [1000,2000], zeta vs DH,
 # with the Herbst bound for zeta: A(eps) <= int_{log 1/eps}^inf exp(-r^2/(2 L^2)) dr.
+import os as _paths_os
 import numpy as np, json, math
-D = '/Users/adriansager/playground/riemann/.scratch/explore44/'
+D = (_paths_os.environ.get('RIEMANN_PATH_3D122CD451', 'input-3d122cd451') + '/')
 L2 = {0.6: 2.77591, 0.7: 1.77818, 0.8: 1.23836}
 for sig in [0.6, 0.7, 0.8]:
     lz = np.load(D + 'lift_zeta_%g.npy' % sig).astype(float); ld = np.load(D + 'lift_dh_%g.npy' % sig).astype(float)

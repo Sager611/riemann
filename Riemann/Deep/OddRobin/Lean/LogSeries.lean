@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 # The series bounds for Real.log (fields series_lo, series_hi of LogLike Real.log)
 
 From Mathlib's Real.hasSum_log_one_add: log (1 + a) = sum 2 y^(2k+1)/(2k+1), y = a/(a+2).
-Heavy imports (Log.Deriv); compiled at 09:03 UTC (watchdog 275 MB) with lsum/ltail defined locally;
+Heavy imports (Log.Deriv); compiled at 09:03 UTC (review ) with lsum/ltail defined locally;
 this version takes the identical definitions from LogLike.lean and is not recompiled (memory cap).
 -/
 

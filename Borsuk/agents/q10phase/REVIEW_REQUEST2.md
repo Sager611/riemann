@@ -14,7 +14,7 @@ For a pair in the same top cell, squared distance is at most `(s−s′)²+3(h+h
 
 `top_cert.c` covers the stated product of closed boxes. Each coordinate is an integer multiple of 1/S at interval ends (S=1024); inequalities are scaled by S or S². Endpoint rejection uses upper bounds on `s−h` and `2s+2z−t`, lower bounds on N and N+s+3h (z² minimum includes zero if bracketed). Pair tests take the smaller of the two distance upper bounds: bound differences/sums by extrema; bound N by `min(1,2−s_lo−3h_lo)` and `zz′` below by the minimum of four corner products. A box is closed only by impossible endpoint/order or strict D²<3. Otherwise bisect a coordinate into both closed children; budget or unsplittable boxes fail. All intermediates are <64 S² in absolute value, except the independent count (≤5,000,001); arithmetic is signed 64-bit. No sampling or float operation.
 
-Replay `cc -std=c17 -O2 -Wall -Wextra -Werror Borsuk/agents/q10phase/top_cert.c -o /tmp/q10phase_top` then `/tmp/q10phase_top`: 1,371,463 boxes; squared distance ≤3145696/1048576 before dividing by 3. This also covers score ties. `--mutate` changes H to 1/5 and must fail.
+Replay `cc -std=c17 -O2 -Wall -Wextra -Werror Borsuk/agents/q10phase/top_cert.c -o [local path]` then `[local path]`: 1,371,463 boxes; squared distance ≤3145696/1048576 before dividing by 3. This also covers score ties. `--mutate` changes H to 1/5 and must fail.
 
 ## 2. Cyclic equalization and why it does not suffice
 

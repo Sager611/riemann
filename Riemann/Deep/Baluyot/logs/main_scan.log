@@ -1,4 +1,4 @@
-/Users/adriansager/playground/riemann/Riemann/Deep/Baluyot/code/mollifier.py:47: RuntimeWarning: overflow encountered in expm1
+Riemann/Deep/Baluyot/code/mollifier.py:47: RuntimeWarning: overflow encountered in expm1
   out += b ** (1 - 2 * self.sigma) / np.expm1(b / xi)
        y   sigma      c      W(y)         M1    M11form  y^(1-2s)  (M1-1)/yp (M1-M11)/yp        S2
    1e+02  0.7171   1.00   0.87350   1.082228   1.142039  1.35e-01     0.6076    -0.4419   0.03994

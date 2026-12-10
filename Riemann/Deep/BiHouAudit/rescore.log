@@ -25,7 +25,7 @@
 1507407243045717830.9974917026       K2(y)=-0.978972879  dy=-1.19e-05  K2max=-0.978449173  BH=-0.980277694
 3484971332733132396.5383341489440461 K2(y)=+1.000305250  dy=+3.32e-15  K2max=+1.000305250  BH=certified v
       184.15 real        71.35 user         2.22 sys
-           143114240  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -41,5 +41,5 @@
               238583  involuntary context switches
            418961680  instructions retired
            174952774  cycles elapsed
-            18809360  peak memory footprint
-memcap: peak 126 MB rc=0
+
+

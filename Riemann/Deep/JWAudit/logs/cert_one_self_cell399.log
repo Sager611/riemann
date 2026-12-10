@@ -59,4 +59,4 @@ DOCUMENTED CONSTANTS (outward-rounded):
   cells: CJ1 <= 1.97377, CJ2 <= 1.35285, eta <= 0.00000135, Cloc <= 3.90784, P2/n >= 1.9330, |P1|/(n sqrt(Bd)) <= 3.9668, P0/(n^2 d) <= 2.1062, radius budget <= 0.54590
   cells: C6 = sup n^5 L |E_F^(6)| <= 1.9575, Cfin <= 550.39, R0/n <= 0.00000767
   final: thetaE >= 0.863290, 1+lamL <= 1.15124, Kres <= 733.968, KN(9e24) <= 3.7796E-50, KN(d0) <= 6.5523E-51, K <= 733.968, KSELF <= 2.756E+25, N* >= 9.9861E+11
-memcap: peak 15 MB rc=0
+

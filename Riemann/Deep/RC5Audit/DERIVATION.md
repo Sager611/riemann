@@ -94,4 +94,4 @@ Top eigenvalue λ₁ of the Gram operator Σ_DΣ_χ λ_χλ_χ^* on admissible n
 - full: slope in N 0.65 → 0.85 (X = 2000 → 16000), in X at fixed N/X = ¼, ½: 0.49, 0.49 ⇒ λ₁ ≍ X·N: the trivial character (pole). notriv: slopes 0.37 → 0.63 in N and 0.19–0.43 in X (N/X = 1/16 … 1/2): genus characters (b = (·/q) on D with q* | D).
 - nongenus: slope in N 0.14 → 0.10 (tracks the max diagonal, a divisor effect), in X at fixed N/X: +0.04, +0.01, +0.02, −0.03; λ₁ = 0.88–0.99 × max diagonal.
 - Projecting out ψ(n)(n/q), q ≤ N/40 odd squarefree, ψ mod 8 (the directions of [R3]'s main term 𝔐): full drops to 1.05–2.04, close to the nongenus level.
-- Max memory 259 MB (X = 16000, N = 8192), below the 300 MB cap.
+- Max memory  (X = 16000, N = 8192), below the  cap.

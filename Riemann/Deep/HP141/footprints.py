@@ -1,4 +1,4 @@
-# footprints.py -- per-run footprint table from every HP141 log written by .scratch/hp141/run.sh
+# footprints.py -- per-run footprint table from every HP141 log written by [local file]
 # (memcap top-MEM peak, /usr/bin/time -l max RSS, wall seconds, exit code); output: footprints.md
 import os, re, glob
 HERE = os.path.dirname(os.path.abspath(__file__))

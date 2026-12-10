@@ -1,9 +1,10 @@
 
+import os as _paths_os
 import re, sys, json, time, math
 sys.path.insert(0, 'Riemann/Deep/Ingham3')
 t0 = time.time()
 # (1) KLN Table 1 in the TeX vs cert.py's KLN_ROWS
-tex = open('.scratch/pbpaudit/2101.12263/main.tex').read().split('\n')
+tex = open((_paths_os.environ.get('RIEMANN_PATH_9629C1E4E6', 'input-9629c1e4e6.tex'))).read().split('\n')
 print('header:', tex[1693][:150])
 rows = []
 for l in tex[1694:1716]:

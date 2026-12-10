@@ -2,7 +2,7 @@
 read 0.3s, Cauchy sums 1707 x 21005 in 12.3s
 total 28.7s
        28.75 real        23.60 user         0.44 sys
-             9601024  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -18,4 +18,4 @@ total 28.7s
                67844  involuntary context switches
         123930502197  instructions retired
          47300729114  cycles elapsed
-             7717200  peak memory footprint
+

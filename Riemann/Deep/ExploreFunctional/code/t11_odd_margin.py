@@ -1,8 +1,9 @@
-# t11_odd_margin.py (explore39): odd sector beyond c = 2. Ground-state representation with the odd ground state psi > 0 on (0,a]:
+# t11_odd_margin.py (analysis): odd sector beyond c = 2. Ground-state representation with the odd ground state psi > 0 on (0,a]:
 # q(f) - lam0 |f|^2 = E+_psi(g) - E-_psi(g), E- = reflected prime atoms (negative jump rates w_n on x + y = ln n).
 # Relative margin eta = inf_f [Q(f) - lam0 |f|^2]/Den(f), Den(f) = sum_n w_n int psi(x) psi(h-x) (f(x)/psi(x) - f(h-x)/psi(h-x))^2 dx.
+import os as _paths_os
 import sys, numpy as np, math, json
-sys.path.insert(0, '.scratch/explore39'); from xform import Form
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_FE3DD36D99', 'input-fe3dd36d99'))); from xform import Form
 for c in [2.05, 2.1, 2.2, 2.5, 3.0, 3.5, 4.0]:
     F = Form(c); n = 20; a = F.a
     Qm, p = F.Q(n, 'odd'); e, V = np.linalg.eigh(Qm); v = V[:, 0]

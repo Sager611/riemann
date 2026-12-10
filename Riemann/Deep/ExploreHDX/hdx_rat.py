@@ -1,4 +1,4 @@
-# hdx_rat.py (explore64): rational-cycle ceiling for links almost as long as the window (no integer in (c', c)).
+# hdx_rat.py (analysis): rational-cycle ceiling for links almost as long as the window (no integer in (c', c)).
 # A path x -> x + p_1 -> ... -> x + p_k, steps +-ln q (q a prime power < c, an atom), endpoint p_k = ln r with c' < r < c, all positions
 # distinct and inside the window (span < ln c): no link of diameter <= ln c' holds x and x + ln r, so sum_i sqrt(1 - M) >= 1 along the path
 # (triangle inequality for v_x in L^2(nu)); same harmonic bound as hdx_path.py.  Rigorous value at rational alpha (arb).

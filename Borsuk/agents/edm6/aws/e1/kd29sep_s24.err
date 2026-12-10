@@ -1,1 +1,1 @@
-/home/ec2-user/venv/bin/python: can't open file '/home/ec2-user/riemann/Borsuk/agents/graph/code/kdiam_search2.py': [Errno 2] No such file or directory
+[local path]: can't open file 'Borsuk/agents/graph/code/kdiam_search2.py': [Errno 2] No such file or directory

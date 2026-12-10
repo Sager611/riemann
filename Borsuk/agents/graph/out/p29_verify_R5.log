@@ -2,4 +2,4 @@
 {"stage": "nonedges", "monomials": 95265, "sec": 17.1}
 {"stage": "identity", "monomials": 95266, "nonzero": 0, "example": "[]", "sec": 28.3}
 {"identity_exact": true, "Zf_psd": true, "ZS": "ok", "ZA": "ok", "W": "ok", "lam>=0": true, "kappa": "95112/1379405", "VERDICT": "CERTIFIED: no realisation", "sec": 104.0}
-memcap: peak 70 MB, rc 0, 106 s
+

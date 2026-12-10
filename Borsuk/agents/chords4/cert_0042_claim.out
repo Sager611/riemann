@@ -1,2 +1,2 @@
 delta=0.0042  T2=1  eps<=0.015234  eps/delta=3.62706  rho1<=0.145145  mlow>=0.151966  omega<=0.161685  margin>=0.075720  pmin>=0.327243  g1>=0.151201  rho0=0.285447  F>=0.378504  area_bound<=52.150549  cap<=0.119651  E_upper<=0.955463  E_over_delta2=54164.5  boxes=558582  E_lt_1=True  claim_ok=E <= 9555/10000 asserted
-memcap: peak 43 MB, rc 0, 149 s
+

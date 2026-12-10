@@ -1,5 +1,5 @@
         7.23 real         6.04 user         0.28 sys
-           145227776  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -15,5 +15,5 @@
                15216  involuntary context switches
            459577259  instructions retired
            226842645  cycles elapsed
-            23691792  peak memory footprint
+
 polled_peak_rss_KB=141440

@@ -2,8 +2,9 @@
 # (b) endpoint profile of the optimum: w(y) = L*(P_opt - ramp) on squarefree n near N, y = log(N/n), binned;
 # (c) head/tail decoupling at N <= 640: Delta(K, kap) = S(K u tail_kap) - S(K);
 # (d) every N <= 640: L^2 d_N^2 - C L (double, nested Cholesky) and L^2 I_N - C L - J.
+import os as _paths_os
 import math, numpy as np, mpmath as mp
-O = '/Users/adriansager/playground/riemann/.scratch/nb2nd/'
+O = (_paths_os.environ.get('RIEMANN_PATH_9CCB7ACB62', 'input-9ccb7acb62') + '/')
 Z = np.load(O + 'G640.npz'); G = Z['G']; b = Z['b']; mu = Z['mu'].astype(float); NMAX = len(b)
 EG = 0.57721566490153286061; C = 2 + EG - math.log(4 * math.pi); J = 3.5626634565363677
 mp.mp.dps = 20

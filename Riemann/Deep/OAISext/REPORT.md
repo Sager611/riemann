@@ -1,21 +1,21 @@
-BLOCKED: background-QoS build runs 25.6 s/module (60 modules; unclamped 7.5 s); 2,099 modules left → ≈ 15 h > 13.1 h left; cause: background page eviction (800 MB cap) re-faults each lean's 4–5 GB of olean imports (≈ 300k faults/module); FundamentalDomain.lean hit 632 MB > 600 MB.
+BLOCKED: background-QoS build runs 25.6 s/module (60 modules; unclamped 7.5 s); 2,099 modules left → ≈ 15 h > 13.1 h left; cause: background page eviction ( cap) re-faults each lean's 4– of olean imports (≈ 300k faults/module); FundamentalDomain.lean hit  > .
 
 # oaisext: unconditional balanced sextic fourth moment over Q(√−3), build blocked (11 Nov 2026, 22:33–23:40 UTC)
 
-Brief: .scratch/orca/oaisext-brief.md. State: .scratch/oaisext/STATE.md. Logs: logs/ (build.log, samples.log, chunk_00{1,2}.log trimmed to lake's Built lines with per-module times, diffcheck.log). Lean paths below are relative to Riemann/Deep/QRH/OAI/NumberTheory/DirichletL/ unless stated.
+Brief: [local file] State: [local file] Logs: logs/ (build.log, samples.log, chunk_00{1,2}.log trimmed to lake's Built lines with per-module times, diffcheck.log). Lean paths below are relative to Riemann/Deep/QRH/OAI/NumberTheory/DirichletL/ unless stated.
 
 ## Short answer
 - **Refactor: written and statically checked, not elaborated.** 240 files under Riemann/Deep/OAISext/ (238 forked + BetaEff.lean + Wrapper.lean). Diff = betaEff substitution + 2 lines of PrimeGlobal (logs/diffcheck.log).
-- **Build: blocked by the compute policy, not by Lean.** 134 of the 1,993 upstream modules are built (oleans kept in .lake/build/lib/lean/Riemann/Deep/QRH, 180 MB); the fork has not started.
-- **Both stop rules fired:** projected time (≈ 15 h > 13.1 h left; the upstream part alone needs 13.2 h) and the memory cap (Eisenstein/FundamentalDomain.lean, 632 MB > 600 MB, 23:24:25 UTC).
+- **Build: blocked by the compute policy, not by Lean.** 134 of the 1,993 upstream modules are built (oleans kept in .lake/build/lib/lean/Riemann/Deep/QRH, ); the fork has not started.
+- **Both stop rules fired:** projected time (≈ 15 h > 13.1 h left; the upstream part alone needs 13.2 h) and the memory cap (Eisenstein/FundamentalDomain.lean,  > , 23:24:25 UTC).
 
 ## Build measurements
-Single process: LEAN_NUM_THREADS=1 makes lake run one lean at a time (ps) and makes lean single-threaded (4-task test: real 3.06 s = user 2.83 s; unset: 1.14 s). nice 19 throughout; lake footprint 190 MB.
+Single process: LEAN_NUM_THREADS=1 makes lake run one lean at a time (ps) and makes lean single-threaded (4-task test: real 3.06 s = user 2.83 s; unset: 1.14 s). nice 19 throughout; lake footprint .
 
 | run | window (UTC) | modules | s/module | lines/min | lean footprint | page faults |
 |---|---|---|---|---|---|---|
-| utility QoS clamp (bg removed; before the orchestrator's order) | 22:49:15–22:58:33 | 74 (avg 705 lines) | 7.5 wall; lake's own: mean 7.6, median 6.8 | 5,610 | 398 MB (1 sample) | — |
-| inherited background QoS (taskpolicy -b) | 22:58:50–23:24:25 | 60 (avg 673 lines) | 25.6 wall; lake's own: mean 24.7, median 19.0; by 20s: 21.3, 21.4, 31.2 | 1,577 | 13 of 14 samples > 450 MB, max 632 MB | median 304,837 per process (max 339,589) ≈ 4.7–5.2 GB of 16 KB pages |
+| utility QoS clamp (bg removed; before the review's order) | 22:49:15–22:58:33 | 74 (avg 705 lines) | 7.5 wall; lake's own: mean 7.6, median 6.8 | 5,610 |  (1 sample) | — |
+| inherited background QoS (taskpolicy -b) | 22:58:50–23:24:25 | 60 (avg 673 lines) | 25.6 wall; lake's own: mean 24.7, median 19.0; by 20s: 21.3, 21.4, 31.2 | 1,577 | 13 of 14 samples > , max  | median 304,837 per process (max 339,589) ≈ 4.7– of 16 KB pages |
 
 Controlled test (Detector/Compensation.lean, 47 lines, 5 Mathlib imports; lake env lean -j 1; runs in order):
 
@@ -25,12 +25,12 @@ Controlled test (Detector/Compensation.lean, 47 lines, 5 Mathlib imports; lake e
 | background + taskpolicy -g default (I/O policy) | 36.8 / 58.8 | 4.7 / 4.1 | 8.6 / 11.3 | 151,095 / 263,385 |
 | utility clamp, bg removed | 17.6 / 5.4 / 4.6 | 2.5 / 2.3 / 2.2 | 4.2 / 2.4 / 2.3 | 106,526 / 216 / 237 |
 
-- **Cause.** vm.vm_page_background_mode = 1, vm_page_background_target = 50,000 pages (800 MB): pages faulted by background-QoS threads are reclaimed first once the background queue exceeds 800 MB. Each lean maps 2–5 GB of Mathlib + QRH oleans and walks them to build its environment, so its own pages are evicted while still needed, and every module re-reads them from SSD (sys time 2–3× user). The I/O policy does not matter (-g default: no gain); the eviction does. Machine at the time: 31 GB used, 0.2–0.5 GB free, swap 11.9 of 13.3 GB, load 7–8.6.
+- **Cause.** vm.vm_page_background_mode = 1, vm_page_background_target = 50,000 pages (): pages faulted by background-QoS threads are reclaimed first once the background queue exceeds . Each lean maps 2– of Mathlib + QRH oleans and walks them to build its environment, so its own pages are evicted while still needed, and every module re-reads them from SSD (sys time 2–3× user). The I/O policy does not matter (-g default: no gain); the eviction does. Machine at the time:  used, 0.2– free, swap 11.9 of , load 7–8.6.
 - **Projection.** Per-module cost is dominated by import loading (47 lines cost 37–80 s), so the per-line model (3.7 h) does not apply. Per module: 2,099 × 25.6 s = 14.9 h; at the last-20 rate (31.2 s) 18.2 h. The rate was still rising as modules got deeper. Left at the stop: 13.1 h (12.1 h before the 13 h write-up). The brief's 11 h checkpoint (CertifiedExistence by 09:33) needs 1,859 upstream × 25.6 s = 13.2 h. Same model unclamped: 2,099 × 7.5 s = 4.4 h.
-- **Memory.** Under background QoS most leans exceed the 450 MB target (AnnularRecursion 558, TupleWeights 529, UnrestrictedCharacters 527, LogDensity 526, UniformTransfer 534, GlobalBinLoss 528 MB). Eisenstein/FundamentalDomain.lean (746 lines; in the closure) reached 632 MB → driver stop. Its unclamped footprint is unmeasured.
+- **Memory.** Under background QoS most leans exceed the  target (AnnularRecursion 558, TupleWeights 529, UnrestrictedCharacters 527, LogDensity 526, UniformTransfer 534, GlobalBinLoss ). Eisenstein/FundamentalDomain.lean (746 lines; in the closure) reached  → driver stop. Its unclamped footprint is unmeasured.
 
 ## What is ready (unbuilt)
-- **Closure** (.scratch/oaisext/closure.py, closure.json). CertifiedExistence: 2,231 files; downstream of Moments/PrimeGlobal: 238 (32,151 lines; 183 Energy, 55 Moments); upstream: 1,993 (25 maximal modules: targets_up.txt). By construction no file outside the 238 imports one inside, so the fork never imports an original downstream file.
+- **Closure** ([local file], closure.json). CertifiedExistence: 2,231 files; downstream of Moments/PrimeGlobal: 238 (32,151 lines; 183 Energy, 55 Moments); upstream: 1,993 (25 maximal modules: targets_up.txt). By construction no file outside the 238 imports one inside, so the fork never imports an original downstream file.
 - **Fork** (fork.py → Riemann/Deep/OAISext/OAI/NumberTheory/DirichletL/{Energy,Moments}/, prefix Riemann.Deep.OAISext.).
   - Imports of forked modules rewritten; header line 3 added.
   - Substitutions: 102 HeckeZeroSupremum.beta, all inside (51/100:ℝ)≤· or 2*·−1≤κ; 45 bare beta in the 14 files that open HeckeZeroSupremum. Total 147 in 64 files.
@@ -71,20 +71,20 @@ theorem zero_clause_unconditional (a b radial Bmask L Mcap ε:ℝ)
 ## Resume
 - **Remaining work:** 1,859 upstream + 240 fork modules. The fork may still need fix-ups.
 - **Commands.**
-  - rm .scratch/oaisext/STOP .scratch/oaisext/MEMSTOP; nohup bash .scratch/oaisext/driver.sh & (targets.txt: BetaEff, fork PrimeGlobal, Wrapper, then the 25 upstream tops; chunks of 1,800 s, samples every 30 s, stop at 600 MB).
+  - rm [local file] [local file]; nohup bash [local file] & (targets.txt: BetaEff, fork PrimeGlobal, Wrapper, then the 25 upstream tops; chunks of 1,800 s, samples every 30 s, stop at [measurement omitted]).
   - Then #print axioms OAI.SevenEighths.OAISextWrapper.zero_clause_unconditional.
-- **Options.** Each needs the user, because of the background-QoS rule and the 600 MB cap:
+- **Options.** Each needs the user, because of the background-QoS rule and the  cap:
 
 | option | time | cost |
 |---|---|---|
 | exception: one unclamped, single-threaded, nice 19 lean | ≈ 4.4 h measured, + fork fix-ups | uses a P-core |
-| background QoS, cap waived for FundamentalDomain | ≈ 15 h, rising | ≈ 5 GB of SSD reads per module, ≈ 10 TB in total |
-| restore a port olean archive | minutes | none on disk (the port's 1.4 GB of oleans were deleted earlier) |
+| background QoS, cap waived for FundamentalDomain | ≈ 15 h, rising | ≈  of SSD reads per module, ≈ 10 TB in total |
+| restore a port olean archive | minutes | none on disk (the port's  of oleans were deleted earlier) |
 
 - **Note for every Lean agent in this repo:** the same eviction hits every Lean build under taskpolicy -b.
 
 RH relevance: N7 (input of number-field zero-density; Liu's B_2 uses the F ⊃ μ12 analogue).
 
-Suggested DISCOVERIES line: none until a green build and a reviewer verdict. Then: "Balanced sextic fourth moment over Q(√−3), Σ_{Nz≤Z}|Z^{−1/4}S_z(Z^{1/2})|⁴ ≪ Z^{1+ε}, Lean-checked unconditionally (OpenAI Lemma 18.1 without 51/100 ≤ β_*)."
+Suggested DISCOVERIES line: none until a green build and a reviewer verdict. Then: "Balanced sextic fourth moment over Q(√−3), Σ_{Nz≤Z}|Z^{−1/4}S_z(Z^{1/2})|⁴ ≪ Z^{1+ε}, Lean-checked unconditionally (external Lemma 18.1 without 51/100 ≤ β_*)."
 
-Files: Riemann/Deep/OAISext/{BetaEff.lean, Wrapper.lean, logs/ (incl. STATE.md), scripts/ (closure.py, fork.py, diffcheck.py, driver.sh, rate.py, fit.py, memsum.py, scan*.py; closure.json, fork_manifest.json, targets*.txt)}. The 238 forked files are not committed (orchestrator): regenerate them with scripts/fork.py.
+Files: Riemann/Deep/OAISext/{BetaEff.lean, Wrapper.lean, logs/ (incl. STATE.md), scripts/ (closure.py, fork.py, diffcheck.py, driver.sh, rate.py, fit.py, memsum.py, scan*.py; closure.json, fork_manifest.json, targets*.txt)}. The 238 forked files are not committed: regenerate them with scripts/fork.py.

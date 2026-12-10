@@ -1,7 +1,7 @@
-# explore62 (c): zeta's own dilution at finite height. On a window of ~W zeros at height t0 (unfolded grid, 16 points per unit),
+# analysis (c): zeta's own dilution at finite height. On a window of ~W zeros at height t0 (unfolded grid, 16 points per unit),
 # cut Z to its large values: E = {|F| >= tau}; on each run of E^c keep the sign if both ends agree (f = +-tau, no zero),
 # else join linearly (one zero). Report: zeros kept, relative L2 error, worst second-order-mean error, fourth-order errors, M1.
-# F(v) = Z(t)/sqrt(2 theta'(t)), v = theta(t)/pi (explore60's unfolding). zeta via Riemann-Siegel (main sum + C0), DH via oscz copy.
+# F(v) = Z(t)/sqrt(2 theta'(t)), v = theta(t)/pi (analysis's unfolding). zeta via Riemann-Siegel (main sum + C0), DH via oscz copy.
 import sys, numpy as np
 from scipy.special import loggamma
 PI = np.pi

@@ -1,6 +1,6 @@
 # Combining the 2026 half-planes with family zero density: proofs
 
-Date 2026-10-20. Brief: `.scratch/orca/combos-brief.md`. The inputs (L) Liu, (O) OpenAI 7/8, the
+Date 2026-10-20. Brief: `[local file]`. The inputs (L) Liu, (O) external 7/8, the
 zero count (Z), the functional equation (FE), the test function and the explicit formula are as in
 `Riemann/Deep/ArtinHalfPlane/NOTE.md` §0–§1. One more input:
 
@@ -410,7 +410,7 @@ lattices), and the decomposition 𝔞 = m𝔟 fails because χ((m)) ≠ 1.
   - Hexagon 2610.00178, Lemma 19.2 (Tatuzawa + (O)): h(D) > 0.655|D|^{1/2}/(πe log|D|) for
     |D| > e^{11.2}, explicit.
   - Hexagon 2610.00178, Corollary 1.5: h(D) ≥ c|D|^{1/2}/log log|D|, with c not explicit.
-  - OpenAI QRH (5 Oct) announces h(D) ≫ √|D|/log log|D| and completes Euler's 65 idoneal numbers.
+  - external QRH (5 Oct) announces h(D) ≫ √|D|/log log|D| and completes Euler's 65 idoneal numbers.
 - An explicit loglog constant is bookkeeping: explicit zero counts, explicit Mertens, and the smooth
   explicit formula at x = (C log q)^8. It changes no order of magnitude. Using it for the class
   number problem beyond Watkins' h ≤ 100 would need class numbers of all |D| up to ≈ (150H)²: out
@@ -441,7 +441,7 @@ B♭ beats every one of them for k ≥ 59. For 40 ≤ k ≤ 58 it beats every bo
 range: Bellotti's k ≥ 30 bound is 0.8761 at k = 40. Under the Lindelöf hypothesis, α_k ≤ 1/2. This
 is a two-line corollary of Lindelöf right of B♭, which the project already has in Lean at 7/8. It is
 recorded only because it improves a tabulated classical exponent. Not found in Hexagon 2610.00178,
-the OpenAI preprints, or arXiv 2026 (abs:"divisor problem", abs:"Piltz").
+the the cited source preprints, or arXiv 2026 (abs:"divisor problem", abs:"Piltz").
 
 ### Leads, not pursued
 - (Hu) covers Hecke characters of infinite order. The record for Gaussian primes in narrow sectors is
@@ -467,8 +467,8 @@ the OpenAI preprints, or arXiv 2026 (abs:"divisor problem", abs:"Piltz").
   - Hexagon 2610.00178: all 55 section titles; §§1, 19, 54 read.
   - FSW arXiv 2610.18491v2, Hu Hexagon 2610.00216, Liu 2610.26835 (tex): none mentions quadratic
     forms, ring classes or divisor problems.
-  - OpenAI QRH, 30 Sep and 5 Oct: class numbers and idoneal numbers only.
-  - OpenAI preprint list: 749 titles, keyword-filtered; none on least primes, forms or Piltz.
+  - external QRH, 30 Sep and 5 Oct: class numbers and idoneal numbers only.
+  - the cited source preprint list: 749 titles, keyword-filtered; none on least primes, forms or Piltz.
   - Pintz–Althöfer 2610.15559.
 - **arXiv API searches.**
   - abs:"least prime" AND abs:"binary quadratic form": 3 hits, all ≤ 2016.

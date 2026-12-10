@@ -1,6 +1,6 @@
-# COVERAGE — M5 + ExPowDR cover every five-contact K with 3/8 ≤ r < 759/2000 (agent dr5)
+# COVERAGE — M5 + ExPowDR cover every five-contact K with 3/8 ≤ r < 759/2000 (agent a research track)
 
-Status: **proved**, given the certified inputs below (each with its own status).  Orchestrator review 2026-12-02 16:17, START 3, item (2).
+Status: **proved**, given the certified inputs below (each with its own status).  review review 2026-12-02 16:17, START 3, item (2).
 
 ## Statement (upper Open5 interval)
 Let K ⊂ ℝ⁴ be compact with diam K ≤ 1, B̄(o, √r) its smallest enclosing ball, and p_0..p_4 ∈ K affinely independent contacts

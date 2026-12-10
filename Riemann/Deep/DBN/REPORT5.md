@@ -27,10 +27,10 @@ DISCOVERY (conditional on the premises A1–A3 of Planat's posted Λ ≤ 0.14861
 ## Leads (not done)
 1. **Split-abscissa start, about −0.0014 (to about 0.1470).** The zero-free region (R₀ = 5.558691) gives q ≤ 0.9752 for zeros with x ≤ Xe², but not as x → ∞. The fix is to treat x ≥ Xe² separately using its higher class floors (those classes sit about 0.4–1.2 above class 0 at late cells). It needs three things:
    - a wall at the split for y ≳ 0.9 and t ≲ 0.02;
-   - class floors for the early cells, from Raymond's 123 MB `Proof_and_Replay.zip`;
+   - class floors for the early cells, from Raymond's  `Proof_and_Replay.zip`;
    - a short written multi-region contact lemma.
 2. **Sharper source floors, up to −0.0029.** These would come from branch-and-bound over small-prime phases in place of the cone relaxation, which leaves a slack of about 0.3 at late cells.
 
-**Cost.** About 35 CPU-min, one niced process (17 min of it a single sympy simplify); peak RSS about 0.1 GB; scratch 172 MB, of which the venv is 170 MB.
+**Cost.** About 35 CPU-min, one niced process (17 min of it a single sympy simplify); peak RSS about [measurement omitted]; scratch , of which the venv is .
 
-**Files** (`dbn4/`): scripts, `catalogue.json` (786 kernels), `mixed_kernels.json` (345), both histories (`.json.gz`), and the audits. To rerun, work in `.scratch/dbn4` with its `venv` and run `gen_catalogue.py`, `run_phase1.py`, `produce_mix.py` and `audit_mix.py`.
+**Files** (`dbn4/`): scripts, `catalogue.json` (786 kernels), `mixed_kernels.json` (345), both histories (`.json.gz`), and the audits. To rerun, work in `[local file]` with its `venv` and run `gen_catalogue.py`, `run_phase1.py`, `produce_mix.py` and `audit_mix.py`.

@@ -4,7 +4,7 @@
 {"kind": "zeta", "c": 10, "N": 34, "bits": 309, "even": ["5.7307e-42", "3.2739e-35", "4.0339e-29"], "even_gs_min_over_max": -0.0, "even_gs_sign_changes": 0, "overlap_with_Q0_perron": 0.542031, "odd": ["1.9548e-38", "4.0158e-32", "2.8999e-26"], "odd_gs_min_over_max": 0.0, "odd_gs_sign_changes": 0, "sec": 2.7}
 {"kind": "zeta", "c": 20, "N": 56, "bits": 490, "even": ["1.7543e-79", "2.9429e-72", "1.2382e-65"], "even_gs_min_over_max": -0.0, "even_gs_sign_changes": 0, "overlap_with_Q0_perron": 0.463229, "odd": ["9.9417e-76", "6.4445e-69", "1.8571e-62"], "odd_gs_min_over_max": -0.0, "odd_gs_sign_changes": 0, "sec": 16.8}
        40.90 real        18.51 user         0.79 sys
-            94109696  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -20,4 +20,4 @@
                56290  involuntary context switches
            541205535  instructions retired
            384098399  cycles elapsed
-            28688888  peak memory footprint
+

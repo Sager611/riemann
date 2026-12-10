@@ -6,6 +6,8 @@ circle; 0 = (p_1 + p_2 + p_3)/3), plus rational points Z (here: the non-contact 
 contacts q_1, q_4 merge into p_1 at delta = eps = 0).  Exact arithmetic: rationals, and Q(sqrt3) sign tests for contact distances.
 Checks: Z strictly inside B(0,R); all distances <= 1; far graph at T (all pairs with distance >= T, contacts included) not 5-colourable
 (kissat + drat-trim).  Usage: cert3u.py CERT4U_FAMILY.json Tnum Tden OUTPREFIX"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, subprocess, time
 from fractions import Fraction as Fr
 Tn, Td = int(sys.argv[2]), int(sys.argv[3]); OUT = sys.argv[4]; t0 = time.time()
@@ -15,7 +17,7 @@ if sys.argv[1].endswith('.npy'):    # float set with the three contacts first: s
     J = {'points': [['0'] * 4] * 4 + [[str(Fr(int(round(float(v) * (1 - 1e-7) * Dn)), Dn)) for v in y] for y in Yf[3:]]}
 else:
     J = json.load(open(sys.argv[1]))
-KIS = 'Borsuk/.scratch/tools/kissat/build/kissat'; DT = 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')); DT = (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 Z = [[Fr(c) for c in x] for x in J['points'][4:]]; n = 3 + len(Z); T2 = Fr(Tn * Tn, Td * Td)
 def sgn(A, B):          # sign of A + B sqrt3, A, B rational
     if A >= 0 and B >= 0: return 1 if (A > 0 or B > 0) else 0

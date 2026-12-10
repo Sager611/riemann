@@ -1,8 +1,9 @@
-# explore38 s6: asymptotic second-order coefficient of the Christoffel bound: c2B(inf) = -(S1 + P0),
+# analysis s6: asymptotic second-order coefficient of the Christoffel bound: c2B(inf) = -(S1 + P0),
 # S1 = sum_rho |c_rho|^2 (Phi'(gamma) - L) = sum (2 theta'(gamma) + 3/|rho|^2)/|rho|^2,
 # P0 = Re sum_{a != b} conj(c_a) c_b i/(gamma_b - gamma_a)  (non-oscillating part of the off-diagonal kernel), c = (rho-1)/rho^2.
+import os as _paths_os
 import numpy as np, math
-OUT = '/Users/adriansager/playground/riemann/.scratch/explore38/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_75C836D3B0', 'input-75c836d3b0') + '/')
 zc = np.load(OUT + 'zeros_cache.npz'); g = zc['g']; th1 = zc['th1']
 for K in [200, 500, 1000, 2000, 3000]:
     gp = g[:K]; gam = np.concatenate([gp, -gp]); rho = 0.5 + 1j * gam
@@ -14,7 +15,7 @@ for K in [200, 500, 1000, 2000, 3000]:
     T = g[-1]; u = np.linspace(0, 60, 60001); t = T * np.exp(u); lg = np.log(t / (2 * np.pi))
     S1t += float(np.trapezoid(2 * (lg / (2 * np.pi)) * lg / t, u))
     P0 = 0.0
-    for r0 in range(0, len(gam), 100):   # block 100 (block 500 peaked at 255 MB)
+    for r0 in range(0, len(gam), 100):   # block 100 (block 500 peaked at [measurement omitted])
         dg = gam[None, :] - gam[r0:r0 + 100, None]
         with np.errstate(divide='ignore', invalid='ignore'):
             Ksub = 1j / dg

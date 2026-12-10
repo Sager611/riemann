@@ -1,6 +1,6 @@
 # grhharv5 working notes (20 Nov 2026)
 
-Harvest: axq.py brief query → 40 ids (< 100, no split); 21 NEW + R504's 4 A-candidates downloaded (.scratch/grhharv5, dl.sh). Other SEEN ids (R504's B/C/criteria, 2511.23381, 2509.24119, 2508.15715, 2508.14888, 2508.11125) skipped. 2512.23302, 2512.01588, 2510.05501 appear only in Harvest4/5 HARVEST.md notes (not REPORT.md): re-triaged.
+Harvest: axq.py brief query → 40 ids (< 100, no split); 21 NEW + R504's 4 A-candidates downloaded ([local file], dl.sh). Other SEEN ids (R504's B/C/criteria, 2511.23381, 2509.24119, 2508.15715, 2508.14888, 2508.11125) skipped. 2512.23302, 2512.01588, 2510.05501 appear only in Harvest4/5 HARVEST.md notes (not REPORT.md): re-triaged.
 
 ## 2510.14167 (ω*(n) maximal order; SPD.tex)
 - GRH use: only π(x;d,1) = Li(x)/φ(d) + O(√x log x) ≫ x/(φ(d) log x) for d ∈ 𝒟, d = x^{1/2−ε+o(1)} (l.203–205, 248–252); no other (l.296 Harman for unconditional).
@@ -32,7 +32,7 @@ Harvest: axq.py brief query → 40 ids (< 100, no split); 21 NEW + R504's 4 A-ca
 
 ## 2510.14167 constant (prachar.py, mpmath): α = 1/2: 0.481211825059603 = log φ ✓; α = 0.4736: 0.466944945316581 (paper 0.4669, /log2 = 0.67366) ✓; α = 1 − θ₁₄₁: 0.210472675714423 (/log 2 = 0.30365) < 0.4669. FAILS (no gain).
 
-## Reviewers (round 1, 3 parallel 'reviewer' subagents, verdicts in .scratch/grhharv5/review1.txt)
+## Reviewers (round 1, 3 parallel 'reviewer' review, verdicts in [local file])
 - A1 2510.02309: CORRECT, ROUTINE (tail control at (C log D_K)^{32}; no other GRH use; discard valid for moduli both ways; small D absorbed).
 - A2 cluster: GAP, ROUTINE: (a) take δ, κ → 0 slowly for 1+o(1); (b) '4^{ω(n)} = X^{o(1)}' unsupported (ω(n) can be ≍ (log N)^{1+o(1)}/log_2 N): fix log G(n_1) ≤ 3Σ_{p|n_1}p^{−θ} ≪ (log 3n_1)^{1−θ} = o(log X) as log n_1 ≤ (log X)^{1+o(1)}; (c) App. 2 needs δ < κ; (d) whether a polynomial-support GCD construction + unconditional GS Lemma 4.1 recovers log_3 results: unresolved.
 - A3/A4: (1) 2510.14167 CORRECT (0.6736 log 2 = 0.46690394; paper's f_θ(u) = 0.466945); (2) polynomial resonators CORRECT (no gain), ROUTINE.

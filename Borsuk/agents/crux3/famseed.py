@@ -3,10 +3,12 @@
 (a_i, b_i): a_i rounded to 10^-12, b_i = a_i + exact rational unit vector along b_i − a_i (stays in the convex cell and in Ω); exact
 checks (strictly inside the ball, within 1 of every contact, all distances ≤ 1, pairs exactly unit); cell membership of both points
 of pair i in one cell of family member i (floats, margin).  Usage: famseed.py CONF LOG.json RD OUT.json"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, math, numpy as np
 from fractions import Fraction as Fr
 CONF, LOG, RD, OUT = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
-saved = list(sys.argv); sys.argv = ['cert4u.py', '/dev/null', CONF, '1', '1', '/tmp/crux3_fs']
+saved = list(sys.argv); sys.argv = ['cert4u.py', '/dev/null', CONF, '1', '1', (_paths_os.path.join(_paths_tmp(), 'crux3_fs'))]
 src = open('Borsuk/agents/crux3/cert4u.py').read().split("Qf = np.array")[0].replace("Y = np.load(sys.argv[1])[:, :4];", "Y = None;")
 g = {}; exec(compile(src, 'cert4u_head', 'exec'), g); sys.argv = saved
 Q, R2 = g['Q'], g['R2']

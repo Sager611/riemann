@@ -1,4 +1,4 @@
-# p2_berezin.py (explore57): phase-space (Weyl / Berezin-Lieb / CLR-type) bounds for Weil's form with its natural symbol.
+# p2_berezin.py (analysis): phase-space (Weyl / Berezin-Lieb / CLR-type) bounds for Weil's form with its natural symbol.
 # Q(f) = pole + (1/2pi) int sigma_c(t) |F(t)|^2 dt on L^2 of a window of length ell = ln c (wmat.py normalisation), where
 # sigma_c(t) = Omega(t) - X_c(t), Omega(t) = Re psi(1/4 + it/2) - ln pi, X_c(t) = 2 sum_{n<c} Lambda(n) n^{-1/2} cos(t ln n).
 # Berezin-Lieb (Tr phi(PAP) <= Tr P phi(A) P, phi convex, phi(0) = 0; phi = negative part):

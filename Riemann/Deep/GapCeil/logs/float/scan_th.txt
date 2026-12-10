@@ -4,9 +4,9 @@ theta=0.2500: L2-closure ceiling kappa* = 3.272097 [59s]
 theta=0.3125: L2-closure ceiling kappa* = 3.378425 [83s]
 theta=0.3750: L2-closure ceiling kappa* = 3.446444 [104s]
 theta=0.4375: L2-closure ceiling kappa* = 3.478148 [126s]
-peak 102 MB
+peak [measurement omitted]
       127.76 real       109.73 user         3.89 sys
-           107266048  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -22,4 +22,4 @@ peak 102 MB
               187746  involuntary context switches
            439982586  instructions retired
            209877746  cycles elapsed
-            26067448  peak memory footprint
+

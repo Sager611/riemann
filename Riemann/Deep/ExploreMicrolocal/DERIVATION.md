@@ -1,11 +1,11 @@
-# ExploreMicrolocal — DERIVATION (explore47)
+# ExploreMicrolocal — DERIVATION (analysis)
 
 ## 1. Choice (measured 21:07–21:55Z)
 - N1 (Gårding/FP/anti-Wick on Weil's form): Q_c is Toeplitz on [−a,a], a = ½ln c, with multiplier band-limited to exactly
   [−2a, 2a] (primes n < c ⇔ log n < 2a): the symbol oscillates at the window's own Heisenberg scale, h_eff ≍ 1 for every c;
   the Weyl symbol is discontinuous in x (cut-offs |x| ≤ a − ½log n). Gårding/FP errors are O(1), margins are ε_c ≈ e^{−4πc}c⁵.
   Plane-wave anti-Wick positivity ⇔ Krein extension ⇔ Q_c ≥ 0 (exact, circular); Landau excess 2c − 7/4 and Krein are
-  already explore19's dictionary. Not chosen: no small parameter, nothing beyond explore19/explore39.
+  already analysis's dictionary. Not chosen: no small parameter, nothing beyond analysis/analysis.
 - N13 (two-term Weyl law for xp): 1-degree-of-freedom Bohr–Sommerfeld ⇒ N_H − N̄_H = O(1); N_ζ − N̄ = S(T) unbounded
   (Tsang Ω±((log T/log log T)^{1/3})): prolatefals' barrier in general form. Not chosen: known (Berry–Keating 1999).
 - CHOSEN: tool (b) Bérard's Ehrenfest-time cutoff of the wave trace → node N9/N7 quantity S(T); consequences for N1 (Mori's ϖ)
@@ -42,7 +42,7 @@ Consequences of the same limit: multiplicity/cluster ≤ (½+o(1)) log t/log log
 RH-alone rate λ_min ≥ exp(−exp(μ^ϖ)) needs ϖ > 2·(¼) = ½ (MoriRate (6)); GG's gap ≤ (π+o(1))/log log t.
 With an orbit hypothesis |O| ≪ e^{θΔ/2}: Δ = (2/θ)log log t, S-constant θ/4, ϖ > θ/2, gap θπ/log log t.
 
-## 4. Tests (scripts and logs in this directory; every process < 290 MB, peaks 18–228 MB)
+## 4. Tests (scripts and logs in this directory; every process < [measurement omitted], peaks 18–)
 Smallest case (bt_validate.py, logs/bt_validate.txt): Odlyzko zeros1 (first 10⁵ zeros), t = 100, 1000, Δ = 3–7, both signs.
   Σ_γ R^±(γ) summed over zeros vs the explicit-formula side (pole + ∫R^±·ReΓ_R'/Γ_R/π − primes): |diff| ≤ 4·10⁻³ (zeros beyond
   74920 and quadrature); pole − 2 ≤ 10⁻⁴; τ_exact within 0.1–0.4 % of log(t/2π)/(2Δ) (and below it for R⁺);

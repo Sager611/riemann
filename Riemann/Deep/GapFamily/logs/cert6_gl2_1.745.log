@@ -6,9 +6,9 @@
   FAIL at g = [3.141592654 +/- 4.97e-10] [[0.006954866 +/- 5.17e-10], [0.0026492648 +/- 2.20e-11], [0.00100907071 +/- 7.93e-12]] [[0.00445793274 +/- 9.27e-12], [-0.00012398228 +/- 5.06e-12], [0.003474687423 +/- 8.50e-13]]
 (4) X* = 14.775960, g* = 0.817282, K = 61, cells 0; min det lower bounds: S_odd None, S_even+C/2 None
 CERTIFIED per-gap validity (J=6): False
-memcap: peak 0 MB rc=0
+
         7.27 real         0.74 user         4.51 sys
-            45826048  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -24,4 +24,4 @@ memcap: peak 0 MB rc=0
                 5504  involuntary context switches
             61790234  instructions retired
             45299318  cycles elapsed
-             2228560  peak memory footprint
+

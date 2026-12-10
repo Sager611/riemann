@@ -1,4 +1,4 @@
-# cpd_arch.py (explore35, N1 measurement): is Weil's archimedean form conditionally positive (mass-zero f) on wider windows?
+# cpd_arch.py (analysis, N1 measurement): is Weil's archimedean form conditionally positive (mass-zero f) on wider windows?
 # Even sector, CCM cosine basis phi_j (weil_matrix.py, copied from WeilSimple): j >= 1 spans the mass-zero even functions.
 # Prints lambda_min of Arch on all even f, on mass-zero even f, of Arch + pole, and of Q - pole on the cosh-orthogonal complement.
 import sys, numpy as np

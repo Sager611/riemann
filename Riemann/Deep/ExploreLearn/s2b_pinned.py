@@ -1,12 +1,13 @@
-# explore31 s2b: as s2, but theta = 1 (rho_1, the edge where chi jumps) is pinned in every design and the LC formula is
+# analysis s2b: as s2, but theta = 1 (rho_1, the edge where chi jumps) is pinned in every design and the LC formula is
 # applied to the remaining n = N-1 features after projecting out rho_1 (Schur complement): the fair version of the tool.
 # usage: uv run --no-project --with numpy --with scipy python3 s2b_pinned.py MMAX REPS
+import os as _paths_os
 import sys, math, time
 import numpy as np
 from scipy.linalg import eigh, cho_factor, cho_solve
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from memcap import check, mem
-OUT = '/Users/adriansager/playground/riemann/.scratch/explore31/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_7662F3A402', 'input-7662f3a402') + '/')
 __import__('os').makedirs(OUT, exist_ok=True)
 EG = 0.57721566490153286061
 C = 2 + EG - math.log(4 * math.pi)

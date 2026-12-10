@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""q3_daha.py -- explore16, transfer T3 (N12, N13): the mechanism behind Cherednik's 'Riemann hypothesis for DAHA
+"""q3_daha.py -- analysis, transfer T3 (N12, N13): the mechanism behind Cherednik's 'Riemann hypothesis for DAHA
 superpolynomials' (1709.07589), tested on the torus knots T(n, n+1), n = 2..7.
 
 At a = 0 the DAHA superpolynomial of T(n, n+1) is the q,t-Catalan polynomial C_n (Garsia-Haiman; area/dinv over Dyck paths).

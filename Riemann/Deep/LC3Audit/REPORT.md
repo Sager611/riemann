@@ -2,7 +2,7 @@ AUDIT PASSED — every step of Proposition N, Theorem N^R and Lemma M has a comp
 
 # LC3Audit — referee report on lincomb3 (DERIVATION §3–§5, §8, §9)
 
-Referee: lc3audit (Orca), 12 Nov 2026, 13:41–14:25 UTC. Proofs: [FULLPROOF.md](FULLPROOF.md). Code/logs: lemmaM_hs.py, logs/lemmaM_hs.log.
+Referee: lc3audit, 12 Nov 2026, 13:41–14:25 UTC. Proofs: [FULLPROOF.md](FULLPROOF.md). Code/logs: lemmaM_hs.py, logs/lemmaM_hs.log.
 
 ## Short answer
 - Proposition N, the capacity step, Theorem N and Theorem N^R: proved line by line (FULLPROOF §1–§2). Correct.
@@ -32,7 +32,7 @@ Referee: lc3audit (Orca), 12 Nov 2026, 13:41–14:25 UTC. Proofs: [FULLPROOF.md]
 | Selberg/Fujii mean square of S(t+h,χ) − S(t,χ) | not read (G5) | pair counts (P) | yes (Lemma M) |
 | BH Thm B for N functions | not read (Duke 1995) | capacity 3.4 only | no (G2) |
 
-## Numerical falsification (logs/lemmaM_hs.log; 91 s, peak 189 MB, one thread)
+## Numerical falsification (logs/lemmaM_hs.log; 91 s, peak [measurement omitted], one thread)
 800 unfolded ζ zeros near t = 18 000 with planted tight pairs, spread clusters (diameter ≤ √κ), double points and long chains, κ = 1/16 … 0.001,
 two windows (smooth bump; 2610.08965's second window, edge-smoothed). Exact HS norms on the Fourier side (x-space cross-check agrees to ≤ 1.6·10⁻⁸ relative).
 - Termwise |tr(D_C D_C')| ≤ 2ψ(Δ)m_C m_C' κ'⁴: max ratio 6.7–7.3·10⁻⁴, all runs. Sums: E2 ≤ B2 ≤ B2'. ‖A'−A‖_HS/(κ√N) ≤ 0.90 vs proved constant ≥ 17.

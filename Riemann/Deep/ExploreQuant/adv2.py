@@ -1,4 +1,4 @@
-# explore29 adversarial tests, zeta part (v2: log-space |Xi|, cached Z): does a quantizer criterion see a zero pair off the line?
+# analysis adversarial tests, zeta part (v2: log-space |Xi|, cached Z): does a quantizer criterion see a zero pair off the line?
 # Model: Xi_delta(t) = Xi(t) * ((t-g0)^2 + delta^2) / ((t-ga)(t-gb)): consecutive zeros ga, gb replaced by the pair t = g0 +- i delta
 # (s = 1/2 +- delta + i g0). Criteria: merged on-line gap; log-concavity of |Xi| (Fleischer's hypothesis = first Laguerre inequality);
 # Lloyd-Max 2-point uniqueness for p = |Xi|^alpha on the merged interval and its sub-intervals; reverse water-filling R(D) of S = |Xi|^2.

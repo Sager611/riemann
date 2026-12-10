@@ -2,7 +2,7 @@
 # (ell = log(gamma/2pi), tau = gamma/2pi), so S_B ~ sum zeta'(rho) Et_tau(rho) B(rho)^2: a first moment whose twist has length
 # tau*y^2 >= T.  F(kappa) = mean zeta'(rho) Et_K(rho) B(rho)^2 / ell^2 with K = tau^kappa keeps only the moduli n <= tau^kappa.
 # Recipe (NOTES.md sec. 3): F(kappa) -> 1/6 + mu + mu^2 + mu (1-kappa)^2 + (1-kappa)^3/3, mu = (log y/ell) * int P  (P = x: int P = 1/2).
-# Single-threaded numpy; sizes: chunk x Nmax complex arrays (<= 30 MB each).
+# Single-threaded numpy; sizes: chunk x Nmax complex arrays (<=  each).
 import numpy as np, sys, json, re
 TWOPI = 2*np.pi
 

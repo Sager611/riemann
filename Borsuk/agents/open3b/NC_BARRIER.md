@@ -18,7 +18,7 @@ u_ik ∉ O_k: no pole fits O_1, O_2, O_3.  Two of the three mutually diametral p
 y_i − y_j and y_j − y_i.  ∎ (any antipodal-free O_4, O_5).
 
 **Certificate for 0 <= ρ <= 90° − ε* (CERTIFIED; quantifiers: for every (α, β)-box, SOME pole i, and for EVERY colour k a witness
-u_ik; c15_arcs.py, mpmath intervals, reviewer gaps fixed, AWS run arcs30b).**  For each 1° × 1° box
+u_ik; c15_arcs.py, mpmath intervals, reviewer gaps fixed, remote run arcs30b).**  For each 1° × 1° box
 of (α, β) and each k, a witness u ∈ N(y_0) and n = Σ_j λ_j (V_k − V_j), λ >= 0, with max_box ⟨n, u⟩ + |n|/√6 < 0 give d(u, T_k) > ε* >= ε;
 ⟨u, p̂_k⟩ <= ¼ < sin ε* keeps u outside every cap of radius <= 90° − ε*.  Pole 0 blocks 124 of 360 β-boxes for every α-box; the
 120°-symmetry of C15* shifts this to poles 1, 2 and the three copies cover all 360.

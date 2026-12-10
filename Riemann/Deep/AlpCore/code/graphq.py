@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # Query the import graph built by importgraph.py.
 # usage: graphq.py reach | path <mod> [from] | rdeps <mod> | deps <mod> | closure <mod> | grepmods <regex> [reachable-only]
+import os as _paths_os
 import sys, array, re
 from collections import deque
-OUT = "/Users/adriansager/playground/riemann/.scratch/alpcore"
+OUT = (_paths_os.environ.get('RIEMANN_PATH_786A9589C1', 'input-786a9589c1'))
 mods = [l.rstrip("\n") for l in open(OUT + "/mods.txt")]
 idx = {m: i for i, m in enumerate(mods)}
 raw = array.array("I")

@@ -1,5 +1,5 @@
 # damped_mp.py — ceilaudit10 T2a: damped Meixner–Pollaczek (lam = 3/4) truncations of Xi, sum_{n<=N} mu_n (-1)^n c_2n f_2n(t/2):
-# Fejer, Jackson, Jensen (N)_n/N^n and Gaussian dampings vs none; Arb root isolation (python-flint), c_2n from explore63 logs/c2n_zeta.txt.
+# Fejer, Jackson, Jensen (N)_n/N^n and Gaussian dampings vs none; Arb root isolation (python-flint), c_2n from analysis logs/c2n_zeta.txt.
 import sys, mpmath as mp
 from fractions import Fraction as Fr
 from flint import arb, acb, acb_poly, ctx

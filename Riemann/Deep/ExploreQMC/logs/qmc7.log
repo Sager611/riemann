@@ -8,4 +8,4 @@
   delta = 0.05, a = 1.925: w = 0.06a, q = 0.95: W -0.0098, max|S| 5.52, max|int S| 3.04 -> not admissible
   delta = 0.05, a = 2.131: w = 0.03a, q = 0.8: W -0.0133, max|S| 5.07, max|int S| 2.66 -> ADMISSIBLE, W < 0
   delta = 0.05, a = 2.303: w = 0.06a, q = 0.6: W -0.0158, max|S| 4.93, max|int S| 2.54 -> ADMISSIBLE, W < 0
-# maxrss 47 MB, 151s
+# maxrss , 151s

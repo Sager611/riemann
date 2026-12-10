@@ -2,7 +2,7 @@ INCOMPLETE: every row named in the brief, and every body named in the follow-up,
 
 # AlpRows: the HypsAlt theta-lattice rows on the closed route of Alpöge's Lean RH archive (alprows, 20 Nov 2026, 20:32–21:30 UTC)
 
-Archive .scratch/alp/lean/src/ (READ-ONLY; no Lean, no lake). Paths relative to it; TPS = Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries. Details: ROWS.md (§0–§4 first pass, §5 one level down), PROBES.md (P1–P8). dist = alpdep name-BFS cone distance; −1 can be a BFS miss (§5g).
+Archive [local file] (READ-ONLY; no Lean, no lake). Paths relative to it; TPS = Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries. Details: ROWS.md (§0–§4 first pass, §5 one level down), PROBES.md (P1–P8). dist = alpdep name-BFS cone distance; −1 can be a BFS miss (§5g).
 
 ## Short answer
 - **Plumbing around NEW rows.** HypsAlt (TPS/Hyps.lean:22-90) is assembled by nonempty_hyps_of_allRows_alt from allRows_of_open0_alt (TPS/LinkROfIsLinked.lean:50-86). That theorem receives the theta-lattice ties hPA, hLamP, hDivG, hDcPtG and selJ verbatim from OpenParameterStatements (GeometricWeakTies.lean:39-51). Those rows are proved in open_orbit_of_unramified_exponents_alt: hDivG ← bk_law_entries_alt → at_hDivG_main_alt, from published representation-theory inputs plus the BkLaw of the built points (ROWS §5a).
@@ -23,7 +23,7 @@ Archive .scratch/alp/lean/src/ (READ-ONLY; no Lean, no lake). Paths relative to 
 | LinkDIV_at bookkeeping; LinkG_at gain row; Win_at windows | NEW | P4, P7, P8 PASS |
 | OpenParameterStatements rows (DivRows3G ties, …), DefiniteSideCondition/RowsU, FamGLmin fields (slope inequalities, gapped multiplicity, integrality), linkCore, SecondTheoremReduced/Loc, JetMoments, laws_true_fam, LinkS, LinkIRR, SmallLevelRankEq, DesignExists | NEW | none: no finite instance without a D7/TC datum |
 
-## 2. Probes (PROBES.md; exact arithmetic; memcap peaks ≤ 47 MB)
+## 2. Probes (PROBES.md; exact arithmetic; resource wrapper peaks ≤ [measurement omitted])
 - P1–P3: hP's right side is exactly |L_F(1−M,χ^M)|/2^d, the Gan–Hanke–Yu ratio (30/30 cases, 5 fields, M = 3..8). Over Z[ζ12] the class number is one up to rank 3 and R(3) = 1/36 = #Aut(I_2)/#Aut(I_3). IsCMUnram excludes every imaginary quadratic field.
 - P4: in DIV, the minimizer is m = x^{1/2}.
 - P5: the index factors of ClassNumberFormula₂, by brute force.

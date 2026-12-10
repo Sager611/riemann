@@ -1,6 +1,7 @@
 
+from pathlib import Path as _paths_Path
 import json, numpy as np, mpmath as mp
-d=json.load(open('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreHelio/results/dh_zeros.json'))
+d=json.load(open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreHelio/results/dh_zeros.json')))
 off=d['offline']; on=d['online']
 print("DH: TMAX",d['TMAX'],"online",len(on),"offline",len(off), "sample offline:", off[:3])
 # pairing check: functional equation pairs beta+i gamma with 1-beta+i gamma

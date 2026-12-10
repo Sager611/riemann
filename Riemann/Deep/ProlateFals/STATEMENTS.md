@@ -1,6 +1,6 @@
 # STATEMENTS: Connes–Moscovici counting law vs Bhattacharjee (node N13)
 
-Sources (local copies in .scratch/prolatefals/, deleted after the round):
+Sources (local copies in [local file], deleted after the round):
 - **CM21** = arXiv 2112.05500 v1, the only arXiv version (10 Dec 2021), "Prolate spheroidal operator and Zeta"; e-print TeX `Draft2.tex` (1059 lines). "l.N" = line N of that file.
 - **CM22** = PNAS 119(22) e2123174119 (2022), "The UV prolate spectrum matches the zeros of zeta"; JATS/MathML full text from Europe PMC (PMC9295779, fullTextXML). Equation numbers as printed.
 - **B26** = D. Bhattacharjee, Zenodo 24127214 v1.0.0 (11 Nov 2026), "The Negative Prolate Spectrum and the Riemann–Siegel Theta Function"; `paper/main.tex` (443 lines). "b.N" = line N.

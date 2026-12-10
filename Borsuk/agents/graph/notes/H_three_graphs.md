@@ -1,4 +1,4 @@
-# Three explicitly non-topological critical graphs: exact screen (orchestrator review 2026-12-02 0420)
+# Three explicitly non-topological critical graphs: exact screen
 
 Status: certified (exact computations, scripts below; criticality and colourings by SAT with re-checks); the geometric
 lemmas used are proved (Λ, Λ′, Theorem A/A′, Lemma V+, Lemma S, Lemma T: reviewers COMPLETE). Prediction P11 (STATUS) was
@@ -74,5 +74,5 @@ P₁₇, K = 4: z₄ vanishes identically. So even the integral primary obstruct
 
 ## Scripts
 code/iota.py (rank screen ι), code/comatch_screen.py and code/cert_verify.py (Λ′), code/link_screen.py (Λ, Theorem A on
-the whole graph), code/sw_index.py (w^k), code/zigzag.py (zig-zag-free colourings), /tmp/theta_circ.py → circulant ϑ LP
+the whole graph), code/sw_index.py (w^k), code/zigzag.py (zig-zag-free colourings), [local path] → circulant ϑ LP
 (to be copied to code/theta_circ.py), criticality: SAT 6-colourability of H − v and H − e for all v, e (code/crit_check.py).

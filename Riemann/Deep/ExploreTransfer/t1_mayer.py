@@ -1,4 +1,4 @@
-# t1_mayer.py -- explore3, transfer 1 (N12/N13/N7): Mayer's transfer operator for PSL(2,Z)
+# t1_mayer.py -- analysis, transfer 1 (N12/N13/N7): Mayer's transfer operator for PSL(2,Z)
 # L_b f(z) = sum_{m>=1} (z+m)^{-2b} f(1/(z+m)) on holomorphic f on the disc |z-1| < 3/2.
 # Matrix in the basis (z-1)^k, entries via Hurwitz zeta (Mayer's continuation to all b != (1-n)/2):
 #   M[n,k] = (-1)^(n+k) sum_{j=0}^{k} C(k,j) (-1)^j (2b+j)_n / n! * zeta(2b+j+n, 2).

@@ -1,6 +1,7 @@
 # Fan test: build a nearly complete diameter-1 set F (greedy extreme-point completion of a seed inside the candidate
 # pool), then minimise over simplex fans (rotation Q, apex c) the max piece diameter of F.  Seeds: 'ty' = two orthogonal
 # unit triangles (type-3 extreme, rho = 1/3), 'c3' / 'c4' / 'c5' = random admissible contact sets (all on the circumsphere).
+import os as _paths_os
 import numpy as np, sys, json, time
 sys.path.insert(0, 'Borsuk/code')
 from p6_survey import random_config, d2
@@ -26,7 +27,7 @@ for k in range(nadd):
 n = len(F); D = np.empty((n, n), np.float32)
 for i0 in range(0, n, 500): D[i0:i0 + 500] = np.sqrt(np.maximum(d2(F[i0:i0 + 500], F), 0))
 print(json.dumps({'seed': seed_kind, 'rho': round(float(rho), 4), 'n': n, 'diam': round(float(D.max()), 5), 'pairs_ge_0.99': int(sum(int((D[i0:i0 + 500] >= 0.99).sum()) for i0 in range(0, n, 500)) // 2), 'pool_left': len(pool), 'sec': round(time.time() - t0)}), flush=True)
-np.save('Borsuk/.scratch/fanset_%s_%d.npy' % (seed_kind, seed), F)
+np.save((_paths_os.environ.get('RIEMANN_PATH_B74C17F869', 'input-b74c17f869-%s-%d')) % (seed_kind, seed), F)
 def obj(z):
     Q = rot(z[:6]); c = z[6:]; Dir = SIMP @ Q.T; lab = np.argmax((F - c) @ Dir.T, 1); m = 0.0
     for j in range(5):

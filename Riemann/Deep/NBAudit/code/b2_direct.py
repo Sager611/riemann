@@ -3,6 +3,8 @@
 # = sum_n (n+1)(-1)^n m_n zeta(n+2, J)/L^(n+2), m_n = int_0^L f v^n dv exact rationals. All pairs h <= k <= 20 (non-coprime too, so homogeneity
 # is tested) -> d_N^2 for N <= 20 vs the s2-copy certified intervals; plus random coprime pairs up to 640 vs Vasyunin (mpmath) and s1's G_double.
 # usage: uv run --no-project --with mpmath --with numpy python3 b2_direct.py
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, math, time, random
 import mpmath as mp
 import numpy as np
@@ -46,12 +48,12 @@ for i in range(NM):
         L[i][j] = mp.sqrt(s) if i == j else s / L[j][j]
     yi = (bv[i] - mp.fsum(L[i][t] * y[t] for t in range(i))) / L[i][i]; y.append(yi); acc -= yi * yi; d1.append(acc)
 loh = {}
-for line in open('/tmp/nbaudit/loh_V1.txt'):
+for line in open((_paths_os.path.join(_paths_tmp(), 'nbaudit/loh_V1.txt'))):
     N, a, b_, c, d = map(int, line.split())
     if N <= NM: loh[N] = (mp.mpf(a) / b_, mp.mpf(c) / d)
 print('direct-Gram d_N^2 inside certified [lo,hi]:', sum(loh[N][0] <= d1[N - 1] <= loh[N][1] for N in range(1, NM + 1)), 'of', NM,
       '; d_20^2 =', mp.nstr(d1[19], 25), '; d_10^2 =', mp.nstr(d1[9], 25))
-random.seed(5); Gd = np.load('/tmp/nbaudit/G_double.npy'); worst_v = mp.mpf(0); worst_d = 0.0; npair = 0
+random.seed(5); Gd = np.load((_paths_os.path.join(_paths_tmp(), 'nbaudit/G_double.npy'))); worst_v = mp.mpf(0); worst_d = 0.0; npair = 0
 while npair < 24:
     h, k = sorted(random.sample(range(2, 641), 2))
     if math.gcd(h, k) != 1 or h * k > 120000: continue

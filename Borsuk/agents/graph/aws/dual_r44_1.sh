@@ -1,1 +1,0 @@
-cd Borsuk/agents/graph && $PY code/sos_dual.py json:out/r44_16.jsonl:1 4 1e-4 CLARABEL aws/cert/r44_1_dual.npz

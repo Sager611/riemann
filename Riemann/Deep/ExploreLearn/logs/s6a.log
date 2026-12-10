@@ -20,7 +20,7 @@ N=160 Q=64 rep 18: d2=0.071500  t=38s
 N=160 Q=64 rep 19: d2=0.106776  t=40s
 N=160 Q=64: random+rho1 mean 0.090059 sd 0.034200 min 0.050264 max 0.197453; footprint/resident MB (61.78452, 39.48544)
        44.07 real        30.39 user         1.10 sys
-            63832064  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -36,4 +36,4 @@ N=160 Q=64: random+rho1 mean 0.090059 sd 0.034200 min 0.050264 max 0.197453; foo
               114308  involuntary context switches
            468839227  instructions retired
            235793581  cycles elapsed
-            24396280  peak memory footprint
+

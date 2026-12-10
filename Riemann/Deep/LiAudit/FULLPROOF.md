@@ -215,10 +215,10 @@ Coffey is not used in any proof. Checked for contradictions: math-ph/0505052 eq.
 |S₂(n)| = O(n^{1/2+ε}) for the arithmetic part — compatible with Thm 1 (Ω) and Thm 3 (O).
 
 
-## F12. Numerical falsification (all runs under .scratch/memcap.sh 290 MB; peaks in logs)
-- λ_n, n ≤ 10⁵, two independent ways: (i) rerun of LiRate fft_lambda.py (r = 0.999, 2¹⁷ points, 360 bits; peak 97 MB, 32 s;
+## F12. Numerical falsification (all runs under [local file] ; peaks in logs)
+- λ_n, n ≤ 10⁵, two independent ways: (i) rerun of LiRate fft_lambda.py (r = 0.999, 2¹⁷ points, 360 bits; peak [measurement omitted], 32 s;
   logs/fft_r999.log), (ii) new zeros_lambda.py: Odlyzko's first 10⁵ zeros + exact smooth tail ∫_T^∞ g_nA' − g_n(T)S(T) (RH above T), remainder
-  ≤ max|S₁|(4n/T² + 2n²/(3T³)) with Trudgian's |S₁(t)| ≤ 0.059 log t + 2.067 taken at t = 10T (peak 31 MB; logs/zeros_lambda.log). Max |difference| = 4.9·10⁻⁶ (≤ 2% of the remainder bound);
+  ≤ max|S₁|(4n/T² + 2n²/(3T³)) with Trudgian's |S₁(t)| ≤ 0.059 log t + 2.067 taken at t = 10T. Max |difference| = 4.9·10⁻⁶ (≤ 2% of the remainder bound);
   ≤ 3.5·10⁻⁹ for n ≤ 1000. λ_100000 agrees with Johansson. So the data behind every LiRate number is confirmed independently.
 - Lemma A (logs/lemmaA.txt): n(I(n) − t(n)) → 1/12 (n even), −1/6 (n odd); θ_RS(T)/π − (T/2π)log(T/2πe) + 1/8 = 6.6·10⁻⁶, 6.6·10⁻⁹ at
   T = 10³, 10⁶; λ_n^{(0)} − t(n) + 1/4 + 1/(24n) = 3.7·10⁻³, 8.4·10⁻⁵, −1.3·10⁻⁶, 3.8·10⁻⁸ at n = 5, 10, 20, 50.

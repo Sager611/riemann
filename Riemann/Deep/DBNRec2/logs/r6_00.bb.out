@@ -45,6 +45,6 @@ NG 4055 K 3326137074 D 18.129440567309 h1 0.566545 h2 0.070818 h3 0.008852 | U0C
   unresolved x'-xs = 58822504124.636215 ub 0.872168845 qact 0.871689149
 DONE K 3326137074 window 6.0301e+10 | n1 16630685370 s1 469201 s2 189 s3 55 fin 983 unres 376 | maxUB3 0.877686460 maxUBunres 0.875726617 at 58822504124.7297 | maxQact 0.875247076 at x'-xs = 58822504124.7317 | thr 0.871284000 | 127 s
 CERT sup <= 0.875726617
-memcap: peak 39 MB rc=0
-            41123840  maximum resident set size
-             2326864  peak memory footprint
+
+
+

@@ -1,4 +1,4 @@
-# The U-family: a K-adapted normal-space rule for the crux (agent normal4)
+# The U-family: a K-adapted normal-space rule for the crux (agent a research track)
 
 Labels: PROVED, NUMERICAL.
 
@@ -44,7 +44,7 @@ Fat cells are rare in one body: two points y_1 ≠ y_2 cannot both have their wh
 of a crux body and the measure of the rotations each fat cell blocks. Falsification target: a crux set whose fat cells block every
 rotation (adversary: aws/uadv_*).
 
-## U versus CF (open3b's simplex fans) — parked 2026-12-02 12:45 UTC (orchestrator review 1218)
+## U versus CF (open3b's simplex fans) — parked 2026-12-02 12:45 UTC
 CF colours positions: x ↦ argmax_i ⟨x − c, Qv_i⟩ (apex c ∈ ℝ⁴, rotation Q; 10 parameters) and asks for a uniform diameter margin
 (every class of X has diameter ≤ 0.95). U colours normal cones: y ↦ some k with N(y) (for finite X: hull of ŷ and the partner
 directions) inside U_k(Q) = {u : d(u, QT_k) < d(−u, QT_k)} (no apex; 6 parameters) and is margin-free: it only excludes monochromatic
@@ -54,6 +54,6 @@ does not place each normal cone in one antipodal-free U_k (a cell meeting all fi
 position). Shared ingredient: a rotated regular simplex; for circumsphere points and apex 0 both look at the cell of ŷ.
 Correction (SINGULAR.md Theorem NM, 13:45 UTC): margin-freeness is not the obstacle — a proof that EVERY crux body has a fitting
 rotation settles the row (uniformity follows by compactness); what U lacks is such a per-body proof, and its finite-set successes
-transfer to bodies only with a normal margin (SINGULAR.md NFR). U stays parked per the orchestrator (overlap with CF); reopen trigger:
+transfer to bodies only with a normal margin (SINGULAR.md NFR). U stays parked per the review (overlap with CF); reopen trigger:
 a per-body existence argument uniform over all bodies (e.g. fatness packing + bad-rotation measure < 1 for every body). Last U evidence: the spherical
-fat-cell adversary (uadv.py, 6 AWS chains, 1,000 rotations each) STALLED with 87–96 % of rotations still good.
+fat-cell adversary (uadv.py, 6 remote chains, 1,000 rotations each) STALLED with 87–96 % of rotations still good.

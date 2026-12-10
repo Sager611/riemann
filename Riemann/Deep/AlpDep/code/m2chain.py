@@ -1,5 +1,6 @@
+from pathlib import Path as _paths_Path
 import re, collections
-L = open('/Users/adriansager/playground/riemann/Riemann/Deep/AlpDep/logs/rg_closure.log').read().split('\n')
+L = open((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/AlpDep/logs/rg_closure.log')).read().split('\n')
 i = L.index('USERS') if 'USERS' in L else None
 par = {}
 lev = {}

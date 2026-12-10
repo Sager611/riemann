@@ -1,4 +1,4 @@
-# t1_verify.py (explore21): independent checks of the D = -15 Epstein zeros found by t1_lattice.py (python-flint):
+# t1_verify.py (analysis): independent checks of the D = -15 Epstein zeros found by t1_lattice.py (python-flint):
 # (1) coefficient identity r_Q(n) = (1*chi_-15)(n) -/+ (chi_-3*chi_5)(n) for n <= 3000 (Q2 = 2x^2+xy+2y^2: minus; Q1 = x^2+xy+4y^2: plus);
 # (2) the zeros re-checked with mpmath (its own zeta and Dirichlet L) at 30 digits; (3) the sigma > 1 zero of Z_Q1 by the
 #     absolutely convergent Euler-product ratio R = L(chi_-3)L(chi_5)/(zeta L(chi_-15)) = -1 (primes < 2e6).

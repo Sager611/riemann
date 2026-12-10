@@ -2,7 +2,7 @@ RESULT: Momose Type 2 isogeny primes are bounded without GRH over every number f
 
 # SerreNumK follow-up: Lemma 2 for every number field; Larson–Vaintrob without GRH (node N11)
 
-Agent serrenumk, 20 Nov 2026, 00:18–00:32 UTC (one process at a time, ≤ 35 MB). Full proofs: `DERIVATION2.md`.
+Agent serrenumk, 20 Nov 2026, 00:18–00:32 UTC (one process at a time, ≤ [measurement omitted]). Full proofs: `DERIVATION2.md`.
 
 ## Claim
 Write y = log p, M = Galois closure of k, n_M = [M:ℚ], Δ_M = |disc M|.
@@ -76,7 +76,7 @@ column is floating point and only a comparison, see Method.
 ```
 cd Riemann/Deep/SerreNumK && uv run --no-project --with python-flint python3 cert2.py > logs/cert2_output.txt
 ```
-- Ends with `ALL CERTIFIED (7.1 s)`, one core, max RSS 35 MB (logs/cert2_time.txt).
+- Ends with `ALL CERTIFIED (7.1 s)`, one core, max RSS  (logs/cert2_time.txt).
 - Per field it runs a chain from y = 100 to Y₀ = max(3000n_M, ⌈2 log Δ_M + n_M log 4⌉ + 1): width ¼ below 2000,
   width 4 above.
   - Each interval [y_a, y_b] checks log q_i + log 4 < y_a, with R_F and R₂ taken at y_b.
@@ -100,7 +100,7 @@ cd Riemann/Deep/SerreNumK && uv run --no-project --with python-flint python3 cer
   Δ_M = −493114979, with Δ_k = −108 and −2891.
 
 ## Review
-One `reviewer` subagent saw S1–S5 pasted with exact statements (logs/review2.txt). Lemma 2(k), Lemma 2′, Theorem 3,
+One `reviewer` review saw S1–S5 pasted with exact statements (logs/review2.txt). Lemma 2(k), Lemma 2′, Theorem 3,
 Corollary 4 and the Allen–Genao consequence are all CORRECT. Overall: ROUTINE relative to the inputs ("a valid
 elementary two-prime argument followed by direct classification consequences").
 
@@ -119,7 +119,7 @@ Searched 2026-11-20 (logs/novelty2_*.txt).
 - **Assessment.** The finiteness of IsogPrimeDeg(k) without GRH, for every k without an imaginary quadratic HCF, was
   stated only under GRH by LV and by BD (2025). Here it is unconditional, with explicit bounds. The proof is a routine
   combination of chebexp with BD's unconditional Condition CC. The two-prime and cube-root step is the only new
-  ingredient. Candidate for COROLLARIES (the orchestrator decides).
+  ingredient. Candidate for COROLLARIES (the review decides).
 
 ## Caveat
 - **Inputs.**
@@ -136,7 +136,7 @@ Searched 2026-11-20 (logs/novelty2_*.txt).
   [Gen24, Thm 2], not checked.
 - **Allen–Genao.** Corollary 5 bounds p by S_F ∪ {p : log p < y*(F)}, which is larger than the GRH statement's S_F.
   The exclusion of LV case (1) uses LV's full conclusion (a CM curve over F with CM field inside F), not merely "F contains
-  a CM field". (Repair after the orchestrator's reviewer, 20 Nov.)
+  a CM field". (Repair after the review's reviewer, 20 Nov.)
 - **S_K.** Corollary 4 keeps LV's finite set S_K. Its explicit size is GRH-conditional in LV (Thm 'effectivethm'),
   unconditional per their Remark 'besteff'. Theorem 3 does not need it.
 

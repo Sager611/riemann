@@ -11,9 +11,9 @@ check Im I(1,0) = -(1/2)[|L|^2]: -0.022419 vs -0.022465
 j=0: int|g^(j)|^2 = 888.1183 (Im 0.e-38) | / (2cT L^{2j+1}/(2j+1)) = 1.09105 | / recipe = 0.976599 | ratio G_j/(G_0 L^{2j}) = 1.00000 vs 1/(2j+1) = 1.00000
 j=1: int|g^(j)|^2 = 9664.1869 (Im -1.0 e-36) | / (2cT L^{2j+1}/(2j+1)) = 1.26878 | / recipe = 0.991262 | ratio G_j/(G_0 L^{2j}) = 0.38763 vs 1/(2j+1) = 0.33333
 j=2: int|g^(j)|^2 = 202503.4585 (Im -6.6 e-35) | / (2cT L^{2j+1}/(2j+1)) = 1.57843 | / recipe = 0.995694 | ratio G_j/(G_0 L^{2j}) = 0.28934 vs 1/(2j+1) = 0.20000
-memcap: peak 78 MB rc=0
+
        35.92 real        19.59 user        14.55 sys
-            85901312  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -29,4 +29,4 @@ memcap: peak 78 MB rc=0
                70901  involuntary context switches
             76423874  instructions retired
             70691603  cycles elapsed
-             2244944  peak memory footprint
+

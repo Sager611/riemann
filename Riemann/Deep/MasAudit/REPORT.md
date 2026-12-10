@@ -2,7 +2,7 @@ GAP — the decisive step, identifying the trace of the strip-restricted global 
 
 # REPORT — masaudit: first audit of A. M. Masullo, *The Music of the Primes* (940 pp., 20 Nov 2026), claimed proof of GRH for Hecke L-functions of every number field
 
-Inputs: `.scratch/masullo/music.pdf` (sha256 e039d3f6cf0a4b14…, 940 pp., pdfTeX, created 20 Nov 2026 18:13 UTC), `music.txt` (pdftotext). Every formula-level point below was read on the rendered PDF page (pp. 440, 514, 519–520, 522; others via text with page/line). Time used: 19:19–20:30 UTC.
+Inputs: `[local file]` (sha256 e039d3f6cf0a4b14…, 940 pp., pdfTeX, created 20 Nov 2026 18:13 UTC), `music.txt` (pdftotext). Every formula-level point below was read on the rendered PDF page (pp. 440, 514, 519–520, 522; others via text with page/line). Time used: 19:19–20:30 UTC.
 
 ## Short answer
 1. The manuscript does not contain a proof of GRH. Its main theorem (Thm 12.5.1.1, p. 519) is Weil's explicit formula with the zero sum restricted to a strip |Re ρ − ½| < α; for α > ½ it is exactly Weil's formula in Connes' form (constants verified numerically, P1–P5), for small α it is GRH. All of the content sits in one step — equating the diagonal mass of the geometric kernel with the sum of its orbital pieces and identifying the remnant with Connes' S-local formula — and that step is an empty section (§12.3) plus one line on p. 520.
@@ -55,5 +55,5 @@ Two independent `reviewer` rounds (statements and arguments pasted inline). Roun
 ## Files
 - `Riemann/Deep/MasAudit/REPORT.md` (this), `OUTLINE.md` (claims, skeleton, unfinished list), `CRUX.md` (≤ 1.5 pp.), `PROBES.md` (P1–P15)
 - `code/p1_explicit.py` (P1–P5, P13), `code/p2_mult.py` (P6–P10), `code/p6b_a4.py`, `code/p6c_certify.py` (P6, P12), `code/p11_approx.py` (P11)
-- `logs/p1_explicit.log`, `logs/p2_mult.log`, `logs/p6b_a4.log`, `logs/p6c_certify.log`, `logs/p11_approx.log`, `logs/unfinished.log`; memcap peaks ≤ 27 MB (one run killed at its 600 s limit, rerun to height 1000)
+- `logs/p1_explicit.log`, `logs/p2_mult.log`, `logs/p6b_a4.log`, `logs/p6c_certify.log`, `logs/p11_approx.log`, `logs/unfinished.log`; resource wrapper peaks ≤ [measurement omitted] (one run killed at its 600 s limit, rerun to height 1000)
 

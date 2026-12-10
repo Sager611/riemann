@@ -2,6 +2,8 @@
 # I_N = Q_N(c), c_k = -mu(k)(1 - log k/log N); compare with a2's certified bcf_lo/bcf_hi (N <= 640, verbatim s2 copy) and the window means of
 # log^2 N * I_N - C log N quoted by NBRate/COROLLARIES (3.5480 [200,400], 3.5496 [400,800], 3.5478 [800,1280]).
 # usage: uv run --no-project --with numpy python3 b4_ramp.py 1280
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, math, time, resource
 import numpy as np
 from math import gcd
@@ -32,7 +34,7 @@ for N in range(2, NM + 1):
     c = -mu[1:N + 1] * (1 - np.log(ks[:N]) / math.log(N))
     I[N] = 1 - 2 * b[:N] @ c + c @ (G[:N, :N] @ c)
 print(f'[{time.time()-t0:.1f}s] ramp done; maxrss MB {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20:.0f}', flush=True)
-z = np.load('/tmp/nbaudit/rig_V1.npz'); lo, hi = z['bcf_lo'], z['bcf_hi']; n0 = min(640, NM)
+z = np.load((_paths_os.path.join(_paths_tmp(), 'nbaudit/rig_V1.npz'))); lo, hi = z['bcf_lo'], z['bcf_hi']; n0 = min(640, NM)
 ins = sum(1 for N in range(2, n0 + 1) if lo[N] - 1e-13 <= I[N] <= hi[N] + 1e-13)
 print(f'double ramp within 1e-13 of the certified a2 ramp bounds for {ins} of {n0 - 1} N <= {n0}; max |double - certified mid| = {max(abs(I[N] - (lo[N] + hi[N]) / 2) for N in range(2, n0 + 1)):.2e}')
 F = np.array([math.log(N) ** 2 * I[N] - C * math.log(N) if N >= 2 else np.nan for N in range(NM + 1)])

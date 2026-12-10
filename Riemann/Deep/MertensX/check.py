@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Checks behind the NO RECORD verdict of Riemann/Deep/MertensX/REPORT.md (mertensx, 2026-11-05).
 
-Rerun (about 2 minutes plus a 91 MB download; single core, < 400 MB RAM):
-  OMP_NUM_THREADS=1 uv run --no-project --with python-flint==0.9.0 --with numpy \
+Rerun (about 2 minutes plus a  download; single core, < [measurement omitted] RAM):
+   uv run --no-project --with python-flint==0.9.0 --with numpy \
       python3 Riemann/Deep/MertensX/check.py [datadir]
-datadir defaults to .scratch/mertensx/data (delete it afterwards).
+datadir defaults to [local file] (delete it afterwards).
 
 1. N(74000) = 98625 (Arb), so h_StR of Kim-Nguyen sums the first 98,625 zeros.
 2. Spot check of the Kim-Nguyen zero data (Zenodo 10775723) against Arb at 40 indices:
@@ -15,13 +15,14 @@ datadir defaults to .scratch/mertensx/data (delete it afterwards).
    output (140-119.OUT) and Bi-Hou's sub-record list; h_StR at the point and after local
    maximisation in y (float64 phases from exact integer reduction mod 2 pi).
 """
+import os as _paths_os
 import sys, os, time, csv, math, urllib.request
 from decimal import Decimal, getcontext, ROUND_FLOOR
 import numpy as np
 from flint import arb, acb, acb_series, ctx
 
 t0 = time.time()
-D = sys.argv[1] if len(sys.argv) > 1 else '.scratch/mertensx/data'
+D = sys.argv[1] if len(sys.argv) > 1 else (_paths_os.environ.get('RIEMANN_PATH_A83C8A215C', 'input-a83c8a215c'))
 KN = 'https://zenodo.org/api/records/10775723/files/%s/content'
 BH = 'https://raw.githubusercontent.com/bzyzz/mertens_bound/HEAD/search/results/subrecord_peaks_summary.csv'
 SRC = {'zeroes.txt': KN % 'zeroes.txt', 'alpha.txt': KN % 'alpha.txt', 'beta.txt': KN % 'beta.txt',

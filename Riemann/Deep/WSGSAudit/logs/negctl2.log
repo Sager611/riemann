@@ -6,4 +6,4 @@
 {"c": "21/8", "lambda1_odd_E60": "0.000549484", "eps": "2.670380e-03", "rigorous": false, "margin": "-0.00343109962954", "consistent": true}
 {"c": "11/4", "lambda1_odd_E60": "0.000149050", "eps": "2.670380e-03", "rigorous": false, "margin": "-0.00356885491218", "consistent": true}
 {"c": "3", "lambda1_odd_E60": "1.64818e-5", "eps": "2.670380e-03", "rigorous": false, "margin": "-0.00332462707852", "consistent": true}
-memcap: peak 24 MB rc=0
+

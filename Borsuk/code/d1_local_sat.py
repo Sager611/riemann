@@ -4,15 +4,18 @@ for the open 'hard' thresholds of d1v2 (tabu failed).  SAT => no subset of the o
 (its diameter graph is an induced subgraph).  Thresholds with s < 2 r^2 are skipped (Kupavskii, arXiv:1306.3910 Thm 2: subsets of
 a 3-sphere of radius > 1/sqrt 2 times the diameter have 4-colourable diameter graphs).  Symmetry breaking: a greedy clique gets
 colours 0, 1, ...  Usage: d1_local_sat.py WORKER NWORKERS TL"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import sys, json, time, os, subprocess, tempfile
 import numpy as np
 sys.path.insert(0, 'Borsuk/code')
 import d1, d1v2
 W, NW, TL = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
-OUT = 'Borsuk/.scratch/d1_local_sat.jsonl'
-res = [json.loads(l) for l in open('Borsuk/.scratch/d1v2_results.jsonl')]
+OUT = (_paths_os.environ.get('RIEMANN_PATH_9F198AEBC7', 'input-9f198aebc7.jsonl'))
+res = [json.loads(l) for l in open((_paths_os.environ.get('RIEMANN_PATH_B73F000358', 'input-b73f000358.jsonl')))]
 done = set()
-for fn in ('Borsuk/.scratch/d10_cegar.out', 'Borsuk/.scratch/d1_one.jsonl', OUT):
+for fn in ((_paths_os.environ.get('RIEMANN_PATH_A4DF059A85', 'input-a4df059a85.out')), (_paths_os.environ.get('RIEMANN_PATH_B5FBACD65F', 'input-b5fbacd65f.jsonl')), OUT):
     if not os.path.exists(fn): continue
     for line in open(fn):
         try: r = json.loads(line)
@@ -34,7 +37,7 @@ def greedy_clique(m, U, V):
     return best[:5]
 def sat5(m, U, V, tl, keep=None):
     k = 5; cl = greedy_clique(m, U, V)
-    fd, fn = tempfile.mkstemp(suffix='.cnf', dir='/tmp'); os.close(fd)
+    fd, fn = tempfile.mkstemp(suffix='.cnf', dir=(_paths_tmp())); os.close(fd)
     with open(fn, 'w') as f:
         f.write('p cnf %d %d\n' % (k * m, m + k * len(U) + len(cl)))
         base = (k * np.arange(m))[:, None] + np.arange(1, k + 1)[None, :]
@@ -46,7 +49,7 @@ def sat5(m, U, V, tl, keep=None):
                 np.savetxt(f, np.c_[-(k * u + c + 1), -(k * v + c + 1), np.zeros(len(u), np.int64)], fmt='%d')
         for i, v in enumerate(cl): f.write('%d 0\n' % (k * v + i + 1))
     try:
-        p = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True, timeout=tl); rc = p.returncode
+        p = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True, text=True, timeout=tl); rc = p.returncode
     except subprocess.TimeoutExpired:
         rc = -1
     st = {10: 'SAT', 20: 'UNSAT', -1: 'TIME'}.get(rc, 'ERR%d' % rc)
@@ -81,7 +84,7 @@ for name, key, sv in mine:
     if not alive[root0] or m == 0:
         rec = {'set': name, 's': round(sv, 6), 'L': m0, 'alive': m, 'result': 'SAT', 'why': 'pruned', 'ratio': round(sv / (2 * r2), 6), 'sec': round(time.time() - t0, 1)}
         open(OUT, 'a').write(json.dumps(rec) + '\n'); print(json.dumps(rec), flush=True); continue
-    st, cl = sat5(m, U, V, min(TL, 60), keep='Borsuk/.scratch/d1_unsat_%s_%d.cnf' % (name.replace(':', '_'), int(sv * 1000)))
+    st, cl = sat5(m, U, V, min(TL, 60), keep=(_paths_os.environ.get('RIEMANN_PATH_88DFBB1F80', 'input-88dfbb1f80-%s-%d')) % (name.replace(':', '_'), int(sv * 1000)))
     extra = {}
     if st == 'TIME':   # lens split: a 6-critical compatible S ∋ x0 contains a neighbour y of x0 and lies in the lens of x0, y
         r0 = int(loc[root0]); nbs = sorted(set(V[U == r0].tolist()) | set(U[V == r0].tolist())); Bl = BAD[np.ix_(idx, idx)]

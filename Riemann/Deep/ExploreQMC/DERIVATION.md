@@ -1,4 +1,4 @@
-# explore30 — derivation: Weil's zero sum as a quadrature with nodes at the zero ordinates (node N1)
+# analysis — derivation: Weil's zero sum as a quadrature with nodes at the zero ordinates (node N1)
 
 ## 1. Setting
 f ∈ C_c^∞(−a, a) (log scale; window c = e^{2a}), F(z) = ∫ f(x) e^{izx} dx, f^*(x) = conj f(−x), g = f * f^*:
@@ -58,12 +58,12 @@ D·2π‖f‖²). Then W(f) = Σ_block 2K + Σ_out |F|² < 0. Geometry: gap g = 
 ## 8. Consequences
 (a) For a ≥ a_1 no proof of W ≥ 0 on [−a, a] can use only (i)–(vii): window certificates beyond a_1 must use the prime side
     (Euler product). a_1(3·10¹²) ≤ 1.7; a_1(T) ≤ 1.925 for every T, relative to the constants in (iii), (iv).
-(b) Conversely the certified window c = 47 (Chekmachev; re-certified by explore28) excludes such blocks at every height:
+(b) Conversely the certified window c = 47 (Chekmachev; re-certified by analysis) excludes such blocks at every height:
     information about high zeros not implied by (i)–(vii). The excluded blocks are exotic (hundreds of consecutive off-line
     zeros in a fixed phase pattern), so this is not RH progress.
 (c) Isolated off-line pairs are invisible to localized f: a count-preserving merged pair at height 15000 lowers W only from
     1.071 to 0.898; DH's nine real pairs (δ up to 0.37) keep min W/(2π‖f‖²) ≥ +0.26 for a ≤ 2.303. They are seen only by the
-    low-frequency near-null modes (explore19: reach m* ≈ 4.4πc; DH fails at c ≈ 30.7).
+    low-frequency near-null modes (analysis: reach m* ≈ 4.4πc; DH fails at c ≈ 30.7).
 (d) Dependence on the constants: asymptotically this adversary needs leading coefficients ≥ g/(4π) ≈ 0.089 (count) and
     ≥ gP/(16π) ≈ 0.037 (S_1) at a = 1.925; better future bounds would remove it only for large T. At T = 3·10¹² the constant
     terms dominate.
@@ -72,7 +72,7 @@ D·2π‖f‖²). Then W(f) = Σ_block 2K + Σ_out |F|² < 0. Geometry: gap g = 
 d_N² = 1 − bᵀG⁻¹b is the squared worst-case error of the optimal rule with nodes 1/k for the functional ⟨·, χ⟩ in the RKHS of
 Vasyunin's kernel, i.e. the posterior variance Var(W(1) | ∫ρ_{1/k} dW, k ≤ N) of Brownian motion; the "target measure" is the
 Möbius measure on the nodes themselves (χ = −Σμ(k)ρ_{1/k} formally), so smoothness, fill-distance and weight-positivity theorems
-do not apply (signed Möbius weights; explore22's c₁ ≥ 0 floor 0.2598), fooling functions are Burnol's orthogonal vectors
+do not apply (signed Möbius weights; analysis's c₁ ≥ 0 floor 0.2598), fooling functions are Burnol's orthogonal vectors
 (lower bound C/log N, range-limited, so node selection cannot beat it), and the prediction-theory form is Balazard–Saias–Yor.
-Every finite-N statement is DH-blind (explore13: DH's floor appears near N ≈ 10³³⁴). nb2nd's κ̄ is a nonlinear inverse-Gram
+Every finite-N statement is DH-blind (analysis: DH's floor appears near N ≈ 10³³⁴). nb2nd's κ̄ is a nonlinear inverse-Gram
 functional with no quadrature handle.

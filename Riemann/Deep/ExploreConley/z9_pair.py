@@ -1,9 +1,10 @@
-# z9_pair.py — explore66: exact collision time (Taylor-coefficient heat flow, 40 digits) for a pair given by indices in zeros_1_20000.npy,
+# z9_pair.py — analysis: exact collision time (Taylor-coefficient heat flow, 40 digits) for a pair given by indices in zeros_1_20000.npy,
 # to check the frozen-model P5 exit time of z8_scale.py at a second Lehmer pair.  usage: z9_pair.py k   (pair = zeros k, k+1; 1-based)
+from pathlib import Path as _paths_Path
 import mpmath as mp, numpy as np, sys, time
 mp.mp.dps = 40
 T0 = time.time()
-LOG = '/Users/adriansager/playground/riemann/Riemann/Deep/ExploreConley/logs/'
+LOG = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreConley/logs/')
 k = int(sys.argv[1]); g = np.load(LOG + 'zeros_1_20000.npy')
 g1 = mp.findroot(lambda t: mp.siegelz(t), mp.mpf(g[k-1])); g2 = mp.findroot(lambda t: mp.siegelz(t), mp.mpf(g[k]))
 c = g1 + g2

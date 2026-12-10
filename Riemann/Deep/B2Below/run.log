@@ -24,27 +24,27 @@ gate12 min 1.243e-02 at stage 0 r=0.77725
 gate13 min 1.667e-01 at stage 0 r=0.77725
 gate14 min 1.250e-02 at stage 0 r=0.77750
         0.61 real         0.19 user         0.01 sys
-            16777216  maximum resident set size
-             8438144  peak memory footprint
-memcap: peak 0 MB rc=0
+
+
+
 === system.py (18:04:07 UTC)
 B2 = 0.87338196661320751993  delta2 = 0.426082356885649  R2 = 0.626569281703164  b2 = 0.0999562982254378
 native Rd(d2,1/2) = 0.6265692817031636
 improved line value at contact = 0.6262976996447319 crossing 0.7524124099709955 dR -0.00027158205843169636
 curve solver check: 0.626297699644732 0.7524124099709955
         0.92 real         0.30 user         0.13 sys
-            40665088  maximum resident set size
-            20398608  peak memory footprint
-memcap: peak 0 MB rc=0
+
+
+
 === infimum.py (18:04:21 UTC)
 native (PR103 system)              B*=0.873381967151  b=0.099862 h=0.809639  contact delta=0.42619 x=0.5000
 PR137 line, PR137 window           B*=0.873346679074  b=0.110219 h=0.815029  contact delta=0.42586 x=0.5000
 PR137 line, window = all DOM       B*=0.873346679074  b=0.110219 h=0.815029  contact delta=0.42586 x=0.5000
 PR137 point: b(h=0.81447)=0.1091016  B*(b)=0.873346768231 (theta=0.8733468)
         3.52 real         1.18 user         0.14 sys
-            79724544  maximum resident set size
-            21594640  peak memory footprint
-memcap: peak 0 MB rc=0
+
+
+
 === chain_limit.py (18:04:36 UTC)
 PR137 exact params (float)             z(.7335)=0.0030764 z(.74)=0.0021151 z(.7524)=0.0008617 z(.7528)=0.0008321 z(.76)=0.0003973  leftmost=0.7325 k_end=0.3601 gates {'S<137/1000': 0.0, 'S/H<0.14': 0.00296}
 STEP 1/40000                           z(.7335)=0.0030353 z(.74)=0.0020783 z(.7524)=0.0008350 z(.7528)=0.0008058 z(.76)=0.0003780  leftmost=0.7327 k_end=0.3601 gates {'S<137/1000': 0.00021, 'S/H<0.14': 0.00321}
@@ -55,9 +55,9 @@ pads 0 but gate1 3e-5, STEP 1/400000   z(.7335)=0.0031063 z(.74)=0.0021394 z(.75
 one big step (STEP=0.0775, pads 0)     z(.7335)=0.0000284 z(.74)=0.0000242 z(.7524)=0.0000162 z(.7528)=0.0000159 z(.76)=0.0000113  leftmost=0.7000 k_end=0.4992 gates {'S<137/1000': -0.01305, 'S/H<0.14': -0.02666}
 STEP 1/1000, pads 0                    z(.7335)=0.0030342 z(.74)=0.0020833 z(.7524)=0.0008436 z(.7528)=0.0008145 z(.76)=0.0003861  leftmost=0.7325 k_end=0.3625 gates {'S<137/1000': 5e-05, 'S/H<0.14': 0.00286}
         1.63 real         0.41 user         0.05 sys
-            24068096  maximum resident set size
-            15745432  peak memory footprint
-memcap: peak 0 MB rc=0
+
+
+
 === ceiling.py (18:04:52 UTC)
 PR137 chain curve (pads as PR137)        PR137 window  B*=0.8733466253  b=0.11087 h=0.81536 contact (0.4255, 0.500)  G(0.7524)=0.0008617  curve left end 0.7335
 PR137 chain curve (pads as PR137)        window = all  B*=0.8733466253  b=0.11087 h=0.81536 contact (0.4255, 0.500)  G(0.7524)=0.0008617  curve left end 0.7335
@@ -67,9 +67,9 @@ continuum, zero pads, TOP=7/9            PR137 window  B*=0.8733459789  b=0.1109
 continuum, zero pads, TOP=7/9            window = all  B*=0.8733458617  b=0.11099 h=0.81542 contact (0.4257, 0.500)  G(0.7524)=0.0008795  curve left end 0.7328
 PR137 line (reference)                   B*=0.8733466805  b=0.11039 h=0.81511
        75.69 real        29.13 user         0.88 sys
-            63520768  maximum resident set size
-            23577104  peak memory footprint
-memcap: peak 50 MB rc=0
+
+
+
 === levers.py (18:06:13 UTC)
 PR137 theta            B=0.8733468000  B_2-B (=lambda) = 3.5167e-05  sigma_eq = 3.258884e-04  (BeyondB2: 0.873 needs sigma 0.003518, lambda 0.000382)
 PR137 line infimum     B=0.8733466805  B_2-B (=lambda) = 3.5286e-05  sigma_eq = 3.269951e-04  (BeyondB2: 0.873 needs sigma 0.003518, lambda 0.000382)
@@ -81,9 +81,9 @@ mu=5   B*=0.8733070 b=0.0951 contact (0.3814,0.500) min other entry 2.50e-04 (1/
 mu=10  B*=0.8733534 b=0.0811 contact (0.4122,0.500) min other entry 3.62e-04 (1/250-E)
 mu=12  B*=0.8733819 b=0.0754 contact (0.4260,0.500) min other entry 4.23e-04 (1/250-E)
        99.27 real        33.30 user         1.06 sys
-            56754176  maximum resident set size
-            19972600  peak memory footprint
-memcap: peak 50 MB rc=0
+
+
+
 === perturb.py (18:07:54 UTC)
 ceiling: continuum, zero pads              G(0.7524)=0.0008794  B*=0.8733458652  (b=0.11099, contact 0.4257)
 gate-1 margin 3e-5 kept                    G(0.7524)=0.0008766  B*=0.8733459858  (b=0.11097, contact 0.4257)
@@ -94,23 +94,23 @@ TOP 0.7750 (later start)                   G(0.7524)=0.0008711  B*=0.8733462229 
 [lemma] F0 constant 5/6 -> 5/6+0.001       G(0.7524)=0.0009767  B*=0.8733416818  (b=0.11166, contact 0.4257)
 [lemma] F0 constant 5/4 -> 5/4-0.001       G(0.7524)=0.0009533  B*=0.8733426899  (b=0.11149, contact 0.4257)
       128.60 real        47.53 user         1.39 sys
-            64208896  maximum resident set size
-            19743224  peak memory footprint
-memcap: peak 51 MB rc=0
+
+
+
 === ode.py (18:10:04 UTC)
 z(0.7524) = 0.0008796015  z(0.7335) = 0.0031124987
 ODE continuum contact: B* = 0.8733458561067  b = 0.11079928  delta = 0.42582999  crossing = 0.75232203  count = 0.6265272858
 PR143 exact root  = 0.8733458561067185768012 ; difference ODE - root = 1.110e-16
         5.80 real         2.34 user         0.20 sys
-            54296576  maximum resident set size
-            20431376  peak memory footprint
-memcap: peak 0 MB rc=0
+
+
+
 === check_identity.py (18:10:20 UTC)
 max rel err of both identities: 1.4793738635535037e-15  w(7/9)= 0.24305555555555558 0.24305555555555555
         0.21 real         0.03 user         0.01 sys
-            15859712  maximum resident set size
-             7455104  peak memory footprint
-memcap: peak 0 MB rc=0
+
+
+
 === poly143.py (18:10:39 UTC)
 ODE residual of closed form: 0  z(7/9) = 0
 balance: delta = 5*(3*c - 2)/(6*(2*c - 2*zc - 1))   (= thr(c, z) = (5c/4-5/6)/(c-1/2-z))
@@ -122,9 +122,9 @@ eliminated polynomial in theta: -48600000*(15*t - 13)*(487371101862528*t**9 - 41
 ratio to PR143 polynomial: 729000000*t - 631800000
 root: 0.8733458561067185543791425  c* = 0.752322053813543  delta* = 0.425830047444893
        12.21 real         3.50 user         0.32 sys
-            66437120  maximum resident set size
-            20595216  peak memory footprint
-memcap: peak 0 MB rc=0
+
+
+
 === theta_inf.py (18:10:55 UTC)
 theta_inf = 0.873345856106718576801184796065
 B_2 - theta_inf (lambda_eq) = 3.61105064889e-5
@@ -132,9 +132,9 @@ sigma_eq = 0.000334629740146
 contact width w* = 0.752322053813543  delta* = 0.425830047444893  count 5/9+delta/6 = 0.626527230129704
 theta check (14+25d)/(18+24d) = 0.873345856106718576801184796065
         0.52 real         0.16 user         0.07 sys
-            42008576  maximum resident set size
-            21742072  peak memory footprint
-memcap: peak 0 MB rc=0
+
+
+
 === obstruction.py (18:11:09 UTC)
 PASS S1 b-coefficient of g vanishes at x=1/2, R=5/9+delta/6
 PASS S2 dg/dell = -3/4 - delta there (so dg/dtheta = 3 + 4 delta)
@@ -163,6 +163,6 @@ PASS I4 stage endpoints r >= (47/50)(363/500) > 2/3: inside the comparison domai
 PASS I5 T(rho, z_inf) >= 0 on (2/3, 7/9] <=> 9rho/7 >= 3(3rho-2) <=> rho <= 7/9 (so z_inf >= 0 = start gain)  [algebra: (7-9r)/6 - z_inf = w - 35(3r-2)/48 >= 0]
 ALL PASS 23 / 23
         5.50 real         1.53 user         0.25 sys
-            62963712  maximum resident set size
-            20201976  peak memory footprint
-memcap: peak 0 MB rc=0
+
+
+

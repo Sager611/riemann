@@ -78,7 +78,7 @@ d* = 2.4530e-12, T(x) = Σ_{j=0}^{J} c_j g_{s_j}(x):
 - K := ⌊−log_2 E*⌋ − 1, asserted 2^{−K−1} > E*. Slot form: p_j^{a_j+1} > 1/E* for every j ≤ m.
 
 
-## Review (reviewer subagent, 12 Nov, verdict-only on Steps Prop 2, Lemma 3, threshold, majorant; text inline)
+## Review
 No ERROR found. Points raised and answers:
 - Prop 2 needs T > 1 (k ≥ 2): n > 5040 ≥ N_4 ⇒ k ≥ 4, T ≥ ϑ(7) > 1. ✓
 - Lemma 3's c-condition was verified only for x > e^100: we use it only for x ≥ e^{108.57} (cert.py checks (T+U)log(T+U) < xL/0.998 at e^{108.57}; ratio 1 + 2.5e-12, decreasing in x). ✓

@@ -11,10 +11,10 @@ For a common-label pair, only a negative raw dot is squared against \(t^2\|r\|^2
 **Replay (repo root).** SHA-256 of `strong.json`: `54600326f0dc7f407b746a0edb2a694c9db2473e02d8b48dfaf9f2c5b425498e`.
 
 ```sh
-export UV_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 MallocLargeCache=0
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export  PYTHONDONTWRITEBYTECODE=1
+export
 p=Borsuk/agents/n7ineq
-bash .scratch/memcap.sh 290 15 uv run --no-project --python 3.11 --with numpy python -O "$p/verify_strong.py" "$p/strong.json"
+python 3.11 --with numpy python -O "$p/verify_strong.py" "$p/strong.json"
 ```
 
 Expected: `238 caps; all pairs + 451 cuts at c=692799/1000000`. Replacing the JSON argument by the original `n7M/joint_free_skeleton_orbit.json` rejects at the exact fold `3,5,81,57`. The original `--skeleton --orbit` checker separately accepts the new JSON at \(c\). One free warm start (`fit_strong.py`, 100 L-BFGS-B iterations); no optimizer trust or further search. Full (M), the row-3 cap and SNAP⁺ stay open; no compact-transfer or Lean claim.

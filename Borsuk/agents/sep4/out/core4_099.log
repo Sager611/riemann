@@ -80,4 +80,4 @@
 {"name": "ub_exact/hybrid_rest/hbg_sc367_3", "n": 176, "T": 0.99, "core": 117, "core_lists": [0, 0, 0, 29, 61, 27], "core_deg_min": 3, "core_deg_max": 29, "comps": 1, "bipartite": false}
 {"name": "ub_exact/hybrid_rest/hbg_sc367_4", "n": 163, "T": 0.99, "core": 121, "core_lists": [0, 0, 0, 39, 62, 20], "core_deg_min": 3, "core_deg_max": 22, "comps": 1, "bipartite": false}
 {"name": "ub_exact/hybrid_rest/hbg_sc367_5", "n": 166, "T": 0.99, "core": 106, "core_lists": [0, 0, 0, 36, 51, 19], "core_deg_min": 3, "core_deg_max": 38, "comps": 1, "bipartite": false}
-memcap: peak 50 MB, rc 0, 4 s
+

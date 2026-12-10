@@ -2,9 +2,10 @@
 # archimedean pair (S = {inf}): e_n = sqrt2 u^{1/2} h_{n,sigma}(u), e^lam_m = sqrt2 u^{1/2} h_{m,lam sigma}(u); for x <= lam,
 # (e^lam_m * e_n^*)(x) = 2 x^{1/2} int_0^sigma h_{m,lam sigma}(x w) h_{n,sigma}(w) dw. QW_lambda: Galerkin matrix of WeilSimple/weil_matrix.py.
 # Usage: vlow.py c sigma tau nlist N prec    (c = lambda^2; nlist like 0 or 0,2,4)
+from pathlib import Path as _paths_Path
 import sys, json, math, time, os
 import numpy as np
-sys.path.insert(0, '/Users/adriansager/playground/riemann/Riemann/Deep/WeilSimple')
+sys.path.insert(0, (str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/WeilSimple'))
 from flint import arb, arb_mat, ctx, fmpq
 from weil_matrix import WeilMat
 

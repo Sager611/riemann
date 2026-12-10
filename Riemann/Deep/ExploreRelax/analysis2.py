@@ -1,4 +1,4 @@
-"""explore51 analysis 2: (i) the periodic row against zeta's phase-uniform penalty at t > 0;
+"""analysis analysis 2: (i) the periodic row against zeta's phase-uniform penalty at t > 0;
 (ii) 'rigidified' irregular rows: CUE pair positions with their long-wavelength displacement removed (zeta's zeros are
 prime-rigid at large scales), hitting time vs single-probe visibility at t = 0."""
 import sys, math, json

@@ -45,7 +45,7 @@ U.tex = Raymond, Zenodo 23752103, Release_Support/reconstruction/baseline_origin
 | C1 | P1[q][b] = (ll[q] + (mx₁ − T₁[0][b]) ≥ Gneed), the same float expression and order as the original gi = 1 test (no multiply, so no FMA contraction) | bb_rec2.c build_any; bb_rec.c l.119–121 | OK |
 | C2 | base = p0₁ + k·dK₁ − EPSU, f = base ≫ 48: the gi = 1 phase base + j·d1 lies in [lo, lo + 2⁴⁸ − 1] mod 2⁶⁴, lo = (f ≪ 48) + j·d1; span < 2⁵⁴ (bin width) ⇒ its bin is lo ≫ 54 or hi ≫ 54 (wrap included) | bb_rec2.c build_any, main loop | OK (re-derived) |
 | C3 | ANY[f] = 0 ⇒ every candidate is pruned at gi = 1 in the original, which then only does n1++ per candidate; skip adds n1 += nl: all decisions, counters, dumps unchanged; ANY rebuilt whenever the candidate list (key) changes; guard M1 ≤ 64 = capacity | bb_rec2.c | OK |
-| C4 | empirical: own build (Apple clang 21, cc -O2) of bb_rec2.c reproduces DBNRec2 row 8's bb.out (mod seconds) and dumps byte for byte | code/rerun_r8.sh, logs/rerun_r8/ | TEST (section E) |
+| C4 | empirical: own build (Apple clang 21, cc -O2) of bb_rec2.c reproduces DBNRec2 row 8's bb.out (mod seconds) and dumps byte for byte | [local file], logs/rerun_r8/ | TEST (section E) |
 | C5 | DBNRec3 bb_rec3.c two-group prefilter: NP[q][b1] = set of group-2 bins b2 where candidate q survives gi = 1, 2 (same float ops as the original); 11-bit tops a, c of base₁, base₂: span 2⁵³ − 1 < 2⁵⁴ ⇒ ≤ 2 bins per group; ANY2(a, c) = 0 ⇒ every candidate pruned at gi ≤ 2 for all 4 bin pairs ⇒ skip with n1 += nl; index (a ≪ 8)∣(c ≫ 3) < 2¹⁹ | DBNRec3/code/bb_rec3.c (31-line diff to bb_rec2.c; read-only) | OK (re-derived; not rerun here) |
 
 ## D. Chain composition (what Raymond's chain consumes)
@@ -61,13 +61,13 @@ U.tex = Raymond, Zenodo 23752103, Release_Support/reconstruction/baseline_origin
 ## E. End-to-end rerun of one certified row (brief step 4): DBNRec2 row 8 (t ∈ [1/50, 9/400], shells u = 0 → 0.09, then certify)
 | # | check | where | result |
 |---|---|---|---|
-| E1 | fresh copy in /tmp/dbnra: prep_end.py, bb_rec2.c (compiled here: Apple clang 21.0.0, cc -O2, sha256 bd0cc21e…), certify.py with its two path strings sed'ed to /tmp; inputs = this audit's own Zenodo fetch (sha256 pins ec346b7c…, b59905d7…, 29902c66…, 61bde51a…); no repo path left (rg) | code/rerun_r8.sh, logs/rerun_r8/cc.txt | done 16:34–16:52 UTC |
+| E1 | fresh copy in [local path]: prep_end.py, bb_rec2.c (compiled here: Apple clang 21.0.0, cc -O2, sha256 bd0cc21e…), certify.py with its two path strings sed'ed to /tmp; inputs = this audit's own Zenodo fetch (sha256 pins ec346b7c…, b59905d7…, 29902c66…, 61bde51a…); no repo path left (rg) | [local file], logs/rerun_r8/cc.txt | done 16:34–16:52 UTC |
 | E2 | prep.json (Arb enclosures, K, xs, D, tri^±) of all 6 shells byte-identical to DBNRec2/logs | logs/compare_rerun.out | identical |
 | E3 | bb.out (all counters n1, s1, s2, s3, fin, unres, maxUB3, maxUBunres and its location, maxQact, CERT sup) identical after stripping seconds; unres.txt dumps byte-identical (350 cells in shell 0, none in shells 1–5) | logs/compare_rerun.out | identical |
 | E4 | certify.py output (every shell's S, D, a, b, worst cell; far chord; A′ = 0.977023650546, B′ = 0.947274925161 as exact 2⁻⁹⁶ rationals) identical to DBNRec2/logs/cert_r8.json | logs/rerun_r8/cert_r8.json | identical (A_new, B_new strings equal) |
-| E5 | footprint: bb memcap peak 39 MB (max RSS 41 MB), prep_end 44 MB RSS, certify 14 MB (35 MB RSS); bb CPU ≈ 100–190 s per shell under load average 8–16 | logs/rerun_r8/*.err | within the 290 MB cap |
+| E5 | footprint: bb resource wrapper peak [measurement omitted] (max RSS ), prep_end  RSS, certify  ( RSS); bb CPU ≈ 100–190 s per shell under load average 8–16 | logs/rerun_r8/*.err | within the  cap |
 
-## F. Falsification tests (brief step 1; logs/queue.log, each run under memcap 290 MB)
+## F. Falsification tests (brief step 1; logs/queue.log, each run under resource wrapper )
 | # | test | where | result |
 |---|---|---|---|
 | F1 | A4: d_t(n) ≥ 0 and ∂_t d_t(n) ≥ 0 for all 2 ≤ n ≤ 4096 on 2,201 t ∈ [0, 0.11] (float64); derivative identity of l.3315–3317 vs central differences | code/falsify_dcoef.py, logs/dcoef.out | min d/(log n·b) = −3.5·10⁻¹⁶ (float zero: d_0 = Λ = 0 at non-prime-powers, |d_0| ≤ 3.8·10⁻¹⁵); min Δ_t d/(log n·b) = +1.7·10⁻¹¹ > 0; identity rel. error 7·10⁻¹⁰ (t = 0.1), 1.2·10⁻⁸ (t = 0.03), 5·10⁻⁵ (t = 0.0025, cancellation at tiny d): no counterexample |

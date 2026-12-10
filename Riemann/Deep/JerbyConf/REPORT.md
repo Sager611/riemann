@@ -2,7 +2,7 @@ NO COUNTEREXAMPLE: confined-pair law liminf (2π/log(g_n/2π))·μ(g_n) = 2, low
 
 # JerbyConf: the finite laws of Jerby's 2610.21952 tested
 
-Orca agent jerbyconf, 11 Nov 2026 (21:44–23:01 UTC). Every computation ran single-threaded and one at a time, except one 3 s awk extraction that overlapped a scan. Peak memory was 180 MB for jerby_data.py and at most 76 MB for everything else (/usr/bin/time -l). Statements are quoted exactly in [STATEMENTS.md](STATEMENTS.md), from the TeX (`Clouds.tex`, e-print of 15 Oct 2026) and the Zenodo data 23390338. Notation: s_n = 2π/log(g_n/2π), the paper's Δ_n (l. 2016–2021). **Confined** means the block (g_{n−1}, g_{n+1}] holds exactly two zeros of Z. This is the paper's own operational reading (l. 630–636: Rosser's rule holding is taken as confinement). The dynamical, path-dependent definition (l. 503–511) is checked separately in §4.
+Study, 11 Nov 2026 (21:44–23:01 UTC). Every computation ran single-threaded and one at a time, except one 3 s awk extraction that overlapped a scan. Peak memory was  for jerby_data.py and at most  for everything else (/usr/bin/time -l). Statements are quoted exactly in [STATEMENTS.md](STATEMENTS.md), from the TeX (`Clouds.tex`, e-print of 15 Oct 2026) and the Zenodo data 23390338. Notation: s_n = 2π/log(g_n/2π), the paper's Δ_n (l. 2016–2021). **Confined** means the block (g_{n−1}, g_{n+1}] holds exactly two zeros of Z. This is the paper's own operational reading (l. 630–636: Rosser's rule holding is taken as confinement). The dynamical, path-dependent definition (l. 503–511) is checked separately in §4.
 
 ## Summary
 
@@ -21,7 +21,7 @@ Orca agent jerbyconf, 11 Nov 2026 (21:44–23:01 UTC). Every computation ran sin
 
 **The author's range** (Zenodo table, n ≤ 250,000; every isolated bad point there is confined, since the first Rosser violation is at n = 13,999,525). Minimum s·μ per range of n: 6.256 ([1, 10^3)), 3.705 ([10^3, 10^4), n = 8,569), 3.186, 3.003, 3.018, 2.890, then **2.881** ([200,000, 250,000), n = 237,330). It is falling, and no value is below 2.2 (logs/jerby_data.txt).
 
-**64 log-uniform windows**: jerbyfals's scanner and windows, 28,990,518 Gram points, 3,076,101 isolated bad. Jerbyfals's CAND lines are complete for μ/θ′ < 0.62, i.e. s·μ < 1.948. The 21 windows without a confined point below 1.948 were re-run complete to s·μ < 2.513 (run_M.log, 874 s, 11 MB). Per-window table: logs/analysis_conf.txt.
+**64 log-uniform windows**: jerbyfals's scanner and windows, 28,990,518 Gram points, 3,076,101 isolated bad. Jerbyfals's CAND lines are complete for μ/θ′ < 0.62, i.e. s·μ < 1.948. The 21 windows without a confined point below 1.948 were re-run complete to s·μ < 2.513 (run_M.log, 874 s, ). Per-window table: logs/analysis_conf.txt.
 
 | decade of t | windows | isolated bad | windows with confined min s·μ < 2 | range of window minima | lowest (window) | lowest confined μ |
 |---|---|---|---|---|---|---|
@@ -116,7 +116,7 @@ Each entry is certified isolated bad. μ and s·μ are enclosed. Z at the midpoi
 
 ## Reviewer
 
-One `reviewer` subagent saw the three central claims with the statements quoted inline. Its verdicts:
+One `reviewer` review saw the three central claims with the statements quoted inline. Its verdicts:
 
 - **A, GAP.** The F2 trend is fairly stated as "no finite refutation, unfavourable trend". Finite-N CUE samples do not establish liminf 0, and sign changes give "≥ 2" zeros, not exactly 2.
 - **B, GAP.** The collisions are strong numerical evidence, but discrete r- and t-grids are not a proof, and l. 594–600 is an interpretation, not a theorem.
@@ -126,14 +126,14 @@ The text above has been worded accordingly. None of the three is reported as a c
 
 ## Novelty
 
-- arXiv monthly listings Oct–Nov 2026, 7 math categories (`.scratch/lst.py '\bGram\b|Jerby|Rosser|confined|viscosity' --zenodo '"Gram point"'`): the Gram-titled papers are 2610.17349 (derivatives of the Gram function), 2610.21952 (Jerby), 2610.22107 (second moment along Gram points) and 2610.39856 (moments at "random matrix Gram points", the CUE lattice used here, for moments not viscosity). None tests a liminf of s·μ, a dynamical confinement or collisions in Jerby's family. Zenodo "Gram point": 4 unrelated records.
+- arXiv monthly listings Oct–Nov 2026, 7 math categories (`[local file] '\bGram\b|Jerby|Rosser|confined|viscosity' --zenodo '"Gram point"'`): the Gram-titled papers are 2610.17349 (derivatives of the Gram function), 2610.21952 (Jerby), 2610.22107 (second moment along Gram points) and 2610.39856 (moments at "random matrix Gram points", the CUE lattice used here, for moments not viscosity). None tests a liminf of s·μ, a dynamical confinement or collisions in Jerby's family. Zenodo "Gram point": 4 unrelated records.
 - Our files: jerbyfals (μ > 4 false; confined min 4.81 and refined conjecture open), ConjFals, R441 (statement harvest). Not done before here: confined s·μ minima per height, the frequency trend, the decomposition, the dynamical counts and the DH reproduction. No random-matrix model of this statistic was found.
 
 RH relevance: N8 (Gram/Rosser counting), N13 (Jerby's mechanism). N8: at Rosser-respecting length-2 blocks, the lower edge of the viscosity is set by one configuration: a pair at the far wall plus a zero at the near wall. With height it drifts toward the CUE tail, with no barrier at 2. N13: Jerby's collision-avoidance mechanism is contradicted numerically at the extremal confined points, where his diagonal deformation collides and in most cases recovers. RH itself is untouched.
 
 ## Files
 
-STATEMENTS.md (exact quotes); gram_win.c (jerbyfals's scanner plus -zeros and -dyn modes); analyze_conf.py, decomp.py, trunk.py, jerby_data.py, cue_visc.py, dh.py, dh2.py, certify_conf.py, cert_args.py (pair midpoints for certify_conf.py from zeros_low.log), dyn_sample.py (summary of the 200-point sample); copies of reso.c, certify_cx.py, certify_gram.py, certify_zerofree.py, make_windows.py, validate.py. logs/: run_M.log (+ .time), windows_M.txt, analysis_conf.txt, zeros_low.log, decomp_low.txt, dyn_low.log, dyn_high.log, dyn_fine_2767213045.log, dyn_jerby_examples.log, dyn_typ_sample.log, dyn_gbg_sample.log, dyn_gbg_sample_summary.txt, trunk.txt, jerby_data.txt, cue_64.log, cue_128.log, cue_64_test.log, dh.log, dh_out.json, dh2.log, certify_conf.log (*.time: max RSS ≤ 76 MB, except jerby_data.py at 180 MB).
+STATEMENTS.md (exact quotes); gram_win.c (jerbyfals's scanner plus -zeros and -dyn modes); analyze_conf.py, decomp.py, trunk.py, jerby_data.py, cue_visc.py, dh.py, dh2.py, certify_conf.py, cert_args.py (pair midpoints for certify_conf.py from zeros_low.log), dyn_sample.py (summary of the 200-point sample); copies of reso.c, certify_cx.py, certify_gram.py, certify_zerofree.py, make_windows.py, validate.py. logs/: run_M.log (+ .time), windows_M.txt, analysis_conf.txt, zeros_low.log, decomp_low.txt, dyn_low.log, dyn_high.log, dyn_fine_2767213045.log, dyn_jerby_examples.log, dyn_typ_sample.log, dyn_gbg_sample.log, dyn_gbg_sample_summary.txt, trunk.txt, jerby_data.txt, cue_64.log, cue_128.log, cue_64_test.log, dh.log, dh_out.json, dh2.log, certify_conf.log (*.time: max RSS ≤ [measurement omitted], except jerby_data.py at [measurement omitted]).
 
 ## Suggested TREE line (N8)
 

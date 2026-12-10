@@ -1,4 +1,4 @@
-# Shared target (with crux3): which five-contact shapes disappear for each PROVED Open3/Open4 margin (agent low5)
+# Shared target (with a research track): which five-contact shapes disappear for each PROVED Open3/Open4 margin (agent a research track)
 
 Review 1617: count only PROVED margins; conditional coverage is marked CONDITIONAL and never counted. low5's scope: [3/10, 3/8).
 

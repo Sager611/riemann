@@ -14,7 +14,7 @@ part 2: G (a=theta141-1/2, PR 141 exact, 13 Nov 2026) lambda_n > 0 for all n <= 
         at N: M_lo = [2.86276e+28 +/- 4.20e+22], Q_hi = [2.86276e+28 +/- 1.07e+22], asymptotic (n/2)(log n-1-log 2pi+gamma) = [2.86276e+28 +/- 4.20e+22]
 total runtime 83.8 s
        84.39 real        54.87 user         1.01 sys
-            38912000  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -30,5 +30,5 @@ total runtime 83.8 s
               134800  involuntary context switches
            409434474  instructions retired
            186854557  cycles elapsed
-            14795280  peak memory footprint
-memcap: peak 20 MB rc=0
+
+

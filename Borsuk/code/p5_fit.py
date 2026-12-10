@@ -1,6 +1,7 @@
 # P5 Stage 1: 5-cell power diagram (5 affine functions, cell = argmax) for H(u) with all cell diameters < 1.
 # Smooth tabu colouring of a sample (far pairs must differ, near pairs should agree) -> LP fit of affine functions
 # -> evaluate on a dense boundary sample -> add violating points, repeat.
+import os as _paths_os
 import numpy as np, sys, json, time
 from scipy.optimize import linprog
 sys.path.insert(0, 'Borsuk/code')
@@ -75,7 +76,7 @@ if __name__ == '__main__':
         G, c, sl = fit(S, col)
         f_s, _ = phi(S, G, c); f_d, arg = phi(D, G, c)
         print(json.dumps({'u': u, 'round': rnd, 'S': len(S), 'far_conf': fc, 'near_dis': nd, 'lp_misfit': int((sl > 1e-6).sum()), 'phi_S': round(f_s, 4), 'phi_dense': round(f_d, 4), 'sec': round(time.time() - t0, 1)}), flush=True)
-        if f_d < 1: np.save('Borsuk/.scratch/p5_pd_%s.npy' % '_'.join(map(str, u)), np.concatenate([G, c[:, None]], 1)); break
+        if f_d < 1: np.save((_paths_os.environ.get('RIEMANN_PATH_19F085C3FF', 'input-19f085c3ff-%s')) % '_'.join(map(str, u)), np.concatenate([G, c[:, None]], 1)); break
         # add dense points violating: farthest pairs in cells
         lab = np.argmax(D @ G.T + c[None], axis=1); add = []
         for j in range(5):

@@ -2,8 +2,9 @@
 # (a) chains: every 8th zero (n >= 20) of the first 300 replaced by m zeros at spacing 0.99*s0, s0 = L^{-3/4} (one proof-group of
 #     width (m-1)*0.99*s0, resolved by the band since s0*L = L^{1/4} > 1);  (b) dense clusters: every 2nd zero of the first 150
 #     replaced by an m-cluster at spacing 0.3/L (unresolved).  Prints L*U_all, L*sum_g U_g and the ratio.
+from pathlib import Path as _paths_Path
 import sys, numpy as np, time, importlib.util
-spec = importlib.util.spec_from_file_location('dU', '/Users/adriansager/playground/riemann/Riemann/Deep/DbarAudit/rerun/dbar_U.py')
+spec = importlib.util.spec_from_file_location('dU', (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/DbarAudit/rerun/dbar_U.py'))
 dU = importlib.util.module_from_spec(spec); spec.loader.exec_module(dU)
 Kblock, zz = dU.Kblock, dU.zz
 def cost(G):

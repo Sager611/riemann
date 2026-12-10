@@ -1,6 +1,6 @@
 # Jerby, arXiv 2610.21952 ("On the Sampling of Certain Dirichlet and Prime Sums at Gram Points and their Viscosity"): finite statements, exact quotes
 
-Source: `https://arxiv.org/e-print/2610.21952` (gzip tar of 15 Oct 2026; `Clouds.tex`, 2,359 lines). Line numbers below are `Clouds.tex` lines; quotes are verbatim TeX (`nnnn| ` prefix = line number). Data: Zenodo record 23390338 (`Zonedo.zip`, 166.6 MB): `GramPoints_CORE_1_250000.csv` (n, g, Z, Z', mu_exact, class) and `DH_GramPoints_12500_Zenodo_Database.xlsx` (2 ≤ n ≤ 12501).
+Source: `https://arxiv.org/e-print/2610.21952` (gzip tar of 15 Oct 2026; `Clouds.tex`, 2,359 lines). Line numbers below are `Clouds.tex` lines; quotes are verbatim TeX (`nnnn| ` prefix = line number). Data: Zenodo record 23390338 (`Zonedo.zip`, ): `GramPoints_CORE_1_250000.csv` (n, g, Z, Z', mu_exact, class) and `DH_GramPoints_12500_Zenodo_Database.xlsx` (2 ≤ n ≤ 12501).
 
 ## 0. Definitions
 

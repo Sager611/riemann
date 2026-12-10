@@ -1,1 +1,0 @@
-free -m; nproc; uptime; ps aux --sort=-%mem | head -8

@@ -1,11 +1,11 @@
 CORRECT: the 182-vertex PG(2, 9) network of arXiv 2610.10108 (Braverman–He) carries all 157 sessions at coding rate 1, while any fractional flow has rate ≤ 147/157; the undirected multiple unicast conjecture is false.
 
-Checked by our own script (verify.py, exact F₉ arithmetic, 21 s, 37 MB), not the authors' code:
+Checked by our own script (verify.py, exact F₉ arithmetic, 21 s, ), not the authors' code:
 1. The encoding is fixed. The paper's Section 3 ("The candidate graph", 3-certificate.tex) sets
    F₉ = F₃[θ]/(θ²+1), η_r = (r mod 3) + ⌊r/3⌋θ, and the order v₀ = (0,0,1), v_{1+r} = (0,1,η_r),
    v_{10+9r+s} = (1,η_r,η_s); Section 4 says it reuses that graph. The linked repository
    (github.com/zhongtianhe/multiple-unicast-counterexample) states the same rule, and its data file
-   holds exactly the paper's R, π, C, J. Our round-179 "under-specified" verdict was wrong: the scout
+   holds exactly the paper's R, π, C, J. Our round-179 "under-specified" verdict was wrong: the review
    ranked a + bθ by a first; with that order 150 of 182 vertices break d⁻ = d⁺ = 5, and the two
    other irreducible quadratics break 122–158 vertices.
 2. With the paper's encoding: 735 kept edges, 157 sessions, d⁻ = d⁺ = 5 and d_C⁺ = d_J⁻ at all

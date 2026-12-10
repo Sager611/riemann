@@ -1,4 +1,4 @@
-# taylor.py (explore19): Taylor n-bar / Schelkunoff null placement in the Woodward-Lawson (CCM Fourier) basis.
+# taylor.py (analysis): Taylor n-bar / Schelkunoff null placement in the Woodward-Lawson (CCM Fourier) basis.
 # For n-bar = 1..Nmax+1 the unique (up to scale) even v in span{phi_0..phi_{nbar-1}} whose transform vanishes at gamma_1..gamma_{nbar-1}
 # (Taylor's line source with its first nbar-1 nulls moved onto the zeta zeros; the remaining nulls stay on the Nyquist lattice 2 pi j/L).
 # Prints RQ(nbar) = Q(v)/|v|^2 against the Galerkin minimum.  Usage: taylor.py c

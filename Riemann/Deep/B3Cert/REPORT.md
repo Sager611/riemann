@@ -1,8 +1,8 @@
 THEOREM: a positive proportion of simple critical zeros in every (T, T + T^θ], θ > 371/750 = 0.494666… (< 1/2)
 
 # B3Cert — certificate below √T (node N8)
-b3cert (Orca), 20 Nov 2026, 04:23–05:25 UTC. Derivations FULLPROOF.md (§ numbers below); scripts code/, logs logs/; every run single-threaded under
-.scratch/memcap.sh 290 (peaks: float 139 MB, Λ-route 272/233 MB, Arb 18.6 MB; one float run killed at 309 MB, fixed, nothing from it used).
+b3cert, 20 Nov 2026, 04:23–05:25 UTC. Derivations FULLPROOF.md (§ numbers below); scripts code/, logs logs/; every run single-threaded under
+[local file] 290 (peaks: float [measurement omitted], Λ-route 272/, Arb ; one float run killed at [measurement omitted], fixed, nothing from it used).
 
 ## Theorem
 For every fixed θ ∈ (371/750, 1):  liminf_{T→∞} S(T, T^θ)/N(T, T^θ) ≥ h(θ; κ) ≥ h(371/750; κ) = 3.3546·10⁻⁵ > 0,
@@ -51,7 +51,7 @@ Smallest failing case of the key lemma: none found in the tested range; beyond i
 reviewer, statement and proof pasted inline (FULLPROOF §7): pass 1 GAP (bookkeeping: Var f majorant at H = 1, (ii) needs H ≤ T, tail exponent) — "stationary-range
 cancellation survives … not a failure of the iterated cancellation argument"; pass 2: "No further gap found in Lemma B(i)–(ii)", Cor B′ used N0 ≤ T — repaired with N0 ≤ T²;
 pass 3: summation valid, N ≥ 2(A + 5)/ε — fixed; pass 4 (Lemma R + §4): CORRECT. All repairs are in FULLPROOF.
-Orchestrator referee (20 Nov): Lemma B, Cor B′, Lemma R CORRECT; removable GAP — the claimed identity Σ_j A_{−1,j} = A_{−1} (false as a convergent series) and
+review referee (20 Nov): Lemma B, Cor B′, Lemma R CORRECT; removable GAP — the claimed identity Σ_j A_{−1,j} = A_{−1} (false as a convergent series) and
 the residue-sum identification built on it; both deleted, nothing else used them (FULLPROOF §7 Repair). Theorem unchanged.
 Novelty: CeilAudit's scan this morning (lst.py, math.NT/CA/CV 2026-10, -11; Zenodo "simple zeros" "short intervals": only SL 23134787/23135354) rechecked:
 nothing on simple zeros in windows below √T; 2610.26841 (isolated zeros, 13/20) works over long ranges with a simple-zero input; Wang's simple-zero range is θ > 0.5501.

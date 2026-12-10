@@ -1,4 +1,4 @@
-# edm6 — n = 6 disproof side: 8-critical graphs as diameter graphs in ℝ⁶ (agent edm6, 2026-12-04)
+# a research track — n = 6 disproof side: 8-critical graphs as diameter graphs in ℝ⁶ (agent a research track, 2026-12-04)
 
 Labels: proved = proof + fresh review; certified = exact computation, script; numerical = solver/optimiser output.
 

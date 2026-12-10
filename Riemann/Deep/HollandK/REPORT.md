@@ -85,15 +85,15 @@ etaG <= 0.053366, Cloc <= 2.0930, a + b + theta <= 0.97568, Cfin <= 72.118, Kres
 
 ## Review
 
-Reviewer subagent, three rounds on the argument pasted inline. Round 1: all replacements valid (lambda = 1.4 variant,
+Reviewer review, three rounds on the argument pasted inline. Round 1: all replacements valid (lambda = 1.4 variant,
 Brouwer, contour/concavity, Cauchy for G, wedge logic); gap = holomorphy/branches/uniformity not stated. Round 2: those
 closed except the enclosure of the variable s in Q5 and three wording points. Round 3: (b)-(e) closed; the last point
 (t-ball centred at twice the eps-cell) is "merely wording" — the certificate does centre it at 2 eps. No mathematical
 error was found.
 
-## Repair (orchestrator review)
+## Repair
 
-The orchestrator's reviewer found two constants in DERIVATION.md rounded the wrong way. certify.py never used the
+The review's reviewer found two constants in DERIVATION.md rounded the wrong way. certify.py never used the
 printed values: it computes c3, beta and every other constant in Arb and takes ball endpoints (up/lo). So the earlier
 K, deltaA and Kres were valid; only the text was wrong. certify.py now prints every quoted constant itself, rounded
 outward by exact rational arithmetic, and both certificates were rerun (K still <= 7000).
@@ -122,7 +122,7 @@ Kres <= 6764.23). The wedge implication was confirmed by the reviewer.
 
 ## Novelty
 
-* arXiv listings 2026-10/11 (math.NT, CA, CV; .scratch/lst.py 'Jensen|hyperbolic|Turán|Laguerre'): nothing on explicit
+* arXiv listings 2026-10/11 (math.NT, CA, CV; [local file] 'Jensen|hyperbolic|Turán|Laguerre'): nothing on explicit
   Jensen regions (2610.38870 is a GRH criterion).
 * Zenodo '"Jensen polynomials"': Savva 22293642 (3 Sep 2026, unrefereed, AI-assisted) claims a stronger two-thirds wedge
   n^2 log(n+2) >= K d^3 with K "effective in the usual proof-theoretic sense" but explicitly leaves two analytic constants

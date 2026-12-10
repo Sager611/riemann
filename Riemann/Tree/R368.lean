@@ -17,7 +17,7 @@
   averages are positive there, and its lambda_2(Q(zeta_m)) > 0 for large primes m holds for every prime m <= 400,000 (routine,
   by additivity); 2508.08407 states no open question.
 * Exploration: sum-product and additive energy (2403.13157 proves the converse implication, zero density implies large-value
-  bounds; the scout's Balog-Szemeredi-Gowers route is not in it), sampling and frame theory (no zeta sampling or Riesz-basis
+  bounds; the review Balog-Szemeredi-Gowers route is not in it), sampling and frame theory (no zeta sampling or Riesz-basis
   handle found), Donaldson-Thomas wall-crossing (1408.2671 is an exposition; no zeta construction): no new route.
 -/
 

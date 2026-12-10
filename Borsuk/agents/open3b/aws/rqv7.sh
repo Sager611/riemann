@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/rqv_test.py 0.999 0.25 3 Borsuk/agents/open3b/aws/ubincr_r0.3333_T0.99999_s51.npy

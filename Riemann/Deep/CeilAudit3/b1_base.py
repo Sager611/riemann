@@ -1,11 +1,13 @@
 
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, math, sys, time, json
 from scipy.optimize import linprog
 from numpy.polynomial import chebyshev as C
 x=6e12; L=math.log(x/(4*math.pi)); pr=L/4; us=L/2
 th=0.8733458561067185768; y0=2*th-1
 ROW=2*pr*math.cosh(pr*y0)
-d=np.load("/tmp/ceil3_lambda.npz"); u=d["u"]; mu=d["mu"]
+d=np.load((_paths_os.path.join(_paths_tmp(), 'ceil3_lambda.npz'))); u=d["u"]; mu=d["mu"]
 UEX=math.log(1e7)
 def lbase(uu,K,a):  # log of base(u) = K log(u/u*) - a (u-u*)
     return K*np.log(uu/us)-a*(uu-us)

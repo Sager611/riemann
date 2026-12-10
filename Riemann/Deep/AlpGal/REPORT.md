@@ -1,7 +1,7 @@
 WEAKER: the archive's 'Galois representation attached to π' (Row0b) has the standard core the route uses (continuous semisimple r : G_E → GL_a(Q̄_l), Frobenius = Satake at unramified w ∤ l, HT weights from the infinitesimal character, crystalline at spherical w | l) and no trivial satisfier, but full local–global compatibility at ramified w ∤ l (a ≥ 2), de Rham at every w | l and the polarization of r are absent; the immediate consumers project only the fields present.
 
 # AlpGal: the internal Galois representations of Alpöge's Lean archive (reading audit, no Lean build)
-Archive: .scratch/alp/lean/src/ (READ-ONLY). GR = Development/AutomorphicArithmetic/Foundations/GaloisRepresentations. Notation file:line. Evidence: GAL.md (§ numbers below). Statement level: proof bodies were read only where cited.
+Archive: [local file] (READ-ONLY). GR = Development/AutomorphicArithmetic/Foundations/GaloisRepresentations. Notation file:line. Evidence: GAL.md (§ numbers below). Statement level: proof bodies were read only where cited.
 
 ## Short answer
 - The notion is the literature's statement shape (Chenevier–Harris 2013 + Caraiani + BLGGT 2014 'Potential automorphy and change of weight' Thm 2.1.1): Row0b (GR/TypeConditions/WeightsConjBis.lean:69-73) = for every CM E, prime l, ι : Q̄_l ≅ ℂ, a ≥ 1, cuspidal π on GL_a(A_E) and χ with (π, χ) polarized and π regular algebraic, ∃ r, wt, HT with PropsB (:54-67). Every ingredient is a genuine definition: Galois group with Krull topology, Q̄_l = PadicAlgCl l, cuspidal automorphic subrepresentations, Grothendieck–Deligne WD reps, a characterized local Langlands map (IsRecT), Fontaine period rings (GAL.md §3).
@@ -39,7 +39,7 @@ Archive: .scratch/alp/lean/src/ (READ-ONLY). GR = Development/AutomorphicArithme
 
 ## 4. Numerics (task 4; code/cm_check.py, logs/cm_check.log)
 - Case covered: E = Q(i), a = 1, π = ψ, the Hecke character of y² = x³ − x; (ψ, |·|·χ_{−4}) is a polarized pair (χ_∞(−1) = −1 = (−1)^1; ψ^∨ = ψ^c·(χ∘N) as ψψ^c = |·|^{-1}). For a = 1, y = rc(σ) is 1-dimensional (LawsT.dim), so N = 0 and commutators act trivially: Tor y ∧ y.mono0 hold automatically and 'away'.tor gives x = y at every w ∤ l, with y = ψ_w∘a by LawsT.one; with the archive's normalizations (§1) it reads ι r(Frob_arith,w) = ψ_w(ϖ_w)^{-1}, i.e. r(Frob_geom,w) = ψ(w) = the generator of w that is ≡ 1 mod (2+2i).
-- Test: H¹(E)|_{G_Q(i)} = r ⊕ r^c, so a_p = α + ᾱ (split p) and tr Frob_{(p)} = a_p² − 2p = 2ψ((p)) = −2p (inert p). a_p computed twice (square-root table count; Euler-criterion Legendre sum); α twice (brute force; Hermite–Serret/Cornacchia), primary associate by exact Gaussian-integer divisibility; plus #E(F_{p²}) counted directly for p ≤ 60 against α² + ᾱ² and −2p. Result: 44 split and 50 inert odd p ≤ 500, 16 F_{p²} counts, 0 mismatches (exact integers; peak memory below the watchdog's 2 s sampling).
+- Test: H¹(E)|_{G_Q(i)} = r ⊕ r^c, so a_p = α + ᾱ (split p) and tr Frob_{(p)} = a_p² − 2p = 2ψ((p)) = −2p (inert p). a_p computed twice (square-root table count; Euler-criterion Legendre sum); α twice (brute force; Hermite–Serret/Cornacchia), primary associate by exact Gaussian-integer divisibility; plus #E(F_{p²}) counted directly for p ≤ 60 against α² + ᾱ² and −2p. Result: 44 split and 50 inert odd p ≤ 500, 16 F_{p²} counts, 0 mismatches (exact integers; peak memory below the review's 2 s sampling).
 - Reading: the formal normalization is consistent with Deuring's theorem for this curve. Not decisive: the dual normalization would be realized by the dual character, so a normalization error could not show up here.
 
 ## 5. Review (logs/reviewer.md) and fixes
@@ -54,4 +54,4 @@ Reviewer verdict: 'DISAGREE as stated — INCOMPLETE; WEAKER plausible'. Points 
 - Riemann/Deep/AlpGal/REPORT.md (this file); Riemann/Deep/AlpGal/GAL.md (definitions, consumers, construction, degeneracy table, present/absent table).
 - code/q.py (name lookup in alpdep's names.tsv with dist and file:line), code/path.py (shortest root paths from alpdep's par.npy), code/cm_check.py (CM numerics).
 - logs/cm_check.log, logs/paths1.log, logs/paths2.log, logs/reviewer.md.
-- Scratch (not for the repo): .scratch/alpgal/ (STATE.md, query outputs q1.txt, q_constr.txt, defs1.txt, topinst.txt, topo_rg*.txt, loctied_rg.txt, locprime_rg.txt, res_users.txt, tf_rg.txt).
+- Scratch (not for the repo): [local file] (STATE.md, query outputs q1.txt, q_constr.txt, defs1.txt, topinst.txt, topo_rg*.txt, loctied_rg.txt, locprime_rg.txt, res_users.txt, tf_rg.txt).

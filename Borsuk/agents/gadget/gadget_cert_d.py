@@ -12,8 +12,9 @@ gadget_cert.py — independent exact verification + SAT/DRAT certificate for the
 3. Clique number (exact, Bron–Kerbosch): must be <= 8 (K_9-free).
 4. SAT: (a) the diameter graph is 9-colourable (witness checked); (b) for each pair {w_i, w_j} there is a 9-colouring with
    c(w_i) = c(w_j) (witnesses checked); (c) c(w1) = c(w2) = c(w3) is UNSAT: CNF written, kissat proof, drat-trim check.
-Usage: gadget_cert.py   (run from the repo root; uses Borsuk/.scratch/tools/kissat/build/kissat, drat-trim/drat-trim)
+Usage: gadget_cert.py   (run from the repo root; uses [local file], drat-trim/drat-trim)
 """
+import os as _paths_os
 import json, sys, os, subprocess, itertools, math
 from fractions import Fraction as Fr
 
@@ -125,7 +126,7 @@ def write(cl, path):
     with open(path, 'w') as f:
         f.write('p cnf %d %d\n' % (n * K, len(cl)))
         for c in cl: f.write(' '.join(map(str, c)) + ' 0\n')
-TOOLS = 'Borsuk/.scratch/tools'
+TOOLS = (_paths_os.environ.get('RIEMANN_PATH_1979AD439A', 'input-1979ad439a'))
 KISSAT = TOOLS + '/kissat/build/kissat'
 DRAT = TOOLS + '/drat-trim/drat-trim'
 OUT = 'Borsuk/agents/gadget/cert/d%d' % DIM

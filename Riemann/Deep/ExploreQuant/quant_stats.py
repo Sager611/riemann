@@ -1,4 +1,4 @@
-# explore29: zeros of zeta as a 1-D quantizer (Zador / Fejes Toth efficiency, Lloyd-Max necessary conditions).
+# analysis: zeros of zeta as a 1-D quantizer (Zador / Fejes Toth efficiency, Lloyd-Max necessary conditions).
 # usage: uv run --no-project --with numpy --with scipy python3 quant_stats.py <dl dir>
 import sys, gzip, math, time
 import numpy as np

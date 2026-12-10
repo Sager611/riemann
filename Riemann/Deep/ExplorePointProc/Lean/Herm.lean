@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 f(α) = Σ_{n≤21} B_n H_{2n}(√(2π)α/s) e^{−πα²/s²} = p(2πα²/s²) e^{−πα²/s²}, f^(u) = s q(2πs²u²) e^{−πs²u²},
 s = 11/10, P(y) = Σ_n B_n H_{2n}(y) = p(y²), Q(v) = Σ_n (−1)^n B_n H_{2n}(v) = q(v²), B_n from certs/cert768.json
 with B_0 += 1/1000 (EPS). pcoef, qcoef: the exact rational coefficients of p and q (low degree first), generated
-by .scratch/pplean/gen (the Hermite recursion of cert_aug.py l.21–31). Named: CertP, CertQ (the Sturm checks) and
+by [local file] (the Hermite recursion of cert_aug.py l.21–31). Named: CertP, CertQ (the Sturm checks) and
 HermRep (the Hermite–Gaussian identities). Proved: f > 0, f^ < 0 on [U, ∞), f^(0) ≤ 1.0011.
 -/
 

@@ -10,12 +10,14 @@ with the four contacts, is a finite set in the Open4 regime (diam <= 1, smallest
 (T' = 9798/10000 <= 0.9799 (1 - kappa)) is written as CNF and refuted by kissat + drat-trim  =>  at this Open4 configuration no fixed
 rule has margin >= 1 - T'  =>  the uniform fixed-rule margin over Open4 is < 2.02 %.
 Usage: transport.py POINTS.txt OUTPREFIX [delta_deg eps_deg]"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, subprocess, time, math
 from fractions import Fraction as Fr
 t0 = time.time(); OUT = sys.argv[2]
 DEL = float(sys.argv[3]) if len(sys.argv) > 3 else 1e-4; EPS = float(sys.argv[4]) if len(sys.argv) > 4 else 1e-2
 KD = int(sys.argv[5]) if len(sys.argv) > 5 else 1000                     # kappa = 1/KD
-KIS = 'Borsuk/.scratch/tools/kissat/build/kissat'; DT = 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')); DT = (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 lines = [l.split() for l in open(sys.argv[1]) if l.strip() and not l.startswith('#')]
 DEN = int(lines[0][0].split('/')[1]); assert all(int(t.split('/')[1]) == DEN for l in lines for t in l)
 A = [[int(t.split('/')[0]) for t in l] for l in lines]; n = len(A)

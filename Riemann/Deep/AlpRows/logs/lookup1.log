@@ -17,4 +17,4 @@ GlobalTheory.Top.wire_sel_alt [T] dist=8 Development/AutomorphicArithmetic/Theta
 UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound [T] dist=5 Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/SiegelEisensteinSecondTermHypotheses.lean:44-68
 UpperTheory.Top.shape_closed_link_n_of_green [T] dist=7 Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopShape.lean:33-55
 UpperTheory.Top.topDesWin [T] dist=8 Development/AutomorphicArithmetic/CharacterBoxes/DesWin.lean:11-32
-memcap: peak 0 MB rc=0
+

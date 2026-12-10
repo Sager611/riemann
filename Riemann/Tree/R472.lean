@@ -9,12 +9,12 @@
   Theorem 2 (R ≥ 0) and Theorem 3 (under RH, R(N) ≤ (1 + η) × printed bound for N ≥ 400, η ≤ 0.09) hold on 1,120 N in [400, 15000]
   (min R = 0.0580436 at N = 13238, max R/bound = 0.33587 at N = 467; direct vs integral form agree to 7·10⁻¹¹): HOLDS.
 * [check] R. A. Mittermeier, Zenodo 23377241 v4 (18 Oct 2026), Part 3: Theorem 3.4 (RH ⟺ V_q ≥ 0 at every active event of
-  Suzuki's Ψ) uses only the convexity between prime powers and the event structure (scout's symbolic audit); the orchestrator
-  reran the critical state at q = 34,186,367 (dense sieve, 256-bit Arb, 18 s, 22 MB): prefix and state identical to the stored
+  Suzuki's Ψ) uses only the convexity between prime powers and the event structure; the review
+  reran the critical state at q = 34,186,367 (dense sieve, 256-bit Arb, 18 s, ): prefix and state identical to the stored
   results, V_q ∈ [0.0214985808236810, 0.0214985808236811]; the 10¹⁰ anchor is Part 2's certificate, imported by hash; the
   infinite tail stays open (no RH claim): HOLDS.
 * [check] L. E. Pavesi, Zenodo 22831623 (18 Sep 2026, sixth revision), Björner's complex of squarefree integers: Prop. 4.2
-  (index = M(n)) is rank–nullity; Theorem 4.7 (maximal squarefree m ≤ n via primorials) holds for every n ≤ 700 (orchestrator,
+  (index = M(n)) is rank–nullity; Theorem 4.7 (maximal squarefree m ≤ n via primorials) holds for every n ≤ 700 (review,
   exact) and restates Definition 4.3; the 'critical exponent 1/2' of the kernel decomposition is numerical (§5, Remark 6.2); the
   obstructions concern his own spectral modification; no bound on M(x): HOLDS.
 * [falsify] P. C. Papadopoulos, Zenodo 19394456 (3 Apr 2026): the claimed RH proof (l.3744–3817) models the Möbius values of
@@ -28,7 +28,7 @@
 * Exploration: arithmetic QUE (Holowinsky's shifted-convolution sieve bounds Hecke coefficients, no identification with μ or Λ),
   Drinfeld modules/Goss zeta (Newton-polygon distinct slopes fail for y² = x³ + 1 over F₅, P(u) = 1 + 5u²; R341 recorded the
   archimedean gap), Rogers–Ramanujan/Bailey chains (no map from q-series positivity to the Weil form): no transfer.
-* Scouts: 8, 7 answered (pavesi timed out; the orchestrator ran its Theorem 4.7 check).
+* review: 8, 7 answered (pavesi timed out; the review ran its Theorem 4.7 check).
 -/
 
 namespace Fayed.R472

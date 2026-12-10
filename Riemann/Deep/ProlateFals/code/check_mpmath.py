@@ -1,4 +1,5 @@
 # independent check: mpmath (arbitrary precision Taylor ODE solver) vs prolate.c raw Pruefer phase at finite X
+import os as _paths_os
 import mpmath as mp, sys, math, subprocess
 mp.mp.dps = 25
 lam = mp.sqrt(2); om = 2*mp.pi*lam
@@ -32,6 +33,6 @@ def raw_phase(E, X):
     return phi - om*X
 for E, X in ((3, 12), (10, 12)):
     r = raw_phase(E, X)
-    out = subprocess.check_output(['/Users/adriansager/playground/riemann/.scratch/prolatefals/prolate', '1.4142135623730951', 'theta', str(E), repr(float(om*X))]).decode()
+    out = subprocess.check_output([(_paths_os.environ.get('RIEMANN_PATH_9FBDCA5EAC', 'input-9fbdca5eac')), '1.4142135623730951', 'theta', str(E), repr(float(om*X))]).decode()
     rawc = float(out.split('raw=')[1].split()[0])
     print(f'E={E} X={X}: mpmath raw = {mp.nstr(r, 15)}  prolate.c raw = {rawc:.15f}  diff = {float(r) - rawc:.2e}')

@@ -3,6 +3,7 @@
 (1) every quadratic field, 3 <= |d| <= 1e5: K = Q (split = class {1}, inert = class {sigma}) and K = L (least degree-one prime);
 (2) Q(zeta_q)/Q, 3 <= q <= QMAX, q != 2 mod 4, every class a mod q; (3) class count sum phi(q), 3 <= q <= 2000;
 (4) max theta(p)/p for p <= 3e6 (Rosser-Schoenfeld 1962 Thm 9 constant 1.01624); (5) the C2 rows of ChebExp/logs/direct_range.txt."""
+from pathlib import Path as _paths_Path
 import math, sys, collections
 import mpmath as mp
 mp.mp.prec = 256
@@ -95,7 +96,7 @@ for p in P:
     if th / p > best[0]: best = (th / p, p)
 thp = mp.fsum(mp.log(p) for p in P if p <= best[1])
 print('(4) max theta(p)/p over p <= 3e6: %s at p = %d  (RS62 Thm 9: theta(x) < 1.01624 x)' % (mp.nstr(thp / best[1], 10), best[1]))
-rows = [l.split() for l in open('/Users/adriansager/playground/riemann/Riemann/Deep/ChebExp/logs/direct_range.txt') if l.startswith('C2 ')]
+rows = [l.split() for l in open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ChebExp/logs/direct_range.txt')) if l.startswith('C2 ')]
 file_ms = collections.defaultdict(list)
 for r in rows: file_ms[int(r[2])].append((r[3] + (' ' + r[4] if r[3] == 'K=Q' else ''), int(r[-1])))
 mine = collections.defaultdict(list)

@@ -1,5 +1,5 @@
 # Novelty pass outputs, 2026-11-06 (see REPORT.md)
-## python3 .scratch/lst.py 'class number|imaginary quadratic' math.NT --zenodo '"class number" "imaginary quadratic"'
+## python3 [local file] 'class number|imaginary quadratic' math.NT --zenodo '"class number" "imaginary quadratic"'
 2611.06002  [math.NT 2026-11]  The enhanced polylogarithm conjecture in weight two for imaginary quadratic fields
 2610.03976  [math.NT 2026-10]  Nonvanishing of special $L$-values of cusp forms on $\mathrm{GL}(2)$ with totally split prime power twists: without the class number hypothesis
 2610.07180  [math.NT 2026-10]  On the class number of real multiquadratic fields

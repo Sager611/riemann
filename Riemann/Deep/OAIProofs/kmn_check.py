@@ -1,4 +1,4 @@
-"""Tests of OpenAI's "The crossing number of complete bipartite graphs" (Sep 23 2026), exact arithmetic.
+"""Tests of external's "The crossing number of complete bipartite graphs" (Sep 23 2026), exact arithmetic.
  B1 Lemma 2.1 (subspace bound): sum_{i,j} dim(U_i cap V_j) <= floor(m^2/4) N when U_i cap V_i = 0
     (exhaustive over lines/planes from a pool in Q^2 and Q^3 for small m, plus hill-climbing in Q^3, Q^4)
  B2 Lemma 4.2 (rank detector): Phi kills additive and diagonal matrices, Phi(E_pq) rank 1, Phi(S_order) invertible

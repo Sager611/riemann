@@ -49,7 +49,7 @@ Outward rounding: fup/flo round the exact rational ball endpoints with ROUND_CEI
 ## 4. Reruns and independent spot check (FULLPROOF §3, §6)
 
 - HollandK certify.py (L* = 90 and 80) and SavvaK certify6.py (main and -self) from copies: all four logs and both witness CSVs
-  byte-identical (7–134 s, ≤ 85 MB). SavvaK chk_*.py, HollandK check_*.py: identical / all True.
+  byte-identical (7–134 s, ≤ [measurement omitted]). SavvaK chk_*.py, HollandK check_*.py: identical / all True.
 - Spot check, different method (spotcheck.py): n0 = 10^40 (cell 917), h(n0 + j) by 330-digit quadrature, the exact matching equations
   solved by Newton (no Q_k, no R_k series, no error ball): (a, t, w, δ) = (0.324612, 1.959802, 5.196247, 0.341067), inside the
   certified box [0.324233, 0.324993] × [1.959145, 1.960466] × [5.192006, 5.200518] × [0.340898, 0.341235]; X0..X3 inside their
@@ -71,7 +71,7 @@ T = 3,000,175,332,800: ⌊T⌋² = 9.00105·10^24 ≥ 9.0·10^24 ✓.
 
 ## 7. Not checked
 
-Holland's Laguerre-defect, Jacobi-model and four-coefficient-matching blocks (HD §4–5; outside the brief, orchestrator reviewer CORRECT);
+Holland's Laguerre-defect, Jacobi-model and four-coefficient-matching blocks (HD §4–5; outside the brief, review reviewer CORRECT);
 the cited theorems themselves (MSS, MMP, Chasse/GORTTW, Jacobi matrix, Pólya's integral); polynomial prefactors of the
 super-exponentially small terms (irrelevant against exponents ≤ −10^10); Savva's Lean development; the alternative D_all = 1.6141·10^25.
 
@@ -80,6 +80,6 @@ super-exponentially small terms (irrelevant against exponents ≤ −10^10); Sav
 FULLPROOF.md; saddle_num.py, qk_check.py, spotcheck.py, cert_one_patch.py, csv_check.py; logs/ (reruns.txt, saddle_num_4pts.log,
 saddle_num_12pts.log/.out, qk_check.log, spotcheck_1e40.log, spotcheck_1e12.log, cert_one_cell917.log, cert_one_self_cell399.log,
 csv_check.log, savvak_chk_rerun.log, reviewer.txt). Every run under
-memcap 290 MB (peaks ≤ 85 MB).
+resource wrapper  (peaks ≤ [measurement omitted]).
 
 RH relevance: N6

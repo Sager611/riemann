@@ -2,8 +2,9 @@
 # BFS over alpdep's dependency edges from given declaration names; report reachable literature Props
 # (field types of LitLoc/LitAut/LitCoh/LitCM, Hypotheses', HypothesesH') and Hida/R=T-looking names.
 # usage: python3 reach_lit.py <name1> [<name2> ...]   (memory: numpy arrays + one set of visited ids)
+import os as _paths_os
 import sys, re, numpy as np
-OUT = '/Users/adriansager/playground/riemann/.scratch/alpdep'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_CDECF318F7', 'input-cdecf318f7'))
 eoff = np.load(OUT + '/eoff.npy', mmap_mode='r'); elen = np.load(OUT + '/elen.npy', mmap_mode='r')
 store = np.memmap(OUT + '/estore.bin', dtype=np.int32, mode='r')
 dist = np.load(OUT + '/dist.npy', mmap_mode='r')

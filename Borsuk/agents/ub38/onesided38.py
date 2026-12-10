@@ -3,6 +3,8 @@
 F_a = {p_a + u : |u| = 1, |p_a + u| <= R, |p_a + u - p_b| <= 1, y_4 >= z0}; reports pairwise max distances inside/between regions,
 the X-free one-sided capture (all of F_a) and E_1 of X = contacts + union of F_a trimmed to diameter <= 1 (greedy, most conflicts).
 Usage: onesided38.py MODE r z0 NS NH"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, numpy as np
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from anat38 import haar, cells
@@ -34,5 +36,5 @@ while True:
     if cnt.max() == 0: break
     k = np.argmax(cnt); Y = np.delete(Y, k, 0); own = np.delete(own, k)
 print('  trimmed to diameter <= 1: points %d (per contact %s), E_1 = %.4f' % (len(Y), np.bincount(own, minlength=4), e1(Y, own, NH, 2)))
-np.save('/tmp/ub38_onesided_%s_%s.npy' % (mode, r), np.hstack([np.vstack([P, Y]), np.r_[-np.ones(4), own][:, None]]))
+np.save((_paths_os.path.join(_paths_tmp(), 'ub38_onesided_%s_%s.npy')) % (mode, r), np.hstack([np.vstack([P, Y]), np.r_[-np.ones(4), own][:, None]]))
 

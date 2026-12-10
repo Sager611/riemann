@@ -1,10 +1,10 @@
-# Open5 bottom — five contacts, 3/10 ≤ r < 3/8 (agent low5)
+# a research track bottom — five contacts, 3/10 ≤ r < 3/8 (agent a research track)
 
 Labels (one per claim): PROVED (proof + reviewer cited), CERTIFIED (exact computation + named verifier), MEASURED (counts from runs),
 NUMERICAL (floating-point search; Monte Carlo values are ESTIMATES with standard errors). Notation: K compact, diam K = 1, smallest ball
 B̄(o, √r), contacts p_1..p_5, o = Σ λ_a p_a (all λ_a > 0), Δ = conv{p_a}, d = dist(o, ∂Δ) = min_m λ_m h_m, Ω₅ = B̄(o, √r) ∩ ⋂ B̄(p_a, 1).
 Scope: low5 owns [3/10, 3/8) (review 2013); dr5 closed [3/8, 0.3795) (R084); its band B work below 3/8 was stopped unfinished and is
-not counted here; the general union-bound (UB) machinery belongs to agent ub — low5 supplies five-contact tests.
+not counted here; the general union-bound (UB) machinery belongs to agent ub — a research track supplies five-contact tests.
 
 ## Short answer
 1. Covered today (PROVED): (a) r ≤ 0.301 — ub's Theorem M1-T (contact-free; agents/ub/M1.md, reviewer PASS WITH FIXES ≈19:50 UTC):

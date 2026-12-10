@@ -5,7 +5,7 @@ Claim checked: an unconditional bound for Serre's open-image constant C_E that i
 polylogarithmic prime (p ≤ (17 log rad(2N_E N_E') + 100)^32), both with numbers.
 
 ## Searches
-- **arXiv monthly listings** (`.scratch/lst.py 'Serre|open image|surjectiv|isogen|Galois representation' math.NT`),
+- **arXiv monthly listings** (`[local file] 'Serre|open image|surjectiv|isogen|Galois representation' math.NT`),
   2026-10 and 2026-11: 13 title hits; none bounds C_E or the effective isogeny prime (Drinfeld modules, p-parity,
   7-adic images via Kummer descent 2610.06521, Serre weights, lifting, modularity). Zenodo `"open image"`: 31 records,
   none relevant.

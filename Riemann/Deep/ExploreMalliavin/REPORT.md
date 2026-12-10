@@ -1,14 +1,14 @@
 BARRIER: ζ's shift-dependent fourth-order means cannot lift the 1/√3 ceiling: they are carried by a vanishing length (sparse CUE windows plus a background match 𝒮, every normalized microscopic fourth-order mean and the kurtosis with zero density 1/√3, and → 0 with a low-frequency bulk that also copies ζ's one-point law, Selberg's CLT and L¹ ratio), the amplitude-modulation escape X = A·Y is impossible under an exact sinc spectrum, and no finite-chaos model even matches ζ's fourth order (node N8)
 
-# explore62 — Malliavin calculus (fourth-moment / squared-chaos inequalities, Kac–Rice in finite chaos) → N8 (Orca exploration, 20 Nov 2026)
+# analysis — Malliavin calculus (fourth-moment / squared-chaos inequalities, Kac–Rice in finite chaos) → N8
 
 ## 0. Repo check
 - `rg -n -i 'Malliavin|Nourdin|Peccati|Wiener chaos|fourth.moment theorem|Kac.Rice|Stein.s method' NOGO.md TREE.md Riemann/Deep/*/REPORT.md`: R343 (Kac–Rice: "random-model counts do not transfer"),
-  R347 (Stein's method: Berry–Esseen only), R476/explore14 (Beurling–Malliavin, Malliavin's synthesis failure: other Malliavin). No fourth-moment theorem, no squared-chaos inequality.
-- Read first: explore60 (ExploreOsc §1 C3: Gaussian witness, 1/√3), ceilaudit7 (CeilAudit7 §B: block mixtures 10.1%; open: G(x); heuristic X = A·Y).
+  R347 (Stein's method: Berry–Esseen only), R476/analysis (Beurling–Malliavin, Malliavin's synthesis failure: other Malliavin). No fourth-moment theorem, no squared-chaos inequality.
+- Read first: analysis (ExploreOsc §1 C3: Gaussian witness, 1/√3), ceilaudit7 (CeilAudit7 §B: block mixtures 10.1%; open: G(x); heuristic X = A·Y).
 
 ## 1. Transfer (tool, node, statements)
-Node N8, explore60's class 𝒮 (all untwisted second-order unfolded means → c(−1)^i sinc^{(i+j)}(u)), unfolded units (maximal zero density 1).
+Node N8, analysis's class 𝒮 (all untwisted second-order unfolded means → c(−1)^i sinc^{(i+j)}(u)), unfolded units (maximal zero density 1).
 Tool (Malliavin–Peccati school): Malicet–Nourdin–Peccati–Poly, arXiv 1503.02154, Thm 1.1 (TeX checked): F_i in the k_i-th Wiener chaos (F_i ∈ Ker(L + k_i I))
 ⇒ E[∏F_i²] ≥ ∏E[F_i²], equality iff jointly independent; with hypercontractivity E F⁴ ≤ 9^q (E F²)² in the q-th chaos.
 Notation: K_X(x) = E[X(0)²X(x)²]/(E X²)², M4 = K_X(0), G_X = K_X/M4 (ceilaudit7's G).
@@ -42,7 +42,7 @@ union). Reviewer's caveat: a line-spectrum factor, μ₁ = (δ_{−2π/3} + δ�
 
 
 ### 1c. Theorem 3 (dilution: microscopic fourth-order means cannot force zeros) — the answer to the brief's question
-Unfolding as explore60: F_f(v) = f(t)/√(2θ′(t)), v = θ(t)/π, ⟨·⟩_V = V^{−1}∫_V^{2V}dv. Inputs on f (ζ's values on the right):
+Unfolding as analysis: F_f(v) = f(t)/√(2θ′(t)), v = θ(t)/π, ⟨·⟩_V = V^{−1}∫_V^{2V}dv. Inputs on f (ζ's values on the right):
 (I2) 𝒮: ⟨F^{(i)}(v)F^{(j)}(v+u)⟩_V → c(−1)^i sinc^{(i+j)}(u), i, j ≤ J;
 (I4) every normalized microscopic fourth-order mean: ⟨F^{(i₀)}(v)F^{(i₁)}(v+x₁)F^{(i₂)}(v+x₂)F^{(i₃)}(v+x₃)⟩_V/⟨F⁴⟩_V → ζ's limit (fixed x's, i's ≤ J;
 contains G(x), R = π²/15 and the full four-point function);  (Ik) ⟨F⁴⟩_V/⟨F²⟩_V² ~ M4_ζ(V) ~ L²/(2π²) (Ingham);
@@ -58,11 +58,11 @@ C^J junctions of unfolded length 1; background scaled so (1 − p)c_g + η = 1; 
   the ≍ η²V/N → ∞ independent windows, the background O(1) (its derivative fourth moments are O(kurtosis): band-limited Gaussian blocks): ratios →
   the CUE limits, which are ζ's (leading term of the shifted fourth moment, Hughes–Young 2010 / Conrey et al.: arithmetic factor 1 at shifts → 0).
   Variant with ζ itself in the windows: needs window asymptotics; use windows of length ≫ T^{1−δ₀} (δ₀ = power saving of the shifted fourth moment), not T^{0.9}.
-- Zeros: (1 − p)·dens(g) + O(p) + O(#junctions) = dens(g) + o(1) (#junctions ≍ η²V/N). Choices of g: the Gaussian with covariance sinc (explore60, Rice 1/√3);
+- Zeros: (1 − p)·dens(g) + O(p) + O(#junctions) = dens(g) + o(1) (#junctions ≍ η²V/N). Choices of g: the Gaussian with covariance sinc (analysis, Rice 1/√3);
   Gaussian on long blocks of fraction q and ε-constant elsewhere (q/√3, kurtosis 3/q = O(1)); with (I1) these dead blocks already suffice (reviewer):
   q = (π/2)M1_ζ² gives density (π/(2√3))M1_ζ² ≍ L^{−1/2} → 0, kurtosis 3/q = O(L^{1/2}) = o(L²) (0.184 and 9.4 at M1 = 0.45); the thin-band mixture of §2b
   is lower at finite M1 (0.061) but heavier (kurtosis 51 at M1 = 0.45, 886 vs M4_ζ ≈ 5.1·10⁴ at L = 10³). ∎ (Unconditional; ζ enters only through its
-  limits: 𝒮 (explore60), the leading shifted fourth moment, Ingham's M4, Heath-Brown's M1. Densities are a.s. along the realization: ergodic background.)
+  limits: 𝒮 (analysis), the leading shifted fourth moment, Ingham's M4, Heath-Brown's M1. Densities are a.s. along the realization: ergodic background.)
 Why it works (chaos view): ζ's fourth cumulant is not small but divergent (κ₄/σ⁴ = M4 − 3 → ∞), the opposite end of the fourth-moment theorem;
 a divergent normalized moment is carried by a vanishing length, so any normalized input of order > 2 (any shifts) is diluted away.
 Not covered by Theorem 3: unnormalized fourth-order means at macroscopic shifts (x ≍ L, i.e. fixed α in t), where K_ζ = O(1) and can be < 1
@@ -94,9 +94,9 @@ join (one zero); smoothed at scale → 0 for the derivative means. With a = a_T 
 Numbers at fixed a in §2c.
 
 
-## 2. Tests (scripts in this folder, outputs in logs/; every run under memcap 290 MB + /usr/bin/time -l, peaks in the logs)
-Cap incidents: a first DH run was killed by memcap at 1336 MB (oscz's 10 MB Hurwitz temporaries grew RSS; fixed by chunk 16, flat 61 MB); a first cuewit run
-reached RSS 432 MB unseen by memcap's 2–3 s sampling (Bluestein FFT buffers at a prime-factor length; fixed by 2²¹ points, 139 MB). Logs hold the reruns.
+## 2. Tests (scripts in this folder, outputs in logs/; every run under resource wrapper  + /usr/bin/time -l, peaks in the logs)
+Cap incidents: a first DH run was killed by resource wrapper at [measurement omitted] (oscz's  Hurwitz temporaries grew RSS; fixed by chunk 16, flat [measurement omitted]); a first cuewit run
+reached RSS  unseen by resource wrapper's 2–3 s sampling (Bluestein FFT buffers at a prime-factor length; fixed by 2²¹ points, ). Logs hold the reruns.
 ### 2a. Exact CUE data (cue4.py → logs/cue4.log)
 - K_N(π) closed form verified as integers for N = 1, 2, 3, 10, 51, 100 (2, 4, 6, 36, 702, 2601) and against slogdet; K_N(π) = 1/2, 4/9, 3/8, …, 2601/10201 → 1/4.
 - G_N(x), x = ½, 1, 2, 4, 8, 16: 0.7139/0.2922/0.0731/0.0184/0.0047/0.0012 (N = 100) → 0.7208/0.3009/0.0752/0.0188/0.0047/0.0012 (N = 400) = ceilaudit7's;
@@ -122,12 +122,12 @@ f_a of Prop 4 (constant filler), a = τ/rms. "kept" = zeros(f_a)/zeros(Z); dC = 
 | 10⁸ (16.6) | 24.1 | 0.019 | 0.455 | 0.734 / 0.0082 / 0.0001 | 0.550 / 0.036 / 0.0006 | 0.434 / 0.081 / 0.0017 |
 | 10⁹ (18.9) | 25.6 | 0.021 | 0.530 | 0.720 / 0.0080 / 0.0001 | 0.526 / 0.037 / 0.0005 | 0.403 / 0.086 / 0.0018 |
 | 10¹⁰ (21.2) | 29.2 | 0.029 | 0.844 | 0.700 / 0.0086 / 0.0000 | **0.503** / 0.037 / 0.0003 | 0.383 / 0.086 / 0.0011 |
-(10⁹, 10¹⁰: logs/zdil_zeta_hi.log, 257 s, peak 60 MB.) At fixed perturbation the kept fraction falls steadily with T, ≈ −0.18 per unit of log L
+(10⁹, 10¹⁰: logs/zdil_zeta_hi.log, 257 s, peak [measurement omitted].) At fixed perturbation the kept fraction falls steadily with T, ≈ −0.18 per unit of log L
 (Selberg drift: the moments' carriers {|Z| ≳ rms} shrink); at 10¹⁰ ζ moved by 3.7% in its second-order means, by 1.3% in M4 and by ≤ 0.0003 in G
 keeps 50.3% < 1/√3 of its zeros; E_{0.2} (54.9% of the length) carries 99.53% of ⟨Z²⟩ and 100.00% of ⟨Z⁴⟩.
 
 
-### 2d. Theorem 3's witness at bounded scale (cuewit.py → logs/cuewit.log; 131072 units, 2²¹ points, peak RSS 139 MB)
+### 2d. Theorem 3's witness at bounded scale (cuewit.py → logs/cuewit.log; 131072 units, 2²¹ points,  )
 Gaussian background (exactly flat FFT spectrum on [−π, π]) + K = 295 independent CUE(40) windows, η = 0.300, p = 0.0900, λ = 1.826, cosine junctions:
 - zeros per unit 0.6158, predicted (1 − p)/√3 + p = 0.6154; second-order means C(u)/⟨f²⟩ = 0.8970, 0.6261, −0.0159, −0.2116, 0.1280 at u = ¼, ½, 1, 3/2, 5/2
   (sinc: 0.9003, 0.6366, 0, −0.2122, 0.1273).
@@ -137,10 +137,10 @@ Gaussian background (exactly flat FFT spectrum on [−π, π]) + K = 295 indepen
   ζ's own finite-height G (§2c) carries the same sampling caveat.
 
 ## 3. Adversarial test (does any of this tell ζ apart from Davenport–Heilbronn?)
-- The barrier is about the inputs, and they do not separate ζ from DH: DH (mod 5, κ as explore60) is c₁L(s,χ) + c₂L(s,χ̄) with |c₁| = |c₂|; its fourth
+- The barrier is about the inputs, and they do not separate ζ from DH: DH (mod 5, κ as analysis) is c₁L(s,χ) + c₂L(s,χ̄) with |c₁| = |c₂|; its fourth
   moment's L⁴ term is |c₁|⁴⟨|L_χ|⁴⟩ + |c₂|⁴⟨|L_χ̄|⁴⟩ (cross terms O(L²)), each with the CUE shape, so DH's normalized G → G_CUE = G_ζ and Theorem 3's
-  witness serves DH unchanged; explore60 already has DH in 𝒮 (|a_n|² averaged). At finite height they differ through the cross terms:
-  DH at t₀ = 10⁴ (1357 zeros on the line in 1500 units: 0.905 per unit, off-line zeros; logs/zdil_dh.log, oscz copy, |Im|/|Z| ≤ 1.5·10⁻¹¹, peak 44 MB):
+  witness serves DH unchanged; analysis already has DH in 𝒮 (|a_n|² averaged). At finite height they differ through the cross terms:
+  DH at t₀ = 10⁴ (1357 zeros on the line in 1500 units: 0.905 per unit, off-line zeros; logs/zdil_dh.log, oscz copy, |Im|/|Z| ≤ 1.5·10⁻¹¹, peak [measurement omitted]):
   M4 = 4.52 (ζ 8.25), G(½, 1, 2, 4) = 0.527, 0.186, 0.130, 0.203 (ζ 0.582, 0.172, 0.062, 0.043), K(4) = 0.915.
 - The dilution acts on DH the same way, only later (smaller kurtosis): a = 0.2 keeps 88.4% of DH's zeros (dC 0.021, dG 0.0010), a = 0.3 keeps 81.2%
   (ζ at the same height: 69.6%, 56.6%); DH's first 96 line zeros (logs/zdil_first100.log): 93.8%, 86.5% (ζ's first 100: 88%, 86%). So nothing here is a statement about ζ's zeros; it is a statement about what the inputs can see.
@@ -188,16 +188,16 @@ Gaussian background (exactly flat FFT spectrum on [−π, π]) + K = 295 indepen
   L^{−(m−3/2)²/4}, windows' TV share O(p), a.s. Rice density by ergodicity of Y and "Φ(Y) is not band-limited" added; no constraint ties the bulk's spectrum to the inputs.
 
 ## Suggested NOGO line
-- explore62 (Orca, exploration: Malliavin calculus — Malicet–Nourdin–Peccati–Poly squared-chaos inequality, fourth-moment theorem, Kac–Rice in finite chaos → N8 critical-line ceiling) BARRIER: ceilaudit7's open escape (shift-dependent fourth-order means) is closed. Its mechanism X = A·Y (A ≥ 0 independent) is impossible under an exact sinc spectrum (edge-atom lemma; "true to first order" false); finite-chaos models have K ≥ 1 and G ≥ 9^{−q} while ζ/CUE have G ≈ 3/(π²x²) and K_N(π) → 1/4 (exact; Rains), so chaos witnesses cannot match ζ (products of independent Gaussians: density ≥ 1/√3); dilution wins: independent CUE windows of vanishing length carrying the energy plus a background match 𝒮, every normalized microscopic fourth-order mean (G, R, full four-point function, derivatives) and the kurtosis, with zero density 1/√3 (Gaussian background), q/√3 (dead blocks), → 0 with a low-frequency bulk Φ(Y) copying ζ's one-point law below |Z| = L^{3/4}/log L, which adds Selberg's CLT and all one-point moments of order 0 < m < 3/2 (M1 included; HRS tail bounds; unconditional; negative orders only where finite); bounded-scale witness 0.6158 zeros per unit vs 0.6154 predicted; ζ dilutes itself: Z cut to {|Z| ≥ 0.2 rms} (second-order means ±3.7%, M4 −1.3%, G ±0.0003) keeps 69.6% → 50.3% of its zeros from t = 10⁴ to 10¹⁰ (DH 88.4% at 10⁴); reviewer: SOUND after fixes (Thm 3); escapes: mollified moments and other length-weighted microscopic two-point inputs, shifted non-polynomial means, macroscopic K(α), off-line values, arithmetic inputs [ExploreMalliavin](Riemann/Deep/ExploreMalliavin/REPORT.md)
+- analysis (analysis, exploration: Malliavin calculus — Malicet–Nourdin–Peccati–Poly squared-chaos inequality, fourth-moment theorem, Kac–Rice in finite chaos → N8 critical-line ceiling) BARRIER: ceilaudit7's open escape (shift-dependent fourth-order means) is closed. Its mechanism X = A·Y (A ≥ 0 independent) is impossible under an exact sinc spectrum (edge-atom lemma; "true to first order" false); finite-chaos models have K ≥ 1 and G ≥ 9^{−q} while ζ/CUE have G ≈ 3/(π²x²) and K_N(π) → 1/4 (exact; Rains), so chaos witnesses cannot match ζ (products of independent Gaussians: density ≥ 1/√3); dilution wins: independent CUE windows of vanishing length carrying the energy plus a background match 𝒮, every normalized microscopic fourth-order mean (G, R, full four-point function, derivatives) and the kurtosis, with zero density 1/√3 (Gaussian background), q/√3 (dead blocks), → 0 with a low-frequency bulk Φ(Y) copying ζ's one-point law below |Z| = L^{3/4}/log L, which adds Selberg's CLT and all one-point moments of order 0 < m < 3/2 (M1 included; HRS tail bounds; unconditional; negative orders only where finite); bounded-scale witness 0.6158 zeros per unit vs 0.6154 predicted; ζ dilutes itself: Z cut to {|Z| ≥ 0.2 rms} (second-order means ±3.7%, M4 −1.3%, G ±0.0003) keeps 69.6% → 50.3% of its zeros from t = 10⁴ to 10¹⁰ (DH 88.4% at 10⁴); reviewer: SOUND after fixes (Thm 3); escapes: mollified moments and other length-weighted microscopic two-point inputs, shifted non-polynomial means, macroscopic K(α), off-line values, arithmetic inputs [ExploreMalliavin](Riemann/Deep/ExploreMalliavin/REPORT.md)
 
-RH relevance: N8 (critical-line proportion; TREE.md record 67.3639%, mollified, unconditional; explore60's ceiling for 𝒮 alone 57.735%; this barrier:
-0% for 𝒮 + fourth order + one-point law, not conditional on RH). Unconditional barrier (ζ enters only through explore60's 𝒮-membership, the leading term of its shifted
+RH relevance: N8 (critical-line proportion; TREE.md record 67.3639%, mollified, unconditional; analysis's ceiling for 𝒮 alone 57.735%; this barrier:
+0% for 𝒮 + fourth order + one-point law, not conditional on RH). Unconditional barrier (ζ enters only through analysis's 𝒮-membership, the leading term of its shifted
 fourth moment (= CUE), Ingham's M4, Selberg's CLT and the Heath-Brown/HRS fractional-moment bounds): no argument whose inputs on Z are its
 second-order means, its normalized microscopic fourth-order means, its kurtosis and its one-point law proves a positive proportion of zeros on the line;
 a proof must weight ζ's bulk at microscopic shifts by length, as mollified moments do (Hardy–Littlewood ≫ T unmollified vs Selberg's positive proportion).
 
 ## Files
 Riemann/Deep/ExploreMalliavin/: cue4.py (exact CUE K_N, G_N, chaos thresholds), lpm1.py (M1 floor, continuum + J-band LP), zdil.py (self-dilution of ζ
-and DH; Riemann–Siegel and Euler–Maclaurin), rschk.py (RS vs mpmath), cuewit.py (Thm 3 witness, bounded scale), oscz_copy.py (explore60's oscz.py, Hurwitz chunk 256 → 16 to stop RSS growth);
-logs/: cue4.log, lpm1.log, cuewit.log, zdil_zeta.log (10⁴–10⁸), zdil_zeta_hi.log (10⁹, 10¹⁰), zdil_dh.log, zdil_first100.log, rschk.log (memcap peaks ≤ 74 MB inside).
+and DH; Riemann–Siegel and Euler–Maclaurin), rschk.py (RS vs mpmath), cuewit.py (Thm 3 witness, bounded scale), oscz_copy.py (analysis's oscz.py, Hurwitz chunk 256 → 16 to stop RSS growth);
+logs/: cue4.log, lpm1.log, cuewit.log, zdil_zeta.log (10⁴–10⁸), zdil_zeta_hi.log (10⁹, 10¹⁰), zdil_dh.log, zdil_first100.log, rschk.log (resource wrapper peaks ≤ [measurement omitted] inside).
 

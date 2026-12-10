@@ -1,5 +1,5 @@
 /-!
-# Round 117 — can family / thin-family methods say anything new about ζ itself? (scouts, own knowledge)
+# Round 117 — can family / thin-family methods say anything new about ζ itself? (review, own knowledge)
 
 All eight ideas: long shot or dead.
 * ζ_K = ζ·L(χ_D) averaged over D: a family bound beating X^1 would force ζ zero-free, but every family density

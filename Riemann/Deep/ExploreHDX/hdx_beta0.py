@@ -1,4 +1,4 @@
-# hdx_beta0.py (explore64): beta0 = min over integers 2 <= N' <= 100 of the best integer-cycle bound (hdx_path), all factorizations
+# hdx_beta0.py (analysis): beta0 = min over integers 2 <= N' <= 100 of the best integer-cycle bound (hdx_path), all factorizations
 # into <= 4 prime powers; for every window c <= 101 and link c' with an integer N' in (c', c) (N' > c' strictly), Lam*(c, c') >= beta0.
 import sys, math
 sys.path.insert(0, 'Riemann/Deep/ExploreHDX')

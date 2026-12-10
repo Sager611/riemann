@@ -1,7 +1,8 @@
-# t1_sign_barta.py (explore39): (a) sign structure of the reduced jump kernels; (b) Barta (Allegretto-Piepenbrink) lower bounds
+# t1_sign_barta.py (analysis): (a) sign structure of the reduced jump kernels; (b) Barta (Allegretto-Piepenbrink) lower bounds
 # lambda_0 >= inf_x (H phi)(x)/phi(x) in the Markov ranges (even: c <= rho; odd: c <= 2), phi = Galerkin ground state.
+import os as _paths_os
 import sys, numpy as np, math, json, time
-sys.path.insert(0, '.scratch/explore39'); from xform import Form
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_FE3DD36D99', 'input-fe3dd36d99'))); from xform import Form
 rho = 1.324717957244746
 print('ln rho = %.6f' % math.log(rho))
 # (a) kernel signs on a grid of [0,a]^2 (off-diagonal), continuous parts

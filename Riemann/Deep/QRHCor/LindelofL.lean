@@ -8,7 +8,7 @@ For η, ε > 0 there is C such that for every q, every χ ≠ 1 mod q and every 
 Re s ≥ 7/8 + η:
   ‖L(s, χ)‖ ≤ C (q(|t| + 8))^ε  and  ‖L(s, χ)⁻¹‖ ≤ C (q(|t| + 8))^ε   (`LFunction_lindelof`).
 This is the Lindelöf hypothesis in the q- and t-aspects for all Dirichlet L-functions to the right
-of 7/8, from OpenAI's zero-free half-plane (Riemann/Deep/QRH/).
+of 7/8, from external's zero-free half-plane (Riemann/Deep/QRH/).
 
 Proof: the three-circles argument of `Fayed.PNTError.inv_zeta_bound_strip` (copied, then adapted)
 for J = log L(c + ·, χ) - log L(c, χ), c = 3 + it. Inputs: ‖L(w, χ)‖ ≤ q‖w‖/Re w

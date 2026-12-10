@@ -1,1 +1,0 @@
-timeout 7200 $PY Borsuk/agents/cex4/tri2_adv.py 600 5 Borsuk/agents/cex4/aws/tri2one_s5 1e-7 one > Borsuk/agents/cex4/aws/tri2one_s5.out 2>&1 & timeout 7200 $PY Borsuk/agents/cex4/tri2_adv.py 600 6 Borsuk/agents/cex4/aws/tri2one_s6 1e-7 one > Borsuk/agents/cex4/aws/tri2one_s6.out 2>&1 & wait

@@ -1,6 +1,6 @@
-NO IDEA: Schrödinger tools re-encode known machinery: the Prüfer angle of Z is Levinson–Montgomery's arg ζ′ count, Birman–Schwinger/Weinstein–Aronszajn are explore39's pinning and the N1 record's own dual check, and phase-space counts 2 ln c·E e^{X_c} are vacuous (side law: the record's BS rank follows that count, ×0.87–1.55 for c = 10…71).
+NO IDEA: Schrödinger tools re-encode known machinery: the Prüfer angle of Z is Levinson–Montgomery's arg ζ′ count, Birman–Schwinger/Weinstein–Aronszajn are analysis's pinning and the N1 record's own dual check, and phase-space counts 2 ln c·E e^{X_c} are vacuous (side law: the record's BS rank follows that count, ×0.87–1.55 for c = 10…71).
 
-# ExploreBS — explore57: spectral theory of Schrödinger operators → N8, N13, N1 (Orca exploration, 20 Nov 2026)
+# ExploreBS — analysis: spectral theory of Schrödinger operators → N8, N13, N1
 
 Field: Birman–Schwinger, Weinstein–Aronszajn/Aronszajn–Donoghue, bound-state counting (Bargmann, Calogero, CLR,
 Lieb–Thirring, Berezin–Lieb), Sturm oscillation/comparison and Prüfer angles. Repo check (rg, NOGO + Deep reports):
@@ -13,9 +13,9 @@ ExploreGFF (nodal counts k ≤ 3). Scripts: `code/`, outputs: `logs/`.
 |---|---|---|---|
 | (d) Prüfer angle of Z w.r.t. the θ-oscillator | N8 | φ = 3π/2 − θ − arg ζ′(½+it), exact; crossings = zeros of Z | Levinson–Montgomery 1974, Berndt 1970 (argument principle for ζ′) |
 | (d) Prüfer frequency ω | N8 | Z + iZ′/ω = −(L/ω)e^{iθ}(ζ + ζ′/L), L = θ′ − ω: Levinson's V | Levinson 1974 (L = log(T/2π) constant) |
-| (d) Sturm comparison per gap | N8 | Picone/Wirtinger per gap | explore53, gapjinf (per-gap class) |
-| (a)+(b) BS / W–A, rank-one pole | N13, N1 | Q^ev = B^ev + 2cc*, Q^odd = B^odd − 2ss*; interlacing pins μ₁(B^ev), μ₀(B^odd) within the ladder | explore39 (Lévy pinning), explore17/weildefl (deflation) |
-| (a) BS at an off-line point | N1 | Christoffel function of on-line zeros at a = γ − iβ | explore38, explore19 (detection law), morirate |
+| (d) Sturm comparison per gap | N8 | Picone/Wirtinger per gap | analysis, gapjinf (per-gap class) |
+| (a)+(b) BS / W–A, rank-one pole | N13, N1 | Q^ev = B^ev + 2cc*, Q^odd = B^odd − 2ss*; interlacing pins μ₁(B^ev), μ₀(B^odd) within the ladder | analysis (Lévy pinning), analysis/weildefl (deflation) |
+| (a) BS at an off-line point | N1 | Christoffel function of on-line zeros at a = γ − iβ | analysis, analysis (detection law), morirate |
 | (c) Berezin–Lieb / CLR / Weyl | N1 | Σλ₋ ≤ (ℓ/2π)∫σ₋ for every admissible symbol; = 0 iff a nonnegative Krein extension exists | the record: a lattice symbol whose negative nodes a BS check shows not to bind (Chekmachev) |
 | (c) Bargmann, Calogero, GGMT | — | need a local operator −d² + V; Weil's form is nonlocal | — |
 
@@ -49,7 +49,7 @@ Z′/θ′ = r cos φ, φ continuous. Statements (exact unless marked):
   Routine; not a node advance.
 - Gaps: π = ∫_gap φ′ (exact). A long gap needs the ζ′-zero Poisson mass near it to be thin; short gaps need a ζ′ zero
   close to the line (Soundararajan 1998, Zhang 2001, Radziwiłł 2014). Per-gap Sturm/Picone bounds are Wirtinger's class
-  (explore53, gapjinf). No non-local inequality comes out: φ′ is a ratio, its mean values over gaps are not available.
+  (analysis, gapjinf). No non-local inequality comes out: φ′ is a ratio, its mean values over gaps are not available.
 - (P4) integrated over [t₀, T] (each Poisson term gives ±π up to edge terms O(log T)) is Levinson–Montgomery:
   N₀(T) = (T/2π) log 2 + N₁⁺(T) − N₁⁻(T) + O(log T), so with Berndt N − N₀ = 2N₁⁻ + O(log T) (N₁^± = zeros of ζ′
   right/left of the line). The Prüfer picture re-derives it in two lines; nothing beyond it.
@@ -57,28 +57,28 @@ Z′/θ′ = r cos φ, φ continuous. Statements (exact unless marked):
 ## 2. Transfers (a)+(b): Birman–Schwinger and Weinstein–Aronszajn → N13, N1 (reductions, no new test needed)
 
 - Exact rank-one structure (wmat.py normalisation, window length ℓ = ln c): Q^ev = B^ev + 2|c⟩⟨c|, Q^odd = B^odd − 2|s⟩⟨s|,
-  c = cosh(x/2), s = sinh(x/2) on the window, B = Arch − Prime = E_c − S(c) (explore39: E_c a killed Lévy generator with
+  c = cosh(x/2), s = sinh(x/2) on the window, B = Arch − Prime = E_c − S(c) (analysis: E_c a killed Lévy generator with
   prime jumps, S(c) = 2Σ_{n<c}Λ(n)/√n − ψ(¼) + ln π). The pole is ζ-specific (DH and L(s, χ₅) have none).
 - Cauchy/Aronszajn interlacing: λ_k(Q^ev) ∈ [μ_k(B^ev), μ_{k+1}(B^ev)], λ_k(Q^odd) ∈ [μ_{k−1}(B^odd), μ_k(B^odd)].
   Weinstein–Aronszajn: the eigenvalues of Q^ev off σ(B^ev) are the zeros of w(z) = 1 + 2⟨c, (B^ev − z)⁻¹c⟩, so
   Q^ev ≥ 0 ⟺ N(B^ev) = 0, or N(B^ev) = 1 and w(0) ≤ 0 (c generic, 0 ∉ σ(B^ev)); Q^odd ≥ 0 ⟺ B^odd > 0 and
   2⟨s, (B^odd)⁻¹s⟩ ≤ 1 (the rank-one Birman–Schwinger principle).
 - Under RH this pins 0 ≤ λ₀(Q^ev) ≤ μ₁(B^ev) ≤ λ₁(Q^ev) and 0 ≤ λ₀(Q^odd) ≤ μ₀(B^odd) ≤ λ₁(Q^odd): the second even and
-  first odd decay rates of the Lévy process sit within the Weil ladder (≈ e^{−4πc}) of S(c) — explore39's pinning, now as
+  first odd decay rates of the Lévy process sit within the Weil ladder (≈ e^{−4πc}) of S(c) — analysis's pinning, now as
   interlacing.
   So a W–A certificate of CCM's step one needs lower bounds on μ₂(B^ev) ≤ λ₂(Q^ev) and on the odd W–A root, both
   ladder-small: no precision is saved by the rank-one splitting.
 - Any Birman–Schwinger splitting Q = A − V (A ≥ 0, V ≥ 0): if Qψ = εψ then ‖V^{1/2}A^{−1}V^{1/2}‖ ≥ 1 − ε/⟨ψ, Aψ⟩, so
-  the BS margin is ≤ min_k ε_k/⟨ψ_k, Aψ_k⟩ over the ≈ 2c ladder vectors (explore19 counts c per parity): an O(1)
+  the BS margin is ≤ min_k ε_k/⟨ψ_k, Aψ_k⟩ over the ≈ 2c ladder vectors (analysis counts c per parity): an O(1)
   margin forces A itself to carry the ladder (A ψ_k ≈ ε_k), i.e. a certificate of A ≥ 0 at the same precision
-  (explore17's Φ-ladder deflation and weildefl's cost comparison are the instances).
+  (analysis's Φ-ladder deflation and weildefl's cost comparison are the instances).
 - BS at an off-line point a = γ − iβ (one moved pair, all else on the line) is the Christoffel function of the on-line
-  zeros at a (explore38) and gives explore19's detection law c* ≈ 0.072m + 0.73; the rank-two W–A determinant adds no
+  zeros at a (analysis) and gives analysis's detection law c* ≈ 0.072m + 0.73; the rank-two W–A determinant adds no
   freedom. Not repeated here.
 
 ## 3. Tests (numbers; scripts in code/, outputs in logs/)
 
-### 3.1 Prüfer (d) on ζ and DH — p1_prufer.py (mpmath siegelz/zeta derivatives, dps 15–20; every run ≤ 16 MB)
+### 3.1 Prüfer (d) on ζ and DH — p1_prufer.py (mpmath siegelz/zeta derivatives, dps 15–20; every run ≤ [measurement omitted])
 - (P1) φ + θ + arg ζ′(½+it) ≡ 3π/2 (mod 2π) to 12 digits at t = 20.5, 37.3, 61.1, 99.9, 143.2, 201.7, 280.4, 1000.3, 5000.7
   (logs/p1_ident.log).
 - ζ on [18, 300], step 0.02 (14 101 points, 1146 s): sign changes of Z = 137 = net kπ-crossings of φ = N(300) − N(18)
@@ -88,14 +88,14 @@ Z′/θ′ = r cos φ, φ continuous. Statements (exact unless marked):
 - DH (Davenport–Heilbronn, f = 5^{−s}Σ a_r ζ(s, r/5), ϑ_DH = Im log Γ(¾ + it/2) + (t/2) log(5/π); logs/p1_dh_18_25.log,
   logs/p1_dh_80_92.log): on [18, 25] φ′ ≥ 0.968;
   on [80, 92] sign changes = kπ-crossings = 6, but φ′ < 0 at 29 grid points, min φ′ = −9.50 at t = 85.70, at DH's
-  off-line zero 0.8085 + 85.6993i (explore23's list). p7_dhprime.py locates the cause: DH′ has the zero
+  off-line zero 0.8085 + 85.6993i (analysis's list). p7_dhprime.py locates the cause: DH′ has the zero
   0.4053715 + 85.7051360i, 0.0946 LEFT of the line (Speiser fails; DH's zero pair 0.8085/0.1915 + 85.6993i), whose
   Poisson term at 85.70 is −10.54; with ½ log 2 and ≈ +0.69 from the other DH′ zeros this is the observed −9.50
   (logs/p7_dhprime.log; its other 'roots' at Re s ≈ 51–57 are underflow artefacts of f′ ≈ 5^{−s}, discarded).
   The Prüfer phase runs backwards exactly where Speiser fails: zero verification, nothing more.
 
 ### 3.2 Rank-one pole, Cauchy/Aronszajn interlacing, Weinstein–Aronszajn scalars (a)+(b) — p3b_interlace.py
-Galerkin, CCM Fourier basis N = 30 (wmat.py of explore19/39), mpmath eigsy at 80 digits (Galerkin values are upper
+Galerkin, CCM Fourier basis N = 30 (wmat.py of analysis/39), mpmath eigsy at 80 digits (Galerkin values are upper
 bounds; c = 10 is not converged at N = 30, only the pattern is used). Lowest three eigenvalues, logs/p3b_interlace.log:
 
 | c | sector | Q | B = Q − pole | W–A scalar at 0 |
@@ -110,7 +110,7 @@ bounds; c = 10 is not converged at N = 30, only the pattern is used). Lowest thr
 Reading: B^ev has exactly one negative eigenvalue (the archimedean–prime well at t ≈ 0, −1.29 … −5.12), the pole lifts
 it; μ₁(B^ev) sits between λ₀(Q^ev) and λ₁(Q^ev), and the even W–A scalar is ≈ −0.7 λ₀(Q^ev): every quantity a
 Weinstein–Aronszajn or Birman–Schwinger certificate of positivity or of CCM's step one must bound is ladder-small.
-The splitting saves no precision (explore39's pinning, as interlacing).
+The splitting saves no precision (analysis's pinning, as interlacing).
 
 ### 3.3 Bound-state counting (c): Weyl / Berezin–Lieb / CLR-type counts are vacuous — p2_berezin.py
 Pole-free part B = Toeplitz compression of the symbol σ_c(t) = Ω(t) − X_c(t), Ω = Re ψ(¼ + it/2) − ln π,
@@ -146,7 +146,7 @@ Speiser holds); the argument principle on [0.501, 5] × [1.5, 130] gives 29.0 = 
 smooth, rising at both ends (O(1/t) on the left, the ζ′ zeros above 133 on the right), while φ′ itself ranges over
 [0.593, 3.059]. So φ′ = ½ log 2 + (Poisson-smoothed ζ′ zeros) to 1 % of its size: the zeros of Z are generated by the
 zeros of ζ′, each ζ′ zero at distance δ′ from the line contributing a Poisson bump of mass π and width δ′.
-logs/p4_zetaprime.log (284 s, 26 MB).
+logs/p4_zetaprime.log (284 s, ).
 
 ### 3.5 Side result: the record's Birman–Schwinger rank follows the Bohr–Jessen Weyl count — p5_lattice.py, p6_bsrank.py
 Chekmachev's certificate (N1 record; Zenodo 23848597, audited ChekAudit, WeilZeta, ExploreFMM) reduces Q_c ⪰ ε to his
@@ -171,18 +171,18 @@ that aclgh2 found for ACLG's onset. Empirical, about one method's cost; the scan
 
 - Prüfer (P1–P3): identities for every real-on-the-line function with a functional equation (DH: same counts, 6 = 6 on
   [80, 92]); they separate nothing. (P4)'s floor separates ζ from DH (φ′_DH = −9.50 at 85.70) only because Speiser's
-  criterion (no ζ′ zero left of the line) is RH itself, locally: it is zero verification, as explore23/explore41 found for
+  criterion (no ζ′ zero left of the line) is RH itself, locally: it is zero verification, as analysis/analysis found for
   ordinate statistics.
 - Pole interlacing (a)+(b): the pole is ζ's (DH and L(s, χ₅) have none), but the conclusion "every BS/W–A margin is
   ladder-small" holds for DH below its failure c ∈ (30, 31) too (DH even λ₀ = 8.8e−8, 4.5e−18 at c = 10, 20,
-  ExploreEntropy's table; 9.0e−8 at c = 10 in logs/p3_polefree_N30.log; explore19's depth slope −4π/5): structure of positive Weil-type forms, not RH information.
+  ExploreEntropy's table; 9.0e−8 at c = 10 in logs/p3_polefree_N30.log; analysis's depth slope −4π/5): structure of positive Weil-type forms, not RH information.
 - Counting (c): vacuity holds for any positive form whose symbol has negative excursions (any Weil form with
   Euler-product coefficients); W(c) uses the Euler product (independent phases p^{−it}, weights Λ(n)n^{−½}) and so is
   ζ-specific in its numbers, but says nothing about positivity: it is a cost, not a criterion.
 
 ## 5. Novelty
-- arXiv API: HTTP 429 on every query (web_search approach arxiv ×11, with 15 s retries, and .scratch/axq.py ×4,
-  05:08–05:50 UTC); listing scan (.scratch/lst.py, math.NT/CA/CV/SP/FA/PR, Oct–Nov 2026) for Prüfer, Birman–Schwinger,
+- arXiv API: HTTP 429 on every query (web_search approach arxiv ×11, with 15 s retries, and [local file] ×4,
+  05:08–05:50 UTC); listing scan ([local file], math.NT/CA/CV/SP/FA/PR, Oct–Nov 2026) for Prüfer, Birman–Schwinger,
   Aronszajn, Berezin, Lieb–Thirring, Cwikel, Bargmann, Sturm, Levinson, Speiser, Hardy's Z, zeta′, Weil form, lattice
   minorant, Bohr–Jessen: only off-topic titles plus 2610.32704 (Weil-form spectral convergence, already in TREE) and
   2611.21551 (complex moments of ζ′, not this); Zenodo '"Prüfer" zeta', '"Birman-Schwinger" Weil': nothing relevant.
@@ -197,8 +197,8 @@ that aclgh2 found for ACLG's onset. Empirical, about one method's cost; the scan
   Levinson–Montgomery/Berndt count, its frequency freedom is Levinson's choice of V, per-gap Sturm comparison is
   Wirtinger's class; the RH floor φ′ ≥ ½ log 2 (P4) is routine and weak (gaps ≤ 2π/log 2 ≈ 9.06). Large gaps would need
   mean values of the ratio φ′ over gaps, which are not available: no non-local inequality comes out.
-- (a)+(b) Birman–Schwinger/Weinstein–Aronszajn → N13, N1: re-encodings (explore39's pinning, explore17/weildefl
-  deflation, explore38/explore19 detection); interlacing puts every margin into the ladder (§3.2); BS is already the
+- (a)+(b) Birman–Schwinger/Weinstein–Aronszajn → N13, N1: re-encodings (analysis's pinning, analysis/weildefl
+  deflation, analysis/analysis detection); interlacing puts every margin into the ladder (§3.2); BS is already the
   record's dual check.
 - (c) counting → N1: Weyl/Berezin–Lieb counts 2 ln c·E[e^{X_c}] = exp((½ + o(1)) ln²c) against one true negative
   direction of the pole-free form (the archimedean well, lifted by the pole) and none of Q: vacuous; the record method is
@@ -211,13 +211,13 @@ that aclgh2 found for ACLG's onset. Empirical, about one method's cost; the scan
   the floor (P4), which assumes RH.
 
 ## Suggested NOGO line
-- explore57 (Orca, exploration: spectral theory of Schrödinger operators — Birman–Schwinger, Weinstein–Aronszajn/Aronszajn–Donoghue, Weyl/Berezin–Lieb/CLR counting, Sturm/Prüfer → N8, N13, N1) NO IDEA: the Prüfer angle of Z against the θ-oscillator is 3π/2 − θ − arg ζ′(½+it) (12 digits), its kπ-crossings are the zeros (137 = 137 on [18, 300]) and its frequency is Levinson's V: the Levinson–Montgomery count; φ′ = ½ log 2 + Poisson terms of the ζ′ zeros (residual 0.009–0.012 on [30, 95]), so RH gives only φ′ ≥ ½ log 2 (gaps ≤ 9.06), and DH's phase runs backwards (φ′ = −9.50 at 85.70, a DH′ zero 0.0946 left of the line): zero verification; per-gap Sturm is Wirtinger (explore53, gapjinf); the rank-one pole interlaces every BS/W–A margin into the ladder (w(0) ≈ −0.7λ₀ at c = 5, 10; explore39's pinning) and BS is already the record's dual check (Chekmachev Thm 5.1); Weyl/Berezin–Lieb counts 2 ln c·E e^{X_c} = exp((½ + o(1)) ln²c) (37, 313, 4686 at c = 10, 20, 47) face one true negative direction (the archimedean well): vacuous; the record is exactly a lattice symbol plus a BS proof that its negative nodes do not bind, and its BS order (his Table A.2) tracks that count within ×0.87–1.55 for c = 10…71 (38,377 vs 24,895 at c = 71), so c = 100 needs ≈ 1.1·10⁵ [ExploreBS](Riemann/Deep/ExploreBS/REPORT.md)
+- analysis (analysis, exploration: spectral theory of Schrödinger operators — Birman–Schwinger, Weinstein–Aronszajn/Aronszajn–Donoghue, Weyl/Berezin–Lieb/CLR counting, Sturm/Prüfer → N8, N13, N1) NO IDEA: the Prüfer angle of Z against the θ-oscillator is 3π/2 − θ − arg ζ′(½+it) (12 digits), its kπ-crossings are the zeros (137 = 137 on [18, 300]) and its frequency is Levinson's V: the Levinson–Montgomery count; φ′ = ½ log 2 + Poisson terms of the ζ′ zeros (residual 0.009–0.012 on [30, 95]), so RH gives only φ′ ≥ ½ log 2 (gaps ≤ 9.06), and DH's phase runs backwards (φ′ = −9.50 at 85.70, a DH′ zero 0.0946 left of the line): zero verification; per-gap Sturm is Wirtinger (analysis, gapjinf); the rank-one pole interlaces every BS/W–A margin into the ladder (w(0) ≈ −0.7λ₀ at c = 5, 10; analysis's pinning) and BS is already the record's dual check (Chekmachev Thm 5.1); Weyl/Berezin–Lieb counts 2 ln c·E e^{X_c} = exp((½ + o(1)) ln²c) (37, 313, 4686 at c = 10, 20, 47) face one true negative direction (the archimedean well): vacuous; the record is exactly a lattice symbol plus a BS proof that its negative nodes do not bind, and its BS order (his Table A.2) tracks that count within ×0.87–1.55 for c = 10…71 (38,377 vs 24,895 at c = 71), so c = 100 needs ≈ 1.1·10⁵ [ExploreBS](Riemann/Deep/ExploreBS/REPORT.md)
 
 ## Files
 code/p1_prufer.py (Prüfer scans ζ, DH), p2_berezin.py (Weyl/Berezin–Lieb/Bohr–Jessen), p3_polefree.py and
 p3b_interlace.py (Galerkin, pole interlacing, W–A scalars; reuse ExploreFunctional/code/wmat.py), p4_zetaprime.py (ζ′
 zeros, (P4) residual), p5_lattice.py (negative lattice nodes of σ_c), p6_bsrank.py (BS order vs W(c)), p7_dhprime.py
-(DH′ zero at 85.7); logs/ holds every output (memcap peaks 0–126 MB; one process at a time).
+(DH′ zero at 85.7); logs/ holds every output (resource wrapper peaks 0–; one process at a time).
 
 RH relevance: N8 (Prüfer = Levinson's method, no new bound); N1 and N13 (no new bound; a certificate-size law for the N1
 record method).

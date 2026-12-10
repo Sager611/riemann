@@ -2,6 +2,9 @@
 """cex4: independent re-check of a cert_tstar.py certificate (JSON only): exact admissibility with integer arithmetic
 (a + b sqrt3 coordinates), the contacts = exact unit triangle centred at 0, edges = pairs with |x - y|^2 >= T2 recomputed here,
 fresh CNF, kissat + drat-trim.  Usage: tstar_check.py CERT.json"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import sys, json, subprocess
 from fractions import Fraction as F
 from math import gcd
@@ -32,8 +35,8 @@ for k in range(3):
     for l in range(k + 1, 3): ok &= sq(P[k], P[l]) == (F(1), F(0))
 var = lambda v, c: v * 5 + c + 1
 cl = [[var(v, c) for c in range(5)] for v in range(n)] + [[-var(u, c), -var(v, c)] for (u, v) in E for c in range(5)]
-cnf = '/tmp/tstar_check.cnf'; open(cnf, 'w').write('p cnf %d %d\n' % (5 * n, len(cl)) + ''.join(' '.join(map(str, c)) + ' 0\n' for c in cl))
-KS = 'Borsuk/.scratch/tools/kissat/build/kissat'; DT = 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+cnf = (_paths_os.path.join(_paths_tmp(), 'tstar_check.cnf')); open(cnf, 'w').write('p cnf %d %d\n' % (5 * n, len(cl)) + ''.join(' '.join(map(str, c)) + ' 0\n' for c in cl))
+KS = (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')); DT = (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 rk = subprocess.run([KS, '-q', cnf, cnf + '.drat', '--no-binary'], capture_output=True, text=True).returncode
 dt = 's VERIFIED' in subprocess.run([DT, cnf, cnf + '.drat'], capture_output=True, text=True).stdout
 print(json.dumps({'N': n, 'admissible_exact': bool(ok), 'T': float(T2) ** 0.5, 'edges': len(E), 'same_edges_as_cert': sorted(map(tuple, J['edges_list'])) == E,

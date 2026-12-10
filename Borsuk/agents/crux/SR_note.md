@@ -4,7 +4,7 @@ Status: PROVED — fresh reviewer 3 on the repaired text: NO GAPS (review/SR_rev
 had found only two definition gaps (empty classes; the weight formula where τ = 1), repaired as they proposed; Lemma P is
 reviewer 2's. Minor (reviewer 3): closed refinement = open refinement of order ≤ n, finite subcover, closed shrinking; in the
 skeleton extension 0-simplices take arbitrary opposite values, 1-simplices use path-connectedness.
-Generalises Theorem FS (FS_note.md: finite singular sets) and Hadwiger (smooth bodies). Novelty scout: exact iff not found.
+Generalises Theorem FS (FS_note.md: finite singular sets) and Hadwiger (smooth bodies). Novelty review: exact iff not found.
 Facts K1–K4 and Proposition N are in FS_note.md (refereed).
 
 ## Statement

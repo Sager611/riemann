@@ -1,9 +1,10 @@
 
 # zp_rs.py: |zeta'(rho)| for the first 2,001,052 zeros (Odlyzko zeros6), via flint (low) and vectorized Riemann-Siegel Z'(t) (high).
+import os as _paths_os
 import gzip, time, sys, numpy as np, mpmath as mp
 from flint import acb, ctx, acb_series
 t0=time.time()
-DL='/Users/adriansager/playground/riemann/.scratch/chaudit/dl/'
+DL=(_paths_os.environ.get('RIEMANN_PATH_E327103078', 'input-e327103078') + '/')
 g=np.loadtxt(gzip.open(DL+'zeros6.gz','rt'))
 print('zeros',len(g),g[0],g[-1],'load s',round(time.time()-t0,1),flush=True)
 # Chebyshev fit of Psi(p)=cos(2pi(p^2-p-1/16))/cos(2pi p) on [0,1]
@@ -54,5 +55,5 @@ print('validation n=%d max rel %.3e median %.3e'%(len(rel),max(rel),np.median(re
 # compare Odlyzko zero positions with flint zeros at a few indices
 for n0 in [1,1000,100000,1000000,2001052]:
     z=acb.zeta_zero(n0); print('zero',n0,'odlyzko',g[n0-1],'flint',z.imag.mid(),flush=True)
-np.save('/Users/adriansager/playground/riemann/.scratch/chaudit/zp.npy',np.vstack([g,out]))
+np.save((_paths_os.environ.get('RIEMANN_PATH_353712CEF7', 'input-353712cef7.npy')),np.vstack([g,out]))
 print('saved; total s',round(time.time()-t0,1))

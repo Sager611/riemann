@@ -1,1 +1,0 @@
-ps aux | grep -E "normal4|xadv|xang|xconf" | grep -v grep | awk "{print \$2, \$10, \$12, \$13, \$14}" > Borsuk/agents/normal4/aws/ps1.txt; uptime >> Borsuk/agents/normal4/aws/ps1.txt

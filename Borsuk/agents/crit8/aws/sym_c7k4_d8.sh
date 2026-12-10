@@ -1,1 +1,0 @@
-cd Borsuk/agents/crit8 && /usr/bin/time -v $PY code/circ_sos_sym.py 28 1,6,7,8,13,14 8 1e-4 CLARABEL aws/sym_c7k4_d8.npz > aws/sym_c7k4_d8.out 2>&1 && $PY code/circ_sos_cert.py aws/sym_c7k4_d8.npz aws/cert_c7k4_d8.json > aws/cert_c7k4_d8.out 2>&1 && $PY code/circ_sos_verify.py aws/cert_c7k4_d8.json > aws/verify_c7k4_d8.out 2>&1

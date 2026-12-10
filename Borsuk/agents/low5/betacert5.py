@@ -3,6 +3,7 @@ monochromatic distances < t (agent low5): far graph {|x - y|^2 >= t^2} built in 
 CNF (5 colours, at-least-one + conflict clauses + one symmetry-breaking unit pair), kissat with a DRAT proof, drat-trim check.
 UNSAT + "s VERIFIED" => beta5(K) >= t for this K (every partition of K into 5 parts has a part of diameter >= t).
 Usage: betacert5.py SET.json t_num/t_den OUTPREFIX"""
+import os as _paths_os
 import sys, json, subprocess, numpy as np
 from fractions import Fraction as Fr
 D = json.load(open(sys.argv[1])); t = Fr(sys.argv[2]); OUT = sys.argv[3]; t2 = t * t
@@ -27,7 +28,7 @@ for (i, j) in E:
 if E: cls.append([v(E[0][0], 0)]); cls.append([v(E[0][1], 1)])
 with open(OUT + '.cnf', 'w') as f:
     f.write(f'p cnf {5 * n} {len(cls)}\n'); f.writelines(' '.join(map(str, c)) + ' 0\n' for c in cls)
-TOOLS = '../../.scratch/tools/'
+TOOLS = (_paths_os.environ.get('RIEMANN_PATH_FD007EDC89', 'input-fd007edc89') + '/')
 k = subprocess.run([TOOLS + 'kissat/build/kissat', '-q', OUT + '.cnf', OUT + '.drat', '--no-binary'], capture_output=True, text=True)
 res = 'UNSAT' if k.returncode == 20 else ('SAT' if k.returncode == 10 else f'kissat rc {k.returncode}')
 ver = ''

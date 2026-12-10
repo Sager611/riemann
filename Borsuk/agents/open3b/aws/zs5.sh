@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/cert_zone.py 1 0 1 227/2 998001/1000000 40000000

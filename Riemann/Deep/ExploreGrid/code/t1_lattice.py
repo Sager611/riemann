@@ -1,4 +1,4 @@
-# t1_lattice.py (explore21): grid-code optimality of 2D lattices vs the zeros of their Epstein zeta functions.
+# t1_lattice.py (analysis): grid-code optimality of 2D lattices vs the zeros of their Epstein zeta functions.
 # A) table: packing density, theta energy theta(1), Epstein Z(2) at covolume 1, class number, Euler product or not.
 # B) D = -15 non-principal form Q2 = 2x^2+xy+2y^2: Z_Q2 = zeta*L(chi_-15) - L(chi_-3)*L(chi_5) (checked at s = 3 by a direct lattice sum),
 #    zeros: on-line sign changes vs the argument-principle total; off-line zeros located by minima of |Z_Q2| and Newton.

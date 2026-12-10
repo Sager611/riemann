@@ -1,4 +1,4 @@
-# audit of Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean ( 5334 lines )
+# audit of [local file] ( 5334 lines )
 sorry/admit                  0
 axiom decl                   0
 native_decide (tactic)       2

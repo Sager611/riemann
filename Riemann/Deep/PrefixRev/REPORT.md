@@ -16,7 +16,7 @@ restricted to a Beatty set; block systems must be residue classes mod d, and a l
 shows one survives iff α | n. Then Jones's classification of primitive groups with an n-cycle (CFSG)
 plus a short fixed-point bound for collineations (r_k fixes more than n/2 points) gives A_n.
 
-Verification (verify.py, 31 s, 62 MB, exit 0): every claim for all n ≤ 101; G ⊇ A_n there is also
+Verification (verify.py, 31 s, , exit 0): every claim for all n ≤ 101; G ⊇ A_n there is also
 proved without CFSG via explicit Jordan p-cycles; sympy group orders for n ≤ 25 and the wreath orders
 for n ≤ 51; the fixed-point bound brute-forced on 9 small projective spaces.
 

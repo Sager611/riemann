@@ -1,4 +1,5 @@
-# explore44 c2: Bohr-lift Monte Carlo at sigma for zeta and Davenport-Heilbronn (DH = c1 L(s,chi) + conj(c1) L(s,chibar), chi mod 5, chi(2) = i).
+# analysis c2: Bohr-lift Monte Carlo at sigma for zeta and Davenport-Heilbronn (DH = c1 L(s,chi) + conj(c1) L(s,chibar), chi mod 5, chi(2) = i).
+import os as _paths_os
 import numpy as np, json, time, sys
 t0 = time.time(); rng = np.random.default_rng(44)
 def primes_upto(n):
@@ -39,10 +40,10 @@ for sig in [0.6, 0.7, 0.8]:
              dh_low={str(q): float(np.mean(ld - ld.mean() < -q)) for q in rs}, dh_low_abs={str(q): float(np.mean(ld < -q)) for q in rs},
              zeta_q=[float(v) for v in np.quantile(lz, [1e-3, 1e-2, 0.5, 0.99, 0.999])], dh_q=[float(v) for v in np.quantile(ld, [1e-4, 1e-3, 1e-2, 0.5, 0.99])])
     res[str(sig)] = r
-    np.save('/Users/adriansager/playground/riemann/.scratch/explore44/lift_zeta_%g.npy' % sig, lz.astype(np.float32))
-    np.save('/Users/adriansager/playground/riemann/.scratch/explore44/lift_dh_%g.npy' % sig, ld.astype(np.float32))
+    np.save((_paths_os.environ.get('RIEMANN_PATH_15E4A64D3C', 'input-15e4a64d3c-%g')) % sig, lz.astype(np.float32))
+    np.save((_paths_os.environ.get('RIEMANN_PATH_020748BCEB', 'input-020748bceb-%g')) % sig, ld.astype(np.float32))
     print('sigma', sig, 'tail var', round(s2, 5), '| zeta: mean %.4f +- %.4f var %.4f | DH: mean (Jessen phi) %.4f +- %.4f var %.4f' % (r['zeta_mean'], r['zeta_mean_se'], r['zeta_var'], r['dh_mean'], r['dh_mean_se'], r['dh_var']), round(time.time() - t0, 1), flush=True)
     print('   P(log|zeta| < -r):', {k: round(v, 5) for k, v in r['zeta_low'].items()})
     print('   P(log|DH| < -r):  ', {k: round(v, 5) for k, v in r['dh_low_abs'].items()})
-json.dump(res, open('/Users/adriansager/playground/riemann/.scratch/explore44/c2.json', 'w'))
+json.dump(res, open((_paths_os.environ.get('RIEMANN_PATH_5FE88EB45A', 'input-5fe88eb45a.json')), 'w'))
 print('done', round(time.time() - t0, 1))

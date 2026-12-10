@@ -1,11 +1,11 @@
 /-!
-# Round 418 — node N8 (critical-line proportion), round 10: inputs of today's GL(2) discovery authenticated (Andersen-Thorner's length nu < 1/4 - theta/2 and kappa bound, Bernard's mean value and Q class, 2607.00282's sup definition and corollaries, 2508.11108's Question 5 and table); an independent recomputation agrees to 1.8e-14; one scout FLAW rejected; MRI pulse design, Bose-Einstein condensation and foams give no route
+# Round 418 — node N8 (critical-line proportion), round 10: inputs of today's GL(2) discovery authenticated (Andersen-Thorner's length nu < 1/4 - theta/2 and kappa bound, Bernard's mean value and Q class, 2607.00282's sup definition and corollaries, 2508.11108's Question 5 and table); an independent recomputation agrees to 1.8e-14; one review FLAW rejected; MRI pulse design, Bose-Einstein condensation and foams give no route
 
 * Node: N8 critical-line proportion (tenth round; R395 before). Round type: authenticate the quoted inputs of today's discovery
   (degree2mol: at least 7.005% of the zeros of every GL(2) newform L-function on the line; discoveries/gl2-critical-line.md).
 * Andersen-Thorner 2004.03581: Thm thm:nu (0 < nu < 1/4 - theta/2, every holomorphic or Hecke-Maass newform on Gamma_0(N), l.138,
   l.168-173, l.229), kappa_f >= 1 - (1/R) log c with real P, P(0) = 0, P(1) = 1 (l.194, l.214-218), M = 14 search with no optimality
-  claim (l.1002-1012): HOLDS. The scout's FLAW ('7.005% absent from the source') is a misread: 6.96% / 8.96% are the 'before'.
+  claim (l.1002-1012): HOLDS. The review FLAW ('7.005% absent from the source') is a misread: 6.96% / 8.96% are the 'before'.
 * Bernard 1404.6432: Thm th:mm2 and the proposition (l.770-796; ranges 5/27 at theta = 7/64 and 1/4 at theta = 0); our odd-Chebyshev
   Q lies in his class (formepolynome, l.785-789; i^(k+1) real for odd k): HOLDS.
 * 2607.00282: real P, Q with Conrey's conditions (l.545-547), kappa(theta) defined as a sup (l.565), Cor. fullresultpgl3per and

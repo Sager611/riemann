@@ -1,6 +1,6 @@
-# Audit of the load-bearing R070 barriers (agent simplex8 as auditor, 2026-12-02)
+# Audit of the load-bearing R070 barriers (agent a research track as auditor, 2026-12-02)
 
-Brief: orchestrator, review 2026-12-02_0015. Scope:
+Brief: review, review 2026-12-02_0015. Scope:
 - n8: Lemma T, TREE Q7, NOGO "Index ceiling";
 - graph: Theorem A_α, Lemma V;
 - sph: Theorems B, V (and B″);
@@ -9,7 +9,7 @@ Brief: orchestrator, review 2026-12-02_0015. Scope:
 
 Method:
 - Read each statement and its full proof, and re-derived every step.
-- Compared n8's lines with the OpenAI #156 text (/tmp/oai156.txt: Thm 1.1, Prop 4.1, Thm 4.3, Thm 6.5, Cor 7.1).
+- Compared n8's lines with the external #156 text ([local path]: Thm 1.1, Prop 4.1, Thm 4.3, Thm 6.5, Cor 7.1).
 - Constants recomputed: r_F = 0.3297840, arccos t₁ = 110.14799°, arccos(−1/√6) = 114.09484°.
 
 Verdicts: OK = statement and proof agree, the NOGO line may carry it. REWORD = the proof is fine, but some integrated
@@ -25,8 +25,8 @@ The audit itself was reviewed (2026-12-02). The review corrected §2c: ϑ(Ḡ) I
 | 1a | n8 Lemma T: compact X ⊂ ℝ^d ⇒ ind M(X) ≤ d, ind M′(X) ≤ d − 1; b(X) ≥ ind M + 1, ≥ ind M′ + 2 | correct | R070 fine | OK |
 | 1b | T1: KG, SG, generalised Mycielski and Borsuk graphs with χ ≥ d + 2 have no homomorphism into a diameter graph in ℝ^d | correct | NOGO says "not diameter subgraphs" (weaker) | OK |
 | 1c | T2 (no folding of ℝP³ → ℝ⁸, ℂP² → ℝ⁷, ℝP² → ℝ⁴) | correct | — | OK |
-| 1d | R070: "every Lovász, box-complex or OpenAI-index lower bound is ≤ d + 1" | correct if "OpenAI-index" = the Borsuk–Ulam step (Prop 4.1, m ≥ N_k) | ambiguous | REWORD (minor) |
-| 1e | NOGO l.32: "topological lower bounds of compact sets in ℝ^d are ≤ d + 1" | not what is proved | **false as worded**: OpenAI Thm 1.1 is a topological bound b ≥ 11 = d + 2 in ℝ⁹ | REWORD (critical) |
+| 1d | R070: "every Lovász, box-complex or external-index lower bound is ≤ d + 1" | correct if "external-index" = the Borsuk–Ulam step (Prop 4.1, m ≥ N_k) | ambiguous | REWORD (minor) |
+| 1e | NOGO l.32: "topological lower bounds of compact sets in ℝ^d are ≤ d + 1" | not what is proved | **false as worded**: external Thm 1.1 is a topological bound b ≥ 11 = d + 2 in ℝ⁹ | REWORD (critical) |
 | 1f | TREE Q7, R070: "a disproof needs an equality-case or counting argument" | no such classification is proved | prunes too much | REWORD |
 | 1g | n8 T3: "10 parts need ind M(X) = 8 exactly and an equality-case obstruction at 9 labels" | true only for one-step index + equality arguments | false as a property of counterexamples | REWORD |
 | 2a | graph Theorem A_α: α(G) ≤ 2 ⇒ χ ≤ d + 1, N ≤ 2d + 2 | correct | fine | OK |
@@ -35,7 +35,7 @@ The audit itself was reviewed (2026-12-02). The review corrected §2c: ϑ(Ḡ) I
 | 3a | sph Theorem B: finite spherical, θ ∈ (90°, 110.148°) ⇒ 5 parts | correct | NOGO l.31 lacks "finite" | REWORD |
 | 3b | sph Theorem B″: θ ∈ (90°, 114.0948°) | correct | not yet integrated | OK |
 | 3c | sph Theorem V: not ssd type ⇒ 5 parts, all θ ∈ (90°, 180°) | correct | not yet integrated | OK |
-| 4 | cex4 B1–B6 | correct | name clashes with other agents' lemmas; [lit] constants in B1, B5 | OK (B1–B4, B6); B5 OK mod [lit] |
+| 4 | a research track B1–B6 | correct | name clashes with other agents' lemmas; [lit] constants in B1, B5 | OK (B1–B4, B6); B5 OK mod [lit] |
 | 5 | self: R070 "Theorem A(n): … 1.0176 for n = 9" | the maximum is numerical | — | REWORD |
 
 ---
@@ -65,7 +65,7 @@ Compactness of M(X): supports converge, so the condition supp × supp ⊆ R is w
 **Hidden hypotheses.**
 - X compact. For bounded X apply the lemma to cl X; b(X) = b(cl X).
 - Parts have diameter strictly less than D.
-- The bound ind M(X) ≤ d is non-strict, and equality occurs: S^{d−1}, and OpenAI's ℝP³ ⊂ ℝ⁹ with ind M = 9 = d.
+- The bound ind M(X) ≤ d is non-strict, and equality occurs: S^{d−1}, and the cited source's ℝP³ ⊂ ℝ⁹ with ind M = 9 = d.
 
 **Auditor's extension (same proof).** The cap also holds for the ε-thickened relation R_ε = {|x − y| ≥ D − ε} when
 ε < D(1 − √(d/(d+1))) (for d = 8 that is 0.0572 D). The averaged identity then gives
@@ -79,14 +79,14 @@ thickenings cannot raise the index ceiling.
 
 **Proved.** No ℤ₂-index argument can force b ≥ d + 2. Here "index argument" means a lower bound of the form
 b ≥ ind K + 1, with K a free ℤ₂-space that maps equivariantly into M(X) or M_ε(X). Examples: Lovász's N(G), B₀(G),
-Hom(K₂, G), and the Borsuk–Ulam step of OpenAI #156 (Prop 4.1: m ≥ N_k). This is a strict-excess barrier.
+Hom(K₂, G), and the Borsuk–Ulam step of external #156 (Prop 4.1: m ≥ N_k). This is a strict-excess barrier.
 
 **Not proved, and contradicted by the ℝ⁹ example.** "Topological arguments cannot force b ≥ d + 2."
-- OpenAI's Theorem 1.1 forces b ≥ 11 = d + 2 in ℝ⁹ for an index-tight set (ind M = 9 = d).
+- the cited source's Theorem 1.1 forces b ≥ 11 = d + 2 in ℝ⁹ for an index-tight set (ind M = 9 = d).
 - The extra part comes from the equality case m = N_k: the test map F has mod-2 degree 1 and is surjective, all label
   pairs are edges (Prop 4.1); then support purity (Thm 4.3) and the 10-label combinatorics (Thm 6.5).
 - Lemma T allows exactly this equality. So NOGO l.32 ("topological lower bounds … are ≤ d + 1") is contradicted by
-  OpenAI's Thm 1.1 and must be reworded.
+  the cited source's Thm 1.1 and must be reworded.
 
 **Not proved: "a disproof needs an equality-case or counting argument".** No classification of disproof methods is proved.
 Lemma T says nothing about:
@@ -115,19 +115,19 @@ Neither cap covers combinatorial counting in general.
 - P4 in ℝ⁴: its trigger "an invariant that can exceed 5" should read "a non-index invariant, or an equality obstruction
   at 5 labels on an index-tight X ⊂ ℝ⁴".
 - The n8 lane trigger ("non-spectral index-tight set with an equality obstruction at 9 labels") is correct for
-  continuum/OpenAI-type routes only.
+  continuum/external-type routes only.
 
 ### Wording the integrated lines may carry
 - **NOGO (replace l.32):** "Index ceiling (all d) — for compact X ⊂ ℝ^d the ℤ₂-index of the box space of the diameter
   relation (also ε-thickened, ε < D(1 − √(d/(d+1)))) is ≤ d. So index lower bounds give at most d + 1 parts: Lovász N(G),
-  B₀(G), Hom(K₂,·), and the Borsuk–Ulam step of OpenAI #156. Kneser/Schrijver/generalised-Mycielski/Borsuk graphs with
+  B₀(G), Hom(K₂,·), and the Borsuk–Ulam step of external #156. Kneser/Schrijver/generalised-Mycielski/Borsuk graphs with
   χ ≥ d + 2 admit no homomorphism into a diameter graph in ℝ^d. NOT excluded: equality-case obstructions at ind = d
-  (OpenAI ℝP³ ⊂ ℝ⁹: ind 9, b ≥ 11), counting, gadgets, direct SAT/DRAT certificates — agents/n8/lemma_T.md, R070,
+  (external ℝP³ ⊂ ℝ⁹: ind 9, b ≥ 11), counting, gadgets, direct SAT/DRAT certificates — agents/n8/lemma_T.md, R070,
   agents/simplex8/audit.md."
 - **TREE Q7, status cell:** "proved: index bounds ≤ d + 1 (Lemma T); ϑ(Ḡ) and all signed Hoffman bounds ≤ 1/(1 − 2r) ≤ d + 1 (Lemma V+);
   α ≤ 2 ⇒ χ ≤ d + 1 (A_α). Beyond them a disproof needs non-index input (an equality obstruction at ind = d as in ℝ⁹,
   counting, gadgets, or a direct finite certificate). This lists what is excluded; it is not a proved classification."
-- **R070 1d:** "OpenAI-index" → "the Borsuk–Ulam (index) step of OpenAI #156, not its equality-case step".
+- **R070 1d:** "external-index" → "the Borsuk–Ulam (index) step of external #156, not its equality-case step".
 
 ## 2. graph: Theorem A_α and Lemma V
 
@@ -184,7 +184,7 @@ direct SDP step alone proves (b): 1 + λ_max/|λ_min| ≥ 1 + λ_max ≥ ϑ(H̄)
 - Numerical sanity check (thetacheck.py): 23 non-spherical ℤ²/ℤ³/ℤ⁴ ball sets with up to 44 points. ϑ(Ḡ) ∈ {2, √5}
   was always ≤ 1/(1 − 2r) ∈ [2, 2.87].
 - This is cex4's B6 bound 1/(1 − 2r), lifted from ϑ′ to ϑ and to signed Hoffman bounds.
-- Novelty (scout, 2026-12-02): exact statement NOT FOUND. Closest framework: Bachoc–Nebe–Oliveira–Vallentin,
+- Novelty: exact statement NOT FOUND. Closest framework: Bachoc–Nebe–Oliveira–Vallentin,
   arXiv:0801.1059 (theta bounds for distance graphs).
 
 The earlier version of this audit said that Lemma V does not cover the items below; that was **wrong** about what is true.

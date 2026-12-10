@@ -2,7 +2,7 @@
 """
 cert.py -- certificate for: every modulus q <= Q is covered by the subset products of O(log Q) small primes
 (all moduli, explicit constants), from the Lean-checked zero-free half-plane Re s > B for every Dirichlet L-function.
-Run (one command, one thread, < 100 MB):
+Run (one command, one thread, < [measurement omitted]):
     uv run --no-project --with python-flint --with mpmath python3 cert.py all
 Sections: core | delta (Lemma D) | cover (Theorem 1, table) | small (exact closure, q <= 2000) | all.
 Every inequality used as a proof step is a certified sign of an arb ball (pos()); floats only choose parameters.

@@ -5,7 +5,7 @@ import Riemann.Deep.ExplorePointProc.Lean.Model
 
 no_good_height: at a height T with #E_λ(T) < δN(T), Lamzouri's lower bound for the weighted pair sum over
 Z_0(T) contradicts step (iii') (FinSum.pairSum_weighted_le) once T is large. (Split from Theorem1.lean for the
-290 MB memory cap.)
+ memory cap.)
 -/
 
 namespace PPLean

@@ -1,4 +1,5 @@
 
+from pathlib import Path as _paths_Path
 import time, mpmath as mp, json
 mp.mp.dps = 30
 t0=time.time()
@@ -20,4 +21,4 @@ t0=time.time()
 for k in range(5):
     v = mp.siegelz(mp.mpf(7005.08)+0.01*k)
 print('siegelz x5 time', round(time.time()-t0,3))
-json.dump([[n, str(g)] for n,g in zs], open('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreConley/logs/zeros_6700_6720.json','w'))
+json.dump([[n, str(g)] for n,g in zs], open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreConley/logs/zeros_6700_6720.json'),'w'))

@@ -7,4 +7,4 @@ T=1e+20  CG |S| <= 6.2702   Ismail |S| <= 8.2075
 T=1e+40  CG |S| <= 10.6710   Ismail |S| <= 13.6774
 T=1e+100  CG |S| <= 23.6259   Ismail |S| <= 28.5727
 T=1e+200  CG |S| <= 42.9968   Ismail |S| <= 52.9523
-memcap: peak 0 MB rc=0
+

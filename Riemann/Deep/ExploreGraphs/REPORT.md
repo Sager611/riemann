@@ -1,12 +1,12 @@
 NO IDEA: graph spectra are real only because a finite unitary scattering matrix makes the secular function an entire Lee–Yang polynomial, and any such realisation of ζ's explicit formula up to length X needs total bond length ≥ ψ(e^X) (density e^X/2π, not log(t/2π)/2π), tends to the bare Euler product as X → ∞, and works equally for Davenport–Heilbronn.
 
-# Exploration explore12: quantum graphs → RH tree (2026-11-05)
+# Exploration analysis: quantum graphs → RH tree (2026-11-05)
 
-Brief: `.scratch/orca/explore12-brief.md`.
+Brief: `[local file]`.
 
 Sources:
 - arXiv API via `axq.py`; the abs pages and the e-print of 1307.6055 (read for its construction, then deleted);
-- our TREE/NOGO (R7.1, R290, R365; explore1, 3, 5, 10, 11).
+- our TREE/NOGO (R7.1, R290, R365; analysis, 3, 5, 10, 11).
 
 Work files: proofs in `derivations.md`; tests `g1.py`–`g5.py` with their outputs `g*_out.txt`; `run_all.sh` reruns everything sequentially and single-threaded in about 12 minutes.
 
@@ -35,7 +35,7 @@ Work files: proofs in `derivations.md`; tests `g1.py`–`g5.py` with their outpu
 - Band–Harrison–Joyner 1205.4214 (finite pseudo-orbit expansions: the graph Riemann–Siegel lookalike, exact); Harrison–Kirsten 0911.2509 (spectral ζ-functions of graphs).
 - Berkolaiko (nodal surplus = Morse index in the magnetic flux); Gutkin–Smilansky (lengths from the spectrum); isoscattering families 2505.16621, 2610.13512; Aizenman–Warzel (trees); 2606.14931 (scale-invariant couplings, 2026).
 - The discrete limit is Ihara–Bartholdi: for equilateral graphs the secular determinant is a weighted Bartholdi zeta.
-- Already in our repo: R7.1 (no graph has zeta ζ), R290, R365 (quantum walks), explore5 (Fourier quasicrystals / Lee–Yang).
+- Already in our repo: R7.1 (no graph has zeta ζ), R290, R365 (quantum walks), analysis (Fourier quasicrystals / Lee–Yang).
 
 ## (i) What forces real spectra, and the ζ counterpart of each piece (derivations §1–2)
 
@@ -44,7 +44,7 @@ Work files: proofs in `derivations.md`; tests `g1.py`–`g5.py` with their outpu
 | S unitary ⟺ H self-adjoint | Hilbert–Pólya | equivalent to RH |
 | U(k) = Se^{ikL} is a contraction for Im k > 0 and U is finite, so det(I − U) is entire and nonzero there | U = ⊕ p^{−1/2}e^{ik log p}: a contraction for Im k > −1/2, but det(I − U) = 1/ζ exists only for Re s > 1 (Landau: positive amplitudes) | extending it to Re s > 1/2 is RH (renormalised Euler product, derivations §6) |
 | det(I − U) = det(−U)·conj det(I − U) on R | Hardy's Z is real | also true for Davenport–Heilbronn; no zero information |
-| Lee–Yang: real zeros for every length vector | Bohr lift z_p = p^{−1/2+ik} lies inside the polydisc, where stable functions are zero-free | no transfer (explore5) |
+| Lee–Yang: real zeros for every length vector | Bohr lift z_p = p^{−1/2+ik} lies inside the polydisc, where stable functions are zero-free | no transfer (analysis) |
 | magnetic flux keeps spectra real | twisting by χ(p) | generic fluxes give a natural boundary at Re s = 1/2; the known equivalent is Bagchi's recurrence (R36) |
 
 **The sign.** Weil's formula is the negative of a self-adjoint trace formula: orbits log p with amplitude +p^{−1/2}, a bound state at k = ±i/2 (ζ's pole), and Weyl term −arch. So the zeros form an absorption spectrum.
@@ -127,7 +127,7 @@ The realising graph has a real spectrum, while DH has zeros off the line (0.8085
 
 ## Suggested NOGO line
 
-- explore12 (Orca exploration: quantum graphs → N13, N1, N6) NO IDEA:
+- analysis NO IDEA:
   - graph spectra are real because a finite unitary S makes det(I − Se^{ikL}) an entire Lee–Yang polynomial;
   - a self-adjoint one-vertex graph reproduces ζ's explicit formula exactly on lengths ≤ X (identity to 1.4e−8 at X = log 16.5);
   - but any unitary realisation with log-integer lengths needs total bond length ≥ ψ(e^X), since r loops of length log p reproduce at most r powers of p (general lengths: ≈ 8e^{X/2}/X);

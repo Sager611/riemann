@@ -1,4 +1,4 @@
-# dh.py (explore19): Galerkin spectrum of the Davenport-Heilbronn Weil form on window c (no pole, conductor 5, Gamma((s+1)/2)).
+# dh.py (analysis): Galerkin spectrum of the Davenport-Heilbronn Weil form on window c (no pole, conductor 5, Gamma((s+1)/2)).
 # Usage: dh.py c1 c2 ...   prints the 4 smallest eigenvalues of the even and odd blocks (mpmath eigsy on Arb midpoints).
 import sys, time, math, json
 import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

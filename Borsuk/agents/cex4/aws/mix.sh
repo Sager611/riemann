@@ -1,1 +1,0 @@
-for rr in 0.31 0.32 0.325 0.33 0.3333333333333333; do NR=12 timeout 7200 $PY Borsuk/agents/cex4/atoms_search.py $rr 6000 60 2000 6000 7 Borsuk/agents/cex4/aws/mix_$rr > Borsuk/agents/cex4/aws/mix_$rr.out 2>&1 & done; wait

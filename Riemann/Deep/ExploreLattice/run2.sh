@@ -1,7 +1,7 @@
 #!/bin/bash
-# run2.sh (explore48): refined reruns (local N0 refinement), off-line birth distribution, large y. One process at a time.
+# run2.sh (analysis): refined reruns (local N0 refinement), off-line birth distribution, large y. One process at a time.
 cd "$(dirname "$0")"
-M=../../../.scratch/memcap.sh
+M=${RIEMANN_PATH_21845B1B35:-input-21845b1b35.sh}
 U="uv run --no-project --with python-flint python3"
 while [ ! -f logs/run_all.done ]; do sleep 5; done
 bash $M 290 1200 $U t4_onset.py h1 3 400 > logs/t4_h1r.log 2>&1

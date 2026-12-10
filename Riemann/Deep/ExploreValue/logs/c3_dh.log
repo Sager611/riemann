@@ -13,7 +13,7 @@ dh mixed q=3: best SMT lower bound RHS/2pi =   -573.86 (X=0.5, lam*L=0.249999999
 dh mixed q=4: best SMT lower bound RHS/2pi =   -929.39 (X=0.5, lam*L=0.24999999999999997); actual sum_j [W(a_j)-W(inf)] =   138.133; a=[0.75+0.j 1.  +0.j 0.4 +0.j 0.1 +0.j]
 dh mixed q=6: best SMT lower bound RHS/2pi =  -1698.08 (X=1, lam*L=0.24999999999999997); actual sum_j [W(a_j)-W(inf)] =   338.284; a=[0.6 +0.j 0.75+0.j 1.  +0.j 0.4 +0.j 0.25+0.j 0.1 +0.j]
 dh: H=1000.0 L=7.4213 N~1181; slack scale H/2pi = 159.2
-memcap: peak 123 MB rc=0
+
       345.20 real       263.59 user       173.50 sys
-           150814720  maximum resident set size
-             2310480  peak memory footprint
+
+

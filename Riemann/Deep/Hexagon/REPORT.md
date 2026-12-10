@@ -53,6 +53,6 @@ The v2→v3 edits in old text are cosmetic: ρ is renamed ρ_step, ρ_ann and ρ
 B_tw = 0.874058504 is the best boundary in Liu's Hexagon line. It supersedes B_ex (v2) and Chang–Wang 0.874462 (2611.00924). Liu's later claim B₂ = 0.873381967 (Hexagon 2611.00082v1, 4 Nov) would go below the 0.874 floor of finding 10. It needs its own audit (see Riemann/Deep/ChangWang/REPORT.md §3).
 
 ## 5. Reproduction
-Run python3 verify.py (stdlib + mpmath; tested with Python 3.14, mpmath 1.3.0): 106 checks, 0 failed, about 6.5 min, 28 MB, single thread. Exact identities use Fractions, root counts use Sturm, contact identities use 90-digit arithmetic. Range claims use mpmath.iv branch-and-bound with mean-value enclosures. A PASS there is a proof up to mpmath.iv's outward rounding.
+Run python3 verify.py (stdlib + mpmath; tested with Python 3.14, mpmath 1.3.0): 106 checks, 0 failed, about 6.5 min, , single thread. Exact identities use Fractions, root counts use Sturm, contact identities use 90-digit arithmetic. Range claims use mpmath.iv branch-and-bound with mean-value enclosures. A PASS there is a proof up to mpmath.iv's outward rounding.
 
 Sources: [Hexagon 2610.00655](https://hexagonmath.org/2610.00655v3) ([v1](https://hexagonmath.org/2610.00655v1), [v2](https://hexagonmath.org/2610.00655v2)) · [arXiv 2610.26835v2](https://arxiv.org/abs/2610.26835v2) · [Chang–Wang audit](../ChangWang/REPORT.md)

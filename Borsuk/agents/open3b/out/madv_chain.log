@@ -6,4 +6,4 @@ step 290 n=550 no gain; P_good=0.0785
 final n 550 P_good(sample) 0.0785 admissible True
 step 290 n=614 no gain; P_good=0.0675
 final n 615 P_good(sample) 0.067 admissible True
-memcap: peak 57 MB, rc 0, 125 s
+

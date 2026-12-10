@@ -60,4 +60,4 @@ COROLLARIES.md: append heading '## If ROOT holds (Alpöge, verified 20 Nov 2026)
   + "- If ROOT holds: Martin's complete lists of degree-2 and -3 rationality fields o"
 ALL ASSERTIONS PASSED
 DRY RUN: nothing written. Apply with: python3 Riemann/Deep/PostRH/apply.py --write [--date '<d Mon YYYY>']
-exit 0; memcap: peak 0 MB rc=0
+exit 0; resource wrapper: peak [measurement omitted] rc=0

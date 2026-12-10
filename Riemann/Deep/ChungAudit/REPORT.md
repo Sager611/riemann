@@ -115,7 +115,7 @@ uv run --no-project --with mpmath python3 turnover_k.py                         
 uv run --no-project --with mpmath --with numpy python3 crosscheck.py            # 1 min, independent recomputation
 # full grid (regenerates scratch files):
 uv run --no-project --with mpmath python3 gammas.py 100 70 data/gammas_dps70.json            # 4 min
-uv run --no-project --with mpmath python3 roots_floor.py data/gammas_dps70.json 30 30 /tmp/roots30.json   # 11 min
-python3 saddle_scan.py /tmp/roots30.json /tmp/saddles30.json                                  # 3 min
-uv run --no-project --with mpmath python3 turnover_k0.py /tmp/roots30.json                   # 1 min
+uv run --no-project --with mpmath python3 roots_floor.py data/gammas_dps70.json 30 30 [local path]   # 11 min
+python3 saddle_scan.py [local path] [local path]                                  # 3 min
+uv run --no-project --with mpmath python3 turnover_k0.py [local path]                   # 1 min
 ```

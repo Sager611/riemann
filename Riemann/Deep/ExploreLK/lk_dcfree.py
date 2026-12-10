@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""explore58: DC-free real-rooted trig polynomials of type pi (2n zeros per period 2n).
+"""analysis: DC-free real-rooted trig polynomials of type pi (2n zeros per period 2n).
 Minimise e = d/m_1 (Gonek-type ratio; zeta: e = 1) subject to <f> = 0 (no atom at frequency 0) and all cyclic gaps >= delta.
 """
 import sys, math, json

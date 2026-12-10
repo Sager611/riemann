@@ -1,13 +1,15 @@
-# explore42 s16: Carleson / Shapiro-Shields test for Burnol's zero kernels (model-space form, explore38 main term):
+# analysis s16: Carleson / Shapiro-Shields test for Burnol's zero kernels (model-space form, analysis main term):
 #   Gram G(g,g') = (1 - e^{i(Phi(g)-Phi(g'))})/(i(g'-g)), G(g,g) = Phi'(g), Phi_N(t) = t log N + 2 theta(t) + 6 arctan 2t.
 # (a) smallest case {rho1, conj}; (b) head (K pairs): two-sided estimate |c~|^2/lmax <= B <= |c~|^2/lmin vs B;
 # (c) local blocks of 200 consecutive zeros at several heights: lmin, lmax of the normalized Gram vs min normalized gap
 #     sigma = min Phi' dgamma/2pi and the box count nmax (zeros in a window 2pi/Phi'); zeta vs CUE vs Poisson (same density), DH (on-line zeros).
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import sys, math, json, time, resource
 import numpy as np
 t0 = time.time()
 rng = np.random.default_rng(42)
-OUT = '/Users/adriansager/playground/riemann/.scratch/explore42/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_E1D5BB9236', 'input-e1d5bb9236') + '/')
 zc = np.load(OUT + 'zeros_cache.npz'); g = zc['g']
 def theta(t):
     return t / 2 * np.log(t / (2 * np.pi)) - t / 2 - np.pi / 8 + 1 / (48 * t) + 7 / (5760 * t ** 3)
@@ -80,7 +82,7 @@ cc = np.corrcoef(np.log(rows[:, 1]), np.log(rows[:, 3]))[0, 1]
 fit = np.polyfit(np.log(rows[:, 3]), np.log(rows[:, 1]), 1)
 print(f'all {len(rows)} zeta blocks (N=1280): lmin range [{rows[:,1].min():.4f}, {rows[:,1].max():.4f}], sigma_min range [{rows[:,3].min():.4f}, {rows[:,3].max():.4f}]; corr(log lmin, log sigma_min)={cc:.3f}; lmin ~ sigma^{fit[0]:.2f} x {math.exp(fit[1]):.3f}; nmax max {rows[:,4].max():.0f}')
 # DH on-line zeros (T < 420), q = 5, blocks of 100
-d = json.load(open('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreHelio/results/dh_zeros.json'))
+d = json.load(open((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/ExploreHelio/results/dh_zeros.json')))
 on = np.array(sorted(d['online']))
 for N in Ns:
     L = math.log(N)

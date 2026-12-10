@@ -14,12 +14,12 @@ How:
   linear witnesses (Lemma 3); induction from N1 ≤ 53; exact search below N1.
 - Small N: exhaustive search, cross-checked by plain brute force for N ≤ 14.
 
-Checks: verify.py (about 6 s, peak about 100 MB): exact search for all orders, N ≤ 60;
+Checks: verify.py (about 6 s, peak about [measurement omitted]): exact search for all orders, N ≤ 60;
 symbolic and numeric checks of all patches; the construction for every N ≤ 400 and five
 large N. One-off runs: construction for every N ≤ 2500 and random N < 200000; direct
 search (no construction) for every 12 ≤ N ≤ 160.
 
-Scout table corrected: N = 11 is not perfect for + ÷ − ×, × ÷ + −, ÷ × + − (N0 = 12, not
+review table corrected: N = 11 is not perfect for + ÷ − ×, × ÷ + −, ÷ × + − (N0 = 12, not
 10, 8, 8); the sporadic small N above were missing.
 
 Side result: the paper's order has a 15-move patch for c = 3 (3P + 3 from P, for every

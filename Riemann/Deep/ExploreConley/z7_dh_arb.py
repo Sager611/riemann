@@ -1,13 +1,14 @@
-# z7_dh_arb.py — explore66 adversarial test, rigorous (Arb): Davenport–Heilbronn's off-line pair under DH's heat flow.
+# z7_dh_arb.py — analysis adversarial test, rigorous (Arb): Davenport–Heilbronn's off-line pair under DH's heat flow.
 # Same certificate as z5_arb.py (zeta): rigorous Taylor coefficients at c (fixed decimal centre on R), aliasing bound from
 # max_{|w|=6}|H|, truncation majorant for |t| <= 0.2, |w| <= 1.2; circle |w| = 1.2: no zero of H_t, H_t', empty exit set for all
 # t in [0, 0.2025] (time balls); winding 2 and 1 at t = 0; landing window t* +- 1e-12 (real pair after, H_t > 0 on R-diameter before).
+from pathlib import Path as _paths_Path
 import json, time, sys
 from math import factorial
 from flint import arb, acb, ctx, dirichlet_char
 ctx.prec = 200
 T0 = time.time()
-LOG = '/Users/adriansager/playground/riemann/Riemann/Deep/ExploreConley/logs/'
+LOG = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreConley/logs/')
 chi = dirichlet_char(5, 2); chib = dirichlet_char(5, 3)
 kap = ((arb(10) - 2*arb(5).sqrt()).sqrt() - 2)/(arb(5).sqrt() - 1)
 c1 = (acb(1) - acb(0, 1)*kap)/2; c2 = c1.conjugate()

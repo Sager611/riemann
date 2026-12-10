@@ -17,7 +17,7 @@ Code: indep_nodes.py, indep_bvp.py, indep_closed.py, flintsem.py (own code, none
 | 6 | near-optimal S on [0,R_a] extended by 0 is admissible in H¹ | HOLDS | D1; it is NOT in the paper's C¹ class (S' jumps at R_a) nor polynomial, and need not be: it is only an H¹ competitor in the convexity inequality C2 (I(S_R) ≤ I(S), no density argument needed); the mean value theorem is applied to Q_R via polynomial approximants (E1) |
 | 7 | ... "covers every R ≥ R_a" | WORDING | admissible at every R ≥ R_a, but proves the inequality only on [R_a, R_b]; nodes 1, 2 alone fail for large R (L(∞) = 0.6322, 0.6058 > ρ = 0.5967). q5cert.py does use R_b correctly |
 | 8 | three nodes 1.5491, 2.0386, 3.3906 cover θ ∈ (0, 1/2] | HOLDS | D4-D5: L increasing in R (coefficient 1/2 − 3/√15 < 0); 1.5491 < 2√(3/5) = 1.5491933; contiguous; last node to ∞ covers θ → 0+ analytically |
-| 9 | Certificate q5cert.py (1 s) | HOLDS | rerun on a copy: byte-identical log, 1.1 s, 35 MB (logs/q5cert_rerun.*) |
+| 9 | Certificate q5cert.py (1 s) | HOLDS | rerun on a copy: byte-identical log, 1.1 s,  (logs/q5cert_rerun.*) |
 | 10 | Checks: Q5 at l.964; table l.823-830 | HOLDS | rows 2/3 and 1/2 are l.828, l.830 |
 | 11 | Side: table entries κ(2/3), κ(1/2) wrong (0.44636, 0.35843 vs 0.364…, 0.334…) | HOLDS | F3: own BVP 0.446367, 0.358437; rigorous κ(1/2) ≥ 0.358428 from node 1 |
 
@@ -69,10 +69,10 @@ L' = −d e^{−R} > 0 so the right endpoint covers each finite interval; last i
 - The paper's Figure diff_2third_act (PDF data not extracted). Novelty was not re-audited (not in the brief).
 
 ## 8. Process notes
-- Memory: a first indep_bvp.py run (solve_bvp, tol 10⁻¹⁰, 300 000 nodes, a nonlinear functional component) reached 1467 MB before memcap killed it, and a
-  large-R test (tiny2) reached 646 MB max RSS in 4 s, under memcap's sampling interval. Fixed: linear BVP, ≤ 5000 nodes, RSS guard 230 MB,
-  R ≤ 40 directly and the R → ∞ limit beyond; all later runs ≤ 93 MB. Lesson: test the largest case of a solver alone first, with a node cap.
-- Timeline 22:27–22:49 UTC (well inside 1.5 h); downloads in .scratch/q5audit deleted at the end.
+- Memory: a first indep_bvp.py run (solve_bvp, tol 10⁻¹⁰, 300 000 nodes, a nonlinear functional component) reached  before resource wrapper killed it, and a
+  large-R test (tiny2) reached  max RSS in 4 s, under resource wrapper's sampling interval. Fixed: linear BVP, ≤ 5000 nodes, RSS guard ,
+  R ≤ 40 directly and the R → ∞ limit beyond; all later runs ≤ [measurement omitted]. Lesson: test the largest case of a solver alone first, with a node cap.
+- Timeline 22:27–22:49 UTC (well inside 1.5 h); downloads in [local file] deleted at the end.
 
 ## 9. Files
 REPORT.md, FULLPROOF.md (chain with TeX lines); indep_nodes.py, indep_bvp.py, indep_closed.py, flintsem.py, q5cert_radii.py; logs/ (q5cert_rerun.*, indep_*.log/.err, flintsem.log, q5cert_radii.log).

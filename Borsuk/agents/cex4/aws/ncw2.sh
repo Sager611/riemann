@@ -1,1 +1,0 @@
-timeout 3000 $PY Borsuk/agents/cex4/nc_width.py > Borsuk/agents/cex4/aws/nc_width.out 2>&1

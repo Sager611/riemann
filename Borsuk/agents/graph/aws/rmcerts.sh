@@ -1,1 +1,0 @@
-cd ~/riemann/Borsuk/agents/graph && rm -f aws/cert/gamcert_p*.json && ls aws/cert | head -50

@@ -5,8 +5,10 @@ proper sub-family covering Z (checked a posteriori).  Then every (d+1)-colouring
 Pattern: for each w_i a set A_i of E-indices and C-indices it must touch: 'E:012/C:01' etc.
 Usage: cover3.py d n starts seed MARG pattern1 pattern2 ... (one pattern per w_i), e.g.
    cover3.py 8 5 6 1 0.02 E:01/C:02 E:23/C:13 E:45/C:24
-Saves /tmp/cover3_best.npy (z vector) and prints JSON with distances.
+Saves [local path] (z vector) and prints JSON with distances.
 """
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, math, itertools
 import numpy as np
 from scipy.optimize import minimize
@@ -123,5 +125,5 @@ else:
     out.update({'feasible': True, 'max |w_i w_j|': round(best[0], 6), 'contacts': T, 'covering subfamilies': subcover,
                 'max dist overall': round(float(D.max()), 9), 'C non-edge inner products x_{k,k+1}': nonedge,
                 'rho2': round(rho2, 6), 'sig': round(rho2 - 0.5, 6)})
-    np.save('/tmp/cover3_best.npy', z)
+    np.save((_paths_os.path.join(_paths_tmp(), 'cover3_best.npy')), z)
 print(json.dumps(out))

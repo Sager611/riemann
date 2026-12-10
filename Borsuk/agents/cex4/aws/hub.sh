@@ -1,1 +1,0 @@
-for ne in 1 2 3 4; do for sd in 1 2; do timeout 7200 $PY Borsuk/agents/cex4/hubs_search.py 0.3333333333333333 $ne 60 4000 40 1500 6000 $((ne*10+sd)) Borsuk/agents/cex4/aws/hub_n$ne\_s$sd > Borsuk/agents/cex4/aws/hub_n$ne\_s$sd.out 2>&1 & done; done; wait

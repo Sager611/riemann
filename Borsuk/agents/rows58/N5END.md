@@ -1,4 +1,4 @@
-# N5END — n = 5, three-contact endpoint r = 1/3: lower bounds on the optimal margin; rule tests (agent rows58)
+# N5END — n = 5, three-contact endpoint r = 1/3: lower bounds on the optimal margin; rule tests (agent a research track)
 
 Labels: **certified** (exact data + kissat/DRAT + drat-trim, independent re-check), **proved** (N5END_proofs.md; three fresh
 reviews, final NO GAPS), **numerical**. Setting: ℝ⁵ = W ⊕ Π, W ∋ contacts p₀, p₁, p₂ (unit equilateral triangle, centre 0,
@@ -14,7 +14,7 @@ Borsuk at the endpoint ⟺ some rule has a uniform margin T < 1 (compactness; N5
 | R1. An admissible set of 858 exact points (contacts in ℚ(√3), others rational) on which every 6-colouring has a monochromatic pair ≥ a := √(809999/10⁶) = 0.89999944… | **certified** | cert/far090.json; far_cert5.py; independent far_check5.py (python -O, fresh CNF) CERTIFIED (cert/far090_check.out). Found by cegar5b.py; best numerical β₆ = 0.900148 (1,500 points) |
 | R2. Band graph G[q, 1], q := √(84639/10⁵) = 0.91999456…, not 6-colourable on 287 exact points of the framed slab Ω₃^{F2} | **certified** | cert/bandF2_092.json; band_cert5.py; independent band_check5.py VERIFIED (cert/bandF2_092_check.out) |
 | R3. Band graph G[√(80999/10⁵) = 0.89999444…, 1] not 6-colourable on 179 points of Ω₃^F (and on 188 points of Ω₃^{F2}) | **certified** (179: re-check log cert/band090_check.out; 188: single implementation) | cert/band090.json, bandF2_090.json |
-| R4. Band G[√(86489/10⁵) = 0.92999…, 1] UNSAT on 332 points of Ω₃^{F2} | numerical (AWS band CEGAR); exact certificate run not completed | aws/bandF2_0.93_7.log |
+| R4. Band G[√(86489/10⁵) = 0.92999…, 1] UNSAT on 332 points of Ω₃^{F2} | numerical (remote band CEGAR); exact certificate run not completed | aws/bandF2_0.93_7.log |
 | R5. T*₅ ≥ √(2/3) (contacts + centred Π-tetrahedron, K₇) | **proved** (P2) | N5END_proofs.md |
 | R6. Contact star: every rule has T ≥ m₅ = 0.870673… (general n: m_n, m₄ = 0.866, m₈ = 0.887, m_n → 1) | **proved** (P5; Schmidt's spherical isodiametric inequality) | N5END_proofs.md |
 | R7. Six classes cannot cover all transverse directions (S² ⊂ Π) if each class must be pairwise non-obtuse | **proved** (P4) | N5END_proofs.md, acute_cover.py |
@@ -39,7 +39,7 @@ Borsuk at the endpoint ⟺ some rule has a uniform margin T < 1 (compactness; N5
   radius ½ needs m + (n − m + 2) = n + 2 colours if no colour is shared (Lusternik–Schnirelmann); on that witness a contact colour
   must be shared with the sphere. This is a statement about that witness only.
 
-## Decision (for the orchestrator)
+## Decision (for the review)
 - Certified lower bounds on the optimal margin at the endpoint are close in dimensions 4 and 5 (0.902793 vs a = 0.89999944…);
   fixed partitions need ≥ q = 0.91999456… (certified). Below the endpoint numerical witnesses gave 0.8766–0.9006 at the six
   sampled radii. Neither an ordering of the optimal margins of n = 4 and n = 5 nor a window-wide bound follows.

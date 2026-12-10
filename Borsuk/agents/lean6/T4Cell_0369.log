@@ -90,7 +90,7 @@ Note: This linter can be disabled with `set_option linter.unreachableTactic fals
  Quot.sound,
  T4Chk.cert_ok._native.native_decide.ax_1_1]
 'T4Cell_0369' depends on axioms: [propext, Classical.choice, Quot.sound, T4Chk.cert_ok._native.native_decide.ax_1_1]
-memcap: peak 2856 MB, rc 0, 1807 s
+
 
 real	30m6.958s
 user	25m15.066s

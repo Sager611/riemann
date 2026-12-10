@@ -1,11 +1,11 @@
 # Banks, arXiv 2610.31402v1: audit notes (2026-10-23)
 
-Sources read: the TeX e-print (BrauerSiegel-CURRENT.tex, 1846 lines). OpenAI, "Uniform exclusion of Landau–Siegel zeros",
-build/paper.tex at github.com/openai/math, preprints/Uniform-exclusion-of-Landau-Siegel-zeros-October-1-2026.
+Sources read: the TeX e-print (BrauerSiegel-CURRENT.tex, 1846 lines). external, "Uniform exclusion of Landau–Siegel zeros",
+build/paper.tex at github.com/the cited source/math, preprints/Uniform-exclusion-of-Landau-Siegel-zeros-October-1-2026.
 Kerr, arXiv 2610.21099 TeX. Masser, Invent. Math. 63 (1981) 81–95, pp. 81–82 (GDZ PPN356556735_0063/LOG_0011).
 Stark, Invent. Math. 23 (1974) 135–152, pp. 137–146 (GDZ PPN356556735_0023/LOG_0016). Scans are not kept (GDZ terms).
 
-## 1. What the "OpenAI argument" is
+## 1. What the "external argument" is
 - OAI Thm 1 (TeX l. 66): "There is an absolute constant c>0 such that every real zero β∈(0,1) of every primitive
   nonprincipal real Dirichlet L-function of conductor q≥3 satisfies (1−β) log q ≥ c."
 - How OAI proves it: K = Q(a, b) with a² = d and b² = 2; points θ_n = n1 + n2 a + n3 b + n4 ab, n ∈ {0..N−1}^4; rows
@@ -13,7 +13,7 @@ Stark, Invent. Math. 23 (1974) 135–152, pp. 137–146 (GDZ PPN356556735_0023/L
   (their uniform interpolation lemma); for inert p, θ^p ≡ σθ or στθ (mod p), which gives p^{E_p} | Δ with
   E_p = Σ⌊α1/p⌋; then the size of Δ is compared with its divisibility.
 - Kerr (2610.21099) replaces Δ by a pigeonhole (Siegel's lemma) over polynomials of weighted degree ≤ D, and
-  replaces the interpolation lemma by Masser's Thm 1. Banks says in his abstract "Kerr's form of the OpenAI argument".
+  replaces the interpolation lemma by Masser's Thm 1. Banks says in his abstract "Kerr's form of the external argument".
   He generalizes Kerr in three ways: K/k Galois, one variable for each ι ∈ S ∋ 1, and the weights δ_p.
 - Inputs actually used in the proofs: Masser 1981; Stark 1974 (Lemma 3, Lemma 4, Theorem 3); Minkowski, the Dirichlet unit
   theorem, Neukirch; Mertens for k (Rosen, Garcia–Lee); Rademacher's convexity bound. All are published. [OAI], [Ko],
@@ -78,8 +78,8 @@ explicit. Explicit values for k = Q exist elsewhere: Banks 2610.15483 gives 3·1
 
 ## 5. Numerical tests (all pass)
 - check_counts.py: exact lattice sums (s ≤ 5, D ≤ 10^5), Kerr's constants, parameter inequalities in 364,252 cases,
-  and the toy (pigeon) inequality in Q(√5, √−3) (lhs/rhs ≤ 0.30). Takes 15 s and 17 MB.
-- check_mu.py: rank(u^T) ≥ t r/n_K for about 72k subspaces in 5 fields; the minimum tested ratio is ≥ n_K/s. Takes 9 s and 31 MB.
+  and the toy (pigeon) inequality in Q(√5, √−3) (lhs/rhs ≤ 0.30). Takes 15 s and .
+- check_mu.py: rank(u^T) ≥ t r/n_K for about 72k subspaces in 5 fields; the minimum tested ratio is ≥ n_K/s. Takes 9 s and .
 - check_frob.gp: 2820 congruence checks and the norm formula for S_3 over Q and C_3 over Q(√−3). Takes 64 s.
 - check_generator.gp: τ-reduction on 750 quadratic F over Q(√10), Q(√−5) and a cubic field; max R = 0.40.
 
@@ -90,5 +90,5 @@ explicit. Explicit values for k = Q exist elsewhere: Banks 2610.15483 gives 3·1
 4. rem:compare states a base-field version of Kominers' bound without proof. Kominers [Ko] and Barreto [Bar] are
    unpublished manuscripts. Neither is used in any proof.
 5. Novelty is outside this audit. For k = Q the result is known (OAI, Kerr, Green). For k = Q(√−3) it also follows from
-   OpenAI's 11/12 half-plane for Hecke L-functions over Q(√−3). It is new for other base fields k, as far as we checked.
+   the cited source's 11/12 half-plane for Hecke L-functions over Q(√−3). It is new for other base fields k, as far as we checked.
 

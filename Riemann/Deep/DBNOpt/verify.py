@@ -7,7 +7,7 @@ Usage (single-threaded, from this directory):
   uv run --no-project --with python-flint==0.9.0 python verify.py table_theta.csv 5458637291332547/6250000000000000
   uv run --no-project --with python-flint==0.9.0 python verify.py table_78.csv 7/8
 Runtime (measured 2026-11-05, one core): 124 s for table_theta.csv (474 rows), 128 s for table_78.csv, 9 s for
-table_theta_h200.csv; peak RSS 37 MB. The time is the Arb sums to N1 = 65536 per row.
+table_theta_h200.csv;  . The time is the Arb sums to N1 = 65536 per row.
 
 What is checked (everything the theorem needs from the table; the analysis is HB's, audited in ../HBDBN):
   G. table-independent scalars: L/4 > 5.5716 and N >= 69098 for x >= X (exp bound E160bar, pi < 355/113),

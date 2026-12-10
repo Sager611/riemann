@@ -49,7 +49,7 @@ alpha = log6/2pi: D = 75.5 (D/N = 0.00336); Erdos-Turan bound 1390.9 at K = 57; 
 alpha = sqrt2/10: D = 86.9 (D/N = 0.00386); Erdos-Turan bound 1332.7 at K = 48; Landau first-order D = 0.0; sqrt(N) = 150.0
 alpha = 1: D = 117.6 (D/N = 0.00523); Erdos-Turan bound 1777.1 at K = 48; Landau first-order D = 0.0; sqrt(N) = 150.0
         6.11 real         2.60 user         0.37 sys
-            38830080  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -65,4 +65,4 @@ alpha = 1: D = 117.6 (D/N = 0.00523); Erdos-Turan bound 1777.1 at K = 48; Landau
                17075  involuntary context switches
            561986579  instructions retired
            316146915  cycles elapsed
-            18956816  peak memory footprint
+

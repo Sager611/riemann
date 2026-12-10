@@ -18,7 +18,7 @@ Source: `zfr_exact_stechkin_v40_2026-11-17.pdf` (36 pp., pdftotext lines l., pag
 
 Inequality directions: all checked. Two places where the printed form is weaker than what the argument gives (harmless): F(β)−F(α) ≤ (1−h^{−1/2})λ^{−1/2} ≤ (h^{1/2}−1)λ^{−1/2}; Σ(1−m/M)m = (M²−1)/6 ≤ M²/6. One place needing the right argument: u_b ≥ (β−j)/(hλ)^{1/2} holds via u_b²/2 = ∫_0^{β−j} v dv/ψ″ (the naive y_b-bound gives only (β−j)/(hλ^{1/2})). One sign subtlety: C′ = log((1+u⁺)/(√(2π)ν)) = −0.855 < 0, so b2 decreases in α∞; the code evaluates b2 as one interval, so the direction is right.
 
-Independent reviewer (subagent `reviewer`, pure reasoning, the stationary-phase step of C.3 pasted inline with the exact formulas: (a) the decomposition I_j = a0e(ψ(x_j)+1/8) + B_j(b) − B_j(a) + R_j and the R_j bound, (b) u_b, |u_a| lower bounds, (c) b1′ = u^{−2}∫s a″ and a″ = a(a_y² + a a_yy), (d) the Ξ bound, (e) the count of stationary j and the 0.00027 total): **VERDICT: CORRECT** on all five; for (b) it used |ψ′|² ≤ 2hλ(ψ − ψ(x_j)) = hλu², equivalent to ours.
+Independent reviewer (review `reviewer`, pure reasoning, the stationary-phase step of C.3 pasted inline with the exact formulas: (a) the decomposition I_j = a0e(ψ(x_j)+1/8) + B_j(b) − B_j(a) + R_j and the R_j bound, (b) u_b, |u_a| lower bounds, (c) b1′ = u^{−2}∫s a″ and a″ = a(a_y² + a a_yy), (d) the Ξ bound, (e) the count of stationary j and the 0.00027 total): **VERDICT: CORRECT** on all five; for (b) it used |ψ′|² ≤ 2hλ(ψ − ψ(x_j)) = hλu², equivalent to ours.
 
 ## 2. Constants recomputed (Arb, python-flint, 256 bits; `consts.py`, `consts2.py`, logs/)
 
@@ -71,9 +71,9 @@ No ratio exceeds 1. Two intermediate bounds are attained asymptotically (N1, S3)
 - **C.4 on exact block sums** (`bookkeeping.py c4 100`): 32,374 blocks (every block up to n1, the last one cut) at 100 random t ∈ [T1, 3T1], every prefix length L′ ≤ L: max |Σ_{n<L′}e(f(n))|²/RHS = 0.0488.
 - **C.5 as used by C.6 / C.8** (`c5test.py`, mpmath 45 digits): exact sums of second differences (N = 5·10⁴, L = 666, constants 4.527/1.0006/2.272, main term µ″L(mk/V)^{1/2}), 199 cases, λ = mk/V log-uniform in [3·10⁻⁴, 2.5]: max 0.3746; third differences (N = 2·10⁴, L = 266, 4.531/1.001/2.31, µ3L(mkj/V3)^{1/2}), 198 cases: max 0.3486.
 - **Prop. C.7**:
-  - Rerun of `propC1p_v6.py 50.0 50.05` (python-flint, 175 s, peak 38 MB): U = 14.24639, 1042 blocks (single 380, double 414, triple 248), parts head 0.25298, triple 0.71613, double 4.55374, single 8.72304, remainder 0.00048 — identical to the bundle's `parts50.log` and to the table and the text (p.35).
+  - Rerun of `propC1p_v6.py 50.0 50.05` (python-flint, 175 s, peak [measurement omitted]): U = 14.24639, 1042 blocks (single 380, double 414, triple 248), parts head 0.25298, triple 0.71613, double 4.55374, single 8.72304, remainder 0.00048 — identical to the bundle's `parts50.log` and to the table and the text (p.35).
   - Rerun of the first interval `propC1p_v6.py 28.6900 28.8900` (11 s): U = 13.38796, 287 blocks all single-differenced, head 4.74396, single 8.62722, remainder 0.01676 — identical to the table's first line (coverage starts at 28.69 ≤ log T1 = 28.6957).
-  - Rerun of the last interval `propC1p_v6.py 87.0000 87.2500` (270 s, peak 30 MB): U = 18.79375, 1542 blocks (single 547, double 779, triple 216) — identical to the table's last line.
+  - Rerun of the last interval `propC1p_v6.py 87.0000 87.2500` (270 s, peak [measurement omitted]): U = 18.79375, 1542 blocks (single 547, double 779, triple 216) — identical to the table's last line.
   - The key new step of C.7's proof (B_k/s² non-increasing in s for fixed y, l and integers), tested numerically (`c7mono.py`): 360 random (y, l, M, K, J) for each of C.2+C.3, C.6, C.8 bounds, 8 values of s ∈ [s_k, 50s_k]: B/s² strictly decreasing everywhere (largest relative change between consecutive s: −1.3·10⁻⁶).
 
 ## 6. What holds, what survives, dependents

@@ -12,4 +12,4 @@ D-163 h1 Etilde(3)-1 <= 0.0175
   T=62.20  N(T)=77.0000  N0=77  offline=0.0000  argEt=0.017  [0.6s]
   T=84.60  N(T)=112.0000  N0=112  offline=0.0000  argEt=0.014  [1.6s]
   T=97.20  N(T)=133.0000  N0=133  offline=0.0000  argEt=-0.005  [2.1s]
-memcap: peak 0 MB rc=0
+

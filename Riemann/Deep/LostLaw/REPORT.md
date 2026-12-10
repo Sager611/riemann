@@ -1,15 +1,15 @@
 PARTIAL: the asymptotic lost-sample law is not refuted; its exact finite-μ equality is rigorously falsified at μ = 10 — certified (Arb) two-sided brackets of log(λ/λ′) contain 4g₂(y) for all single lost samples tested at μ = 12 (7) and 16 (8) (y = 0.14–1.94) and for 4 of 8 at μ = 10, the other four (y = 0.48–0.97) lying 0.003–0.028 below; five lost samples cost Σ4g₂ + [1.02, 1.44] (μ = 10), + [0.62, 1.48] (μ = 16), and {γ₁, γ₁₄, γ₃₅} costs certifiably more than its three single costs (μ = 10); the merged-pair cost and the crossover across δ* are certified; converged Galerkin shows the multi-sample excess decaying (fixed five-point set +1.22 → +0.29, μ = 10 → 30) and the single error κ(μ) = −0.12 ± 0.08 on 8 ≤ μ ≤ 50 (band means −0.18, −0.11, −0.07 ≈ −0.5/√μ, equal for all y to ±0.02, oscillating as zeros cross t = 4πμ). Proved: an exact reduction to full-form data, log(w₀/(1 − θ)) ≤ log(λ/λ′) ≤ log(w₀/(1 − θ)) + log(1 + ρ/w₀) + log(1/(1 − r)); certified: MoriRate's sufficient target 1 − θ ≥ e^{−4g₂} fails at μ = 16, 30 (1 − θ ≤ e^{−178}, e^{−353}). Open: the e^{o(1)} bridge, μ = 20 certificates (order 1100 > memory cap), convergence of C(μ) = −log λ − 4πμ + 5 log μ ∈ [−15.56, −14.70] (5 ≤ μ ≤ 45).
 
-# LostLaw — the lost-sample law for λ_min: falsification at larger μ, what is provable, the O(1) term (lostlaw, Orca, 12 Nov 2026)
+# LostLaw — the lost-sample law for λ_min: falsification at larger μ, what is provable, the O(1) term (lostlaw, analysis, 12 Nov 2026)
 
 Law (MoriRate): deleting one zero at height γ₀ = 2πμy multiplies λ_min of the windowed Weil form (even sector, support [−a, a],
 a = ½ log μ, Q = Σ_ρ|û(γ)|² under RH) by e^{−4g₂(y)}, g₂(y) = arccosh(2/|y|) (|y| < 2), 0 (|y| ≥ 2); a pair closer than δ* ≈ e^{−3.2μ} is
 one lost sample; costs add. λ = λ_min(Q), λ′ = λ_min of the model form (zeros deleted or moved), Σ4g₂ = the law's prediction.
-Code (this folder, copied from .scratch/lostlaw; MoriRate untouched): gal.py (Galerkin: ChekAudit's closed-form matrix in Arb, Ritz on span{x, R⁻¹b, R⁻²b}, Arb
+Code (this folder, copied from [local file]; MoriRate untouched): gal.py (Galerkin: ChekAudit's closed-form matrix in Arb, Ritz on span{x, R⁻¹b, R⁻²b}, Arb
 Rayleigh quotients), certmulti.py (Chekmachev's certificate for model forms), tailritz.py (upper bound for λ beyond the solvable N),
-theta_rig.py; derivations DERIVATION.md. All runs single-threaded, sequential, under an RSS watchdog (kill at 290 MB); kept runs ≤ 280 MB
-(/usr/bin/time -l). Over the cap: gal.py N = 800 at 416 bits (369 MB, self-abort, replaced by N ≤ 520) and certmulti.py at μ = 20 (killed at
-291 MB in assembly: certificate order ≈ 1100).
+theta_rig.py; derivations DERIVATION.md. All runs single-threaded, sequential, under an RSS review (kill at [measurement omitted]); kept runs ≤ [measurement omitted]
+(/usr/bin/time -l). Over the cap: gal.py N = 800 at 416 bits (, self-abort, replaced by N ≤ 520) and certmulti.py at μ = 20 (killed at
+ in assembly: certificate order ≈ 1100).
 
 ## Short answer
 1. (i) The asymptotic law is not falsified. Certified brackets (§1) contain 4g₂ for every single deletion and merged pair at μ = 12 and 16
@@ -33,7 +33,7 @@ Rayleigh quotient of an explicit vector (gal.py N = 520; for X_full tailritz.py)
 of Hardy's Z; the deleted columns use the balls). excess = bracket − Σ4g₂; logs of the certified endpoints in double precision (margins
 ≥ 0.003 ≫ rounding, zero-ball radii ≤ 1e−140).
 
-1a. μ = 10, K2 = 603 (3 × Chekmachev's): λ ∈ [1.2546e−43, 1.4593e−43] (width 0.151). 20 sets 196 s, 228 MB; A-sets 54 s, 202 MB.
+1a. μ = 10, K2 = 603 (3 × Chekmachev's): λ ∈ [1.2546e−43, 1.4593e−43] (width 0.151). 20 sets 196 s, ; A-sets 54 s, .
 | deletion (y) | certified log(λ/λ′) | Σ4g₂ | Galerkin | excess |
 |---|---|---|---|---|
 | γ₁ (0.225) | [11.272, 11.617] | 11.500 | 11.453 | [−0.228, +0.117] |
@@ -52,14 +52,14 @@ of Hardy's Z; the deleted columns use the balls). excess = bracket − Σ4g₂; 
 | γ₁₀ → γ₉ + δ, δ = 1e−40 … 1e−15 | [5.942, 6.287] | 6.310 (γ₁₀ lost) | 6.123 | [−0.368, −0.023] |
 | γ₁₀ → γ₉ + δ, δ = 1e−10, 1e−5 | [−0.341, −0.008] | 0 (resolved) | −0.159 | the resolved pair raises λ |
 
-1a′. μ = 12, K2 = 529 (2.2 ×): λ ∈ [3.1064e−54, 3.9631e−54] (width 0.244; tailritz 520 → 1000). 10 sets 139 s, 222 MB.
+1a′. μ = 12, K2 = 529 (2.2 ×): λ ∈ [3.1064e−54, 3.9631e−54] (width 0.244; tailritz 520 → 1000). 10 sets 139 s, .
 | deletion (y) | γ₁ (0.187) | γ₂ (0.279) | γ₆ (0.498) | γ₁₂ (0.749) | γ₁₉ (1.004) | γ₂₇ (1.255) | γ₄₆ (1.787) | γ₁, γ₁₉, γ₄₆ | γ₆, γ₁₂, γ₁₉ |
 |---|---|---|---|---|---|---|---|---|---|
 | certified | [11.917, 12.430] | [10.231, 10.744] | [7.822, 8.336] | [6.097, 6.613] | [4.781, 5.300] | [3.689, 4.212] | [1.475, 2.015] | [19.516, 20.078] | [19.774, 20.321] |
 | Σ4g₂ | 12.233 | 10.634 | 8.266 | 6.555 | 5.249 | 4.166 | 1.933 | 19.415 | 20.070 |
 All singles contain 4g₂ (ε/Galerkin 0.74–0.76 is too loose to see κ(12) = −0.17); the spread triple costs Σ4g₂ + [0.10, 0.66].
 
-1b. μ = 16, K2 = 427 (Chekmachev's): λ ∈ [1.6557e−75, 2.4495e−75] (width 0.392). 20 sets 800 s, 280 MB; three sets 180 s, 220 MB.
+1b. μ = 16, K2 = 427 (Chekmachev's): λ ∈ [1.6557e−75, 2.4495e−75] (width 0.392). 20 sets 800 s, ; three sets 180 s, .
 | deletion (y) | certified | Σ4g₂ | Galerkin |
 |---|---|---|---|
 | γ₁ (0.141) | [12.896, 13.683] | 13.388 | 13.313 |
@@ -75,7 +75,7 @@ All singles contain 4g₂ (ε/Galerkin 0.74–0.76 is too loose to see κ(12) = 
 The crossover δ* lies in (1e−30, 1e−15), certified, with a certified intermediate cost at δ = 1e−20 (MoriRate's fit: δ* ≈ 1.2e−21).
 
 1c. μ = 20: not certified. The certificate has order ≈ 1100 (|K₊| = 788, |G| = 8032; CCMFMM's particle count 1101), a dense Arb Gram
-matrix of 1.25·10⁶ balls; killed at 291 MB in assembly. ExploreFMM's O(n)-memory structured LDL (64 MB at μ = 20) would need deletion
+matrix of 1.25·10⁶ balls; killed at [measurement omitted] in assembly. ExploreFMM's O(n)-memory structured LDL ( at μ = 20) would need deletion
 columns as extra borders (CCMFMM's border mechanism); not done.
 
 Tightness: ε/Galerkin = 0.61–0.67 with Chekmachev's nodes, 0.79–0.83 with 3×, nearly the same for the full and every model form, so
@@ -138,7 +138,7 @@ character, Davenport–Heilbronn) are Galerkin-only and unconverged at μ_eff = 
 (λ_min = 5.5e−11 at c = 48), so no constant can be compared until that is explained.
 
 ## Review
-reviewer (subagent, argument pasted inline): Proposition 1 GAP for general Z (a deletion can destroy uniqueness: ordinates ±(n + ½)π with
+reviewer (review, argument pasted inline): Proposition 1 GAP for general Z (a deletion can destroy uniqueness: ordinates ±(n + ½)π with
 multiplicities (n + 1)², a = 1), CORRECT under the uniqueness hypothesis now stated; "MoriRate's sufficient target is false" GAP as an
 asymptotic claim (finite-μ values do not refute an o(1) estimate; now "fails where tested", asymptotic version open); certificate changes
 (Gram linear in ε plus an exact second-order ball, ε-free weights from fixed certified d⁰_j, extrapolated ε then a rigorous check) CORRECT
@@ -150,8 +150,8 @@ now stated only for {γ₁, γ₁₄, γ₃₅}, whose three singles are certifi
 refuted" adopted. Not reviewed: the a-posteriori Woodbury mode (same ε as the standard mode at μ = 5, 10; used for no reported number).
 
 ## Novelty
-.scratch/lst.py 'Weil|quadratic form|smallest eigenvalue|Mori|lost sample|sampling.*zero|Christoffel|Paley-Wiener' (arXiv NT, CA, CV, SP,
-PR, FA, CO, 2026-10/11) and Zenodo "Weil quadratic form": 33 + 156 titles; abstracts checked by a scout for 2610.32704 (Suzuki), 2610.19132
+[local file] 'Weil|quadratic form|smallest eigenvalue|Mori|lost sample|sampling.*zero|Christoffel|Paley-Wiener' (arXiv NT, CA, CV, SP,
+PR, FA, CO, 2026-10/11) and Zenodo "Weil quadratic form": 33 + 156 titles; abstracts checked by a review for 2610.32704 (Suzuki), 2610.19132
 (Bondarenko–Ortega-Cerdà–Seip, point-evaluation extremals in PW), Zenodo 24144544, 24126058, 24120157: no deletion law, no error term of a
 deletion cost, no Green-potential rate of 1 − θ, no certified model-form brackets (24126058 has a λ⁵ prefactor in a prolate-leakage bound).
 New here: certified model-form brackets, κ(μ) data, certified finite-μ super-additivity and resolved-pair gain, Proposition 1. All ROUTINE
@@ -162,10 +162,10 @@ RH relevance: N1 (rate of Weil positivity; the lost-sample law behind MoriRate's
 error term measured to μ = 50).
 
 ## Files
-Riemann/Deep/LostLaw (copied from .scratch/lostlaw after the runs): gal.py, certmulti.py, tailritz.py, theta_rig.py, zhp.py,
+Riemann/Deep/LostLaw (copied from [local file] after the runs): gal.py, certmulti.py, tailritz.py, theta_rig.py, zhp.py,
 galerkin_fast.py + galerkin_x.py (ChekAudit copies), certlow.py (MoriRate copy, imported for Sym/scan), zeros_dps179.txt (MoriRate's
-zeros), sets_*.json (model forms), chain2–8.sh (the sequential runs as executed, with the RSS watchdog; paths point to .scratch/lostlaw),
-logs/ (one JSON log + /usr/bin/time per run; chain.status; scan caches), REPORT.md, DERIVATION.md. Scratch state: .scratch/lostlaw/STATE.md.
+zeros), sets_*.json (model forms), chain2–8.sh (the sequential runs as executed, with the RSS review; paths point to [local file]),
+logs/ (one JSON log + /usr/bin/time per run; chain.status; scan caches), REPORT.md, DERIVATION.md. Scratch state: [local file]
 Rerun from this directory: uv run --no-project --with mpmath --with python-flint python3 gal.py 16 520 512 2.3 sets_c16.json rig
-(36 s, 230 MB); K2MUL=3 … certmulti.py 10 416 sets_c10.json logs/gal_c10_N520.log (196 s, 228 MB); tailritz.py 10 520 1000 416 (37 s,
-222 MB); theta_rig.py 16 300 512 1,10,30,69 (5 s, 89 MB).
+(36 s, ); K2MUL=3 … certmulti.py 10 416 sets_c10.json logs/gal_c10_N520.log (196 s, ); tailritz.py 10 520 1000 416 (37 s,
+); theta_rig.py 16 300 512 1,10,30,69 (5 s, ).

@@ -1,4 +1,4 @@
-"""Auxiliary primes of OpenAI's factoring paper (4 Oct 2026, eq. (auxiliary)):
+"""Auxiliary primes of the cited source's factoring paper (4 Oct 2026, eq. (auxiliary)):
    l prime, l not in {2,3,p,q}, l = 1 mod 12q, p^((l-1)/q) != 1 mod l.
 Checks the bound of DERIVATION Thm B:  l_q(p) <= (0.49 (log 3 + D(q,p)))^32,
    D(q,p) = q phi(12q) log(12q) + phi(12q) (q log q + (q-1) log p)   (upper bound for log Delta_L),

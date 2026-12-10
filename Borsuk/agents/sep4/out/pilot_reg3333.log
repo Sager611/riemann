@@ -13,4 +13,4 @@ pool 1650 typed {'0': 51, '1': 51, '2': 51, '3': 51, '01': 51, '02': 51, '03': 5
 {"round": 200, "stored": 201, "n_X": 171, "mono_pairs": 4710, "sec": 95}
 {"round": 220, "stored": 221, "n_X": 166, "mono_pairs": 5858, "sec": 107}
 {"round": 240, "stored": 241, "n_X": 162, "mono_pairs": 2096, "sec": 117}
-memcap: killed at 293 MB > 290 MB (peak 293 MB)
+resource wrapper: killed at [measurement omitted] >

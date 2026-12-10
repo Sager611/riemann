@@ -21,9 +21,9 @@ theta141 = 0.8733458561067185768011847960650723567704
 0.8733458561067185768 >= theta141 ? False  diff -1.1847960650723567e-21
 0.8733458561067185768011848 >= theta141 ? True  diff 3.934927643229558e-27
 D = 7/8 - Bprime = 82707194664071/50000000000000000
-memcap: peak 0 MB rc=0
+
         8.10 real         4.50 user         4.82 sys
-           175816704  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -39,4 +39,4 @@ memcap: peak 0 MB rc=0
                15179  involuntary context switches
             61566798  instructions retired
             50773994  cycles elapsed
-             2228560  peak memory footprint
+

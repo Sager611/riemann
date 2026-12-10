@@ -89,8 +89,8 @@ Partition by nearest regular site. In three barycentric coordinates \(\lambda\),
 `check.py` checks the rational inequalities (including the angle and width constants); all-frame coverage is the argument in A, not a sampled grid.
 
 ```sh
-env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1 \
-  bash .scratch/memcap.sh 290 15 uv run --no-project --with numpy python -O Borsuk/agents/n5row4/check.py
+env      \
+  python -O Borsuk/agents/n5row4/check.py
 ```
 
 Expected: `Exact guard, slab and core inequalities OK`. `--mutate-gap` must fail at `cross chord`.

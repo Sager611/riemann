@@ -1,4 +1,4 @@
-# Review of LAYER.md (Theorem L) — fresh reviewer subagent, 2026-12-03 ≈17:14 UTC (run d589d2b2)
+# Review of LAYER.md (Theorem L) — fresh reviewer review, 2026-12-03 ≈17:14 UTC (run d589d2b2)
 
 **Overall: PASS WITH FIXES.** Theorem L and Corollary L1 hold. The supplied certificate output supports E₁ ≤ 0.9555 < 1 at δ = 0.0042.
 The fixes concern the description of the level set, the choice of ρ₀, and the reporting of numerical bounds; none changes the conclusion.

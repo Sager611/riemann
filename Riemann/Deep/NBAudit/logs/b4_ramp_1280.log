@@ -5,7 +5,7 @@ mean of log^2N I_N - C logN on [400,800] = 3.5496 (sd 0.0118)
 mean of log^2N I_N - C logN on [800,1280] = 3.5478 (sd 0.0078)
 I_1280 = 0.0756, d_1280^2 = 0.0063611026, ratio 11.88
        10.64 real         8.59 user         0.32 sys
-           168738816  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -21,5 +21,5 @@ I_1280 = 0.0756, d_1280^2 = 0.0063611026, ratio 11.88
                15013  involuntary context switches
            418901336  instructions retired
            187483428  cycles elapsed
-            18842104  peak memory footprint
-memcap: peak 18 MB rc=0
+
+

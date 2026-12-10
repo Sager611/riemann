@@ -1,4 +1,4 @@
-# explore61 — derivations (exact statements; numerics in REPORT.md)
+# analysis — derivations (exact statements; numerics in REPORT.md)
 
 H = L²(0,∞), ρ_θ(x) = {θ/x}, χ = 1_(0,1). V_N = span{ρ_{1/k} : k ≤ N}, C_λ = closed span{ρ_θ : λ ≤ θ ≤ 1}, λ = 1/N, so V_N ⊂ C_λ.
 d_N = dist(χ, V_N), D = D(λ) = dist(χ, C_λ). h* = P_C χ, r* = χ − h* ⊥ C_λ; h_N = P_V χ, r_N = χ − h_N ⊥ V_N. P := d_N² − D².

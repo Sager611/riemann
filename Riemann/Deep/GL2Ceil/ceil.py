@@ -17,7 +17,7 @@ from numpy.polynomial import legendre as Lg
 from flint import arb, arb_poly, ctx, fmpq
 ctx.prec = 256
 T0 = time.time()
-def memMB(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20   # macOS: bytes
+def memMB(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20   # : bytes
 # ---------------- parameters ----------------
 XN, XD = int(sys.argv[1]), int(sys.argv[2]); XIq = fmpq(XN, XD); XI = arb(XIq); xi = XN/XD
 KUP = fmpq(*map(int, sys.argv[3].split('/'))) if '/' in sys.argv[3] else None

@@ -350,7 +350,7 @@ theorem cert_soundH (T : TMat) (D h₀ h₁ C : ℚ) (hD0 : 0 ≤ D) (hD1 : D �
     rw [e] at this
     exact this
 
-/-- crux's direction matrix T3 as computed by the gcc build of t4cert.c on the AWS box (differs from lean6's
+/-- crux's direction matrix T3 as computed by the gcc build of t4cert.c on the remote box (differs from lean6's
 T3c in one last bit of the (0,2) entry; any invertible T is valid). -/
 def T3h : TMat := ⟨(1 : ℚ), (-5200308914369309 / 9007199254740992 : ℚ), (-1838586848807695 / 4503599627370496 : ℚ),
   (5200308914369309 / 4503599627370496 : ℚ), (-114911678050481 / 281474976710656 : ℚ),

@@ -16,4 +16,4 @@ GlobalTheory.Fc.DivLinked.at_hDivG_main_alt [T] dist=9 Development/AutomorphicAr
 GlobalTheory.Fc.ExBL [D] dist=8 Development/AbelianVarietyTheory/Definitions/GlobalTwisting/EventuallyAllScaleContextsAndOfBoth.lean:71-72
 GlobalTheory.Fc.StageOneU.member_bundles_large_unramified_exponents_alt [T] dist=8 Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/MemberBundlesLargeUnramifiedExponents.lean:34-63
 UpperTheory.Top.classSel [T] dist=8 Development/AutomorphicArithmetic/CharacterBoxes/ClassSel.lean:14-29
-memcap: peak 0 MB rc=0
+

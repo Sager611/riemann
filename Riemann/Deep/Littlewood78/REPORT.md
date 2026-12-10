@@ -14,8 +14,8 @@ Agent littlewood78, 2026-11-05, 19:08–20:40 CET (revision 1: 20:49–21:00 CET
 
 - `PROOF.md`: statements and complete proof (Lemmas 1–9, Propositions 10–11, tail Lemma T).
 - `cert.py`: the certificate (python-flint arb, 256-bit balls); `cert_output.txt`: its output (all claims PASS).
-  Run: `uv run --no-project --with python-flint python3 cert.py cert_output.txt` (single thread, about 3 min, < 100 MB).
-- `cert_output_7_8.txt`: the same certificate with B = 7/8 (OpenAI's theorem, Lean port in Riemann/Deep/QRH) as fallback.
+  Run: `uv run --no-project --with python-flint python3 cert.py cert_output.txt` (single thread, about 3 min, < [measurement omitted]).
+- `cert_output_7_8.txt`: the same certificate with B = 7/8 (the cited source's theorem, Lean port in Riemann/Deep/QRH) as fallback.
 - `xcheck.py` / `xcheck_output.txt`: independent mpmath re-implementation; `sanity.py` / `sanity_output.txt`: numerical
   check of the explicit formula on small conductors; `dusart_check.py` / `dusart_check_output.txt`: the two cited Dusart
   bounds re-checked numerically on y ≤ 10⁸.
@@ -25,7 +25,7 @@ Agent littlewood78, 2026-11-05, 19:08–20:40 CET (revision 1: 20:49–21:00 CET
 L(1, χ) is the value at s = 1 of a Dirichlet L-function; for χ = χ_{−d} it equals π h(−d)/√d, so lower bounds for it are
 lower bounds for class numbers. Littlewood (1928) showed under GRH that L(1, χ) ≫ 1/log log q. The 2026 zero-free
 half-plane (no zeros of any Dirichlet L-function with Re s > B = 0.87338196661320752, Lean-checked) is enough for the same
-shape, as noted in OpenAI's quasi-RH paper and in arXiv 2610.21511 (remark at TeX l.486–499: "We have not made it explicit
+shape, as noted in the cited source's quasi-RH paper and in arXiv 2610.21511 (remark at TeX l.486–499: "We have not made it explicit
 under the half-plane"). This report makes it explicit, with every constant certified.
 
 ## Results (unconditional given the half-plane)
@@ -41,7 +41,7 @@ under the half-plane"). This report makes it explicit, with every constant certi
 | h(−d) > 100 / 10³ / 2000 / 10⁴ / 10⁵ | d ≥ 6.973·10⁷ / 7.292·10⁹ / 2.957·10¹⁰ / 7.627·10¹¹ / 7.976·10¹³ | Cor 2 |
 | side result: \|L(1, χ)\| ≤ 15 log log q (constant → e^γ/(1 − B) = 14.07) | log log q ≥ 3 | Thm 3 |
 
-Fallback with B = 7/8 (OpenAI's theorem, already ported to Lean here; `cert_output_7_8.txt`): |L(1, χ)| ≥ 0.105/max(3, log log q),
+Fallback with B = 7/8 (the cited source's theorem, already ported to Lean here; `cert_output_7_8.txt`): |L(1, χ)| ≥ 0.105/max(3, log log q),
 ≥ 0.11/log log q for log log q ≥ 3, ≥ 0.114/log log q for log log q ≥ 4 (limit 0.11545); h(−d) > 2000 for d ≥ 3.047·10¹⁰,
 h(−d) > 10⁵ for d ≥ 8.137·10¹³; |L(1, χ)| ≤ 15 log log q for log log q ≥ 3 (limit 14.25).
 
@@ -117,7 +117,7 @@ shrinks 30-fold, from 2.4·10¹⁵ to d < 7.98·10¹³ (still beyond the tables;
 6. A `reviewer` agent (focused on Lemma 6 and the assembly (Z-bound) → (★) → Prop. 10) returned: pairing inequality and
    assembly correct; it flagged three imprecise remarks (the gain is B + b·g(1/2)/g(B), not exactly B; the real pair
    attains g(B)B/b + g(b)b/B < K; C_0 = −0.0795153…, printed as −0.0796) — all fixed in PROOF.md; none affects a bound.
-7. Second reviewer (orchestrator): GAP in Lemma T (missing κ_1 < 1 on the tail; false monotonicity of τ). Fixed as in
+7. Second reviewer: GAP in Lemma T (missing κ_1 < 1 on the tail; false monotonicity of τ). Fixed as in
    Revision 1 above; the same reviewer found Lemma 6 for complex χ, the Z identity, the loop closing and Lemma 8 correct.
    While fixing, the limit statement was re-proved with explicit choices (h = 1/Λ_N gives κ_1(Λ_N) ≤ 2Be^{−Λ_N} +
    2be^{−Λ_N/(2b)}, κ_0e^{Λ_N} ≤ 2b/Λ_N, E_h ≤ h/2), and Corollary 2's monotonicity step now states its range (ℓ ≥ 20).

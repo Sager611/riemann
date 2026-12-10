@@ -1,4 +1,4 @@
-# REPAIR — explore59 / ExploreDbar, answer to the referee's GAP verdict (20 Nov 2026, ~09:40 UTC)
+# REPAIR — analysis / ExploreDbar, answer to the referee's GAP verdict (20 Nov 2026, ~09:40 UTC)
 
 Status: (2) FIXED · (3i) FIXED mod Lemma C · (3ii) FIXED · (3iii) FIXED mod Lemma C · (3iv) FIXED (moot) · (3v) FIXED mod Lemma C ·
 (4) OPEN (Lemma R′). Lemma C is a standard contour lemma (Titchmarsh 9.6–9.7, Cartan), stated in §C. Net: RH + Lemma R′ ⇒ the limit.

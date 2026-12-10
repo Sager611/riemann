@@ -1,7 +1,7 @@
 DISCOVERY: least primes in every ideal class of almost all CM fields, for every A > 1 (was (3+√69)/10 ≈ 1.1307; 1 is sharp): for a fixed totally real F and every A > 1, all but O(X^{1−c}) CM fields K/F with prime (or δ₀-rough, odd) relative discriminant of norm ≤ X have degree-one primes in every ideal class in every interval (x, x + xD^{−κ}], x ≥ D^A (D = N𝔡_{K/F}); so every class has a prime of norm ≤ 2d_K^A. The exponent cannot go below 1: for every K, the principal class has no degree-one prime of norm below d_K/(4ⁿd_F²).
 
 # CM3 report (2026-10-21)
-Proofs: [NOTE.md](NOTE.md). Checks: [checks/](checks/). Brief: `.scratch/orca/cm3-brief.md`. Paper proofs, not refereed, no Lean. Unconditional.
+Proofs: [NOTE.md](NOTE.md). Checks: [checks/](checks/). Brief: `[local file]`. Paper proofs, not refereed, no Lean. Unconditional.
 
 ## Results (complete proofs in the NOTE)
 - Lemma P_F (task 1): in every order O_F + 𝔣O_K of a CM field K/F, the pair count over all elements (no coprimality to 𝔣) splits into a sum over squarefree 𝔢 | 𝔣 of class-group sums of the orders O_F + (𝔣/𝔢)O_K, each with its own unit weight ω (roots of unity times the relative unit index). So it is ≥ 0, and its dual is CM2's lattice count without the Möbius terms.
@@ -16,7 +16,7 @@ Proofs: [NOTE.md](NOTE.md). Checks: [checks/](checks/). Brief: `.scratch/orca/cm
 - Thm 3 still needs rough relative discriminants (genus characters of small conductor, CMQuartic §7.1); that restriction is inherited, not caused here.
 - The transfer does not fail anywhere.
 
-## Checks (pari/gp, hard alarms, all pass, < 20 MB)
+## Checks (pari/gp, hard alarms, all pass, < [measurement omitted])
 - Lemma P_F exact in 141/141 (field, conductor) tests over Q(√5), Q(√3) (U⁺ ≠ U², Q(ζ₁₂)) and Q(√10) (class number 2, non-principal 𝔢): 372 blocks, 226 nonzero with 𝔢 ≠ 1, weights ω ∈ {2, 4, 6, 8, 10, 24}; all 12073 pairs with different 𝔣-parts vanish; ring class number formula 372/372.
 - CM2's Poisson main term for norms with square factors (the pairs Lemma P_F keeps), F = Q(√5): brute/main 0.989–1.016; the smallest case 0.94, then 1.01 at larger X′.
 

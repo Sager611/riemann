@@ -1,7 +1,9 @@
-# ceilaudit6 copy of explore38 s7_dh.py: d2 from file (argv[3]); B for N up to NMAX.
-# explore38 s7: generic Burnol/Christoffel bound (on-line zeros + interior vectors for off-line zeros, poles of V in Re s < 1/2),
+# ceilaudit6 copy of analysis s7_dh.py: d2 from file (argv[3]); B for N up to NMAX.
+# analysis s7: generic Burnol/Christoffel bound (on-line zeros + interior vectors for off-line zeros, poles of V in Re s < 1/2),
 # validated on zeta against s3; applied to Davenport-Heilbronn (DH) with its own NB Gram (digamma, copied from ExploreHankel/nbgram.py).
 # usage: uv run --no-project --with numpy --with scipy --with mpmath python3 s7_dh.py NMAX_DH K_ON
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import sys, math, time, json, resource
 import numpy as np
 import mpmath as mp
@@ -10,7 +12,7 @@ from scipy.special import digamma
 mp.mp.dps = 30
 t0 = time.time()
 NMAX = int(sys.argv[1]); KON = int(sys.argv[2])
-OUT = '/Users/adriansager/playground/riemann/.scratch/ceilaudit6/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_48D9786C5E', 'input-48d9786c5e') + '/')
 EG = 0.57721566490153286061
 
 def bound(N, pts, Vv, dphi_on, online_mask, p, R, That, tau, ret_parts=False):
@@ -56,9 +58,9 @@ def gdh_coprime(h, k):
     m = c != 0
     return float(np.sum(c[m] / P * (digamma(b[m] / P) - digamma(a[m] / P))))
 d2 = np.load(sys.argv[3])
-print(f'DH Gram N<={NMAX} built {time.time()-t0:.1f}s; d2(10)={d2[9]:.8f} d2(400)={d2[min(399,NMAX-1)]:.8f} (explore13: d2 logN 0.122 at 10, 0.170 at 400)', flush=True)
-on = np.array(json.load(open('/Users/adriansager/playground/riemann/Riemann/Deep/ExplorePotential/logs/dh_ft_2500.json'))['online'])
-off = np.array(json.load(open('/Users/adriansager/playground/riemann/Riemann/Deep/ExplorePotential/logs/dh_off_2500.json'))['offline'])
+print(f'DH Gram N<={NMAX} built {time.time()-t0:.1f}s; d2(10)={d2[9]:.8f} d2(400)={d2[min(399,NMAX-1)]:.8f} (analysis: d2 logN 0.122 at 10, 0.170 at 400)', flush=True)
+on = np.array(json.load(open((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/ExplorePotential/logs/dh_ft_2500.json')))['online'])
+off = np.array(json.load(open((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/ExplorePotential/logs/dh_off_2500.json')))['offline'])
 print(f'DH zeros: {len(on)} on-line < 2500, {len(off)} off-line right members (beta>1/2) < 2500')
 g1 = on[:KON]
 def Vf(w):
@@ -81,7 +83,7 @@ def tail(L):
     s = 2 * float(np.sum((1 / (0.25 + gt ** 2)) / (L + np.log(5 * gt / (2 * math.pi)))))
     u = np.linspace(0, 60, 60001); t = on[-1] * np.exp(u); lg = np.log(5 * t / (2 * math.pi))
     return s + float(np.trapezoid(2 * (lg / (2 * math.pi)) / (t * t * (L + lg)) * t, u))
-# C_f (all zeros) from explore13: 0.19527; on-line share from zeros we have:
+# C_f (all zeros) from analysis: 0.19527; on-line share from zeros we have:
 Con = float(np.sum(1 / np.abs(rho_on) ** 2)) + 2 * float(np.sum(1 / (0.25 + gt ** 2)))
 rows = []
 NS = sorted(set([5, 10, 20, 40, 100, 200, 400, 600, 800, 1000] + list(range(1000, NMAX + 1, 50)) + [NMAX]))

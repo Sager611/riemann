@@ -1,7 +1,7 @@
 #!/bin/bash
-# mon.sh OUT CMD...: run CMD under /usr/bin/time with a 0.5 s RSS poller (kill above 270 MB); one process at a time
+# mon.sh OUT CMD...: run CMD under /usr/bin/time with a 0.5 s RSS poller (kill above ); one process at a time
 OUT=$1; shift
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}" VECLIB_MAXIMUM_THREADS="${VECLIB_MAXIMUM_THREADS:-1}" NUMEXPR_NUM_THREADS=1
 /usr/bin/time -l perl -e 'alarm 900; exec @ARGV' "$@" > $OUT.json 2> $OUT.time &
 TP=$!; PEAK=0
 while kill -0 $TP 2>/dev/null; do

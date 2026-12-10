@@ -1,6 +1,7 @@
 # perhsample.py (ImqAudit): (1) perh_h10000.txt consistency: every h <= 10^4 present with count >= 1, total, and the
 # REPORT rows (count and largest d for h <= N) recomputed from the per-h table; (2) writes a random sample of 120 h
 # (seed 1119) plus h = 1..5 and the 18 rows' h with their largest d to perh_sample_d.txt for hcount.
+import os as _paths_os
 import random, re
 P = 'Riemann/Deep/ImqClass2/'
 rows = {}
@@ -20,6 +21,6 @@ for N, (cnt, mx) in sorted(rep.items()):
 print('sha rows', len(rep), 'row mismatches vs perh', bad[:3])
 random.seed(1119)
 S = sorted(set(random.sample(range(1, 10001), 120)) | {1, 2, 3, 4, 5, 9819, 10000})
-with open('.scratch/imqaudit/perh_sample.txt', 'w') as f:
+with open((_paths_os.environ.get('RIEMANN_PATH_688E9FDC1E', 'input-688e9fdc1e.txt')), 'w') as f:
     for h in S: f.write('%d %d\n' % (rows[h][1], h))
 print('sample', len(S))

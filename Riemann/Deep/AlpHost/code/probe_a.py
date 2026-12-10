@@ -1,5 +1,5 @@
 # probe (a): quadratic twists xi*chi_d, d prime <= 1e6: max_y |psi(y)|/sqrt(y log y), smoothed truncated S(Z,y), L'/L(1) (Riesz, Z=1e6)
-# usage: python3 probe_a.py   (numpy; streams over d; < 50 MB)
+# usage: python3 probe_a.py   (numpy; streams over d; < [measurement omitted])
 import numpy as np, math, sys, time
 t0 = time.time()
 Z = 10**6

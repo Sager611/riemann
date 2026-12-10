@@ -9,6 +9,7 @@ or SAT and are checked edge by edge; arithmetic is exact (integer coordinates in
 graph is not 5-colourable goes to the CEGAR of d1_local.py.
 Usage: python d1v2.py [group ...]   groups: ROOTS A4 B4 F4 H4
 """
+import os as _paths_os
 import sys, json, time
 import numpy as np
 sys.path.insert(0, 'Borsuk/code'); sys.path.insert(0, 'Borsuk/code')
@@ -52,7 +53,7 @@ def check(name, field, pts, out):
 
 if __name__ == '__main__':
     groups = sys.argv[1:] or ['ROOTS', 'A4', 'B4', 'F4', 'H4']
-    with open('Borsuk/.scratch/d1v2_results.jsonl', 'a') as out:
+    with open((_paths_os.environ.get('RIEMANN_PATH_B73F000358', 'input-b73f000358.jsonl')), 'a') as out:
         for g in groups:
             for name, field, pts, vt in d1.sets_for(g):
                 if not vt:   # unions of two orbits: run the global check of d1.py

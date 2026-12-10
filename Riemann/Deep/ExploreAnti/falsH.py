@@ -1,4 +1,4 @@
-# explore55: falsification attempt of Conjecture H beyond theta = 1/2 (B - u^2 = -1/12 for every mollifier?) on zeros 50001-100000.
+# analysis: falsification attempt of Conjecture H beyond theta = 1/2 (B - u^2 = -1/12 for every mollifier?) on zeros 50001-100000.
 import numpy as np, sys, resource
 from moll import feats, bound_complex, bound_real
 from rs import zprime

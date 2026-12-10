@@ -1,6 +1,6 @@
 BARRIER: certificates of Weil positivity built from short-window (link) spectral data, as in Garland's method and Oppenheim's trickling-down, need link floors ≥ Λ*(c, c′), the Kronecker-aligned prime atoms no link holds (≥ 0.5616 past c = 47, ≥ 0.1169 past λ² = 37.923), while links have dozens of eigenvalues below 10⁻³ (nodes N1, N13).
 
-# explore64: high-dimensional expanders → N1, N13 (Orca exploration, 20 Nov 2026, from 15:20 UTC)
+# analysis: high-dimensional expanders → N1, N13
 
 Code: this directory (`hdx_*.py`). Logs: [logs/](logs/). Conventions of ../ExploreFunctional (xform.py, wmat.py): I = [−a, a], a = ½ ln c,
 Q(f) = Arch(f) + pole(f) − 2Σ_{n<c} w_n C_f(ln n), w_n = Λ(n)/√n, C_f(h) = ∫ f(x) f(x−h) dx, Arch(f) = D‖f‖² + ½∬ κ(|x−y|)(f(x)−f(y))²,
@@ -173,11 +173,11 @@ archimedean log growth and hold no atom: every atom stays in R_M and the first 8
 TREE N1 record (c ≤ 47 all f; c ≤ 71 even) and N13 record (λ² ≤ 227/6) unchanged.
 Scope (reviewer, logs/review1.txt): B binds certificates that use only G ≤ Q_c with link spectral data on links of bounded diameter;
 it does not exclude methods that keep parts of Q − G (Arch on links, cross-link couplings, preconditioning) or multi-window links.
-Not repeated: R474 (Zuk via a group action), explore39 (Markov/Cheeger tools), explore28 (structured elimination; a deflated version of
+Not repeated: R474 (Zuk via a group action), analysis (Markov/Cheeger tools), analysis (structured elimination; a deflated version of
 this localization is a two-level domain decomposition, an engineering variant of a global solve).
 
 ## Suggested NOGO line
-- explore64 (Orca, exploration: high-dimensional expanders — Garland's localization and Oppenheim's trickling-down → N1, N13) BARRIER: Weil's form is exactly an average of window forms plus K(1 − M), but on Kronecker-aligned high-frequency tests every certificate from link spectral data (links of diameter ≤ ln c′, any cutoffs, floor + compact, using only G ≤ Q) has all e_k ≤ floor − Λ*(c, c′), Λ* = aligned prime atoms no link holds, plus integer/rational cycles (38 = 2·19, 29·17/13, …): Λ* ≥ 0.5616 past c = 47, ≥ 0.1169 past λ² = 37.923, ≥ 0.0795 across any integer (c ≤ 101); links have e₈₉(47), e₇₁(227/6), e₃(√10) < 10⁻³ (arb), so equal-length Garland/Oppenheim fail for all links c′ ∈ [1.1, c) with an integer in (c′, c) (c ≥ 10) and equal-length data need ≥ 96 (N1) / ≥ 71 (N13) link modes; shorter links are atom-free; DH gives comparable ceilings (method-intrinsic) [ExploreHDX](Riemann/Deep/ExploreHDX/REPORT.md)
+- analysis BARRIER: Weil's form is exactly an average of window forms plus K(1 − M), but on Kronecker-aligned high-frequency tests every certificate from link spectral data (links of diameter ≤ ln c′, any cutoffs, floor + compact, using only G ≤ Q) has all e_k ≤ floor − Λ*(c, c′), Λ* = aligned prime atoms no link holds, plus integer/rational cycles (38 = 2·19, 29·17/13, …): Λ* ≥ 0.5616 past c = 47, ≥ 0.1169 past λ² = 37.923, ≥ 0.0795 across any integer (c ≤ 101); links have e₈₉(47), e₇₁(227/6), e₃(√10) < 10⁻³ (arb), so equal-length Garland/Oppenheim fail for all links c′ ∈ [1.1, c) with an integer in (c′, c) (c ≥ 10) and equal-length data need ≥ 96 (N1) / ≥ 71 (N13) link modes; shorter links are atom-free; DH gives comparable ceilings (method-intrinsic) [ExploreHDX](Riemann/Deep/ExploreHDX/REPORT.md)
 
 RH relevance: N1 (window extension of Weil positivity) and N13 (CCM's simple-ground-state step on nested windows): a certified method
 barrier; no change to either record.
@@ -187,4 +187,4 @@ hdx_garland.py, hdx_decomp.py (float Garland test), hdx_kron.py (Kronecker witne
 hdx_beta0.py, hdx_growth.py (arb ceilings), hdx_count.py (arb link spectra), hdx_shortcert.py (short-link grid), hdx_small.py,
 hdx_nested.py (float), hdx_dh.py (DH). Reviews: logs/review1.txt (gaps, all addressed), logs/review2.txt (second pass, remaining items fixed).
 Reused: ../ExploreFunctional/code/xform.py (float x-space form), wmat.py (arb Fourier-basis form, closed forms of ../WeilSimple).
-Every run under .scratch/memcap.sh 290; sampled peaks 0–36 MB; one process at a time, single-threaded.
+Every run under [local file] 290; sampled peaks 0–; one process at a time, single-threaded.

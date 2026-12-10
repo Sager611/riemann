@@ -82,7 +82,7 @@ python3 Riemann/Deep/JerbyFals/Lean/check_certs.py
 uv run --no-project --with mpmath python3 Riemann/Deep/JerbyFals/Lean/thetaprime.py
 ```
 
-Clean rebuild (my oleans deleted first), 11 Nov 2026, one compile at a time under `taskpolicy -b`. Peak lean memory was 423 MB (`top`).
+Clean rebuild (my oleans deleted first), 11 Nov 2026, one compile at a time under `taskpolicy -b`. Peak lean memory was  (`top`).
 
 ```
 ✔ [3219/3220] Built Riemann.Deep.JerbyFals.Lean.Defs (58s)
@@ -122,7 +122,7 @@ How the Arb computation matches the Lean definitions:
 - Z and Z′: in the series ζ(1/2 + it + iε), the coefficient z[1] is iζ′(s). So Arb's Z is `hardyZ` and Arb's dZ is `hardyZ'`.
 - Gram points: interval Newton (N ⊂ X) gives a root of θ(t) = kπ in N ⊂ [a, b].
 
-Reviewer (a verdict-only reviewer subagent; definitions, statements, TeX lines and the Arb code were pasted inline) first returned "ISSUES — minor":
+Reviewer (a verdict-only reviewer review; definitions, statements, TeX lines and the Arb code were pasted inline) first returned "ISSUES — minor":
 - The issue: the ∀-only neighbour reading is vacuous where a neighbour does not exist, so the source need not imply it. The reviewer added: "this does **not** undermine the supplied counterexample".
 - Fixed: `JerbyConj` now requires the neighbours to exist, and `jerbyConjEx_imp_jerbyConj` is proved.
 - Otherwise the reviewer found "the supplied definitions and certificates are faithful".
@@ -135,7 +135,7 @@ Reviewer (a verdict-only reviewer subagent; definitions, statements, TeX lines a
 - The certificates are certified true statements, so they are jointly consistent.
 - They also fit `ThetaDerivPos`: the intervals are ordered like their indices, and all lie above 7.
 - The logs give |Im e^{iθ}ζ| ≤ 1.8·10⁻⁶⁵ at every point, as `hardyZ_eq` requires. Log line 8 holds an independent mpmath siegelz recheck.
-- `ThetaDerivPos` is classical. Evidence from mpmath (`thetaprime.py`, 35 MB, 5 s):
+- `ThetaDerivPos` is classical. Evidence from mpmath (`thetaprime.py`, , 5 s):
   - θ′ vanishes at t* = 6.2898359888369, where θ(t*) = −3.53097.
   - θ′(7) = 0.05359, the minimum of θ′ over a grid of t ≥ 7.
   - ∂_y Re ψ(1/4 + iy) > 0 on (0, 20]. For all y > 0 it is a sum of positive terms.
@@ -160,7 +160,7 @@ Reviewer (a verdict-only reviewer subagent; definitions, statements, TeX lines a
 | `check_certs.py` | 26 | certificates = Arb balls |
 | `thetaprime.py` | 17 | mpmath evidence for `ThetaDerivPos` |
 
-`.lake` is left as the real Mathlib directory (7.4 GB). The placeholder file was not restored, on the orchestrator's instruction: lilean builds there. Mathlib has no Riemann–Siegel θ, Hardy Z or Gram points (`rg`).
+`.lake` is left as the real Mathlib directory (). The placeholder file was not restored, on the review's instruction: lilean builds there. Mathlib has no Riemann–Siegel θ, Hardy Z or Gram points (`rg`).
 
 ## FORMALIZATIONS.md entry
 

@@ -1,1 +1,0 @@
-pkill -f "circ_sos_sym.py"; sleep 1; ps aux | grep circ_sos_sym | grep -v grep | wc -l

@@ -18,8 +18,9 @@ method; N(T1) by acb zeta_nzeros); their phases at y are unknown, so each such t
     h_k(y) >= S_known - P   (plus point),   h_k(y) <= S_known + P   (minus point).
 Cross-check: the script re-evaluates Weisz's Jurkat-Peyerimhoff values at the same points.
 
-Usage: python3 certify.py [datadir] [--nzeros n] [--phases out.npz]     (datadir default .scratch/mlimsup/data)
+Usage: python3 certify.py [datadir] [--nzeros n] [--phases out.npz]     (datadir default [local file])
 """
+import os as _paths_os
 import sys, os, io, time, json, hashlib, zipfile, urllib.request
 import numpy as np
 from flint import arb, acb, acb_series, ctx
@@ -33,7 +34,7 @@ opt = {}
 for key in ('--nzeros', '--phases'):
     if key in args:
         i = args.index(key); opt[key] = args[i + 1]; args = args[:i] + args[i + 2:]
-D = args[0] if args else '.scratch/mlimsup/data'
+D = args[0] if args else (_paths_os.environ.get('RIEMANN_PATH_05EA2DE9D6', 'input-05ea2de9d6'))
 URL = 'https://zenodo.org/api/records/23651459/files/wbeni95/mertens-function-bounds-v2.0.0.zip/content'
 os.makedirs(D, exist_ok=True)
 zp = os.path.join(D, 'weisz.zip')

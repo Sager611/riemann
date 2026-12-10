@@ -1,1 +1,0 @@
-PART=0/8 $PY Borsuk/agents/open3b/zone_cp.py 3 3 0.01 1/2 0 300 Borsuk/agents/open3b/aws/survivors41.json

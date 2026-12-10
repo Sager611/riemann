@@ -2,7 +2,7 @@
 
 # STC2 — completion of the audit of Casaña-Giner, Zenodo 23866074, Thm 2.1 (stc2, 20 Nov 2026)
 
-Builds on [STCAudit](../STCAudit/REPORT.md) (proof chain re-derived there; this round reruns the certificates). Python-flint 0.9 (Arb), own code, one process at a time, peaks ≤ 31 MB.
+Builds on [STCAudit](../STCAudit/REPORT.md) (proof chain re-derived there; this round reruns the certificates). Python-flint 0.9 (Arb), own code, one process at a time, peaks ≤ [measurement omitted].
 
 ## Results (summary.py → ALL CHECKS PASS)
 
@@ -24,7 +24,7 @@ Also checked: A1 = ⌈c_{R,1}/2π⌉₅ ≥ C1 (all six, Arb); the printed A3 = 
 - **ℓ20 reproduction:** CERTIFIED (2 716 + 1 960 boxes; edge mode min max(1,τ²)H ≥ 1.0062·10⁻⁴ at b = ½, τ ≈ 1.0, stcaudit sampled 1.01·10⁻⁴ there). Derivatives checked against mpmath finite differences (vg, hess, Qder; test_derivs.log).
 - Inputs as the paper's certifier: c_ι the binary64 coefficients of Appendix D (kernels.json, stcaudit's extraction), d the exact rational Fraction(d).limit_denominator(10⁶) as in the paper's certifier (1, 6/5, 17/20), 80-bit balls.
 
-## Cζ (cz_arb.py; log cz_arb_1e8.log, cz_arb_1e08.json; 289 s, 31 MB, streamed segmented sieve)
+## Cζ (cz_arb.py; log cz_arb_1e8.log, cz_arb_1e08.json; 289 s, , streamed segmented sieve)
 - p ≤ 1000 (168 primes): M_p ≤ min(max_x φ_p, Σ_k H_{p,k}) + (powers > 10⁸ in the tail), max φ_p by branch and bound on arcs with φ(c) + |φ′(c)|r + (Σk²H_{p,k})r²/2 (tolerance 10⁻¹³), instead of the paper's 4096-point grid + (π/M)ΣkH (that correction is most of the 0.7–3.8·10⁻³ gap).
 - 1000 < p < 10⁸: one Arb ball per prime power p^k ≤ 10⁸ (5 761 287 primes, k ≤ 2), all six kernels in one pass; ψ(10⁸) ∈ [99 998 242.7966 ± 3.8·10⁻⁵].
 - n > 10⁸: Lemma 4.3 with G = max(g, g̃(400)) on [10⁸, e⁴⁰⁰] (g certified decreasing there: ν = σ1(A² + B²) − (AA′ + BB′) > 0 by interval bisection, 310–3134 intervals) and G = g̃ = (Σq_iLⁱ + 3)e^{−σ1L}/π beyond (decreasing); ∫_{L0}^{400} h e^{(1−σ1)L}dL by acb.integral (finite enclosure), the rest in closed form (≤ 10⁻⁵²). Tails: ℓ6000 0.48694, ℓ400 0.45090 (they are the largest share of the margin used).
@@ -47,9 +47,9 @@ Also checked: A1 = ⌈c_{R,1}/2π⌉₅ ≥ C1 (all six, Arb); the printed A3 = 
 - Still taken from the literature: ψ(x) < 1.03883x (Rosser–Schoenfeld Thm 12), the Stirling remainder of Lemma 4.6 and the explicit K of Lemma 4.7 (structure re-derived by stcaudit; numerically irrelevant after the 10⁸ cross-check), and the correctness of Arb/python-flint.
 - Not audited (outside the brief): CG Thm 2.3 and Sections 5–6.
 
-## For the orchestrator
+## For the review
 - Records: our certificates may now use CG's 0.08382 log T + 5.326 (N) / + 4.444 (S), T ≥ 1, instead of HSW with the 9.4926 patch (RECORDS.md audit note of 14 Nov); the reruns of 14 Nov already showed the HSW-based results unchanged.
-- Candidate tool (not novelty-checked; gate per AGENTS.md): the harmonic reduction makes the Turing-type kernel condition (K) a pair of one-variable inequalities (t = 0 and β ∈ {0,1}) for every kernel built from Φ_X(d ± b + it)^{−j}; this would shrink CG's LP (constraints only on two lines) and any (K)-type certificate (Bellotti–Wong 2026's Turing-type bound uses kernels of this kind with ≤ 4 coefficients, per stcaudit). Second-order forms alone already cut CG's 14.8 M boxes to 1.9·10⁴.
+- Candidate tool (not novelty-checked; gate per [local file]): the harmonic reduction makes the Turing-type kernel condition (K) a pair of one-variable inequalities (t = 0 and β ∈ {0,1}) for every kernel built from Φ_X(d ± b + it)^{−j}; this would shrink CG's LP (constraints only on two lines) and any (K)-type certificate (Bellotti–Wong 2026's Turing-type bound uses kernels of this kind with ≤ 4 coefficients, per stcaudit). Second-order forms alone already cut CG's 14.8 M boxes to 1.9·10⁴.
 - RH node: N7/N9 explicit S(T), N(T) inputs — moves "CG Thm 2.1" from "audited modulo certificates" to "audited".
 
 
@@ -57,6 +57,6 @@ Also checked: A1 = ⌈c_{R,1}/2π⌉₅ ≥ C1 (all six, Arb); the printed A3 = 
 - certK2.py (modes edge, box) + certK2_edge_all.log, certK2_box_all.log, certK2_L20_edge.log, certK2_L20_box.log; certify_K_orig.py (stcaudit's code, copied unchanged); PROOF_K.md (the minimum-principle lemma); test_derivs_H.py, test_derivs_Q.py, test_derivs.log (derivative checks).
 - cz_arb.py + cz_arb_1e8.log, cz_arb_1e08.json. elem_arb.py + run_elem.sh, elem_arb_all.log, elem_<line>_<N|S>.json; elem_arb2.py + run_elem2.sh, elem_arb2_all.log, elem2_*.json (cross-check to 10⁸).
 - summary.py (table above; A1, A3 checks); checks_misc.py + checks_misc.log; kernels.json (copy of stcaudit's extraction).
-- Resources: every run under memcap 290 MB, single-threaded, one at a time; peaks ≤ 31 MB (cz_arb 31 MB, 293 s wall; (K) ≤ 15 MB; sup F ≤ 18 MB). python-flint 0.9.0, mpmath 1.4.1 via uv. Downloads (Zenodo PDF and its pdftotext) deleted after the run; checks_misc.py needs the pdftotext in .scratch/stc2/cg_raw.txt to be rerun.
+- Resources: every run under resource wrapper , single-threaded, one at a time; peaks ≤ [measurement omitted] (cz_arb , 293 s wall; (K) ≤ [measurement omitted]; sup F ≤ [measurement omitted]). python-flint 0.9.0, mpmath 1.4.1 via uv. Downloads (Zenodo PDF and its pdftotext) deleted after the run; checks_misc.py needs the pdftotext in [local file] to be rerun.
 
 RH relevance: N7, N9

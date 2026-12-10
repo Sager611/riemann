@@ -1,9 +1,10 @@
 # N-B: Lemma Z's pointwise bound on real zeta zeros (RH holds there, so W = W_{-y} = On):
 # R+ = |M(1/2+y+it)| / (1+On)^k,  R- = |M(1/2-y+it)| / (X^y (1+On)^k), t on a grid in [T, 2T] (2T <= 19900), A = 12.
 # Also sup |M(1/2-y+it)|/X^y (trivial bound X^{1/2}·#terms-ish) to see whether the X^y factor is right.
+from pathlib import Path as _paths_Path
 import numpy as np, sys, json
 from math import log
-sys.path.insert(0, '/Users/adriansager/playground/riemann/Riemann/Deep/UPAudit')
+sys.path.insert(0, (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/UPAudit'))
 from na_identity import Case, ZEROS
 def coeffs(c):
     ns, cs = [], []
@@ -38,4 +39,4 @@ for (th, eta, b) in cfgs:
                                 supMm_over_Xy=float(np.max(Mm)/X**y), q99Mm_over_Xy=float(np.quantile(Mm, 0.99)/X**y),
                                 trivial_over_Xy=float(np.sum(np.abs(cs)*np.exp(-(0.5-y)*lg))/X**y))
         res.append(row); print(json.dumps(row), flush=True)
-json.dump(res, open('/Users/adriansager/playground/riemann/Riemann/Deep/UPAudit/logs/nb_ratio.json', 'w'), indent=1)
+json.dump(res, open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/UPAudit/logs/nb_ratio.json'), 'w'), indent=1)

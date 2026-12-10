@@ -1,4 +1,4 @@
-"""explore53: per-gap cone test for J-th order local Wirtinger inequalities (real symmetric case), any J >= 1.
+"""analysis: per-gap cone test for J-th order local Wirtinger inequalities (real symmetric case), any J >= 1.
 Valid form on [0,g], g <= pi:  sum_{j<=J} a_j |f^{(j)}|^2 + sum_{p odd, q even, 1<=p,q<=J-1} phi_pq [f^{(p)} f^{(q)}]_0^g >= 0
 for real f in H^J with f(0)=f(g)=0 (the bracket terms telescope over consecutive gaps; R-odd jet forms suffice by reflection).
 Data: m_{2j} = central moments of nu times kappa^{2j}.  Minimise sum a_j m_{2j} with a_1 = 1.  RELAXATION (finite

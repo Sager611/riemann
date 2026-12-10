@@ -18,4 +18,4 @@ Soule Prop.4(i) vs kBound(24), e = 1 (K_2): smallest log D where Soule's loglog 
   n =  8: Soule's bound is weaker than kBound(24) for log D > 0.1
   n = 12: Soule's bound is weaker than kBound(24) for log D > 0.05
   (n = 2: Soule Prop.4(iii) instead has the kBound shape: loglog k(m) <= 1120 m^4 log(m) log D.)
-memcap: peak 0 MB rc=0
+

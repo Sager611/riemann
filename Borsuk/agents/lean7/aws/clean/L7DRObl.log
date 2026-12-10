@@ -1,24 +1,24 @@
-/home/ec2-user/l7lean/clean/mods/L7DRObl.lean:66:29: warning: `if_true` has been deprecated: Use `ite_true` instead
+[local path]:66:29: warning: `if_true` has been deprecated: Use `ite_true` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
-/home/ec2-user/l7lean/clean/mods/L7DRObl.lean:70:22: warning: `if_false` has been deprecated: Use `ite_false` instead
+[local path]:70:22: warning: `if_false` has been deprecated: Use `ite_false` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-/home/ec2-user/l7lean/clean/mods/L7DRObl.lean:70:38: warning: `if_true` has been deprecated: Use `ite_true` instead
+[local path]:70:38: warning: `if_true` has been deprecated: Use `ite_true` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
-/home/ec2-user/l7lean/clean/mods/L7DRObl.lean:79:8: warning: `if_false` has been deprecated: Use `ite_false` instead
+[local path]:79:8: warning: `if_false` has been deprecated: Use `ite_false` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-/home/ec2-user/l7lean/clean/mods/L7DRObl.lean:118:44: warning: `if_true` has been deprecated: Use `ite_true` instead
+[local path]:118:44: warning: `if_true` has been deprecated: Use `ite_true` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
-/home/ec2-user/l7lean/clean/mods/L7DRObl.lean:118:78: warning: `if_false` has been deprecated: Use `ite_false` instead
+[local path]:118:78: warning: `if_false` has been deprecated: Use `ite_false` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲

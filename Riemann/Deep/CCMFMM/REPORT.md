@@ -1,4 +1,4 @@
-RESULT: CCM's first missing step (QW_λ has a simple, even ground state) certified independently on the continuum λ² ∈ [20, 30] (log half-width 1.498–1.701; with WeilSimple λ² ∈ [2, 30]) and at the windows λ² = 35, 40 (1.778, 1.844), with explicit truncation thresholds at 25 windows, every process ≤ 180 MB; nothing beyond Botha's L ≤ 2 (λ² ≤ 54.6): an independent audit of the first stretch of his imported-trust Piece IV, no new window; λ² = 47, 54 not reached (time, not memory).
+RESULT: CCM's first missing step (QW_λ has a simple, even ground state) certified independently on the continuum λ² ∈ [20, 30] (log half-width 1.498–1.701; with WeilSimple λ² ∈ [2, 30]) and at the windows λ² = 35, 40 (1.778, 1.844), with explicit truncation thresholds at 25 windows, every process ≤ [measurement omitted]; nothing beyond Botha's L ≤ 2 (λ² ≤ 54.6): an independent audit of the first stretch of his imported-trust Piece IV, no new window; λ² = 47, 54 not reached (time, not memory).
 
 # CCMFMM — CCM's simple even ground state beyond λ² = 20, in the particle form (ccmfmm, 11 Nov 2026)
 
@@ -19,7 +19,7 @@ every N ≥ NG (200 for c ≤ 25, 240 for 25 < c ≤ 30, 320 at c = 35, 400 at c
 ## 2. Method (parents: [WeilSimple](../WeilSimple/REPORT.md), [ExploreFMM](../ExploreFMM/REPORT.md); proofs: DERIVATION.md)
 Three certified inequalities per window, as in WeilSimple: (a) U = Q(g)/‖g‖² ≥ λ₁^even (gstate.py = cert_simple.py's ground_vec + rayleigh
 on the closed-form even block of weil_matrix.py, copied unchanged); (b) Q ≥ L_odd on odd f; (c) Q − L_2 + ⟨·, g⟩² ≥ 0 on even f, so λ₂^even ≥ L_2.
-U < min(L_odd, L_2) gives (i) at c. (b) and (c) are decided in explore28's particle form instead of WeilSimple's dense Woodbury–Cholesky:
+U < min(L_odd, L_2) gives (i) at c. (b) and (c) are decided in analysis's particle form instead of WeilSimple's dense Woodbury–Cholesky:
 - (b): ExploreFMM's odd certificate unchanged (prep_ccm.py = prep_slt.py; slt.c point mode: inertia of J″(ν) = G + diag(δ), G the
   1/(y − y′) interaction of particles at y = k², 4j², y_v with two charges, plus the backward-error bound of Lemma B).
 - (c), new: the deflation column g = Σ_{l ≤ NG} g_l φ_l is one dense U index (a "border") of J″, with r_b = ⟨g, P0⁻¹c_b⟩ = β_b Φ(y_b),
@@ -31,8 +31,8 @@ U < min(L_odd, L_2) gives (i) at c. (b) and (c) are decided in explore28's parti
   chain: L(c_{i+1}) = 2.00001 U(c_i) for both sectors; c = 35, 40: L_2 = L_odd = (U o₁)^{1/2}, o₁ by inverse iteration on the odd block at
   N = NG = 320, 400 (o1fix.py; no full eigendecomposition).
 - Scan premise at every window: rscan.c (proved rounding bound, RIGOR.md; flagged nodes re-checked in Arb), K2 = max(401, ⌈5c²/3⌉) as in
-  WeilSimple; c = 35: ../WeilZeta/scan_zeta.py with the early-exit rscan2.c (RIGOR.md, last section): 977,745,180 nodes, 26 s, 65 MB,
-  E = 4.4e-9 < margin/10, selected 664 odd and 1531 even nodes beyond K2 = 2043 (logs/scan35.out); c = 40: 3,325,526,502 nodes, 52 s, 72 MB, E = 1.6e-8,
+  WeilSimple; c = 35: ../WeilZeta/scan_zeta.py with the early-exit rscan2.c (RIGOR.md, last section): 977,745,180 nodes, 26 s, ,
+  E = 4.4e-9 < margin/10, selected 664 odd and 1531 even nodes beyond K2 = 2043 (logs/scan35.out); c = 40: 3,325,526,502 nodes, 52 s, , E = 1.6e-8,
   selected 1393 odd and 2254 even beyond K2 = 2667 (logs/scan40.out). The scan caches are in logs/scan/.
 
 ## 3. Validation: WeilSimple's L_2 and L_odd at c = 10, 16, 20 (logs/val/, val_ccm.sh)
@@ -47,8 +47,8 @@ Same NG, bits, K2, ε and the same g (same seed: U equals WeilSimple's to all 12
 | 20 | defl | 2.841006e-92 | 1.62050936675e-88 | pass | fails | 5.2e-153 | 1101 | 63, 5 | 6.2, 7.6 |
 | 20 | odd | 2.497138e-94 | 6.60901632398e-92 | pass | fails | 9.9e-145 | 1099 | 47, 5 | 3.2, 5.1 |
 All six: λ_min(Id − W) = m(1 ± 10⁻⁹) ± κη, i.e. WeilSimple's margins to 9 digits, from independent linear algebra (dense Woodbury +
-Cholesky there, structured inertia here). Regression: without a border slt.c reproduces explore28's c = 10 even bracket
-[5.026355097, 5.026355107]e-45 (WeilZeta: 5.02635510181e-45). Cost at c = 20: WeilSimple 130 s + 116 s, 676 MB; here 14 s + 8 s, 64 MB.
+Cholesky there, structured inertia here). Regression: without a border slt.c reproduces analysis's c = 10 even bracket
+[5.026355097, 5.026355107]e-45 (WeilZeta: 5.02635510181e-45). Cost at c = 20: WeilSimple 130 s + 116 s, ; here 14 s + 8 s, .
 
 ## 4. Certificates at the integer windows (logs/int.jsonl, run_ccm.py)
 | c = λ² | λ | half-width log λ | U ≥ λ₁ᵉᵛᵉⁿ | L_odd | L_2 | U < min | NG | bits | n (defl / odd) | certified ν (defl, odd) | max κη | peak RSS MB (g, prep, LDL) | s (g + certificates) |
@@ -99,10 +99,10 @@ approximate odd eigenvalues (first step attempt 62/3 → 257/12 failed: its heur
 | 349/12 → 715/24 | 2.80e-145 | 5.59e-145 | 4.51e-149 | 5.6e-144, 5.6e-146 | 3241 / 3240 | 240 | 896 | ok | 316 |
 | 715/24 → 30 | 4.51e-149 | 9.03e-149 | 3.27e-150 | 9.0e-148, 9.0e-148 | 4004 / 4003 | 240 | 896 | ok | 306 |
 
-chain check: 16 ok records, 1 failed attempts; covered: [20, 30]; max RSS 88 MB
+chain check: 16 ok records, 1 failed attempts; covered: [20, 30]; max RSS
 
-## 6. Adversarial test (logs/adv/; explore27's moved pair, as in ExploreFMM sec. 7)
-γ₁, γ₂ → (γ₁ + γ₂)/2 ± 0.3i (zero count kept; prep_ccm.py adv = 1 adds explore27's exact Δμ(r) to μ in Arb), at c = 10 (WeilSimple's
+## 6. Adversarial test (logs/adv/; analysis's moved pair, as in ExploreFMM sec. 7)
+γ₁, γ₂ → (γ₁ + γ₂)/2 ± 0.3i (zero count kept; prep_ccm.py adv = 1 adds analysis's exact Δμ(r) to μ in Arb), at c = 10 (WeilSimple's
 levels) and c = 21 (ours), both sectors; the defl run keeps the true-Q vector g. Cells: inertia at ν (number of positive pivots).
 | c | sector | ε | ν = −1 | ν = −0.1 | ν = 0 | ν = ε | n_U (expected #pos) | verdict |
 |---|---|---|---|---|---|---|---|---|
@@ -117,20 +117,20 @@ pair's negative direction, and the linear algebra adds no false positive.
 ## 7. Cost (one core, background priority on a shared machine: wall time 2–7× CPU time in the busiest runs)
 | c | WeilSimple (dense Woodbury–Cholesky) | here (particle form + border): peak RSS (gstate / prep / LDL), wall time per window |
 |---|---|---|
-| 20 | 315 s (certificates 246 s), 676 MB | 64 / 63 / 6 MB; 6 s gstate + 14 s defl + 8 s odd (logs/val) |
-| 25 | its limit, ≈ 1.5 GB (WeilZeta's dense c = 25: 1.08 GB per sector) | 70 / 64 / 8 MB; 168 s |
-| 29 | does not fit 1.5 GB (WeilZeta's dense c = 29 stopped at 1.54 GB) | 91 / 72 / 16 MB; 423 s |
-| 30 | does not fit | 97 / 81 / 16 MB; 792 s (194 s gstate incl. two eigendecompositions) |
-| 35 | does not fit | 120 / 84 / 21 MB; 646 s (scan 26 s, gstate 70 s, o1fix 54 s, defl 306 s, odd 215 s) |
-| 40 | does not fit | 174 / 93 / 37 MB; 1783 s (scan 52 s, gstate 111 s, o1fix 104 s, defl 862 s, odd 706 s); n = 8276, 87,891 sources |
+| 20 | 315 s (certificates 246 s),  | 64 / 63 / ; 6 s gstate + 14 s defl + 8 s odd (logs/val) |
+| 25 | its limit, ≈  (WeilZeta's dense c = 25:  per sector) | 70 / 64 / ; 168 s |
+| 29 | does not fit  (WeilZeta's dense c = 29 stopped at [measurement omitted]) | 91 / 72 / ; 423 s |
+| 30 | does not fit | 97 / 81 / ; 792 s (194 s gstate incl. two eigendecompositions) |
+| 35 | does not fit | 120 / 84 / ; 646 s (scan 26 s, gstate 70 s, o1fix 54 s, defl 306 s, odd 215 s) |
+| 40 | does not fit | 174 / 93 / ; 1783 s (scan 52 s, gstate 111 s, o1fix 104 s, defl 862 s, odd 706 s); n = 8276, 87,891 sources |
 Beyond: c = 47 per sector ≈ 40–60 min (ExploreFMM's measured c = 47 runs: 371,000 sources × 13,234 particles, O(n²) LDL) plus gstate at
 NG ≈ 400 and the border (≈ 1.5× LDL); c > 54.6 (new) needs ExploreFMM's c = 53 estimate (≈ 10¹⁰ Cauchy terms, n ≈ 2·10⁴, a 10¹¹-node
-scan with rscan2): hours per sector, all under 300 MB. The wall is time, not memory.
+scan with rscan2): hours per sector, all under . The wall is time, not memory.
 
 ## 8. Novelty (2026-11-11)
-- python3 .scratch/lst.py 'prolate|ground state|Weil form|Connes' --zenodo '"ground state" Weil': 5 arXiv title hits (2026-10, 2026-11):
+- python3 [local file] 'prolate|ground state|Weil form|Connes' --zenodo '"ground state" Weil': 5 arXiv title hits (2026-10, 2026-11):
   ACLG 2611.13129 (numerics), 2610.32082 (multiband prolate matrices), three off-topic; Zenodo: 24076153 (positivity through (log 11)/2,
-  not simplicity), 24086102 (Thorin computations), rest off-topic. A scout's Zenodo/arXiv API queries ("Weil quadratic form",
+  not simplicity), 24086102 (Thorin computations), rest off-topic. A review Zenodo/arXiv API queries ("Weil quadratic form",
   "Connes Consani Moscovici", "zeta spectral triples", "even ground state", "ground state" "Weil form"): nothing else certifies simplicity.
 - Botha, Zenodo 23852617 v2.0.0 (1 Nov 2026; still the latest version): claims every a = log λ in (0, 2], i.e. c ≤ e⁴ = 54.6. All our windows
   lie inside: NOT new mathematics. By his Limitations (R415) Piece III (a in (1.19, 1.4035]) is unaudited and Piece IV (a in (1.4035, 2])
@@ -167,14 +167,14 @@ slt.c (= ../ExploreFMM/slt.c md5 63d228c2f525a58a4592b936cb60fb36 + border and s
 rscan.c (../WeilZeta, md5 bd77d55f0a0bff7e7955e6c734aab9a9), prep_slt.py (../ExploreFMM, for the diff). logs/: int.jsonl, int_failed.jsonl, chain.jsonl, o1.jsonl, val/, adv/,
 runs/ (every prep and LDL JSON line and /usr/bin/time record), scan/ (rigorous scan caches: selected node sets), scan35.out/.time, scan40.out/.time.
 Replay (from this folder; Homebrew flint; Python only via uv; one process at a time):
-    cc -O2 -o ../../../.scratch/ccmfmm/slt slt.c -lflint -lgmp -lmpfr -lm -I/opt/homebrew/include -L/opt/homebrew/lib
-    cc -O2 -ffp-contract=off -o ../../../.scratch/ccmfmm/rscan rscan.c
-    ./val_ccm.sh                       # c = 10, 16, 20: six certificates, about 1 min, < 70 MB
-    uv run --no-project --with mpmath --with numpy --with python-flint python3 run_ccm.py /tmp/int.jsonl 21     # about 2 min, < 70 MB
-    CCM_U0=1.65743315856e-96 CCM_O0=3.76226271626722e-92 uv run --no-project --with mpmath --with numpy --with python-flint python3 chain_ccm.py logs/int.jsonl /tmp/ch.jsonl 20 21
+    cc -O2 -o [local file] slt.c -lflint -lgmp -lmpfr -lm -I/opt/homebrew/include -L/opt/homebrew/lib
+    cc -O2 -ffp-contract=off -o [local file] rscan.c
+    ./val_ccm.sh                       # c = 10, 16, 20: six certificates, about 1 min, < [measurement omitted]
+    uv run --no-project --with mpmath --with numpy --with python-flint python3 run_ccm.py [local path] 21     # about 2 min, < [measurement omitted]
+    CCM_U0=1.65743315856e-96 CCM_O0=3.76226271626722e-92 uv run --no-project --with mpmath --with numpy --with python-flint python3 chain_ccm.py logs/int.jsonl [local path] 20 21
     python3 table_ccm.py               # tables and checks from logs/
 
 ## Suggested TREE line (N13)
-- … independently confirmed for λ ∈ [√2, √30] (weilsimple [2, 20]; ccmfmm [20, 30]: weilsimple's deflation in explore28's particle form as a
-  displacement-rank-4 border, every process ≤ 180 MB, explicit N₀ at 25 more windows) and at λ² = 35, 40: all of Botha's Piece III and
+- … independently confirmed for λ ∈ [√2, √30] (weilsimple [2, 20]; ccmfmm [20, 30]: weilsimple's deflation in analysis's particle form as a
+  displacement-rank-4 border, every process ≤ [measurement omitted], explicit N₀ at 25 more windows) and at λ² = 35, 40: all of Botha's Piece III and
   (1.4035, 1.701] of his imported-trust Piece IV [CCMFMM](Riemann/Deep/CCMFMM/REPORT.md).

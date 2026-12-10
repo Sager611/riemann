@@ -3,6 +3,7 @@
 # the bottom set T - v.  Witness sets enter as X ⊂ B(c, r + 1) (enclosing ball of the sampled set); empty witness set =>
 # infeasible leaf.  Leaf: some fan (library / optimised) has no same-cone alive pair at distance >= 1 - margin.
 # Split: critical pair (p, q) of the best fan, v = (p - q)/|p - q|, halve the feasible interval of h_X(v).
+import os as _paths_os
 import numpy as np, sys, json, time, ctypes, os
 DUMP = open(os.environ['CWT_DUMP'], 'w') if os.environ.get('CWT_DUMP') else None   # one record per node: path, action
 sys.path.insert(0, 'Borsuk/code')
@@ -21,7 +22,7 @@ for i0 in range(0, n, 250):
     d = d2(S32[i0:i0 + 250], S32); a, b = np.nonzero(d >= lo2); s = (i0 + a) < b; I.append((i0 + a[s]).astype(np.int32)); J.append(b[s].astype(np.int32)); DD.append(np.sqrt(d[a[s], b[s]]).astype(np.float32)); del d
 I, J, DD = np.concatenate(I), np.concatenate(J), np.concatenate(DD); o = np.argsort(-DD); I, J, DD = I[o], J[o], DD[o]
 print(json.dumps({'samples': n, 'far_pairs': len(I)}), flush=True)
-lib_c = ctypes.CDLL('Borsuk/.scratch/libwt.dylib'); lib_c.worst.restype = ctypes.c_long
+lib_c = ctypes.CDLL((_paths_os.environ.get('RIEMANN_PATH_D7B91EE370', 'input-d7b91ee370.dylib'))); lib_c.worst.restype = ctypes.c_long
 P_ = lambda a: a.ctypes.data_as(ctypes.c_void_p); LAB = np.zeros(n, np.uint8); CUR = {}
 def setnode(alive):
     m = alive[I] & alive[J]; k = np.flatnonzero(m)

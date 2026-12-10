@@ -1,6 +1,7 @@
-# explore61 s7: is the zero visibility Z of the optimizer's roughness g = P_W1perp(Te) an MZ average?  Compare
+# analysis s7: is the zero visibility Z of the optimizer's roughness g = P_W1perp(Te) an MZ average?  Compare
 #   S_z = 2 sum_{0<gamma<=T} |G(1/2+i gamma)|^2   with   S_I = 2 int_0^T |G(1/2+it)|^2 theta'(t)/pi dt  (smooth zero density),
 # and |g|^2 = (1/pi) int_0^inf |G|^2 dt (Plancherel, G(conj s) = conj G(s)).  usage: s7_mz.py npz T dt MMAX
+from pathlib import Path as _paths_Path
 import sys, os, math, time
 import numpy as np
 from scipy.special import digamma
@@ -10,7 +11,7 @@ from s1_split import w1_perp_gram
 t0 = time.time()
 f, T, dt, MMAX = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4])
 z = np.load(f); head = [int(k) for k in z['head']]; e = z['e']; Qg = int(f.split('_Q')[1].split('_')[0])
-gam = np.load('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy'); gam = gam[gam <= T]
+gam = np.load((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy')); gam = gam[gam <= T]
 tt = np.arange(dt / 2, T, dt)
 def Gfun(s):
     out = np.zeros(len(s), complex)

@@ -89,13 +89,13 @@ Zenodo through 10 Nov): nothing new. Details: NOVELTY.md.
 - Cited, not re-proved: Obreschkoff's theorem (as Kim–Lee Thm 3), Riemann's integral for xi, the Bessel product formula,
   0F1–Bessel relation and j_{nu,1} > nu (DLMF), Hadamard, Hurwitz; the half-plane a = 0.37338... is a repo input
   (a = 1/2 version is classical-only).
-- Proof is paper + Arb, not Lean. Review so far: four verdict-only reviewer subagents on parts A-D of DERIVATION.md
+- Proof is paper + Arb, not Lean. Review so far: four verdict-only reviewer review on parts A-D of DERIVATION.md
   (GAP/ERROR on presentation: an "Equivalently" that should be "Consequently", a rounded-down printed constant
   (C for c = 1, M1 = 4.0000000), missing hypotheses nu >= 0 and c > 1/2, the X < 0 case of two series bounds, the Hc
   concavity, a containment monotonicity claim that was false for n < 8); all repaired (directed rounding in the script,
   added derivations); no error in the mathematics of the chain was reported. Second round, two verdict-only reviewers
   on the full revised DERIVATION.md (Secs. 0-10 pasted inline, Arb enclosures assumed): CORRECT, CORRECT.
-  The orchestrator's own reviewer and a rerun of the certificate are still to come.
+  The review's own reviewer and a rerun of the certificate are still to come.
 - Only hyperbolicity is claimed (not distinct zeros). theta < 1 is a limit of the method (the frozen Bessel zero); the
   true first zero of Theta^{(n)} is further out, so the constant 6.45 is not sharp, but the exponent 1/2 (up to log) is
   Kim–Lee's.

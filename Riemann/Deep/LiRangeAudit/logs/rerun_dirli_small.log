@@ -11,7 +11,7 @@ q=8      a=1/2  t0=12500000.0     N=8161869755212833  N/t0^2=52.2360  (regime C 
 q=8      a=3/8  t0=12500000.0     N=11016303953316466  N/t0^2=70.5043  (regime C n<=10, 13 steps, 0.3s)
 total runtime 3.8 s
         4.73 real         2.92 user         0.20 sys
-            41271296  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -27,5 +27,5 @@ total runtime 3.8 s
                 8123  involuntary context switches
            412477934  instructions retired
            197807509  cycles elapsed
-            19317264  peak memory footprint
-memcap: peak 0 MB rc=0
+
+

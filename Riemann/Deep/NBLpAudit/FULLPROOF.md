@@ -1,6 +1,6 @@
 # NBLp audit: line-by-line proofs of PROOF.md §3–§7
 
-Referee: Orca agent `nblpaudit`, 12 Nov 2026. Object: `Riemann/Deep/NBLp/PROOF.md` (cited below as P).
+Referee: Study`, 12 Nov 2026. Object: `Riemann/Deep/NBLp/PROOF.md` (cited below as P).
 Notation is P's (§0): `ρ_k(x) = {1/(kx)}` on (0,∞); `f_k = ρ_k − k^{-1}ρ_1` on (0,1) (= brief's `ρ_{1/k}`);
 `χ = 1_(0,1)`, `χ₊ = 1_(0,1]`; `I_n = (1/(n+1), 1/n]`; `V`, `W_p`, `S_p`, `d_{N,p}`; `1/p = 1/2 + 1/r`;
 `L²_σ = L²((0,∞), x^{2σ−1}dx)`; `γ(s) = ½s(s−1)π^{−s/2}Γ(s/2)`, `Γr_ε = γ(·+ε)/γ`; `P_N(s) = Σ_{k≤N} μ(k)(1−k/N)k^{−s}`.
@@ -318,7 +318,7 @@ No false step. Every ✓* is a gap of exposition, closed above in one or two lin
   formula (Whittaker–Watson §12.31). Its consequence `Re ψ(z) ≤ log|z| + 4` is also checked numerically (§H). ✓*
 * **[C9]** see §G.10. ✓
 
-## §H Numerical falsification attempts (all single-threaded, under `memcap.sh 290`; peaks ≤ 25 MB)
+## §H Numerical falsification attempts (all single-threaded, under ` 290`; peaks ≤ [measurement omitted])
 
 Files: `numA.py`→`numA.txt`, `numB.py`→`numB_T4000.txt`, `numB_T1000_fine.txt`, `numB_T4000_fine.txt`,
 `numC.py`→`numC.txt`, `lpnorm.c`→`lpnorm_M1e7.txt`. ζ by python-flint (arb, 64 bits), quadrature 8-point Gauss.

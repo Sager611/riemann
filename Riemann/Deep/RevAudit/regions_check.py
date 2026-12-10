@@ -1,9 +1,11 @@
 # Ratio (a1 t^{1/6} log t + a2 t^{1/6} + a3 t^{phi/2} + a4)/(t^{1/6} log t) of the 10 printed regions of 2602.05614 (TeX l. 962-1081),
 # with the printed coefficients, on a fine log-grid of [t0, t1] (mpmath 30 digits): does any exceed 0.611?
-# TeX: curl -s -L -o /tmp/zr.gz https://arxiv.org/e-print/2602.05614 && gunzip -c /tmp/zr.gz > /tmp/ZetaRevers.tex ; argv[1] overrides the path.
+# TeX: curl -s -L -o [local path] https://arxiv.org/e-print/2602.05614 && gunzip -c [local path] > [local path] ; argv[1] overrides the path.
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import re, sys, mpmath as mp
 mp.mp.dps = 30
-s = open(sys.argv[1] if len(sys.argv) > 1 else '/tmp/ZetaRevers.tex', encoding='utf8', errors='replace').read()
+s = open(sys.argv[1] if len(sys.argv) > 1 else (_paths_os.path.join(_paths_tmp(), 'ZetaRevers.tex')), encoding='utf8', errors='replace').read()
 blk = s[s.index('Bottleneck region $3.80'):s.index('Proof for the region $8.97')]
 pat = re.compile(r't_\{0\}=([\d.]+)\\cdot10\^\{(\d+)\}\$,\s*\$t_\{1\}\s*=\s*([\d.]+)\s*\\cdot\s*10\^\{(\d+)\}\$,\s*\$c=([\d.]+)\$\s*and\s*\$\\phi=([\d.]+)\$.*?\\leq\s*([\d.]+)t\^\{1/6\}\\log\s*t([-+][\d.]+)t\^\{1/6\}([-+][\d.]+)t\^\{\\phi/2\}([-+][\d.]+)', re.S)
 rows = pat.findall(blk)

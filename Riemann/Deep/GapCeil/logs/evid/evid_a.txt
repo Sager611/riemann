@@ -2,9 +2,9 @@ r=2 N=8: closure ceiling 3.3027883 [17s]
 r=2 N=20: closure ceiling 3.3027883 [35s]
 r=2 N=40: closure ceiling 3.3027883 [52s]
 r=2 N=60: closure ceiling 3.3027883 [70s]
-peak 121 MB
+peak [measurement omitted]
        71.38 real        67.39 user         0.90 sys
-           126763008  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -20,4 +20,4 @@ peak 121 MB
                54419  involuntary context switches
            428989027  instructions retired
            182428379  cycles elapsed
-            27705848  peak memory footprint
+

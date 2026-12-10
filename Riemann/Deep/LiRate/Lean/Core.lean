@@ -3,7 +3,7 @@ import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 
 /-!
-# LiRate, Theorem 1 core: Fourier positivity + Cauchy–Schwarz (proofs.md, Theorem 1, steps 1–6)
+# LiRate, Theorem : Fourier positivity + Cauchy–Schwarz (proofs.md, Theorem 1, steps 1–6)
 
 Everything is written for even sequences on `ℤ`, stored on `ℕ`:
 `Σ_{|n|≤N} w(|n|) F(|n|) G(|n|) = w 0 F 0 G 0 + 2 Σ_{n=1}^N w n F n G n`.
@@ -204,7 +204,7 @@ lemma ip_R_W {κ : Type*} (N : ℕ) (w : ℕ → ℝ) (θ : κ → ℝ) (lam t :
   unfold tauPrime
   rw [sum_sub_distrib, sum_sub_distrib, sum_add_distrib, ← mul_sum, ← mul_sum]
 
-/-- **Theorem 1 core** (proofs.md Theorem 1, steps 2–6). Hypotheses: `0 ≤ φ ≤ 1`, `Φ ≥ 0`
+/-- **Theorem ** (proofs.md Theorem 1, steps 2–6). Hypotheses: `0 ≤ φ ≤ 1`, `Φ ≥ 0`
 (Fourier positivity of `φ = ψ * ψ`), Li's formula with real phases (RH), `t(0) = 0`; `J` any
 finite set of zeros, `τ` any upper bound of the residual `τ'` (proofs.md's `τ'` is one). Conclusion:
 `Σ_{n≤N} R(n)² ≥ Φ(0)#J (1 - τ/(Φ(0)#J))² = (Φ(0)#J - τ)²/(Φ(0)#J)`. -/

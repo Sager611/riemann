@@ -29,7 +29,7 @@ e.g. (12,8,3) (α ∣ n, |G| < 8^3·6), (10,6,3) (n even, g = 1, α ∤ n: two b
 | Wreath | dihedralPerm (q-gon action), Wreath α q, faithful imprimitive action, image = G (Lemma 6), iso, order | done (Wreath, WreathA-C.lean: wreath_range, G_mulEquiv_wreath, line_B3) |
 | Main, Check | assembly; #print axioms | done (B2.lean line_B2; Main.lean prefix_reversals; Check.lean axioms) |
 
-## Prop 5 core (Prop5A), proof used
+## Prop  (Prop5A), proof used
 N = α + β, n = N - 1 = dL (d, L ≥ 3 odd), Δ = αd mod N, Y(s) = sΔ mod N (s ∈ [1, n], a bijection onto [1, n]), LΔ ≡ -α.
 Star': for i ≤ d-2 and s, s' ∈ (iL, (i+1)L]: Y(s) ∈ I ↔ Y(s') ∈ I (I = [1, α-1]).
 - Case 1 (no run i ≤ d-2 meets I): τ with Y(N-τ) = 1, τ ≤ L-1; induction xτ ≤ L-1 (x < α); ατ = L (Y injective) ⇒ α ∣ L.

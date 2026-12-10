@@ -1,6 +1,7 @@
-# t10_robust.py (explore39): convergence of the flip ranges in n and of Barta-LP in the grid size.
+# t10_robust.py (analysis): convergence of the flip ranges in n and of Barta-LP in the grid size.
+import os as _paths_os
 import sys, numpy as np, math, json, time
-sys.path.insert(0, '.scratch/explore39'); from xform import Form, barta_lp
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_FE3DD36D99', 'input-fe3dd36d99'))); from xform import Form, barta_lp
 t0 = time.time()
 def galflip(c, sec, n):
     F = Form(c); Qm, p = F.Q(n, sec); Fm, _ = F.flip(n, sec, m2=600); e, V = np.linalg.eigh(Qm - Fm); return float(e[0]), F, V[:, 0]

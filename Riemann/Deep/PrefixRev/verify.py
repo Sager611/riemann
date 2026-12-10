@@ -18,7 +18,7 @@ Checked for every n <= 101 (pure python; sympy cross-checks are optional):
   [lemmaF] brute force: nonidentity collineations of PG(d-1,q) fix <= n/2 points,
            (d,q) in (2,4)* (2,8) (2,9) (2,16) (2,27) (3,2) (3,3) (3,4) (4,2); *=the exception.
 
-Exit code 0 iff every check passes.  Runtime < 60 s, memory < 100 MB.
+Exit code 0 iff every check passes.  Runtime < 60 s, memory < [measurement omitted].
 """
 import random
 import sys

@@ -1,9 +1,10 @@
 # compare.py -- comparison table (floating point; the claims are in logs/cert_ch_results*.json, certified in Arb).
 # record row : smallest published Mertens78 all-x constant C' among rows with theta_i <= theta
 # baseline   : sup_x min(x, CH(x), C'_i x^theta_i, C_i x^theta_i [x >= x_a,i]) / x^theta  (published bounds combined)
+from pathlib import Path as _paths_Path
 import json, math, sys
 LN10 = math.log(10)
-rows = json.load(open('/Users/adriansager/playground/riemann/Riemann/Deep/Mertens78/results.json'))
+rows = json.load(open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/Mertens78/results.json')))
 R0 = [(r['theta'], r['allx']['Cprime_log10'], r['best']['log10C'], r['best']['log10xa']) for r in rows]
 import os
 RB = [(r['theta'], r['allx']['Cprime_log10'], r['best']['log10C'], r['best']['log10xa'])

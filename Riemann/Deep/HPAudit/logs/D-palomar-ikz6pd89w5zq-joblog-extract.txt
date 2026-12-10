@@ -2,7 +2,7 @@
 2026-10-13T13:35:37.3847507Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.10/x64
 2026-10-13T13:35:37.3847752Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.10/x64
 2026-10-13T13:35:37.3848053Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.10/x64/lib
-2026-10-13T13:35:37.3848318Z   PALOMAR_BWRAP: /home/runner/work/_temp/bwrap-bin/bwrap
+2026-10-13T13:35:37.3848318Z   PALOMAR_BWRAP: [local path]
 2026-10-13T13:35:37.3849143Z   PALOMAR_INPUTS: {
   "repository": "AxiomMath/DedekindZetaZeroFree",
   "commit": "09afbb4ce6570c1615d58509dc197fc9f0956b7d",

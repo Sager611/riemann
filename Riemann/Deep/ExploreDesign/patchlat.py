@@ -6,6 +6,8 @@ Patch near each forced node t_j: h(t) = sum_i [a_i cos((t-t_j)x_i) + b_i sin((t-
 x_i = L + i (P/2 - L)/(M+1); this is the FT of the real even kappa(x) = sum_i hat_i(|x|) [a_i cos(t_j x) + b_i cos(t_j x + pi/2 sgn x)],
 supported in the guard band.  LP: maximize z = min over window nodes of (mu_k + h_k - tau_k), z <= zcap, |h_k| <= eta on the
 window's outer zone.  Usage: patchlat.py m start stop [M] [eta] [W] [deff]  -> json lines"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import math, sys, json, time, resource
 import numpy as np
 from scipy.optimize import linprog
@@ -31,7 +33,7 @@ def env(u):
     out[nz] = (np.sin(v[nz]) / v[nz]) ** 2
     return D * out
 
-F = np.load('/tmp/e27_forced47.npy')
+F = np.load((_paths_os.path.join(_paths_tmp(), 'e27_forced47.npy')))
 t_all = np.sort(F[0])
 cl = []; cur = [t_all[0]]
 for t in t_all[1:]:

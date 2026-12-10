@@ -1,6 +1,6 @@
 REPAIRED: no mathematical gap in ChebST or RSFam. (J5) is in the paper both notes cite, Thorner, IMRN 2025, no. 20, rnaf307 = arXiv 2404.06482v2 (eq. (5.1), i.e. Theorem 1.1 with n = 0; read in the TeX). The finding checked a different Thorner paper (Res. Math. Sci. 2021, arXiv 2002.10450). Every statement and constant stands; citations are now pinned; one missing reference (Proposition F″ in ChebST Theorem 3) is added.
 
-# FIX: the (J5) citation (2026-10-21, brief `.scratch/orca/chebstfix-brief.md`)
+# FIX: the (J5) citation (2026-10-21, brief `[local file]`)
 
 ## Source, read in the TeX of arXiv 2404.06482v2 ("Exceptional zeros of Rankin–Selberg L-functions and joint Sato–Tate distributions")
 - Theorem 1.1 (thm:main, l. 97–118): F totally real, π, π′ ∈ RA_F (non-dihedral, regular algebraic), m, n ≥ 0, M = max{m, n} ≥ 1, m ≠ n: L(σ, Sym^m π × (Sym^n π′ ⊗ χ)) ≠ 0 for σ ≥ 1 − c/(M²[M^{max{y_π,y_π′}}log(MC(π)C(π′)) + log C(χ)]), c absolute and effective. Corollary 1.2 (l. 123–129): the same at height t. Remark (l. 130–132): for n = 0 put C(π′) = 1, y_π′ = 0.

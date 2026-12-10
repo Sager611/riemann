@@ -32,7 +32,7 @@ and does not move Open3.  (Checked on the way: slice cells near the T_1/T_2 wall
 (minimiser u = (−0.35, −0.2598, 0.9, 0), d(u, T_k) = 23.578°, 105.06° from p̂_k; γ-independent), so the slice cell fits with a thin but
 positive slack; earlier sampled minima (2.16°, 1.40°) over-estimated it.  cert_inv5's patch floor 0.6° (patch radius ≈ 0.42°) left no room;
 cert_inv6 bounds the y-dependence exactly (separable concave maximisation), cert_inv7 lowers the floor to 0.2°.
-PREDICTION P-INV2 (written 2026-12-03 02:31 UTC, before the AWS runs ci8_0 … ci8_11, γ ∈ [0°, 60°] in 5° chunks, MAXD 60): every chunk finishes with
+PREDICTION P-INV2 (written 2026-12-03 02:31 UTC, before the remote runs ci8_0 … ci8_11, γ ∈ [0°, 60°] in 5° chunks, MAXD 60): every chunk finishes with
 0 failed boxes within 3 h.  Stop trigger: the 3 h limit (TLIM) or a failed box at MAXD (then evaluate it exactly; a true misfit of a
 slice cell would refute this proof of INV, not Π-invariant bodies' splitting).
 

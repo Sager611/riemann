@@ -108,6 +108,6 @@
   "k=5 (A1+CS): x0 = e^227.84 (n0 = e^45.5680 = 6.1650e+19); 3444 cells on [227.84, 400] all R < 1 (max 0.9996 at L=227.84); tail from L*=400: R <= 0.0524; CERTIFIED  54s",
   "k=4 (A1+CS): x0 = e^364.56 (n0 = e^91.1400 = 3.8159e+39); 2755 cells on [364.56, 640] all R < 1 (max 1.0000 at L=364.56); tail from L*=640: R <= 0.0237; CERTIFIED  68s",
   "k=3 (A1+CS): x0 = e^1404.45 (n0 = e^468.1500 = 2.0652e+203); 3983 cells on [1404.45, 2400] all R < 1 (max 0.9999 at L=1404.45); tail from L*=2400: R <= 0.0161; CERTIFIED  106s",
-  "part cs: peak memory 152 MB, 495s"
+  "part cs:  , 495s"
  ]
 }

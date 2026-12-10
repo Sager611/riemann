@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # remote zip reader: list / extract members of a Zenodo zip via HTTP Range (curl -r); stdlib only.
 # usage: rzip.py list PATTERN | rzip.py get OUTDIR MEMBER...
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import subprocess, struct, sys, zlib, os, re, json
 URL = 'https://zenodo.org/api/records/23752103/files/Proof_and_Replay.zip/content'
 SIZE = 201060812
@@ -9,7 +11,7 @@ def rng(a, b):
     assert len(out) == b - a + 1, (len(out), b - a + 1)
     return out
 def central():
-    cache = os.environ.get('RZIP_CACHE', '/tmp/dbnhigh_cd.bin')
+    cache = os.environ.get('RZIP_CACHE', (_paths_os.path.join(_paths_tmp(), 'dbnhigh_cd.bin')))
     if os.path.exists(cache):
         return open(cache, 'rb').read()
     tail = rng(SIZE - 65536, SIZE - 1)

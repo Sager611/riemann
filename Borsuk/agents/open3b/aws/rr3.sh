@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/rand_row.py 0.315 125.9 108.2 200 300 3

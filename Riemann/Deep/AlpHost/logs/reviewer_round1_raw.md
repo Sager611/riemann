@@ -8,6 +8,6 @@
 8. **AGREE regarding circularity:** no GRH assumption is visible; fixed real characters use unconditional nonvanishing at \(1\), although this does not validate the downstream RH/GRH deduction.
 9. **AGREE regarding interpretation:** bounded-range failures cannot refute an eventual-existence assertion; the supplied numerical counts and threshold estimate are not independently verified here.
 
-Read-only reviewer constraint: `.scratch/alphost/reviewer_out.md` not written.
+Read-only reviewer constraint: `[local file]` not written.
 
 VERDICT: GAP(1: missing large-Y quantifier; 7: undefined/false principal-character case of ThinH)

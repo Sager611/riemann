@@ -41,4 +41,4 @@
     [kernel] KQ.sub ↦ 333
   use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
 "MARK end"
-memcap: peak 661 MB, rc 0, 10 s
+

@@ -15,4 +15,4 @@
 {"seed": "seeds/cont_h3_d0.120.json", "r": 0.348475, "ok": true, "d": 0.14, "sec": 33.2}
 {"seed": "seeds/cont_h3_d0.140.json", "r": 0.348475, "ok": true, "d": 0.14, "sec": 33.2}
 FINAL 0.14 0.34976530608822076 131.9
-memcap: peak 69 MB, rc 0, 133 s
+

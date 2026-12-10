@@ -1,4 +1,4 @@
-# explore18 T3 diagnostic: where are the off-line zeros of the symmetrized models? (near the line or near Re s = 0, 1)
+# analysis T3 diagnostic: where are the off-line zeros of the symmetrized models? (near the line or near Re s = 0, 1)
 import sys
 from t3_bulk import *
 mp.mp.dps = 15

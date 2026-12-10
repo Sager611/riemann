@@ -1,4 +1,4 @@
-# t3_bode.py (explore22): Kramers-Kronig / Bode test sensitivity. For F with F(s)=F(1-s), the Bode sensitivity integral
+# t3_bode.py (analysis): Kramers-Kronig / Bode test sensitivity. For F with F(s)=F(1-s), the Bode sensitivity integral
 # (Balazard-Saias-Yor 1999 for zeta): (1/2pi) int log|zeta(1/2+it)| dt/(1/4+t^2) = sum_{Re rho > 1/2} log|rho/(1-rho)|.
 # Each off-line pair (rho, conj rho) adds 2 log|rho/(1-rho)| ~ (2 beta - 1)/|rho|^2: the KK/minimum-phase defect of the line data.
 import mpmath as mp, json, sys

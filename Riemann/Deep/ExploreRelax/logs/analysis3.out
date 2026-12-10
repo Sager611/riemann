@@ -9,9 +9,9 @@ seed 1 lc 16: hit 0.101419; min over (t,h) of pen/deficit = 1.28 at t=0.0380, h=
 seed 2 lc 16: hit 0.102754; min over (t,h) of pen/deficit = 1.02 at t=0.0899, h=2.936
 seed 1 lc 24: hit 0.101554; min over (t,h) of pen/deficit = 0.80 at t=0.0889, h=6.000
 done
-memcap: peak 44 MB rc=0
+
       177.93 real       118.06 user        81.54 sys
-            61620224  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -27,4 +27,4 @@ memcap: peak 44 MB rc=0
               483861  involuntary context switches
            206258074  instructions retired
            255542711  cycles elapsed
-             2277712  peak memory footprint
+

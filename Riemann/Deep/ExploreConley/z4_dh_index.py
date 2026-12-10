@@ -1,7 +1,8 @@
-# z4_dh_index.py — explore66: Conley data of DH's off-line pair across its landing t* (DH's own heat flow), block |w| <= r0.
+# z4_dh_index.py — analysis: Conley data of DH's off-line pair across its landing t* (DH's own heat flow), block |w| <= r0.
+from pathlib import Path as _paths_Path
 import mpmath as mp, json, sys
 mp.mp.dps = 40
-LOG = '/Users/adriansager/playground/riemann/Riemann/Deep/ExploreConley/logs/'
+LOG = (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreConley/logs/')
 d = json.load(open(LOG + 'taylor_dh.json')); a = [mp.mpf(x) for x in d['a']]; K = len(a)
 ts = mp.mpf(json.load(open(LOG + 'dh_tstar.json'))['tstar'])
 fact = [mp.factorial(n) for n in range(K+1)]

@@ -1,11 +1,11 @@
 # AlpHost — PROBES.md (alphost, 20 Nov 2026)
 
-All runs under bash .scratch/memcap.sh 290 <s> (peaks in logs/*.log), single-threaded, uv-only Python. Code in code/, outputs in logs/.
+All runs under (peaks in logs/*.log), single-threaded, uv-only Python. Code in code/, outputs in logs/.
 
 ## (a) Mechanism at small scale: quadratic twists ξ·χ_d, χ_d = (·/d), d prime (code/probe_a.py)
 Setup: prime powers n ≤ Z = 10^6; ψ(y, χ) = Σ_{n ≤ y} Λ(n)χ(n) on 241 log-spaced y ∈ [10², 10^5]; S(Z, y) = Σ_{n ≤ Z} Λ(n)χ(n) min(1, y/n) (the archive's QH.S, truncated at Z, y ≤ 10^4); L'/L(1, χ) ≈ −Σ_{n ≤ Z} Λ(n)χ(n)(1 − n/Z)/n (Riesz mean; error ≈ Z^{−1/2} log d under GRH; NOT certified). ξ = 1 (M = 1) and ξ = χ_{−4} (M = 4).
 
-### (a1) WinPair-like class: d ≡ 7 (16), d ≡ −1 (105) (z = 7 mimic), all 194 such primes d ∈ [839, 998759] (logs/probe_a_win.log, peak 21 MB)
+### (a1) WinPair-like class: d ≡ 7 (16), d ≡ −1 (105) (z = 7 mimic), all 194 such primes d ∈ [839, 998759] (logs/probe_a_win.log, peak [measurement omitted])
 | M | max_y\|ψ\|/√(y log y) q0/q.1/q.5/q.9/q1 | max_y\|S\|/√(y log y) (y ≤ 10^4) | L'/L(1) q0/q.5/q1 | share \|ψ\| ≤ y^{1/2+1/104} ∀ grid y | share \|S\| ≤ y^{1/2+1/104}/2 |
 |---|---|---|---|---|---|
 | 1 | 1.09 / 1.46 / 1.91 / 2.45 / 3.05 | 0.35 / 0.70 / 1.47 / 2.17 / 2.53 | −2.65 / −2.05 / −0.86 | 0/194 | 0/194 |
@@ -14,7 +14,7 @@ Setup: prime powers n ≤ Z = 10^6; ψ(y, χ) = Σ_{n ≤ y} Λ(n)χ(n) on 241 l
 - L'/L(1, χ_d) ≈ −2.05 (median, M = 1): the forced χ_d(p) = +1 for p ∈ {2, 3, 5, 7} contributes −Σ_{p ≤ 7} log p/(p − 1) = −1.97 (HOSTS §2 structural claim confirmed); |L'/L(1)| ≤ 0.58·log 10² ≪ 4 log y.
 - Every d fails the GRH-size test at this scale: the margin y^{ε/2} = y^{1/104} ∈ [1.045, 1.117] on [10², 10^5] is far below the typical normalized size ≈ 2√(log y) ≈ 4–7. This is NOT a counterexample: PairEx is ∃ Y1 ∀ Y ≥ Y1 (see (d) for the scale).
 
-### (a2) Random sample: every 10th prime d ∈ (1000, 10^6], 7833 d (logs/probe_a_sample.log, peak 41 MB)
+### (a2) Random sample: every 10th prime d ∈ (1000, 10^6], 7833 d (logs/probe_a_sample.log, peak [measurement omitted])
 | M | max_y\|ψ\|/√(y log y) q0/q.1/q.5/q.9/q1 | max_y\|S\|/√(y log y) | L'/L(1) q0/q.1/q.5/q.9/q1 | GRH-size share |
 |---|---|---|---|---|
 | 1 | 0.86 / 1.57 / 1.99 / 2.51 / 3.57 | 0.21 / 1.06 / 1.79 / 2.47 / 3.89 | −2.58 / −1.69 / −0.61 / +0.68 / +2.49 | 0/7833 (both tests) |
@@ -22,7 +22,7 @@ Setup: prime powers n ≤ Z = 10^6; ψ(y, χ) = Σ_{n ≤ y} Λ(n)χ(n) on 241 l
 - |L'/L(1, ξχ_d)| ≤ 0.56·log 10² for every d: the bound 4 log y of PairGood is loose at this scale (kappa4's 4 log Y has room; it needs only the box, no averaging).
 - Mean of |S(10^6, y)|²/(y log y): M = 1: 1.93 → 1.40; M = 4: 2.20 → 1.61 (y = 10² → 10^4). Here Z = 10^6 > d, i.e. outside the archive's regime Z² < q (meanSq_abs hypothesis), so off-diagonal terms do not cancel and the ratio is not the diagonal; see (a3).
 
-### (a3) The archive's regime Z² < d: Z = 1000, all 70435 primes d ∈ (10^6, 2·10^6] (code/probe_a2.py, logs/probe_a2.log, peak 27 MB)
+### (a3) The archive's regime Z² < d: Z = 1000, all 70435 primes d ∈ (10^6, 2·10^6] (code/probe_a2.py, logs/probe_a2.log, peak [measurement omitted])
 Exact square-pairing diagonal Diag(y) = Σ_{nm = □} c_n c_m (c_n = Λ(n) min(1, y/n), prime powers n ≤ Z: same prime with a + b even, or two even powers), the main term of QH.meanSq_abs (MeanSqAbs.lean:8-14: Σ_p sP² + RR² + cross terms).
 | y | 10 | 20 | 50 | 100 | 200 | 500 | 1000 |
 |---|---|---|---|---|---|---|---|
@@ -39,7 +39,7 @@ Exact square-pairing diagonal Diag(y) = Σ_{nm = □} c_n c_m (c_n = Λ(n) min(1
 
 ## (b) Zero-free boxes: certified argument principle (code/probe_b.py; python-flint 0.9.0 arb balls, prec 64)
 Method: winding number of L(s, χ_D) along the boundary of [σ0, 3] × [−T, T]; each boundary segment's ball enclosure must exclude 0 with angular width < π/2 (else bisect), so each increment is certified in (−π/2, π/2) and the sum is 2π·#zeros. Positive control (logs/probe_b_control.log), σ0 = 0.4, T = 10: D = −4: 2 zeros (γ ≈ ±6.02), D = −3: 2 (γ ≈ ±8.04), D = 5: 4.
-Main run, σ0 = 1 − 1/400, T = min(8|D|, 200) (the j = 0 height 8M·e^z mimicked by 8·conductor) (logs/probe_b.log, probe_b2.log; peaks ≤ 15 MB):
+Main run, σ0 = 1 − 1/400, T = min(8|D|, 200) (the j = 0 height 8M·e^z mimicked by 8·conductor) (logs/probe_b.log, probe_b2.log; peaks ≤ [measurement omitted]):
 | D (conductor) | −3 | −4 | 5 | −7 | ±8 | 12 | 13 | −15 | 17 | −19 | −20 | 21 | −23 | ±24 | −163 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | T | 24 | 32 | 40 | 56 | 64 | 96 | 104 | 120 | 136 | 152 | 160 | 168 | 184 | 192 | 40 |

@@ -1,4 +1,4 @@
-# Fixed normal-space families at the crux (agent normal4)
+# Fixed normal-space families at the crux (agent a research track)
 
 Labels: PROVED (proof here), CERTIFIED (exact computation + script), NUMERICAL.
 

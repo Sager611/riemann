@@ -1,1 +1,0 @@
-pkill -f aws/tchk1.sh; pkill -f aws/tchk2.sh; pkill -f dr5/tree_check.py; sleep 3; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; cat Borsuk/agents/dr5/tchk_tasks_g.txt | sed "s#\$PY#$PY#g" | xargs -P 10 -I{} bash -c "{}"; echo ALLDONE

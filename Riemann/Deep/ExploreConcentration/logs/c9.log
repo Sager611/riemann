@@ -6,4 +6,4 @@ T=  1000  W1 zeta 0.0283 (mean 0.0032)  DH 0.0350 (mean 0.0372) 35.7
 T=  2000  W1 zeta 0.0304 (mean 0.0098)  DH 0.0373 (mean 0.0301) 45.2
 T=  4000  W1 zeta 0.0216 (mean -0.0062)  DH 0.0302 (mean 0.0357) 64.2
 done 64.2
-memcap: peak 107 MB rc=0
+

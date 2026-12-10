@@ -76,7 +76,7 @@ NG 4055 K 7340333045 D 18.129440567309 h1 0.566545 h2 0.070818 h3 0.008852 | U0C
 DONE K 7340333045 window 1.33076e+11 | n1 44041998270 s1 1627109 s2 304 s3 177 fin 3303 unres 1269 | maxUB3 0.789086719 maxUBunres 0.787695742 at 123476592678.8923 | maxQact 0.783446380 at x'-xs = 123476592678.8959 | thr 0.782680000 | 418 s
 CERT sup <= 0.787695742
       476.75 real       414.66 user         4.52 sys
-            41074688  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -92,5 +92,5 @@ CERT sup <= 0.787695742
               595293  involuntary context switches
        1998311109047  instructions retired
         613913869007  cycles elapsed
-            40681832  peak memory footprint
-memcap: peak 39 MB rc=0
+
+

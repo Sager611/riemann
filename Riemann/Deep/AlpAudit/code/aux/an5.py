@@ -1,6 +1,7 @@
+import os as _paths_os
 import re, collections
-D = '/Users/adriansager/playground/riemann/.scratch/alpaudit/'
-S = '/Users/adriansager/playground/riemann/.scratch/alp/lean/src/'
+D = (_paths_os.environ.get('RIEMANN_PATH_C9E6B0F05D', 'input-c9e6b0f05d') + '/')
+S = (_paths_os.environ.get('RIEMANN_PATH_49AB2E8759', 'input-49ab2e8759') + '/')
 ind = [l.rstrip('\n').split('\t', 1) for l in open(D + 'cls_ind.tsv')]
 nested = []
 for loc, txt in ind:

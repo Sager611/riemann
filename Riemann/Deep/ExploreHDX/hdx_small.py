@@ -1,4 +1,4 @@
-# hdx_small.py (explore64): short links. e1(c'), e2(c') (float Galerkin, Legendre, both parities) against the Kronecker ceiling
+# hdx_small.py (analysis): short links. e1(c'), e2(c') (float Galerkin, Legendre, both parities) against the Kronecker ceiling
 # Lam(c, c') (hdx_ceiling.optimize, float) for c = 10 and 47: where can a scalar (Garland) or rank-1 (Oppenheim) link floor pass the ceiling?
 import sys, math, numpy as np
 sys.path.insert(0, 'Riemann/Deep/ExploreFunctional/code'); sys.path.insert(0, 'Riemann/Deep/ExploreHDX')

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # dbnrecaudit check_inputs.py: rows 1-8: plan (M8_LATE_PLAN) = arc inputs (prep_end's source) in time, nodes, mode, jet; source t_lo/t_hi = plan;
 # plan node mass = AFFINE mass; native_debit (final) <= AFFINE N0 (refund >= 0); main_lo <= M c0 (Arb); X - 4 - 4 pi N0^2 > 0 (Arb).
+import os as _paths_os
 import json
 from fractions import Fraction as Fr
 from flint import arb, fmpq, ctx
 ctx.prec = 200
-DL = '.scratch/dbnrecaudit/dl/Proof_and_Replay__Lambda_Peer_Review__'
+DL = (_paths_os.environ.get('RIEMANN_PATH_28CCD03DD2', 'input-28ccd03dd2'))
 plan = {int(r['row']): r for r in json.load(open(DL + 'inputs__workspace__lambda_round14__material__m8_late__M8_LATE_PLAN.json'))['rows']}
 arcs = {int(r['row']): r for r in json.load(open(DL + 'verification__arcs__ACTUAL_67_ROW_ARC_INPUTS.json'))}
 A = json.load(open(DL + 'verification__referee__ALL_67_ORIGINAL_AFFINE_NATIVE.json')); aff = {int(r['row']): r for r in A['rows']}

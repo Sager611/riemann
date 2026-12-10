@@ -1,6 +1,6 @@
-# FiniteMargin.lean — finite uniform-margin form of Open3/Open4/Open5 (agent crux3, 2026-12-02)
+# FiniteMargin.lean — finite uniform-margin form of Open3/Open4/Open5 (agent a research track, 2026-12-02)
 
-PROVED (Lean; Lean v4.35.0-rc2, Mathlib 065356127b; `lake env lean` rc 0, 31 s, 2.4 GB; axioms propext, Classical.choice,
+PROVED (Lean; Lean v4.35.0-rc2, Mathlib 065356127b; `lake env lean` rc 0, 31 s, ; axioms propext, Classical.choice,
 Quot.sound only — FiniteMargin.axioms.txt; no sorry). Definitions E, Splits, IsMinBall, ContactRep, Open3, Open4, Open5 are
 textually identical to Borsuk/agents/lean6/Route6.lean (defcmp.py: all IDENTICAL).
 

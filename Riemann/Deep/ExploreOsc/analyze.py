@@ -1,4 +1,4 @@
-# analyze.py (explore60): E1 local power spectra (low-band fraction, Rice ratio), E2 frequency-0 coefficient (int Z),
+# analyze.py (analysis): E1 local power spectra (low-band fraction, Rice ratio), E2 frequency-0 coefficient (int Z),
 # E3 sign pattern / mollified Z low band, E4 Kedem higher-order crossings. Reads logs/grid_<name>.npz (zgrid.py).
 import sys, numpy as np
 sys.path.insert(0, 'Riemann/Deep/ExploreOsc')

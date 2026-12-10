@@ -5,7 +5,7 @@ Mem:             123          19          96           1           7         100
 /dev/nvme0n1p1   60G   23G   38G  39% /
 HTTP/2 200 
 HTTP/2 404 
-ls: cannot access '/home/ec2-user/.elan': No such file or directory
-/usr/bin/which: no lean in (/home/ec2-user/.local/bin:/home/ec2-user/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin)
-/usr/bin/which: no lake in (/home/ec2-user/.local/bin:/home/ec2-user/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin)
-/usr/bin/which: no elan in (/home/ec2-user/.local/bin:/home/ec2-user/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin)
+ls: cannot access '[local path]': No such file or directory
+/usr/bin/which: no lean in ([local path]:[local path]:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin)
+/usr/bin/which: no lake in ([local path]:[local path]:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin)
+/usr/bin/which: no elan in ([local path]:[local path]:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin)

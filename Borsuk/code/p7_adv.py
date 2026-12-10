@@ -5,6 +5,7 @@ Omega cap C_1 (|x|^2 <= rho, |x - p_j| <= 1, <x, p_1 - p_j> >= 0).  Multistart S
 configuration.  A value >= 1 gives (after an exact check) a diameter-1 7-point set on which contact cones fail.
 Power cells: env ALPHA (default 0): cell 1 = {x : <x, p_1 - p_j> >= ALPHA (lam_j - lam_1) / 2}, i.e. weights w_i = ALPHA lam_i.
 Usage: p7_adv.py RHO NSTART SEED [LMIN]"""
+import os as _paths_os
 import sys, os, json, numpy as np
 from scipy.optimize import minimize
 rho, NS, seed = float(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]); LMIN = float(sys.argv[4]) if len(sys.argv) > 4 else 1e-3
@@ -34,4 +35,4 @@ for st in range(NS):
 P, lam, x, y = unpack(best[1])
 ed = np.sqrt(np.sum((P[:, None] - P[None]) ** 2, 2))[iu]
 print(json.dumps({'alpha': ALPHA, 'rho': rho, 'best': round(float(best[0]), 6), 'lam': [round(float(v), 4) for v in lam], 'edges': [round(float(v), 4) for v in sorted(ed)], 'x_norm2': round(float(x @ x), 4), 'y_norm2': round(float(y @ y), 4)}))
-json.dump({'rho': rho, 'P': P.tolist(), 'lam': lam.tolist(), 'x': x.tolist(), 'y': y.tolist(), 'val': float(best[0])}, open('Borsuk/.scratch/p7_adv_%s_%d_a%s.json' % (rho, seed, ALPHA), 'w'))
+json.dump({'rho': rho, 'P': P.tolist(), 'lam': lam.tolist(), 'x': x.tolist(), 'y': y.tolist(), 'val': float(best[0])}, open((_paths_os.environ.get('RIEMANN_PATH_74A343B82D', 'input-74a343b82d-%s-%d-%s')) % (rho, seed, ALPHA), 'w'))

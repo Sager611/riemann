@@ -64,4 +64,4 @@ info: Cli: checking out revision '2842b9871b04862f944c032e34052cb9448ccb71'
 ✔ [40/42] Built Cache.Main (73s)
 ✔ [41/42] Built Cache.Main:c.o (1.9s)
 ✔ [42/42] Built cache:exe (3.8s)
-memcap: peak 242 MB KILLED TIME>3000s rc=137
+

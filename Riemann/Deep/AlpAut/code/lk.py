@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # alpaut lookup: lk.py REGEX [REGEX...] -> full name, kind, file:start-end, alpdep dist (-1 = off the cone)
 # regex is matched (re.search) against the full declaration name; anchor with $ for suffixes.
+import os as _paths_os
 import sys, re, numpy as np
-S = '/Users/adriansager/playground/riemann/.scratch/'
+S = (_paths_os.environ.get('RIEMANN_PATH_D80BA37B6A', 'input-d80ba37b6a') + '/')
 pats = [re.compile(p) for p in sys.argv[1:]]
 dist = np.load(S + 'alpdep/dist.npy', mmap_mode='r')
 hits = []

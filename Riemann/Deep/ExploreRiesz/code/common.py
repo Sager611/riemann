@@ -1,7 +1,8 @@
-# explore41 common: unfolded zeros of zeta, Davenport-Heilbronn (DH), CUE, Poisson; normalized Gram of exponentials on L^2(-pi, pi).
+# analysis common: unfolded zeros of zeta, Davenport-Heilbronn (DH), CUE, Poisson; normalized Gram of exponentials on L^2(-pi, pi).
+from pathlib import Path as _paths_Path
 import json, numpy as np, mpmath as mp
 PI = np.pi
-ROOT = '/Users/adriansager/playground/riemann/Riemann/Deep/ExploreHelio/results/'
+ROOT = (str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/ExploreHelio/results/')
 def theta(t):
     t = np.asarray(t, float)
     return t/2*np.log(t/(2*PI)) - t/2 - PI/8 + 1/(48*t) + 7/(5760*t**3) + 31/(80640*t**5)

@@ -11,7 +11,7 @@
   1/2 < θ < 4/7, no N(σ, T): HOLDS.
 * [state of the art] No 2010–2026 paper with κ > 8/7 and one log T or a mollifier longer than T^{4/7} (closest 2104.10243 Thm 1, 1002.4127,
   1805.07741). Explicit Ingham (2507.15184): N(σ, T) ≪ T^{3(1−σ)/(2−σ)}(log T)^{(7−5σ)/(2−σ)}; the exponent is concave, below 1 − (4/3)(σ − 1/2),
-  so slope 4/3 with (log T)³ at σ = 1/2. Orchestrator remark: Conrey's TL e^{−8a/7} is the smaller bound up to depth a ≈ 10.5 log L, where
+  so slope 4/3 with (log T)³ at σ = 1/2. review remark: Conrey's TL e^{−8a/7} is the smaller bound up to depth a ≈ 10.5 log L, where
   e^{(qθ − 8/7)a} with θ > 4/7 grows to a power of L, so the moment and hairpin sums lose a power of log T and the positive proportion is lost.
 * Exploration: Dyson Brownian motion (N8: local statistics, no deterministic gap constraint), Levenshtein/Delsarte LP bounds (N1: angles
   γ mod 2π, vacuous), entropy-power inequality (N13: no natural independent decomposition): no transfer.

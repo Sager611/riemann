@@ -1,15 +1,16 @@
-# explore31 s2: the learning-curve ("omniscient risk", deterministic-equivalent) prediction vs actual designs.
+# analysis s2: the learning-curve ("omniscient risk", deterministic-equivalent) prediction vs actual designs.
 # Pool = q-design {Q/k : Q <= k <= QN} (density of theta prop. 1/theta^2 on [1/N,1], the density of Baez-Duarte's 1/k).
 # Pool Gram Gam = Q G[Q..QN], target beta = Q t, t_k = (log(k/Q)+1-gamma)/k.
 # LC formula for n features sampled from the pool:  E_LC(n) = 1 - beta^T (Gam + eps)^{-1} beta,  tr(Gam (Gam+eps)^{-1}) = n.
 # Compared with: natural d_N^2 (n = N, k = Q j), random n-subsets of the pool (Monte Carlo), full pool (~ continuous delta^2).
 # usage: uv run --no-project --with numpy --with scipy python3 s2_lc.py MMAX REPS
+import os as _paths_os
 import sys, math, time
 import numpy as np
 from scipy.linalg import eigh, cho_factor, cho_solve
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from memcap import check, mem
-OUT = '/Users/adriansager/playground/riemann/.scratch/explore31/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_7662F3A402', 'input-7662f3a402') + '/')
 __import__('os').makedirs(OUT, exist_ok=True)
 EG = 0.57721566490153286061
 C = 2 + EG - math.log(4 * math.pi)

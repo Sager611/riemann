@@ -9,10 +9,12 @@ Meaning of UNSAT: far: every closed 5-cover of Omega has a part of diameter >= T
 band: every map Omega -> {1..5} has a monochromatic pair at distance in [T, 1], i.e. no FIXED rule splits all admissible crux4
 sets (finite, diam <= 1, contacts included) with margin > 1 - T.
 Usage: cert4.py POINTS.npy Tnum Tden far|band OUTPREFIX [KISSAT DRATTRIM]"""
+import os as _paths_os
+from shutil import which as _paths_which
 import json, subprocess, sys, time, numpy as np
 pts_f = np.load(sys.argv[1])[:, :4]; Tn, Td = int(sys.argv[2]), int(sys.argv[3]); MODE = sys.argv[4]; OUT = sys.argv[5]
-KIS = sys.argv[6] if len(sys.argv) > 6 else 'Borsuk/.scratch/tools/kissat/build/kissat'
-DT = sys.argv[7] if len(sys.argv) > 7 else 'Borsuk/.scratch/tools/drat-trim/drat-trim'
+KIS = sys.argv[6] if len(sys.argv) > 6 else (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat'))
+DT = sys.argv[7] if len(sys.argv) > 7 else (_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim'))
 assert MODE in ('far', 'band'); t0 = time.time()
 Dn = 3 * 10 ** 16; S = [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]
 Q = [tuple(s[k] * Dn // 3 for k in range(3)) + (0,) for s in S]

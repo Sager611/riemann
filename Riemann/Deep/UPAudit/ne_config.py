@@ -3,8 +3,9 @@
 # probability e^{-kappa a} (a = 1..14, kappa = 8/7; total 0.47), plus forced pairs at a = 8, 11, 14.
 # Moments int |M|^q over |t - t0| <= 60 (per unit length) vs background-only, the ratio to the Lemma Z majorant (A = 2),
 # and the share of the moment carried by +-6/L windows around the forced deep pairs.
+from pathlib import Path as _paths_Path
 import numpy as np, sys, json, math
-sys.path.insert(0, '/Users/adriansager/playground/riemann/Riemann/Deep/UPAudit')
+sys.path.insert(0, (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/UPAudit'))
 from nc_toy import Toy, background
 tiny = len(sys.argv) > 1
 L, kap, t0 = 30.0, 8/7, 1000.0
@@ -38,4 +39,4 @@ for q in qs:
         if sel.any(): row[f'share_forced_a{a}'] = float(np.sum(Mc[sel]**q)*step)/tot
     out[f'q={q:.3f}'] = row
 print(json.dumps(out, indent=0))
-if not tiny: json.dump(out, open('/Users/adriansager/playground/riemann/Riemann/Deep/UPAudit/logs/ne_config.json', 'w'), indent=1)
+if not tiny: json.dump(out, open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/UPAudit/logs/ne_config.json'), 'w'), indent=1)

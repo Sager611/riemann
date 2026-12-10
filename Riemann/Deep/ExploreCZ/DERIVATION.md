@@ -1,4 +1,4 @@
-# explore46 derivations (append-only, <= 60 lines per append)
+# analysis derivations (append-only, <= 60 lines per append)
 
 ## 1. Setting (node N7, large values)
 D(t) = sum_{N<n<=2N} a_n n^{-it}, |a_n| <= 1, G = sum |a_n|^2 <= N, V = N^sigma, T = N^tau.

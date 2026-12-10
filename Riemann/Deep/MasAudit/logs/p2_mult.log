@@ -16,4 +16,4 @@ P8 ellanalyticrank: [3, 322.546346812144152448274390505]
 P9 Q(i), p=5: (1-5^-s)^2 and its derivative at s=2 pi i/log 5 (= 3.90396253166234279654730476450*I ): [0.E-75, 1.60894028857567294498281958157 E-38, 5.18058078796046989036034200999] -> double pole of prod_{v|5}L_v at a NON-central point
 P10 CM psi (E32): #split p<10^5 with coincident poles (a_p^2 = 4p): [4783, 0] -> m_p(psi)=1 for all p<10^5, m_F(psi)=1 < [F:Q]=2
 P10 chi=1 over Q(i): m_5 = 2 = [F:Q] (P9). Galois-type characters reach [F:Q] at completely split primes.
-memcap: peak 0 MB rc=0
+

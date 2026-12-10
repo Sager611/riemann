@@ -5,7 +5,7 @@ BARRIER: geometry of numbers sees a rank-2 lattice zeta only below its smoothing
 - For the unimodular lattice L_z (z = x + iy reduced, λ₁ = y^{−1/2}), Chowla–Selberg is Poisson summation along the shortest vector:
   E*(z,s) = a_y(s) + 4√y Σ_{k≥1} k^{s−1/2} σ_{1−2s}(k) K_{s−1/2}(2πky) cos 2πkx, with constant term a_y(s) = ζ*(2s)y^s + ζ*(2s−1)y^{1−s}.
   The k-th Bessel term is the k-th dual frequency, i.e. the smoothing error of the line sums. At height t it is negligible until t = 2πky, the complex-frequency smoothing parameter.
-- Node: N12, which lattice zetas satisfy RH. Existing lines: R046 (along deformations, zeros leave the line only by collision), R073 (Epstein never easier), explore21 (Davenport–Heilbronn zeros for D = −15). None says where the off-line zeros start.
+- Node: N12, which lattice zetas satisfy RH. Existing lines: R046 (along deformations, zeros leave the line only by collision), R073 (Epstein never easier), analysis (Davenport–Heilbronn zeros for D = −15). None says where the off-line zeros start.
 
 ## Statements
 1. **Lemma K** (rigorous; contour shift v → v + iα with sin α = t/u in K_ν(u) = ½∫e^{−u cosh v + νv}dv). For 0 ≤ t < u and |μ| ≤ ½:
@@ -17,7 +17,7 @@ BARRIER: geometry of numbers sees a rank-2 lattice zeta only below its smoothing
 3. **Birth law** (numerical, every case verified). The first off-line zero ρ₁ has Im ρ₁ ≈ kT_s + |a′_j|·(kT_s/2)^{1/3}, where a′_j are the zeros of Ai′ (|a′_j| = 1.019, 3.248, 4.820): the extrema of the Airy turning point of K_{it}(2πky). Later births cluster in the same windows. In 20 of 24 verified births, Im ρ lies in [k − 0.06, k + 0.30]·T_s; that window covers 36 % of the line, so the binomial tail is 3·10⁻⁶. In every case Re ρ₁ − ½ ≤ 0.44 for y ≥ 1.9; y·(Re ρ₁ − ½) ranges over 0.21–3.19, median ≈ 0.9.
 
 ## Tests
-- **Smallest cases, validation** (t1_validate.py). Chowla–Selberg agrees with the ζ·L products to 10⁻¹⁵ for D = −20 and −15. It reproduces Potter–Titchmarsh's zero of x² + 5y², 0.93296970 + 15.66824953i (1.115·T_s), and explore21's zero of x² + xy + 4y², 0.80001099 + 12.03859863i (0.989·T_s).
+- **Smallest cases, validation** (t1_validate.py). Chowla–Selberg agrees with the ζ·L products to 10⁻¹⁵ for D = −20 and −15. It reproduces Potter–Titchmarsh's zero of x² + 5y², 0.93296970 + 15.66824953i (1.115·T_s), and analysis's zero of x² + xy + 4y², 0.80001099 + 12.03859863i (0.989·T_s).
 - **Exact counting** (count.py). Argument principle for s(s−1)E*, against sign changes of F. Integers to 10⁻⁴ at every checkpoint. Pitfall: ζ·L(χ_D) has nearly coincident zeros; missed close pairs look like off-line zeros. Fixed by local refinement and by Newton localisation.
 - **Scale** (t4_onset.py, analysis.py, logs/analysis.log): 45 non-Euler lattices, first off-line zero located in 44.
 
@@ -67,9 +67,9 @@ BARRIER: geometry of numbers sees a rank-2 lattice zeta only below its smoothing
 ## Files
 - Code: epstein_cs.py (Chowla–Selberg, arb, radius-checked), count.py (exact N(T)), t1_validate.py, t2_sweep.py (batches), t4_onset.py, t6_dist.py, t7_verify.py, analysis.py, run_all.sh, run2.sh.
 - Logs: logs/*.log, logs/*.json.
-- Derivation: DERIVATION.md. Peak memory ≤ 18 MB in every run.
+- Derivation: DERIVATION.md. Peak memory ≤ [measurement omitted] in every run.
 
 ## Suggested NOGO line
-- explore48 (Orca, exploration: lattice cryptography and algorithmic geometry of numbers — Banaszczyk mass/transference, smoothing parameter, LLL/BKZ, LWE → N12, N5, N1) BARRIER: Chowla–Selberg = Poisson along the shortest vector, and Lemma K bounds the dual-frequency tails, so every rank-2 lattice zeta satisfies RH below T_s = 2π/λ₁² (Euler or not). Off-line zeros are born just above kT_s at the Airy extrema kT_s + |a′_j|(kT_s/2)^{1/3}: 44 lattices, 24 verified births. h = 1 lattices pass the same test with no births and have T_s ≤ π√163 ≈ 40, so geometry says nothing about ζ above 40. CVP/LLL is useless for d_N (a real least-squares problem). [ExploreLattice](Riemann/Deep/ExploreLattice/REPORT.md)
+- analysis (analysis, exploration: lattice cryptography and algorithmic geometry of numbers — Banaszczyk mass/transference, smoothing parameter, LLL/BKZ, LWE → N12, N5, N1) BARRIER: Chowla–Selberg = Poisson along the shortest vector, and Lemma K bounds the dual-frequency tails, so every rank-2 lattice zeta satisfies RH below T_s = 2π/λ₁² (Euler or not). Off-line zeros are born just above kT_s at the Airy extrema kT_s + |a′_j|(kT_s/2)^{1/3}: 44 lattices, 24 verified births. h = 1 lattices pass the same test with no births and have T_s ≤ π√163 ≈ 40, so geometry says nothing about ζ above 40. CVP/LLL is useless for d_N (a real least-squares problem). [ExploreLattice](Riemann/Deep/ExploreLattice/REPORT.md)
 
 RH relevance: N12 (barrier: lattice-geometric control stops at the smoothing height; the birth law locates where Davenport–Heilbronn-type off-line zeros of lattice zetas come from).

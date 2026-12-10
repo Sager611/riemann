@@ -1,12 +1,13 @@
 
 # End-to-end numerical check of Casana-Giner Lemma 3.1, Lemma 3.2 and Proposition 4.1 at sample heights,
 # using Odlyzko's first 1e5 zeros (RH holds there, so b_rho = 0) and mpmath for zeta, loggamma, polygamma.
+import os as _paths_os
 import json, math, sys
 import numpy as np
 import mpmath as mp
 mp.mp.dps = 40
 K = json.load(open('Riemann/Deep/STCAudit/kernels.json'))
-g = np.loadtxt('.scratch/stcaudit/zeros1')
+g = np.loadtxt((_paths_os.environ.get('RIEMANN_PATH_E8556A6F0F', 'input-e8556a6f0f')))
 GMAX = g[-1]
 def M(T): return T/(2*math.pi)*math.log(T/(2*math.pi*math.e))
 def A(s):

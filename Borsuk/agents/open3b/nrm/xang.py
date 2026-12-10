@@ -1,13 +1,15 @@
 # xang.py SET.npy [EPSMAX_DEG] -- (approximately exact) normal margin for H' (SINGULAR.md s7):
 # for every pair passing the sound superset test at EPSMAX, compute theta_ij = min angle(u, -w), u in L_X(y_i), w in L_X(y_j)
 # by SLSQP (cells are spherically convex, inside 30-degree caps; 3 starts). margin = largest eps with {theta < eps} 5-colourable.
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, sys, time, json, os
 from scipy.optimize import minimize
 from pysat.solvers import Cadical153
 import xconf_lib as xl
 r = float(os.environ.get('RR', 1/3)); R = np.sqrt(r)
 X = np.load(sys.argv[1]); n = len(X); EM = float(sys.argv[2]) if len(sys.argv) > 2 else 40.0
-out = os.environ.get('OUT', '/tmp/xang')
+out = os.environ.get('OUT', (_paths_os.path.join(_paths_tmp(), 'xang')))
 t0 = time.time()
 RM = [xl.rows_minus(X, X[i], r) for i in range(n)]
 act = np.array([xl.ldp(*RM[i]) <= 1 + 1e-9 for i in range(n)])

@@ -2,7 +2,7 @@ CM WRONG: Connes–Moscovici PNAS 2022 Thm 5.1, Eq. 33, N(E) = (E/2π)(log(E/2π
 
 # ProlateFals — node N13: Connes–Moscovici prolate counting law vs Bhattacharjee
 
-Orca agent prolatefals, 11 Nov 2026, 15:39–16:45 UTC. Brief: `.scratch/orca/prolatefals-brief.md`.
+Study, 11 Nov 2026, 15:39–16:45 UTC. Brief: `[local file]`.
 
 ## Short answer
 
@@ -24,7 +24,7 @@ Full side-by-side with definitions and line numbers: [STATEMENTS.md](STATEMENTS.
 - ODE on (λ, ∞): ((x² − λ²)u′)′ + (4π²λ²x² + E²)u = 0, u analytic at λ (Frobenius start), then Taylor-series steps in x (polynomial coefficients → 5-term recurrence; step ≤ 1.5 rad and ≤ 0.3(x − λ); exact step bookkeeping h = fl(x + h) − x).
 - Prüfer angle φ = atan2(k u, √(x² − λ²) u′), k = √(E² + ω²x²), ω = 2πλ, unwrapped from φ(λ⁺) = π/2 (B26's normalisation, eq:prufer). Θ(E) = lim(φ − ωx) evaluated at ωX = max(10⁵, 30E) plus tail ∫(k − κ sinh t) + [a cos 2φ/(2φ̇)] − ∫a²/(2k) (error O(k(X)⁻²)).
 - Eigenvalues: even ⇔ Θ ∈ πℤ, odd ⇔ Θ ∈ π/2 + πℤ (B26 Prop 2.5 = CM boundary functionals at ∞), bracketed on a 0.2 grid, Illinois refinement to |ΔΘ| < 10⁻¹².
-- Single-threaded; prolate RSS 1.4 MB (ps; top 976 K); ≤ 9 min per run.
+- Single-threaded; prolate RSS  (ps; top 976 K); ≤ 9 min per run.
 
 ### Validation
 
@@ -102,7 +102,7 @@ t_n − γ_n for n ≤ 100: max 2.17 (n = 1: 12.551 vs 14.135). Spectrum = rigid
 
 Scans: lst.py '(prolate|Connes|Moscovici|Sonin)' over math.NT/CA/CV/SP/PR/FA/CO/AP/math-ph/OA, 2026-10 and 2026-11: no counting-law paper; Zenodo '"prolate"', '"Connes" AND "Moscovici" AND prolate', '"Connes-Moscovici"', '"UV prolate"': the three records above; HAL: 0 hits; repo: no prior entry (R419 lists B26 only).
 
-Novelty: none for us beyond records (largest verified range t ≤ 2·10⁵ vs Carver's 1265; second-order term (κ²/4 − 1/8)(log E)/E, a corollary of TWW26 + the expansion of I). Not a discovery. Suggested lines (orchestrator decides):
+Novelty: none for us beyond records (largest verified range t ≤ 2·10⁵ vs Carver's 1265; second-order term (κ²/4 − 1/8)(log E)/E, a corollary of TWW26 + the expansion of I). Not a discovery. Suggested lines:
 - REFUTATIONS.md: Connes–Moscovici, PNAS 119 (2022) e2123174119, Thm 5.1 Eq. 33 (−(log E)/2π): false; proof applies Heywood (1.4) to q ~ −1/(4y²) at y = 0, outside its hypotheses; refuted by TWW26, Carver 21461931, Bhattacharjee 24127214; our numerics b = 2·10⁻⁷ ± 6·10⁻⁸ to t = 2·10⁵.
 - NOGO.md (N13): CM prolate UV spectrum is a rigid ϑ-lattice (ϑ(t_n) = (n − 3/8)π + O((log t)/t)); N − N_ζ = −S + O(1) is unbounded, so the operator matches only the smooth zero count, never the zeros.
 

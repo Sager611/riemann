@@ -1,7 +1,8 @@
-# explore44 c9: the quantity Prop TL needs, measured: 1-D W1 between the law of log|F(sigma+it)| (t uniform on [T,2T]) and its Bohr lift,
+# analysis c9: the quantity Prop TL needs, measured: 1-D W1 between the law of log|F(sigma+it)| (t uniform on [T,2T]) and its Bohr lift,
 # for T = 250 ... 4000 (zeta and DH, sigma = 0.6), against the same-size lift-vs-lift noise floor.
+import os as _paths_os
 import numpy as np, sys, time
-sys.path.insert(0, '/Users/adriansager/playground/riemann/.scratch/explore44')
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_B80713A11D', 'input-b80713a11d')))
 from dhlib import hurwitz, f as fdh
 t0 = time.time(); rng = np.random.default_rng(99)
 def primes_upto(n):

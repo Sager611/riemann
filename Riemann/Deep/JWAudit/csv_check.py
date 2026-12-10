@@ -1,8 +1,9 @@
 # JWAudit: independent check of the committed per-cell witness files (coverage of 0 <= eps <= 1/L*, and the maxima quoted).
+from pathlib import Path as _paths_Path
 import csv
 from fractions import Fraction as Fr
 for fn, Ls, Kpage in (('cells_main.csv', 80, None), ('cells_self.csv', 24, None)):
-    rows = list(csv.DictReader(open('/Users/adriansager/playground/riemann/Riemann/Deep/SavvaK/' + fn)))
+    rows = list(csv.DictReader(open((str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/SavvaK/') + fn)))
     iv = sorted((Fr(r['eps_lo']), Fr(r['eps_hi'])) for r in rows)
     gaps = [(a, b) for (x, a), (b, y) in zip(iv, iv[1:]) if b > a]
     cov = iv[0][0] <= 0 and max(h for _, h in iv) >= Fr(1, Ls)

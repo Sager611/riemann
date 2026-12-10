@@ -1,7 +1,7 @@
 RECORD: θ > 24699/50000 = 0.49398 (ν < ν₁(θ) = (696θ − 229)/934 = (3θ − 1)/4 + 9(1 − θ)/1868; exponent pair (13/502, 445/502); (1/30, 13/15) gives θ > 0.49402)
 
 # B3Nu — the dual range of Theorem E1′ beyond ν < (3θ − 1)/4 (node N8)
-b3nu (Orca), 20 Nov 2026, 06:26– UTC. Code code/, logs logs/ (every run single-threaded under .scratch/memcap.sh 290; peaks in the logs).
+b3nu, 20 Nov 2026, 06:26– UTC. Code code/, logs logs/ (every run single-threaded under [local file] 290; peaks in the logs).
 Notation as B3Cert FULLPROOF (= B3F) §1: H = T^θ, K = T/H, τ = T/H², y = T^ν, (p, q) = 1, N0 = pqT/H², X0 = 2√(2π)√(nT/(pq)), r = n/N0, c_r = 2√(2πr).
 Dual total (E1 §2, B3F §4 last item): 𝔇 = Σ_{g,p,q} b_{gq}b_{gp}(4π/(gpq))(q/p)^{−z/2} S(p,q), S(p,q) = Σ_n n^{−z/2}σ_{−α,β}(n)e(±p̄n/q)𝒯(n), 𝒯 = 𝒯_+ + 𝒯_−.
 
@@ -120,7 +120,7 @@ Float optimum (logs/b3nu_thr.log, bisection of κ(ν1(θ), 44/5) = k*(θ)): (0, 
 A²(Bourgain 13/84 + ε, 55/84 + ε) = (13/414, 359/414)+: 0.493908737 (ν1 = 0.123095; best from Bourgain/Huxley seeds; not certified: Bourgain's pair carries his own hypotheses on f,
 unchecked here). κ′(ν) = 0.552, dk*/dθ = −1.573 near θ = 0.4947. The detector (frozen R = 44/5) was not re-optimised.
 
-### 5.1 Range audit (orchestrator referee GAP: "§§1–5 verbatim" asserted, not shown) — no range fails, no number changes
+### 5.1 Range audit — no range fails, no number changes
 Standing facts: ν1(θ) < θ/2 on (1/3, 1) for both pairs ((696θ − 229)/934 < θ/2 ⟺ 229θ < 229; (82θ − 27)/110 < θ/2 ⟺ 27θ < 27). So every ν ≤ ν1(θ) has ν < 1/2,
 pq ≤ y² = T^{2ν} < H ≤ T and X0 ≥ 2√(2π)T^{1/2−ν} → ∞. Certified use: ν0 = 717563/5837500 = 0.12292 at θ′ = θ − η ∈ (θ_c, 1), θ_c = 0.49398 (§5). Sources: B3F = B3Cert/FULLPROOF.md,
 E1 = SantiAudit/E1.md, E1A = E1Audit/FULLPROOF.md, B3A = B3Audit/FULLPROOF.md, SL = main.tex of Zenodo 23135354, Wang = arXiv 2609.07918 TeX (line numbers re-read today).
@@ -153,7 +153,7 @@ E1 = SantiAudit/E1.md, E1A = E1Audit/FULLPROOF.md, B3A = B3Audit/FULLPROOF.md, S
 | 25 | Detector κ = 1 − R^{−1}log c(P, Q, R, ν) (SL Remark l. 343; B3F l. 115–117) | Thm 1.2 at that ν; (P, Q) admissible | at ν0, Arb §5 ✓ |
 Only B3F l. 101–102 (E1 Step 5 with Cor B′) and its window carry-over (B3F l. 108) used ν < (3θ − 1)/4; both are replaced by Lemma C(d) at θ and θ′.
 
-## 6. Review (reviewer subagent; statement and proof of §§3–4 pasted inline with the audited context; .scratch/b3nu/review1.txt, review2.txt)
+## 6. Review
 - Pass 1: GAP — (1) |W_σ| bound: the shift factor |(Tu/2π)^{−d/2}| is O(e^{C0}), not 1 + O(1/L); (2) Lemma C(c): H(pq)^{3/4}N0^{1/4}T^{−3/4} = pqH^{1/2}T^{−1/2}, not T^{−1}.
   Both repaired (marked "review repair"); neither changes ν1. Reviewer also confirmed: A-process immunity valid; partial summation with W_σ legitimate; Hörmander's O(ω^{−2}) suffices.
 - Pass 2 (repaired text, plus §5's θ_c/η logic): **VERDICT: CORRECT** — "no gaps … Pair: A³BA²BA²B(0,1) = (13/502,445/502) = A(13/238,97/119), a classical A-type exponent pair applicable
@@ -161,7 +161,7 @@ Only B3F l. 101–102 (E1 Step 5 with Cor B′) and its window carry-over (B3F l
   saving iff". Not re-derived by the reviewer: the Arb logs (supplied as evidence; rerun identical at 3000/4000 bits here).
 
 ## 7. Novelty (adversarial)
-arXiv listings math.NT/CA/CV 2026-10, 2026-11 (.scratch/lst.py, regex exponent pair|short interval|Levinson|mollif|simple zero|zeros of the Riemann|twisted; logs/novelty.log): no short-window
+arXiv listings math.NT/CA/CV 2026-10, 2026-11 ([local file], regex exponent pair|short interval|Levinson|mollif|simple zero|zeros of the Riemann|twisted; logs/novelty.log): no short-window
 mollified/twisted moment below √T besides our sources; 2608.14852 (short twisted 2nd moment, reciprocity) needs δ > 1/2 and single twists (its Remark 1 expects δ > 1/3 via the quadratic
 Taylor term); 2610.26841 long ranges. Zenodo ("short intervals" "simple zeros"; "exponent pair" zeta mollifier): only SL 23134787/23135354. arXiv API (abs: Levinson/mollified + short intervals,
 exponent pair + mollifier): nothing. Known ingredients (not new): exponent pairs on the √n-phase dual are classical (Karatsuba 1984 critical zeros in (T, T + T^{27/82+ε}] by Selberg's
@@ -186,4 +186,4 @@ RH relevance: N8
 Riemann/Deep/B3Nu/REPORT.md (this). code/: b3nu_T.py (exact 𝒯 by B3Cert's FFT profile, Hankel branches, demodulated spline), b3nu_Tcheck.py, b3nu_dual.py (task 1 ratios), b3nu_lemS.py,
 b3nu_lemS2.py (Lemma S tests, zero and complex shifts), b3nu_pairs.py (exponent-pair search), b3nu_thr.py (float thresholds), b3nu_arb.py (Arb certificate), b3nu_stakes.py, b3c_arb_copy.py (read-only copy of B3Cert/code/b3c_arb.py).
 logs/: b3nu_dual.log, b3nu_dual_040.log, b3nu_dual_P.log, b3nu_Tcheck.log, b3nu_lemS.log, b3nu_lemS2.log, b3nu_pairs.log, b3nu_thr.log, b3nu_arb.log, b3nu_arb_3000.log, b3nu_arb_b.log, b3nu_arb_b3000.log,
-b3nu_stakes.log, novelty.log, footprint.log (max RSS ≤ 170 MB, memcap peaks ≤ 117 MB; one early run killed at 589 MB before a chunking fix, unused).
+b3nu_stakes.log, novelty.log, footprint.log (max RSS ≤ [measurement omitted], resource wrapper peaks ≤ [measurement omitted]; one early run killed at [measurement omitted] before a chunking fix, unused).

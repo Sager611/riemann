@@ -1,4 +1,4 @@
-# hmean: sympy check of the recipe algebra (independent of explore55's exact.py).
+# hmean: sympy check of the recipe algebra (independent of analysis's exact.py).
 import sympy as sp
 a, b, z, l, lam, kap, mu = sp.symbols('alpha beta z ell lambda kappa mu')
 g = lambda x: sp.exp(-x*l)*(1 - x*lam)**2

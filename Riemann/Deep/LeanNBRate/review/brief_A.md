@@ -1,4 +1,4 @@
-You are a fresh, independent reviewer of a Lean 4 + Mathlib formalization (repo /Users/adriansager/playground/riemann, directory Riemann/Deep/LeanNBRate). Do NOT run Lean, lake or any build: the compile results are given below. Everything you need is inline; you may read files in that directory if you want more context, but keep tool use minimal.
+You are a fresh, independent reviewer of a Lean 4 + Mathlib formalization (repo [local path], directory Riemann/Deep/LeanNBRate). Do NOT run Lean, lake or any build: the compile results are given below. Everything you need is inline; you may read files in that directory if you want more context, but keep tool use minimal.
 
 QUESTION. Does the Lean main theorem `nb_rate` state EXACTLY the page's Claim (same objects, quantifiers, constants, hypotheses; no weakening; only allowed literature inputs as extra hypotheses), and is it NON-VACUOUS (the definitions are the paper's objects and do not make the claim trivial; all hypotheses are satisfiable: RH is the theorem's own hypothesis, the literature inputs are true published theorems)? A separate reviewer checks the literature inputs against their sources in detail; here check the statement, the definitions, and vacuity (including a plausibility check that no input is trivially inconsistent as formalized).
 
@@ -372,7 +372,7 @@ end Riemann.Deep.LeanNBRate
 
 ```
 
-(d) BUILD. `bash .scratch/lean4/leanrun.sh -- lake build Riemann.Deep.LeanNBRate.Main` → "Build completed successfully (3768 jobs)", peak 3118 MB. In the same log: "info: Riemann/Deep/LeanNBRate/Main.lean:37:0: 'Riemann.Deep.LeanNBRate.nb_rate' depends on axioms: [propext, Classical.choice, Quot.sound]".
+(d) BUILD. `bash [local file] -- lake build Riemann.Deep.LeanNBRate.Main` → "Build completed successfully (3768 jobs)", peak [measurement omitted]. In the same log: "info: Riemann/Deep/LeanNBRate/Main.lean:37:0: 'Riemann.Deep.LeanNBRate.nb_rate' depends on axioms: [propext, Classical.choice, Quot.sound]".
 
 (e) `rg -n 'sorry|admit|native_decide|axiom|implemented_by|extern|unsafe' Riemann/Deep/LeanNBRate -g '*.lean'` → exactly one line: "Riemann/Deep/LeanNBRate/Main.lean:37:#print axioms nb_rate" (the check command itself, not a declaration).
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""explore58: all-moment version. Target: spectral measure of Z uniform on (0, pi] (no atom at 0), mass 1, and Gonek d = pi^2/3.
+"""analysis: all-moment version. Target: spectral measure of Z uniform on (0, pi] (no atom at 0), mass 1, and Gonek d = pi^2/3.
 Columns: scaled copies (s in (0,1]) of DC-free real-rooted type-pi bases with all gaps >= delta (scaling only stretches gaps).
 Binned spectral LP (K equal bins on (0, pi]) + d row; phase-1 infeasibility -> 0 means consistent.
 """

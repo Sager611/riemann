@@ -4,6 +4,7 @@ THR (0 = 90 deg class, target chi >= 10 = K + 1, K = 9).  Symmetry used: W(D8) (
 exact Stab(x0)-orbit classification of y: x0 = (1^8): stabiliser S8, canon = sorted y; x0 = (2,2,0^6): canon = sorted
 (y1, y2), sorted |y| on the zero block, plus the parity of minus signs there when that block of y has no zero.
 Lenses {z : <z,x0> >= THR, <z,y> >= THR} go to bnb_colour.py.  Usage: e8_lens_bnb.py THR K OUT"""
+import os as _paths_os
 import sys, json, os, subprocess, itertools, numpy as np
 THR, K, out = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
 R = set()
@@ -31,8 +32,8 @@ for x0 in ((1,) * 8, (2, 2, 0, 0, 0, 0, 0, 0)):
     for key, j in reps.items():
         if (THR, x0, tuple(V[j].tolist())) in done: continue
         L = np.flatnonzero((G[i0] >= THR) & (G[j] >= THR)); Ll = L.tolist()
-        fn = 'Borsuk/.scratch/e8l_%d_%d_%d.npy' % (THR, i0, j); np.save(fn, V[L].astype(float))
-        p = subprocess.run(['bash', '.scratch/memcap.sh', '250', '40000', 'uv', 'run', '--no-project', '--with', 'numpy', 'python', 'Borsuk/code/bnb_colour.py', fn, str(s2), str(K), '%d,%d' % (Ll.index(i0), Ll.index(j)), '36000', 'Borsuk/.scratch/bnb.jsonl', 'e8_%d_%d_%d' % (THR, i0, j)], capture_output=True, text=True)
+        fn = (_paths_os.environ.get('RIEMANN_PATH_2841A72AF4', 'input-2841a72af4-%d-%d-%d')) % (THR, i0, j); np.save(fn, V[L].astype(float))
+        p = subprocess.run(['bash', (_paths_os.environ.get('RIEMANN_PATH_800FC4CD4A', 'input-800fc4cd4a.sh')), '250', '40000', 'uv', 'run', '--no-project', '--with', 'numpy', 'python', 'Borsuk/code/bnb_colour.py', fn, str(s2), str(K), '%d,%d' % (Ll.index(i0), Ll.index(j)), '36000', (_paths_os.environ.get('RIEMANN_PATH_85270B73F7', 'input-85270b73f7.jsonl')), 'e8_%d_%d_%d' % (THR, i0, j)], capture_output=True, text=True)
         res = next((json.loads(l) for l in p.stdout.split('\n') if l.startswith('{')), {'result': 'ERR', 'err': p.stderr[-200:]}); os.remove(fn)
         with open(out, 'a') as f: f.write(json.dumps({'THR': THR, 'x0': list(x0), 'y': V[j].tolist(), 'lens': len(L), 'result': res['result'], 'nodes': res.get('nodes'), 'sec': res.get('sec'), 'err': res.get('err', '')}) + '\n')
         if res['result'] == 'FOUND': print('FOUND'); sys.exit()

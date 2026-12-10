@@ -1,4 +1,4 @@
-"""explore53: third-order local Wirtinger criterion (J = 3) for Bui-Milinovich's F, joint with the amplifier.
+"""analysis: third-order local Wirtinger criterion (J = 3) for Bui-Milinovich's F, joint with the amplifier.
 Per-gap inequality (normalised units: gaps <= pi, frequency omega' = kappa*omega): for real or complex f with f(0)=f(g)=0,
 g <= pi:   |f|^2 <= gam |f'|^2 + a3 |f''' + mu f'|^2                                              (*)
 Exact validity (sine coefficients b_k of f, A = f''(0), B = f''(g) free; REPORT.md Lemma 1):

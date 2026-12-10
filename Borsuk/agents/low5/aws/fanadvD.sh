@@ -1,1 +1,0 @@
-cd Borsuk/agents/low5 && FANADV_REGION=DRq bash run_jobs.sh jobs_fanadvD.txt aws/fanadvD.jsonl 4 fanadv.py

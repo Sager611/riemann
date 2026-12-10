@@ -6,6 +6,8 @@ generic part (BorsukCol.lean) + instance (points, D, edges, facts by decide, LRA
 native_decide) + theorem no_K_partition.  With --mathlib: Mathlib bridge, theorem Inst.no_partition:
   ¬ ∃ A : Fin K → Set (EuclideanSpace ℝ (Fin n)), S ⊆ ⋃ A k ∧ ∀ k, diam (A k ∩ S) < diam S   (compile: lake env lean OUT).
 Usage: lean_cert.py POINTS.json K OUT.lean [native] [--mathlib]"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, os, subprocess, tempfile
 pts = json.load(open(sys.argv[1])); K = int(sys.argv[2]); out = sys.argv[3]; native_facts = 'native' in sys.argv[4:]; mathlib = '--mathlib' in sys.argv[4:]
 N = len(pts)
@@ -18,9 +20,9 @@ tmp = tempfile.mkdtemp(); cnf = os.path.join(tmp, 'f.cnf'); drat = os.path.join(
 with open(cnf, 'w') as f:
     f.write('p cnf %d %d' % (N * K, len(cls)) + chr(10))
     for c in cls: f.write(' '.join(map(str, c)) + ' 0' + chr(10))
-rc = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', cnf, drat, '--no-binary'], capture_output=True).returncode
+rc = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', cnf, drat, '--no-binary'], capture_output=True).returncode
 assert rc == 20, 'not UNSAT (rc %d): the set is K-colourable' % rc
-dt = subprocess.run(['Borsuk/.scratch/tools/drat-trim/drat-trim', cnf, drat, '-L', lrat], capture_output=True, text=True).stdout
+dt = subprocess.run([(_paths_os.environ.get('DRAT_TRIM', _paths_which('drat-trim') or 'drat-trim')), cnf, drat, '-L', lrat], capture_output=True, text=True).stdout
 assert 's VERIFIED' in dt, dt[-500:]
 # The Lean checker stores clause k (1-based) at position k and pushes each added clause, so lemma ids must be consecutive
 # from m + 1: renumber, and remap every hint and deletion.  Step forms mirror Lean's own LRAT parser (Parser.lean parseRat).

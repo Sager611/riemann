@@ -1,9 +1,9 @@
 IDEA: a screened sector lemma — Chasse's bound behind the N6 record (16T² − 4)/9 treats an off-line zero as isolated, but its real neighbours pull it to the axis (de Bruijn–Newman attraction, S = Σ_k 1/(γ − γ_k)²), which in toys delays the first non-hyperbolic Jensen degree by the predicted factor 2Sδ²/log(1 + 2Sδ²) (+5.5 %, +6.8 %, +9.9 % at zeros 5, 7, 10) and at T = 3·10¹² would raise the record by a factor of about 1.6 in the worst case the zero count allows, and about 6 for a typical zero (node N6).
 
-# Exploration explore15: lattice gases, the hard-core model, the local lemma and zero-free partition functions → RH tree (2026-11-06)
+# Exploration analysis: lattice gases, the hard-core model, the local lemma and zero-free partition functions → RH tree (2026-11-06)
 
 Field: hard-core lattice gases and the independence polynomial; the Lovász local lemma and Shearer's bound (Scott–Sokal); Barvinok interpolation; Weitz's tree recursion and correlation decay; Peters–Regts; spectral independence; contraction proofs of real roots (Heilmann–Lieb, Chudnovsky–Seymour).
-Read first and not repeated: explore1 ([ExploreStatMech](../ExploreStatMech/REPORT.md): Lee–Yang lifts, cluster expansions, Basu–Midha), R34, R48, R56, R358, R381 (matching polynomials, Heilmann–Lieb limits).
+Read first and not repeated: analysis ([ExploreStatMech](../ExploreStatMech/REPORT.md): Lee–Yang lifts, cluster expansions, Basu–Midha), R34, R48, R56, R358, R381 (matching polynomials, Heilmann–Lieb limits).
 Seven scripts, each run as one single-threaded process at nice 19 under a hard alarm. Raw numbers are in `outputs.txt`.
 
 ## Short answer
@@ -125,7 +125,7 @@ Seven scripts, each run as one single-threaded process at nice 19 under a hard a
 ### C (N7, N10, N12): the local lemma over primes; Mertens as a hard-core gas at fugacity −1 (`d_chaingas.py`)
 - **Local lemma over primes.**
   - 1/ζ(s) = Z_G(−p^{−s}) for the edgeless graph on primes. In Cartier–Foata terms ζ is the heap generating function, and Λ(n)/log n are the pyramid weights.
-  - Shearer's polydisc is absolute convergence, σ > 1 (explore1 D).
+  - Shearer's polydisc is absolute convergence, σ > 1 (analysis D).
   - Truncation n ≤ x makes A_p = {p | n} and A_q exclusive when pq > x, a threshold graph. Its Shearer threshold is σ_s(x) = 1.052, 1.060, 1.055, 1.049, 1.044, 1.039 for x = 10², …, 10⁷, tending to 1.
   - **Sanity test (function field).** Over F_q(t), 1/Z(u) = Π_P(1 − u^{deg P}) reaches only |u| < 1/q, while RH, a theorem there, lives on |u| = q^{−1/2}.
 - **Divisor-chain gas.**
@@ -133,7 +133,7 @@ Seven scripts, each run as one single-threaded process at nice 19 under a hard a
   - Z_{H_n}(λ) = Σ_{m≤n} μ²(m)F_{ω(m)}(λ) (Fubini polynomials), and Philip Hall gives Z_{H_n}(−1) = M(n). Checked for n = 10², …, 10⁷: 1, 2, −23, −48, 212, 1037.
   - Shearer's point λ_s satisfies λ_s·V = 1.026 → 1.000, with V ≈ 0.61n vertices. So fugacity −1 lies 0.61n times beyond it, where approximation is hard for general graphs.
   - Morse matchings and homotopy types (as for hard squares at −1) bound |Z(−1)| only by the total Betti number 2n/π² (Björner).
-  - Z_{H_n} has a complex pair near −1 from n = 10⁵ on (−1.131 ± 0.052i at 10⁷). This is explore1-C's Lee–Yang-edge reformulation again.
+  - Z_{H_n} has a complex pair near −1 from n = 10⁵ on (−1.131 ± 0.052i at 10⁷). This is analysis-C's Lee–Yang-edge reformulation again.
   - Other fugacities λ give, heuristically, D_λ(s) ≈ 1/(1 − λ(ζ(s) − 1)). Its singularities are a-points of ζ, which exist in σ > 1 for every a ≠ 0 (Bohr).
 - **Verdict:** dies at once.
 
@@ -156,13 +156,13 @@ Seven scripts, each run as one single-threaded process at nice 19 under a hard a
 | 4 | C: local lemma over primes; chain gas at −1 | N7, N10, N12 | high | 0 | — | σ > 1 only; |M(n)| ≤ 2n/π² topologically |
 
 ## Suggested NOGO line
-- explore15 (Orca, exploration: hard-core lattice gas, Lovász local lemma/Shearer, Barvinok interpolation, Weitz recursion → N6, N3, N7, N10, N12) IDEA (N6, record only): screened sector lemma — Chasse's bound is sharp only for the lowest zero; real neighbours add the de Bruijn–Newman factor 2Sδ²/log(1+2Sδ²) (toys: +9.9 % at zero 10; heuristic ×1.6 at T = 3·10¹² in the worst case allowed by S(t)). Dead: the Weitz-type Jensen recursion J^{d+1,n} = J^{d,n} + X·J^{d,n+1} has no invariant region (slack 10^{−0.6d}); the local lemma over primes stops at σ = 1 (|u| < 1/q over F_q(t)); M(n) is the divisor-chain gas at fugacity −1, 0.61n beyond Shearer, total Betti number 2n/π². [ExploreLatticeGas](Riemann/Deep/ExploreLatticeGas/REPORT.md)
+- analysis IDEA (N6, record only): screened sector lemma — Chasse's bound is sharp only for the lowest zero; real neighbours add the de Bruijn–Newman factor 2Sδ²/log(1+2Sδ²) (toys: +9.9 % at zero 10; heuristic ×1.6 at T = 3·10¹² in the worst case allowed by S(t)). Dead: the Weitz-type Jensen recursion J^{d+1,n} = J^{d,n} + X·J^{d,n+1} has no invariant region (slack 10^{−0.6d}); the local lemma over primes stops at σ = 1 (|u| < 1/q over F_q(t)); M(n) is the divisor-chain gas at fugacity −1, 0.61n beyond Shearer, total Betti number 2n/π². [ExploreLatticeGas](Riemann/Deep/ExploreLatticeGas/REPORT.md)
 
 ## Files
 - `a_pascal.py` (198 s): Pascal recursion, one-step lemma, counterexamples to inheritance.
 - `b_fragility.py` (27 s): fragility ε(d), Favard test.
-- `c_reach.py`: toys, first failing Jensen degree, shifts, multi-pair and wall configurations. Run as `c_reach.py K [nocheck] [shift] [cfg=k:δ+…]`. Runs: K = 1100 (330 s), 600 shift (261 s), 1700 configurations (≈ 90 s), 3830 for zeros 7 and 10 (1414 s). All < 100 MB.
-- `d_chaingas.py` (197 s, < 300 MB): Shearer thresholds over primes; divisor-chain gas.
+- `c_reach.py`: toys, first failing Jensen degree, shifts, multi-pair and wall configurations. Run as `c_reach.py K [nocheck] [shift] [cfg=k:δ+…]`. Runs: K = 1100 (330 s), 600 shift (261 s), 1700 configurations (≈ 90 s), 3830 for zeros 7 and 10 (1414 s). All < [measurement omitted].
+- `d_chaingas.py` (197 s, < [measurement omitted]): Shearer thresholds over primes; divisor-chain gas.
 - `e_li_reach.py` (1 s): Li reach of the toys and worst cases above T.
 - `f_dh.py` (21 s): Davenport–Heilbronn coefficients and Jensen tests.
 - `g_screen.py` (seconds): screening prediction from the actual zeros; extrapolation to T.

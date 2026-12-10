@@ -1,7 +1,7 @@
-# CERT_SUMMARY_B — band B, r_B = 3256431/8695552 ≤ r ≤ 3/8 (agent open5; cert_final_B.py)
+# CERT_SUMMARY_B — band B, r_B = 3256431/8695552 ≤ r ≤ 3/8 (agent a research track; cert_final_B.py)
 
-dr5's band-B pipeline (COVERAGE_B.md; dr5 code and inputs read-only) re-run by open5 on AWS; certificate text files (dr5 LEAN_IFACE.md §3–§5)
-in Borsuk/agents/open5/aws/bandB/certB/ (gitignored, regenerate with bandB/mk_qB5.py + runB.sh), each verified by dr5 ref_check.py
+dr5's band-B pipeline (COVERAGE_B.md; dr5 code and inputs read-only) re-run by open5 on remote; certificate text files (dr5 LEAN_IFACE.md §3–§5)
+in Borsuk/agents/open5/aws/bandB/certB/ (gitignored, regenerate with bandB/mk_qB5.py + runB.sh), each verified by a research track ref_check.py
 (exact, reads only the files) against DR5Q_B.txt.
 
 | j | slice s_01 | tree leaves, cells 0–4 (DR5TREE OK) | cover (DR5COVER OK) |
@@ -22,4 +22,4 @@ in Borsuk/agents/open5/aws/bandB/certB/ (gitignored, regenerate with bandB/mk_qB
 | 13 | [0.74, 0.78] | 1341 / 1229 / 1754 / 1768 / 1089 | 108 inside, 2083 empty, 7 split |
 | 14 | [0.78, 0.92] | 900 / 914 / 1068 / 1061 / 1026 | 21 inside, 2126 empty, 4 split |
 
-Trees: 72099 leaves, 184 MB, worst exact piece bound -9.28e-08.  **ALL VERIFIED**
+Trees: 72099 leaves, , worst exact piece bound -9.28e-08.  **ALL VERIFIED**

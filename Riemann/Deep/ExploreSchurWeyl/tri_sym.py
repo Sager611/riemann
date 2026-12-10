@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Symmetry-reduced 3-point relaxation (explore50), same LP as tri_relax.py but with nu3 constant on orbits of the
+"""Symmetry-reduced 3-point relaxation (analysis), same LP as tri_relax.py but with nu3 constant on orbits of the
 order-12 group (S3 on the triple (j,k,l) x reflection) acting on Z_M^2; dedupes Fourier rows. Scales to N ~ 20, M ~ 12N.
 usage: tri_sym.py N M [tri|pair]"""
 import sys, numpy as np

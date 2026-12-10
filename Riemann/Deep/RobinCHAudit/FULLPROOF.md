@@ -112,9 +112,9 @@ No discrepancy found. Ball evaluation encloses each pointwise bound over the box
 
 ## H. Reruns and independent recomputation (logs in this folder)
 
-- rerun.log: check_all2.py on an unmodified copy (.scratch/robinchaudit/run), memcap 290 MB: ALL PASS, every line identical to
+- rerun.log: check_all2.py on an unmodified copy ([local file]), resource wrapper : ALL PASS, every line identical to
   RobinCH/REPORT.md §4 (box counts, minima, k bounds, exponents 40.5656 / 40.4896 / 35.3789 / 46.7931 / 46.7900 / 46.4480);
-  370 s wall, max RSS 87.6 MB.
+  370 s wall, max RSS .
 - dump.log / cover.log: RobinCH's own Level-3 search with every box recorded (3,513 boxes): frontier never skips (0 gaps),
   first box starts at 10^7 / 10^10, last box ends ≥ the claimed endpoint (log10 48.250420, 47.155336, 47.799341, 46.810233).
   Endpoint probes (search continued past the claim): failure at 10^48.252447 (N, 0.87338), 10^47.156207 (R, 0.87338),

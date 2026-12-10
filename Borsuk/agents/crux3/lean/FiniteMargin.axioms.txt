@@ -3,5 +3,5 @@
 'CruxFin.open3_of_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CruxFin.open4_of_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CruxFin.open5_of_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
-memcap: peak 2408 MB, rc 0, 12 s
+
 

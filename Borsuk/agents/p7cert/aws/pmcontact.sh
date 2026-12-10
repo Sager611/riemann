@@ -1,1 +1,0 @@
-bash Borsuk/agents/p7cert/aws_powcert2.sh 1957 5000 0 1 271406429360 40 c3914 13; bash Borsuk/agents/p7cert/aws_powcert2.sh 19151 50000 0 1 626248069222 40 c38302 14

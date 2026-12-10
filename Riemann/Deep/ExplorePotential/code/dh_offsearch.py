@@ -1,4 +1,4 @@
-# dh_offsearch.py (explore35): locate DH off-line zeros (sigma > 1/2) below TMAX from the on-line count deficit, close Landau's sum rule.
+# dh_offsearch.py (analysis): locate DH off-line zeros (sigma > 1/2) below TMAX from the on-line count deficit, close Landau's sum rule.
 # Seeds: every gap between consecutive on-line zeros whose deficit increment exceeds THR; vectorized Newton on f (dh_ft.f), mpmath polish.
 import sys, json, math, time, numpy as np, mpmath as mp
 sys.path.insert(0, '.')

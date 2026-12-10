@@ -31,7 +31,7 @@ of DbarAudit §0); Titchmarsh Thm 9.7 (unconditional) and 14.13 (RH) — their p
 (functional equation, W(χ) = τ(χ)/(i^a√q)) and ch. 12 (Hadamard product, Re B(χ) = −Σ m_ρ Re(1/ρ)); convexity |L(½+it,χ)| ≪ (1+|t|)^{¼+ε};
 Paley–Wiener–Schwartz; Burnol math/0103058 (framework, l.296–672); de Roton 2006 Thm 2 (for (i), as a second source).
 
-## Evidence (falsification first; all single-threaded, memcap peaks ≤ 82 MB, logs/)
+## Evidence (falsification first; all single-threaded, resource wrapper peaks ≤ [measurement omitted], logs/)
 Upper bound D_h² (θ-grid θ_j = e^{−jh}; exact Gram: K(r) = ∫_1^∞A(rz)A(z)z^{−2}dz = c₀L(1,χ) + r^{−1}Σ_{n≤N}χ(n)V(rn)/n², checked against brute-force
 piecewise integration to 15 digits (r = 1, 1.37, e, e²); N = 32768 vs 131072: max |ΔĜ| = 4e-9; Toeplitz solve = Cholesky to 1e-9; Gram
 eigenvalues in [4e-3, 66], coefficient norms ≈ 1: well conditioned). L·D_h², h = 0.1 → 0.0016 (each halving nests the grid, so values decrease):
@@ -67,7 +67,7 @@ Other checks: γ_± closed forms and L(1−s,χ)/L(s,χ) = γ_a(s) to 1e-21 (χ�
 χ₅ to 1e-9, χ₋₄ to 1e-9 (after adding the κ/x tail term, logs/burnol_m4_C_v2.log; 4e-4 without it); zeros: χ₋₄ 6.0209489, 10.2437703, …; χ₅ 6.6484533, 9.8314443, …; Σ_{|γ|<60} (χ₋₄) = 0.130739 +
 N(T)-tail 0.0246 = 0.15537 ≈ C_{χ₋₄}; Σ_{|γ|<45} (χ₅) = 0.123823 + 0.0324 = 0.15621 ≈ C_{χ₅}.
 
-## Review (reviewer subagents, the exact DERIVATION text pasted inline)
+## Review
 - Block 1, Burnol's liminf for χ (§1–5): GAP → fixed: "entire in w" → holomorphic for Re w < 1 (L(0,χ₋₄) = ½ gives a pole at w = 1); the
   off-line claim holds for nontrivial zeros only (L(−1,χ₋₄) = 0). Every other step OK (kernels, signs, Lemma Bχ, Y-existence, orthogonality,
   Gram, target 1/ρ, projection). ROUTINE: "the sine-kernel extension requires routine estimates, not a new idea".
@@ -79,7 +79,7 @@ N(T)-tail 0.0246 = 0.15537 ≈ C_{χ₋₄}; Σ_{|γ|<45} (χ₅) = 0.123823 + 0
   (iv) and combined R_high for complex χ. Equivalence (both directions), Re(1/ρ) = 1/(2|ρ|²), central zeros (4m² vs 4m), fixed-χ only: OK. ROUTINE.
 - Second pass on the repaired §6–8: (a) scope, (b) counting, (c) convexity, (e) PWS/maximum principle CLOSED; (d) complex-χ growth bound in
   both half-planes and (f) m_ρ in L′/L OPEN → written out (DERIVATION §8 (iv), §6 (Cχ)); third pass: (d), (f) CLOSED, verdict CORRECT.
-- Orchestrator's referees: §6 CORRECT ROUTINE; §7 CORRECT ROUTINE (C_{χ₋₄} = 0.155567979923586 recomputed); §8 GAP ((iv) dropped the opposite
+- review's referees: §6 CORRECT ROUTINE; §7 CORRECT ROUTINE (C_{χ₋₄} = 0.155567979923586 recomputed); §8 GAP ((iv) dropped the opposite
   half's contour sum) → repaired: G = −Σ I^{w,+} − Σ I^{w,−} − R_tr, opposite-half terms bounded with separation |t| + t_m (DERIVATION §8); ROUTINE.
 Real χ (the brief's theorem) does not depend on (d): for real χ, conj L(s̄,χ) = L(s,χ) and DbarNB's mirror tiling applies verbatim.
 
@@ -97,11 +97,11 @@ Real χ (the brief's theorem) does not depend on (d): for real χ, conj L(s̄,χ
   Zenodo "Nyman-Beurling" (60 records: ζ only); our files (TREE, NOGO, REPORTs, COROLLARIES: R520's readiness check; CeilAudit6's χ₋₄
   d_N numerics; NBLpK, which read de Roton 2007 for L^p): no continuous Dirichlet rate. Not read: de Roton JNT 129 (2009) (sequential version).
 - Gate: the exact limit is new as a statement but needs no new idea beyond our ζ theorem (three ROUTINE verdicts): a corollary
-  (COROLLARIES.md, the orchestrator's call), not a DISCOVERIES entry; the equivalent form (iii) likewise.
+  (COROLLARIES.md, the review's call), not a DISCOVERIES entry; the equivalent form (iii) likewise.
 
 ## Caveat
 Ineffective (L₀ astronomically large, as for ζ; Lemma D invisible below L ≈ 10⁶–10⁸); not uniform in q. The upper half inherits DbarNB's black
-boxes (Turán–Nazarov with the jet continuity remark, Titchmarsh 9.7/14.13 now for L(s,χ) "by the same proof", Claim F, explore59's (3i),
+boxes (Turán–Nazarov with the jet continuity remark, Titchmarsh 9.7/14.13 now for L(s,χ) "by the same proof", Claim F, analysis's (3i),
 (3ii), §7). Numerics at L ≤ 16 are consistent but far from the limit (grid not converged; LB uses finitely many zeros). Complex χ (§8) rests on
 the third-pass review of the two-sided tiling. The result does not move toward GRH itself.
 
@@ -110,4 +110,4 @@ RH relevance: N5 (the continuous Nyman–Beurling rate, now for every primitive 
 ## Files
 Riemann/Deep/NBDir/: REPORT.md, DERIVATION.md (proof), nbdir_D.py (upper bound D_h², exact Gram), nbdir_burnol.py (identities, Lemma Bχ,
 orthogonality, zeros, C_χ, finite-λ Burnol lower bound), nbdir_complex.py (§8 check), logs/ (D_m4_*, D_5_*, burnol_m4_AB,
-burnol_m4_C_v2, burnol_m4_CDE(_v2), burnol_5_ABCDE, burnol_m4_DE_T100, complex_chi5_order4). Scratch: .scratch/nbdir/ (STATE.md; downloads deleted).
+burnol_m4_C_v2, burnol_m4_CDE(_v2), burnol_5_ABCDE, burnol_m4_DE_T100, complex_chi5_order4). Scratch: [local file] (STATE.md; downloads deleted).

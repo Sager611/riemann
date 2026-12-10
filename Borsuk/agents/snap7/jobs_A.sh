@@ -1,6 +1,6 @@
 #!/bin/bash
 # snap7 batch A: CEGAR-t (R^7, 8 colours). Row 3 at r = 1/3 (6 seeds) and the tops of rows 4..7 (regular-simplex contacts).
-cd ~/riemann
+cd $(git rev-parse --show-toplevel)
 O=Borsuk/agents/snap7/aws
 C=Borsuk/agents/snap7/cegar8.py
 for s in 1 2 3 4 5 6; do $PY $C 0.3333333333333333 tri 0.82 0.0025 600 $s $O/A_tri_s$s 60 > $O/A_tri_s$s.out 2>&1 & done

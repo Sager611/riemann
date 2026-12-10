@@ -1,1 +1,0 @@
-cd Borsuk/agents/low5 && bash run_jobs.sh jobs_pbT.txt aws/pbT.done 4 powblockT.py

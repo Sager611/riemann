@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """q5audit: independent kappa(theta) - 2theta/3 for 2508.11108 Question 5 from the paper's formulas (no Degree2Mol code).
 BVP (mainODEbdry, TeX l.433): S'' + tanh(t) S' - S + 1/(1+e^{2t}) = 0, S(0)=1/2, S(R)=0, R = sqrt(3/5)/theta (simplipara l.372),
-solved by scipy solve_bvp (linear: S, S', J with J' = e^{-t}S, J(0)=0), max 5000 nodes, RSS guard 230 MB.
+solved by scipy solve_bvp (linear: S, S', J with J' = e^{-t}S, J(0)=0), max 5000 nodes, RSS guard .
 c from (crRdef l.728): c = 1/2 - 1/sqrt15 + (2/sqrt15) e^R I, I = 1 - e^{-R} - S'(0) - J(R); check: I from the functional by Simpson on sol.sol.
 kappa = 1 - log(c)/R evaluated as -log((2/sqrt15) I + (1/2 - 1/sqrt15) e^{-R})/R.
 R > 40 (theta < 0.0194): I_R = Istar - e^{-R} + (exp. small), Istar := lim (I_R + e^{-R}) = 1 - S_inf'(0) - J_inf, taken from R = 40
@@ -11,7 +11,7 @@ Run: uv run --no-project --with numpy --with scipy python3 indep_bvp.py
 import numpy as np, resource
 from scipy.integrate import solve_bvp, simpson
 s15 = np.sqrt(15.0); a0 = 2 / s15; c00 = 0.5 - 1 / s15; s35 = np.sqrt(0.6); PHI = (1 + np.sqrt(5)) / 2
-def rss(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6   # macOS: bytes -> MB
+def rss(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6   # : bytes -> MB
 def r(t): e = np.exp(-2 * t); return e / (1 + e)          # 1/(1+e^{2t}) for t >= 0
 def solve(R, tol=1e-9):
     if rss() > 230: raise SystemExit("RSS guard: %.0f MB" % rss())

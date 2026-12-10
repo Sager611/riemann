@@ -10,4 +10,4 @@ du/dt at t_c (central diff, delta=1.0e-6): (2.0 + 0.0j)   [u(t_c+d) = 2.0e-6, u(
 du/dt at t_c (central diff, delta=1.0e-5): (2.00000000022 + 0.0j)   [u(t_c+d) = 1.99998e-5, u(t_c-d) = (-2.00002e-5 + 0.0j)]
 du/dt at t_c (central diff, delta=0.0001): (2.00000002164 + 0.0j)   [u(t_c+d) = 0.000199976, u(t_c-d) = (-0.000200024 + 0.0j)]
 total time 6.1
-memcap: peak 14 MB rc=0
+

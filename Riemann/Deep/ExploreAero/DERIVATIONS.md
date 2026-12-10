@@ -1,4 +1,4 @@
-# ExploreAero derivations (explore26)
+# ExploreAero derivations (analysis)
 
 ## D1 Airfoil operator = function of the dilation generator (Koppelman–Pincus 1959, Mellin form)
 T f(x) = (1/π) PV∫_{-1}^{1} f(t) dt/(t − x) on L²(−1,1). Put u = (1+x)/(1−x) ∈ (0,∞), F(v) = f(t(v))/(1+v). Then
@@ -42,13 +42,13 @@ g_τ(x) = ((1+x)/(1−x))^{iτ}/√(1−x²), T g_τ = i tanh(πτ) g_τ (checke
   g = f ⋆ f̃; primes −2Σ_{k<c} Λ(k)k^{−1/2} g(log k).
 - Moved pair: replacing ±γ by the quartet ±γ ± iδ changes Q by −2 f̂(γ)² + 4 Re f̂(γ + iδ)² (even real f).
 
-## D3 Flutter ↔ de Bruijn–Newman (no new numerics; explore24 has them)
+## D3 Flutter ↔ de Bruijn–Newman (no new numerics; analysis has them)
 - Coupled-mode flutter: two real frequencies meet and leave the axis (Krein collision). H_t: ż_k = 2Σ_{j≠k} 1/(z_k − z_j), so a close
   pair obeys d(gap²)/dt = 8 + O(gap² × external field): gap² = 8(t − t_c) is the Zimmerman–Weissenburger flutter margin (a discriminant,
-  linear in the parameter); its extrapolated onset is the Csordas–Smith–Varga Lehmer-pair bound (explore24: −7.11203·10⁻⁴ ODE vs
+  linear in the parameter); its extrapolated onset is the Csordas–Smith–Varga Lehmer-pair bound (analysis: −7.11203·10⁻⁴ ODE vs
   −7.11206·10⁻⁴ CSV, Lehmer's pair at 7005). Lower bounds on Λ only; Λ ≥ 0 (Rodgers–Tao).
 - Energy method (Nissim's aerodynamic energy, Lyapunov): for an isolated conjugate pair d(Im z)²/dt = −2 → de Bruijn's strip theorem
   Λ ≤ y_max²/2 (with the Lean half-plane 0.2788, N2); V-g / p-k sweeps = argument principle (R404).
 - Theodorsen C(k) = H₁⁽²⁾/(H₁⁽²⁾ + iH₀⁽²⁾) = K₁/(K₀ + K₁)(ik): 1/2 < Re C ≤ 1 ⟺ |H₀⁽²⁾| < |H₁⁽²⁾| (Nicholson), no zeros of
-  K₀ + K₁ on the physical sheet: a passive (positive-real) transfer function; the ξ analogue is Lagarias' Re ξ′/ξ > 0 (explore22).
+  K₀ + K₁ on the physical sheet: a passive (positive-real) transfer function; the ξ analogue is Lagarias' Re ξ′/ξ > 0 (analysis).
   Wagner/Küssner: branch cut on the negative real p-axis ⇒ 1 − φ completely monotone (R409, R419).

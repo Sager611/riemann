@@ -10,4 +10,4 @@ t=1e21: Δ_tri=6.10 (2loglog t=7.76) B_tri=6.102 CCM¼=3.117 B_tri/(log t/loglog
 t=1e30: Δ_tri=6.75 (2loglog t=8.47) B_tri=7.712 CCM¼=4.078 B_tri/(log t/loglog t)=0.473 | Trudgian14=11.42 HSW22=17.63
 t=1e50: Δ_tri=7.65 (2loglog t=9.49) B_tri=10.897 CCM¼=6.064 B_tri/(log t/loglog t)=0.449 | Trudgian14=16.72 HSW22=22.54
 t=1e100: Δ_tri=8.95 (2loglog t=10.88) B_tri=17.788 CCM¼=10.583 B_tri/(log t/loglog t)=0.420 | Trudgian14=29.81 HSW22=34.67
-memcap: peak 18 MB rc=0
+

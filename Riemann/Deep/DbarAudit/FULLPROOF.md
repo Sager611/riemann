@@ -119,7 +119,7 @@ Status marks: ✓ = re-derived by me line by line; (✓) = re-derived with a wor
 - (v) 1 − ζG = (1 − Φ) + ΦE_low + ζR_tr + ζR_high on the line (ζF₀ = ΨΦ) ✓; ‖ΦE_low‖ ≤ ‖E_low‖ = U^{1/2} (|Φ| ≤ 1) ✓;
   ‖1−Φ‖² ≪ 1/T₁ = L⁻² ✓; (1+η)‖b‖² + (1+η⁻¹)‖a‖², η = L^{−1/2}: D(λ)² ≤ (1+L^{−1/2})U_{Z(T₂)}(L−√L) + O(L^{−3/2}) ✓ (RH not used).
 
-## 10. explore59's accepted pieces (brief (g)) ✓
+## 10. analysis's accepted pieces (brief (g)) ✓
 - [R] (3i) window: Φ = e^{−iz/T₁}F(z/T₁) has spectrum in [0, 2/T₁] (h ↦ [−½,½], h² ↦ [−1,1], shift) ✓; |Φ| = F ≤ 1 on the line ✓;
   Gevrey decay uniform in |σ − ½| ≤ 1 (φ(ξ)e^{−yξ} uniformly Gevrey) ✓; |1−Φ(t)| ≤ |t|/T₁ + Ct²/T₁² ⇒ ‖1−Φ‖² ≪ 1/T₁ ✓.
   Reproducing bound |Ψ(z)| ≤ 1 + ‖E_low‖K_{L′}(z,z)^{1/2}, ‖E_low‖ ≤ ‖1‖ = 1 (E ≡ 1 is admissible) ✓. s = 1: none needed for the
@@ -135,7 +135,7 @@ Status marks: ✓ = re-derived by me line by line; (✓) = re-derived with a wor
 limsup L·D² ≤ limsup (1+L^{−1/2})L·U_{Z(T₂)}(ℓ) + O(L^{−1/2}) = Σ m²/|ρ|² (Corollary); liminf L·D² ≥ Σ m²/|ρ|² (Bu). ∎
 RH is used exactly twice, both inside §§2–8: (a) real frequencies (TN without growth factor; (G) at real arguments), (b) (S).
 
-## 12. Falsification numerics (all single-threaded, memcap peaks ≤ 227 MB; logs/ in this folder)
+## 12. Falsification numerics (all single-threaded, resource wrapper peaks ≤ [measurement omitted]; logs/ in this folder)
 | test | configuration (RH-allowed worst cases) | result | verdict |
 |---|---|---|---|
 | Lemma B ratio (B.log) | one group, M = 1…8: coalescent jet, tight (0.01·s₀), s₀-chain (0.99·s₀), random gaps < s₀; D = s₀ℓ = 2.1…31.6 | max = jet: 1.42, 9.83, 49.4, 219, 2.94e3, 2.86e4 (≈ 3.4^M); finite γℓ = 280 ≤ limit; h-conv 1e-14; two quadratures agree to all printed digits (B_v1_vs_v2.txt) | e^{O(M)}, γ² gain uniform: no counterexample |
@@ -143,7 +143,7 @@ RH is used exactly twice, both inside §§2–8: (a) real frequencies (TN withou
 | cost, rerun (rerun_clusters_m5_h0.3.log) | DbarNB clusters mode m = 5, h = 0.3 from a copy | ratios 1.06363, 1.01436, 1.00045, 1.00118, 1.00009: identical to DbarNB | reproduced |
 | cost, chains (chain.log) | every 8th zero → m = 6, 8 zeros at spacing 0.99·s₀ (one proof-group); dense: every 2nd zero → 4-cluster at 0.3/L | L·U bounded (0.078–0.146), U_all/Σ_g U_g = 1.19 (L = 10) → 1.00007 (L = 160) | no counterexample |
 | precision (mpcheck.log) | reduced chain config (60 zeros, m = 6 at 0.99·s₀), L = 40, 160, mpmath dps 30 vs double | ratios 0.999655810642, 0.999860709914 in both (12 digits) | the ratio < 1 is real (groups help slightly), not roundoff |
-First D run killed by memcap (leggauss(4800) companion matrix, 520 MB; logs/D_killed520MB.*); rerun with composite 48-node panels.
+First D run killed by resource wrapper (leggauss(4800) companion matrix, ; logs/D_killed520MB.*); rerun with composite 48-node panels.
 
 ## 13. Points the referees did not record (none breaks the chain)
 1. [N] (T) cites Nazarov "Thm 1.3/1.4" (numbering not checked); the citable statement is FY Thm 1.1 (§0); the jet extension needs

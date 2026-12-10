@@ -66,6 +66,6 @@
   "theta=0.856: 4932 cells on [42, 300] all R < 1 (max 0.9711 at log x = 191.82); tail from L*=300: R <= 0.0142; small x below e^42: gap records + OeS-H-P; CERTIFIED  41s",
   "theta=0.855: FAILS at the cell starting at log x = 187.70 (R = 1.0005)  17s",
   "theta=0.855, cells of width 0.004 on [184, 198]: max R 1.1520 at log x = 190.608 (exceeds 1)  37s",
-  "part main: peak memory 104 MB, 105s"
+  "part main:  , 105s"
  ]
 }

@@ -13,7 +13,7 @@ At c=433/625, two separate exact feasible assignments strengthen `REVIEW_REQUEST
 
 The first claim uses the exact full DFS proof in `REVIEW_REQUEST.md`. For the second, pair cuts use signed squared comparison with −γ. The 441 fixed cuts use the same outward-ray convex hull check independently of DFS. For each 1+2+2 partition the checker chooses its singleton in five ways, then pairs the first remaining label with one of the three others, producing every unordered pair split once. Sizes 1 and 6 radial witnesses duplicate singleton antipodal centres by the positive dependence argument. The known regular/template incompatibility is not extrapolated: `MINIMAL_FAILURES.md` records actual failed cuts and their independently checked releases.
 
-From repo root, set the environment as in the first review and use `bash .scratch/memcap.sh 290 90 uv run --no-project --python 3.11 --with numpy python -O Borsuk/agents/n7M/check_restricted.py FILE --faces 2345 --centres 23` with:
+From repo root, set the environment as in the first review and use `python 3.11 --with numpy python -O Borsuk/agents/n7M/check_restricted.py FILE --faces 2345 --centres 23` with:
 
 - `--masks 11 35 38 41 42 70 98 100` for claim 1;
 - `--skeleton --orbit` for claim 2. **Do not** omit these flags and call this a full pass.

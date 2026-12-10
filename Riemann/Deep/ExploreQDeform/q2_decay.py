@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""q2_decay.py -- explore16, follow-up of q1_margins.py: decay of the Jensen-Laguerre margin s*(d,0) in d for Xi and
+"""q2_decay.py -- analysis, follow-up of q1_margins.py: decay of the Jensen-Laguerre margin s*(d,0) in d for Xi and
 Davenport-Heilbronn (d <= 64), a fine grid for the Rogers-Szego threshold ratio eps_RS / (2 s*), and the near-circle zeros of
 the Rogers-Szego-Jensen polynomials for DH.
 Run: uv run --no-project --with python-flint python3 -u q2_decay.py

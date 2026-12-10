@@ -35,7 +35,7 @@ Q=10^1000 delta=1/1000000: k=3 N=4787 U<=0.7163 ok; k=4 N=4510 U<=0.6748 ok
   log Q = 100000: r = 181367, s = 29358, N = 210725 (2.1067 log Q + 58 = 210728.00), U <= 4.392e-6
 max on grid 0.5298 at log Q = 2.19722
         1.02 real         0.77 user         0.13 sys
-            34766848  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -51,5 +51,5 @@ max on grid 0.5298 at log Q = 2.19722
                 1957  involuntary context switches
            477463789  instructions retired
            237585818  cycles elapsed
-            14516704  peak memory footprint
-memcap: peak 0 MB rc=0
+
+

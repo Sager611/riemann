@@ -1,4 +1,4 @@
-# explore45 derivations (appends of <= 60 lines)
+# analysis derivations (appends of <= 60 lines)
 
 ## D1. Setup and the profile LP (16:55)
 f = V*Psi analytic in a strip, u = log|f| subharmonic. Rescale s = 1/2 + x/L + i t, L = log T.
@@ -20,7 +20,7 @@ Key point: u*(x,t) := m*(x) (independent of t) is itself SUBHARMONIC (convex in 
  => no such inequality + linewise second moments can beat Levinson. Escape: only the quantisation of
  the Riesz measure (atoms of mass 2 pi at zeros, finite total density) separates log|f| from u*.
 
-## D2. Finite-T measurement (17:50; .scratch/explore45/levin.py, ana.py)
+## D2. Finite-T measurement (17:50; [local file], ana.py)
 f = V Psi, V = F + (b/L)F', Psi = sum_{n<=y} F^{-1}(n) n^{a-1/2} (log(y/n)/log y) n^{-s}, theta=1/2, b=1.03217, R=1.24618
 (asymptotic optimum for P(x)=x, linear Q: kappa >= 0.347439 = Levinson), T in [1e4, 1.4e4], dt = 0.01, L = log(T_mid/2pi) = 7.555.
 Euler-Maclaurin (K=12) zeta checked vs Arb to 1e-10; DH zero 0.808517+85.699348i reproduced (|f| = 6.5e-7).
@@ -33,7 +33,7 @@ Finite-T Levinson bound nu_V(0) <= h_f(-R)/(R kn) = 0.2491 (kappa-equiv 0.502); 
 DH (same code, a_n = 1, k, -k, -1, 0, k = 0.28408; mollifier = truncated Dirichlet inverse): V has 275 right zeros (nu 0.057),
  bound 0.534, concavity 0.197, weights 0.261, m_f(0) term 0.020. (DH normalised by zeta's count; its own L would be log(5T/2pi).)
 
-## D3. Quantised inverse problem (17:46; .scratch/explore45/invlev.py)
+## D3. Quantised inverse problem (17:46; [local file])
 Question: D1's extremal u* is a smeared (non-atomic) Riesz measure. Do genuine log|f| (atoms 2pi, bounded density) with the
 same line second moments also reach the LP? Competitor: f(z) = p(w), w = e^{-z/Pz} (period 2pi Pz in y = L(t - t0), Pz = zeta
 zeros per period), p = prod_{j<=K} (1 - w/w_j), c_0 = 1 (leading coefficient 1, f -> 1 as x -> +inf), K = 1.61 Pz (= total zero

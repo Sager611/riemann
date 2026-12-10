@@ -14,7 +14,7 @@ own = [l for l in V + P if "B3Cert" in l]
 ownfp = [int(x) for x in re.findall(r"footprint=(\d+)MiB", "\n".join(own))]
 ownmc = [int(x) for x in re.findall(r"memcap: peak (\d+) MB", "\n".join(own))]
 out = "\n".join(rows)
-out += f"\n\nAll compiles of the session ({len(V) + len(P)} runs, peaks.log + verify.log): footprint ≤ {max(allfp)} MiB, top MEM ≤ {max(allmc)} MB (both E1Lean's Parity); E1PLean files alone: footprint ≤ {max(ownfp)} MiB, top MEM ≤ {max(ownmc)} MB; one failed compile (Num, a reduced-literal mismatch with Exp's c_hi, 125 s, 262 MB; fixed by writing c_hi unreduced). Scripts (Python, exact Fractions): ≤ 1 s each, below memcap's first sample. Every run under memcap 290 MB; all below the 300 MB cap."
+out += f"\n\nAll compiles of the session ({len(V) + len(P)} runs, peaks.log + verify.log): footprint ≤ {max(allfp)} MiB, top MEM ≤ {max(allmc)} MB (both E1Lean's Parity); E1PLean files alone: footprint ≤ {max(ownfp)} MiB, top MEM ≤ {max(ownmc)} MB; one failed compile (Num, a reduced-literal mismatch with Exp's c_hi, 125 s, ; fixed by writing c_hi unreduced). Scripts (Python, exact Fractions): ≤ 1 s each, below memcap's first sample. Every run under memcap ; all below the  cap."
 open("Riemann/Deep/B3Cert/Lean/audit/build_table.md", "w").write(out + "\n")
 print(out[-700:])
 

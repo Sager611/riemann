@@ -1,4 +1,4 @@
-# explore12 derivations: quantum graphs → RH tree (2026-11-05)
+# analysis derivations: quantum graphs → RH tree (2026-11-05)
 
 Notation: k is the spectral variable of a graph; for ζ we use the same letter, s = 1/2 − ik, so the critical line is Im k = 0, Re s > 1/2 is Im k > 0 and Re s > 1 is Im k > 1/2. Fourier convention: ĥ(x) = ∫ h(k) e^{ikx} dk.
 
@@ -31,7 +31,7 @@ where A_γ is the product of the S-entries along γ. The weight at length x is W
 | (a) S unitary | H self-adjoint | none known (Hilbert–Pólya) | open; equivalent to RH |
 | (b) for Im k > 0, ‖U(k)‖ ≤ e^{−ℓ_min Im k} < 1, with U finite | det(I − U) ≠ 0 in the upper half plane | the Euler product as det(I − U) with U = ⊕ p^{−1/2} e^{ik log p} (§6) | U is a contraction for Im k > −1/2, but det(I − U) exists only for Im k > 1/2 (Re s > 1, Landau's theorem: positive amplitudes); pushing it to Im k > 0 is RH |
 | (c) det(I − U) = det(−U)·conj det(I − U) on R | a real "Hardy function", like Hardy's Z | Z(t) = e^{iϑ}ζ(1/2+it) is real | holds, and also holds for Davenport–Heilbronn, so it carries no zero information (§7) |
-| (d) Lee–Yang: P(z) = det(I − SZ) has no zeros on D^D or on (C∖D̄)^D | real zeros for every positive length vector (Kurasov–Sarnak 2004.05678) | Bohr lift z_p = p^{−1/2+ik} | for real k this point lies inside the polydisc (\|z_p\| = p^{−1/2}), where a stable function has no zeros; ζ's zeros live beyond the convergence boundary, and the functional equation (Γ-factor) is not a torus symmetry (explore5) |
+| (d) Lee–Yang: P(z) = det(I − SZ) has no zeros on D^D or on (C∖D̄)^D | real zeros for every positive length vector (Kurasov–Sarnak 2004.05678) | Bohr lift z_p = p^{−1/2+ik} | for real k this point lies inside the polydisc (\|z_p\| = p^{−1/2}), where a stable function has no zeros; ζ's zeros live beyond the convergence boundary, and the functional equation (Γ-factor) is not a torus symmetry (analysis) |
 
 Ingredient (b) is the whole mechanism: in finite dimension the determinant is entire, so the contraction applies all the way down to the real axis. Unitarity on R then mirrors the zero-free upper half plane to the lower one.
 
@@ -178,7 +178,7 @@ So D(k) = ζ(1/2 − ik) exactly on Im k > 1/2.
 - 12 short loops (length 18.79, against ψ(16) = 13.49 for ζ) and 12 auxiliary loops;
 - trace identity to 9·10⁻⁸.
 
-The realisation has a real spectrum, while DH has zeros off the line (0.8085 + 85.70i, explore7). So window realisability, and the reality of any finite realisation, is blind to RH.
+The realisation has a real spectrum, while DH has zeros off the line (0.8085 + 85.70i, analysis). So window realisability, and the reality of any finite realisation, is blind to RH.
 
 **(b) Known equivalents.** Each statement reduces to a known equivalent:
 - Positivity transfer on a window is Weil positivity with an extra −TrL·‖g‖² ≤ −ψ(e^X)‖g‖² (N1).

@@ -1,14 +1,15 @@
-# explore31 s1: q-refined dilation designs D_{q,N} = {q/k : q <= k <= qN} (all theta in [1/N,1] with numerator q),
+# analysis s1: q-refined dilation designs D_{q,N} = {q/k : q <= k <= qN} (all theta in [1/N,1] with numerator q),
 # nested along divisibility, D_{1,N} = Baez-Duarte's {1/k}.  d_{q,N}^2 = 1 - q t^T G_sub^{-1} t, G_sub = Vasyunin G[q..qN],
 # t_k = (log(k/q) + 1 - gamma)/k.  As q -> inf: delta(log N)^2 = distance with all dilations in [1/N, 1] (continuous relaxation).
-# usage: uv run --no-project --with numpy --with scipy python3 s1_qdesign.py [N ...]   (needs .scratch/explore31/G2880.npy)
-# memory: G (66 MB) + one preallocated work matrix (66 MB); LAPACK in place (F-order view of the C-order symmetric block).
+# usage: uv run --no-project --with numpy --with scipy python3 s1_qdesign.py [N ...]   (needs [local file])
+# memory: G () + one preallocated work matrix (); LAPACK in place (F-order view of the C-order symmetric block).
+import os as _paths_os
 import sys, math, time
 import numpy as np
 from scipy.linalg import lapack
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from memcap import check, mem
-OUT = '/Users/adriansager/playground/riemann/.scratch/explore31/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_7662F3A402', 'input-7662f3a402') + '/')
 __import__('os').makedirs(OUT, exist_ok=True)
 EG = 0.57721566490153286061
 C = 2 + EG - math.log(4 * math.pi)

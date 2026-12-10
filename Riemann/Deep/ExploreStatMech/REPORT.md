@@ -1,6 +1,6 @@
 NO IDEA: every transfer either dies at once or is already in use. Cluster expansions stop at Re s = 1. Lee–Yang lifts, Basu–Midha flows and the prime-factor-gas zero are RH-equivalents that give no new handle. The approximate-functional-equation main term already violates RH (1.2 % of zeros in [10³, 3·10⁴] are off-line, the first at Lehmer's pair 7005.084). The zero-attraction ODE is Hakimoglu-Brown's Λ ≤ 0.13963.
 
-# Exploration explore1: zero-free regions in statistical mechanics → RH tree (2026-11-05)
+# Exploration analysis: zero-free regions in statistical mechanics → RH tree (2026-11-05)
 
 Field: Lee–Yang/Asano, Barvinok interpolation, polymer/cluster expansions, Borcea–Brändén stability preservers, Peters–Regts complex dynamics, heat-flow/Hamilton–Jacobi zero motion.
 Sources: arXiv search/listing and e-print pages (no API), the TeX of 2611.03624, our NOGO/TREE/HBDBN. Five transfers were made; three were tested numerically and two argued (D, E). None survives.
@@ -99,8 +99,8 @@ Background used: Kurasov–Sarnak 2020; Alon–Cohen–Vinzant 2023 (every real-
 
 Live lead for the N6 owners: Basu–Midha's q-matching method is the nearest working real-rootedness technique. The exact obstruction is the need for an arithmetic deformation whose moments obey a *lowering* recurrence starting from z^n.
 
-## Suggested NOGO line (orchestrator)
-- explore1, stat-mech zero-freeness: cluster expansions stop at Re s = 1. Lee–Yang lifts, Basu–Midha flows (the dBN Jensen flow raises; Ornstein–Uhlenbeck points to Hermite) and the prime-factor-gas zero (P_x not real-rooted from x = 114) are RH-equivalents. The AFE main term fails RH (F₃₃ zero at 1/2 + 0.0765 + 7005.084i; 1.2 % of zeros in [10³, 3·10⁴]). The zero-attraction ODE is Hakimoglu-Brown's. [report](Riemann/Deep/ExploreStatMech/REPORT.md)
+## Suggested NOGO line
+- analysis, stat-mech zero-freeness: cluster expansions stop at Re s = 1. Lee–Yang lifts, Basu–Midha flows (the dBN Jensen flow raises; Ornstein–Uhlenbeck points to Hermite) and the prime-factor-gas zero (P_x not real-rooted from x = 114) are RH-equivalents. The AFE main term fails RH (F₃₃ zero at 1/2 + 0.0765 + 7005.084i; 1.2 % of zeros in [10³, 3·10⁴]). The zero-attraction ODE is Hakimoglu-Brown's. [report](Riemann/Deep/ExploreStatMech/REPORT.md)
 
 ## Files
-`a_basu_midha.py` (53 s), `b_lehmer.py` (17 s), `b_scan.py` (1000 s, dominated by mpmath findroot), `c_pgf.py` (29 s, about 0.3 GB); raw numbers in `outputs.txt`. All runs were single-threaded at nice 19 under a hard alarm.
+`a_basu_midha.py` (53 s), `b_lehmer.py` (17 s), `b_scan.py` (1000 s, dominated by mpmath findroot), `c_pgf.py` (29 s, about [measurement omitted]); raw numbers in `outputs.txt`. All runs were single-threaded at nice 19 under a hard alarm.

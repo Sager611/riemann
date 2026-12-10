@@ -1,7 +1,7 @@
 #!/bin/sh
 # End-to-end re-run of the mu=16 (half-width log 4) certificate with the built-in checks (2026-10-20).
 # One process at a time, niced; peak memory via /usr/bin/time -l.  Summary log: run16.log
-cd /Users/adriansager/playground/riemann/.scratch/weilrec2
+cd ${RIEMANN_PATH_5D0BC0F699:-input-5d0bc0f699}
 PY=../weil/venv/bin/python
 T="/usr/bin/time -l"
 echo "start $(date)"

@@ -1,7 +1,9 @@
 
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import math, json
-exec(open('/Users/adriansager/playground/riemann/.scratch/oddrlean/genlib.py').read())
-d = json.load(open('/Users/adriansager/playground/riemann/.scratch/oddrlean/num3.json'))
+exec(open((_paths_os.environ.get('RIEMANN_PATH_8EB8CDCF2C', 'input-8eb8cdcf2c.py'))).read())
+d = json.load(open((_paths_os.environ.get('RIEMANN_PATH_7FF5FF69A6', 'input-7ff5ff69a6.json'))))
 EPSLO = F(*d['EPSLO']); EPSHI = F(*d['EPSHI']); L2LO = F(*d['L2LO']); L2HI = F(*d['L2HI'])
 def msel(q, thr=F(1, 10**13)):
     a = q-1
@@ -188,9 +190,9 @@ W(f"  have := eps_le hL")
 W(f"  nlinarith")
 W("theorem LNN_gt_one (hL : LogLike L) : 1 < L (NN : ℝ) := by linarith [LNN_ge hL]")
 emit("Final", ["Riemann.Deep.OddRobin.Lean.BigN", "Riemann.Deep.OddRobin.Lean.Big3", "Riemann.Deep.OddRobin.Lean.Big11", "Riemann.Deep.OddRobin.Lean.Big67"], B)
-json.dump({'T2': [T2.numerator, T2.denominator]}, open('/Users/adriansager/playground/riemann/.scratch/oddrlean/num4.json','w'))
+json.dump({'T2': [T2.numerator, T2.denominator]}, open((_paths_os.environ.get('RIEMANN_PATH_24FE2464FB', 'input-24fe2464fb.json')),'w'))
 for k,v in files.items():
-    open(f'/Users/adriansager/playground/riemann/Riemann/Deep/OddRobin/Lean/{k}.lean','w',encoding='utf-8').write(v)
+    open(f'{str(_paths_Path(__file__).resolve().parents[5]) + "/Riemann/Deep/OddRobin/Lean/"}{k}.lean','w',encoding='utf-8').write(v)
 print('T2', T2)
 for k,v in RES.items(): print(k, {kk: (float(a), float(b)) for kk,(a,b) in v.items()})
 

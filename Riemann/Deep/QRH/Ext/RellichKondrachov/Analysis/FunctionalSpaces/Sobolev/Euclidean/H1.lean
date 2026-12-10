@@ -1,4 +1,4 @@
--- Ported from https://github.com/abenenson/rellich-kondrachov (commit 70f85d4c1bf99c6e7d61e8be4daa6f3664d08d23), file RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/H1.lean, with the openai/math (commit 1581d4cbdd69a0faf34b2089614fe2a814316a6a) compatibility patch lean/patches/rellich-kondrachov-lean4341.patch applied.
+-- Ported from https://github.com/abenenson/rellich-kondrachov (commit 70f85d4c1bf99c6e7d61e8be4daa6f3664d08d23), file RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/H1.lean, with the the cited source/math (commit 1581d4cbdd69a0faf34b2089614fe2a814316a6a) compatibility patch lean/patches/rellich-kondrachov-lean4341.patch applied.
 -- Apache License 2.0 (Riemann/Deep/QRH/NOTICE). Modified: import paths rewritten to Riemann.Deep.QRH.Ext.*.
 /-
 Copyright (c) 2026 Adam Benenson. All rights reserved.

@@ -34,4 +34,4 @@
 ## Mem\.(Pre|PreX)$ 2 hits; 2 on cone
 8 S ./Development/AbelianVarietyTheory/Definitions/Foundations/RootOfUnityEightQMemCoeffGaloisSubfield.lean:73 GlobalTheory.Mem.Pre
 8 S ./Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/SpreadLe.lean:12 GlobalTheory.Mem.PreX
-memcap: peak 18 MB rc=0
+

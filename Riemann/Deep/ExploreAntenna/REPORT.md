@@ -1,6 +1,6 @@
 NO IDEA: antenna synthesis maps one-to-one onto Weil window theory, but every transfer is already known (Berry 2012; Connes–Consani 2021; Connes–Consani–Moscovici 2025; Elston, Zenodo 23174403, Oct 2026), depends only on the gamma factor and conductor (Davenport–Heilbronn obeys it until it fails at c ≈ 30.7), and sees off-line zeros only below height ≈ 4.4πc, so it gives N1 a sharper barrier and nothing toward RH.
 
-# ExploreAntenna: antenna arrays and beam synthesis → RH tree (explore19, Orca, 6 Nov 2026)
+# ExploreAntenna: antenna arrays and beam synthesis → RH tree (analysis, analysis, 6 Nov 2026)
 
 Window and form as in TREE.md N1: W = [−L/2, L/2], L = ln c, Q(f) = 2⟨f,cosh(x/2)⟩² − 2⟨f,sinh(x/2)⟩² + (1/2π)∫(Re ψ(1/4+it/2) − log π)|F(t)|²dt
 − 2Σ_{n<c} Λ(n)n^{−1/2}C_f(log n), F(t) = ∫f e^{itx}dx. By the explicit formula Q(f) = Σ_ρ F(γ_ρ)·conj F(conj γ_ρ), i.e. Σ_γ |F(γ)|² under RH.
@@ -19,7 +19,7 @@ Window and form as in TREE.md N1: W = [−L/2, L/2], L = ln c, Q(f) = 2⟨f,cosh
 | Fejér–Riesz, Carathéodory–Toeplitz, FIR via autocorrelation (Wu–Boyd–Vandenberghe) | Krein: Q ≥ 0 on W ⟺ Weil's distribution on (−L, L) extends to a positive measure; Chekmachev's periodized lattice minorant is a lattice version |
 | non-uniform array | prime array: elements at ±log n, weights Λ(n)/√n, n < c |
 
-## Survey (arXiv first; scouts s1–s4, logs in .scratch/explore19)
+## Survey (arXiv first; review s1–s4, logs in [local file])
 - Berry, "Riemann zeros in radiation patterns", J. Phys. A 45 (2012) 302001, and II, J. Phys. A 48 (2015) 385203 (no arXiv id): ζ's zeros are the nulls of a
   radiation pattern; truncating the source at |u| ≤ log N keeps the zeros up to t_N (aperture O(log T)). Visible-region picture: known.
 - Connes–Consani, arXiv 2106.01715 (TeX l. 181–195, 644–669): the tiny eigenvalues of Weil's form on [S⁻¹, S] come from prolate functions pushed through
@@ -33,7 +33,7 @@ Window and form as in TREE.md N1: W = [−L/2, L/2], L = ln c, Q(f) = 2⟨f,cosh
   c ∈ (30.74404, 30.74497] with certified witnesses (CONTROL_CERTIFICATES.md); the quadruple term −4δ²|F′(γ₀)|², the forward criterion σ₁ = 1 and
   exclusion heights all ≥ 6 orders below 3·10¹² (RESEARCH_R1_EXCLUSION.md). The sampling transfer is essentially this work.
 - Time–frequency and superdirectivity: Slepian–Fuchs 1 − λ_n(c) ~ 4√π 8ⁿc^{n+½}e^{−2c}/n!; Bonami–Karoui 1012.3881, 1509.02646; Bonami–Jaming–Karoui
-  1804.01257 (explicit bounds, Landau–Widom count); superoscillation cost (Ferreira–Kempf 2003, id per scout quant-ph/0305148, unverified); superdirectivity
+  1804.01257 (explicit bounds, Landau–Widom count); superoscillation cost (Ferreira–Kempf 2003, id per review quant-ph/0305148, unverified); superdirectivity
   reviews 2602.04121, 2606.08174, Chu-limit modulation 2607.23688. Filter design: Wu–Boyd–Vandenberghe 1996 (not on arXiv); Fejér–Riesz generalisations 2005.11920.
 - No arXiv/Zenodo item links antenna synthesis or superdirectivity to Weil positivity by name (arXiv math.NT listings 2026-10, 2026-11 show=2000 scanned
   for weil|prolate|superoscill|antenna|radiation|slepian|paley|sampling|explicit formula|smallest eigenvalue|connes: only 2610.32704, known); but the
@@ -92,7 +92,7 @@ zeros above ≈ 4.4πc; the transfer cannot say anything about RH beyond zero ve
 (c) Restatement? Yes: visible region = explicit formula + prolate concentration (CC, CCM, Elston R2); count/depth = Landau–Widom + Slepian; duals = Krein.
 
 ## Suggested NOGO line
-- explore19 (Orca, exploration: antenna arrays, superdirectivity, Dolph–Chebyshev/Taylor/Schelkunoff synthesis, Fejér–Riesz/FIR spectral factorization → N1, N8, N13) NO IDEA: the window is an aperture whose pattern F is sampled at the zeros; superdirectivity gives c per parity near-null modes (Connes–Consani) of depth ≈ e^{15.9}c⁵e^{−4πc} (CCM's prolate defect; fitted on c = 5..20, matches the certificates at c = 47, 71, 100, so ≥ 18.1c bits per certificate), Krein/Fejér–Riesz duals are Chekmachev's lattice minorant, Taylor/Schelkunoff null steering loses ×360 (c = 5) to ×1.1·10⁶ (c = 10), and all of it depends only on gamma factor and conductor (DH: depth slope −4π/5, first failure c ∈ (30, 31), as Elston 23174403 found); a merged off-line pair at height m is first seen at c* ≈ 0.072m + 0.73 (δ = 0.3; DH predicted 31.7), so a window sees off-line zeros only below ≈ 4.4πc (c = 47: ≈ 640): N1 records are zero verification to height ~10³ [ExploreAntenna](Riemann/Deep/ExploreAntenna/REPORT.md)
+- analysis (analysis, exploration: antenna arrays, superdirectivity, Dolph–Chebyshev/Taylor/Schelkunoff synthesis, Fejér–Riesz/FIR spectral factorization → N1, N8, N13) NO IDEA: the window is an aperture whose pattern F is sampled at the zeros; superdirectivity gives c per parity near-null modes (Connes–Consani) of depth ≈ e^{15.9}c⁵e^{−4πc} (CCM's prolate defect; fitted on c = 5..20, matches the certificates at c = 47, 71, 100, so ≥ 18.1c bits per certificate), Krein/Fejér–Riesz duals are Chekmachev's lattice minorant, Taylor/Schelkunoff null steering loses ×360 (c = 5) to ×1.1·10⁶ (c = 10), and all of it depends only on gamma factor and conductor (DH: depth slope −4π/5, first failure c ∈ (30, 31), as Elston 23174403 found); a merged off-line pair at height m is first seen at c* ≈ 0.072m + 0.73 (δ = 0.3; DH predicted 31.7), so a window sees off-line zeros only below ≈ 4.4πc (c = 47: ≈ 640): N1 records are zero verification to height ~10³ [ExploreAntenna](Riemann/Deep/ExploreAntenna/REPORT.md)
 
 ## Caveats
 - Thresholds c* and DH's positive side are Galerkin (upper bounds of λ_min; true first failures can only be earlier); the negative side is a real test
@@ -104,6 +104,6 @@ zeros above ≈ 4.4πc; the transfer cannot say anything about RH beyond zero ve
   code/witness.py c (Arb witness, pattern nulls); code/check_entries.py (DH entries vs quadrature); code/taylor.py c (T3); code/count.py c... (T1 counts);
   code/fits.py (tables, fits);
   code/batch1.sh, batch2.sh (the runs). logs/: one log per run (mp_k*_d*.log, dh_*.log, chi5_ctrl.log, witness_c31.log, taylor_c*.log, fits.log).
-- Scratch: .scratch/explore19/ (STATE.md, working copies).
+- Scratch: [local file] (STATE.md, working copies).
 
 RH relevance: N1 (barrier: window c sees off-line zeros only below ≈ 4.4πc); no new idea for N8 or N13.

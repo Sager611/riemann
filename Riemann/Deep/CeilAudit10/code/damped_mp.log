@@ -23,4 +23,4 @@ N=40 fejer    nonreal 24/80  min|Im|=0.666  foot|Re|=22.38  real>0 <=30: [14.224
 N=40 jackson  nonreal 22/80  min|Im|=0.397  foot|Re|=0.0  real>0 <=30: [13.9906, 20.6728, 24.0931, 28.9638]
 N=40 jensen   nonreal 4/80  min|Im|=2.257  foot|Re|=19.13  real>0 <=30: [13.5651, 21.0874, 24.0196, 27.1965]
 N=40 gauss    nonreal 32/80  min|Im|=4.422  foot|Re|=98.36  real>0 <=30: [12.9084, 16.2109, 18.3652, 22.2165, 26.1651]
-memcap: peak 0 MB rc=0
+

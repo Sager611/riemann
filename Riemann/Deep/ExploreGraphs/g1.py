@@ -1,4 +1,4 @@
-# explore12 g1: quantum flower graphs with petals log p vs the explicit formula
+# analysis g1: quantum flower graphs with petals log p vs the explicit formula
 import numpy as np, itertools, math, sys, time, json
 from scipy.linalg import expm
 from scipy.optimize import least_squares

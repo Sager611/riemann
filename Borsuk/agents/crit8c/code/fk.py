@@ -3,11 +3,13 @@
 distance exactly 1 (=> the diameter graph has alpha <= k, so chi >= n/k).  Coincidences allowed (homomorphic images).
 Penalty = sum_pairs max(s-1,0)^2 + sum_Q max(min_{pairs in Q}(1-s), 0)^2,  s = squared distance (hard min; L-BFGS).
 Usage: fk.py n d k STARTS SEED [init]   init: rand (default) | simplex (k-fold simplex + noise)   env FK_OUT (best .npy)"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, os, json, itertools, time, numpy as np
 from scipy.optimize import minimize
 n, d, k, starts, seed = (int(x) for x in sys.argv[1:6])
 init = sys.argv[6] if len(sys.argv) > 6 else 'rand'
-out = os.environ.get('FK_OUT', '/tmp/fk_best.npy')
+out = os.environ.get('FK_OUT', (_paths_os.path.join(_paths_tmp(), 'fk_best.npy')))
 iu, ju = np.triu_indices(n, 1); P = len(iu); pid = -np.ones((n, n), int); pid[iu, ju] = np.arange(P); pid[ju, iu] = np.arange(P)
 Q = np.array(list(itertools.combinations(range(n), k + 1)), dtype=np.int32)
 PQ = np.array([[pid[q[a], q[b]] for a in range(k + 1) for b in range(a + 1, k + 1)] for q in Q], dtype=np.int32)

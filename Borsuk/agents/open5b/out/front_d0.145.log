@@ -15,4 +15,4 @@
 {"seed": "seeds/cont_h3_d0.120.json", "r": 0.332742, "ok": false, "d": 0.143, "sec": 20.4}
 {"seed": "seeds/cont_h3_d0.140.json", "r": 0.330213, "ok": false, "d": 0.1421, "sec": 23.7}
 NO FEASIBLE SEED
-memcap: peak 69 MB, rc 0, 26 s
+

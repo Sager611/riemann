@@ -19,4 +19,4 @@ first example: N = 39 D = 13
   l = 23 split in Q(sqrt 13): a_l = 0  chi(l) = e(2 pi i * 1/2 )
   l = 29 split in Q(sqrt 13): a_l = 0  chi(l) = e(2 pi i * 1/2 )
   l = 43 split in Q(sqrt 13): a_l = 2  chi(l) = e(2 pi i * 0 )
-memcap: peak 0 MB rc=0
+

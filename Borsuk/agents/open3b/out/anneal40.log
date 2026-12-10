@@ -39,4 +39,4 @@ it 28000 cur 0.8143 best 0.8143
 it 28500 cur 0.8143 best 0.8143
 it 29000 cur 0.8143 best 0.8143
 best beta5 0.814994715 admissible True
-memcap: peak 48 MB, rc 0, 1324 s
+

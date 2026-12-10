@@ -1,1 +1,0 @@
-mkdir -p Borsuk/agents/p7cert/aws/t4h_rerun && gcc -O2 -o Borsuk/agents/p7cert/aws/t4h_rerun/t4vert Borsuk/agents/crux/t4vert.c -lm && for p in Alo Ahi B; do (Borsuk/agents/p7cert/aws/t4h_rerun/t4vert < Borsuk/agents/crux/cert/t4h_$p.in > Borsuk/agents/p7cert/aws/t4h_rerun/t4h_$p.out 2>&1 &); done; sleep 1; echo launched

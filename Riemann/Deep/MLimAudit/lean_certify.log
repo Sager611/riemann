@@ -61,7 +61,7 @@ h_K+(y+) > 2.0739001417: True ; h_K-(y-) < -2.0764178466: True
 LEAN RECOMPUTATION: BOTH CLAIMED INEQUALITIES HOLD
 time 370 s
       371.20 real       270.78 user         4.78 sys
-            49561600  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -77,5 +77,5 @@ time 370 s
               551171  involuntary context switches
            421013310  instructions retired
            209345796  cycles elapsed
-            19644944  peak memory footprint
-memcap: peak 28 MB rc=0
+
+

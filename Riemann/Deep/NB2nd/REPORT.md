@@ -60,7 +60,7 @@ N ≤ 1280 mean, so they are consistent with an oscillating C₂(N) of amplitude
   - (iv) D₀ = −0.0131 ± 0.0003 from Gram data (spread over K and N; the finite-N bias is not bounded), 10× sharper than nbrate's;
   - (v) the barrier: C₂ = 0 is equivalent to an identity between an arithmetic constant and an endpoint zero-sum mean.
   All are conditional or numerical, and none is a theorem about C₂^opt.
-- Suggested filing (orchestrator decides):
+- Suggested filing:
   - NOGO: "N5 rate: the mean second-order coefficient of d_N² is (J − Σ_∞) + D₀ − κ̄; the head leaves 0.036, and κ̄ (N-dependent end corrections through G_N⁻¹) is uncontrolled; finite N ≤ 5120 cannot fix its sign."
   - COROLLARIES: formula (3) with ℓ_n (routine refinement of BCF/nbrate).
   - RECORDS: D₀ = −0.0131 ± 0.0003.
@@ -79,15 +79,15 @@ RH relevance: N5
 ## Files
 Riemann/Deep/NB2nd/:
 - REPORT.md, derivation.md.
-- Scripts (uv run --no-project --with numpy --with scipy --with mpmath). Run order: t0 → t1, t2, t3, t5 → t4, t6, t7, t8; intermediates go to .scratch/nb2nd/ and are regenerated in seconds. Peak RSS from /usr/bin/time -l is given per script, all ≤ 70 MB:
-  - t0_gram.py: Vasyunin Gram G_640 → .scratch/nb2nd/G640.npz, 49 MB.
-  - t1_gains.py: ℓ_n vs L r_n, Σ_K, gains by support, 56 MB.
-  - t2_profile.py: head optimizer vs finite N, endpoint profile, all-N C₂(N), 56 MB.
-  - t3_tilt.py: tilt/jump family, X(N), 50 MB.
-  - t4_tail.py: tail-gain decomposition, 63 MB.
-  - t5_head.py: Σ_K fits and head-optimizer shape, 50 MB.
-  - t6_freq.py: coupling κ(N) and frequency fits, 69 MB.
-  - t7_fixedB.py: fixed-B constructions vs formula (3), 41 MB.
-  - t8_kappa.py: κ(N) for every N and A_th from 100 zeros, 70 MB.
+- Scripts (uv run --no-project --with numpy --with scipy --with mpmath). Run order: t0 → t1, t2, t3, t5 → t4, t6, t7, t8; intermediates go to [local file] and are regenerated in seconds. Peak RSS from /usr/bin/time -l is given per script, all ≤ [measurement omitted]:
+  - t0_gram.py: Vasyunin Gram G_640 → [local file], .
+  - t1_gains.py: ℓ_n vs L r_n, Σ_K, gains by support, .
+  - t2_profile.py: head optimizer vs finite N, endpoint profile, all-N C₂(N), .
+  - t3_tilt.py: tilt/jump family, X(N), .
+  - t4_tail.py: tail-gain decomposition, .
+  - t5_head.py: Σ_K fits and head-optimizer shape, .
+  - t6_freq.py: coupling κ(N) and frequency fits, .
+  - t7_fixedB.py: fixed-B constructions vs formula (3), .
+  - t8_kappa.py: κ(N) for every N and A_th from 100 zeros, .
 - logs/: outputs.
-- State: .scratch/nb2nd/STATE.md.
+- State: [local file]

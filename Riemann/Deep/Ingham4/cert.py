@@ -616,7 +616,7 @@ def build(cs=False, de_override=None, pipe='A1'):
     S = Setup(P, kern, PGRID, arb('0.515'), arb('0.0025'), rows if cs else None)
     return S
 def main_setup(kerns=('tri', 'trap'), dmaxes=('1e-9', '0.025', '0.15')):
-    """build only the kernels a part needs (memory: each process stays well below 300 MB)."""
+    """build only the kernels a part needs (memory: each process stays well below )."""
     global KERNELS, KERNELS_T, PGRID
     say('Ingham4 certificate, python-flint', __import__('flint').__version__, 'prec', ctx.prec)
     assert B > TSTAR
@@ -636,7 +636,7 @@ KERNELS = None; KERNELS_T = None; PGRID = None
 
 def rss_mb():
     import resource
-    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20     # macOS: bytes
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20     # : bytes
 def run_part(name):
     """one part of the certificate in its own process; returns its results (logged), peak memory included."""
     res = {}
@@ -688,7 +688,7 @@ if __name__ == '__main__':
         json.dump(dict(res=res, log=LOG), open(os.path.join(d, 'part_%s.json' % name), 'w'), indent=1)
         sys.exit(0)
     if mode == 'full':
-        # one command: the parts run one after another, each in its own small process (< 300 MB); this parent stays idle and small
+        # one command: the parts run one after another, each in its own small process (< [measurement omitted]); this parent stays idle and small
         import os, subprocess
         d = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'logs'); allres = {}; alllog = []
         for name in PARTS:

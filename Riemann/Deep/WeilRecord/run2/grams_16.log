@@ -60,7 +60,7 @@ grams: mu=16 N=1400 prec=384 bprec=2240 pieces=10 gauss(1401) 3s
   parity 0: max radius A0 2.89e-114, B0 1.02e-113
   parity 1: max radius A0 1.50e-114, B0 3.41e-114
      1478.45 real       977.01 user        57.32 sys
-           492699648  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -76,4 +76,4 @@ grams: mu=16 N=1400 prec=384 bprec=2240 pieces=10 gauss(1401) 3s
              6282596  involuntary context switches
        7994592056833  instructions retired
        2514330893530  cycles elapsed
-           537707336  peak memory footprint
+

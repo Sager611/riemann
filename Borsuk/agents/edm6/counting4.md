@@ -1,4 +1,4 @@
-# Theorem C4 — the counting route in ℝ⁴ is closed (agent edm6, transfer from n = 6; 2026-12-04)
+# Theorem C4 — the counting route in ℝ⁴ is closed (agent a research track, transfer from n = 6; 2026-12-04)
 
 Status: CERTIFIED (computer-assisted) modulo two pending items: DRAT check of the SAT step (running, aws/e7) and a fresh
 review of the encoding (pending). Labels per COMMON.
@@ -54,7 +54,7 @@ with unit edges and all other distances ≤ 1, coincidences allowed): exact leve
 ## History and what was new
 The graph agent's CEGAR without KP (agents/graph/code/k4_sat3.py) was stopped after 465 Λ′-passing models; 464 violate KP.
 New here: the Kupavskii–Polyanskii and Schur clauses (introduced for Theorem U), the termination, the isomorphism reduction
-and the 7 certificates. Files: code/k4_sat3kp.py, code/kp16_iso.py, code/aws_e5.sh, aws_e6*.sh, aws_e7.sh; out/kp16_*.
+and the 7 certificates. Files: code/k4_sat3kp.py, code/kp16_iso.py, [local file], aws_e6*.sh, aws_e7.sh; out/kp16_*.
 
 ## Compact bridge
 Theorem C4 is a statement about finite sets; it removes a class of finite colouring obstructions (counting with α ≤ 3), not

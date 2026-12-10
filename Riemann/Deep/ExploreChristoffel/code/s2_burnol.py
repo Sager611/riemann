@@ -1,21 +1,23 @@
-# explore38 s2: Burnol's zero vectors Y^lambda_rho (math/0103058, Thm-Def + Thm theo) at FINITE lambda = 1/N:
+# analysis s2: Burnol's zero vectors Y^lambda_rho (math/0103058, Thm-Def + Thm theo) at FINITE lambda = 1/N:
 # exact Gram (Y_rho, Y_rho') and scalar products (chi_1, Y_rho); B_K(N) = c^H H^{-1} c <= D(1/N)^2 <= d_N^2 (unconditional lower bound).
 # (Y_w,Y_w') = (psi_w,psi_w') - int_0^lambda Vpsi_w conj(Vpsi_w'), Vpsi_w(t) = V(w) t^{-w} + F_w(t), F_w = sum_{j>=1} a_j(w) (2 pi t)^{2j},
 # a_j(w) = 4j(-1)^j (2j/(2j+1))^2/((2j+1)!(w+2j)),
 # V(w) = (w/(1-w))^3 / chi(w); on the line V(1/2+it) = ((1/2+it)/(1/2-it))^3 e^{2 i theta(t)}.
 # usage: uv run --no-project --with numpy --with scipy --with mpmath python3 s2_burnol.py K N1,N2,...   (K zero pairs)
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import sys, math, time, resource
 import numpy as np
 import mpmath as mp
 mp.mp.dps = 30
 t0 = time.time()
 K = int(sys.argv[1]); NS = [int(x) for x in sys.argv[2].split(',')]
-OUT = '/Users/adriansager/playground/riemann/.scratch/explore38/'
+OUT = (_paths_os.environ.get('RIEMANN_PATH_75C836D3B0', 'input-75c836d3b0') + '/')
 EG = 0.57721566490153286061
 C = 2 + EG - math.log(4 * math.pi)
 J = 24
 def zeros(K):
-    zf = np.load('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy')
+    zf = np.load((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy'))
     g = zf[:K].copy()
     nex = min(K, 300)
     for n in range(1, nex + 1):  # file zeros are 3e-6 off at the bottom; exact low zeros from mpmath

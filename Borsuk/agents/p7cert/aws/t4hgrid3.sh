@@ -1,1 +1,0 @@
-bash Borsuk/agents/p7cert/aws_jobs.sh Borsuk/agents/p7cert/jobs_t4hgrid3.txt 12

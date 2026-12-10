@@ -1,6 +1,7 @@
 # nb2fals e0: first look at per-N data (N <= NMAX): noise structure and spectrum in u = log N.
+import os as _paths_os
 import sys, math, numpy as np, mpmath as mp
-O = '/Users/adriansager/playground/riemann/.scratch/nb2fals/'
+O = (_paths_os.environ.get('RIEMANN_PATH_BCD22A87FC', 'input-bcd22a87fc') + '/')
 NMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 4000
 P = np.load(O + f'perN{NMAX}.npz')['perN']; m = P[:, 0] >= 100; P = P[m]
 N, u, C2, kap, JmS, R = P[:, 0], P[:, 1], P[:, 2], P[:, 3], P[:, 4], P[:, 5]; Q = C2 - JmS

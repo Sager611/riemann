@@ -19,7 +19,7 @@ Jaswal's theorem and 2605.26020 l.666–668 (routine).
   route (R2) in DERIVATION.md. Our route (R1)/(R3) through Littlewood78 differs only in avoiding Tatuzawa's localization.
   Jaswal mentions 2605.26020 only as extending EKN "to all negative discriminants ... under the same hypothesis on Siegel
   zeros" (l.1033–1035) and does not state that its tables become complete.
-- OpenAI, "The Quasi-Riemann Hypothesis" (5 Oct 2026, github.com/openai/math preprints, paper2.pdf; pdftotext
+- the cited source, "The Quasi-Riemann Hypothesis" (5 Oct 2026, github.com/the cited source/math preprints, paper2.pdf; pdftotext
   l.89–94): cites EKN Thm 2 and states only exponent dividing two (Euler's 65 idoneal numbers).
 
 ## Checked, no statement of the result
@@ -27,7 +27,7 @@ Jaswal's theorem and 2605.26020 l.666–668 (routine).
 - arXiv TeX (`rg` for Elsenhans, Klüners, Weinberger, idoneal, 1803.02056, "class group(s) of exponent", "exponent of the
   class group"): 2610.21099 (Kerr), 2610.30476 (Guo), 2610.15483, 2610.31402, 2610.21511, 2610.18491 (Frei–Sofos–Widmer),
   2610.26835 (Liu), 2005.12512: no hit.
-- OpenAI QRH 30 Sep (paper.pdf) and "Uniform exclusion of Landau–Siegel zeros" (1 Oct): no hit.
+- the cited source QRH 30 Sep (paper.pdf) and "Uniform exclusion of Landau–Siegel zeros" (1 Oct): no hit.
 - Zenodo 23607492 (Dr Vengy, 23 Oct): E(D) ≥ (δ + o(1)) log|D|/log log|D| under a half-plane; cites EKN only for Lemma 1;
   no lists.
 - arXiv search (web_search, arxiv approach; 6 queries: exponent 4 unconditional; EKN + Siegel; exponent dividing 8
@@ -35,10 +35,10 @@ Jaswal's theorem and 2605.26020 l.666–668 (routine).
   2610.26835 (`logs/novelty_websearch.txt`).
 - arXiv monthly listings math.NT and math.GM, 2026-10 and 2026-11, titles matching 'class groups? of (small )?exponent|idoneal|
   imaginary quadratic|Siegel zero|Landau-Siegel|exponent of (the )?class', and Zenodo '"class group" AND exponent'
-  (`python3 .scratch/lst.py ...`, output `logs/novelty_lst.txt`): 9 arXiv titles (2610.15483, 2610.21099, 2610.21511, 2610.30476,
+  (`python3 [local file] ...`, output `logs/novelty_lst.txt`): 9 arXiv titles (2610.15483, 2610.21099, 2610.21511, 2610.30476,
   2610.31402 read in TeX above; 2611.06002, 2610.10452, 2610.11210, 2610.34556 off topic) and 7 Zenodo records (23547020 =
   Jaswal v5, 23607492 above, 5 off topic).
-- arXiv API, full archive (`.scratch/axq.py`): abs "class group" AND exponent AND "imaginary quadratic" (1809.05750,
+- arXiv API, full archive (`[local file]`): abs "class group" AND exponent AND "imaginary quadratic" (1809.05750,
   divisibility); exponent AND idoneal (none); "Siegel zero" AND "class group" AND exponent (EKN only).
 - HAL API: '"class group" AND exponent AND "imaginary quadratic"' and text search: 0 records; latest "class group" records
   off topic.

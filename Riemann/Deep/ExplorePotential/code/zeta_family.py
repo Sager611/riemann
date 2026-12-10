@@ -1,4 +1,4 @@
-# zeta_family.py (explore35, adversarial): move a phase-locked family of zeta zeros off the line (ordinates kept) and measure what the
+# zeta_family.py (analysis, adversarial): move a phase-locked family of zeta zeros off the line (ordinates kept) and measure what the
 # ordinate law and the on-line share see: Delta(all-ordinate law) = -2 E_off; Delta(on-line share) = -sum_F 2 x^{i gamma} cosh(delta log x).
 import sys, math, numpy as np
 g = np.load(sys.argv[1]); T = float(g.max()); N = len(g)

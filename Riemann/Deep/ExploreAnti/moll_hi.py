@@ -1,4 +1,4 @@
-# explore55: same statistics as moll.py at large height t0 + delta (Odlyzko zeros3), phases reduced mod 2pi in mpmath.
+# analysis: same statistics as moll.py at large height t0 + delta (Odlyzko zeros3), phases reduced mod 2pi in mpmath.
 import numpy as np, sys, json, mpmath as mp
 from moll import mobius, bound_complex, bound_real
 mp.mp.dps = 40; TWOPI = 2*np.pi

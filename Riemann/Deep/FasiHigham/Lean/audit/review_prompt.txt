@@ -1,4 +1,4 @@
-You are reviewing STATEMENT FIDELITY of a Lean 4 formalization (Mathlib). Do not run any tools, commands or subagents; everything you need is below. Answer in at most 30 lines: first line "VERDICT: FAITHFUL" or "VERDICT: ISSUES", then numbered findings (each: what, why it matters, fix).
+You are reviewing STATEMENT FIDELITY of a Lean 4 formalization (Mathlib). Do not run any tools, commands or review; everything you need is below. Answer in at most 30 lines: first line "VERDICT: FAITHFUL" or "VERDICT: ISSUES", then numbered findings (each: what, why it matters, fix).
 
 SOURCE (Scardino, arXiv 2610.39051, TeX file conjecture_higham_arxiv.tex):
 l.50: q_{k,m}(z) = \sum_{j=0}^{m} (-1)^j \binom{m}{j} \frac{(k+m-j)!}{(k+m)!} z^j   (denominator of the [k/m] Padé approximant of e^z, q(0) = 1)

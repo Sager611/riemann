@@ -1,70 +1,70 @@
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
+  File "Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
     i, j = rng.choice(idx, 2, replace=False)
                       ^^^
 NameError: name 'idx' is not defined. Did you mean: 'id'?
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
+  File "Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
     i, j = rng.choice(idx, 2, replace=False)
                       ^^^
 NameError: name 'idx' is not defined. Did you mean: 'id'?
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
+  File "Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
     i, j = rng.choice(idx, 2, replace=False)
 Traceback (most recent call last):
                       ^^^
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
-NameError: name 'idx' is not defined. Did you mean: 'id'?
-    i, j = rng.choice(idx, 2, replace=False)
-                      ^^^
-NameError: name 'idx' is not defined. Did you mean: 'id'?
-Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
-    i, j = rng.choice(idx, 2, replace=False)
-                      ^^^
-Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
+  File "Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
 NameError: name 'idx' is not defined. Did you mean: 'id'?
     i, j = rng.choice(idx, 2, replace=False)
                       ^^^
 NameError: name 'idx' is not defined. Did you mean: 'id'?
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
+  File "Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
+    i, j = rng.choice(idx, 2, replace=False)
+                      ^^^
+Traceback (most recent call last):
+  File "Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
+NameError: name 'idx' is not defined. Did you mean: 'id'?
     i, j = rng.choice(idx, 2, replace=False)
                       ^^^
 NameError: name 'idx' is not defined. Did you mean: 'id'?
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
+  File "Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
     i, j = rng.choice(idx, 2, replace=False)
                       ^^^
 NameError: name 'idx' is not defined. Did you mean: 'id'?
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
+  File "Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
     i, j = rng.choice(idx, 2, replace=False)
                       ^^^
 NameError: name 'idx' is not defined. Did you mean: 'id'?
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
+  File "Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
     i, j = rng.choice(idx, 2, replace=False)
                       ^^^
 NameError: name 'idx' is not defined. Did you mean: 'id'?
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
+  File "Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
     i, j = rng.choice(idx, 2, replace=False)
                       ^^^
 NameError: name 'idx' is not defined. Did you mean: 'id'?
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
+  File "Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
     i, j = rng.choice(idx, 2, replace=False)
                       ^^^
 NameError: name 'idx' is not defined. Did you mean: 'id'?
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
+  File "Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
     i, j = rng.choice(idx, 2, replace=False)
                       ^^^
 NameError: name 'idx' is not defined. Did you mean: 'id'?
 Traceback (most recent call last):
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
+  File "Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
+    i, j = rng.choice(idx, 2, replace=False)
+                      ^^^
+NameError: name 'idx' is not defined. Did you mean: 'id'?
+Traceback (most recent call last):
+  File "Borsuk/agents/crux/crux_adv4h.py", line 39, in <module>
     i, j = rng.choice(idx, 2, replace=False)
                       ^^^
 NameError: name 'idx' is not defined. Did you mean: 'id'?

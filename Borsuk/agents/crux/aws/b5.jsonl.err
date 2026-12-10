@@ -1,24 +1,24 @@
 Exception in thread Thread-29:
 Traceback (most recent call last):
-  File "/home/ec2-user/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+  File "[local path]", line 1075, in _bootstrap_inner
     self.run()
-  File "/home/ec2-user/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/threading.py", line 1433, in run
+  File "[local path]", line 1433, in run
     self.function(*self.args, **self.kwargs)
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 57, in <lambda>
+  File "Borsuk/agents/crux/crux_beta2.py", line 57, in <lambda>
     timer = threading.Timer(tl, lambda: s.interrupt()); timer.start()
                                         ^^^^^^^^^^^^^
-  File "/home/ec2-user/venv/lib/python3.12/site-packages/pysat/solvers.py", line 2419, in interrupt
+  File "[local path]", line 2419, in interrupt
     raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
 NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
 Exception in thread Thread-40:
 Traceback (most recent call last):
-  File "/home/ec2-user/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+  File "[local path]", line 1075, in _bootstrap_inner
     self.run()
-  File "/home/ec2-user/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/threading.py", line 1433, in run
+  File "[local path]", line 1433, in run
     self.function(*self.args, **self.kwargs)
-  File "/home/ec2-user/riemann/Borsuk/agents/crux/crux_beta2.py", line 57, in <lambda>
+  File "Borsuk/agents/crux/crux_beta2.py", line 57, in <lambda>
     timer = threading.Timer(tl, lambda: s.interrupt()); timer.start()
                                         ^^^^^^^^^^^^^
-  File "/home/ec2-user/venv/lib/python3.12/site-packages/pysat/solvers.py", line 2419, in interrupt
+  File "[local path]", line 2419, in interrupt
     raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
 NotImplementedError: Limited solve is currently unsupported by CaDiCaL.

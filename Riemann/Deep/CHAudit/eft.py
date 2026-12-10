@@ -1,10 +1,11 @@
 
 # eft.py: explicit-formula falsification tests of CH Cor. 1.4 (Moebius, sigma=0,1) and Thm 1.2 (psi, sigma=0) at small T,
 # using exact M(n), m(n), psi(n) for n<=1e9 (sieve_out.txt) and zeros (Odlyzko zeros6) with complex zeta'(rho).
+import os as _paths_os
 import numpy as np, gzip, time
 from flint import acb, acb_series, ctx
 t0=time.time()
-S='/Users/adriansager/playground/riemann/.scratch/chaudit/'
+S=(_paths_os.environ.get('RIEMANN_PATH_97F6DB1F5B', 'input-97f6db1f5b') + '/')
 g=np.loadtxt(gzip.open(S+'dl/zeros6.gz','rt'),max_rows=140000)
 def th(t): return 0.5*t*np.log(t/(2*np.pi)) - 0.5*t - np.pi/8 + 1/(48*t) + 7/(5760*t**3)
 def thp(t): return 0.5*np.log(t/(2*np.pi)) - 1/(48*t*t) - 7/(1920*t**4)

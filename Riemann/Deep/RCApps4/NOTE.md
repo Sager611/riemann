@@ -1,6 +1,6 @@
 # RCApps4: the family large sieve for indefinite forms (D > 0) and for sectors; both thresholds drop from 3/2 to (3+√69)/10
 
-Date 2026-10-21. Brief: `.scratch/orca/rcapps4-brief.md`. Scratch: `.scratch/rcapps4/` (`qf.py` helpers; `units.gp` → `units.out`
+Date 2026-10-21. Brief: `[local file]`. Scratch: `[local file]` (`qf.py` helpers; `units.gp` → `units.out`
 (trace t₀ of the totally positive fundamental unit of every real quadratic order of discriminant ≤ 4000, PARI); `dualpos.py`,
 `dualpos_mut.py` (Lemma 2⁺, §1); `smoothpos.py` (the unfolded identity, §1); `poispos.py` (Lemma 6⁺); `dualang.py` (Lemma 2^∠);
 `gxl4.py` (novelty); outputs `*.out`). References:
@@ -193,7 +193,7 @@ order. A gain needs cancellation, over y ≤ 4N/(c√X) and M = n₂n₂′, in 
 weight Kuznetsov, as in Duke's equidistribution of CM points), uniformly with the coefficients β. Not attempted further. If it worked,
 A₀ would drop to 1 ([R3] §6); the numerics of [R3] §7 support the conjecture.
 
-## 5. Numerics (`.scratch/rcapps4/`, every script under a hard alarm)
+## 5. Numerics (`[local file]`, every script under a hard alarm)
 - Lemma 2⁺, orbit form (`dualpos.py` → `dualpos.out`): 534 real quadratic orders (Δ ≤ 4000, t₀ < 3000, incl. non-maximal), 16 pairs
   (n, n′) each: pairs of ideals in one narrow class (forms, cycles of reduced forms) = Σ_{c|g}(Δ/c)·#orbits, 8544/8544 exact. Mutations
   (`dualpos_mut.py` → `dualpos_mut.out`) fail as they should. Most tested orders have a unit of norm +1, so h⁺ = 2h is exercised.
@@ -207,7 +207,7 @@ A₀ would drop to 1 ([R3] §6); the numerics of [R3] §7 support the conjecture
   as they should (outside the hypothesis of Lemma 6⁺).
 - Lemma 2^∠ (`dualang.py` → `dualang.out`): 399 imaginary quadratic orders (101 ≤ |Δ| ≤ 899, incl. non-maximal), ℓ ∈ {2, 4, 10},
   random complex b on 13 values of n (incl. common factors 3, 5, 15, 105): 1197 tests, max relative deviation 6.7·10^{−15}.
-- Thresholds: F₁, F₂ and A₀ are those of [R3] (`.scratch/rcapps3/thresh.py`); D > 0 and sectors change only O(δ)-margins.
+- Thresholds: F₁, F₂ and A₀ are those of [R3] (`[local file]`); D > 0 and sectors change only O(δ)-margins.
 
 ## 6. Novelty (2026-10-21, short)
 - Prior audits of this project found no average result for indefinite forms at all and nothing at 3/2 ([R2] NOVELTY, adversarial),

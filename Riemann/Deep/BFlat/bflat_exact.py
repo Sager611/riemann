@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact analysis of Liu's refined stage map (arXiv 2610.26835, Sec. v:sec:refined).
-Run: python3 bflat_exact.py   (sympy; ~10 s, <150 MB)
+Run: python3 bflat_exact.py   (sympy; ~10 s, <[measurement omitted])
 Notation: delta = 2a-1 zero class, x = g/delta amplitude, b, ell lengths, kappa moment parameter.
 Constants (defaults = published): lam = 6 (M2 prime capacity n1+n2+lam*kappa*z<=M),
 mu = 2 (Moebius moment r+mu*z<=1), al = 5/6 (sixth-power amplification exponent).

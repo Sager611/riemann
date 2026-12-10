@@ -15,7 +15,7 @@
   silent; nothing found on (11, 2).
 * Recent Sun papers: the conjecture of 2608.18197 (sums of two primes and Fibonacci numbers) holds for n ≤ 2000.
 * Finders: 2609.08803 (no C₄-free graph in its case (4) for v ≥ 17; the authors checked v ≤ 16), 2609.16195 (polytope
-  slicing questions, not finite). Two scouts timed out.
+  slicing questions, not finite). Two review timed out.
 -/
 
 namespace Fayed.R148

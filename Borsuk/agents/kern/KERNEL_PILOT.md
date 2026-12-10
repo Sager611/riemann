@@ -1,13 +1,13 @@
 # KERNEL_PILOT — kernel-only (no native_decide) checking of the n = 4 certificates (agent kern)
 
-Paused 2026-12-03 ~00:20 UTC by orchestrator review 0012. Resume trigger: kernel-only checking becomes an acceptance
+Paused 2026-12-03 ~00:20 UTC by review review 0012. Resume trigger: kernel-only checking becomes an acceptance
 requirement, or a checker defect appears. Labels: **proved** = compiled Lean, axioms printed; **measured** = timed run;
 **projected** = extrapolated from a measured rate.
 
 ## 1. Answer
 - **Feasible, cheap once mirrored**: T4 (1), T4h' P01–P10 (10), P7Pow (1) = 12 of 103 evaluations. Pipeline built and
-  bridge lemmas proved (standard axioms only). Measured on AWS: 55,663 T4h' leaves (29 %) kernel-checked, all pass,
-  0.328 s/leaf. Whole T4 + T4h' + P7Pow ≈ 28 CPU-h ≈ 2.3 h on 12 cores (projected).
+  bridge lemmas proved (standard axioms only). Measured on remote: 55,663 T4h' leaves (29 %) kernel-checked, all pass,
+  0.328 s/leaf. Whole T4 + T4h' + P7Pow ≈  ≈ 2.3 h on  (projected).
 - **Feasible with more work**: DR trees (75) + DR5Q facts (1) = 76. treeFileOK takes structured data; mirror written
   (src/KDRCore.lean compiles), bridge about half done (wip/KDRBridge.lean, does not compile yet); DR5Q needs a literal
   Q' (drObl_of is generic in Q). Cost not measured.
@@ -15,16 +15,16 @@ requirement, or a checker defect appears. Labels: **proved** = compiled Lean, ax
   not reduce String.toNat? / toInt? / splitOn (decide fails, measured). Needs a structured cover checker plus its own
   soundness proof (adapt L7CovSound, ~700 lines). Until then the final theorem keeps ≥ 15 native_decide axioms.
 
-## 2. Measured kernel costs (Lean 4.35.0-rc2; local Apple Mac unless "AWS"; AWS c7a ≈ 2.7× faster per core)
+## 2. Measured kernel costs (Lean 4.35.0-rc2; local Apple Mac unless "remote"; remote c7a ≈ 2.7× faster per core)
 
 | checker style | per T4 leaf | memory | source |
 |---|---|---|---|
-| lean6 T4Chk as is (ℚ, decide +kernel) | 4.24 s | 64-leaf tree in one theorem killed at 8 GB | pilot/P1Leaf.log, P1Tree14.log |
+| lean6 T4Chk as is (ℚ, decide +kernel) | 4.24 s | 64-leaf tree in one theorem killed at [measurement omitted] | pilot/P1Leaf.log, P1Tree14.log |
 | KQ mirror, Int numerator / Nat denominator | 2.85 s | — | pilot/P8Leaf.log |
 | KQ mirror, Nat-pair numerator / Nat denominator | 0.62–0.74 s | numbers up to 5,000 bits (pilot/emu_kq.py) | pilot/P10Leaf.log |
-| **KQ mirror, Nat pair over 2^e·q (final, src/KQCore)** | 0.59–0.84 s; 0.86–1.04 s/leaf in a 64-leaf theorem | 2.0–2.1 GB (64-leaf theorem); 1.35 GB (322-leaf module, 32-leaf theorems) | pilot/P12*.log, KC_T4_31 run |
-| same, T4h' on AWS (87 modules, 55,663 leaves, 3,055 theorems) | **0.328 s/leaf** (median 0.329, 0.298–0.358) | — | aws/t4_BUILD_partial.txt, aws_rate.py |
-| P7Pow KQ mirror (one 11-leaf chunk) | 0.85 s/leaf | 0.66 GB | KC_P7_0 trial |
+| **KQ mirror, Nat pair over 2^e·q (final, src/KQCore)** | 0.59–0.84 s; 0.86–1.04 s/leaf in a 64-leaf theorem | 2.0– (64-leaf theorem);  (322-leaf module, 32-leaf theorems) | pilot/P12*.log, KC_T4_31 run |
+| same, T4h' on remote (87 modules, 55,663 leaves, 3,055 theorems) | **0.328 s/leaf** (median 0.329, 0.298–0.358) | — | aws/t4_BUILD_partial.txt, aws_rate.py |
+| P7Pow KQ mirror (one 11-leaf chunk) | 0.85 s/leaf |  | KC_P7_0 trial |
 
 Kernel cost per operation (pilot/P3Ops, P7Ops, P9Poly; Elab.async false): Rat op ≈ 1.6 ms; Int op 0.12–0.19 ms;
 Nat-pair op 32 µs; Nat op 20–40 µs; recursion step: Nat.rec 20–24 µs, List.rec 36–44 µs, structural (brecOn)
@@ -34,14 +34,14 @@ Nat.sqrt (well-founded) does reduce in the kernel. String equality reduces; Stri
 
 ## 3. Feasibility of the 103 evaluations
 
-| evaluation (lean7 AUDIT) | n | data | status | cost on 12 AWS cores |
+| evaluation (lean7 AUDIT) | n | data | status | cost on 12 remote cores |
 |---|---|---|---|---|
-| T4Chk.cert_ok | 1 | 20,526 leaves | pipeline built; dry chain linked (below); local 322-leaf module passes | 1.9 CPU-h, projected |
-| T4HC.cert_ok_P01..P10 | 10 | 194,032 leaves | 29 % kernel-checked on AWS, all pass; dry chain P10 linked | 17.7 CPU-h, measured rate |
-| P7Chk.certP_ok | 1 | 92,184 leaves | mirror + bridge proved; dry chunk modules elaborate | ≈ 8 CPU-h, projected |
+| T4Chk.cert_ok | 1 | 20,526 leaves | pipeline built; dry chain linked (below); local 322-leaf module passes | , projected |
+| T4HC.cert_ok_P01..P10 | 10 | 194,032 leaves | 29 % kernel-checked on remote, all pass; dry chain P10 linked | , measured rate |
+| P7Chk.certP_ok | 1 | 92,184 leaves | mirror + bridge proved; dry chunk modules elaborate | ≈ , projected |
 | DRC.qd_ok | 1 | 12.7 KB | String-parsed qd: no; literal Q' + drObl_of Q': yes | small, not measured |
-| DRC.tree_ok_j_i | 75 | 56,615 leaves, 85 MB | mirror compiles, bridge WIP | not measured |
-| DRC.cover_ok_j | 15 | 4,472 boxes, 110 MB | needs new checker + soundness proof | — |
+| DRC.tree_ok_j_i | 75 | 56,615 leaves,  | mirror compiles, bridge WIP | not measured |
+| DRC.cover_ok_j | 15 | 4,472 boxes,  | needs new checker + soundness proof | — |
 
 Dry chains (chunk theorems replaced by sorry, everything else real): KA_T4 → KT4Cert → new L7T4 → L7T4hRed → L7T4hChk →
 KT4hBridge → KA_P10 → KT4hCert_P10 → new L7T4hC_P10 all compile; #print axioms T4Cell_0369 and T4HC.T4hCell_P10 =
@@ -68,14 +68,14 @@ statements; only cert_ok's data argument becomes the decoded KQ trees). A fresh 
 5. Data and chunks: Python emits KQ literals (gen_t4.py, gen_p7.py; dyadic data: KQ.mk1 p n e); subtrees ≤ 32 (T4) or
    16 (P7) leaves, one `by decide +kernel` theorem each; assembly in term mode with the node lemma (no evaluation);
    split the original module into definitions | certificate (mk_t4split.py, mk_p7split.py); downstream untouched.
-6. Build: chunk modules import only KQCore + the mirror (fast load, 0.5–1.4 GB); `make -j12 -k` on AWS (aws_t4.sh,
+6. Build: chunk modules import only KQCore + the mirror (fast load, 0.5–); `make -j12 -k` on remote (aws_t4.sh,
    aws_p7.sh; one thread per lean; mk_makefile.py).
 Pitfalls: emitting KQ.mk1 with a denominator instead of an exponent gave a 2^53-bit shift (kernel panic "Nat.shiftl
 exponent is too big"); with Elab.async on, profiler times overlap; Array.getD is O(n) in the kernel.
 
 ## 6. Resume
-- AWS ~/l7lean/kern holds 102 built modules (base modules + 87 T4h' chunk modules). aws_t4.sh regenerates every source
-  (new timestamps, full rebuild ≈ 1.6 h on 12 cores); KT4hBridge.lean in src is the fixed version.
+- remote [local path] holds 102 built modules (base modules + 87 T4h' chunk modules). aws_t4.sh regenerates every source
+  (new timestamps, full rebuild ≈ 1.6 h on ); KT4hBridge.lean in src is the fixed version.
 - Order: aws_t4.sh, then aws_p7.sh (waits for the first make), then the DR tree bridge (wip/KDRBridge.lean: finish
   eVec/certVal lemmas, then gAff → cornerOK → treeOK → treeFileOK_of_K; literal Q' and drObl_of Q'), then covers.
 

@@ -1,6 +1,6 @@
 NEW: no source found states or implies (i) for almost all D, every primitive form of discriminant D represents a prime ≤ |D|^A with A < 1.1307 (let alone every A > 1), (ii) any average-over-D zero-density bound for class group L-functions (Σ_D N_D(σ) ≪ X^{2−σ+ε}), or (iii) a large sieve over (D, χ ∈ Cl(D)^) at the family size X^{3/2}. Caveats: GRH gives A = 1 for every D (Sardari 1802.06193); for a² + nb² alone Baier–Zhao 2007 is stronger; the pair-count device is Soundararajan's and Heath-Brown–Pierce's.
 
-# Second adversarial novelty check of RCApps5 (2026-10-21; scratch `.scratch/rcnov5/`, deleted)
+# Second adversarial novelty check of RCApps5 (2026-10-21; scratch `[local file]`, deleted)
 
 ## Closest work, per claim
 | Claim | Closest prior work (statements read here or in the [R3] audit, ../RCApps3/NOVELTY.md) | Verdict |
@@ -15,7 +15,7 @@ NEW: no source found states or implies (i) for almost all D, every primitive for
 - arXiv API: "Rate exceeded" on the first call, stopped. arXiv HTML search instead: 125 abstract, title and author queries; the four brief queries ("class group characters" + "large sieve"; "binary quadratic forms" + "least prime" + "almost all"; "ring class" + "zero density"; "dihedral forms" + "large sieve") return no paper at all.
 - arXiv monthly listings: math.NT 2025-01 to 2026-10 (22 months, 8,333 titles, 100 keyword hits checked, abstracts read where relevant); math.GM and math.CV 2026-09/10 (627 titles). Nothing on primes in ideal classes for almost all D, on class-group densities over D, or on family sieves over D.
 - Hexagon API: all 342 works (2609.00001–2610.00441, none new since the ChebST audit), titles and abstracts; relevant only 2610.00178 §54, 2610.00200, 2610.00216 (per-D or half-plane results, already in the NOTE).
-- openai/math: 749 preprints, unchanged since 8 Oct; CONTENTS.md (373 entries) scanned: only the quasi-Riemann hypothesis (Dirichlet, Q(√−3)) and uniform exclusion of Siegel zeros.
+- the cited source/math: 749 preprints, unchanged since 8 Oct; CONTENTS.md (373 entries) scanned: only the quasi-Riemann hypothesis (Dirichlet, Q(√−3)) and uniform exclusion of Siegel zeros.
 - Zenodo: 15 queries, only unrelated items.
 - Semantic Scholar citations: Ditchen 4, Zaman 1710.08914 5, Gaudet 0, Heath-Brown–Pierce 22, Humphries–Thorner 11, Thorner–Zaman 1604.01750 29, Kowalski–Michel 2002 67, Duke–Kowalski 2000 142, Sardari (two papers) 11. OpenAlex citations: Fouvry–Iwaniec 62, Blomer 2004 22, Baier–Zhao 25, Heath-Brown 1995 187, Humphries–Thorner 4; 10 topic searches and 4 title lookups. No citing work improves Ditchen or treats the family over D.
 - Full texts searched with rg: Blomer–Thorner 2410.17158, Cho–Lemke Oliver–Zaman 2512.24963, Pierce 2206.08351 (TeX); Kowalski–Michel 2002 and Michel's Park City notes (PDF).

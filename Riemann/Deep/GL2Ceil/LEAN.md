@@ -84,7 +84,7 @@ Proof route: (E) by expanding the square and FTC (∫PP' = 1/2, ∫ww' = (w(1)²
     lake build Riemann.Deep.GL2Ceil.Lean.Defs           # and InnerMin, Duality, Crude, Gd, Closed, Main, Bernard, Cells, Tail, Large
     lake env lean Riemann/Deep/GL2Ceil/Lean/Check.lean  # exit 0
 
-Each build "Build completed successfully", no errors; only unused-variable lints. Peak lean memory 283–334 MB (top). Logs: build logs (not kept; every build "Build completed successfully"); Lean/audit/check.out: all 51 audited names (bracket_eq … ceiling_main) "depend on axioms: [propext, Classical.choice, Quot.sound]", e.g.
+Each build "Build completed successfully", no errors; only unused-variable lints. Peak lean memory 283– (top). Logs: build logs (not kept; every build "Build completed successfully"); Lean/audit/check.out: all 51 audited names (bracket_eq … ceiling_main) "depend on axioms: [propext, Classical.choice, Quot.sound]", e.g.
 
     'GL2Ceil.weak_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
     'GL2Ceil.crude_le_Jag' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -93,7 +93,7 @@ Each build "Build completed successfully", no errors; only unused-variable lints
     'GL2Ceil.ceiling_bernard_main' depends on axioms: [propext, Classical.choice, Quot.sound]
     'GL2Ceil.ceiling_main' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-The modules are not imported by Riemann.lean (default target untouched); build them by name. .lake: left as a real directory (Mathlib cache + our oleans); the orchestrator restores the placeholder file.
+The modules are not imported by Riemann.lean (default target untouched); build them by name. .lake: left as a real directory (Mathlib cache + our oleans); the review restores the placeholder file.
 
 ## Fidelity
 

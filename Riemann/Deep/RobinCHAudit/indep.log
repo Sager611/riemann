@@ -38,7 +38,7 @@ probe R b0=1.00000 x in [10^46.810759, 10^46.810759] k=56 lam=6.078e-11: ours m 
 own-choice R b0=1.00000 log x in [20.03, 20.04]: k=21 lam=1.765e-11 m >= 0.468163 (oddraudit F4: 0.468)
 own-choice R b0=0.87338 log x in [20.03, 20.04]: k=16 lam=1.334e-11 m >= 0.468163 (oddraudit F4: 0.468)
         0.89 real         0.59 user         0.14 sys
-            41598976  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -54,5 +54,5 @@ own-choice R b0=0.87338 log x in [20.03, 20.04]: k=16 lam=1.334e-11 m >= 0.46816
                 2189  involuntary context switches
            414841845  instructions retired
            176750041  cycles elapsed
-            15352336  peak memory footprint
-memcap: peak 0 MB rc=0
+
+

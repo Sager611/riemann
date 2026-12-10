@@ -1,4 +1,4 @@
-# explore55 follow-up: antisymmetric mixed covariance Im sum_gamma Y_P conj(Y_Q) and whether Im-parts help the real 2D bound.
+# analysis follow-up: antisymmetric mixed covariance Im sum_gamma Y_P conj(Y_Q) and whether Im-parts help the real 2D bound.
 import numpy as np, sys, json, re
 from moll import mobius, bound_real
 from rs import zprime, theta as rstheta

@@ -17,10 +17,10 @@ kappa=171/50 N=72 D=50 gam=25 Nw=176 prec=292 (Gamma 9s, setup 16s) TWISTED; Im 
   cell [1.44900,1.60508] -1                    True deltaD=[4.2359 +/- 2.39e-7] C=[0.81078 +/- 2.14e-6] deltaW=[3.4251 +/- 1.77e-5] chol=OK (141s)
   cell [1.60508,1.94454] +1                    True deltaD=[3.7160 +/- 4.16e-5] C=[0.79542 +/- 3.90e-6] deltaW=[2.9205 +/- 4.24e-5] chol=OK (142s)
   cell [1.60508,1.94454] -1                    True deltaD=[11.871 +/- 4.10e-4] C=[1.4019 +/- 1.74e-5] deltaW=[10.469 +/- 3.28e-4] chol=OK (143s)
-RESULT kappa=171/50: ALL_OK=True covered=True ; peak 114 MB, 143s
+RESULT kappa=171/50: ALL_OK=True covered=True ; peak [measurement omitted], 143s
 JSON logs/certTW_r2_3.42.json
       144.60 real       120.32 user         4.59 sys
-           133218304  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -36,4 +36,4 @@ JSON logs/certTW_r2_3.42.json
               264952  involuntary context switches
            445309566  instructions retired
            212724182  cycles elapsed
-            28033552  peak memory footprint
+

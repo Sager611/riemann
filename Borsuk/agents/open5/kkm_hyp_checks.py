@@ -1,3 +1,5 @@
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import json, numpy as np, copy, subprocess, sys
 from fractions import Fraction as F
 O = 'Borsuk/agents/open5/kkm/d5/'
@@ -15,6 +17,6 @@ m = copy.deepcopy(D); m['C'] = [str(F(m['C'][0]) + F(1, 1000)), m['C'][1], m['C'
 m = copy.deepcopy(D); f = [[F(t) for t in p] for p in m['frame5']]; f[0][0] += F(1, 1000); f[0][1] -= F(1, 1000); m['frame5'] = [[str(t) for t in p] for p in f]; muts['frame perturbed'] = m
 m = copy.deepcopy(D); x = [[F(t) for t in p] for p in m['x']]; x[1][0] += F(1, 10**6); m['x'] = [[str(t) for t in p] for p in x]; muts['point off H'] = m
 for k, m in muts.items():
-    p = '/tmp/open5_mut_hyp.json'; json.dump(m, open(p, 'w'))
+    p = (_paths_os.path.join(_paths_tmp(), 'open5_mut_hyp.json')); json.dump(m, open(p, 'w'))
     o = subprocess.run([sys.executable, 'Borsuk/agents/open5/kkm_verify_hyp.py', p], capture_output=True, text=True).stdout.strip().splitlines()[0]
     print(k, '|', o[:80])

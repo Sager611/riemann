@@ -3,6 +3,7 @@
 # facets of the 4-simplex, triangle T = conv(P1..P3) nearest to c_F among the facets of F), plus the d0 = 3 case
 # (P4 in {x4 = 0}, 0 in relint conv(P1..P4), T nearest facet).  Report the spread and the best sampled fan of
 # H(u) ∩ B(P4,1) [∩ B(P5,1)].
+import os as _paths_os
 import numpy as np, sys, json, time, ctypes
 sys.path.insert(0, 'Borsuk/code')
 from p5_T import H_params
@@ -39,7 +40,7 @@ while len(conf4) < nconf and tries4 < 400_000:
     tries4 += 1; y = rng.normal(size=4); y[3] = 0; Q = np.vstack([P, sph(y)])
     if ok4(Q): conf4.append(Q[3:].copy())
 print(json.dumps({'u': u, 'rho': round(float(rho), 5), 'h': round(float(P[0, 2]), 5), 'd0=4 found': len(conf5), 'tries': tries, 'd0=3 found': len(conf4), 'tries4': tries4, 'sec': round(time.time() - t0)}), flush=True)
-lib_c = ctypes.CDLL('Borsuk/.scratch/libwt.dylib'); lib_c.worst.restype = ctypes.c_long
+lib_c = ctypes.CDLL((_paths_os.environ.get('RIEMANN_PATH_D7B91EE370', 'input-d7b91ee370.dylib'))); lib_c.worst.restype = ctypes.c_long
 P_ = lambda a: a.ctypes.data_as(ctypes.c_void_p)
 def bestfan(Pall, nb=3000, starts=3, lo=0.85):
     S = np.concatenate([boundary(rho, Pall, cut, nb, rng), interior(rho, Pall, cut, nb // 5, rng)]).astype(np.float32); n = len(S)

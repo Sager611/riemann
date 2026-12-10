@@ -5,4 +5,4 @@ Q(sqrt-3)      zeros<260: 272 (product lfunzeros: 264)  LHS=1.102987814575  RHS=
 Q(x^3-x-1)     zeros<260: 469 (product lfunzeros: 465)  LHS=1.057709678770  RHS=1.057709654536  diff=2.42e-08
 Q(sqrt5)       zeros<260: 293 (product lfunzeros: 291)  LHS=1.036022767994  RHS=1.036022751118  diff=1.69e-08
 Q with real-place factor 1 instead of 1/2: diff = 0.27020677317351577
-memcap: peak 24 MB rc=0
+

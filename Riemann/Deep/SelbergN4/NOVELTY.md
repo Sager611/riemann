@@ -3,11 +3,11 @@
 Checked 2026-11-06, 13:10–13:30 UTC. Verdict: no source states an explicit proportion for N ≥ 4 functions above Dousselin's 3.70·10⁻⁹ (N = 4), and no source has an explicit c/N.
 
 ## Searches
-1. arXiv monthly listings (this and last month), `python3 .scratch/lst.py 'linear combination|Selberg class|critical line|Dirichlet L-functions|Selberg.s method|mollif' math.NT math.CV math.CA
+1. arXiv monthly listings (this and last month), `python3 [local file] 'linear combination|Selberg class|critical line|Dirichlet L-functions|Selberg.s method|mollif' math.NT math.CV math.CA
    --zenodo '"linear combinations" "critical line"'`: 14 title hits, relevant: 2610.26841 (Lamzouri, N = 2, 31%), 2610.08965 (ζ, 67.35% simple on the line), 2610.23467 (ζ, 8/9 simple or on line),
    2610.36885 (large values of Hardy's function, Selberg class; abstract read: no zero proportions). Nothing on N ≥ 3 functions. Zenodo: 2850 records, top 15 unrelated (flood models,
    RH "proofs", Hardy's function means), none on linear combinations.
-2. arXiv API (all dates, `.scratch/axq.py`): au:Dousselin → 2311.10285 (the source), 2408.01401, 2303.05890 (class numbers; no 2026 follow-up);
+2. arXiv API (all dates, `[local file]`): au:Dousselin → 2311.10285 (the source), 2408.01401, 2303.05890 (class numbers; no 2026 follow-up);
    abs:"linear combination" AND "critical line" AND "zeros" → 2610.26841, 2508.11108 (short mollifiers for ζ), 2311.10285, 2010.10490 (Lamzouri–Lee, zeros near the line), 2007.04317,
    1602.06328, 1311.4862 (Hejhal), 1301.5144, 0704.3448, 0102007; abs:"Selberg" AND "linear combination" AND "proportion" → 2610.26841, 2311.10285 only;
    abs:"Selberg's method" AND "critical line" → 2609.15329 only (ζ, N = 1: 6.78% via Zhuravlev's Littlewood–Jensen form; abstract and intro read); abs:"Davenport-Heilbronn" AND "critical line" →

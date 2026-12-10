@@ -1,9 +1,9 @@
 NO DISCOVERY: no two-piece or mollified detector beats B♭ = 0.874886647040, and no detector or reflected-energy change can break 13/15: that floor is also forced by the count-free generic-row end of the error sum.
 
 # Detector restructuring vs the quasi-RH record (2026-10-20)
-Sources: OpenAI 7/8 (Lemma 7.1 table (7.16), (14.5), Lemmas 14.2-14.3, 17.1-17.2, 18.1); Liu arXiv 2610.12234 (Lemmas 16.1, 22.1, Prop. 22.2); Liu arXiv 2610.26835 ((14.7)-(14.10), Thm 14.12).
+Sources: external 7/8 (Lemma 7.1 table (7.16), (14.5), Lemmas 14.2-14.3, 17.1-17.2, 18.1); Liu arXiv 2610.12234 (Lemmas 16.1, 22.1, Prop. 22.2); Liu arXiv 2610.26835 ((14.7)-(14.10), Thm 14.12).
 
-## How a detector prime acts (OpenAI Lemma 7.1)
+## How a detector prime acts (external Lemma 7.1)
 - Standard slot: restrict the theta index to p | c, stretch Z by q_p, subtract the rescaled probe. Row u gets q_p^(z-1)·χ_p(u); the principal term gets q_p^(z-1). The row range h grows by ℓ; the principal gains Z^(ℓ/6) (count of sixth powers). The subtraction is forced: it removes a leftover u-independent term.
 - Every other local restriction, derived from the same table:
   - Gauss-modulus slot (p | s, Y → Y·q_p): row factor χ_p(u)/q_p, no principal gain, no row growth. Direct bound = standard probe with ly → ly+ℓ₂, but E is larger by ℓ₂(g+θ) ≥ 0 (pointwise version: ℓ₂(g+δ/2)). Numerically: ℓ₂ = 0.01 → B = 0.875545; ℓ₂ = 0.03 → 0.876862.
@@ -12,7 +12,7 @@ Sources: OpenAI 7/8 (Lemma 7.1 table (7.16), (14.5), Lemmas 14.2-14.3, 17.1-17.2
   - Stretch Z by q_p^γ (rescaled term at Z·q_p^(γ-1)): this is the same probe at scale Z^(1+(γ-1)ℓ), only a reparametrisation.
 
 ## (a) Two-piece detector
-- Both pieces standard: this is Liu's system with unequal slots. The term with every slot marked (J = ∅) dominates, so the reflected excess depends only on the total ℓ. Long slots also break the slot-size limit of the plain fourth moment (OpenAI Lemma 18.1).
+- Both pieces standard: this is Liu's system with unequal slots. The term with every slot marked (J = ∅) dominates, so the reflected excess depends only on the total ℓ. Long slots also break the slot-size limit of the plain fourth moment (external Lemma 18.1).
 - Long piece in the Gauss modulus: dominated by simply lengthening Y, which Liu's free-length optimum already covers. Cube, marked-only and stretched long pieces: dead or equivalent (see above). Result: B ≥ B♭ in every case; the standard detector alone gives B = 0.874886646 (reproduced).
 
 ## (b) Mollified detector
@@ -32,4 +32,4 @@ Sources: OpenAI 7/8 (Lemma 7.1 table (7.16), (14.5), Lemmas 14.2-14.3, 17.1-17.2
 - A sketch: the trilinear step. It still needs the exact tuple phases after sector fixing and the D, r reductions in the proof of Lemma 14.2. It moves only the direct-side floor.
 - The inverse-moment cap r+2z ≤ m comes from the u = za column case of (17.13): the dual grows by 2za there. It is genuine, and the trilinear step does not touch it.
 
-Scripts: reflected_lp.py (7 s, 30 MB) and detector_variants.py (170 s, 53 MB); outputs in .scratch/qrhimp3/.
+Scripts: reflected_lp.py (7 s, ) and detector_variants.py (170 s, ); outputs in [local file]

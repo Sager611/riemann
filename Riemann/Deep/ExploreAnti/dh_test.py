@@ -1,5 +1,6 @@
-# explore55 adversarial: the same 1D/2D statistic for the Davenport-Heilbronn function (on-line zeros, f'(rho) = -i e^{-i vartheta} Z_DH'),
+# analysis adversarial: the same 1D/2D statistic for the Davenport-Heilbronn function (on-line zeros, f'(rho) = -i e^{-i vartheta} Z_DH'),
 # "mollifier" = truncated Dirichlet inverse of DH's coefficients (no Euler product); compared with zeta at the same height.
+import os as _paths_os
 import sys, time, resource, numpy as np
 RSS = lambda tag: print('#', tag, round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20, 1), 'MB', flush=True)
 sys.path.insert(0, '../ExploreConcentration/code')
@@ -31,7 +32,7 @@ def stats(gg, D, coef, y, tag):
     zz = Y/(Y.mean()/abs(Y.mean())); u = abs(Y.mean())/L; A = np.mean(abs(zz)**2)/L**2; B = np.mean(zz**2)/L**2
     print(f"{tag}: N={len(gg)} L={L:.2f} y={y:.1f} CGG={bound_complex(Y[:, None]):.4f} 2D={bound_real(Y[:, None]):.4f} u={u:.4f} A={A:.4f} B={B.real:.4f}{B.imag:+.4f}i B-u^2={B.real-u*u:.4f} A-u^2={A-u*u:.4f}", flush=True)
 RSS('deriv'); print('DH on-line zeros', len(g), 'in [5,', TMAX, '] ; |Z_DH(g)| max', float(np.max(abs(Zc(g)))), flush=True)
-gz = np.loadtxt('../../../.scratch/explore55/zeros1.txt'); gz = gz[gz < TMAX]; Dz = -1j*np.exp(-1j*zth(gz))*zprime(gz)
+gz = np.loadtxt((_paths_os.environ.get('RIEMANN_PATH_624D0E0F67', 'input-624d0e0f67.txt'))); gz = gz[gz < TMAX]; Dz = -1j*np.exp(-1j*zth(gz))*zprime(gz)
 for th in [0.25, 0.5]:
     yd = TMAX**th; stats(g, Dd, inv(int(yd)), yd, f'DH   theta={th}')
     mu = mobius(int(yd)).astype(float); stats(gz, Dz, mu, yd, f'zeta theta={th}')

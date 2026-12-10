@@ -1,6 +1,6 @@
-Borsuk/agents/lean7/aws/lscert.sh: line 1: rg: command not found
-84M	/home/ec2-user/riemann/Borsuk/agents/dr5/aws/cert
-BRIEF.md
+[local file]: line 1: rg: command not found
+84M	Borsuk/agents/dr5/aws/cert
+[local file]
 CERT_SUMMARY.md
 CERT_SUMMARY_A.md
 COVERAGE.md
@@ -11,4 +11,4 @@ LEAN_IFACE.md
 LEAN_IFACE_v1.md
 METHOD.md
 64
-Borsuk/agents/lean7/aws/lscert.sh: line 1: rg: command not found
+[local file]: line 1: rg: command not found

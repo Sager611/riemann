@@ -6,7 +6,7 @@ minus 175 listed edges R. Kept graph G: 735 edges. Sessions: B = R \ (C ∪ J), 
 source = endpoint earlier in a listed vertex order π, sink = the later one. Coding rate ≥ 1;
 routing ≤ 735/(157·5) = 147/157.
 
-## Conventions (where the earlier scout went wrong)
+## Conventions (where the earlier review went wrong)
 - Section 4 does not restate the encoding but says "the same ... graph as in the previous section".
   Section 3 fixes it: F₉ = F₃[θ]/(θ²+1), field order η_r = (r mod 3) + ⌊r/3⌋θ (labels 0..8 = a + 3b),
   points/lines v₀ = (0,0,1), v_{1+r} = (0,1,η_r), v_{10+9r+s} = (1,η_r,η_s); P_i → label i,
@@ -44,9 +44,9 @@ terminals (unit edges, all 314 distinct) the gap persists: flow ≤ 1049/1099.
 
 ## Not checked
 Braverman–Garg–Schvartzman amplification (Ω((log n)^ε) gap corollary); Section 3 nondeterministic
-example; the concurrent OpenAI Fourier-circuit route mentioned in the introduction.
+example; the concurrent external Fourier-circuit route mentioned in the introduction.
 
 ## Files
 - verify.py: full check (--alt: encodings table; --control: wrong line rule, everything fails).
 - instance.json: R, π, C, J copied from the e-print by parse_eprint.py.
-- Cost: ~21 s, 37 MB peak, single thread.
+- Cost: ~21 s,  peak, single thread.

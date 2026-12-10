@@ -3,4 +3,4 @@ delta=0.003  eps<=0.010151  eps/delta=3.38342  rho1<=0.122614  mlow>=0.167366  o
 delta=0.004  eps<=0.014296  eps/delta=3.57393  rho1<=0.141636  mlow>=0.154739  omega<=0.155279  margin>=0.079118  pmin>=0.330827  g1>=0.154077  rho0=0.29108  F>=0.385888  area_bound<=51.152683  cap<=0.113093  E_upper<=0.815760  E_over_delta2=50985  boxes=541385  E_lt_1=True
 delta=0.0042  eps<=0.015234  eps/delta=3.62706  rho1<=0.145145  mlow>=0.151966  omega<=0.161685  margin>=0.075720  pmin>=0.327243  g1>=0.151201  rho0=0.285447  F>=0.378504  area_bound<=52.150549  cap<=0.119651  E_upper<=0.955463  E_over_delta2=54164.5  boxes=558582  E_lt_1=True
 delta=0.0043  eps<=0.015718  eps/delta=3.65525  rho1<=0.146868  mlow>=0.150549  omega<=0.164949  margin>=0.074054  pmin>=0.325452  g1>=0.149726  rho0=0.282559  F>=0.374716  area_bound<=52.677692  cap<=0.122973  E_upper<=1.033507  E_over_delta2=55895.4  boxes=505704  E_lt_1=False
-memcap: peak 50 MB, rc 0, 581 s
+

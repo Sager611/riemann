@@ -12,7 +12,7 @@ NO DISCOVERY: the best published exponent, B♭ = 0.874886647040 (Liu, arXiv 261
   It binds at δ = 0.4691, x = 1/2, where E does not depend on b. Setting κ = 2B − 1 closes the loop and gives B♭. There Rκ = 0.591, against 1 − δ = 0.531 under the density hypothesis, so the bad-row count holds the exponent back.
 
 ## What was tried
-Scripts: `refined_system.py` (~35 s, 50 MB) and `.scratch/qrhimp/sens3.py`.
+Scripts: `refined_system.py` (~35 s, ) and `[local file]`.
 1. **Reproduction.** Rebuilt the system: B = 0.874886647040 = B♭ to 12 digits, same binding point.
 2. **Freedoms Liu's optimality proof leaves out** (his Remark 14.13). None helps:
    - Unequal lengths (lx + ly ≠ 1 − ℓ): at fixed B every shift pushes max E above 0 (about +3·10⁻⁴ per 5·10⁻⁴ in ℓ). B♭ sits at a kink of the low-side bound.
@@ -35,4 +35,4 @@ Scripts: `refined_system.py` (~35 s, 50 MB) and `.scratch/qrhimp/sens3.py`.
 6. **Other fields and kernels.** The method needs explicit metaplectic theta coefficients, known only for cubic covers; Liu already covers every number field through K(ζ12). The argument has no positivity step, so there is no kernel to swap.
 
 ## Sources
-OpenAI 7/8 (github.com/openai/math/tree/main/preprints, 30 Sep 2026); Liu arXiv 2610.12234 (0.874957019); Xu–Sang arXiv 2610.15291 (0.8748867); Liu arXiv 2610.26835 (B♭, §14, Theorem 14.12, which also cites Newton's 0.87488664962). A web search on 2026-10-20 found nothing below B♭.
+the cited source 7/8 (github.com/the cited source/math/tree/main/preprints, 30 Sep 2026); Liu arXiv 2610.12234 (0.874957019); Xu–Sang arXiv 2610.15291 (0.8748867); Liu arXiv 2610.26835 (B♭, §14, Theorem 14.12, which also cites Newton's 0.87488664962). A web search on 2026-10-20 found nothing below B♭.

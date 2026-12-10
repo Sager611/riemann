@@ -1,7 +1,9 @@
 
+import os as _paths_os
+from pathlib import Path as _paths_Path
 import re,os
-os.chdir('/Users/adriansager/playground/riemann')
-T='.scratch/postrh/tex/'
+os.chdir((str(_paths_Path(__file__).resolve().parents[4])))
+T=(_paths_os.environ.get('RIEMANN_PATH_DBF9EAFF11', 'input-dbf9eaff11') + '/')
 checks=[
 ('COROLLARIES.md',63,'using GRH only through Lemma lem:grh'),
 ('COROLLARIES.md',70,'using GRH only through θ(x,χ) ≪ x^{1/2}(log kx)²'),

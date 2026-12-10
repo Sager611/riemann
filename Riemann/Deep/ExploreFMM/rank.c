@@ -1,4 +1,4 @@
-// rank.c (explore28): numerical ranks of the off-diagonal blocks of the Cauchy-like matrix J'' (nu = 0), HODLR partition of the
+// rank.c (analysis): numerical ranks of the off-diagonal blocks of the Cauchy-like matrix J'' (nu = 0), HODLR partition of the
 // points sorted by y, after the exact Jacobi scaling used by slt.c. Each block M_IJ is Cauchy-like, M_ab = (P_a . Q_b)/(y_a - y_b)
 // with P_a = (u_a, w_a), Q_b = (w_b, -u_b); adaptive cross approximation (rook pivoting) with exact generator (GKO) updates of the
 // block's Schur complement; the pivot magnitudes |M_pq| after r steps estimate the (r+1)-th singular value scale.

@@ -1,6 +1,6 @@
 \\ Falsification near the Corollary 2 thresholds: fundamental -d just above d0, worst-like (kronecker(-d,p) = -1 for
 \\ p = 2..31) and plain consecutive ones; h by qfbclassno and quadclassunit (compared); bound h > H and
-\\ h >= 0.0350 sqrt(d)/max(3, loglog d).  Run under memcap with a time limit.
+\\ h >= 0.0350 sqrt(d)/max(3, loglog d).
 default(parisize, 100000000);
 run(d0, H, need, worst) = {
   my(d = ceil(d0) - 1, found = 0, mn = [10^9, 0, 0], mh = [10^18, 0], h, h2, ok, r);

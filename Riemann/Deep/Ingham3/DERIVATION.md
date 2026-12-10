@@ -128,7 +128,7 @@ using e^{(σ−1)L}δ^{−a}D^{5−2σ} ≤ (L/k)³e^{−(1−σ)Ξ(L)} and ∫_
 
 For 1 ≤ n ≤ 100, sympy.nextprime(n⁷) < (n+1)⁷ (all numbers < 2⁶⁴, where sympy's primality test is deterministic). The cells start at L = 7 log 100 = 32.236, where 1/δ ≥ 14 holds.
 
-## 7. What cert.py runs (main run ≈ 100 s; with §9's δ = 1 run and the sanity check 193 s; 199 MB)
+## 7. What cert.py runs (main run ≈ 100 s; with §9's δ = 1 run and the sanity check 193 s; )
 
 | k | cells | range of log x | cell width | max R̄ (at log x) | tail from L* | R_an(L*) |
 |---|---|---|---|---|---|---|

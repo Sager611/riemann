@@ -12,4 +12,4 @@ resonance: D(t) = sum_{n<=N} n^{-1/2 - i(t - t0)}, t in [T, 2T], t0 = 1.5 T
   N=  400 theta=0.79  [T,2T]: E|D|^2=6.467 E|D|^4=1119.29 | Haar: E|D|^2=6.570 E|D|^4=334.58 | ratio4=3.35  hypercontr. bound (q/2)^? fails if ratio4 >> 1
   N= 1000 theta=0.91  [T,2T]: E|D|^2=8.352 E|D|^4=6371.25 | Haar: E|D|^2=7.485 E|D|^4=530.47 | ratio4=12.01  hypercontr. bound (q/2)^? fails if ratio4 >> 1
 done 23.1
-memcap: peak 145 MB rc=0
+

@@ -47,8 +47,8 @@ exclude Γ₁₉ from ℝ⁵. Numerical only.
 - Yi's sufficient inequality Σ_{i≠j}(1 − |x_i − x_j|²)² ≤ 2N (his Conj. 1.7) held on all 71 4-diametral configurations found by
   code/yi_ineq_test.py (d = 2, 3, 4; N = 8–13; max ratio 2.0, attained by the 3-fold simplex). Numerical, weak (most found
   configurations have coincident points).
-k-diametral searches (notes/C_counting_route.md): (k, d) = (4, 4), (4, 5) locally, AWS batch kd1 for d = 4–7, k = 4, 5.
+k-diametral searches (notes/C_counting_route.md): (k, d) = (4, 4), (4, 5) locally, remote batch kd1 for d = 4–7, k = 4, 5.
 
-## Decision (stopping trigger P3, STATUS.md)
+## Decision (stopping trigger P3, [local file])
 No proof route found in about 0.5 h of focused work (2026-12-02 00:20–00:47 UTC; the 3-h box was cut short because the obstacles above are those of an open problem); K4 is recorded as an open target with the
 reductions above. Reopen trigger: a trace/inertia identity for K₄-free supports, or a counterexample from the searches.

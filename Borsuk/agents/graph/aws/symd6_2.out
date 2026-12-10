@@ -1,7 +1,7 @@
 {"q": 23, "d": 6, "neq": 1675, "ncol": 14010, "nnz": 41356, "sec": 0.0}
 {"built_sec": 0.1}
 {"status": "optimal", "kappa": 0.010388751445938291, "sec": 67.4}
-	Command being timed: "/home/ec2-user/venv/bin/python code/circ_sos_sym.py 23 1,2,3,5,6,8 6 1e-4 CLARABEL aws/cert/symd6_2.npz"
+	Command being timed: "[local path] code/circ_sos_sym.py 23 1,2,3,5,6,8 6 1e-4 CLARABEL aws/cert/symd6_2.npz"
 	User time (seconds): 508.86
 	System time (seconds): 173.87
 	Percent of CPU this job got: 1001%
@@ -10,7 +10,7 @@
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 1288764
+
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
 	Minor (reclaiming a frame) page faults: 765229

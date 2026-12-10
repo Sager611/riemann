@@ -5,8 +5,9 @@
 #  (iv) leakage of unmodelled pair/single terms of zeros <= 100 through the transfer function T(w) = sum_N a_N e^{i w u_N},
 #       amplitudes from the theory shape s_ab = 1/(gamma_a gamma_b) (pairs), s_k = 1/(gamma_k^2 |zeta'(rho_k)|) (singles), scale tau fitted at K = 5.
 # usage: f1_fits.py NMAX
+import os as _paths_os
 import sys, math, numpy as np
-O = '/Users/adriansager/playground/riemann/.scratch/nb2fals/'
+O = (_paths_os.environ.get('RIEMANN_PATH_BCD22A87FC', 'input-bcd22a87fc') + '/')
 NMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 4000
 P = np.load(O + f'perN{NMAX}.npz')['perN']
 Z = np.load(O + 'zeros100.npz'); gam = Z['gam']; zp = np.abs(Z['zp'])

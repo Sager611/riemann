@@ -1,1 +1,0 @@
-bash Borsuk/agents/dr5/kill_bc.sh; echo ALLDONE

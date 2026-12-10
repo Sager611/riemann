@@ -1,4 +1,4 @@
-# ew_bisect.py (explore67): Galerkin location of the parity crossing c_x of the second level of B = Q - pole (e2ev(B) = e1odd(B)),
+# ew_bisect.py (analysis): Galerkin location of the parity crossing c_x of the second level of B = Q - pole (e2ev(B) = e1odd(B)),
 # floating point at working precision (orientation only; the certified bracket is 5/2 < c_x < 11/4, logs/certs.jsonl). Usage: ew_bisect.py N
 import sys, os, json
 from flint import arb, acb, arb_mat, acb_mat, ctx, fmpq

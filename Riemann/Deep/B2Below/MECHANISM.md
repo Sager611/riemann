@@ -1,6 +1,6 @@
 # B2Below / MECHANISM: how PR 137 goes below the contact B_2 (node N7)
 
-Paths: `src/` = .scratch/b2below/src/Submissions/marked_anchor_induction/Qrh/ (PR 137 head 9d81a4c0). Notes appended as found.
+Paths: `src/` = [local file] (PR 137 head 9d81a4c0). Notes appended as found.
 
 ## 1. Which inequality improves: the count window of the return, via the marked-moment slot capacity
 - Old (native) gate of the marked inverse moment (and of the ordinary two-factor face): free width r, total slot width S,

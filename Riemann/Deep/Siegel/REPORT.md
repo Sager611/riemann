@@ -8,7 +8,7 @@ at the N⁴ points (θ_n, σθ_n, στθ_n) ⇒ contradicts Masser: deg F ≥ ((
 
 Step verdicts (details in NOTE.md; arithmetic in check.py → check_output.txt)
 1. Lemma 1: correct; constant absolute; X ≥ 3 fine (s = 1 + 1/log X ∈ (1,2)); error (1−β)log²X is right, from
-   1/(s−1) − 1/(s−β) = (1−β)/((s−1)(s−β)). "Davenport (2) p. 89" not checkable (book closed); OpenAI §2 proves it.
+   1/(s−1) − 1/(s−β) = (1−β)/((s−1)(s−β)). "Davenport (2) p. 89" not checkable (book closed); external §2 proves it.
 2. Field: correct for q ≠ 8. At q = 8, K = Q(√2) and Lemma 7's hypothesis fails; harmless (only |q| ≥ q_0 used).
    Frobenius = Euler's criterion; 1386 random checks over 12 discriminants, 0 failures.
 3. Lemmas 2–4: correct (p > 8 keeps G_ijk in L_D; unitriangular basis change; CRT count p^{4k_p r − 4E_p}).
@@ -20,15 +20,15 @@ Step verdicts (details in NOTE.md; arithmetic in check.py → check_output.txt)
    maximal independent subfamily (finite index, same μ). Here γ_1..γ_4 are a basis anyway.
 6. Lemma 7: correct, μ = 4/3 exactly; det = 4√(2q) and kernel (√2q, √2, −√q, −1) verified exactly.
 7. Final step: needs |q| ≥ q_0(γ, ε); γ, ε depend only on absolute constants, so q_0 is absolute. Missing line:
-   |q| < q_0 is finite (finitely many zeros in [½,1), L(1,χ) ≠ 0), as OpenAI §5 does. "Absolute c" holds; Kerr's
-   c is not explicit (explicit for the OpenAI route: Banks 3·10⁻³; arXiv 2610.21511 5.8·10⁻⁴, Lean-checked).
+   |q| < q_0 is finite (finitely many zeros in [½,1), L(1,χ) ≠ 0), as external §5 does. "Absolute c" holds; Kerr's
+   c is not explicit (explicit for the external route: Banks 3·10⁻³; arXiv 2610.21511 5.8·10⁻⁴, Lean-checked).
 
 Davenport–Heilbronn test: arithmetic enters at (a) Lemma 1 (Euler product, Λ(n)(1+χ(n)) ≥ 0), (b) Lemma 4
 (χ(p) = Legendre symbol ⇒ Frobenius on Z[√q, √2]), (c) quartic-field norm and Q-independence of 1, √q, √2, √2q.
 The real zero is used only via (a). A DH-type function lacks (a) and (b). Passes.
 
-OpenAI vs Kerr: same field, points, Frobenius and Lemma 1; OpenAI's self-proved interpolation lemma + weighted
-determinant is replaced by Siegel's lemma + Masser. Exponent gap 4/3 vs 5/4 (Kerr) mirrors 1 vs 3/4 (OpenAI).
+external vs Kerr: same field, points, Frobenius and Lemma 1; the cited source's self-proved interpolation lemma + weighted
+determinant is replaced by Siegel's lemma + Masser. Exponent gap 4/3 vs 5/4 (Kerr) mirrors 1 vs 3/4 (external).
 Public record: arXiv v1 only, no comment; Tao's blog (19 Oct 2026) endorses Kerr's use of Masser; no error
 reported anywhere fetched.
 Action: nothing for DISCOVERIES.md or REFUTATIONS.md (no false step; not our result).

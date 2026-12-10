@@ -1,4 +1,4 @@
-# Exact admissible five-contact adversaries (agent low5) — for agent ub, cex4 and anyone testing UB / fan rules
+# Exact admissible five-contact adversaries (agent a research track) — for agent ub, a research track and anyone testing UB / fan rules
 
 Labels: geometry CERTIFIED (exact arithmetic, named verifier); every E value is a NUMERICAL Monte Carlo ESTIMATE (Haar rotations,
 ± standard error); the exact expectation of an exact set — not the sampled mean — bounds sup E from below.

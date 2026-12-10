@@ -30,7 +30,7 @@ Table (log₁₀ of the bound for the worst admissible ω and for typical ω):
 - Under GRH: ĝ(p) ≤ ((8/5)(2^{ω(p−1)} − 1) log p)² for p ≥ 10⁹ and ĝ(p) < √p − 2 for p > 2791 (McGown–Treviño–Trudgian, 1508.05182);
   Shoup/Martin g*(p) ≪ (ω log ω)⁴ log² p (no constants).
 - From a zero-free rectangle: Martin, Acta Arith. 80 (1997), Prop. 3, g*(q) ≪_σ (ω² log ω c₀⁻¹ log q)^{1/(1−σ)} (no constants).
-  October 2026 Zenodo notes (dr vengy: 23341593, 23352868, 23394711, 23423890, 23621868) apply it to OpenAI's 7/8: g*(p) ≪ (log p)²⁴,
+  October 2026 Zenodo notes (dr vengy: 23341593, 23352868, 23394711, 23423890, 23621868) apply it to the cited source's 7/8: g*(p) ≪ (log p)²⁴,
   "No numerical value of C is asserted". Zenodo 23623384: g*(p) < p for p ≥ 10⁴¹ (later 1.4·10³³), QRH-conditional, unrefereed,
   plain sieve at x = p; no polylogarithmic numeric bound.
 
@@ -52,7 +52,7 @@ DERIVATION.md has every step. In short:
 - p ≤ 10⁷: exact g*(p) (664578 primes).
 
 ## Certificate
-One command (≈ 4 min, one thread, < 0.3 GB; python-flint Arb; every inequality a certified ball sign, else abort):
+One command (≈ 4 min, one thread, < [measurement omitted]; python-flint Arb; every inequality a certified ball sign, else abort):
 
     cd Riemann/Deep/PrimRootNum && uv run --no-project --with python-flint --with mpmath --with numpy python3 cert.py all
 
@@ -66,7 +66,7 @@ Output: logs/cert_output.txt (also logs/kappa_table.txt, logs/tail_output.txt). 
   ratio of logs 0.108 at p = 5).
 - adv.py: least primes ≡ 1 mod P_m (p − 1 primorial-like, m ≤ 45, p up to 10⁸¹), Sophie Germain, Fermat and 2^a3^b + 1 primes:
   g*(p) ≤ (κ_ω log p)^{7.9} everywhere (worst log ratio 0.083); Rosser–Schoenfeld R1–R5 checked at every prime ≤ 10⁷ (logs/adv_output.txt).
-- Three focused referee passes (read-only reviewer subagents on DERIVATION secs. 1–2–4, 5 lemmas, 5–7). Findings, all fixed in the text
+- Three focused referee passes (read-only reviewer review on DERIVATION secs. 1–2–4, 5 lemmas, 5–7). Findings, all fixed in the text
   (the code already did the right thing in the first three): endpoint tests (4.4) and (5.6) stated with explicit supremum majorants R̂_m, R̂₁ rather
   than a monotonicity claim for Ro (the code always used them); (5.3) only for ξ > x₀; Rankin candidates only with r_c < 1; u₁ written as 11.55926… not 11.5593; small-p bound
   now proved by max g* = 211 < (0.814 log 5)^{3/(1−B)} (Arb) plus monotonicity instead of a float scan; exponents written with ≤ and
@@ -79,7 +79,7 @@ Output: logs/cert_output.txt (also logs/kappa_table.txt, logs/tail_output.txt). 
 ## Novelty
 NOVELTY.md. Searched arXiv math.NT/CO listings 2026-10 and 2026-11 (lst.py), Zenodo ('"least prime primitive root"',
 '"prime primitive root"', 'primitive root explicit bound'), the seven dr vengy notes (descriptions and full text: no constant
-computed; 23623384 only g*(p) < p), Martin 1997 (TeX), GXL evidence API (2 claims), Hexagon, OpenAI's primitive-roots preprint (our
+computed; 23623384 only g*(p) < p), Martin 1997 (TeX), GXL evidence API (2 claims), Hexagon, the cited source's primitive-roots preprint (our
 audit), Johnston–Naik 2610.08569 (different question), ArtinHalfPlane, our repo. No numeric polylogarithmic bound for g*(p) exists;
 under GRH the explicit bounds carry 2^{ω(p−1)}. Corollary E's g*(p) < p for p > 10⁴¹ reproduces Zenodo 23623384 (QRH-conditional)
 and is a cross-check, not a claim; g*(p) < √p − 2 for p ≥ 10^{97.547} has no GRH-free predecessor.

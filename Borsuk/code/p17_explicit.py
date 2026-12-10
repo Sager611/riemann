@@ -1,5 +1,6 @@
 # Explicit 5-partition of S^3: regular-simplex Voronoi cells with the 10 edge-midpoint regions reassigned
 # (edge {k,k+1} -> cell k+3, edge {k,k+2} -> cell k+4, indices mod 5).  15 weighted sites, label = argmax <x,s> + w_s.
+import os as _paths_os
 import numpy as np, json, sys
 rng = np.random.default_rng(int(sys.argv[1]) if len(sys.argv) > 1 else 0)
 E = np.eye(5) - 0.2; E = E @ np.linalg.svd(E)[2][:4].T; E /= np.linalg.norm(E, axis=1, keepdims=True)   # regular simplex in R^4
@@ -34,4 +35,4 @@ for it in range(300):
     if v < f: S, w, f = S2, w2, v
     else: sig *= 0.995
     if it % 50 == 49: print('refine', it, round(f, 3), flush=True)
-np.savez('Borsuk/.scratch/p17_sites.npz', S=S, w=w, cols=cols); print('final', round(f, 3))
+np.savez((_paths_os.environ.get('RIEMANN_PATH_E8A43D8F00', 'input-e8a43d8f00.npz')), S=S, w=w, cols=cols); print('final', round(f, 3))

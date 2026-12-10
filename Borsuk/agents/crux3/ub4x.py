@@ -6,10 +6,12 @@ currently good sampled rotation (then (x, z) is an EXACT diametral pair in one c
 admissibility is checked in exact arithmetic (z strictly inside B(0, R), within 1 of every point incl. contacts).  E_1 = mean number of
 cells containing an exact unit pair (pairs recorded by construction + all other exact unit pairs).
 Usage: ub4x.py CONF NROT STEPS SEED OUT.json"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, math, numpy as np
 from fractions import Fraction as Fr
 CONF, NROT, STEPS, seed, OUT = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
-saved = list(sys.argv); sys.argv = ['cert4u.py', '/dev/null', CONF, '1', '1', '/tmp/crux3_ub4x']
+saved = list(sys.argv); sys.argv = ['cert4u.py', '/dev/null', CONF, '1', '1', (_paths_os.path.join(_paths_tmp(), 'crux3_ub4x'))]
 src = open('Borsuk/agents/crux3/cert4u.py').read().split("Qf = np.array")[0].replace("Y = np.load(sys.argv[1])[:, :4];", "Y = None;")
 g = {}; exec(compile(src, 'cert4u_head', 'exec'), g); sys.argv = saved
 Q, R2 = g['Q'], g['R2']; rng = np.random.default_rng(seed)

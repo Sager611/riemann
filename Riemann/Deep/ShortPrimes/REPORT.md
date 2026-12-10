@@ -2,7 +2,7 @@
 
 **Claim.** For every real x ≥ 1 the interval (x, x + x^{7/8}] contains a prime.
 
-**Inputs.** (I1) ζ(s) ≠ 0 for Re s > 7/8 (OpenAI 2026; Lean port [QRH](../QRH/)). (I2) Fiori–Jaskari, arXiv 2609.23222 Thm 2 (unrefereed): if every zero has Re ρ ≤ 7/8, then |ψ(x) − x| < E(x) = 0.04934 x^{3/4} log² x + 0.02636425 x^{7/8} for x > e³. (I3) ψ(y) − θ(y) < 1.4262 √y for y > 0 (Rosser–Schoenfeld 1962). (I4) Every gap between consecutive primes below 4·10^18 is ≤ 1476 (Oliveira e Silva–Herzog–Pardi, Math. Comp. 2014).
+**Inputs.** (I1) ζ(s) ≠ 0 for Re s > 7/8 (external 2026; Lean port [QRH](../QRH/)). (I2) Fiori–Jaskari, arXiv 2609.23222 Thm 2 (unrefereed): if every zero has Re ρ ≤ 7/8, then |ψ(x) − x| < E(x) = 0.04934 x^{3/4} log² x + 0.02636425 x^{7/8} for x > e³. (I3) ψ(y) − θ(y) < 1.4262 √y for y > 0 (Rosser–Schoenfeld 1962). (I4) Every gap between consecutive primes below 4·10^18 is ≤ 1476 (Oliveira e Silva–Herzog–Pardi, Math. Comp. 2014).
 
 **Proof.** Put h = x^{7/8}. As ψ − θ is nondecreasing, θ(x+h) − θ(x) > h − E(x) − E(x+h) − 1.4262 √(x+h) = h(1 − r(x)). Every term of r(x) is decreasing in L = log x for L ≥ 16, and r(e^{41.56}) = 0.99992 < 1 (`short.py`, mpmath, 40 digits; r = 1 at L = 41.55892), so the claim holds for x ≥ e^{41.56} = 1.1202·10^18. For 4186.14 ≤ x < 4·10^18, (I4) gives p_{n+1} − x ≤ 1476 ≤ x^{7/8} (1476^{8/7} = 4186.13). For 2 ≤ x < 4186.14 the worst case is x = p_n; a sieve to 10^7 finds no gap p_{n+1} − p_n > p_n^{7/8}. For 1 ≤ x < 2, x + x^{7/8} ≥ 2. ∎
 

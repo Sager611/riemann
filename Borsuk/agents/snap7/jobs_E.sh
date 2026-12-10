@@ -1,6 +1,6 @@
 #!/bin/bash
 # snap7 batch E: independent re-check of the row-3 certificate; stop redundant runs; transfer probes (n = 5, 6, 8) at row tops
-cd ~/riemann
+cd $(git rev-parse --show-toplevel)
 pkill -f "A_tri_s2 " ; pkill -f "B_tri_s14 " ; pkill -f "cert_row3_08550.json"
 O=Borsuk/agents/snap7/aws
 C=Borsuk/agents/snap7/cegar8.py

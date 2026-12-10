@@ -1,1 +1,0 @@
-bash Borsuk/agents/dr5/stop_bandB.sh; echo ALLDONE

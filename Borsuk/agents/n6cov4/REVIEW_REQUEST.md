@@ -35,4 +35,4 @@ Every admissible union of full copies containing F4 uses only anchor permutation
 
 ## Replay
 
-From repo root: `export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1`. Run `bash .scratch/memcap.sh 290 20 uv run --no-project --with numpy python -O Borsuk/agents/n6cov4/placement.py` (PASS); append `--mutate` to erase all lift rows and require `dual fails loss gate` (exit 1). Optional regeneration: add `--with scipy` before `python`, `--generate` after the file, cap 45 s. [Geometric mutation control](MINIMAL_FAILURES.md).
+From repo root: `export      PYTHONDONTWRITEBYTECODE=1`. Run `python -O Borsuk/agents/n6cov4/placement.py` (PASS); append `--mutate` to erase all lift rows and require `dual fails loss gate` (exit 1). Optional regeneration: add `--with scipy` before `python`, `--generate` after the file, cap 45 s. [Geometric mutation control](MINIMAL_FAILURES.md).

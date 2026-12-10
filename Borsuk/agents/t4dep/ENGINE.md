@@ -1,4 +1,4 @@
-# t4dep certificate engine (design; agent t4dep)
+# a research track certificate engine (design; agent a research track)
 
 Goal: certify contact-frame polyhedral rules (power diagrams, possibly coloured with several pieces per colour) for every four-contact
 configuration in a configuration polytope Π (vertices s⁽ᵛ⁾ ∈ ℝ⁶), generalizing crux's T4 certificate (agents/crux/T4_note.md, t4vert.c).

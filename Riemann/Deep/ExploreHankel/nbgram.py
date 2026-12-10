@@ -1,8 +1,9 @@
-# explore13: Baez-Duarte distances d_N for zeta (Vasyunin Gram) and for the Davenport-Heilbronn function f
+# analysis: Baez-Duarte distances d_N for zeta (Vasyunin Gram) and for the Davenport-Heilbronn function f
 # (exact digamma Gram), N up to Nmax.  d_N^2 = inf_c || chi - sum_k c_k F(1/(k t)) ||^2_{L^2(0,inf)},
 #   zeta: F(x) = {x} (Mellin -zeta(s)/s);  DH: F(x) = A(x) = sum_{n<=x} a_n, a = (1,k,-k,-1,0) mod 5 (Mellin f(s)/s).
 # Usage: uv run --no-project --with mpmath --with numpy --with scipy python3 nbgram.py Nmax_zeta Nmax_dh
 #   (reported run: 1280 400, about 90 s single-threaded; results in results.txt)
+import os as _paths_os
 import sys, math
 import numpy as np
 from math import gcd
@@ -127,7 +128,7 @@ if __name__ == "__main__":
             v = dN2(Gz, bz, N)
             extra = f"  [mp40: {dN2(Gz, bz, N, prec=True):.10f}]" if N in (10, 30) else ""
             print(f"  {N:5d} {v:.8f} {v*math.log(N):.5f}{extra}", flush=True)
-    np.save("/Users/adriansager/playground/riemann/.scratch/explore13/Gz.npy", Gz)
+    np.save((_paths_os.environ.get('RIEMANN_PATH_D87770BDE4', 'input-d87770bde4.npy')), Gz)
     Gd, bd = gram_dh(ND)
     print("DH: N, d_N^2, d_N^2 log N")
     for N in [2, 5, 10, 20, 40, 80, 100, 160, 200, 300, 400]:
@@ -135,4 +136,4 @@ if __name__ == "__main__":
             v = dN2(Gd, bd, N)
             extra = f"  [mp40: {dN2(Gd, bd, N, prec=True):.10f}]" if N in (10, 30) else ""
             print(f"  {N:5d} {v:.8f} {v*math.log(N):.5f}{extra}", flush=True)
-    np.save("/Users/adriansager/playground/riemann/.scratch/explore13/Gd.npy", Gd)
+    np.save((_paths_os.environ.get('RIEMANN_PATH_70CF1D8C2F', 'input-70cf1d8c2f.npy')), Gd)

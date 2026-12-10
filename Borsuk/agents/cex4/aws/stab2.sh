@@ -1,1 +1,0 @@
-for rr in 0.330 0.329 0.328 0.326 0.323 0.320; do for np_ in 2 3; do BSTEP=2 MAXFEV=4000 OMP_NUM_THREADS=1 timeout 4200 $PY Borsuk/agents/cex4/c15_stab2.py $rr $np_ 4 $np_ > Borsuk/agents/cex4/aws/stab2_${rr}_np${np_}.out 2>&1 & done; done; wait

@@ -5,5 +5,5 @@ set -eo pipefail
 cd "$(dirname "$0")/../../.."
 for n in 3 4 5 6 7; do python3 Borsuk/agents/simplex8/cert_phi.py $n 0 44; done
 python3 Borsuk/agents/simplex8/cert_phi.py 8 32 44
-UV_OFFLINE=1 uv run --no-project --with numpy --with scipy python Borsuk/agents/simplex8/cert_local8.py | tail -1
+UV_OFFLINE="${UV_OFFLINE:-1}" uv run --no-project --with numpy --with scipy python Borsuk/agents/simplex8/cert_local8.py | tail -1
 python3 Borsuk/agents/simplex8/cert_sharp8.py

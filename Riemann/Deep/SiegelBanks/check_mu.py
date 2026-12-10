@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Numerical check of Banks 2610.31402, Prop. mu: for every Q-subspace U of K (dim r) and every set T
 of t embeddings, rank(u^T) >= t r / n_K; hence mu(Gamma) = n_K/s.  Fields K = Q(sqrt d, xi_l), k = Q,
-S = {1} u (G \ G_F), F = Q(sqrt d).  numpy only, < 100 MB, < 60 s."""
+S = {1} u (G \ G_F), F = Q(sqrt d).  numpy only, < [measurement omitted], < 60 s."""
 import itertools, random
 import numpy as np
 

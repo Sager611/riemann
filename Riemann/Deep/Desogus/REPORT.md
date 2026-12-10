@@ -15,7 +15,7 @@ DISCOVERY: Desogus (arXiv 2609.20367v3) Theorem 8.6, ineq. (201), is false: on w
 
 ## Failing step: (201)
 - H_k f = (−A_k^{-1}B f, f) minimises the form over every old-core completion. So (201) implies Q(v) ≥ g_k⟨e_k,v⟩² for every odd v on window log(k+1). Here e_k is the unit collar "true ground": q_Y(t) = t^{-1/2} (Lemmas 6.4 and 6.8), which in physical coordinates is sgn(y)e^{-|y|/2} on a_k < |y| < a_{k+1}.
-- **Rigorous refutation** (`.scratch/desogus/rigorous.py`; Arb balls, 3000 bits, `acb.integral`, exact rational G(s) = ∫P(x)P(x−s)): v is an explicit odd polynomial (Galerkin solution of A v = e). The explicit-formula pieces (pole, archimedean, primes) use the convention verified against zeta zeros to 1e-28 (Riemann/Deep/Weil).
+- **Rigorous refutation** (`[local file]`; Arb balls, 3000 bits, `acb.integral`, exact rational G(s) = ∫P(x)P(x−s)): v is an explicit odd polynomial (Galerkin solution of A v = e). The explicit-formula pieces (pole, archimedean, primes) use the convention verified against zeta zeros to 1e-28 (Riemann/Deep/Weil).
 
 | k (window log(k+1)) | deg v | Q(v)/⟨e_k,v⟩² (enclosure) | paper's bound |
 |---|---|---|---|
@@ -39,11 +39,11 @@ Failing step: `Thm86Quant k g` (consequence of (201)); `Witness7` (the Arb fact,
 - v3/v4 claim to close all of these ("seven-point ledger"). Not found elsewhere: a proof that (201) is *false*, the quantitative witness, or the fact that B_k is inconsistent with Q(e_k). **New, pending reviewer judgement.**
 
 ## Files
-- `.scratch/desogus/refute.py` (Galerkin, float-free Arb midpoints)
-- `rigorous.py` and `rigorous.log` (the certificate; about 40-75 s each, 1 core, < 60 MB)
+- `[local file]` (Galerkin, float-free Arb midpoints)
+- `rigorous.py` and `rigorous.log` (the certificate; about 40-75 s each, , < [measurement omitted])
 - `diag.py` (Q(e_k)), `diag_check.py` (Galerkin cross-check, λ_min of A_7 and A_8)
 
-Paper text: /tmp/riemann/desogus.txt. Referee report: /tmp/riemann/referee.txt.
+Paper text: [local path] Referee report: [local path]
 
-## Reviewer note (orchestrator)
+## Reviewer note
 - Dichotomy: (201) needs A_7 ≻ 0 to define H_7. If A_7 is not ≻ 0, the base certificate 6.64 fails; otherwise (201) fails by the witness. Either way the proof breaks.

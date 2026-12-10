@@ -7,6 +7,9 @@ non-obtuse S is triangle-free: the proposer gets one clause per triangle of H_s,
 pairwise at angle < 90 (compatible and non-orthogonal).
 CEGAR as in cegar.py (proposer = SAT over subsets with x0, no obtuse pair, no K4; refuter = tabu, kissat on failure).
 Usage: d1_orth.py SET S TL"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import sys, json, time, os, subprocess, tempfile
 import numpy as np
 from pysat.solvers import Solver
@@ -69,15 +72,15 @@ def block(c):
         y = nxt; nxt += 1; A.add_clause([-y, int(U[e]) + 1]); A.add_clause([-y, int(V[e]) + 1]); cl.append(y)
     A.add_clause(cl); return len(cl)
 def kissat5(n, Us, Vs, tl=1800):
-    fd, fn = tempfile.mkstemp(suffix='.cnf', dir='/tmp'); os.close(fd); k = 5
+    fd, fn = tempfile.mkstemp(suffix='.cnf', dir=(_paths_tmp())); os.close(fd); k = 5
     with open(fn, 'w') as f:
         f.write('p cnf %d %d\n' % (k * n, n + k * len(Us) + (2 if len(Us) else 0)))
         base = (k * np.arange(n))[:, None] + np.arange(1, k + 1)[None, :]; np.savetxt(f, np.c_[base, np.zeros(n, np.int64)], fmt='%d')
         for c in range(k): np.savetxt(f, np.c_[-(k * Us.astype(np.int64) + c + 1), -(k * Vs.astype(np.int64) + c + 1), np.zeros(len(Us), np.int64)], fmt='%d')
         if len(Us): f.write('%d 0\n%d 0\n' % (k * int(Us[0]) + 1, k * int(Vs[0]) + 2))
-    try: p = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True, timeout=tl); rc = p.returncode; out = p.stdout
+    try: p = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True, text=True, timeout=tl); rc = p.returncode; out = p.stdout
     except subprocess.TimeoutExpired: rc = -1; out = ''
-    if rc == 20: os.rename(fn, 'Borsuk/.scratch/d1orth_cand_%d.cnf' % int(time.time()))
+    if rc == 20: os.rename(fn, (_paths_os.environ.get('RIEMANN_PATH_83F1DB0508', 'input-83f1db0508-%d')) % int(time.time()))
     else: (os.path.exists(fn) and os.remove(fn))
     if rc != 10: return rc, None
     col = np.full(n, -1)

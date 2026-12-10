@@ -40,7 +40,7 @@ Statement (D l.46): n ≥ 1, Δ = n² − 4N ≥ 100, α ∈ O_Δ primitive, m =
   bound 10 − 0.4 − 2.2361·2.44 − 1 = 3.1440 at Δ = 100 and increasing ✓.
 - Independent numerical check (ours, ugo.c "class"): Lagrange's form of Lemma A (every |a| < √Δ/2 on the principal ρ-cycle is 1) on all
   11998 orders n ≤ 6000 with Δ ≥ 100: 0 failures (logs/class6000.log). Sharpness remark (√Δ/2 not doubleable) not re-checked.
-- Reviewer subagent (Lemma A and Corollary B pasted inline, verdict only): CORRECT; it recomputed 3.8 − √5 = 1.5639… and 8.6 − 2.44√5 = 3.1440…
+- Reviewer review (Lemma A and Corollary B pasted inline, verdict only): CORRECT; it recomputed 3.8 − √5 = 1.5639… and 8.6 − 2.44√5 = 3.1440…
 
 ## 2. Corollary B (D l.71–79) — holds as written
 
@@ -93,9 +93,9 @@ Independent recomputation (our code, ugo.c in C + d0check.py with mpmath interva
 - D₀ (d0check.log): c = 0.11 gives D₀ = 20485358601780401 exactly, worst k = 14, possible k = 1..14, base K = 15; step constant
   3.0220584767… > 2·53/52 = 2.03846 (log Π₁₅ = 40.9602194…, Π₁₅ = 614889782588491410). c = 0.037: D₀ = 9.6959·10¹⁷ ≤ 10¹⁸, base K = 16;
   c = 0.036: D₀ = 1.0279·10¹⁸ > 10¹⁸ (so 0.037 is the 3-decimal threshold of this method, as claimed).
-- Sieve (sieve.log, 190 s, 33.8 MB): Legendre tables by Euler's criterion, early exit, n ∈ [1001, 10⁹ + 1], both N: 58 + 24 survivors,
+- Sieve (sieve.log, 190 s, ): Legendre tables by Euler's criterion, early exit, n ∈ [1001, 10⁹ + 1], both N: 58 + 24 survivors,
   identical to KoppLag's survivors.txt.
-- Class groups (class6000.log, 33 s, 39 MB): all 11998 orders with n ≤ 6000 (six times the exact range of cert.py; covers every survivor),
+- Class groups (class6000.log, 33 s, ): all 11998 orders with n ≤ 6000 (six times the exact range of cert.py; covers every survivor),
   reduced primitive forms, ρ-permutation (in-degree 1 asserted), h⁺ = #cycles, h from J; 2-torsion decided WITHOUT composition by genus
   theory: Cl⁺ = Cl⁺[2] ⇔ h⁺ = 2^{μ−1}; Cl = Cl[2] ⇔ h = |Cl/Cl²| = 2^{μ−1} or 2^{μ−2} according as J ∈ Cl⁺² or not, and J ∈ Cl⁺² ⇔ every
   assigned character is +1 at −1 (odd p | Δ: needs p ≡ 1 (4); 2-adic: none for Δ odd or Δ ≡ 4 (16); ε, which is +1 at −1, for Δ ≡ 8 (32);
@@ -105,10 +105,10 @@ Independent recomputation (our code, ugo.c in C + d0check.py with mpmath interva
   and f, all 90 match the TeX tables (compare.py). n = 262: f = 2, Δ₀ = 17160, h = 16, h⁺ = 32, μ = 6. All survivors: same h, h⁺ as
   survivors.txt (h from 21 to 192), none 2-torsion. No 2-torsion order outside the list for 262 < n ≤ 6000.
 - Analytic class number formula (own L(1, χ) by the log-sine sum, double precision): 889 orders (n ≤ 300, all survivors, 47 | n > 1000),
-  max |h_an − h| = 1.7·10⁻¹⁰ (final run `ugo class 6000 300 47`, 214 s, 37 MB; same TORS/SURVCLASS lines as the first run).
+  max |h_an − h| = 1.7·10⁻¹⁰ (final run `ugo class 6000 300 47`, 214 s, ; same TORS/SURVCLASS lines as the first run).
 - Lemma A at large n (pcyc.log): principal cycle of 4008 orders (2000 pseudo-random n ∈ [10⁶, 10⁹] per family, and n = 10⁹, 10⁹ − 1,
   1001, 1000): always the 2-cycle, no |a| ∉ {1} below √Δ/2.
-- cert.py rerun on a copy (.scratch/ugoaudit/certcopy, 137 s, memcap peak 149 MB): cert_output.txt identical after masking timings
+- cert.py rerun on a copy ([local file], 137 s, resource wrapper peak [measurement omitted]): cert_output.txt identical after masking timings
   (logs/cert_rerun_output.txt), survivors.txt identical.
 
 

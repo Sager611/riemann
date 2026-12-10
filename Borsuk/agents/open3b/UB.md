@@ -1,4 +1,4 @@
-# UB.md — the union-bound lemma for central fans at the type-3 crux (agent open3b)
+# UB.md — the union-bound lemma for central fans at the type-3 crux (agent a research track)
 
 Labels: PROVED / NUMERICAL.  Notation: c3b.py; Q Haar-random in O(4); central fan cells C_k(Q) = {x : <x, Q v_k> >= <x, Q v_j> ∀j}.
 

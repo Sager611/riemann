@@ -12,6 +12,6 @@ opposite parity (chi_a odd + chi_q even, b = (1,1)), t in [10,500]: min |F|/(|L_
   vartheta_odd - vartheta_even mod pi at t = 200..500: 0.7854, 0.7854, 0.7854, 0.7854 (pi/4 = 0.7854)
 elapsed 113 s, step h = 0.04
 max |Im Z_j|/|Z_j| on the grid (reality of e^{i vartheta} e^{i theta_j} L_j): 5.7e-13
-memcap: peak 14 MB rc=0
+
       117.65 real        97.34 user        64.09 sys
-            34701312  maximum resident set size
+

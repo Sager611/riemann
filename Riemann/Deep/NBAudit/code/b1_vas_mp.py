@@ -1,7 +1,9 @@
 # nbaudit b1: independent mpmath recomputation of d_N^2 (Baez-Duarte V1, L^2(0,inf)) for N <= NM from Vasyunin's formula,
 # written from the formula alone (direct cot sum over m = 1..k-1, no symmetry trick, no fixed point); 60 digits.
-# Also V2 (constraint sum c_k/k = 0) for n <= NM. Compares with the s2-copy certified exact intervals /tmp/nbaudit/loh_V1.txt.
+# Also V2 (constraint sum c_k/k = 0) for n <= NM. Compares with the s2-copy certified exact intervals [local path]
 # usage: uv run --no-project --with mpmath --with numpy python3 b1_vas_mp.py 100
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, math, time
 import mpmath as mp
 import numpy as np
@@ -45,7 +47,7 @@ d2, _ = chol_d2(A, b2, NM - 1)         # d2[n-2] = V2 at n
 print(f'[{time.time()-t0:.1f}s] V2 done', flush=True)
 # compare with the s2-copy certified exact intervals
 loh = {}
-for line in open('/tmp/nbaudit/loh_V1.txt'):
+for line in open((_paths_os.path.join(_paths_tmp(), 'nbaudit/loh_V1.txt'))):
     N, a, b_, c, d = map(int, line.split()); loh[N] = (mp.mpf(a) / b_, mp.mpf(c) / d)
 inside = 0; worst = mp.mpf(0)
 for N in range(1, NM + 1):
@@ -57,7 +59,7 @@ print(f'V1 mpmath value inside certified [lo,hi]: {inside} of {NM}; max |v - mid
 print('min (hi - v)/(hi - lo):', mp.nstr(min((loh[N][1] - d1[N-1]) / (loh[N][1] - loh[N][0]) for N in range(1, NM + 1)), 5),
       ' min (v - lo)/(hi - lo):', mp.nstr(min((d1[N-1] - loh[N][0]) / (loh[N][1] - loh[N][0]) for N in range(1, NM + 1)), 5),
       ' max (hi - lo):', mp.nstr(max(loh[N][1] - loh[N][0] for N in range(1, NM + 1)), 5))
-Gd = np.load('/tmp/nbaudit/G_double.npy')
+Gd = np.load((_paths_os.path.join(_paths_tmp(), 'nbaudit/G_double.npy')))
 print('max |G_mp - G_double(s1 copy)| over N <= NM:', float(max(abs(G[i][j] - Gd[i, j]) for i in range(NM) for j in range(NM))))
 C = 2 + mp.euler - mp.log(4 * mp.pi)
 sg = [0, 0] + [1 if d1[N - 1] * mp.log(N) > C else -1 for N in range(2, NM + 1)]

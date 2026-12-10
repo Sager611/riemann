@@ -20,9 +20,9 @@ ARCS 220000 row 65 t 0.107421875 q 0.00023862454135217177 el 66.8
   "first_rate_decimal": 12.38344631564245,
   "seconds": 73.39062141720206
 }
-memcap: peak 24 MB rc=0
+
        80.15 real        69.89 user        44.41 sys
-            41533440  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -38,4 +38,4 @@ memcap: peak 24 MB rc=0
               183106  involuntary context switches
            164702563  instructions retired
            177694721  cycles elapsed
-             2310480  peak memory footprint
+

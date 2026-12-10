@@ -1,6 +1,6 @@
 IDEA: Weil window certificates can be split by deflating an explicit near-null ladder (the window cut-offs of Φ, Φ″, Φ⁗, …, where Φ is the Riemann–Pólya kernel whose Fourier transform Ξ kills Weil's distribution unconditionally), which leaves a macroscopically positive, RH-blind remainder and confines all high precision, and every failure we provoked, to a block of size k ≈ c (node N1).
 
-# explore17 — Gaussian free field, Liouville quantum gravity, Kahane's positive-type kernels → RH tree
+# analysis — Gaussian free field, Liouville quantum gravity, Kahane's positive-type kernels → RH tree
 
 Plain summary. The field itself (log-correlated fields, chaos, Polyakov determinants, DOZZ) gives nothing new for the tree: its one
 positivity tool, Kahane/Junnila–Saksman–Webb "positive on small balls", reproduces at best the known analytic window c = 2. But the
@@ -20,7 +20,7 @@ WeilSimple/weil_matrix.py (Arb) to all printed digits at c = 2, 3 (code/t_check.
   is σ-positive if it is a sum of continuous kernels that are positive definite AND pointwise ≥ 0 (needed for Kahane's convexity
   inequality); JSW: log(1/|x − y|) + g(x, y), g ∈ H^{d+ε}, is locally the covariance of an almost ⋆-scale-invariant field plus a
   Hölder field (positivity on small balls). Transfer facts: (i) translation-invariant pieces positive definite on ℝ sum to a Krein
-  positive-definite extension, i.e. explore8's dual certificate (ExploreGroupSOS T2), nothing new; (ii) σ-positivity proper fails for
+  positive-definite extension, i.e. analysis's dual certificate (ExploreGroupSOS T2), nothing new; (ii) σ-positivity proper fails for
   W on every window: its off-diagonal kernel −k(|u|)/2 − Σ w_n δ_{±log n} is negative near u = 0 and at every prime atom.
 - Log-correlated fields / chaos and ζ: Saksman–Webb 1609.00027, Dirichlet L-functions → the same chaos limit (2506.16115), random-model
   maxima (2103.04817, 2404.08575), Ostrovsky 1506.07488 (Bourgade–Kuan–Rodgers zero statistics ↔ chaos total mass, conjectural) and
@@ -34,7 +34,7 @@ WeilSimple/weil_matrix.py (Arb) to all printed digits at c = 2, 3 (code/t_check.
 - Closest prior art for §2 T4: Connes 2602.04022 (Letter to Riemann, TeX l. 1156, 1165, 1229): the eigenvectors of QW_λ for its
   "minuscule" eigenvalues are matched numerically by Gram–Schmidt of E(prolate vectors), E(f) lies in the radical of the Weil form,
   and FT(E(h_λ)) → Ξ; CCM 2511.22755 uses the minimal eigenvector. They do not deflate, do not measure the complement and do not
-  discuss certificates. Repo: explore8 states "no explicit augmentation ideal exists" (ExploreGroupSOS T1) — corrected here.
+  discuss certificates. Repo: analysis states "no explicit augmentation ideal exists" (ExploreGroupSOS T1) — corrected here.
 - Novelty scan (titles): arXiv math.NT and math.SP listings 2026-10 and 2026-11, show=2000: nothing on deflating Weil window
   certificates; nearest titles 2610.32704 (spectral convergence, assumes RH), 2611.02944 (positivity of Ξ, N6), both seen.
 
@@ -100,10 +100,10 @@ Q(Φ^{(j)}|_W, h) = −Q_ℝ(Φ^{(j)}1_{W^c}, h). Tests (Arb closed forms → mp
   The first rung ratio is ≈ (2πc)² (924 vs 987 at c = 5, 4468 vs 3948 at c = 10), decreasing along the ladder.
 - Consequence for certificates (estimate, not yet run): with V = span{Φ^{(j)}|_W}, Q ≥ 0 on the window ⟺ Q_{V⊥} > 0 (margin
   0.3–0.7 here: a double-precision factorisation suffices) and the k × k Schur block S = Q_V − B Q_{V⊥}^{−1} Bᵀ ≥ 0. S's entries are
-  ~Q(Φ|_W) ≈ Φ(L/2)² = (2π²c^{9/4}e^{−πc})² up to factors polynomial in c, its bottom is λ_min (ln(1/λ_min)/c = 7.8, 9.75, 11.8 at c = 5, 10, 47; explore8: → 4π), so along the
+  ~Q(Φ|_W) ≈ Φ(L/2)² = (2π²c^{9/4}e^{−πc})² up to factors polynomial in c, its bottom is λ_min (ln(1/λ_min)/c = 7.8, 9.75, 11.8 at c = 5, 10, 47; analysis: → 4π), so along the
   bottom direction S needs relative accuracy λ_min/Q(Φ|_W) ≈ e^{−5.5c}: B and Q_V from the tail integrals (no cancellation), and
   Q_{V⊥}^{−1}B by iterative refinement with matrix entries good to ≈ 8c bits (graded error analysis: each ladder direction measured
-  against its own size) instead of ≈ 17c bits everywhere. explore8 T1's lemma is not violated: the 17c bits are still resolved, but
+  against its own size) instead of ≈ 17c bits everywhere. analysis T1's lemma is not violated: the 17c bits are still resolved, but
   only inside the k × k block S. At c = 47 (ε₄₇ = 1.9e-242): k ≈ 50 per parity, a 53-bit factorisation of the big block plus ~10
   refinement sweeps at ≈ 400 bits, against Chekmachev's order-7170 matrix at ≈ 800 bits (estimate, not run). Untested: the margin of
   Q_{V⊥} in the full space (the lattice method's high-frequency "sporadic bad nodes" lie beyond E_N, N ≤ 120 here) and the rigorous
@@ -150,7 +150,7 @@ Next step for T4 (one run): re-certify c = 16 (Chekmachev: order 133 at 512 bits
 Q_{V⊥} in double precision with rigorous rounding, B and Q_V from the tails Φ^{(j)}1_{|u|>L/2} in Arb, S in Arb — and compare cost.
 
 ## Suggested NOGO line
-- explore17 (Orca, exploration: Gaussian free field, Liouville gravity, Kahane/Junnila–Saksman–Webb positive-type kernels, Polyakov/DOZZ → N1, N13) IDEA (engineering): Kahane pieces + norm-dominated remainder certify only half-width 0.029/0.107/(ln 2)/2 (c = 2 exactly; w_2 = 0.49 ≫ λ_min 1.3e-3), σ-positivity fails (negative jump kernel), W − pole is Markov (Λ ≥ 0) but the pole is anti-Markov; the window ground state is ≈ Φ|_W (cos 0.9996 at c = 10, nodeless; Sturm only for k ≤ 3), and deflating Φ^{(j)}|_W (Weil's unconditional radical, FT Ξ·t^j) removes the near-null ladder rung by rung, leaving λ_min 0.57/0.72 (c = 5), 0.29/0.34 (c = 10), 0.31/0.33 (c = 20, K = 24); off-line-zero and weight-perturbation failures all sit in the k ≈ c ladder block, so certificates need high precision only there (explore8's "no explicit augmentation ideal" corrected); Polyakov/DOZZ/chaos give nothing [ExploreGFF](Riemann/Deep/ExploreGFF/REPORT.md)
+- analysis IDEA (engineering): Kahane pieces + norm-dominated remainder certify only half-width 0.029/0.107/(ln 2)/2 (c = 2 exactly; w_2 = 0.49 ≫ λ_min 1.3e-3), σ-positivity fails (negative jump kernel), W − pole is Markov (Λ ≥ 0) but the pole is anti-Markov; the window ground state is ≈ Φ|_W (cos 0.9996 at c = 10, nodeless; Sturm only for k ≤ 3), and deflating Φ^{(j)}|_W (Weil's unconditional radical, FT Ξ·t^j) removes the near-null ladder rung by rung, leaving λ_min 0.57/0.72 (c = 5), 0.29/0.34 (c = 10), 0.31/0.33 (c = 20, K = 24); off-line-zero and weight-perturbation failures all sit in the k ≈ c ladder block, so certificates need high precision only there (analysis's "no explicit augmentation ideal" corrected); Polyakov/DOZZ/chaos give nothing [ExploreGFF](Riemann/Deep/ExploreGFF/REPORT.md)
 
 ## Files (Riemann/Deep/ExploreGFF/)
 - REPORT.md (this file); code/gw.py (float64 Galerkin pieces: LK, LOG, V, pole, primes, DH coefficients); code/t_check.py (agreement
@@ -160,6 +160,6 @@ Q_{V⊥} in double precision with rigorous rounding, B and Q_V from the tails Φ
   (run2.log's high-precision c = 5, 10 lines are NaN from Arb radius growth in inverse iteration; run3 supersedes them). Uses
   ../WeilSimple/weil_matrix.py (Arb closed forms).
 - Run: uv run --no-project --with numpy --with mpmath --with python-flint python3 code/<script> (single-threaded, < 10 min each,
-  < 100 MB).
+  < [measurement omitted]).
 
 RH relevance: N1 (window-certificate cost; RH content localized in the k ≈ c ladder block), N13 (CCM's ground state ≈ Φ|_W)

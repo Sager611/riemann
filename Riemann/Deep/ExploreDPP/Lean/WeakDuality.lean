@@ -3,7 +3,7 @@ import Mathlib.Analysis.Fourier.FourierTransformDeriv
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
-# Lamzouri's small-gap criterion has a floor: weak duality (explore34, N8)
+# Lamzouri's small-gap criterion has a floor: weak duality (analysis, N8)
 
 Lamzouri, arXiv 2611.14486, Thm Main2 (SmallGapsPaper.tex l. 392-400): for 1/2 < θ < 4/7, 0 < λ ≤ 1 and
 a nonnegative even compactly supported f ∈ C_c²(ℝ) with f^(0) = 1, f^(u) ≤ 0 for |u| > λ and

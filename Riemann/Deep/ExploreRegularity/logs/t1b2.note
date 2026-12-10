@@ -1,1 +1,1 @@
-previous run: killed by memcap at 379 MB (dict-based diagonal); replaced by capped numpy diagonal
+previous run: killed by resource wrapper at [measurement omitted] (dict-based diagonal); replaced by capped numpy diagonal

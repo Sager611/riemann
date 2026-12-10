@@ -8,7 +8,7 @@ R 1 6.46e46 True 1171 2.0312740096310505e-06 57 138s
   probe: fails at x = 10^46.810759 after 128 boxes 143s
 dumped 3513 boxes
       143.78 real       119.59 user         1.94 sys
-            37781504  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -24,5 +24,5 @@ dumped 3513 boxes
               230950  involuntary context switches
            408385120  instructions retired
            166883246  cycles elapsed
-            15483408  peak memory footprint
-memcap: peak 22 MB rc=0
+
+

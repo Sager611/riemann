@@ -6,4 +6,4 @@
 c 279 RAT lemmas in core; 3990 redundant literals in core lemmas
 s VERIFIED
 c verification time: 0.988 seconds
-memcap: peak 55 MB, rc 0, 1 s
+

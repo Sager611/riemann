@@ -1,4 +1,4 @@
-# Review 6: Theorem FPN* and the frame remarks (fresh reviewer subagent, 2026-12-02 ~15:47 UTC; report returned inline, saved by normal4)
+# Review 6: Theorem FPN* and the frame remarks
 
 1. Proof of FPN* (L1 step, reverse triangle inequality) — NO GAPS.
 2. Lemma B(δ) ⟹ FPN*(ε) for 2 sin(ε/2) ≤ δ — MINOR: say "closed 5-cover" (assign each point any covering index), not "5-partition".

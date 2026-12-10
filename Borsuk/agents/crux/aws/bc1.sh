@@ -1,1 +1,0 @@
-bash Borsuk/agents/crux/aws_bandc.sh Borsuk/agents/crux/jobs_bc1.txt bc1 3

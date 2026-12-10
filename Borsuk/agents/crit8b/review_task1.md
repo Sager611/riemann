@@ -1,4 +1,4 @@
-You are a fresh, skeptical mathematical reviewer. Work in /Users/adriansager/playground/riemann (read-only except you may run the commands below). Give a verdict COMPLETE (no gaps) or GAPS (list each gap precisely). Be concise. Time budget: under 2 minutes; do not explore the repo beyond the files named.
+You are a fresh, skeptical mathematical reviewer. Work in [local path] (read-only except you may run the commands below). Give a verdict COMPLETE (no gaps) or GAPS (list each gap precisely). Be concise. Time budget: under 2 minutes; do not explore the repo beyond the files named.
 
 CONTEXT. Borsuk problem in R^8: a counterexample needs a finite X ⊂ R^8, diam 1, whose diameter graph has chi >= 10. Candidate graph H = G13[K3] minus one vertex in blocks 0 and 2, where G13 = Cay(Z13, ±{1,5}) (triangle-free, alpha 4) and G[K3] replaces each vertex by a K3 ("block") and each edge by K_{3,3}. H has 37 vertices: blocks B_v of size 3 (v ≠ 0,2) and 2 (v = 0, 2). A "realisation" of H in R^8 is a map x: V(H) -> R^8 with |x_u - x_w| = 1 on edges and <= 1 for all pairs (coincident points allowed for non-adjacent vertices).
 
@@ -76,7 +76,7 @@ print(json.dumps({'VERDICT': 'P13 CERTIFIED', 'LAMBDA': str(lam), 'mu_rows': len
                   'floor_bounds': bounds, 'max_subset_size_used': max(bin(reps[k]).count('1') for k in range(nv_) if any(k == kk for _, rr, _m in c['mu'] for kk, _v in rr))}))
 
 -----
-Run it: cd /Users/adriansager/playground/riemann && uv run --no-project python Borsuk/agents/crit8b/code/p13_verify.py Borsuk/agents/crit8b/out/p13_cert.json   (expected output: VERDICT P13 CERTIFIED).
+Run it: cd [local path] && uv run --no-project python Borsuk/agents/crit8b/code/p13_verify.py Borsuk/agents/crit8b/out/p13_cert.json   (expected output: VERDICT P13 CERTIFIED).
 
 CLAIM 2 (Theorem S13, hand proof of the special case all dim Y_v = 3, D = 9: impossible). C4 lemma: if Y_a ⊥ Y_b ⊥ Y_c ⊥ Y_d ⊥ Y_a in R^D then dim(Y_a∩Y_c) + dim(Y_b∩Y_d) >= dim Y_a+dim Y_b+dim Y_c+dim Y_d − D. Proof: T := (Y_a ⊕ Y_b)^⊥; Y_c ⊥ Y_b gives Y_c ⊂ Y_a ⊕ T, Y_d ⊥ Y_a gives Y_d ⊂ Y_b ⊕ T; for y = a'+t ∈ Y_c, y' = b'+t' ∈ Y_d, <y,y'> = <t,t'>, so π_T(Y_c) ⊥ π_T(Y_d) and dim π_T(Y_c) + dim π_T(Y_d) <= dim T = D − d_a − d_b, with dim π_T(Y_c) = d_c − dim(Y_c ∩ Y_a), dim π_T(Y_d) = d_d − dim(Y_d ∩ Y_b). Apply to the 13 squares (v, v+1, v+6, v+5): i(v+1, v+5) + i(v, v+6) >= 3 where i(a,b) = dim(Y_a ∩ Y_b); summing, sum_a i(a,a+4) + sum_a i(a,a+6) >= 39. Inside Y_a the subspaces Y_a∩Y_{a+4} and Y_a∩Y_{a−4} are orthogonal (a+4 and a−4 differ by 8 ≡ −5: adjacent), so i(a,a+4)+i(a−4,a) <= 3; summing over a: 2·sum_a i(a,a+4) <= 39, so sum <= 19; same for differences ±6 (a+6, a−6 differ by 12 ≡ −1). Total <= 38 < 39. ∎
 

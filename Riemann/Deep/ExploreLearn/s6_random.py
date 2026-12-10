@@ -1,4 +1,4 @@
-# explore31 s6: random designs of the Baez-Duarte density at larger N with a fine pool (no pool-coarseness artefact):
+# analysis s6: random designs of the Baez-Duarte density at larger N with a fine pool (no pool-coarseness artefact):
 # theta = 1 pinned, N-1 dilations Q/k with k uniform in (Q, QN] (theta density prop. 1/theta^2 on [1/N, 1)), Gram on the fly (Vasyunin).
 # usage: uv run --no-project --with numpy --with scipy python3 s6_random.py N Q REPS
 import sys, math, time

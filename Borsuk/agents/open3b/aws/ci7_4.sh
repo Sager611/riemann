@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/cert_inv5.py 3.0 40 20 25 v7g4

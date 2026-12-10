@@ -1,7 +1,7 @@
 NEW: no source found states, for varying quadratic fields Q(√D), a Sato–Tate condition (cos θ_p in an interval) on primes in every ideal class with any power of ∣D∣, per D or on average, nor a joint (ideal class, Sato–Tate) equidistribution in a range x ≥ ∣D∣^{O(1)}; nor the hybrid family density of Proposition F′. Caveat: the only prior statement of this shape is this project's own RSFam (Theorem D, degree ≤ 2; Theorem D_M, sketched for all degrees with threshold (M+7)/3).
 
 # ChebST novelty audit (2026-10-21)
-Scripts and raw outputs were in `.scratch/chebst/` (deleted after the run; counts and hits are reproduced here).
+Scripts and raw outputs were in `[local file]` (deleted after the run; counts and hits are reproduced here).
 
 ## What was searched
 - arXiv API, 34 phrase queries (Sato–Tate × ideal class / class group / ring class / binary quadratic / quadratic forms primes / imaginary quadratic / dihedral / Linnik / least prime / Hecke characters / sectors / x²+ny² / almost all fields / almost all discriminants / short intervals / Bombieri–Vinogradov / progressions / quadratic fields; "Chebotarev-Sato-Tate"; Sato–Tate × Chebotarev × families; symmetric power × class group / theta series × Rankin–Selberg / zero density × family / large sieve; "effective Sato-Tate"; joint distribution × Hecke eigenvalues × class group; equidistribution × ring class field × modular form; Frobenius × Sato–Tate × Galois extension; primes represented × binary quadratic form × Fourier coefficients; Hecke eigenvalues × ideal classes × primes; Chebotarev × almost all × zero density; zero density × class group characters × Rankin–Selberg; vertical Sato–Tate × class group; Sato–Tate × Hecke Grössencharacters). Most phrase queries return 0–4 hits.
@@ -11,7 +11,7 @@ Scripts and raw outputs were in `.scratch/chebst/` (deleted after the run; count
 - Zenodo API: 8 free-text queries (useless: OR-matching) and 12 quoted-phrase queries (anonymous page size 25). Hits: Lee 22168461, 21743631, 22112048, 23118170 (Chebotarev–Sato–Tate in growing arithmetic progressions, fixed fields, partly under symmetric-power GRH), Caldin 23115432 (Bianchi forms), Chen 22883179 (Bost–Connes); nothing on ideal classes of varying fields.
 - OpenAlex: 8 searches (Sato–Tate × ideal class group primes / binary quadratic forms / ring class field / almost all imaginary quadratic fields / short intervals; Chebotarev–Sato–Tate joint; symmetric power × class group characters × zero density; Hecke eigenvalues × primes represented by quadratic forms), 25 results each, plus Crossref metadata for Wong (JNT 196 (2019), doi 10.1016/j.jnt.2018.09.010; abstract not available).
 - Semantic Scholar: 4 queries, 1 answered (rate limit); nothing new.
-- openai/math preprints (GitHub API): 749 entries (unchanged since the RSFam audit); keyword scan of titles: nothing on Sato–Tate, Chebotarev or class groups.
+- the cited source/math preprints (GitHub API): 749 entries (unchanged since the RSFam audit); keyword scan of titles: nothing on Sato–Tate, Chebotarev or class groups.
 - GXL evidence API: every call returned HTTP 429 (daily quota exhausted by other runs); no claims checked. Fallbacks above.
 - Full text read (TeX): Humphries–Thorner 2103.05634 (Theorem 4.1, Corollary 4.3), Pascadi–Thorner 2508.14888 (Theorem 1.1, Corollary 1.2, §holder), Thorner 2002.10450 (rg: no Chebotarev, class group, ray class or quadratic-field content).
 

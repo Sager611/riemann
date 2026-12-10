@@ -1,6 +1,6 @@
 AUDIT PASSED: the claim (2p − 1 ≥ 0.344982508 of the zeros of b_1e^{iθ_1}L(s,χ_1) + b_2e^{iθ_2}L(s,χ_2) on the line, odd multiplicity) holds; one citation gap (DERIVATION §8.2 uses Lamzouri's unproved "dyadic variant" of Garunkštis–Paliulionytė's pair-correlation lemma) is closed by a full-range route that needs only their published statement (FULLPROOF §G).
 
-Auditor: lcaudit (Orca), 2026-11-20, 08:32–09:08 UTC. Target: discoveries/linear-combinations-line.md; Riemann/Deep/IsoZero/ REPORT.md "Side result", DERIVATION.md §8, cert8.py. Chain with source lines: [FULLPROOF.md](FULLPROOF.md).
+Auditor: lcaudit, 2026-11-20, 08:32–09:08 UTC. Target: discoveries/linear-combinations-line.md; Riemann/Deep/IsoZero/ REPORT.md "Side result", DERIVATION.md §8, cert8.py. Chain with source lines: [FULLPROOF.md](FULLPROOF.md).
 Sources (latest versions, TeX): Wu arXiv 1802.09704v2 (Math. Z. 293 (2019)); Lamzouri arXiv 2610.26841v2; Garunkštis–Paliulionytė (GaPa), Glasnik Mat. 60(80) (2025) 207–227, accepted manuscript (journal site, pGM7479.pdf).
 
 ## Short answer
@@ -34,7 +34,7 @@ Sources (latest versions, TeX): Wu arXiv 1802.09704v2 (Math. Z. 293 (2019)); Lam
 - Same parity, mod 5 (the smallest admissible case): Davenport–Heilbronn F (b = (1,1); its known off-line zero 0.808517 + 85.699348i reproduced, |F| = 1.3e−6) has 90–96% of the main-term count as sign changes in each dyadic block up to 2000 ((1000,2000]: 1011 of 1124.5); b = (1,−1): 56–70%, rising. Calibration (L_a alone): sign changes = main term ± 0.4 in every block. Consistent with ≥ 34.5% (a liminf claim; numerics only check the setting).
 
 ### 4. Certificate (FULLPROOF §E5–E6)
-- cert8.py copied to .scratch/lcaudit/run and run under memcap: output identical to IsoZero/logs/cert8.log.
+- cert8.py copied to [local file] and run under resource wrapper: output identical to IsoZero/logs/cert8.log.
 - Independent method: C(f_0) by quadrature = closed form to 15 digits; c = 10⁻⁴: λ = 1.22382e−7 (β_T ≈ −2/3, so λ_C = 2(1 − K(2c))), ρ_max = 1.2236206, α_ρ(1.2036) = 0.6702740537 (y* = 1.38857), B = 1.403822e−5, p = 0.672491254144, 2p − 1 = 0.344982508288; c = 10⁻³: 0.344974576351. Both match cert8 to all printed digits.
 
 ## New findings
@@ -50,7 +50,7 @@ Sources (latest versions, TeX): Wu arXiv 1802.09704v2 (Math. Z. 293 (2019)); Lam
 - Numerics stop at t = 2000 (DH blocks), a sanity check of the setting only.
 
 ## Files
-FULLPROOF.md (chain, source lines, repair §G); mainterm_sym.py, mainterm_num.py (Wu's main term: symbolic, exact sums); indep_p.py (independent p); zeros_F.py, zeros_F2.py (zeros of F, parity test); logs/: cert8_rerun.log, mainterm_sym.log, mainterm_num.log, indep_p.log, zeros_F.log, zeros_F2.log, review.log, peaks.txt (memory/time; one indep_p attempt was killed by memcap at a sampled 1.9 GB and rerun chunked at 123 MB).
+FULLPROOF.md (chain, source lines, repair §G); mainterm_sym.py, mainterm_num.py (Wu's main term: symbolic, exact sums); indep_p.py (independent p); zeros_F.py, zeros_F2.py (zeros of F, parity test); logs/: cert8_rerun.log, mainterm_sym.log, mainterm_num.log, indep_p.log, zeros_F.log, zeros_F2.log, review.log, peaks.txt (memory/time; one indep_p attempt was killed by resource wrapper at a sampled  and rerun chunked at [measurement omitted]).
 
 
 ## Dependent: LinComb3 (2026-11-20, follow-up; LinComb3 DERIVATION §5, §8, §9.3; LC3Audit REPORT l.49)

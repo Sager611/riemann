@@ -1,4 +1,4 @@
-# LAYER.md — joint compatibility gives a δ² law near r = 3/10: the layer theorem (agent chords4, 3 Dec 2026)
+# LAYER.md — joint compatibility gives a δ² law near r = 3/10: the layer theorem (agent a research track, 3 Dec 2026)
 
 **TL;DR.** (1) PROVED + certified: joint compatibility of all near-diameter chords (= the constant-width completion, a second-order
 law |f″ + f| ≤ 1/2 for φ = h_K − 1/2) yields a δ² law E₁ ≤ 54,300δ² (δ ≤ 0.0042) and UB(1)/PCF for r ≤ 0.3042 (M1: 0.302), with an

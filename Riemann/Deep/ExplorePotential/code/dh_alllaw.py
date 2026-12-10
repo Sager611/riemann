@@ -1,4 +1,4 @@
-# dh_alllaw.py (explore35): all-ordinate law for DH: S_all = S_on + sum_off 2 x^{i gamma} vs its Landau value; residual = -2 E_off (Lemma 1).
+# dh_alllaw.py (analysis): all-ordinate law for DH: S_all = S_on + sum_off 2 x^{i gamma} vs its Landau value; residual = -2 E_off (Lemma 1).
 import json, math, sys, numpy as np
 sys.path.insert(0, '.')
 from dh_ft import coeffs

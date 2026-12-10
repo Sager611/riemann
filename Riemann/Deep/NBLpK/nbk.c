@@ -7,7 +7,7 @@
    Fields (type): 0 = Q (regression against NBLp), 1 = Q(i) (chi_{-4}), 2 = Q(sqrt 5) (chi_5).
    For quadratic K: a_K = 1 * chi, b_K multiplicative with b(p) = -(1+chi(p)), b(p^2) = chi(p), b(p^e) = 0 (e >= 3).
    N*g_N and N*sum g_N are exact 64-bit integers; v in long double.
-   usage: nbk M type N1 [N2 ...]   (single-threaded; memory 2M bytes + 32 MB) */
+   usage: nbk M type N1 [N2 ...]   (single-threaded; memory 2M bytes + ) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>

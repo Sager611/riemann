@@ -53,9 +53,9 @@ Write face rays as `w_A=∑_{i∈A} β_i v_i` with `‖w_A‖=1`. The singleton 
 ## Replay / scope
 
 ```sh
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MallocLargeCache=0 UV_OFFLINE=1
-bash .scratch/memcap.sh 290 10 uv run --no-project --with numpy python -O Borsuk/agents/n7cap/face_cuts.py
-bash .scratch/memcap.sh 290 10 uv run --no-project --with numpy --with python-sat python -O Borsuk/agents/n7cap/face_sat.py --check
+export
+python -O Borsuk/agents/n7cap/face_cuts.py
+python-sat python -O Borsuk/agents/n7cap/face_sat.py --check
 ```
 
 No change to the reviewed compact-to-finite bridge. The obstruction here constrains mandatory witnesses under an extra template assumption, not unrestricted compact or finite star colourings. The fractional-to-integral step is not started: full (M) feasibility was not established.

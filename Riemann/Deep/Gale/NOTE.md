@@ -1,6 +1,6 @@
 # Gale's conjecture in R³: a 170-point set with β₄/D = 0.8906210556…
 
-Orca record hunt, 2026-10-22. The previous record is arXiv 2610.28828 (Voronov), a 101-point set with β₄/D = 0.8892809651. This note gives a 170-point set V′ ⊂ R³ with exact rational coordinates and
+analysis record hunt, 2026-10-22. The previous record is arXiv 2610.28828 (Voronov), a 101-point set with β₄/D = 0.8892809651. This note gives a 170-point set V′ ⊂ R³ with exact rational coordinates and
 
   **β₄(V′)/D(V′) = √(7932058815501876/10000000211897483) = 0.890621055636…**
 
@@ -25,7 +25,7 @@ The basic method:
 
 Refinements in the paper: k-core reduction, a noisy re-sorting of near-critical edges (parameters δ, η), vertex splitting into twins (single and paired), and "geometric refinement" that resamples a conjectured piecewise-smooth boundary. Reported values: 0.865 (basic), 0.872 (evolved code), 0.88928 (101 points). The best 50–250-point sets all share one structure: three long equatorial arcs, two triples of short arcs near the poles, and a few points in the polar trihedral angles. Imposing symmetry, or projecting radially onto a sphere, makes things worse. The author expected that further gains "require much greater computational resources or new ideas".
 
-## 3. Our search (scripts lived in .scratch/gale, now deleted)
+## 3. Our search (scripts lived in [local file], now deleted)
 - **Core.** For the critical prefix we get an UNSAT core from CaDiCaL via PySAT, with one selector literal per edge. We shrink it to a minimal non-4-colourable edge set by deletion, removing the shortest edges first.
 - **Local step (SLP).** Variables: displacements δ ∈ R^{3N} and s. Each LP maximises s subject to:
   - |p_ij|² + 2p_ij·(δᵢ−δⱼ) ≥ s on every core edge;
@@ -33,7 +33,7 @@ Refinements in the paper: k-core reduction, a noisy re-sorting of near-critical 
   - ‖δ‖∞ ≤ r.
 
   Here p_ij = vᵢ−vⱼ and D = 1. Both linearisations are conservative, since |p+Δ|² = |p|² + 2p·Δ + |Δ|² and |Δ|² ≤ 12r². So an accepted step is a true improvement. The trust radius doubles after a successful step that reaches the box boundary and shrinks by a factor 0.3 after a failure. After each step we renormalise, recompute the critical value from scratch with SAT, and re-extract the core ("core exchange").
-- **Paper's set.** Exact value 0.8892809651 (same as R139). The SLP on its core gives 0.8892868, so the 7-decimal table is not locally optimal. Core exchange and perturbations give 0.8892869. Basin hopping with the paper's moves (noisy pruning, twin splits, add/delete/jitter; about 2 CPU-h) gave no further gain. Random restarts with N = 50–100 reach at most 0.873; samples of the Reuleaux tetrahedron reach about 0.74.
+- **Paper's set.** Exact value 0.8892809651 (same as R139). The SLP on its core gives 0.8892868, so the 7-decimal table is not locally optimal. Core exchange and perturbations give 0.8892869. Basin hopping with the paper's moves (noisy pruning, twin splits, add/delete/jitter; about [measurement omitted]) gave no further gain. Random restarts with N = 50–100 reach at most 0.873; samples of the Reuleaux tetrahedron reach about 0.74.
 - **New move: interior refinement, then prune.** Add 60–200 points, each either a midpoint (or a random 0.3–0.7 convex combination) of a pair at distance < r, or a random convex combination of a point and two neighbours within r, with r ∈ {0.03, 0.05, 0.08, 0.12}. By (M1) this changes nothing at first. But the threshold graph gains many new vertices, and core-SLP on the enlarged set finds a different, better core. We then prune to the vertices of a minimal core, which is safe by (M2), and polish again. A move is accepted only if it improves. The first application gave 0.8893313 (274 points), which pruned to 0.8893336 (100 points).
 - **Chains of this move:**
 
@@ -43,7 +43,7 @@ Refinements in the paper: k-core reduction, a noisy re-sorting of near-critical 
   | 2 | 5 × 60 min, N ≤ 195 | 0.8905864 (167 pts) |
   | 3 | 5 × 30 min, N ≤ 199 | 0.8906211 (170 pts) |
 
-  Total about 10 CPU-h on a heavily loaded machine. An intermediate 118-point set had exact value 0.8902281369 (not kept).
+  Total about [measurement omitted] on a heavily loaded machine. An intermediate 118-point set had exact value 0.8902281369 (not kept).
 - **Rationalisation.** We centred the set, scaled it to D ≈ 1 and rounded to the grid 10⁻⁸Z³. The exact value after rounding is 0.8906210556, a loss of 1.9·10⁻⁸ from the float optimum.
 
 ## 4. Certificate (all exact)

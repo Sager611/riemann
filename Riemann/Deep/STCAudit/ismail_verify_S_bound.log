@@ -89,9 +89,9 @@ G9  the remaining numerical statements of the paper
   [PASS] Corollary 1.4: the N(T)-form constant equals C3~ + 7/8 to within 1e-10 in every row max 9.6e-12 
 
 PASS=69 FAIL=0  runtime 34s
-memcap: peak 46 MB rc=0
+
        41.53 real        29.73 user        23.09 sys
-            71581696  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -107,4 +107,4 @@ memcap: peak 46 MB rc=0
               120919  involuntary context switches
             94165611  instructions retired
             89863997  cycles elapsed
-             2179408  peak memory footprint
+

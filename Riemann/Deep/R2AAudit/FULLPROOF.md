@@ -97,7 +97,7 @@ Source: KLN, arXiv 2101.12263 (TeX "…-April2018.tex"; the brief's 1708.06672 i
   Not re-read line by line here (the δ scan above covered l. 425–1110 and 1546–1694).
 
 ## 8. K and the slot form ✓
-- E* ≤ 8.7461707·10⁻²³ (cert.log; rerun by the orchestrator identical). −log₂E* = 73.2757; K = ⌊73.2757⌋ − 1 = 72; 2⁻⁷³ = 1.0588·10⁻²² > E* ✓; K = 73 would need
+- E* ≤ 8.7461707·10⁻²³ (cert.log; rerun by the review identical). −log₂E* = 73.2757; K = ⌊73.2757⌋ − 1 = 72; 2⁻⁷³ = 1.0588·10⁻²² > E* ✓; K = 73 would need
   E* < 2⁻⁷⁴ = 5.29·10⁻²³ ✗. With δ = 1: 1.7706578·10⁻²², −log₂ = 72.258, K = 71 (2⁻⁷² = 2.12·10⁻²² > E*) ✓. CS (b_4 corrected): 7.6717883·10⁻²⁴, K = 75 ✓.
 - Rule: v_2(n) = a ≤ K ⇒ D_a(2) > 2^{−a−1} ≥ 2^{−K−1} > E* ≥ E(x) ⇒ B + D + H > E ⇒ Robin. ✓ Odd n: CLMS. n ≤ 10^(10^46.79): RobinCH. ✓
 - Slot form: p_j^{a_j+1} > 1/E* ≥ 1.14336·10²²: a_1 ≥ 73, a_2 ≥ 46, a_3 ≥ 31, a_4 ≥ 26, a_5 ≥ 21, a_6 ≥ 19 ✓ (log(1/E*)/log p_j = 73.28, 46.23, 31.56,
@@ -106,7 +106,7 @@ Source: KLN, arXiv 2101.12263 (TeX "…-April2018.tex"; the brief's 1708.06672 i
 
 ## 9. Reruns, reproduction, reviewer
 - cert.py rerun on a copy (/tmp, unchanged code): identical to logs/cert.log (KLN 8.7461707·10⁻²³ → K = 72; δ = 1: 1.7706578·10⁻²² → K = 71; CS corrected
-  7.6717883·10⁻²⁴ → K = 75; GL (20) at L = 106: 1.227034555·10⁻²³); peak RSS 39 MB, 23 s.
+  7.6717883·10⁻²⁴ → K = 75; GL (20) at L = 106: 1.227034555·10⁻²³);  , 23 s.
 - The KLN implementation used for H_0 = 3·10¹² (Ingham4 `KP`) reproduces all 20 rows of KLN Table 1 at KLN's H_0 = 3.0610046·10¹⁰ with δ as printed:
   max relative deviation 4.4·10⁻⁴ in A and B (kln_table1.py, logs/kln_table1.log; all 19 rows at 3·10¹² have Vinf > 1). At 3·10¹²: 19 rows admissible (0.60 dropped: U ≤ 1), δ ∈ [0.303, 0.307].
 - Vinf(α,k,δ) = 8α(C_5 I(1,0) + C_6 I(2,0)/k) is the T → ∞ value of V; with V decreasing in T (KLN l. 1629) the per-row check Vinf > 1 gives V > 1 for all T ≥ H_0.

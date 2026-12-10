@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""explore52 — rigorous checks at N = 4 on the lattice Z_M, for ALL off-line depths.
+"""analysis — rigorous checks at N = 4 on the lattice Z_M, for ALL off-line depths.
 (a) primal (upper bound): the CG optimum for a set (e.g. P3, off world, depth grid) re-solved on its support at 50 digits (mpmath):
     every Haar row and the normalisation hold to < 1e-40 and all weights are >= 0  =>  min E[#simple on-line]/N <= value.
 (b) dual (lower bound, every law, every depth s in [0, oo)): y = LP duals; g(C) = ns/N - y_norm - sum_r y_r f_r(C) must be >= -eps for

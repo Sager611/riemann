@@ -1,4 +1,4 @@
-# t1d_bulk.py -- explore3: eigenvalue cloud of L_b at sigma = 1/4, 1/2, 3/4 for t = 10, 20, 25:
+# t1d_bulk.py -- analysis: eigenvalue cloud of L_b at sigma = 1/4, 1/2, 3/4 for t = 10, 20, 25:
 # how many eigenvalues have |lambda| > 0.5, > 1, and the median modulus of the top-n cloud (semiclassical bulk).
 import sys, time
 import numpy as np

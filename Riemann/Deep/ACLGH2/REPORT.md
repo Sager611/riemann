@@ -130,14 +130,14 @@ exponential, slope 2.4 in log n* per prime (×11, rms .66); power, exponent 8.3 
   κ² ≈ A/2π. Their angle-weighted number is the Cramér sum 2t²∏_p E e^{δ_p}, spread up to the horizon 2πt²exp(Σ_p 2 log p/(√p − 1)).
 
 ## 5. Novelty
-python3 .scratch/lst.py over 2026-10/11 in 13 categories (math.NT, CA, CV, SP, PR, FA, CO, math-ph, OA, NA, DS, MP, GM): no title on
+python3 [local file] over 2026-10/11 in 13 categories (math.NT, CA, CV, SP, PR, FA, CO, math-ph, OA, NA, DS, MP, GM): no title on
 semilocal angles, resonances or onset (hits: 2610.32082 multiband prolate matrices, unrelated). Zenodo "semilocal": 22701239 and 22701808
 (Dollard-renormalized semilocal prolate–Jacobi, S = {∞, p} and finite S, constructions), 21906620 (certified positivity c = 14, 17, 19),
 23442026 (CCM determinant criteria): none counts angles or treats (H2ii). arXiv search, three queries: only CCsel 2006.13771,
 CC 2310.18423 and ACLG 2611.13129; ACLG expects polynomial sizes (l. 1335) and names the angle counting function as open (l. 1260). Our
-files: no NOVELTY.md mentions resonances; ExploreHankel (NOGO explore13) is about Nyman–Beurling Hankels. Known ingredients: Landau/Weyl
+files: no NOVELTY.md mentions resonances; ExploreHankel (NOGO analysis) is about Nyman–Beurling Hankels. Known ingredients: Landau/Weyl
 phase-space counting for Hankel–Toeplitz operators, Kronecker–Weyl equidistribution of (τ log p), Mertens sums. Their combination into
-N_sc = 2t²F_S and the barrier for ACLG's sizes were not found. Candidates for the orchestrator: NOGO (barrier, N13); DISCOVERIES after a
+N_sc = 2t²F_S and the barrier for ACLG's sizes were not found. Candidates for the review: NOGO (barrier, N13); DISCOVERIES after a
 reviewer verdict; the correction of aclgfals §2.4 (§3.1).
 
 ## 6. Caveats
@@ -152,11 +152,11 @@ reviewer verdict; the correction of aclgfals §2.4 (§3.1).
 - The point estimates of n* (10³–10⁹) are heuristic; only the lower bounds (in-band index, Σκ² ≈ 2F_S, 2 × pockets) are claimed.
 
 ## 7. Process note
-Five early runs broke the 300 MB cap (/usr/bin/time, decimal MB): 302, 451, 496 and 668 MB (p235_n1024, p2357_n1024, p235711_n512,
-p235711_n1024, each ≤ 2.6 s before the 1-s poller killed them) and 300.4 MB (p235711_n256, finished). The cause was semi_pair2.py's
+Five early runs broke the  cap (/usr/bin/time, decimal MB): 302, 451, 496 and  (p235_n1024, p2357_n1024, p235711_n512,
+p235711_n1024, each ≤ 2.6 s before the 1-s poller killed them) and  (p235711_n256, finished). The cause was semi_pair2.py's
 kernel table, built in up to 65536 × nterms chunks; it was fixed to ≤ 2M entries per chunk. p2_n1024 (before the fix) peaked at
-298.7 MB. All later runs stayed ≤ 245 MB (poller 0.2 s, kill at 270 MB). One
-heuristic counting run (N_ovl in §3.5's ladder comparison, 77 s) ran outside the monitor: peak not measured, estimated ≤ 250 MB from its
+. All later runs stayed ≤ [measurement omitted] (poller 0.2 s, kill at [measurement omitted]). One
+heuristic counting run (N_ovl in §3.5's ladder comparison, 77 s) ran outside the monitor: peak not measured, estimated ≤ [measurement omitted] from its
 ~10⁶-entry dictionary. One compute process at a time throughout; single-threaded.
 
 RH relevance: N13 (sizes of the conditional route of ACLG: (H2ii), the counting function of the angles, Theorem condpos, Prop. reduction)

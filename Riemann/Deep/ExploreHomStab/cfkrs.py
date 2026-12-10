@@ -1,4 +1,4 @@
-# explore9: CFKRS recipe polynomial for the family chi_{8d}, d odd squarefree (Soundararajan's family).
+# analysis: CFKRS recipe polynomial for the family chi_{8d}, d odd squarefree (Soundararajan's family).
 #   sum*_{d<=X} L(1/2, chi_8d)^k  ~  sum*_{d<=X} Q_k(log(8d/pi))
 # Q_k(L) = ((-1)^{k(k-1)/2}/k!) [prod z_j^{2k-1}] { exp((L/2) sum z) F(z) V(z) },
 #   F = A(z) prod_{i<=j} zt(z_i+z_j) prod_j g(z_j)^{-1/2},  zt(s) = s zeta(1+s),

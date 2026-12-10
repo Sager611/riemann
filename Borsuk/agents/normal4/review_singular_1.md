@@ -1,4 +1,4 @@
-# Review of SINGULAR.md §1–6 (fresh reviewer subagent, 2026-12-02 ~13:30 UTC; saved verbatim-in-substance by normal4 — the reviewer role cannot write files)
+# Review of SINGULAR.md §1–6
 
 - L1 — NO GAPS. L2 — NO GAPS. ND — MINOR (require y ≠ y′). CS — NO GAPS.
 - NM(a) — MINOR (proof arrows labelled backwards; open/closed argument valid). NM(b) — NO GAPS.

@@ -1,4 +1,4 @@
-# ceilaudit9 E30b: LP thresholds a* (W_norm = 0) by bisection, single harmonic, two bumps (optimal by Cauchy-Schwarz), explore30's constraints.
+# ceilaudit9 E30b: LP thresholds a* (W_norm = 0) by bisection, single harmonic, two bumps (optimal by Cauchy-Schwarz), analysis's constraints.
 import sys, math
 sys.path.insert(0, 'Riemann/Deep/CeilAudit9')
 from e30 import single, bounds

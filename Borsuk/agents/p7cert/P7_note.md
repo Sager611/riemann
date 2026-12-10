@@ -1,6 +1,6 @@
 # P7 certified: nearest-contact cells split K into 5 parts when r ≥ 0.38302 (n = 4), sharp at r* = 0.3830014; power cells extend this to r ≥ 0.3795
 
-Agent p7cert, December 2026. Labels: **proved** (Lemmas C, E, R, D, L, the patch bounds; reviewer subagents 2026-12-01: reduction NO GAPS, box certificate two minor gaps fixed below), **certified** (Theorem, by exact rational and outward-rounded interval computation; scripts below), **numerical** (marked).
+Agent a research track, December 2026. Labels: **proved** (Lemmas C, E, R, D, L, the patch bounds; reviewer review 2026-12-01: reduction NO GAPS, box certificate two minor gaps fixed below), **certified** (Theorem, by exact rational and outward-rounded interval computation; scripts below), **numerical** (marked).
 
 ## Theorem P7(r₀)
 Let K ⊂ ℝ⁴ be compact, diam K = 1, with smallest enclosing ball B(o, √r), r ≥ r₀ = 0.38305 (first version: r₀ = 1957/5000 = 0.3914). Let p_1, …, p_5 be the contacts of Lemma C and C_i = {x : |x − p_i| ≤ |x − p_j| ∀ j}. Then diam(K ∩ C_i) < 1 for every i, so K splits into 5 parts of smaller diameter (ties to the smallest index).
@@ -71,7 +71,7 @@ So nearest-contact cells give 5 parts for every r ≥ 0.38305, and they fail jus
 
 ## 4. Computation (certified, first method: configuration boxes)
 Driver p7drive.py: branch and bound over s ∈ [0, DMAX]¹⁰ (DMAX = dyadic ≥ d_max); leaves: outside the fundamental domain, r-pruned (Lemma R, exact rationals), or certified by p7cert. A float proxy (vertex-pair diameters with gradients) only decides when to call p7cert.
-**r₀ = 1957/5000:** 627 nodes, 314 leaves = 17 fundamental + 236 r-pruned + 61 certified (1,035,264 direction patches), 190 s on 2 cores. Independent check verify_p7.py: DMAX ≥ d_max exactly; the leaves partition the root box (recursive midpoint reconstruction, exact dyadics); every fundamental and r leaf re-proved exactly; every certified leaf re-run (ok). Output verify_0.3914.out: ALL CHECKS PASSED.
+**r₀ = 1957/5000:** 627 nodes, 314 leaves = 17 fundamental + 236 r-pruned + 61 certified (1,035,264 direction patches), 190 s on . Independent check verify_p7.py: DMAX ≥ d_max exactly; the leaves partition the root box (recursive midpoint reconstruction, exact dyadics); every fundamental and r leaf re-proved exactly; every certified leaf re-run (ok). Output verify_0.3914.out: ALL CHECKS PASSED.
 
 ## 5. Sharpness (numerical)
 The worst configuration is the family (9 unit edges, short edge s between two contacts other than p_1), r = (2 + d)/(5 + 3d); the cell of a high-weight contact has diameter 0.874 (s = 1, = √(3 − √5)), 0.914 (r₀), 1 at s* = 0.655433, r* = 0.3830014. Below r*, x and y at opposite vertices (a = τ(1,0,1,0), τ(0,1,0,1)) of one cell are at distance > 1: contact cells fail. Lower r₀ runs (0.388 … 0.384) on AWS.

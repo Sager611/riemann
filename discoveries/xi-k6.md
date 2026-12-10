@@ -8,7 +8,7 @@
 
 **Method.** SAT and exhaustive search over symmetric colourings: circulant colourings exist only up to n = 26; a block-circulant colouring on Z₁₁ × {0, 1, 2} (cyclic shift symmetry) gives n = 33; n = 34 and 36 in the searched symmetric families are UNSAT.
 
-**Certificate.** [K33_Z11x3.txt](../Riemann/Deep/Xi6/K33_Z11x3.txt) and [verify.py](../Riemann/Deep/Xi6/verify.py): all C(33,6) = 1,107,568 six-sets checked, none two-coloured. Orchestrator re-check with networkx: each two-colour union has clique number 5.
+**Certificate.** [K33_Z11x3.txt](../Riemann/Deep/Xi6/K33_Z11x3.txt) and [verify.py](../Riemann/Deep/Xi6/verify.py): all C(33,6) = 1,107,568 six-sets checked, none two-coloured. review re-check with networkx: each two-colour union has clique number 5.
 
 **Review.** Independent review (agent sidecheck): CORRECT; the definition matches every literature form (complementary, weakened, set-colouring Ramsey numbers).
 

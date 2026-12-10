@@ -4,7 +4,7 @@
   it 3: SDP value -0.00837072 -> h_J = 1.00875057 (v = 1.358222)
 r=2 d=24 kappa=3.3200 J=4: h1 (Wirtinger) = 0.99466937 ; h_J = 1.00875057  a = -0.964962 1 0.0168149 -0.022877 0.00258285 phi = {(1, 2): 0.033755039848603056, (3, 2): 0.022877036676527494}
        40.71 real        22.38 user         0.85 sys
-           180404224  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -20,5 +20,5 @@ r=2 d=24 kappa=3.3200 J=4: h1 (Wirtinger) = 0.99466937 ; h_J = 1.00875057  a = -
                55052  involuntary context switches
            511269274  instructions retired
            272944215  cycles elapsed
-            36094504  peak memory footprint
-memcap: peak 143 MB rc=0
+
+

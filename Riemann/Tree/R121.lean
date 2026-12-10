@@ -1,5 +1,5 @@
 /-!
-# Round 121 — quick audits of 6 recent arXiv papers (8 scouts; arXiv PDFs + pdftotext)
+# Round 121 — quick audits of 6 recent arXiv papers (8 review; arXiv PDFs + pdftotext)
 
 * 2610.27830 Visser (20 Oct 2026, primes in short intervals assuming RH), §3.2 proof of Theorem 2: FALSE STEP.
   It says π(n²+n) > π(n²) "is equivalent to" π(x+√x) > π(x). Only the case x = n² holds. The upper-Oppermann

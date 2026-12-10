@@ -1,4 +1,4 @@
-# CERT: Λ > 3.367 (= 3367/1000), unconditionally (explore53, 20 Nov 2026; built up as Λ > 3.34 (order 4) → 3.358 (order 5) → 3.367 (order 6))
+# CERT: Λ > 3.367 (= 3367/1000), unconditionally (analysis, 20 Nov 2026; built up as Λ > 3.34 (order 4) → 3.358 (order 5) → 3.367 (order 6))
 
 Λ = limsup (t_{n+1} − t_n)/(2π/log t_n) over consecutive ordinates of zeros on the critical line. Before: Λ > 3.324
 (GapBar, Wirtinger step). Here BM's Wirtinger step is replaced by a certified 4th-order per-gap inequality; every
@@ -61,16 +61,16 @@ r = 2, ϑ = 2499/10000, κ = 167/50, v = 21294/15625, P of degree 64 (coefficien
   h1 = 1.0156027 (optmid); the same run's standardised central moments (var 0.0932201, skew −0.00128, kurt 2.18571)
   equal `moments.py`'s float values; and `crosscheck.py` matched BM's printed integrand to 8 digits (REPORT.md).
 
-## Commands (from Riemann/Deep/ExploreShape, OMP_NUM_THREADS=1), memory peaks
+## Commands (from Riemann/Deep/ExploreShape, ), memory peaks
 | step | command | time | peak |
 |---|---|---|---|
-| per-gap (V) | `bash ../../../.scratch/memcap.sh 290 600 uv run --no-project --with python-flint python3 cert4.py 200 61` | 1 s | 36 MiB RSS |
-| amplifier | `… --with numpy --with scipy --with cvxpy python3 amp.py 64 3.34 72 logs/amp_d64_k3.34.json` | 18 s | 125 MB |
-| main terms | `… --with python-flint python3 certJ.py logs/amp_d64_k3.34.json` | 154 s | 201 MiB RSS, 168 MB memcap |
+| per-gap (V) | `python-flint python3 cert4.py 200 61` | 1 s |  RSS |
+| amplifier | `… --with numpy --with scipy --with cvxpy python3 amp.py 64 3.34 72 logs/amp_d64_k3.34.json` | 18 s |  |
+| main terms | `… --with python-flint python3 certJ.py logs/amp_d64_k3.34.json` | 154 s |  RSS,  resource wrapper |
 
 Logs: `logs/cert4_k3.34_final.log`, `logs/amp_d64_k3.34.log`, `logs/certJ_d64_k3.34.log`, `logs/certJ_d64_k3.34.json`.
 
-## Review (reviewer subagent, 20 Nov, two parallel referees, evidence pasted inline)
+## Review
 - Step 1 (shifts): no gap for j = 3, 4 (normalisation remark above; unsmoothing gives the leading term, enough here).
 - Reduction (V) ⇒ criterion: CORRECT.
 - Lemma 2: the representation (sine coefficients + f''(0), f''(g); admissibility ω⁴b_k − ω d_k ∈ ℓ²) and the termwise
@@ -100,12 +100,12 @@ Logs: `logs/cert4_k3.34_final.log`, `logs/amp_d64_k3.34.log`, `logs/certJ_d64_k3
 - Also certified: Λ > 671/200 = 3.355 with degree 64 (H/c0 = 0.0021774 ± 8.5·10⁻⁸, `logs/certJ_d64_k3.355_J5.json`,
   form `logs/cert5_m3.355.json`).
 
-| step (J = 5, d = 80) | command (OMP_NUM_THREADS=1, under `bash ../../../.scratch/memcap.sh 290 …`) | time | peak |
+| step (J = 5, d = 80) | command (, under `bash [local file] 290 …`) | time | peak |
 |---|---|---|---|
-| form | `MARGIN=1e-7 NIT=2 ROUNDS=10 JMIN=5 uv run … --with cvxpy python3 scanJ.py 2 0.2499 80 5 3.358` | 113 s | 173 MB |
-| per-gap (V) | `SRC=logs/scanJ5m_r2_d80_k3.358.json uv run … --with python-flint --with numpy python3 cert5.py m80_3.358 0 0 0 61` | 10 s | 21 MB |
-| amplifier | `uv run … python3 amp.py 80 3.358 72 logs/amp_d80_k3.358_J5.json logs/cert5_m80_3.358.json` | 40 s | 132 MB |
-| main terms | `uv run … --with python-flint python3 certJ.py logs/amp_d80_k3.358_J5.json` | 306 s | 200 MiB RSS, 142 MB memcap |
+| form | `MARGIN=1e-7 NIT=2 ROUNDS=10 JMIN=5 uv run … --with cvxpy python3 scanJ.py 2 0.2499 80 5 3.358` | 113 s |  |
+| per-gap (V) | `SRC=logs/scanJ5m_r2_d80_k3.358.json uv run … --with python-flint --with numpy python3 cert5.py m80_3.358 0 0 0 61` | 10 s |  |
+| amplifier | `uv run … python3 amp.py 80 3.358 72 logs/amp_d80_k3.358_J5.json logs/cert5_m80_3.358.json` | 40 s |  |
+| main terms | `uv run … --with python-flint python3 certJ.py logs/amp_d80_k3.358_J5.json` | 306 s |  RSS,  resource wrapper |
 
 ## UPDATE (20 Nov, 01:25 UTC): Λ > 3.365 (= 673/200), certified, order J = 6
 - **Lemma 4** (`exact6.py`): f ∈ H⁶(0, g), same free boundary data A, B as Lemma 3 (f⁽⁶⁾'s sine coefficients are
@@ -129,12 +129,12 @@ Logs: `logs/cert4_k3.34_final.log`, `logs/amp_d64_k3.34.log`, `logs/certJ_d64_k3
   **H = 9.332778·10⁻³⁶ ± 3.8·10⁻⁴³ > 0, H/c0 = 0.0013218642 ± 6.2·10⁻¹¹** (float 0.00132234), imaginary check passed
   (`logs/certJ_d80_k3.365_J6.json`). Mean values for j ≤ 6: Step 1 (any fixed j). **Hence Λ > 673/200 = 3.365.**
 
-| step (J = 6, d = 80) | command (OMP_NUM_THREADS=1, under `bash ../../../.scratch/memcap.sh 290 …`) | time | peak |
+| step (J = 6, d = 80) | command (, under `bash [local file] 290 …`) | time | peak |
 |---|---|---|---|
-| form | `MARGIN=1e-7 NIT=2 ROUNDS=12 JMIN=6 uv run … --with cvxpy python3 scanJ.py 2 0.2499 80 6 3.365` | 216 s | 180 MB |
-| per-gap (V) | `JJ=6 SRC=logs/scanJ6m_r2_d80_k3.365b.json uv run … --with python-flint --with numpy python3 cert5.py J6m80_3.365 0 0 0 61` | 10 s | 20 MB |
-| amplifier | `uv run … python3 amp.py 80 3.365 72 logs/amp_d80_k3.365_J6.json logs/cert5_J6m80_3.365.json` | 70 s | 141 MB |
-| main terms | `uv run … --with python-flint python3 certJ5.py logs/amp_d80_k3.365_J6.json` | 442 s | 248 MiB RSS, 194 MB memcap |
+| form | `MARGIN=1e-7 NIT=2 ROUNDS=12 JMIN=6 uv run … --with cvxpy python3 scanJ.py 2 0.2499 80 6 3.365` | 216 s |  |
+| per-gap (V) | `JJ=6 SRC=logs/scanJ6m_r2_d80_k3.365b.json uv run … --with python-flint --with numpy python3 cert5.py J6m80_3.365 0 0 0 61` | 10 s |  |
+| amplifier | `uv run … python3 amp.py 80 3.365 72 logs/amp_d80_k3.365_J6.json logs/cert5_J6m80_3.365.json` | 70 s |  |
+| main terms | `uv run … --with python-flint python3 certJ5.py logs/amp_d80_k3.365_J6.json` | 442 s |  RSS,  resource wrapper |
 
 ## Certified values (all unconditional; same r = 2, ϑ = 2499/10000, midpoint mollifier)
 | J | degree | κ | H/c0 (Arb) | per-gap form | log |
@@ -148,24 +148,24 @@ Logs: `logs/cert4_k3.34_final.log`, `logs/amp_d64_k3.34.log`, `logs/certJ_d64_k3
 - Form re-optimised at κ = 3.367 (`logs/scanJ6m_r2_d80_k3.367.json`, float h6 = 1.0000156); `cert5.py` (JJ=6): det C = 3.1·10⁻¹¹,
   X* = 6.8094, 3253 cells, min det S_odd ≥ 4.7·10⁻¹¹: CERTIFIED (`logs/cert6_m80_3.367.log`, form `logs/cert5_J6m80_3.367.json`).
 - Amplifier `logs/amp_d80_k3.367_J6.json` (v = 1.361752, float H/c0 = 1.460·10⁻⁵); `certJ.py` (K = 12, D = 72, Lemma T'):
-  **H = 1.14360·10⁻³⁷ ± 5.6·10⁻⁴³ > 0, H/c0 = 1.43562·10⁻⁵ ± 5.6·10⁻¹¹** (`logs/certJ_d80_k3.367_J6.json`; 337 s, 245 MiB RSS,
-  189 MB memcap). **Hence Λ > 3367/1000 = 3.367.** The float crossing of order 6 at degree 80 is ≈ 3.3670: this is the ceiling
+  **H = 1.14360·10⁻³⁷ ± 5.6·10⁻⁴³ > 0, H/c0 = 1.43562·10⁻⁵ ± 5.6·10⁻¹¹** (`logs/certJ_d80_k3.367_J6.json`; 337 s,  RSS,
+   resource wrapper). **Hence Λ > 3367/1000 = 3.367.** The float crossing of order 6 at degree 80 is ≈ 3.3670: this is the ceiling
   of the order-6 class with this amplifier family; order 7 needs a third boundary pair (f⁽⁶⁾(0), f⁽⁶⁾(g)) and better-conditioned
   SDP validation (the float J = 7 run did not converge), not attempted.
 | 6 | 80 | 3367/1000 = 3.367 | 1.43562·10⁻⁵ ± 5.6·10⁻¹¹ | `logs/cert5_J6m80_3.367.json` | `logs/certJ_d80_k3.367_J6.json` |
 
-## Reproduce the record (from Riemann/Deep/ExploreShape; every command under `bash ../../../.scratch/memcap.sh 290 1750 …`, OMP_NUM_THREADS=1)
+## Reproduce the record (from Riemann/Deep/ExploreShape; every command under `…`, )
 1. `MARGIN=1e-7 NIT=2 ROUNDS=12 JMIN=6 uv run --no-project --with numpy --with scipy --with cvxpy python3 scanJ.py 2 0.2499 80 6 3.367`
    (writes logs/scanJ_r2_d80.json; rename to logs/scanJ6m_r2_d80_k3.367.json)
 2. `JJ=6 SRC=logs/scanJ6m_r2_d80_k3.367.json uv run --no-project --with python-flint --with numpy python3 cert5.py J6m80_3.367 0 0 0 61`
 3. `uv run --no-project --with numpy --with scipy --with cvxpy python3 amp.py 80 3.367 72 logs/amp_d80_k3.367_J6.json logs/cert5_J6m80_3.367.json`
-4. `uv run --no-project --with python-flint python3 certJ5.py logs/amp_d80_k3.367_J6.json` → `certified: true` (337 s, 245 MiB RSS, 190 MB memcap).
+4. `uv run --no-project --with python-flint python3 certJ5.py logs/amp_d80_k3.367_J6.json` → `certified: true` (337 s,  RSS,  resource wrapper).
 Steps 2 and 4 are the certificate (Arb); steps 1 and 3 only produce the rational inputs (any inputs that pass 2 and 4 suffice).
 
 ## Code versions and reproducibility (20 Nov, 01:54 UTC)
 - `certJ.py` = the committed (HEAD) version: J = 4 and J = 5 certificates (old majorant, base ⌈3c/2 + K + 1⌉, valid: the
   same proof as Lemma T' with T_k = 1 and |h_k^{(n)}(0)| ≤ (k + |z| + 1)^n). Rerun on HEAD: `logs/certJ_d64_k3.34_headcheck.json`
-  equals `logs/certJ_d64_k3.34.json` in H, H/c0, s, c, tails, flags (178 s, 209 MiB RSS, 168 MB memcap).
+  equals `logs/certJ_d64_k3.34.json` in H, H/c0, s, c, tails, flags (178 s,  RSS,  resource wrapper).
 - `certJ5.py` = `certJ.py` + Lemma T' (sharper tail majorant; nothing else changed): the J = 6 certificates (3.365, 3.367).
   Rerun: `logs/certJ5_d80_k3.367_J6_check.json` equals `logs/certJ_d80_k3.367_J6.json` in all fields (and an earlier rerun,
   `logs/certJ_d80_k3.367_J6_rerun.json`, too). Per-gap rerun `logs/cert6_m80_3.367_rerun.log`: same numbers.
@@ -175,7 +175,7 @@ Steps 2 and 4 are the certificate (Arb); steps 1 and 3 only produce the rational
   `logs/cert6_m80_3.367.log`, `logs/amp_d80_k3.367_J6.json`, `logs/certJ_d80_k3.367_J6.json`, `logs/certJ_d80_k3.367_J6.log`,
   `logs/certJ5_d80_k3.367_J6_check.json`.
 
-## Reviews (reviewer subagents, evidence inline, 20 Nov)
+## Reviews
 | item | verdict |
 |---|---|
 | Step 1: BM Lemma main differentiated in the shifts, j ≤ 4 (any fixed j) | no gap (normalisation (log T/L) absorbed; leading term only) |

@@ -2,7 +2,7 @@ AUDIT PASSED — items 1–3 of jensen-kim-lee-wedge and its a = 1/2 line hold a
 
 # kimaudit: line-by-line referee of jensen-kim-lee-wedge (N6)
 
-Orca agent kimaudit, 19 Nov 2026 (22:21–23:25 UTC). Object: [discoveries/jensen-kim-lee-wedge.md](../../../discoveries/jensen-kim-lee-wedge.md),
+Study, 19 Nov 2026 (22:21–23:25 UTC). Object: [discoveries/jensen-kim-lee-wedge.md](../../../discoveries/jensen-kim-lee-wedge.md),
 Riemann/Deep/KimEff/ (DERIVATION.md, certify.py, logs). The chain with source line numbers: [FULLPROOF.md](FULLPROOF.md). No Lean
 (kimefflean not audited); KimEff/ untouched.
 
@@ -74,7 +74,7 @@ COROLLARIES.md: no entry.
 
 ## Files (Riemann/Deep/KimAudit/)
 REPORT.md, FULLPROOF.md; indep.py, mono.py, theta_n.py, jensen_small.py, obresch.py, mixture.py; logs/ (indep, mono, mono_half,
-theta_n60, theta_n1000 (+ run1), jensen_small, obresch, mixture, certify_rerun, certify_half_rerun; .err files hold memcap peaks,
-all ≤ 48 MB). Every script: uv run --no-project --with mpmath python3 <script> under .scratch/memcap.sh 290.
+theta_n60, theta_n1000 (+ run1), jensen_small, obresch, mixture, certify_rerun, certify_half_rerun; .err files hold resource wrapper peaks,
+all ≤ [measurement omitted]). Every script: uv run --no-project --with mpmath python3 <script> under [local file] 290.
 
 RH relevance: N6

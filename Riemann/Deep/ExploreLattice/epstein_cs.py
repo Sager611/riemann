@@ -1,4 +1,4 @@
-# epstein_cs.py (explore48): Epstein zeta of the unimodular 2D lattice L_z, z = x + iy (y >= sqrt(3)/2), via Chowla-Selberg.
+# epstein_cs.py (analysis): Epstein zeta of the unimodular 2D lattice L_z, z = x + iy (y >= sqrt(3)/2), via Chowla-Selberg.
 # E*(z,s) = pi^-s Gamma(s) (1/2) sum' y^s/|mz+n|^{2s}
 #         = zeta*(2s) y^s + zeta*(2s-1) y^{1-s} + 4 sqrt(y) sum_{k>=1} k^{s-1/2} sigma_{1-2s}(k) K_{s-1/2}(2 pi k y) cos(2 pi k x),
 # zeta*(w) = pi^{-w/2} Gamma(w/2) zeta(w).  For Q = a m^2 + b mn + c n^2, disc D: Lambda_Q(s) = (sqrt|D|/2pi)^s Gamma(s) Z_Q(s) = 2 E*(z,s),

@@ -48,7 +48,7 @@ Sources, read as TeX: CW `main.tex` (e-print, 668 lines; "l."), [H] Liu, Hexagon
 10. **Continuation and descent (§§8–9, l.606–656).** Same structure as [Liu]. The saving s = min(r_np, r_P)/32 is more conservative than Liu's /16. The descent through E = MF and the factorizations of ζ_E over F and over M is standard.
 11. **False steps: none found.** The weakest links are the inputs I1 and I3–I7, and the sketch-level reuse of [H]'s return (l.278–283) at κ = 0.749 without the coupled margin. Liu writes that extension out himself in [H] v2, Part II.
 
-## 3. N7 context (orchestrator: TREE.md and R279 need fixing)
+## 3. N7 context
 - CW's B_* = 0.874468307693530 is Liu's Hexagon 2610.00655v1 (29 Oct), not arXiv 2610.26835 (0.874886647040). TREE.md N7, R279 and the brief conflate the two.
 - Later unrefereed claims by Liu, all on Hexagon, none citing CW:
   - 2610.00655v2 (3 Nov): B′ = 0.874221250 without exhaustion; B_ex = 0.874072848 with the same exhaustion idea as CW;
@@ -59,6 +59,6 @@ Sources, read as TeX: CW `main.tex` (e-print, 668 lines; "l."), [H] Liu, Hexagon
 - Suggested N7 text: "Chang–Wang 2611.00924: B = 0.874462058, sound given Liu's inputs ([audit](Riemann/Deep/ChangWang/REPORT.md)); superseded by Liu, Hexagon 2610.00655v2/v3 and 2611.00082 (B₂ = 0.873381967, unaudited)."
 
 ## 4. Reproduction
-`python3 verify.py` (stdlib + mpmath): 77 checks, 0 failed, about 6 min, 27 MB, single thread. Exact identities use Fractions. Range claims use mpmath.iv branch-and-bound, which is rigorous up to mpmath's outward rounding. The "info" lines are non-rigorous grid values.
+`python3 verify.py` (stdlib + mpmath): 77 checks, 0 failed, about 6 min, , single thread. Exact identities use Fractions. Range claims use mpmath.iv branch-and-bound, which is rigorous up to mpmath's outward rounding. The "info" lines are non-rigorous grid values.
 
 Sources: [arXiv 2611.00924](https://arxiv.org/abs/2611.00924) · [Hexagon 2610.00655](https://hexagonmath.org/2610.00655v1) (v2, v3) · [arXiv 2610.26835v2](https://arxiv.org/abs/2610.26835v2) · [Hexagon 2611.00082](https://hexagonmath.org/2611.00082v1)

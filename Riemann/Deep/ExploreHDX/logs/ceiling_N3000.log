@@ -19,9 +19,9 @@
  41.500   37.833  long 0.5755 >= 0.5755   univ 0.5755 >= 0.5755   [41:1]
  45.000   37.833  long 0.9331 >= 0.9331   univ 0.9331 >= 0.9331   [41:1 43:1]
  50.000   37.833  long 1.4339 >= 1.4339   univ 1.4339 >= 1.4339   [7:2 41:1 43:1 47:1 49:1]
-memcap: peak 0 MB rc=0
+
        11.10 real         2.90 user         5.08 sys
-            67731456  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -37,4 +37,4 @@ memcap: peak 0 MB rc=0
                20205  involuntary context switches
             66767276  instructions retired
             46375151  cycles elapsed
-             2228560  peak memory footprint
+

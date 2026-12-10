@@ -1,8 +1,9 @@
 # nb2nd t6: (a) e-coupling: S_N - Sigma_N (Sigma_N = l^T G_N^{-1} l, N-free head problem with K = N) for N in [100,640];
 # (b) frequency content of the optimum's C2(N) = L^2 d^2 - C L: least squares on N in [100,640] with
 #     pair frequencies (gamma_b - gamma_a) and single-zero terms N^{-1/2} cos/sin(gamma log N).
+import os as _paths_os
 import math, numpy as np, mpmath as mp
-O = '/Users/adriansager/playground/riemann/.scratch/nb2nd/'
+O = (_paths_os.environ.get('RIEMANN_PATH_9CCB7ACB62', 'input-9ccb7acb62') + '/')
 Z = np.load(O + 'G640.npz'); G = Z['G']; b = Z['b']; mu = Z['mu'].astype(float); NMAX = len(b)
 EG = 0.57721566490153286061; C = 2 + EG - math.log(4 * math.pi); J = 3.5626634565363677
 Sig = np.load(O + 't5_sigma.npy'); A2 = np.load(O + 't2_allN.npz'); Ns = A2['N']; V1 = A2['V1']; R = A2['R']

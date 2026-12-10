@@ -1,4 +1,4 @@
-# run3.py (explore17, T2b): Sturm/Gantmacher-Krein oscillation test: sign changes of the k-th eigenfunction of the Weil form Q_W
+# run3.py (analysis, T2b): Sturm/Gantmacher-Krein oscillation test: sign changes of the k-th eigenfunction of the Weil form Q_W
 # (all eigenvalues of both sectors merged and sorted), float64 for small c, mpmath (from WeilMat Arb closed forms) for larger c.
 import os, sys, time, math, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

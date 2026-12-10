@@ -86,7 +86,7 @@ K₂ = ∫σ² ≥ 0. Write X(R) = ∫σ′μe^{−Ry}, Y(R) = ∫μ²e^{−2Ry}
     W₀ ≥ β² e^R gd(R)/(4R) (gd(R) = ∫₀ᴿ sech), so c ≥ 1/2 + e^{2R}K/(e^{2R} + 2K) =: crude(R, C), K = (C/ξ)e^R gd(R)/(4R).
     crude increases in C and in R (d log(e^R gd/R)/dR = 1 + sech R/gd R − 1/R > 0: trivial for R ≥ 1; for R < 1 use gd R ≤ R and
     cosh R (1 − R) < 1). Used (i) on cells [R_a, R_b] × [λ_a, λ_b]: crude(R_a, C_{λ_a}) > target(R_b); (ii) on the strip λ ≥ Λ = 3 for
-    R ∈ [0.59, 28] (λ ≥ 3, R ≤ 0.6045 by 4.2 with C_3, B_3); (iii) for R ≥ 28, with C = 1 ≤ C_λ (crude increases in C, so this covers every λ ≥ 0; orchestrator review 12 Nov): log crude ≥ log K − 2Ke^{−2R}, K = e^R gd(R)/(4Rξ) ≤ e^R, so κ ≤ [log(4Rξ/gd(28)) + 2e^{−28}]/R, which decreases for
+    R ∈ [0.59, 28] (λ ≥ 3, R ≤ 0.6045 by 4.2 with C_3, B_3); (iii) for R ≥ 28, with C = 1 ≤ C_λ (crude increases in C, so this covers every λ ≥ 0; review review 12 Nov): log crude ≥ log K − 2Ke^{−2R}, K = e^R gd(R)/(4Rξ) ≤ e^R, so κ ≤ [log(4Rξ/gd(28)) + 2e^{−28}]/R, which decreases for
     R ≥ e gd(28)/(4ξ) = 10.9 and equals 0.0693077 < κ_up at R = 28.
 
 ## 5. Cover and bookkeeping

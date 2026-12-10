@@ -2,6 +2,8 @@
 # L_X(y) = {u in S^3 : y - u in Omega_X}, Omega_X = B(0,R) cap /\_{z in X} B(z,1) (contacts are members of X).
 # eps-conflict(y,y') <=> some u in L_X(y), w in L_X(y') with angle(u,-w) < eps. Superset test (sound for SAT => margin >= eps):
 # s = 2 sin(eps/2) + 1e-6; the system {y-u in Omega_X, y'+u in (Omega_X)^{+s}} has a point of norm <= 1 (rows redundant on the caps dropped).
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import numpy as np, sys, time, json, os
 from pysat.solvers import Cadical153
 import xconf_lib as xl
@@ -46,7 +48,7 @@ for e in sorted(EPS):
     S.delete()
     res['runs'].append({'eps': e, 'pairs_tested': int(len(I)), 'edges': len(E_), 'sat': bool(sat), 'sec': round(time.time() - t0, 1)})
     print(json.dumps(res['runs'][-1]), flush=True)
-    if sat: best = e; np.save(os.environ.get('COLOUT', '/tmp/xconf_col.npy'), np.array(col))
+    if sat: best = e; np.save(os.environ.get('COLOUT', (_paths_os.path.join(_paths_tmp(), 'xconf_col.npy'))), np.array(col))
     else: break
 res['best_eps_sat'] = best
 print(json.dumps(res), flush=True)

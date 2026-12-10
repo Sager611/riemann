@@ -1,8 +1,8 @@
 # Rerun recipe (imqclass2, N = 10^4)
 
-Work directory: .scratch/imqclass2 of the repo (tablechecks.sh uses paths relative to it). One core for the sieve plus the downloader
-(curl and the mjx extraction bursts); peak disk about 1 GB (two slabs of LMFDB files); peak memory about 700 MB
-(mjx on slab 0) and about 450 MB (isieve2 near the top of the range). No pip, no venv, no Docker.
+Work directory: [local file] of the repo (tablechecks.sh uses paths relative to it). One core for the sieve plus the downloader
+(curl and the mjx extraction bursts); peak disk about [measurement omitted] (two slabs of LMFDB files); peak memory about [measurement omitted]
+(mjx on slab 0) and about [measurement omitted] (isieve2 near the top of the range). No pip, no venv, no Docker.
 
     cd W
     R=<repo>/Riemann/Deep/ImqClass2
@@ -12,8 +12,8 @@ Work directory: .scratch/imqclass2 of the repo (tablechecks.sh uses paths relati
     cp $R/*.sh $R/*.py $R/chunks_order*.txt $R/dump.cfg $R/t4.gp . && chmod +x *.sh && mkdir -p dl dumps runs cln
     curl -s -L -o cln/postproc.gp https://raw.githubusercontent.com/iwaokimura/cln-imq-2k/v1.4/qsieve/postproc.gp
 
-1. Tables k = 0..110 (d < 111*2^28 = 29,796,335,616; 444 files, about 53 GB streamed, at most two slabs on disk; 2 h 51 min
-   on 6 Nov 2026 at 1.9-7 MB/s; dlrun restarts after server failures):
+1. Tables k = 0..110 (d < 111*2^28 = 29,796,335,616; 444 files, about [measurement omitted] streamed, at most two slabs on disk; 2 h 51 min
+   on 6 Nov 2026 at 1.9-/s; dlrun restarts after server failures):
 
         perl -e 'alarm 19000; exec @ARGV' ./dlrun2.sh 111
         ./tablechecks.sh          # mjx --report (final_sha.txt, final_perh.txt) and the table checks -> checks.txt
@@ -27,7 +27,7 @@ Work directory: .scratch/imqclass2 of the repo (tablechecks.sh uses paths relati
         uv run --no-project --with python-flint python3 $R/threshold.py 6000 7000 7500 8000 8500 9000 9500 10000
 
 3. Sieve, N = 10^4 on [2.8*10^10, 7.627*10^11] in 38 chunks, one at a time, each under alarm 1800 (about 3.7 h on one
-   shared Apple M4 efficiency core):
+   shared  efficiency core):
 
         ./runprod.sh 10000 chunks_order.txt     # c03..c09 (then stopped by hand; the rest is in the next files)
         ./runprod.sh 10000 chunks_order2.txt    # c02, c01, x1, x2, x3, c10

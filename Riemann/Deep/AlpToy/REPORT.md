@@ -2,7 +2,7 @@ DISCREPANCY (non-decisive, note-level): items 1, 3, 4 and half of item 2 REPRODU
 
 # AlpToy report (alptoy, 20 Nov 2026, 19:26–20:15 UTC)
 
-Scope: reproduce, independently of the Lean build, the toy settings of L. Alpöge's note (alpo.ge/remark.pdf, items 1–6, timeline l. 126–181 of .scratch/alp/remark.txt). Own code, exact arithmetic where a sign or divisibility is claimed. Details: TOY.md (one section per item). Archive paths relative to .scratch/alp/lean/src/ (read-only).
+Scope: reproduce, independently of the Lean build, the toy settings of L. Alpöge's note (alpo.ge/remark.pdf, items 1–6, timeline l. 126–181 of [local file]). Own code, exact arithmetic where a sign or divisibility is claimed. Details: TOY.md (one section per item). Archive paths relative to [local file] (read-only).
 
 ## Short answer
 - Item 1 (note item 3, fn 3, qN = M^k + R): REPRODUCED. Identity exact; iterated-Parseval bound |S(h)| ≤ ‖t‖₂² q^{(k−1)/2}‖t‖_∞^{k−2} never exceeded (265 cases, q ≤ 31, k ≤ 6, 3 curves); |R| ≤ 17.4·q^{(k+3)/2}. No pointwise definite sign of R or qN (≈ 50/50 for t = χ(f)): the sign step is a statement about inverse roots over the tower F_{q^n}, untested. The sketch gives |α| ≤ q^{1/2+3/(2k)} per k (→ Weil as k → ∞); 3 examples consistent. Not in the Lean.
@@ -18,11 +18,11 @@ Scope: reproduce, independently of the Lean build, the toy settings of L. Alpög
 ## Method notes and reviewer
 - One reviewer (verdict-only, evidence inline) on item 2 and the Gz identity: (a), (b) classical and correct (supersingular ⇒ Hasse invariant 0 ⇒ D^p ≡ 0); (c) "a non-decisive discrepancy under the literal normalization, not a refutation"; item 2 overall "INCOMPLETE" until the intended θ, Ω and derivation normalisation are specified (finite samples cannot test an unspecified O(log a)); Gz identity correct, bound constant must be 0.046191418 (fixed).
 - Rechecks of item 2: (1) σ by DLMF 23.9.7 ℘-recursion + log σ and exp_E by series reversion, exact rationals, a ≤ 161, Q(i), p = 3, 7, 11: 0 mismatches; (2) third theta family θ_e: same slope.
-- Memory peaks (memcap): ≤ 184 MB (item 3), 176 MB (item 4 sieve), ≤ 45 MB (item 2). One compute process at a time.
+- Memory peaks (resource wrapper): ≤ [measurement omitted] (item 3),  (item 4 sieve), ≤ [measurement omitted] (item 2). One compute process at a time.
 - Not done: item 1's sign over the tower F_{q^n}; d ≡ 7 mod 16 hosts with all small primes split (as in the Lean's WinPair, inert p are large there); the Lean's per-lift lower bound (DIV/StepHyp numbers) against these exponents.
 
 ## Files
 - Riemann/Deep/AlpToy/REPORT.md (this), TOY.md (statements, methods, numbers per item).
 - code/: item1_ff_toy.py, item2_cm_padic.py, item2b_d23.py, item2_analyze.py, item2_table.py, item2_recheck.py, item2_theta_char.py, item3_weil.py, item4_gz_sieve.py.
 - logs/: item1.log, item2_run1000.log, item2b_d23.log, item2_analysis.log, item2_table.log, item2_recheck.log, item2_theta_char.log, item3.log, item4_1e9.log.
-- logs/data/: the JSON outputs (copied from .scratch/alptoy/ by the orchestrator, 20 Nov; item2_recheck.py reads item2_1000.json); zeros1.txt (Odlyzko's first 10⁵ zeros, 1.8 MB) not kept: fetch from Odlyzko's tables.
+- logs/data/: the JSON outputs (copied from [local file] by the review, 20 Nov; item2_recheck.py reads item2_1000.json); zeros1.txt (Odlyzko's first 10⁵ zeros, ) not kept: fetch from Odlyzko's tables.

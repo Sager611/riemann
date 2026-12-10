@@ -1,13 +1,13 @@
 AUDIT PASSED — every step of Theorem E1′ (Lemma B, Corollary B′, Lemma R and the residues, the §4 branches, the compact-window step and the θ-free chain) re-derived from SL's TeX and Wang's TeX, falsified numerically by an independent route to τ = T/H² = 251, Arb rerun identical and κ, k*, h recomputed independently to 30 digits; no error found.
 
 # B3Audit — line-by-line referee of B3Cert Theorem E1′ (simple critical zeros in every (T, T + T^θ], θ > 371/750) — node N8
-b3audit (Orca), 20 Nov 2026, 05:40–06:20 UTC. Object: Riemann/Deep/B3Cert/REPORT.md, FULLPROOF.md (B3F). Sources: SL v0.03 main.tex (Zenodo 23135354, the
+b3audit, 20 Nov 2026, 05:40–06:20 UTC. Object: Riemann/Deep/B3Cert/REPORT.md, FULLPROOF.md (B3F). Sources: SL v0.03 main.tex (Zenodo 23135354, the
 line numbers B3Cert/E1Audit use), Wang arXiv 2609.07918 v2 TeX. Chain with line numbers: FULLPROOF.md (§ numbers below). No Lean, no edits outside B3Audit/.
 
 ## Verdict per item of the brief
 | Item | Check | Result |
 |---|---|---|
-| (1) Lemma B (i) bulk | coordinates Λ = H(e^{2y/H} − 1), ξ = Tu/2π, joint phase K[ℓ − Λu + σc_r√u], Jacobian f = ½e^{−y²−(1+2β)y/H}, Step b cases, completed square, (c1)/(c2), ψ″ signs and c_r ≤ H/46 ⟸ 32√2 < 46, Titchmarsh 4.4 with boundary term, (c_r/K)^{1/2}X0^{−1/2} = K^{−1} (§1.1–1.5) | ✓ re-derived; reviewer subagent: CORRECT |
+| (1) Lemma B (i) bulk | coordinates Λ = H(e^{2y/H} − 1), ξ = Tu/2π, joint phase K[ℓ − Λu + σc_r√u], Jacobian f = ½e^{−y²−(1+2β)y/H}, Step b cases, completed square, (c1)/(c2), ψ″ signs and c_r ≤ H/46 ⟸ 32√2 < 46, Titchmarsh 4.4 with boundary term, (c_r/K)^{1/2}X0^{−1/2} = K^{−1} (§1.1–1.5) | ✓ re-derived; reviewer review: CORRECT |
 | (1) Lemma B (ii), Cor B′ | pointwise ∂^kA ≪ H^{−k} (|λ| ≤ (4π\|y\|/H)e^{2\|y\|/H}), IBP gain 1/c_r; n-split at N0T^ε, N0 ≤ y²T ≤ T², tail exponent, dual total y²T^{1/2+ε}H^{−1/2} (§1.6–1.7) | ✓ |
 | (1) uniformity | constants depend on χ, C0, N only; no τ or θ in any step; shifts only in amplitudes (holomorphic, Cauchy for derivatives); centre T′ ≍ T | ✓ |
 | (1) falsification | own direct quadrature (y- and δ-trapezoid, mpmath-validated to 10⁻¹³), 27 blocks, 216 rows, T = 10⁴–10⁶, θ = 0.30–0.45, τ = 2.5–251, three shift sets, r = 0.003–8; one term recomputed fully in mpmath (25 digits, = float to 8 digits) | max \|𝒯\|/(HX0^{−1/2}) = 0.668; each branch = e^{−πr/2}\|(T/2π)^{−d/2}\|/(2√2) (own 2D stationary phase, §1.8) to 10⁻³; no failing case |
@@ -29,6 +29,6 @@ line numbers B3Cert/E1Audit use), Wang arXiv 2609.07918 v2 TeX. Chain with line 
 
 ## Files
 FULLPROOF.md (§1 Lemma B, §2 Lemma R + residues, §3 branches, §4 windows + chain, §5 Arb, §6 numerics, §7 review); code/b3a_lemB.py (F3, F5),
-b3a_lemR.py (F4), b3a_kappa.py, b3a_mpT.py (F6), run copies b3c_arb.py, b3c_fals.py; logs/ (memcap peaks ≤ 149 MB in *.err).
+b3a_lemR.py (F4), b3a_kappa.py, b3a_mpT.py (F6), run copies b3c_arb.py, b3c_fals.py; logs/ (resource wrapper peaks ≤ [measurement omitted] in *.err).
 
 RH relevance: N8

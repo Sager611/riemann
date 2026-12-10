@@ -1,6 +1,6 @@
 #!/bin/bash
-# run_quick.sh (explore32): the fast checks, logs to ../logs (each < 50 s, < 160 MB peak).
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+# run_quick.sh (analysis): the fast checks, logs to ../logs (each < 50 s, < [measurement omitted] peak).
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" VECLIB_MAXIMUM_THREADS="${VECLIB_MAXIMUM_THREADS:-1}"
 U="uv run --no-project --with numpy --with scipy --with mpmath --with python-flint python3"
 cd "$(dirname "$0")"
 L=../logs

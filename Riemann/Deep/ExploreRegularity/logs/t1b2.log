@@ -6,4 +6,4 @@ T=1e+06 th=0.60 N=3981 terms=2421 G=1.345 M2=0.997 M3=1.204 M4=1.607 (diag nan) 
 T=1e+08 th=0.45 N=3981 terms=1615 G=1.230 M2=0.996 M3=1.138 M4=1.401 (diag nan) M6=2.545 MVfactor=1.16 max|R|/sqrtG=2.21
 T=1e+08 th=0.55 N=25118 terms=10184 G=1.328 M2=0.996 M3=1.194 M4=1.578 (diag nan) M6=3.501 MVfactor=7.31 max|R|/sqrtG=2.57
 T=1e+08 th=0.60 N=63095 terms=25574 G=1.378 M2=1.014 M3=1.255 M4=1.738 (diag nan) M6=4.406 MVfactor=40.81 max|R|/sqrtG=3.15
-memcap: peak 207 MB rc=0
+

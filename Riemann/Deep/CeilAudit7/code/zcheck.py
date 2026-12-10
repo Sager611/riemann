@@ -1,7 +1,8 @@
 # ceilaudit7 A: zeta check of D(a,b) = sinc(a-b) - sinc(a)sinc(b) on actual zeros (normalised shifts 2*pi*a/log(g/2pi))
+from pathlib import Path as _paths_Path
 import sys, numpy as np, mpmath as mp
 mp.mp.dps = 15
-z = np.load('/Users/adriansager/playground/riemann/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy')
+z = np.load((str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/ExploreHelio/results/zeta_zeros.npy'))
 z = np.sort(z[z > float(sys.argv[1])])[:int(sys.argv[2])]
 print(f'{len(z)} zeros in [{z[0]:.1f}, {z[-1]:.1f}]')
 pairs = [(0.5, 0.5), (1.0, 1.0), (0.25, -0.25), (0.5, -0.5), (0.9, -0.9), (1.2, -1.2)]

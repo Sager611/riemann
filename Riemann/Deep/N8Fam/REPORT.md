@@ -165,6 +165,6 @@ window no certificate can reach Johns's 0.932282 at polylogarithmic height, and 
 - `distinct.py` — distinct zeros with the first window; ~3.5 min; `logs/distinct.log`.
 - `ceil_fam.py` — trial-state ceilings (args: zeta | fam | mid); < 1 min each; `logs/ceil_*.log`.
 - `check_mp.py` — mpmath recomputation of the κ = 3, 5, 10 values; ~7 min; `logs/check_mp.log`.
-Run: `OMP_NUM_THREADS=1 uv run --no-project --with numpy --with scipy python3 <script>` (check_mp.py: `--with mpmath`).
+Run: ` uv run --no-project --with numpy --with scipy python3 <script>` (check_mp.py: `--with mpmath`).
 
 RH relevance: N8

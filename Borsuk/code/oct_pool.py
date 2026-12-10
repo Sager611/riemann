@@ -5,6 +5,8 @@ MODE pool: every squared distance with maximum degree >= 5: whole-pool 5-colouri
 thresholds are appended to OUT with 'whole_conf' > 0.  MODE lens p q: B4-reduced lenses (x0 over B4-orbit
 representatives, y over Stab(x0)-orbit representatives, exact canonical forms) with bnb_colour.py.
 Usage: oct_pool.py R Rs pool OUT  |  oct_pool.py R Rs lens OUT p q"""
+import os as _paths_os
+from shutil import which as _paths_which
 import sys, json, os, subprocess, tempfile, itertools, numpy as np
 sys.path.insert(0, 'Borsuk/code')
 from tabu import colour_tabu
@@ -29,7 +31,7 @@ def colour_or_kissat(U, V, K=5):
         for v in range(n): f.write(' '.join(str(v * K + q + 1) for q in range(K)) + ' 0' + chr(10))
         for a, b in zip(U.tolist(), V.tolist()):
             for q in range(K): f.write('-%d -%d 0' % (a * K + q + 1, b * K + q + 1) + chr(10))
-    r = subprocess.run(['bash', '.scratch/memcap.sh', '200', '300', 'Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True); os.remove(fn)
+    r = subprocess.run(['bash', (_paths_os.environ.get('RIEMANN_PATH_800FC4CD4A', 'input-800fc4cd4a.sh')), '200', '300', (_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True, text=True); os.remove(fn)
     if r.returncode == 10:
         col = np.full(n, -1)
         for L in (int(x) for l in r.stdout.split(chr(10)) if l.startswith('v') for x in l.split()[1:]):
@@ -80,7 +82,7 @@ for oc, x0 in sorted(reps0.items()):
     for key, y in reps.items():
         dy = pq(y, np.arange(n)); dyv = dy[0] + dy[1] * S2
         L = np.flatnonzero((dxv <= s + 1e-7) & (dyv <= s + 1e-7)); Ll = L.tolist()
-        f2 = 'Borsuk/.scratch/octl_%s_%s_%d_%d_%d_%d.npy' % (R, Rs, p0, q0, x0, y); np.save(f2, X[L])
+        f2 = (_paths_os.environ.get('RIEMANN_PATH_8E574A994E', 'input-8e574a994e-%s-%s-%d-%d-%d-%d')) % (R, Rs, p0, q0, x0, y); np.save(f2, X[L])
         jobs.append({'fn': f2, 's': s, 'K': 5, 'F': '%d,%d' % (Ll.index(x0), Ll.index(y)), 'TL': 36000, 'tag': 'oct_%s_%s_%d_%d_%d_%d' % (R, Rs, p0, q0, x0, y)})
 from bnbpool import run_bnb
 import os as _os; _os.environ.setdefault('BNB_SYM', 'B')   # orbital branching (bnb_colour.py); '' disables

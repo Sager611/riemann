@@ -1,6 +1,6 @@
 # RCApps2: almost-all exponent 3/2 for primes in ring classes, and indefinite forms: proofs
 
-Date 2026-10-21. Brief: `.scratch/orca/rcapps2-brief.md`. Files in `.scratch/rcapps2/`: `params2.py` → `params2.out`
+Date 2026-10-21. Brief: `[local file]`. Files in `[local file]`: `params2.py` → `params2.out`
 (thresholds, explicit parameters, conditional exponents), `hyb.py` → `hyb.out` (k-th powers in the family detector),
 `hyp.py` → `hyp.out` (what hypothetical family bounds would give), `axq.py`, `axq2.py` → `axq.out`, `axq2.out` (arXiv),
 `gxl.py`, `gxl2.py` → `gxl*.out`, `gxl*_*.json` (evidence API). References: [C] = [Combos NOTE](../Combos/NOTE.md)

@@ -6,6 +6,8 @@
 Usage: cover_min.py d starts seed pattern [pattern ...]     pattern = k1,k2,C1,C2 (E1 = first k1, E2 = last k2)
 Output: one JSON line per pattern: min |w1w2| found (feasible to 1e-9), and the contact sets realised.
 """
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, math
 import numpy as np
 from scipy.optimize import minimize
@@ -78,7 +80,7 @@ def run(k1, k2, C1, C2):
         out.update({'feasible': True, 'min |w1w2|': round(val, 7), 'T(w1)': T1, 'T(w2)': T2,
                     'w1 = E vertex?': bool(np.abs(D[iw1, :m]).min() < 1e-4), 'w2 = E vertex?': bool(np.abs(D[iw2, :m]).min() < 1e-4),
                     'min dist w to C': round(float(min(D[iw1, m:m + NC].min(), D[iw2, m:m + NC].min())), 5)})
-        np.save('/tmp/cover_%d_%s.npy' % (d, '_'.join(map(str, out['pattern']))), z)
+        np.save((_paths_os.path.join(_paths_tmp(), 'cover_%d_%s.npy')) % (d, '_'.join(map(str, out['pattern']))), z)
     print(json.dumps(out), flush=True)
 
 def parse(s):

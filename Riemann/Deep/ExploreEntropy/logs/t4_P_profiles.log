@@ -7,7 +7,7 @@
 {"c": 20.0, "N": 56, "sec": "even", "eig": "1.7543e-79", "profile_at_x/a": {"0": 1.0, "0.25": 0.2317, "0.5": 0.00065, "0.7": 0.0, "0.8": 0.0, "0.9": -0.0, "0.95": 0.0, "0.98": -0.0, "0.995": -0.0, "1.0": 0.0}, "min_|x|<=0.9a": -3.7448241822083633e-16, "argmin_x/a": -0.8773}
 {"c": 20.0, "N": 56, "sec": "odd", "eig": "9.9417e-76", "profile_at_x/a": {"0": -0.0, "0.25": -0.703085, "0.5": -0.005806, "0.7": -0.0, "0.8": -0.0, "0.9": 0.0, "0.95": -0.0, "0.98": 0.0, "0.995": -0.0, "1.0": -0.0}, "min_|x|<=0.9a": -1.0, "argmin_x/a": 0.1572}
        29.64 real        22.31 user         0.78 sys
-           107593728  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -23,4 +23,4 @@
                50867  involuntary context switches
            474833726  instructions retired
            242503300  cycles elapsed
-            26903032  peak memory footprint
+

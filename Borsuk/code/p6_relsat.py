@@ -1,6 +1,9 @@
 # Cluster-consistent relaxed colouring: colour c is single-cluster (no same-colour pair >= 1-eps) or 'double' on a
 # far region pair (A_j, B_j) (all cross distances > 1+eps): then its points lie in A_j ∪ B_j and only A_j × B_j pairs
 # are exempt.  kissat.
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import numpy as np, sys, json, subprocess, itertools
 sys.path.insert(0, 'Borsuk/code')
 from p6_pd import body, interior
@@ -52,8 +55,8 @@ for c in range(k):
         for v in np.flatnonzero(~inreg[j]).tolist(): cl.append([-var_D(c, j), -(v * k + c + 1)])
     for j1 in range(J):
         for j2 in range(j1 + 1, J): cl.append([-var_D(c, j1), -var_D(c, j2)])
-with open('/tmp/rel.cnf', 'w') as f:
+with open((_paths_os.path.join(_paths_tmp(), 'rel.cnf')), 'w') as f:
     f.write('p cnf %d %d\n' % (nv + k * J, len(cl)))
     for c_ in cl: f.write(' '.join(map(str, c_)) + ' 0\n')
-r = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', '/tmp/rel.cnf'], capture_output=True, text=True)
+r = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', (_paths_os.path.join(_paths_tmp(), 'rel.cnf'))], capture_output=True, text=True)
 print(json.dumps({'spec': spec, 'M': M, 'eps': eps, 'region pairs': J, 'exempt far pairs': nex, 'clauses': len(cl), 'kissat': {10: 'SAT', 20: 'UNSAT'}.get(r.returncode, r.returncode)}), flush=True)

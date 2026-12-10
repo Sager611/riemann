@@ -11,4 +11,4 @@
 ## Ker\.Base\.VecP$|(^|\.)VecP$ 2 hits; 1 on cone
 18 D ./Formalism/LocalToGlobal/KernelLattices/LateralTheory.lean:215 Formalism.L2.Ker.Base.VecP
 -1 D ./Formalism/LocalToGlobal/KernelLattices/ColumnData.lean:735 Formalism.L2.Ker.Cd.Base.VecP
-memcap: peak 18 MB rc=0
+

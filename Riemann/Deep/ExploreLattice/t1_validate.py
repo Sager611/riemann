@@ -1,5 +1,5 @@
-# t1_validate.py (explore48): check Chowla-Selberg E* against L-function products for D=-20 (x^2+5y^2) and D=-15 (x^2+xy+4y^2),
-# and the known off-line zeros: McPhedran's Potter-Titchmarsh zero 0.9329+15.6682i (x^2+5y^2), explore21's 0.80001+12.03860i (x^2+xy+4y^2).
+# t1_validate.py (analysis): check Chowla-Selberg E* against L-function products for D=-20 (x^2+5y^2) and D=-15 (x^2+xy+4y^2),
+# and the known off-line zeros: McPhedran's Potter-Titchmarsh zero 0.9329+15.6682i (x^2+5y^2), analysis's 0.80001+12.03860i (x^2+xy+4y^2).
 import math, cmath, time, sys
 sys.path.insert(0, '.')
 from flint import acb, arb, dirichlet_char, ctx
@@ -31,7 +31,7 @@ def newton(f, s0, it=40):
         ds = fs / d; s -= ds
         if abs(ds) < 1e-12: break
     return s, abs(f(s))
-for (x, y, s0, label) in ((0.0, math.sqrt(5.0), complex(0.9329, 15.6682), 'x^2+5y^2 PT zero'), (-0.5, math.sqrt(15.0)/2, complex(0.80001, 12.0386), 'x^2+xy+4y^2 explore21')):
+for (x, y, s0, label) in ((0.0, math.sqrt(5.0), complex(0.9329, 15.6682), 'x^2+5y^2 PT zero'), (-0.5, math.sqrt(15.0)/2, complex(0.80001, 12.0386), 'x^2+xy+4y^2 analysis')):
     s, r = newton(lambda s: Estar(s, x, y), s0)
     print(label, 'root', s, 'resid', r, ' t/(2 pi y) = %.4f' % (s.imag / (2 * math.pi * y)))
 # line function check: F(t) sign vs Re of normalized E* on the line

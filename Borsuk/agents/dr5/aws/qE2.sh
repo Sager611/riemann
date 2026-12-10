@@ -1,1 +1,0 @@
-bash Borsuk/agents/dr5/kill_qE.sh; bash Borsuk/agents/dr5/run_queue.sh Borsuk/agents/dr5/qE2.txt 5; echo ALLDONE

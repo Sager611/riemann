@@ -1,1 +1,0 @@
-$PY Borsuk/agents/open3b/f23_adv.py 4 2 150 1 && cp Borsuk/agents/open3b/out/f23adv_s1.npy Borsuk/agents/open3b/aws/

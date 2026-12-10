@@ -1,7 +1,7 @@
 AUDIT PASSED — every step of Theorem E1 (Steps 1–5 and all "other branch" claims) re-derived from Santibáñez-Leal's TeX, no error found; E1 holds exactly as written, given the same external inputs as the audited SL Thm 1.1 (Wang 2609.07918 Thm 2.2, Young's main-term evaluation, SL's parity product).
 
 # E1Audit — referee of Theorem E1 (simple critical zeros in every window (T, T+T^θ], θ > 1/2)
-e1audit (Orca), 12–14 Nov 2026. Object: Riemann/Deep/SantiAudit/E1.md. Source text: SL v0.03 main.tex (CAOS zip, Zenodo 23135354; line numbers in FULLPROOF.md), Wang v2 TeX.
+e1audit, 12–14 Nov 2026. Object: Riemann/Deep/SantiAudit/E1.md. Source text: SL v0.03 main.tex (CAOS zip, Zenodo 23135354; line numbers in FULLPROOF.md), Wang v2 TeX.
 
 ## Short answer
 E1-M (SL Thm 1.2 for every ν < (3θ−1)/4) and E1 (liminf S/N ≥ h(θ;κ1) ≥ h(1/2;κ1) = 0.0055353042386 on (1/2,1)) are correct. The new input is an absolute

@@ -1,5 +1,6 @@
 # C2 (bounded scale): window [T1,T2]; zeta or DH. (1) N0bar, N_tot, N+; (2) #zeros of V_c right of 1/2;
 # (3) Levinson V_b = F + (b/L)F' right of 1/2; (4) Cauchy(1/2) law of eta = Im(F'/F)/|chi'/chi| on the line.
+import os as _paths_os
 import numpy as np, math, sys, time
 from fz import Fn, line_eval
 kind = sys.argv[1]; T1 = float(sys.argv[2]); T2 = float(sys.argv[3]); dt = float(sys.argv[4])
@@ -50,5 +51,5 @@ for c in [2, 0.5, 0.2]:
     Vc = lambda F_, Fp_, ch_: Fp_ - (0.5 + c)*ch_*F_
     out.append(f"W(V_c={c})={W_of(Vc(F,Fp,ch), Vc(Fr,Fpr,chr_), Vc(Fb,Fpb,chb), Vc(Ft,Fpt,cht)):.4f}")
 print("  Littlewood weighted counts (sum of beta-1/2 right of the line): " + "; ".join(out))
-np.savez_compressed(f'/Users/adriansager/playground/riemann/.scratch/explore54/line_{kind}_{int(T1)}.npz', t=t.astype(np.float64)[::1], eta=eta.astype(np.float32), logF=np.log(np.abs(F)).astype(np.float32))
+np.savez_compressed(f'{_paths_os.environ.get("RIEMANN_PATH_528B1C0148", "input-528b1c0148")}{kind}_{int(T1)}.npz', t=t.astype(np.float64)[::1], eta=eta.astype(np.float32), logF=np.log(np.abs(F)).astype(np.float32))
 print(f"  total {time.time()-t0c:.0f}s")

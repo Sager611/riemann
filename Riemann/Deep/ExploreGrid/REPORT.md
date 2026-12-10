@@ -1,10 +1,10 @@
 NO IDEA: every transfer from grid-cell coding and neural-field theory lands on a known result. The Euler phases t log p mod 2π form a grid code whose capacity, aliasing and random-torus model are Dirichlet/Kronecker, Bagchi recurrence and Bohr–Jessen: correct on Davenport–Heilbronn (DH), but they give zero density only. A neural field with Weil's kernel is the window Gram method, and its Turing mode has a Fourier transform with real zeros automatically (Krein; DH too, even at c = 40, where λ_min = −0.024). Grid optimality is a property of the real axis: the class-number-2 lattice 2x²+xy+2y² beats the square lattice on packing, θ and Z(2), yet its Epstein zeta has the off-line zero 0.75807 + 24.48282i.
 
-# ExploreGrid: grid cells, phase codes, continuous attractors and neural fields → RH tree (explore21, Orca, 6 Nov 2026)
+# ExploreGrid: grid cells, phase codes, continuous attractors and neural fields → RH tree (analysis, analysis, 6 Nov 2026)
 
 Normalisations. Lattices have covolume 1. Z_Λ(s) = Σ' |v|^{−2s}, θ_Λ(α) = Σ e^{−πα|v|²}. Hexagonal: Z_H(s) = 6(√3/2)^s ζ(s)L(s, χ₋₃).
 For the forms of discriminant −15: Z_{2x²+xy+2y²} = ζL(χ₋₁₅) − L(χ₋₃)L(χ₅) and Z_{x²+xy+4y²} = ζL(χ₋₁₅) + L(χ₋₃)L(χ₅). Both identities hold coefficient by coefficient for n ≤ 3000 (logs/t1_verify.log).
-The DH function is Σ a(n)n^{−s} with a(n) = 1, κ, −κ, −1, 0 repeating mod 5 (Titchmarsh §10.25). Its Weil form comes from explore19's `wmat.py`: gamma factor Γ((s+1)/2), conductor 5, no pole.
+The DH function is Σ a(n)n^{−s} with a(n) = 1, κ, −κ, −1, 0 repeating mod 5 (Titchmarsh §10.25). Its Weil form comes from analysis's `wmat.py`: gamma factor Γ((s+1)/2), conductor 5, no pole.
 Windows are [−(ln c)/2, (ln c)/2], as in TREE N1.
 
 ## Dictionary
@@ -19,19 +19,19 @@ Windows are [−(ln c)/2, (ln c)/2], as in TREE N1.
 | toroidal population activity (Gardner et al. 2022) | Bohr compactification T^∞ (dual of ℚ_{>0}^×); the Bohr–Jessen/Bagchi random model (R36) |
 | path integration: phases advance linearly in x | t ↦ (t log p)_p is a Kronecker flow; the archimedean phase θ(t) of Hardy's Z is not periodic, so the zeros are not almost periodic in t and recurrence lives only in σ > 1/2 |
 | infinitely many weak modules | amplitudes p^{−1/2}, Σ p^{−1} = ∞: Selberg CLT variance (1/2) log log T; no finite set of modules decodes the zeros (Gonek–Hughes–Keating split) |
-| place field as a Fourier sum of grid cells (Solstad–Moser–Einevoll 2006) | explicit formula: zero density = smooth − Σ Λ(n)n^{−1/2}·2cos(t log n)/2π (Guinand–Weil); the zero measure as a quasicrystal (R2.6, explore5) |
+| place field as a Fourier sum of grid cells (Solstad–Moser–Einevoll 2006) | explicit formula: zero density = smooth − Σ Λ(n)n^{−1/2}·2cos(t log n)/2π (Guinand–Weil); the zero measure as a quasicrystal (R2.6, analysis) |
 | sawtooth grid cells {y/k} with integer periods k | Báez-Duarte/Nyman–Beurling with y = 1/x: RH ⟺ the constant is a limit of linear readouts (N5) |
 | Amari u_t = −u + w*f(u), linearisation −I + f′W | Weil form Q(f) = ⟨f, Wf⟩ on a window: stability at infinite gain is window positivity (N1; R402 Gram method) |
-| Turing instability: ŵ(k) crosses a threshold | Bochner: ŵ of Weil's kernel is Σ δ_γ, positive iff RH; an off-line pair is a growing term 4cos(γ_r x)cosh(γ_i x), seen only on windows c ≳ height/4.4π (explore19) |
+| Turing instability: ŵ(k) crosses a threshold | Bochner: ŵ of Weil's kernel is Σ δ_γ, positive iff RH; an off-line pair is a growing term 4cos(γ_r x)cosh(γ_i x), seen only on windows c ≳ height/4.4π (analysis) |
 | ring attractor: kernel on a circle, eigenvalues = Fourier coefficients | periodized window form: Chekmachev's lattice minorant (the N1 record method) |
 | critical (Turing) mode on a bounded domain | ground state of the window form (CCM); its Fourier transform has only real zeros for every kernel (Krein; T2) |
 | Mexican-hat kernels | the Fourier transform of a difference of Gaussians has zeros k² = (log C + 2πim)/(b − a), infinitely many non-real; neural kernels give no new Laguerre–Pólya kernels (N6/N2) |
-| Evans function of a bump | Fredholm determinant / argument principle (R404, explore18) |
+| Evans function of a bump | Fredholm determinant / argument principle (R404, analysis) |
 | three-wave resonance, hexagon selection | no resonances among the log p (they are linearly independent), only harmonics k log p: Bohr independence |
 | hexagonal optimality: packing, Fisher information, θ (Mathis–Stemmler–Herz; Bétermin; Montgomery 1988) | Z_H factors as ζ·L(χ₋₃) because h(−3) = 1 (Euler product), not because H is optimal (T3) |
 | optimal scale ratio √e (Wei–Prentice–Balasubramanian) | radix economy; log p_{i+1}/log p_i → 1, so the prime code is maximally redundant; nothing about zeta |
 
-## Survey (arXiv; the export API returned HTTP 429 all session, so arxiv.org/search and abs pages were used: .scratch/explore21/axsearch.py, absf.py)
+## Survey (arXiv; the export API returned HTTP 429 all session, so arxiv.org/search and abs pages were used: [local file], absf.py)
 - Modular/phase grid code. Fiete–Burak–Brookings, J. Neurosci. 2008 (residue-number-like code). Sreenivasan–Fiete, Nat. Neurosci. 2011 (analog error correction; capacity exponential in the number of modules). Mathis–Herz–Stemmler, PRL 2012 (resolution exponential in neurons). Wei–Prentice–Balasubramanian 1304.0031 (ratio √e; 1.4–1.7 for realistic neurons). Zlokapa–…–Fiete–Tegmark–Chuang 2202.12887 (fault-tolerant networks from grid codes). Klukas–Lewis–Fiete 2020. 2311.04872 (residue numbers in hyperdimensional computing); 2406.18808.
 - Lattices and optimality. Mathis–Stemmler–Herz 1411.2136: hexagonal is best in 2D, FCC in 3D, by information theory. Bétermin 2010.08264: the grid-cell Fisher information is built from translated theta functions, and the triangular lattice is *not* maximal for every Gaussian width. Bétermin–Faulhuber 2007.15977 (maximal theta functions). Montgomery, Glasgow Math. J. 1988 (θ_Λ minimal at H for every α); Rankin, Cassels, Ennola, Diananda (Z_Λ(s) minimal at H for s > 0).
 - Torus and decoding. Gardner et al., Nature 2022 (grid-module activity lies on a 2-torus); 2510.16216 (decoding by path lifting); 2510.02853; 2501.19262; 2606.27783 (CANN toolkit).
@@ -76,8 +76,8 @@ Test (code/t3_turing.py; even block, Galerkin N = 0.6 c ln c + 20, logs/t3_*.log
 | DH, 20 | 4.52·10⁻¹⁸ | 27 / 27.000 (Z = 60) | 5.6·10⁻¹⁷, 5.4·10⁻¹⁵, 1.5·10⁻¹³, …; first 15 to < 2·10⁻³ |
 | DH, 40 | **−0.0242** | 69 / 69.000 (Z = 120) | only 10⁻⁴ to 1, with extra zeros (0.90, 2.72, …) and a real zero at 85.729 under the off-line pair 85.6993 ± 0.3085i |
 
-- Adversarial test 1 (DH). The mode property holds for DH both before its failure (c = 20: its first zeros to 5.6·10⁻¹⁷, the phenomenon CCM see for ζ, on DH's scale c/5) and after it (c = 40). Window positivity itself is DH-blind up to c ≈ 30.7 (explore19; Elston). So the transfer proves nothing DH lacks.
-- Adversarial test 2 (restatement). Yes: the Gram/Hopfield certificate method (R402), the ring-attractor (periodized) analysis = Chekmachev's minorant, CCM's ground state (N13, WeilSimple), explore19's near-null "superdirective" modes, and explore17's E/I-type splits (W − pole Markov, pole anti-Markov). Mexican hats add no Laguerre–Pólya kernels (Dictionary). Verdict: dead.
+- Adversarial test 1 (DH). The mode property holds for DH both before its failure (c = 20: its first zeros to 5.6·10⁻¹⁷, the phenomenon CCM see for ζ, on DH's scale c/5) and after it (c = 40). Window positivity itself is DH-blind up to c ≈ 30.7 (analysis; Elston). So the transfer proves nothing DH lacks.
+- Adversarial test 2 (restatement). Yes: the Gram/Hopfield certificate method (R402), the ring-attractor (periodized) analysis = Chekmachev's minorant, CCM's ground state (N13, WeilSimple), analysis's near-null "superdirective" modes, and analysis's E/I-type splits (W − pole Markov, pole anti-Markov). Mexican hats add no Laguerre–Pólya kernels (Dictionary). Verdict: dead.
 
 ## T3. Hexagonal grid optimality and the zeros of lattice zeta functions (N13). Dead
 Transfer. Grid cells select H, which optimizes packing, Fisher information and θ. Z_H contains ζ. Does optimality force RH?
@@ -108,12 +108,12 @@ Test C (code/t1_mellin.py). Write D = θ_Λ − θ_H ≥ 0 (Montgomery). Then M(
 | T3 hexagonal optimality | low–medium (Z_H ⊃ ζ) | 0 | none | optimality lives on the real axis; RH-type = class number one |
 
 ## Suggested NOGO line
-- explore21 (Orca, exploration: grid cells, modular/phase grid codes, continuous attractors, Amari/Wilson–Cowan neural fields, Turing/hexagon selection → N11, N10, N1, N13, N6) NO IDEA: the Euler phases t log p mod 2π are a grid code whose capacity is Dirichlet's (≈ 2 + (log T − 2.9)/1.26 primes localize t at 10 % tolerance, 23 primes at 3·10¹²), whose aliases are Bagchi recurrence (DH recurs too) and whose random torus is Bohr–Jessen (σ = 0.75: ζ none below 0.1 in t-average and model alike, DH P(abs < ε) ≈ 0.2ε²), so it is DH-correct but density-only; a neural field with Weil's kernel is the window Gram method, and its Turing mode has a Fourier transform with only real zeros for every kernel (Krein: DH at c = 40 with λ_min = −0.024 has 69/69 real zeros, one at 85.729 under its pair 85.699 ± 0.309i); hexagonal grid optimality is a real-axis property (abs M(s) ≤ M(σ); slack 10¹⁴ at height 24): the rhombic h = 2 lattice 2x²+xy+2y² beats the square lattice on packing 0.811, θ(1) 1.1719 and Z(2) 5.929, yet its Epstein zeta has the zero 0.75807 + 24.48282i (x²+xy+4y²: 1.02597 + 61.42280i, Re s > 1) [ExploreGrid](Riemann/Deep/ExploreGrid/REPORT.md)
+- analysis (analysis, exploration: grid cells, modular/phase grid codes, continuous attractors, Amari/Wilson–Cowan neural fields, Turing/hexagon selection → N11, N10, N1, N13, N6) NO IDEA: the Euler phases t log p mod 2π are a grid code whose capacity is Dirichlet's (≈ 2 + (log T − 2.9)/1.26 primes localize t at 10 % tolerance, 23 primes at 3·10¹²), whose aliases are Bagchi recurrence (DH recurs too) and whose random torus is Bohr–Jessen (σ = 0.75: ζ none below 0.1 in t-average and model alike, DH P(abs < ε) ≈ 0.2ε²), so it is DH-correct but density-only; a neural field with Weil's kernel is the window Gram method, and its Turing mode has a Fourier transform with only real zeros for every kernel (Krein: DH at c = 40 with λ_min = −0.024 has 69/69 real zeros, one at 85.729 under its pair 85.699 ± 0.309i); hexagonal grid optimality is a real-axis property (abs M(s) ≤ M(σ); slack 10¹⁴ at height 24): the rhombic h = 2 lattice 2x²+xy+2y² beats the square lattice on packing 0.811, θ(1) 1.1719 and Z(2) 5.929, yet its Epstein zeta has the zero 0.75807 + 24.48282i (x²+xy+4y²: 1.02597 + 61.42280i, Re s > 1) [ExploreGrid](Riemann/Deep/ExploreGrid/REPORT.md)
 
 ## Files
 - code/t1_lattice.py (A: lattice table; B: Epstein zero counts by argument principle and sign changes, off-line zeros by Newton; python-flint), code/t1_verify.py (coefficient identities; mpmath recheck; Euler-ratio check for σ > 1), code/t1_mellin.py (Montgomery–Mellin bound).
 - code/t2_gridcode.py (a: alias sieve; b: ζ/DH small values against the Bohr–Jessen model), code/t3_turing.py (window ground states for ζ and DH; uses Riemann/Deep/ExploreAntenna/code/wmat.py).
 - logs/: t1_table, t1_B (hex 60, Q2 200, Q1 100), t1_B60 (Q2 rerun with the corrected s = 3 tail check: 12 digits), t1_verify, t1_mellin, t2_a, t2_b075, t3_zeta10, t3_zeta20, t3_dh20, t3_dh40 (.log).
-- Run: `uv run --no-project --with python-flint --with mpmath --with numpy python3 code/<script>`; every job was single-threaded and under 160 MB.
+- Run: `uv run --no-project --with python-flint --with mpmath --with numpy python3 code/<script>`; every job was single-threaded and under .
 
 RH relevance: N11/N10 (grid code), N1/N13 (neural field), N13 (hexagonal lattice): none advanced.

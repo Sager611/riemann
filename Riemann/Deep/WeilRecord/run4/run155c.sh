@@ -1,6 +1,6 @@
 #!/bin/sh
 # 1.55 grams, part A rerun (the first g155_A.bin was truncated by a full disk): one parity per process.
-cd /Users/adriansager/playground/riemann/.scratch/weilrec4
+cd ${RIEMANN_PATH_E8D297610B:-input-e8d297610b}
 T="/usr/bin/time -l"
 GRAMS_PARITY=0 GRAMS_PIECES=0,2,7,8,9,10,11 nice -n 10 $T perl -e 'alarm shift; exec @ARGV' 18000 ./grams_c L31o20 4200 448 0/2 g155_A0.bin bound > g155_A0.log 2>&1 &
 GRAMS_PARITY=1 GRAMS_PIECES=0,2,7,8,9,10,11 nice -n 10 $T perl -e 'alarm shift; exec @ARGV' 18000 ./grams_c L31o20 4200 448 0/2 g155_A1.bin bound > g155_A1.log 2>&1 &

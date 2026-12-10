@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""eps_max for the OpenAI projector set of RP^3 projected along a unit traceless symmetric M to R^8:
+"""eps_max for the external projector set of RP^3 projected along a unit traceless symmetric M to R^8:
 projected distance^2 = 2 - 2(u.v)^2 - (u'Mu - v'Mv)^2, diameter sqrt 2 at u perp v with u'Mu = v'Mv.
 Graph {2(u.v)^2 + (m_u - m_v)^2 < eps} on a greedy N-net of RP^3; largest eps with a K-colouring (tabu; kissat KTL s,
 TIME counts as failure).  eps_max(N) -> 0 suggests no K-part Borsuk partition.  Usage: proj_rp3m.py SEED MTYPE N K LO HI KTL"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
+from shutil import which as _paths_which
 import numpy as np, sys, json, os, subprocess, tempfile
 sys.path.insert(0, 'Borsuk/code')
 from tabu import colour_tabu
@@ -23,13 +26,13 @@ def colourable(eps):
     for sd in range(1, 4):
         c, conf = colour_tabu(N, U, V, K, iters=400000 * sd, seed=sd)
         if conf == 0: return True, (len(U), 'tabu')
-    fd, fn = tempfile.mkstemp(suffix='.cnf', dir='/tmp'); os.close(fd)
+    fd, fn = tempfile.mkstemp(suffix='.cnf', dir=(_paths_tmp())); os.close(fd)
     with open(fn, 'w') as f:
         f.write('p cnf %d %d\n' % (K * N, N + K * len(U) + 1))
         base = (K * np.arange(N))[:, None] + np.arange(1, K + 1)[None, :]; np.savetxt(f, np.c_[base, np.zeros(N, np.int64)], fmt='%d')
         for c_ in range(K): np.savetxt(f, np.c_[-(K * U.astype(np.int64) + c_ + 1), -(K * V.astype(np.int64) + c_ + 1), np.zeros(len(U), np.int64)], fmt='%d')
         f.write('1 0\n')
-    try: rc = subprocess.run(['Borsuk/.scratch/tools/kissat/build/kissat', '-q', fn], capture_output=True, text=True, timeout=KTL).returncode
+    try: rc = subprocess.run([(_paths_os.environ.get('KISSAT', _paths_which('kissat') or 'kissat')), '-q', fn], capture_output=True, text=True, timeout=KTL).returncode
     except subprocess.TimeoutExpired: rc = -1
     (os.path.exists(fn) and os.remove(fn))
     return rc == 10, (len(U), {10: 'SAT', 20: 'UNSAT', -1: 'TIME'}.get(rc, 'ERR'))

@@ -1,1 +1,0 @@
-bash Borsuk/agents/crux/aws_bandcert.sh Borsuk/agents/crux/aws/band/s103_098.txt 9799 10000 s103

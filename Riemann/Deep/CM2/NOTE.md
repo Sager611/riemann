@@ -1,6 +1,6 @@
 # CM2: a family large sieve over pairs (K, χ) for CM fields, and the almost-all threshold (3+√69)/10 for CM fields
 
-Date 2026-10-21. Brief: `.scratch/orca/cm2-brief.md`. Scratch: `.scratch/cm2/`. Paper proofs, not refereed, no Lean.
+Date 2026-10-21. Brief: `[local file]`. Scratch: `[local file]`. Paper proofs, not refereed, no Lean.
 References: [R3] = [RCApps3 NOTE](../RCApps3/NOTE.md) (the case F = Q), [CMQ] = [CMQuartic NOTE](../CMQuartic/NOTE.md),
 [C] = [Combos NOTE](../Combos/NOTE.md), [R] = [RCApps NOTE](../RCApps/NOTE.md), [R2] = [RCApps2 NOTE](../RCApps2/NOTE.md).
 Unconditional; no 2026 half-planes.
@@ -413,7 +413,7 @@ In particular every ideal class of K contains a prime of degree one of norm ≤ 
 with 𝔭 prime of degree one, N𝔭 ≤ 2d_K^A ([CMQ] Corollary B1). For F = Q this is [R3] Theorem 3 restricted to prime-like discriminants.
 
 A₀ is where F₁(σ) := (13−8σ)/(7−2σ) (Theorem 2) and F₂(σ) := 10(1−σ)/(3−2σ) ([CMQ] Proposition C: the same exponent as [R] Proposition 1)
-meet the Markov bar 1 + A(1−σ), at σ_c = 5 − √69/2 = 0.84669 ([R3] §5; .scratch/cm2/thresh.out).
+meet the Markov bar 1 + A(1−σ), at σ_c = 5 − √69/2 = 0.84669 ([R3] §5; [local file]).
 
 *Proof.* The proof of [CMQ] Theorem B with the changes of [R3] Theorem 3; it suffices to treat A₀ < A ≤ 1.2.
 1. *Parameters.* ε' := (1 − σ_c)(A − A₀)/8, δ := min{ε'/(10C₃), (A−1)/80, A/4400} (C₃ = C₃(n) of step 2), κ := min{δ/4, κ₀, δ₀/(n+2)} (κ₀ = κ₀(F,A) of [CMQ] (e)),
@@ -433,7 +433,7 @@ meet the Markov bar 1 + A(1−σ), at σ_c = 5 − √69/2 = 0.84669 ([R3] §5; 
    So h_KS_C ≥ H/2 − H/16 − 4HD^{−η} ≥ H/4, and the conclusion follows as in [CMQ]. Exceptional set: c := min{ε', 0.9δ₀}/2. □
 
 
-## 7. Checks (pari/gp and python, .scratch/cm2/; all pass)
+## 7. Checks (pari/gp and python, [local file]; all pass)
 
 - **Dual identity, maximal orders** (dualcheck.gp, dualcheck2.gp → dualcheck.out): ω(K,1)·Σ_C|S_C|² against Σ b b̄ Σ_𝔠 η(𝔠) Σ_{u∈R} #{α ∈ 𝔠𝔯_AO_K : N_{K/F}α = ν_𝔫ν_𝔫'u},
   with random integer b on all admissible 𝔫 ∈ A of norm ≤ 100–150: 14 CM fields over Q(√5), Q(√3), Q(√2), Q(√10) (h_F = 2), Q(√15) (h_F = 2, U⁺ ≠ U²),

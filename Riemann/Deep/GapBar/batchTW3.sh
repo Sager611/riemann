@@ -1,6 +1,6 @@
 #!/bin/bash
-# common grid {3.335, 3.35, 3.5, 4, 5} for r <= 3; watchdog kills any job above 280 MB RSS (1 s sampling)
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+# common grid {3.335, 3.35, 3.5, 4, 5} for r <= 3; review kills any job above  RSS (1 s sampling)
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" VECLIB_MAXIMUM_THREADS="${VECLIB_MAXIMUM_THREADS:-1}"
 run() {  # kappa N r vlo vhi shrink [D]
   tag="r$3_$1"
   perl -e 'alarm 900; exec @ARGV' /usr/bin/time -l uv run --no-project --with python-flint --with numpy --with scipy python3 runcerttw.py "$@" > logs/certTW_$tag.txt 2>&1 &

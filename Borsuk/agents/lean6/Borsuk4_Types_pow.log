@@ -1,10 +1,10 @@
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:244:5: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+[local file]:244:5: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
 
 Note: The updated constant has a different type:
   (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
 instead of
   (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:246:6: warning: `isCompact_stdSimplex` has been deprecated: Use `Convexity.StdSimplex.compactSpace` instead
+[local file]:246:6: warning: `isCompact_stdSimplex` has been deprecated: Use `Convexity.StdSimplex.compactSpace` instead
 
 Note: The updated constant has a different type:
   ∀ (R : Type u_1) (M : Type u_2) [inst : Ring R] [inst_1 : TopologicalSpace R] [IsTopologicalRing R]
@@ -26,18 +26,18 @@ instead of
 'Settle4.contact_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Settle4.jung' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Settle4.not_P7Cell_3807' depends on axioms: [propext, Classical.choice, Quot.sound]
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:1001:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+[local file]:1001:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
 open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:1035:32: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+[local file]:1035:32: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
 
 Hint: Replace the deprecated name:
   S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:1043:32: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+[local file]:1043:32: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
 
 Hint: Replace the deprecated name:
   S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
@@ -51,106 +51,106 @@ Hint: Replace the deprecated name:
 'Settle4.borsuk4_iff_open_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Settle4.P7Rule_of_P7Pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Settle4.borsuk4_iff_open_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:2075:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+[local file]:2075:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:2756:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+[local file]:2756:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:2756:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+[local file]:2756:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:2843:60: warning: Unused tactic linter: `exact abs_nonneg _` does nothing
+[local file]:2843:60: warning: Unused tactic linter: `exact abs_nonneg _` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:2843:60: warning: this tactic is never executed
+[local file]:2843:60: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:2843:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+[local file]:2843:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:2999:65: warning: Unused tactic linter: `ring` does nothing
+[local file]:2999:65: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3002:65: warning: Unused tactic linter: `ring` does nothing
+[local file]:3002:65: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3006:80: warning: Unused tactic linter: `ring` does nothing
+[local file]:3006:80: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3009:80: warning: Unused tactic linter: `ring` does nothing
+[local file]:3009:80: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3013:95: warning: Unused tactic linter: `ring` does nothing
+[local file]:3013:95: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3016:95: warning: Unused tactic linter: `ring` does nothing
+[local file]:3016:95: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:2999:65: warning: this tactic is never executed
+[local file]:2999:65: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3002:65: warning: this tactic is never executed
+[local file]:3002:65: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3006:80: warning: this tactic is never executed
+[local file]:3006:80: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3009:80: warning: this tactic is never executed
+[local file]:3009:80: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3013:95: warning: this tactic is never executed
+[local file]:3013:95: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3016:95: warning: this tactic is never executed
+[local file]:3016:95: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3190:60: warning: Unused tactic linter: `exact abs_nonneg _` does nothing
+[local file]:3190:60: warning: Unused tactic linter: `exact abs_nonneg _` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3190:60: warning: this tactic is never executed
+[local file]:3190:60: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3190:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+[local file]:3190:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3278:65: warning: Unused tactic linter: `ring` does nothing
+[local file]:3278:65: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3281:65: warning: Unused tactic linter: `ring` does nothing
+[local file]:3281:65: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3285:80: warning: Unused tactic linter: `ring` does nothing
+[local file]:3285:80: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3288:80: warning: Unused tactic linter: `ring` does nothing
+[local file]:3288:80: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3292:95: warning: Unused tactic linter: `ring` does nothing
+[local file]:3292:95: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3295:95: warning: Unused tactic linter: `ring` does nothing
+[local file]:3295:95: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3278:65: warning: this tactic is never executed
+[local file]:3278:65: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3281:65: warning: this tactic is never executed
+[local file]:3281:65: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3285:80: warning: this tactic is never executed
+[local file]:3285:80: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3288:80: warning: this tactic is never executed
+[local file]:3288:80: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3292:95: warning: this tactic is never executed
+[local file]:3292:95: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3295:95: warning: this tactic is never executed
+[local file]:3295:95: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
 'P7Chk.coverP_3795' depends on axioms: [propext,
@@ -161,35 +161,35 @@ Note: This linter can be disabled with `set_option linter.unreachableTactic fals
 'P7Red.P7Pow_of_dirGoodP' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P7Red.dirGoodP_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P7Pow_final' depends on axioms: [propext, Classical.choice, Quot.sound, P7Chk.certP_ok._native.native_decide.ax_1_1]
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3620:69: warning: This simp argument is unused:
+[local file]:3620:69: warning: This simp argument is unused:
   ss0
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [haco, Fin.sum_univ_three, Fin.sum_univ_five, wv, th', ss1, ss2, s30, s31, s32, t41, t42, t43]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3620:74: warning: This simp argument is unused:
+[local file]:3620:74: warning: This simp argument is unused:
   ss1
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [haco, Fin.sum_univ_three, Fin.sum_univ_five, wv, th', ss0, ss2, s30, s31, s32, t41, t42, t43]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:3620:79: warning: This simp argument is unused:
+[local file]:3620:79: warning: This simp argument is unused:
   ss2
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [haco, Fin.sum_univ_three, Fin.sum_univ_five, wv, th', ss0, ss1, s30, s31, s32, t41, t42, t43]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:4101:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+[local file]:4101:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
 open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:4131:87: warning: This simp argument is unused:
+[local file]:4131:87: warning: This simp argument is unused:
   mul_pow
 
 Hint: Omit it from the simp argument list.
@@ -197,7 +197,7 @@ Hint: Omit it from the simp argument list.
     hn, one_pow, mul_one]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:4132:36: warning: This simp argument is unused:
+[local file]:4132:36: warning: This simp argument is unused:
   one_pow
 
 Hint: Omit it from the simp argument list.
@@ -205,34 +205,34 @@ Hint: Omit it from the simp argument list.
     sq_abs, hn, mul_one]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:4204:22: warning: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead
+[local file]:4204:22: warning: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead
 
 Hint: Replace the deprecated name:
   S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵a̵n̵d̵S̲e̲t̲.̲o̲f̲P̲r̲e̲d̲_̲a̲n̲d̲
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:4204:37: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
+[local file]:4204:37: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
 
 Hint: Replace the deprecated name:
   S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵f̵o̵r̵a̵l̵l̵S̲e̲t̲.̲o̲f̲P̲r̲e̲d̲_̲f̲o̲r̲a̲l̲l̲
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:4212:22: warning: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead
+[local file]:4212:22: warning: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead
 
 Hint: Replace the deprecated name:
   S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵a̵n̵d̵S̲e̲t̲.̲o̲f̲P̲r̲e̲d̲_̲a̲n̲d̲
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:4212:37: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
+[local file]:4212:37: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
 
 Hint: Replace the deprecated name:
   S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵f̵o̵r̵a̵l̵l̵S̲e̲t̲.̲o̲f̲P̲r̲e̲d̲_̲f̲o̲r̲a̲l̲l̲
 'T4Red.T4Cell_of_dirGood' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T4Red.dirGood4_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T4Red.T4Cell_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:4675:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+[local file]:4675:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:4675:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+[local file]:4675:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:4804:79: warning: This simp argument is unused:
+[local file]:4804:79: warning: This simp argument is unused:
   ← Finset.sum_mul
 
 Hint: Omit it from the simp argument list.
@@ -241,10 +241,10 @@ Hint: Omit it from the simp argument list.
 Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:4963:86: warning: Unused tactic linter: `ring` does nothing
+[local file]:4963:86: warning: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Borsuk/.scratch/lean6/Borsuk4_Types_pow.lean:4963:86: warning: this tactic is never executed
+[local file]:4963:86: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
 'T4Chk.cert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -454,7 +454,7 @@ unsafe constants reached: [Lean.Name.anonymous._override,
  Array.anyMUnsafe,
  _private.Init.Data.Array.Basic.0.Array.anyMUnsafe.any]
 implemented_by/extern/csimp/unsafe in T4Chk, T4Red, P7Chk, P7Red, Settle4: []
-memcap: peak 3048 MB, rc 0, 5622 s
+
 
 real	93m41.245s
 user	72m52.893s

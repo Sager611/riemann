@@ -1,6 +1,6 @@
 IDEA: Rudnick–Sarnak triple correlations (vanishing bispectrum on |ξ₁| + |ξ₂| + |ξ₃| < 2) carry multiplicity information that pair correlation lacks: in the exact CUE(N) analogue (Diaconis–Shahshahani moments as constraints) they cut the maximal Σm²/N by ≈ 0.022 at every N = 3–10, a pivot sum-of-squares 3-point SDP keeps ≈ 0.018 of it (pointwise 3-point LPs lose it like 1/N), pointing to ≈ 0.70 simple zeros under RH against the pair method's 0.6792 (node N8)
 
-# ExploreSchurWeyl: Diaconis–Shahshahani exact moments → N8 simple zeros (explore50, 14 Nov 2026)
+# ExploreSchurWeyl: Diaconis–Shahshahani exact moments → N8 simple zeros (analysis, 14 Nov 2026)
 
 ## 1. Transfer
 - Tool: Diaconis–Shahshahani/Diaconis–Evans exact moments. For U Haar in U(N), p_k = Tr U^k, partitions λ, μ with |λ| = |μ| ≤ N:
@@ -154,7 +154,7 @@ E Σ_j (c + Σ_k u(x_j − x_k))² ≥ 0), gain = pair mode − triple mode at t
   zeros (0.702 with the full exact gain, ≈ 0.70–0.71 with all RS levels), against 0.6792 for the pair method (CGdL) and 19/27 = 0.7037
   (Bui–Heath-Brown, RH, mollifiers). So a method gain of ≈ 2–3 points, at best level with the RH record; not a record by itself.
 - Conditional on RH (as both inputs are). Not RH-relevant beyond N8: multiplicity bounds do not constrain real parts (NOGO R18).
-- Next step (Orca-sized): the continuum pivot-SOS 3-point bound for ζ — choose f₂ (f̂₂ ⊂ [−1, 1]), f₃ (f̂₃ ⊂ RS simplex), a PSD kernel
+- Next step: the continuum pivot-SOS 3-point bound for ζ — choose f₂ (f̂₂ ⊂ [−1, 1]), f₃ (f̂₃ ⊂ RS simplex), a PSD kernel
   Q(x, y) and line multipliers with f₃ + line terms − Q ≥ 0 pointwise and the pair conditions; first reproduce the ≈ 0.017 gain in the
   scaled limit (N = 20–40 with a lower-memory SDP), then certify.
 
@@ -162,11 +162,11 @@ E Σ_j (c + Σ_k u(x_j − x_k))² ≥ 0), gain = pair mode − triple mode at t
 - cue_lp.py (exact lattice configuration LP), colgen.py (continuous column generation), relax_lp.py (pair relaxation),
   tri_relax.py / tri_sym.py (3-point LP), tri_sdp.py (3-point pivot SDP, cvxpy + Clarabel/SCS), ds_mc.py (Haar Monte Carlo check of the
   DS moments: ≤ 2.7 standard errors inside |λ| ≤ N for N = 3, 4; clear failures at |λ| = N + 1, e.g. E|p_4|² = 3.00 for N = 3);
-  queue1.sh, queue2.sh. Logs in logs/ (memcap peaks ≤ 128 MB for every finished run; runs above 290 MB were killed and not used).
+  queue1.sh, queue2.sh. Logs in logs/ (resource wrapper peaks ≤ [measurement omitted] for every finished run; runs above  were killed and not used).
 
 
 ## Suggested NOGO line
-- explore50 (Orca, exploration: Schur–Weyl duality / Diaconis–Shahshahani exact moments, Hughes–Rudnick mock-Gaussianity, Rudnick–Sarnak n-level → N8) IDEA: in the exact CUE(N) analogue (laws of N-multisets with the Haar moments E p_λ p̄_μ = δz_λ for |λ| = |μ| ≤ N, the RS range) the triple moments E p_a p_b p̄_{a+b} = 0 cut max E Σm²/N by 0.0213–0.0222 below the pair relaxation at N = 3–10 (4-level ≈ 0.006 more); pointwise 3-point LP certificates keep only ≈ 0.056/N of it, pivot-SOS 3-point SDPs 0.017–0.020 (N = 8–14, no decay); if this persists, RH + Montgomery + RS triples give ≈ 0.70 simple zeros (pair method 0.6792, Bui–Heath-Brown 19/27); nothing proved for ζ; Alpöge–Furman's "higher moments add nothing" is single-bandwidth [ExploreSchurWeyl](Riemann/Deep/ExploreSchurWeyl/REPORT.md)
+- analysis IDEA: in the exact CUE(N) analogue (laws of N-multisets with the Haar moments E p_λ p̄_μ = δz_λ for |λ| = |μ| ≤ N, the RS range) the triple moments E p_a p_b p̄_{a+b} = 0 cut max E Σm²/N by 0.0213–0.0222 below the pair relaxation at N = 3–10 (4-level ≈ 0.006 more); pointwise 3-point LP certificates keep only ≈ 0.056/N of it, pivot-SOS 3-point SDPs 0.017–0.020 (N = 8–14, no decay); if this persists, RH + Montgomery + RS triples give ≈ 0.70 simple zeros (pair method 0.6792, Bui–Heath-Brown 19/27); nothing proved for ζ; Alpöge–Furman's "higher moments add nothing" is single-bandwidth [ExploreSchurWeyl](Riemann/Deep/ExploreSchurWeyl/REPORT.md)
 
 RH relevance: N8 (proportion of simple zeros under RH; a method gain for the pair-correlation approach, RH itself untouched).
 

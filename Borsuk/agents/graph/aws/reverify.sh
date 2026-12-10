@@ -1,1 +1,0 @@
-cd ~/riemann/Borsuk/agents/graph && for f in p29_symcert_R5 p37_symcert_R6 p41_symcert_R6 p53_symcert_R7; do ( $PY code/circ_sos_verify.py out/$f.json > aws/reverify_$f.out 2>&1 ) & done; wait

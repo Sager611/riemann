@@ -1,8 +1,8 @@
 NO IDEA: quantum knot invariants see L-functions only through special values, the functional equation of theta series, and Stokes constants equal to Dirichlet coefficients. The field also contains its own Davenport–Heilbronn counterexamples: every torus knot except the trefoil carries a sum of two or more Dirichlet L-functions. For T(2,5), the Lee–Yang combination vanishes at 1.19527 + 5.53931i, while every quantum structure stays intact.
 
-# Exploration explore11: quantum knot invariants and quantum modularity → RH tree (2026-11-05)
+# Exploration analysis: quantum knot invariants and quantum modularity → RH tree (2026-11-05)
 
-Field: Kashaev invariants and colored Jones polynomials at roots of unity, strange identities, Zagier's quantum modular forms (QMF), the Habiro ring, state integrals, and resurgence. Brief: `.scratch/orca/explore11-brief.md`. Derivations: [derivations.md](derivations.md).
+Field: Kashaev invariants and colored Jones polynomials at roots of unity, strange identities, Zagier's quantum modular forms (QMF), the Habiro ring, state integrals, and resurgence. Brief: `[local file]`. Derivations: [derivations.md](derivations.md).
 
 Notation:
 - χ_12 = (12/·).
@@ -44,7 +44,7 @@ Notation:
 - **Searches.**
   - arXiv API search for abstracts containing "Davenport-Heilbronn" together with knot, quantum, theta or "minimal model": no results.
   - No 2025–26 item links quantum invariants to the location of zeros.
-  - This repo: "quantum modular forms / Habiro" appeared only in R328 (no idea). Lax–Phillips, Mayer, scattering and resurgence are already NOGO (R5.5, R48, R58, explore3, R339).
+  - This repo: "quantum modular forms / Habiro" appeared only in R328 (no idea). Lax–Phillips, Mayer, scattering and resurgence are already NOGO (R5.5, R48, R58, analysis, R339).
 
 ## (i) Where L-functions enter, and what could constrain zeros
 1. **Special values.**
@@ -60,7 +60,7 @@ The candidate constraints of the brief, and their counterparts:
 - **Positivity.** ⟨4₁⟩_N is a sum of squares, and the Fishburn-type coefficients are positive. Both also hold for DH-type knots (T1).
 - **Unitarity.** The modular S-matrix is real orthogonal. This is exactly what produces DH functions (D3).
 - **Integrality.** The coefficients are integers for DH-type knots too (T1, T2).
-- **Self-adjointness.** TS/ST operators are positive and trace class, but their Weyl law is ~E², not (T/2π)log T. State integrals are matrix elements of unitary operators (|Φ_b| = 1 on ℝ), with no spectrum tied to L-zeros. On the modular surface, ζ zeros are only scattering poles (explore3).
+- **Self-adjointness.** TS/ST operators are positive and trace class, but their Weyl law is ~E², not (T/2π)log T. State integrals are matrix elements of unitary operators (|Φ_b| = 1 on ℝ), with no spectrum tied to L-zeros. On the modular surface, ζ zeros are only scattering poles (analysis).
 - None of these counterparts constrains zeros.
 
 ## Transfers, tests, verdicts
@@ -121,7 +121,7 @@ The candidate constraints of the brief, and their counterparts:
 **DH test and known-equivalent test.**
 - L-values appear only at s = 2 and as regulators (complex or p-adic), which DH-type functions also have.
 - Twisted central values are QMFs for any modular form, including non-eigenform combinations (DH again).
-- What is left is known: NB Gram matrix (N5), moment reciprocity (N9), Hilbert–Pólya barriers (R50, R51, explore3).
+- What is left is known: NB Gram matrix (N5), moment reciprocity (N9), Hilbert–Pólya barriers (R50, R51, analysis).
 
 **Verdict: dead.**
 
@@ -143,7 +143,7 @@ The candidate constraints of the brief, and their counterparts:
 - For T(2,5), the eigencombinations of the Lee–Yang S-matrix are Davenport–Heilbronn-type FE functions with zeros at 1.195270648642 + 5.539314643116i and 0.652400414407 + 122.846724764454i.
 
 ## Suggested NOGO line
-- explore11 (Orca: quantum knot invariants, quantum modularity, Habiro ring) NO IDEA. L-functions enter only through special values (strange identities give L(−2k−1, χ); volumes give L(2, χ_{−3}); the Habiro ring gives Borel and p-adic regulators), the FE of unary theta vectors, and Stokes constants = Dirichlet coefficients. The field realizes DH itself: torus knots other than the trefoil, and Brieskorn spheres, give sums of ≥ 2 L-functions. T(2,5)'s Lee–Yang S-eigencombinations vanish at 1.19527+5.53931i and 0.65240+122.84672i, while its strange identity, integrality, unitary S and positive Fishburn-type coefficients all hold. [ExploreKnots](Riemann/Deep/ExploreKnots/REPORT.md)
+- analysis NO IDEA. L-functions enter only through special values (strange identities give L(−2k−1, χ); volumes give L(2, χ_{−3}); the Habiro ring gives Borel and p-adic regulators), the FE of unary theta vectors, and Stokes constants = Dirichlet coefficients. The field realizes DH itself: torus knots other than the trefoil, and Brieskorn spheres, give sums of ≥ 2 L-functions. T(2,5)'s Lee–Yang S-eigencombinations vanish at 1.19527+5.53931i and 0.65240+122.84672i, while its strange identity, integrality, unitary S and positive Fishburn-type coefficients all hold. [ExploreKnots](Riemann/Deep/ExploreKnots/REPORT.md)
 - Possible FILTER line: a unitary (real orthogonal) modular S-matrix is what builds DH functions (±1 FE eigencombinations), so unitarity of quantum representations cannot imply RH.
 
 ## Files
@@ -160,6 +160,6 @@ The candidate constraints of the brief, and their counterparts:
 - `t6_fishburn.py` → `t6_out.txt`
 - `derivations.md` (D1–D5)
 
-Each script ran alone and single-threaded under `perl -e 'alarm N'` (N ≤ 1700), with `uv run --no-project --with mpmath --with numpy` (plain python3 for t1 and t6). Longest run: 73 s (t3b). Peak memory: 73 MB. Scratch: `.scratch/explore11/STATE.md`. No downloads.
+Each script ran alone and single-threaded under `perl -e 'alarm N'` (N ≤ 1700), with `uv run --no-project --with mpmath --with numpy` (plain python3 for t1 and t6). Longest run: 73 s (t3b). : . Scratch: `[local file]`. No downloads.
 
 RH relevance: N1 and N13 (positivity, unitarity and self-adjoint structure from quantum topology: barrier, since the field contains DH functions); N12 (Habiro ring: special values and regulators only); N9 and N5 (twisted moments and the NB Gram matrix: QMF reciprocity is a known tool); N7 not touched.

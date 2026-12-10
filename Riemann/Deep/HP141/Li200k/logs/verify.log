@@ -1,4 +1,4 @@
-== start 19:55:19 cwd=/Users/adriansager/playground/riemann/Riemann/Deep/HP141/Li200k cmd: uv run --no-project --with python-flint python3 verify.py
+== start 19:55:19 cwd=Riemann/Deep/HP141/Li200k cmd: uv run --no-project --with python-flint python3 verify.py
 inputs: T0 = 3000175332800, E(T0) = [14.213738 +/- 3.03e-7], K0 = 1.21531727961488, K1 = -0.0516076261294054
 part 0: per-zero inequality holds in 3000 random cases (min slack 0.00372)
 part 1: zero gamma* in (14.13,14.14) on the line (Z sign change [-0.0037463 +/- 3.84e-8], [0.0041856 +/- 1.90e-8]);
@@ -14,9 +14,9 @@ part 2: C (a=3/8, 7/8 half-plane)      lambda_n > 0 for all n <= N = 95208090964
 part 2: G (a=theta141-1/2, PR 141 exact, 13 Nov 2026) lambda_n > 0 for all n <= N = 956413498941653124095410176  (N/T0^2 = 106.255746, 94 steps, 16.2 s)
         at N: M_lo = [2.86276e+28 +/- 4.20e+22], Q_hi = [2.86276e+28 +/- 1.07e+22], asymptotic (n/2)(log n-1-log 2pi+gamma) = [2.86276e+28 +/- 4.20e+22]
 total runtime 78.6 s
-memcap: peak 22 MB rc=0
+
        83.80 real        61.21 user        41.54 sys
-            38993920  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -32,5 +32,5 @@ memcap: peak 22 MB rc=0
               235405  involuntary context switches
            130186055  instructions retired
            136543510  cycles elapsed
-             2310480  peak memory footprint
+
 == end 19:56:43 rc=0

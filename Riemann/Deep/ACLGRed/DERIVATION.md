@@ -152,7 +152,7 @@ N_λ(<1e-2) = 7, 17, 29, 37, 47, 56 at λ² = 5, 10, 16, 20, 25, 30. So for σ =
 
 ## 9. Reviewer (recorded) and status
 
-Reviewer verdicts on the decisive arguments (brief: .scratch/aclgred/reviewer_brief.md): G1 GAP, ROUTINE (also directness of the spans is
+Reviewer verdicts on the decisive arguments (brief: [local file]): G1 GAP, ROUTINE (also directness of the spans is
 not established; η, β must be re-established on V ⊖ V_low); F1 CORRECT, ROUTINE (Galerkin interval counts diagnostic, not certified);
 F2 GAP, SIGNIFICANT (missing: a rigorous bound N_λ(≤θ) ≤ 2λ² + o(λ²) at the moving threshold; finite numerics do not supply it; the
 global-support mechanism alone does not prove loss of near-radicality); G3 GAP, ROUTINE (spacing must hold down to λ^{-A}; keep the cutoff

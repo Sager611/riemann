@@ -24,4 +24,4 @@ t=-0.002                 zeros(H)=2 zeros(H')=1  conjugate pair z=(-5.0318236e-6
 CERT no zero of H_t on dD for all t in [-2e-3,0]: True  (min 0.31797 > slack 0.0021617)
 CERT no zero of H_t' on dD for all t in [-2e-3,0]: True  (min 0.92208 > slack 0.0050449)
 CERT exit set empty (Re conj(H) H_r > 0 on dD), all t in [-2e-3,0]: True 0.29442 > 0.0053524  (min normalised cos 0.99245)
-memcap: peak 18 MB rc=0
+

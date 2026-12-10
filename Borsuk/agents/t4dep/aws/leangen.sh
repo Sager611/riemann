@@ -1,1 +1,0 @@
-bash Borsuk/agents/t4dep/lean/aws_lean.sh gen && bash Borsuk/agents/t4dep/lean/aws_lean.sh base

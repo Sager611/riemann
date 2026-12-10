@@ -14,7 +14,7 @@ N=80: V1 0.01098348155253752501530264  V2 0.010998795951049470574  V1 logN - C 0
 N=100: V1 0.01018876250147799024868286  V2 0.010201919284469588012  V1 logN - C 0.00072956737
 [9.3s] done
        10.58 real         5.71 user         0.21 sys
-            46399488  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -30,5 +30,5 @@ N=100: V1 0.01018876250147799024868286  V2 0.010201919284469588012  V1 logN - C 
                12871  involuntary context switches
            420840098  instructions retired
            184546115  cycles elapsed
-            19743224  peak memory footprint
-memcap: peak 19 MB rc=0
+
+

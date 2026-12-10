@@ -1,12 +1,12 @@
 /-!
 # Round 141 — counterexample claims (Fried, Sard, Tóth–Varolin, Plotnick, bipanchromatic), Kozma–Nitzan, E₂ zeros, a Lean dBN upload
 
-Scouts (8/8 ran):
-* 2610.30063 (exposition of the proof of the Kozma–Nitzan conjecture attributed to OpenAI): candidate false step.
+review (8/8 ran):
+* 2610.30063 (exposition of the proof of the Kozma–Nitzan conjecture attributed to the cited source): candidate false step.
   The operator at l. 562, 𝒢_r F(C) = E_(off C)[E_(off C_(X_(r−1))) F(C_(x_r))], does not represent the transition of
   l. 543–550 ("off C" closes every edge at C, the transition leaves them open). Example: path x_r − u, X_(r−1) = {y}
   isolated, edge probability 1/2, F = 1_(|C| > 1), C = {x_r, u}: transition gives 1/2, the operator gives 0. The
-  invariance/convergence (l. 599–604) used at l. 621–650 is then unjustified. → verify + check OpenAI's original.
+  invariance/convergence (l. 599–604) used at l. 621–650 is then unjustified. → verify + check external's original.
 * 2610.27660 (Tóth–Varolin counterexample): X_(6,7) is supported (McLean's computation); the claim for the whole
   family X_(d−1,d), odd d ≥ 3, rests on "proceeding similarly" (l. 1090–1093): an overclaim.
 * 2610.27133 (bipanchromatic colourings): the 6-vertex, 3-edge counterexample and its minimality verified by brute

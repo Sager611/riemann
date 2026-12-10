@@ -6,7 +6,7 @@
 (3) Lemma 3.1.7 Delta=3.0 s0=(0.6 + 1.3j) beta=0.2 omega=0.7: lhs=(-0.2939387956 + 0.4478769297j) rhs=(-0.2939387956 + 0.4478769297j) rel.diff=5.18e-11
 (3) Lemma 3.1.7 Delta=2.0 s0=(0.55 - 0.8j) beta=0.1 omega=1.9: lhs=(0.03096596413 - 0.005373494409j) rhs=(0.03096365894 - 0.005375596373j) rel.diff=9.93e-05
 Traceback (most recent call last):
-  File "/Users/adriansager/playground/riemann/Riemann/Deep/Baluyot/code/check_lemmas.py", line 78, in <module>
+  File "Riemann/Deep/Baluyot/code/check_lemmas.py", line 78, in <module>
     if mp.gcd(H, K) != 1 and K > 1:
        ^^^^^^
 AttributeError: module 'mpmath' has no attribute 'gcd'

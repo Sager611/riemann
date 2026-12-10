@@ -39,4 +39,4 @@ table Q=10^12 c'=600000 N=82: delta 9.91366e-7 <= 1e-06: True; log10 y = 57.0183
 table Q=10^100 c'=490000 N=497: delta 9.88238e-7 <= 1e-06: True; log10 y = 63.5961
 table Q=10^1000 c'=460000 N=4787: delta 9.96989e-7 <= 1e-06: True; log10 y = 71.2772
 [select] 12.1 s
-memcap: peak 14 MB rc=0
+

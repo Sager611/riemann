@@ -17,4 +17,4 @@
   p= 13 split: min_k (v - [a/p+a/p^3+..])/log_p a =   -52.34 | min (v - a/(p-1))/log_p a =   -56.34 | min v/log_p a =  -1.02 | (a, v, odd, all) [(1000, 0, 77.4, 83.3)]
   p= 19 split: min_k (v - [a/p+a/p^3+..])/log_p a =   -41.21 | min (v - a/(p-1))/log_p a =   -43.35 | min v/log_p a =  -1.01 | (a, v, odd, all) [(1000, 0, 52.8, 55.6)]
   p= 31 split: min_k (v - [a/p+a/p^3+..])/log_p a =   -29.35 | min (v - a/(p-1))/log_p a =   -30.28 | min v/log_p a =  -1.01 | (a, v, odd, all) [(1000, 0, 32.3, 33.3)]
-memcap: peak 14 MB rc=0
+

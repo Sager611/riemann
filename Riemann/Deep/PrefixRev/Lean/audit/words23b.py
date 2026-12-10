@@ -1,6 +1,7 @@
+import os as _paths_os
 import sys
 from math import gcd
-sys.path.insert(0, ".scratch/prefixlean")
+sys.path.insert(0, (_paths_os.environ.get('RIEMANN_PATH_871C406D8B', 'input-871c406d8b')))
 from words import rev, perm_of, cycles, bfs_pair, lcm
 
 def search(n, m, k, maxlen=15):
@@ -42,5 +43,5 @@ for (n, m, k) in [(23,18,4), (23,16,6), (23,12,10)]:
     for i in range(0, len(seq), 20):
         ch = seq[i:i+20]
         chunks.append((len(ch), sum(d * 3**j for j, d in enumerate(ch))))
-    open(".scratch/prefixlean/chunks_%d_%d_%d.txt" % (n, m, k), "w").write(", ".join("(%d, %d)" % t for t in chunks))
+    open((_paths_os.environ.get('RIEMANN_PATH_041CA4A7A1', 'input-041ca4a7a1-%d-%d-%d')) % (n, m, k), "w").write(", ".join("(%d, %d)" % t for t in chunks))
     print(n, m, k, "cost", cost, "h", len(hseq), "e", e, "c", len(c), "L", len(seq))

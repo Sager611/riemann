@@ -1,4 +1,5 @@
 
+import os as _paths_os
 import re, sys, collections
 pats = {k: re.compile(v, re.I) for k, v in {
  'stepanov': r'stepanov', 'multiplic': r'multiplicit', 'iterLift': r'iterat\w*lift|lift\w*iterat|liftchain|chainlift|lift_chain|chain_lift|liftIter|iterLift|nfoldLift|mFoldLift|mfold', 'seesaw': r'seesaw',
@@ -7,7 +8,7 @@ pats = {k: re.compile(v, re.I) for k, v in {
  'determinant_aux': r'auxdet|auxiliarydet|wronsk', 'cost': r'liftcost|costof|cost_of|_cost|Cost\b', 'interlac': r'interlac', 'boxplus': r'boxplus|⊞'}.items()}
 cnt = {k: collections.Counter() for k in pats}
 ex = {k: [] for k in pats}
-with open('/Users/adriansager/playground/riemann/.scratch/alpcore/decls.txt', encoding='utf-8', errors='replace') as fh:
+with open((_paths_os.environ.get('RIEMANN_PATH_8E23FA2EEE', 'input-8e23fa2eee.txt')), encoding='utf-8', errors='replace') as fh:
     for line in fh:
         path, _, rest = line.partition(':')
         for k, rx in pats.items():

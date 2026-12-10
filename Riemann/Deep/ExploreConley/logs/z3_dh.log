@@ -7,4 +7,4 @@ EXACT landing (double real zero) t* = 0.176505378208507  at w* = (-0.16366818266
 du/dt at t* (delta=1.0e-6): (2.0 + 0.0j)
 du/dt at t* (delta=0.0001): (2.00000000209 + 0.0j)
 time 166.8
-memcap: peak 15 MB rc=0
+

@@ -1,7 +1,7 @@
 /-!
 # Round 143 — four audits; hunting freshly posed, computer-testable conjectures
 
-Scouts (8/8 ran):
+review (8/8 ran):
 * 2610.29893 (points-lines-planes conjecture and Brylawski's ultra-log-concavity for matroids): none found; small
   uniform and GF(2)/GF(3) matroids consistent.
 * 2610.14100 (the 2005 digraph-Laplacian polygon conjecture fails for every order ≥ 5): counterexamples verified

@@ -1,4 +1,4 @@
 {"theta": 114.5, "K": 6, "psi0": 70.315, "gamma": 135.113, "F": 0.0, "maxgap_max": 88.618, "minang": 70.782, "diam": 134.531}
-memcap: peak 36 MB, rc 0, 52 s
+
 {"theta": 114.5, "K": 7, "psi0": 70.315, "gamma": 135.113, "F": 2.47330415212895, "maxgap_max": 88.844, "minang": 70.057, "diam": 135.81}
-memcap: peak 36 MB, rc 0, 265 s
+

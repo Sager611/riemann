@@ -1,6 +1,7 @@
-# D: explore36 threshold test near r = log X / L* in [0.9, 1.0], L* = (1/2) log(t/2pi), using explore36's own compensate/opnorm
+# D: analysis threshold test near r = log X / L* in [0.9, 1.0], L* = (1/2) log(t/2pi), using analysis's own compensate/opnorm
+from pathlib import Path as _paths_Path
 import sys, os, math, time, json
-sys.path.insert(0, '/Users/adriansager/playground/riemann/Riemann/Deep/ExploreMinimax')
+sys.path.insert(0, (str(_paths_Path(__file__).resolve().parents[3]) + '/Riemann/Deep/ExploreMinimax'))
 import numpy as np
 import lecam1 as LC
 gam = LC.load_zeta_low()

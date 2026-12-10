@@ -7,6 +7,6 @@ T H pq N0 | S | S/pred | r=(4pi/pq)S/sqrt(T/H) | max_{n<=N0}|T|/(H X0^-1/2) | |T
 6400 160 256 64.0 | 1077 | 0.665 | 8.362 | 0.579 | 4.88e-04, 9.30e-07
 25600 320 256 64.0 | 1401 | 0.612 | 7.689 | 0.545 | 5.60e-04, 6.88e-07
        11.17 real         9.03 user         0.34 sys
-            54902784  maximum resident set size
-            24707600  peak memory footprint
-memcap: peak 23 MB rc=0
+
+
+

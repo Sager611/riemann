@@ -1,11 +1,11 @@
-/Users/adriansager/playground/riemann/Riemann/Deep/ExploreShape/sdpcut.py:39: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+Riemann/Deep/ExploreShape/sdpcut.py:39: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
   pr.solve(solver=cp.CLARABEL)
 kappa=3.3420 J=4: h1=0.986129 hJ=1.000540 (SDP -0.000518)
 kappa=3.3420 J=5: h1=0.986129 hJ=1.012320 (SDP -0.0112)
 kappa=3.3600 J=4: h1=0.972048 hJ=0.987238 (SDP 0.0123)
 kappa=3.3600 J=5: h1=0.972048 hJ=0.999440 (SDP 0.00053)
       293.20 real       199.27 user         3.84 sys
-           232226816  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -21,5 +21,5 @@ kappa=3.3600 J=5: h1=0.972048 hJ=0.999440 (SDP 0.00053)
               426656  involuntary context switches
            470130480  instructions retired
            250470341  cycles elapsed
-            32096784  peak memory footprint
-memcap: peak 157 MB rc=0
+
+

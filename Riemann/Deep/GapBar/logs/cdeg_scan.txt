@@ -10,7 +10,7 @@ r=1 theta=0.2499 deg=8: complex kappa_max = 3.280327 [16s]
 r=1 theta=0.2499 deg=12: complex kappa_max = 3.288268 [15s]
 r=1 theta=0.2499 deg=16: complex kappa_max = 3.291705 [15s]
       196.04 real       170.27 user         4.87 sys
-           122650624  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -26,4 +26,4 @@ r=1 theta=0.2499 deg=16: complex kappa_max = 3.291705 [15s]
               414298  involuntary context switches
             30233761  instructions retired
             30028950  cycles elapsed
-             1360184  peak memory footprint
+

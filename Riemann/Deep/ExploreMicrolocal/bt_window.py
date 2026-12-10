@@ -1,4 +1,4 @@
-# explore47 scale test: CCM/Bérard bound pieces on Odlyzko windows. Usage: python3 bt_window.py <file> [k_lo k_hi]
+# analysis scale test: CCM/Bérard bound pieces on Odlyzko windows. Usage: python3 bt_window.py <file> [k_lo k_hi]
 import sys, os, math, time, json
 import numpy as np
 import mpmath as mp

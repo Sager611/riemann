@@ -1,4 +1,4 @@
-# Exact split certificates at crux4 (agent crux3)
+# Exact split certificates at crux4 (agent a research track)
 Each v_<set>_V.npy holds five float directions (a rotated regular simplex fan found by evalrule.py). splitcert.py rounds them to
 rationals (denominator 10^9), puts every point of the exact set in the cone of its largest exact inner product (ties to the smallest
 index), and checks in exact Fractions the largest same-cone squared distance. Re-run:

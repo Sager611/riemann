@@ -1,5 +1,5 @@
-# explore30 qmc6: localized two-bump test functions on the Davenport-Heilbronn zeros (ExploreHelio dh_zeros.json, T <= 420):
-# is the zero-side form min over (theta, centre, w) negative near DH's off-line pairs?  (explore19: DH's window form fails
+# analysis qmc6: localized two-bump test functions on the Davenport-Heilbronn zeros (ExploreHelio dh_zeros.json, T <= 420):
+# is the zero-side form min over (theta, centre, w) negative near DH's off-line pairs?  (analysis: DH's window form fails
 # at c ~ 30.7 through low-frequency near-null modes; localized f are expected to miss isolated pairs.)
 # usage: uv run --no-project --with numpy python3 qmc6_dh.py
 import numpy as np, math, sys, time, json

@@ -1,7 +1,7 @@
 #!/bin/bash
 # ceilaudit6 run6: quasimode test for window-model angles (frequency leakage of top singular vectors beyond tau1).
-cd /Users/adriansager/playground/riemann/.scratch/ceilaudit6
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+cd ${RIEMANN_PATH_D5DC491A8E:-input-d5dc491a8e}
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}" VECLIB_MAXIMUM_THREADS="${VECLIB_MAXIMUM_THREADS:-1}" NUMEXPR_NUM_THREADS=1
 UV="uv run --no-project --with numpy --with scipy python3"
 for spec in "2,3,5,7,11 1046476.56" "2,3,5,7,11 1026625.04" "2,3,5,7,11 1044028.94" "2,3,5,7,11 3077708.3" "2,3,5,7,11 1040929.1" "2,3,5,7,11 1042479.02" "2,3,5,7,11 2447.58" "2,3,5,7 35053.2"; do
   set -- $spec

@@ -1,4 +1,4 @@
-/tmp/e27_m4.log 7651 clusters
+[local path] 7651 clusters
 [3e+03,1e+04) 2L-forced   273  P-forced   752  P-forced patched   312  clusters   119 skipped 1
 [1e+04,1e+05) 2L-forced  1306  P-forced  2072  P-forced patched  1619  clusters   957 skipped 1
 [1e+05,1e+06) 2L-forced  2178  P-forced  2195  P-forced patched  2127  clusters  2114 skipped 0

@@ -1,12 +1,12 @@
 OPEN: B3 (short-window simple zeros, barrier θ > 1/2) — keeping SL's exp(iφ) exact instead of the Taylor step (11) keeps E1's dual-term bound below 1/2 (|𝒯(n)|/(H X0^{−1/2}) = 0.29–0.59, flat to θ = 0.349, T ≤ 1e8, complex shifts), so with the frozen detector at ν = 0.121 the method gives a positive proportion for every θ > 0.49467 (h(0.4947) = 7.1e−5; one-piece optimum ≈ 0.4940), reviewer GAP (uniform dual estimate unwritten), not certified. ROBUST: B1 (every freedom of Bernard's th:mm2 is inside the certified class; Littlewood + Jensen sharp); B2 (the (7/11)ℤ sine DPP shares all bandwidth-4/7 data; deeper density estimates lose (log T)^c); B4 (TEN in its named class, λ < 1 loses 0.685(1 − λ); AF for bandwidth one; Prop O analytic).
 
-(ceilaudit, Orca, 20 Nov 2026, 02:33–04:25 UTC)
+(ceilaudit, analysis, 20 Nov 2026, 02:33–04:25 UTC)
 
 # CeilAudit — falsification of our own N8 method ceilings
 
 Scope: B1 GL(2) one-piece Levinson–Conrey ceiling; B2 small-gap 7/11; B3 short-window θ > 1/2; B4 simple-zero ceilings
 (TEN 153/227, AF bandwidth-one 0.6818287, Prop O). Lessons 191/309: a ceiling must cover every freedom of the method's own
-lemmas and name the step it fixes. All runs single-threaded under bash .scratch/memcap.sh 290 <s>; peaks in logs/.
+lemmas and name the step it fixes. All runs single-threaded under bash [local file] 290 <s>; peaks in logs/.
 
 ## Notes (written as I go)
 - B3 step: SL (11) Taylor-expands exp(iφ), φ = −2πξ(e^{2y/H} − 1 − 2y/H) ≍ T/H² (E1Audit FULLPROOF l.9–10); for θ < 1/2, T/H² > 1
@@ -14,7 +14,7 @@ lemmas and name the step it fixes. All runs single-threaded under bash .scratch/
   A(ξ) = ξ^{−β}π^{−1/2}∫ G(u)e^{iwu}du, G(u) = e^{−y²+(1−2β)y/H}e^{−iT(u/H − log(1+u/H))}·dy/du, w = (T − 2πξ)/H (FFT in u).
   Heuristic: the profile is a chirp of amplitude ≍ H/√T on |T − 2πξ| ≲ T/H (L¹ mass ≍ √T, not H), but the Bessel phase
   meets the chirp's curvature (2π)²/T at a stationary point for n ≲ N0, so |𝒯(n)| ≍ H X0^{−1/2} as for θ > 1/2 (tested below: confirmed).
-- B3 float test 1 (b3_profile.py; logs/b3_profile_real*.log; peak 134 MB): exact-profile dual term 𝒯(n), shifts α = 0.01, β = 0.02.
+- B3 float test 1 (b3_profile.py; logs/b3_profile_real*.log; peak [measurement omitted]): exact-profile dual term 𝒯(n), shifts α = 0.01, β = 0.02.
   FFT profile vs brute y-quadrature 2·10⁻⁶–1.6·10⁻⁵, vs Taylor J = 8 (τ = T/H² = 0.11) 1.7·10⁻⁵. max_{n≤N0}|𝒯(n)|/(H X0^{−1/2}):
   | T | H | θ | τ | L¹(A)/H | pq = 6 | pq = 30 | decay ≥ 8N0 |
   |---|---|---|---|---|---|---|---|
@@ -41,12 +41,12 @@ lemmas and name the step it fixes. All runs single-threaded under bash .scratch/
   Non-uniform density freedom (Conrey 8/7 near the line, Ingham, Huxley, Guth–Maynard deeper, constants 1): max_a e^{qθa}n(a) for
   θ = 0.58, q = 2.01: 10^{0.33}, 10^{0.97}, 10^{1.78}, 10^{2.88}, 10^{3.85} at L = 10², 10³, 10⁴, 10⁶, 10⁸ (peak depth a ≈ 33 … 387 ≍ log L·const);
   θ = 0.56, q = 2.02 (qθ < 8/7): 10^0 throughout. Grows like a power of L whenever qθ > 8/7: the log losses of the deeper estimates block θ > 4/7.
-- B1 test (b1_complex.py, logs/b1_complex.log, 46 MB): independent low-degree Ritz (deg P ≤ 7, deg Q ≤ 9), ξ = 25/256, R ∈ {9.5, 9.87, 10.3}:
+- B1 test (b1_complex.py, logs/b1_complex.log, ): independent low-degree Ritz (deg P ≤ 7, deg Q ≤ 9), ξ = 25/256, R ∈ {9.5, 9.87, 10.3}:
   jointly complex (P, Q) BFGS from 12 starts returns the real optimum exactly (gain 0); basis too small (κ = 0.028 < 0.070), so weak;
   gl2audit's high-degree tests (cplx.py second variation, cplxglobal.py) stand.
-- B3 float test 3 (b3_profile.py with complex shifts α = 0.05 + 0.1i, β = −0.03 + 0.07i; logs/b3_profile_cplx.log, 115 MB):
+- B3 float test 3 (b3_profile.py with complex shifts α = 0.05 + 0.1i, β = −0.03 + 0.07i; logs/b3_profile_cplx.log, ):
   T = 1e6, θ = 0.500/0.450/0.400/0.349, pq = 6, 30: ratios 0.313/0.505, 0.460/0.568, 0.400/0.585, 0.405/0.590; decay ≥ 8N0 ≤ 5.5e−6. Same picture.
-- B3 float test 4 (b3_ceilnu.py, logs/b3_ceilnu.log, 81 MB): detector side at its one-piece optimum (gl2ceil's exact Euler–Lagrange
+- B3 float test 4 (b3_ceilnu.py, logs/b3_ceilnu.log, ): detector side at its one-piece optimum (gl2ceil's exact Euler–Lagrange
   evaluation imported read-only, Q(1) = β − 1 ≈ −1.5·10⁻⁴ at the optimum, so SL's class Q(1) = 0 is essentially attained):
   κ*(3/25) = 0.0861107 (frozen detector 0.0844779); ν = 0.120: κ* = 0.0861107, detector θ > 0.493955, moment θ > 0.493333 → 0.493955;
   ν = 0.121: 0.0868303 → 0.494667. One-piece detector limit θ_c* ≈ 0.4940 (frozen detector 0.49467).
@@ -79,7 +79,7 @@ Novelty: lst.py 'short interval|simple zero|Levinson|critical line|mollif|statio
 20 titles, none on simple zeros in windows below √T); Zenodo '"short intervals" "simple zeros"': only SL's 23134787, 23135354 (known);
 E1.md §6's scan (12 Nov; Karatsuba's θ > 27/82 is for zeros of odd order, not simple); rg of our files: the Taylor step is recorded as a
 barrier (E1.md §5, E1Audit FULLPROOF l.81, the discovery page), no exact-profile treatment. Logs: b3_profile_real*.log, b3_profile_cplx.log,
-b3_onset.log, b3_ceilnu.log, b3_h.log, reviewer_b3.txt; peaks ≤ 134 MB (one run killed by memcap at 432 MB before a grid fix, no result used).
+b3_onset.log, b3_ceilnu.log, b3_h.log, reviewer_b3.txt; peaks ≤ [measurement omitted] (one run killed by resource wrapper at [measurement omitted] before a grid fix, no result used).
 
 ## B1 — GL(2) one-piece Levinson–Conrey ceiling 0.07005633 (0.08971026 under Ramanujan) (ROBUST)
 Step fixed: mollified second moment ⇒ zero count, κ_f ≥ 1 − R⁻¹log c(P, Q, R, ν/2): Littlewood on [a, ·] × [T, 2T], a = ½ − R/L, then
@@ -99,7 +99,7 @@ extensions need new mean values and add nothing in floats.
 ## B2 — small gaps: 7/11 = 1/(1 + θ), θ = 4/7 (ROBUST in its class)
 Steps fixed: (i) Theorem U′'s length θ < κ/2: Lemma M gives ∫|R_T|^q ≪ T for q < κ/θ, Step 7′ needs q > 2 (hairpin weight e^{2θa} per
 depth bin against Conrey's e^{−κa}, κ = 8/7 − δ = 2·(4/7), Conrey's mollifier length); (ii) DPC's sign condition φ(1 + θ) > 1; (iii) the
-DPP limit of Lamzouri-type LPs (explore34 Theorem A floor, explore40's realizability cap).
+DPP limit of Lamzouri-type LPs (analysis Theorem A floor, analysis's realizability cap).
 Class: zero data = band-limited statistics of the ordinates of bandwidth ≤ 4/7 (pair, two-line, n-level), plus a density slope ≤ 8/7.
 Mechanism: the discrete sine DPP on (7/11)ℤ (unit intensity) shares every correlation of bandwidth ≤ 1/a − 1 = 4/7 with the sine
 process (F_DPP = min(|α|, 1) on |α| ≤ 4/7, = 4/7 on [4/7, 1]; b2_density.log) and has no gap below 7/11; DPC's φ(1 + θ) > 1 is this
@@ -147,7 +147,7 @@ sign-changing or complex windows, several windows, Gaussian and compact tails, m
   deep off-line zeros (slope 8/7 < 2).
 - ceilaudit B4-PropO (N8): CGL kernels (K̂ ≤ 0 beyond |α| = 1, support A > 1) need a density slope > 2A; lemma-191 freedoms tested in CGLUnc.
 Not a NOGO line (B3 is OPEN): the short-window barrier θ = 1/2 of Theorem E1 is SL's Taylor step (11), not the method's; suggested
-caveat for discoveries/simple-zeros-short-windows.md (orchestrator): "below 1/2 only the expansion stops; the exact profile keeps the
+caveat for discoveries/simple-zeros-short-windows.md: "below 1/2 only the expansion stops; the exact profile keeps the
 dual bound in floats; the method's limit is the detector side, θ_c ≈ 0.4947 (frozen detector), ≈ 0.4940 (one-piece optimum)".
 
 RH relevance: N8
@@ -155,8 +155,8 @@ RH relevance: N8
 ## Files
 Riemann/Deep/CeilAudit/: REPORT.md; code/ b3_profile.py (exact-profile dual term, FFT in u = H(e^{2y/H} − 1)), b3_onset.py (frozen
 detector onset), b3_ceilnu.py (one-piece optimum via GL2Ceil/ceil.py, read-only import), b2_density.py (DPP form factor, density mix),
-b1_complex.py (joint complex Ritz), b4_lambda.py (bandwidth λ); logs/ b3_profile_real.log (first run, killed by memcap at 432 MB in its
+b1_complex.py (joint complex Ritz), b4_lambda.py (bandwidth λ); logs/ b3_profile_real.log (first run, killed by resource wrapper at [measurement omitted] in its
 τ = 64 row; rows above it valid), b3_profile_real2.log, b3_profile_cplx.log, b3_onset.log, b3_ceilnu.log, b3_h.log, b2_density.log,
-b1_complex.log, b4_lambda.log, novelty_b3.log, reviewer_b3.txt, *.err (memcap peaks, /usr/bin/time -l). Scratch: .scratch/ceilaudit/STATE.md.
-Run: cd Riemann/Deep/CeilAudit/code && bash ../../../../.scratch/memcap.sh 290 900 uv run --no-project --with numpy --with scipy python3
-b3_profile.py 0.01 0.02 1e6:500,1e6:250 (≈ 1 min, ≤ 134 MB); b3_onset.py needs python-flint, mpmath and ../../SantiAudit/params_exp010.json.
+b1_complex.log, b4_lambda.log, novelty_b3.log, reviewer_b3.txt, *.err (resource wrapper peaks, /usr/bin/time -l). Scratch: [local file]
+Run: cd Riemann/Deep/CeilAudit/code && python3
+b3_profile.py 0.01 0.02 1e6:500,1e6:250 (≈ 1 min, ≤ [measurement omitted]); b3_onset.py needs python-flint, mpmath and [local file].

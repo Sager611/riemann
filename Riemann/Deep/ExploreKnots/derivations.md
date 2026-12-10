@@ -1,4 +1,4 @@
-# explore11 derivations (D1–D5)
+# analysis derivations (D1–D5)
 
 Notation: χ_12 = (12/·); ψ = ψ_4ψ_5, the even primitive character mod 20 with ψ_5(2) = i, so ψ(3) = i; ε = τ(ψ)/√20; φ = (1+√5)/2; T_k = Glaisher's numbers 1, 23, 1681, 257543, 67637281, ….
 

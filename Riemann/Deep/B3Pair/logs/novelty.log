@@ -1,4 +1,4 @@
-/Users/adriansager/playground/riemann/.scratch/lst.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[local path]:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   now = datetime.datetime.utcnow()
 2611.03589  [math.NT 2026-11]  On the lower bound for the $L^1$ norm of Liouville exponential sums. I
 2611.05000  [math.NT 2026-11]  Almost primes in short intervals and averages of long Dirichlet polynomial approximations to $(ζ'/ζ)^{k}$
@@ -41,4 +41,4 @@ zenodo 24300937  2026-11-17  The Number Arrow and the Line 1/2: The Riemann Hypo
 zenodo 24291648  2026-11-16  A Unified Adelic Quantum Gauge Architecture: A Non-Perturbative Proof of Riemann Hypothesis and Complete Resolution of t
 zenodo 24287629  2026-11-16  The zeros of ζ and of the Dirichlet L-functions seen through the gap classes of consecutive primes: a spectral test of t
 -- zenodo total 10153
-memcap: peak 0 MB rc=0
+

@@ -1,4 +1,4 @@
-# dh_ft.py (explore35): Davenport-Heilbronn on-line zeros up to TMAX (sign changes of Z_DH, ExploreHelio's Euler-Maclaurin f),
+# dh_ft.py (analysis): Davenport-Heilbronn on-line zeros up to TMAX (sign changes of Z_DH, ExploreHelio's Euler-Maclaurin f),
 # then sum_on x^{i gamma} vs DH's Landau term -(T/2pi) c(x)/sqrt(x), c = coefficients of -f'/f (c * a = a log), and the off-line deficit.
 import sys, json, time, math, numpy as np, mpmath as mp
 PI = np.pi

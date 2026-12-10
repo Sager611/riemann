@@ -5,7 +5,7 @@ rational form: a = ['-5899179108889603/6134092019850000', '1', '14789027537/9485
 (3) g* = 2.7706737466309996 ; (4) cells used 204 K 61 : min lower S_odd ([4.0094682684510551951007073512300848961e-6 +/- 1.24e-44], 3.141534697510581)  S_even ([0.016049691471249988294900390428665559739 +/- 1.26e-40], 3.0553540077218737)
 CERTIFIED per-gap validity: True
         0.76 real         0.32 user         0.11 sys
-            35028992  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -21,5 +21,5 @@ CERTIFIED per-gap validity: True
                 1013  involuntary context switches
            405723841  instructions retired
            194825685  cycles elapsed
-            14893536  peak memory footprint
-memcap: peak 0 MB rc=0
+
+

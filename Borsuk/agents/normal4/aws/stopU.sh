@@ -1,1 +1,0 @@
-pkill -f uadv.py; sleep 1; ps aux | grep -c "[u]adv.py"; cd Borsuk/agents/normal4/aws && for f in uadv_s2*.out; do echo $f; tail -2 $f; done

@@ -5,7 +5,7 @@ import numpy as np, math, sys
 Z = np.load('Riemann/Deep/ExploreHelio/results/zeta_zeros.npy'); T1 = Z[-1]; M = 9; RN = 9.0
 def far_D(x, far_real, far_cpl, gbar):
     S = np.zeros((M+1, x.size))
-    for j in range(0, far_real.size, 1000):   # sized: 1201 x 1000 doubles = 9.6 MB per temporary
+    for j in range(0, far_real.size, 1000):   # sized: 1201 x 1000 doubles =  per temporary
         r = 1.0/(x[:,None]-far_real[None, j:j+1000]); p = r.copy()
         for k in range(1, M+1): S[k] += p.sum(1); p *= r
     for t in far_cpl:

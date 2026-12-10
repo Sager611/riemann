@@ -1,4 +1,4 @@
-"""explore53 CERTIFICATE, orders J >= 5 (used for J = 6): certJ.py (committed, J = 4, 5) with the sharper truncation majorant
+"""analysis CERTIFICATE, orders J >= 5 (used for J = 6): certJ.py (committed, J = 4, 5) with the sharper truncation majorant
 Lemma T' (CERT.md), needed for the tau/S-moments of order 11, 12.  Everything else is identical to certJ.py.
 Arb values of BM's main-term moments <S^m>, m <= K (= 2J), for ONE amplifier, midpoint mollifier,
 and the J-th order criterion H = -sum_j a_j kappa^{2j} c_j(v) > 0  (c_j(v) = <(v - S)^{2j}>, CERT.md).

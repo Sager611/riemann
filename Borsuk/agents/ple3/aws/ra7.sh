@@ -1,1 +1,0 @@
-$PY Borsuk/agents/ple3/rule_adv.py 0.3042 130 100 400 1 Borsuk/agents/ple3/aws none 8

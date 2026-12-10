@@ -4,7 +4,7 @@ Status: neither inequality is proved, and none of the scheme's inputs can prove 
 
 # BeyondB2: below the contact B_2 = (777 − √1081)/852 by cross-row cancellation (node N7, 2026-11-05)
 
-Sources: Liu, Hexagon 2611.00082v1 (`number_field_new_v2-1.tex`, "l."); its input NF3 = Liu, arXiv 2610.26835v2 (`number_fields_v4.tex`, "NF3 l."). The scalar model is the audited one in [../Hexagon2](../Hexagon2/REPORT.md) (99 checks). All new computations are in `verify.py` (17 checks, 0 failed, 6 s, 115 MB), `infimum_scan.py` (250 s, 90 MB) and `finite_model.py` (16 s, 270 MB). Each runs as one single-threaded process.
+Sources: Liu, Hexagon 2611.00082v1 (`number_field_new_v2-1.tex`, "l."); its input NF3 = Liu, arXiv 2610.26835v2 (`number_fields_v4.tex`, "NF3 l."). The scalar model is the audited one in [../Hexagon2](../Hexagon2/REPORT.md) (99 checks). All new computations are in `verify.py` (17 checks, 0 failed, 6 s, ), `infimum_scan.py` (250 s, ) and `finite_model.py` (16 s, ). Each runs as one single-threaded process.
 
 ## Short answer
 1. **Where sign information is lost (§1).** Two places matter at the contact. Everything else is positive by nature (moments, counts) or inactive.

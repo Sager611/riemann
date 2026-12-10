@@ -1,1 +1,0 @@
-ls -la Borsuk/agents/dr5/ | head -5; ls Borsuk/agents/dr5/bin; ls Borsuk/agents/dr5/out | wc -l; ls Borsuk/agents/dr5/aws/treesB2 | wc -l; ls Borsuk/agents/dr5/aws/certB | wc -l; nproc; uptime; ps -eo args | grep -c python; df -h ~ | tail -1; free -g | head -2

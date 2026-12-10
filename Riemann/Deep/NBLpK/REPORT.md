@@ -118,7 +118,7 @@ Assessment: new to our search. It is a routine extension of our NBLp theorem (li
 functions are unbounded and, for large degree, not known to lie in the weighted L² spaces on the lines the argument needs; Lemma MEM_K
 shows that the zero-free hypothesis itself supplies this, so the endpoint theorem and the unconditional p ≤ 32/31 statement hold for
 every number field. The unconditional corollary inherits the status of Cureton–Thorner's 31/32 (Lean-checked, unrefereed). Best home:
-a generalization line on the nyman-beurling-lp discovery page or COROLLARIES; the orchestrator decides.
+a generalization line on the nyman-beurling-lp discovery page or COROLLARIES; the review decides.
 
 ## 6. Limits
 

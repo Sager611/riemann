@@ -1,4 +1,4 @@
-# Paley(17) in ℝ⁴ (orchestrator top priority, 2026-12-02 from ~05:37 UTC)
+# Paley(17) in ℝ⁴
 
 P₁₇ = Cay(ℤ₁₇, QR), QR = ±{1, 2, 4, 8}: SRG(17, 8, 3, 4), α = ω = 3, χ = 6, arc-transitive (|Aut| = 136). Any realisation as a
 diameter subgraph in ℝ⁴ (unit edges, other pairs ≤ 1, coincident non-adjacent points allowed) is a Borsuk counterexample in ℝ⁴
@@ -6,7 +6,7 @@ diameter subgraph in ℝ⁴ (unit edges, other pairs ≤ 1, coincident non-adjac
 
 ## Numerical status (prediction P15 in STATUS)
 - Penalty Σ_E (s − 1)² + Σ_{non-E} max(s − 1, 0)² (s = squared distance, coincidences allowed), code/p17_real.py: local 955 starts
-  and AWS 8 × 1.5 h (random, colour-collapse and vector-colouring starts; ≥ 10⁵ starts per process) all reach the same minimum
+  and remote 8 × 1.5 h (random, colour-collapse and vector-colouring starts; ≥ 10⁵ starts per process) all reach the same minimum
   1.4275527893 (all points distinct at the optimum; it is invariant under the automorphism x ↦ 3 − x). P₁₇ − v: 0.73.
 - Relaxations (numerical): (a) rank-4 strict vector colouring (unit u_i ∈ ℝ⁴ with ⟨u_i, u_j⟩ ≤ −t on edges; necessary with
   t = 1/4 by Jung, u_i = (x_i − c)/|x_i − c|): feasible for t = 0.12, infeasible for t ≥ 0.15 (penalty 3e−4 at 0.15, 0.38 at 0.25);
@@ -32,7 +32,7 @@ diameter subgraph in ℝ⁴ (unit edges, other pairs ≤ 1, coincident non-adjac
 - Earlier exact screens all pass (Λ, Λ′, D+, Theorem A on subsets, V+ with ϑ = √17, SW h = 3, integral primary obstruction 0),
   so an exact exclusion must be global.
 
-## Theorem P (PROVED, computer-assisted: exact certificate, two independent exact verifiers; fresh reviewer 8e83d424 COMPLETE 07:33 UTC; novelty scout beecaf45: not in the literature)
+## Theorem P (PROVED, computer-assisted: exact certificate, two independent exact verifiers; fresh reviewer 8e83d424 COMPLETE 07:33 UTC; novelty review beecaf45: not in the literature)
 **Statement.** There is no map x : ℤ₁₇ → ℝ⁴ with |x_a − x_b| = 1 whenever b − a ∈ ±{1, 2, 4, 8} and |x_a − x_b| ≤ 1 otherwise.
 So P₁₇ is not a diameter subgraph in ℝ⁴, even with coincident points; in particular no set of diameter 1 in ℝ⁴ has a
 diameter graph containing P₁₇, and P₁₇ (the only circulant counting candidate in ℝ⁴ inside the Theorem W window) is excluded.
@@ -68,10 +68,10 @@ easy because the margin is interior (Z_W ⪰ 10⁻⁴ I). It captures coincidenc
 nonnegativity of every summand (Cauchy–Schwarz with ‖I₄‖² = 4; antisymmetric term; non-edge terms), completeness of the
 parametrisation (A g₀ = 1, AB = 0, rank A = rank B = 68 of 136 ⇒ im B = ker A), correct reconstruction of M (scalings,
 homogenisation), correct exact LDLᵀ PSD test, exact arithmetic only (Fraction / Python int), no injectivity assumption.
-**Novelty.** Scout beecaf45: Kupavskii (arXiv:1306.3910, χ ≤ 4 only on spheres of radius > 1/√2), Kupavskii–Polyanskii
+**Novelty.** review beecaf45: Kupavskii (arXiv:1306.3910, χ ≤ 4 only on spheres of radius > 1/√2), Kupavskii–Polyanskii
 (arXiv:1402.3694), Bulankina–Kupavskii–Polyanskii (Math. Notes 2015), Swanepoel (arXiv:0707.0213) contain no P₁₇ obstruction;
 no SOS/Lasserre non-realisability certificate for a specific unit-distance or diameter graph found; arXiv math.CO/math.MG
 2026-11/12 listings: nothing relevant.
 
-**Numerics (final).** AWS: 8 processes × 1.5 h, 3,927,934 starts (random, colour-collapse, vector-colouring lift): every run's
+**Numerics (final).** remote: 8 processes × 1.5 h, 3,927,934 starts (random, colour-collapse, vector-colouring lift): every run's
 best penalty is 1.4275527893 (P15 confirmed).

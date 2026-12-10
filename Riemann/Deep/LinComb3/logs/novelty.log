@@ -1,6 +1,6 @@
 lincomb3 novelty log (2026-11-06, 08:00-08:50 UTC)
 
-1. arXiv monthly listings (python3 .scratch/lst.py 'linear combination|Davenport.Heilbronn|critical line|Epstein|Selberg class|Bombieri.Hejhal' math.NT math.CA math.CV, 2026-10 and 2026-11):
+1. arXiv monthly listings (python3 [local file] 'linear combination|Davenport.Heilbronn|critical line|Epstein|Selberg class|Bombieri.Hejhal' math.NT math.CA math.CV, 2026-10 and 2026-11):
    11 title hits; only 2610.26841 (Lamzouri, isolated zeros + linear combinations of TWO Dirichlet L-functions) treats linear combinations.
    Others: 2611.01905, 2610.02709, 2610.08965, 2610.22821, 2610.23467, 2610.27591, 2610.32242, 2610.36885, 2610.14901, 2611.02768 (unrelated to linear combinations).
    Zenodo '"linear combinations" AND "L-functions"': 7 hits, none relevant.

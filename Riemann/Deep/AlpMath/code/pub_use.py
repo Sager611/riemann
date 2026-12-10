@@ -1,5 +1,6 @@
+import os as _paths_os
 import re, collections
-P = "/Users/adriansager/playground/riemann/.scratch/alpmath/pubuse.txt"
+P = (_paths_os.environ.get('RIEMANN_PATH_4B90FFA3C8', 'input-4b90ffa3c8.txt'))
 names = "HidaGal|SelfTw|IsNormChar|WeakBC|AdjointLift|SymCube|CyclicBaseChangeC|QuadInduction|HilbertEisOne|HilbertOne|KPlusExists|KAcyclicHomology|KMilnor|KHurewicz|KStability|IsSel|coefField|IsLat|FerreroWashington|KisinCrFull|KFinGen|KBorelRank|KFiniteField|KLocalisation|KDwyerFriedlander|DescentUnitary|TypesNZero|SignCsd|CyclicBaseChange|JacquetLanglands|DefQuatExists|FormsFiniteReal|CuspSemisimpleReal|DeRhamCharAlg|ClozelCohC|ClozelCohR|ClozelConjC|ClozelConjR|BorelInjC|BorelInjR|BorelSerreFL|GaloisRepReal|StrongMultOneReal|GelfandKazhdanReal|AdmissibleReal|IsQuadCharOf|QuadBaseChange|ThorneAdjoint|NewformRep|RepNewform|IsGalRepOfR|IsBC".split("|")
 files = collections.defaultdict(set); proved = collections.defaultdict(list); assumed = collections.defaultdict(list)
 pubdir = "Development/AutomorphicArithmetic/AutomorphicVarieties/PublishedTheorems/"

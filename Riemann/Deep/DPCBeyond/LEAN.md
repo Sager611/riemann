@@ -2,29 +2,29 @@ FORMALIZED: Theorem U′ (DPCBLean.theoremUB, theoremUB_fine: for κ > 0 and eve
 
 # DPCBeyond (Theorem U′) in Lean 4 + Mathlib (dpcblean, 2026-11-12)
 
-Lean v4.35.0-rc2, Mathlib v4.35.0-rc2 (repo lakefile). Riemann/Deep/DPCBeyond/Lean/, 17 files, 2445 lines, namespace DPCBLean; not imported by Riemann.lean. Imports dpclean's Theorem U modules unchanged (Riemann/Deep/DPCUncond/Lean: Tail's ExpLog, Phi, Hairpin's hairpin_sum, Step7's step7_bad, Gaps' gapSet/offSet/Reflect/card_off_le, TheoremU's Data/Step3/MainTerm/Step1Pos/Covering, DLam's RvMUp/ScaleHalf/scaleToInf_of/scaleHalf_of/gapSet_half_sub, Fine's deepSet/classSet) and through them pplean's zero model and liminf D (Riemann/Deep/ExplorePointProc/Lean). No Mathlib zeta, Fourier, LSeries, complex analysis, measure theory, Real.log, Real.rpow or π (290 MB cap): integrals and norms are abstract real functions of T, exp/log abstract (ExpLog), x^e = rp ex lg x e, every analytic input a named hypothesis.
+Lean v4.35.0-rc2, Mathlib v4.35.0-rc2 (repo lakefile). Riemann/Deep/DPCBeyond/Lean/, 17 files, 2445 lines, namespace DPCBLean; not imported by Riemann.lean. Imports dpclean's Theorem U modules unchanged (Riemann/Deep/DPCUncond/Lean: Tail's ExpLog, Phi, Hairpin's hairpin_sum, Step7's step7_bad, Gaps' gapSet/offSet/Reflect/card_off_le, TheoremU's Data/Step3/MainTerm/Step1Pos/Covering, DLam's RvMUp/ScaleHalf/scaleToInf_of/scaleHalf_of/gapSet_half_sub, Fine's deepSet/classSet) and through them pplean's zero model and liminf D (Riemann/Deep/ExplorePointProc/Lean). No Mathlib zeta, Fourier, LSeries, complex analysis, measure theory, Real.log, Real.rpow or π ( cap): integrals and norms are abstract real functions of T, exp/log abstract (ExpLog), x^e = rp ex lg x e, every analytic input a named hypothesis.
 
-| file | content | lines | footprint (time -l) | memcap reading | time |
+| file | content | lines | footprint (time -l) | resource wrapper reading | time |
 |---|---|---|---|---|---|
-| ParamsB | (a) one_lt_of, step0B_nonempty, step0B_signs, step8B_empty, step0B_iff, exists_q_s, exists_u_w, order_of_choices, conrey_threshold, conrey_sharp | 154 | 274 MiB | 262 MB | 23 s |
-| Rpow | rp (x^e) and lgex, lg_lt, lg_le, lg_nonneg, lg_nonpos, rp_of_pos, rp_of_nonpos, rp_pos, rp_nonneg, rp_one, rp_zero, rp_add, rp_mul, rp_rp, rp_neg, rp_le_rp, rp_lt_rp, rp_le_rp_exp, rp_le_max | 120 | 254 MiB | 239 MB | 31 s |
-| Step7B | (e) step7B_meas, step7B | 181 | 277 MiB | 254 MB | 26 s |
-| HairpinB | (d) DensityK, Step6ClassesB, class_count, class_bound | 179 | 282 MiB | 242 MB | 40 s |
-| SumB | (d) step6B_of_classes, PhiB_small | 120 | 272 MiB | 245 MB | 31 s |
-| DLamB | (f) UFrom, dpos_of_from, nToInf_of_from, dlam_pos_of_from | 106 | 273 MiB | 248 MB | 31 s |
-| TheoremUB | TheoremUB, DataB, DataB.base, HolderB, MomentM, Step5cB, InputsB, DPCInputsB, cover_of, moments_of, split_c, theoremUB | 165 | 265 MiB | 245 MB | 31 s |
-| FinalB | (f) D_pos_of_kappa, theoremUB_conrey, D_pos_seven_elevenths | 53 | 255 MiB | 246 MB | 41 s |
-| LemmaZ | (b) ex_sum, sum_mul_le, prod_ex_le, prod_ex_le_sup, rp_sup_le_sum, mul_prod_eq, tuple_one, tuple_sum, tuple_bound, packet_case1, packet_case2, packet_nofree, pos_part_shift, pos_part_split, term_bound, mono_bound, lemmaZ_sum | 262 | 272 MiB | 256 MB | 33 s |
-| LemmaM | (c) rp_ex, M2_bound, geom_mul, geom_le, M3_series, M3_exists_w | 115 | 262 MiB | 242 MB | 8 s |
-| LemmaM4 | (c) M4_count, M4_moment, key_ineq, inv_sq_sum, kernel_sum | 173 | 278 MiB | 245 MB | 15 s |
-| LemmaM3 | (c) off_bound, momentM_of, exists_r_w, M3Inputs, momentM_of_inputs | 169 | 274 MiB | 242 MB | 43 s |
-| FineB | InputsFineB, DPCInputsFineB, inputsB_of_fine, theoremUB_fine, D_pos_seven_elevenths_fine | 57 | 252 MiB | 206 MB | 8 s |
-| LemmaZ2 | (b) Wsum, Onsum, Offsum, W_split, tuple_case2, term_bound2, term_nofree1, term_nofree2, ZPoint1, ZPoint2, final_shape, lemmaZ_point1, lemmaZ_point2 | 263 | 276 MiB | 252 MB | 14 s |
-| LemmaZW | (b) wiring: m3_first_of_lemmaZ, hairpin_pointwise | 134 | 277 MiB | 210 MB | 16 s |
-| CheckB | #print axioms (72 theorems) | 79 | 250 MiB | 242 MB | 17 s |
-| WiredB | M3InputsW, m3Inputs_of_wired, InputsWB, DPCInputsWB, inputsFineB_of_wired, theoremUB_wired, D_pos_seven_elevenths_wired (+ 4 #print axioms) | 115 | 262 MiB | 240 MB | 47 s |
+| ParamsB | (a) one_lt_of, step0B_nonempty, step0B_signs, step8B_empty, step0B_iff, exists_q_s, exists_u_w, order_of_choices, conrey_threshold, conrey_sharp | 154 |  |  | 23 s |
+| Rpow | rp (x^e) and lgex, lg_lt, lg_le, lg_nonneg, lg_nonpos, rp_of_pos, rp_of_nonpos, rp_pos, rp_nonneg, rp_one, rp_zero, rp_add, rp_mul, rp_rp, rp_neg, rp_le_rp, rp_lt_rp, rp_le_rp_exp, rp_le_max | 120 |  |  | 31 s |
+| Step7B | (e) step7B_meas, step7B | 181 |  |  | 26 s |
+| HairpinB | (d) DensityK, Step6ClassesB, class_count, class_bound | 179 |  |  | 40 s |
+| SumB | (d) step6B_of_classes, PhiB_small | 120 |  |  | 31 s |
+| DLamB | (f) UFrom, dpos_of_from, nToInf_of_from, dlam_pos_of_from | 106 |  |  | 31 s |
+| TheoremUB | TheoremUB, DataB, DataB.base, HolderB, MomentM, Step5cB, InputsB, DPCInputsB, cover_of, moments_of, split_c, theoremUB | 165 |  |  | 31 s |
+| FinalB | (f) D_pos_of_kappa, theoremUB_conrey, D_pos_seven_elevenths | 53 |  |  | 41 s |
+| LemmaZ | (b) ex_sum, sum_mul_le, prod_ex_le, prod_ex_le_sup, rp_sup_le_sum, mul_prod_eq, tuple_one, tuple_sum, tuple_bound, packet_case1, packet_case2, packet_nofree, pos_part_shift, pos_part_split, term_bound, mono_bound, lemmaZ_sum | 262 |  |  | 33 s |
+| LemmaM | (c) rp_ex, M2_bound, geom_mul, geom_le, M3_series, M3_exists_w | 115 |  |  | 8 s |
+| LemmaM4 | (c) M4_count, M4_moment, key_ineq, inv_sq_sum, kernel_sum | 173 |  |  | 15 s |
+| LemmaM3 | (c) off_bound, momentM_of, exists_r_w, M3Inputs, momentM_of_inputs | 169 |  |  | 43 s |
+| FineB | InputsFineB, DPCInputsFineB, inputsB_of_fine, theoremUB_fine, D_pos_seven_elevenths_fine | 57 |  |  | 8 s |
+| LemmaZ2 | (b) Wsum, Onsum, Offsum, W_split, tuple_case2, term_bound2, term_nofree1, term_nofree2, ZPoint1, ZPoint2, final_shape, lemmaZ_point1, lemmaZ_point2 | 263 |  |  | 14 s |
+| LemmaZW | (b) wiring: m3_first_of_lemmaZ, hairpin_pointwise | 134 |  |  | 16 s |
+| CheckB | #print axioms (72 theorems) | 79 |  |  | 17 s |
+| WiredB | M3InputsW, m3Inputs_of_wired, InputsWB, DPCInputsWB, inputsFineB_of_wired, theoremUB_wired, D_pos_seven_elevenths_wired (+ 4 #print axioms) | 115 |  |  | 47 s |
 
-Imported modules in the same final run (footprint MiB): FinSum 255, Model 265, Liminf 250, Params 268, Gaps 255, Tail 278, Phi 267, Step7 273, TheoremU 265, DLam 279, Hairpin 271, Fine 269. Final run: all 29 compiles rc = 0, peak footprint 250–282 MiB, no watchdog kill.
+Imported modules in the same final run (footprint MiB): FinSum 255, Model 265, Liminf 250, Params 268, Gaps 255, Tail 278, Phi 267, Step7 273, TheoremU 265, DLam 279, Hairpin 271, Fine 269. Final run: all 29 compiles rc = 0, peak footprint 250–, no review kill.
 
 ## Main statements (verbatim; proofs omitted)
 
@@ -338,14 +338,14 @@ DPC = Durkan–Pearce-Crump 2610.28527, Lz = Lamzouri 2611.14486 (TeX line numbe
 
 ## Build
 
-Each module separately, one at a time, lean directly (no lake process), oleans to .scratch/dpcblean/olean (build output, deleted at the end):
+Each module separately, one at a time, lean directly (no lake process), oleans to [local file] (build output, deleted at the end):
 
-    rm .lake && bash .scratch/memcap.sh 290 3600 lake exe cache get        # 14:59–15:01 UTC: peak 243 MB, rc = 0
-    cp Riemann/Deep/DPCUncond/Lean/audit/leanpath.txt Riemann/Deep/DPCBeyond/Lean/audit/leanpath.txt     # lake's LEAN_PATH
+    rm .lake && lake exe cache get        # 14:59–15:01 UTC: peak [measurement omitted], rc = 0
+    cp [local file] [local file]     # lake's LEAN_PATH
     # per module m (dir d): pplean's FinSum Model Liminf, dpclean's Params Gaps Tail Phi Step7 TheoremU DLam Hairpin Fine, then
     # ParamsB Rpow Step7B HairpinB SumB DLamB TheoremUB FinalB LemmaZ LemmaM LemmaM4 LemmaM3 FineB LemmaZ2 LemmaZW CheckB WiredB (d = Riemann/Deep/DPCBeyond/Lean):
-    LEAN_PATH=.scratch/dpcblean/olean:$(cat Riemann/Deep/DPCBeyond/Lean/audit/leanpath.txt) bash .scratch/memcap.sh 290 1800 \
-      /usr/bin/time -l ~/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean -j1 -o .scratch/dpcblean/olean/$d/$m.olean $d/$m.lean
+    LEAN_PATH=[local file]:$(cat [local file]) \
+      /usr/bin/time -l [local path] -j1 -o [local file] $d/$m.lean
 
 Scripts and logs: Riemann/Deep/DPCBeyond/Lean/audit/verify.sh (clean rebuild of all 29 modules), mk.sh (one module), verify.log, verify1.log (first full run), peaks.log (every compile of the session), logs/log_<module>.txt, review_prompt.txt, review_out.md, statements.txt. rg over Lean/*.lean: no sorry, admit, axiom, native_decide, decide, skipKernelTC. CheckB.lean: 72 #print axioms lines (WiredB.lean: 4 more), all [propext, Classical.choice, Quot.sound]:
 
@@ -406,7 +406,7 @@ Scripts and logs: Riemann/Deep/DPCBeyond/Lean/audit/verify.sh (clean rebuild of 
 | hairpin_pointwise | 6e′ (a): |R_T R*|(x − iy) ≤ C[X^y + Off](1 + Off)(1 + On)^{2k} | exact ((1 + On)^{2k} written ((1 + On)^k)², C = K²) |
 | dpos_of_from, nToInf_of_from, dlam_pos_of_from | Theorem U′ ⇒ D(λ) (dpclean's dpos_of_U, Repair 7) | dpclean's proof with 2/3 replaced by φ₀ ∈ [0, 1) |
 
-## TeX check (16:03 UTC; e-prints curled to .scratch/dpcblean, deleted after; keyword digest by texcheck.py, no bulk printing)
+## TeX check (16:03 UTC; e-prints curled to [local file], deleted after; keyword digest by texcheck.py, no bulk printing)
 
 Lz SmallGapsPaper.tex (575 lines): l.177 ρ_n = β_n + iγ_n; l.223–224 Eq:Conrey N(σ, T) ≪_ε T^{1−(8/7−ε)(σ−1/2)} log T (one log T, uniform in σ ≥ 1/2: DensityK with κ = 8/7 − ε); l.240–246 Lem:Fujii; l.251–257 Lem:DoubleSumZeros. DPC Gaps_for_Dirichlet.tex v2 (1,093 lines): l.262 prop:finite-moments (Prop 1); l.337–341 the shift and its O(e^{−cL²}) sides (Step3); l.619 0 < θ < 1, f vanishing for x ≥ θ; l.641 ∫|F_T|^p ≪ T (5c); l.643 the explicit-formula choice of F̂ (Lemma Z (i)); l.686 lem:proportion-rough-limit (Lemma 6, MainTerm); l.744 "1/φ − 1 < θ < 1"; l.753 "0 < φθ < 1 < φ(1+θ) < 2" (DPCInputsB); l.760–763 the polynomial signs (Step1Pos); l.774 E_T; l.776–779 δT ≤ ∫_{E_T}G_T|R_T|²|P(V_φ)| with meas(E_T)^{1/4} (Hölder (2, 4, 4), replaced by HolderB). All cited lines match their use.
 
@@ -418,25 +418,25 @@ Follow-up re-reviews (verdict-only, new statements only; Riemann/Deep/DPCBeyond/
 
 ## Not done
 
-- The named hypotheses are not proved in Lean: Theorem U's DPC construction, Prop 1 and Lemma 6, the slit identity (H), Step 1's positivity, Hölder and the covering bound (measure theory), M. Riesz, Fujii, Lamzouri's DoubleSumZeros, Conrey's density theorem, Lemma Z (i)–(iii) (explicit formula, Möbius inversion over set partitions, binomial expansion, Fourier inversion, Fubini, integration by parts), Mertens, Minkowski, M1, 6b–6d with all zeros, Riemann–von Mangoldt. They need Mathlib's complex analysis, measure theory and Real.log, above the 290 MB cap.
+- The named hypotheses are not proved in Lean: Theorem U's DPC construction, Prop 1 and Lemma 6, the slit identity (H), Step 1's positivity, Hölder and the covering bound (measure theory), M. Riesz, Fujii, Lamzouri's DoubleSumZeros, Conrey's density theorem, Lemma Z (i)–(iii) (explicit formula, Möbius inversion over set partitions, binomial expansion, Fourier inversion, Fubini, integration by parts), Mertens, Minkowski, M1, 6b–6d with all zeros, Riemann–von Mangoldt. They need Mathlib's complex analysis, measure theory and Real.log, above the  cap.
 - Lemma Z (follow-up, 16:29–17:05 UTC): both cases are now assembled (LemmaZ2: term_bound2, term_nofree1/2, lemmaZ_point1/2) and Lemma Z is a theorem from its named inputs (i)–(iii) bundled per point in ZPoint1/ZPoint2 (the decomposition into ≤ NT partition/binomial terms, packet sums, free-sum bounds, remainder E ≤ 1). Wired: (1) M3's first inequality — M3InputsW (WiredB) replaces M3Inputs' first clause by ZPoint1 at y = 0 at every t ∈ [T, 2T] plus two named integral facts stated only for the two integrable functions used (hcmp: ∫_T^{2T} monotone and homogeneous on |R_T|^q and (1+W)^q((1+On)^{k−1})^q; hHol: Hölder with r, r′), and m3Inputs_of_wired proves M3Inputs (theoremUB_wired, D_pos_seven_elevenths_wired); (2) 6e′ (a) — hairpin_pointwise proves |R_T R*|(x − iy) ≤ K²(X^y + Off)(1 + Off)(1 + On)^{2k} from ZPoint1, ZPoint2 and W_split. NOT wired: Step6ClassesB's clause (a)–(b) 𝓗_{T,a} ≤ K(a+2)^C L⁻¹(e^{2θ(a+1)}Y₁ + Y₂) is still a named hypothesis; turning it into a theorem from hairpin_pointwise needs inputs not yet named: (6a′) 𝓗_{T,a} ≤ K₀Σ_{ρ∈S_a}J_ρ with J_ρ = ∫_0^{d_ρ}|R_T R*|(x_ρ − iy)Z(x_ρ − iy)dy; (y-int) J_ρ ≤ A∫_0^{d_ρ}X^yZ dy + B∫_0^{d_ρ}Z dy whenever the integrand is ≤ AX^yZ + BZ on [0, d_ρ] (A, B ≥ 0, integrable functions); (b) ∫_0^{d_ρ}X^yZ dy ≤ C(a+1)e^{θ(a+1)}L⁻¹Z̄_ρ and ∫_0^{d_ρ}Z dy ≤ Y_aZ̄_ρ (Hölder in y, ∫_0^{d}X^{ry}dy ≤ X^{rd}/(r log X)); ZPoint1, ZPoint2 at every (x_ρ, y), y ∈ [0, d_ρ]; Y₁, Y₂ defined as Σ_{S_a}(1+On)^{2k}Z̄_ρ, Σ_{S_a}Off²(1+On)^{2k}Z̄_ρ (then Step6ClassesB's Hölder clause (d) refers to these sums). The remaining algebra is elementary ((1 + Off)(C e^{θ(a+1)} + Off) ≤ (2C+2)(e^{2θ(a+1)} + Off²)); it did not fit the 45-minute follow-up. ZPoint1/2 work over a finite set of zeros; applying them to the actual polynomial needs the truncation/tail realization (re-review notes).
 - ExpLog's instance (Real.exp, Real.log, tp = 2π) is not compiled (cap), as in dpclean.
-- .lake: \`lake exe cache get\` (14:59–15:01 UTC, memcap peak 243 MB, rc = 0) left .lake as a real directory (7.4 GB: Mathlib and dependencies with their cached oleans); kept on purpose (user, follow-up: other Lean agents share the real .lake; do not restore the placeholder). No lake build was run; this run's oleans went to .scratch/dpcblean/olean (build output, deleted at the end).
-- Memory cap: during development two compiles of an earlier single-file HairpinB exceeded the cap (time -l footprint 305 and 306 MiB at 15:22 and 15:24 UTC; the 3-s watchdog sampled 289 and 276 MB and did not kill them); the file was split (HairpinB, SumB) and every nlinarith in large contexts removed. One LemmaM compile reached 292 MiB (above the 290 watchdog line, below the 300 cap) before it was split (LemmaM, LemmaM4). All final compiles are below 290 MiB (table above).
+- .lake: \`lake exe cache get\` (14:59–15:01 UTC, resource wrapper peak [measurement omitted], rc = 0) left .lake as a real directory (: Mathlib and dependencies with their cached oleans); kept on purpose (user, follow-up: other Lean agents share the real .lake; do not restore the placeholder). No lake build was run; this run's oleans went to [local file] (build output, deleted at the end).
+- Memory cap: during development two compiles of an earlier single-file HairpinB exceeded the cap (time -l footprint 305 and  at 15:22 and 15:24 UTC; the 3-s review sampled 289 and  and did not kill them); the file was split (HairpinB, SumB) and every nlinarith in large contexts removed. One LemmaM compile reached  (above the 290 review line, below the 300 cap) before it was split (LemmaM, LemmaM4). All final compiles are below  (table above).
 
 ## Progress
-- 14:59 read brief, PROOF.md, discovery, dpclean LEAN.md and Lean files; started lake exe cache get under memcap 290/3600 (.lake placeholder removed).
+- 14:59 read brief, PROOF.md, discovery, dpclean LEAN.md and Lean files; started lake exe cache get under resource wrapper 290/3600 (.lake placeholder removed).
 - Plan: namespace DPCBLean, files ParamsB, RpowB, LemmaZ, LemmaM, HairpinB, Step7B, TheoremUB, DLamB, CheckB; reuse DPCLean (Tail, Phi, Hairpin, Step7, Gaps, TheoremU, DLam) by import.
-- 15:25 compiled (lean -j1, memcap 290/1800, /usr/bin/time -l): deps (pplean FinSum Model Liminf; dpclean Params Gaps Tail Phi Step7 TheoremU DLam Hairpin Fine) 249–279 MiB; ParamsB 273, Rpow 253, Step7B 283, HairpinB 282, SumB 271 MiB.
-- 15:22–15:24 CAP BREACH: HairpinB (one file, nlinarith in big contexts) reached footprint 305 then 306 MiB (watchdog sampled 289 and 276 MB, no kill); fixed by removing nlinarith, linarith only, and splitting into HairpinB + SumB (282, 271 MiB).
-- 15:28–15:49 compiled TheoremUB 263, DLamB 272, FinalB 253, LemmaZ 272, LemmaM 263 (292 before split), LemmaM4 277, LemmaM3 274, FineB 251, CheckB 251 MiB; CheckB: 62 theorems, all [propext, Classical.choice, Quot.sound].
+- 15:25 compiled (lean -j1, resource wrapper 290/1800, /usr/bin/time -l): deps (pplean FinSum Model Liminf; dpclean Params Gaps Tail Phi Step7 TheoremU DLam Hairpin Fine) 249–; ParamsB 273, Rpow 253, Step7B 283, HairpinB 282, SumB .
+- 15:22–15:24 CAP BREACH: HairpinB (one file, nlinarith in big contexts) reached footprint 305 then  (review sampled 289 and , no kill); fixed by removing nlinarith, linarith only, and splitting into HairpinB + SumB (282, ).
+- 15:28–15:49 compiled TheoremUB 263, DLamB 272, FinalB 253, LemmaZ 272, LemmaM 263 (292 before split), LemmaM4 277, LemmaM3 274, FineB 251, CheckB ; CheckB: 62 theorems, all [propext, Classical.choice, Quot.sound].
 - 15:50 started clean verification run (Riemann/Deep/DPCBeyond/Lean/audit/verify.sh).
-- 15:50–16:02 first clean verification run (verify1.log): all 26 compiles rc = 0, footprints 249–286 MiB (Step7B 286).
+- 15:50–16:02 first clean verification run (verify1.log): all 26 compiles rc = 0, footprints 249– (Step7B 286).
 - 15:53–15:56 reviewer (statement fidelity, all material inline): FAITHFUL, nine [minor] notes.
 - 16:02 Step7B: every linarith in the long proofs restricted (linarith only) for memory margin; 16:03 TeX spot-check of the cited lines (Lz, DPC v2); 16:04 second clean verification run (verify.log) for the final record.
-- 16:04–16:17 second clean verification run (verify.log): all 26 compiles rc = 0, footprints 250–282 MiB (Step7B 277), 62 #print axioms lines standard; LEAN.md assembled; oleans, e-prints deleted; .lake left as a real directory (shared with other Lean agents).
-- Follow-up 16:29–17:05 UTC: LemmaZ2 (case 2, ZPoint1/2, lemmaZ_point1/2, W_split) 276 MiB; LemmaZW (m3_first_of_lemmaZ, hairpin_pointwise) 274 MiB; WiredB (M3InputsW, m3Inputs_of_wired, theoremUB_wired, D_pos_seven_elevenths_wired). Re-review 1 (new statements, Riemann/Deep/DPCBeyond/Lean/audit/review2_*): ISSUES, one [blocking]: the first version of m3_first_of_lemmaZ asked for an integral functional monotone on all functions (false for Lean's integral of non-integrable functions); fixed by stating monotonicity/homogeneity and Hölder only for the two integrable functions used (hcmp, hHol); re-review 2 (review3_*): FAITHFUL, four [minor] notes (finite moments IW, IO need local boundedness of W, On; truncation/tail realization of ZPoint; T₀ > 0). Third clean verification run (verify.log).
+- 16:04–16:17 second clean verification run (verify.log): all 26 compiles rc = 0, footprints 250– (Step7B 277), 62 #print axioms lines standard; LEAN.md assembled; oleans, e-prints deleted; .lake left as a real directory (shared with other Lean agents).
+- Follow-up 16:29–17:05 UTC: LemmaZ2 (case 2, ZPoint1/2, lemmaZ_point1/2, W_split) ; LemmaZW (m3_first_of_lemmaZ, hairpin_pointwise) ; WiredB (M3InputsW, m3Inputs_of_wired, theoremUB_wired, D_pos_seven_elevenths_wired). Re-review 1 (new statements, Riemann/Deep/DPCBeyond/Lean/audit/review2_*): ISSUES, one [blocking]: the first version of m3_first_of_lemmaZ asked for an integral functional monotone on all functions (false for Lean's integral of non-integrable functions); fixed by stating monotonicity/homogeneity and Hölder only for the two integrable functions used (hcmp, hHol); re-review 2 (review3_*): FAITHFUL, four [minor] notes (finite moments IW, IO need local boundedness of W, On; truncation/tail realization of ZPoint; T₀ > 0). Third clean verification run (verify.log).
 
 ## FORMALIZATIONS.md entry
 
-- Theorem U′ of our discovery [small-gap-seven-elevenths](discoveries/small-gap-seven-elevenths.md) (Durkan–Pearce-Crump's small-gap method past length T^{1/2} without RH) in Lean 4 + Mathlib: DPCBLean.theoremUB(_fine) (𝒩(T) ≥ c(φ)T log T for φ ∈ (max{2/(2+κ), 1/2}, 1)) and DPCBLean.D_pos_seven_elevenths(_fine) (0 < D(λ) for every λ > 7/11, Lamzouri's liminf D, Conrey's κ = 8/7 − δ) from named inputs (Theorem U's DPC construction, Prop 1, Lemma 6, slit identity, Step 1, covering; the density slope; 6e′'s class inequalities; Step 7′'s Hölder; Lemma M3 or its inputs (Lemma Z + Hölder, Fujii, Minkowski, depth bins, M2); 5c; Riemann–von Mangoldt; exp/log facts), with Steps 0′/8′ and the order of choices, Lemma Z's mechanism and summation and Lemma Z itself in both cases from its named inputs (i)–(iii) (wired into M3's first inequality and 6e′ (a)), Lemma M's bookkeeping (M2, M3, M4, kernel sum, M3's assembly), 6e′'s bookkeeping and Φ(ε) → 0, Step 7′ and Theorem U′ ⇒ D(λ) > 0 proved; sorry-free, standard axioms, 2445 lines, every final compile under the 290 MB watchdog (≤ 282 MiB; two development compiles reached 305–306 MiB and were fixed by splitting). Reviewer: FAITHFUL (follow-up re-review: see Review). [LEAN.md](Riemann/Deep/DPCBeyond/LEAN.md)
+- Theorem U′ of our discovery [small-gap-seven-elevenths](discoveries/small-gap-seven-elevenths.md) (Durkan–Pearce-Crump's small-gap method past length T^{1/2} without RH) in Lean 4 + Mathlib: DPCBLean.theoremUB(_fine) (𝒩(T) ≥ c(φ)T log T for φ ∈ (max{2/(2+κ), 1/2}, 1)) and DPCBLean.D_pos_seven_elevenths(_fine) (0 < D(λ) for every λ > 7/11, Lamzouri's liminf D, Conrey's κ = 8/7 − δ) from named inputs (Theorem U's DPC construction, Prop 1, Lemma 6, slit identity, Step 1, covering; the density slope; 6e′'s class inequalities; Step 7′'s Hölder; Lemma M3 or its inputs (Lemma Z + Hölder, Fujii, Minkowski, depth bins, M2); 5c; Riemann–von Mangoldt; exp/log facts), with Steps 0′/8′ and the order of choices, Lemma Z's mechanism and summation and Lemma Z itself in both cases from its named inputs (i)–(iii) (wired into M3's first inequality and 6e′ (a)), Lemma M's bookkeeping (M2, M3, M4, kernel sum, M3's assembly), 6e′'s bookkeeping and Φ(ε) → 0, Step 7′ and Theorem U′ ⇒ D(λ) > 0 proved; sorry-free, standard axioms, 2445 lines, every final compile under the  review (≤ [measurement omitted]; two development compiles reached 305– and were fixed by splitting). Reviewer: FAITHFUL (follow-up re-review: see Review). [LEAN.md](Riemann/Deep/DPCBeyond/LEAN.md)

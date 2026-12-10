@@ -1,4 +1,4 @@
-# explore62 (b): floor of the zero density over S + M1 only (the fourth-order rows are carried by zeta windows, Thm 3):
+# analysis (b): floor of the zero density over S + M1 only (the fourth-order rows are carried by zeta windows, Thm 3):
 # continuum of thin-band Gaussian blocks: band w in [0,pi] carries energy dw/pi, amplitude A(w)=1/s(w)^2, length s^2 dw/pi;
 # minimise (1/pi^2) int w s^2 dw  s.t. (1/pi) int s dw = M1*sqrt(pi/2), (1/pi) int s^2 dw <= 1.  KKT: s = a/(w+b).
 # Then a discrete J-band LP (b4.py columns without the M4 and R rows) as a check, exact-rational feasibility of its witness.

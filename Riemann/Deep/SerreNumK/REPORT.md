@@ -2,7 +2,7 @@ RESULT: Serre's open image step over Galois number fields K without GRH, in numb
 
 # SerreNumK: explicit Serre open image over Galois number fields without GRH (node N11)
 
-Agent serrenumk, 2026-11-19, 23:33 UTC – 20 Nov 00:05 UTC (all compute single-threaded, ≤ 35 MB). Brief: `.scratch/orca/serrenumk-brief.md`.
+Agent serrenumk, 2026-11-19, 23:33 UTC – 20 Nov 00:05 UTC (all compute single-threaded, ≤ [measurement omitted]). Brief: `[local file]`.
 Full proof: `DERIVATION.md`. Source: arXiv 2611.19556 (14 Nov 2026), whose every main statement assumes GRH.
 
 ## Claim
@@ -88,7 +88,7 @@ In Corollary C the Type 2 threshold 10^70.36 dominates until N rad(2O_K𝔑_E) >
 ```
 cd Riemann/Deep/SerreNumK && uv run --no-project --with python-flint python3 cert.py > logs/cert_output.txt
 ```
-- Ends with `ALL CERTIFIED (0.6 s)`, one core, max RSS 35 MB (logs/cert_time.txt).
+- Ends with `ALL CERTIFIED (0.6 s)`, one core, max RSS  (logs/cert_time.txt).
 - Every decimal enters as an Arb ball built from a string, and every comparison is a certain Arb comparison.
 - It checks:
   - the exact coefficients of R;
@@ -106,7 +106,7 @@ cd Riemann/Deep/SerreNumK && uv run --no-project --with python-flint python3 cer
   - The other cited results are algebraic or computational: Mayle–Wang Prop. 12 and Lemma 15, Serre–Tate, Dickson,
     and Bilu–Parent–Rebolledo (not used for K ≠ ℚ). Banwait–Derickx's Type 1, generic and modular-curve steps are
     unconditional by their own statement.
-- **Sanity (PARI, logs/sanity_output.txt, 9 s, 14 MB).** Over ℚ(√5) and ℚ(√2), 24 curves each: 8 base changes plus
+- **Sanity (PARI, logs/sanity_output.txt, 9 s, ).** Over ℚ(√5) and ℚ(√2), 24 curves each: 8 base changes plus
   16 twists by non-rational d. That gives 276 non-isogenous pairs per field.
   - The least separating good degree-one prime is ≤ 31 (ℚ(√5)) and ≤ 41 (ℚ(√2)).
   - log p₀ − 32 log(aρ + b) ≤ −224.
@@ -129,7 +129,7 @@ cd Riemann/Deep/SerreNumK && uv run --no-project --with python-flint python3 cer
   4. Thm 'bound theorem' and Cor. 'total theorem' silently depend on GRH through Banwait–Derickx Thm 1.9.
 
 ## Review
-One `reviewer` subagent saw R1–R6 pasted with exact formulas (logs/review.txt). Verdicts:
+One `reviewer` review saw R1–R6 pasted with exact formulas (logs/review.txt). Verdicts:
 - R1 envelope, R2 kept algebra and R, R4 Theorem B with the 𝔭₀ ∤ ℓ step, R5 Lemma 2 and R6 Corollary C: CORRECT.
 - R3 Theorem A: GAP, only because the paste rounded b(ℚ) = 246.9037… to 246.9. cert.py rounds up and certifies 246.904,
   which is the value used here.
@@ -156,7 +156,7 @@ Searched 2026-11-19 (logs/novelty_lst.txt, logs/novelty_zenodo_serre.txt).
       fields (Lemma 2: two chebexp primes plus the cube-root trick);
     - the 𝔭₀ ∤ ℓ step and ε unramified at 𝔭 | ℓ over K;
     - the C₂ typo.
-  - Candidate for COROLLARIES (the orchestrator decides).
+  - Candidate for COROLLARIES (the review decides).
 
 ## Caveat
 - **Inputs.**

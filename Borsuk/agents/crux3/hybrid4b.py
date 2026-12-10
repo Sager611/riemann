@@ -6,11 +6,13 @@ margins): a, b in one cell k_a of P_+ with |a − b| ≥ 1, c, d in one cell k_b
 distance².  Exactify: a, c rounded; b = a + u, d = c + u' with exact rational unit vectors along (b − a), (d − c) (the segment stays in
 the convex cell and in Ω).  Exact checks in Fractions; cell membership in floats with margin.  Writes START JSONs (contacts, a, b, c, d;
 unit pairs (4,5), (6,7)) for ub4x.py with KEEPFIRST=8.  Usage: hybrid4b.py CONF NSEEDS NSTART SEED OUTPREFIX"""
+import os as _paths_os
+from tempfile import gettempdir as _paths_tmp
 import sys, json, math, itertools, numpy as np
 from fractions import Fraction as Fr
 from scipy.optimize import minimize
 CONF, NS, NST, seed, OUTP = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
-saved = list(sys.argv); sys.argv = ['cert4u.py', '/dev/null', CONF, '1', '1', '/tmp/crux3_hyb']
+saved = list(sys.argv); sys.argv = ['cert4u.py', '/dev/null', CONF, '1', '1', (_paths_os.path.join(_paths_tmp(), 'crux3_hyb'))]
 src = open('Borsuk/agents/crux3/cert4u.py').read().split("Qf = np.array")[0].replace("Y = np.load(sys.argv[1])[:, :4];", "Y = None;")
 g = {}; exec(compile(src, 'cert4u_head', 'exec'), g); sys.argv = saved
 Q, R2 = g['Q'], g['R2']; rng = np.random.default_rng(seed); r = float(R2); P = np.array([[float(c) for c in q] for q in Q])

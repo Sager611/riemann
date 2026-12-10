@@ -24,9 +24,9 @@
    seed 3 lc=3   : hit 0.096338  min pen/deficit 3.50 at h=1.05  gaps/a in [0.66,1.34]
    seed 3 lc=2   : hit 0.095732  min pen/deficit 6.55 at h=1.05  gaps/a in [1.00,1.00]
 done
-memcap: peak 47 MB rc=0
+
        37.23 real        14.38 user        14.16 sys
-            64487424  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -42,4 +42,4 @@ memcap: peak 47 MB rc=0
                68933  involuntary context switches
             79731741  instructions retired
             72896161  cycles elapsed
-             2244944  peak memory footprint
+

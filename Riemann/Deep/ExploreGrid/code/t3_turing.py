@@ -1,13 +1,14 @@
-# t3_turing.py (explore21): the "Turing critical mode" of a neural field whose lateral kernel is Weil's distribution on the
+# t3_turing.py (analysis): the "Turing critical mode" of a neural field whose lateral kernel is Weil's distribution on the
 # window [-L/2, L/2], L = ln c, i.e. the ground state of the window Weil form (CCM's even ground state), for zeta and for the
-# Davenport-Heilbronn function (DH; explicit formula, Gamma((s+1)/2), conductor 5; Weil form from explore19's wmat.py).
+# Davenport-Heilbronn function (DH; explicit formula, Gamma((s+1)/2), conductor 5; Weil form from analysis's wmat.py).
 # Krein / Caratheodory-Toeplitz: Q - lambda_min ||.||^2 >= 0 is singular, so the exact ground state's Fourier transform has only
 # real zeros, whatever the sign of lambda_min. Test: zeros of the Galerkin ground state's FT (real sign changes vs argument
 # principle in a box), their match to the true zeros, and DH beyond its first failure (c = 40 > 30.7), whose off-line pair
 # 0.808517 + 85.699348i (z = 85.699348 -+ 0.308517i) cannot be matched by real zeros.
 # Usage: t3_turing.py kind c Zmax [Nadd]
+from pathlib import Path as _paths_Path
 import sys, os, math, time
-sys.path.insert(0, '/Users/adriansager/playground/riemann/Riemann/Deep/ExploreAntenna/code')
+sys.path.insert(0, (str(_paths_Path(__file__).resolve().parents[4]) + '/Riemann/Deep/ExploreAntenna/code'))
 from flint import arb, acb, ctx, fmpq
 import mpmath as mp
 import wmat

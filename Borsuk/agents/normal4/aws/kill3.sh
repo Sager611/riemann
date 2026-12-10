@@ -1,1 +1,0 @@
-kill 872538 880318 891197 891201; sleep 1; pgrep -fc "python.*(xadv|xang|saturate|e1_net|cegar_fixed)" > Borsuk/agents/normal4/aws/kill3.txt

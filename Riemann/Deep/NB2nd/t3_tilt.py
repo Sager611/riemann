@@ -1,8 +1,9 @@
 # nb2nd t3: tail jump/tilt family. A_j = sum_{n<=N} mu(n)(1 - (1 - j/L) log n/L) n^-s  (profile P(x) = 1 - (1-j/L)x, P(1) = j/L).
 # Prediction (heuristic, derivation.md): L^2 I(A_j) - C L = J + D(N) - j C + j^2 X(N) + O(1/L), X(N) = ||1 - zeta M_N||^2 (sharp Moebius cut),
 # and L <R_N, R_N^sharp> -> C/2. Plus head correction B_K/L (beta* from the N-free head problem): construction value vs optimum.
+import os as _paths_os
 import math, numpy as np, mpmath as mp
-O = '/Users/adriansager/playground/riemann/.scratch/nb2nd/'
+O = (_paths_os.environ.get('RIEMANN_PATH_9CCB7ACB62', 'input-9ccb7acb62') + '/')
 Z = np.load(O + 'G640.npz'); G = Z['G']; b = Z['b']; mu = Z['mu'].astype(float); NMAX = len(b)
 EG = 0.57721566490153286061; C = 2 + EG - math.log(4 * math.pi); J = 3.5626634565363677
 mp.mp.dps = 20

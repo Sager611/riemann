@@ -22,7 +22,7 @@ eigen:
   N=640: G lmin=3.3576e-06 lmax=5.3273e+00 cond=1.587e+06 | A lmin=3.3576e-06 cond=1.143e+06
 done 2.7s
         3.58 real         1.40 user         0.15 sys
-            60899328  maximum resident set size
+
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
@@ -38,5 +38,5 @@ done 2.7s
                 3855  involuntary context switches
            416634843  instructions retired
            194005183  cycles elapsed
-            18858464  peak memory footprint
-memcap: peak 0 MB rc=0
+
+

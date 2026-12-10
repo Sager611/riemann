@@ -1,4 +1,4 @@
-# explore15 raw outputs (all runs single-threaded, nice 19, under perl alarm; peak RSS < 300 MB)
+# analysis raw outputs (all runs single-threaded, nice 19, under perl alarm; peak RSS < [measurement omitted])
 
 ## a_pascal.py
 1. Pascal identity J^{d+1,n} = J^{d,n} + X J^{d,n+1}: 200/200 random checks
@@ -130,7 +130,7 @@ toy: zero #k moved to 1/2 + delta + i gamma_k.  D_sec = floor(1/sin^2(2 arctan(d
   cfg 5:0.45+6:0.45: D_sec = [1339, 1744]; first failing d = 1422 (tracked pair of the steepest zero), excess 83 = 6.20%; Im X = 3.475e-04   (90 s)
 done (90 s)
 
-## c_reach.py 3830 nocheck cfg=7:0.45 cfg=10:0.45 (1414 s, 77 MB)
+## c_reach.py 3830 nocheck cfg=7:0.45 cfg=10:0.45 (1414 s, )
 K = 3830, 2607 digits (8681 bits), M = 46, U = 2.15, h = 1.909e-04 (11263 nodes)
   moments, step h: 305 s
   second step 0.85h: max log10 rel diff -9999.0  (305 s)

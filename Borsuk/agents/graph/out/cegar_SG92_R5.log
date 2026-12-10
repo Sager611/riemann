@@ -97,4 +97,4 @@
 {"it": 970, "clauses": 31464, "edges": 174, "viol": 0, "sec": 962.4}
 {"it": 980, "clauses": 31644, "edges": 178, "viol": 0, "sec": 978.4}
 {"result": "SURVIVOR", "iterations": 980}
-memcap: peak 63 MB, rc 0, 988 s
+

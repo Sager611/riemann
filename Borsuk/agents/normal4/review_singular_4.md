@@ -1,4 +1,4 @@
-# Review 4 of SINGULAR.md §8, Theorem FPN (fresh reviewer subagent, 2026-12-02 ~14:42 UTC; report returned inline, saved by normal4)
+# Review 4 of SINGULAR.md §8, Theorem FPN
 
 1. Proof of FPN — NO GAPS (N_K(y) ⊂ L_z(y) via K2; y = z case by the 30° cap; closure preserves separation; NM(a)).
 2. de Bruijn–Erdős — NO GAPS ({1..5}^Ω compact, edge constraints closed, FIP; no measurability or closedness of colour classes needed).

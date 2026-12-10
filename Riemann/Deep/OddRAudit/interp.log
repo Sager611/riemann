@@ -8,5 +8,5 @@ odd 3 <= n <= 2000000: line violations 0; (OR) violators 273; Lemma 3.4 failures
 S (1099 odd n < c0, sigma/n >= T0): line violations 0; (OR) violators 1; Lemma 3.4 failures 0
 done 13.6s
        14.27 real         9.78 user         0.30 sys
-            50626560  maximum resident set size
-memcap: peak 19 MB rc=0
+
+

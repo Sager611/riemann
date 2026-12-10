@@ -65,9 +65,9 @@ Not a flaw in his proofs; it makes the base-field theorem a corollary of the k =
 ## Certificate
 - cert.py (python-flint arb, 200 bits): 6 − 4√2, (3 − 2√2)/2, 1 − T*, c_3, c_4, the Minkowski step for c_2, the Lemma D
   identity, every table entry, the comparison constants. Output cert_output.txt: ALL PASS.
-  Run: OMP_NUM_THREADS=1 uv run --no-project --with python-flint python3 cert.py > cert_output.txt (< 1 s, < 50 MB).
+  Run:  uv run --no-project --with python-flint python3 cert.py > cert_output.txt (< 1 s, < [measurement omitted]).
 - adversarial.gp (PARI/GP 2.19, one thread): perl -e 'alarm 1500; exec @ARGV' gp -q adversarial.gp > adversarial_output.txt
-  (32 s, 16 MB).
+  (32 s, ).
 
 ## Adversarial checks (adversarial_output.txt)
 1. All quartic F ⊃ Q(i) (173 fields) and F ⊃ Q(√−3) (272 fields) with d_F ≤ 20 000 (nflist V4, C4, D4, r_2 = 2):
@@ -88,7 +88,7 @@ Not a flaw in his proofs; it makes the base-field theorem a corollary of the k =
    c(k) ≈ 0.128 < 0.155 (uncertified estimate, lp_estimate.py, about 10 min).
 
 ## Novelty check (2026-11-06)
-- python3 .scratch/lst.py 'Brauer.?Siegel|Siegel zero|Landau.?Siegel|exceptional zero' math.NT --zenodo '"Brauer-Siegel"':
+- python3 [local file] 'Brauer.?Siegel|Siegel zero|Landau.?Siegel|exceptional zero' math.NT --zenodo '"Brauer-Siegel"':
   2610.15483, 2610.21099, 2610.30476, 2610.31402 only (all known); Zenodo: 3 unrelated records.
 - Wider title scan (Dedekind, class number, Hecke, real zero, zero-free, half-plane, residue, Stark, exceptional, Chebotarev;
   math.NT 2026-10/11, 45 hits): no explicit c(k); 2610.14257 is GRH-conditional.
@@ -99,7 +99,7 @@ Not a flaw in his proofs; it makes the base-field theorem a corollary of the k =
 
 ## Caveats
 - Thm A's V4/C4 cases and the general simple-zero case use the Lean-checked Dirichlet half-plane (Bebel, B_2 + 2.2·10⁻²⁵⁴); with
-  OpenAI's 7/8 (Lean port, Riemann/Deep/QRH) nothing changes ((1/8) log 9 > 0.0858); with Guo's audited 1/100 the quadratic-k
+  the cited source's 7/8 (Lean port, Riemann/Deep/QRH) nothing changes ((1/8) log 9 > 0.0858); with Guo's audited 1/100 the quadratic-k
   constant drops to 0.02.
 - Stark 1974 (Lemmas 2–4, Theorem 3) is used as published (refereed; read from the GDZ scan, not kept); we rechecked the
   arithmetic behind c_3 and the case split for zeros outside S. Aramata–Brauer and Toyama are classical (general-n case only).

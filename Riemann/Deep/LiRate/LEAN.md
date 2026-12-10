@@ -104,18 +104,18 @@ theorem fejer_goodWeights (hη : 0 ≤ η) : GoodWeights fejer η      -- fejer 
 - `lemma0_of_unbounded`: lines 9–11 (c = −½ log r).
 - `fejer_goodWeights`: φ(u) = (1 − |u|)₊ = ψ∗ψ, ψ = 1_{(−1/2,1/2)} (line 36's limit): Φ = Fejér kernel, (N+1)Φ(x) = |Σ_{k≤N}e^{ikx}|² ≥ 0, Φ(0) = N + 1. It does not satisfy H_tiny (Φ ≍ 1/(Nx²)); proofs.md needs smooth ψ there.
 
-Review 2 (reviewer subagent, Trend/Fejer parts): FAITHFUL WITH CAVEATS. `TrendPt` and `TauT` are the correct one-sided consequences of step 4 and of τ_T ~ T³L²/(6π); `TinyTerms` is one combined signed remainder (a single one-sided bound, weaker than separate absolute bounds of the tiny terms); `Xs N` is only required to contain `Z T`, the cutoff X = N³ is the intended instantiation, not encoded; `fejer_goodWeights` is a fair non-vacuity witness for `GoodWeights` alone (no joint witness with `TinyTerms`).
+Review 2: FAITHFUL WITH CAVEATS. `TrendPt` and `TauT` are the correct one-sided consequences of step 4 and of τ_T ~ T³L²/(6π); `TinyTerms` is one combined signed remainder (a single one-sided bound, weaker than separate absolute bounds of the tiny terms); `Xs N` is only required to contain `Z T`, the cutoff X = N³ is the intended instantiation, not encoded; `fejer_goodWeights` is a fair non-vacuity witness for `GoodWeights` alone (no joint witness with `TinyTerms`).
 
-Review 1 (reviewer subagent, statement fidelity, before Trend/Fejer were added): FAITHFUL WITH CAVEATS. Caveats: `tauPrime` is the exact residual, proofs.md's τ' an upper envelope (docstrings now say so); `cor4_rpow` goes beyond proofs.md's Corollary 4; `trendTail_of` proves only the reduction, not the analytic estimates; "no vacuity or joint contradiction identified"; the results are conditional, with no instantiation by the actual zeros of ζ.
+Review 1: FAITHFUL WITH CAVEATS. Caveats: `tauPrime` is the exact residual, proofs.md's τ' an upper envelope (docstrings now say so); `cor4_rpow` goes beyond proofs.md's Corollary 4; `trendTail_of` proves only the reduction, not the analytic estimates; "no vacuity or joint contradiction identified"; the results are conditional, with no instantiation by the actual zeros of ζ.
 
 Not formalized (the hypotheses above): Li's formula, Riemann–von Mangoldt, the smooth ψ∗ψ weights (Poisson summation, φ̂ = ψ̂², rapid decay), the trend transform (step 4), the τ_T asymptotics (partial summation), Theorem 2, ¬RH ⇒ radius < 1, the instantiation by ζ's zeros. Theorem 3, Theorem 4, Lemma A and the barrier are not formalized.
 
 ## Build
 
-`.lake` was a real directory (jerbylean's Mathlib cache, 7.4 GB): reused, left in place, never deleted or re-fetched. Each module compiled singly (one process at a time; peak 454 MB with the targeted Mathlib imports, 799 MB in a first attempt with `import Mathlib`), oleans to `.scratch/lilean/olean`, not `.lake/build` (`.scratch/lilean/mk.sh`):
+`.lake` was a real directory (jerbylean's Mathlib cache, ): reused, left in place, never deleted or re-fetched. Each module compiled singly (one process at a time; peak [measurement omitted] with the targeted Mathlib imports,  in a first attempt with `import Mathlib`), oleans to `[local file]`, not `.lake/build` (`[local file]`):
 
 ```
-O=$PWD/.scratch/lilean/olean
+O=$[local file]
 for n in Core Cor Cor3 Asym Reduce Trend Lemma0 Fejer Main; do
   lake env sh -c "LEAN_PATH=\"$O:\$LEAN_PATH\" lean -o $O/Riemann/Deep/LiRate/Lean/$n.olean Riemann/Deep/LiRate/Lean/$n.lean"
 done

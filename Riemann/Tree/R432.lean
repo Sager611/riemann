@@ -1,11 +1,11 @@
 /-!
-# Round 432 — node N13 (Hilbert–Pólya and spectral approaches), round 13, falsification of new spectral claims: 2610.04571's operator is explicitly hypothetical; a scout reports a mismatch in Zenodo 22265217 (Theorem 2, eq. 10, at the first zero), pending verification; Connes–Moscovici's prolate paper has no numerical table to check; CCM's two missing steps and Andrews–Connes–La Gatta's open H2′ localisation and uniform Gram bound R2 harvested as falsification targets; Botha's L ≤ 2 stands; neutron transport, computer vision and scheduling transfer no tool
+# Round 432 — node N13 (Hilbert–Pólya and spectral approaches), round 13, falsification of new spectral claims: 2610.04571's operator is explicitly hypothetical; a review reports a mismatch in Zenodo 22265217 (Theorem 2, eq. 10, at the first zero), pending verification; Connes–Moscovici's prolate paper has no numerical table to check; CCM's two missing steps and Andrews–Connes–La Gatta's open H2′ localisation and uniform Gram bound R2 harvested as falsification targets; Botha's L ≤ 2 stands; neutron transport, computer vision and scheduling transfer no tool
 
 * Node: N13 Hilbert–Pólya and spectral approaches (thirteenth round; R419 before). Round type: falsify new claims.
 * arXiv (1 Oct – 11 Nov 2026): 2610.04571's operator O_α is hypothetical ('does not constitute a construction or proof');
   its first three tabulated values agree with the zeros to 3.6e-15: no claim to falsify (NOT TESTABLE).
-* Zenodo: a scout reports that Zenodo 22265217, Theorem 2, eq. (10), at s = 1/2 + iγ₁ needs the coefficient |ξ(2s)| =
-  2.5096124511e-7 where the text has a vanishing term (its scripts timed out mid-check): NOT verified by the orchestrator,
+* Zenodo: a review reports that Zenodo 22265217, Theorem 2, eq. (10), at s = 1/2 + iγ₁ needs the coefficient |ξ(2s)| =
+  2.5096124511e-7 where the text has a vanishing term (its scripts timed out mid-check): NOT verified by the review,
   so not a refutation yet; candidate for the next N13 round ([check] the TeX/PDF lines and re-derive).
 * Connes–Moscovici 2112.05500 (Thm 2, Figs. 1–3): no table, eigenvalue row or stated accuracy in the TeX; plots only:
   NOT TESTABLE.

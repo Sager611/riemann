@@ -1,6 +1,6 @@
-NO DISCOVERY: Thm 3.1 (one-sided marked Type II estimate) of OpenAI "The Poisson–Dirichlet law for prime predecessors" (24 Sep 2026) re-derived step by step; no false step, missing range or circular use found.
+NO DISCOVERY: Thm 3.1 (one-sided marked Type II estimate) of external "The Poisson–Dirichlet law for prime predecessors" (24 Sep 2026) re-derived step by step; no false step, missing range or circular use found.
 
-Source: openai/math preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026/paper.pdf (blob c46ae43, unchanged). Text `.scratch/pd/pd.txt`; checks `.scratch/pd/checks.py`. No Lean: no ComparatorChallenges file for it, CONTENTS entry 011 has no Lean link.
+Source: the cited source/math preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026/paper.pdf (blob c46ae43, unchanged). Text `[local file]`; checks `[local file]`. No Lean: no ComparatorChallenges file for it, CONTENTS entry 011 has no Lean link.
 
 ## The proof, step by step (with each saving)
 1. Expand the marks: W(mn−1) = sum over b0 (one prime per band) dividing mn−1; put mn−1 = b0·h. F ignores band primes, so F(mn−1) = F(h). Prime-square terms cost X·e^{−L^0.1}.
@@ -20,7 +20,7 @@ Source: openai/math preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-S
 - Counterexample attempts failed: congruence patterns mod a minor-arc prime, characters of conductor > L^{A0}, a Siegel zero at modulus e^{L^0.2}. The mark b0, invisible to F, averages each away.
 - Use in §7.2: F = clipped f_x − C_x is band-invariant (slot primes > x^ε); both scales ≥ x^γ, so no range is missing.
 
-## Numerical checks (`.scratch/pd/checks.py`, all pass)
+## Numerical checks (`[local file]`, all pass)
 - Lemma 3.3: T_m ≤ 2m²τ3(m) for m ≤ 36 (max ratio 0.45); root counts mod 7 within 11% of UV·vol/(ζ(2)|SL2|) at U = V = 300.
 - (4.32): ‖T(θ)‖² ≤ (A'/d+1)(B'+d log 2d); determinant-matrix norm equals ‖T‖² exactly.
 - Toy clean edge (Y = 600): fiber norm 1.4–4.2 on arcs d ≤ 3, 0.22–0.26 on minor arcs.

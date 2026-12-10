@@ -38,7 +38,7 @@ Agent oddrobin, 2026-11-05 (21:32–22:20 UTC). Files in this folder:
 
 ## 4. Certificates and rerun
 
-One command, 5.7 minutes, 0.42 GB, one core (final run 22:12–22:18 UTC, ALL PASS):
+One command, 5.7 minutes, , one core (final run 22:12–22:18 UTC, ALL PASS):
 
     cd Riemann/Deep/OddRobin && uv run --no-project --with python-flint --with mpmath --with numpy python3 check_all.py
 
@@ -60,12 +60,12 @@ Output (check_all.log):
 | gap (N, c0) | none (arithmetic + arb) | two independent certificates |
 | c0 ≤ n ≤ e^(5.0·10^8) | none (arithmetic + arb) | certificate |
 | up to 10^(10^46.44) | RobinCH: RH to 3·10^12 (Platt–Trudgian), Chirre–Helfgott pointwise ψ bound (preprint 2512.15709), Büthe below 10^19 | certificate |
-| up to 10^(10^46.79) | the above + half-plane Re ρ ≤ 0.87338… (Lean-checked per QuasiRiemannTracker, axioms unchecked) or 7/8 (OpenAI 2026, Lean port) | certificate, conditional on the half-plane |
+| up to 10^(10^46.79) | the above + half-plane Re ρ ≤ 0.87338… (Lean-checked per QuasiRiemannTracker, axioms unchecked) or 7/8 (external 2026, Lean port) | certificate, conditional on the half-plane |
 | all odd n > N | RH (WY Prop. 3.5 for largest prime > 1.43·10^47) | conditional, as Robin's criterion |
 
 ## 6. Novelty pass (2026-11-05)
 
-- arXiv listings math.NT 2026-10 and 2026-11 (python3 .scratch/lst.py 'Robin|odd|sigma' math.NT --zenodo 'odd Robin inequality'): only 2610.12816 (Robin's criterion for reciprocal LCM powers; unrelated). Zenodo: nothing relevant.
+- arXiv listings math.NT 2026-10 and 2026-11 (python3 [local file] 'Robin|odd|sigma' math.NT --zenodo 'odd Robin inequality'): only 2610.12816 (Robin's criterion for reciprocal LCM powers; unrelated). Zenodo: nothing relevant.
 - GXL evidence API (3 claim queries, 240+ passages each): the only papers on the odd inequality are WY 2008.04787 itself and Koya, arXiv 2202.08390 (2022), who proves the unconditional second-type bound σ(n)/n ≤ (e^γ/2) log log n + 0.7398…/log log n for all odd n ≥ 3 and quotes WY's threshold c0 unchanged; Fan–Kobayashi–Molnar arXiv 2511.02106 (2025) cite WY (IJNT version) for σ^{[k]} analogues, not the gap. No source states the gap closed or N as the sharp threshold.
 - arXiv API and Semantic Scholar citation queries were rate-limited (HTTP 429) during this run; the published IJNT version was not read (paywalled), but Koya (2022) and the arXiv v1 (only version) both state the threshold c0.
 - Our NOVELTY/discoveries files: robin-nicolas-ranges.md covers Robin and Nicolas only.

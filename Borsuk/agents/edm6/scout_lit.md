@@ -1,4 +1,4 @@
-# Literature scout: critical graphs and k-diametral numbers
+# Literature review: critical graphs and k-diametral numbers
 
 ## 1. K_{k-1}-free k-chromatic graphs
 

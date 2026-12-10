@@ -1,4 +1,4 @@
-Reviewer run 1 (subagent "reviewer", verdict-only, claim pasted inline: Lemma S, local values, d0/d1 split, Lemma W over d1, tails, order of limits, 4-fold large-v sum, numerics).
+Reviewer run 1 (review "reviewer", verdict-only, claim pasted inline: Lemma S, local values, d0/d1 split, Lemma W over d1, tails, order of limits, 4-fold large-v sum, numerics).
 Timed out at 170 s; the harness returned the reviewer's recap:
 GAP: Local cancellation is correct, but the stated continuity and remainder estimates do not justify the summed asymptotics in (3)-(5). Verdict: INCOMPLETE as written; not a disproof.
 1. (1) correct (coefficients 1,-1,0,...; absolute convergence permits local factorisation).

@@ -1,4 +1,4 @@
-# t0_bessel.py (explore48): timing/accuracy of arb K_{it}(x) (imaginary order, real argument) via python-flint.
+# t0_bessel.py (analysis): timing/accuracy of arb K_{it}(x) (imaginary order, real argument) via python-flint.
 import time
 from flint import acb, arb, ctx
 for t in (50.0, 150.0, 400.0):

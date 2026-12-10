@@ -1,4 +1,4 @@
-# uc_t4.py - explore2 T4: Poisson/Harnack bound for the vertical derivative of S = -Im(H'/H)(x+ih) (positive harmonic above the zeros)
+# uc_t4.py - analysis T4: Poisson/Harnack bound for the vertical derivative of S = -Im(H'/H)(x+ih) (positive harmonic above the zeros)
 import mpmath as mp, pickle, time
 mp.mp.dps = 40
 T0 = time.time()

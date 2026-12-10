@@ -9,4 +9,4 @@ Formalism.MainNotions.StandardLattice.SiegelMassRatioCM [D] dist=8 Formalism/Sha
 GlobalTheory.Fc.ClassTwoEntries.H_hInstR [D] dist=8 Development/AbelianVarietyTheory/Definitions/GlobalTwisting/DivisionSecondComplementAtConstructedPoints.lean:22-25
 GlobalTheory.Fc.R0.ClassCountBoundAllPoints [D] dist=8 Development/AbelianVarietyTheory/Definitions/GlobalTwisting/ClassCountBoundAtConstructedPoints.lean:13-16
 GlobalTheory.T.hTu_cTmin_of_genusMass [T] dist=8 Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/RowHTuCTminStatement.lean:11-12
-memcap: peak 18 MB rc=0
+

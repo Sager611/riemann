@@ -1,4 +1,4 @@
-# explore14: DH adversary, part 2: on-line zeros up to height 86, residues, definition vs Fourier-Carleman expansion
+# analysis: DH adversary, part 2: on-line zeros up to height 86, residues, definition vs Fourier-Carleman expansion
 import mpmath as mp, time
 mp.mp.dps = 30
 pi = mp.pi; t0 = time.time()

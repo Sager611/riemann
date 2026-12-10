@@ -11,7 +11,7 @@
   zero-sum condition (l.90-99); Gonek's stronger conjectural rate (l.100-103).
 * Wild: weighted Bergman / weighted Hilbert versions (1911.04029, 2310.03972) are RH-equivalent reformulations, not
   half-plane criteria; no weaker-norm statement turns the 7/8 half-plane into a new density result (no idea).
-* Adversarial scout (Burnol tail check) timed out; the recorded bound C - 6e-12 (R301) stands.
+* Adversarial review (Burnol tail check) timed out; the recorded bound C - 6e-12 (R301) stands.
 * Exploration: prime-state entanglement (Latorre-Sierra 1302.6245) encodes pi(x) by QFT estimates, nothing on pi - li or RH
   (no idea); persistent homology of primes (2512.22079, 2605.06352): no zero statistic (no idea); machine learning of mu
   (2604.02480 is about network expressivity): no idea.

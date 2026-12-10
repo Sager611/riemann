@@ -1,7 +1,7 @@
 # Reviewer run d4c41093 (async, fresh context), 19:54-19:55 UTC
 
 ## Brief (as sent)
-You are an independent reviewer. Verdict-only task: judge whether the evidence below supports the claims. Do NOT run rg/grep over the whole archive (1.3 GB); you MAY open individual cited files with sed -n 'a,bp' <file> | cut -c1-250 to spot-check quotes (at most ~10 such reads). Archive root: /Users/adriansager/playground/riemann/.scratch/alp/lean/src (READ-ONLY; never modify anything). Answer in <= 40 lines: for each claim C1-C6: SUPPORTED / NOT SUPPORTED / UNCLEAR + one-line reason; then list concrete errors (wrong file:line, wrong reading, missing case) and what to fix.
+You are an independent reviewer. Verdict-only task: judge whether the evidence below supports the claims. Do NOT run rg/grep over the whole archive (); you MAY open individual cited files with sed -n 'a,bp' <file> | cut -c1-250 to spot-check quotes (at most ~10 such reads). Archive root: [local path] (READ-ONLY; never modify anything). Answer in <= 40 lines: for each claim C1-C6: SUPPORTED / NOT SUPPORTED / UNCLEAR + one-line reason; then list concrete errors (wrong file:line, wrong reading, missing case) and what to fix.
 
 Context: a Lean 4 archive claims a closed proof of RiemannHypothesis (Main.lean → Supplements/Kernels/MainTheorems.lean: rhOfAll := Formalism.VW.rh_of_every allChi; allChi := UpperTheory.FinalTheorems.everyCharacter). An earlier note said the numeric predicate LChain6.DivIn (Formalism/SizeWindowBrackets/SlopesFromSizeAndCount.lean:64) "is only ever a hypothesis" and asked: is it produced somewhere, or does the main route avoid it? A kernel-checked closed proof cannot depend on an undischarged hypothesis.
 

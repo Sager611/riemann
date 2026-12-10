@@ -20,4 +20,4 @@ far points 576; shadow sizes [192, 192, 192]
   (P, Q) = (2, 1), j'-j = 2: edges 560, arcs 560, covered True
   (P, Q) = (2, 1), j'-j = 3: edges 560, arcs 280, covered True
 CERTIFIED (exact): far-only Theorem R blocked for every rotation: True; 155s
-memcap: peak 19 MB, rc 0, 157 s
+

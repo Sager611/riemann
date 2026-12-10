@@ -5,11 +5,11 @@
 * Frontier: Baiying Liu, Hexagon preprint 2611.00082 v1 (hexagonmath.org, 4 Nov 2026; arXiv 2611.00082 is an
   unrelated paper), Theorem vtwo:main: L_K(s, eta) != 0 for Re s > B_2 = (777 - sqrt 1081)/852 = 0.8733819666132 for
   every finite-order Hecke L-function over every number field (selected character moments, finite moment inductions);
-  unrefereed. Orca audit launched (Riemann/Deep/Hexagon2). Chang-Wang 2611.00924 is still v1.
+  unrefereed. analysis audit launched (Riemann/Deep/Hexagon2). Chang-Wang 2611.00924 is still v1.
 * State of the art (density): Tao-Trudgian-Yang (2501.16779) improve Guth-Maynard on 3/4 < sigma < 1 (e.g.
   A(0.9) <= 1.5278, A(0.95) <= 1.0924); with N(sigma,T) = 0 for sigma > 7/8 only 3/4 < sigma <= 7/8 still matters.
   2508.02041 (Jutila-type bounded density in a shrinking Korobov-Vinogradov strip) gives nothing below a fixed
-  half-plane (wild scout: no mechanism improves density just below theta = 7/8).
+  half-plane (wild review: no mechanism improves density just below theta = 7/8).
 * Classical regions: R_0 = 4.896 (2603.21490) and explicit VK C = 53.989 (2306.10680 Thm 6 states 54.004) are weaker
   than the 7/8 half-plane for every t >= 3 (1 - 1/(R_0 log t) > 7/8 iff t > 5.12, below the first zero).
 * Adversarial: Chang-Wang 2611.00924 final optimisation recomputed: B* = 0.874462057693530, 77/77 checks, reserve

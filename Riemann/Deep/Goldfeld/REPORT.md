@@ -1,7 +1,7 @@
-NO DISCOVERY: I found no false or unjustified step in OpenAI's "Goldfeld's analytic density conjecture and the 2-converse for elliptic curves" (Oct 7 2026). Every step I checked holds. The Heegner/odd and irreducible parts were not checked, and nobody has machine-checked the paper.
+NO DISCOVERY: I found no false or unjustified step in the cited source's "Goldfeld's analytic density conjecture and the 2-converse for elliptic curves" (Oct 7 2026). Every step I checked holds. The Heegner/odd and irreducible parts were not checked, and nobody has machine-checked the paper.
 
-# Audit: OpenAI, Goldfeld density + 2-converse (openai/math preprints, Oct 7 2026)
-Source: `preprints/Goldfelds-analytic-density-conjecture-and-the-2-converse-for-elliptic-curves-October-7-2026/build` (TeX, 460 KB) in `.scratch/goldfeld/src-*`.
+# Audit: the cited source, Goldfeld density + 2-converse (the cited source/math preprints, Oct 7 2026)
+Source: `preprints/Goldfelds-analytic-density-conjecture-and-the-2-converse-for-elliptic-curves-October-7-2026/build` (TeX, 460 KB) in `[local file]`.
 The Oct 7 version is identical to the Sep 23 version except for the date and three citation URLs (`diff -r`).
 **Not machine-checked.** `lean/ComparatorChallenges` has 833 files and none matches goldfeld, converse, selmer, elliptic, heegner or twist. `lean/formalization.yaml` and `lean/docs` (242 files) have no entry. No published critique found (web search; arXiv 2610.17090 only lists the paper).
 
