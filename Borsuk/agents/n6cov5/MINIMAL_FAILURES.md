@@ -24,3 +24,18 @@ Use \(y=x+S(y_0-x),\ a'=x+S(a_0'-x),\ b'=y+S(b_0'-y_0)\). The only unit edges to
 | Dedicate all nonrecycled branches incident to same-contact unit edges | All four: \(xa'\) puts \(x\) in the rule's dedicated subset; \(yb'\) puts \(y\) there, exposed to \(xy\). Removing either outside neighbour clears this conflict. | The unique four-site repair above. Without \(a'\): \(x\) contacts, \(y\) dedicates. Without \(b'\): \(x\) dedicates, \(y\) contacts, \(a'\) contacts. |
 
 All failed simplifications here use actual unit edges; no claim about an unrestricted seven-colouring obstruction or failure of any opposite-axis roll to admit a closed branch cover.
+
+## Two pairs defeat one longitudinal cut
+
+Same module, stereographic map \(S\) and frame as above. Seeds divided by 1000; use \(b=a+S(b_0-a)\), \(d=c+S(d_0-c)\).
+
+| Seed | \(1000w\) | \(1000b_\Pi\) |
+|---|---|---|
+| \(a\) | \((173,-167,173)\) | \((-175,320,-174)\) |
+| \(b_0\) | \((3,423,3)\) | \((140,-309,140)\) |
+| \(c\) | \((329,161,185)\) | \((-62,433,-56)\) |
+| \(d_0\) | \((-256,6,-183)\) | \((-69,-63,446)\) |
+
+Actual strict lists in order: \(\{C_0,D_1\},\{C_0,D_2\},\{C_0,D_1\},\{C_2,D_1\}\). Only unit edges touching the four sites: \(ab,cd\). The cut sends both endpoints of \(ab\) to \(C_0\) for \(t\ge.17\) (both have \(q<.10\)). For \(t<.17\) it sends both endpoints of \(cd\) to \(D_1\) (both have \(q>.17\)). Each forced monochromatic edge is a two-site minimal conflict for its stated range. There is no actual loan deletion here: the scalar cut voluntarily deletes the alternatives. On these four sites alone, removing either \(ab\) endpoint permits \(t=1\); removing either \(cd\) endpoint permits \(t=-1\). These removal repairs concern the local two-edge certificate, not the entire circle module under the scalar cut.
+
+A full-list repair on the complete input is \((D_1,D_2,C_0,C_2)\) plus unchanged circle/lens colours. This survives in the same alignment. `cuts_check.py` verifies every edge, list, longitudinal comparison and strict cross-distance. Neither the closed guard nor an existential frame selector is refuted.

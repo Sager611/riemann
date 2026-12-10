@@ -1,6 +1,6 @@
 # Minimal failures — x3sel4
 
-No admissible failed extension found. The inherited two-\(K_{2,2}\) core has no coordinates: [chain exclusion](REVIEW_REQUEST.md#2-three-edge-chain-exclusion) contradicts its A–B cap before lists are formed. There is no actual deletion/recolouring to record for that core.
+No admissible input defeating all menus found. The inherited two-\(K_{2,2}\) core has no coordinates: [chain exclusion](REVIEW_REQUEST.md#2-three-edge-chain-exclusion) contradicts its A–B cap before lists are formed. There is no actual deletion/recolouring to record for that core.
 
 ## Mixed abstract core (not geometry)
 
@@ -18,6 +18,15 @@ Full hypothetical lists, no W coordinates, depths or exterior deletions. `mixed_
 |---|---|---|---|
 | `(0,120,240); (43,163,283); (187,311)` | `05 06 16 17 26 27 37 47` | `27 37` at 71°,92° violate the reviewed >95° star bound. | delete `37` → `(3,0,4,3,1,4,2,3)` |
 | `(0,120,240); (56,176,296); (131,256,344)` | `07 18 28 36 37 38 46 47 48 56` | `46 38` at 45°,72° are same-signed in the frame B₁→B₀, with sum 117°; [RR3 §4](REVIEW_REQUEST3.md#4-same-signed-near-to-middle-matches-at-a-hard-gap). | delete `36` → `(0,3,4,3,1,4,3,2,2)` |
+
+## Actual near conflict; one reserve-order switch
+
+[RR4 §1](REVIEW_REQUEST4.md#1-exact-c-to-a-nearest-conflict-reserve-order-switch) gives all 11 exact coordinates. At \(r=4761/15625\), the only far patch edge is `06`, the nearby C-to-A match (bearing <60°). Frozen contact 2 deletes colour 2 at index 0; contact 0 deletes colour 0 at index 6. No other colour deletions. The failed menu `(3,0,4,3,1,4,3,2)` uses 3 on both endpoints. Swapping C's reserve labels gives `(3,0,4,3,1,4,4,2)`, with identical sectors and half. `nearest_witness.py` checks every ordered first pair and all event menus (10,752/13,824 successes per pair). This is a failure of a menu, not the adaptive selector.
+
+## Nearest-conflict controls (abstract)
+
+- Degree rows `(0,120,240);(53,173,293);(-60,72)`, far edges `06 07 13 15 16 26 27 47`. `nearest_witness.py --abstract` checks minimality and all 216 half-open label triples; e.g. deleting `26` permits `(0,3,4,1,3,4,4,2)`. No W coordinates or actual deletions. Impossible: `26` at 60° and `07` at 72° have the crossed pair `27` at 168°; [RR4 §3](REVIEW_REQUEST4.md#3-near-moderate-and-long-off-diagonal). The joint eight-start numerical fit topped out at .956973630 in squared far distance; this is not the proof.
+- Removing the split-leaves option from the hard–hard-risky certificate admits an abstract model with `(d,x,y,z)=(56.2,56.8,179.2,244.8)°`, far edges `03 04 07 13 18 23 26 46 48 56 57`. Split gives `(0,3,4,1,3,4,2,3,4)` on that model. `forced_pole.py --mutate` reproduces this nonminimal control; not an admissible lift or exterior-list failure.
 
 ## Earlier abstract controls, excluded
 
