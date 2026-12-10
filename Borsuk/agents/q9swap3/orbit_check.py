@@ -10,7 +10,21 @@ from pathlib import Path
 from sys import argv
 from typing import TypeAlias
 
-from chain_check import BASE, DEN, T2, Box, Pair, add, anchor, fixture, label, require, scale, support, I
+from chain_check import (
+    BASE,
+    DEN,
+    T2,
+    Box,
+    I,
+    Pair,
+    add,
+    anchor,
+    fixture,
+    label,
+    require,
+    scale,
+    support,
+)
 from port_geometry import additions, nearest
 
 CUBE = 10**12
@@ -90,6 +104,7 @@ def pool(*, ports: bool = False) -> Pool:
     mono = [0] * len(out)
     for (i, a), (j, b) in combinations(enumerate(out), 2):
         low, high = d2(a.box, b.box)
+        require(low > 0, f"indistinct candidates: {i}, {j}")
         old = a.parent >= 0 and b.parent >= 0
         edge = (min(a.parent, b.parent), max(a.parent, b.parent)) in unit if old else low > T2 * D2_DEN
         if not old:
@@ -215,7 +230,7 @@ def main() -> None:
         i, j = next((i, j) for i, j in sorted(adj) if len(domain(data, i, tuple(pair))) > 1 and colours[j] in domain(data, i, tuple(pair)))
         colours[i] = colours[j]
     valid(data, adj, tuple(pair), colours)
-    print("All compatible subfamilies pass with a single common pair")
+    print("All compatible subfamilies pass with " + (f"pair {pair}" if pair else "no exterior changes"))
 
 
 if __name__ == "__main__":

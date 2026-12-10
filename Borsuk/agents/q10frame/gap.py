@@ -118,8 +118,12 @@ def _replay(*, mutate: bool) -> None:
     )
     _check("strip witness membership", min(v0 - net, Q(".063") - y * net))
     _check("mixed circle residual at its normal", Q(2, 5) - Q(1, 20480) - b + ll / 2)
+    _check("circle witness shell direction", RLO * ll * Q(".005") ** 2 - e)
+    _check("tangent highs top in circle frame", u + Q(".48") - Q(".36") - Q(2, 5))
+    _check("tangent highs not far from circle witness", D2 - Q(19, 8))
     _loan_bounds()
-    total = 4 * (24 * MENU_SIZE**2 + 2) + CIRCLE_SIZE + 5
+    layer_count = 3 + 2  # Three owners, one high shell, one strip witness.
+    total = layer_count * (24 * MENU_SIZE**2 + 2) + CIRCLE_SIZE + 5
     sys.stdout.write(
         f"OK: {total} exact points by formulas, every-frame screen veto and repair\n",
     )

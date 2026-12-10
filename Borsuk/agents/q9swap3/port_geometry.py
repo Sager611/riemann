@@ -2,7 +2,19 @@
 
 from fractions import Fraction as Q
 
-from chain_check import BASE, DEN, GAP, Box, I, d2, dot, label, rational, reflect, require
+from chain_check import (
+    BASE,
+    DEN,
+    GAP,
+    Box,
+    I,
+    d2,
+    dot,
+    label,
+    rational,
+    reflect,
+    require,
+)
 
 ROWS = (
     (9, 1, -1, -1, (299525470, 298725470, 298725470, -178893877, -165799256, 298725470, 298725470)),

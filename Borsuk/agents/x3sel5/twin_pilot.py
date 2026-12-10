@@ -3,6 +3,7 @@
 # /// script
 # dependencies = ["numpy", "scipy", "python-sat"]
 # ///
+from argparse import ArgumentParser
 from itertools import combinations, permutations, product
 from math import acos, asin, cos, pi, radians, sqrt
 from sys import stdout
@@ -23,17 +24,22 @@ EDGES = tuple((i, j) for i, j in combinations(range(N), 2) if OWN[i] != OWN[j])
 EID = {e: k for k, e in enumerate(EDGES, 1)}
 PAIR = {e: OWN[e[0]] + OWN[e[1]] - 1 for e in EDGES}
 PREV = {e: (OWN[e[1]] - OWN[e[0]]) % 3 == 1 for e in EDGES}
-MENUS = tuple(a + b + c + (a[0],) for a, b, c in product(
-    ((0, 3, 4), (3, 0, 4), (3, 4, 0)),
-    permutations((1, 3, 4)), permutations((2, 3, 4)),
-))
+def menus(aa: tuple[float, ...]) -> tuple[tuple[int, ...], ...]:
+    rows = {
+        tuple(p[int((x-s) % 360 // 120)] for x in aa)
+        for s in aa for p in permutations((0, 3, 4))
+    }
+    return tuple(a[:3] + b + c + a[3:] for a, b, c in product(
+        sorted(a for a in rows if 3 in a and 4 in a and a.index(3) < a.index(4)),
+        permutations((1, 3, 4)), permutations((2, 3, 4)),
+    ))
 LEFT, RIGHT = np.triu_indices(N + 3, 1)
 TRIS = tuple(tuple(EID[e] for e in combinations(tri, 2)) for tri in combinations(range(N), 3)
              if len({OWN[v] for v in tri}) == 3)
 
 
-def bearing(d: float, e: float) -> tuple[float, ...]:
-    return 0., 120., 240., d, 120 + d, 240 + d, e, 120 + e, 240 + e, 0.
+def bearing(d: float, e: float, aa: tuple[float, ...]) -> tuple[float, ...]:
+    return (*aa[:3], d, 120 + d, 240 + d, e, 120 + e, 240 + e, aa[3])
 
 
 def angle(x: float, y: float) -> float:
@@ -51,13 +57,14 @@ def cap(r: float, angle_deg: float) -> float:
     return min(m, 2 * asin((1 - 2 * r) / (2 * sqrt(r * c))) + acos(q))
 
 
-def candidates(d: float, e: float) -> tuple[tuple[E, ...], ...]:
-    ts = bearing(d, e)
+def candidates(d: float, e: float, aa: tuple[float, ...]) -> tuple[tuple[E, ...], ...]:
+    ts = bearing(d, e, aa)
+    ms = menus(aa)
     angles = {f: angle(ts[f[0]], ts[f[1]]) for f in EDGES}
     rad = (0.3043, 0.307, 0.311, 0.316, 0.321, 0.326, 0.329, 0.332, C)
     rcap = {f: tuple(cap(r, v) for r in rad) for f, v in angles.items()}
     clauses: list[list[int]] = [
-        [k for (i, j), k in EID.items() if m[i] == m[j]] for m in MENUS
+        [k for (i, j), k in EID.items() if m[i] == m[j]] for m in ms
     ]
     clauses.extend([-x for x in t] for t in TRIS)
     for f, k in EID.items():
@@ -92,7 +99,7 @@ def candidates(d: float, e: float) -> tuple[tuple[E, ...], ...]:
                 raise ValueError("missing model")
             keep = {f for f, ident in EID.items() if model[ident-1] == ident}
             for f in sorted(keep):
-                if all(any(m[i] == m[j] for i, j in keep - {f}) for m in MENUS):
+                if all(any(m[i] == m[j] for i, j in keep - {f}) for m in ms):
                     keep.remove(f)
             rows = tuple(sorted(keep))
             s.add_clause([-EID[f] for f in rows])
@@ -100,11 +107,11 @@ def candidates(d: float, e: float) -> tuple[tuple[E, ...], ...]:
     return tuple(out)
 
 
-def fit(d: float, e: float, edges: tuple[E, ...], rng: np.random.Generator) -> tuple[float, Vec]:
+def fit(d: float, e: float, aa: tuple[float, ...], edges: tuple[E, ...], rng: np.random.Generator) -> tuple[float, Vec]:
     ei, ej = np.array(edges).T + 3
     lo = np.radians(np.array((d - 2.1, e - 2.1)))
     hi = np.radians(np.array((d + 2.1, e + 2.1)))
-    bbase = np.radians(np.array(bearing(0., 0.)))
+    bbase = np.radians(np.array(bearing(0., 0., aa)))
 
     def constraints(z: Vec) -> Vec:
         r = z[0]
@@ -137,25 +144,32 @@ def fit(d: float, e: float, edges: tuple[E, ...], rng: np.random.Generator) -> t
 
 def main() -> None:
     rng = np.random.default_rng(9918)
+    p = ArgumentParser(description=__doc__)
+    p.add_argument("--quarter", action="store_true")
+    quarter = p.parse_args().quarter
+    aa = (0., 90., 180., 270.) if quarter else (0., 120., 240., 0.)
     seen: set[tuple[E, ...]] = set()
     fits = 0
-    # Reflection and a cyclic reindexing of each hard triple preserve this subcase.
-    # The 6-degree seed spacing is for discovery only; no coverage is claimed.
-    coords = list(product(range(0, 60 + 1, 6), range(-60, 60 + 1, 6)))
+    coords = list(product(range(0, 31, 3), range(-60, 61, 6))) if quarter else list(product(range(0, 61, 6), range(-60, 61, 6)))
     rng.shuffle(coords)
-    for d, e in coords:
-        for edges in candidates(d, e):
+    seeds: list[tuple[float, int, int, tuple[E, ...]]] = []
+    for d, e in coords[:60]:
+        rays = bearing(d, e, aa)
+        for edges in candidates(d, e, aa):
             if edges in seen:
                 continue
             seen.add(edges)
-            fits += 1
-            val, z = fit(d, e, edges, rng)
-            stdout.write(f"Phase ({d},{e}), {edges}: far²={val:.9f}\n")
-            if val >= T2:
-                stdout.write(f"Numeric candidate: {z.tolist()}\n")
-                return
-            if fits == 8:
-                return
+            angs = [angle(rays[i], rays[j]) for i, j in edges]
+            score = min(angs) + 0.2*sum(sorted(angs)[:3]) - 0.5*len(edges)
+            seeds.append((score, d, e, edges))
+    stdout.write(f"Abstract candidate classes: {len(seeds)}.\n")
+    for _, d, e, edges in sorted(seeds, reverse=True)[:8]:
+        fits += 1
+        val, z = fit(d, e, aa, edges, rng)
+        stdout.write(f"Phase ({d},{e}), {edges}: far²={val:.9f}\n")
+        if val >= T2:
+            stdout.write(f"Numeric candidate: {z.tolist()}\n")
+            return
     stdout.write(f"Phase menu pilot done, {fits} distinct attempted lifts.\n")
 
 

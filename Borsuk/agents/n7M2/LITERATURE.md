@@ -8,5 +8,7 @@ No prior or stronger result found for the seven-dimensional three-contact eight-
 - [Chalmers, Nov 10](https://arxiv.org/abs/2611.17375): six parts in dimension four; no row-3 result here.
 - [Brass's conjecture, Nov 3](https://arxiv.org/abs/2611.05631): vertex removal for diameter graphs in dimension three.
 - [López-Campos–Oliveros, Dec 1](https://arxiv.org/abs/2612.00866): shadow boundaries of three-dimensional constant-width bodies.
+- [He, Dec 3](https://zenodo.org/records/24767513): last-colour threshold for sampled spherical graphs near antipodes; not an eighth colour on the fixed-threshold S⁵ graph.
 - [Correia, Dec 5](https://zenodo.org/records/24871422): 13-part bound in a Boolean 12-cube model, triangle-free diameter graph branch.
 - [Tanaka, Dec 8](https://hexagonmath.org/2612.00805v1): reports b(8) ≤ 86 via a lens cover; different dimension and palette.
+- Supplementary spherical check: [Dekster (1989)](https://doi.org/10.1007/BF02424311) defines the exact spherical partition constant; [Fejes Tóth–Kuperberg (2022), §1](https://arxiv.org/html/2202.09863) surveys the corresponding ball problem, with the classical six-dimensional floor below 23/25. No earlier max/min-switch obstruction found in targeted searches; [Katz–Mémoli–Wang](https://arxiv.org/abs/2301.13076) treat spherical polytopes, [Frick–Wellner](https://arxiv.org/abs/2509.07247) topological intersection patterns.

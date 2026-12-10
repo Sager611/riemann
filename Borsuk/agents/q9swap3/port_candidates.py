@@ -3,11 +3,10 @@
 from itertools import product
 
 import numpy as np
-from numpy.typing import NDArray
-from scipy.optimize import minimize
-
 from chain_check import J, fixture
+from numpy.typing import NDArray
 from pilot import distances
+from scipy.optimize import minimize
 
 Vector = NDArray[np.float64]
 BOX = fixture(mutate=False)[0]

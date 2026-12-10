@@ -1,17 +1,18 @@
 """Pessimistic list test for the full hull and arbitrary frozen additions."""
 
+from fractions import Fraction as Q
 from itertools import combinations
 from pathlib import Path
 from sys import argv
 
-from chain_check import BASE, RESERVE, require, sites, support
-from orbit_check import M, N_OLD, Pool, bits, pool, roles, solve
-
+from chain_check import BASE, RESERVE, T2, require, sites, support
+from orbit_check import CUBE, D2_DEN, N_OLD, M, Pool, bits, d2, pool, roles, solve
 
 OLD = sites()
 RAYS = sum(len(support(p)) for p in OLD[8:])
 PER_IMAGE = 32
 BORROWERS_PER_IMAGE = 4
+RADIUS = Q(1, 10**10)
 
 
 def reduce() -> tuple[Pool, list[tuple[int, ...]]]:
@@ -42,6 +43,27 @@ def reduce() -> tuple[Pool, list[tuple[int, ...]]]:
     return new, allowed
 
 
+def verify_tubes(data: Pool) -> None:
+    """Retain strict labels, farness, and pair incompatibility on each small tube."""
+    for i, a in enumerate(data.vertices[N_OLD:], N_OLD):
+        k = a.initial
+        require(all(j == k or a.box[k][0] - a.box[j][1] > 4 * RADIUS * CUBE for j in BASE), "label can change on tube")
+        require(max(abs(t) for t in a.box[8]) < (Q(1, 2) - RADIUS) * CUBE, "height can leave W")
+        for j, b in enumerate(data.vertices[:i]):
+            lo, hi = d2(a.box, b.box)
+            require(hi < 4 * D2_DEN, "unbounded distance shift")
+            shift = 9 * RADIUS * D2_DEN  # Δd ≤ 2r, d < 2
+            if not data.compat[i] & 1 << j:
+                require(lo - shift > D2_DEN, "incompatible centres can mix")
+            elif data.far[i] & 1 << j:
+                require(lo - shift > T2 * D2_DEN, "edge can disappear from tube")
+            else:
+                require(hi + shift < T2 * D2_DEN, "new far edge on tube")
+            if j >= N_OLD:
+                require(lo > 4 * RADIUS**2 * D2_DEN, "overlapping tubes")
+    require(4 * RADIUS**2 < T2, "tube itself has far edges")
+
+
 def adaptive(data: Pool, domains: list[tuple[int, ...]]) -> None:
     """Search compatible active selections if there is no common table."""
     for k in range(len(data.vertices) - N_OLD + 1):
@@ -63,6 +85,7 @@ def adaptive(data: Pool, domains: list[tuple[int, ...]]) -> None:
 def main() -> None:
     """Verify exactly a guarded role table or find its smallest failing scaffold."""
     data, allowed = reduce()
+    verify_tubes(data)
     edges = roles(data)
     print(f"{len(data.vertices)} active-scaffold candidates; {len(edges)} attainable role edges")
     if argv[1:] == ["--discover"]:
