@@ -12,8 +12,9 @@ from mixed_check import Edge
 
 type Bearing = tuple[int, int]  # real variable index and fixed degree shift
 type Bound = tuple[int, int, int]  # x_i - x_j <= k, integer degrees
-type Arc = tuple[int, int, int, int]  # origin, destination, weight, atom literal
-NODES = 5  # anchor, phase d, pole x, leaves y,z
+SCALE = 5  # anchor, phase d, pole x, leaves y,z
+WIDTH = 12
+SIGN = 1 << (WIDTH-1)
 BEARINGS: tuple[Bearing, ...] = (
     (0,0), (0,120), (0,240), (1,0), (1,120), (1,240), (2,0), (3,0), (4,0),
 )
@@ -21,8 +22,7 @@ N0 = (0,3)
 M0 = (1,3)
 SAFE = {(1,4), (2,5), (2,4), (0,5)}
 PERMS = tuple(tuple(permutations((i,3,4))) for i in range(2))
-WIDE = 120
-MEM = 12_000
+RANGES = ((36,60), (-24,120), (96,360), (96,360))
 
 
 class Problem:
@@ -35,6 +35,10 @@ class Problem:
         self.angles: dict[tuple[Edge, int], int] = {}
         self.true = self.fresh()
         self.add(self.true)
+        self.bits = ((-self.true,)*WIDTH, *(
+            tuple(self.fresh() for _ in range(WIDTH)) for _ in RANGES
+        ))
+        self.diffs: dict[tuple[int, int], tuple[int, ...]] = {}
 
     def add(self, *clause: int) -> None:
         """Append a CNF clause."""
@@ -45,13 +49,68 @@ class Problem:
         self.nvars += 1
         return self.nvars
 
+    def both(self, a: int, b: int) -> int:
+        """Return a literal equivalent to the conjunction."""
+        if a == b or b == self.true:
+            return a
+        if a == self.true:
+            return b
+        if a == -b or -self.true in (a,b):
+            return -self.true
+        out = self.fresh()
+        self.add(-out,a)
+        self.add(-out,b)
+        self.add(out,-a,-b)
+        return out
+
+    def xor(self, a: int, b: int) -> int:
+        """Return a literal equivalent to exclusive or."""
+        if b == -self.true:
+            return a
+        if b == self.true:
+            return -a
+        if a == -self.true:
+            return b
+        if a == self.true:
+            return -b
+        out = self.fresh()
+        self.add(-out,a,b)
+        self.add(-out,-a,-b)
+        self.add(out,-a,b)
+        self.add(out,a,-b)
+        return out
+
+    def difference(self, i: int, j: int) -> tuple[int, ...]:
+        """Return the low bits of x_i+not(x_j)+1."""
+        if j == 0:
+            return self.bits[i]
+        key = (i,j)
+        if key not in self.diffs:
+            carry = self.true
+            row = []
+            for a,b in zip(self.bits[i], self.bits[j], strict=True):
+                x = self.xor(a,-b)
+                row.append(self.xor(x,carry))
+                carry = -self.both(-self.both(a,-b),-self.both(x,carry))
+            self.diffs[key] = tuple(row)
+        return self.diffs[key]
+
     def le(self, i: int, j: int, k: int) -> int:
-        """Return the literal x_i-x_j <= k."""
+        """Return the literal x_i-x_j <= k degrees on the scaled lattice."""
         if i == j:
             return self.true if k >= 0 else -self.true
+        bound = SCALE*k+SIGN
+        if bound < 0:
+            return -self.true
+        if bound >= 2*SIGN-1:
+            return self.true
         key = (i,j,k)
         if key not in self.atoms:
-            self.atoms[key] = self.fresh()
+            *low, msb = self.difference(i,j)
+            ok = self.true
+            for p,w in enumerate((*low,-msb)):
+                ok = -self.both(w,-ok) if bound & (1<<p) else self.both(-w,ok)
+            self.atoms[key] = ok
         return self.atoms[key]
 
     def angle(self, e: Edge, limit: int) -> int:
@@ -65,59 +124,17 @@ class Problem:
         for turn in (-360,0,360):
             hi = self.le(j,i,turn+limit+a-b)
             lo = self.le(i,j,limit-turn+b-a)
-            both = self.fresh()
-            self.add(-both,hi)
-            self.add(-both,lo)
-            self.add(both,-hi,-lo)
+            both = self.both(hi, lo)
             self.add(result,-both)
             arr.append(both)
         self.add(-result,*arr)
         self.angles[key] = result
         return result
 
-    def theory(self, model: set[int]) -> tuple[tuple[int, ...] | None, tuple[int, ...]]:
-        """Bellman-Ford; return a valid cut or an exact fifth-degree placement."""
-        arcs: list[Arc] = []
-        for (i,j,k), lit in self.atoms.items():
-            arcs.append((j,i,NODES*k,lit) if lit in model else (i,j,-NODES*k-1,-lit))
-        value = [0]*NODES
-        back: list[Arc | None] = [None]*NODES
-        for _ in range(NODES):
-            changed = None
-            for arc in arcs:
-                i,j,w,_lit = arc
-                if value[j] > value[i]+w:
-                    value[j] = value[i]+w
-                    back[j] = arc
-                    changed = j
-            if changed is None:
-                return None, tuple(v-value[0] for v in value)
-        if changed is None:
-            msg = "no negative-cycle witness"
-            raise ValueError(msg)
-        cursor = changed
-
-        def prev(j: int) -> Arc:
-            arc = back[j]
-            if arc is None:
-                msg = "incomplete negative-cycle witness"
-                raise ValueError(msg)
-            return arc
-
-        for _ in range(NODES):
-            cursor = prev(cursor)[0]
-        start = cursor
-        cycle = []
-        for _ in range(NODES):
-            arc = prev(cursor)
-            cycle.append(arc)
-            cursor = arc[0]
-            if cursor == start:
-                break
-        if cursor != start or sum(a[2] for a in cycle) >= 0:
-            msg = "invalid negative-cycle witness"
-            raise ValueError(msg)
-        return tuple(dict.fromkeys(-a[3] for a in cycle)), ()
+    def coordinates(self, model: set[int]) -> tuple[int, ...]:
+        """Decode fifth-degree coordinates."""
+        return tuple(sum(1<<i for i,b in enumerate(row[:-1]) if b in model)
+                     -SIGN*(row[-1] in model) for row in self.bits)
 
 
 def _away(e: Edge, dirs: tuple[int, ...]) -> tuple[int, int]:
@@ -128,6 +145,10 @@ def _away(e: Edge, dirs: tuple[int, ...]) -> tuple[int, int]:
 
 def _build(*, mutate: bool) -> tuple[Problem, dict[Edge, int]]:
     q = Problem()
+    # Absolute domain guards keep every signed difference in range.
+    for i,(lo,hi) in enumerate(RANGES,1):
+        q.add(q.le(i,0,hi))
+        q.add(q.le(0,i,-lo))
     # d in (36,60], x in [d-60,60+d], x+120 <= y < z <= x+240, z-y <120.
     base = (q.le(1,0,60), -q.le(1,0,36), q.le(1,2,60), q.le(2,1,60),
             q.le(2,3,-120), -q.le(4,3,0), q.le(4,2,240), -q.le(3,4,-120))
@@ -172,28 +193,21 @@ def _build(*, mutate: bool) -> tuple[Problem, dict[Edge, int]]:
 def _run(*, mutate: bool, cnf: Path | None) -> None:
     q,ids = _build(mutate=mutate)
     with Glucose4(bootstrap_with=q.cnf) as sat:
-        for step in range(MEM):
-            if not sat.solve():
-                stdout.write(f"UNSAT: {step} exact angular cuts, {len(q.cnf)} clauses.\n")
-                if cnf is not None:
-                    cnf.write_text(f"p cnf {q.nvars} {len(q.cnf)}\n"+"".join(
-                        " ".join(map(str,c))+" 0\n" for c in q.cnf
-                    ), encoding="ascii")
-                return
+        if sat.solve():
             model = sat.get_model()
             if model is None:
                 msg = "missing Boolean model"
                 raise ValueError(msg)
             s = set(model)
-            cut, values = q.theory(s)
-            if cut is None:
-                far = tuple(e for e,k in ids.items() if k in s)
-                msg = f"abstract survivor {values=} (fifth degrees), {far=}"
-                raise ValueError(msg)
-            q.add(*cut)
-            sat.add_clause(cut)
-    msg = "angular cut budget exhausted"
-    raise ValueError(msg)
+            values = q.coordinates(s)
+            far = tuple(e for e,k in ids.items() if k in s)
+            msg = f"abstract survivor {values=} (fifth degrees), {far=}"
+            raise ValueError(msg)
+    stdout.write(f"UNSAT: {q.nvars} variables, {len(q.cnf)} clauses.\n")
+    if cnf is not None:
+        cnf.write_text(f"p cnf {q.nvars} {len(q.cnf)}\n"+"".join(
+            " ".join(map(str,c))+" 0\n" for c in q.cnf
+        ), encoding="ascii")
 
 
 if __name__ == "__main__":
