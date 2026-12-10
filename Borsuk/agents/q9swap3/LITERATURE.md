@@ -11,3 +11,9 @@ No result found deciding the common-pair exterior swap and unrestricted retained
 - [Chalmers, November](https://arxiv.org/abs/2611.17375): six-part upper bound in ℝ⁴.
 - [Arman–Bondarenko–Prymak–Radchenko, November](https://arxiv.org/abs/2611.08198): obstruction to six equal balls in ℝ⁵, not a partition or list obstruction here.
 - [Lopez-Campos, November](https://arxiv.org/abs/2611.05631): one-vertex deletion gives 3-colourability in ℝ³; different dimension and rule.
+
+## Follow-up — 2026-12-10 11:24 UTC
+
+- Claim-index search first: 65 neutral, no support or refutation for the joint-choice lemma. Rechecked both November/December arXiv math.MG and math.CO lists above; no closer match.
+- [Zenodo newest Borsuk records](https://zenodo.org/api/records?q=Borsuk&sort=newest&size=50): direct listing returned 403/504 or timed out. Indexed Zenodo search found a [four-dimensional large-radius cover](https://zenodo.org/records/24773425) and a [random spherical graph threshold](https://zenodo.org/records/24767513), not the extension lemma. Newest-list coverage is incomplete.
+- [ProofAtlas Borsuk workspace](https://www.proofatlas.ai/collaboration/borsuk-problem-r4/) concerns ℝ⁴. Targeted web search returned Tanaka's 86-part general cover and Tolmachev's 89-part one; neither settles the anchored nine-colour extension.
