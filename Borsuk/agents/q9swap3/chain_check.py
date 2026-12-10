@@ -52,7 +52,7 @@ def require(test: bool, message: str) -> None:
 
 
 @dataclass(frozen=True)
-class I:
+class Interval:
     """Closed rational enclosure."""
 
     lo: Q
@@ -93,6 +93,7 @@ class I:
         return I(lo, max(self.lo**2, self.hi**2))
 
 
+I: TypeAlias = Interval  # noqa: E741 — interval notation
 Box: TypeAlias = tuple[I, ...]
 Rats: TypeAlias = tuple[Q, ...]
 H = I.p(Q(3, 4) * (1 - C**2) - C / 2).sqrt() - I.p(B)
@@ -130,7 +131,7 @@ def d2(a: Box, b: Box) -> I:
 
 def reflect(p: Box) -> Box:
     """Swap 1/2 and neutral blocks 45/67, reflect height."""
-    return tuple(p[j] for j in J) + (-p[8],)
+    return (*(p[j] for j in J), -p[8])
 
 
 def anchor(j: int) -> Box:
@@ -156,16 +157,18 @@ def sites() -> list[Box]:
     out = [anchor(i) for i in BASE]
     for sign, groups in ((1, ((0, 1), (2, 3))), (-1, ((0, 2), (1, 3)))):
         for low in groups:
-            out.append(tuple(I.p(Q(1, 8) + C * (Q(1, 4) - (j in low))) for j in BASE) + (I.p(-sign * B),))
-            for neutral in ((4, 5), (6, 7), (4, 6), (5, 7)):
-                out.append(tuple(I.p(Q(3 if j in low + neutral else -1, 8)) for j in BASE) + (H * I.p(sign),))
+            out.append((*(I.p(Q(1, 8) + C * (Q(1, 4) - (j in low))) for j in BASE), I.p(-sign * B)))
+            out.extend(
+                (*(I.p(Q(3 if j in low + neutral else -1, 8)) for j in BASE), H * I.p(sign))
+                for neutral in ((4, 5), (6, 7), (4, 6), (5, 7))
+            )
     return out
 
 
 def odd(w: Q, r: Q) -> Box:
     """Unit-diameter antipodal half-vector; J acts by minus one."""
     t = I.p(Q(1, 4) - w**2 - 2 * r**2).sqrt()
-    return rational((Q(0), -w, w, Q(0), -r, -r, r, r)) + (-t,)
+    return (*rational((Q(0), -w, w, Q(0), -r, -r, r, r)), -t)
 
 
 def seed(p: int, v: int, q: int) -> Box:
@@ -196,9 +199,23 @@ def blocker(target: Box, seed7: tuple[int, ...]) -> Box:
     """Unit contact fixed by its rational barycentrics and positive height change."""
     require(len(seed7) == 7, "expected seven coordinates")
     mu = tuple(Q(a, DEN) for a in (*seed7, DEN - sum(seed7)))
-    plan = rational(mu) + (target[8],)
+    plan = (*rational(mu), target[8])
     radius = (I.p(1) - d2(plan, target)).sqrt()
-    return plan[:8] + (target[8] + radius,)
+    return (*plan[:8], target[8] + radius)
+
+
+def old_unit(points: list[Box], i: int, j: int) -> bool:
+    """The inherited exact old-site unit identities, indexed by role."""
+    if i in BASE:
+        return j in BASE
+    k, r = divmod(i - RESERVE, 5)
+    m, s = divmod(j - RESERVE, 5)
+    same_wing = k // 2 == m // 2
+    if r == s == 0:
+        return not same_wing
+    if r and s:
+        return same_wing and not support(points[i]) & support(points[j])
+    return k == m
 
 
 def far_edges(points: list[Box], unit_new: set[Pair]) -> set[Pair]:
@@ -207,8 +224,7 @@ def far_edges(points: list[Box], unit_new: set[Pair]) -> set[Pair]:
     for (i, a), (j, b) in combinations(enumerate(points), 2):
         d = d2(a, b)
         require(d.lo > 0, f"overlap {i} {j}")
-        old_unit = j < 28 and d.lo > GAP
-        if (i, j) in unit_new or old_unit:
+        if (i, j) in unit_new or (j < 28 and old_unit(points, i, j)):
             require(d.lo <= 1 <= d.hi and d.hi - d.lo < Q(1, 10**15), f"unit check {i} {j}: {float(d.lo):.9f}")
             edges.add((i, j))
         else:
@@ -279,21 +295,102 @@ def check_floor(pts: list[Box], initial: list[int], blockers: dict[Pair, int], e
             require(d2(pts[i], pts[j]).hi < FLOOR, f"unrestricted repeat at edge {i} {j}")
 
 
-def check_batch(deletions: frozenset[Pair]) -> None:
-    """All 28 common base pairs and all eight reserve pairs can repair at T2."""
-    for p in combinations(range(RESERVE + 1), 2):
-        options = [
-            (i, j, row)
-            for i, j in sorted(deletions)
-            if j in p and (row := local_colour((deletions - {(i, j)}) | {(i, p[1] if p[0] == j else p[0])})) is not None
-        ]
-        require(bool(options), f"common-pair comparator failed at {p}")
+def check_guards(pts: list[Box], initial: list[int], blockers: dict[Pair, int], edges: set[Pair]) -> None:
+    """Replay each comparator with actual activity on all strict guard rays."""
+    t = Q(1, DEN)
+    require(GAP + 5 * t < T2 < (1 - 2 * t) ** 2, "guard threshold loses the parent graph")
+    initial = list(initial)
+    parents = list(range(len(pts)))
+    for i in range(8, 28):
+        for j in sorted(support(pts[i])):
+            ray = add(scale(pts[i], I.p(1 - t)), scale(anchor(j), I.p(t)))
+            require(label(ray) == j, "non-strict guard ray")
+            initial.append(j)
+            parents.append(i)
+    far = {(i, j) for i, j in combinations(range(len(initial)), 2) if tuple(sorted((parents[i], parents[j]))) in edges}
+    active = {v for i, j in far if initial[i] == initial[j] for v in (i, j)}
+    require(all(i in active for i in CHAINS) and not active.intersection(blockers.values()), "wrong actual guard activity")
+
+    def replay(row: tuple[int, ...], omitted: int = -1, swap: Pair | None = None) -> None:
+        alive = {(i, j) for i, j in far if omitted not in (i, j)}
+        patch = {x for i, j in alive if initial[i] == initial[j] for x in (i, j)}
+        result = list(initial)
+        if swap is not None:
+            index, hue = swap
+            require(index not in patch and not any(index in e and all(v not in patch for v in e) for e in alive), "non-singleton move")
+            result[index] = hue
+        for v in patch:
+            p = parents[v]
+            if p in CHAINS:
+                result[v] = row[p - CHAINS[0]]
+            elif p in (9, 20):
+                result[v] = row[4 + (p == 20)]
+            elif 8 <= p < 28:
+                group, role = divmod(p - 8, 5)
+                result[v] = (0, 2, 0, 1)[group] if role else (4 if group < 2 else 7)
+        require(result[:8] == list(BASE), "unpinned anchor")
+        require(all(result[i] != result[j] for i, j in alive), f"guard replay conflict: {row}, {omitted}, {swap}")
+
+    replay((8, 1, 0, 2, 0, 6))
+    # Longer old rays of the full hull, absent from the short-guard simulation.
+    alpha = I.p(Q(3, 2 * 10**7))
+    for lay, own, foreign in ((9, 28, 29), (20, 30, 31)):
+        ray = add(scale(pts[lay], I.p(1) - alpha), scale(anchor(0), alpha))
+        require(label(ray) == 0 and d2(ray, pts[own]).hi < T2 < d2(ray, pts[foreign]).lo, "full-hull reserve flip witness")
+    keys = frozenset(blockers)
+    require(local_colour(keys) is None, "free-list normal form unexpectedly colours")
+    for key, v in blockers.items():
+        row = local_colour(keys - {key})
+        if row is None:
+            raise ValueError("not minimal over blocker deletions")
+        replay(row, omitted=v)
+    for i, v in enumerate(CHAINS):
+        row = local_colour(keys, omitted=i)
+        if row is None:
+            raise ValueError("not minimal over borrower deletions")
+        replay(row, omitted=v)
+    for pair in combinations(range(RESERVE + 1), 2):
+        for (i, j), v in blockers.items():
+            if j not in pair:
+                continue
+            dest = pair[1] if pair[0] == j else pair[0]
+            row = local_colour((keys - {(i, j)}) | {(i, dest)})
+            if row is not None:
+                replay(row, swap=(v, dest))
+                break
+        else:
+            raise ValueError(f"common-pair comparator failed at {pair}")
+
+
+def check_neutral_cut(pts: list[Box], *, mutate: bool) -> None:
+    """A rational affine domination excludes a neutral full-support blackout."""
+    def form(terms: tuple[Pair, ...]) -> tuple[Box, I]:
+        v = tuple(I.p(0) for _ in range(9))
+        energy = I.p(0)
+        require(sum(w for _, w in terms) == 1000, "weights not normalized")
+        for i, w in terms:
+            require(w >= 0, "negative compatibility weight")
+            a = I.p(Q(w, 1000))
+            v = add(v, scale(pts[i], a))
+            energy += a * dot(pts[i], pts[i])
+        return v, energy
+
+    def mag(x: I) -> Q:
+        return max(abs(x.lo), abs(x.hi))
+
+    for j in (4, 5):
+        p, a = form(((9, 673), (31, 327)) if not mutate else ((9, 1000),))
+        q, b = form(((1, 117), (2, 23), (9 - j, 169), (23, 184), (30, 507)))
+        delta = sub(q, p)
+        f = tuple(delta[k] + I.p(Q(85, 1000) * (2 * (k == j) - (k in (6, 7)))) for k in BASE)
+        bound = 1 + (a - b + f[0]).hi + sum(mag(z - f[0]) for z in f[1:]) + Q(3, 2) * mag(delta[8])
+        require(bound < Q(49, 50), f"neutral cut fails for {j}: {float(bound):.9f}")
 
 
 def check() -> None:
     """Verify geometry, all eligible caps, and exact permitted deletion repairs at T2."""
-    require(argv[1:] in ([], ["--mutate"]), "unknown arguments")
-    pts, initial, edges, blockers = fixture(mutate=bool(argv[1:]))
+    require(argv[1:] in ([], ["--mutate"], ["--mutate-cut"]), "unknown arguments")
+    pts, initial, edges, blockers = fixture(mutate=argv[1:] == ["--mutate"])
     active = {v for i, j in edges if initial[i] == initial[j] for v in (i, j)}
     # Retained rays in full K supply the missing initial matches.
     for lay, v, own in zip(TARGETS, CHAINS, LABELS, strict=True):
@@ -306,15 +403,13 @@ def check() -> None:
         require(found == set(BASE) - {own}, f"missing actual deletions at borrower {i}: {sorted(found)}")
     require(all(edge in edges for edge in zip(TARGETS, CHAINS, strict=True)), "lost unit demand")
     require(len(pts) == 60 and len(edges) == 92, "wrong fixture cardinalities")
-    keys = frozenset(blockers)
-    require(local_colour(keys) is None, "free-list normal form unexpectedly colours")
-    require(all(local_colour(keys - {key}) is not None for key in keys), "not minimal over blocker deletions")
-    require(all(local_colour(keys, omitted=i) is not None for i in range(4)), "not minimal over borrower deletions")
     check_floor(pts, initial, blockers, edges)
-    check_batch(keys)
+    check_guards(pts, initial, blockers, edges)
+    check_neutral_cut(pts, mutate=argv[1:] == ["--mutate-cut"])
     print("60 exact sites, 92 unit edges: four (own,8) actual lists at all inherited eligible caps.")
     print("Low-only frozen loans fail; unrestricted eight-colouring passes over the entire cap interval.")
-    print("At T²=1-10^-7, all 32 addition deletions and all 36 common-pair repairs pass.")
+    print("At T²=1-10^-7, all 32 addition deletions and all 36 singleton-pair repairs pass on the short guards.")
+    print("Neutral borrower cannot meet the fixed layer and both opposite borrowers: cap 49/50 squared.")
 
 
 if __name__ == "__main__":

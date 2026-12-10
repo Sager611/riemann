@@ -2,11 +2,11 @@
  * All bounds are signed int64 in units of S or S*S; sqrt is a starting guess
  * for corrected integer square roots, not used uncorrected in any comparison.
  */
-#include <assert.h>
 #include <inttypes.h>
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 typedef int64_t Z;
@@ -25,7 +25,7 @@ static Z max(Z x, Z y) { return x > y ? x : y; }
 static Z sq(Z a) { return a*a; }
 
 static Z root(Z n) {
-    assert(n >= 0);
+    if (n < 0 || n > S*S) { fputs("square root domain\n",stderr); exit(2); }
     Z r = (Z)sqrt((double)n);
     while (sq(r) > n) --r;
     while (sq(r+1) <= n) ++r;
@@ -69,7 +69,12 @@ static int constants(void) {
         && sq(ALO) < 121203*S && sq(AHI) > 121203*S
         && 2*AHI*354000 < L*S && sq(2829000) > 8*s2
         && 49*sq(1240) > 75*S && 3*sq(354000) > 375000*S
-        && sq(613000) > 375000*S;
+        && sq(613000) > 375000*S && sq(1414213) < 2*s2
+        /* A triangle vertex has norm² >= (3.5-sqrt(6))/4 > .262.
+         * Averaged lender distance then excludes q >= .57. */
+        && sq(2452000)>6*s2 && sq(439000)<3*sq(254000)
+        && sq(451000)>12*sq(130000) && 375000*S-sq(570000)<sq(224000)
+        && (262000+341448)*S+878000*INT64_C(570000)-451000*INT64_C(224000)>s2;
 }
 
 static int certify(Box b) {
@@ -82,6 +87,11 @@ static int certify(Box b) {
     const Z u = width(b.v[1],(Range){0,0});
     const Z v = min(width((Range){-b.v[2].hi,-b.v[2].lo},b.v[3]),(2829000*b.v[2].hi+S-1)/S);
     if (min(min(r,u),v) < 0) { ++leaves; return 1; }
+    /* A negative-q dedicated branch needs rho >= sqrt(2)*(-q). Its
+     * excess over the zero-defect radius costs at least sigma*excess. */
+    const Z need_r=max(0,-1414213*b.v[0].hi-S*r);
+    const Z need_u=max(0,-1414213*b.v[1].hi-S*u);
+    if (SIG*(need_r+need_u) > (125000-b.v[3].lo)*sq(S)) { ++leaves; return 1; }
     const Z residual = max(0,root(sq(r)+sq(u)-r*u)-v);
     const Z e = polar(b)+sq(r)+sq(u)+sq(v)-sq(residual);
     const Z d = b.v[3].lo;
@@ -109,7 +119,7 @@ int main(int argc, char **argv) {
     if (argc==2 && strcmp(argv[1],"--mutate")==0) mutate=1;
     else if (argc!=1) { fputs("usage: triangle_bound [--mutate]\n",stderr); return 2; }
     if (!constants()) { fputs("bad bound constants\n",stderr); return 2; }
-    if (!certify((Box){{{-354000,613000},{-354000,613000},{0,613000},{0,125000}}})) return 1;
+    if (!certify((Box){{{-354000,570000},{-354000,570000},{0,613000},{0,125000}}})) return 1;
     printf("PASS: %" PRId64 " nodes, %" PRId64 " leaves\n",visited,leaves);
     return 0;
 }

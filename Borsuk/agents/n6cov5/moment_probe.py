@@ -5,11 +5,9 @@ from itertools import combinations_with_replacement
 
 import numpy as np
 from numpy.typing import NDArray
+from probe import CONTACTS, LENDERS, C, H, N
 from scipy.optimize import linprog
 from scipy.sparse import csr_matrix
-
-from probe import C, CONTACTS, H, LENDERS, N
-
 
 type Array = NDArray[np.float64]
 NVAR = 18
@@ -58,63 +56,89 @@ def axis_samples() -> tuple[Array, ...]:
     # Rational samples of one circle and their opposite sites, e.g. quaternion
     # (m,H0) rotations of (7,-7,0)/20. The irrational centres used below are
     # inflated heuristically only; no dual witness is taken on trust.
-    base = np.array([7.,-7.,0.]) / 20
+    base = np.array([7.0, -7.0, 0.0]) / 20
     v = H[0]
     pts = []
-    for m in (0., 1., 2., 3., 5., 9., 16.):
-        u = ((m*m-3)*base + 2*m*np.cross(v,base))/(m*m+3)
-        for sign in (1.,-1.):
-            for shift in (0,1,2):
-                b = np.roll(u,shift)*sign
-                pts.append(C+np.r_[b/7,b])
+    for m in (0.0, 1.0, 2.0, 3.0, 5.0, 9.0, 16.0):
+        u = ((m * m - 3) * base + 2 * m * np.cross(v, base)) / (m * m + 3)
+        for sign in (1.0, -1.0):
+            for shift in (0, 1, 2):
+                b = np.roll(u, shift) * sign
+                pts.append(C + np.r_[b / 7, b])
     return tuple(pts)
 
 
-def solve(owner: int, other: int) -> None:
+def make_rows(owner: int, other: int) -> Array:
     lins = []
     extra = []
     eyes = np.eye(NVAR)
     for d in eyes:
-        lins.extend((linear(d,CAP),linear(-d,CAP)))
-    for i,(cone, winners) in enumerate(((1,(owner,)),(1,(other,)),(0,tuple({owner,other})))):
-        for j in range(4):
-            if j != cone:
-                lins.append(linear((H[j]-H[cone]) @ eyes[6*i+3:6*i+6]))
-        for a in winners:
-            for j in range(4):
-                if j != a:
-                    lins.append(linear((H[a]-H[j]) @ eyes[6*i:6*i+3]))
-        extra.append(ball(i,np.zeros(6),.365 if i==2 and owner!=other else .375))
-        extra.append(-ball(i,np.zeros(6),.262))
-        for c in (*CONTACTS,*LENDERS,*axis_samples()):
-            extra.append(ball(i,c,1.000001))
-        q = N @ eyes[6*i+3:6*i+6]
-        if i<2:
-            lins.append(linear(q, .433013))
+        lins.extend((linear(d, CAP), linear(-d, CAP)))
+    for i, (cone, winners) in enumerate(
+        ((1, (owner,)), (1, (other,)), (0, tuple({owner, other})))
+    ):
+        lins.extend(
+            linear((H[j] - H[cone]) @ eyes[6 * i + 3 : 6 * i + 6])
+            for j in range(4)
+            if j != cone
+        )
+        lins.extend(
+            linear((H[a] - H[j]) @ eyes[6 * i : 6 * i + 3])
+            for a in winners
+            for j in range(4)
+            if j != a
+        )
+        extra.append(
+            ball(i, np.zeros(6), 0.365 if i == 2 and owner != other else 0.375)
+        )
+        extra.append(-ball(i, np.zeros(6), 0.262))
+        extra.extend(
+            ball(i, c, 1.000001) for c in (*CONTACTS, *LENDERS, *axis_samples())
+        )
+        q = N @ eyes[6 * i + 3 : 6 * i + 6]
+        if i < 2:
+            lins.append(linear(q, 0.433013))
         else:
             lins.append(linear(-q))
-    for i,j in ((0,1),(0,2),(1,2)):
-        poly = unit_edge(i,j)
-        extra.extend((poly,-poly))
-    prod = [product(l,r) for l,r in combinations_with_replacement(lins,2)]
-    polys = np.stack((*lins,*extra,*prod))
-    # Covariance PSD gives these valid quadratic inequalities; use selected
-    # rational squares rather than represent a PSD matrix in a linear solver.
-    bounds = [(-CAP,CAP)]*NVAR+[(0. if i==j else -CAP**2,CAP**2) for i,j in PAIRS]
-    fit = linprog(np.zeros(DIM-1),A_ub=csr_matrix(-polys[:,1:]),b_ub=polys[:,0],bounds=bounds,method="highs",options={"time_limit":18.0})
-    print(f"owners={owner},{other} rows={len(polys)} status={fit.status} {fit.message}",flush=True)
+    for i, j in ((0, 1), (0, 2), (1, 2)):
+        poly = unit_edge(i, j)
+        extra.extend((poly, -poly))
+    prod = [
+        product(left, right) for left, right in combinations_with_replacement(lins, 2)
+    ]
+    return np.stack((*lins, *extra, *prod))
+
+
+def solve(owner: int, other: int) -> None:
+    polys = make_rows(owner, other)
+    # Only diagonal squares and RLT products; covariance PSD is not imposed.
+    bounds = [(-CAP, CAP)] * NVAR + [
+        (0.0 if i == j else -(CAP**2), CAP**2) for i, j in PAIRS
+    ]
+    fit = linprog(
+        np.zeros(DIM - 1),
+        A_ub=csr_matrix(-polys[:, 1:]),
+        b_ub=polys[:, 0],
+        bounds=bounds,
+        method="highs",
+        options={"time_limit": 18.0},
+    )
+    print(
+        f"owners={owner},{other} rows={len(polys)} status={fit.status} {fit.message}",
+        flush=True,
+    )
     if fit.success:
         mean = fit.x[:NVAR]
-        moments = np.zeros((NVAR,NVAR))
-        for i,j in PAIRS:
-            moments[i,j]=moments[j,i]=fit.x[MAP[i,j]-1]
-        evals = np.linalg.eigvalsh(moments-np.outer(mean,mean))
+        moments = np.zeros((NVAR, NVAR))
+        for i, j in PAIRS:
+            moments[i, j] = moments[j, i] = fit.x[MAP[i, j] - 1]
+        evals = np.linalg.eigvalsh(moments - np.outer(mean, mean))
         print("moment rank diagnostic", float(evals[0]), float(evals[-1]), flush=True)
 
 
 if __name__ == "__main__":
     p = ArgumentParser()
-    p.add_argument("owner",type=int,choices=range(4))
-    p.add_argument("other",type=int,choices=range(4))
-    args=p.parse_args()
-    solve(args.owner,args.other)
+    p.add_argument("owner", type=int, choices=range(4))
+    p.add_argument("other", type=int, choices=range(4))
+    args = p.parse_args()
+    solve(args.owner, args.other)

@@ -6,7 +6,7 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy.optimize import minimize
 
-from pilot import LABELS, W, distances, layer, old
+from pilot import LABELS, distances, layer, old
 
 Array = NDArray[np.float64]
 P = (0, 2, 1, 3, 6, 7, 4, 5, 8)

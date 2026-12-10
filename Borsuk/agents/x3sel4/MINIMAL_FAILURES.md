@@ -36,3 +36,9 @@ Same numbering, no W coordinates/depths/deletions. For two C rays use 6,7. Both 
 |---|---|---|---|
 | `(0,120,240); (50,170,290); (100,316)` | `04 05 17 27 36 37 46 56` | 7 to 2 and 3 (76°,94°) | delete `36` → `(0,3,4,3,1,4,3,2)` |
 | `(0,120,240); (42,162,282); (118,309,330)` | `05 17 27 36 37 46 47 56` | 7 to 2 and 3 (69°,93°) | delete `36` → `(0,3,4,3,1,4,3,2,2)` |
+
+## Empty pole domain, not empty adaptive menu
+
+Two exact 12-point placements at \(r=4761/15625\): distinct leaves and a co-bearing competitor at \(270^\circ<y<285^\circ\) with nearest \(B_0\). Coordinates: [RR5 §1](REVIEW_REQUEST5.md#1-exact-gate-controls-before-exclusions). Each has all 66 pair distances checked in one placement and complete far patch graph `06 16 26`. Actual deletions: `{2}` at each of 0 and 1, `{0}` at 6, none elsewhere. The pole-reserve menu `(0,3,4,1,3,4,3,2,2)` fails on `16`; all pole-reserve menus fail because 6 hits all three A rays. Deleting `16` repairs this menu, and by permuting A's labels any one edge deletion repairs the pole rule. With no deletions, `(0,3,4,1,3,4,2,3,3)` contacts the pole and shares the leaves. Both geometries: 13,824 of 41,472 event menus succeed per ordered first pair, with 144 (distinct) or 72 (co-bearing) successful distinct label tuples. No adaptive blocker.
+
+Omitting the pole-contact rows in the distinct-leaf certificate yields fifth-degree variables `(0,107,-218,656,752)` and far edges `06 16 26`. The shared-leaf row repairs it with the same tuple; this Boolean model is abstract, with no actual lists or position asserted. Raising the first co-bearing gap floor from 108° to 109° leaves an undecided angular/radius box; this mutation is not a geometric witness.

@@ -4,10 +4,8 @@ from argparse import ArgumentParser
 from itertools import combinations
 
 import numpy as np
+from probe import CONTACTS, LENDERS, Array, C, H, N, axis_frame, sq
 from scipy.optimize import Bounds, minimize
-
-from probe import C, CONTACTS, H, LENDERS, N, Array, axis_frame, sq
-
 
 # Two ends of a dedicated unit edge, followed by their forced lenders.
 TEMPLATES = {
@@ -20,7 +18,7 @@ TEMPLATES = {
 }
 
 
-def search(name: str, starts: int, phase: float, phase_width: float) -> None:
+def search(name: str, starts: int, phase: float, phase_width: float) -> None:  # noqa: C901 (one optimizer with shared constraints)
     mode, labels, edges = TEMPLATES[name]
     size = len(mode)
     i, j = zip(*edges, strict=True)
@@ -45,10 +43,24 @@ def search(name: str, starts: int, phase: float, phase_width: float) -> None:
                 1 - sq(x[:, None] - sources).ravel(),
                 3 / 4 - sq(x - C) - np.sqrt(sq(tan) * (49 / 50) + 1e-24),
                 sq(x[:, 3:]) - (5 / 32) ** 2,
-                [d[i, j] - d[i, k] for i, j in enumerate(mode) if j >= 0 for k in range(4) if k != j],
-                [c[i, js[0]] - c[i, k] for i, js in enumerate(labels) if js for k in range(4) if k not in js],
+                [
+                    d[i, j] - d[i, k]
+                    for i, j in enumerate(mode)
+                    if j >= 0
+                    for k in range(4)
+                    if k != j
+                ],
+                [
+                    c[i, js[0]] - c[i, k]
+                    for i, js in enumerate(labels)
+                    if js
+                    for k in range(4)
+                    if k not in js
+                ],
                 1 - sq(x[list(r)] - x[list(s)]),
-                np.r_[.10-x[:2,3:] @ N, x[2:,3:] @ N-.17] if name == "cuts" else [],
+                np.r_[0.10 - x[:2, 3:] @ N, x[2:, 3:] @ N - 0.17]
+                if name == "cuts"
+                else [],
             ]
             - params[-1]
         )
@@ -64,26 +76,61 @@ def search(name: str, starts: int, phase: float, phase_width: float) -> None:
     best = -10.0
     start_frame = axis_frame(phase)
     for k in range(starts):
-        z0 = np.column_stack((0.2 * H[[c[0] if c else 0 for c in labels]] / np.sqrt(3), 0.23 * start_frame[list(mode)]))
+        z0 = np.column_stack(
+            (
+                0.2 * H[[c[0] if c else 0 for c in labels]] / np.sqrt(3),
+                0.23 * start_frame[list(mode)],
+            )
+        )
         z0 += rng.normal(0, 0.20, z0.shape)
         if k == 0 and name in {"triangle", "path"}:
-            z0[:3] = [[.033,.016,-.392,-.144,-.127,.298],[.015,.015,.354,.021,.463,.037],[.17,.12,-.12,-.281,-.281,-.240]]
+            z0[:3] = [
+                [0.033, 0.016, -0.392, -0.144, -0.127, 0.298],
+                [0.015, 0.015, 0.354, 0.021, 0.463, 0.037],
+                [0.17, 0.12, -0.12, -0.281, -0.281, -0.240],
+            ]
             if size == 4:
-                z0[2] = [.136,-.134,.121,.319,.306,-.249]
-                z0[3] = [.15,.148,-.135,-.281,-.281,-.240]
+                z0[2] = [0.136, -0.134, 0.121, 0.319, 0.306, -0.249]
+                z0[3] = [0.15, 0.148, -0.135, -0.281, -0.281, -0.240]
         if k == 0 and name == "cuts":
-            z0 = np.array(((.176,-.176,.176,-.189,.296,-.189),(.0,.435,.0,.118,-.317,.118),(.333,.177,.198,-.035,.438,-.035),(-.226,-.063,-.150,-.056,-.056,.480)))
+            z0 = np.array(
+                (
+                    (0.176, -0.176, 0.176, -0.189, 0.296, -0.189),
+                    (0.0, 0.435, 0.0, 0.118, -0.317, 0.118),
+                    (0.333, 0.177, 0.198, -0.035, 0.438, -0.035),
+                    (-0.226, -0.063, -0.150, -0.056, -0.056, 0.480),
+                )
+            )
         fit = minimize(
             target,
             np.r_[z0.ravel(), phase, -0.4],
             method="SLSQP",
-            bounds=Bounds([-0.8] * (6 * size) + [phase - phase_width, -1], [0.8] * (6 * size) + [phase + phase_width, 1]),
-            constraints=({"type": "ineq", "fun": inequalities}, {"type": "eq", "fun": equalities}),
+            bounds=Bounds(
+                [-0.8] * (6 * size) + [phase - phase_width, -1],
+                [0.8] * (6 * size) + [phase + phase_width, 1],
+            ),
+            constraints=(
+                {"type": "ineq", "fun": inequalities},
+                {"type": "eq", "fun": equalities},
+            ),
             options={"maxiter": 80, "ftol": 1e-9},
         )
-        if float(fit.x[-1]) > best and np.max(np.abs(equalities(fit.x))) < 3e-7 and np.min(inequalities(fit.x)) > -3e-7:
+        if (
+            float(fit.x[-1]) > best
+            and np.max(np.abs(equalities(fit.x))) < 3e-7
+            and np.min(inequalities(fit.x)) > -3e-7
+        ):
             best = float(fit.x[-1])
-            print(name, "slack", best, "phase", fit.x[-2], "points", fit.x[:-2].reshape(size, 6), flush=True)
+            print(
+                name,
+                "slack",
+                best,
+                "phase",
+                fit.x[-2],
+                "points",
+                fit.x[:-2].reshape(size, 6),
+                flush=True,
+            )
         if best > 2e-6:
             break
 

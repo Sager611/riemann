@@ -48,7 +48,7 @@ def main() -> None:
             for z, k in zip(targets, LABELS, strict=True)
         ])
 
-        def slacks(flat: Vector) -> Vector:
+        def slacks(flat: Vector, targets: Vector = targets) -> Vector:
             x = flat[:-1].reshape(4, 9)
             pair_dist = np.array([float(distances(x[i] - x[j])) for i, j in PAIRS])
             cross = np.array([float(distances(x[i] - x[j])) for i in range(2) for j in range(2, 4)])

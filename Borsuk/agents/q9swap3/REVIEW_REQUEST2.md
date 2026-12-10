@@ -1,0 +1,23 @@
+# Q9 — complete retained-hull quotient, without old palette restrictions
+
+**Fresh review requested.** Retaining the 28 prototypes reduces **every** old active colour choice to at most 20 nonanchor prototype colours, even with common-pair exterior batches and no layer/gate palette restrictions. This is an equivalence, not the claim that the quotient always colours. No guard-ray hypothesis is needed.
+
+## The exact test
+
+Use `B,K` from [q9swap2 RR1](../q9swap2/REVIEW_REQUEST.md#coordinates-and-geometry), `B⊆X₀⊆K`, `X=X₀∪Y` compatible, with `Y∩X₀=∅`. Take `511/512≤T²<1`; compute the actual active `A` and exterior `F` on **all** of `X`. Fix any proper exterior labelling `f:F→{0,…,8}` that pins its anchors. It may be frozen nearest, one common-pair batch, or any allowed reciprocal batch. Put `S=A∩(B∪Y)`. The following are equivalent:
+
+1. `f` extends to a proper labelling of the `d>T` graph on `X`, with all anchors pinned.
+2. The `d>T` graph on `S` colours from the lists
+   `L_f(u)={0,…,8} \ {f(v):v∈F, d(u,v)>T}`, intersected with the pinned label for any active anchor.
+
+There are at most 20 variable old labels, of size at most 9 each, plus all active additions. Exterior sites are not hidden variables in the list test: their actual labels `f(p)` are already fixed by the chosen batch.
+
+**Proof.** Necessity is restriction. For sufficiency, use the same-cutoff transfer in [RR1 §2](REVIEW_REQUEST.md#2-actual-lists-at-every-claimed-cutoff). Any old point on a far edge has a unique representative `p∈B` at distance `<10/512`; the representative of a site is itself. Transfer reaches `p` at the same `T` against **every** far neighbour, regardless of its label. Keep `f` on `F`, take the given list colours on `S`, and colour every remaining active old point by its representative's assigned colour. The representative has a colour even if it is frozen (use `f(p)`). Active old points are not isolated, so this assigns everyone. On a far edge, transfer each active old endpoint to its representative, leaving all exterior points and all additions fixed. The transferred endpoints are still far, hence distinct. If both are in `S` the tested graph separates them; if exactly one is in `S` its list separates them; if neither is in `S` both are exterior and `f` separates them. Thus the assignment is proper, leaves the exterior exactly `f`, and fixes the anchors. This includes old prototype patterns disallowed by the low-bit/channel recipe.
+
+## Common-pair version and remaining geometric lemma
+
+For a proposed common pair `P`, the exterior graph on initial labels in `P` is bipartite because no edge at an exterior vertex is initially monochromatic. Give its connected components flip bits, with bit zero on a component containing an anchor. Every changed exterior vertex has one of these initial labels; if `P` includes reserve, the reserve side initially is empty. The list test above with these actual post-flip labels is necessary and sufficient for **all** simultaneous batches in that pair on the retained inputs. In particular, no exhaustion over an unbounded collection of old active labels, nor over arbitrary colours permitted at each old near-ray separately, is required. This reduction does not bound the number of components, edges on additions or exterior list deletions.
+
+For infinite inputs keep `T` fixed. The constraints have finite support on the common pair, component bits, and colours of `S`. The product of their finite value spaces is compact, so truth on every finite set of those **actual** constraints suffices; individual finite subsets recomputing different activity or component membership are not that test. A finite obstruction can preserve each relevant activity witness, each used frozen-neighbour deletion and finite paths certifying all used component identifications or anchor pins (a finite path exists for each such identification). More directly, the equivalence and its transfer proof work on the whole compact hull and bounded subsets without invoking compactness of colour spaces.
+
+**Precise remaining lemma.** With the retained sites and every compatible addition set, choose one `P` for which the actual-component bits and the unrestricted prototype/addition quotient are jointly feasible at one uniform eligible `T`. The exhibited `K₂,₂` is an admissible obstruction to the two-low-bit subproblem, not to this quotient: both proven repairs satisfy it. A counterexample to the complete quotient must obstruct neutral/nonmaximal/reserve choices at the prototypes as well as the jointly reachable exterior lists; independent-loan or one-colour-deletion tests cannot certify that. For unrestricted residual inputs without `B`, the same-cutoff representative reduction itself is not established.
