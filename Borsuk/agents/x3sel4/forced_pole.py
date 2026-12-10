@@ -8,6 +8,7 @@ from sys import stdout
 
 from pysat.solvers import Glucose4
 
+from gap_caps import ALL, CAPS, FALLBACK, excludes, verify
 from mixed_check import Edge
 
 type Bearing = tuple[int, int]  # real variable index and fixed degree shift
@@ -23,6 +24,8 @@ M0 = (1,3)
 SAFE = {(1,4), (2,5), (2,4), (0,5)}
 PERMS = tuple(tuple(permutations((i,3,4))) for i in range(2))
 RANGES = ((36,60), (-24,120), (96,360), (96,360))
+CUT_LIMIT = 64
+MODERATE = 90
 
 
 class Problem:
@@ -143,6 +146,28 @@ def _away(e: Edge, dirs: tuple[int, ...]) -> tuple[int, int]:
     return (a,-b) if (j//3-i//3)%3 == 1 else (-a,b)
 
 
+def _gaps(q: Problem, edges: dict[Edge, int]) -> None:
+    rows: list[list[tuple[int,int]]] = []
+    for owner in ((0,1), (0,2), (1,2)):
+        row = [(FALLBACK,q.true)]
+        for a,g in CAPS:
+            if owner == (0,1):
+                if a <= 60:
+                    row.append((g,q.le(1,0,a)))
+            elif a > 60:
+                es = [q.both(lit,q.angle(e,a)) for e,lit in edges.items()
+                      if tuple(i//3 for i in e) == owner]
+                indicator = q.fresh()
+                for lit in es:
+                    q.add(-lit,indicator)
+                q.add(-indicator,*es)
+                row.append((g,indicator))
+        rows.append(row)
+    for combo in product(*rows):
+        if sum(g for g,_ in combo) <= 360:  # all gap bounds are strict
+            q.add(*(-lit for _,lit in combo))
+
+
 def _build(*, mutate: bool) -> tuple[Problem, dict[Edge, int]]:
     q = Problem()
     # Absolute domain guards keep every signed difference in range.
@@ -187,13 +212,58 @@ def _build(*, mutate: bool) -> tuple[Problem, dict[Edge, int]]:
         for target,sign in ((j,u),(i,v)):
             for other,angle in incident[target]:
                 q.add(-lit,-turn,-other,-angle,sign)
+    _gaps(q,ids)
     return q,ids
 
 
+def _minima(bearings: tuple[int,...], far: tuple[Edge,...]) -> tuple[int,...]:
+    angle = [ALL]*3
+    for i,j in far:
+        delta = (bearings[i]-bearings[j])%(360*SCALE)
+        a = (min(delta,360*SCALE-delta)+SCALE-1)//SCALE
+        owner = i//3+j//3-1
+        if a <= MODERATE:
+            angle[owner] = min(angle[owner],a)
+    return tuple(angle)
+
+
+def _widen(minima: tuple[int,...]) -> tuple[int,...]:
+    result = list(minima)
+    for i in (1,2,0):
+        if result[i] == ALL:
+            continue
+        low, high = result[i], 60 if i == 0 else MODERATE+1
+        while low < high:
+            mid = (low+high+1)//2
+            result[i] = ALL if mid > MODERATE else mid
+            if excludes(tuple(result)):
+                low = mid
+            else:
+                high = mid-1
+        result[i] = ALL if low > MODERATE else low
+    return tuple(result)
+
+
+def _gap_cut(q: Problem, ids: dict[Edge,int], minima: tuple[int,...]) -> None:
+    deny = [-q.le(1,0,minima[0])]
+    for pair,a in enumerate(minima[1:],2):
+        if a == ALL:
+            continue
+        use = q.fresh()
+        for e,k in ids.items():
+            if sum(i//3 for i in e) == pair:
+                q.add(-k,-q.angle(e,a),use)
+        deny.append(-use)
+    q.add(*deny)
+
+
 def _run(*, mutate: bool, cnf: Path | None) -> None:
+    verify()
     q,ids = _build(mutate=mutate)
     with Glucose4(bootstrap_with=q.cnf) as sat:
-        if sat.solve():
+        for step in range(CUT_LIMIT):
+            if not sat.solve():
+                break
             model = sat.get_model()
             if model is None:
                 msg = "missing Boolean model"
@@ -201,9 +271,19 @@ def _run(*, mutate: bool, cnf: Path | None) -> None:
             s = set(model)
             values = q.coordinates(s)
             far = tuple(e for e,k in ids.items() if k in s)
-            msg = f"abstract survivor {values=} (fifth degrees), {far=}"
+            bearings = tuple(values[i]+a*SCALE for i,a in BEARINGS)
+            minima = _minima(bearings,far)
+            if not excludes(minima):
+                msg = f"abstract survivor {values=} (fifth degrees), {far=}, {minima=}"
+                raise ValueError(msg)
+            prev = len(q.cnf)
+            _gap_cut(q,ids,_widen(minima))
+            for clause in q.cnf[prev:]:
+                sat.add_clause(clause)
+        else:
+            msg = "contact-gap cut budget exhausted"
             raise ValueError(msg)
-    stdout.write(f"UNSAT: {q.nvars} variables, {len(q.cnf)} clauses.\n")
+    stdout.write(f"UNSAT: {step} gap cuts; {q.nvars} variables, {len(q.cnf)} clauses.\n")
     if cnf is not None:
         cnf.write_text(f"p cnf {q.nvars} {len(q.cnf)}\n"+"".join(
             " ".join(map(str,c))+" 0\n" for c in q.cnf
