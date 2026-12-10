@@ -1,7 +1,7 @@
 WORKING
 UTC: 2026-12-09 18:33
-Node: wave 8, Orca-supervised Dispatches; budget $14/h for Borsuk (Adrian, 20:25): x3sel3 (n = 4 lower equilateral owners), q10deep3 (n = 5 joint A/B deletion selector), q9swap2 (n = 8 five-edge fork) live; n = 6 queued (next slot); n = 7 parked. All five dimensions open.
-Last round: R109 (waves 6–7: Open3 selector proved for sparse, upper-band ≤ 3 and dense-fibre owners; Q10 on actual lists; n = 6 frame covers; Q9 batch criterion).
+Node: wave 9, Orca-supervised Dispatches; budget $14/h for Borsuk (Adrian): x3sel4 (n = 4 lower two-hard branches), n6cov5 (n = 6 residual borrower paths), q9swap3 (n = 8 free-list lemma) live; q10frame (n = 5 generic-chamber selector) queued; n = 7 parked. All five dimensions open.
+Last round: R110 (waves 8–9: Open3 selector for three-hard and upper ≤ 3; n = 6 mixed placements rigid, anchor-free modules escape; Q10 good-frame method; Q9 locked additions).
 Next: hourly meter (reminder #12, :05 local) keeps Borsuk ≤ $14/h; review positives on arrival; methodology review 22:20 UTC (reminder #13).
 
 ## Decisions
@@ -204,4 +204,5 @@ Next: hourly meter (reminder #12, :05 local) keeps Borsuk ≤ $14/h; review posi
 - 2026-12-09 23:05 Meter: rolling hour $13.77 (last 30 min $3.33). rev39 reviews x3sel4 RR3, n6cov4 RR2, q10frame RR1–2. x3sel4 continuation dispatched (RR3 §5 two-hard disjoint-pair cases). n6cov4 closed (90%); n6cov5 launched (frame clearing residual borrower paths; circle module + a module needing a different frame first). Queued: q9swap3 (n = 8), q10frame continuation (n = 5) until the hour is ≤ ~$11; n = 7 parked.
 - 2026-12-09 23:09 rev39: x3sel4 RR3 ALL NO GAPS (review/R2: nine-ray exclusion, opposite- and same-signed wide matches, one-hard competing soft poles, two-hard wide switches; two residual branches open); n6cov4 RR2 ALL NO GAPS (review/R2: circle/lens fixture, eight-roll failure at every T < 1, common opposite-axis escape for module unions, passive circles, axial-transversal sufficiency); q10frame RR1–2 ALL NO GAPS (review/R1: exact 817-point theta, 6/900 failures on an open cap, every frame and tie extends, finite kernel, separated groups, generic chambers). Rolling hour $14.59 after the reviews: q9swap3 and q10frame continuation wait (reminder 23:35).
 - 2026-12-10 08:30 Machine asleep ≈ 23:10–08:24 UTC (hibernate); x3sel4 and n6cov5 hit getaddrinfo ENOTFOUND, retried and resumed on wake (verified working). Reminders fired late. q9swap3 launched (n = 8 free-list lemma); q10frame continuation queued (rank 4; three workers fit $14/h). Methodology review due (last 22:10).
+- 2026-12-10 08:33 Methodology review launched (600bedb4). R110 written and integrated (NOGO, TREE, LEDGER, PROGRESS, dims).
 - 2026-12-09 17:33 rev19 q10deep2 REVIEW_REQUEST2: ALL NO GAPS (review/R2_2026-12-09.md): one line per contact tag; sharp three-line union; every compatible contact-preserving union of the 249-point gadgets has a common Hall frame, full lists extend in every frame.
