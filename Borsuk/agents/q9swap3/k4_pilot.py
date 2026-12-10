@@ -76,8 +76,8 @@ def labels(h: int, k: int) -> Vector:
     return out
 
 
-def radial(shift: float, *, counter: bool = False) -> None:
-    """Maximise radial sum on a unit pair, or fit a strict compatible counterexample."""
+def radial(shift: float, *, counter: bool = False, height: bool = False) -> None:
+    """Maximise radial sum or minimise height separation on a unit pair."""
     rng = np.random.default_rng(42)
     origin = np.array([0.125 - shift] * 4 + [0.125 + shift] * 4 + [0.0])
     for h in ((4,) if counter else range(8)):
@@ -96,9 +96,11 @@ def radial(shift: float, *, counter: bool = False) -> None:
             return np.append(comp(x), local @ x)
 
         def obj(x: Vector) -> float:
+            if height:
+                return float(x[8] - x[17])
             return -float(np.sum(distances(x.reshape(2, D) - origin)))
 
-        best = -1.0
+        best = -10.0
         for wave in (0.30, 0.52, 0.05):
             a = np.ones((2, D)) * (1 - wave) / 8
             a[:, h] += wave
@@ -121,7 +123,7 @@ def radial(shift: float, *, counter: bool = False) -> None:
                         print(tuple(round(float(c) * 10**9) for c in (x + y)[1:] / 2))
                         print(tuple(round(float(c) * 10**9) for c in (x - y)[1:] / 2))
                         return
-        print(f"radial sum, hue {h}: {best:.9f}")
+        print(f"{'height separation' if height else 'radial sum'}, hue {h}: {abs(best):.9f}")
 
 
 def main() -> None:
@@ -129,8 +131,8 @@ def main() -> None:
     if argv[1:] == ["--radial"]:
         radial(0.0)
         return
-    if argv[1:] == ["--shift"]:
-        radial(0.075)
+    if argv[1:] == ["--height"]:
+        radial(0.0, height=True)
         return
     if argv[1:] == ["--counter"]:
         radial(0.0, counter=True)

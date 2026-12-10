@@ -7,7 +7,7 @@
 import cvxpy as cp
 import numpy as np
 from chain_check import B
-from k4_pilot import D, EDGES, METRIC, POINTS, SIGNS, V, labels
+from k4_pilot import EDGES, METRIC, POINTS, SIGNS, D, V, labels
 from port_candidates import Vector
 
 
@@ -52,7 +52,8 @@ def main() -> None:
         d = sq[i] + sq[j] - 2 * METRIC @ cp.diag(z[a, b])
         constraints.extend((d <= 1, d >= cutoff))
     prob = cp.Problem(cp.Maximize(cutoff), constraints)
-    value = prob.solve(solver="SCS", eps=2e-5, max_iters=1600)
+    print("Built SDP", flush=True)
+    value = prob.solve(solver="SCS", eps=2e-5, max_iters=500, canon_backend="SCIPY")
     print(f"Hue (4,5) relaxed far cap: {value!r}, status {prob.status}")
 
 

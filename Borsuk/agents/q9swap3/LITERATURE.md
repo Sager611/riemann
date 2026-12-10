@@ -22,3 +22,8 @@ No result found deciding the common-pair exterior swap and unrestricted retained
 
 - Claim-index first: 59 neutral, no support/refutation for the tetrahedral common-pair claim. Rechecked both November/December arXiv lists and the ProofAtlas page above. Targeted web search again found nothing deciding coexistence of the two monochromatic pairs and actual legal exterior swaps.
 - [Zenodo newest](https://zenodo.org/api/records?q=Borsuk&sort=newest&size=50) returned 400; alternate sort timed out. Indexed fallback found the two records above and [partial near-Jung ball covering](https://zenodo.org/records/24766483), not a four-point extension decision. Direct newest-list coverage remains incomplete.
+
+## Arbitrary finite extension — 2026-12-10 12:46 UTC
+
+- Evidence API first: 60 neutral, no support/refutation for the guarded anchored nine-colour extension. Both arXiv new/December/November scans repeated with the counts above; no relevant new claim. Targeted web search again found the general 86- and 89-part bounds only; ProofAtlas concerns ℝ⁴.
+- Zenodo newest API again returned 400. Indexed fallback found the ℝ⁴ and random spherical graph records above and a [Boolean 12-cube cover](https://zenodo.org/records/24871422), not Euclidean anchored lists. Newest-list coverage incomplete. No applicable advance found.
