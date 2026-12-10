@@ -3,8 +3,10 @@
 # ruff: noqa: INP001
 from collections import Counter
 from collections.abc import Iterator
+from functools import reduce
 from itertools import combinations_with_replacement, permutations
 from math import factorial, prod
+from operator import and_
 from typing import Final
 
 N: Final = 7
@@ -13,6 +15,7 @@ HI: Final = 5
 FOUR: Final = 4
 FIVE: Final = 5
 ALL: Final = (1 << N) - 1
+SCOPES: Final = ("core", "five", "mixed", "full")
 
 # A profile stores the seven column incidences and the mask of radial rows.
 Profile = tuple[tuple[int, ...], int]
@@ -64,16 +67,45 @@ def orbit_rows(k: int) -> Iterator[tuple[Profile, int]]:
         yield min(orbit), size
 
 
+def private_bits(masks: list[int]) -> int:
+    """Return exactly those labels appearing in one mask."""
+    union = repeated = 0
+    for m in masks:
+        repeated |= union & m
+        union |= m
+    return union ^ repeated
+
+
 def in_five_fold(k: int, private: int) -> bool:
     """Whether the size or private-column count allows a five-cut or its fold."""
     return k == FIVE or (k == FOUR and private >= FIVE)
 
 
+def in_scope(masks: list[int], private: int, *, mixed: bool, scope: str) -> bool:
+    """Test final-cut scope after coverage and minimality."""
+    if scope == "full":
+        return True
+    family = in_five_fold(len(masks), private)
+    if scope == "core":
+        return family and bool(reduce(and_, masks))
+    return family or (scope == "mixed" and mixed)
+
+
+def mixed_five_parent(k: int, cols: tuple[int, ...], types: int) -> bool:
+    """Test whether a five-cut is mixed or a four-cut can fold from a mixed one."""
+    if k == FIVE:
+        return 0 < types < (1 << k) - 1
+    return k == FOUR and any(
+        cols.count(b) >= LO and (types & ~b or sum(bool(a & b) for a in cols) > LO)
+        for b in (1 << j for j in range(k))
+    )
+
+
 def inventory() -> None:
     """Print aggregate orbit and labelled-cut counts per size."""
-    print("k all_orbits all_cuts mixed_orbits mixed_cuts fivefold_orbits fivefold_cuts")  # noqa: T201
+    print("k all mixed fivefold mixed_parent (each: orbits,cuts)")  # noqa: T201
     for k in range(LO, N + 1):
-        no = nc = mo = mc = fo = fc = 0
+        no = nc = mo = mc = fo = fc = po = pc = 0
         for (cols, types), size in orbit_rows(k):
             no += 1
             nc += size
@@ -83,13 +115,16 @@ def inventory() -> None:
             if in_five_fold(k, sum(a.bit_count() == 1 for a in cols)):
                 fo += 1
                 fc += size
+            if mixed_five_parent(k, cols, types):
+                po += 1
+                pc += size
         ordered = sum(
             factorial(N) // prod(factorial(m) for m in Counter(cols).values())
             for cols, _ in profiles(k)
         )
         if ordered != nc * factorial(k):
             raise ValueError
-        print(k, no, nc, mo, mc, fo, fc)  # noqa: T201
+        print(k, (no, nc), (mo, mc), (fo, fc), (po, pc))  # noqa: T201
 
 
 if __name__ == "__main__":

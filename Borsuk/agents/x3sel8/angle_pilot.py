@@ -93,9 +93,9 @@ def run(shape: Shape, floor: int) -> None:
             bit = edge_bit(edge)
             if all((out ^ bit) & row for row in rows):
                 out ^= bit
-        print(shape, floor, draw + 1, groups, edge_list(out))
+        print(shape, floor, draw + 1, groups, edge_list(out), flush=True)
         return
-    print(shape, floor, "no blocked sampled angle cell")
+    print(shape, floor, "no blocked sampled angle cell", flush=True)
 
 
 if __name__ == "__main__":
