@@ -24,6 +24,8 @@ The single source for what each dimension still needs. All five dimensions are t
 
 ## n = 4 (5 parts)
 
+[R112](rounds/R112.md#dimension-4): For the fixed loan-free selector, a uniform positive phase mass is equivalent to a finite padded-grid test with one common mesh size. One profiled endpoint per pair suffices under the near-120° angle and profile bounds; no profile-free gap is known.
+
 **Discharged** (obligations removed, not rounds): all contact types r ≤ 0.3042 (Theorem L, R096); four contacts 0.365 ≤ r < 0.369 (Lean, R092); P7Cell r ≥ 0.38302 (Lean, R076); T4 r ≥ 0.369 (Lean, R077); P7Pow r ≥ 0.3795 (Lean, R078); Lean route Borsuk4 ⟺ Open3 ∧ Open4 ∧ Open5 with no other hypotheses (R079); finite uniform-margin bridge (Lean, R081); five contacts 3/8 ≤ r < 0.3795 (certificates R084, Lean R087); all contact types r ≤ 0.301 (paper + interval certificate, R085).
 
 **Statement** (Lean, Settle4.Borsuk4): every bounded K ⊂ ℝ⁴ with diam K > 0 splits into 5 parts of smaller diameter.
@@ -92,6 +94,8 @@ The single source for what each dimension still needs. All five dimensions are t
 - SEP-1c fails at T = 19/20 (exact 11 points in ℝ⁴); dimension-free (Gram/SDP) proofs of Lemma SEP are impossible (exact 10 points in ℝ⁵, T = 99/100); any proof must use rank ≤ 4 and large obstructions (agents/geo5/, R100).
 
 ## n = 5 (6 parts)
+
+[R112](rounds/R112.md#dimension-5): Two exterior edges admit one common generic chamber under pressure separation, transverse and isolate hypotheses. The 17-/28-point examples extend in every frame and tie on full lists. Unseparated two-hub extension is open.
 Window r ∈ [r₀ ≈ 0.2929, 5/12]; rows m = 3..6 at r ≤ 1/3, 3/8, 2/5, 5/12.
 
 | side | item | status | evidence | Lean | owner |
@@ -108,6 +112,8 @@ Window r ∈ [r₀ ≈ 0.2929, 5/12]; rows m = 3..6 at r ≤ 1/3, 3/8, 2/5, 5/12
 | disproof | open or parked leads | gadget compositions (parked, Theorem G); 90° class Q6 (parked); non-Paley counting obstructions with α ≥ 3 (complementary lead, no owner) | NOGO.md Parked | — | — |
 
 ## n = 6 (7 parts)
+
+[R112](rounds/R112.md#dimension-6): In one frame the closed cover is equivalent to a compact set outside the forced region hitting all common-nearest unit edges and containing no common-cone unit edge. Both height maximizers can fail at every roll; a different axis repairs the witness.
 Window r ∈ [r₀ = 2/7, 3/7]; rows m = 3..7 at r ≤ 1/3, 3/8, 2/5, 5/12, 3/7.
 
 | side | item | status | evidence | Lean | owner |
@@ -123,6 +129,8 @@ Window r ∈ [r₀ = 2/7, 3/7]; rows m = 3..7 at r ≤ 1/3, 3/8, 2/5, 5/12, 3/7.
 | disproof | open or parked leads | Q11: 8-critical graphs with a rank-≤ 6 realisation (active); gadget compositions (parked); Q6 (parked) | NOGO.md Parked | — | edm6 |
 
 ## n = 7 (8 parts)
+
+[R112](rounds/R112.md#dimension-7): At 346399/500000 the enlarged cut system plus private classes 7 and 11 and triangle 112 is feasible (4,071 cuts beyond the baseline). Its table fails full (M) at 433/625. Unrestricted feasibility and the geometric cap remain open.
 Window r ∈ [r₀ ≈ 0.2818, 7/16]; rows m = 3..8 at r ≤ 1/3, 3/8, 2/5, 5/12, 3/7, 7/16.
 
 | side | item | status | evidence | Lean | owner |
@@ -139,6 +147,8 @@ Window r ∈ [r₀ ≈ 0.2818, 7/16]; rows m = 3..8 at r ≤ 1/3, 3/8, 2/5, 5/12
 | disproof | open or parked leads | nine-critical K₈-free realisations (complementary lead, no owner); gadget compositions (parked); Q6 (parked) | NOGO.md Parked | — | — |
 
 ## n = 8 (9 parts)
+
+[R112](rounds/R112.md#dimension-8): Same-cutoff simultaneous copying is valid on full-input neighbourhoods; the specified enlarged hull needs only the 28 retained sites. Mixed components must share one pair, compatible exterior flips and one old colouring; existence remains open.
 Window r ∈ [r₀ = 5/18, 4/9]; rows m = 3..9 at r ≤ 1/3, 3/8, 2/5, 5/12, 3/7, 7/16, 4/9.
 
 | side | item | status | evidence | Lean | owner |

@@ -10,6 +10,8 @@ Rule (Adrian, 29 Nov 2026): no approach is dead without a proof. Status classes 
 One line per item: id — claim — evidence (round).
 
 ## Proved (proof or exact certificate)
+
+- [R112](rounds/R112.md), restricted rules only: a lower four-point input defeats the full-band crossed-angle cut (4); fixed high choices or reserve-only switches can fail although full lists extend (5); both height-maximizing axes fail at every roll on the diamond (6); a tetrahedral quartet blocks every relabelling of the displayed table, not every table (7); checking canonical no-swap rows alone misses a layer loan (8).
 - Q10 (ℝ⁵, r = 1/3): T < √(809999/1000000) barred for all six-colouring rules; T < √(84639/100000) barred for fixed partitions of the F2 slab. Neither bars set-dependent margins near 1 — [R104](rounds/R104.md).
 - Q10: on an invariant two-orbit hull, every transverse rotation of the φ=0 fan for the specified contact triangle has a part of diameter 1, regardless of ties. Other phases, contact selections and six-colourings survive — [R105](rounds/R105.md).
 - R106 n = 4 (exact, reviewed; named families only): one quarter colouring + one reserve fails for every T < 1 at r = 1/3 (xbulge, 9 points); literal b-quarter rules editing ≤ 2 quarters fail for 0.3042 ≤ r < 1/3 (xband3); deep-endpoint short covers need not extend V2, frozen deep crowns defeat actual lists (xcross); fixed T4/c04 cap rules and adaptive cap thresholds with frozen sides fail on [0.34, 0.355] (xmid4); signed fixed-direction offsets blocked below r_c ≈ 0.32033 (xmid5); pointwise four-vacancy fails at 8/25 (fantopo) — [R106](rounds/R106.md).
