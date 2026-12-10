@@ -4,7 +4,23 @@ from fractions import Fraction as Q
 from itertools import combinations, product
 from sys import argv
 
-from chain_check import B, C, GAP, T2, Box, Pair, add, d2, far_edges, label, rational, require, scale, sites, support
+from chain_check import (
+    GAP,
+    T2,
+    B,
+    Box,
+    C,
+    Pair,
+    add,
+    d2,
+    far_edges,
+    label,
+    rational,
+    require,
+    scale,
+    sites,
+    support,
+)
 from chain_check import I as Interval
 
 COLOURS = tuple(range(9))
@@ -53,15 +69,19 @@ def geometry() -> tuple[list[int], set[Pair]]:
 def components(ext: set[int], e: set[Pair], initial: list[int], pair: tuple[int, ...]) -> list[set[int]]:
     """List every unpinned component of the actual frozen graph for the pair."""
     left = {v for v in ext if initial[v] in pair}
+    adjacent = {v: set[int]() for v in left}
+    for i, j in e:
+        if i in left and j in left:
+            adjacent[i].add(j)
+            adjacent[j].add(i)
     result = []
     while left:
-        cc = {left.pop()}
-        while True:
-            more = {v for u, v in (*e, *((j, i) for i, j in e)) if u in cc and v in left}
-            if not more:
-                break
-            cc.update(more)
-            left.difference_update(more)
+        front = {left.pop()}
+        cc = front.copy()
+        while front:
+            front = {v for u in front for v in adjacent[u] if v in left}
+            cc.update(front)
+            left.difference_update(front)
         if min(cc) >= 8:
             result.append(cc)
     return result
@@ -90,7 +110,7 @@ def enumerate_rows(initial: list[int], edges: set[Pair], include: Case, pair: tu
 
 
 def main() -> None:
-    """Show opposite mandatory-channel preferences, with exact modes that repair both."""
+    """Show opposite no-swap channel preferences and exact joint repair modes."""
     require(argv[1:] in ([], ["--mutate"]), "unknown arguments")
     initial, edges = geometry()
     if argv[1:]:
@@ -104,6 +124,7 @@ def main() -> None:
             rows, count = enumerate_rows(initial, edges, case, pair)
             result[case][pair] = rows
             total += count
+    # The singleton own-wing implication is tested only with no swaps.
     for u, case in enumerate(cases[1:3]):
         rows = {r for r in result[case][()] if COMMON in r}
         require(bool(rows) and all(r[u] == COMMON for r in rows), "singleton does not force its own wing's channel")

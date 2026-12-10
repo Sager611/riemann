@@ -9,3 +9,9 @@
 - [López-Campos, 3 Nov](https://arxiv.org/abs/2611.05631): Brass's diameter-graph deletion conjecture for three colours in dimension three, not this list problem.
 
 No matching proof, obstruction or stronger endpoint result found in these checks (10 Nov–10 Dec 2026 for recent work).
+
+## 10 Dec follow-up: arbitrary frames and circle-free inputs
+
+- Fresh evidence query: 110 passages, none supporting or refuting the specific ℝ⁶ selector. Rechecked the six arXiv listings above and searched specifically for every-frame finite blockers and closed cone lists; no closer match than Tolmachev.
+- [ProofAtlas](https://www.proofatlas.ai/collaboration/borsuk-problem-r4/): the Borsuk collaboration is in ℝ⁴; no ℝ⁶ selector there.
+- [Zenodo newest, page 1](https://zenodo.org/api/records?q=Borsuk&sort=newest&size=25&page=1), [page 2](https://zenodo.org/api/records?q=Borsuk&sort=newest&size=25&page=2): first 50 records (the public endpoint caps each page at 25). The new [norm-metric obstructions](https://zenodo.org/records/25038341), [near-regular simplex notes in ℝ⁴](https://zenodo.org/records/25021397), [five-part criteria in ℝ⁴](https://zenodo.org/records/24829824), [five-ball cover in ℝ⁴](https://zenodo.org/records/24773425), [high-dimensional critical-set fusion](https://zenodo.org/records/24776542) and [near-Jung partial covers](https://zenodo.org/records/24766483) do not settle the four-contact selector at 3/8 in ℝ⁶.
