@@ -16,6 +16,7 @@ TEMPLATES = {
     "triangle0": ((1, 1, 0), ((0,), (0,), (0,)), ((0, 1), (0, 2), (1, 2))),
     "triangle2": ((1, 1, 0), ((1,), (1,), (1,)), ((0, 1), (0, 2), (1, 2))),
     "path": ((1, 1, 0, 0), ((1,), (0,), (1,), (0,)), ((0, 1), (0, 2), (1, 3))),
+    "cuts": ((-1, -1, 1, 1), ((0,), (0,), (), ()), ((0, 1), (2, 3))),
 }
 
 
@@ -44,9 +45,10 @@ def search(name: str, starts: int, phase: float, phase_width: float) -> None:
                 1 - sq(x[:, None] - sources).ravel(),
                 3 / 4 - sq(x - C) - np.sqrt(sq(tan) * (49 / 50) + 1e-24),
                 sq(x[:, 3:]) - (5 / 32) ** 2,
-                [d[i, j] - d[i, k] for i, j in enumerate(mode) for k in range(4) if k != j],
-                [c[i, js[0]] - c[i, k] for i, js in enumerate(labels) for k in range(4) if k not in js],
+                [d[i, j] - d[i, k] for i, j in enumerate(mode) if j >= 0 for k in range(4) if k != j],
+                [c[i, js[0]] - c[i, k] for i, js in enumerate(labels) if js for k in range(4) if k not in js],
                 1 - sq(x[list(r)] - x[list(s)]),
+                np.r_[.10-x[:2,3:] @ N, x[2:,3:] @ N-.17] if name == "cuts" else [],
             ]
             - params[-1]
         )
@@ -62,13 +64,15 @@ def search(name: str, starts: int, phase: float, phase_width: float) -> None:
     best = -10.0
     start_frame = axis_frame(phase)
     for k in range(starts):
-        z0 = np.column_stack((0.2 * H[[c[0] for c in labels]] / np.sqrt(3), 0.23 * start_frame[list(mode)]))
+        z0 = np.column_stack((0.2 * H[[c[0] if c else 0 for c in labels]] / np.sqrt(3), 0.23 * start_frame[list(mode)]))
         z0 += rng.normal(0, 0.20, z0.shape)
         if k == 0 and name in {"triangle", "path"}:
             z0[:3] = [[.033,.016,-.392,-.144,-.127,.298],[.015,.015,.354,.021,.463,.037],[.17,.12,-.12,-.281,-.281,-.240]]
             if size == 4:
                 z0[2] = [.136,-.134,.121,.319,.306,-.249]
                 z0[3] = [.15,.148,-.135,-.281,-.281,-.240]
+        if k == 0 and name == "cuts":
+            z0 = np.array(((.176,-.176,.176,-.189,.296,-.189),(.0,.435,.0,.118,-.317,.118),(.333,.177,.198,-.035,.438,-.035),(-.226,-.063,-.150,-.056,-.056,.480)))
         fit = minimize(
             target,
             np.r_[z0.ravel(), phase, -0.4],

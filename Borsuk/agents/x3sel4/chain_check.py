@@ -132,10 +132,10 @@ def _discard(box: tuple[I, ...], threshold: I, *, require_near: bool = True) -> 
     if d.lo > h.hi:  # outer vertices can be interchanged
         return True
     c = (r-L.sq()).sqrt()
-    cg, sg, ce, se, _ = _angles(r.lo)
+    angles = _angles(r.lo)
     if require_near:
         qn = (threshold-TWO*r+TWO*L.sq()*cb)/(TWO*c.sq())
-        if qn.lo > ce.hi:
+        if qn.lo > angles[2].hi:
             return True
     plus = SQRT3HALF*_sin(cb)
     cm = (plus-HALF*cb).clip(Z, HALF)
@@ -144,10 +144,20 @@ def _discard(box: tuple[I, ...], threshold: I, *, require_near: bool = True) -> 
     second = _outer(f, h, r, c, cm, threshold)
     if first is None or second is None:
         return True
-    s, a, q, p = first
-    t, z, v, j = second
+    s, a, _, _ = first
+    t, z, _, _ = second
     cap = (O-s-t+TWO*b*f*cl)/(TWO*a*z)
     upper = _cap_upper(r, d, h, b, f, cl, cap.hi)
+    return _separate(angles, first, second, upper)
+
+
+def _separate(
+    angles: tuple[I, I, I, I, I], first: tuple[I, I, I, I],
+    second: tuple[I, I, I, I], upper: int,
+) -> bool:
+    cg, sg, ce, se, _ = angles
+    _, _, q, p = first
+    _, _, v, j = second
     p, j = I(p.hi, p.hi), I(j.hi, j.hi)
     cn = _sin(p)*_sin(j)-p*j  # cos(upper bound on psi1+psi2)
     if cn.lo <= cg.hi:
