@@ -3,6 +3,7 @@
 # ruff: noqa: INP001
 import argparse
 import ctypes as ct
+import json
 import sys
 from fractions import Fraction
 from itertools import combinations
@@ -27,6 +28,8 @@ THREE: Final = 3
 CAPS: Final = 238
 BOOL: Final = 126
 SELECTED: Final = 451
+EXTRAS: Final = 4
+LIFT_BYTES: Final = 70_000
 
 
 def below(d: int, norms: int, b: Fraction) -> bool:
@@ -54,10 +57,33 @@ def upper_gram(rs: list[Ray], ds: list[int]) -> list[list[int]]:
     return rows
 
 
+def append_lift(rows: list[tuple[Ray, int]], path: Path | None) -> list[Ray]:
+    """Read exactly four extra coordinates on each free Boolean antipodal pair."""
+    if path is None:
+        return [neg(r) for r, _ in rows]
+    if path.stat().st_size > LIFT_BYTES:
+        sys.exit("lift table too large")
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    mask = {str(m) for _, m in rows[2*N:BOOL:2]}
+    if type(raw) is not dict or set(raw) != mask:
+        sys.exit("wrong lift inventory")
+    lifts: dict[int, Ray] = {}
+    for m, v in raw.items():
+        if (type(v) is not list or len(v) != EXTRAS
+                or any(type(x) is not int or abs(x) >= 10**10 for x in v)):
+            sys.exit("invalid lift row")
+        lifts[int(m)] = tuple(v)
+    return [neg((*r, *(lifts.get(m) or neg(lifts.get(m ^ ALL, (0,) * EXTRAS)))))
+            if 2*N <= j < BOOL else neg((*r, *((0,) * EXTRAS)))
+            for j, (r, m) in enumerate(rows)]
+
+
 class Replay:
     """Geometry predicates and the sorted minimal-cut DFS."""
 
-    def __init__(self, path: Path, c: Fraction, scope: str) -> None:
+    def __init__(
+        self, path: Path, c: Fraction, scope: str, *, lift: Path | None = None,
+    ) -> None:
         """Read and validate assignments, all pair constraints and setup."""
         rows = load(path, {2, 3, 4, 5}, {2, 3})
         if len(rows) != CAPS:
@@ -65,7 +91,8 @@ class Replay:
         self.masks = [m for _, m in rows]
         self.keys = [("z" if j < BOOL else "w", m)
                      for j, m in enumerate(self.masks)]
-        self.rays = [neg(r) for r, _ in rows]
+        self.rays = append_lift(rows, lift)
+        self.dim = N - 1 + (0 if lift is None else EXTRAS)
         self.norms = [dot(r, r) for r in self.rays]
         dependence = solve(
             [[Fraction(self.rays[j][i]) for j in range(N - 1)] for i in range(N - 1)],
@@ -138,8 +165,9 @@ class Replay:
         data = [self.rays[j] for j in ids]
         scales = [a / sqrt(self.norms[j]) for j, a in zip(ids, w, strict=True)]
         coords = [round(sum(x * r[i] for x, r in zip(scales, data, strict=True)))
-                  for i in range(N - 1)]
-        q = (*coords, -sum(coords))
+                  for i in range(self.dim + 1)]
+        coords[N - 1] = -sum(coords[:N - 1])
+        q = tuple(coords)
         hit = any(q) and all(
             not below(dot(q, self.rays[j]), dot(q, q) * self.norms[j], self.t)
             for j in ids
@@ -165,8 +193,13 @@ class Replay:
             self.pruned += 1
             return False
         if full:
-            self.failure(ids)
+            self.unresolved(ids)
+            return False
         return len(ids) < self.max_size
+
+    def unresolved(self, ids: tuple[int, ...]) -> None:
+        """Reject an unverified full cut in normal replay."""
+        self.failure(ids)
 
     def check_dfs(self, face: tuple[int, ...], union: int, next_ids: set[int]) -> None:
         """Sort by cap index, preserving every minimal forbidden full union."""
@@ -181,8 +214,8 @@ class Replay:
             if merged != union and self.extendible(ids, full=merged == ALL):
                 self.check_dfs(ids, merged, next_ids & self.neigh[j])
 
-    def verify(self) -> None:
-        """Check the inherited 451 individually, then the selected full family."""
+    def verify_selected(self) -> None:
+        """Verify the inherited 451 individually."""
         key = {k: i for i, k in enumerate(self.keys)}
         selected = cuts()
         unique = {frozenset(c) for c in selected}
@@ -192,8 +225,13 @@ class Replay:
             ids = tuple(sorted(key[k] for k in cut))
             if not self.prune(ids):
                 self.failure(ids)
+
+    def verify(self) -> None:
+        """Fail closed on any in-scope unverified cut."""
+        self.verify_selected()
         self.check_dfs((), 0, set(range(CAPS)))
-        sys.stdout.write(f"{self.scope} PASS at {self.t}: {self.prefixes} prefixes, "
+        scope = self.scope if self.dim == N - 1 else f"{self.scope}, dim {self.dim}"
+        sys.stdout.write(f"{scope} PASS at {self.t}: {self.prefixes} prefixes, "
                          f"{self.pruned} hull prunes; all pairs + 451 inherited cuts\n")
 
 
@@ -203,10 +241,11 @@ def main() -> None:
     cli.add_argument("path", type=Path)
     cli.add_argument("--c", type=Fraction, default=Fraction(433, 625))
     cli.add_argument("--scope", choices=SCOPES, default="full")
+    cli.add_argument("--lift", type=Path)
     args = cli.parse_args()
     if not 0 < args.c < 1:
         sys.exit("need 0<c<1")
-    Replay(args.path, args.c, args.scope).verify()
+    Replay(args.path, args.c, args.scope, lift=args.lift).verify()
 
 
 if __name__ == "__main__":

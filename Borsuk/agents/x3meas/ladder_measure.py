@@ -5,7 +5,7 @@ from fractions import Fraction
 from itertools import pairwise, permutations, product
 from sys import argv, stdout
 
-from ordered_phase import Case, _ladder, _orders, _safe  # type: ignore[import-not-found]
+from ordered_phase import Case, _ladder, _orders, _safe
 
 Slot = tuple[int, int]
 RANGES = tuple(permutations(range(3), 2))
@@ -14,7 +14,8 @@ RANGES = tuple(permutations(range(3), 2))
 def require(*, condition: bool) -> None:
     """Reject disagreement even under optimization."""
     if not condition:
-        raise ValueError("ladder volume check failed")
+        msg = "ladder volume check failed"
+        raise ValueError(msg)
 
 
 def forbidden(a: int, b: int, n: int) -> set[Slot]:
@@ -40,7 +41,7 @@ def forbidden(a: int, b: int, n: int) -> set[Slot]:
 
 
 def orders(mask: set[Slot]) -> int:
-    """Count ordered size-two matchings of the allowed 3×3 cells."""
+    """Count ordered size-two matchings in the allowed slot matrix."""
     return sum(
         (i, j) not in mask and (k, ell) not in mask
         for (i, k), (j, ell) in product(RANGES, repeat=2)
@@ -79,7 +80,9 @@ def _enumerate(n: int, *, mutate: bool) -> Fraction:
         if n == 1:
             require(
                 condition=count
-                == sum(_safe(case, order, (lo + hi, le + he, 0)) for order in full_orders),
+                == sum(
+                    _safe(case, order, (lo + hi, le + he, 0)) for order in full_orders
+                ),
             )
         corner[a == n + 1][b == n] += (hi - lo) * (he - le) * count
         mass += (hi - lo) * (he - le) * count

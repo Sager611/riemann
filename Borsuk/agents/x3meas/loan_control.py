@@ -35,11 +35,12 @@ def _codes(indices: tuple[int, ...]) -> set[tuple[int, ...]]:
     require(owners == tuple((2, 2, 0, 1, 0)[i] for i in indices), "strict owners")
     require(all(li == frozenset(ALL) for li in lists), "full actual lists")
     graph_edges = graph(points)
-    require(
-        graph_edges
-        == {(i, j) for i, j in combinations(range(len(points)), 2) if points[i][2:] != points[j][2:]},
-        "complete cross-bearing graph",
-    )
+    expected = {
+        (i, j)
+        for i, j in combinations(range(len(points)), 2)
+        if points[i][2:] != points[j][2:]
+    }
+    require(graph_edges == expected, "complete cross-bearing graph")
     adj = neighbours(graph_edges, len(points))
     masks = [[0, 0] for _ in STARTS]
     for i, (p, owner) in enumerate(zip(points, owners, strict=True)):
@@ -56,7 +57,11 @@ def _codes(indices: tuple[int, ...]) -> set[tuple[int, ...]]:
         fans = []
         for i, (lft, rgt) in enumerate(masks):
             trigger, opposite = (rgt, lft) if choices[i] else (lft, rgt)
-            active = sum(1 << j for j in range(len(points)) if trigger >> j & 1 and adj[j] & opposite)
+            active = sum(
+                1 << j
+                for j in range(len(points))
+                if trigger >> j & 1 and adj[j] & opposite
+            )
             fans.append(Fan(0, 0, (lft | rgt) ^ active, active))
         patterns = fans[0], fans[1], fans[2]
         plus = loan_signs(patterns, owners, adj, lists)
@@ -74,8 +79,11 @@ def main() -> None:
     require(not _codes(base), "base must fail every half choice")
     full = base if "--mutate" in argv else ALL
     require((0, 2, 1, 1, 0) in _codes(full), "adding the trigger must repair")
-    require(all(_codes(tuple(j for j in base if i != j)) for i in base), "all deletions repair")
-    stdout.write("fixed phases: 4 patches fail both contact halves; fifth trigger repairs\n")
+    require(
+        all(_codes(tuple(j for j in base if i != j)) for i in base),
+        "all deletions repair",
+    )
+    stdout.write("fixed phases: 4 patches fail both halves; fifth trigger repairs\n")
 
 
 if __name__ == "__main__":
