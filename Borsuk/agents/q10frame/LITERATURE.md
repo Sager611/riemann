@@ -11,3 +11,5 @@
 - [The Borsuk number of a graph, 2604.11651](https://arxiv.org/abs/2604.11651): graph-metric and continuous plane graph partitions, not Euclidean near-diameter lists.
 
 No prior solution or improvement of this selector found in these checks.
+
+**10:19–10:20 UTC refresh, 2026-12-10.** Checked the uniform six-part margin with a frozen-contact list extension: 217 classified passages, all neutral. Rechecked both new and Nov/Dec listings linked above, and searched for the five-dimensional equilateral-contact and transverse-list implications. The five recent geometry abstracts above still give the closest hits; no selector or stronger endpoint theorem found.

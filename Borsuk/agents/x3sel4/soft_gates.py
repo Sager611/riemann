@@ -66,9 +66,13 @@ def _nearest(ray: Ray, triple: tuple[Ray, ...]) -> int:
 
 
 def _menus(rays: tuple[Ray, ...], owner: int) -> tuple[Fan, ...]:
-    events = sorted({u for r in rays for u in _orbit(r)})
+    events = set()
+    for ray in rays:
+        for a, b in _orbit(ray):
+            scale = abs(a or b)  # Positive scaling preserves the oriented bearing.
+            events.add((a / scale, b / scale))
     fans = []
-    for event in events:
+    for event in sorted(events):
         sides = _orbit(event)[::2]
         cells = tuple(
             next(
@@ -177,10 +181,8 @@ def _gate(*, coincident: bool, mutate: bool) -> None:
                 passed += 1
                 saved.add(row)
         stdout.write(f"{order}: {passed}/{count}; {len(saved)} distinct repairs\n")
-        _need(
-            (passed, count, len(saved)) == (13824, 41472, 72 if coincident else 144),
-            "all-menu census",
-        )
+        expected = (9216, 27648, 72) if coincident else (13824, 41472, 144)
+        _need((passed, count, len(saved)) == expected, "all-menu census")
         wins += passed
         witness = min(saved)
     _need(
