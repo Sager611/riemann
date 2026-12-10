@@ -1,5 +1,7 @@
-DONE
-UTC: 2026-12-10 08:37
+WORKING
+UTC: 2026-12-10 08:38
+Continuation TODO (@self, no helpers): apply exact longitudinal widths to the forced pair; test actual three-site borrower triangles (ties allowed at the lender); prove a clearance or certify the first obstruction and test escape; write RR2 and report.
+Falsification plan: RR1 §3 already bounds every longitudinally constrained forced pair. New gate: optimize one recycled lender tied to the two borrowers' contact indices, allowing nonzero axial coordinate and varying the roll; enforce the full circle support condition and all three lender distances. One short pilot per contact-symmetry type. Predict no strict triangle, but test ties before proving anything; positive strict geometric slack triggers exactification, failures trigger inequalities, not a larger start count. In parallel conceptually, compare contact/dedicated extrema for the one-longitudinal-cut sufficient rule; any overlap rejects that rule, not adaptive lists.
 Claim: the unrestricted ℝ⁶ row-4 endpoint (r=3/8, guard cutoff 5/32) is open. Results below are exact paper proofs/checks pending fresh review, not Lean.
 Anchored fusion excluded: the circle alone cannot coexist with any rigid placement of the two orthogonal tetrahedral anchor sets, even with 1/200 proximity per vertex. With the three lenders it cannot take even one purely transverse point of height ≥61/100. This disposes of the full 14-point/F-type anchored first test, including ambient mixing.
 Opposite-axis clearance: every roll with recycler opposite the circle axis gives squared distances <99/100 for same-contact recycled pairs of arbitrary compatible extensions. An exact rational four-site addition shows that a strict dedicated unit edge can touch a recycled borrower and have actual same-contact unit neighbours at both ends. The resulting forced path has a unique repair and the whole compact union has a closed cover in that frame; no all-frame obstruction.
