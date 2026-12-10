@@ -1,5 +1,7 @@
 """Exact checks for the three-phase obstruction in MINIMAL_FAILURES.md."""
 
+# ruff: noqa: D105, INP001, T201
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -43,7 +45,7 @@ class Bound:
         return Bound(Q(lo, GRID), Q(hi, GRID))
 
 
-def require(valid: bool, why: str) -> None:
+def require(valid: bool, why: str) -> None:  # noqa: FBT001
     """Fail even with assertions disabled."""
     if not valid:
         raise ValueError(why)
@@ -67,7 +69,7 @@ Vec = tuple[Bound, Bound, Bound, Bound]
 Params = tuple[Q, Q, Q]
 
 
-def direction(p: Params, other: bool = False) -> Vec:
+def direction(p: Params, *, other: bool = False) -> Vec:
     """Return the paper's u_I or v_L."""
     s, d, f = p
     a = 3 - 5*s
@@ -112,7 +114,7 @@ def admissible(p: Params, m: Q) -> None:
     """Check the cone, projection support, and endpoint feasibility."""
     s, d, f = p
     require(0 <= s <= Q(1, 10) and abs(f) <= s and 3*abs(d) <= 1-s
-            and 5*s + 3*abs(f) < 2, f"cone or support: {p}")
+            and 2 - 5*s - 3*abs(f) > 0, f"cone or support: {p}")
     t6 = 9 - 30*s + 30*s*s + 15*(d*d + f*f)
     require((2-5*s)**2 + 15*f*f >= m*m*t6, f"endpoint: {p}")
 
@@ -126,7 +128,7 @@ def replay(r: Q, beta: Q, p: tuple[Params, Params, Params, Params]) -> None:
     for entry in p:
         admissible(entry, m)
     require(p[0][1] >= abs(p[1][1]), "ordering")
-    x1, y3, x2, y2 = (direction(v, k in {1, 3}) for k, v in enumerate(p))
+    x1, y3, x2, y2 = (direction(v, other=k in {1, 3}) for k, v in enumerate(p))
     relaxed = (dist2(x1, rotate(y3, h0), rad, rad),
                dist2(x2, rotate(y3, delta), rad, rad),
                dist2(x1, rotate(y2, beta), rad, rad), dist2(x2, y2, rad, rad))
@@ -135,8 +137,11 @@ def replay(r: Q, beta: Q, p: tuple[Params, Params, Params, Params]) -> None:
 
     # Complete each outside endpoint to a diametral pair; shrink the middle pair.
     s3 = p[1][0]
-    y1 = direction((Q(0), Q(0), Q(0)), other=True)
-    x3 = direction((Q(0), -3*s3/(2-5*s3), Q(0)))
+    right: Params = (Q(0), Q(0), Q(0))
+    left: Params = (Q(0), -3*s3/(2-5*s3), Q(0))
+    admissible(right, m)
+    admissible(left, m)
+    y1, x3 = direction(right, other=True), direction(left)
     g1, g3 = -dot(x1, y1), -dot(x3, y3)
     require(g1.lo > m and g3.lo > m, "outside partners must fit in the ball")
     c1, c3 = rad*g1, rad*g3
@@ -155,15 +160,21 @@ def replay(r: Q, beta: Q, p: tuple[Params, Params, Params, Params]) -> None:
         ds = dist2(u, v, ru, rv)
         if (i, j) in {(0, 1), (2, 3), (4, 5)}:
             require(ds.lo <= 1 <= ds.hi, "constructed unit length")
-            require(not possible_cells(u) & possible_cells(v), "phase 1/2 must split the witness")
+            require(not possible_cells(u) & possible_cells(v), "phase 1/2 split")
         else:
             require(ds.hi < 1, f"nonunit pair {i},{j} exceeded diameter one")
         require(ds.lo > 0, "distinct points")
-    for i, (u, _) in enumerate(points[1:5], start=1):
-        v = points[0 if i % 2 == 0 else 5][0]
-        require(dot(u, v).lo > 1 - m*m/2, f"direction {i} too far from an outer endpoint")
-    require(3*r < 1, "room for the three perpendicular contacts")
-    print(f"r={r}, beta={beta}: relaxed and actual bad phases verified; phase 1/2 splits")
+    u, v = points[0][0], points[5][0]
+    cos_uv = dot(u, v)
+    require(-1 < cos_uv.lo <= cos_uv.hi < 1, "noncollinear outer contacts")
+    det = v[2]*(u[0]*y1[1] - u[1]*y1[0]) + u[2]*(y1[0]*v[1] - y1[1]*v[0])
+    require(det.lo > 0 and Q(1, 100) < r < Q(81, 100), "rank-four extension")
+    inv_norm = (exact(2) + exact(2)*cos_uv).root().reciprocal()
+    for i, (w, t) in enumerate(points):
+        cos_w = -(dot(w, u) + dot(w, v))*inv_norm
+        ds = t*t + exact(r) - exact(2)*rad*t*cos_w
+        require(0 < ds.lo <= ds.hi < 1, f"opposite contact distance {i}")
+    print(f"r={r}, beta={beta}: seven-point Open3 fixture OK; phase 1/2 splits")
 
 
 if __name__ == "__main__":
@@ -173,4 +184,5 @@ if __name__ == "__main__":
         (309240, 114, 3174680, 873471, 324616, 662951),
     ):
         a, b, c, d = (Q(v, 10**7) for v in (d1, s3, d2, s4))
-        replay(Q(r0, 10**6), Q(beta0, 1000), ((Z, a, Z), (b, Z, -b), (Z, c, Z), (d, Z, -d)))
+        ends = ((Z, a, Z), (b, Z, -b), (Z, c, Z), (d, Z, -d))
+        replay(Q(r0, 10**6), Q(beta0, 1000), ends)

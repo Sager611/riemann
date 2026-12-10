@@ -1,6 +1,6 @@
 # What fails just above 773/2500?
 
-**Certified, pending review:** the four-endpoint exclusion in §3.3 of [record 24829824](https://zenodo.org/records/24829824) is false at 309269/10⁶ for the published phase split and at 7731/25000 for Appendix A’s split. Both witnesses extend to actual nine-point Open3 sets with three bad phases on one labelled fibre. They do **not** exclude every orientation or violate the cluster *measure* conclusion. The four tuples, not a globally smallest obstruction, are the witnesses for the relaxation.
+**Certified, pending review:** the four-endpoint exclusion in §3.3 of [record 24829824](https://zenodo.org/records/24829824) is false at 309269/10⁶ for the published phase split and at 7731/25000 for Appendix A’s split. Both extend to seven-point Open3 sets with three bad phases on one labelled fibre. The fan at phase `1/2` splits both sets. The fixtures do not violate the cluster *measure* conclusion. The four tuples, not a globally smallest obstruction, are the witnesses for the relaxation.
 
 ## Exact coordinates and replay
 
@@ -21,9 +21,11 @@ For the actual input put `v₁=v(0,0,0)`, `u₃=u(0,−3s₃/(2−5s₃),0)`, `g
 
 Each pair has distance exactly one by the radius formula; the other twelve squared distances are strictly below one. The radii `bᵢ` are strictly between 0 and `a`. All three rotated pairs are in the same cone/label at their respective phases, with `h₀<h<a₂` and `β<m<h−δ`. In particular full compatibility and actual unit witnesses do not exclude a single interior bad phase.
 
-Adjoin an equilateral triple of radius `a` in a two-plane perpendicular to `u₁` and `R(h)v₃`. Such a plane exists in ℝ⁴. Each of the four interior endpoint directions is at distance `<M=1/(2r)−1` from its same-side outer direction (the checker uses dot product `>1−M²/2`), so its dot product with each new unit contact direction is `>−M`. Hence squared distances to the new contacts are ≤`2r(1+M)=1`, and within the triple they are `3r<1`. The triple forces the displayed ball to be minimal: its weighted mean is zero and its average squared distance from any trial centre `c` is `r+‖c‖²`. Thus the set has diameter one, squared circumradius exactly `r`, and `ContactRep 3`; the other two points at radius `a` are allowed. Compactness is automatic for these finite witnesses; no finite-to-infinite assertion about Borsuk follows.
+Adjoin the radius-`a` direction `−(u₁+R(h)v₃)/‖u₁+R(h)v₃‖`. All six new squared distances lie strictly in `(0,1)`. This point and the two outer endpoints are affinely independent and balance with positive weights proportional to `(‖u₁+R(h)v₃‖,1,1)`. Their average squared distance from any trial centre `c` is `r+‖c‖²` with those weights normalised. Thus the seven-point set has diameter one, squared radius exactly `r`, and `ContactRep 3`.
 
-Replay: `python -O Borsuk/agents/pull4/check_phase.py`. All decisions are rational inequalities, using outward integer-square-root bounds and consecutive alternating Taylor sums. The contact triple need not be numerically constructed.
+For a full-dimensional example, the checker proves `u₁,v₁,R(h)v₃` independent by a positive projected three-coordinate determinant. Adjoin a point of norm `1/10` perpendicular to these three directions; every new distance is ≤`√r+1/10<1` for both radii, and affine rank is four because the centre is already in the affine span. Neither variant introduces a new unit pair.
+
+Replay: `python -O Borsuk/agents/pull4/check_phase.py`. All signs use rational interval arithmetic with outward square roots and consecutive alternating Taylor sums. For the three unit pairs the possible closed-cell lists at phase `1/2` are disjoint, even allowing ties. Negative control: change the first radius to `3092/10000`; the first endpoint fails the support test.
 
 ## Scope and next decision
 

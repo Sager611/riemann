@@ -1,4 +1,4 @@
-"""Rational-root additions contacting old layer and gate ports, some anchor-pinned."""
+"""Port contacts from rational seeds, with optional anchor pins enclosed by intervals."""
 
 from fractions import Fraction as Q
 

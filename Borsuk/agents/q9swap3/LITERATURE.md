@@ -17,3 +17,8 @@ No result found deciding the common-pair exterior swap and unrestricted retained
 - Claim-index search first: 65 neutral, no support or refutation for the joint-choice lemma. Rechecked both November/December arXiv math.MG and math.CO lists above; no closer match.
 - [Zenodo newest Borsuk records](https://zenodo.org/api/records?q=Borsuk&sort=newest&size=50): direct listing returned 403/504 or timed out. Indexed Zenodo search found a [four-dimensional large-radius cover](https://zenodo.org/records/24773425) and a [random spherical graph threshold](https://zenodo.org/records/24767513), not the extension lemma. Newest-list coverage is incomplete.
 - [ProofAtlas Borsuk workspace](https://www.proofatlas.ai/collaboration/borsuk-problem-r4/) concerns ℝ⁴. Targeted web search returned Tanaka's 86-part general cover and Tolmachev's 89-part one; neither settles the anchored nine-colour extension.
+
+## Four-point follow-up — 2026-12-10 12:01 UTC
+
+- Claim-index first: 59 neutral, no support/refutation for the tetrahedral common-pair claim. Rechecked both November/December arXiv lists and the ProofAtlas page above. Targeted web search again found nothing deciding coexistence of the two monochromatic pairs and actual legal exterior swaps.
+- [Zenodo newest](https://zenodo.org/api/records?q=Borsuk&sort=newest&size=50) returned 400; alternate sort timed out. Indexed fallback found the two records above and [partial near-Jung ball covering](https://zenodo.org/records/24766483), not a four-point extension decision. Direct newest-list coverage remains incomplete.

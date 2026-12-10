@@ -1,0 +1,9 @@
+# Q10 literature check — 2026-12-10 UTC
+
+No prior proof or improvement of the three-contact ℝ⁵ exterior-high selector found in the sources checked.
+
+- Claim-first evidence search: 265 classified passages; sole refutation concerned a [64-dimensional counterexample](https://arxiv.org/abs/1308.0206), not Q10.
+- arXiv listings (HTTP 200): math.MG [new](https://arxiv.org/list/math.MG/new), [December](https://arxiv.org/list/math.MG/2026-12?show=2000), [November](https://arxiv.org/list/math.MG/2026-11?show=2000); math.CO [new](https://arxiv.org/list/math.CO/new), [December](https://arxiv.org/list/math.CO/2026-12?show=2000), [November](https://arxiv.org/list/math.CO/2026-11?show=2000). Targeted online searches used equilateral contacts, transverse frame, diameter graphs and list colouring.
+- [Tolmachev](https://arxiv.org/abs/2611.16775): contacts and orthogonal frames; ℝ⁵ bound 12, not six. [Six-ball obstruction](https://arxiv.org/abs/2611.08198): not unrestricted partitions. [Shadow boundaries, Dec 1](https://arxiv.org/abs/2612.00866): special bodies and shadow boundaries, not the contact selector.
+- [Zenodo newest query](https://zenodo.org/api/records?q=Borsuk&sort=newest&size=50) returned HTTP 400 via web fetch; direct downloads timed out. Indexed recent records and source abstracts checked instead: [Pullagurla, Dec 6](https://zenodo.org/records/24829824) (ℝ⁴, squared radius ≤773/2500 and special criteria); [Yu, Dec 3](https://doi.org/10.5281/zenodo.24773424) (ℝ⁴, squared radius ≥97/250); [spherical polar rates](https://zenodo.org/records/24733815), [random Borsuk graphs](https://zenodo.org/records/24767513), [high-dimensional lower bounds](https://zenodo.org/records/22716910). No matching Garman or Khalimonchik hit for this implication. API coverage incomplete.
+- [ProofAtlas Borsuk problem](https://www.proofatlas.ai/collaboration/borsuk-problem-r4/): concerns ℝ⁴ and leaves noncanonical directions open.
