@@ -31,21 +31,28 @@ def main() -> None:
     cutoff = cp.Variable()
     mass = np.zeros((V, V * D + 1))
     rows = inequalities()
-    constraints = [z >> 0, z[0, 0] == 1, rows @ z[:, 0] >= 0, rows @ z @ rows.T >= 0]
+    constraints = [z >> 0, z[0, 0] == 1, rows @ z[:, 0] >= 0]
+    for i in range(V):
+        block = np.vstack((rows[8 * i : 8 * i + 8], rows[32 + 18 * i : 50 + 18 * i]))
+        constraints.append(block @ z @ block.T >= 0)
+    for i, j in EDGES:
+        constraints.append(rows[8 * i : 8 * i + 8] @ z @ rows[8 * j : 8 * j + 8].T >= 0)
     sq = []
     for i in range(V):
         mass[i, 0] = -1
         mass[i, 1 + D * i : 9 + D * i] = 1
         idx = slice(1 + D * i, 1 + D * (i + 1))
         sq.append(METRIC @ cp.diag(z[idx, idx]))
-        constraints.append(sq[i] - 2 * (POINTS * METRIC) @ z[idx, 0] + POINTS**2 @ METRIC <= 1)
+        off = POINTS**2 @ METRIC
+        cp_offset = cp.Constant(off)
+        constraints.append(sq[i] - 2 * (POINTS * METRIC) @ z[idx, 0] + cp_offset <= 1)
     constraints.append(mass @ z == 0)
     for i, j in EDGES:
         a, b = (slice(1 + D * k, 1 + D * (k + 1)) for k in (i, j))
         d = sq[i] + sq[j] - 2 * METRIC @ cp.diag(z[a, b])
         constraints.extend((d <= 1, d >= cutoff))
     prob = cp.Problem(cp.Maximize(cutoff), constraints)
-    value = prob.solve(solver="SCS", eps=2e-5, max_iters=3000)
+    value = prob.solve(solver="SCS", eps=2e-5, max_iters=1600)
     print(f"Hue (4,5) relaxed far cap: {value!r}, status {prob.status}")
 
 

@@ -1,0 +1,5 @@
+# Q10 failures at D²=3−1/65536
+
+- **Two original near-unit sites moved, old carrier retained:** no obstruction. Any ≤2 compatible high replacements, including intermediate exterior sites without their own radial support, have a generic open cap with proper actual exterior A lists. Full actual lists extend in every frame and tie. A fixed-frame A failure alone would not decide the implication.
+- **Exterior-A criterion, all-frame veto:** on the retagged shell in [the review request](REVIEW_REQUEST.md#3-exact-all-frame-veto-of-exterior-a-outside-the-old-screens), each frame and tie has a residual exterior high with actual A mask 0; each gap also fails the prior strip/wing test. At the stated cap the three owner pins are locally deletion-minimal: remove any one and choose the opposite legal shell owner when needed, restoring exactly that A. No global point-count minimality claimed.
+- **Scope:** the same exact input extends in every frame/tie, with arbitrary compatible low additions, by angular support. The veto refutes exterior A alone on the named complement, not its disjunction with kernel extension or Q10.

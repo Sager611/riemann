@@ -145,13 +145,17 @@ def graph_and_caps() -> None:
     positive("supported high radial norm", LOW2 - Q(".45") ** 2 - Q(".74") ** 2)
     positive("far neighbour radial norm", D2 - 2 - 2 * (Q(".45") + Q(".049")))
     positive("far neighbour total norm", D2 - Q("1.732") ** 2)
-    positive("antipodal gap", Q(".041") ** 2 - 2 * (1 - THETA) - EPS / Q(".03626"))
-    positive("polar height", 1 - Q(".082") ** 2 - Q(".996") ** 2)
-    positive("W norm at small lateral radius", Q(".732") ** 2 - Q(".09") ** 2 - Q(".726") ** 2)
-    positive("positive polar score", min(
-        Q(".366") + Q(".414") * Q(".09") - Q(2, 5),
-        Q(".363") + Q(".914") * Q(".049") - Q(2, 5),
-    ))
+    positive("menu supports the relaxed dot", THETA - Q(".999"))
+    positive("antipodal gap", Q(".05") ** 2 - Q(".002") - EPS / Q(".03626"))
+    positive("polar height", 1 - Q(".1") ** 2 - Q(".994") ** 2)
+    positive("W norm with small b", Q(".732") ** 2 - Q(".09") ** 2 - Q(".726") ** 2)
+    positive(
+        "positive polar score",
+        min(
+            Q(".366") + Q(".394") * Q(".09") - Q(2, 5),
+            Q(".363") + Q(".894") * Q(".049") - Q(2, 5),
+        ),
+    )
 
 
 def main() -> None:
