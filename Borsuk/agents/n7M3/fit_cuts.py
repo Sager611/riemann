@@ -19,7 +19,7 @@ from scipy.sparse import csr_matrix, hstack  # type: ignore[import-untyped]
 
 HERE: Final = Path(__file__).resolve().parent
 PREVIOUS: Final = HERE.parent / "n7M2"
-sys.path.insert(0, str(PREVIOUS))
+sys.path[:0] = [str(HERE.parent / name) for name in ("n7M2", "n7M", "n7ineq")]
 
 import fit as model  # noqa: E402
 from fit_target import rooted  # noqa: E402
@@ -35,7 +35,7 @@ TRUST: Final = .00075
 WINDOW: Final = 8
 
 
-def trust_step(fit: model.Fit, x: Vec) -> Vec | None:
+def trust_step(fit: model.Fit, x: Vec, radius: float) -> Vec | None:
     """Minimize linearized maximum residual in a bounded trust region."""
     h, jac, pair, cut = linearize(fit, x, .003)
     lhs = hstack((csr_matrix(jac), csr_matrix(-np.ones((len(h), 1)))), format="csr")
@@ -43,7 +43,7 @@ def trust_step(fit: model.Fit, x: Vec) -> Vec | None:
         warnings.filterwarnings("ignore", category=OptimizeWarning,
                                 message="Unrecognized options.*threads")
         sol = linprog([0.] * x.size + [1.], A_ub=lhs, b_ub=-h,
-                      bounds=[(-TRUST, TRUST)] * x.size + [(-3e-6, None)],
+                      bounds=[(-radius, radius)] * x.size + [(-3e-6, None)],
                       method="highs-ds", options={"threads": 1, "time_limit": 8.})
     if not sol.success:
         return None
@@ -57,11 +57,11 @@ def trust_step(fit: model.Fit, x: Vec) -> Vec | None:
     return None
 
 
-def repair(fit: model.Fit, x: Vec, power: int, iters: int, *, trust: bool) -> Vec:
+def repair(fit: model.Fit, x: Vec, power: int, iters: int, radius: float | None) -> Vec:
     """Try LP near feasibility, or use the rooted nonlinear penalty."""
     if max(fit.stats) < LP_RESIDUAL:
-        if trust:
-            y = trust_step(fit, x)
+        if radius is not None:
+            y = trust_step(fit, x, radius)
             if y is not None:
                 return y
         elif max(fit.stats) < LP_RESIDUAL / 5:
@@ -86,6 +86,7 @@ def main() -> None:
     p.add_argument("--triangle", type=int, action="append", default=[])
     p.add_argument("--private", type=int, action="append", default=[])
     p.add_argument("--trust", action="store_true")
+    p.add_argument("--trust-radius", type=float, default=TRUST)
     p.add_argument("--rounds", type=int, default=4)
     p.add_argument("--iterations", type=int, default=135)
     p.add_argument("--goal", type=float, default=.692797)
@@ -121,7 +122,8 @@ def main() -> None:
             break
         if iteration < args.rounds:
             power = 4 if iteration < POWER_SWITCH else 8
-            x = repair(f, x, power, args.iterations, trust=args.trust)
+            radius = args.trust_radius if args.trust else None
+            x = repair(f, x, power, args.iterations, radius)
     sys.exit("no numerical pass")
 
 

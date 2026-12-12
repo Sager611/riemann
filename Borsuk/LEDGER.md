@@ -1,6 +1,8 @@
 # Borsuk n = 4–8 — dependency ledger
 
-The single source for what each dimension still needs. All five dimensions are the objective: DONE needs n = 4, 5, 6, 7 and 8 each settled and Lean-checked ([local file]). Updated by the review; last update 2026-12-05 18:44 UTC.
+No dimension is Lean-settled. [R113](rounds/R113.md) records the reviewed contact-row results. Protect one distinct research turn per dimension before repeating an extension. Order: **8 → 4 → 6 → 7 → 5**. The n=8 two-component and n=4 joint-labelling tests are complete. The next research turn is n=6. The numbered entry under each dimension gives the decision, control and retry. Older rows are evidence, not assignments.
+
+Do not repeat pool enlargement, fixed-frame chains or table relabelling without naming the decision that could change. Retain unrefuted approaches with a changed test. Revisit D7/Q11 on a non-clique-covered critical graph with a rank-sensitive stress test; rejection excludes that candidate, not disproof.
 
 **Trust levels:** Lean (standard axioms) > Lean with native_decide (one compiler-trusted certificate run; certificates also checked exactly in Python) > certified (exact or interval computation, script, reviewer) > proved on paper (fresh reviewer) > numerical.
 
@@ -24,7 +26,9 @@ The single source for what each dimension still needs. All five dimensions are t
 
 ## n = 4 (5 parts)
 
-[R112](rounds/R112.md#dimension-4): For the fixed loan-free selector, a uniform positive phase mass is equivalent to a finite padded-grid test with one common mesh size. One profiled endpoint per pair suffices under the near-120° angle and profile bounds; no profile-free gap is known.
+**2. Five contacts in dimension four, squared radius [.310,.311].** On an explicit nonregular five-contact family, one reversed fan handles both chord types throughout the band: squared diameter ≤347/350 on each closed piece. At and above (4−√6)/5 the separate tests can pass without each other. [Family and threshold](agents/open5joint/REVIEW_REQUEST.md) ([review](agents/open5joint/review/R1_2026-12-12.md)): the threshold is sharp for a regular cell, not every body; transport the successful orientation with congruences. A joint-only obstruction requires both separate feasible sets nonempty and their intersection empty. The general five-contact case remains open. Retry with a compatible added unit pair in a closed reversed cell, new endpoints strictly inside the ball; then test other orientations.
+
+[Four-contact control](agents/open4joint/REVIEW_REQUEST.md) ([review](agents/open4joint/review/R1_2026-12-10.md)): on [.345,.346], scaffold E with ≤2 compatible c26 side-3 additions in its closed circumball, z≤1/2, has no return D⇒¬D at T=9999/10000. A shared guard needs D·w>−7/50, but D·w<−3/20. Retry with changed contacts or return geometry, not the [fixed-tip test](agents/xmid4/REVIEW_REQUEST3.md); retry [the three-contact case](rounds/R112.md#dimension-4) with joint upper loans or exclusion of a realizable zero-good limit.
 
 **Discharged** (obligations removed, not rounds): all contact types r ≤ 0.3042 (Theorem L, R096); four contacts 0.365 ≤ r < 0.369 (Lean, R092); P7Cell r ≥ 0.38302 (Lean, R076); T4 r ≥ 0.369 (Lean, R077); P7Pow r ≥ 0.3795 (Lean, R078); Lean route Borsuk4 ⟺ Open3 ∧ Open4 ∧ Open5 with no other hypotheses (R079); finite uniform-margin bridge (Lean, R081); five contacts 3/8 ≤ r < 0.3795 (certificates R084, Lean R087); all contact types r ≤ 0.301 (paper + interval certificate, R085).
 
@@ -95,7 +99,7 @@ The single source for what each dimension still needs. All five dimensions are t
 
 ## n = 5 (6 parts)
 
-[R112](rounds/R112.md#dimension-5): Two exterior edges admit one common generic chamber under pressure separation, transverse and isolate hypotheses. The 17-/28-point examples extend in every frame and tie on full lists. Unseparated two-hub extension is open.
+**5. Q10, remove the last small endpoint.** At D²=3−1/65536 keep the pre-freeze low component with an edge and graph diameter ≤7. Outside it and its noncontact high neighbours, keep two disjoint far edges plus isolates; allow neither edge a |w|≤.17 endpoint. For each finite input seek one generic chamber working for every permitted tie, with a joint completion from the actual lists. [One small endpoint suffices](agents/q10frame3/REVIEW_REQUEST3.md) ([review](agents/q10frame3/review/R3_2026-12-11.md)), down from [one on each edge](agents/q10frame3/REVIEW_REQUEST2.md). Nine sites defeat the .6-height rule, not colouring. The reviewed compact bound D/√3 in diameter-one units is pointwise, not genericity. Retry separately with three exterior edges having a small endpoint each.
 Window r ∈ [r₀ ≈ 0.2929, 5/12]; rows m = 3..6 at r ≤ 1/3, 3/8, 2/5, 5/12.
 
 | side | item | status | evidence | Lean | owner |
@@ -113,7 +117,7 @@ Window r ∈ [r₀ ≈ 0.2929, 5/12]; rows m = 3..6 at r ≤ 1/3, 3/8, 2/5, 5/12
 
 ## n = 6 (7 parts)
 
-[R112](rounds/R112.md#dimension-6): In one frame the closed cover is equivalent to a compact set outside the forced region hitting all common-nearest unit edges and containing no common-cone unit edge. Both height maximizers can fail at every roll; a different axis repairs the witness.
+**3. Row 4, choose the frame.** Can changing the axis and roll orient the connected return components consistently with all forced signs? [Fixed-frame criterion](agents/n6cov7/REVIEW_REQUEST2.md#3-exact-return-locus-orientation-criterion) ([review](agents/n6cov7/review/R2_2026-12-11.md)): in the smallest closed implication preorder, endpoints of original arrows that can return must split into two compact parts exchanged by negation, with no implication from a chosen or forced literal to the negation of any chosen or forced literal. This condition is also sufficient; finitely many connected return components give a finite test. Two loans pin opposite ends of one connected arc family to different sheets: every finite exact-unit restriction passes, one frame fails compact selection despite disjoint forced halos, another frame repairs the same input. Test geometric removal of opposite pins, not longer chains or more [diamond](rounds/R112.md#dimension-6) rolls. Only one input defeating every permitted frame refutes adaptive frame selection.
 Window r ∈ [r₀ = 2/7, 3/7]; rows m = 3..7 at r ≤ 1/3, 3/8, 2/5, 5/12, 3/7.
 
 | side | item | status | evidence | Lean | owner |
@@ -130,7 +134,7 @@ Window r ∈ [r₀ = 2/7, 3/7]; rows m = 3..7 at r ≤ 1/3, 3/8, 2/5, 5/12, 3/7.
 
 ## n = 7 (8 parts)
 
-[R112](rounds/R112.md#dimension-7): At 346399/500000 the enlarged cut system plus private classes 7 and 11 and triangle 112 is feasible (4,071 cuts beyond the baseline). Its table fails full (M) at 433/625. Unrestricted feasibility and the geometric cap remain open.
+**4. Q12, direct row-3 cap.** Seek a uniform cap strictly below 23/25 on [317/1125,1/3] for the SNAP⁺ row-4 transfer. [Three-class table](agents/n7M3/REVIEW_REQUEST2.md) ([R2: GAPS — fit provenance only](agents/n7M3/review/R2_2026-12-11.md)): one assignment passes E+D₇+D₁₁+D₆₇ at 346399/500000 (6,105 new cuts). T(112) passes a separate hull check (6,106 with it); both former hits are also cleared. The fit command requests T(112); enforcement in the fitter is unverified. At 433/625, strict hits z124,z110,z109 and w7,w14,z118 reject full (M) for that table; 3,108 unverified cuts are not 3,108 proved failures. Retry D₁₉ plus the mixed triple only with a restriction coupling them across free assignments, not further relabellings of the [prior table](rounds/R112.md#dimension-7). Even full (M) would leave the geometric and compact-transfer obligations.
 Window r ∈ [r₀ ≈ 0.2818, 7/16]; rows m = 3..8 at r ≤ 1/3, 3/8, 2/5, 5/12, 3/7, 7/16.
 
 | side | item | status | evidence | Lean | owner |
@@ -148,7 +152,7 @@ Window r ∈ [r₀ ≈ 0.2818, 7/16]; rows m = 3..8 at r ≤ 1/3, 3/8, 2/5, 5/12
 
 ## n = 8 (9 parts)
 
-[R112](rounds/R112.md#dimension-8): Same-cutoff simultaneous copying is valid on full-input neighbourhoods; the specified enlarged hull needs only the 28 retained sites. Mixed components must share one pair, compatible exterior flips and one old colouring; existence remains open.
+**1. Q9, two multi-port components on one input.** At T² = 1 − 10⁻⁷ the 64-, 66- and 68-site unions each admit one full colouring for every pair option. Exact replays reject only the one-change, synchronized-shore and no-swap low-only rules respectively; two layer loans of colour 6 give one common no-swap repair. [Two-path shore criterion and witnesses](agents/q9swap4/REVIEW_REQUEST2.md): [review](agents/q9swap4/review/R3_2026-12-12.md) accepts §2 and the §1 test with the corrected scope. Only active far neighbours of gates are forced to the opposite wing; frozen neighbours enter through their actual colour deletions. Next: pressure two different low colours at one shared layer, or force opposite flips on one actual exterior component; rule out neutral loans before claiming incompatibility. General Q9 remains open. The [28-site parent lemma](rounds/R112.md#dimension-8) transfers incident far edges, not colour choices.
 Window r ∈ [r₀ = 5/18, 4/9]; rows m = 3..9 at r ≤ 1/3, 3/8, 2/5, 5/12, 3/7, 7/16, 4/9.
 
 | side | item | status | evidence | Lean | owner |

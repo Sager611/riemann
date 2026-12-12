@@ -1,4 +1,16 @@
-# Q9 literature — 2026-12-10 UTC
+# Q9 literature
+
+## 2026-12-11 UTC — joint multi-port extension
+
+No same-scope advance found in the month ending December 11: one admissible retained-hull input, two nonparent mixed blocks, one pair and jointly reachable prototype row.
+
+- [GXL evidence API](https://paperclip.gxl.ai/evidence-api), first: HTTP 200, 265 neutral, no support or refutation on the two-block implication.
+- Both math.MG/math.CO new, November and December listings rechecked (links below). December hit [arXiv:2612.00866](https://arxiv.org/abs/2612.00866) is on shadow boundaries; [arXiv:2611.07924](https://arxiv.org/abs/2611.07924) imposes disjoint lists at nonadjacent vertices and studies a different parameter. [Degree-list Kempe equivalence](https://arxiv.org/abs/2610.35701), older than the window, compares Kempe reachability of proper colourings, not one common pair with pinned exterior and mixed extensions.
+- Targeted public queries combined Borsuk, eight dimensions, regular 7-simplex, mixed paths, pinned Kempe choices and simultaneous extension. [Tanaka, Dec 8](https://hexagonmath.org/2612.00805) claims an 86-part lens cover, not nine parts for this retained class; [Khalimonchik, Nov 18](https://zenodo.org/records/24351557) studies symmetric four-dimensional bodies and special two-tier polytopes.
+- [Zenodo newest p1](https://zenodo.org/api/records?q=Borsuk&sort=newest&size=25&page=1) and [p2](https://zenodo.org/api/records?q=Borsuk&sort=newest&size=25&page=2) accessible (anonymous size cap 25). Dec 11 [ten-label certificate](https://zenodo.org/records/25083749) proves a finite obstruction for the separate higher-dimensional route, explicitly not its geometry; [edge-deletion budgets](https://zenodo.org/records/25091168) are abstract graph bipartisation. [Random Borsuk graph threshold](https://zenodo.org/records/24767513) concerns sampled spherical graphs, not retained-hull lists.
+- [ProofAtlas](https://www.proofatlas.ai/collaboration/borsuk-problem-r4/): four-dimensional effort, no corresponding eight-dimensional result found.
+
+## 2026-12-10 UTC — retained-hull extension
 
 No prior proof, stronger result on the same class, or counterexample to the common-pair/old-row implication for compatible retained-hull inputs found (2026-11-10 onward, plus undated prior-work search).
 

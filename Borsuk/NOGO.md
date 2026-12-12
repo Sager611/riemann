@@ -11,6 +11,7 @@ One line per item: id — claim — evidence (round).
 
 ## Proved (proof or exact certificate)
 
+- [R113](rounds/R113.md), restricted rules only: either chord test can pass without the other on one nonregular family, yet reversal passes both (4); nine sites defeat common .6 heights (5); finite exact-unit restrictions and disjoint forced halos do not guarantee a compact choice in one frame (6). Two strict triples reject one cut table (7). One-change, synchronized-side and no-swap low-only rules fail on three respective inputs with full common repairs (8).
 - [R112](rounds/R112.md), restricted rules only: a lower four-point input defeats the full-band crossed-angle cut (4); fixed high choices or reserve-only switches can fail although full lists extend (5); both height-maximizing axes fail at every roll on the diamond (6); a tetrahedral quartet blocks every relabelling of the displayed table, not every table (7); checking canonical no-swap rows alone misses a layer loan (8).
 - Q10 (ℝ⁵, r = 1/3): T < √(809999/1000000) barred for all six-colouring rules; T < √(84639/100000) barred for fixed partitions of the F2 slab. Neither bars set-dependent margins near 1 — [R104](rounds/R104.md).
 - Q10: on an invariant two-orbit hull, every transverse rotation of the φ=0 fan for the specified contact triangle has a part of diameter 1, regardless of ties. Other phases, contact selections and six-colourings survive — [R105](rounds/R105.md).
