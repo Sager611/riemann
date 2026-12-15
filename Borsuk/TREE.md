@@ -1,5 +1,7 @@
 # Borsuk in ℝ⁴–ℝ⁸: approach tree
 
+[Current tests since R113](PROGRESS.md): [four-contact regions](dims/n4.md) · [reserve colours](dims/n5.md) · [two tetrahedra](dims/n6.md) · [hull overlaps](dims/n7.md) · [H3a collapses](dims/n8.md). The table below records the evidence through R113.
+
 Roots B_n (n = 4–8, equal objectives): every bounded X ⊂ ℝⁿ with diam X > 0 splits into n + 1 parts of diameter < diam X. n = 4 nodes below; n = 5–8 nodes in their section and LEDGER. Known: 5 ≤ b(4) ≤ 6 (arXiv:2611.17375, 2611.16775; R001).
 Status: open | active | dead (only with a proof: NOGO.md "Proven"; unproven verdicts stay open, Adrian 29 Nov). Rank = chance × payoff (1–5 each).
 

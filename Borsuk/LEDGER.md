@@ -1,6 +1,6 @@
 # Borsuk n = 4–8 — dependency ledger
 
-No dimension is Lean-settled. [R113](rounds/R113.md) records the reviewed contact-row results. Protect one distinct research turn per dimension before repeating an extension. Order: **8 → 4 → 6 → 7 → 5**. The n=8 two-component and n=4 joint-labelling tests are complete. The next research turn is n=6. The numbered entry under each dimension gives the decision, control and retry. Older rows are evidence, not assignments.
+No dimension is Lean-settled. See [current tests and open questions](PROGRESS.md) for work since [R113](rounds/R113.md). The numbered entries below are the R113 baseline, not the current queue. A successful replay does not promote a claim to a reviewed result.
 
 Do not repeat pool enlargement, fixed-frame chains or table relabelling without naming the decision that could change. Retain unrefuted approaches with a changed test. Revisit D7/Q11 on a non-clique-covered critical graph with a rank-sensitive stress test; rejection excludes that candidate, not disproof.
 

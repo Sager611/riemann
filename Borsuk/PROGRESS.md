@@ -1,12 +1,12 @@
-Read the row of a dimension n: its link opens the proof or disproof once that dimension is settled, and its current status until then.
+**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 46 later submissions have been rerun. Independent proof review is still pending.
 
-| Dimension | Borsuk's conjecture in ℝⁿ (n + 1 parts) |
-|---|---|
-| n = 4 | [open — status](dims/n4.md) |
-| n = 5 | [open — status](dims/n5.md) |
-| n = 6 | [open — status](dims/n6.md) |
-| n = 7 | [open — status](dims/n7.md) |
-| n = 8 | [open — status](dims/n8.md) |
+| Dimension | Borsuk’s conjecture | Latest test · 2026-12-15 | Open question |
+|---|---|---|---|
+| n = 4 | [open — status](dims/n4.md) | Tested five balls on two regions defined by distance constraints. | Can five parts work even when those balls leave holes? |
+| n = 5 | [open — status](dims/n5.md) | On 24 sites, 48 choices of a largest colour class failed as a reserve. | Can moving individual sites always repair the colouring? |
+| n = 6 | [open — status](dims/n6.md) | Tested one seven-part rule on two orientations of a weight pattern. | Can the same rule handle all weights on the remaining sites? |
+| n = 7 | [open — status](dims/n7.md) | Tested whether the convex hulls of seven classes on a sphere must overlap in two different groups of four. | Can the overlaps and the diameter bound coexist? |
+| n = 8 | [open — status](dims/n8.md) | Checked 17,592 distinct ways to remove two disjoint independent triples from H3a. | Can the graph be realised with one collapsed triple, or none? |
 
 ## Changelog
 
@@ -75,3 +75,4 @@ Read the row of a dimension n: its link opens the proof or disproof once that di
 | 2026-12-10 14:10 | Wave 10 (all reviewed, checkers replayed): n = 4 — an external computer-assisted theorem, audited and re-run here, settles every set whose squared circumradius is at most 0.3092; the three-contact case is now proved on paper for up to three nearby points per contact, and for any number of points in several angular patterns; above 0.322 a smallest counterexample would need at least eight nearby points; n = 5 — inputs that defeat every earlier test still colour; n = 6 — longer borrowing chains are repaired by rotating the frame; n = 7 — the best candidate solutions of the auxiliary system fail just above the target; n = 8 — the protected 60-point example still colours after up to four added points. |
 | 2026-12-10 21:05 | [R112](rounds/R112.md): In four dimensions a finite-grid criterion and bounded-profile cases are proved; in five, two exterior edges can share a frame under separation; in six, the frame problem reduces to a compact set hitting and avoiding specified edges. The seven-dimensional table passes two more cut classes but not the full test. In eight, one parent per point preserves every far edge in a specified hull. All five dimensions remain open. |
 | 2026-12-12 01:08 | [R113](rounds/R113.md): One orientation separates both kinds of unit chord throughout a four-dimensional five-contact family. In five dimensions only one of two exterior edges needs a small endpoint; in six a fixed frame can fail on a compact input although every finite exact-unit restriction passes. One seven-dimensional cut table clears three specified classes but fails the full target. All three eight-dimensional test inputs admit common repairs for both paths. No dimension settled. |
+| 2026-12-15 16:36 | Separated new checks from reviewed results. Since R113: 9 submissions checked in each of dimensions 4, 5, 6 and 8; 10 in dimension 7. No change to the five open verdicts. |
