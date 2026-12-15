@@ -1,11 +1,11 @@
-**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 50 later submissions have been rerun. Independent proof review is still pending.
+**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 52 later submissions have been rerun. Independent proof review is still pending.
 
 | Dimension | Borsuk’s conjecture | Latest test · 2026-12-15 | Open question |
 |---|---|---|---|
 | n = 4 | [open — status](dims/n4.md) | In two test regions, five nearest-centre cells passed even though the five radius-½ balls left holes. | Which other contact configurations force a region that this method can split? |
-| n = 5 | [open — status](dims/n5.md) | On 18 exterior sites, all eight global sign choices failed even with a free reserve. Switching one axis worked. | Can local switches always give four shorter parts in the compact paired model? |
+| n = 5 | [open — status](dims/n5.md) | For paired configurations with small connected components, 21 sign patterns worked directly and six needed a split. | Can large connected components still prevent four shorter parts when three old exterior colours are available? |
 | n = 6 | [open — status](dims/n6.md) | Tested one seven-part rule combining arbitrary 2×2 weights with near-uniform 2×3 and 3×2 weights. | Can it cover the other weights, or work without the second tetrahedron? |
-| n = 7 | [open — status](dims/n7.md) | Tested whether the convex hulls of seven classes on a sphere must overlap in two different groups of four. | Can the overlaps and the diameter bound coexist? |
+| n = 7 | [open — status](dims/n7.md) | On a test set, a unit equilateral triangle failed at scale √(7/8), but a shorter triangle worked at the larger scale 117/125. | Can an adjustable triangle handle every four-contact input at a scale above √(7/8)? |
 | n = 8 | [open — status](dims/n8.md) | After removing one independent triple from H3a, 153 of 234 choices retained a prescribed seven-clique. | Can the remaining 25 labels fit on the unit sphere without four pairwise short labels? |
 
 ## Changelog
@@ -77,3 +77,4 @@
 | 2026-12-12 01:08 | [R113](rounds/R113.md): One orientation separates both kinds of unit chord throughout a four-dimensional five-contact family. In five dimensions only one of two exterior edges needs a small endpoint; in six a fixed frame can fail on a compact input although every finite exact-unit restriction passes. One seven-dimensional cut table clears three specified classes but fails the full target. All three eight-dimensional test inputs admit common repairs for both paths. No dimension settled. |
 | 2026-12-15 16:36 | Separated new checks from reviewed results. Since R113: 9 submissions checked in each of dimensions 4, 5, 6 and 8; 10 in dimension 7. No change to the five open verdicts. |
 | 2026-12-15 18:56 | Replayed four more checks: nearest-centre cells (4), a local sign switch (5), mixed weights (6) and a unit-sphere test (8). Ten submissions per dimension since R113; all await independent proof review. |
+| 2026-12-15 19:32 | Replayed the small-component test (5) and the shorter-triangle construction (7). Since R113: 11 submissions checked in each of dimensions 5 and 7, 10 in each of 4, 6 and 8. Independent proof review pending. |
