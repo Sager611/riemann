@@ -1,12 +1,12 @@
-**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 52 later submissions have been rerun. Independent proof review is still pending.
+**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 57 later submissions have been rerun. Independent proof review is still pending.
 
 | Dimension | Borsuk’s conjecture | Latest test · 2026-12-15 | Open question |
 |---|---|---|---|
-| n = 4 | [open — status](dims/n4.md) | In two test regions, five nearest-centre cells passed even though the five radius-½ balls left holes. | Which other contact configurations force a region that this method can split? |
-| n = 5 | [open — status](dims/n5.md) | For paired configurations with small connected components, 21 sign patterns worked directly and six needed a split. | Can large connected components still prevent four shorter parts when three old exterior colours are available? |
-| n = 6 | [open — status](dims/n6.md) | Tested one seven-part rule combining arbitrary 2×2 weights with near-uniform 2×3 and 3×2 weights. | Can it cover the other weights, or work without the second tetrahedron? |
-| n = 7 | [open — status](dims/n7.md) | On a test set, a unit equilateral triangle failed at scale √(7/8), but a shorter triangle worked at the larger scale 117/125. | Can an adjustable triangle handle every four-contact input at a scale above √(7/8)? |
-| n = 8 | [open — status](dims/n8.md) | After removing one independent triple from H3a, 153 of 234 choices retained a prescribed seven-clique. | Can the remaining 25 labels fit on the unit sphere without four pairwise short labels? |
+| n = 4 | [open — status](dims/n4.md) | Five cells covered the regular four-contact lens for b ≤ 29/80, using only the four contacts and the height bound. | Can five parts cover the remaining slabs, 29/80 < b ≤ 1/2? |
+| n = 5 | [open — status](dims/n5.md) | Tested a four-part cover with small connected components in two paired types and a large connected arc in the third. | Can two types have large components and still admit four shorter parts under the exterior colouring hypothesis? |
+| n = 6 | [open — status](dims/n6.md) | The 18- and 33-site checks passed for a seven-part rule adding dense blocks and near-uniform 3×3 weights. | Can the rule handle uneven weights when both blocks have a coordinate below 1/5? |
+| n = 7 | [open — status](dims/n7.md) | On a displaced test set, tilting a centred triangle retained more than 15/16 of the scale. Shifting a horizontal triangle retained more than 117/125. | Can an adjustable triangle handle every four-contact input at a scale above √(7/8)? |
+| n = 8 | [open — status](dims/n8.md) | For 67 of 234 triple deletions in H3a, the checks force a unit eight-clique or two coincident labels in the unit-sphere model. | Can a full-dimensional placement avoid a unit eight-clique, even allowing coincidences? |
 
 ## Changelog
 
@@ -78,3 +78,4 @@
 | 2026-12-15 16:36 | Separated new checks from reviewed results. Since R113: 9 submissions checked in each of dimensions 4, 5, 6 and 8; 10 in dimension 7. No change to the five open verdicts. |
 | 2026-12-15 18:56 | Replayed four more checks: nearest-centre cells (4), a local sign switch (5), mixed weights (6) and a unit-sphere test (8). Ten submissions per dimension since R113; all await independent proof review. |
 | 2026-12-15 19:32 | Replayed the small-component test (5) and the shorter-triangle construction (7). Since R113: 11 submissions checked in each of dimensions 5 and 7, 10 in each of 4, 6 and 8. Independent proof review pending. |
+| 2026-12-15 21:52 | Replayed one new submission per dimension: regular slabs (4), a large paired arc (5), dense weights (6), tilted triangles (7) and forced coincidences (8). Since R113: 11 each in 4, 6 and 8; 12 each in 5 and 7. All await independent review. |
