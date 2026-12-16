@@ -1,12 +1,12 @@
-**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 82 later submissions have been rerun. Independent proof review is still pending.
+**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 87 later submissions have been rerun. Independent proof review is still pending.
 
 | Dimension | Borsuk’s conjecture | Latest test · 2026-12-16 | Open question |
 |---|---|---|---|
-| n = 4 | [open — status](dims/n4.md) | The proposed five parts cover the upper half of a regular tetrahedral lens and two regions below it, with squared diameters ≤ 149/150. | Can one label per signed column cover the whole one-sided lens? |
-| n = 5 | [open — status](dims/n5.md) | Eight axes defeat both cyclic orders when only the negative side can use a spare. Letting both sides use it repairs even a connected enlargement. | Does a three-part cover of the paired exterior always allow four parts including the contacts? |
-| n = 6 | [open — status](dims/n6.md) | In the double-tetrahedron lens, one adaptive seven-part rule combines the dominant sectors, inner half-ball and compatible subsets of 36 equal-weight centres. | Can the same seven parts accommodate unequal intermediate weights? |
-| n = 7 | [open — status](dims/n7.md) | The proposed eight-part cover joins three compact midpoint families on a star or triangle to the clipped inner half-ball. | Can eight parts cover all six compact families and the inner clip at once? |
-| n = 8 | [open — status](dims/n8.md) | For 22 labels, the proposed obstruction to splitting five coincident triples now includes limits with a unit eight-clique. | Can a placement with no coincident triple exist away from those limits? |
+| n = 4 | [open — status](dims/n4.md) | No five-part cover by whole signed columns can be symmetric under the lens’s tetrahedral symmetries; an unsymmetric labelling of the tested columns works. | Can one label per signed column cover the whole one-sided lens? |
+| n = 5 | [open — status](dims/n5.md) | Keeping one whole part of a given three-part cover as the spare fails on a 27-axis example, for every choice of part. Deleting any axis repairs it. | Does a three-part cover of the paired exterior always allow four parts including the contacts? |
+| n = 6 | [open — status](dims/n6.md) | For one regular tetrahedron, seven parts with one uniform bound cover arbitrary compact midpoint links and the whole compatible inner region. | Can seven parts handle unequal intermediate weights and the unrestricted four-contact row? |
+| n = 7 | [open — status](dims/n7.md) | With exactly one opposite pair of midpoint families occupied, the proposed eight-part cover takes any compact neighbours and the whole inner clip. | Can eight parts cover all six compact families and the inner clip at once? |
+| n = 8 | [open — status](dims/n8.md) | On a common unit sphere without a unit eight-clique, four or more coincident triples allow at most 22 labels. | What happens with three or fewer coincident triples, an actual unit eight-clique, or no common sphere? |
 
 ## Changelog
 
@@ -84,3 +84,4 @@
 | 2026-12-16 05:22 | Replayed whole-fibre tests (4), one small-component type (5), three radial layers (6), antipodal midpoint families (7) and 9,200 local models (8). Since R113: 14 submissions each in 4, 6 and 8; 15 each in 5 and 7. Independent review pending. |
 | 2026-12-16 07:30 | Replayed the spare-label and diameter tests (4), cube patches (5), dominant sectors (6), clipped half-ball extensions (7) and five-triple limits (8). Since R113: 15 submissions each in 4, 6 and 8; 16 each in 5 and 7. Independent review pending. |
 | 2026-12-16 10:07 | Replayed signed-column tests (4), cyclic repairs (5), the joint three-region cover (6), adjacent midpoint families (7) and unit-clique limits (8). Since R113: 16 submissions each in 4, 6 and 8; 17 each in 5 and 7. Independent review pending. |
+| 2026-12-16 12:45 | Replayed symmetric column covers (4), whole-part spares (5), tetrahedral midpoint links with the inner region (6), one opposite pair with the clip (7) and four coincident triples (8). Since R113: 17 submissions each in 4, 6 and 8; 18 each in 5 and 7. Independent review pending. |
