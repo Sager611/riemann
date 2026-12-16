@@ -1,12 +1,12 @@
-**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 92 later submissions have been rerun. Independent proof review is still pending.
+**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 97 later submissions have been rerun. Independent proof review is still pending.
 
 | Dimension | Borsuk’s conjecture | Latest test · 2026-12-16 | Open question |
 |---|---|---|---|
-| n = 4 | [open — status](dims/n4.md) | 396 signed columns rule out every five-part cover that keeps each column whole; splitting one column once repairs that family. | Can five parts cover the lens if columns may split? |
-| n = 5 | [open — status](dims/n5.md) | Choosing a fresh three-part cover reduces to two balance tests. Exact eight- and nine-axis examples block the shortcuts; fresh covers repair both. | Does a three-part cover of the paired exterior always allow four parts including the contacts? |
-| n = 6 | [open — status](dims/n6.md) | A 22-site example blocks one intermediate site under every allowed designation of the adaptive seven-part rule; moving one site repairs it. | Can seven parts handle unequal intermediate weights and the unrestricted four-contact row? |
-| n = 7 | [open — status](dims/n7.md) | With two complete opposite pairs, every four-family input and several five- and six-family cases admit eight parts including the clip. | Can eight parts cover all six compact families and the inner clip at once? |
-| n = 8 | [open — status](dims/n8.md) | With exactly three coincident triples, three doubles exclude 23 labels and any double excludes 24; an exact 21-label placement exists. | Can 23 labels occur with three triples and at most two doubles, or with fewer triples? |
+| n = 4 | [open — status](dims/n4.md) | One seam per column covers a padded family of 570 column profiles with squared diameter ≤ 2499/2500; the equator alone needs four labels. | Can five parts cover the lens if columns may split? |
+| n = 5 | [open — status](dims/n5.md) | The ten-axis pattern left by the fresh-cover reduction is excluded at an explicit cutoff; a pinned example blocks a uniform cutoff on that route. | Does a three-part cover of the paired exterior always allow four parts including the contacts? |
+| n = 6 | [open — status](dims/n6.md) | No finite number of single-site loans rescues the adaptive seven-part rule; moving a whole cloud does. | Can seven parts handle unequal intermediate weights and the unrestricted four-contact row? |
+| n = 7 | [open — status](dims/n7.md) | With two complete opposite pairs, every input whose extra families are singleton-sided admits eight parts including the clip. | Do the remaining both-acute five- and six-family cases admit eight parts with the clip? |
+| n = 8 | [open — status](dims/n8.md) | At 23 labels with three coincident triples, two doubles cannot miss the same triangle; sharing two labels forces a non-coplanar five-cycle. | Can 23 labels occur with three triples and at most two doubles, or with fewer triples? |
 
 ## Changelog
 
@@ -86,3 +86,4 @@
 | 2026-12-16 10:07 | Replayed signed-column tests (4), cyclic repairs (5), the joint three-region cover (6), adjacent midpoint families (7) and unit-clique limits (8). Since R113: 16 submissions each in 4, 6 and 8; 17 each in 5 and 7. Independent review pending. |
 | 2026-12-16 12:45 | Replayed symmetric column covers (4), whole-part spares (5), tetrahedral midpoint links with the inner region (6), one opposite pair with the clip (7) and four coincident triples (8). Since R113: 17 submissions each in 4, 6 and 8; 18 each in 5 and 7. Independent review pending. |
 | 2026-12-16 15:50 | Replayed the whole-column obstruction (4), fresh-spare reduction (5), intermediate-site obstruction (6), two opposite pairs with the clip (7) and three coincident triples (8). Since R113: 18 submissions each in 4, 6 and 8; 19 each in 5 and 7. Independent review pending. |
+| 2026-12-16 18:45 | Replayed one-seam column covers (4), the explicit-cutoff exclusion (5), unbounded loan budgets (6), singleton-sided five- and six-family covers (7) and the 23-label triangle tests (8). Since R113: 19 submissions each in 4, 6 and 8; 20 each in 5 and 7. Independent review pending. |
