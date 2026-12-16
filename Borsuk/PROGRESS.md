@@ -1,12 +1,12 @@
-**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 67 later submissions have been rerun. Independent proof review is still pending.
+**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 72 later submissions have been rerun. Independent proof review is still pending.
 
 | Dimension | Borsuk’s conjecture | Latest test · 2026-12-16 | Open question |
 |---|---|---|---|
-| n = 4 | [open — status](dims/n4.md) | Three coordinate cuts reduce the regular lens to two cases. In both, a diameter-one set defeats the previous fixed labels. | Can five parts cover both cases if points may change labels? |
-| n = 5 | [open — status](dims/n5.md) | With two distinct axes in one type, the proposed four-part cover needs no prior colouring of the paired shell. | Does a three-part exterior still suffice when every type has at least three axes? |
-| n = 6 | [open — status](dims/n6.md) | Seven fixed parts passed the checks for the outer sphere and the inner radius-½ ball together, subject to the eight anchor constraints. | Can seven parts also cover the intervening radii? |
-| n = 7 | [open — status](dims/n7.md) | Two direct eight-part constructions bypass the three-contact bound: a tube about the tetrahedron’s span and a displaced radius-½ ball plus the four vertices. | Can the tube restriction be removed for a regular unit tetrahedron? |
-| n = 8 | [open — status](dims/n8.md) | For 49 of 234 independent triple deletions from H3a, the checks force a unit eight-clique in the spherical model without assuming a pair coincides. | What rules out the other 185 spherical cases, or produces a realization? |
+| n = 4 | [open — status](dims/n4.md) | Choosing one rule for each horizontal sum and height fails on 48 fibres in one trim. In the other, 25 fibres defeat every monotone height rule. | Can a nonmonotone rule work in the negative trim? Can splitting fibres repair the positive trim? |
+| n = 5 | [open — status](dims/n5.md) | For each fixed exterior three-part bound D < √3, the proposed four-part cover needs small connected components in just one type. | Can four parts handle the paired shell when all three types have large connected components? |
+| n = 6 | [open — status](dims/n6.md) | Seven parts now cover a third layer in the proposed construction: compatible equal-weight centres between the outer sphere and inner half-ball. | Can the same seven parts accommodate unequal weights after changing the labels? |
+| n = 7 | [open — status](dims/n7.md) | The proposed eight-part cover also handles compact antipodal families at transverse distance ½ above the six tetrahedron edge midpoints. | Can the midpoint families and the transverse tube be covered together? |
+| n = 8 | [open — status](dims/n8.md) | All 2,300 induced 22-label tests in each of four 25-label cases admit rank-eight models. They need not agree on shared sites. | Can the same 22 labels be placed without any three coinciding and without a unit eight-clique? |
 
 ## Changelog
 
@@ -81,3 +81,4 @@
 | 2026-12-15 21:52 | Replayed one new submission per dimension: regular slabs (4), a large paired arc (5), dense weights (6), tilted triangles (7) and forced coincidences (8). Since R113: 11 each in 4, 6 and 8; 12 each in 5 and 7. All await independent review. |
 | 2026-12-16 00:06 | Replayed five more checks: symmetry (4), a compact four-cover obstruction (5), fixed labels (6), arbitrary ball centres (7) and simplex intersections (8). Since R113: 12 each in 4, 6 and 8; 13 each in 5 and 7. Independent review pending. |
 | 2026-12-16 02:54 | Replayed the coordinate cuts (4), two-axis cover (5), two radial layers (6), direct tube cover (7) and 49 triple deletions (8). Since R113: 13 submissions each in 4, 6 and 8; 14 each in 5 and 7. Independent review pending. |
+| 2026-12-16 05:22 | Replayed whole-fibre tests (4), one small-component type (5), three radial layers (6), antipodal midpoint families (7) and 9,200 local models (8). Since R113: 14 submissions each in 4, 6 and 8; 15 each in 5 and 7. Independent review pending. |
