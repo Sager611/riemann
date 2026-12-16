@@ -1,12 +1,12 @@
-**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 62 later submissions have been rerun. Independent proof review is still pending.
+**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 67 later submissions have been rerun. Independent proof review is still pending.
 
 | Dimension | Borsuk’s conjecture | Latest test · 2026-12-16 | Open question |
 |---|---|---|---|
-| n = 4 | [open — status](dims/n4.md) | At b = 1−1/√3, 41 sites rule out a five-part cover respecting every tetrahedral symmetry. Four unrestricted parts work on those sites. | Can an asymmetric five-part cover handle the whole regular lens at this width? |
-| n = 5 | [open — status](dims/n5.md) | In a compact example with one pole, the diameter graph admits four colours. The proposed parity argument requires five strictly smaller parts. | Can the obstruction persist if the exterior already admits three strictly smaller parts? |
-| n = 6 | [open — status](dims/n6.md) | In two 14-site examples, one new point conflicts with all seven fixed labels. Reassigning one old point repairs each example. | Can the initial labels be chosen to cover the entire inner half-ball? |
-| n = 7 | [open — status](dims/n7.md) | With four regular unit contacts, the triangle construction now works for any centre of a radius-½ ball containing the remaining sites. | Can the resulting three-contact sets be covered by eight parts of diameter ≤ √(7/8)? |
-| n = 8 | [open — status](dims/n8.md) | Two checks forced eight mutually unit-separated sites after deleting (8,10,16) from H3a and identifying labels 1 and 13. | Do the same intersection constraints force eight such sites for other triple deletions? |
+| n = 4 | [open — status](dims/n4.md) | Three coordinate cuts reduce the regular lens to two cases. In both, a diameter-one set defeats the previous fixed labels. | Can five parts cover both cases if points may change labels? |
+| n = 5 | [open — status](dims/n5.md) | With two distinct axes in one type, the proposed four-part cover needs no prior colouring of the paired shell. | Does a three-part exterior still suffice when every type has at least three axes? |
+| n = 6 | [open — status](dims/n6.md) | Seven fixed parts passed the checks for the outer sphere and the inner radius-½ ball together, subject to the eight anchor constraints. | Can seven parts also cover the intervening radii? |
+| n = 7 | [open — status](dims/n7.md) | Two direct eight-part constructions bypass the three-contact bound: a tube about the tetrahedron’s span and a displaced radius-½ ball plus the four vertices. | Can the tube restriction be removed for a regular unit tetrahedron? |
+| n = 8 | [open — status](dims/n8.md) | For 49 of 234 independent triple deletions from H3a, the checks force a unit eight-clique in the spherical model without assuming a pair coincides. | What rules out the other 185 spherical cases, or produces a realization? |
 
 ## Changelog
 
@@ -80,3 +80,4 @@
 | 2026-12-15 19:32 | Replayed the small-component test (5) and the shorter-triangle construction (7). Since R113: 11 submissions checked in each of dimensions 5 and 7, 10 in each of 4, 6 and 8. Independent proof review pending. |
 | 2026-12-15 21:52 | Replayed one new submission per dimension: regular slabs (4), a large paired arc (5), dense weights (6), tilted triangles (7) and forced coincidences (8). Since R113: 11 each in 4, 6 and 8; 12 each in 5 and 7. All await independent review. |
 | 2026-12-16 00:06 | Replayed five more checks: symmetry (4), a compact four-cover obstruction (5), fixed labels (6), arbitrary ball centres (7) and simplex intersections (8). Since R113: 12 each in 4, 6 and 8; 13 each in 5 and 7. Independent review pending. |
+| 2026-12-16 02:54 | Replayed the coordinate cuts (4), two-axis cover (5), two radial layers (6), direct tube cover (7) and 49 triple deletions (8). Since R113: 13 submissions each in 4, 6 and 8; 14 each in 5 and 7. Independent review pending. |
