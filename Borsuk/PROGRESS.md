@@ -1,12 +1,12 @@
-**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 77 later submissions have been rerun. Independent proof review is still pending.
+**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 82 later submissions have been rerun. Independent proof review is still pending.
 
 | Dimension | Borsuk’s conjecture | Latest test · 2026-12-16 | Open question |
 |---|---|---|---|
-| n = 4 | [open — status](dims/n4.md) | The 11- and 38-fibre tests force a spare label at the diagonal tip and a squared diameter ≥ 1247/1250 for whole-fibre rules in either trim. | Can a rule with that spare label keep every diameter below one in the negative trim? |
-| n = 5 | [open — status](dims/n5.md) | On six spherical patches, the proposed four parts include the contacts. The exterior alone needs four strict parts despite a bipartite diameter graph. | When the exterior does admit three strict parts, can four always include the contacts? |
-| n = 6 | [open — status](dims/n6.md) | A fixed seven-part rule joins all points with a normalized anchor slack ≥ ¾ to the inner half-ball in the double-tetrahedron lens. | Can seven parts also cover the intervening points with every normalized slack below ¾? |
-| n = 7 | [open — status](dims/n7.md) | The proposed eight parts include the clipped inner half-ball for up to two compact midpoint families or up to four finite ones. | Can the inner half-ball be included for all six arbitrary compact families at once? |
-| n = 8 | [open — status](dims/n8.md) | For one 22-label test, two enumerations agree on a local obstruction to splitting five collapsed triples when no unit eight-clique forms. | Can triple-free placements approach a limit with five collapsed triples and a unit eight-clique? |
+| n = 4 | [open — status](dims/n4.md) | The proposed five parts cover the upper half of a regular tetrahedral lens and two regions below it, with squared diameters ≤ 149/150. | Can one label per signed column cover the whole one-sided lens? |
+| n = 5 | [open — status](dims/n5.md) | Eight axes defeat both cyclic orders when only the negative side can use a spare. Letting both sides use it repairs even a connected enlargement. | Does a three-part cover of the paired exterior always allow four parts including the contacts? |
+| n = 6 | [open — status](dims/n6.md) | In the double-tetrahedron lens, one adaptive seven-part rule combines the dominant sectors, inner half-ball and compatible subsets of 36 equal-weight centres. | Can the same seven parts accommodate unequal intermediate weights? |
+| n = 7 | [open — status](dims/n7.md) | The proposed eight-part cover joins three compact midpoint families on a star or triangle to the clipped inner half-ball. | Can eight parts cover all six compact families and the inner clip at once? |
+| n = 8 | [open — status](dims/n8.md) | For 22 labels, the proposed obstruction to splitting five coincident triples now includes limits with a unit eight-clique. | Can a placement with no coincident triple exist away from those limits? |
 
 ## Changelog
 
@@ -83,3 +83,4 @@
 | 2026-12-16 02:54 | Replayed the coordinate cuts (4), two-axis cover (5), two radial layers (6), direct tube cover (7) and 49 triple deletions (8). Since R113: 13 submissions each in 4, 6 and 8; 14 each in 5 and 7. Independent review pending. |
 | 2026-12-16 05:22 | Replayed whole-fibre tests (4), one small-component type (5), three radial layers (6), antipodal midpoint families (7) and 9,200 local models (8). Since R113: 14 submissions each in 4, 6 and 8; 15 each in 5 and 7. Independent review pending. |
 | 2026-12-16 07:30 | Replayed the spare-label and diameter tests (4), cube patches (5), dominant sectors (6), clipped half-ball extensions (7) and five-triple limits (8). Since R113: 15 submissions each in 4, 6 and 8; 16 each in 5 and 7. Independent review pending. |
+| 2026-12-16 10:07 | Replayed signed-column tests (4), cyclic repairs (5), the joint three-region cover (6), adjacent midpoint families (7) and unit-clique limits (8). Since R113: 16 submissions each in 4, 6 and 8; 17 each in 5 and 7. Independent review pending. |
