@@ -1,12 +1,12 @@
-**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 72 later submissions have been rerun. Independent proof review is still pending.
+**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 77 later submissions have been rerun. Independent proof review is still pending.
 
 | Dimension | Borsuk’s conjecture | Latest test · 2026-12-16 | Open question |
 |---|---|---|---|
-| n = 4 | [open — status](dims/n4.md) | Choosing one rule for each horizontal sum and height fails on 48 fibres in one trim. In the other, 25 fibres defeat every monotone height rule. | Can a nonmonotone rule work in the negative trim? Can splitting fibres repair the positive trim? |
-| n = 5 | [open — status](dims/n5.md) | For each fixed exterior three-part bound D < √3, the proposed four-part cover needs small connected components in just one type. | Can four parts handle the paired shell when all three types have large connected components? |
-| n = 6 | [open — status](dims/n6.md) | Seven parts now cover a third layer in the proposed construction: compatible equal-weight centres between the outer sphere and inner half-ball. | Can the same seven parts accommodate unequal weights after changing the labels? |
-| n = 7 | [open — status](dims/n7.md) | The proposed eight-part cover also handles compact antipodal families at transverse distance ½ above the six tetrahedron edge midpoints. | Can the midpoint families and the transverse tube be covered together? |
-| n = 8 | [open — status](dims/n8.md) | All 2,300 induced 22-label tests in each of four 25-label cases admit rank-eight models. They need not agree on shared sites. | Can the same 22 labels be placed without any three coinciding and without a unit eight-clique? |
+| n = 4 | [open — status](dims/n4.md) | The 11- and 38-fibre tests force a spare label at the diagonal tip and a squared diameter ≥ 1247/1250 for whole-fibre rules in either trim. | Can a rule with that spare label keep every diameter below one in the negative trim? |
+| n = 5 | [open — status](dims/n5.md) | On six spherical patches, the proposed four parts include the contacts. The exterior alone needs four strict parts despite a bipartite diameter graph. | When the exterior does admit three strict parts, can four always include the contacts? |
+| n = 6 | [open — status](dims/n6.md) | A fixed seven-part rule joins all points with a normalized anchor slack ≥ ¾ to the inner half-ball in the double-tetrahedron lens. | Can seven parts also cover the intervening points with every normalized slack below ¾? |
+| n = 7 | [open — status](dims/n7.md) | The proposed eight parts include the clipped inner half-ball for up to two compact midpoint families or up to four finite ones. | Can the inner half-ball be included for all six arbitrary compact families at once? |
+| n = 8 | [open — status](dims/n8.md) | For one 22-label test, two enumerations agree on a local obstruction to splitting five collapsed triples when no unit eight-clique forms. | Can triple-free placements approach a limit with five collapsed triples and a unit eight-clique? |
 
 ## Changelog
 
@@ -82,3 +82,4 @@
 | 2026-12-16 00:06 | Replayed five more checks: symmetry (4), a compact four-cover obstruction (5), fixed labels (6), arbitrary ball centres (7) and simplex intersections (8). Since R113: 12 each in 4, 6 and 8; 13 each in 5 and 7. Independent review pending. |
 | 2026-12-16 02:54 | Replayed the coordinate cuts (4), two-axis cover (5), two radial layers (6), direct tube cover (7) and 49 triple deletions (8). Since R113: 13 submissions each in 4, 6 and 8; 14 each in 5 and 7. Independent review pending. |
 | 2026-12-16 05:22 | Replayed whole-fibre tests (4), one small-component type (5), three radial layers (6), antipodal midpoint families (7) and 9,200 local models (8). Since R113: 14 submissions each in 4, 6 and 8; 15 each in 5 and 7. Independent review pending. |
+| 2026-12-16 07:30 | Replayed the spare-label and diameter tests (4), cube patches (5), dominant sectors (6), clipped half-ball extensions (7) and five-triple limits (8). Since R113: 15 submissions each in 4, 6 and 8; 16 each in 5 and 7. Independent review pending. |
