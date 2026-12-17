@@ -1,12 +1,12 @@
-**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 107 later submissions have been rerun. Independent proof review is still pending.
+**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 112 later submissions have been rerun. Independent proof review is still pending.
 
 | Dimension | Borsuk’s conjecture | Latest test · 2026-12-16 | Open question |
 |---|---|---|---|
-| n = 4 | [open — status](dims/n4.md) | The one-seam cover now reaches every lower column at depth ≥ 3/10 with squared diameter ≤ 599/600; an anchored core shows where pinned spares block it. | Can five parts cover the lens if columns may split? |
-| n = 5 | [open — status](dims/n5.md) | For old squared diameter B in [2, 3), three winding pairs give a fresh spare at squared max(B, 57/20); a seven-axis example escapes that route but still has a cover. | Does a three-part cover of the paired exterior always allow four parts including the contacts? |
-| n = 6 | [open — status](dims/n6.md) | One extra halo gives a uniform seven-part cover of the dominant sectors, central ball and thin core collars; a 62-site example defeats pure halos. | Can seven parts handle unequal intermediate weights and the unrestricted four-contact row? |
-| n = 7 | [open — status](dims/n7.md) | A submitted proof gives one uniform eight-part cover for the whole midpoint-family row, including the clip. | What remains beyond the midpoint-family row (tubes and general four-contact inputs)? |
-| n = 8 | [open — status](dims/n8.md) | Assuming McKay’s Ramsey (4,4) catalogues are complete, three coincident triples cannot carry 23 labels in any double pattern. | Can 23 labels occur with two or fewer coincident triples? |
+| n = 4 | [open — status](dims/n4.md) | An exact cover handles the whole lens above depth 3/10 (4,048 certified patches, ≤ 25 breakpoints per column). | Do the shallow and deep covers glue into one five-part cover of the lens? |
+| n = 5 | [open — status](dims/n5.md) | In the high band, sparse positive buckets give a fresh spare; an eight-axis example defeats every one-type balancing deletion but still has a whole-part repair. | Does a three-part cover of the paired exterior always allow four parts including the contacts? |
+| n = 6 | [open — status](dims/n6.md) | With the Type II edit, one bound 1 − 10⁻⁷ covers the missing-support weight rectangle, its tube and a dense profile box. | Can seven parts handle unequal intermediate weights and the unrestricted four-contact row? |
+| n = 7 | [open — status](dims/n7.md) | Adding the tube to the midpoint row: a 12-site example blocks every anchored fusion of the two covers; one reassignment repairs it. | What remains beyond the midpoint-family row (tubes and general four-contact inputs)? |
+| n = 8 | [open — status](dims/n8.md) | With two coincident triples, five doubles exclude 23 labels, and with four doubles every single label must miss a double. | Can 23 labels occur with two triples and at most four doubles, or with fewer triples? |
 
 ## Changelog
 
@@ -89,3 +89,4 @@
 | 2026-12-16 18:45 | Replayed one-seam column covers (4), the explicit-cutoff exclusion (5), unbounded loan budgets (6), singleton-sided five- and six-family covers (7) and the 23-label triangle tests (8). Since R113: 19 submissions each in 4, 6 and 8; 20 each in 5 and 7. Independent review pending. |
 | 2026-12-16 21:55 | Replayed seam-limited lens covers (4), the low-bound uniform cutoff (5), the whole-fibre obstruction (6), both-acute clip covers (7) and the one- and two-double exclusions (8). Since R113: 20 submissions each in 4, 6 and 8; 21 each in 5 and 7. Independent review pending. |
 | 2026-12-17 00:50 | Replayed lower-lens seam covers (4), winding-pair spares (5), halo collars (6), the uniform midpoint-row cover (7) and the zero-double exclusion (8). Since R113: 21 submissions each in 4, 6 and 8; 22 each in 5 and 7. Independent review pending. |
+| 2026-12-17 03:45 | Replayed the shallow-lens cover (4), sparse-bucket spares (5), the weighted tube cap (6), the tube–link fusion obstruction (7) and the two-triple double tests (8). Since R113: 22 submissions each in 4, 6 and 8; 23 each in 5 and 7. Independent review pending. |
