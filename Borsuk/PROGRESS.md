@@ -1,12 +1,12 @@
-**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 137 later submissions have been rerun. Independent proof review is still pending.
+**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 142 later submissions have been rerun. Independent proof review is still pending.
 
 | Dimension | Borsuk’s conjecture | % done | Latest test · 2026-12-17 | Open question |
 |---|---|---|---|---|
-| n = 4 | [open — status](dims/n4.md) | 30–40% | Gluing reduces to a three-dimensional bottom frontier with an exact net test; a convex example with frozen upper memberships blocks every strict continuation at caps 13/36. | Can freely chosen memberships glue the shallow and deep covers into one five-part cover of the lens? |
-| n = 5 | [open — status](dims/n5.md) | 15–25% | Blocks of cycle rank ≤ 3 get a uniform spare cutoff at squared 2.99985; a seven-axis family defeats the paired pivot but still has a cover. | Does a three-part cover of the paired exterior always allow four parts including the contacts? |
-| n = 6 | [open — status](dims/n6.md) | 15–25% | The bound 1 − 10⁻⁷ holds for arbitrary target pairs against five or six pins; a five-core baseline covers ten of twelve designate pairs. | Can seven parts handle the rest of the lens, unequal intermediate weights and the unrestricted four-contact row? |
-| n = 7 | [open — status](dims/n7.md) | 20–30% | Every adjacent pair of links, including rank-four nonorientable ones, now has a uniform eight-part cover with arbitrary tubes. | Can higher tube occupancies of the midpoint row, and general four-contact inputs, be covered by eight parts? |
-| n = 8 | [open — status](dims/n8.md) | 10–20% | Exact witnesses close the remaining eight-link row and all seven-link (3,3,0) hosts; more six- and seven-link hosts close with promotion. | Can 23 labels occur in the remaining six- and seven-link hosts or with at most one double, or with fewer triples? |
+| n = 4 | [open — status](dims/n4.md) | 30–40% | Exact net certificates show free gluing needs at least three ordinary deep labels and a squared shallow–cross bound of about 0.930 or more. | Can freely chosen gluing still give one strict five-part cover of the lens (bound below 1)? |
+| n = 5 | [open — status](dims/n5.md) | 15–25% | An unpinned transfer handles series-parallel blocks of any rank; an eight-axis rank-four family still has a cover at squared 9/4. | Does a three-part cover of the paired exterior always allow four parts including the contacts? |
+| n = 6 | [open — status](dims/n6.md) | 15–25% | Supplied frozen old parts can block every frame (42 sites, repaired by one membership); the last five-core pairs get a uniform baseline. | Can seven parts handle the rest of the lens, unequal intermediate weights and the unrestricted four-contact row? |
+| n = 7 | [open — status](dims/n7.md) | 20–30% | Eight-part covers now handle all occupancies with small caps (radius ≤ 1/21) and two wider fan classes; two loan rules fail but repair. | Can higher tube occupancies of the midpoint row, and general four-contact inputs, be covered by eight parts? |
+| n = 8 | [open — status](dims/n8.md) | 10–20% | A Gale certificate excludes the Paley graph on 17 vertices, closing the zero-double case without four-cliques; three more hosts are exhausted. | Can 23 labels occur in the remaining hosts, with one double or with zero doubles and a four-clique, or with fewer triples? |
 
 % done is a rough judgement, not a measurement: the share of each dimension’s reduced proof (contact rows; Open3, Open4, Open5 for n = 4) that has a submitted argument, discounted while independent review is pending.
 
@@ -98,3 +98,4 @@
 | 2026-12-17 12:53 | Added a % done column: rough ranges for how much of each dimension’s reduced proof has a submitted argument (Adrian) |
 | 2026-12-17 15:30 | Replayed the 146-site gluing obstruction (4), the triangle-free block transfer (5), single-residual schedules (6), five joint midpoint classes (7) and the nine-site limit exclusion (8). Since R113: 26 submissions each in 4, 6 and 8; 27 each in 5 and 7. Independent review pending. |
 | 2026-12-17 18:35 | Replayed the frozen-membership barrier (4), the low-rank cutoff (5), the five-core rematching (6), the adjacent-pair cover (7) and the link-row exhaustion (8). Since R113: 27 submissions each in 4, 6 and 8; 28 each in 5 and 7. Independent review pending. |
+| 2026-12-17 22:05 | Replayed the free-gluing barriers (4), the series-parallel transfer (5), the frozen-part obstruction (6), small-cap occupancies (7) and the Paley exclusion (8). Since R113: 28 submissions each in 4, 6 and 8; 29 each in 5 and 7. Independent review pending. |
