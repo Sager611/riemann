@@ -1,12 +1,12 @@
-**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 102 later submissions have been rerun. Independent proof review is still pending.
+**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 107 later submissions have been rerun. Independent proof review is still pending.
 
 | Dimension | Borsuk’s conjecture | Latest test · 2026-12-16 | Open question |
 |---|---|---|---|
-| n = 4 | [open — status](dims/n4.md) | One seam per column covers all upper columns and three lower regions with squared diameter ≤ 599/600; eight pinned columns can force three seams. | Can five parts cover the lens if columns may split? |
-| n = 5 | [open — status](dims/n5.md) | If the old three-part cover has squared diameter below 2, a fresh spare gives four parts with one uniform bound, 3 − 3/16384. | Does a three-part cover of the paired exterior always allow four parts including the contacts? |
-| n = 6 | [open — status](dims/n6.md) | Moving whole fibres also fails: a 38-site example forces an eight-clique in every frame; splitting one cloud repairs it. | Can seven parts handle unequal intermediate weights and the unrestricted four-contact row? |
-| n = 7 | [open — status](dims/n7.md) | Every both-acute input with two opposite pairs admits eight parts including the clip; uniformity across the row still needs one boundary lemma. | Does the singleton-sided boundary hold uniformly, completing the midpoint-family row with the clip? |
-| n = 8 | [open — status](dims/n8.md) | With three coincident triples, one or two doubles exclude 23 labels; the case without doubles reduces to rank-five realizability. | Can 23 labels occur with three triples and no doubles, or with fewer triples? |
+| n = 4 | [open — status](dims/n4.md) | The one-seam cover now reaches every lower column at depth ≥ 3/10 with squared diameter ≤ 599/600; an anchored core shows where pinned spares block it. | Can five parts cover the lens if columns may split? |
+| n = 5 | [open — status](dims/n5.md) | For old squared diameter B in [2, 3), three winding pairs give a fresh spare at squared max(B, 57/20); a seven-axis example escapes that route but still has a cover. | Does a three-part cover of the paired exterior always allow four parts including the contacts? |
+| n = 6 | [open — status](dims/n6.md) | One extra halo gives a uniform seven-part cover of the dominant sectors, central ball and thin core collars; a 62-site example defeats pure halos. | Can seven parts handle unequal intermediate weights and the unrestricted four-contact row? |
+| n = 7 | [open — status](dims/n7.md) | A submitted proof gives one uniform eight-part cover for the whole midpoint-family row, including the clip. | What remains beyond the midpoint-family row (tubes and general four-contact inputs)? |
+| n = 8 | [open — status](dims/n8.md) | Assuming McKay’s Ramsey (4,4) catalogues are complete, three coincident triples cannot carry 23 labels in any double pattern. | Can 23 labels occur with two or fewer coincident triples? |
 
 ## Changelog
 
@@ -88,3 +88,4 @@
 | 2026-12-16 15:50 | Replayed the whole-column obstruction (4), fresh-spare reduction (5), intermediate-site obstruction (6), two opposite pairs with the clip (7) and three coincident triples (8). Since R113: 18 submissions each in 4, 6 and 8; 19 each in 5 and 7. Independent review pending. |
 | 2026-12-16 18:45 | Replayed one-seam column covers (4), the explicit-cutoff exclusion (5), unbounded loan budgets (6), singleton-sided five- and six-family covers (7) and the 23-label triangle tests (8). Since R113: 19 submissions each in 4, 6 and 8; 20 each in 5 and 7. Independent review pending. |
 | 2026-12-16 21:55 | Replayed seam-limited lens covers (4), the low-bound uniform cutoff (5), the whole-fibre obstruction (6), both-acute clip covers (7) and the one- and two-double exclusions (8). Since R113: 20 submissions each in 4, 6 and 8; 21 each in 5 and 7. Independent review pending. |
+| 2026-12-17 00:50 | Replayed lower-lens seam covers (4), winding-pair spares (5), halo collars (6), the uniform midpoint-row cover (7) and the zero-double exclusion (8). Since R113: 21 submissions each in 4, 6 and 8; 22 each in 5 and 7. Independent review pending. |
