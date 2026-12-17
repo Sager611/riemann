@@ -1,12 +1,14 @@
 **0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 127 later submissions have been rerun. Independent proof review is still pending.
 
-| Dimension | Borsuk’s conjecture | Latest test · 2026-12-17 | Open question |
-|---|---|---|---|
-| n = 4 | [open — status](dims/n4.md) | An 18-site example blocks keeping the deep spare up to chart radius squared 3/8 and blocks deep splits in the original envelopes; widening plus splitting repairs it. | Can widened charts and split deep spares together glue the shallow and deep covers into one five-part cover of the lens? |
-| n = 5 | [open — status](dims/n5.md) | A marked nine-axis path always admits a crossing spare, and small clustered buckets give joint-cover cutoffs; a three-sun forbids every crossing but is not dense. | Does a three-part cover of the paired exterior always allow four parts including the contacts? |
-| n = 6 | [open — status](dims/n6.md) | The earlier regions and the receiver band coexist in one frame at bound 1 − 10⁻⁷; a Type II example shows one part cannot be kept for donors only. | Can seven parts handle the rest of the lens, unequal intermediate weights and the unrestricted four-contact row? |
-| n = 7 | [open — status](dims/n7.md) | The sphere–cap row now has a uniform strict eight-part cover with arbitrary compact tubes. | Can rows with non-round or extra links, and general four-contact inputs, be covered by eight parts? |
-| n = 8 | [open — status](dims/n8.md) | Exact certificates rule out three candidate graphs for two triples at 23 labels, and every limit with at most eight sites. | Can 23 labels occur with two triples and at most two doubles, or with fewer triples? |
+| Dimension | Borsuk’s conjecture | % done | Latest test · 2026-12-17 | Open question |
+|---|---|---|---|---|
+| n = 4 | [open — status](dims/n4.md) | 30–40% | An 18-site example blocks keeping the deep spare up to chart radius squared 3/8 and blocks deep splits in the original envelopes; widening plus splitting repairs it. | Can widened charts and split deep spares together glue the shallow and deep covers into one five-part cover of the lens? |
+| n = 5 | [open — status](dims/n5.md) | 15–25% | A marked nine-axis path always admits a crossing spare, and small clustered buckets give joint-cover cutoffs; a three-sun forbids every crossing but is not dense. | Does a three-part cover of the paired exterior always allow four parts including the contacts? |
+| n = 6 | [open — status](dims/n6.md) | 15–25% | The earlier regions and the receiver band coexist in one frame at bound 1 − 10⁻⁷; a Type II example shows one part cannot be kept for donors only. | Can seven parts handle the rest of the lens, unequal intermediate weights and the unrestricted four-contact row? |
+| n = 7 | [open — status](dims/n7.md) | 20–30% | The sphere–cap row now has a uniform strict eight-part cover with arbitrary compact tubes. | Can rows with non-round or extra links, and general four-contact inputs, be covered by eight parts? |
+| n = 8 | [open — status](dims/n8.md) | 10–20% | Exact certificates rule out three candidate graphs for two triples at 23 labels, and every limit with at most eight sites. | Can 23 labels occur with two triples and at most two doubles, or with fewer triples? |
+
+% done is a rough judgement, not a measurement: the share of each dimension’s reduced proof (contact rows; Open3, Open4, Open5 for n = 4) that has a submitted argument, discounted while independent review is pending.
 
 ## Changelog
 
@@ -93,3 +95,4 @@
 | 2026-12-17 06:55 | Replayed the gluing barriers (4), dense balanced fans (5), the wider tube cover (6), unanchored tube–row fusion (7) and the two-triple censuses for three to five doubles (8). Since R113: 23 submissions each in 4, 6 and 8; 24 each in 5 and 7. Independent review pending. |
 | 2026-12-17 09:35 | Replayed the deep-spare obstruction (4), one-sided height hits (5), the receiver band (6), arbitrary tubes on simple rows (7) and the residual five-clique exclusion (8). Since R113: 24 submissions each in 4, 6 and 8; 25 each in 5 and 7. Independent review pending. |
 | 2026-12-17 12:00 | Replayed the widen-or-split obstruction (4), clustered crossings (5), one-frame coexistence (6), the sphere–cap row cover (7) and the excluded candidate graphs (8). Since R113: 25 submissions each in 4, 6 and 8; 26 each in 5 and 7. Independent review pending. |
+| 2026-12-17 12:53 | Added a % done column: rough ranges for how much of each dimension’s reduced proof has a submitted argument (Adrian) |
