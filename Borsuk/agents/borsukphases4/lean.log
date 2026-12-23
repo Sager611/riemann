@@ -1,0 +1,5 @@
+'Endpoint.identity_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.contact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.finite_reduction' depends on axioms: [Classical.choice]
+'Endpoint.band_step' depends on axioms: [propext, Classical.choice, Quot.sound]
