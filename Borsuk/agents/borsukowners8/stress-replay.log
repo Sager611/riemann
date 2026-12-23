@@ -1,0 +1,4 @@
+positive: nonplanar 5-cycle, rank 3, nine colours
+negative: repeated singleton and pair, rank 1 but Y+owners K7
+abstract: asymmetric vertex-10-critical K8-free support
+memcap: peak 25 MB, rc 0, 1 s

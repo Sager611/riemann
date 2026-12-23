@@ -1,0 +1,5 @@
+'D7TwoPorts.link_sq_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D7TwoPorts.clash_common_singleton' depends on axioms: [propext, Quot.sound]
+'D7TwoPorts.triangle_two_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D7TwoPorts.two_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+memcap: peak 1340 MB, rc 0, 45 s

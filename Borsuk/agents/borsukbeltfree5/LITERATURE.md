@@ -1,0 +1,11 @@
+# Q10 literature · 2026-12-21 UTC
+
+No prior solution found for the pinned mixed-sign, low-positive-belt extension or its core-free uniform version. Searches do not rule out unpublished work.
+
+- GXL Evidence API first (one query): three pairwise-diametral contacts, six parts, simultaneous signed belt. No supporting passage; retrieved near matches below do not settle this claim.
+- arXiv [math.MG new](https://arxiv.org/list/math.MG/new), [November](https://arxiv.org/list/math.MG/2026-11?show=2000), [December](https://arxiv.org/list/math.MG/2026-12?show=2000); [math.CO new](https://arxiv.org/list/math.CO/new), [November](https://arxiv.org/list/math.CO/2026-11?show=2000), [December](https://arxiv.org/list/math.CO/2026-12?show=2000). Title scans and targeted web searches found no direct match.
+- ★★★★ [Tolmachev, 2611.16775](https://arxiv.org/abs/2611.16775): three circumball contacts, four-parameter bodies and certified power diagrams; global bound 12 in ℝ⁵, not six. Circumball contacts need not be pairwise diametral.
+- ★★★★ [Arman et al., 2611.08198](https://arxiv.org/abs/2611.08198): six diameter-one **balls** do not suffice in ℝ⁵; not an obstruction to arbitrary smaller-diameter parts.
+- ★★★★ [Chalmers, 2611.17375](https://arxiv.org/abs/2611.17375): ℝ⁴ upper bound six, not Q10. ★★★ [Shadow boundaries, 2612.00866](https://arxiv.org/abs/2612.00866) concerns shadow boundaries. ★★★ [2612.29020](https://arxiv.org/abs/2612.29020) treats the ternary cube in dimensions 7–8. ★★★ [2611.05631](https://arxiv.org/abs/2611.05631) proves Brass's deletion conjecture in ℝ³.
+- [Zenodo newest](https://zenodo.org/api/records?q=Borsuk&sort=mostrecent&size=25) (50-result request rejected; 25-result fallback succeeded): ★★★ [25246007](https://zenodo.org/records/25246007), ℝ⁴ five parts at small/large circumradius; ★★ [25021397](https://zenodo.org/records/25021397) and ★★ [24991947](https://zenodo.org/records/24991947), ℝ⁴ notes; ★★ [24829824](https://zenodo.org/records/24829824) and ★★ [24773425](https://zenodo.org/records/24773425), ℝ⁴ special cases. No matching newer record in the returned set.
+- ★★ [ProofAtlas](https://proofatlas.ai/collaboration/borsuk-problem-r4/) is the ℝ⁴ project, not the signed ℝ⁵ extension.

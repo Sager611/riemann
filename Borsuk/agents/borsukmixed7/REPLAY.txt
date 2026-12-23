@@ -1,0 +1,7 @@
+lanes=7; marks=41; unit witnesses=14; high cutoff ties=21; mixed cutoff ties=1; eps<=1/10000
+bypass endpoint pairs=30; disjoint=7; hit number=7; complete gates + deletions >= 7; two-gate positive at deletions=5
+base bypasses and the gate lower bound persist for every eps<=1/4000
+frozen rainbow=8; same-colouring pair witnesses=7; joint marked chromatic number=3; incomplete gate rejected
+lanes=28; marks=117; unit witnesses=56; high cutoff ties=84; mixed cutoff ties=1; eps<=1/10000000
+bypass endpoint pairs=28; disjoint=28; hit number=28; complete gates + deletions >= 28; two-gate positive at deletions=26
+frozen rainbow=8; same-colouring pair witnesses=28; joint marked chromatic number=3; incomplete gate rejected

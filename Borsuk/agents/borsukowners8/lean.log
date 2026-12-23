@@ -1,0 +1,6 @@
+'D7Owners.single_cut_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D7Owners.double_cut_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D7Owners.double_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D7Owners.circle_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D7Owners.pivot_loan' depends on axioms: [propext, Classical.choice, Quot.sound]
+memcap: peak 1196 MB, rc 0, 83 s

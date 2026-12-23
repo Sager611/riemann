@@ -1,0 +1,3 @@
+'Q12Gates.binaryBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12Gates.completeJoinBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12Gates.cutBound' depends on axioms: [propext, Classical.choice, Quot.sound]

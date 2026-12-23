@@ -1,0 +1,4 @@
+'Q12Mixed.glueEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12Mixed.sevenLaneBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12Mixed.twoGateBoundary' does not depend on any axioms
+'Q12Mixed.matchedSquared' depends on axioms: [propext, Classical.choice, Quot.sound]

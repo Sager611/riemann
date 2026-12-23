@@ -1,0 +1,8 @@
+mixed path: 28 sites, 378 distances, 58 exact edges
+all nonedges <= 2999999999601/1000000000000; menus ([0], [1], [0, 1]); each edge feasible; 0 joint choices
+unfrozen two-cluster reselection (core unchanged): squared cutoff 1553923810021/1000000000000
+  xp frozen exact neighbors: u2:2 u3:3 u4:4 u5:5 up:1
+  xm frozen exact neighbors: u2:2 u3:3 u4:4 u5:5 um:0
+  y frozen exact neighbors: w2:2 w3:3 w4:4 w5:5
+two triangles: Gamma=3/4, E=1/4, alignment possible
+cross-active C4: Gamma=0, E=1, alignment excluded

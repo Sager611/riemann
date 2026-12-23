@@ -34,7 +34,7 @@ The source of the self-contained C checker was read against these statements: ro
 ## Replay and controls
 
 - The large-radius checker passes: diameter ≤ 0.999983828 for r ≥ 0.36635 and ≤ 0.999912490 for four anchors.
-- Two C checkers accept the small-radius tree (178,617 nodes, 29,925,981 leaves). The slower Python checker was not run.
+- Two C checkers and the arbitrary-precision Python checker accept the small-radius tree (178,617 nodes, 29,925,981 leaves).
 - [attack.py](attack.py) shares no code with the certificate. On 40 random five-contact systems with r ≤ 0.368 the largest same-label distance found was 0.976. Shifting the central threshold by −0.25 or +0.25 gives 1.078 and 1.007, so the attack detects broken rules. This is numerical evidence only.
 
 ## Consequence

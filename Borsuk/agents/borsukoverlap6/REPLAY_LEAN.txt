@@ -1,0 +1,19 @@
+'Borsuk.Overlap.window_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk.Overlap.contact_dot_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk.Overlap.double_cone_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk.Overlap.opposite_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk.Overlap.residual_overlap' does not depend on any axioms
+'Borsuk.Overlap.folded_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk.Overlap.folded_yy_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk.Overlap.folded_xy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk.Overlap.folded_xy_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk.Overlap.folded_xx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk.Overlap.folded_yy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk.Overlap.triangle_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk.Overlap.profile_and_triangle_distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk.Overlap.transport_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk.Overlap.pinned_contact_fails' does not depend on any axioms
+'Borsuk.Overlap.pinless_triangle_fails' depends on axioms: [propext]
+'Borsuk.Overlap.triangle_one_edge_deleted' depends on axioms: [propext]
+
+exit=0

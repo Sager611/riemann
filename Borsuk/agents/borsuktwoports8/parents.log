@@ -1,0 +1,15 @@
+
+Borsuk/agents/borsukstress8/check.py
+positive: nonplanar 5-cycle, rank 3, nine colours
+negative: repeated singleton and pair, rank 1 but Y+owners K7
+abstract: asymmetric vertex-10-critical K8-free support
+memcap: peak 16 MB, rc 0, 1 s
+
+Borsuk/agents/borsukowners8/check.py
+real (4, 5), 2 owners: loans=[(15,), (16,), (15, 16)]; colours=(6, 6, 6, 6, 5, 5, 1, 1, 2, 2, 3, 3, 4, 4, 0, 5, 6, 6, 6)
+real (14,), 2 owners: loans=[(15,), (16,), (15, 16)]; colours=(6, 6, 6, 6, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 6)
+real (4, 5), 4 owners: loans=[(15,), (15, 16), (15, 17), (15, 18), (15, 16, 17), (15, 16, 18), (15, 17, 18), (16, 17, 18), (15, 16, 17, 18)]; colours=(6, 6, 6, 6, 5, 5, 1, 1, 2, 2, 3, 3, 4, 4, 0, 5, 6, 6, 6)
+real owner triangle: loans=[(15, 16), (15, 17), (16, 17), (15, 16, 17)]; colours=(6, 6, 6, 6, 5, 5, 1, 1, 2, 2, 3, 3, 4, 4, 0, 5, 6, 7, 6)
+abstract repeated pair: loans=[]; chi=10; clique=(0, 1, 2, 6, 8, 10, 12, 14, 15, 16)
+partial abstract P4: middle edge in no maximum matching; chi=7
+memcap: peak 16 MB, rc 0, 1 s

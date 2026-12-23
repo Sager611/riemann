@@ -1,0 +1,7 @@
+'Q12Selector.project' depends on axioms: [Classical.choice]
+'Q12Selector.rename' depends on axioms: [Quot.sound]
+'Q12Selector.spare' depends on axioms: [Quot.sound]
+'Q12Selector.Demand.unary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12Selector.Demand.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12Selector.Demand.cycle_bad' depends on axioms: [propext, Quot.sound]
+memcap: peak 876 MB, rc 0, 7 s

@@ -1,0 +1,5 @@
+anchor pair/triple table: 54 exact templates
+fixture: 29 distinct compatible sites, 98 exact edges, 27 active cross pairs
+negative: 0/729 A-only two-star repairs with outside unchanged
+positive: six-label insertion with all old labels unchanged; global A-belt recolouring too
+EXACT OK
