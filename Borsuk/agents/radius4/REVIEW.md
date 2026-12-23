@@ -1,8 +1,8 @@
-# Review: five parts in ℝ⁴ for squared circumradius r ≥ 0.36635
+# Review: five parts in ℝ⁴ for squared circumradius r ≤ 0.30922 or r ≥ 0.36635
 
-**Verdict: accepted, large-radius half only.** Source: [Xiang, version 1.0.0](https://zenodo.org/records/25246007), Theorem 1 (r ≥ \(\rho\) = 7327/20000) and Theorem 2 (four anchors with own squared circumradius S ≥ 0.3641). Diameter is normalized to 1. The small-radius half (r ≤ 0.30922) was replayed but its argument was not audited. Nothing here is Lean-checked.
+**Verdict: accepted, both halves.** Source: [Xiang, version 1.0.0](https://zenodo.org/records/25246007), Theorem 1 (r ≤ 15461/50000 or r ≥ 7327/20000) and Theorem 2 (four anchors with own squared circumradius S ≥ 0.3641). Diameter is normalized to 1. Nothing here is Lean-checked.
 
-## Steps checked by hand
+## Large radius: steps checked by hand
 
 | Step | Check |
 |---|---|
@@ -17,6 +17,20 @@
 | Vertex lists | The completeness test recomputes incidence from the half-spaces, so the clipper need not be trusted |
 | Coverage | 330 closed cells: 91 by four anchors, 9 impossible, 230 inside table rows with a > 0 |
 
+## Small radius: steps checked by hand
+
+A random rotation of the five regular simplex cones puts some diameter pair inside one cone with probability below 1.
+
+| Step | Check |
+|---|---|
+| Endpoint shape | Negative cosine ≥ M = 1/(2r) − 1 with M² > 3/8. One, three or four active generators are impossible; the identities were re-expanded. The two-generator formula for ν² and the range s ≤ 1/10 follow |
+| Fifteen labels | Each endpoint is within arccos 0.92 of its pair's bisector. Overlapping pairs would give an angle ≤ 126.56°, but at least 126.86° is needed. So the two pairs are disjoint |
+| Circle subgroup | Coordinates (C, Z, P₁, P₂), the exchange map and the angle formula re-derived. Distance increases with phase on [0, 0.175] |
+| Clusters | Phases of one label cannot differ by 0.175 to 1.5. Within a cluster, a middle phase in [β, h − δ] contradicts the three-phase exclusion, so each cluster has measure ≤ h₀ = 0.13962 |
+| Union bound | At most four clusters. Three give 45h₀ = 6.2829 < 2π; four give at most 2π − 6 < 2π/15. Haar averaging over fifteen labels leaves a good rotation |
+
+The source of the self-contained C checker was read against these statements: root boxes, monotone enclosures, both exclusions, the 17 × 17 semidefinite test with its rotation error, and the quadratic bounds in the radial variable. Every split keeps both closed children.
+
 ## Replay and controls
 
 - The large-radius checker passes: diameter ≤ 0.999983828 for r ≥ 0.36635 and ≤ 0.999912490 for four anchors.
@@ -25,4 +39,4 @@
 
 ## Consequence
 
-[Open4 and Open5](../../LEDGER.md) lose their upper ends on paper: four contacts from 0.365 to 0.3641, five contacts from 0.375 to 0.36635. The Lean equivalence still carries the old ends. The rule cannot simply be continued: the source gives a contact lens at r = 0.3655 where it fails.
+On paper, [the open range in ℝ⁴](../../LEDGER.md) is now 0.30922 < r < 0.36635. Open3 starts at 0.30922 instead of 0.3042, Open4 ends at 0.3641 instead of 0.365, and Open5 ends at 0.36635 instead of 0.375. The Lean equivalence still carries the old ends. The large-radius rule cannot simply be continued: the source gives a contact lens at r = 0.3655 where it fails.

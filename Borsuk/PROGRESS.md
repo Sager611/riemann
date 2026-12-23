@@ -120,3 +120,4 @@
 | 2026-12-21 14:54 | ℝ⁴: [combined Lean proof](agents/borsukassemble4/REVIEW_REQUEST.md) passed independent replay and review. Closed branch-core extension now discharges the Open5 premise. G5 itself remains open. |
 | 2026-12-23 13:34 | ℝ⁴: replayed the certificates of [Xiang](https://zenodo.org/records/25246007), who claims five parts for r ≤ 0.30922 and r ≥ 0.36635. All three checkers run here passed. Paper argument not yet reviewed, so no obligation is discharged. |
 | 2026-12-23 13:41 | ℝ⁴: [audit](agents/radius4/REVIEW.md) accepted the large-radius half of [Xiang](https://zenodo.org/records/25246007): five parts for r ≥ 0.36635. Open5 now ends there on paper instead of at 0.375, and Open4 at 0.3641 instead of 0.365. Not in Lean. |
+| 2026-12-23 13:45 | ℝ⁴: [audit](agents/radius4/REVIEW.md) accepted the small-radius half too. The open window is now 0.30922 < r < 0.36635 on paper; Open3 starts at 0.30922. Not in Lean. |
