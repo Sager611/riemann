@@ -1,0 +1,2 @@
+'small_sphere_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorsukPrescribedJoin.no_single_port' depends on axioms: [propext, Classical.choice, Quot.sound]

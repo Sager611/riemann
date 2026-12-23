@@ -1,0 +1,4 @@
+base: d=8 theorem hypotheses pass
+added_complement_edge: d=8 theorem hypotheses pass
+six deliberately broken graph hypotheses rejected
+both minus 1,2: diameter 1, rank 8, pivot (3,7) unit, singleton 13 active, five pairs

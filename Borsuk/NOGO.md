@@ -11,6 +11,17 @@ One line per item: id — claim — evidence (round).
 
 ## Proved (proof or exact certificate)
 
+- ℝ⁴ Open5 — coverage and Lipschitz continuity alone do not ensure nonzero endpoint differences: on a unit equilateral triangle, constant unit bumps give identical scores at all endpoints for any common weights. [Lean control](agents/borsukassemble4/Control.lean): nonconstant weighted scores alone do not ensure nonzero differences.
+- ℝ⁴ Open5 — [two-colour branch extension fails](agents/borsukextend4/CONTROLS.md): the core has one unit edge, but the full circle admits no strict two-cover. Finite antipodal matchings miss the obstruction.
+- ℝ⁴ Open5 — no G5 cutoff T < √(2/3): [six simultaneous guards](agents/borsukg5/REVIEW_REQUEST.md). Larger cutoffs remain open.
+- ℝ⁷ Q12 — the stated maximum low-site and witness-pair packings can miss the eighth forbidden colour. [Retagging repairs the example](agents/borsukrainbow/REVIEW_REQUEST.md); no general impossibility follows.
+
+- [D7 all port sizes](agents/borsukports/REVIEW_REQUEST.md) — In ℝᵈ, d ≥ 4, join a 5-cycle completely to 2d−5 labels of independence ≤2. Three exterior labels cannot have unit distances to both blocks except on pairwise disjoint cliques in each block. Diameter ≤1; repeats and extra unit pairs allowed. Reviewed paper proof using Kupavskii’s spherical edge bound.
+
+- [D7 odd joins](agents/borsukrealize/REVIEW_REQUEST.md) — The two 19-vertex witnesses admit no diameter-one realization in ℝ⁸ even with additional unit pairs and coincident labels. Reviewed geometric proof; the small-sphere pairing step assumes diameter ≤1.
+
+- [Q10-ext-3/4](agents/borsukborrow/REVIEW_REQUEST.md) — Unrestricted exterior three-to-four transfer fails at old squared bound 3/4: 15 sites, no reserve or labels pinned. Reviewed proof and exact search; not an obstruction to six parts.
+
 - [R113](rounds/R113.md), restricted rules only: either chord test can pass without the other on one nonregular family, yet reversal passes both (4); nine sites defeat common .6 heights (5); finite exact-unit restrictions and disjoint forced halos do not guarantee a compact choice in one frame (6). Two strict triples reject one cut table (7). One-change, synchronized-side and no-swap low-only rules fail on three respective inputs with full common repairs (8).
 - [R112](rounds/R112.md), restricted rules only: a lower four-point input defeats the full-band crossed-angle cut (4); fixed high choices or reserve-only switches can fail although full lists extend (5); both height-maximizing axes fail at every roll on the diamond (6); a tetrahedral quartet blocks every relabelling of the displayed table, not every table (7); checking canonical no-swap rows alone misses a layer loan (8).
 - Q10 (ℝ⁵, r = 1/3): T < √(809999/1000000) barred for all six-colouring rules; T < √(84639/100000) barred for fixed partitions of the F2 slab. Neither bars set-dependent margins near 1 — [R104](rounds/R104.md).

@@ -1,0 +1,35 @@
+# Q10 review correction: independent 72-site replay
+
+Scope: fixed **input** rows on 34 matching axes; free old/new marks on the added site. The quotient ties all occurrences of each axis key. Neither claim pins rows in, nor settles, the unrestricted problem.
+
+## Exact realization and cutoff
+
+Let the contact-plane basis be `(a₀,a₁)` with Gram entries 1 on the diagonal, −1/2 off; `a₂=−a₀−a₁`. Use three orthogonal transverse coordinates with Gram `(3/8)I`. The point `(p,q,u)` therefore has squared norm `p²−pq+q²+(3/8)u·u`. An axis of type i contributes `−aᵢ/2 ± u` in these scaled coordinates. The literal 17 signed triples determine disjoint four-pole components and their old rows; the triples are also the proposed quotient edges, with endpoints `6i+r` for type i and input row index r.
+
+[hold_check.py](hold_check.py) constructs the coordinates from the seeds by two rational Rodrigues rotations; it imports no predecessor. The form `((1−|b|²)x+2 b×x+2(b·x)b)/(1+|b|²)` equals the predecessor's Cayley formula by the double-cross identity. A one-off equality check compared all 34 exact coordinates, type/old rows and signed triples, not rounded coordinates. The checker recomputes all 2,485 base squares: 34 antipodal hits, 34 matching hits, 68 contact-to-own-type hits and 3 contact hits. Every other square is positive and ≤ `T=3−4/10¹⁶`; all 71 points have norm 1.
+
+For the borrowed site, let `w=u₂₁−u₅₈`, and project `−(1,1,0)` perpendicularly to w to obtain n. Set `M=max n·uₖ`, `h=n·n`; the two maximizers are 21 and 58. For the unique positive root s of `hs²+2Ms=16/3`, the exact signs at `1/2` and `4/(3M)` give `s>1/2` and `sM>4/3`. At `z=(0,0,−sn)`, the squared norm is `2−3sM/4<1`, so the three contact squares are <2. The pole squares are `3−(3/4)s(M−n·uₖ)`; the rational lower gap `(3/8)(M−n·uₖ)` suffices to bound all 66 nonhits by T. Thus there are 141 exact edges on 72 sites. The two ports' untouched aliases are 17 and 10 respectively (same type, old mark and sign); both ports have old mark 1.
+
+## Four witnesses and quotient
+
+**Projection is exhaustive.** For each of the 12 potential `(old,new)` choices at z, filter reserve agreement and old port hits directly. For each remaining choice, enumerate the product of allowed new lists on each disjoint four-pole component. A list forbids its own contact label, requires the specified reserve equivalence, and at a port forbids z's new label. Retain exactly the products separating that component's four exact edges. The components are independent once z is fixed. A solution exists iff no component's list of products is empty. This yields exactly `(0,Q),(2,A₀),(2,A₁),(2,A₂)`. The checker prints **four** complete pole-label strings and independently checks every old and new monochromatic pair against the exact geometric cutoff, including port and contact constraints in every case.
+
+**Quotient is a different instance.** Each key identifies the plus poles and separately the minus poles. An allowed row is an ordered pair of distinct old marks and an ordered pair of distinct new labels excluding its type, with coordinatewise `old=0 ↔ new=Q`. These are exactly 12 rows per type when the old pair may change, or two when fixed. A signed edge compares opposite pole positions for +1 and equal positions for −1, on **both** rows. Keys not incident to the 17 hits impose only their own row constraints. The checker computes direct row supports from these definitions, deletes a row only if the opposite endpoint has no supported row, and branches on every remaining row of one key. An empty domain is impossible; a singleton state is read back against every edge. Each branch fixes a previously nonsingleton domain. This is complete without the original bitset search; it visits 3 states fixed-old and 25 variable-old. Both are UNSAT. Deleting the first hit alone makes variable-old SAT.
+
+**Imported algorithm audit.** In the pinned implementation the fixed-old phase bit parametrizes exactly the two valid new rows. `matched_fixture` verifies the exact hit/gap pattern, then forbids each incompatible bit pair. `model` resolves positive/negative occurrences before eliminating each variable. For a partial model of all resolvents, conflicting demands on the removed variable would falsify a retained resolvent; tautological resolvents cannot be falsified. Its reverse pass therefore recovers a bit or the final empty clause proves UNSAT. `tie_old_rows` adds both binary implications enforcing equality at fixed keys. The pinned variable-old solver uses the same row domain and signed comparisons as above, in bitmasks; queue propagation only deletes unsupported rows, then MRV tries every surviving one. The causal controls and replay conclusions do not rely on either implementation.
+
+| Predecessor | SHA-256 |
+|---|---|
+| [q10uncomp/check.py](../q10uncomp/check.py) | `aca90c7efaf97519b4ad63c1d92d61e1b49fce2edab3697bc0c797b9261eb7d5` |
+| [q10quotient/check.py](../q10quotient/check.py) | `d7830938372f5c4220495cf8e6a62a3b4d004e8f1048146bc8d74f37cb72ea2c` |
+| [borsukexterior/check.py](../borsukexterior/check.py) | `256ebf422c79cb740db9f5b0785abd4c6be28df61b7493287f158a4856fb766e` |
+
+## Guards and zero height
+
+Reserve edges use the **same** global old cover, not the geometric ordinary-label bounds. In particular the mirror condition is only used on two different types with an outer endpoint and sharing the same ordinary label; reserve pairs never need it. Dummy ordinary labels on reserve vertices have no significance. [Correction.lean](Correction.lean) guards all four ordinary endpoint hypotheses by two nonreserve tests. It does not claim existence of a globally extendible reserve.
+
+At zero height the cited common-pivot conclusion requires same-type acute raw lifts (in particular it cannot be deduced from mixed compatibility alone). Exact control: use scaled raw axes `(1,±1,0),(1,0,±1),(0,1,±1)`, types 0,1,2 respectively, dividing each by √2 for unit lifts. Put both poles of each axis into the zero-tilt construction. Within type the different axes are orthogonal, and mixed absolute dots are 1/2, so all 12 poles plus the contacts are compatible. Negativity of a triangle is exactly the product of its three signs being −1. Four triangles are negative, and for every type and each of its two axes one triangle misses it. Lean checks the integer Gram and this finite nonconcurrence. This rejects removal of the zero-height acuteness hypothesis, not the earlier conditional theorem or a nonzero-tilt claim.
+
+## Controls and replay
+
+`python -B -O Borsuk/agents/borsukborrow/hold_check.py`. Literal arguments and sole failed checks: `drop-port` → support signature (radius and nonhit bounds still pass with M recomputed); `old-collision` → old port only (2→1 with a fixed ordinary new label); `new-collision` → new port only (use the ordinary label of pole 21, old 2 unchanged). Both collision controls explicitly recheck reserve and base geometry constraints as well as the unaffected port guard. See [QA.md](QA.md) for commands and results. No full Lean formalization of the rational geometry or quotient search is claimed.

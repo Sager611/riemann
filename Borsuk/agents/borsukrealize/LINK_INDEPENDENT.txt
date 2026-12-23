@@ -1,0 +1,10 @@
+base: old=None; full=none; cliques={0: 1, 1: 19, 2: 132, 3: 432, 4: 724, 5: 629, 6: 267, 7: 43}
+added_complement_edge: old=None; full=none; cliques={0: 1, 1: 19, 2: 131, 3: 424, 4: 702, 5: 603, 6: 254, 7: 41}
+reject_A: old=A; full=A,B,C,D:dense; cliques={0: 1, 1: 10, 2: 44, 3: 112, 4: 182, 5: 196, 6: 140, 7: 64, 8: 17}
+reject_B: old=B; full=B,C,D:dense,D:two_disjoint_odd_cycles; cliques={0: 1, 1: 11, 2: 51, 3: 133, 4: 217, 5: 231, 6: 161, 7: 71, 8: 18}
+reject_C: old=C; full=C,D:dense; cliques={0: 1, 1: 11, 2: 51, 3: 131, 4: 205, 5: 201, 6: 121, 7: 41, 8: 6}
+reject_D_density: old=D:dense; full=D:dense; cliques={0: 1, 1: 13, 2: 65, 3: 165, 4: 235, 5: 191, 6: 83, 7: 15}
+reject_D_odd: old=D:two_disjoint_odd_cycles; full=D:two_disjoint_odd_cycles; cliques={0: 1, 1: 11, 2: 46, 3: 102, 4: 135, 5: 111, 6: 56, 7: 16, 8: 2}
+reject_E (full evaluator only): E
+stress minor: both pass; lost pivot and upper leak rejected
+metric controls: rectangle and simplex survive; line determinant -1/8

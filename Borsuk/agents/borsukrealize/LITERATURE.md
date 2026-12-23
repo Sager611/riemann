@@ -1,0 +1,14 @@
+# D7 literature check — 2026-12-20 UTC
+
+- ★★★ GXL evidence corpus, checked first: rank-eight EDM / exact diameter graph / ten colours; 65 retrieved, no support/refutation, including Batmanov–Voronov and Musin below.
+- ★★★ arXiv [math.MG new](https://arxiv.org/list/math.MG/new), [Nov](https://arxiv.org/list/math.MG/2026-11?show=2000), [Dec](https://arxiv.org/list/math.MG/2026-12?show=2000); [math.CO new](https://arxiv.org/list/math.CO/new), [Nov](https://arxiv.org/list/math.CO/2026-11?show=2000), [Dec](https://arxiv.org/list/math.CO/2026-12?show=2000). Targeted indexed arXiv search did not identify an additional D7 result.
+- ★★★ [Batmanov, 17 Dec](https://arxiv.org/abs/2612.29020v1): computer-assisted 9-colourability for every subset of the ternary cube in ℝ⁸, not arbitrary coordinates. Excludes that family, not general support-changing realizations.
+- ★★★ [Batmanov–Voronov, 25 Nov](https://arxiv.org/abs/2504.01233v2): Boolean-cube upper bounds in dimensions 10–11, not D7.
+- ★★★ [Musin](https://arxiv.org/abs/2511.03668): graph formulation/minimal embedding for two-distance sets; does not supply a rank-eight counterexample or handle arbitrary distance parameters by that formulation.
+- ★★★ [Tolmachev](https://arxiv.org/abs/2611.16775): upper bounds via contacts/spherical partitions; [Chalmers](https://arxiv.org/abs/2611.17375): dimension four; [López-Campos–Oliveros](https://arxiv.org/abs/2612.00866): shadow boundaries. No ℝ⁸ 10-chromatic diameter graph in these abstracts.
+- ★★ Zenodo [newest page 1](https://zenodo.org/api/records?q=Borsuk&sort=newest&size=25&page=1), [page 2](https://zenodo.org/api/records?q=Borsuk&sort=newest&size=25&page=2) (anonymous limit 25/page). [15 Dec](https://zenodo.org/records/25246007), [9 Dec notes](https://zenodo.org/records/25021397), [9 Dec computation](https://zenodo.org/records/24991947), [Pullagurla](https://zenodo.org/records/24829824), [Yu](https://zenodo.org/records/24773425) address ℝ⁴; similarly named Bing–Borsuk is unrelated.
+- ★★ [ProofAtlas collaboration](https://proofatlas.ai/collaboration/borsuk-problem-r4/), [open problems](https://proofatlas.ai/open-problems/): Borsuk item ℝ⁴, no D7 report found.
+
+No prior construction for general ℝ⁸ located; not a novelty verdict.
+
+Focused odd-join/one-port check (20 Dec): ★★★ GXL, 62 retrieved, no support/refutation; targeted arXiv search returned Musin and graph analogues, no matching obstruction. ★★★★ [Kupavskii](https://arxiv.org/abs/1306.3910v2) is a primary input for the large 2-sphere. ★★★ [A′](../graph/notes/A_alpha2.md), existing positive-index input, already allows coincident labels. Do not cite arXiv:2610.40367 as its related 3-diametral work: [the abstract](https://arxiv.org/abs/2610.40367) is ★★★ Bu–Lee–Sheng–Tsai–Yi on the two-distance ratio 1:√2. Equality used here is proved directly by Bessel, not a claim of new 3-diametral classification.

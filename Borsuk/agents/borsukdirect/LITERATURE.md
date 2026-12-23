@@ -1,0 +1,11 @@
+# Q10 literature screen — 2026-12-20 UTC
+
+- GXL first: 117 retrieved, none supports/refutes this six-part joint-extension claim. Relevant neutral abstracts below.
+- arXiv math.MG and math.CO: [MG new](https://arxiv.org/list/math.MG/new), [Nov](https://arxiv.org/list/math.MG/2026-11?show=2000), [Dec](https://arxiv.org/list/math.MG/2026-12?show=2000); [CO new](https://arxiv.org/list/math.CO/new), [Nov](https://arxiv.org/list/math.CO/2026-11?show=2000), [Dec](https://arxiv.org/list/math.CO/2026-12?show=2000). Also searched arXiv for five-dimensional six-part contact/simplex extensions and diameter partitions. No matching closure or improvement found.
+- ★★★★ [Contact points and spherical partitions](https://arxiv.org/abs/2611.16775), preprint: `b(5)≤12`; three-contact/power-diagram method, different target.
+- ★★★★ [Six diameter-one balls fail in five-space](https://arxiv.org/abs/2611.08198), preprint: obstruction to balls, not to arbitrary diameter-bounded parts.
+- ★★★★ [Four-dimensional Borsuk number five or six](https://arxiv.org/abs/2611.17375), Lean-checked upper bound; different dimension.
+- ★★★ [December discrete (7,8) preprint](https://arxiv.org/abs/2612.29020): `{-1,0,1}` cube only. ★★★ [December shadow boundaries](https://arxiv.org/abs/2612.00866): special constant-width boundaries, not the row.
+- [Zenodo newest](https://zenodo.org/api/records?q=Borsuk&sort=newest&size=25): newest four pages checked into November (size=50 rejected). ★★★ [25246007](https://zenodo.org/records/25246007), Dec 15, advances two squared-radius bands only in four-space. ★★ [25021397](https://zenodo.org/records/25021397), Dec 9, near-simplex working notes in four-space; ★★ [24991947](https://zenodo.org/records/24991947), Dec 9, unreviewed four-space computation. ★★★ [24829824](https://zenodo.org/records/24829824), Dec 6, computer-assisted four-space criteria; ★★ [24773425](https://zenodo.org/records/24773425), Dec 3, large-radius four-space ball claim. No Q10 result found.
+- ★★ [Two contacts, Dec 13](https://zenodo.org/records/25151627): claims `b(5)≤11` via caps and orthants, with linked formalization not audited here; no six-part regular three-contact result.
+- ★★★ [ProofAtlas Borsuk page](https://proofatlas.ai/collaboration/borsuk-problem-r4/): four-space, no five-space closure found. Search is a screen, not a novelty proof.

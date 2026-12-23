@@ -1,0 +1,9 @@
+# D7 literature check — 2026-12-20 UTC
+
+Scope: Euclidean ℝ⁸, diameter-one 10-chromatic sets, joins with exceptions, spherical cross-neighbour geometry. Lookback from 2026-11-20.
+
+- GXL first: 118 passages, all neutral on the asymmetric-join claim. [Extremal spherical polytopes](https://arxiv.org/abs/2301.13076) ★★★ studies three-dimensional spherical examples, not D7. [χ(ℝ⁸) ≥ 25](https://arxiv.org/abs/2603.14581) ★★★ concerns the unit-distance graph without a diameter cap.
+- arXiv math.MG and math.CO: [MG new](https://arxiv.org/list/math.MG/new), [MG Dec](https://arxiv.org/list/math.MG/2026-12?show=2000), [MG Nov](https://arxiv.org/list/math.MG/2026-11?show=2000), [CO new](https://arxiv.org/list/math.CO/new), [CO Dec](https://arxiv.org/list/math.CO/2026-12?show=2000), [CO Nov](https://arxiv.org/list/math.CO/2026-11?show=2000). Keyword scan and targeted indexed searches: no new applicable result found. [Brass's conjecture](https://arxiv.org/abs/2611.05631) ★★★ (abstract checked) concerns deletion and three-colourability in ℝ³.
+- [Zenodo newest](https://zenodo.org/api/records?q=Borsuk&sort=newest&size=25): pages 1–2 reach 2025-08; requested size 50 exceeds the anonymous limit. [Five-part Borsuk partitions in four dimensions](https://zenodo.org/records/25246007) ★★ (abstract checked; 2026-12-15) gives small/large circumradius ranges, not D7. Other recent title matches were ℝ⁴ or Hamming diameter eight, not an eight-dimensional Euclidean disproof.
+- [ProofAtlas Borsuk problem](https://proofatlas.ai/collaboration/borsuk-problem-r4/) ★★ is ℝ⁴; no relevant ℝ⁸ problem entry found on the sitemap. No matching prior theorem found for the port configurations; absence of search hits is not a novelty verdict.
+- Retained geometry input: [Kupavskii, *Diameter graphs in ℝ⁴*](https://arxiv.org/abs/1306.3910v2) ★★★★, Lemmas 1 and 3, yields the reviewed distinct-position two-sphere edge bound via central projection. Not an asymmetric-join theorem.

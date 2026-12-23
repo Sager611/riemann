@@ -1,0 +1,7 @@
+{"family": "base", "nv": 19, "n": 8, "violation": null}
+{"family": "added_complement_edge", "nv": 19, "n": 8, "violation": null}
+{"family": "reject_A", "nv": 10, "n": 8, "violation": ["A", [0, 1, 2, 3, 4, 5, 6, 7], [8, 9]]}
+{"family": "reject_B", "nv": 11, "n": 8, "violation": ["B", [0, 1, 2, 3, 4, 5, 6], 2]}
+{"family": "reject_C", "nv": 11, "n": 8, "violation": ["C", [0, 1, 2, 3, 4, 5], [6, 7, 8, 9, 10]]}
+{"family": "reject_D_density", "nv": 13, "n": 8, "violation": ["D:dense", [0, 1, 2, 3, 4], [5, 6, 7, 8, 9, 10, 11, 12]]}
+{"family": "reject_D_odd", "nv": 11, "n": 8, "violation": ["D:two_disjoint_odd_cycles", [0, 1, 2, 3, 4], [5, 6, 7]]}

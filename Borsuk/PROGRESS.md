@@ -1,12 +1,12 @@
-**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) is the latest reviewed round. The checks for 182 later submissions have been rerun. Independent proof review is still pending.
+**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) remains the last reviewed round. The [dependency ledger](LEDGER.md) distinguishes reviewed claims from replays and open tests.
 
-| Dimension | Borsuk’s conjecture | % done | Latest test · 2026-12-18 | Open question |
+| Dimension | Borsuk’s conjecture | % done | Latest test · 2026-12-20 | Open question |
 |---|---|---|---|---|
-| n = 4 | [open — status](dims/n4.md) | 30–40% | A rational probe and four far constraints obstruct every site-faithful weighting of the fixed 80-site palette, even with favourable ties. | Can an adaptive palette or a non-power partition cover the full-depth lens in five parts? |
-| n = 5 | [open — status](dims/n5.md) | 15–25% | Every old three-cover at squared cutoff 3/2 of the acute paired shell admits at least two whole-class reserves at the same fresh cutoff; the four-axis hinge is sharp. | Can adaptive reserve selection handle a larger old cutoff or a nonpaired exterior? |
-| n = 6 | [open — status](dims/n6.md) | 15–25% | All 24 canonical frames of the protected 110-site Type II seed survive the second singleton wave. Exact replay closes 30,845 exhaustion branches. | Can later waves or free reassignment handle the rest of the lens and the unrestricted four-contact row? |
-| n = 7 | [open — status](dims/n7.md) | 20–30% | Six incidences suffice uniformly for the fixed golden-ratio frame, full clip, radial segments and any two compatible tube sites. | Can the same budget cover three or more nonradial tube sites, and can general four-contact inputs be reduced to covered rows? |
-| n = 8 | [open — status](dims/n8.md) | 10–20% | Exact replay excludes 55 of the last 164 zero-double K₄ roots under the inherited hypotheses; 109 remain. | Can 23 labels occur in the 109 open zero-double roots, or with fewer triples? |
+| n = 4 | [open — status](dims/n4.md) | 30–40% | [Branch extension](agents/borsukassemble4/Assembly.lean) and [G5 equivalence](agents/borsukassemble4/Transport.lean) proved in Lean. [Six simultaneous guards](agents/borsukg5/REVIEW_REQUEST.md) force T ≥ √(2/3). | Can we resolve both Open3 reserves, Open4 gluing and the [Open5 guarded test](agents/borsukbranch/REVIEW_REQUEST.md)? |
+| n = 5 | [open — status](dims/n5.md) | 15–25% | [Six parts](agents/borsukdirect/REVIEW_REQUEST.md) work on a region containing the 15-site obstruction, or on that core with seven compatible additions. | Can we obtain one strict bound with only the three contacts fixed? |
+| n = 6 | [open — status](dims/n6.md) | 15–25% | [Guarded Q8](agents/borsukjoint6/REVIEW_REQUEST.md) reduces to a test on finite tables with real entries. | Is there one resolution where every compatible table admits a single frame and joint signs? |
+| n = 7 | [open — status](dims/n7.md) | 20–30% | [Radial completion](agents/borsukglobal/REVIEW_REQUEST.md) and a [buffered finite test](agents/borsukrainbow/REVIEW_REQUEST.md) passed review. Local choices need not agree. | Can eight colours cover the high frontier and leave at least one legal colour for each low site? |
+| n = 8 | [open — status](dims/n8.md) | 10–20% | The [complete 5-cycle join](agents/borsukports/REVIEW_REQUEST.md) with 11 labels of independence ≤2 and three exterior labels fails for all disjoint clique ports. | Can a ten-chromatic graph with nonclique exceptions or an incomplete join meet the distance constraints? |
 
 % done is a rough judgement, not a measurement: the share of each dimension’s reduced proof (contact rows; Open3, Open4, Open5 for n = 4) that has a submitted argument, discounted while independent review is pending.
 
@@ -107,3 +107,15 @@
 | 2026-12-18 15:25 | Replayed the height-monotone reserve barrier (4), the realized 34-axis cover (5), the post-forcing witnesses (6), the five-spare occupancy (7) and the further four-clique root exclusion (8). Since R113: 34 submissions each in 4, 6 and 8; 35 each in 5 and 7. Independent review pending. |
 | 2026-12-18 19:26 | Replayed seven Voronoi mesh barriers (4), the fixed-reserve 2-SAT barrier (5), the first-pass and mixed covers (6), the sharp six-loan frame (7), and 326 further zero-double root closures (8). Since R113: 35 submissions each in 4, 6 and 8; 36 each in 5 and 7. Independent review pending. |
 | 2026-12-18 22:04 | Replayed the fixed power-lift obstruction (4), two adaptive reserves (5), protected second-wave safety (6), the two-tube six-incidence cover (7), and 55 conditional root exclusions (8). Since R113: 36 submissions each in 4, 6 and 8; 37 each in 5 and 7. Independent review pending. |
+| 2026-12-20 04:39 | [Post-R113 checks](LEDGER.md): separate the reviewed fan, reserve, mesh and rank claims from the Q8, radial and odd-join replays. No change to the estimates. |
+| 2026-12-20 05:19 | Reviewed the sharp ℝ⁵ exterior transfer threshold. This closes one implication, not six-part Borsuk. |
+| 2026-12-20 06:13 | Independent reviews confirmed the ℝ⁸ link checks and the stronger prescribed-edge exclusion for two graphs. |
+| 2026-12-20 06:44 | ℝ⁸: removed the port-size restriction by a geometric proof using the spherical edge bound. Lean checks the Gram lemmas, not the full exclusion. |
+| 2026-12-20 06:57 | ℝ⁴: review confirmed the conditional two-reserve argument. Activation can appear at the limit, so checking the original inputs alone is insufficient. |
+| 2026-12-20 07:48 | ℝ⁴: [Lean](agents/borsukbranch/Guarded.lean) checks the Open5 equivalence assuming branch extension. Offsets alone lose a uniform margin; a joint repair reaches 32/33 on the control family. |
+| 2026-12-20 08:38 | ℝ⁵: independent review confirmed two direct six-part covers. The normalized squared bound 35/36 applies to the specified region, not to arbitrary seven-site additions. |
+| 2026-12-20 09:33 | ℝ⁶: independent review confirmed both reductions. A failed table at one resolution does not refute the guarded approach. |
+| 2026-12-20 15:56 | ℝ⁴: independent review accepted [closed branch-core extension](agents/borsukextend4/REVIEW_REQUEST.md). This discharges the Open5 extension premise on paper, not G5. Four supporting Lean lemmas replayed. |
+| 2026-12-21 02:16 | ℝ⁴: [two null-image steps](agents/borsuknull4/REVIEW_REQUEST.md) reviewed and Lean-checked. Still needed: separated supports, nonvanishing on branch directions, compact label sets and transport to each limit. |
+| 2026-12-21 14:54 | ℝ⁴: [combined Lean proof](agents/borsukassemble4/REVIEW_REQUEST.md) passed independent replay and review. Closed branch-core extension now discharges the Open5 premise. G5 itself remains open. |
+| 2026-12-23 13:34 | ℝ⁴: replayed the certificates of [Xiang](https://zenodo.org/records/25246007), who claims five parts for r ≤ 0.30922 and r ≥ 0.36635. All three checkers run here passed. Paper argument not yet reviewed, so no obligation is discharged. |

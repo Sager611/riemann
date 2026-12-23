@@ -1,0 +1,6 @@
+'Open5Extension.P6Extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open5Extension.endpoint_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open5Extension.ordered_endpoint_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open5Extension.maxLabel_sub_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open5Extension.no_double_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+memcap: peak 2338 MB, rc 0, 14 s
