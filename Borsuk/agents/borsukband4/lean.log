@@ -1,0 +1,7 @@
+'ContactFan.same_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactFan.sqrt_D_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactFan.bearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactFan.cell_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactFan.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactFan.side_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContactFan.cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
