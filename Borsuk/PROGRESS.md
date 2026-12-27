@@ -1,14 +1,14 @@
-**0 of 5 dimensions settled in Lean.** [R113](rounds/R113.md) remains the last reviewed round. The [dependency ledger](LEDGER.md) distinguishes reviewed claims from replays and open tests.
+**0 of 5 dimensions settled in Lean.** Since 23 December the work follows one measure: the squared radius r of the smallest ball around a set of diameter 1. Every set has 1/4 ≤ r ≤ n/(2n + 2). A dimension is settled when the whole range is settled. The [dependency ledger](LEDGER.md) lists proofs, reviews and open parts.
 
-| Dimension | Borsuk’s conjecture | % done | Latest test · 2026-12-20 | Open question |
-|---|---|---|---|---|
-| n = 4 | [open — status](dims/n4.md) | 30–40% | [Branch extension](agents/borsukassemble4/Assembly.lean) and [G5 equivalence](agents/borsukassemble4/Transport.lean) proved in Lean. [Six simultaneous guards](agents/borsukg5/REVIEW_REQUEST.md) force T ≥ √(2/3). | Can we resolve both Open3 reserves, Open4 gluing and the [Open5 guarded test](agents/borsukbranch/REVIEW_REQUEST.md)? |
-| n = 5 | [open — status](dims/n5.md) | 15–25% | [Six parts](agents/borsukdirect/REVIEW_REQUEST.md) work on a region containing the 15-site obstruction, or on that core with seven compatible additions. | Can we obtain one strict bound with only the three contacts fixed? |
-| n = 6 | [open — status](dims/n6.md) | 15–25% | [Guarded Q8](agents/borsukjoint6/REVIEW_REQUEST.md) reduces to a test on finite tables with real entries. | Is there one resolution where every compatible table admits a single frame and joint signs? |
-| n = 7 | [open — status](dims/n7.md) | 20–30% | [Radial completion](agents/borsukglobal/REVIEW_REQUEST.md) and a [buffered finite test](agents/borsukrainbow/REVIEW_REQUEST.md) passed review. Local choices need not agree. | Can eight colours cover the high frontier and leave at least one legal colour for each low site? |
-| n = 8 | [open — status](dims/n8.md) | 10–20% | The [complete 5-cycle join](agents/borsukports/REVIEW_REQUEST.md) with 11 labels of independence ≤2 and three exterior labels fails for all disjoint clique ports. | Can a ten-chromatic graph with nonclique exceptions or an incomplete join meet the distance constraints? |
+| Dimension | Borsuk’s conjecture | % done | Range of r settled on paper, all sets | Latest result · 2026-12-27 | Open question |
+|---|---|---|---|---|---|
+| n = 4 | [open — status](dims/n4.md) | 45–55% | r ≤ 0.30922 and r ≥ 0.3659 (62% of the range) | Sets with three contacts: settled for [r ≤ 0.322](agents/borsuktree4/PROOF.md) and [at r = 1/3](agents/borsukhalf4/REVIEW_REQUEST.md). [Balanced diameters](agents/borsuksector4/PROOF.md) reduce the rest of that case to bodies with six parameters. | Do all these bodies split? What replaces them for four and five contacts between 0.309 and 0.366? |
+| n = 5 | [open — status](dims/n5.md) | 20–30% | r ≤ 0.295 and r ≥ 0.4125 (30%) | [Rotation argument](agents/borsukmid5/PROOF.md) for small r, [one partition per support](agents/borsukfix5/PROOF.md) for large r. | Do partitions built from contacts and balanced diameters cover the middle? |
+| n = 6 | [open — status](dims/n6.md) | 15–25% | r ≤ 0.286 and r ≥ 0.4278 (21%) | First [explicit ranges](agents/borsukfix678/PROOF.md) at both ends. | The middle range, starting with three contacts. |
+| n = 7 | [open — status](dims/n7.md) | 20–30% | r ≤ 0.28182 and r ≥ 0.4372 (17%) | First [explicit ranges](agents/borsukfix678/PROOF.md) at both ends. | The middle range; eight colours for the high part of the earlier reduction. |
+| n = 8 | [open — status](dims/n8.md) | 10–20% | r ≤ 0.27783, and a tiny band at the top (14%) | First [explicit ranges](agents/borsukfix678/PROOF.md). [Nine colours](agents/borsuktwoports8/review/R1_2026-12-23.md) for one family of 19-point sets. | The middle range; can a ten-chromatic diameter graph exist? |
 
-% done is a rough judgement, not a measurement: the share of each dimension’s reduced proof (contact rows; Open3, Open4, Open5 for n = 4) that has a submitted argument, discounted while independent review is pending.
+"% done" is a rough judgement of how much of the proof exists, not a measurement and not a probability. The share in brackets is measured: the settled part of the interval from 1/4 to n/(2n + 2). It says nothing about difficulty, and the middle ranges are the hard part. "On paper" means proved and independently reviewed here, partly with computer certificates, but not Lean-checked.
 
 ## Changelog
 
@@ -133,3 +133,4 @@
 | 2026-12-27 11:27 | ℝ⁶–ℝ⁸: explicit settled ranges at small and large radius ([proof](agents/borsukfix678/PROOF.md), [review](agents/borsukfix678/review/R1_2026-12-27.md)): r ≤ 0.286, 0.28182, 0.27783 and r ≥ 77/180, 355/812, 4/9 − 9·10⁻³². The middle ranges are open. |
 | 2026-12-27 11:35 | ℝ⁵: small-radius range extended to r ≤ 0.295 ([proof](agents/borsukmid5/PROOF.md), [review](agents/borsukmid5/review/R1_2026-12-27.md)). |
 | 2026-12-27 11:52 | ℝ⁴: [balanced diameters](agents/borsuksector4/PROOF.md) proved and [reviewed](agents/borsuksector4/review/R1_2026-12-27.md). They reduce the last three-contact gap to partitions of bodies with six parameters. |
+| 2026-12-27 11:54 | Table brought up to date (it had stayed at 2026-12-20). New column: range of the squared radius settled on paper, with its measured share. n = 4 estimate raised from 30–40% to 45–55%, n = 5 from 15–25% to 20–30%. |
