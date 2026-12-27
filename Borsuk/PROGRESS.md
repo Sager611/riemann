@@ -132,3 +132,4 @@
 | 2026-12-27 11:26 | ℝ⁴, three contacts: r ≤ 0.322 ([proof](agents/borsuktree4/PROOF.md), [review](agents/borsuktree4/review/R1_2026-12-27.md)), with a lemma that restricts every counterexample below 1/3. |
 | 2026-12-27 11:27 | ℝ⁶–ℝ⁸: explicit settled ranges at small and large radius ([proof](agents/borsukfix678/PROOF.md), [review](agents/borsukfix678/review/R1_2026-12-27.md)): r ≤ 0.286, 0.28182, 0.27783 and r ≥ 77/180, 355/812, 4/9 − 9·10⁻³². The middle ranges are open. |
 | 2026-12-27 11:35 | ℝ⁵: small-radius range extended to r ≤ 0.295 ([proof](agents/borsukmid5/PROOF.md), [review](agents/borsukmid5/review/R1_2026-12-27.md)). |
+| 2026-12-27 11:52 | ℝ⁴: [balanced diameters](agents/borsuksector4/PROOF.md) proved and [reviewed](agents/borsuksector4/review/R1_2026-12-27.md). They reduce the last three-contact gap to partitions of bodies with six parameters. |
