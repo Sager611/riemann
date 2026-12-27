@@ -1,0 +1,10 @@
+# Open5 literature, 2026-12-27 UTC
+
+1. Five-contact simplex and radius criteria. Evidence search: 265 neutral passages, no match. [arXiv MG](https://arxiv.org/list/math.MG/2026-12?show=2000) and [CO](https://arxiv.org/list/math.CO/2026-12?show=2000) ★★★★ (November, December and new); [DataCite](https://api.datacite.org/dois?query=Borsuk) and [Zenodo](https://zenodo.org/api/records?q=Borsuk&sort=newest&size=25) ★★★ (two pages); [ProofAtlas](https://proofatlas.ai/collaboration/borsuk-problem-r4/) ★★★ (noncanonical face control open). No superseding result found.
+   - ★★★★★ [Xiang, small and large circumradius](https://hexagonmath.org/2612.02070v1), [source](https://zenodo.org/records/25246007): reviewed bounds 0.30922 and 0.36635, anchors at 0.3641. Use the light-contact frame, ordered gaps and tangent cuts; the 0.3655 obstruction concerns a specific rule on a full lens.
+   - ★★★★ [Pullagurla](https://decomposition.ai/papers/borsuk-4d-low-radius/): lower range through 0.3092 plus special cases. [Four-contact project](../borsukfour4/PROOF.md) addresses low radii using triples, including five-contact cases. Target the opposite end here.
+2. Ordered gaps, polar frame and 0.3655 obstruction: same listing scan, no new match; targeted search found no improvement on [Xiang §6](https://hexagonmath.org/2612.02070v1).
+3. Tetrahedral anchors below 0.3641, upper band below 0.36635: same listing scan, targeted search found no closer result (2026-12-27).
+4. Bernstein coefficients and four-anchor certificates: same listing scan, targeted search found no new match for the radius-coupled bound (2026-12-27). [Xiang §§2–4](https://zenodo.org/records/25246007) supplies the unconstrained series, cap, partition and clipping method.
+5. Ordered-gap obstruction and affine repair (2026-12-27): same listing scan; targeted results led back to [Xiang, limitation of the ordered rule](https://hexagonmath.org/2612.02070v1) ★★★★★. Its r = 0.3655, h = 0.038 example has S = 0.364056, above the new anchor threshold.
+6. Final check, 2026-12-27: same listing scan, no new match. Targeted search for 0.3659, 0.36384 and five parts found no superseding theorem.
