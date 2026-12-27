@@ -3,7 +3,7 @@
 | Dimension | Borsuk’s conjecture | % done | Range of r settled on paper, all sets | Latest result · 2026-12-27 | Open question |
 |---|---|---|---|---|---|
 | n = 4 | [open — status](dims/n4.md) | 45–55% | r ≤ 0.30922 and r ≥ 0.3659 (62% of the range) | Sets with three contacts: settled for [r ≤ 0.322](agents/borsuktree4/PROOF.md) and [at r = 1/3](agents/borsukhalf4/REVIEW_REQUEST.md). [Balanced diameters](agents/borsuksector4/PROOF.md) reduce the rest of that case to bodies with six parameters. | Do all these bodies split? What replaces them for four and five contacts between 0.309 and 0.366? |
-| n = 5 | [open — status](dims/n5.md) | 20–30% | r ≤ 0.295 and r ≥ 0.4125 (30%) | [Rotation argument](agents/borsukmid5/PROOF.md) for small r, [one partition per support](agents/borsukfix5/PROOF.md) for large r. | Do partitions built from contacts and balanced diameters cover the middle? |
+| n = 5 | [open — status](dims/n5.md) | 20–30% | r ≤ 0.295 and r ≥ 0.4065 (33%) | [Rotation argument](agents/borsukmid5/PROOF.md) for small r, [one partition per support](agents/borsukpart5/PROOF.md) for large r. | Do partitions built from contacts and balanced diameters cover the middle? |
 | n = 6 | [open — status](dims/n6.md) | 15–25% | r ≤ 0.286 and r ≥ 0.4278 (21%) | First [explicit ranges](agents/borsukfix678/PROOF.md) at both ends. | The middle range, starting with three contacts. |
 | n = 7 | [open — status](dims/n7.md) | 20–30% | r ≤ 0.28182 and r ≥ 0.4372 (17%) | First [explicit ranges](agents/borsukfix678/PROOF.md) at both ends. | The middle range; eight colours for the high part of the earlier reduction. |
 | n = 8 | [open — status](dims/n8.md) | 10–20% | r ≤ 0.27783, and a tiny band at the top (14%) | First [explicit ranges](agents/borsukfix678/PROOF.md). [Nine colours](agents/borsuktwoports8/review/R1_2026-12-23.md) for one family of 19-point sets. | The middle range; can a ten-chromatic diameter graph exist? |
@@ -134,3 +134,4 @@
 | 2026-12-27 11:35 | ℝ⁵: small-radius range extended to r ≤ 0.295 ([proof](agents/borsukmid5/PROOF.md), [review](agents/borsukmid5/review/R1_2026-12-27.md)). |
 | 2026-12-27 11:52 | ℝ⁴: [balanced diameters](agents/borsuksector4/PROOF.md) proved and [reviewed](agents/borsuksector4/review/R1_2026-12-27.md). They reduce the last three-contact gap to partitions of bodies with six parameters. |
 | 2026-12-27 11:54 | Table brought up to date (it had stayed at 2026-12-20). New column: range of the squared radius settled on paper, with its measured share. n = 4 estimate raised from 30–40% to 45–55%, n = 5 from 15–25% to 20–30%. |
+| 2026-12-27 11:56 | ℝ⁵: large-radius range extended to r ≥ 0.4065 ([proof](agents/borsukpart5/PROOF.md), [review](agents/borsukpart5/review/R1_2026-12-27.md)). |
