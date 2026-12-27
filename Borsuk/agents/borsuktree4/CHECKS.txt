@@ -1,0 +1,43 @@
+boxes 17, grid cells: 247 inside a box, 201 outside (K), 0 gaps
+COVERED for .32 <= r <= .322
+17 boxes cover all 13 closed slabs
+cert
+b018 rho 0.963000+-0.003000 sigma 238.7314+-0.4229 delta 1.2686+-1.2686 cells 33696 pairs 448391254 fine 11206 bound 2.999650 ok
+b019 rho 0.963000+-0.003000 sigma 239.5771+-0.4229 delta 1.2686+-1.2686 cells 33696 pairs 451004047 fine 12714 bound 2.999647 ok
+b020 rho 0.963000+-0.003000 sigma 237.4629+-0.8457 delta 1.6914+-1.6914 cells 33696 pairs 451465484 fine 26401 bound 2.999644 ok
+b021 rho 0.963000+-0.003000 sigma 237.4629+-0.8457 delta 4.2286+-0.8457 cells 33696 pairs 452902705 fine 8854 bound 2.999649 ok
+b022 rho 0.963000+-0.003000 sigma 237.4629+-0.8457 delta 5.9200+-0.8457 cells 33696 pairs 455685658 fine 8224 bound 2.999630 ok
+b023 rho 0.963000+-0.003000 sigma 237.4629+-0.8457 delta 7.6114+-0.8457 cells 33696 pairs 457505710 fine 12017 bound 2.999639 ok
+b024 rho 0.963000+-0.003000 sigma 237.0400+-0.4229 delta 9.3028+-0.8457 cells 33696 pairs 458530585 fine 10365 bound 2.999595 ok
+b025 rho 0.963000+-0.003000 sigma 236.1943+-0.4229 delta 7.6114+-1.5223 cells 33696 pairs 459691626 fine 18602 bound 2.999646 ok
+b026 rho 0.963000+-0.003000 sigma 235.3486+-0.4229 delta 6.8503+-0.7611 cells 33696 pairs 459846738 fine 4710 bound 2.999610 ok
+b027 rho 0.963000+-0.003000 sigma 235.3486+-0.4229 delta 8.3726+-0.7611 cells 33696 pairs 463471002 fine 16891 bound 2.999642 ok
+b028 rho 0.963000+-0.003000 sigma 235.7714+-0.8457 delta 4.5668+-1.5223 cells 33696 pairs 460097166 fine 18918 bound 2.999597 ok
+b029 rho 0.963000+-0.003000 sigma 235.7714+-0.8457 delta 1.5223+-1.5223 cells 33696 pairs 461374465 fine 27287 bound 2.999622 ok
+b030 rho 0.963000+-0.003000 sigma 235.3486+-0.4229 delta 10.6560+-1.5223 cells 33696 pairs 464174473 fine 36661 bound 2.999628 ok
+b031 rho 0.963000+-0.003000 sigma 236.1943+-0.4229 delta 10.6560+-1.5223 cells 33696 pairs 464991501 fine 28823 bound 2.999647 ok
+b032 rho 0.963000+-0.003000 sigma 239.5771+-0.4229 delta 2.6371+-0.1000 cells 33696 pairs 453067993 fine 4260 bound 2.999648 ok
+b033 rho 0.963000+-0.003000 sigma 238.7314+-0.4229 delta 3.8057+-1.2686 cells 67392 pairs 1803284797 fine 11963 bound 2.999083 ok
+b035 rho 0.963000+-0.003000 sigma 236.1943+-0.4250 delta 12.4320+-0.2590 cells 67392 pairs 1852030502 fine 9362 bound 2.999347 ok
+verify2
+b018 cells 33696 pairs 448391254 open after the whole box 3 fine tests 24 largest corner bound 2.999826 ok
+b019 cells 33696 pairs 451004047 open after the whole box 0 fine tests 0 largest corner bound 2.999744 ok
+b020 cells 33696 pairs 451465484 open after the whole box 4 fine tests 32 largest corner bound 2.999889 ok
+b021 cells 33696 pairs 452902705 open after the whole box 0 fine tests 0 largest corner bound 2.999791 ok
+b022 cells 33696 pairs 455685658 open after the whole box 1 fine tests 8 largest corner bound 2.999649 ok
+b023 cells 33696 pairs 457505710 open after the whole box 5 fine tests 56 largest corner bound 2.999787 ok
+b024 cells 33696 pairs 458530585 open after the whole box 3 fine tests 24 largest corner bound 2.999839 ok
+b025 cells 33696 pairs 459691626 open after the whole box 2 fine tests 16 largest corner bound 2.999817 ok
+b026 cells 33696 pairs 459846738 open after the whole box 5 fine tests 40 largest corner bound 2.999893 ok
+b027 cells 33696 pairs 463471002 open after the whole box 1 fine tests 8 largest corner bound 2.999838 ok
+b028 cells 33696 pairs 460097166 open after the whole box 3 fine tests 24 largest corner bound 2.999843 ok
+b029 cells 33696 pairs 461374465 open after the whole box 2 fine tests 16 largest corner bound 2.999656 ok
+b030 cells 33696 pairs 464174473 open after the whole box 8 fine tests 64 largest corner bound 2.999891 ok
+b031 cells 33696 pairs 464991501 open after the whole box 9 fine tests 88 largest corner bound 2.999841 ok
+b032 cells 33696 pairs 453067993 open after the whole box 6 fine tests 48 largest corner bound 2.999637 ok
+b033 cells 67392 pairs 1803284797 open after the whole box 0 fine tests 0 largest corner bound 2.998521 ok
+b035 cells 67392 pairs 1852030502 open after the whole box 0 fine tests 0 largest corner bound 2.998621 ok
+Omission of b019 rejected
+cap 0 single-cell change rejected twice
+cap 1 single-cell change rejected twice
+Sun Dec 27 10:51:38 UTC 2026
