@@ -13,3 +13,4 @@ aws/bandB/
 aws/certB/
 aws/treesB2/
 *.bin
+!borsukfour4/seeds.bin
