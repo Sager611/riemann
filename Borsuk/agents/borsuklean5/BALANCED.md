@@ -1,0 +1,8 @@
+# Balanced diameters
+
+[Balanced.balanced](Balanced.lean) gives one compact superset K of X, in the same ball with the same positive diameter D, for **all** planes of a finite-dimensional real inner product space. It covers both endpoints R = D/2 and R = D. No compiled decisions.
+
+1. [Completion](Completion.lean). Adjoin the concentric ball of radius D−R. Extend by inclusion via Zorn; union of a chain preserves pairwise distances ≤ D. A maximal set is the intersection of its own closed D-balls; testing against the adjoined small ball keeps it within radius R.
+2. [Width](Width.lean). Let p support a maximal set in unit direction e. If p−De is too far from z, choose a between ⟨p−z,e⟩ and ‖p−z‖²/(2D). For small t>0 the point p−t(p−z)+tae is still within D of each member q. Indeed the squared norm before the final term is at most D²−t(1−t)‖p−z‖² by convex combination. Yet the new support value is strictly higher. This contradiction proves the antipodal point belongs to K.
+3. [Balanced](Balanced.lean). The maximum support value from the centre is Lipschitz. On any plane's unit circle continuity yields equal values in opposite directions. Width D makes the value D/2. Midpoint orthogonality and the squared radius bound follow by direct expansion.
+4. [Parameters](Parameters.lean) and [Triple](Triple.lean). Given a chosen orthonormal chart of a plane W, take the diameter in Wᗮ. Two reflections give transverse coordinates (±D/2,c), c≥0. The midpoint has coordinates (a,b,0,c). For three independent contacts with affine combination the ball centre, their direction span supplies W. The projected point-to-contact inequalities hold for each contact. The lemma does not need positivity of these weights or a minimum ball.
