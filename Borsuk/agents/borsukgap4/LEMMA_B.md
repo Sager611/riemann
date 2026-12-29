@@ -1,6 +1,8 @@
 # Below r = 1/3 all conflicts can be moved to one pair of contacts
 
-Status: reduction to a planar problem **proved**; the planar bound is **numerical** (exact vertex evaluation on a grid of contact triangles, ρ = 0.96, 0.975, 0.99, 0.999); not reviewed. Scale √3: ρ = 3r < 1, unit pair = distance √3, κ = 3/2 − ρ, h = √(ρ − 3/4).
+> **Correction, 29 December 2026.** The reduction below is **not proved**. The step "largest for |z|² = |w|² = ρ" is unjustified for points inside the ball, as in the old proof of [Lemma A](LEMMA_A.md). Nothing published depends on it.
+
+Status: reduction to a planar problem **unproved** (see above); the planar bound is **numerical** (exact vertex evaluation on a grid of contact triangles, ρ = 0.96, 0.975, 0.99, 0.999); not reviewed. Scale √3: ρ = 3r < 1, unit pair = distance √3, κ = 3/2 − ρ, h = √(ρ − 3/4).
 
 **Setting.** Three contacts p₀, p₁, p₂ in the plane W, central angles t₁ = θ₀₁, t₂ = θ₀₂, with p₀ opposite a shortest side. θ_max is the angle of two contacts at distance √3, and ψ = 180° − θ_max/2.
 *Then t₁, t₂ ≥ ψ.* Indeed 360° = t₁ + t₂ + θ₁₂, one of t₁, t₂ is ≤ θ_max and θ₁₂ is at most the other, which is therefore ≥ (360° − θ_max)/2. Also ρ cos ψ = −h√ρ.
