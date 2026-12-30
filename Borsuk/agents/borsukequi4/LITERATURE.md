@@ -1,0 +1,8 @@
+# Fair partitions · 2026-12-30
+
+- ★★★★★ [Karasev, Hubard & Aronov, Thm 1.3, §§3–4](https://arxiv.org/pdf/1306.2741): prime powers, one mass and d−1 functionals; proof by maxima of affine functions. Remark 1.2 on atoms.
+- ★★★★★ [Hubard & Aronov](https://arxiv.org/pdf/1010.4611), after the proof of Theorem 2, expressly list diameter. This specialization is known.
+- ★★★★★ [Blagojević & Ziegler, Thms 1.3–1.4](https://arxiv.org/pdf/1202.5504): even equivariant functions of the whole partition. [Ghosh & Kumar](https://arxiv.org/abs/2510.25186) revisit the prime-power case.
+- ★★★★★ [Akopyan, Avvakumov & Karasev, Thm 7.1](https://arxiv.org/pdf/1804.03057): arbitrary piece counts, one general functional plus d−1 masses; not necessarily one power diagram.
+- ★★★ [math.MG](https://arxiv.org/list/math.MG/2026-12?show=2000) and [math.CO](https://arxiv.org/list/math.CO/2026-12?show=2000) (November, December, new), [DataCite](https://api.datacite.org/dois?query=Borsuk), [ProofAtlas](https://www.proofatlas.ai/collaboration/borsuk-problem-r4/): no matching application. [Zenodo](https://zenodo.org/search?q=Borsuk) newest API HTTP 400; mostrecent 10 available, 50 timed out.
+- ★★ GXL: 264 neutral. Targeted searches on equal diameters + Borsuk, and parallel lines + quantile partitions: no prior version of the proposed obstruction found. [Spiral equicoverings](https://arxiv.org/abs/2609.23746) ask for different angular constraints.

@@ -1,0 +1,6 @@
+# All-affine five-cell attacks
+
+1. 2026-12-30 UTC. MG/CO/DataCite refreshed. [arXiv:2611.17375](https://arxiv.org/abs/2611.17375), [2611.16775](https://arxiv.org/abs/2611.16775) give relevant affine and six-cell techniques, not an obstruction to every five-score assignment. Prior [fitted rule controls](../borsukcomplete45/RULES.md) and [KKM](../open5/KKM.md) address numerical apertures or fixed normals.2. 2026-12-30 UTC. Quantitative search refreshed. Strong prior tests: [46-point crux](../cex4/REFUTE_SUITE.md), [five-contact companion](../low5/exact/README.md). Check for the first gap between free and affine optimum, not just lower-bound transfer.
+3. 2026-12-30 UTC. Refreshed monthly listings and queried minimax variants; no new result found. [Reference 46-point data](../cex4/out/tstar_r333_cert.json) used for adversarial starts, not claimed new.
+4. 2026-12-30 UTC. Refreshed listings and multiclass Gordan query; no source for a 20 *pair* global bound. Used standard separation-of-convex-hulls and rational linear algebra, derived in STRESS.md.
+5. 2026-12-30 UTC. Final listing/target refresh, [2611.17375](https://arxiv.org/abs/2611.17375) and [2611.16775](https://arxiv.org/abs/2611.16775); no matching claim located. Numerical start [cb_r333_f](../cex4/aws/cb_r333_f.jsonl) is prior data. No claim of priority.
