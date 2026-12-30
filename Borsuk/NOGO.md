@@ -144,3 +144,4 @@ One line per item: id — claim — evidence (round).
 - **5 · Symmetric cells for three contacts (2026-12-28).** The equivariant families 2 + 2 + 2 and 1 + 2 + 3 ([proof](agents/borsukaxes5/PROOF.md)). Asymmetric cells stay open.
 - **4 · One free ball (2026-12-29).** Ball over a diameter plus four quadrants: 13 points block the last point; some sets have only surrounded diameters ([proof](agents/borsuklens4/PROOF.md)). Rules for surrounded diameters stay open.
 - **4 · Four hull points alone (2026-12-29).** No five-cover of the lens for some shape at every 1/3 < S ≤ 0.359028 ([proof](agents/borsukmesh4/BARRIER.md)). With the ball around the set the question stays open.
+- **4 · Symmetric covers for the regular four-contact shape (2026-12-30).** 28 points defeat all covers equivariant under the three half-turns for r ≤ 0.356022 ([proof](agents/borsukball4/BARRIER.md)). Asymmetric covers stay open.

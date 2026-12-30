@@ -1,0 +1,21 @@
+# Complete-set experiments in dimension four
+
+[Table](TABLE.md): worst **attained** five-colour diameter at each radius and contact type, with an exact lower bracket for that sample. See [generation and completion](GENERATOR.md) for what the samples represent.
+
+**Observed maximum .9042828**, 16,384 points at r=.355, five supports, light weight 1/101, seed 5353 with forced antipodal directions. Four contacts: .8960726 at .345 and two opposite short edges. No finite sample required assuming a diameter above .93. These are feasible upper bounds on finite samples, not their optima, not lower evidence from failed colourings and not a uniform continuum margin. The strongest 448-point lower certificate here exceeds .830. The order of the rows by upper bound need not be the order of the unknown optimal values.
+
+### Input families and growth
+
+- Four contacts: [the rational six families](../borsukball4/MAP.md). Regular, one short, two opposite short, two adjacent short, three incident short and a light pole. The three unshortened edges in a unit triangle already enforce r≥1/3; use the scaled relatives at low r.
+- Five contacts: regular simplex and thin pyramid. Put four regular tetrahedral sites at axial height −h√r, with remaining squared horizontal radius r(1−h²), and a fifth at height √r. Use h=1/4 or 1/100. The top weight is h/(1+h).
+- [open5b](../open5b/NOTE.md): use the nine aligned certificates in sorted file order, al0–al8 = cont .020, .040, .060, .100, .140, drq .3705, front .03, .04, .14. Include the ten special points besides the five sites. Each original is tested at its exact rational radius; al1 and al5 are also uniformly contracted to each grid radius. For these scaled cores re-saturate each of the ten initial directions while respecting the others, since a contracted pair is no longer unit. The original saturation audit caught this failure. All nine original certificates are controls, not statements about a specific fixed frame.
+- [Baseline](map.py): 59 geometries × 3 seeds × 8,192 points: random (37/0), clustered near antipodes of the contacts in the early growth phase (313/2) and alternating antipodal proposals (757/3).
+- [Adaptive search](adverse.py): two highest-scoring distinct types per contact count; ten new seeds per type at 2,048 points using the better of two free-colouring attempts. Extend the top two to 8,192 and the then-worst to 16,384. This increased the measured maximum from .8960726 to .9042828. Screening optimizes a noisy upper bound, not a proven minimum. [Screening scores](pilots.json).
+
+### Brackets and verification
+
+[Free search](level.cpp) grows the prefix sizes 1,024 → 3,072 → 8,192 → 16,384 where applicable. At each step transfer labels from nearby directions, then tabu-search the remaining conflicts at a decreasing threshold. Only explicit final labels count. [diam.cpp](diam.cpp) checks all within-label pairs on the lattice. [receipts.py](receipts.py) independently verifies by blocked Gram products. Norms and pair distances use component bounds first: |xᵢ|<10⁷ gives at most 16·10¹⁴ for squared distances, below signed 64-bit range.
+
+Every archive in data/ has six indices attaining a certified clique lower bound. On the worst archived colouring per geometry, [subset.py](subset.py) also selects 448 points by farthest insertion. For each lower entry create an edge iff squared lattice distance exceeds the squared threshold. Both [compressed CaDiCaL](../borsukcell5/solve.py) and [direct Kissat](../borsukcell5/independent.py) reject five colours. These are exact finite graph tests with two encodings, not kernel-checked proof objects. The 59 records in bounds/ store the selected indices and threshold in thousandths. Each lower statement is a genuine lower bound on *some* actual completion, because all these lattice points can be retained together with the exact contacts. Each upper is confined to the rounded finite sample.
+
+Archive row order: radius ID, shape ID, seed, mode, size, rounded site basis, lattice rows, audit totals, five-colouring string, [maximum squared distance, endpoints], six-clique minimum squared distance, clique IDs. Thresholds are printed rounded outward. The true sites are checked separately from their inward lattice copies.
