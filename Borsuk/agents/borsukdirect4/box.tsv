@@ -1,0 +1,6 @@
+eps 0 k 5 nodes 229873 deep 5 EMPTY
+eps 0 k 3 nodes 635531 deep 5 EMPTY
+eps 20 k 5 nodes 316063 deep 5 EMPTY
+eps 50 k 5 nodes 495914 deep 6 EMPTY
+eps 100 k 5 nodes 280489 deep 7 survivor
+eps 200 k 5 nodes 1000001 deep 7 timeout
