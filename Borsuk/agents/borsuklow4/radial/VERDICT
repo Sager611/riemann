@@ -1,0 +1,2 @@
+PASS mode=5 r=[0.314,0.31408] T=0.9998 boxes=561 inside=779 excluded=676
+PASS mode=4 r=[0.31675,0.3168247] T=0.9998 boxes=245 inside=353 excluded=535

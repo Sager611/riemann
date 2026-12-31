@@ -1,0 +1,12 @@
+32204-short-fill
+excite90-short-B.p1024.40200
+0.345000-simplex4
+star0.340000-short-43
+30630-gram-stars.p182.1809098
+42003-gram-fill
+assault66-short.p768.719594
+assault74-short.p768.719602
+assault314-short.p768.719842
+assault347-short.p768.719875
+assault70-gram.p768.719598
+assault399-gram.p768.719927

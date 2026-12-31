@@ -1,0 +1,4 @@
+INCOMPLETE T=0.9998
+PASS A1 mode=5 r=[0.314,0.315] T=0.9998 boxes=796 inside=1272 excluded=1364 new=29 sha256=8235b9c6efff9e95066c3d5f85fecb990f7a755c54cbd5ca5b7f7fc09b26f6be
+PASS A2 mode=5 r=[0.315,0.316] T=0.9998 boxes=1123 inside=3559 excluded=7686 new=227 sha256=186a5e82847197fe5f81b4b5fbf8a00164e1a2954a02f603dee31311c052aba8
+Stop: disk safety reserve (13 GiB)

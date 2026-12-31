@@ -1,0 +1,6 @@
+# Support-weighted rotations · 2026-12-31
+
+- ★★★★★ [Prior weighted experiment](../borsukideas4/WEIGHTS.md), [E₁ polar stars](../ub38/NOTE.md), [Hopf obstruction](../cap2/BARRIER2.md). The last refers to a relaxed chord family, not a diameter-one body. See also [NOGO](../../NOGO.md) lines 77,81,87,96,132 and [pair tests](../borsukrot4/METHODS.md).
+- ★★★ [math.MG](https://arxiv.org/list/math.MG/2026-12?show=2000), [math.CO](https://arxiv.org/list/math.CO/2026-12?show=2000), [DataCite](https://api.datacite.org/dois?query=Borsuk) no new relevant item. [ProofAtlas](https://www.proofatlas.ai/collaboration/borsuk-problem-r4/) and [Zenodo](https://zenodo.org/search?q=Borsuk) checked earlier. GXL 265 neutral. Targeted Haar bound search: [finite obstructions](https://github.com/zxcipo753/borsuk-4d-rank-obstructions-haar-bounds), no direct width-one exponential tilt.
+- ★★★★★ [Hynd, Theorem 4.1](https://arxiv.org/abs/2304.04035) gives both Meissner bodies used for the continuous controls. ★★★★ [Four-dimensional Meissner body](https://arxiv.org/abs/2510.16672), a different construction from the mirror-plane revolutions used here.
+- ★★★ Later searches on weighted rotational bounds, support function interpolation and finite net tests found no equivalent sign proof. [Background](https://gilkalai.wordpress.com/2023/12/04/progress-around-borsuks-problem/).
