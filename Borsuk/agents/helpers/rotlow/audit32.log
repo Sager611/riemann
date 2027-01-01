@@ -1,0 +1,36 @@
+tile 1: checked feasible grid-cell coverage north=164422 south=164422 bands=128
+mutation rejected: floor
+mutation rejected: clip
+mutation rejected: support
+tile 2: checked feasible grid-cell coverage north=158069 south=158069 bands=128
+tile 3: checked feasible grid-cell coverage north=157377 south=157377 bands=128
+tile 4: checked feasible grid-cell coverage north=159823 south=159823 bands=128
+tile 5: checked feasible grid-cell coverage north=155319 south=155319 bands=128
+tile 6: checked feasible grid-cell coverage north=152354 south=152354 bands=128
+tile 7: checked feasible grid-cell coverage north=151545 south=151545 bands=128
+tile 8: checked feasible grid-cell coverage north=154140 south=154140 bands=128
+tile 9: checked feasible grid-cell coverage north=151636 south=151636 bands=128
+tile 10: checked feasible grid-cell coverage north=148160 south=148160 bands=128
+tile 11: checked feasible grid-cell coverage north=146974 south=146974 bands=128
+tile 12: checked feasible grid-cell coverage north=146882 south=146882 bands=128
+tile 13: checked feasible grid-cell coverage north=153493 south=153493 bands=128
+tile 14: checked feasible grid-cell coverage north=149288 south=149288 bands=128
+tile 15: checked feasible grid-cell coverage north=145093 south=145093 bands=128
+tile 16: checked feasible grid-cell coverage north=140872 south=140872 bands=128
+tile 17: checked feasible grid-cell coverage north=139932 south=139932 bands=128
+tile 18: checked feasible grid-cell coverage north=134957 south=134957 bands=128
+tile 19: checked feasible grid-cell coverage north=135978 south=135978 bands=128
+tile 20: checked feasible grid-cell coverage north=140358 south=140358 bands=128
+tile 21: checked feasible grid-cell coverage north=131361 south=131361 bands=128
+tile 22: checked feasible grid-cell coverage north=129893 south=129893 bands=128
+tile 23: checked feasible grid-cell coverage north=130427 south=130427 bands=128
+tile 24: checked feasible grid-cell coverage north=134279 south=134279 bands=128
+tile 25: checked feasible grid-cell coverage north=128583 south=128583 bands=128
+tile 26: checked feasible grid-cell coverage north=126326 south=126326 bands=128
+tile 27: checked feasible grid-cell coverage north=126260 south=126260 bands=128
+tile 28: checked feasible grid-cell coverage north=127180 south=127180 bands=128
+tile 29: checked feasible grid-cell coverage north=130708 south=130708 bands=128
+tile 30: checked feasible grid-cell coverage north=127342 south=127342 bands=128
+tile 31: checked feasible grid-cell coverage north=123969 south=123969 bands=128
+tile 32: checked feasible grid-cell coverage north=120594 south=120594 bands=128
+memcap: peak 29 MB, rc 0, 55 s

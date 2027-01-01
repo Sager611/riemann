@@ -1,0 +1,22 @@
+--- rotwide/generate.py
++++ rothalo/generate.py
+@@ -171,12 +171,15 @@
+ 
+ def main() -> None:
+     eps = F(sys.argv[1])
+-    tau = eps*F(100, 9)
+-    assert 0 < tau <= F(1, 1000)
++    tau = F(sys.argv[2])
++    assert 0 < eps <= F(9, 100)*tau and tau <= F(1, 500)
+     gaps = [0] + [g for g in GAPS if F(g, D) > tau]
+-    shifts = [9*Q//100 + 1] + [ceildiv(eps.numerator*Q*D, eps.denominator*g) for g in gaps[1:]]
++    tiers = [tau] + [F(g, D) for g in gaps[1:]]
++    shifts = [ceildiv(x.numerator*Q, x.denominator) for x in (eps/g for g in tiers)]
++    for i, (g, shift) in enumerate(zip(tiers, shifts)):
++        print(f'tier {i}: g={g} lambda={eps/g} shift={shift}/2^64', file=sys.stderr)
+     with (HERE/"tiles.txt").open("w") as out:
+-        print(len(gaps), *gaps, tau.numerator*D//tau.denominator, file=out)
++        print(len(gaps), *gaps, tau.numerator, tau.denominator, file=out)
+         for i, (r, rings) in enumerate(ring_tiles(), 1):
+             box = support(r, rings)
+             print(len(box), *(v for row in box for v in row), file=out)

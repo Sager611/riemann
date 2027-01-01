@@ -1,0 +1,16 @@
+memcap: peak 26 MB, rc 0, 2 s
+tile 1: checked feasible grid-cell coverage north=137328 south=137328 bands=128
+mutation rejected: floor
+mutation rejected: clip
+mutation rejected: support
+tile 2: checked feasible grid-cell coverage north=130074 south=130074 bands=128
+tile 3: checked feasible grid-cell coverage north=129851 south=129851 bands=128
+tile 4: checked feasible grid-cell coverage north=118074 south=118074 bands=128
+tile 5: checked feasible grid-cell coverage north=81828 south=81828 bands=128
+tile 6: checked feasible grid-cell coverage north=80105 south=80105 bands=128
+tile 7: checked feasible grid-cell coverage north=82101 south=82101 bands=128
+tile 8: checked feasible grid-cell coverage north=76669 south=76669 bands=128
+memcap: peak 26 MB, rc 0, 10 s
+memcap: peak 16 MB, rc 0, 1 s
+memcap: peak 0 MB, rc 0, 0 s
+Byte-identical header regeneration.

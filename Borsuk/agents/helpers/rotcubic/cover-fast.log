@@ -1,0 +1,5 @@
+memcap: peak 126 MB, rc 0, 1 s
+progress 4096 2043 3393 27 volume 0.124323
+failed depth 30 Dhi 1.01236 C 2.38597 2.43006 q -0.679027 -0.0626688 0.000344334 0.00998569 0.731366
+covered 0 nodes 6055 leaves 3019 geom 5344 depth 30 mean_lower 0.0474887
+memcap: peak 1 MB, rc 1, 31 s

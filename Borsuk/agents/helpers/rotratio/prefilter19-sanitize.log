@@ -1,0 +1,6 @@
+original.cpp: OK
+integral.cpp: OK
+../rotstrips/tiles.hpp: OK
+memcap: peak 192 MB, rc 0, 1 s
+tile 1 depth 19 leaves 524288 early 0 Z 23889895023858054930255314944 L 135138523659217946342263357440 M 8065784487643298232985976832 bps 9053 sign -2894959476390340980478312448
+memcap: peak 12 MB, rc 0, 5 s

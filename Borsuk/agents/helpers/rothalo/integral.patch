@@ -1,0 +1,49 @@
+--- rotwide/integral.cpp
++++ rothalo/integral.cpp
+@@ -74,10 +74,12 @@
+     }
+     return {a,b};
+ }
+-I scale(I64 x) {
+-    need(x>=-(I64(1)<<53) && x<=(I64(1)<<53),"input exceeds exact binary64 integer range");
+-    return I(double(x))*inv(I(double(rings::D)));
++I rational(I64 x, I64 y) {
++    need(x>=-(I64(1)<<53) && x<=(I64(1)<<53) && y>0 && y<=(I64(1)<<53),
++         "nonpositive divisor or inexact binary64 integer");
++    return I(double(x))*inv(I(double(y)));
+ }
++I scale(I64 x) { return rational(x, rings::D); }
+ bool excludes_zero(I x) { return x.l>0 || x.h<0; }
+ 
+ using Pt = std::array<int,3>;
+@@ -462,7 +464,9 @@
+     std::vector<double> gaps(count);
+     for (double& g : gaps) { I64 v=0; in>>v; g=v==0 ? 0. : scale(v).h; }
+     need(gaps.front()==0. && std::is_sorted(gaps.begin(),gaps.end()),"invalid tier order");
+-    I64 tau=0; in>>tau;
++    I64 tau_num=0, tau_den=0; in>>tau_num>>tau_den;
++    need(tau_num>0 && I128(tau_num)*500<=tau_den,"invalid regular-gap cutoff");
++    const double tau_lo=rational(tau_num,tau_den).l;
+     std::array<rings::Tile,8> tiles;
+     for (auto& tile : tiles) {
+         std::size_t size=0; in>>size;
+@@ -480,17 +484,16 @@
+         }
+     }
+     need(bool(in),"invalid tiles.txt");
+-    std::puts("Numerical pilot: local fixed-pole frontiers from tiles.txt");
+     need(argc<=5,"usage: integral [tile=0/all [coarse-depth=10 [eval-limit=131072 [max-depth=42]]]]");
+     const int only=argc>1 ? std::stoi(argv[1]) : 0, initial=argc>2 ? std::stoi(argv[2]) : 10;
+     const int budget=argc>3 ? std::stoi(argv[3]) : 131072, depth=argc>4 ? std::stoi(argv[4]) : 42;
+-    need(only>=0 && only<=8 && initial>=0 && initial<=18 && depth>=initial && depth<=MaxDepth &&
++    need(only>=0 && only<=8 && initial>=0 && initial<=20 && depth>=initial && depth<=MaxDepth &&
+          budget>=(1<<initial) && budget<=1800000,"invalid resource limit");
+     int status=0;
+     const Exp exp;
+     for (int j=1;j<=8;++j)
+         if (only==0 || only==j)
+-            status |= verify(Checker(tiles[std::size_t(j-1)],exp,gaps,scale(tau).l),j,initial,std::size_t(budget),depth);
++            status |= verify(Checker(tiles[std::size_t(j-1)],exp,gaps,tau_lo),j,initial,std::size_t(budget),depth);
+     return status;
+ } catch (const std::exception& e) {
+     std::fprintf(stderr,"error: %s\n",e.what());

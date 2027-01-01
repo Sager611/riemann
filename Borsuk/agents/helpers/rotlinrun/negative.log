@@ -1,0 +1,6 @@
+bad: expected exit 2 (before C++ compiler)
+manifest rejected: weak/tiles.txt SHA-256 mismatch (got 9bdc4484ac821c33bd2eb231d6aed3d09930b31aaefa479dbc84a464c19a3058)
+memcap: peak 19 MB, rc 2, 19 s
+xi: expected exit 2 (before C++ compiler)
+manifest rejected: weak/tiles.txt SHA-256 mismatch (got 6ea235b718726ce8b0f338887da7b1109415c71c4bbbe9368cbba301d48206df)
+memcap: peak 18 MB, rc 2, 18 s

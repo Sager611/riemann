@@ -1,0 +1,37 @@
+multi 333/3: 240 hybrids excluded
+multi 333/4: 1020 hybrids excluded
+multi 322/3: 240 hybrids excluded
+blocks 333/-1/1/1: 0 hybrids excluded
+blocks 333/0/-1/1: 30 hybrids excluded
+blocks 333/0/1/-1: 30 hybrids excluded
+blocks 333/120/1/1: 30 hybrids excluded
+blocks 333/180/1/1: 30 hybrids excluded
+blocks 333/60/1/1: 30 hybrids excluded
+blocks 333/90/-1/-1: 30 hybrids excluded
+blocks 322/-1/1/1: 0 hybrids excluded
+blocks 322/0/-1/1: 30 hybrids excluded
+blocks 322/0/1/-1: 30 hybrids excluded
+blocks 322/120/1/1: 30 hybrids excluded
+blocks 322/180/1/1: 30 hybrids excluded
+blocks 322/60/1/1: 30 hybrids excluded
+blocks 322/90/-1/-1: 30 hybrids excluded
+hybrids=1860: Stats(nodes=3858, two=2888, rest=901, depth=2)
+pairs=24: Stats(nodes=80, two=61, rest=3, depth=2)
+multi 333/3: survivors 0@+1:0 1@-1:-9459/16384 2@-1:9459/16384
+multi 333/4: survivors 0@+1:0 1@-1:-4095/4096 2@-1:0 3@+1:-4095/4096
+multi 322/3: survivors 0@+1:0 1@-1:-9459/16384 2@-1:9459/16384
+blocks 333/-1/1/1: survivors 0@+1:0
+blocks 333/0/-1/1: survivors 0@+1:0
+blocks 333/0/1/-1: survivors 0@+1:0
+blocks 333/120/1/1: survivors 0@+1:0 1@-1:-9459/16384
+blocks 333/180/1/1: survivors 0@+1:0 1@-1:0
+blocks 333/60/1/1: survivors 0@+1:0 1@+1:2365/4096
+blocks 333/90/-1/-1: survivors 0@+1:0
+blocks 322/-1/1/1: survivors 0@+1:0
+blocks 322/0/-1/1: survivors 0@+1:0
+blocks 322/0/1/-1: survivors 0@+1:0
+blocks 322/120/1/1: survivors 0@+1:0 1@-1:-9459/16384
+blocks 322/180/1/1: survivors 0@+1:0 1@-1:0
+blocks 322/60/1/1: survivors 0@+1:0 1@+1:9459/16384
+blocks 322/90/-1/-1: survivors 0@+1:0
+originals=36 survivors=30: Stats(nodes=362, two=151, rest=22, depth=14)

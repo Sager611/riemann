@@ -1,0 +1,13 @@
+# Exact normalization and cover
+
+**Certified construction.** Interpret each `witness.json` row as the exact point (x,y,h cos(tπ/180),h sin(tπ/180)), with decimal parameters exact rationals. For each designated pair p,q let m=(p+q)/2, v=q−p and L=‖v‖. The normalized sites are m−v/(2L), m+v/(2L). The file stores their preimages, not rounded normalized sites.
+
+`check.py` encloses each designated squared length strictly between (1−2δ)² and (1+2δ)², with δ=10⁻¹². Thus L>0, the new length is exactly 1, and each point moves by |L−1|/2<δ. Cross distances increase by at most 2δ; distances to fixed contacts and heights change by at most δ. Squared norms increase by at most 1.2δ+δ² since preimage norms are <.6.
+
+For an endpoint with original height h≥.3, the new projection lies in a disk of radius δ about the original projection. The tangent rays bound its angular change by arcsin(δ/h)≤2δ/h radians, strictly less than 400δ degrees since π>3. Lift the new bearing to be within this bound of the original lift. Every tested angle inequality loses at most 800δ degrees. All preimage clearances checked against 1.2×10⁻⁷ therefore remain >10⁻⁷ after normalization, excluding the structural equalities for designated pairs and fixed contacts.
+
+The fixed contacts are the extreme triangle on the circle of radius √r, with consecutive gaps A,A,360−2A and cos A=c=1−1/(2r)<0. Its two sides incident to the middle contact have length 1; the opposite side has squared length 4r(1−c²)<1. With contacts p₀,p₁,p₂ in order, p₀+p₂=2c p₁ gives strictly positive weights at the origin. They therefore certify the minimum enclosing radius: the weighted mean squared distance to any center z is r+‖z‖² for the normalized weights.
+
+For a normalized pair with bearings aᵢ<bᵢ, the starts whose window strictly contains both endpoints include (bᵢ−w,aᵢ), w=120.04. Each interval is nonempty and overlaps the preceding one, and its right endpoints increase. The first interval starts below 0, and the last extends past 240, so the union covers [0,240]. For each residue representative s∈[0,120), both starts s,s+120 are covered. This attains 1 in §R for every list of residues and n≥1; reuse is allowed. The diameter constraint gives the matching upper bound.
+
+**Error accounting.** The checker rounds each operation outward on the 10⁻²⁶ grid by integer arithmetic; square roots use integer floor roots. Machin’s identity computes π from two 32-term alternating arctangent sums with next-term error. Sine and cosine use Taylor polynomials through degree 95 (cosine's degree-95 coefficient is zero); for |tπ/180|<7 the error is bounded by 7⁹⁶/96!<10⁻²⁶. No floating-point fit decision enters the certificate.

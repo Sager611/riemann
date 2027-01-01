@@ -1,0 +1,15 @@
+# Audit of the local-gap certificate
+
+**Certified, conditional on the meridian and pole/score reductions in `../../borsukten4/{REVOLUTION,STABILITY}.md`.** The closed height bins, contact-angle/radius bounds, integer slab roots, support bands and chord-distance bounds of `../rotstrips/generate.py` are unchanged. Write Q=2⁶⁴ and D=10⁹.
+
+- **Cap only.** At a regular pole all four gaps satisfy δⱼ≥g>0. For a lower tier ℓ≤g, shift the two final numerator caps by ε/ℓ: the increase times δⱼ covers ε. Add ⌈Qε/ℓ⌉ on the lattice before testing the sign and dividing. A nonnegative shifted cap uses the lower height, or logical infinity when that height is zero. A negative cap uses the upper height; an actual zero height cannot satisfy its relaxed inequality since δⱼ>0. Round finite quotients up on the D lattice. The sentinel 10⁶D cannot alias finite caps: the absolute axial caps on retained strips are ≤R_hi+1/Q, the shift is ≤.09+1/Q, and every nonzero denominator is ≥1/1024. Pareto filtering keeps a dominator for every strip.
+- **Subcell gap.** The north runner-up is coordinate 3, the south runner-up coordinate 1 (zero-based). Their gap numerators are linear on the tetrahedron. Nonnegative numerator ranges times the outward reciprocal norm enclose the gaps; `m<=k` in the Gram lower bound includes all four diagonals, as in `../rotfix/integral.cpp`. Select a positive tier only when its upward-rounded threshold is ≤ the gap interval's lower endpoint. Otherwise the fallback tier is the exact τ, valid on the regular subset even in a mixed cell. Skip a pole when its gap upper bound is strictly below the downward-rounded τ. The bound still uses the entire cell's weight/density envelope.
+- **Signed rounding.** The inherited `rotfix` checker encloses each binary64 arithmetic operation by adjacent floats under round-to-nearest with gradual underflow and contraction off, and validates square-root guesses by directed squares. Its front test groups rows with componentwise upper caps; the negative-cap dual and box-plane corner/edge tests are necessary conditions. It treats the sentinel as an absent side. The support upper and width lower envelopes supply adverse signed weight bounds via the inherited clipped exponential and density enclosure. Each of the 2¹⁸ leaves has exact volume fraction 2⁻¹⁸; upward-rounded 2⁴⁰ weights accumulate in signed 128-bit arithmetic on the inherited 2⁹⁴ scale. The signed inequality is checked rationally, not from its decimal printout.
+
+**Certified arithmetic conditional on STABILITY §2.** For τ≤1/500, retain the bound .901τ for the tie band, using √2<1.4143 and π>3.14. The conditional orthant bound is
+```
+1/8 + 3 arcsin(1/3)/(4π) + 3τ/(4√(3/2)√(1−τ²/2)) < .208.
+```
+Use arcsin(1/3)<.340 (the sine cubic lower bound at .340 exceeds 1/3), √(3/2)>1.22 and √(1−τ²/2)>.999. Then 40·20·.901·.208<152. Charge both poles over the full space.
+
+**Certified arithmetic conditional on STABILITY §1.** The displacement condition is 4η+2η²≤ε², not merely η<ε²/4. The sufficient rational bound η≤ε²/(4+ε²)=1/400000001 meets it. In the signed-margin check, η≤ε²/4 is safe for the weight allowance alone.

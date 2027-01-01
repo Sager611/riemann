@@ -1,0 +1,24 @@
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.5.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+ff62164a27d6fe6ab9fb896d2fca9f70804fcd164669ef72390af54e86c75fe4  ../rotintegral/integral.cpp
+f1297e00b0ac6d6cb7e39cd84b7793c3923b25e34c302eaf47b01aab5ef169b3  ../rotstrips/tiles.hpp
+memcap: peak 160 MB, rc 0, 1 s
+depth=5 vertex=3 density.h=2.0408163265306136 true_density.l=2.1947873799725639
+north[0].h=1.1952286093343942 true_gap.l=1.2171612389003685
+Gram: chosen lower=17.5 K^2, omitted diagonal=16.875 K^2
+vertex=(0,0,0.5)
+vertex=(0,0,1)
+vertex=(0,0.25,0.75)
+vertex=(0.25,0.25,0.75)
+depth=16 vertex=3 density.h=1.7625979089153079 true_density.l=1.7648853629721462
+north[0].h=1.1522277026933021 true_gap.l=1.152601353740089
+Gram: chosen lower=18.83056640625 K^2, omitted diagonal=18.818359375 K^2
+vertex=(0.921875,0.96875,0.984375)
+vertex=(0.9375,0.96875,1)
+vertex=(0.9375,1,1)
+vertex=(0.9375,0.96875,0.96875)
+fixed-depth Gram failures 37426 / 65536
+priority endpoint: d=0x1.0000000000001p+0 rounded=-0x1.4000000000001p+4 exact minus rounded=-0x1p-50
+memcap: peak 0 MB, rc 0, 1 s

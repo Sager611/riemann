@@ -1,0 +1,12 @@
+replay.sh: OK
+generate.py: OK
+audit.py: OK
+integral.cpp: OK
+8/parameters.tsv: OK
+8/ring_boxes.tsv: OK
+8/tiles.hpp: OK
+8/stats.txt: OK
+32/parameters.tsv: OK
+32/ring_boxes.tsv: OK
+32/tiles.hpp: OK
+32/stats.txt: OK

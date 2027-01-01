@@ -1,0 +1,6 @@
+weak: SHA-256 9bdc4484ac821c33bd2eb231d6aed3d09930b31aaefa479dbc84a464c19a3058; 17 exact fingerprint/numerator matches
+15 tiles, 9437184 selected leaves, worst (2, 19): -707386769847682119/2882303761517117440
+memcap: peak 0 MB, rc 0, 1 s
+sharp: SHA-256 0b96b57a49bbf83fad66ee9dc45ecaec0d534e6359f5b1ab805e648f9216ed3d; 16 exact fingerprint/numerator matches
+15 tiles, 7864320 selected leaves, worst (9, 19): -538128441510936921/5764607523034234880
+memcap: peak 0 MB, rc 0, 1 s

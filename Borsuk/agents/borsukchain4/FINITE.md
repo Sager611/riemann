@@ -1,0 +1,46 @@
+# Finite inequalities for rule C
+
+Notation of [PROOF.md](PROOF.md), all angles in degrees. Finite input, three contacts. T=.9999. Use the slab gates .300/.290/.285 unless noted. Call a long eligible pair F, and one with a common owner D. For any lower-bound test on a max–min below, keep the full input constraints: norm²≤r, all distances ≤1 (including cross distances and contacts), h≥g, deterministic owner for D. Use parameters r and two contact gaps, both and the third in [360−2A,A], after fixing the planar rotation. Each additional site costs four reals; lifts within a turn are determined when a start is fixed. Include the contacts implicitly. Repetition allowed. All criteria here are sufficient tests for colourability: showing that the supremum of the smallest designated length is ≤T suffices. For finite-only tests this first gives colourings of all finite subsets. Adjoin the three contacts to each subset, then use compactness of the product of five-point discrete colour spaces: requiring unlike colours for each long pair is closed and finitely satisfiable. This gives five diameters ≤T, though not necessarily C itself on the infinite input. R below gives C directly. They are **not proved inequalities** unless stated. Strict order constraints may be relaxed to weak for upper bounds. The choice of any test set of bearings does not change the direction of implication.
+
+## Cheap tests and their limits
+
+**G.** Take g the smallest endpoint height among D edges in the full input (before any gate). If none, the owner colouring suffices. The mixed bounds imply g exceeds the slab gate. This is the largest mixed-safe common gate: h=g is eligible, and any increase loses the minimizing endpoint. Thus the greedy chain still applies. Select a D edge attaining g at the first endpoint, bearing 0, partner bearing in [0,180] by reflection. For each of m starts sᵢ demand a chain
+> sᵢ≤aᵢ<bᵢ≤cᵢ<dᵢ≤eᵢ<fᵢ<sᵢ+360
+
+of F,F,D. This takes at most 6m+2 sites or 24m+10 parameters. The gate is not an extra variable. The orientation of the contact frame is independent of the bearing reflection. Failure at the selected g is necessary for failure at every g. The [pilot](../helpers/arcgatepin/RESULT.md) uses sᵢ=15+360i/m.
+
+**P.** Instead of a D anchor at minimal height use an F anchor at minimal minor angle λ with the original slab gate. Its bearings are 0,λ by transverse rotation and orientation of the pair. Every chosen angle is at least λ, and λ<(360−ψ)/2 by a failing chain. All eligible pairs of smaller angle have distance ≤T. Same dimension as G. A candidate test uses sᵢ=λ/2+360i/m.
+
+**Q.** Write F(s) as in PROOF.md; D(s) is the earliest possible second bearing of a long common-owner pair with both endpoints ≥s (no width cap). Failure for all starts implies
+> F³(s)≤D(F²(s))<s+360.
+
+As F is monotone this imposes simultaneous chains sharing an edge: take s₀=0, sᵢ₊₁=F(sᵢ) for 0≤i≤m, and select F pairs sᵢ≤aᵢ<bᵢ=sᵢ₊₁. For 0≤i<m take D pairs sᵢ₊₂≤eᵢ<fᵢ=D(sᵢ₊₂)<sᵢ+360. Both eᵢ,fᵢ can be taken nondecreasing by choosing the latest e at a fixed f. If f changes then the earlier e was lost. Also sᵢ₊₃≤fᵢ when defined. No explored pair in [sᵢ,sᵢ₊₁) can be long, nor any explored D pair in [sᵢ₊₂,fᵢ). Each sᵢ₊₁−sᵢ<179.5, since the width cap cannot bind at any failure. This gives 4m+2 sites and 16m+11 variables for fixed s₀. Global bearing rotation can instead normalize a₀=0 and take s₀=a₀: the first pair remains the earliest obstruction (moving s₀ to the right only deletes candidates), and f₀<s₀+360 survives. This saves one variable.
+
+**Seam.** At any prescribed middle seam s let x be the latest first bearing among F edges x<y<s, and let w=F(s) be from an edge s≤z<w. If there are no F edges the problem is trivial. The maximum left width (as a supremum) is s−x, capped at W=179.5. If either cap binds, the other free interval can be extended past 65, leaving a suffix shorter than 116 even allowing a slight inward perturbation. Thus when all starts fail, both obstructions are genuine and for all small ε>0 choose left start x+ε, right end w. Failure gives a D edge in [w,x+360+ε). Finiteness lets one pass to a fixed such edge, so
+> x<y<s≤z<w≤e<f≤x+360.
+
+This demand can be combined with G, P or fixed starts. It costs six sites per seam. A seam alone is not a continuous-rotation proof.
+
+## R: two bad sectors per residue
+
+**Proposed finite inequality.** Let w=120.04, n a positive integer and S any list of n residues modulo 120 (default Sⱼ=120j/n). For each j choose two distinct indices in {0,1,2}. For each chosen index k put two eligible sites in
+> [Sⱼ+120k, Sⱼ+120k+w].
+
+Take the maximum, over the indices, triangle and compatible sites as above, of the minimum of the 2n designated within-window lengths. Call it Rₙ. The target is **Rₙ≤.9999**. The domain can be closed: upper endpoints included, no distinctness conditions on sites, h≥g, fixed gate per closed slab, and cross distances ≤1. We need the inequality on each slab separately. There is no assumption bounding the number of triples in the winding criterion. This adapts the [three-sector test](../borsukphases4/NOTES.md#2-all-phase-searches-at-r--13) without requiring activation partners, and with direct T, gates and overlapping sectors.
+
+**Sufficiency, including infinite sets.** Call a half-open sector bad if it contains an eligible pair of distance >T. If the proposed inequality holds, some residue has at most one bad sector: otherwise selecting two witnesses per residue contradicts it. The two good sectors have starts s,s+120 in cyclic order for some s. Use free intervals [s,s+120), [s+120,s+240.04). Both are contained in good sectors. The remaining sector has length 119.96<ψ by [ANGLES.md](ANGLES.md), so no eligible same-owner pair there is long. All remaining pairs within owner colours with an ineligible endpoint are covered by the [mixed estimate](../helpers/arclow/PROOF.md). This is C itself, not just an unconstrained colouring. The proof uses only finitely many witnesses even for an infinite input; the resulting five diameters are ≤T. For a bounded input whose closure supplies the contacts, apply the rule to the closure and restrict. The bridge requires no continuity of owner tie decisions. The reduction is conditional on the pair estimates and Rₙ, not on numerical tests.
+
+**Size.** Up to 4n sites plus contacts, 16n+3 scalar variables if using the prescribed windows directly. There are at most 3ⁿ omission patterns, with a simultaneous cyclic relabeling by 120 and (for the uniform mesh) further rotations/reflections available. There is a smaller exact version with only **12n+3 real parameters**. Keep just two planar coordinates and h for each site plus the three triangle data. For a proposed lower target L and each pair i,j write
+> Dᵢⱼ=|aᵢ−aⱼ|²+hᵢ²+hⱼ²,  Cᵢⱼ(u)=(Dᵢⱼ−u²)/(2hᵢhⱼ).
+
+The diameter constraint is cos(θⱼ−θᵢ)≥Cᵢⱼ(1); designated lengths additionally require cos(θⱼ−θᵢ)≤Cᵢⱼ(L). On the bounded difference of the assigned windows these are finite unions of closed intervals (handle thresholds outside [−1,1] before taking arccos). Choose a component per pair; include the window bounds relative to a dummy angle 0. For every bound θⱼ−θᵢ≤b insert i→j of weight b. Existence of all bearings is equivalent to nonnegative sum on every directed simple cycle: necessity by summing, sufficiency by shortest distances from the dummy vertex. In particular this retains the cross-distance restrictions, not just pairwise feasibility at independently chosen angles. For strict lower targets use L>T, or tag strict edges and forbid zero cycles containing a strict edge. This follows by reducing all strict bounds by the same sufficiently small positive amount, using finiteness of the simple cycles. No integer restriction on the bearings occurs.
+
+**Additional all-phase constraint.** On finite inputs let F be the greedy map and U(s)=F(s)−s. Let V(t) be the supremal left width at seam t, capped at W. If C fails everywhere, U(t)+V(t)≤360−ψ for every t: otherwise take the two free intervals abutting t with combined width >360−ψ. In fact equality also gives success by the strict angular gap for the finitely many long common-owner pairs. Also
+> ∫₀³⁶⁰ U(t)dt = ∫₀³⁶⁰ V(t)dt.
+
+For each width l∈(0,W), [t,t+l) is good exactly when the same interval ending at t+l is good. Integrate first in t (translation invariance) then l; equality at the supremal width has zero area. Thus the mean greedy advance in any all-phase failure is strictly below (360−ψ)/2. A parallel count for the enlarged windows gives bad-start measure ≥240°: integrate the two-bad-sector condition over a 120° period. These are necessary tests, not converses.
+
+## Pilot selection
+
+Numerical attacks: [G](../helpers/arcgatepin/RESULT.md) found strict fits through m=4 at all three anchors, [Q](../helpers/arcorbit/RESULT.md) through m=7 at both, [seam plus shifted start](../helpers/arccompact/RESULT.md) through three of each at both. These reports do not certify witnesses or the remaining misses. The shortest-angle and drift pilots did not run. R therefore uses separated prescribed sectors rather than a bounded segment of an orbit, which can revisit almost the same phases. There is no proof of minimality in n.
+

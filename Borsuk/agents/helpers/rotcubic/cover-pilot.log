@@ -1,0 +1,6 @@
+memcap: peak 126 MB, rc 0, 1 s
+progress 4096 2044 2281 17
+progress 8192 4091 4600 20
+progress 12288 6138 8427 21
+progress 16384 8187 12514 22
+memcap: killed after 90 s (peak 1 MB)

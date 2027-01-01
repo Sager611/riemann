@@ -1,0 +1,7 @@
+original.cpp: OK
+integral.cpp: OK
+../rotstrips/tiles.hpp: OK
+memcap: peak 157 MB, rc 0, 1 s
+tile 1 depth 25 leaves 33554432 early 0 Z 27483782564588674639370125312 L 119479625042059575780433723392 M 4743049565208485300893908992 bps 8502 sign -151057150360503275156922171392
+memcap: peak 2 MB, rc 0, 293 s
+replay.sh: line 16: unexpected EOF while looking for matching `"'

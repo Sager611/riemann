@@ -1,0 +1,25 @@
+--- original.cpp	2027-01-01 02:57:43
++++ integral.cpp	2027-01-01 02:57:43
+@@ -102,7 +102,7 @@
+         I64 lo=dot(v[0],v[0]),hi=lo;
+         for (int k=0;k<4;++k) {
+             hi=std::max(hi,dot(v[k],v[k]));
+-            for (int m=0;m<k;++m) lo=std::min(lo,dot(v[k],v[m]));
++            for (int m=0;m<=k;++m) lo=std::min(lo,dot(v[k],v[m]));
+         }
+         lo=std::max(lo,I64(25)*K*K/2);
+         const I n{double(lo),double(hi)}, norm_inv=inv(rt(n));
+@@ -331,11 +331,11 @@
+     I evaluate(const Tet& t) const {
+         const Cell c(t);
+         const bool n=Pole(c,true).possible(north), s=Pole(c,false).possible(south);
+-        if (n!=s) return {-20*c.density.h,0};
++        if (n!=s) return {dn(-20*c.density.h),0};
+         std::array<I,5> h{};
+         for (int j=0;j<5;++j) h[j]=n ? support.get(c.c[j]) : I(1)-support.get(-c.c[j]);
+         const I w=c.density*exp.score(arg(h));
+-        return n ? I(-20*c.density.h,w.h) : -w;
++        return n ? I(dn(-20*c.density.h),w.h) : -w;
+     }
+ };
+ 
