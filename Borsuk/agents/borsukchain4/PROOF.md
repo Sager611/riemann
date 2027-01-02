@@ -2,7 +2,20 @@
 
 Use diameter one and T=.9999. The supporting contacts p₀,p₁,p₂ of common squared radius r∈[.322,1/3] are in the first plane and their convex hull contains the origin. Write a site as (a,b), h=|b|. Its owner is a nearest contact (maximising a·pᵢ with consistent tie resolution). An edge is long when its squared length exceeds T². Use common gate g=.27. In [rule C](../borsukcomplete4/RULES.md#2-finite-inequality-system-for-c-at-9485), two adjacent half-open intervals in transverse bearing receive their own colours for sites of h≥g. All other sites get their owner colour. Each free width must lie in (0,π).
 
-## Certified pair bounds (pending review)
+## Tier conclusion: rule C
+
+The [sharp angles](ANGLES.md), finite winding test below and [maximal-gate
+test](VARIANTS.md) do not give a ≤12-parameter inequality with margin .005.
+The winding test retains the same-owner pair but has no proved bound on q.
+Deleting that pair in the sector shortcut admits [24 simultaneous unit
+pairs](STRESS.md) at r=.322, g=.30, for every mesh (margin −.0001), although
+nearest-owner colours already work there. Even the separate active-gate
+sector test has [witnesses](VARIANTS.md) limiting the margin to .0029.
+Neither obstruction refutes C. For the scope of the exact results see
+[review](review/R1_2027-01-01.md). The [cap test](RIM.md) is a different
+rule under an additional transverse support hypothesis.
+
+## Preliminary pair bounds
 
 * If the owners agree, a long edge cannot have even one endpoint at h≤.27.
 * A long edge of two eligible points has transverse angle >arccos(.422)>65°.
